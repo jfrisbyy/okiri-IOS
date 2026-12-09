@@ -730,7 +730,7 @@ Email and URLs: *arrova*, *punt* (spell-aloud items) are not measured in ASR.
   Catalan error, and must not credit it as Catalan [V-doc: map, Spanish-contact rules].
 
 **Pronunciation-sensitive content to avoid in TTS-only items** [I]: minimal-pair items built on
-unaccented homographs (*sec*/*sec*, *soc*/*soc*) need verified reference audio (a native or a
+unaccented homographs (*sec*/*sec*, *soc*/*soc*, and since 2016 *dona*/*dona*, *neta*/*neta*) need verified reference audio (a native or a
 checked TTS rendering) because the spelling cannot tell the TTS which vowel to use.
 
 ---

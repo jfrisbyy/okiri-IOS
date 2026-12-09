@@ -82,11 +82,11 @@ Source: [JIPA] p. 74 [V JIPA].
 | /ɑ̃/ | *sans* | without | differs from /ɔ̃/ mainly by less lip rounding [V JIPA] |
 | /ɔ̃/ | *son* | his, hers (m.) | [V JIPA] |
 | /ɛ̃/ | *saint* | saint | tongue and lips close to oral /ɛ/ [V JIPA]; often more open, near [æ̃] [V WP-phon, citing J. C. Wells] |
-| (/œ̃/) | *brun* (against *brin*) | brown | traditional fourth nasal; the JIPA speaker "like many others" replaces it with /ɛ̃/ [V JIPA]; kept in Belgium and parts of the south [V WP-phon] |
+| (/œ̃/) | *brun* (against *brin*) | brown | traditional fourth nasal; the JIPA speaker "like many others" replaces it with /ɛ̃/ [V JIPA]; "some dialects also feature a rounded /œ̃/, which has merged with /ɛ̃/ in Paris", the merger mainly in the northern half of France [V WP-phon]; that Belgium and parts of the south keep it [I] |
 
 Okiri teaches three nasal vowels for production and accepts /œ̃/ (D12 standard accepts both;
 *un* is taught with /œ̃/ on the Accent page, `ResourcesData.swift` [V-doc]) [I for the teaching
-choice; to be confirmed in `reviews/fr.md`].
+choice]. The two models (lessons modelling /ɛ̃/ under D12 while the Accent page shows /œ̃/ for *un*) are an owner decision: `reviews/fr.md` log, map judgement call 15. Until then both values are accepted and the Accent page's /œ̃/ is described in `nasal-vowels` as the conservative value.
 
 ### Consonants
 
@@ -152,8 +152,13 @@ one spelling for several sounds (*-ent*), liaison [V-doc].
   or "aspirated" (*h aspiré*, blocking both, as in *haricot*, *héros*) [V WP-liaison for the
   examples and the blocking; that *h* is silent in both is also V-doc `ResourcesData.swift`
   *homme*].
-- *ill* after a vowel is usually /j/ (*abeille*) [V JIPA for the word]; exceptions such as
-  *ville*, *mille* have /l/ [I].
+- *ill* after a vowel is /j/ (*abeille*, *travail*) [V JIPA for *abeille*; rule I]; *ill* after a
+  consonant is /ij/ (*fille*, *famille*) [I], except *ville*, *mille*, *tranquille* and their
+  derivatives, which have /il/ [I].
+- **h aspiré words** (labels for the `elision` and `liaison` h aspiré items, A1): *haricot*,
+  *héros*, *hibou*, *hache*, *haut*, *honte*, *hasard*, *hors*, plus the numbers *huit* and
+  *onze* and the word *oui*, which also block elision and liaison [I; *haricot*, *héros* and
+  *onze* V WP-liaison].
 
 **Silent letters** [I unless tagged]: most final consonants are silent (*petit*, *beaucoup*,
 *temps*, *français*, *trois*, *doigt* [V-doc `ResourcesData.swift`, Accent page]). Final *c, r,
@@ -174,8 +179,9 @@ nouns and adverbs [I].
 [V-doc].
 
 **Homophones written differently** (`written-homophones`, a grammar concept): *ses*, *sait*,
-*c'est* and *ces* sound alike for most speakers (but see the /e/–/ɛ/ contrast, §Inventory) [I;
-*ses*/*sait* contrast V JIPA].
+*c'est* and *ces*: the /e/–/ɛ/ contrast is kept by many speakers in final open syllables (*ses*
+/se/ against *sait* /sɛ/) [V JIPA]; merged by others, and lost in the southern half of France [V
+WP-phon]. The grader stays lenient on e/ɛ (§Varieties).
 
 ---
 
@@ -202,8 +208,9 @@ nouns and adverbs [I].
   `question-intonation` description: "the rising melody that turns a statement into a yes/no
   question" V-doc].
 - **Focus and emphasis.** French marks focus largely by syntax (cleft *c'est … qui*) and by an
-  initial "emphatic accent" on the first syllable of a word, rather than by moving word stress
-  [I].
+  emphatic accent on the first consonant-initial syllable of the word (vowel-initial words: the
+  second syllable, or the first with a liaison consonant or glottal stop inserted), rather than
+  by moving word stress [V WP-phon §Emphatic stress, citing Tranel 1987].
 
 ---
 
@@ -257,10 +264,10 @@ nouns and adverbs [I].
     pronounced; /œ̃/ often kept [I for schwa; V WP-phon that "some dialects" keep /œ̃/].
   - **Belgium and Arpitan-substrate areas:** final-open /o/–/ɔ/ and /ø/–/œ/ contrasts kept
     (*pot* /pɔ/ against *peau* /po/), "lost in almost all of France" [V WP-phon, citing
-    Kalmbach 2011]; /œ̃/ kept [V WP-phon]; *septante*, *nonante* for 70 and 90 [I].
+    Kalmbach 2011]; /œ̃/ kept [I; WP-phon says only that "some dialects" keep it]; *septante*, *nonante* for 70 and 90 [I].
   - **Switzerland:** *septante*, *huitante* (some cantons), *nonante* [I]; slower tempo is a
     stereotype, not a description [I].
-  - **Quebec:** /a/–/ɑ/ kept [V WP-phon]; lax allophones [ɪ ʏ ʊ] of /i y u/ in closed syllables
+  - **Quebec:** /a/–/ɑ/ kept [I; not in WP-phon, whose /a/–/ɑ/ discussion is about France]; lax allophones [ɪ ʏ ʊ] of /i y u/ in closed syllables
     (*petite* against *petit*); /t d/ affricated to [ts dz] before /i y/; /ɛ̃/ → [ẽ], /ɑ̃/ → [ã]
     [V WP-phon, citing Walker 1984 and Carignan 2011]; close vowels devoiced between voiceless
     consonants [V WP-phon]; diphthongised long vowels [I].
@@ -283,8 +290,10 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
 (D8, owner note of 8 December 2026 in `pronunciation-scoring-design.md`) [V-doc].
 
 ### `guttural-r`
-- **Target:** /ʁ/, a uvular fricative, often an approximant word-finally and devoiced after
-  voiceless consonants (*très*); a uvular trill [ʀ] is an accepted variant [V JIPA p. 75].
+- **Target:** /ʁ/, a uvular fricative, often an approximant word-finally; it "may also be
+  devoiced" and a uvular trill [ʀ] is "fairly common" for some speakers [V JIPA p. 75]; devoiced
+  [χ] after voiceless obstruents (*très*, *quatre*) [I; WP-phon lists a voiceless positional
+  allophone [χ]]; [ʀ] accepted by the grader [I, Okiri policy].
 - **Common errors:** en: alveolar or retroflex approximant [ɹ], or a vocalised r after vowels
   (non-rhotic English) [I]. es: alveolar tap [ɾ] or trill [r] [I]. pt-BR: the Brazilian
   "strong r" is often already a velar or glottal fricative [x, h], close but too far back or
@@ -304,7 +313,9 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
 
 ### `nasal-vowels`
 - **Target:** /ɑ̃/ (*sans*), /ɔ̃/ (*son*), /ɛ̃/ (*saint*); /œ̃/ accepted, usually merged with /ɛ̃/
-  in the taught standard. No nasal consonant follows the vowel [V JIPA p. 74].
+  in the taught standard. No nasal consonant follows the vowel [V JIPA p. 74]. The Accent page models *un* as
+  /œ̃/ (`ResourcesData.swift`), the conservative value, while lessons model /ɛ̃/; both are
+  accepted until the owner picks one model (map judgement call 15) [V-doc for the Accent page].
 - **Common errors:** en: oral vowel + [n] or [ŋ] (*bon* as [bɔn]); /ɑ̃/ and /ɔ̃/ confused [V-doc
   pronunciation-scoring-design.md §4.1]. es: oral vowel + [n]/[ŋ], since Spanish has no nasal
   vowel phonemes [I]. pt-BR: Portuguese nasal vowels and diphthongs substituted ([ɐ̃w̃], [õ],
@@ -379,8 +390,9 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
   subject pronoun + verb, with [z], [t] or [n] [V-doc curriculum-map.md M7: "article + noun,
   pronoun + verb"; consonants I].
 - **Common errors:** en, zh-Hans, hi: no liaison (a glottal break before the vowel) [V-doc
-  pronunciation-scoring-design.md §4.1 for "missing [z]"; I for zh-Hans, hi]. es, pt-BR: the
-  written *s* said as [s] rather than [z] [I]. All: liaison with the spelled consonant value
+  pronunciation-scoring-design.md §4.1 for "missing [z]"; I for zh-Hans, hi]. es: the written *s*
+  said as [s] rather than [z] [I]; pt-BR already voices a word-final *s* before a vowel, a
+  helpful transfer, but may palatalise a liaison [t] or [d] before /i/ to [tʃ dʒ] [I]. All: liaison with the spelled consonant value
   (*d* said [d] rather than [t]) [I].
 - **Minimal pairs:** labels only: *les* with [z] before a vowel-initial noun against *les*
   without before a consonant-initial noun [I]; pronoun *ils* with [z] before a vowel-initial verb
@@ -414,7 +426,14 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
   [I]. es: *ch* as [tʃ], *j* as [x], *z* and *s* as [s], *u* as [u] [I]. pt-BR: *-em*/*-ent*
   read as a Portuguese nasal diphthong, *lh*-like reading of *ill* [I]. zh-Hans: Pinyin values
   (*x, q, zh, c* expectations; *u* read [u]) [I]. hi: English-mediated values [I].
-- **Minimal pairs:** *chou* / *joue* (/ʃ/–/ʒ/) [V JIPA key words]; *sous* / *su* (*ou* against
+  **Consonant contrasts** (no concept yet; proposed `consonant-contrasts`, map judgement call 4)
+  [I]: es: no /v/ (*vous* and *boue* merged as [b]), no /z/ (*zoo* said with [s]) and no /ʒ/
+  (*je*, *jour* said with [ʝ] or [tʃ]); zh-Hans: voicing replaced by aspiration (French
+  unaspirated /p t k/ heard as /b d g/, voiced /b d g/ produced voiceless), /v/ as [w]; hi: /v/
+  and /w/ merged; en: aspirated /p t k/; pt-BR: /t d/ palatalised to [tʃ dʒ] before /i/
+  (*petit*, *dire*) and final /l/ vocalised (*il*, *sel*).
+- **Minimal pairs:** *vous* / *boue* (/v/–/b/), *zoo* / *sous* (/z/–/s/), *pou* / *boue*
+  (/p/–/b/) [V JIPA key words]; *chou* / *joue* (/ʃ/–/ʒ/) [V JIPA key words]; *sous* / *su* (*ou* against
   *u*) [V JIPA]; *parle* / *parlent* (homophones: the *-ent* is silent) [I]; *poison* / *poisson*
   (single *s* /z/ against *ss* /s/) [I].
 - **Scoring:** *parle*/*parlent* are homophones, so the transcript cannot show which was meant;
@@ -444,8 +463,9 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
 
 ### `e-muet`
 - **Target:** /ə/ (*ce*) dropped in ordinary speech where the consonants around it allow (*p'tit*,
-  *j'te*), kept where dropping would make three consonants hard to say; never the stressed
-  group-final vowel [V JIPA for *ce* /ə/; V-doc ConceptTaxonomy.swift examples; V WP-phon for the
+  *j'te*), kept where dropping would make three consonants hard to say; not deleted when it carries
+  group-final stress, as with imperative + *le*, realised close to [ø] (*dis-le* [di.ˈlø]) [V
+  WP-phon §Schwa] [V JIPA for *ce* /ə/; V-doc ConceptTaxonomy.swift examples; V WP-phon for the
   "instability"; rule detail I].
 - **Common errors:** en: reducing every unstressed vowel to schwa (*été* with a reduced vowel),
   not only *e* [I]. es, pt-BR: pronouncing every *e* as a full [e] (or [i] in pt-BR final
@@ -504,7 +524,8 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
   [V WP-liaison].
 - **Common errors:** all: liaison after *et* and before *h aspiré* (hypercorrection), and
   over-producing optional liaisons in casual speech [V WP-liaison, *pataquès* and
-  hypercorrection]. en, zh-Hans, hi: missing mandatory ones [I]. es, pt-BR: [s] for [z] [I].
+  hypercorrection]. en, zh-Hans, hi: missing mandatory ones [I]. es: [s] for [z] [I]. pt-BR: palatalised [tʃ dʒ]
+  for a liaison [t]/[d] before /i/ [I].
 - **Minimal pairs:** *héros* (no liaison, *h aspiré*) against *homme* (liaison) as the word that
   follows a plural determiner [V WP-liaison for *héros*; I for the pairing]; *onze* (no liaison)
   [V WP-liaison].
@@ -579,7 +600,7 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
 - **Common errors:** all: mishearing Quebec affricates [ts dz] and lax vowels; missing Southern
   pronounced schwas; counting with *septante*/*nonante* [I].
 - **Minimal pairs:** *pot* / *peau* (kept in Belgium, merged in most of France) [V WP-phon];
-  *patte* / *pâte* (kept in Quebec) [V WP-phon].
+  *patte* / *pâte* (in France "most often preserved in word-final stressed syllables" where kept at all [V WP-phon]; kept in Quebec [I]).
 - **Scoring:** nothing to produce; not scorable. D12 keeps regional audio out of the feed, so
   practice is lesson audio only [V-doc curriculum-map.md M19, D12].
 - **Sources:** [V WP-phon]; [V JIPA] abstract and p. 75; [V-doc] curriculum-map.md; errors [I].

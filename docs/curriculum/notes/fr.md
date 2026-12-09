@@ -15,7 +15,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Use:** marks a specific, known noun, and also nouns taken in general (after aimer, adorer, détester, préférer), languages (le français, often dropped right after parler), and habitual days (le lundi = on Mondays). French uses the article in many places where English has none.
 - **Pitfalls:** dropping the article in general statements (en, zh-Hans, hi; Mandarin and Hindi have no articles at all); choosing le/la by the referent's sex or by the English word rather than the noun's gender (all); es and pt-BR speakers transfer their own noun's gender (la leche vs le lait, a viagem vs le voyage).
 - **Teach and prove:** choose-the-form (le/la/l'/les for a noun given with its gender cue), typed fill-blank of the article, translate generic statements where English has no article. One productive use = a correct article typed or said in a free noun phrase whose gender has been taught.
-- **Sources:** [V-doc FC `definite-articles`]; generic use and gender of nouns [V] §Articles and determiners, §Nouns (Gender); aspirated h, generic and day uses [I]; learner errors [V-doc contrast] and [I].
+- **Sources:** [V-doc FC `definite-articles`]; two genders [V] §Nouns (Gender); generic use after aimer/préférer, languages and habitual days [I] (§Articles and determiners does not cover them); aspirated h [I]; learner errors [V-doc contrast] and [I].
 
 ### `indefinite-articles`
 - **Form:** un (masculine), une (feminine), des (plural, any gender). Un is also the numeral one. No a/an-style alternation: before a vowel un links with an audible n (liaison), une simply runs on. After a negative all three reduce to de (taught in `negation` and `de-after-negation`), except after être.
@@ -35,11 +35,11 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** je (j' before a vowel), tu, il, elle, on, nous, vous, ils, elles. Ils covers any group with one masculine member; elles only all-feminine groups. Il/elle also mean "it" by the noun's gender.
 - **Use:** French requires an overt subject with every finite verb (no pro-drop); the pronoun is often the only spoken cue to the person, because the -e/-es/-ent endings sound the same. Vous is both plural and polite singular (`tu-vs-vous`); on is everyday "we" (`on-pronoun`).
 - **Pitfalls:** es and pt-BR speakers drop the pronoun as in their languages (the single most frequent transfer, [V-doc contrast]); en speakers use il for every "it" and ils for every "they"; zh-Hans speakers may omit subjects recoverable from context.
-- **Teach and prove:** choose-the-pronoun for a pictured person or noun, typed fill-blank, transform name → pronoun. Productive use = a typed or spoken clause with a correct, present subject pronoun.
+- **Teach and prove:** choose-the-pronoun for a pictured person or noun, typed fill-blank, transform name → pronoun; Say-it practice slice for /y/–/u/ (tu against tout), since A1 needs it before `vowel-contrasts` (A2) is reached (practice only, D8; map judgement call 4) *(judgement)*. Productive use = a typed or spoken clause with a correct, present subject pronoun.
 - **Sources:** pronoun inventory and required subject [V-doc FC `subject-pronouns`]; pro-drop transfer [V-doc contrast] (es, pt-BR); other points [I].
 
 ### `present-er-verbs`
-- **Form:** stem + -e, -es, -e, -ons, -ez, -ent (parl- → parle, parles, parle, parlons, parlez, parlent). Four forms (je, tu, il, ils) are pronounced alike; -ent is silent. Spelling-change subgroups to flag as labels: -ger (mangeons), -cer (commençons), -eler/-eter and -e-er/-é-er stems (appelle, achète, préfère), -yer (paie/paye). Aller is the one irregular -er verb.
+- **Form:** stem + -e, -es, -e, -ons, -ez, -ent (parl- → parle, parles, parle, parlons, parlez, parlent). Four forms (je, tu, il, ils) are pronounced alike; -ent is silent. Spelling-change subgroups to flag as labels: -ger (mangeons), -cer (commençons), -eler/-eter and -e-er/-é-er stems (appelle, achète, préfère), -ayer: paie or paye (both accepted); -oyer/-uyer: y → i before silent e (nettoie, essuie) [I]. Aller is the one irregular -er verb.
 - **Use:** the present covers simple present and progressive (English "I speak" and "I am speaking"), plus near-future with a time word. -er is the largest and only fully productive class (new verbs join it).
 - **Pitfalls:** pronouncing -ent and -es (en, es, pt-BR, all of whom read letters aloud); building a progressive with être (en); zh-Hans and hi speakers forgetting person endings in writing because the spoken form is invariant for four persons; es/pt-BR speakers mapping -amos/-áis onto -ons/-ez correctly but dropping the subject.
 - **Teach and prove:** typed fill-blank of the ending, choose-the-form, Say-it for nous and vous forms (audibly distinct), transform person. Productive use = a correctly spelled -er form in a typed clause with a subject other than the prompt's.
@@ -57,27 +57,27 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Use:** à for location and destination with towns and many places, de for origin and possession (le livre de…), dans for physical inside, sur/sous on/under, avec/pour with/for, chez for "at someone's place".
 - **Pitfalls:** stranding the preposition at the end, English-style (en); hi speakers transfer postposition order (`basic-prepositions` is flagged in [V-doc contrast]); es/pt-BR speakers use en/em for "in" generally (en → en Paris instead of à Paris); "at home" rendered without chez (all).
 - **Teach and prove:** choose-the-preposition with a picture, typed fill-blank, translate short phrases. Productive use = a correct preposition in a typed or spoken answer about location.
-- **Sources:** [V-doc FC `basic-prepositions`]; [V-doc contrast] (hi); prepositions exist and precede nouns [V] §Prepositions (section heading seen); es/pt-BR transfer [I].
+- **Sources:** [V-doc FC `basic-prepositions`]; [V-doc contrast] (hi); prepositions are placed in front of the noun [V, resolver, read 2026-12-09: https://en.wikipedia.org/w/index.php?title=French_grammar&action=raw §Prepositions]; es/pt-BR transfer [I].
 
 ### `plurals`
-- **Form:** add -s (silent); -eau, -eu, -au take -x (gâteaux, jeux); most -al → -aux (animal/animaux; exceptions festivals, bals); seven -ou nouns take -x (bijoux, cailloux, choux, genoux, hiboux, joujoux, poux); nouns in -s, -x, -z are invariable; irregular œil/yeux; some -ail → -aux (travail/travaux).
+- **Form:** add -s (silent); -eau, -eu, -au often take -x (gâteaux, jeux), except bleus, pneus (and landaus, sarraus) [I]; most -al → -aux (animal/animaux; exceptions festivals, bals); seven -ou nouns take -x (bijoux, cailloux, choux, genoux, hiboux, joujoux, poux); nouns in -s, -x, -z are invariable; irregular œil/yeux; some -ail → -aux (travail/travaux).
 - **Use:** in speech, number is mostly heard on the determiner (le/les, un/des) and through liaison, not on the noun.
 - **Pitfalls:** pronouncing the plural -s (en, es, pt-BR); zh-Hans and hi speakers omitting plural marking where context makes it clear; over-applying -aux (all).
 - **Teach and prove:** transform singular to plural (typed, with spelling), choose-the-form for -eau/-al nouns, listening: singular or plural from the article. Productive use = a correctly spelled plural noun phrase in a typed answer.
 - **Sources:** -s, -x after -au/-eu/-ou, -al → -aux [V] §Nouns (Number); exception list of -ou and -ail nouns [I]; silent -s [V-doc FC `plurals`].
 
 ### `negation`
-- **Form:** ne (n' before a vowel) before the conjugated verb + pas after it; at A1 also ne… jamais, ne… plus, ne… rien, ne… personne in simple tenses. With a near future or modal, ne… pas surrounds the conjugated verb. Un/une/des and partitives become de after the negative (introduced here, extended in `de-after-negation`); not after être.
+- **Form:** ne (n' before a vowel) before the conjugated verb + pas after it. With a near future or modal, ne… pas surrounds the conjugated verb. pas de is learnt as a chunk here; the rule that un/une/des and partitives become de is owned by `de-after-negation` (A2). ne… jamais and ne… plus are recognition only at A1; jamais, plus, rien, personne and aucun are produced and proved in `negation-beyond-pas` (B1) *(judgement)*.
 - **Use:** written French always keeps both parts; speech often drops ne (`dropped-ne-in-speech`), which the learner recognises but does not write.
 - **Pitfalls:** es, pt-BR, hi and zh-Hans have a single pre-verbal negator (no, não, nahīṁ, 不/没), so learners write only ne or only pas, or put pas before the verb (es, pt-BR, zh-Hans); en speakers add a do-support equivalent; keeping un after pas (all).
-- **Teach and prove:** transform affirmative to negative (typed), choose-the-position, translate. Productive use = a typed negative with both ne and pas correctly placed around a conjugated verb.
+- **Teach and prove:** transform affirmative to negative (typed), choose-the-position, translate. Productive use = a typed negative with both ne and pas correctly placed around a conjugated verb; only ne… pas counts for this concept.
 - **Sources:** two-part negation, the negative words, ne dropped in colloquial speech [V] §Negation; de after negation and the être exception [V-doc FC `negation`]; native-language negators [V-doc contrast] (es) and [I].
 
 ### `questions`
-- **Form:** three yes/no patterns: rising intonation on a statement; est-ce que + statement; subject-verb inversion with a hyphen (with -t- inserted between a vowel-final verb and il/elle/on: a-t-il). Question words: qui, que/quoi, où, quand, comment, pourquoi, combien, quel/quelle/quels/quelles. In speech the question word can stay in place at the end.
+- **Form:** three yes/no patterns: rising intonation on a statement; est-ce que + statement; subject-verb inversion with a hyphen (with -t- inserted between a vowel-final verb and il/elle/on: a-t-il). Question words: qui, que/quoi, où, quand, comment, pourquoi, combien, quel/quelle/quels/quelles. In speech the question word can stay in place at the end. Tag question n'est-ce pas (recognition label) [V, resolver, read 2026-12-09: https://en.wikipedia.org/w/index.php?title=French_grammar&action=raw §Question formation]. Answers: oui, non, and si to contradict a negative question [I].
 - **Use:** intonation is everyday speech, est-ce que neutral, inversion formal or written (and fixed in some set phrases). Quel agrees with the noun. A space precedes ? in typeset French.
-- **Pitfalls:** inventing a do-support word (en); inverting a noun subject directly instead of noun + pronoun copy (en, es, pt-BR; es allows free inversion); zh-Hans speakers adding a sentence-final particle equivalent and not rising; hi speakers placing the question word mid-sentence by SOV habit, which French speech tolerates only for in-situ patterns; forgetting -t- (all).
-- **Teach and prove:** transform statement to question in each of the three patterns, choose-the-question-word, Say-it with rising intonation, scene target (ask a question). Productive use = a typed or spoken question that is grammatical in any of the three patterns.
+- **Pitfalls:** inventing a do-support word (en); inverting a noun subject directly in yes/no questions and after pourquoi, where complex inversion (noun + pronoun copy) is required; after où/quand/comment/que simple inversion of a noun subject is possible when the verb has no direct object (en, es, pt-BR; es allows free inversion) [I]; answering oui to a negative question where French uses the contradicting si (en, es sí, pt-BR sim: all use their ordinary yes) [I]; zh-Hans speakers adding a sentence-final particle equivalent and not rising; hi speakers placing the question word mid-sentence by SOV habit, which French speech tolerates only for in-situ patterns; forgetting -t- (all).
+- **Teach and prove:** transform statement to question in each of the three patterns, choose-the-question-word, Say-it with rising intonation, scene target (ask a question). Choose-the-answer item: oui / si / non after a negative question. Productive use = a typed or spoken question that is grammatical in any of the three patterns, or the correct oui/si/non to a negative question.
 - **Sources:** intonation, est-ce que, inversion, question words at beginning or end [V] §Question formation; -t- insertion and register ranking [I]; [V-doc FC `questions`].
 
 ### `possessive-adjectives`
@@ -90,61 +90,61 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `c-est-il-y-a`
 - **Form:** c'est / ce sont (plural; c'est is common in speech for plurals too); il y a (invariable, existential), negative il n'y a pas de. Contrast: il est / elle est + bare adjective or bare job/nationality noun vs c'est + determiner + noun.
 - **Use:** c'est identifies or comments (c'est + noun phrase, name or adjective of general comment); il y a states existence or location ("there is/are") and also "ago" with a time (taught at A2 in `depuis-pendant-il-y-a`).
-- **Pitfalls:** translating "there is" word for word (en, using là est); es speakers mapping hay correctly but using es/está patterns for identification; pt-BR speakers transferring tem (colloquial existential) as il a; il est un… for identification (en, es, pt-BR).
+- **Pitfalls:** il est for il y a, and c'est + adjective for weather where French says il fait (en, es, pt-BR) [I]; es speakers mapping hay correctly but using es/está patterns for identification; pt-BR speakers transferring tem (colloquial existential) as il a; il est un… for identification (en, es, pt-BR).
 - **Teach and prove:** choose c'est / il est / il y a for a picture prompt, typed fill-blank, scene target (describe a room). Productive use = a typed or spoken answer using c'est or il y a correctly in a free description.
-- **Sources:** [V-doc FC `c-est-il-y-a`]; existential construction [V] §Existential clauses (section heading seen; content not read in detail); transfer notes [I].
+- **Sources:** [V-doc FC `c-est-il-y-a`]; il y a invariable in the 3rd person singular, also "ago", reduced to [ja] in informal speech [V, resolver, read 2026-12-09: https://en.wikipedia.org/w/index.php?title=French_grammar&action=raw §Existential clauses]; transfer notes [I].
 
 ### `everyday-vocab`
-- **Form:** the core nouns of daily life (home, food, people, time, money, work: pain, maison, eau, argent, temps, travail…) inside the top ~1,000 lemmas of a French frequency list; learnt with article and gender.
+- **Form:** the core nouns of daily life (home, food, people, time, money, work: pain, maison, eau, argent, temps, travail…) from frequency bands 1–2 (top 1,000 lemmas), pinned lists first [V-doc frequency/fr.md §Lessons and feed]; learnt with article and gender.
 - **Use:** survival talk in the house, shop and street; many occur in fixed phrases (à la maison, au travail) that are learnt whole.
 - **Pitfalls:** gender traps on vowel-initial nouns where l' hides gender (l'eau f., l'argent m.); es/pt-BR cognates with a different gender or meaning; dropping the article inside set phrases (en, zh-Hans, hi).
 - **Teach and prove:** picture-to-word choose, typed recall with article, listening match. Productive use = the word with its correct article typed or said in context.
 - **Sources:** [V-doc FC `everyday-vocab`]; A1 receptive target ~1,000 lemmas [V-doc curriculum-map.md §7 A1]; frequency band [I] until `docs/curriculum/frequency/fr.md` fixes the list.
 
 ### `numbers-time`
-- **Form:** 0–100 with the irregular French-standard system: 70 soixante-dix, 80 quatre-vingts, 90 quatre-vingt-dix; et in 21, 31, …, 71 (vingt et un, soixante et onze) but not 81, 91; quatre-vingts and multiplied cent take -s only when final; mille invariable; cent and mille without un. Time: il est + heure(s), et quart, et demie, moins le quart, midi, minuit; 24-hour clock in schedules. Dates: le + cardinal + month, except le premier.
+- **Form:** 0–100 with the irregular French-standard system: 70 soixante-dix, 80 quatre-vingts, 90 quatre-vingt-dix; et in 21, 31, …, 71 (vingt et un, soixante et onze) but not 81, 91; quatre-vingts and multiplied cent take -s only when final; mille invariable; cent and mille without un. Time: il est + heure(s), et quart, et demie, moins le quart, midi, minuit; 24-hour clock in schedules. Dates: le + cardinal + month, except le premier. Ordinals: premier/première, then cardinal + -ième (deuxième, troisième; cinquième with u, neuvième with v; vingt et unième), deuxième or second; abbreviated 1er/1re, 2e; used for floors (au premier étage), arrondissements and centuries (le vingt et unième siècle, written XXIe) [I].
 - **Use:** prices, times, phone numbers (given in pairs of digits in France), dates. Belgian and Swiss septante/nonante are recognised only (`french-varieties`, C1).
-- **Pitfalls:** saying un cent, un mille (en); 70-99 arithmetic errors in listening (all); final consonant changes: six, dix and huit are pronounced differently before a consonant, a vowel, or at a pause (all); es/pt-BR speakers ordering ordinals in dates (el primero matches, the rest are cardinals in both).
-- **Teach and prove:** listening-to-digits, typed number words, Say-it times and prices, scene target (ask a time). Productive use = a correct spoken or typed number above 69, or a full time expression.
+- **Pitfalls:** saying un cent, un mille (en); 70-99 arithmetic errors in listening (all); final consonant changes: six, dix and huit are pronounced differently before a consonant, a vowel, or at a pause (all); date order day/month (jj/mm) against the en-US month/day habit (en) [I]; ordinals: -ième on the cardinal (with spelling changes such as cinquième, neuvième), premier/première irregular, deuxième vs second, abbreviations 1er/1re and 2e (not 2ème in careful typography) [I].
+- **Teach and prove:** listening-to-digits, typed number words, Say-it times and prices, scene target (ask a time). Ordinals: typed transform cardinal → ordinal, listening item (floor or century heard → digit); content writes 1er/2e out in full for TTS (phonology speech-technology notes). Productive use = a correct spoken or typed number above 69, a full time expression, or a correctly formed ordinal.
 - **Sources:** [V-doc FC `numbers-time`]; et/no-et rule, phone number pairing and six/dix/huit variation [I]; Belgian/Swiss forms out of the taught variety [V-doc fr.md, Variety].
 
 ### `family-vocab`
-- **Form:** paired nouns père/mère, frère/sœur, fils/fille, grand-père/grand-mère, oncle/tante, cousin/cousine, mari/femme, enfant (both genders), parents (parents, also relatives). Top ~1,000 band.
+- **Form:** paired nouns père/mère, frère/sœur, fils/fille, grand-père/grand-mère, oncle/tante, cousin/cousine, mari/femme, enfant (both genders), parents (parents, also relatives). Frequency bands 1–3 (ranks to 2,000), a topic word beyond rank 2,000 only as a survival word [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** introductions and descriptions; nearly always with a possessive. Fille = daughter or girl, femme = wife or woman; parents = parents or relatives.
 - **Pitfalls:** possessive agreement with the owner (mon mère) (en); pronouncing the s of fils wrongly (the l is silent, the s is heard) (all); zh-Hans speakers expecting finer distinctions (older/younger sibling, paternal/maternal) that French does not lexicalise; hi speakers likewise (bhaiyā, chāchā/māmā).
 - **Teach and prove:** family-tree choose, typed recall with possessive, Say-it. Productive use = a correct noun with the right possessive in a typed or spoken description of a family.
 - **Sources:** [V-doc FC `family-vocab`]; fils pronunciation and kinship contrasts [I].
 
 ### `food-drink-vocab`
-- **Form:** common foods, drinks and meals (pain, fromage, viande, légumes, fruits, eau, café, vin; petit déjeuner, déjeuner, dîner); verbs manger and boire (bois, boit, buvons, buvez, boivent). Top ~1,000 to ~2,000 band.
+- **Form:** common foods, drinks and meals (pain, fromage, viande, légumes, fruits, eau, café, vin; petit déjeuner, déjeuner, dîner); verbs manger and boire (bois, boit, buvons, buvez, boivent). Frequency bands 1–3 (ranks to 2,000), a topic word beyond rank 2,000 only as a survival word [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** ordering and talking about meals; partitive du/de la/des for "some", definite article for likes in general.
 - **Pitfalls:** no article before food (en, zh-Hans, hi); partitive missing (es, pt-BR, which have none, [V-doc contrast]); déjeuner meaning lunch in France but breakfast in Belgium/Québec (recognition only); pain/bread vs English "pain" (en).
 - **Teach and prove:** picture choose, typed recall with partitive, scene target (café order). Productive use = a typed or spoken food noun with the correct partitive or definite article.
 - **Sources:** [V-doc FC `food-drink-vocab`]; regional meal names [I].
 
 ### `home-vocab`
-- **Form:** rooms and furniture (la cuisine, la chambre, le salon, la salle de bains, les toilettes, la table, le lit, la chaise, la porte, la fenêtre); top ~2,000 band.
+- **Form:** rooms and furniture (la cuisine, la chambre, le salon, la salle de bains, les toilettes, la table, le lit, la chaise, la porte, la fenêtre); frequency bands 1–3 (ranks to 2,000), a topic word beyond rank 2,000 only as a survival word [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** describing a home, location of objects with dans/sur/sous; à + room for going.
 - **Pitfalls:** la salle de bains vs les toilettes (en, es baño covers both); gender traps (la chambre, le lit; es la cama vs le lit); chambre is a bedroom, not any chamber (en).
 - **Teach and prove:** picture choose, typed recall with article, scene target (describe your home). Productive use = a room or object noun with article and a location preposition, typed or spoken.
 - **Sources:** [V-doc FC `home-vocab`]; transfer notes [I].
 
 ### `colors-vocab`
-- **Form:** rouge, bleu, vert, jaune, noir, blanc (f. blanche), gris, rose, violet (f. violette), orange and marron (invariable), plus clair/foncé (compound colours are invariable). Top ~2,000 band.
+- **Form:** rouge, bleu, vert, jaune, noir, blanc (f. blanche), gris, rose, violet (f. violette), orange and marron (invariable), plus clair/foncé (compound colours are invariable). Frequency bands 1–3 (ranks to 2,000), a topic word beyond rank 2,000 only as a survival word [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** describing objects and clothes; colours follow the noun and agree (except invariable ones).
 - **Pitfalls:** placing the colour before the noun (en, zh-Hans, hi); agreeing orange/marron (all); blanc/blanche irregular feminine (all); marron vs brun for hair (brun/châtain) (all).
 - **Teach and prove:** choose-the-form with agreement, typed fill-blank, picture description. Productive use = a colour adjective placed after the noun and agreeing, in a typed or spoken phrase.
 - **Sources:** [V-doc FC `colors-vocab`]; postposed adjectives [V] §Adjectives; hair colour terms [I].
 
 ### `body-vocab`
-- **Form:** la tête, le bras, la main, la jambe, le pied, le dos, le ventre, la gorge, les dents, l'œil/les yeux, le nez, la bouche, l'oreille; avoir mal à + article. Top ~2,000 band.
+- **Form:** la tête, le bras, la main, la jambe, le pied, le dos, le ventre, la gorge, les dents, l'œil/les yeux, le nez, la bouche, l'oreille; avoir mal à + article. Frequency bands 1–3 (ranks to 2,000), a topic word beyond rank 2,000 only as a survival word [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** describing pain and appearance; French uses the definite article, not a possessive, with body parts when the owner is clear (reflexive verbs: se laver les mains).
-- **Pitfalls:** possessive with body parts (en; es and pt-BR already use the article, a helpful overlap); ma tête fait mal calque (en); œil/yeux irregular (all).
+- **Pitfalls:** possessive with body parts (en; es and pt-BR already use the article, a helpful overlap); a possessive + faire mal calque of "my head hurts" for avoir mal à (en) [I]; œil/yeux irregular (all).
 - **Teach and prove:** picture choose, typed recall, transform (body part → avoir mal à + au/à la/aux). Productive use = a correct avoir mal à phrase typed or spoken.
 - **Sources:** [V-doc FC `body-vocab`]; es/pt-BR article overlap [I].
 
 ### `clothing-vocab`
-- **Form:** le pantalon (singular), la chemise, le pull, la robe, la jupe, le manteau, la veste, les chaussures, les chaussettes, le chapeau; verbs porter, mettre, enlever. Top ~3,000 band.
+- **Form:** le pantalon (singular), la chemise, le pull, la robe, la jupe, le manteau, la veste, les chaussures, les chaussettes, le chapeau; verbs porter, mettre, enlever. Frequency bands 1–3 (ranks to 2,000), a topic word beyond rank 2,000 only as a survival word [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** saying what someone wears, shopping for clothes.
 - **Pitfalls:** pluralising pantalon (en, trousers); veste is a jacket, not a vest (en); es/pt-BR camisa = shirt matches la chemise, but la camisole differs; avoir for wearing (en, zh-Hans).
 - **Teach and prove:** picture choose, typed recall with article, scene target (describe an outfit). Productive use = porter + a clothing noun with agreeing colour, typed or spoken.
@@ -158,7 +158,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `weather-vocab`]; es overlap [I].
 
 ### `places-town-vocab`
-- **Form:** la gare, la banque, la poste, le marché, la pharmacie, la boulangerie, le supermarché, l'école, l'hôpital, le musée, la mairie; top ~2,000 band; à + article for "to/at".
+- **Form:** la gare, la banque, la poste, le marché, la pharmacie, la boulangerie, le supermarché, l'école, l'hôpital, le musée, la mairie; frequency bands 1–3 (ranks to 2,000), a topic word beyond rank 2,000 only as a survival word [V-doc frequency/fr.md §Lessons and feed]; à + article for "to/at".
 - **Use:** naming destinations; the article's gender shows in au / à la / à l'.
 - **Pitfalls:** à le for au (all); dropping the article (en); la librairie is a bookshop (en, and es librería matches, so es is safe here).
 - **Teach and prove:** picture choose, typed à + place, scene target (say where you are going). Productive use = a place noun with correct à-form, typed or spoken.
@@ -172,31 +172,31 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `directions-vocab`]; [V-doc curriculum-map.md §5, "Considered and kept" (imperative chunks)].
 
 ### `jobs-vocab`
-- **Form:** professions with gender pairs: -eur/-euse (serveur), -eur/-rice (acteur), -er/-ère (boulanger), -ien/-ienne (pharmacien); epicene or recently feminised forms (médecin, professeur/professeure, auteur/autrice). Top ~3,000 band.
+- **Form:** professions with gender pairs: -eur/-euse (serveur), -eur/-rice (acteur), -er/-ère (boulanger), -ien/-ienne (pharmacien); epicene or recently feminised forms (médecin, professeur/professeure, auteur/autrice). Frequency bands 1–3 (ranks to 2,000), a topic word beyond rank 2,000 only as a survival word [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** être + bare job noun (no article); c'est un/une + job when qualified or identifying.
 - **Pitfalls:** je suis un + job (en); es and pt-BR already omit the article, a helpful overlap; feminine forms vary by country and over time (all); hi speakers may use the masculine for all.
 - **Teach and prove:** choose-the-form (masculine/feminine), typed être + job, Say-it. Productive use = a correct "être + job" without article about the learner or a person shown.
 - **Sources:** [V-doc FC `jobs-vocab`]; feminisation of job titles [I].
 
 ### `days-months-seasons`
-- **Form:** lundi to dimanche, janvier to décembre (lower case), le printemps, l'été, l'automne, l'hiver; en + month/season except au printemps; le lundi = every Monday, lundi = this Monday.
+- **Form:** lundi to dimanche, janvier to décembre (lower case), le printemps, l'été, l'automne, l'hiver; en + month/season except au printemps; le lundi = every Monday, lundi = this Monday; tous les + plural day (tous les lundis) and the chunks tous les jours, toute la journée as wholes (pronoun and adverb tout in `indefinite-pronouns`, B2) [I].
 - **Use:** dates, schedules, habits.
 - **Pitfalls:** capitalising (en, and hi/zh-Hans learners copying English); sur lundi / à lundi for "on Monday" (en); es/pt-BR el lunes / na segunda mean the habitual-or-specific day, close to French but with the article differently distributed.
 - **Teach and prove:** typed recall, choose en/au, transform specific to habitual. Productive use = a correct day or month expression in a typed or spoken plan.
 - **Sources:** [V-doc FC `days-months-seasons`]; es/pt-BR comparison [I].
 
 ### `common-adjectives`
-- **Form:** high-frequency adjectives (grand, petit, bon, mauvais, beau, joli, nouveau, vieux, jeune, gros, long, facile, difficile, content, cher…); top ~1,000 band. Beau/nouveau/vieux have prevocalic masculine forms bel/nouvel/vieil.
+- **Form:** high-frequency adjectives (grand, petit, bon, mauvais, beau, joli, nouveau, vieux, jeune, gros, long, facile, difficile, content, cher…); frequency bands 1–2 (top 1,000), pinned lists first [V-doc frequency/fr.md §Lessons and feed]. Beau/nouveau/vieux have prevocalic masculine forms bel/nouvel/vieil.
 - **Use:** describing things and people; a small set precedes the noun (`adjective-placement`, A2), the rest follow; all agree.
 - **Pitfalls:** placing all adjectives before the noun (en, zh-Hans, hi); bel/nouvel/vieil forms (all); bon vs bien (all; formal split in `irregular-comparatives`).
 - **Teach and prove:** picture choose, typed recall with agreement, antonym pairs. Productive use = a correctly agreeing adjective in a typed or spoken description.
 - **Sources:** [V-doc FC `common-adjectives`]; position and BAGS group [V] §Adjectives; bel/nouvel/vieil [I].
 
 ### `common-verbs`
-- **Form:** the most frequent verbs beyond être/avoir/aller/faire: dire, pouvoir, vouloir, savoir, voir, venir, prendre, mettre, devoir, parler, aimer, manger, partir, sortir, lire, écrire; top ~500 band. Learnt with infinitive and je form.
+- **Form:** the most frequent verbs beyond être/avoir/aller/faire: dire, pouvoir, vouloir, savoir, voir, venir, prendre, mettre, devoir, parler, aimer, manger, partir, sortir, lire, écrire; frequency bands 1–2 (top 1,000), pinned lists first [V-doc frequency/fr.md §Lessons and feed]. Learnt with infinitive and je form.
 - **Use:** core of all A1 talk; after modal verbs the second verb stays infinitive.
 - **Pitfalls:** être + infinitive for a progressive (en); es/pt-BR cognate verbs with different meaning (es quedar / rester partly); zh-Hans/hi speakers leaving verbs unconjugated.
-- **Teach and prove:** choose-the-form, typed je-form recall, Say-it. Productive use = a correctly conjugated present form of one of these verbs in a free typed or spoken answer.
+- **Teach and prove:** choose-the-form, typed je-form recall, Say-it. Productive use = one of these verbs used correctly in a free typed or spoken answer as an infinitive after a modal or aller (`modal-verbs`, `near-future`), or in its je/il form learnt as a chunk with the word. Full present paradigms of dire, voir, venir, prendre, mettre, partir, sortir, lire, écrire are taught and proved in `present-ir-re-verbs` (A2), not here.
 - **Sources:** [V-doc FC `common-verbs`]; frequency ranking [I] until the frequency file exists.
 
 ### `guttural-r`
@@ -210,6 +210,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** standard European French has three robust nasal vowels: [ɑ̃] (an, en, am, em), [ɔ̃] (on, om), [ɛ̃] (in, ain, ein, im, yn, and un for most Parisian-based speakers); [œ̃] (un) survives for some speakers. The n/m is not pronounced as a consonant; before a vowel or double n/m the vowel is oral (bon / bonne).
 - **Use:** distinguishes many words (vin / vent / vont); needed for liaison patterns (bon ami with denasalisation).
 - **Pitfalls:** adding [n] or [ŋ] after the vowel (en, es, zh-Hans: Mandarin -n/-ng finals); pt-BR speakers substitute Portuguese nasal vowels and diphthongs (ão); hi speakers have nasal vowels but different qualities ([V-doc contrast]); confusing [ɑ̃] and [ɔ̃] (all).
+- **Model:** the Accent page (`ResourcesData.swift`) shows *un* with /œ̃/, the conservative value; lessons model /ɛ̃/ (D12 taught standard); both are accepted until the owner picks one model (map judgement call 15) [V-doc ResourcesData.swift; I for the policy].
 - **Teach and prove:** listening discrimination triples, Say-it; practice only (D8).
 - **Sources:** [V-doc FC `nasal-vowels`]; [V-doc fr.md, Pronunciation inventory notes] (three or four nasals, merger); [V-doc contrast]; phonetic detail [I].
 
@@ -221,7 +222,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `greetings-politeness`]; cultural expectations [I].
 
 ### `silent-final-consonants`
-- **Form:** final consonants are usually silent (t, d, s, x, z, p, g; and the r of -er infinitives and of -er/-ier nouns). Usually pronounced: c, r, f, l ("CaReFuL"), with exceptions (blanc, clef, gentil, tabac). Plural -s and verb -ent silent. A following feminine -e makes the consonant heard (petit / petite).
+- **Form:** final consonants are usually silent (t, d, s, x, z, p, g; and the r of -er infinitives, of -ier words (papier, premier) and of most polysyllabic -er nouns and adjectives (boulanger, léger); r is pronounced in monosyllables and some others (mer, fer, cher, hier, hiver) [I]). Usually pronounced: c, r, f, l ("CaReFuL"), with exceptions (blanc, clef, gentil, tabac). Plural -s and verb -ent silent. A following feminine -e makes the consonant heard (petit / petite).
 - **Use:** core reading rule; interacts with liaison and with masculine/feminine contrasts heard only through the final consonant.
 - **Pitfalls:** pronouncing every written letter (en, es, pt-BR: Spanish spelling is near-phonemic, [V-doc contrast]); dropping c/r/f/l (all once the rule is overlearnt); zh-Hans speakers adding a vowel after pronounced finals.
 - **Teach and prove:** listening choose (sounded or silent), Say-it word lists, read-aloud. Practice only (D8).
@@ -238,13 +239,13 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** je, me, te, se, le, la, ne, de, que, ce (before être) lose their vowel before a vowel or mute h: j', m', t', s', l', n', d', qu', c'. Si → s' only before il/ils. Lorsque, puisque, quoique elide before il/elle/on/un/une. Not before aspirated h (le héros) or before onze, oui.
 - **Use:** compulsory in writing and speech; the two words form one syllable group.
 - **Pitfalls:** keeping both vowels (all, especially en); s'elle (all); eliding before aspirated h (all); hi and zh-Hans speakers inserting a glottal stop.
-- **Teach and prove:** choose-the-form, typed fill-blank, Say-it. Practice only (D8); typed elision errors are also graded as spelling in grammar items.
+- **Teach and prove:** choose-the-form, typed fill-blank, Say-it; h aspiré item: choose le/la or l' before a short list of h aspiré words plus onze, huit (le huit) and oui (labels in phonology §Sound and spelling). Practice only (D8); typed elision errors are also graded as spelling in grammar items.
 - **Sources:** [V-doc FC `elision`]; aspirated h and onze/oui [I]; `h-aspire` gap noted in [V-doc fr.md, Judgement calls 4].
 
 ### `avoir-expressions`
 - **Form:** avoir + bare noun: avoir faim, soif, chaud, froid, peur, sommeil, raison, tort, besoin de, envie de, mal à; age: avoir + number + ans.
 - **Use:** physical states, age, being right or wrong, needing and wanting. The noun does not agree (it is not an adjective).
-- **Pitfalls:** être + adjective (en, hi, zh-Hans); agreeing the noun (elle a froide) (all); dropping ans (all); es and pt-BR have tener/ter equivalents (tener hambre, ter fome), a helpful overlap, though tener calor vs il fait chaud distinctions still trip them.
+- **Pitfalls:** être + adjective (en, hi, zh-Hans); agreeing the noun after avoir as if it were an adjective (*froide) (all); dropping ans (all); es and pt-BR have tener/ter equivalents (tener hambre, ter fome), a helpful overlap, though tener calor vs il fait chaud distinctions still trip them.
 - **Teach and prove:** choose avoir/être, typed fill-blank, translate, Say-it (age). Productive use = a correct avoir expression in a typed or spoken answer about oneself.
 - **Sources:** [V-doc FC `avoir-expressions`]; es/pt-BR overlap [I].
 
@@ -270,17 +271,17 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** partitive as indefinite for uncountable nouns [V] §Articles and determiners; forms and reductions [V-doc FC `partitive-articles`]; [V-doc contrast] (en, es, pt-BR, zh-Hans, hi).
 
 ### `near-future`
-- **Form:** aller (present) + infinitive; negative ne… pas around aller; pronouns before the infinitive (je vais le faire).
+- **Form:** aller (present) + infinitive; negative ne… pas around aller; object pronoun before the infinitive (aller + pronoun + infinitive).
 - **Use:** the everyday future of speech, for plans and imminent events; contrasted with futur simple at A2 (`futur-simple`).
-- **Pitfalls:** conjugating both verbs (all); es ir a + infinitive maps closely but es speakers insert à (je vais à manger) from ir a; pt-BR ir + infinitive maps closely (helpful); zh-Hans speakers use the bare present with a time word.
+- **Pitfalls:** conjugating both verbs (all); es ir a + infinitive maps closely but es speakers insert à between aller and the infinitive, from ir a [I]; pt-BR ir + infinitive maps closely (helpful); zh-Hans speakers use the bare present with a time word.
 - **Teach and prove:** transform present → near future, typed fill-blank, scene target (say a weekend plan). Productive use = aller + infinitive typed or spoken in a free plan.
 - **Sources:** [V-doc FC `near-future`]; es/pt-BR comparison [I].
 
 ### `liaison`
 - **Form:** a normally silent final consonant is pronounced before a vowel-initial word in close syntactic groups: s/x/z → [z], d → [t], n → [n] (with nasal vowel kept or denasalised: mon ami, bon ami), t → [t], p in trop/beaucoup in careful speech. A1 scope: compulsory liaisons after determiners and pronouns (les, des, un, mon, nous, vous, ils, on).
 - **Use:** marks plural and grouping in speech; obligatory cases are not optional style.
-- **Pitfalls:** no liaison (en, zh-Hans); es/pt-BR speakers linking with an [s] instead of [z]; liaison after et or before aspirated h (all, once taught: `liaison-rules`, B1).
-- **Teach and prove:** listening (liaison or not), Say-it pairs (les amis), read-aloud. Practice only (D8).
+- **Pitfalls:** no liaison (en, zh-Hans); es speakers linking with an [s] instead of [z] (pt-BR already voices word-final s before a vowel, a helpful transfer) [I]; pt-BR speakers palatalising a liaison [t] or [d] before /i/ to [tʃ dʒ] [I]; liaison after et or before aspirated h (all, once taught: `liaison-rules`, B1).
+- **Teach and prove:** listening (liaison or not), Say-it pairs (les amis), read-aloud; enchaînement recognition slice: a listening item segmenting a two-word phrase where a pronounced final consonant links to the next vowel (`linking-and-enchainement` owns the full rule at B2); h aspiré item: choose liaison or no liaison before a short list of h aspiré words plus huit and onze (labels in phonology §Sound and spelling). Practice only (D8).
 - **Sources:** [V-doc FC `liaison`]; [V-doc curriculum-map.md §5, M7] (compulsory liaisons at A1); value of linking consonants [I].
 
 ### `modal-verbs`
@@ -312,7 +313,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `contractions-au-du`]; es/pt-BR contractions [I]; [V-doc curriculum-map.md §5, M1].
 
 ### `countries-prepositions`
-- **Form:** en + feminine country, continent, or vowel-initial masculine country (en France, en Iran); au + consonant-initial masculine (au Japon); aux + plural (aux États-Unis); à + city (au if the city name has le). From: de/d' for feminine, du/des for masculine/plural. Islands vary (à Cuba).
+- **Form:** en + feminine country, continent, or vowel-initial masculine country (en France, en Iran); au + consonant-initial masculine (au Japon); aux + plural (aux États-Unis); à + city (au if the city name has le). From: de/d' for feminine and vowel-initial masculine countries (d'Iran), du for consonant-initial masculine, des for plurals [I]. Islands vary (à Cuba).
 - **Use:** saying where one lives, comes from, and travels to.
 - **Pitfalls:** en for all countries (all; es/pt-BR transfer en/em); keeping the article after de with feminine countries (de la France) (all); dans for cities (en).
 - **Teach and prove:** choose-the-preposition, typed fill-blank, scene target (introduce yourself: country). Productive use = a correct country/city preposition typed or spoken in an answer about the learner.
@@ -347,7 +348,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `alphabet-and-spelling-aloud`]; letter names and symbols [I]; [V-doc contrast] (zh-Hans).
 
 ### `sound-spelling-patterns`
-- **Form:** ou [u], oi [wa], au/eau [o], ai [ɛ] (often [e] word-finally in verb forms like -ai), eu [ø]/[œ], ch [ʃ], gn [ɲ], qu [k], ill [j] (except ville, mille, tranquille), ph [f], th [t], silent h, s between vowels [z], c/g soft before e/i/y; -ent of third-person plural verbs silent (but not in nouns/adjectives like le moment).
+- **Form:** ou [u], oi [wa], au/eau [o], ai [ɛ] (often [e] word-finally in verb forms like -ai), eu [ø]/[œ], ch [ʃ], gn [ɲ], qu [k], vowel + ill [j] (abeille, travail); consonant + ill [ij] (fille, famille), except ville, mille, tranquille and derivatives with [il] [I], ph [f], th [t], silent h, s between vowels [z], c/g soft before e/i/y; -ent of third-person plural verbs silent (but not in nouns/adjectives like le moment).
 - **Use:** reading new words aloud correctly; the silent -ent vs pronounced -ent (nouns) distinction.
 - **Pitfalls:** English values (ou as "ow", ch as "tch") (en); es speakers reading ch as [tʃ] and s between vowels as [s]; pt-BR speakers mostly right on ch/nh-like gn but voicing patterns differ; zh-Hans Pinyin transfer (ou as Pinyin ou [oʊ]); pronounced -ent on verbs (all).
 - **Teach and prove:** read-aloud Say-it, listening-to-spelling choose. Practice only (D8).
@@ -414,7 +415,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `everyday-connectors`
 - **Form:** et, ou, mais, parce que (parce qu'), donc, alors, aussi (in its "also" sense), puis, ensuite, d'abord, enfin, quand, comme (as a cause at the start of a sentence, recognition at A2).
 - **Use:** joining clauses into short connected texts; donc and alors for result (alors is also "then" in narration and a filler in speech); parce que answers pourquoi.
-- **Pitfalls:** ou vs où (all, in writing); parce que il without elision (all); es porque / pt-BR porque used as one word for both "why" and "because" leads to *pourquoi for parce que (es, pt-BR); zh-Hans speakers pairing connectors (因为…所以 → parce que… donc in one sentence).
+- **Pitfalls:** ou vs où (all, in writing); parce que il without elision (all); pt-BR por que / porque are homophones and es por qué / porque differ only by stress, so learners may write pourquoi for parce que (es, pt-BR) [I]; zh-Hans speakers pairing connectors (因为…所以 → parce que… donc in one sentence).
 - **Teach and prove:** choose-the-connector, typed joining of two clauses (given as labels/cues), short writing task. Productive use = a correctly used connector in a typed or spoken multi-clause answer.
 - **Sources:** [V-doc FC `everyday-connectors`]; es/pt-BR and zh-Hans transfer [I].
 
@@ -456,7 +457,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `etre-en-train-de`
 - **Form:** être (present or imparfait) + en train de/d' + infinitive.
 - **Use:** stresses an action in progress, often as an explanation; the plain present is the default for "-ing".
-- **Pitfalls:** être + verb or être + -ant for every progressive (en; es estar + gerundio and pt-BR estar + gerúndio lead to *je suis mangeant); overusing en train de where the plain present is natural (en, es, pt-BR); zh-Hans 在 + verb transfers to en train de usefully but too often.
+- **Pitfalls:** être + verb or être + -ant for every progressive (en; es estar + gerundio and pt-BR estar + gerúndio lead to être + -ant form, *mangeant after être); overusing en train de where the plain present is natural (en, es, pt-BR); zh-Hans 在 + verb transfers to en train de usefully but too often.
 - **Teach and prove:** choose plain present vs en train de, typed fill-blank, translate English progressives. Productive use = a correct choice between present and en train de in a typed or spoken answer.
 - **Sources:** no progressive tense; present covers it [V-doc FC `etre-en-train-de`]; es/pt-BR gerund transfer [I].
 
@@ -470,9 +471,9 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `quantity-expressions`
 - **Form:** adverbs of quantity + de/d' + bare noun: beaucoup, peu, un peu, trop, assez, plus, moins, autant, tant; measures and containers: un kilo, une bouteille, une tasse, un verre, un paquet + de. Exceptions: la plupart des, bien des (+ plural article), and de + definite article when the noun is specific (beaucoup des + noun specified by a relative).
 - **Use:** quantities in shopping and description; a counted noun stays plural, a mass noun singular.
-- **Pitfalls:** carrying the partitive (beaucoup des) (es muchos/pt-BR muitos have no de, but those learners overcorrect to des; en speakers also); pas mal de, plein de (colloquial) recognised (all); zh-Hans/hi speakers omitting de.
+- **Pitfalls:** carrying the partitive (beaucoup des) (es muchos/pt-BR muitos have no de, but those learners overcorrect to des; en speakers also); pas mal de, plein de (colloquial) recognised (all); tout/toute/tous/toutes + article learnt as chunks (tout le monde, tous les jours), pronoun tous /tus/ in `indefinite-pronouns` (B2) [I]; zh-Hans/hi speakers omitting de.
 - **Teach and prove:** typed fill-blank, choose de vs du/des, scene target (shopping list). Productive use = a typed or spoken quantity phrase with plain de.
-- **Sources:** [V-doc FC `quantity-expressions`]; la plupart/bien des and the specific-noun case [I]. The map description says "never du" [V-doc map]; that holds for generic nouns only (see the return note).
+- **Sources:** [V-doc FC `quantity-expressions`]; la plupart/bien des and the specific-noun case [I]. The map description says "never du" [V-doc map]; that holds for generic nouns only, not for a noun made specific by a relative (above) [I].
 
 ### `demonstrative-adjectives`
 - **Form:** ce (masc. sing.), cet (masc. sing. before vowel or mute h), cette (fem. sing.), ces (plural); -ci / -là suffixed to the noun for near/far.
@@ -503,7 +504,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `depuis-pendant-il-y-a`]; es/pt-BR comparison and pour [I].
 
 ### `shopping-money-vocab`
-- **Form:** coûter, payer, essayer, la caisse, le prix, l'argent, la monnaie, le reçu/ticket de caisse, les soldes, la taille, la pointure, en espèces, par carte, faire les courses, faire les magasins; ~2,000 band.
+- **Form:** coûter, payer, essayer, la caisse, le prix, l'argent, la monnaie, le reçu/ticket de caisse, les soldes, la taille, la pointure, en espèces, par carte, faire les courses, faire les magasins; frequency bands 2–3, up to 4 for topic words [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** shops, markets and online shopping.
 - **Pitfalls:** la monnaie for money (en, and es moneda is "coin", near the French sense, so es is safer); taille vs pointure (all); essayer = try on (all).
 - **Teach and prove:** picture choose, typed recall, scene target (buy clothes). Productive use = a shopping noun or verb used correctly in a scene.
@@ -517,21 +518,21 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `travel-transport-vocab`]; correspondance and es overlap [I].
 
 ### `health-vocab`
-- **Form:** le médecin, le docteur, la pharmacie, l'ordonnance, le médicament, le rendez-vous, avoir de la fièvre, avoir un rhume, avoir la grippe, tousser, se sentir, aller mieux; ~3,000 band.
+- **Form:** le médecin, le docteur, la pharmacie, l'ordonnance, le médicament, le rendez-vous, avoir de la fièvre, avoir un rhume, avoir la grippe, tousser, se sentir, aller mieux; frequency bands 2–3, up to 4 for topic words [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** doctor's visits and pharmacy requests.
 - **Pitfalls:** médecine for medicine taken (en, es medicina and pt-BR medicina both mean drugs too, so all three err); prescription calque (en); être malade vs avoir mal (all).
 - **Teach and prove:** picture choose, typed recall, scene target (at the pharmacy). Productive use = a correct symptom or request phrase in a scene.
 - **Sources:** [V-doc FC `health-vocab`]; es/pt-BR medicina [I].
 
 ### `daily-routine-vocab`
-- **Form:** se réveiller, se lever, se laver, se doucher, s'habiller, se brosser les dents, prendre le petit déjeuner, partir, rentrer, se coucher, s'endormir, faire la vaisselle, faire le ménage; ~2,000 band.
+- **Form:** se réveiller, se lever, se laver, se doucher, s'habiller, se brosser les dents, prendre le petit déjeuner, partir, rentrer, se coucher, s'endormir, faire la vaisselle, faire le ménage; frequency bands 2–3, up to 4 for topic words [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** describing an ordinary day in the present and passé composé.
 - **Pitfalls:** dropping reflexive pronouns (en, zh-Hans, hi); se réveiller vs se lever, se coucher vs s'endormir (all); possessive with body parts (en).
 - **Teach and prove:** sequence ordering, typed fill-blank, scene target (describe your day). Productive use = a reflexive routine verb with correct pronoun typed or spoken.
 - **Sources:** [V-doc FC `daily-routine-vocab`]; [V-doc FC `reflexive-verbs`].
 
 ### `leisure-sports-vocab`
-- **Form:** jouer à + sport/game, jouer de + instrument, faire de + activity (du vélo, de la natation, de la randonnée), le loisir, le cinéma, la lecture, la musique, le week-end; ~2,000 band.
+- **Form:** jouer à + sport/game, jouer de + instrument, faire de + activity (du vélo, de la natation, de la randonnée), le loisir, le cinéma, la lecture, la musique, le week-end; frequency bands 2–3, up to 4 for topic words [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** hobbies and weekend activities, often in the passé composé.
 - **Pitfalls:** one verb for all (en "play"); es jugar a / tocar (instrument) and pt-BR jogar / tocar map onto jouer à / jouer de with a verb mismatch for instruments (es, pt-BR say *toucher); hi and zh-Hans 打/踢 verb splits.
 - **Teach and prove:** choose jouer à / jouer de / faire de, typed fill-blank with contraction, scene target. Productive use = a correct activity phrase with contraction typed or spoken.
@@ -566,8 +567,8 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `vowel-contrasts`]; [V-doc contrast]; zh-Hans ü [I].
 
 ### `rhythm-and-stress`
-- **Form:** syllable-timed rhythm; no lexical stress; final lengthening/prominence on the last full syllable of a rhythmic group; schwa does not carry it. Emphatic initial accent exists (recognition).
-- **Use:** groups are the unit of meaning in speech; misplaced word stress hurts intelligibility more than many vowel errors.
+- **Form:** syllable-timed rhythm; no lexical stress; final lengthening/prominence on the last full syllable of a rhythmic group; schwa does not carry it. Emphatic accent exists (recognition): on the first consonant-initial syllable of the word; for vowel-initial words the second syllable, or the first with a liaison consonant or glottal stop [V, resolver, read 2026-12-09: https://en.wikipedia.org/w/index.php?title=French_phonology&action=raw §Emphatic stress, citing Tranel 1987].
+- **Use:** groups are the unit of meaning in speech; misplaced word stress may hurt intelligibility more than many vowel errors *(judgement)* [I].
 - **Pitfalls:** lexical stress on word-initial or penultimate syllables (en; es and pt-BR also have lexical stress, often penultimate); vowel reduction (en); zh-Hans tone transfer onto syllables; hi stress patterns.
 - **Teach and prove:** listening (where the group ends), Say-it with group chunking. Practice only (D8).
 - **Sources:** [V-doc FC `rhythm-and-stress`]; [V-doc fr.md, Pronunciation inventory notes]; es/pt-BR stress [I].
@@ -622,7 +623,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** scope [V-doc map]; [V-doc curriculum-map.md §6, D3]; the abbreviation list [I] (check against a current source before teaching); no FC card today.
 
 ### `nature-and-animals-vocab`
-- **Form:** le chien, le chat, l'oiseau, le cheval, la vache, le poisson; la mer, la montagne, la forêt, la campagne, le lac, la rivière / le fleuve, l'arbre, la fleur; ~3,000 band.
+- **Form:** le chien, le chat, l'oiseau, le cheval, la vache, le poisson; la mer, la montagne, la forêt, la campagne, le lac, la rivière / le fleuve, l'arbre, la fleur; frequency bands 2–3, up to 4 for topic words [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** describing places, holidays and the natural world.
 - **Pitfalls:** rivière vs fleuve (river that ends in another river vs in the sea) (all); gender traps (la mer vs es el mar, pt-BR o mar; l'arbre m. vs es el árbol m. matches, pt-BR a árvore f.); campagne = countryside (en "campaign").
 - **Teach and prove:** picture choose, typed recall with article. Productive use = noun with correct article typed or spoken.
@@ -632,7 +633,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** spoken negation with pas alone (and jamais, plus, rien, personne alone); often combined with reductions (j'sais pas → chais pas). Written French keeps ne.
 - **Use:** recognition of normal informal speech; production is allowed in informal speaking but not in writing tasks graded for standard French.
 - **Pitfalls:** copying the dropped ne into writing (all); misreading plus without ne (more vs no more) (all); es and pt-BR speakers already negate with one word before the verb, so they may drop pas rather than ne ([V-doc contrast]).
-- **Teach and prove:** listening: is this negative?, transform speech form → written form. Recognition plus one written transform; productive use = restoring ne in a typed written version.
+- **Teach and prove:** listening: is this negative?, transform speech form → written form. Proving use = a listening item: the learner identifies that an utterance with pas but no ne is negative, or picks plus = "no more" against "more". The written transform (restoring ne) is practice only; it proves A1 `negation`, not this concept.
 - **Sources:** ne often dropped in colloquial speech [V] §Negation (Colloquial usage); [V-doc curriculum-map.md §5, M12]; [V-doc contrast] (es).
 
 ### `online-transactions`
@@ -652,7 +653,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `group-task-language`
 - **Form:** qu'est-ce que tu en penses / vous en pensez (chunk with en), on pourrait, et si on + imparfait, je propose de, d'accord, je suis d'accord / pas d'accord, bonne idée, ça marche, c'est à qui.
 - **Use:** asking for views, proposing, finding agreement in a shared task, face to face or online.
-- **Pitfalls:** *je suis d'accord avec (fine) vs *j'accorde (calque) (en, es estoy de acuerdo maps well); blunt disagreement (all); zh-Hans/hi speakers avoiding open disagreement may under-use pas d'accord (cultural, [I]).
+- **Pitfalls:** je suis d'accord avec (correct) vs *j'accorde (calque) (en, es estoy de acuerdo maps well); blunt disagreement (all); zh-Hans/hi speakers avoiding open disagreement may under-use pas d'accord (cultural, [I]).
 - **Teach and prove:** scene target (plan something together), choose the fitting move, typed chat turn. Productive use = a proposal or agreement move used correctly in a scene.
 - **Sources:** scope [V-doc map]; [V-doc curriculum-map.md §6, D9 mediation]; forms [I]; no FC card today.
 
@@ -709,14 +710,14 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 
 ### `imperative-with-pronouns`
 - **Form:** affirmative: pronouns after the verb with hyphens; me/te → moi/toi (m'/t' before en); order direct before indirect (le-moi, les-lui), then y, then en; -s restored on -er tu forms before y/en. Negative: normal pre-verbal order (ne + pronouns + verb + pas).
-- **Use:** commands with replaced objects, including reflexive imperatives (lève-toi / ne te lève pas).
+- **Use:** commands with replaced objects, including reflexive imperatives (affirmative: verb + -toi; negative: ne + te + verb + pas).
 - **Pitfalls:** pre-verbal pronouns in affirmative commands (all); post-verbal in negative ones (all); es attaches pronouns to the affirmative imperative too (dámelo, helpful, but with the opposite internal order); pt-BR colloquial pre-verbal clitics (me dá) transfer to *me le donne.
 - **Teach and prove:** transform statement → affirmative and negative command, typed fill-blank, Say-it. Productive use = a correct affirmative imperative with a pronoun and a correct negative counterpart typed.
 - **Sources:** [V-doc FC `imperative-with-pronouns`]; es/pt-BR clitic patterns [I].
 
 ### `possessive-pronouns`
 - **Form:** le mien/la mienne/les miens/les miennes; le tien…; le sien…; le/la nôtre, les nôtres; le/la vôtre, les vôtres; le/la leur, les leurs. Article contracts with à/de (au mien, des nôtres). Circumflex on pronoun nôtre/vôtre, not on adjectives notre/votre.
-- **Use:** mine/yours/theirs without repeating the noun; agreement with the possessed thing. À moi (c'est à moi) is the everyday predicative "mine".
+- **Use:** mine/yours/theirs without repeating the noun; agreement with the possessed thing. À + stressed pronoun (à moi) is the everyday predicative "mine".
 - **Pitfalls:** agreement with the owner (en); omitting the article (en, es: el mío matches, helpful; pt-BR o meu matches); notre/nôtre spelling (all).
 - **Teach and prove:** choose-the-form, transform noun phrase → pronoun, typed fill-blank. Productive use = a correct possessive pronoun typed in a free comparison.
 - **Sources:** [V-doc FC `possessive-pronouns`]; es/pt-BR overlap [I].
@@ -794,6 +795,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `subjunctive-after-emotion`
 - **Form:** que + subjunctive after vouloir, aimer, préférer, souhaiter, être content/triste/désolé/surpris, avoir peur (with optional expletive ne, recognition), regretter, douter, ne pas penser/croire, il est possible que; infinitive when subjects are the same (with de after adjectives of emotion). Indicative after espérer, penser, croire (affirmative), il est probable que.
 - **Use:** wishes, emotions and doubt about another person's action.
+- **Ownership:** this concept owns the volition and emotion triggers; the negated opinion frame (ne pas penser/croire que) is credited to `expressing-opinion` (B1) as a chunk, and the mood contrast (affirmative vs negated, possible vs probable, espérer vs souhaiter) to `subjunctive-vs-indicative` (B2). Items here use volition and emotion triggers only *(judgement)*.
 - **Pitfalls:** infinitive or object + infinitive calques for "I want you to" (en, zh-Hans, hi); que + subjunctive with the same subject (all); espérer + subjunctive (es esperar que + subjunctive, pt-BR esperar que + subjunctive: both transfer the wrong mood); indicative after doubt (all).
 - **Teach and prove:** choose subjunctive/indicative/infinitive, typed fill-blank, transform. Productive use = a typed sentence with a correct trigger + que + subjunctive and different subjects.
 - **Sources:** [V-doc FC `subjunctive-after-emotion`]; expletive ne exists [V] §Negation (Expletive ne); es/pt-BR espérer transfer [I].
@@ -801,7 +803,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `gerund-en-participle`
 - **Form:** en + present participle (-ant on the nous stem; étant, ayant, sachant); invariable; tout en for simultaneity with contrast.
 - **Use:** simultaneity, manner/means, time (on doing), condition; the gerund's subject must be the main clause subject.
-- **Pitfalls:** -ant wherever English has -ing (progressive, after aimer, as subject) (en; es gerundio and pt-BR gerúndio are used for progressives, so *je suis mangeant); dangling subject (all); confusing with the agreeing verbal adjective (B2).
+- **Pitfalls:** -ant wherever English has -ing (progressive, after aimer, as subject) (en; es gerundio and pt-BR gerúndio are used for progressives, so être + -ant form, *mangeant after être); dangling subject (all); confusing with the agreeing verbal adjective (B2).
 - **Teach and prove:** transform two clauses → gerund, typed form, choose meaning (while/by/on). Productive use = a typed sentence with a correct gerund and shared subject.
 - **Sources:** [V-doc FC `gerund-en-participle`]; tout en and es/pt-BR [I].
 
@@ -822,7 +824,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `impersonal-expressions`
 - **Form:** il pleut, il fait, il faut, il vaut mieux + infinitive or que + subjunctive, il s'agit de, il reste, il manque, il suffit de, il paraît que, il arrive que, il est + adjective + de + infinitive (written) vs c'est + adjective + de (speech).
 - **Use:** stating necessity, preference, topic, existence and hearsay with an empty il; the verb stays singular.
-- **Pitfalls:** real subject in subject position (*ce film s'agit de) (all); plural agreement with the logical subject (*il restent) (all); es se trata de matches il s'agit de (helpful); il est vs c'est register (all).
+- **Pitfalls:** real subject in subject position (a noun subject with s'agir instead of impersonal il) (all); plural verb agreement with the logical subject after il (all); es se trata de matches il s'agit de (helpful); il est vs c'est register (all).
 - **Teach and prove:** transform, choose il / c'est, typed fill-blank. Productive use = a typed sentence with a correct impersonal construction.
 - **Sources:** [V-doc FC `impersonal-expressions`]; es overlap [I].
 
@@ -848,24 +850,25 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** [V-doc FC `written-homophones`]; -é/-er/-ez homophony [I]; filed as grammar [V-doc fr.md, Pronunciation inventory notes].
 
 ### `work-and-study-vocab`
-- **Form:** l'entreprise, le/la collègue, le chef, le salaire, la réunion, le stage, le CV, l'entretien, embaucher, démissionner, être au chômage, faire des études, la fac, le diplôme, passer / réussir / rater un examen; ~3,000 band.
+- **Form:** l'entreprise, le/la collègue, le chef, le salaire, la réunion, le stage, le CV, l'entretien, embaucher, démissionner, être au chômage, faire des études, la fac, le diplôme, passer / réussir / rater un examen; frequency bands 3–4 [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** describing jobs and studies, interviews.
 - **Pitfalls:** passer un examen = take it (en, and es pasar / pt-BR passar mean pass, so all three err); stage = internship (en); collège = middle school (en, es colegio = school); licence = bachelor's degree (en).
 - **Teach and prove:** picture/definition choose, typed recall, scene target (job interview). Productive use = correct work or study word used in a scene.
 - **Sources:** [V-doc FC `work-and-study-vocab`]; collège/licence and es/pt-BR [I].
 
 ### `technology-internet-vocab`
-- **Form:** le portable, l'ordinateur (l'ordi), la tablette, le mail/courriel, le site, le lien, le fichier, le mot de passe, le compte, l'application (l'appli), télécharger, envoyer, cliquer, se connecter, en ligne, le réseau, la batterie, le chargeur; ~3,000 band.
+- **Form:** le portable, l'ordinateur (l'ordi), la tablette, le mail/courriel, le site, le lien, le fichier, le mot de passe, le compte, l'application (l'appli), télécharger, envoyer, cliquer, se connecter, en ligne, le réseau, la batterie, le chargeur; frequency bands 3–4 [V-doc frequency/fr.md §Lessons and feed].
 - **Use:** devices, accounts and online actions; on-screen instructions in the imperative or infinitive.
 - **Pitfalls:** portable = phone (en; es portátil = laptop, so es speakers err the other way); courriel vs mail (Québec vs France usage); télécharger covers both download and (with vers) upload in everyday speech, while téléverser is official/Québec (all).
 - **Teach and prove:** choose the term for a screen action, typed recall, online-format item. Productive use = correct word in a typed instruction or request.
 - **Sources:** [V-doc FC `technology-internet-vocab`]; es portátil and Québec usage [I].
 
 ### `false-friends`
-- **Form:** actuellement (currently), éventuellement (possibly), sensible (sensitive), librairie (bookshop), rester (stay), assister à (attend), attendre (wait), blesser (injure), location (rental), coin (corner), journée (day), crayon (pencil), envie (desire); ~3,000 band.
-- **Use:** recognition in reading and listening; avoidance in production.
+- **Form:** actuellement (currently), éventuellement (possibly), sensible (sensitive), librairie (bookshop), rester (stay), assister à (attend), attendre (wait), blesser (injure), location (rental), coin (corner), journée (day), crayon (pencil), envie (desire); picked by contrast, then ordered by rank [V-doc frequency/fr.md §Lessons and feed].
+- **Use:** recognition in reading and listening; avoidance in production. The id is keyed by native language (can-do.md §2), so each learner gets the set for their own language [V-doc can-do.md §2].
+- **Sets per native language** (labels, [I]): **en:** the list above. **es:** constipado/constipé, largo/large, salir/salir (to dirty), quitar/quitter, contestar/contester, carta/carte, embarazada/embarrassée, molestar/molester, ropa/robe, atender/attendre. **pt-BR:** esquisito/exquis, puxar/pousser, ouvir/ouvrir, atender/attendre, costume/costume, batom/bâton, parentes/parents, largar/larguer. **zh-Hans, hi:** no shared-root set; these learners get the English-loan set only (the en list, flagged where it is a loan through English), because French false friends arise from shared Latin or Romance roots that Mandarin and Hindi do not have [I].
 - **Pitfalls:** en speakers on all the above; es and pt-BR have their own set (es/pt-BR exprimir/espremer vs exprimer is fine, but es largo = long vs large = wide; pt-BR esquisito = strange vs exquis = exquisite; es constipado = having a cold vs constipé = constipated); hi and zh-Hans speakers meet these via English.
-- **Teach and prove:** choose-the-meaning, typed translation of single words, error spotting. Productive use = correct French word chosen for an English meaning in a typed answer.
+- **Teach and prove:** choose-the-meaning, typed translation of single words, error spotting. Productive use = the correct French word for a meaning given in the learner's native language, in a typed answer.
 - **Sources:** [V-doc FC `false-friends`]; [V-doc contrast] (en, pt-BR, es); es/pt-BR examples [I].
 
 ### `leaving-verbs`
@@ -885,7 +888,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `liaison-rules`
 - **Form:** compulsory (determiner + noun/adjective, pronoun + verb and verb + pronoun in inversion, after monosyllabic adverbs and prepositions, fixed phrases); forbidden (after et, before aspirated h, after a singular noun, after inverted pronoun + following word, before onze/oui); optional (after plural nouns, after auxiliary forms and est, after pas, in careful style).
 - **Use:** producing the obligatory links, avoiding the forbidden ones, and recognising optional ones as a register marker.
-- **Pitfalls:** over-linking once taught (et + vowel, les héros) (all); no liaison (en, zh-Hans); es/pt-BR [s] instead of [z] (es, pt-BR).
+- **Pitfalls:** over-linking once taught (et + vowel, les héros) (all); no liaison (en, zh-Hans); es [s] instead of [z] (es; pt-BR voices final s before a vowel already) [I]; pt-BR palatalised [tʃ dʒ] for a liaison [t]/[d] before /i/ [I].
 - **Teach and prove:** listening (which links occur), choose compulsory/forbidden/optional, Say-it. Practice only (D8).
 - **Sources:** [V-doc FC `liaison-rules`]; [V-doc curriculum-map.md §5, M7]; category lists beyond the card [I]; `h-aspire` gap [V-doc fr.md, Judgement calls 4].
 
@@ -907,7 +910,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** je pense que, je crois que, je trouve que (+ indicative), à mon avis, selon moi, pour moi, d'après moi, il me semble que (+ indicative); negated je ne pense pas que / je ne crois pas que (+ subjunctive); je suis pour / contre.
 - **Use:** giving and justifying opinions; trouver que for a judgement based on experience.
 - **Pitfalls:** subjunctive after affirmative penser (es creo que + indicative matches, helpful; pt-BR acho que matches); indicative after negated penser in writing (all); calques "in my opinion" → *dans mon opinion (en).
-- **Teach and prove:** choose the mood, typed opinion with a reason, scene target (discuss a film). Productive use = an opinion frame with correct mood and a reason, typed or spoken.
+- **Teach and prove:** choose the mood, typed opinion with a reason, scene target (discuss a film). Owns the negated opinion frame as a chunk; volition and emotion belong to `subjunctive-after-emotion`, the mood contrast to `subjunctive-vs-indicative` *(judgement)*. Productive use = an opinion frame with correct mood and a reason, typed or spoken.
 - **Sources:** scope [V-doc map]; moods after penser [V-doc FC `subjunctive-after-emotion`] and [I]; no FC card for this id today.
 
 ### `spoken-vs-written-french`
@@ -1007,7 +1010,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** Verbs of opinion and belief (*penser*, *croire*, *trouver*, *estimer*, *être sûr*, *il me semble*) take the indicative when affirmative and usually the subjunctive when negative or asked with inversion. Verbs of will, emotion, doubt and necessity take the subjunctive (*vouloir*, *douter*, *il faut*); *espérer* takes the indicative; *il est probable que* takes the indicative while *il est possible que* and *il se peut que* take the subjunctive; *il semble que* usually takes the subjunctive, *il me semble que* the indicative; *le fait que* allows both.
 - **Use:** The mood signals how far the speaker vouches for the content: the indicative asserts, the subjunctive suspends the assertion. After negated opinion verbs the indicative remains possible when the speaker wants to present the content as true; the subjunctive is the default.
 - **Pitfalls:** Spanish and Portuguese speakers put *espérer* in the subjunctive (Spanish *esperar que* and Portuguese *esperar que* take it), a frequent and persistent error. English speakers have no mood contrast and default to the indicative after negated *penser*. Mandarin and Hindi speakers need the list as a lexical rule. All learners over-apply the subjunctive after *il est probable que*.
-- **Teach and prove:** Present minimal contrasts in pairs (affirmative vs negative *penser*; *possible* vs *probable*; *il semble* vs *il me semble*; *espérer* vs *souhaiter*). Items: choose-the-form on the pair, typed fill-blank, transform (affirmative to negative). One productive use = the correct mood after a trigger from the contrast list, in a typed item or a scene opinion line.
+- **Teach and prove:** Owns the mood contrast; single-trigger items stay with `subjunctive-after-emotion` (volition, emotion) and `expressing-opinion` (negated opinion chunk) *(judgement)*. Present minimal contrasts in pairs (affirmative vs negative *penser*; *possible* vs *probable*; *il semble* vs *il me semble*; *espérer* vs *souhaiter*). Items: choose-the-form on the pair, typed fill-blank, transform (affirmative to negative). One productive use = the correct mood after a trigger from the contrast list, in a typed item or a scene opinion line.
 - **Sources:** Riegel, Pellat & Rioul, *Grammaire méthodique du français*, the mood in completive clauses [I]; Hawkins & Towell, *French Grammar and Usage* (Routledge), the subjunctive chapter [I]; Okiri map row `subjunctive-vs-indicative`, `docs/curriculum/fr.md` [V-doc].
 
 ### `conditionnel-passe`
@@ -1018,9 +1021,9 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** Grevisse & Goosse, *Le Bon Usage*, the conditional [I]; Bescherelle, *La conjugaison pour tous* [I]; Okiri map row `conditionnel-passe`, prerequisites `conditionnel-present` and `plus-que-parfait`, `docs/curriculum/fr.md` [V-doc].
 
 ### `si-clauses-past`
-- **Form:** *Si* + plus-que-parfait, then past conditional (unreal past). Mixed patterns: *si* + plus-que-parfait, then present conditional (past condition, present result); *si* + imparfait, then past conditional (permanent condition, past result). Never the conditional or the future directly after *si* meaning "if". Literary alternative: pluperfect subjunctive in one or both clauses (*s'il eût su*), recognition only (C2 `literary-concession-and-hypothesis`).
+- **Form:** *Si* + plus-que-parfait, then past conditional (unreal past). Mixed patterns: *si* + plus-que-parfait, then present conditional (past condition, present result); *si* + imparfait, then past conditional (permanent condition, past result). Never the conditional or the future directly after *si* meaning "if". Literary alternative: pluperfect subjunctive in one or both clauses (*eût* + participle), recognition only (C2 `literary-concession-and-hypothesis`).
 - **Use:** Counterfactuals about the past: regret, blame, alternative histories. The mixed patterns are frequent in speech and must be recognised and produced.
-- **Pitfalls:** \**si* + conditional (\*si j'aurais) is the classic error of all learners and also of native speakers in familiar speech, but it is not accepted by the grader. Spanish and Portuguese speakers look for a subjunctive after *si* (Spanish *si hubiera*, Portuguese *se tivesse*). English speakers are helped by "if I had known", but drop the plus-que-parfait auxiliary agreement. Mandarin and Hindi speakers need the tense pairing itself. Confusion with *si* meaning "whether", which does take the conditional, needs one explicit contrast.
+- **Pitfalls:** \**si* + conditional (conditional after *si*) is the classic error of all learners and also of native speakers in familiar speech, but it is not accepted by the grader. Spanish and Portuguese speakers look for a subjunctive after *si* (Spanish *si hubiera*, Portuguese *se tivesse*). English speakers are helped by "if I had known", but drop the plus-que-parfait auxiliary agreement. Mandarin and Hindi speakers need the tense pairing itself. Confusion with *si* meaning "whether", which does take the conditional, needs one explicit contrast.
 - **Teach and prove:** A tense-pair table (three patterns), then contrast with present unreal (B1 `si-clauses-imperfect`). Items: choose-the-form for each clause, typed fill-blank, transform (present unreal → past unreal), translate. One productive use = a two-clause counterfactual with the correct tense in each clause.
 - **Sources:** Riegel, Pellat & Rioul, *Grammaire méthodique du français*, hypothetical subordinates [I]; Hawkins & Towell, *French Grammar and Usage*, conditional sentences [I]; Okiri map row `si-clauses-past`, `docs/curriculum/fr.md` [V-doc].
 
@@ -1034,14 +1037,14 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `reported-questions`
 - **Form:** Yes/no questions → *si* (elided to *s'* only before *il*, *ils*). *Qu'est-ce que* and *que*/*quoi* → *ce que*; *qu'est-ce qui* → *ce qui*; other question words keep their form (*où*, *quand*, *comment*, *pourquoi*, *qui*, *combien*, *lequel*). Statement word order, no inversion and no *est-ce que*. Orders and requests → *dire*/*demander*/*ordonner*/*conseiller*/*interdire* + *de* + infinitive (pronoun object of the reporting verb is indirect: *lui*, *leur*), or *que* + subjunctive. Tense shift as in `reported-speech`.
 - **Use:** Relaying questions, requests and instructions in conversation, email and mediation.
-- **Pitfalls:** All learners keep inversion or *est-ce que* in the reported question. Spanish and Portuguese speakers keep *que* (Spanish *qué*, Portuguese *o que*) instead of *ce que*. English speakers use a direct object pronoun with *demander* (\*je l'ai demandé de). Mandarin speakers look for a question particle equivalent; Hindi speakers keep the original question form after *ki*. Writing \*si il instead of *s'il* is common.
+- **Pitfalls:** All learners keep inversion or *est-ce que* in the reported question. Spanish and Portuguese speakers keep *que* (Spanish *qué*, Portuguese *o que*) instead of *ce que*. English speakers use a direct object pronoun with *demander* (direct *le*/*la* for indirect *lui* after *demander*). Mandarin speakers look for a question particle equivalent; Hindi speakers keep the original question form after *ki*. Writing \*si il instead of *s'il* is common.
 - **Teach and prove:** A conversion table by question type, then orders with *de* + infinitive. Items: transform (direct question or command to reported), choose-the-form (*ce que*/*ce qui*/*si*), typed fill-blank. One productive use = a reported question or order with the correct introducer, statement word order and (for orders) *de* + infinitive.
 - **Sources:** Grevisse & Goosse, *Le Bon Usage*, indirect interrogation [I]; Hawkins & Towell, *French Grammar and Usage*, indirect questions [I]; Okiri map row `reported-questions`, `docs/curriculum/fr.md` [V-doc].
 
 ### `passive-voice`
 - **Form:** *Être* in any tense + past participle agreeing in gender and number with the subject. The agent is introduced by *par*; *de* is used with verbs of state, feeling and description (*aimé de*, *connu de*, *respecté de*, *entouré de*, *couvert de*). Only verbs with a direct object passivise: an indirect object (*à* + noun) cannot become the subject.
 - **Use:** Puts the patient first and the agent last or out; frequent in the press, administrative and scientific writing, less frequent in speech, where `passive-alternatives` are preferred. *A été* + participle reports an event; *était* + participle often describes a resulting state.
-- **Pitfalls:** English speakers passivise indirect objects ("I was told" → \*j'ai été dit); French uses *on* instead. All learners forget agreement and pick the wrong tense of *être* (event vs state). Spanish speakers overuse the *se* construction or *ser*/*estar* logic; Portuguese speakers transfer *foi feito* well. Mandarin *bèi* passives carry an adverse meaning, so Mandarin speakers under-use the neutral French passive; Hindi speakers transfer the *jānā* passive loosely.
+- **Pitfalls:** English speakers passivise indirect objects ("I was told" rendered as a passive of *dire*); French uses *on* instead. All learners forget agreement and pick the wrong tense of *être* (event vs state). Spanish speakers overuse the *se* construction or *ser*/*estar* logic; Portuguese speakers transfer *foi feito* well. Mandarin *bèi* passives carry an adverse meaning, so Mandarin speakers under-use the neutral French passive; Hindi speakers transfer the *jānā* passive loosely.
 - **Teach and prove:** Active-to-passive transformation first, then *par* vs *de*, then the ban on indirect-object passives with the *on* alternative. Items: transform, choose-the-form (*par*/*de*, tense of *être*), typed fill-blank with agreement. One productive use = a correctly agreed passive with the right auxiliary tense (and *par*/*de* if an agent is present).
 - **Sources:** Riegel, Pellat & Rioul, *Grammaire méthodique du français*, the passive [I]; Grevisse & Goosse, *Le Bon Usage*, the agent complement with *par* and *de* [I]; Okiri map row `passive-voice`, `docs/curriculum/fr.md` [V-doc].
 
@@ -1055,7 +1058,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `causative-faire`
 - **Form:** *Faire* + infinitive as one verbal unit. Object pronouns go before *faire* (not before the infinitive). If the infinitive has its own direct object, the person made to act becomes indirect (*lui*, *leur*, or *à*/*par* + noun). Reflexive *se faire* + infinitive for something done to oneself. *Faire faire* is correct. The participle *fait* before an infinitive never agrees.
 - **Use:** Having something done by someone else, making someone do something, and the frequent services frame (haircut, repairs).
-- **Pitfalls:** English speakers calque "have something done" (\*avoir la voiture réparée) and put pronouns before the infinitive. Spanish and Portuguese speakers know *hacer*/*fazer* + infinitive, a positive transfer, but Portuguese speakers may use *mandar* + infinitive, which French does not. Hindi has morphological causatives (*karvānā*), so the idea is familiar but the syntax is not; Mandarin speakers transfer *ràng*/*jiào* to *laisser* or *faire* loosely. All learners make *fait* agree.
+- **Pitfalls:** English speakers calque "have something done" (*avoir* + object + participle for *faire* + infinitive) and put pronouns before the infinitive. Spanish and Portuguese speakers know *hacer*/*fazer* + infinitive, a positive transfer, but Portuguese speakers may use *mandar* + infinitive, which French does not. Hindi has morphological causatives (*karvānā*), so the idea is familiar but the syntax is not; Mandarin speakers transfer *ràng*/*jiào* to *laisser* or *faire* loosely. All learners make *fait* agree.
 - **Teach and prove:** Pronoun placement and the *lui*/*le* switch are the core. Items: transform (someone does X → I have X done), typed fill-blank of the pronoun, choose-the-form, scene target (asking for a service). One productive use = a *faire* + infinitive structure with correct pronoun placement.
 - **Sources:** Grevisse & Goosse, *Le Bon Usage*, the causative auxiliary *faire* [I]; Hawkins & Towell, *French Grammar and Usage* [I]; *Rectifications de l'orthographe*, Journal officiel, 6 December 1990 (invariable *fait* before infinitive, the traditional rule; *laissé* aligned) [I]; Okiri map row `causative-faire`, `docs/curriculum/fr.md` [V-doc].
 
@@ -1202,14 +1205,14 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 ### `polite-disagreement`
 - **Form:** Formulas built on *être d'accord* (negated, with *pas tout à fait*), *être convaincu* (negated), *discutable*, *voir les choses autrement*, *comprendre le point de vue* + *mais*, *certes*… *mais*, *permettre* (asking leave to object); strong markers *au contraire*, *avoir tort* (blunt).
 - **Use:** Pushing back without giving offence, with *vous* in formal settings.
-- **Pitfalls:** English speakers say \*je suis d'accord avec as a calque in the wrong place and sometimes \*je ne suis pas agréé; they also use *avoir tort* without softening. Spanish and Portuguese speakers transfer *estar de acuerdo*/*concordar* well. Mandarin and Hindi speakers may be too indirect for a French discussion, where open disagreement is usual [I].
+- **Pitfalls:** English speakers use je suis d'accord avec (correct) in the wrong place as a calque and sometimes \*je ne suis pas agréé; they also use *avoir tort* without softening. Spanish and Portuguese speakers transfer *estar de acuerdo*/*concordar* well. Mandarin and Hindi speakers may be too indirect for a French discussion, where open disagreement is usual [I].
 - **Teach and prove:** A softness scale of formulas. Items: choose the appropriate formula for a context, scene target (disagree in a Talk scene). One productive use = a softened disagreement formula used in a scene, judged for register (D7).
 - **Sources:** Okiri map row `polite-disagreement` and can-do `cando.b2.interaction`, `docs/curriculum/fr.md` [V-doc]; pragmatic norms [I].
 
 ### `cleft-and-dislocation`
 - **Form:** Cleft *c'est*… *qui* (subject focus), *c'est*… *que* (other focus); pseudo-cleft *ce qui*… *c'est*, *ce que*… *c'est*; *ce sont* with plural focus (formal; *c'est* is usual in speech). The verb after *c'est* + pronoun + *qui* agrees with the pronoun (*moi qui suis*, *nous qui sommes*). Left dislocation: noun phrase or stressed pronoun first, resumed by a clitic (*le*, *la*, *les*, *en*, *y*, *ça*); right dislocation: clitic first, noun phrase at the end.
 - **Use:** French marks focus and topic by word order, not by stress; dislocation is very frequent in ordinary speech, clefts in all registers.
-- **Pitfalls:** English speakers use stress for emphasis and forget the resumptive pronoun. All learners and many native speakers write \*c'est moi qui est. Spanish and Portuguese speakers move words freely and stress them, without the clitic copy. Mandarin is topic-prominent, a positive transfer for dislocation, but speakers omit the resumptive clitic; Hindi speakers mark focus with particles (*hī*) and need the French structures.
+- **Pitfalls:** English speakers use stress for emphasis and forget the resumptive pronoun. All learners and many native speakers write third-person *est* after *moi qui* (agreement with the antecedent missed). Spanish and Portuguese speakers move words freely and stress them, without the clitic copy. Mandarin is topic-prominent, a positive transfer for dislocation, but speakers omit the resumptive clitic; Hindi speakers mark focus with particles (*hī*) and need the French structures.
 - **Teach and prove:** Focus question → cleft answer; dislocation through listening. Items: transform (neutral → cleft for a given focus), choose-the-form (agreement after *qui*), listening recognition of dislocation. One productive use = a correct cleft with correct agreement, in a typed item or scene line.
 - **Sources:** Riegel, Pellat & Rioul, *Grammaire méthodique du français*, emphasis and detachment [I]; Okiri map row `cleft-and-dislocation` and judgement call 5, `docs/curriculum/fr.md` [V-doc].
 
@@ -1408,7 +1411,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** Vocabulary differences, taught from text: Belgium and Switzerland *septante*, *nonante* (and *huitante* in some Swiss cantons), *dîner*/*souper* for lunch/dinner; Québec *char*, *blonde* (girlfriend), *magasiner*, *fin de semaine*, *dépanneur*, *tuque*, the meal-name shift, and the question particle *-tu*; West and Central African French items (*essencerie* in Senegal) [I]. Grammar is largely shared.
 - **Use:** Understanding what changes and what does not across the francophone world. Graded production stays standard European French (D12).
 - **Pitfalls:** All learners assume *septante* is used in France, or that Québec words are errors. Learners with Canadian or African exposure may produce non-European forms, which the grader does not accept under D12. Words with a different meaning across varieties (*gosse* in Québec) are a trap [I]. English, Spanish, Portuguese, Mandarin and Hindi speakers are equally affected.
-- **Teach and prove:** Variety cards (word, region, standard equivalent). Items: match variety word to standard word, choose the region. Proving use = correctly mapping a variety word to its standard European equivalent (recognition; production stays standard).
+- **Teach and prove:** Variety cards (word, region, standard equivalent). Items: match variety word to standard word, choose the region. Proving use (productive) = rewriting a variety word met in a text as its standard European equivalent in a typed item (for example *septante* → the standard number word); region matching stays practice.
 - **Sources:** Okiri owner decision D12 and map header (Variety), `docs/curriculum-map.md` §4 and `docs/curriculum/fr.md` [V-doc]; Office québécois de la langue française, *Grand dictionnaire terminologique* [I]; regional vocabulary [I].
 
 ### `synonym-precision`
@@ -1419,7 +1422,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Sources:** Académie française, *Dire, ne pas dire* (on *réaliser*) [I]; Okiri map row `synonym-precision`, `docs/curriculum/fr.md` [V-doc].
 
 ### `expressive-intonation`
-- **Form:** Contours beyond statement and question: continuation rise, finality fall, exclamative high fall, implication rise-fall, doubt, irony (flattened or exaggerated range); the *accent d'insistance* (emphatic stress on an early syllable, often with lengthened onset consonant) [I].
+- **Form:** Contours beyond statement and question: continuation rise, finality fall, exclamative high fall, implication rise-fall, doubt, irony (flattened or exaggerated range); the *accent d'insistance* (emphatic stress on the first consonant-initial syllable of the word; vowel-initial words: the second syllable, or the first with a liaison consonant or glottal stop; often with a lengthened onset consonant) [V, resolver, read 2026-12-09: https://en.wikipedia.org/w/index.php?title=French_phonology&action=raw §Emphatic stress, citing Tranel 1987].
 - **Use:** Carrying irony, doubt, irritation or delight; key to understanding films and conversation.
 - **Pitfalls:** English speakers put emphatic stress on the lexical stress syllable (often word-initial in English, which can coincide with French emphatic stress but misplaces it in long words). Mandarin speakers transfer lexical tone patterns; Hindi speakers transfer their own focus intonation. Spanish and Portuguese speakers use wider pitch ranges in some contours [I]. Transcript matching cannot score intonation (D8).
 - **Teach and prove:** Listening contrasts first. Items: choose the attitude from audio, Say-it practice (not graded). Proving use = correctly identifying the attitude from intonation in listening; production is practice only under D8.
@@ -1578,7 +1581,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** The C2-owned band 8,001–12,000 and beyond in its literary slice: defective and archaic verbs (*choir*, *gésir*, *seoir*, *ouïr*, *quérir*), adverbs *naguère* (not long ago), *jadis* (long ago), *céans*, *nonobstant*, determiners *maint*, *moult* (often ironic), literary adjectives and nouns met in demanding reading.
 - **Use:** Recognised in reading rather than produced, as the map states.
 - **Pitfalls:** All learners confuse *naguère* and *jadis* (native writers too). English speakers over-trust cognates of rare Latinate words. Spanish and Portuguese speakers recognise many Latinate items, a positive transfer, with false friends. Mandarin and Hindi speakers rely on context and need gloss support.
-- **Teach and prove:** Reading with tap-to-gloss. Items: choose the meaning, match synonyms. Recognition: one proving use = correct meaning of a rare word in context (the map describes it as recognised rather than produced).
+- **Teach and prove:** Reading with tap-to-gloss. Items: choose the meaning, match synonyms. Recognition: one proving use = correct meaning of a rare word in context (the map describes it as recognised rather than produced). Interim productive slice until the owner decides on `recognitionOnlyIds` (map judgement call 14): choosing the literary word that fits a given register in a writing item.
 - **Sources:** `docs/vocabulary-frequency-plan.md` §3.7 (band 8,001–12,000, proposed) [V-doc]; Okiri new concept (D1), `docs/curriculum-map.md` §7 C2 [V-doc]; word list [I].
 
 ### `prosody-for-precision`

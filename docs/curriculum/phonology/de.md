@@ -10,7 +10,7 @@ contains no target-language example sentences.
 language: de
 variety: German Standard German (Bundesdeutsch), neutral standard pronunciation of the reference pronunciation dictionaries; Austrian and Swiss Standard German accepted (map header)
 inventory_source: Kohler, Klaus J. (1999), "German", Handbook of the International Phonetic Association, Cambridge University Press, pp. 86–89 (first published as Kohler 1990, "German", Journal of the IPA 20(1): 48–50, doi:10.1017/S0025100300004084) [I, article text not read; its Cambridge Core landing page titled "German | Journal of the International Phonetic Association" was reached at https://doi.org/10.1017/S0025100300004084 on 2026-12-09, paywalled]; phoneme tables as summarised from Kohler 1999, Mangold 2005 (Duden 6), Krech et al. 2009 and Dudenredaktion/Kleiner/Knöbl 2015 in Wikipedia "Standard German phonology" (https://en.wikipedia.org/wiki/Standard_German_phonology) [V, secondary, read 2026-12-09]
-pronunciation_concepts: 22
+pronunciation_concepts: 23
 ```
 
 **Sources used in this file** (keys used in the tags below):
@@ -154,7 +154,9 @@ unless marked:
   short: *Bett*, *Mitte*, *Sack*.
 - A vowel before two or more different consonants is usually short (*Hand*), with frequent
   exceptions where the second consonant belongs to an ending or the word is old (*Mond*, *Obst*,
-  *Arzt*, *Erde*, *Buch*, *hoch*).
+  *Arzt*, *Erde*).
+- Before *ch* and *sch* (single sounds spelled with digraphs), length is not shown by spelling:
+  *Buch*, *hoch* long; *Bach*, *doch* short [I].
 - *h* after a vowel (Dehnungs-h) is silent and marks length: *Kuh*, *fahren*.
 - *ie* is long /iː/; doubled *aa*, *ee*, *oo* are long.
 - A vowel in an open syllable or before a single consonant in an inflected stem is usually long
@@ -265,8 +267,11 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   trill r and less r-vocalisation [V, secondary: WP]; [x] for *ch* after front vowels in many
   speakers, [ɪk] for *-ig*, initial stress on many loanwords (*Büro*), full vowels in unstressed
   syllables, no aspiration of /p t k/ for many speakers [I].
-- **Regional colouring of the German standard** (recognition at C2): northern [ʃ]/[ɕ] confusion
-  for /ç/ in the west, with hypercorrect [ç] for /ʃ/ (*Fisch*) [V, secondary: WP]; Berlin and
+- **Regional colouring of the German standard** (recognition at C2): western (Rhineland,
+  west-central) [ʃ]/[ɕ] for /ç/, with hypercorrect [ç] for /ʃ/ (*Fisch*) [V, secondary: WP,
+  "Western varieties", re-read 2026-12-09]; the northern and central fricative for final *g*
+  other than in *-ig* (*Krieg*, *lag*), which WP calls substandard [V, secondary: WP, re-read
+  2026-12-09]; Berlin and
   Rhineland [j] for *g* [I]; Saxon lenis-fortis merger and vowel shifts [I]; northern monophthong
   /eː/ for *ä*, and short /a/ before r merging with long [V, secondary: WP].
 - **Dialects** (Low German, Bavarian, Alemannic, Swiss German) are not production targets; they
@@ -317,7 +322,11 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
 
 - **Target:** *ch* as [ç] after front vowels, consonants, in *-chen* and in *-ig*; as [x]/[χ] after
   /a o u au/; final *-ig* as [ɪç] (north) or [ɪk] (south), both accepted [V, secondary: WP;
-  acceptance policy V-doc: MAP].
+  acceptance policy V-doc: MAP]. Only the suffix *-ig* takes the fricative (prescribed by Siebs);
+  in Austro-Bavarian and Alemannic standard it is a lenis [ɪɡ̊]. Final *g* elsewhere is [k]
+  (*Tag*); the fricative for it (*Krieg* with [ç], *lag* with [x]), frequent in central and
+  northern Germany, is substandard: recognise, do not teach, and do not accept *Tag* as [taːx]
+  as a target form [V, secondary: WP "Standard German phonology", re-read 2026-12-09].
 - **Common errors:** en: [k] or [ʃ] for both; [h] [I]. es: [x] (Spanish *j*) fine for *ach*
   (positive), but used for *ich* too [I]. fr: [ʃ] for [ç] (*ich* like French *iche*); *ach* new
   [I]. zh-Hans: pinyin *x* [ɕ] is close to [ç] and *h* [x] to *ach* (positive), but learners
@@ -354,8 +363,10 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
 - **Target:** Consonantal /r/ before vowels as uvular [ʁ]/[ʁ̞] (alveolar trill or tap accepted);
   vocalised [ɐ̯] after vowels in the coda (*wir*, *Uhr*) and [ɐ] in the ending *-er*
   [V, secondary: WP; acceptance V-doc: MAP].
-- **Common errors:** en: English approximant [ɹ] in all positions, and *-er* as [ɚ] [I]. es,
-  pt-BR, hi: alveolar tap or trill (accepted) but pronounced in the coda instead of vocalised [I].
+- **Common errors:** en: English approximant [ɹ] in all positions, and *-er* as [ɚ] [I]. es, hi:
+  alveolar tap or trill (accepted) but pronounced in the coda instead of vocalised [I]. pt-BR: tap
+  [ɾ] between vowels and [x]/[h] for the strong r; coda r pronounced (tap, [h] or retroflex in some
+  regions) rather than vocalised [I].
   zh-Hans: retroflex [ɻ] for r; r–l confusion for some speakers [I]. fr: French [ʁ] transfers
   (positive); coda r over-pronounced [I].
 - **Minimal pairs:** *Rand* – *Land*, *Rippe* – *Lippe* (r vs l) [I]; ending *gute* – *guter* (schwa
@@ -490,6 +501,25 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   Vowel length in *Masse*/*Maße* is scored as `vowel-length`.
 - **Sources:** WP [V, secondary]; WP-CH [V, secondary]; RdR [I]; MAP §1, §4 [V-doc].
 
+### `aspirated-fortis-plosives`
+
+- **Target:** Fortis /p t k/ aspirated [pʰ tʰ kʰ] at the start of a word or stressed syllable, lenis
+  /b d ɡ/ unaspirated, so the initial contrast is carried mainly by aspiration (the Inventory
+  section above) [V, secondary: WP]. Unaspirated fortis and voiceless lenes of southern, Austrian
+  and Swiss speakers are accepted [V, secondary: WP; acceptance V-doc: MAP].
+- **Common errors:** es, fr, pt-BR: unaspirated /p t k/, heard by German listeners as /b d ɡ/
+  [I]. zh-Hans: pinyin *p t k* vs *b d g* is an aspiration contrast (positive), but learners may
+  pick by German letter values from English [I]. hi: aspiration is phonemic in Hindi (positive);
+  risk of breathy-voiced stops for *b d g* [I]. en: aspiration as in English (positive); after
+  *s* (*sp*, *st* read as [sp], [st]) see `sound-spelling-patterns` [I].
+- **Minimal pairs:** *Paar* – *Bar*, *Tank* – *Dank*, *Kasse* – *Gasse*, *Tier* – *dir*, *Pein*
+  – *Bein* [I].
+- **Scoring:** Transcript matching catches an unaspirated stop only when the recogniser writes the
+  lenis word (*Bar* for *Paar*) in isolation; in context the language model usually restores the
+  intended word [I]. Mastery proof is a scored listening-discrimination item (which word did you
+  hear); Say-it is feedback only until phoneme scoring (D8) exists.
+- **Sources:** WP [V, secondary]; KOH [I]; DA [I]; MAP §4 [V-doc]; native-language notes [I].
+
 ### `sentence-stress-and-rhythm`
 
 - **Target:** Stress-timed rhythm; the main accent on the last new content word; weak forms of
@@ -582,7 +612,7 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
   hearing voiceless lenes as fortis (*Dank*/*Tank*) [I].
 - **Minimal pairs:** single words in two varieties: *König* ([ç] vs [k]), *Chemie* ([ç]/[k]/[ʃ])
   [V, secondary: WP for *Chemie*], *Büro*, *Kaffee* (stress) [I].
-- **Scoring:** Recognition concept: scored in listening. In production these forms are accepted,
+- **Scoring:** Recognition only (map description): scored in listening. In production these forms are accepted,
   never marked wrong (map header) [V-doc: MAP]. Recogniser accuracy on Austrian and Swiss speech
   is not measured [I].
 - **Sources:** WP [V, secondary]; MSB [V, secondary: WP]; VWB [I]; MAP [V-doc].
@@ -600,16 +630,16 @@ All [I] unless marked; heard in the feed, taught for recognition (`connected-spe
 
 ### `regional-accents`
 
-- **Target:** Following regionally coloured standard speech at natural speed: north and west
-  ([ʃ]/[ɕ] for [ç], hypercorrect [ç] for [ʃ]), Berlin and Rhineland [j] for *g*, Saxon, Bavarian,
+- **Target:** Following regionally coloured standard speech at natural speed: western (Rhineland,
+  west-central) ([ʃ]/[ɕ] for [ç], hypercorrect [ç] for [ʃ]), Berlin and Rhineland [j] for *g*, Saxon, Bavarian,
   Austrian and Swiss accents [V, secondary: WP for the western *ch* merger; others I].
 - **Common errors:** (in listening) mishearing merged *ch*/*sch* (*Kirche*/*Kirsche*,
   *Fisch* with [ç]), not recognising southern r and unaspirated stops, lexical regionalisms taken
   for errors [I].
 - **Minimal pairs:** *Kirche* – *Kirsche* (merged in the west), *Fisch* [fɪç] (hypercorrect)
   [V, secondary: WP]; *gut* with [j] (Berlin) [I].
-- **Scoring:** Recognition only, as listening comprehension; never a production target (map row)
-  [V-doc: MAP].
+- **Scoring:** Recognition only, as listening comprehension; never a production target (the map
+  description ends "recognition only") [V-doc: MAP].
 - **Sources:** WP [V, secondary]; VWB [I]; MAP [V-doc].
 
 ---

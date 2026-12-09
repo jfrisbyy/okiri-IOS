@@ -115,7 +115,7 @@ throughout" [V JIPA 2004, p. 119].
 | /p t k/ | unaspirated | all positions | JIPA 2004, p. 118; B&L 2005, p. 133 [V] |
 | /t d ts dz/ | denti-alveolar | always; /l n/ become dental before /t d/ (*dentro*, *scalzo*) | JIPA 2004, p. 118; B&L 2005, p. 133 [V] |
 | /r/ | trill [r]; tap [ɾ] | tap possible intervocalically (single contact in spontaneous speech); usually two or more contacts after pause or before a consonant; uvular and approximant variants are individual | JIPA 2004, p. 118; B&L 2005, p. 133 [V] |
-| /n/ (and /m ɲ/ before a consonant) | [m ɱ n ɲ ŋ] | place taken from the following consonant, also across words (*con Carlo* [koŋ], *in barca* [im]) | JIPA 2004, p. 118 [V]; B&L 2005, pp. 134–135 [V] |
+| /n/ (and /m ɲ/ before a consonant) | [m ɱ n ɲ ŋ] | place taken from the following consonant, also across words: the rule [V JIPA 2004, p. 118]; the cross-word examples (*con Carlo* [koŋ], *in barca* [im]) [V B&L 2005, p. 135] | JIPA 2004, p. 118 [V]; B&L 2005, p. 135 [V] |
 | /s/ | [s]; [z] | [z] before a voiced consonant (*svelto*, *smemorato*), [s] before a voiceless one (*stanco*) | B&L 2005, p. 134 [V] |
 | /s/–/z/ between vowels | lexical in SI; [z] always in the North; [s] in Rome and the Centre-South | contrast only word-internally between vowels (*fuso* /s/ 'spindle' vs *fuso* /z/ 'melted'); only /s/ word-initially before a vowel | B&L 2005, p. 133 [V]; Treccani EI *Pronuncia* [V] |
 | /ts/–/dz/ word-initially | [dz] for many speakers | "many speakers use only /dz/ word-initially"; neutralised to [dz] in the North | JIPA 2004, p. 118 [V]; B&L 2005, p. 133 [V] |
@@ -163,9 +163,14 @@ fonosintattico [V Treccani EI *Pronuncia*]; and the stress of non-final-stressed
   (*perché*); final *ó* does not occur in native words. The only practical spelling trap is final
   *-è* vs *-é*: *-é* is limited to compounds with *-che* (*perché*, *benché*, *affinché*) and a few
   French loans.
-- **Monosyllables** carry an accent only to distinguish them: *è* (verb) / *e* (and); *né* / *ne*;
-  *sé* / *se*; *lì*, *là* / *li*, *la*; *dà* / *da*; *dì* / *di*. Not accented: *qui*, *qua*, *su*,
-  *fa*, *va*, *sta*. Capital *È*, not *E'*.
+- **Monosyllables** take a written accent (a) to tell homographs apart: *è* (verb) / *e* (and);
+  *né* / *ne*; *sé* / *se*; *lì*, *là* / *li*, *la*; *dà* / *da*; *dì* / *di*; and (b) when they
+  contain a diphthong or a diacritic i, which without the accent could be read as stressed on the
+  first vowel: *più*, *può*, *già*, *giù*, *ciò* [V Treccani EI *Accento grafico*, read
+  2026-12-09 by the resolver: "monosillabi che, per il fatto di contenere un dittongo o di
+  presentare una i diacritica (come più, già, giù), senza accento grafico potrebbero essere letti
+  come parole piane"]. Not accented: *qui*, *qua*, *su*, *fa*, *va*, *sta*, *sto*, *tre*, *re*
+  [I]. Capital *È*, not *E'*.
 - **Apostrophe, not accent:** *po'* (from *poco*) and the imperatives *fa'*, *va'*, *da'*, *di'*,
   *sta'*.
 - The written accent on a non-final syllable is optional and rare (*àncora*/*ancòra*); the
@@ -463,7 +468,8 @@ measured, and every "can catch" below assumes it is not.
   aspiration contrast [I].
   hi: English letter names transferred [I].
   pt-BR: Portuguese names (*agá*, *jota*, *xis*) transferred [I].
-  fr: French names (*e* for i, *u* [y], *j* [ʒi]) transferred, the most direct interference [I].
+  fr: French names transferred (*e* as [ə], *u* as [y], *j* as [ʒi], *g* as [ʒe]), the most
+  direct interference; French e and i names do not swap [I].
 - **Minimal pairs:** confusable letter names *bi*/*pi*, *di*/*ti*, *ci*/*gi*, *emme*/*enne*,
   *vu*/*u* [I]; double letters spelled as *doppia* + letter [I].
 - **Scoring:** recognition of isolated letter names is unreliable: recognisers often merge

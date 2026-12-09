@@ -4,12 +4,15 @@
 language: gl
 variety: standard Galician (galego estándar) of the RAG and ILG norms, in the spoken form of TVG and Radio Galega news; seseo and gheada accepted
 inventory_source: Regueira, X. L. (1996), "Illustrations of the IPA: Galician", Journal of the International Phonetic Association 26(2): 119-122, https://doi.org/10.1017/S0025100300006162 [V 2026-12-09, PDF read]; with RAG/ILG, Normas ortográficas e morfolóxicas do idioma galego, 23rd ed. (2012), §1 "O alfabeto" (pronunciation column) [V 2026-12-09, PDF read]
-pronunciation_concepts: 19
+pronunciation_concepts: 17
 ```
 
 **Status:** written 9 December 2026 for `docs/languages/STANDARD.md` §2.3. Documents only. It
-covers the 19 pronunciation concepts of `docs/curriculum/gl.md` (8 at A1, 2 at A2, 2 at B1, 2 at
-B2, 1 at C1, 4 at C2) and goes deeper than the map's §4 "Pronunciation inventory notes".
+covers the 17 pronunciation concepts of `docs/curriculum/gl.md` (8 at A1, 2 at A2, 2 at B1, 2 at
+B2, 1 at C1, 2 at C2) and goes deeper than the map's §4 "Pronunciation inventory notes".
+`older-spellings` and `letters-and-diacritics-history` were re-categorised as register (reading)
+concepts in the review of 9 December 2026 (`reviews/gl.md`); their notes are in
+`notes/gl.md`, and their spelling facts stay in §Sound and spelling below.
 
 **Evidence tags.** [V] = read today, 9 December 2026, in one of the two sources below (S1, S2) or
 another source named in place. [V-doc] = an Okiri document (named). [I] = my knowledge,
@@ -78,7 +81,7 @@ unless tagged.
 | /t/ | dental plosive | t | *tinta* | dental, not alveolar [I] |
 | /d/ | dental plosive | d | *dondo* | [ð] except after pause, nasal or lateral |
 | /k/ | velar plosive | c, qu | *cuco* | |
-| /ɡ/ | velar plosive | g, gu | *ganga* | [ɣ] except after pause or nasal; gheada areas: [ħ χ x h] (see Varieties) |
+| /ɡ/ | velar plosive | g, gu | *ganga* | [ɣ] except after pause or nasal; gheada areas: [ħ χ x h] (see Varieties); the S2 §1 digraph table itself gives gu as [g] (or [ħ]) [V 2026-12-09] |
 | /tʃ/ | postalveolar affricate | ch | *chucho* | |
 | /f/ | labiodental fricative | f | *fofo* | |
 | /θ/ | dental fricative | z; c before e, i | *cinza* | [s] in seseo areas; may voice before a voiced consonant |
@@ -91,7 +94,7 @@ unless tagged.
 | /r/ | alveolar trill | rr; r word-initially and after n, l, s | *correr* | contrast with /ɾ/ only between vowels (S2 §1.8) [V] |
 | /ɾ/ | alveolar tap | r | *ouro* | |
 | /l/ | alveolar lateral | l | *lingua* | syllable-final l assimilates to a following dental, palatal or velar |
-| /ʎ/ | palatal lateral | ll | — | standard value in S2 §1.5 [V]; S1's speaker, like most urban and younger speakers, has a voiced palatal plosive [ɟ] instead (S1, p. 119) [V] |
+| /ʎ/ | palatal lateral | ll | — | standard value in S2 §1.5 [V]; the S2 §1 digraph table itself gives ll as [ʎ] (or [ʝ]), so the norm sanctions a non-lateral value [V 2026-12-09]; S1's speaker, like most urban and younger speakers, has a voiced palatal plosive [ɟ] instead (S1, p. 119) [V] |
 | [j], [w] | approximants | i, u | *vaia*, *vou* | |
 
 - No /x/ (Spanish *j*) and no /v/, /z/, /ʒ/ in the standard (S2 §1.1, §1.9) [V].
@@ -145,7 +148,15 @@ Rules a learner needs, from S2 unless tagged.
   *bóla/bola*, *óso/oso*, *présa/presa*, *máis/mais*, *fóra/fora*, *cómpre/compre* and the rest of the
   list in S2 §2.7.1 [V]. Interrogatives *cal*, *cando*, *canto*, *como*, *onde*, *que*, *quen* take no
   accent in direct questions (S2 §2.7.4) [V], unlike Spanish [I].
-- **Diaeresis:** *ü* after g and q (*lingüista*, *bilingüismo*, S2 §2.5 note) [V].
+- **Diaeresis** (S2 ch. 5, "A diérese") [V 2026-12-09]: *ü* only in *güe*, *güi* (*antigüidade*,
+  *bilingüe*, *lingüista*; Galician writes *cu*, never *qü*); *ï* in the 1st and 2nd plural
+  imperfect of verbs in -aer, -oer, -aír, -oír and -uír (*caïamos*, *saïamos*, *traïamos*,
+  *constituïamos*), which keeps them apart from the present subjunctive (*caiamos*).
+- **Older and changed spellings** (reading concepts `older-spellings` and
+  `letters-and-diacritics-history`, now register; notes in `notes/gl.md`): -ble and -bel both
+  accepted (*amable* / *amábel*; S2 §9.7) [V]; the -lo article allomorph may be written (S2
+  §14.1.1) [V]; medieval g, j for [ʒ], modern x (S2 §1.9 historical note) [V]; Rexurdimento
+  spellings [I].
 - **Apostrophe:** not normally used; allowed to reproduce oral or dialect prosody (S2 §6) [V].
 
 ---
@@ -209,7 +220,7 @@ What the learner hears, against what is taught (`docs/curriculum/gl.md`, header)
 | Distinction /θ/ – /s/ | standard; eastern and much of central Galicia [I] | produced | — |
 | **Seseo**: one fricative, usually laminal [s], for /θ/ and /s/ | western dialects (S1, p. 119, citing Fernández Rei 1991) [V] | recognised (`theta-and-seseo`) | accepted, never marked wrong |
 | **Gheada**: /ɡ/ replaced by a voiceless fricative, [ħ], [χ], [x] or [h] | chiefly the western half of the Galician-speaking area (S1, p. 120) [V] | recognised (`gheada-awareness`) | accepted, never marked wrong |
-| /ʎ/ against a palatal plosive or fricative for ll | /ʎ/ in older and some rural speech; [ɟ] in most urban and younger speakers (S1, p. 119) [V] | /ʎ/ modelled (S2 §1.5) [V]; [ɟ] accepted | accepted |
+| /ʎ/ against a palatal plosive or fricative for ll | /ʎ/ in older and some rural speech; [ɟ] in most urban and younger speakers (S1, p. 119) [V]; S2 §1 digraph table: ll [ʎ] (or [ʝ]) [V] | /ʎ/ modelled (S2 §1.5) [V] | [ʎ], [ʝ] and [ɟ] all accepted |
 | Open/closed vowels in particular words | some words vary across the territory (S2 §2.1: "non son raras as palabras que non presentan vogal aberta ou pechada de maneira uniforme en todo o territorio") [V] | the standard value of the TVG model voice | feedback only |
 | -er verbs in -cer (*parecer*) | closed stem vowel in much of the territory (S2 §17.2.5.1) [V] | as S2 | accepted both |
 | Yes/no question melodies | regional contours [I] | broadcast model | never scored |
@@ -364,15 +375,16 @@ The three-bloc division (western, central, eastern) of Fernández Rei (1991) is 
   in the stem have open [ɛ ɔ] in the 2nd and 3rd singular and 3rd plural present indicative and
   closed [e o] elsewhere (*bebo* [e], *bebes* [ɛ], *come* [ɔ] in the indicative, *come* [o] in
   the imperative) (S2 §17.2.5.1) [V]; *querer*, *esquecer*, *poder* always open, *deber*, *crer*,
-  *ler* always closed (S2 §17.2.5.1) [V]. Noun plurals that open the vowel (*porco* / *porcos*,
-  *ovo* / *ovos*) [I].
+  *ler* always closed (S2 §17.2.5.1) [V]. Noun and adjective pairs are left out until each is
+  checked in Regueira's *Dicionario de pronuncia* (review 2026-12-09): plural opening as in
+  European Portuguese is not shown for standard Galician [I].
 - **Common errors:** **es** keeps every vowel mid [I]. **pt-BR** has a similar verb alternation,
   positive transfer, but different words [I]. **fr** no such alternation; positive transfer of the
   sounds only [I]. **en**, **zh-Hans**, **hi** must first hear the contrast (`seven-vowels`) [I].
 - **Minimal pairs:** *come* (indicative, open) / *come* (imperative, closed); written *cóme* /
   *come* only when needed for clarity (S2 §17.2.5.1, §2.7.1 "el colle / colle ti") [V].
 - **Scoring:** invisible to transcript matching (same spelling). Feedback only (D8) [V-doc].
-- **Sources:** S2 §2.7.1, §17.2.5 [V]; nouns [I].
+- **Sources:** S2 §2.7.1, §17.2.5 [V].
 
 ### `linking-and-contractions-in-speech`
 
@@ -474,32 +486,6 @@ The three-bloc division (western, central, eastern) of Fernández Rei (1991) is 
 - **Scoring:** listening items only; no speech scoring; nothing regional is ever marked wrong
   (map header) [V-doc].
 - **Sources:** S1 [V]; Fernández Rei (1991) [I].
-
-### `older-spellings`
-
-- **Target:** Read texts written before the 1982 norms (Rosalía de Castro, the Rexurdimento):
-  apostrophes for elision and contraction (S2 §6 still allows them for oral prosody) [V]; j and g
-  for /ʃ/, words in h-less or Spanish-influenced spellings, the -lo article allomorph written out
-  [I].
-- **Common errors:** **es** reads j as Spanish /x/ in old texts [I]; **pt-BR** reads older
-  Galician as Portuguese [I].
-- **Minimal pairs:** none (reading concept); labels: old spelling vs norm spelling [I].
-- **Scoring:** reading items; no speech scoring (D8) [V-doc].
-- **Sources:** S2 §1.9 historical note (medieval g, j for [ʒ]; modern x) [V]; Rexurdimento
-  spellings [I].
-
-### `letters-and-diacritics-history`
-
-- **Target:** The 1982 norms and the 2003 revision, and the spellings that changed or became
-  double: -ble and -bel both accepted (*amable* / *amábel*; S2 §9) [V]; the -lo article allomorph
-  may be written (S2 §14.1.1) [V]; interrogatives without accent (S2 §2.7.4) [V]; the 2003 changes
-  in detail [V, secondary, map §7].
-- **Common errors:** learners who use older materials apply superseded rules [I].
-- **Minimal pairs:** none; labels only.
-- **Scoring:** reading and typed spelling items; both forms the norms allow are accepted (map
-  header) [V-doc].
-- **Sources:** S2 (23rd ed., 2012) [V]; *Cadernos de Lingua* summary of the 2003 changes [V,
-  secondary, cited in the map §7].
 
 ---
 

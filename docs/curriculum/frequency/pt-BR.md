@@ -11,18 +11,20 @@ language: pt-BR
 primary_source: FrequencyWords 2018 (OpenSubtitles 2018), content/2018/pt_br/pt_br_full.txt
 primary_url: https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt_br/pt_br_full.txt
 primary_licence: CC-BY-SA-4.0
-licence_url: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md
-licence_checked: 2026-12-09 [V] (README "CC-by-sa-4.0 for content", LICENSE file = MIT for code, CC BY-SA 4.0 legal code read at https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt)
+licence_url: https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/README.md
+licence_checked: 2026-12-09 [V] (README at the pinned commit "MIT License for code. CC-by-sa-4.0 for content.", re-read at licence_url in the 2026-12-09 review; LICENSE file = MIT for code, CC BY-SA 4.0 legal code read at https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt)
 commercial_use: yes
 share_alike: yes
 lemmatised: no
-lemmatiser: MorphoBr full-form lexicon (LR-POR, Apache-2.0, [V] README) for candidate lemmas, with ambiguous forms split by shares from spaCy pt_core_news (CC BY-SA 4.0, [V] model card) tagging a subtitle sample; simplemma (MIT code, ODbL/CC BY data, [V] README) as fallback
+lemmatiser: MorphoBr full-form lexicon (LR-POR, Apache-2.0, [V] README) for candidate lemmas, with ambiguous forms split by shares from spaCy pt_core_news (CC BY-SA 4.0, [V] model card) tagging a subtitle sample; simplemma (MIT code, [V] README) as fallback, restricted to its non-ODbL data sources (CC BY 4.0 Wikinflection/UniMorph) until the owner decides on ODbL (review 2026-12-09)
 version_pin: hermitdave/FrequencyWords commit 525f9b560de45753a5ea01069454e72e9aa541c6 (HEAD on 2026-12-09); pt_br_full.txt 9,882,799 bytes, 848,043 lines, sha256 533b3abaab3b1ea9cec7a150fc8aaf8d428c6f241979cc2224b7ee82f8a369b2
 ```
 
 **Evidence tags** as in STANDARD.md: **[V]** read today (9 December 2026) at the URL given;
 **[V-doc]** from the named Okiri document; **[V computed]** computed today from the downloaded
-file, method stated; **[I]** my knowledge, unverified. Downloaded files were kept in session
+file, method stated; **[I]** my knowledge, unverified. **Ranks** quoted in §Build and §Checks
+are 0-based line offsets in `pt_br_full.txt` (*que* = 0), so add 1 to compare them with the
+1-based band edges of §Targets and bands ("ranks 1–1,000") [review 2026-12-09]. Downloaded files were kept in session
 scratch space as data only (never executed).
 
 ---
@@ -35,7 +37,7 @@ scratch space as data only (never executed).
 | **FrequencyWords, `pt_full.txt`** (European Portuguese) | Same format, European Portuguese subtitles | OpenSubtitles 2018, `pt` | 770,227 forms; 216,981,711 tokens [V computed] | CC BY-SA 4.0 | [V], downloaded at the same commit (sha256 21ac5ba5…f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f) | **Companion**: variety flag (§Build, step 6) and the `br-pt-lexical-differences` concept |
 | **MorphoBr** (LR-POR: Alencar, Rademaker, Cuconato) | Full-form morphological lexicon: form → lemma + part of speech + features, including diminutives and verb+clitic forms | Lexicographic | 10,885,906 form–analysis pairs; 83,703 noun, 55,468 adjective and 28,095 verb lemmas [V, README table] | **Apache-2.0** [V, README "License" section and badge] | [V] README | **Lemmatiser** (candidate lemmas) |
 | **spaCy `pt_core_news_sm` 3.7.0** (Explosion) | Contextual tagger and lemmatiser | Trained on UD Portuguese Bosque v2.8 and WikiNER | — | **CC BY-SA 4.0** [V, Hugging Face model card] | [V] model card | **Lemmatiser helper**: splits ambiguous forms by context on a sample (§Build, step 4). Only its output shares are kept |
-| **simplemma** (Adrien Barbaresi) | Dictionary lemmatiser, Portuguese included | Lemmatisation lists (Měchura, ODbL), Wiktionary/Kaikki, FreeLing, spaCy lookups, UniMorph, Wikinflection (CC BY 4.0) | — | Code **MIT**; data per source (ODbL, CC BY 4.0, UD under CC BY/CC BY-SA) [V, README "Credits and licenses"] | [V] README and LICENSE | **Fallback lemmatiser** for forms MorphoBr lacks |
+| **simplemma** (Adrien Barbaresi) | Dictionary lemmatiser, Portuguese included | Lemmatisation lists (Měchura, ODbL), Wiktionary/Kaikki, FreeLing, spaCy lookups, UniMorph, Wikinflection (CC BY 4.0) | — | Code **MIT**; data per source (ODbL, CC BY 4.0, UD under CC BY/CC BY-SA) [V, README "Credits and licenses"] | [V] README and LICENSE | **Fallback lemmatiser** for forms MorphoBr lacks, **restricted to its non-ODbL sources** pending an owner decision (§Licence obligations) |
 | **UD Portuguese Bosque / PetroGold** | Gold lemmas in context | Bosque: news (Brazil and Portugal) [I]; PetroGold: oil-and-gas texts [I] | — | **CC BY-SA 4.0** [V, both LICENSE.txt files] | [V] | **Cross-check**: lemmatiser accuracy test set (§Checks) |
 | **SUBTLEX-PT-BR** (Tang 2012) | Word-form frequencies, Brazilian subtitles | OpenSubtitles.org | about 61.6M tokens, 136,147 types [I: from a search summary of the OSF wiki, not read myself] | **CC BY-NC-ND 4.0** [V, kevintang.org/code/ "License: CC BY-NC-ND 4.0", read through a fetch tool]; the OSF page could not be read (it rendered empty) | [V] for the licence line | **Cross-check internal only.** NonCommercial and NoDerivatives: never primary, never shipped |
 | **Linguateca AC/DC frequency lists** | Form **and lemma** frequency lists, lemmatised in context by the PALAVRAS parser; per corpus and "all corpora from Brazil" (9.3 MB forms, 16.5 MB lemmas) | Mostly written: news (NILC/São Carlos, CHAVE), Corpus Brasileiro, plus small spoken corpora (C-Oral-Brasil) | listed per corpus [V] | **No licence statement on the page** [V, read today]; treat as unknown | [V] page and list sizes; licence unknown | **Cross-check internal only** (lemma ranks for written Brazilian; the lemmatisation reference to compare ours against) |
@@ -80,6 +82,15 @@ https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt]. Applied to pt-BR:
 (e.g. "this form is verb 70%, preposition 30%") enter the build; whether those shares are
 Adapted Material of the model is doubtful but they end up inside the already CC BY-SA rank file
 either way, so no new obligation arises [I].
+
+**simplemma's ODbL data.** simplemma's data come from several sources, some under ODbL-1.0
+(the Měchura lemmatisation lists) [V-doc: the simplemma row of §Sources, read at its README]. ODbL is a share-alike
+licence for derived databases and is not the same licence as CC BY-SA 4.0; whether lemma
+assignments taken from ODbL lists can sit inside the CC BY-SA rank file (use B) without
+putting it under two incompatible share-alike terms is unresolved [I]. Until the owner
+decides (map judgement call 12): the fallback uses only simplemma's non-ODbL sources (CC BY
+4.0 Wikinflection and UniMorph data); any form lemmatised from ODbL data is kept out of the
+shipped file B (server-side ranking A only) or its lemma is assigned by hand.
 
 **Excluded from anything shipped or used commercially:** SUBTLEX-PT-BR (NC-ND) [V], Linguateca
 lists (licence unknown) [V for absence of a statement], Davies & Preto-Bay [V-doc]. They are used
@@ -160,8 +171,9 @@ plus a form-to-lemma map. Steps, in order:
      the words *o, a, e, é, à* [V computed: the only single letters in the top 400 are these
      five].
    - **Subtitle artefacts**: laughter and chat (*haha* 27,059, *kkk* 43,218, *rs* 19,129) and
-     subtitle credits [V computed for the ranks]; drop, keeping *kkk*/*rs* on a recognition list
-     for `giria-and-youth-language`.
+     subtitle credits [V computed for the ranks]; drop from the ranked lemma list, keeping the chat
+     tokens (*kkk*, *rs*, and *vc*, *tb*, *pq*, *blz* where present) on a list for
+     `informal-messages` (A2); slang proper goes to `giria-and-youth-language` (C1).
    - **Variety flag**: a form ranked far higher in the European list (`pt_full.txt`) than in
      the Brazilian one is flagged `pt-PT?` for review. The Brazilian file already prefers the
      Brazilian word (*ônibus* 1,283 vs *autocarro* 20,140; *celular* 994 vs *telemóvel*
@@ -251,6 +263,7 @@ the theme needs although they are rarer (e.g. *cotovelo* for `body-vocab`). Hand
 | A1 | `numbers-time`, `days-months-seasons`, `family-vocab`, `colors-vocab` | pinned (step 8) | 3 |
 | A1 | `food-drink-vocab`, `home-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab` | 1–2 | 3–4 |
 | A2 | `ficar-uses`, `saber-vs-conhecer` (single high-frequency verbs) | 1 | — |
+| A2 | `informal-messages` (register) | the chat-token list (step 7: *kkk*, *rs*, *vc*, *tb*, *pq*, *blz*), any band | — |
 | A2 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | 2–3 (ranks 501–2,000) | 4 |
 | B1 | `levar-trazer-ir-vir` | 1–2 | — |
 | B1 | `everyday-colloquial-br` | words flagged `colloquial` (step 6), any band ≤ 4 | 5 |

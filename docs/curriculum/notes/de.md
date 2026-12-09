@@ -2,7 +2,7 @@
 
 ```gate
 language: de
-concepts: 245
+concepts: 246
 written_by: workflow notes agents, 2026-12-09
 ```
 
@@ -19,6 +19,20 @@ named, [V-doc] taken from an Okiri doc, [V-att] attested in a named corpus, [I] 
 knowledge, not verified. No native speaker has checked this file; [I] claims should be reviewed
 before they are treated as settled. Target-language material is limited to labels, morphemes,
 function words and single forms; there are no invented example sentences.
+
+**Item kinds.** Teach-and-prove fields name items descriptively; a production prompt renders them
+with the app's item kinds only: `multipleChoice`, `fillBlank`, `trueFalse`, `translation`,
+`arrange`, `match`, `speaking`, `converse` [V-doc: `ios/Okiri/Models/FSRS.swift`,
+`LessonQuestion.swift`]. Mapping: sorting, labelling, matching and "match the variant" → `match`;
+tiles, bracket tiles and ordering → `arrange`; choose-the-form, mark-the-stress (options are the
+syllables), picture prompts, emoji-to-word, perspective pictures, map-following listening and
+listening discrimination → `multipleChoice` (with image or audio); typed fill-blank → `fillBlank`;
+transform → `fillBlank` or `translation`; Say-it → `speaking`; scene target → `converse`.
+
+**Pronunciation proof.** Until phoneme scoring exists (owner decision D8), mastery of a
+pronunciation concept is proved by a scored listening-discrimination item; Say-it gives feedback
+only, except where `phonology/de.md` says the error yields a different word in isolation
+[V-doc: `phonology/de.md` Scoring fields; review resolution 2026-12-09].
 
 ## A1
 
@@ -95,8 +109,8 @@ function words and single forms; there are no invented example sentences.
 ### `ja-nein-doch`
 - **Form:** Three answer words: *ja*, *nein*, and *doch*, which answers "yes" to a negative question or contradicts a negative statement.
 - **Use:** *doch* is obligatory where English uses a stressed "yes, I do": after a question containing *nicht* or *kein*, *ja* sounds wrong or confusing and *doch* asserts the positive.
-- **Pitfalls:** en, es, pt-BR, hi, zh-Hans speakers answer *ja* to a negative question. zh-Hans speakers may answer by agreeing with the proposition (*nein* meaning "right, not"), the reverse logic. fr speakers have *si*, a direct positive transfer.
-- **Teach and prove:** Answer-the-question items with negative prompts (choose *ja*, *nein*, *doch*), Say-it in dialogue. One productive use = *doch* used correctly to contradict a negative prompt.
+- **Pitfalls:** en, es, pt-BR, hi, zh-Hans speakers answer *ja* to a negative question. zh-Hans (and many hi) speakers use agreement logic: they answer *ja* ("right, I am not") to confirm a negative question, where German says *nein* (confirming) or *doch* (contradicting) [I]. fr speakers have *si*, a direct positive transfer.
+- **Teach and prove:** Answer-the-question items with negative prompts (choose *ja*, *nein*, *doch*), Say-it in dialogue. One productive use = *doch* used correctly to contradict a negative prompt; a second proof item checks *nein* used correctly to confirm a negative question (the case where the zh-Hans and hi transfer error shows).
 - **Sources:** PD A1 [I]; HW, answer particles [I]; fr *si* parallel [I].
 
 ### `nominative-accusative-case`
@@ -116,7 +130,7 @@ function words and single forms; there are no invented example sentences.
 ### `possessive-determiners-by-case`
 - **Form:** *mein*, *dein*, *sein* (his, its), *ihr* (her), *unser*, *euer* (drops the *e*: *eure*), *ihr* (their), *Ihr* (formal). Endings as *ein*/*kein*: no ending in masculine and neuter nominative, *-e* in feminine and plural, *-en* in masculine accusative.
 - **Use:** The stem shows the owner (*sein* for a masculine or neuter owner, *ihr* for a feminine or plural one); the ending shows the gender, number and case of the thing owned.
-- **Pitfalls:** es, pt-BR, fr speakers choose by the owned noun or use one form for his/her (*su*, *seu*, *son*) and confuse *sein* and *ihr*. en speakers choose correctly by owner but forget the endings. Writing *euere* or *unsere* inconsistently; *Ihr* without a capital.
+- **Pitfalls:** es, pt-BR, fr speakers choose by the owned noun or use one form for his/her (*su*, *seu*, *son*) and confuse *sein* and *ihr*. en speakers choose correctly by owner but forget the endings. *eure* is the usual form (*euere* accepted) and *unsere* is standard (*unsre* accepted): accept the variants in grading [I]; *Ihr* without a capital.
 - **Teach and prove:** Family-tree items choosing *sein*/*ihr*, typed fill-blank with endings. One productive use = a correct stem and ending in a free description.
 - **Sources:** PD grammar inventory A1, Possessivartikel [I]; `docs/curriculum/de.md` §5 [V-doc].
 
@@ -128,7 +142,7 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** PD grammar inventory A1, trennbare Verben [I]; DG, verb bracket [I].
 
 ### `modal-verb-final-infinitive`
-- **Form:** *können* (*kann*), *müssen* (*muss*), *wollen* (*will*), *möchte* (*möchtest*, *möchte*): singular forms change the vowel and have no ending in ich and er/sie/es. The infinitive goes to the end of the clause without *zu*.
+- **Form:** *können* (*kann*), *müssen* (*muss*), *wollen* (*will*) change the vowel in the singular; *möchte* (*möchtest*, *möchte*) keeps its vowel (it is itself a Konjunktiv II form of *mögen*, see `gern-and-moegen`); all four have no ending in ich and er/sie/es. The infinitive goes to the end of the clause without *zu*.
 - **Use:** Ability and possibility (*können*), necessity (*müssen*), will and intention (*wollen*), polite wish (*möchte*, the normal choice in shops). A modal may stand alone when the verb is obvious.
 - **Pitfalls:** *er kannt*, *er musst* (adding *-t*) by all learners. en speakers put the infinitive right after the modal and use *zu*. Using *will* (want) as English *will* (future) by en speakers. *wollen* sounds blunt in requests where *möchte* is expected.
 - **Teach and prove:** Bracket tiles, typed fill-blank of the modal and the final infinitive, Say-it in a shop scene. One productive use = a modal correctly inflected with the infinitive at the end.
@@ -177,7 +191,7 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** PD A1 Konnektoren [I]; DG, coordination [I]; RdR 2024 comma rules [I].
 
 ### `perfekt-haben-sein`
-- **Form:** Finite *haben* or *sein* in position 2 + past participle at the clause end. Regular participles *ge-* + stem + *-t* (*gemacht*, *gearbeitet*); frequent strong ones in *-en* often with vowel change (*gegessen*, *getrunken*, *gegangen*, *gefahren*, *geschlafen*, *gesehen*). *sein* with intransitive verbs of change of place or state (*gehen*, *fahren*, *kommen*, *aufstehen*, *werden*) and with *sein* and *bleiben*.
+- **Form:** Finite *haben* or *sein* in position 2 + past participle at the clause end. Regular participles *ge-* + stem + *-t* (*gemacht*, *gearbeitet*); frequent strong ones in *-en* often with vowel change (*gegessen*, *getrunken*, *gegangen*, *gefahren*, *geschlafen*, *gesehen*). *sein* with intransitive verbs of change of place or state (*gehen*, *fahren*, *kommen*, *fliegen*, *werden*) and with *sein* and *bleiben*.
 - **Use:** The normal spoken past for completed events, and the usual past in informal writing and messages.
 - **Pitfalls:** Wrong auxiliary: es, en, pt-BR, hi, zh-Hans speakers use *haben* for everything (one auxiliary in their languages, or none); fr speakers transfer the *être* list but use *sein* with reflexive verbs (German uses *haben*). pt-BR speakers read the Perfekt as repeated or ongoing (Portuguese *pretérito perfeito composto*). en speakers avoid it because it resembles the English present perfect, and overuse the Präteritum in speech. Participle placed next to the auxiliary.
 - **Teach and prove:** Choose the auxiliary, typed participle, transform present to Perfekt, Say-it about the weekend. One productive use = a Perfekt clause with correct auxiliary, participle form and end position in a free answer.
@@ -191,105 +205,105 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** PD A1 [I]; regional preference, `docs/curriculum/de.md` header (Variety) and `praeteritum-modals-and-spoken-past` [V-doc].
 
 ### `everyday-vocab`
-- **Form:** The core of the Goethe-Institut *Start Deutsch 1* word list (about 650 entries, roughly half for active use), top of the frequency band: people, objects, time words, function words. Each noun with article and plural.
+- **Form:** The core of the Goethe-Institut *Start Deutsch 1* word list (about 650 entries, roughly half for active use), top of the frequency band: people, objects, time words, function words. Each noun with article and plural. Band: bands 1–2 (ranks 1–1,000), only lemmas also in the Goethe Start Deutsch 1 or A2 list, rank-ordered inside that set; crime and violence words held back below B1 [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** All A1 situations: introductions, shopping, home, travel basics.
 - **Pitfalls:** Learning nouns without articles. False friends start here: *also* (so, therefore), *bekommen* (to receive), *Gift* (poison), *Handy* (mobile phone), *Chef* (boss) — en speakers above all. es, pt-BR, fr and hi speakers carry their own gender across to cognates.
 - **Teach and prove:** Picture-word matching, typed recall with article, Say-it. One productive use = a word recalled with its correct article in typing or speech.
 - **Sources:** Goethe-Institut, *Start Deutsch 1: Wortliste*, size as verified in `docs/curriculum/de.md` §3 [V-doc]; false-friend list from `docs/curriculum/de.md` §5 [V-doc].
 
 ### `numbers-time`
-- **Form:** 0–1,000,000; units before tens in 21–99 (*einundzwanzig*), written as one word; *eins* vs *ein*; *zwo* for *zwei* on the phone; *-zehn*, *-zig*, irregular *sechzehn*, *siebzehn*, *dreißig*. Prices: *Euro* and *Cent*, Swiss *Franken* and *Rappen*. Clock: 24-hour official time, informal *halb* (*halb drei* = 2:30), *Viertel vor*, *Viertel nach*, *vor*/*nach*. Ordinals in dates: *-te* to 19 with *erste*, *dritte*, *siebte* irregular, *-ste* from 20. Decimal comma.
+- **Form:** 0–1,000,000; units before tens in 21–99 (*einundzwanzig*), written as one word; *eins* vs *ein*; *zwo* for *zwei* on the phone; *-zehn*, *-zig*, irregular *sechzehn*, *siebzehn*, *dreißig*. Prices: *Euro* and *Cent*, Swiss *Franken* and *Rappen*. Clock: 24-hour official time, informal *halb* (*halb drei* = 2:30), *Viertel vor*, *Viertel nach*, *vor*/*nach*. Ordinals in dates: *-te* to 19 with *erste*, *dritte*, *siebte* (also *siebente*) and *achte* (not *achtte*) as the exceptions, *-ste* from 20 [I]; after *am*/*im* in dates the ordinal takes *-en* (*am dritten*), learnt as a chunk. Decimal comma. Band: hand-pinned closed set, taught whatever its rank [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Prices, phone numbers, timetables, appointments, dates of birth on forms.
-- **Pitfalls:** All groups reverse the order of units and tens when hearing or writing numbers. en, es, pt-BR, fr, hi speakers read *halb drei* as 3:30 (by analogy with *half three* or *tres y media*). Decimal point vs comma. *Viertel drei* and *dreiviertel drei* (regional, east and south) only for recognition.
+- **Pitfalls:** All groups reverse the order of units and tens when hearing or writing numbers. en, es, pt-BR, fr, hi speakers read *halb drei* as 3:30 (by analogy with *half three* or *tres y media*). Decimal point vs comma. *Viertel drei* and *dreiviertel drei* (regional, east and south) only for recognition [I]. The ordinal ending after *am* in dates (*am dritten*) left as *-e* by all learners.
 - **Teach and prove:** Listen-and-type numbers, clock-reading choose items, Say-it prices. One productive use = a number, price or time correctly typed from audio or said.
 - **Sources:** PD A1 Zahlen und Uhrzeit [I]; regional clock forms [I].
 
 ### `family-vocab`
-- **Form:** *Mutter*, *Vater*, *Eltern* (plural only), *Kind*, *Sohn*, *Tochter*, *Bruder*, *Schwester*, *Geschwister*, *Großeltern*, *Oma*, *Opa*, *Mann*, *Frau* (also husband, wife), *ledig*, *verheiratet*, *geschieden*; high frequency, *Start Deutsch 1* core.
+- **Form:** *Mutter*, *Vater*, *Eltern* (plural only), *Kind*, *Sohn*, *Tochter*, *Bruder*, *Schwester*, *Geschwister*, *Großeltern*, *Oma*, *Opa*, *Mann*, *Frau* (also husband, wife), *ledig*, *verheiratet*, *geschieden*; high frequency, *Start Deutsch 1* core. Band: topic list, rank-ordered inside the topic; words above rank 3,000 allowed (survival exception) [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Introductions, forms (*Familienstand*), describing one's family with possessives.
 - **Pitfalls:** *Mann*/*Frau* meaning husband/wife confuses en speakers; *Geschwister* has no exact equivalent in en. *Eltern* has no singular; *Verwandte* for relatives (not *Eltern*: es *parientes*, pt *parentes*, fr *parents* are false friends for es, pt-BR and fr speakers).
 - **Teach and prove:** Family-tree items, typed recall with articles, Say-it. One productive use = a family word with correct article or possessive in a free answer.
 - **Sources:** Goethe-Institut *Start Deutsch 1* topic list as cited in `docs/curriculum/de.md` §3 [V-doc]; false-friend note [I].
 
 ### `food-drink-vocab`
-- **Form:** Foods, drinks, meals (*Frühstück*, *Mittagessen*, *Abendessen*), menu words, packaging basics; Austrian and Swiss names recognised (e.g. *Erdäpfel*, *Paradeiser*, *Semmel*, *Marille* in Austria). A1 core, high frequency.
+- **Form:** Foods, drinks, meals (*Frühstück*, *Mittagessen*, *Abendessen*), menu words, packaging basics; Austrian and Swiss names recognised (e.g. *Erdäpfel*, *Paradeiser*, *Semmel*, *Marille* in Austria). A1 core, high frequency. Band: topic list, rank-ordered inside the topic; words above rank 3,000 allowed (survival exception) [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Menus, ordering, shopping lists.
 - **Pitfalls:** Gender traps: *die Butter*, *der Käse*, *das Brot*, *die Milch* differ from es/pt-BR/fr genders. *Getränk* is neuter. Uncountables (*Obst*, *Gemüse*) are singular.
 - **Teach and prove:** Menu reading, picture match, typed order with *möchte*. One productive use = a food or drink noun with the correct article in an order.
 - **Sources:** *Start Deutsch 1* [V-doc via `docs/curriculum/de.md` §3]; Austrian words, VWB [I].
 
 ### `home-vocab`
-- **Form:** Rooms (*Küche*, *Bad*, *Schlafzimmer*, *Wohnzimmer*), furniture (*Tisch*, *Stuhl*, *Bett*, *Schrank*, *Sofa*), household objects; many compounds with *-zimmer*. A1 core.
+- **Form:** Rooms (*Küche*, *Bad*, *Schlafzimmer*, *Wohnzimmer*), furniture (*Tisch*, *Stuhl*, *Bett*, *Schrank*, *Sofa*), household objects; many compounds with *-zimmer*. A1 core. Band: topic list, rank-ordered inside the topic; words above rank 3,000 allowed (survival exception) [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Describing a flat, *es gibt*, saying where things are.
 - **Pitfalls:** Compound gender from the head: all *-zimmer* compounds are neuter. *Wohnung* (flat) vs *Haus*; *Stock*/*Etage* counting (the *erster Stock* is the floor above the ground floor), confusing for en (American) and hi speakers.
 - **Teach and prove:** Floor-plan labelling, typed fill-blank with *es gibt*. One productive use = a home noun with correct article in a free description.
 - **Sources:** *Start Deutsch 1* [V-doc via `docs/curriculum/de.md` §3]; floor counting [I].
 
 ### `colors-vocab`
-- **Form:** *rot*, *blau*, *grün*, *gelb*, *schwarz*, *weiß*, *grau*, *braun*, *orange*, *rosa*, *lila*, *hell-*, *dunkel-*. At A1 only after *sein* (no endings).
+- **Form:** *rot*, *blau*, *grün*, *gelb*, *schwarz*, *weiß*, *grau*, *braun*, *orange*, *rosa*, *lila*, *hell-*, *dunkel-*. At A1 only after *sein* (no endings). Band: hand-pinned closed set, taught whatever its rank [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Describing clothes and objects; attributive colour adjectives with endings come at A2.
 - **Pitfalls:** Adding endings after *sein* (es, pt-BR, fr speakers who mark agreement). *rosa* and *lila* stay uninflected in the standard (inflected forms are colloquial). *blau* also means drunk in colloquial speech [I].
 - **Teach and prove:** Colour picture match, typed answer after *sein*. One productive use = a colour adjective used correctly after *sein*.
 - **Sources:** *Start Deutsch 1* [V-doc via `docs/curriculum/de.md` §3]; *rosa*/*lila* inflection, DG [I].
 
 ### `body-vocab`
-- **Form:** *Kopf*, *Auge* (pl. *Augen*), *Ohr*, *Nase*, *Mund*, *Zahn* (*Zähne*), *Hals*, *Arm*, *Hand* (*Hände*), *Bauch*, *Rücken*, *Bein*, *Fuß* (*Füße*), *Haar*; A1/A2 core.
+- **Form:** *Kopf*, *Auge* (pl. *Augen*), *Ohr*, *Nase*, *Mund*, *Zahn* (*Zähne*), *Hals*, *Arm*, *Hand* (*Hände*), *Bauch*, *Rücken*, *Bein*, *Fuß* (*Füße*), *Haar*; A1/A2 core. Band: topic list, rank-ordered inside the topic; words above rank 3,000 allowed (survival exception) [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Describing people, and health at A2 (`health-vocab`, pains with *-schmerzen* compounds).
 - **Pitfalls:** Gender traps (*das Auge*, *die Hand*, *der Fuß*). Plurals with umlaut. Body parts with a dative possessor rather than a possessive determiner come at A2/B1 (`dative-reflexives`); en speakers overuse possessives.
 - **Teach and prove:** Picture labelling with article and plural. One productive use = a body noun with correct article or plural.
 - **Sources:** *Start Deutsch 1* [V-doc via `docs/curriculum/de.md` §3]; dative possessor, HB [I].
 
 ### `clothing-vocab`
-- **Form:** *Hose* (singular in German), *Hemd*, *Jacke*, *Mantel*, *Kleid*, *Rock*, *Pullover*, *T-Shirt*, *Schuhe*, *Größe*; A1 core.
+- **Form:** *Hose* (singular in German), *Hemd*, *Jacke*, *Mantel*, *Kleid*, *Rock*, *Pullover*, *T-Shirt*, *Schuhe*, *Größe*; A1 core. Band: topic list, rank-ordered inside the topic; words above rank 3,000 allowed (survival exception) [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Shopping for clothes: sizes, colours, prices.
 - **Pitfalls:** *die Hose* and *die Brille* are singular where en has plurals (*trousers*, *glasses*). en speakers misread *Rock* and *Mantel*. Gender of loans (*das T-Shirt*, *der Pullover*).
 - **Teach and prove:** Shop scene with choose and typed items. One productive use = a clothing noun with correct article and number in a shop request.
 - **Sources:** *Start Deutsch 1* [V-doc via `docs/curriculum/de.md` §3]; singular *Hose* [I].
 
 ### `weather-vocab`
-- **Form:** *Sonne*, *Regen*, *Schnee*, *Wind*, *Wolke*, *Grad*; adjectives *sonnig*, *warm*, *kalt*, *heiß*; impersonal *es* with weather verbs (*es regnet*, *es schneit*); temperature with *Grad* (singular after numbers).
+- **Form:** *Sonne*, *Regen*, *Schnee*, *Wind*, *Wolke*, *Grad*; adjectives *sonnig*, *warm*, *kalt*, *heiß*; impersonal *es* with weather verbs (*es regnet*, *es schneit*); temperature with *Grad* (singular after numbers). Band: topic list, rank-ordered inside the topic; words above rank 3,000 allowed (survival exception) [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Small talk, weather reports, planning.
 - **Pitfalls:** es, pt-BR, hi speakers drop *es* (*regnet*). feeling cold is dative *mir* + *kalt* with *sein* (A2, `dative-verbs`); nominative *ich* + *kalt* + *sein*, transferred from en, es and pt-BR, describes a person's character or body temperature, not the feeling. *Grad* pluralised.
 - **Teach and prove:** Weather-map items, typed short answers. One productive use = a weather statement with impersonal *es* or a correct adjective.
 - **Sources:** PD A1 [I]; *Start Deutsch 1* [V-doc via `docs/curriculum/de.md` §3].
 
 ### `places-town-vocab`
-- **Form:** *Bahnhof*, *Haltestelle*, *Bank*, *Post*, *Apotheke*, *Supermarkt*, *Bäckerei*, *Kiosk*, *Rathaus*, *Krankenhaus*, *Kino*, *Schule*; sign words (*Eingang*, *Ausgang*, *geöffnet*, *geschlossen*). A1 core.
+- **Form:** *Bahnhof*, *Haltestelle*, *Bank*, *Post*, *Apotheke*, *Supermarkt*, *Bäckerei*, *Kiosk*, *Rathaus*, *Krankenhaus*, *Kino*, *Schule*; sign words (*Eingang*, *Ausgang*, *geöffnet*, *geschlossen*). A1 core. Band: topic list, rank-ordered inside the topic; words above rank 3,000 allowed (survival exception) [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Reading signs, asking the way, saying where one goes (*zum*, *zur*).
 - **Pitfalls:** *Bank* (bank or bench), *Kiosk* (small shop); *Apotheke* (pharmacy) vs *Drogerie* (toiletries). Gender drives *zum*/*zur* choice. fr *librairie* type false friends: *Bibliothek* is library, *Buchhandlung* bookshop.
 - **Teach and prove:** Sign recognition, map items, typed *zum*/*zur* + place. One productive use = a place noun with correct article or contraction.
 - **Sources:** *Start Deutsch 1* [V-doc via `docs/curriculum/de.md` §3]; false friends [I].
 
 ### `directions-vocab`
-- **Form:** *links*, *rechts*, *geradeaus*, *hier*, *da*, *dort*, *nah*, *weit*, *die erste/zweite Straße*, *über die Kreuzung*, *an der Ampel* (chunks); imperative verbs *gehen*, *fahren*, *abbiegen*.
+- **Form:** *links*, *rechts*, *geradeaus*, *hier*, *da*, *dort*, *nah*, *weit*, *die erste/zweite Straße*, *über die Kreuzung*, *an der Ampel* (chunks); imperative verbs *gehen*, *fahren*, *abbiegen*. Band: hand-pinned closed set, taught whatever its rank [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Asking for and giving the way (`imperative-forms`).
 - **Pitfalls:** *rechts*/*links* confusion in listening; the separable *abbiegen* prefix at the end. Ordinal *erste* endings mis-formed.
 - **Teach and prove:** Map-following listening items, Say-it giving directions. One productive use = a direction given with a correct imperative and direction word.
 - **Sources:** PD A1 [I].
 
 ### `jobs-vocab`
-- **Form:** Job titles with masculine base and feminine *-in* (plural *-innen*), sometimes with umlaut (*Arzt*/*Ärztin*); *Lehrer*/*Lehrerin*, *Verkäufer*/*Verkäuferin*, *Student*/*Studentin*; *Kaufmann*/*Kauffrau*. No article after *sein* or *werden* with a job.
+- **Form:** Job titles with masculine base and feminine *-in* (plural *-innen*), sometimes with umlaut (*Arzt*/*Ärztin*); *Lehrer*/*Lehrerin*, *Verkäufer*/*Verkäuferin*, *Student*/*Studentin*; *Kaufmann*/*Kauffrau*. No article after *sein* or *werden* with a job. Band: topic list, rank-ordered inside the topic; words above rank 3,000 allowed (survival exception) [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Introductions and forms. Gender-inclusive forms are treated later (`gender-inclusive-forms`).
 - **Pitfalls:** en speakers use only the masculine for women, and insert *ein* after *sein*. es, pt-BR, fr speakers insert an article less often (they also omit it) but mis-form the feminine. Forgetting umlaut in *Ärztin*.
 - **Teach and prove:** Choose masculine or feminine form, typed introduction. One productive use = a job title in the correct gender with no article after *sein*.
 - **Sources:** PD A1 [I]; feminine *-in* formation, DG word formation [I].
 
 ### `days-months-seasons`
-- **Form:** *Montag* … *Sonntag* (all masculine), months (masculine), seasons (masculine); with *am* (days, parts of the day) and *im* (months, seasons); *in der Nacht*. Adverbs *montags*, *morgens* (lower case). Austrian *Jänner* for *Januar* recognised.
+- **Form:** *Montag* … *Sonntag* (all masculine), months (masculine), seasons (masculine); with *am* (days, parts of the day) and *im* (months, seasons); *in der Nacht*. Adverbs *montags*, *morgens* (lower case). Austrian *Jänner* for *Januar* recognised. Band: hand-pinned closed set, taught whatever its rank [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Appointments, schedules, dates.
 - **Pitfalls:** Wrong preposition (*in Montag*: es, pt-BR, fr; *on* > *an* without contraction for en). Capitalising *montags* (en writers). *Samstag* vs northern *Sonnabend* (recognition).
 - **Teach and prove:** Calendar items, typed fill-blank with *am*/*im*. One productive use = a day, month or season with the right preposition.
 - **Sources:** PD A1 [I]; *Jänner* per `docs/curriculum/de.md` Variety [V-doc].
 
 ### `common-adjectives`
-- **Form:** Frequent adjectives in A1 lists: *gut*, *schlecht*, *groß*, *klein*, *neu*, *alt*, *jung*, *teuer*, *billig*, *schön*, *lang*, *kurz*, *richtig*, *falsch*. Only predicative (after *sein*) at A1, so no endings.
+- **Form:** Frequent adjectives in A1 lists: *gut*, *schlecht*, *groß*, *klein*, *neu*, *alt*, *jung*, *teuer*, *billig*, *schön*, *lang*, *kurz*, *richtig*, *falsch*. Only predicative (after *sein*) at A1, so no endings. Band: bands 1–2 (ranks 1–1,000), only lemmas also in the Goethe Start Deutsch 1 or A2 list, rank-ordered inside that set; crime and violence words held back below B1 [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Describing people, things, prices.
 - **Pitfalls:** Adding agreement endings after *sein* (es, pt-BR, fr, hi speakers). *billig* means cheap, can sound low-quality; *günstig* is neutral [I].
 - **Teach and prove:** Opposite pairs, typed descriptions after *sein*. One productive use = a predicative adjective without an ending, chosen for the meaning.
 - **Sources:** *Start Deutsch 1* [V-doc via `docs/curriculum/de.md` §3]; PD A1 [I].
 
 ### `common-verbs`
-- **Form:** The most frequent verbs (*sein*, *haben*, *werden*, *gehen*, *kommen*, *machen*, *sagen*, *geben*, *sehen*, *wissen*, *nehmen*, *essen*, *trinken*, *fahren*, *wohnen*, *arbeiten*, *kaufen* and separable *anrufen*, *einkaufen*, *aufstehen*); cards mark stem change and separability.
+- **Form:** The most frequent verbs (*sein*, *haben*, *werden*, *gehen*, *kommen*, *machen*, *sagen*, *geben*, *sehen*, *wissen*, *nehmen*, *essen*, *trinken*, *fahren*, *wohnen*, *arbeiten*, *kaufen* and separable *anrufen*, *einkaufen*, *aufstehen*); cards mark stem change and separability. Band: bands 1–2 (ranks 1–1,000), only lemmas also in the Goethe Start Deutsch 1 or A2 list, rank-ordered inside that set; crime and violence words held back below B1 [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** All A1 situations.
 - **Pitfalls:** *gehen* (on foot) vs *fahren* (by vehicle) for en, es, pt-BR, fr speakers (`confusable-verbs`); *wohnen* vs *leben*. Missing the stem change.
 - **Teach and prove:** Typed conjugation in context, picture-verb match. One productive use = a common verb correctly inflected in a free answer.
@@ -299,35 +313,35 @@ function words and single forms; there are no invented example sentences.
 - **Form:** Long tense vs short lax vowels: *a*, *e*, *i*, *o*, *u*, *ä*, *ö*, *ü*. Spelling cues: double consonant (*Bett*) or *ck*/*tz* after a short vowel; *h* (*Sohn*), *ie* (*Miete*), doubled vowel (*Meer*, *Boot*) after a long one; a single consonant before another vowel usually means long. Minimal pairs: *Staat*/*Stadt*, *Miete*/*Mitte*, *Ofen*/*offen*.
 - **Use:** Length distinguishes words, so it matters for intelligibility.
 - **Pitfalls:** es, pt-BR, fr, zh-Hans speakers have no phonemic length and produce all vowels at one length; en speakers have length tied to quality and diphthongise long *e* and *o*. hi has vowel length (positive transfer).
-- **Teach and prove:** Minimal-pair listening, sort-by-length, Say-it scored for length. One productive use = a correctly scored minimal-pair word in Say-it.
+- **Teach and prove:** Minimal-pair listening, sort-by-length, Say-it as feedback. Mastery = a scored listening-discrimination item (which word did you hear); a scored Say-it counts only for minimal pairs that yield a different word in isolation (*Miete*/*Mitte*), per `phonology/de.md` Scoring.
 - **Sources:** DA pronunciation dictionaries [I]; `docs/curriculum/de.md` §4 and §5 [V-doc]. Full notes in the phonology file.
 
 ### `umlauts`
 - **Form:** *ü* (long, short), *ö* (long, short) and *ä*; umlaut alternation in plurals (*Buch*/*Bücher*) and present stem changes (*fährt*); substitute spellings *ue*, *oe*, *ae* when umlauts are unavailable.
 - **Use:** Umlaut distinguishes words (*schon*/*schön*, *Mutter*/*Mütter*) and marks grammar (plural, Konjunktiv II: *hatte*/*hätte*).
 - **Pitfalls:** es, pt-BR, hi, en speakers replace *ü* with *u* or *i* and *ö* with *o* or *e*. zh-Hans speakers know *ü* from pinyin, but not *ö*. fr speakers have both (positive). Typing without umlauts loses meaning.
-- **Teach and prove:** Minimal-pair listening, Say-it, typed answers accepting *ue* substitutes. One productive use = a correctly scored umlaut word in Say-it.
+- **Teach and prove:** Minimal-pair listening, Say-it as feedback, typed answers accepting *ue* substitutes. Mastery = a scored listening-discrimination item; a scored Say-it counts only where the error yields another word in isolation (*schon*/*schön*), per `phonology/de.md` Scoring.
 - **Sources:** DA [I]; `docs/curriculum/de.md` §4–§5 [V-doc].
 
 ### `ich-and-ach-sounds`
-- **Form:** *ch* is palatal after front vowels, after *l*, *n*, *r* and in *-chen* (*ich*, *Milch*, *Mädchen*); velar/uvular after *a*, *o*, *u*, *au* (*ach*, *Buch*, *auch*). Final *-ig*: palatal in the northern standard, *k* in the south (both accepted). Initial *ch* in loans varies (*Chef* with *sch*, *Chor* with *k*).
+- **Form:** *ch* is palatal after front vowels, after *l*, *n*, *r* and in *-chen* (*ich*, *Milch*, *Mädchen*); velar/uvular after *a*, *o*, *u*, *au* (*ach*, *Buch*, *auch*). Final *-ig*: palatal in the northern standard, *k* in the south (both accepted). Only the suffix *-ig* takes the palatal: final *g* elsewhere is *k* (*Tag*), and the northern and central fricative for it is regional, recognised but not taught [V, secondary: WP "Standard German phonology", read 2026-12-09]. Initial *ch* in loans varies (*Chef* with *sch*, *Chor* with *k*).
 - **Use:** Phonetic; errors rarely change meaning but strongly mark an accent.
 - **Pitfalls:** en and fr speakers use *k* or *sch* for both. es speakers have the *ach* sound (*j*) but substitute it for *ich* too. zh-Hans: pinyin *x* and *h* are close (positive). hi: the *ach* sound from Urdu-origin words helps.
-- **Teach and prove:** Sort words by sound, Say-it scored. One productive use = a correctly scored *ich* or *ach* word.
+- **Teach and prove:** Sort words by sound, Say-it as feedback. Mastery = a scored listening-discrimination item; transcript matching cannot see the wrong allophone, so a scored Say-it counts only for *Kirche*/*Kirsche* type pairs in isolation (`phonology/de.md` Scoring).
 - **Sources:** DA [I]; `docs/curriculum/de.md` §4–§5 [V-doc].
 
 ### `final-devoicing`
 - **Form:** *b*, *d*, *g*, *s*, *v* are pronounced voiceless at the end of a word or syllable: *Hund* with *t*, *Tag* with *k*, *gelb* with *p*; voicing returns before a vowel (*Hunde*, *Tage*). Spelling keeps the voiced letter.
 - **Use:** Automatic; affects singular/plural pairs and compounds.
 - **Pitfalls:** en and fr speakers voice final consonants. pt-BR and zh-Hans speakers add a vowel after the final consonant. Spelling errors in the reverse direction (writing *t* for *d*).
-- **Teach and prove:** Listen to singular/plural pairs, Say-it scored. One productive use = a correctly devoiced word in Say-it.
+- **Teach and prove:** Listen to singular/plural pairs, Say-it as feedback. Mastery = a scored listening item (which ending did you hear, or devoiced vs voiced); final devoicing is invisible to transcript matching (`phonology/de.md` Scoring), so Say-it is not scored until D8.
 - **Sources:** DA [I]; `docs/curriculum/de.md` §4–§5 [V-doc].
 
 ### `uvular-and-vocalised-r`
 - **Form:** Before a vowel: uvular fricative or approximant (alveolar trill or tap accepted). After vowels in the syllable coda and in the ending *-er*: vocalised to an open central vowel (*Vater*, *wir*, *Uhr*).
 - **Use:** Vocalised *-er* vs *-e* carries grammatical information (*diese*/*dieser*), see `schwa-and-reduced-endings`.
-- **Pitfalls:** en speakers use the English approximant and pronounce coda *r* (US). es, pt-BR, hi speakers trill. fr speakers have the uvular *r* (positive) but must vocalise after vowels. zh-Hans speakers use the retroflex pinyin *r*.
-- **Teach and prove:** Listening for *-e*/*-er* endings, Say-it (alveolar not penalised). One productive use = a scored Say-it with audible *-er* vs *-e*.
+- **Pitfalls:** en speakers use the English approximant and pronounce coda *r* (US). es and hi speakers use a tap or trill; pt-BR speakers use a tap [ɾ] between vowels and [x]/[h] for the strong r, and pronounce coda r (tap, [h] or retroflex in some regions) rather than vocalising it [I]. fr speakers have the uvular *r* (positive) but must vocalise after vowels. zh-Hans speakers use the retroflex pinyin *r*.
+- **Teach and prove:** Listening for *-e*/*-er* endings, Say-it as feedback (alveolar not penalised). One productive use = a scored listening item telling *-e* from *-er* (transcript matching often repairs the ending from grammar, `phonology/de.md`).
 - **Sources:** DA [I]; `docs/curriculum/de.md` §4–§5 [V-doc].
 
 ### `sound-spelling-patterns`
@@ -341,7 +355,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** Native words stress the first stem syllable (*arbeiten*); separable prefixes are stressed (*anrufen*), inseparable ones are not (*bekommen*, *verstehen*); loan suffixes *-ion*, *-ieren*, *-ei*, *-tät*, *-ur* take the stress (*Information*, *studieren*, *Bäckerei*).
 - **Use:** Stress helps recognise words and separates separable from inseparable verbs.
 - **Pitfalls:** fr speakers stress the final syllable. es and pt-BR speakers stress the penultimate. en speakers stress loans the English way (*Information* on the third syllable). zh-Hans speakers map stress to tone.
-- **Teach and prove:** Mark-the-stress items, Say-it scored for stress. One productive use = correct stress in a scored Say-it.
+- **Teach and prove:** Mark-the-stress items, Say-it as feedback. Mastery = a correct mark-the-stress or stress-discrimination listening item; transcript matching almost never sees stress (`phonology/de.md` Scoring).
 - **Sources:** DA [I]; `docs/curriculum/de.md` §4–§5 [V-doc].
 
 ### `alphabet-and-spelling-aloud`
@@ -354,7 +368,7 @@ function words and single forms; there are no invented example sentences.
 ### `question-intonation`
 - **Form:** Rising final melody for yes/no questions and for statement-order questions; usually falling for neutral W-questions; rising W-questions sound friendly or are echo questions.
 - **Use:** A rise alone can turn a statement into a question in speech.
-- **Pitfalls:** en speakers rise on all W-questions; zh-Hans speakers use particles and tone rather than final pitch. Others transfer patterns broadly correctly [I].
+- **Pitfalls:** en: W-questions fall as in German (positive); the risk is uptalk on statements and over-rising on neutral W-questions in some varieties [I]. zh-Hans speakers use particles and tone rather than final pitch [I]. Others transfer patterns broadly correctly [I].
 - **Teach and prove:** Listening: statement or question? Say-it with intonation feedback (not scored, `docs/curriculum/de.md` §4). Productive use counted from scene items with a correct question form.
 - **Sources:** DA, intonation [I]; `docs/curriculum/de.md` §4 scoring notes [V-doc].
 
@@ -374,7 +388,7 @@ function words and single forms; there are no invented example sentences.
 
 ### `everyday-transactions`
 - **Form:** *ich möchte* / *ich hätte gern* (chunk) + accusative, the price chunks *was kostet* and *wie viel kostet*, *das macht* + amount at the till, *bar*, *mit Karte*, *zum Mitnehmen*, *Stück*, *noch etwas*.
-- **Use:** Shops, cafés, bakeries, kiosks; cash is still common.
+- **Use:** Shops, cafés, bakeries, kiosks; cash is still common [I].
 - **Pitfalls:** Bare imperatives or *ich will* sound rude (en speakers). Accusative *einen* forgotten. Price numbers inverted.
 - **Teach and prove:** Scene target: order and pay. One productive use = a successful order turn with *möchte* and a correct accusative.
 - **Sources:** CEFR via `docs/curriculum/can-do.md` [V-doc]; RC everyday domains [I].
@@ -394,18 +408,18 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** CEFR mediation via `docs/curriculum/can-do.md` [V-doc].
 
 ### `greetings-politeness`
-- **Form:** *Hallo*, *Guten Morgen/Tag/Abend*, *Gute Nacht*, *Tschüss*, *Auf Wiedersehen*, *Auf Wiederhören* (phone); regional *Moin* (north), *Grüß Gott*, *Servus* (south, Austria), *Grüezi*, *Salü*, *Ciao* (Switzerland) for recognition; *danke*, *bitte*, *Entschuldigung*, *Verzeihung*.
-- **Use:** Formality by setting: *Tschüss* and *Hallo* are informal to neutral; *Guten Tag* and *Auf Wiedersehen* formal. *bitte* also answers *danke*.
-- **Pitfalls:** *Gute Nacht* as an evening greeting (en, es, pt-BR speakers use it on arrival). *bitte* vs *danke* responses. Over-using *Hallo* in formal emails.
+- **Form:** *Hallo*, *Guten Morgen/Tag/Abend*, *Gute Nacht*, *Tschüss*, *Auf Wiedersehen*, *Auf Wiederhören* (phone); the exchange *Wie geht's?* / *Wie geht es Ihnen/dir?* and its answer with *mir* (*gut*, *danke*), taught as a fixed chunk with *mir* and *dir* as frozen forms (the dative system comes at A2, `personal-pronouns-acc-dat`); regional *Moin* (north), *Grüß Gott*, *Servus* (south, Austria), *Grüezi*, *Salü*, *Ciao* (Switzerland) for recognition; *danke*, *bitte*, *Entschuldigung*, *Verzeihung*.
+- **Use:** Formality by setting: *Tschüss* and *Hallo* are informal to neutral; *Guten Tag* and *Auf Wiedersehen* formal [I]. *bitte* also answers *danke* [I]. Austrian and Swiss greetings are recognised from text at A1 (reading and matching), since the feed holds AT/CH clips back until B1 (map A2 placement note) [V-doc].
+- **Pitfalls:** es and pt-BR speakers (*buenas noches*, *boa noite*) use *Gute Nacht* on arrival in the evening; German uses *Guten Abend* and keeps *Gute Nacht* for leave-taking [I]. *bitte* vs *danke* responses. Over-using *Hallo* in formal emails.
 - **Teach and prove:** Choose the greeting for a picture of a situation, Say-it. One productive use = a fitting greeting or leave-taking in a scene.
 - **Sources:** PD A1 [I]; regional greetings, VWB [I].
 
 ### `du-vs-sie`
 - **Form:** *du* (singular informal), *ihr* (plural informal), *Sie* (formal singular and plural, capitalised, verb in third-person plural: *Sie haben*). Address: first name with *du*; *Herr*/*Frau* + surname with *Sie*.
-- **Use:** *du* for family, friends, children, peers among young people and many workplaces and online communities; *Sie* for strangers, officials, service settings, older adults. The switch is offered (*duzen*, *siezen*), usually by the older or senior person.
-- **Pitfalls:** en speakers have no T/V and default to *du*. pt-BR speakers: *você* is informal in Brazil but takes third-person verbs, so learners mix forms. hi speakers map three levels onto two. fr speakers transfer well, but must use third-person plural verbs. zh-Hans *nín* is a partial positive transfer.
+- **Use:** *du* for family, friends, children, peers among young people and many workplaces and online communities; *Sie* for strangers, officials, service settings, older adults [I]. The switch is offered (*duzen*, *siezen*), usually by the older or senior person [I].
+- **Pitfalls:** en speakers have no T/V and default to *du*. es: *usted* takes the third person singular, so learners write *Sie* + *-t* (*Sie hat*); teach *Sie* + *-en* as the plural form; *tú*/*usted* norms vary by region, so teach the German social rule explicitly [I]. pt-BR speakers: *você* is informal in Brazil but takes third-person verbs, so learners mix forms. hi speakers map three levels onto two. fr speakers transfer well, but must use third-person plural verbs. zh-Hans *nín* is a partial positive transfer.
 - **Teach and prove:** Choose *du*/*Sie* for a situation card, transform between forms, scene targets in both. One productive use = a consistent, appropriate address form across a scene.
-- **Sources:** PD A1 [I]; `docs/curriculum/de.md` §5 (en, hi, pt-BR, fr, zh-Hans) [V-doc].
+- **Sources:** PD A1 [I]; `docs/curriculum/de.md` §5 (en, es, hi, pt-BR, fr, zh-Hans) [V-doc].
 
 ## A2
 
@@ -452,7 +466,7 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** PD A2 Wechselpräpositionen [I]; HB [I].
 
 ### `perfekt-participle-types`
-- **Form:** Separable verbs put *ge-* between prefix and stem (*eingekauft*, *angekommen*). Inseparable prefixes *be-*, *ver-*, *er-*, *ent-*, *zer-*, *ge-*, *miss-*, *emp-* take no *ge-* (*bezahlt*, *verstanden*). Verbs in *-ieren* take no *ge-* (*studiert*, *telefoniert*). Mixed verbs: *-t* ending with vowel change (*gebracht*, *gedacht*, *gewusst*, *gekannt*, *genannt*, *gerannt*).
+- **Form:** Separable verbs put *ge-* between prefix and stem (*eingekauft*, *angekommen*). Inseparable prefixes *be-*, *ver-*, *er-*, *ent-*, *zer-*, *ge-*, *miss-*, *emp-* take no *ge-* (*bezahlt*, *verstanden*). Verbs in *-ieren* take no *ge-* (*studiert*, *telefoniert*). Mixed verbs: *-t* ending with vowel change (*gebracht*, *gedacht*, *gewusst*, *gekannt*, *genannt*, *gerannt*). Strong participles in *-en* with stem-vowel change (*gesprochen*, *geschrieben*, *getroffen*, *geblieben*), learnt as principal parts in frequency order, ranks from `frequency/de.md` Lessons and feed [V-doc].
 - **Use:** All Perfekt and later passive forms depend on these participles.
 - **Pitfalls:** Over-generalising *ge-* (*gebezahlt*, *gestudiert*) for all learners; putting *ge-* before the separable prefix (*geeinkauft*). Mixed verbs given *-en* or regular forms.
 - **Teach and prove:** Sorting verbs by participle type, typed participle, transform present to Perfekt. One productive use = a correctly formed participle of a separable, inseparable or *-ieren* verb in a free answer.
@@ -483,7 +497,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** Comparative *-er*, superlative *am -(e)sten* (predicative) or *der/die/das -(e)ste* (attributive); umlaut in many one-syllable adjectives (*alt*, *älter*; *groß*, *größer*, *am größten*); irregular *gut*, *besser*, *am besten*; *viel*, *mehr*, *am meisten*; *gern*, *lieber*, *am liebsten*; *hoch*, *höher*; *nah*, *näher*, *am nächsten*. Comparison with *als* (unequal) and *so* ... *wie* (equal).
 - **Use:** Comparing prices, people, places.
 - **Pitfalls:** *mehr* + adjective (from es *más*, pt-BR *mais*, fr *plus*) instead of *-er*. *wie* for unequal comparison (common native error too; colloquial). en speakers forget the umlaut. *am* omitted.
-- **Teach and prove:** Compare-two-pictures items, typed forms, choose *als*/*wie*. One productive use = a correct comparative with *als* or a superlative in a free answer.
+- **Teach and prove:** Compare-two-pictures items, typed forms, choose *als*/*wie*; *lieber* for `likes-and-dislikes` is taught here. One productive use = a correct comparative with *als* or a superlative in a free answer.
 - **Sources:** PD A2 [I]; DG comparison [I].
 
 ### `reflexive-verbs`
@@ -564,70 +578,70 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** DG [I]; added in the completeness pass, `docs/curriculum/de.md` header [V-doc].
 
 ### `adjectives-as-adverbs`
-- **Form:** Most adjectives serve as manner adverbs unchanged, without ending or suffix; adverb comparison *gern*, *lieber*, *am liebsten*; *gut* as both. True adverbs: time (*heute*, *jetzt*, *bald*), frequency (*oft*, *manchmal*, *immer*, *nie*), place (*hier*, *dort*, *oben*); they sit in the middle field or position 1.
+- **Form:** Most adjectives serve as manner adverbs unchanged, without ending or suffix; *gut* as both (the comparison *gern*, *lieber*, *am liebsten* is owned by `comparative-superlative`). True adverbs: time (*heute*, *jetzt*, *bald*), frequency (*oft*, *manchmal*, *immer*, *nie*), place (*hier*, *dort*, *oben*); they sit in the middle field or position 1.
 - **Use:** Describing how something is done; frequency and time adverbs organise narration.
 - **Pitfalls:** en speakers look for an *-ly* equivalent; es, pt-BR, fr speakers for *-mente*/*-ment* (German *-weise* exists but is not general). Adding adjective endings to adverbs. *gut* vs *wohl*.
 - **Teach and prove:** Choose adjective or adverb position, typed description of how someone does something. One productive use = an adjective used correctly as an adverb or a frequency adverb correctly placed.
 - **Sources:** DG adverbs [I]; added in the completeness pass, `docs/curriculum/de.md` header [V-doc].
 
 ### `shopping-money-vocab`
-- **Form:** *Geld*, *Bargeld*, *Karte*, *Kasse*, *Quittung*, *Kassenbon*, *Angebot*, *Rabatt*, *Preis*, *teuer*, *günstig*, *Pfand*, *Tüte*, *Packung*, *Dose*; A2 band.
+- **Form:** *Geld*, *Bargeld*, *Karte*, *Kasse*, *Quittung*, *Kassenbon*, *Angebot*, *Rabatt*, *Preis*, *teuer*, *günstig*, *Pfand*, *Tüte*, *Packung*, *Dose*. Band: band 3 (ranks 1,001–2,000) primary, with review from 1–1,000; situational overflow (survival words, any rank) at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Shopping, supermarket checkout, markets; cash is still widely used, and bottle deposit (*Pfand*) is a common topic.
 - **Pitfalls:** *billig* vs *günstig* connotation; *Rezept* (prescription or recipe) vs *Quittung* (receipt): en and es speakers say *Rezept* for receipt. *Kasse* vs *Kassa* (Austrian) recognised.
 - **Teach and prove:** Supermarket scene, receipt reading. One productive use = a shopping noun used correctly in a transaction scene.
 - **Sources:** Goethe A2 word list (size not verified, `docs/curriculum/de.md` §3) [V-doc]; *Pfand* [I].
 
 ### `travel-transport-vocab`
-- **Form:** *Fahrkarte*/*Ticket*, *Gleis*, *Bahnsteig*, *Abfahrt*, *Ankunft*, *Verspätung*, *umsteigen*, *Anschluss*, *Haltestelle*, *Zug*, *Bus*, *U-Bahn*, *S-Bahn*, *Straßenbahn* (*Tram* in Switzerland and Austria); *mit* + dative for means.
+- **Form:** *Fahrkarte*/*Ticket*, *Gleis*, *Bahnsteig*, *Abfahrt*, *Ankunft*, *Verspätung*, *umsteigen*, *Anschluss*, *Haltestelle*, *Zug*, *Bus*, *U-Bahn*, *S-Bahn*, *Straßenbahn* (*Tram* in Switzerland and Austria); *mit* + dative for means. Band: band 3 (ranks 1,001–2,000) primary, with review from 1–1,000; situational overflow (survival words, any rank) at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Tickets, timetables, announcements, delays.
 - **Pitfalls:** *mit dem Zug* (not *im*) for all. Separable *umsteigen*, *einsteigen*, *aussteigen* placement. *Gleis* vs *Bahnsteig*. es and pt-BR speakers use *in* for means of transport.
 - **Teach and prove:** Departure-board reading, announcement listening, scene buying a ticket. One productive use = a transport noun with *mit* + dative or a correct separable travel verb.
 - **Sources:** Goethe A2 list [V-doc via `docs/curriculum/de.md` §3]; Swiss/Austrian variants VWB [I].
 
 ### `health-vocab`
-- **Form:** *krank*, *Schmerzen* (plural), *-schmerzen* compounds (*Kopfschmerzen*, *Bauchschmerzen*), *Fieber*, *Erkältung*, *Husten*, *Arzt*/*Ärztin*, *Termin*, *Praxis*, *Apotheke*, *Rezept*, *Krankmeldung*/*Krankschreibung*; dative of the person (*es tut* + dative + *weh*).
+- **Form:** *krank*, *Schmerzen* (plural), *-schmerzen* compounds (*Kopfschmerzen*, *Bauchschmerzen*), *Fieber*, *Erkältung*, *Husten*, *Arzt*/*Ärztin*, *Termin*, *Praxis*, *Apotheke*, *Rezept*, *Krankmeldung*/*Krankschreibung*; dative of the person (*es tut* + dative + *weh*). Band: band 3 (ranks 1,001–2,000) primary, with review from 1–1,000; situational overflow (survival words, any rank) at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Doctor's appointments, pharmacy, calling in sick.
 - **Pitfalls:** *Schmerzen* singular. *weh tun* with nominative person (en, es, pt-BR speakers). *Rezept* false friend for receipt. *Praxis* vs *Krankenhaus*.
 - **Teach and prove:** Doctor scene, typed symptom answers. One productive use = a health expression with correct dative or *-schmerzen* compound.
 - **Sources:** Goethe A2 list [V-doc via `docs/curriculum/de.md` §3]; RC health domain [I].
 
 ### `daily-routine-vocab`
-- **Form:** *aufstehen*, *sich waschen*, *sich anziehen*, *frühstücken*, *losgehen*, *einkaufen*, *kochen*, *fernsehen*, *ins Bett gehen*, *einschlafen*; clock and frequency words.
+- **Form:** *aufstehen*, *sich waschen*, *sich anziehen*, *frühstücken*, *losgehen*, *einkaufen*, *kochen*, *fernsehen*, *ins Bett gehen*, *einschlafen*; clock and frequency words. Band: band 3 (ranks 1,001–2,000) primary, with review from 1–1,000; situational overflow (survival words, any rank) at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Describing a typical day (present) and a past day (Perfekt).
 - **Pitfalls:** Separable prefix placement and reflexive pronoun omission (en). *sein*-Perfekt of *aufstehen*, *einschlafen*.
 - **Teach and prove:** Picture sequence ordering, typed day description. One productive use = a routine verb with correct separable or reflexive form.
 - **Sources:** PD A2 [I]; Goethe A2 list [V-doc via `docs/curriculum/de.md` §3].
 
 ### `leisure-sports-vocab`
-- **Form:** *Hobby*, *Freizeit*, *Verein*, *Sport treiben*, *Fußball spielen*, *schwimmen*, *wandern*, *Rad fahren*, *ins Kino gehen*, *Konzert*, *Mannschaft*.
+- **Form:** *Hobby*, *Freizeit*, *Verein*, *Sport treiben*, *Fußball spielen*, *schwimmen*, *wandern*, *Rad fahren*, *ins Kino gehen*, *Konzert*, *Mannschaft*. Band: band 3 (ranks 1,001–2,000) primary, with review from 1–1,000; situational overflow (survival words, any rank) at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Small talk, invitations, profiles; clubs (*Verein*) are a central social institution.
 - **Pitfalls:** *spielen* vs *machen* vs *treiben* collocations; *Rad fahren* spelling (separate). *Training* gender. en speakers say *gehen* for all activities.
 - **Teach and prove:** Collocation matching, typed hobby descriptions. One productive use = a leisure collocation used correctly.
 - **Sources:** Goethe A2 list [V-doc via `docs/curriculum/de.md` §3]; *Verein* culture [I].
 
 ### `describing-people`
-- **Form:** Appearance (*groß*, *klein*, *schlank*, *blond*, *Brille*, *Bart*, *lange/kurze Haare*) and character (*nett*, *freundlich*, *lustig*, *ruhig*, *fleißig*, *ehrlich*); attributive with endings.
+- **Form:** Appearance (*groß*, *klein*, *schlank*, *blond*, *Brille*, *Bart*, *lange/kurze Haare*) and character (*nett*, *freundlich*, *lustig*, *ruhig*, *fleißig*, *ehrlich*); attributive with endings. Band: band 3 (ranks 1,001–2,000) primary, with review from 1–1,000; situational overflow (survival words, any rank) at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Describing family, friends, people in pictures.
 - **Pitfalls:** *die Haare* plural where en uses uncountable *hair*. Adjective endings. *sympathisch* means likeable, not sympathetic (en false friend). *fleißig* vs *eifrig*.
 - **Teach and prove:** Picture description, typed adjective + noun. One productive use = a description with a correct attributive adjective ending.
 - **Sources:** Goethe A2 list [V-doc via `docs/curriculum/de.md` §3]; *sympathisch* false friend [I].
 
 ### `feelings-vocab`
-- **Form:** *froh*, *glücklich*, *traurig*, *müde*, *nervös*, *wütend*, *sauer*, *Angst haben*, *sich freuen*, *sich ärgern*, *sich langweilen*; dative states (*es geht* + dative).
+- **Form:** *froh*, *glücklich*, *traurig*, *müde*, *nervös*, *wütend*, *sauer*, *Angst haben*, *sich freuen*, *sich ärgern*, *sich langweilen*; dative states (*es geht* + dative). Band: band 3 (ranks 1,001–2,000) primary, with review from 1–1,000; situational overflow (survival words, any rank) at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Saying how one feels, reacting in messages.
 - **Pitfalls:** *glücklich* vs *froh* nuance; *Glück haben* = be lucky. Reflexive pronouns omitted (en). es and pt-BR *estar* + adjective mapped to *sein*, which is correct, but *Angst haben* with *sein*.
 - **Teach and prove:** Emoji-to-word matching, typed reactions. One productive use = a feeling expressed with correct verb frame.
 - **Sources:** Goethe A2 list [V-doc via `docs/curriculum/de.md` §3]; PD A2 [I].
 
 ### `nature-and-animals-vocab`
-- **Form:** *Berg*, *See* (der, lake) vs *die See* (sea), *Meer*, *Fluss*, *Wald*, *Baum*, *Blume*, *Tier*, *Hund*, *Katze*, *Vogel* (*Vögel*), *Pferd*; with plurals.
+- **Form:** *Berg*, *See* (der, lake) vs *die See* (sea), *Meer*, *Fluss*, *Wald*, *Baum*, *Blume*, *Tier*, *Hund*, *Katze*, *Vogel* (*Vögel*), *Pferd*; with plurals. Band: band 3 (ranks 1,001–2,000) primary, with review from 1–1,000; situational overflow (survival words, any rank) at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Describing places, holidays, the countryside.
 - **Pitfalls:** *der See*/*die See* gender distinguishes meaning. Plural umlauts. *Tier* vs English *deer* false friend.
 - **Teach and prove:** Picture match with plural, typed descriptions. One productive use = a nature noun with correct article and plural.
 - **Sources:** Goethe A2 list [V-doc via `docs/curriculum/de.md` §3]; *See* genders, DG [I].
 
 ### `confusable-verbs`
-- **Form:** *wissen* (a fact) vs *kennen* (a person, place, thing); *lernen* (study, learn) vs *studieren* (at university); *fragen* (ask a question) vs *bitten* (ask for); *gehen* (on foot) vs *fahren* (by vehicle); *bringen* (bring there) vs *holen* (fetch); *wohnen* (reside at an address) vs *leben* (live, be alive, live a life).
+- **Form:** *wissen* (a fact) vs *kennen* (a person, place, thing); *lernen* (study, learn) vs *studieren* (at university); *fragen* (ask a question) vs *bitten* (ask for); *gehen* (on foot) vs *fahren* (by vehicle); *bringen* (bring there) vs *holen* (fetch); *wohnen* (reside at an address) vs *leben* (live, be alive, live a life). Band: fixed pairs from the map, all within the top 2,000 forms [I] [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Choosing the precise verb; position and placing verbs are handled in `positional-verb-pairs`.
 - **Pitfalls:** es, pt-BR, fr have *saber*/*conocer*, *saber*/*conhecer*, *savoir*/*connaître* (positive transfer); en speakers use one verb (*know*, *ask*, *go*, *live*). *studieren* for school learning (en, es, pt-BR). *gehen* for travel by car or train (en, es, fr).
 - **Teach and prove:** Choose-the-verb in context, typed fill-blank. One productive use = a correct choice in a pair in a free answer.
@@ -637,7 +651,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** A glottal stop before vowel-initial words and stems, including after prefixes and in compounds (*be-achten*, *Ver-ein*), no linking across word boundaries.
 - **Use:** It marks word and morpheme boundaries and is a key feature of the German sound.
 - **Pitfalls:** fr speakers link (liaison/enchaînement), es and pt-BR speakers resyllabify across words. en speakers use it only sometimes. Reading compounds with the consonant linked across the boundary.
-- **Teach and prove:** Listening contrast, Say-it scored for presence of the onset. One productive use = a scored Say-it with correct hard onset.
+- **Teach and prove:** Listening contrast, Say-it as feedback. Mastery = a scored listening-discrimination item (*vereisen*/*verreisen* type); the onset is mostly invisible to transcript matching (`phonology/de.md` Scoring).
 - **Sources:** DA [I]; `docs/curriculum/de.md` §4–§5 (fr) [V-doc].
 
 ### `schwa-and-reduced-endings`
@@ -651,7 +665,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** *pf* (*Pferd*, *Apfel*), *z*/*tz* as *ts* (*Zeit*, *Katze*), clusters like *str*, *schr*, *pfl*, final *-rbst*, *-nfts*.
 - **Use:** Common in frequent words; inserted vowels hurt intelligibility.
 - **Pitfalls:** es, pt-BR and hi speakers insert a vowel before *sp*/*st* (*esp-*) or between consonants. zh-Hans speakers add vowels after final consonants. en speakers simplify *pf* to *f*. *z* read as *s* or English *z* by en, es, fr speakers.
-- **Teach and prove:** Say-it scored for no epenthetic vowel. One productive use = a scored Say-it of a cluster word.
+- **Teach and prove:** Listening discrimination of cluster and affricate words, Say-it as feedback. Mastery = a scored listening item, or a scored Say-it only where the error yields another word in isolation (*Pfund*/*Fund*, *Zoll*/*soll*) (`phonology/de.md` Scoring).
 - **Sources:** DA [I]; `docs/curriculum/de.md` §4–§5 [V-doc].
 
 ### `s-sounds`
@@ -660,6 +674,13 @@ function words and single forms; there are no invented example sentences.
 - **Pitfalls:** es speakers have no voiced *s*. Writing *ß* after short vowels (*muß*: old spelling) or *ss* after long ones. Thinking *ß* is a *B*. Swiss *ss* is not an error.
 - **Teach and prove:** Spelling choice *ß*/*ss*, listening for voiced *s* (not scored for region). One productive use = a correct *ß*/*ss* choice in a typed answer.
 - **Sources:** RdR *Amtliches Regelwerk* 2024 (version confirmed at rechtschreibrat.com, 9 December 2026) [V for the version; ß/ss rule content I]; `docs/curriculum/de.md` Variety [V-doc].
+
+### `aspirated-fortis-plosives`
+- **Form:** Fortis *p*, *t*, *k* aspirated at the start of a word or stressed syllable; lenis *b*, *d*, *g* unaspirated. Minimal pairs as single words: *Paar*/*Bar*, *Tank*/*Dank*, *Kasse*/*Gasse* [I]. Southern, Austrian and Swiss speakers aspirate little or not at all; their stops are accepted [V-doc: `phonology/de.md` Inventory, WP secondary].
+- **Use:** At the start of words the fortis/lenis contrast is heard mainly as aspiration, so it keeps frequent words apart [I].
+- **Pitfalls:** es, fr and pt-BR speakers produce unaspirated *p*, *t*, *k*, which German listeners hear as *b*, *d*, *g* [I]. hi speakers have phonemic aspiration (positive) but may breathe-voice *b*, *d*, *g* [I]. zh-Hans pinyin *p t k* vs *b d g* is an aspiration contrast (positive) [I]. en speakers aspirate as in English (positive).
+- **Teach and prove:** Minimal-pair listening (which word did you hear), Say-it as feedback. Mastery = a scored listening-discrimination item; Say-it is not scored until phoneme scoring (D8), except where the recogniser writes the other word in isolation (`phonology/de.md` Scoring). Excluded from level-up (D8).
+- **Sources:** DA [I]; `docs/curriculum/phonology/de.md` `aspirated-fortis-plosives` [V-doc]; added in the review resolution, `docs/curriculum/reviews/de.md` [V-doc].
 
 ### `everyday-connectors`
 - **Form:** *und*, *aber*, *oder*, *denn* (position 0), *weil*, *dass*, *wenn* (verb-final), *dann* (adverb in position 1, verb follows).
@@ -713,7 +734,7 @@ function words and single forms; there are no invented example sentences.
 ### `informal-messages`
 - **Form:** Openings *Hi*, *Hallo*, *Hey*, *Liebe*/*Lieber* + name; closings *LG* (*liebe Grüße*), *VG* (*viele Grüße*), *bis bald*, *bis dann*; abbreviations *lg*, *vlt* (*vielleicht*), *kp* (*kein Plan*) [I]; *du* lower case in messages (capital *Du* allowed in letters).
 - **Use:** Chats, notes and thank-you messages to friends.
-- **Pitfalls:** *Liebe*/*Lieber* agreement with the addressee's gender. Using *Sehr geehrte* in a chat or *LG* in a formal email.
+- **Pitfalls:** *Liebe*/*Lieber* agreement with the addressee's gender. Using *Sehr geehrte* in a chat or *LG* in a formal email. Chats often drop *ich*/*es* and auxiliaries, so a statement starts with the verb: recognise it, do not produce it in formal texts; full treatment in `topic-drop-and-ellipsis` (C1) [I].
 - **Teach and prove:** Write a short thank-you message; choose opening and closing. One productive use = a message with fitting opening and closing.
 - **Sources:** RdR on *du*/*Du* in letters [I]; abbreviations [I].
 
@@ -728,7 +749,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** Common Austrian and Swiss Standard German words for food (Austrian *Erdäpfel*, *Paradeiser*, *Topfen*, *Semmel*), months (*Jänner*), transport (*Tram*), everyday items (Swiss *Velo*, *Billett*), greetings (*Grüß Gott*, *Servus*, *Grüezi*).
 - **Use:** Recognition: these are standard words in their countries and are accepted in answers.
 - **Pitfalls:** Treating them as dialect or errors; over-using them in German-German contexts is fine but marked.
-- **Teach and prove:** Match the variant to the German German word; recognition only in practice, though answers using them are accepted. Productive use: not required.
+- **Teach and prove:** Match the variant to the German German word, as text items (reading and matching; no AT/CH audio before B1, map A2 note). Recognition only (answers using them are accepted); counts for level-up only after FE-21 (map §6 item 11).
 - **Sources:** VWB [I]; `docs/curriculum/de.md` Variety [V-doc].
 
 ## B1
@@ -755,9 +776,9 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** DG, schwache Maskulina [I]; PD B1 [I].
 
 ### `relative-clauses`
-- **Form:** Relative pronouns = definite article forms except dative plural *denen* (and genitive *dessen*, *deren*, recognised here, taught with `possessive-and-demonstrative-pronouns`). Gender and number from the antecedent; case from the role in the relative clause; finite verb last; commas around the clause. Preposition + relative pronoun (*mit dem*). *was* after *alles*, *nichts*, *etwas*, superlatives; *wo* for places (colloquial for times).
+- **Form:** Relative pronouns in the nominative, accusative and dative = definite article forms, except dative plural *denen*. Gender and number from the antecedent; case from the role in the relative clause; finite verb last; commas around the clause. Prepositional relatives (*mit dem*), genitive *dessen*/*deren*, *was* after *alles*/*nichts*/*etwas* and *wo* for places follow in `advanced-relative-clauses` (B2), as the map's coverage row g-relative-extended places them [V-doc].
 - **Use:** Defining and describing people and things; high frequency in writing.
-- **Pitfalls:** Taking the case from the antecedent (all). zh-Hans speakers put the modifier before the noun (Mandarin order). hi speakers use correlatives. en speakers omit the pronoun (*the man I saw*) and strand prepositions. es, pt-BR, fr speakers use one uninflected *que*.
+- **Pitfalls:** Taking the case from the antecedent (all). zh-Hans speakers put the modifier before the noun (Mandarin order). hi speakers use correlatives. en speakers omit the pronoun (*the man I saw*). es, pt-BR, fr speakers use one uninflected *que*.
 - **Teach and prove:** Combine-two-sentences transforms, choose-the-pronoun, typed fill-blank. One productive use = a relative clause with correct pronoun case and verb-final order in a free answer.
 - **Sources:** PD B1 [I]; HB relative clauses [I]; `docs/curriculum/de.md` §5 (zh-Hans, hi) [V-doc].
 
@@ -790,9 +811,9 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** PD B1 [I]; DG [I].
 
 ### `causal-concessive-subordinators`
-- **Form:** *obwohl* (concession), *da* (known reason, often fronted), *sodass* / *so* + adjective + *dass* (result); verb-final.
+- **Form:** *obwohl* (concession), *da* (known reason, often fronted), *sodass* / *so* + adjective + *dass* (result), *falls* (open condition, in case); verb-final.
 - **Use:** Formal-neutral reasoning and contrast; *trotzdem* is the adverb counterpart (`connector-adverbs-and-inversion`).
-- **Pitfalls:** *obwohl* vs *trotzdem* order mixed. *da* misread as "there". en speakers use *weil* everywhere.
+- **Pitfalls:** *obwohl* vs *trotzdem* order mixed. *da* misread as "there". en speakers use *weil* everywhere. *wenn* vs *falls* vs *ob*: en speakers use *wenn* for "whether" (German *ob*) [I].
 - **Teach and prove:** Choose the connector, join-the-clauses. One productive use = a correct *obwohl* or *sodass* clause.
 - **Sources:** PD B1 [I]; HB [I].
 
@@ -819,8 +840,8 @@ function words and single forms; there are no invented example sentences.
 
 ### `konjunktiv-ii-present`
 - **Form:** *würde* + infinitive for most verbs; own forms for *sein* (*wäre*), *haben* (*hätte*), modals (*könnte*, *müsste*, *dürfte*, *sollte*, *wollte*, *möchte*), and in writing a few strong verbs (*käme*, *ginge*, *wüsste*, *gäbe*, *bräuchte*).
-- **Use:** Unreal conditions with *wenn* (Konjunktiv II in both clauses), wishes (*wenn* ... *doch*, *ich wünschte*), advice (*an deiner Stelle*, *sollte*), polite requests. German does not use the subjunctive after *dass* in ordinary statements.
-- **Pitfalls:** es, pt-BR, fr speakers put an indicative (imperfect) in the *wenn* clause, or a subjunctive after *dass*. en speakers use *würde* in the *wenn* clause (common in speech, accepted) and mix *would* with *will*. Missing umlauts (*hatte*/*hätte*).
+- **Use:** Unreal conditions with *wenn* (Konjunktiv II in both clauses), wishes (*wenn* ... *doch*, *ich wünschte*), advice (*an deiner Stelle*, *sollte*), polite requests. German has no subjunctive triggered by emotion, wish or doubt after *dass*; Konjunktiv I after *dass* in reported speech comes at B2 (`konjunktiv-i-reported-speech`) [I].
+- **Pitfalls:** fr speakers put the imperfect indicative (*si* + imparfait) in the *wenn* clause; es and pt-BR speakers map their imperfect subjunctive (*si tuviera*, *se tivesse*) onto Präteritum forms and drop the umlaut (*hatte* for *hätte*); es, pt-BR and fr speakers may put a subjunctive after *dass* for emotion or wish [I]. en speakers use *würde* in the *wenn* clause (common in speech, accepted) and mix *would* with *will*. Missing umlauts (*hatte*/*hätte*).
 - **Teach and prove:** Transform real to unreal conditions, wish items, advice scenes. One productive use = a correct unreal condition or wish in a free answer.
 - **Sources:** PD B1 [I]; DG Konjunktiv II [I]; `docs/curriculum/de.md` §5 (es, fr) [V-doc].
 
@@ -902,7 +923,7 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** DG [I]; PD B1 [I].
 
 ### `possessive-and-demonstrative-pronouns`
-- **Form:** Standalone possessives with strong endings: *meiner*, *meine*, *meins* (*meines*); *einer*, *eine*, *eins*; *keiner*, *keine*, *keins*. Demonstrative *der*, *die*, *das* as pronouns, with genitive *dessen*, *deren* and dative plural *denen*; *derselbe*, *derjenige*; interrogatives *welcher* and *was für ein*.
+- **Form:** Standalone possessives with strong endings: *meiner*, *meine*, *meins* (*meines*); *einer*, *eine*, *eins*; *keiner*, *keine*, *keins*. Demonstrative *der*, *die*, *das* as pronouns, with genitive *dessen*, *deren* and dative plural *denen* (demonstrative use only here; their relative use is `advanced-relative-clauses`, B2); *derselbe*, *derjenige*; interrogatives *welcher* and *was für ein*.
 - **Use:** Avoiding repetition; demonstrative *der*/*die* in speech for emphasis or reference to people (colloquial for *er*/*sie*). *dessen*/*deren* resolve ambiguity.
 - **Pitfalls:** *mein* without ending standing alone (all). *welcher* vs *was für ein* (which vs what kind of). Demonstrative *der* for people can sound rude if stressed [I].
 - **Teach and prove:** Replace-the-noun transforms, choose-the-form. One productive use = a correct standalone possessive or *einer*/*keiner*.
@@ -930,42 +951,42 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** Rat für deutsche Rechtschreibung, *Amtliches Regelwerk* 2024, overview of changes, § 73 "Infinite Nebensätze (neue Regel)", rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024_UeberblickAenderungen.pdf, read 9 December 2026 [V]; other comma rules [I].
 
 ### `work-and-study-vocab`
-- **Form:** *Arbeit*, *Stelle*, *Job*, *Bewerbung*, *Lebenslauf*, *Vorstellungsgespräch*, *Ausbildung* (dual vocational training), *Praktikum*, *Gehalt*, *Kollege* (n-noun), *Grundschule*, *Gymnasium*, *Realschule*, *Gesamtschule*, *Universität*/*Hochschule*, *Abitur*; B1 band.
+- **Form:** *Arbeit*, *Stelle*, *Job*, *Bewerbung*, *Lebenslauf*, *Vorstellungsgespräch*, *Ausbildung* (dual vocational training), *Praktikum*, *Gehalt*, *Kollege* (n-noun), *Grundschule*, *Gymnasium*, *Realschule*, *Gesamtschule*, *Universität*/*Hochschule*, *Abitur*. Band: band 4 (ranks 2,001–3,000) primary; overflow 3,001–5,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Applications, describing work and education.
 - **Pitfalls:** *Gymnasium* (school) for en speakers; *Chef* (boss); *studieren* only for university; *Ausbildung* has no direct L1 equivalent. School-type names differ in Austria and Switzerland (*Matura*).
 - **Teach and prove:** CV reading, job-ad scenes, typed answers. One productive use = a work or study term used correctly in context.
 - **Sources:** Goethe-Zertifikat B1 word list (about 2,400 units, verified per `docs/curriculum/de.md` §3) [V-doc]; school types [I].
 
 ### `technology-internet-vocab`
-- **Form:** *Handy*, *Smartphone*, *Laptop*, *App*, *Konto*, *Passwort*, *herunterladen*/*downloaden*, *hochladen*, *WLAN*, *Akku*, *Link*, *E-Mail* (feminine; *das* in parts of the south and Austria [I]); loans take German verb morphology (*gepostet*, *gelikt*/*geliked*).
+- **Form:** *Handy*, *Smartphone*, *Laptop*, *App*, *Konto*, *Passwort*, *herunterladen*/*downloaden*, *hochladen*, *WLAN*, *Akku*, *Link*, *E-Mail* (feminine; *das* in parts of the south and Austria [I]); loans take German verb morphology (*gepostet*, *gelikt*/*geliked*). Band: band 4 (ranks 2,001–3,000) primary; overflow 3,001–5,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Devices, accounts, online services.
 - **Pitfalls:** Gender of English loans; *Handy* false friend; participle spelling of English verbs: the 2024 rules allow both *gelikt* and *geliked* in uninflected use.
 - **Teach and prove:** Device and app scenes, choose-the-article. One productive use = a tech noun with correct article or a loan verb with correct morphology.
 - **Sources:** Rat für deutsche Rechtschreibung 2024 overview (English verbs: *gelikt*/*geliked*), read 9 December 2026 [V]; B1 list [V-doc].
 
 ### `housing-vocab`
-- **Form:** *Miete*, *Kaltmiete*, *Warmmiete*, *Nebenkosten*, *Kaution*, *Vermieter*, *Mieter*, *WG* (*Wohngemeinschaft*), *Zimmer*, *qm*, *ZKB* (*Zimmer, Küche, Bad*), *Hausordnung*, *Nachbar*.
+- **Form:** *Miete*, *Kaltmiete*, *Warmmiete*, *Nebenkosten*, *Kaution*, *Vermieter*, *Mieter*, *WG* (*Wohngemeinschaft*), *Zimmer*, *qm*, *ZKB* (*Zimmer, Küche, Bad*), *Hausordnung*, *Nachbar*. Band: band 4 (ranks 2,001–3,000) primary; overflow 3,001–5,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Flat-hunting, rental ads, talking to landlords and neighbours.
 - **Pitfalls:** Ad abbreviations. *Kaution* vs en *caution*. *Nachbar* as n-noun (`n-declension`).
 - **Teach and prove:** Rental-ad reading, scene with a landlord. One productive use = a housing term used correctly in a scene.
 - **Sources:** B1 list [V-doc via `docs/curriculum/de.md` §3]; RC housing domain [I].
 
 ### `everyday-admin-vocab`
-- **Form:** *Anmeldung*, *Bürgeramt*, *Meldebescheinigung*, *Aufenthaltstitel*, *Krankenversicherung*, *Konto eröffnen*, *Formular*, *Antrag*, *Unterschrift*, *Frist*, *Bescheid*, *Termin*.
+- **Form:** *Anmeldung*, *Bürgeramt*, *Meldebescheinigung*, *Aufenthaltstitel*, *Krankenversicherung*, *Konto eröffnen*, *Formular*, *Antrag*, *Unterschrift*, *Frist*, *Bescheid*, *Termin*. Band: band 4 (ranks 2,001–3,000) primary; overflow 3,001–5,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Registering an address, permits, insurance, banks, official letters.
 - **Pitfalls:** Nominal style of official letters; *Termin* vs *Frist*; compound decoding.
 - **Teach and prove:** Reading official letters and forms, scene at an office. One productive use = a correctly completed form or admin request.
 - **Sources:** RC administrative domains [I]; B1 list [V-doc via `docs/curriculum/de.md` §3].
 
 ### `false-friends`
-- **Form:** Keyed by native language. en: *also*, *bekommen*, *Gift*, *eventuell*, *aktuell*, *Chef*, *Handy*, *sympathisch*, *Rock*, *Mantel*, *brav*. es: *Karte* (card, ticket, map; es *carta* is a letter), *Rente* (pension; es *renta* is income), *Konkurrenz* (competition), *eventuell* (possibly), *aktuell* (current). pt-BR: *eventuell*, *aktuell*, *Pasta* (paste; pt *pasta* is a folder), *Rente*. fr: *Bibliothek* (library) vs *librairie* (bookshop: *Buchhandlung*), *Parole* (slogan, password; fr *parole* is speech), *eventuell*, *aktuell*. hi learners who know English: the en list. zh-Hans: few true false friends; loanword traps are English-based.
+- **Form:** Keyed by native language. en: *also*, *bekommen*, *Gift*, *eventuell*, *aktuell*, *Chef*, *Handy*, *sympathisch*, *Rock*, *Mantel*, *brav*. es: *Karte* (card, ticket, map; es *carta* is a letter), *Rente* (pension; es *renta* is income), *Konkurrenz* (competition), *eventuell* (possibly), *aktuell* (current). pt-BR: *eventuell*, *aktuell*, *Rente*; and *Pasta* = pasta (the dish), *Zahnpasta* = toothpaste, while pt *pasta* also means folder (German *Ordner*, *Mappe*) [I]. fr: *Bibliothek* (library) vs *librairie* (bookshop: *Buchhandlung*), *Parole* (slogan, password; fr *parole* is speech), *eventuell*, *aktuell*. hi learners who know English: the en list. zh-Hans: few true false friends; loanword traps are English-based. Band: pairs chosen among ranks 1–5,000, keyed by native language [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Avoiding meaning errors in reading and production.
 - **Pitfalls:** As listed, by native language.
 - **Teach and prove:** Per-native-language decks; meaning-choice items. One productive use = a false friend used in its German meaning in a free answer.
 - **Sources:** en list from `docs/curriculum/de.md` §5 [V-doc]; other entries [I] (verify each against a dictionary before content).
 
 ### `separable-prefix-meanings`
-- **Form:** *an-* (contact, start: *anfangen*, *anmachen*), *auf-* (open, up: *aufmachen*, *aufstehen*), *aus-* (out, off: *ausmachen*, *aussteigen*), *ein-* (in: *einsteigen*), *mit-* (along: *mitkommen*), *vor-* (before, forward: *vorbereiten*), *zu-* (closed, towards: *zumachen*), *ab-* (away, off: *abfahren*), *zurück-*, *weg-*, *los-*.
+- **Form:** *an-* (contact, start: *anfangen*, *anmachen*), *auf-* (open, up: *aufmachen*, *aufstehen*), *aus-* (out, off: *ausmachen*, *aussteigen*), *ein-* (in: *einsteigen*), *mit-* (along: *mitkommen*), *vor-* (before, forward: *vorbereiten*), *zu-* (closed, towards: *zumachen*), *ab-* (away, off: *abfahren*), *zurück-*, *weg-*, *los-*. Band: the separable verbs of ranks 1–3,000, grouped by particle [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Guessing meanings of unknown separable verbs.
 - **Pitfalls:** Over-literal guesses (*aufhören* = stop). Confusing separable and inseparable homographs (*übersetzen*, `variable-prefix-stress` B2).
 - **Teach and prove:** Prefix-meaning matching, guess-the-verb reading. One productive use = a correct prefix chosen for a meaning in a free answer.
@@ -1094,7 +1115,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** Swiss *ss* for *ß*; Perfekt with *sein* for *stehen*, *liegen*, *sitzen*; lexical variants (VWB); southern pronunciations (voiceless *s*, *-ig* as *k*, alveolar *r*).
 - **Use:** Recognition and acceptance in grading; not production targets.
 - **Pitfalls:** Marking these as errors; treating them as dialect.
-- **Teach and prove:** Recognition items; the grader accepts these forms. Recognition only (accepted in answers).
+- **Teach and prove:** Recognition items; the grader accepts these forms. Recognition only (accepted in answers); counts for level-up only after FE-21 (map §6 item 11).
 - **Sources:** VWB [I]; Ammon 1995 [I]; `docs/curriculum/de.md` Variety [V-doc].
 
 ## B2
@@ -1226,7 +1247,7 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** Duden vol. 4, Infinitivkonstruktionen [I]; Rat für deutsche Rechtschreibung, press release of 3 July 2024 on the updated Amtliches Regelwerk (comma with infinitive groups), https://www.rechtschreibrat.com/DOX/RfdR_PM_2024-07-03_Aktualisierung_Regelwerk.pdf [V], read 2026-12-09.
 
 ### `verb-first-conditionals`
-- **Form:** The condition clause starts with the finite verb (no *wenn*): present indicative, Konjunktiv II (*wäre*, *hätte*), or *sollte* for an unlikely condition; the main clause that follows often starts with *so* or *dann*, followed by its finite verb.
+- **Form:** Formal conditional connectors *sofern* (verb-final) and *es sei denn* (unless). The condition clause starts with the finite verb (no *wenn*): present indicative, Konjunktiv II (*wäre*, *hätte*), or *sollte* for an unlikely condition; the main clause that follows often starts with *so* or *dann*, followed by its finite verb.
 - **Use:** Formal, written and legal German (contracts, instructions, terms and conditions), and some fixed spoken uses. Equivalent in meaning to *wenn*-clauses.
 - **Pitfalls:** Read as a yes-no question (all learners; punctuation and the following clause disambiguate). English speakers know "Had I known" and "Should you" and over-restrict the pattern to those verbs. es, pt-BR, zh and hi speakers have no parallel and need explicit recognition practice.
 - **Teach and prove:** Recognition first (condition or question), transform *wenn*-clause into verb-first, choose-the-form with *sollte*. One productive use: a correct verb-first condition with the right main-clause word order.
@@ -1254,35 +1275,35 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** Duden vol. 4, Verlaufsform (am-Progressiv) [I]; map `de.md` §5 English notes [V-doc].
 
 ### `news-and-media-vocab`
-- **Form:** Word field of broadcast and press: *Nachrichten* (plural for the news), *Meldung*, *Bericht*, *Schlagzeile*, *Sendung*, *Rundfunk*, *Sender*, *Zeitung* vs *Zeitschrift*, *Korrespondent*, *Quelle*, *Pressemitteilung*, *Agentur*, the verbs *berichten*, *melden*, *senden*, *ausstrahlen*; the public broadcasters (ARD, ZDF, ORF, SRF) as names. Frequency band: mostly within ranks 3,001–5,000 of the map's receptive targets (B2 cumulative ~5,000) [V-doc].
+- **Form:** Word field of broadcast and press: *Nachrichten* (plural for the news), *Meldung*, *Bericht*, *Schlagzeile*, *Sendung*, *Rundfunk*, *Sender*, *Zeitung* vs *Zeitschrift*, *Korrespondent*, *Quelle*, *Pressemitteilung*, *Agentur*, the verbs *berichten*, *melden*, *senden*, *ausstrahlen*; the public broadcasters (ARD, ZDF, ORF, SRF) as names. Band: primary ranks 3,001–5,000; overflow 5,001–8,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Reading and listening to news (feed at B2 is normal-speed news), relaying reports (`relaying-detailed-arguments`).
 - **Pitfalls:** *aktuell* (current, not actual) and *eventuell* (possibly) are false friends for English, Spanish, Portuguese and French speakers. *die Nachricht* vs *die Nachrichten*. *Zeitung* (newspaper) vs *Zeitschrift* (magazine). Gender traps: *der Bericht*, *die Meldung*, *das Interview*.
 - **Teach and prove:** Matching, gloss-in-context from feed clips, typed recall with article. One productive use: an active recall of a field word with its article, or its correct use in a news summary.
 - **Sources:** CEFR Companion Volume B2 reception descriptors via `can-do.md` [V-doc]; map `de.md` §3 bands [V-doc]; word choice [I].
 
 ### `society-politics-vocab`
-- **Form:** *Bundestag*, *Bundesrat*, *Bundeskanzler(in)*, *Bundespräsident(in)*, *Bundesland*, *Landtag*, *Nationalrat* (AT and CH), *Gemeinde*, *Partei*, *Wahl*, *wählen*, *Abgeordnete* (adjectival noun), *Koalition*, *Opposition*, *Gesetz*, *Volksabstimmung*, *Einbürgerung*, *Aufenthalt*, *Asyl*, *Rente*, *Gleichberechtigung*. Band: ranks ~3,000–5,000 [V-doc map §3].
+- **Form:** *Bundestag*, *Bundesrat*, *Bundeskanzler(in)*, *Bundespräsident(in)*, *Bundesland*, *Landtag*, *Nationalrat* (AT and CH), *Gemeinde*, *Partei*, *Wahl*, *wählen*, *Abgeordnete* (adjectival noun), *Koalition*, *Opposition*, *Gesetz*, *Volksabstimmung*, *Einbürgerung*, *Aufenthalt*, *Asyl*, *Rente*, *Gleichberechtigung*. Band: primary ranks 3,001–5,000; overflow 5,001–8,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** News, the Orientierungskurs topics of the integration course, discussion of social questions.
 - **Pitfalls:** The Swiss *Bundesrat* is the federal government (executive), while the German *Bundesrat* is the chamber of the Länder [I]; teach by country. *Abgeordnete* takes adjective endings (*ein Abgeordneter*). *Politik* covers both "politics" and "policy" for English speakers. Hindi and Chinese speakers need the federal structure explained.
 - **Teach and prove:** Matching institution to country, gloss in context, typed recall with article. One productive use: correct use of an institution or process word with its article in an explanation.
 - **Sources:** BAMF Rahmencurriculum and Orientierungskurs [I]; Variantenwörterbuch for national institution terms [I]; map `de.md` B2 table [V-doc].
 
 ### `business-and-economy-vocab`
-- **Form:** *Unternehmen*, *Firma*, *Betrieb*, *Arbeitgeber*, *Arbeitnehmer*, *Gehalt* vs *Lohn*, *Umsatz*, *Gewinn*, *Verlust*, *Aktie*, *Börse*, *Steuer*, *Konkurrenz*, *Wirtschaft*, *Handel*, *Arbeitslosigkeit*, *Milliarde*, *Billion*. Band: ~3,000–5,000 [V-doc map §3].
+- **Form:** *Unternehmen*, *Firma*, *Betrieb*, *Arbeitgeber*, *Arbeitnehmer*, *Gehalt* vs *Lohn*, *Umsatz*, *Gewinn*, *Verlust*, *Aktie*, *Börse*, *Steuer*, *Konkurrenz*, *Wirtschaft*, *Handel*, *Arbeitslosigkeit*, *Milliarde*, *Billion*. Band: primary ranks 3,001–5,000; overflow 5,001–8,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Work, the labour market and business news.
 - **Pitfalls:** *Billion* is a million million (English "trillion"); English "billion" is *Milliarde* (English and pt-BR speakers; pt-BR *bilhão* also means 10^9) [I]. *Chef* means boss (fr, en). *die Steuer* (tax) vs *das Steuer* (steering wheel). *Gehalt* (salary) vs *Lohn* (wage). Decimal comma and thousands point in figures (en, zh, hi speakers).
 - **Teach and prove:** Matching, number reading items (*Milliarde*, decimal comma), typed recall with article. One productive use: correct use of a field word or a large number in a summary.
 - **Sources:** CEFR B2 via `can-do.md` [V-doc]; word choice and number terms [I].
 
 ### `science-environment-vocab`
-- **Form:** *Klimawandel*, *Erderwärmung*, *Treibhausgas*, *erneuerbare Energien*, *Energiewende*, *Strom*, *Müll*/*Abfall*, *Mülltrennung*, *Pfand*, *Umweltschutz*, *Forschung*, *Studie*, *Ergebnis*, *Wissenschaftler(in)*, *Impfung*, *künstliche Intelligenz*. Band: ~3,000–5,000, many as transparent compounds (map §3 compound rule) [V-doc].
+- **Form:** *Klimawandel*, *Erderwärmung*, *Treibhausgas*, *erneuerbare Energien*, *Energiewende*, *Strom*, *Müll*/*Abfall*, *Mülltrennung*, *Pfand*, *Umweltschutz*, *Forschung*, *Studie*, *Ergebnis*, *Wissenschaftler(in)*, *Impfung*, *künstliche Intelligenz*. Band: primary ranks 3,001–5,000, overflow 5,001–8,000 at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed]; many as transparent compounds (map §3 compound rule) [V-doc].
 - **Use:** News, explainers and debate on climate, energy, health and technology.
 - **Pitfalls:** *Studie* (study, paper) vs *Studium* (university studies). *das Klima* (neuter). Compound parsing (all learners; the last element sets gender and meaning). *Pfand* (deposit) is culture-specific and needs explanation for every native group.
 - **Teach and prove:** Compound splitting items, gloss in context, typed recall. One productive use: correct use of a field word with article in a summary or opinion.
 - **Sources:** CEFR B2 via `can-do.md` [V-doc]; map `de.md` §3 compound rule [V-doc]; word choice [I].
 
 ### `arts-culture-vocab`
-- **Form:** *Roman*, *Erzählung*, *Novelle*, *Gedicht*, *Theaterstück*, *Aufführung*, *Vorstellung*, *Ausstellung*, *Regisseur(in)*, *Dirigent(in)*, *Kritik*, *Rezension*, *Bühne*, *Darsteller(in)*, *spannend*, *gelungen*. Band: ~3,000–5,000 [V-doc map §3].
+- **Form:** *Roman*, *Erzählung*, *Novelle*, *Gedicht*, *Theaterstück*, *Aufführung*, *Vorstellung*, *Ausstellung*, *Regisseur(in)*, *Dirigent(in)*, *Kritik*, *Rezension*, *Bühne*, *Darsteller(in)*, *spannend*, *gelungen*. Band: primary ranks 3,001–5,000; overflow 5,001–8,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Talking about books, film, music and theatre; reading and writing reviews (`genre-conventions` later).
 - **Pitfalls:** *Novelle* is a novella, not a novel (es *novela*, pt *novela*, en "novel"); *Roman* is the novel (positive for fr *roman*). *Regisseur* is the film or stage director, *Dirigent* the conductor. *Vorstellung* (performance, also idea, introduction). *Kritik* means review as well as criticism.
 - **Teach and prove:** Matching, gloss in context, typed recall. One productive use: a field word used correctly in a short review answer.
@@ -1473,7 +1494,7 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** Duden vol. 4, Verbalkomplex [I].
 
 ### `academic-lexicon`
-- **Form:** General academic vocabulary: Latinate loans (*analysieren*, *Hypothese*, *These*, *relevant*, *Aspekt*, *Faktor*, *Phänomen*) and native equivalents (*untersuchen*, *Untersuchung*, *Erkenntnis*, *Ansatz*, *Befund*, *Voraussetzung*, *Zusammenhang*, *darlegen*, *erörtern*). Band: ranks ~5,001–8,000 of the receptive targets [V-doc map §3].
+- **Form:** General academic vocabulary: Latinate loans (*analysieren*, *Hypothese*, *These*, *relevant*, *Aspekt*, *Faktor*, *Phänomen*) and native equivalents (*untersuchen*, *Untersuchung*, *Erkenntnis*, *Ansatz*, *Befund*, *Voraussetzung*, *Zusammenhang*, *darlegen*, *erörtern*). Band: primary ranks 5,001–8,000; overflow 8,001–12,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Lectures, essays, reports; the Goethe C1 tasks [I].
 - **Pitfalls:** False friends for English, es, pt-BR and fr speakers: *konsequent* (consistent), *sensibel* (sensitive), *eventuell* (possibly), *aktuell* (current), *Konkurrenz* (competition), *Argument* in its everyday sense. Overuse of Latinate words where native words are more natural.
 - **Teach and prove:** Matching Latinate to native equivalents, gloss in context, typed recall. One productive use: correct use of a field word in an academic written answer.
@@ -1511,7 +1532,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** Austrian and Swiss Standard German features: final *-ig* as [ɪk], voiceless *s* before vowels, alveolar or uvular *r*, initial *ch* as [k] in words like *Chemie* (south, AT, CH), Swiss [x] after front vowels where Germany has [ç], less aspiration and lenis stops, loanword stress (Austrian final stress in *Kaffee*, Swiss initial stress in *Büro*) [I].
 - **Use:** Following Austrian and Swiss news, series and speakers; graded as accepted, never as an error (map variety policy).
 - **Pitfalls:** Treating these forms as mistakes or as dialect (all learners). Learners from all groups need exposure; English speakers notice the *r* and aspiration differences first.
-- **Teach and prove:** Listen-and-identify the variety, matching variant to Bundesdeutsch form. Excluded from level-up (D8).
+- **Teach and prove:** Listen-and-identify the variety, matching variant to Bundesdeutsch form. Recognition only; excluded from level-up (D8).
 - **Sources:** Krech et al., *Deutsches Aussprachewörterbuch*, Austrian and Swiss sections [I]; Variantenwörterbuch [I]; map `de.md` variety policy [V-doc].
 
 ### `modal-particle-combinations`
@@ -1600,9 +1621,9 @@ function words and single forms; there are no invented example sentences.
 
 ### `strong-language-awareness`
 - **Form:** Swear words and insults by strength (scatological ones are the commonest mild swearwords in German [I]), taboo and slur categories, the legal offence of insult (*Beleidigung*) [I].
-- **Use:** Recognising strength in films and conversation; not producing it.
+- **Use:** Recognising strength in films and conversation; not producing it [I].
 - **Pitfalls:** Underestimating strength (all learners); translating native swearing directly. Insulting a police officer or official can be a punishable offence in Germany [I].
-- **Teach and prove:** Rank-by-strength and recognition items; no production. One productive use: correctly rating the strength of a heard expression (recognition task counted for this register concept).
+- **Teach and prove:** Rank-by-strength and recognition items; no production. Recognition only; counts for level-up only after FE-21, or, if the owner prefers, with a register-choice proof (replace a taboo word with a neutral one) (map §6 item 11).
 - **Sources:** CEFR C1 via `can-do.md` [V-doc]; legal note [I].
 
 ### `literary-and-journalistic-register`
@@ -1616,7 +1637,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** Dialect areas: Low German (no High German consonant shift: *Water*, *maken*), Central German (e.g. Hessian, Saxon, Rhenish), Upper German (Bavarian-Austrian, Alemannic including Swiss German, Swabian) [I]; Swiss diglossia: Swiss German dialects spoken in nearly all spoken settings, Standard German written and in formal broadcast [I]; greetings as single forms (*Moin*, *Servus*, *Grüezi*).
 - **Use:** Recognising which area a clip comes from and following it with standard subtitles; never producing dialect.
 - **Pitfalls:** Calling Austrian or Swiss Standard German "dialect" (all learners); treating Swiss German as easy for standard learners. Learners may imitate dialect forms in standard speech.
-- **Teach and prove:** Identify-the-area listening items, match dialect form to standard form, mediation (retell the clip in standard German). One productive use: retelling a dialect clip's content in standard German; dialect itself is recognition only (the map description does not carry the "recognition only" suffix; see the return note).
+- **Teach and prove:** Identify-the-area listening items, match dialect form to standard form, mediation (retell the clip in standard German). Recognition only (the map description ends "recognition only"); the retelling of a dialect clip in standard German is mediation practice, not the mastery proof; counts for level-up only after FE-21 (map §6 item 11).
 - **Sources:** Variantenwörterbuch [I]; Ammon 1995 [I]; map `de.md` variety policy [V-doc].
 
 ### `amtsdeutsch`
@@ -1657,7 +1678,7 @@ function words and single forms; there are no invented example sentences.
 - **Sources:** CEFR C2 via `can-do.md` [V-doc]; historical semantics [I].
 
 ### `rare-and-literary-lexicon`
-- **Form:** Rare, literary and dated words: *gewahr werden*, *alsbald*, *fürwahr*, *Antlitz*, *Odem*, *gleichwohl*, *mithin*, *ob* as an archaic preposition. Band: ranks ~8,000–12,000+ [V-doc map §3].
+- **Form:** Rare, literary and dated words: *gewahr werden*, *alsbald*, *fürwahr*, *Antlitz*, *Odem*, *gleichwohl*, *mithin*, *ob* as an archaic preposition. Band: ranks 8,001–12,000 and the open band above [V-doc: `frequency/de.md` Lessons and feed].
 - **Use:** Reading literature and essays.
 - **Pitfalls:** Using them in modern speech (sounds ironic or archaic).
 - **Teach and prove:** Gloss in context, register labelling. Mainly receptive; one productive use: correct paraphrase of a rare word in context.
@@ -1674,7 +1695,7 @@ function words and single forms; there are no invented example sentences.
 - **Form:** Regionally coloured standard and accents: Berlin *g* as [j] (*jut*), Swabian [ʃ] before *t* in more positions, Saxon lenisation and vowel colour, Bavarian and Austrian vowels and *r*, northern *Moin* region features, Swiss Standard rhythm [I].
 - **Use:** Following regional speech at natural speed.
 - **Pitfalls:** Mishearing lenised consonants and shifted vowels (all learners).
-- **Teach and prove:** Listening identification and comprehension items. Excluded from level-up (D8).
+- **Teach and prove:** Listening identification and comprehension items. Recognition only; excluded from level-up (D8).
 - **Sources:** Variantenwörterbuch [I]; map `de.md` variety policy [V-doc].
 
 ### `allusion-and-wordplay`

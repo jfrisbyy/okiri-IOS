@@ -4,12 +4,12 @@
 language: en
 variety: General American (GA) for production; Southern British (RP / "BBC pronunciation") taught for recognition from A2; British spelling and vocabulary accepted everywhere; Indian English treated as a variety, not an error source
 inventory_source: Hillenbrand, J. M. (2003), "American English: Southern Michigan", JIPA 33(1), 121-126, doi:10.1017/S0025100303001221 [V 2026-12-09, PDF read]; Roach, P. (2004), "British English: Received Pronunciation", JIPA 34(2), 239-245, doi:10.1017/S0025100304001768 [V 2026-12-09, PDF read]; Ladefoged, P. (1999), "American English", Handbook of the IPA, 41-44 [I, not read]
-pronunciation_concepts: 25
+pronunciation_concepts: 26
 written_by: session 7 phonology agent, 2026-12-09
 ```
 
 **What this is.** The full pronunciation notes for the English map (`docs/curriculum/en.md`,
-whose §4 is the short summary). One entry per pronunciation concept of the map (25), in map
+whose §4 is the short summary). One entry per pronunciation concept of the map (26), in map
 order, plus the inventory, spelling, prosody, connected speech, varieties and speech technology
 notes that a lesson writer, the pronunciation card and the grader need. Written to
 `docs/languages/STANDARD.md` §2.3.
@@ -85,7 +85,8 @@ where noted):
   transcription shows [ɾ] in *disputing* [V S1]. RP keeps [t] there [I: Cruttenden 2014].
 - **/l/.** RP: "clear" before vowels, "dark" [ɫ] elsewhere [V S2]. GA: /l/ is dark in most
   positions, onsets included [I: Wells 1982].
-- **/r/.** A postalveolar approximant [ɹ] in both [V S1 chart, V S2]. GA is rhotic: /r/ is
+- **/r/.** An approximant [ɹ]: post-alveolar in S2 (RP) [V S2], charted as alveolar in S1 (GA)
+  [V S1]. GA is rhotic: /r/ is
   pronounced after vowels (S1 transcribes *north* /noɹθ/, *warm* /woɹm/) [V S1]. RP is non-rhotic
   (no /r/ before a consonant or pause; S2 transcribes *north* /nɔːθ/) [V S2].
 - **/ð/** is "often a weak dental plosive with no detectable friction"; /n/ + /ð/ often
@@ -111,7 +112,7 @@ have largely or entirely merged" [V S1].
 | FACE | /e/ (≈[eɪ]) | *take* | diphthongised toward [i] [V S1] |
 | DRESS | /ɛ/ | *then* | |
 | TRAP | /æ/ | *traveler* | raised and fronted in Northern Cities speech [V S1]; raised before nasals in much of the US [I] |
-| LOT / PALM | /ɑ/ | *cot*; *hard* /hɑɹd/ | LOT and PALM merged in GA [I: Wells 1982] |
+| LOT / PALM | /ɑ/ | *cot*; *father*, *spa* [I] | LOT and PALM merged in GA [I: Wells 1982] |
 | THOUGHT | /ɔ/ | *caught*, *off* | merged with LOT for many speakers [V S1] |
 | STRUT | /ʌ/ | *sun*, *up* | |
 | GOAT | /o/ (≈[oʊ]) | *cloak* | diphthongised toward [u] [V S1] |
@@ -357,7 +358,14 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   FACE /e/ vs DRESS /ɛ/. Quality (tongue position, and the diphthongal movement of FACE and
   GOAT) first, duration second: in GA, duration is a strong cue for /ɑ/–/ɔ/–/ʌ/ and /æ/–/ɛ/
   but of "little or no importance" for /i/–/ɪ/ and /u/–/ʊ/ [V S1]. Teach with Wells keywords
-  [V-doc `en.md` §4].
+  [V-doc `en.md` §4]. **Priorities reconciled:** the Lingua Franca Core keeps the checked–free
+  vowel contrast "quantitatively, not necessarily qualitatively", and the NURSE vowel quality, as
+  core, and finer vowel quality as non-core [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98]; GA perception relies on quality for
+  FLEECE–KIT and GOOSE–FOOT [V S1]. The card teaches both: quality first for GA, with length
+  (including pre-fortis clipping, `final-consonant-voicing`) as the cue that carries
+  intelligibility. NURSE /ɝ/ is part of this concept's target (r-coloured in GA, and the one LFC
+  vowel quality that is core). TRAP–DRESS is a quality contrast between two lax vowels, not a
+  tense–lax pair.
 - **Common errors:** es: one /i/ for FLEECE and KIT, one /u/ for GOOSE and FOOT, one /a/ for
   TRAP, STRUT and LOT [V-doc `en.md` §5; I: Swan & Smith 2001]. pt-BR: seven oral vowels give
   /ɛ/–/e/ already, but FLEECE–KIT and GOOSE–FOOT merge; nasalised vowels before nasal consonants
@@ -385,7 +393,9 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   word (it is not written [I]). Usual tendencies for two-syllable words: nouns and adjectives
   first syllable, verbs often second [I: Celce-Murcia et al. 2010]. Stress-carrying suffixes
   (-*tion*, -*ic*) and neutral ones (-*ness*, -*ful*) are B2 (`stress-shift-in-word-families`).
-  LFC treats word stress as core [I: Jenkins 2000].
+  The Lingua Franca Core lists lexical (word) stress as **non-core**; its core prosodic item is
+  contrastive (nuclear) stress [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98]. Word stress is kept at A1 by Okiri judgement, for
+  intelligibility to GA listeners (Celce-Murcia et al. 2010 [I]), not as an LFC claim.
 - **Common errors:** fr: final-syllable prominence, all syllables of equal weight, stress of the
   French cognate transferred (*hotel* fine, but *comfortable*, *vegetable*, *chocolate* with
   extra stressed syllables) [V-doc `en.md` §5; I]. es, pt-BR: cognate stress transferred
@@ -403,7 +413,7 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   per syllable aligned to the expected pattern. Under D8: practice only; items should be
   "tap the stressed syllable" (receptive, scorable exactly).
 - **Sources:** S2 on free/fixed stress and unstressed centralisation [V]; tendencies [I:
-  Celce-Murcia et al. 2010]; LFC [I: Jenkins 2000]; native notes [V-doc `en.md` §5].
+  Celce-Murcia et al. 2010]; LFC status [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98]; native notes [V-doc `en.md` §5].
 
 ### `s-ending-pronunciation`
 - **Target:** The suffix -*s*/-*es*/-*'s* (plural, third person singular, possessive,
@@ -424,8 +434,9 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   [V-doc `en.md` §4: "test this, verify"]. Recommended: test with a fixed set of recordings before
   trusting it; use number-neutral prompts (bare noun lists) where the recogniser has no context to
   restore from [I]. /s/ vs /z/ is not visible in a transcript. Under D8: practice only.
-- **Sources:** Allomorphy [I: Cruttenden 2014]; S1 transcription /əz/ for unstressed vowel in
-  suffixes (*succeeded* /səkˈsidəd/ shows the GA schwa) [V S1]; native notes [V-doc `en.md` §5;
+- **Sources:** Allomorphy [I: Cruttenden 2014]; GA /əz/ [I: Wells 2008 LPD], by analogy with the
+  S1 transcription /əd/ in *succeeded* /səkˈsidəd/ [V S1] (S1 has no *-es* or *-'s* suffix with a
+  vowel); native notes [V-doc `en.md` §5;
   I]; recogniser correction risk [V-doc `en.md` §4].
 
 ### `spelling-sound-mismatch`
@@ -540,7 +551,7 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   results: strong syllables fully pronounced, weak ones "almost undetectable" in some contexts
   [V S2]. Cards do not promise isochrony (map judgement call 9) [V S2: evidence "not completely
   conclusive"; V-doc `en.md` §4]. Nuclear stress on the last content word by default [I: Wells
-  2006]. LFC treats nuclear stress placement as core [I: Jenkins 2000].
+  2006]. LFC treats contrastive (nuclear) stress as core [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98].
 - **Common errors:** zh-Hans: level, syllable-by-syllable delivery, pitch used for tone [V-doc
   `en.md` §5]. fr: phrase-final prominence and even syllable weight [V-doc `en.md` §5]. es,
   pt-BR: syllable-based rhythm with full vowels; pt-BR reduces some unstressed vowels, which
@@ -591,22 +602,49 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
 - **Sources:** S2 on fortis/lenis and vowel shortening [V]; native notes [I: Swan & Smith 2001;
   V-doc `en.md` §5].
 
+### `aspirated-voiceless-stops`
+- **Target:** Word-initial and stressed-syllable-initial /p t k/ aspirated [pʰ tʰ kʰ], so that
+  they stay distinct from /b d ɡ/, whose voicing is "often very weak or even undetectable"
+  [V S2]; no aspiration after /s/ (aspiration is "usually blocked if /s/ precedes the plosive"
+  [V S2]). S1's narrow transcription shows [tʰ], [kʰ] in GA [V S1]. The Lingua Franca Core lists
+  word-initial /p t k/ aspiration as core [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98].
+- **Common errors:** es, pt-BR, fr: /p t k/ unaspirated, as in the native languages, so English
+  listeners can hear /b d ɡ/ (the voicing of English /b d ɡ/ is weak, aspiration carries the
+  contrast) [I: Swan & Smith 2001]. zh-Hans: Mandarin contrasts aspirated and unaspirated stops,
+  so aspiration is familiar; the risk is hearing English /b d ɡ/ as the unaspirated series [I].
+  hi: aspiration is phonemic in Hindi, so it is easy to produce; retroflex [ʈ] for /t/ is an
+  Indian English feature, accepted [I].
+- **Minimal pairs:** pin/bin, pea/bee, tie/die, town/down, come/gum, cold/gold; *spin*
+  (unaspirated after *s*) vs *pin* [I: pairs to check in CEPD].
+- **Scoring:** Isolated-word pairs are caught when the recogniser picks the other member (*bin*
+  for *pin*) [I, not measured]; in context the language model restores the word. Receptive items
+  (which word: *pin* or *bin*) score exactly. Under D8: practice only; productive scoring waits
+  for phone-level (GOP) scoring.
+- **Sources:** S2 on aspiration and weak voicing [V]; S1 narrow transcription [V]; LFC status
+  [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98]; native notes [I: Swan & Smith 2001]. Added 2026-12-09 after review B
+  (`reviews/en.md`).
+
 ### `rhotic-r-and-flap-t`
 - **Target:** GA /r/ as an approximant [ɹ] (no trill or tap) in all positions, **including after
   vowels** (rhotic: *north* /noɹθ/, *warm*, *hard*, *more* [V S1]); NURSE /ɝ/ and lettER /ɚ/ as
   r-coloured vowels [V S1]. The flap [ɾ] for /t/ and /d/ between vowels when the second is
   unstressed (*water*, *city*; S1 *disputing* [V S1]) [V S3, secondary]. Dark [ɫ] (GA in most
-  positions) [I: Wells 1982]. Recognise RP non-rhoticity [V S2].
+  positions) [I: Wells 1982]; /l/ kept distinct from /r/ and from /n/. Recognise RP
+  non-rhoticity [V S2]. **LFC:** syllable-final rhotic /r/ is core and intervocalic [t] (no
+  flapping) is preferred; dark l is non-core [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98]. So GA r is encouraged in production
+  from the start, and the flap is taught for recognition, with [t] always accepted.
 - **Common errors:** es: tap or trill for /r/; [ɾ] heard as /r/ not /t/ (so *water* misheard);
   post-vocalic /r/ tapped [I]. pt-BR: /r/ as [h] or [x] word-initially (Brazilian "strong r"),
   tap elsewhere; the flap is the familiar Portuguese tap tied to *r* spelling, so *t*-flap is
-  easy to produce but read as /r/ [V-doc `en.md` §5]. fr: uvular [ʁ]; *r* after vowels vocalised
+  easy to produce but read as /r/ [V-doc `en.md` §5]; syllable-final /l/ vocalised to [w]
+  (*milk*, *feel* with [w]), as in Brazilian Portuguese final *l* [I]. fr: uvular [ʁ]; *r* after vowels vocalised
   or uvular [I]. zh-Hans: initial /r/ often fine ([ɻ]); /l/–/r/ and /n/–/l/ confusions for
   some southern speakers; final /r/ dropped or r-colouring overdone [I]. hi: tapped [ɾ]; Indian
   English is variably rhotic (variety feature); retroflex [ʈ] for /t/, no flap [I].
 - **Minimal pairs:** rhoticity: car/caw (GA vs merged non-rhotic label), farm/form (vowel),
   heart/hot; /r/–/l/: right/light, read/lead, rock/lock, pray/play (rye/lie: S1 keywords
-  [V S1]); flap: writer/rider (merged in GA by flapping, with vowel-length cue), latter/ladder
+  [V S1]); flap: writer/rider (same flap in GA; often still distinguished by the vowel before it:
+  pre-fortis shortening, Canadian raising) [V S3, secondary; I: Wells 1982], latter/ladder
   [I: Wells 1982].
 - **Scoring:** /r/–/l/ swaps yield real words and are caught in isolated words. Non-rhotic or
   trilled /r/ transcribes as the target (variety-acceptable anyway). Flap vs [t] is invisible
@@ -684,7 +722,7 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
 
 ### `stress-shift-in-word-families`
 - **Target:** How stress moves with suffixes and the vowel changes that follow:
-  *PHOtograph*, *phoTOgrapher*, *photoGRAPHic*; *ECONomy* vs *ecoNOMic*; *NAtion* vs
+  *PHOtograph*, *phoTOgrapher*, *photoGRAPHic*; *eCONomy* vs *ecoNOMic*; *NAtion* vs
   *NAtional* (vowel change /eɪ/ → /æ/); suffixes that attract stress to the preceding syllable
   (-*ic*, -*ion*, -*ity*, -*ical*), self-stressed suffixes (-*ee*, -*eer*, -*ese*), and neutral
   ones (-*ness*, -*ful*, -*less*, -*ment*) [I: Cruttenden 2014; LPD].

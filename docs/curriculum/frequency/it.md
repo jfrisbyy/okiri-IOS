@@ -41,7 +41,7 @@ is subtitle text, the register closest to the feed, and it is large for Italian 
 |---|---|---|---|---|---|---|
 | **FrequencyWords 2018, `it_full.txt`** (hermitdave, GitHub) | Word **forms** with counts, lower-cased, no lemmas | OPUS OpenSubtitles 2018, Italian subtitles | 798,017 forms, 247,073,874 tokens [V computed: line count and sum of the count column]; `it_50k.txt` (50,000 lines) also exists; the 2016 `it_full.txt` has 602,297 lines and 186,145,420 tokens [V: both downloaded] | **CC BY-SA 4.0** for content, MIT for code | [V] README and LICENSE read, files downloaded and hashed | **Primary**, after lemmatisation (§Build) |
 | **Morph-it! 0.4.8** (Baroni and Zanchetta) | Form → lemma → features lexicon (no frequencies) | Built from the la Repubblica newspaper corpus with rules and manual checks; its README warns of "many gaps in basic, every-day vocabulary" [V: README] | 505,074 lines; the README states 504,906 entries and 34,968 lemmas for 0.4.7 [V] | **CC BY-SA 2.0 and LGPL**, dual [V: site page and README "Licensing information"] | [V] archive downloaded and read | **Lemmatiser lexicon** (not a frequency source) |
-| **De Mauro, *Nuovo vocabolario di base*** (2016, Internazionale) | About 7,000 words in three layers (*fondamentale*, *alto uso*, *alta disponibilità*) | De Mauro's corpora | ~7,000 [V-doc map §3] | Reuse licence not read [V-doc map §6.7]; I found no open licence statement today [I] | Not verified | **Cross-check internal** for level tagging (layer per lemma), never shipped |
+| **De Mauro, *Nuovo vocabolario di base*** (2016, Internazionale) | About 7,500 words in three layers (*fondamentale*, *alto uso*, *alta disponibilità*) | De Mauro's corpora | ~7,500 (FO ~2,000, AU ~3,000, AD ~2,500) [V-doc map §3, corrected 2026-12-09 from De Mauro's *Internazionale* presentation] | Reuse licence not read [V-doc map §6.7]; I found no open licence statement today [I] | Not verified | **Cross-check internal** for level tagging (layer per lemma), never shipped |
 | **SUBTLEX-IT** (Crepaldi, Amenta, Mandera, Keuleers, Brysbaert, 2015) | Form and lemma frequencies from subtitles | Film and TV subtitles | Not measured | Academic download, terms not read; the Ghent CRR pages I tried returned 404 today | [I] | **Cross-check internal** only, until terms are read |
 | **itWaC** (Baroni et al. 2009) | Lemmatised, tagged web text | Web crawl | ~2 billion tokens [V-doc map §3, itself I] | Research licence [V-doc map, itself I] | [I] | **Cross-check internal** for written ranks beyond 8,000 |
 | **Leipzig Corpora Collection**, Italian | Form lists from 10k up to 1M sentences, news and web | News, web, Wikipedia | Not measured | CC BY 4.0 according to Wiktionary for other languages [V-doc `vocabulary-frequency-plan.md` §1.1]; the Leipzig pages (`wortschatz.uni-leipzig.de`, `corpora.uni-leipzig.de`) served an anti-bot challenge today, the download host a 403, and the Italian Wiktionary list page a 429 | Not verified at source | **Cross-check internal**; could become a news-register companion once its licence is read at the source |
@@ -78,10 +78,16 @@ or a substantial portion of the contents of the database"].
   verified clauses].
 - **Morph-it inside the rank file.** A shipped form-to-lemma map built from Morph-it is an
   adaptation of Morph-it too, so the file also credits Baroni and Zanchetta, Morph-it! 0.4.8, and its
-  licence. Morph-it is CC BY-SA 2.0 or LGPL [V]; I believe CC BY-SA 2.0 lets adaptations be released
-  under a later version with the same elements, so one CC BY-SA 4.0 file can carry both [I: to check
-  in the lawyer question below]. If that fails, ship only lemma, rank and band (no form map): which
-  lemma a frequent form belongs to is a fact, not Morph-it's structure [I].
+  licence. Morph-it is CC BY-SA 2.0 or LGPL [V]. The CC BY-SA 2.0 legal code, §4(b), says a
+  Derivative Work may be distributed "only under the terms of this License, a later version of this
+  License with the same License Elements as this License, or a Creative Commons iCommons license
+  that contains the same License Elements" [V: https://creativecommons.org/licenses/by-sa/2.0/legalcode,
+  read 2026-12-09 by the resolver]. Morph-it's own page summarises its terms differently: "you may
+  distribute the resulting work only under a license identical to this one" [V:
+  https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it, read 2026-12-09]. The legal code, not
+  the summary, governs, so one CC BY-SA 4.0 file can probably carry both [I: the lawyer question
+  below stays open]. **Default until it is answered:** ship only lemma, rank and band (no form map);
+  which lemma a frequent form belongs to is a fact, not Morph-it's structure [I].
 - **Glosses stay separate.** Okiri's glosses, example sentences and lesson JSON live in a separate
   file keyed by lemma, never as extra columns in the CC BY-SA table, so the share-alike boundary
   stays around the rank file [V-doc `vocabulary-frequency-plan.md` §1.2, case D].
@@ -163,8 +169,22 @@ Input pinned by the sha256 values in the gate block; the build fails if a hash d
    (*lunedì* ranks 4,818, *mercoledì* 7,377) and months (*gennaio* 6,396, *febbraio* 7,276); personal
    and clitic pronouns including *Lei* of politeness, *voi*, *loro*, *gli* for "to them"; the
    articles and articulated prepositions as display units; greetings (*buongiorno* 601, *buonasera*
-   1,807, *arrivederci* 1,298, *ciao* 153, *grazie* 74, *prego* 226, *scusi* 426, *pronto*); the
-   discourse markers the map teaches (*allora*, *dai*, *cioè*, *insomma*, *magari*, *mica*, *ecco*).
+   1,807, *arrivederci* 1,298, *ciao* 153, *grazie* 74, *prego* 226, *scusi* 426, *pronto*).
+   The discourse markers the map teaches (*allora*, *dai*, *cioè*, *insomma*, *magari*, *mica*,
+   *ecco*, *boh*) are **not** pinned to bands 1–2: they go in the step 8 listening list ("known once
+   taught") and are taught with `spoken-fillers` (B1) and, for *mica*, `irony-and-understatement`
+   (C1), whatever their rank (*allora* 86, *magari* 410, *insomma* 753, *cioè* 977, *mica* 1,213,
+   *boh* 14,904 [V computed: rank lookup in the pinned `it_full.txt`, sha256 checked, by the
+   resolver 2026-12-09]) (review B10).
+   **Setting pins** (pinned to their level's ceiling band whatever their rank; the setting words of
+   the map's level headers and vocabulary notes): A1 *bar*, *scontrino*, *etto*, *tabaccheria*,
+   *biglietto*; A2 *binario*, *convalidare*, *bancomat*, *raccomandata*; B1 *bollette*,
+   *condominio*, *codice fiscale*, *anagrafe*, *caparra* [I for the lists]. Their form ranks show why
+   the pin is needed: *scontrino* 14,753, *etto* 27,504, *tabaccheria* 69,976, *binario* 10,447,
+   *convalidare* 57,591, *bancomat* 9,297, *raccomandata* 21,845, *bollette* 8,673, *condominio*
+   12,549, *fiscale* 11,693, *anagrafe* 36,217, *caparra* 18,054 [V computed: the same lookup]. The
+   subtitle register under-ranks Italian institutional and everyday-service words (§Checks)
+   (review B8).
 10. **Blend** (later). When pool captions reach 1M words, re-rank with them and record the change
     here; a written companion (Leipzig, once its licence is read) may supply ranks past 12,000.
 
@@ -195,11 +215,29 @@ band 2 501–1,000, band 3 1,001–2,000, band 4 2,001–3,000, band 5 3,001–5
 band 7 8,001–12,000, band 8 beyond. No language-specific change: the form coverage curve (§Checks)
 is close to the Galician subtitle list's [V-doc `docs/curriculum/frequency/gl.md` §Checks].
 
+**Level to band ceiling** (the band a learner at that level is expected to own; added 2026-12-09,
+review B9) *(judgement, from the cumulative targets above)*:
+
+| Level | Band ceiling | Ranks owned | Note |
+|---|---|---|---|
+| A1 | 2 | ≤ 1,000 | band 1 (ranks 1–500) is the first half of A1, the first-weeks target |
+| A2 | 3 | ≤ 2,000 | |
+| B1 | 4 | ≤ 3,000 | |
+| B2 | 5 | ≤ 5,000 | |
+| C1 | 6 | ≤ 8,000 | |
+| C2 | 7 | ≤ 12,000 | band 8 is always rare |
+
+Hand-pinned lists and setting pins (§Build step 9) count as owned at their level whatever their
+rank. Listening-list words (step 8) count as owned once taught. Feed pre-teaching and clip ranking
+use this ceiling.
+
 ## Lessons and feed
 
 **Lessons.** Each vocabulary concept of the map draws its words from these bands, topic-filtered by
 the generator and ordered by rank inside the band (map ids unchanged; all 47 vocabulary concepts of
-`docs/curriculum/it.md` are listed):
+`docs/curriculum/it.md` are listed). **At every level**, a topic word above the listed bands is
+allowed when the topic needs it, capped at 10% of a lesson's new words *(judgement)*; setting pins
+(§Build step 9) are exempt from the cap.
 
 | Concept (level) | Bands |
 |---|---|
@@ -238,6 +276,8 @@ Lemma coverage is higher at each N (see the rough lemma pass in §Targets and ba
 361,398 of 798,017 [V computed].
 
 **Known data problems.**
+- **Register gaps.** Subtitles under-rank Italian institutional and everyday-service words
+  (*scontrino*, *anagrafe*, *tabaccheria*: §Build step 9), hence the setting pins.
 - **Accent artefacts.** 0.14% of tokens use an apostrophe for a final accent and 0.66% drop it
   (§Build step 3) [V computed]; *e'* at rank 374 is the clearest case. Unrepaired, they split
   lemmas and push accented words down.
@@ -257,7 +297,8 @@ Lemma coverage is higher at each N (see the rough lemma pass in §Targets and ba
 
 **Cross-checks (internal, never shipped).**
 - NVdB layers: every *fondamentale* word should fall within the top 3,000 lemmas; report the ones
-  that do not, as the map's §3 expects A1–A2 to come from that layer [V-doc map §3].
+  that do not, as the map's §3 expects A1–A2 to come from that layer [V-doc map §3]. *Alta
+  disponibilità* words are excluded from the rank cross-check: they are rare in text by definition.
 - SUBTLEX-IT and itWaC lemma ranks, once their terms are read and access is granted: expect high
   agreement for the top 1,000 against SUBTLEX-IT (same register) and lower against itWaC (written
   web), as French (92% against 72%) [V-doc `vocabulary-frequency-plan.md` §1.1].
@@ -265,6 +306,10 @@ Lemma coverage is higher at each N (see the rough lemma pass in §Targets and ba
   [V computed]).
 - Profilo A1–B2 list spot checks of 200 random lemmas from bands 1–4, if a copy is available
   internally.
+
+**Verified by the resolver (9 December 2026):** the CC BY-SA 2.0 legal code §4(b), the Morph-it
+page's licence summary, De Mauro's NVdB presentation in *Internazionale* (layer sizes), and form
+ranks in the pinned `it_full.txt` (sha256 matches the gate block).
 
 **Verified today (9 December 2026).** FrequencyWords README licence statement and LICENSE file; the
 Italian 2018 and 2016 files and the 2018 50k file (downloaded, counted, hashed); the CC BY-SA 4.0

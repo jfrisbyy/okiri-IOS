@@ -174,7 +174,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `numbers-time`
 - **Form:** Cardinals *uno* to *mille* (plural *-mila*: *duemila*); tens drop their final vowel before *uno* and *otto* (*ventuno*, *ventotto*); *un milione di*. Ordinals *primo* to *decimo*, then -esimo (*undicesimo*), agreeing like adjectives. Clock: *sono le* plus hour, *è l'una*, *è mezzogiorno*, *è mezzanotte*; *e un quarto*, *e mezza*, *meno un quarto*. Dates use the cardinal except *il primo*. Prices: *euro* is invariable; *centesimi*. Decimal comma, thousands point.
 - **Use:** The 24-hour clock in timetables and announcements, the 12-hour clock with *di mattina*, *di pomeriggio*, *di sera* in conversation.
-- **Pitfalls:** en speakers say *è le tre* or use *il due di giugno* (also es and pt-BR, from *dos de junio*) [I]. Plural *euros* (all) [I]. The decimal comma and thousands point confuse en and zh-Hans readers [I].
+- **Pitfalls:** en speakers use singular *è* with plural hours (*sono le* is needed) or use *il* + *due* + *di* + month for dates (also es and pt-BR, from *dos de junio*) [I]. Plural *euros* (all) [I]. The decimal comma and thousands point confuse en and zh-Hans readers [I].
 - **Teach and prove:** Listening dictation of numbers, prices and times, clock-reading items, typed fill-blank, Say-it prices. One productive use: a number, price, time or date produced correctly (form and agreement) in a typed or spoken transaction.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni (numerals) [I].
 
@@ -333,14 +333,14 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; can-do `cando.a1.*` [V-doc, can-do.md §1].
 
 ### `likes-and-dislikes`
-- **Form:** *Mi piace*, *mi piacciono*, *non mi piace*, *ti piace?*, *preferisco*, *adoro*, *odio*, *anche a me*, *neanche a me*. Nouns of general reference take the definite article (*mi piace la pizza* type, article obligatory).
+- **Form:** *Mi piace*, *mi piacciono*, *non mi piace*, *ti piace?*, *preferisco*, *adoro*, *odio*, *anche a me*, *neanche a me*. Generic nouns after *piacere* take the definite article (article + noun, obligatory).
 - **Use:** Small talk, profiles, posts.
 - **Pitfalls:** Dropping the article (en, zh-Hans, hi) [I]. *Anch'io* as the reply to a *piacere* statement [I]. Wrong subject (see `piacere-construction`) [V-doc].
 - **Teach and prove:** Scene target: tell a new friend what you like and ask back. Choose-the-reply items for *anche a me*. One productive use: a like or dislike with correct agreement and article in a scene turn.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni (article with generic nouns) [I].
 
 ### `everyday-transactions`
-- **Form:** *Vorrei*, *prendo*, *per me*, *quanto costa?*, *quanto viene?*, *il conto*, *posso pagare con la carta?*, *lo scontrino*, *un etto di*, *mezzo chilo di*.
+- **Form:** *Vorrei*, *prendo*, *per me*, *quanto costa?*, *quanto viene?*, *il conto*, *posso* + *pagare* + *con la carta* / *in contanti* (frame), *lo scontrino*, *un etto di*, *mezzo chilo di*.
 - **Use:** At the bar one often pays at the till first and gives the receipt at the counter [V-doc]; restaurant bills may include *coperto* (cover charge) [I].
 - **Pitfalls:** *Voglio* sounds blunt (all) [I]. Literal translation of "can I get" (en) [I]. Plural *euros* [I].
 - **Teach and prove:** Scene target: order at a bar and pay. One productive use: a complete order or price question with the right polite form in a scene turn.
@@ -447,7 +447,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Sabatini 1985 on *gli* for *loro* [I].
 
 ### `object-pronoun-agreement`
-- **Form:** With *avere*, the participle agrees with a preceding *lo*, *la*, *li*, *le* (*l'ho vista*, *li ho visti*, *le ho viste*); agreement with *mi*, *ti*, *ci*, *vi* is optional. *Lo* and *la* elide before *ho*, *hai*, *ha*, *hanno*; *li* and *le* never elide.
+- **Form:** With *avere*, the participle agrees with a preceding *lo*, *la*, *li*, *le* (*l'* + *ho* + *vista*; *li* + *ho* + *visti*; *le* + *ho* + *viste*: participle ending matching the clitic); agreement with *mi*, *ti*, *ci*, *vi* is optional. *Lo* and *la* elide before *ho*, *hai*, *ha*, *hanno*; *li* and *le* never elide.
 - **Use:** Obligatory in standard Italian with third-person direct pronouns; the agreement is audible.
 - **Pitfalls:** en, es and pt-BR speakers have no such agreement [V-doc]. fr speakers know the rule but it is rarely audible in French, so they forget it in speech [I]. Eliding *li* and *le* [I].
 - **Teach and prove:** Transform object noun to pronoun in the past, choose-the-ending, spot-the-error. One productive use: a correctly agreeing participle after *lo*, *la*, *li* or *le* typed or said.
@@ -497,13 +497,13 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 
 ### `ci-locative`
 - **Form:** *ci* replaces a place already mentioned (with *a*, *in*, *da*, *su*): before the finite verb, attached to infinitives and gerunds (*andarci*). Becomes *ce* before *lo*, *la*, *li*, *le*, *ne* (B1). *Vi* is literary.
-- **Use:** Usual with *andare*, *venire*, *stare*, *essere* (*ci sono stato*) once the place is known.
+- **Use:** Usual with *andare*, *venire*, *stare*, *essere* (*ci* + *sono stato*) once the place is known.
 - **Pitfalls:** es, pt-BR and en speakers omit *ci* [I]. fr speakers transfer *y* positively [V-doc]. Confusion with *ci* "us" and *ci* in *c'è* [I].
 - **Teach and prove:** Question-answer pairs replacing a place, transform items, Say-it. One productive use: *ci* correctly placed for a known place in a typed or spoken answer.
 - **Sources:** Map row and fr contrast note, `docs/curriculum/it.md` [V-doc]; Serianni (*ci* avverbiale) [I].
 
 ### `ne-partitive`
-- **Form:** *ne* replaces a noun counted or measured: with a number, a quantity word or *non*. Position like other clitics. In the passato prossimo the participle agrees with the quantity referred to (*ne ho mangiate tre*).
+- **Form:** *ne* replaces a noun counted or measured: with a number, a quantity word or *non*. Position like other clitics. In the passato prossimo the participle agrees with the quantified noun (*ne* + *ho* + *mangiate*: feminine plural when the counted noun is feminine plural).
 - **Use:** Obligatory when the noun is omitted after a number or quantity.
 - **Pitfalls:** es, pt-BR and en speakers omit *ne* [V-doc]. fr speakers transfer *en* positively [V-doc] but not the participle agreement, which French lacks with *en* [I]. Agreement forgotten (all) [I].
 - **Teach and prove:** Shopping and counting dialogues, transform items, typed fill-blank. One productive use: *ne* with a number or quantity correctly placed in an answer.
@@ -650,7 +650,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; CEFR [V-doc, can-do.md].
 
 ### `invitations-and-arrangements`
-- **Form:** *ti va di* plus infinitive, *vuoi venire?*, *perché non*, *facciamo*, *ci vediamo*, *a che ora?*, *dove?*, *volentieri*, *mi dispiace, ma*, *purtroppo non posso*, *magari*.
+- **Form:** *ti va di* plus infinitive, *vuoi* plus infinitive, *perché non*, *facciamo*, *ci vediamo*, *a che ora?*, *dove?*, *volentieri*, *mi dispiace, ma*, *purtroppo non posso*, *magari*.
 - **Use:** Making, accepting and declining plans; refusals are usually softened with a reason.
 - **Pitfalls:** Bare refusals (en, zh-Hans) [I]. *Magari* means "maybe" and "if only" [I]. Building the future with *andare a* (see `present-for-future`) [V-doc].
 - **Teach and prove:** Chat scene target: invite, accept, decline. One productive use: an invitation or a softened refusal correctly formed in a scene turn.
@@ -785,7 +785,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row and fr contrast note, `docs/curriculum/it.md` [V-doc]; Serianni ch. VII [I].
 
 ### `clitics-with-nonfinite`
-- **Form:** Pronouns attach to infinitives (*farlo*), gerunds (*facendolo*), *ecco* (*eccolo*) and tu/noi/voi imperatives (*fallo*, *dimmi*); after *va'*, *da'*, *fa'*, *sta'*, *di'* the consonant doubles (*dammi*, *fallo*, *dillo*, *vacci*) except with *gli* (*dagli*). With modals, before or attached (*lo voglio fare* / *voglio farlo*). Lei imperative: before (*lo faccia*). Negative tu: *non farlo* or *non lo fare*.
+- **Form:** Pronouns attach to infinitives (*farlo*), gerunds (*facendolo*), *ecco* (*eccolo*) and tu/noi/voi imperatives (*fallo*, *dimmi*); after *va'*, *da'*, *fa'*, *sta'*, *di'* the consonant doubles (*dammi*, *fallo*, *dillo*, *vacci*) except with *gli* (*dagli*). With modals, before or attached (*lo* + *voglio* + infinitive, or *voglio* + *farlo*). Lei imperative: before (*lo faccia*). Negative tu: *non* + *farlo*, or *non* + *lo* + *fare*.
 - **Use:** Required whenever a pronoun goes with a non-finite verb.
 - **Pitfalls:** *Dimi*, *fami* without doubling [I]. Attaching to the Lei imperative (*faccialo*) [I]. es transfers attachment positively [I]; pt-BR speakers prefer pre-verbal pronouns [I].
 - **Teach and prove:** Transform with pronoun, choose-the-position, typed fill-blank. One productive use: a correctly attached or placed pronoun with a non-finite verb.
@@ -799,7 +799,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row and es, pt-BR, fr contrast notes, `docs/curriculum/it.md` [V-doc]; Salvi & Vanelli [I].
 
 ### `si-impersonale`
-- **Form:** *si* plus third-person singular verb for people in general; with a reflexive verb *ci si*; predicate adjectives and participles plural masculine (*si è stanchi*); compound tenses with *essere*.
+- **Form:** *si* plus third-person singular verb for people in general; with a reflexive verb *ci si*; predicate adjectives and participles plural masculine (*si è* + plural adjective, e.g. *stanchi*); compound tenses with *essere*.
 - **Use:** General statements, rules, customs.
 - **Pitfalls:** fr speakers use a singular adjective from *on* [I]. en speakers use *tu* or *uno* (both possible but *si* is standard) [I]. *si si* for *ci si* [I].
 - **Teach and prove:** "What do people do here?" scenes, transform from *la gente*, typed fill-blank. One productive use: a correct impersonal *si* clause.
@@ -967,7 +967,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; CEFR [V-doc, can-do.md].
 
 ### `complaints-and-problems`
-- **Form:** *c'è un problema con*, *non funziona*, *si è rotto*, *mi scusi, ma*, *vorrei*, *potrebbe*, *cambiare*, *rimborso*, *reclamo*, *lamentarsi di*.
+- **Form:** *c'è un problema con*, *non funziona*, *rompersi* (passato prossimo with *essere*), *mi scusi, ma*, *vorrei*, *potrebbe*, *cambiare*, *rimborso*, *reclamo*, *lamentarsi di*.
 - **Use:** Explaining a problem in a shop, hotel or office and asking for a solution politely, with *Lei* and the conditional.
 - **Pitfalls:** Direct demands with *voglio* (all) [I]. *Pretendere* means demand, not pretend (en) [I]. Missing *essere* with *rompersi* in the past [I].
 - **Teach and prove:** Complaint scene target (hotel or shop), choose-the-politer-form. One productive use: a polite complaint with a problem description and a request in a scene.
@@ -995,7 +995,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; CEFR mediation [V-doc, can-do.md].
 
 ### `checking-understanding`
-- **Form:** *cioè?*, *vuoi dire che*, *intendi*, *ho capito bene?*, *puoi ripetere?*, *come si dice?*, *come si scrive?*, *mi sono spiegato?*, *è chiaro?*
+- **Form:** *cioè?*, *vuoi dire che*, *intendi*, *capire* + *bene* (question form), *ripetere* with *puoi* or *può*, *come si dice?*, *come si scrive?*, *spiegarsi* (passato prossimo, question form), *è chiaro?*
 - **Use:** Repeating back, asking for confirmation, checking others understood.
 - **Pitfalls:** *Capisci?* for "do you understand?" where *hai capito?* is more usual (en) [I]. Blunt checks to strangers [I].
 - **Teach and prove:** Mediation scene with a misunderstanding. One productive use: a confirmation check or repeat request used appropriately.
@@ -1055,7 +1055,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `sequence-of-tenses`
 - **Form:** *Consecutio temporum* for the subjunctive. Main verb present, future or imperative: congiuntivo presente (same time or later) or passato (earlier); a later event may also take the indicative futuro. Main verb in a past tense or the conditional: congiuntivo imperfetto (same time), trapassato (earlier), and condizionale passato for a later event.
 - **Use:** Keeps the subordinate subjunctive in line with the time frame of the trigger in careful speech and all formal writing. Conditional triggers (*vorrei che*, *preferirei che*) take the imperfetto, not the presente.
-- **Pitfalls:** Congiuntivo presente after a past or conditional trigger (*volevo che venga*, *vorrei che venga*): made especially by fr speakers, whose spoken French uses the present subjunctive after past triggers, and by en speakers, who have no tense matching in a mood they lack. es and pt-BR speakers have a near-identical system (positive transfer), though Latin American Spanish allows present-after-past more freely. zh-Hans and hi speakers need the whole grid.
+- **Pitfalls:** Congiuntivo presente after a past or conditional trigger (*volevo che* or *vorrei che* followed by a present subjunctive form): made especially by fr speakers, whose spoken French uses the present subjunctive after past triggers, and by en speakers, who have no tense matching in a mood they lack. es and pt-BR speakers have a near-identical system (positive transfer), though Latin American Spanish allows present-after-past more freely. zh-Hans and hi speakers need the whole grid.
 - **Teach and prove:** A two-column grid of main-verb tense and subordinate tense on a time line; choose-the-form with the trigger tense varied; transform the main verb from present to past and adjust the subordinate. Productive use: one subordinate subjunctive whose tense matches a changed main-verb tense in a typed answer.
 - **Sources:** Serianni, consecutio temporum (ch. XIV as cited in the map) [V-doc: docs/curriculum/it.md, B2 table]; Salvi & Vanelli, complement clauses [I].
 
@@ -1076,40 +1076,40 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `indicative-vs-congiuntivo`
 - **Form:** Verbs and frames where the mood choice changes meaning or certainty: *dire che* + indicative (report) vs + subjunctive (order someone to); *capire che* + indicative (realise) vs + subjunctive (sympathise with, accept); *è vero che* + indicative vs *non è vero che* + subjunctive; *sapere che* + indicative vs *non so se* + indicative or subjunctive; a *che* clause placed before its main verb takes the subjunctive; *il fatto che* + either mood.
 - **Use:** The indicative presents content as fact; the subjunctive presents it as viewpoint, possibility, order or non-asserted information. In indirect questions and after *il fatto che* both moods are normal, with the subjunctive more formal. The choice is also a register signal (`mood-and-register-choice`, C1).
-- **Pitfalls:** Indicative after affirmative opinion verbs (*credo che è*): es (*creo que* + indicative), pt-BR (*acho que* + indicative) and fr (*je pense que* + indicative) speakers transfer it; accepted in speech, flagged in writing. Hypercorrect subjunctive after certainty verbs (*so che* + subjunctive), a typical B1-B2 overgeneralisation in all groups. Missing the meaning switch of *dire che* (en, zh-Hans, hi speakers read it as a report).
+- **Pitfalls:** Indicative after affirmative opinion verbs (*credo che* + *è* instead of *sia*): es (*creo que* + indicative), pt-BR (*acho que* + indicative) and fr (*je pense que* + indicative) speakers transfer it; accepted in speech, flagged in writing. Hypercorrect subjunctive after certainty verbs (*so che* + subjunctive), a typical B1-B2 overgeneralisation in all groups. Missing the meaning switch of *dire che* (en, zh-Hans, hi speakers read it as a report).
 - **Teach and prove:** Minimal pairs differing only in mood, with a meaning gloss to match; choose-the-form by intended meaning; error spotting with register tags. Productive use: one correct mood choice in a frame where the other mood would change the meaning or the register.
 - **Sources:** Serianni, uses of the subjunctive (ch. XIV as cited in the map) [V-doc: docs/curriculum/it.md, B2 table]; Sabatini (1985) on the indicative in the uso medio [I].
 
 ### `reported-speech-past`
 - **Form:** After a past reporting verb (*disse, ha detto, raccontò, chiese*): presente → imperfetto; passato prossimo → trapassato prossimo; futuro → condizionale passato; imperativo → *di* + infinitive or *che* + congiuntivo imperfetto; direct questions → *se* or the question word + indicative or (more formal) congiuntivo. Person and deixis shift: *io* → *lui/lei*, *qui* → *lì*, *oggi* → *quel giorno*, *domani* → *il giorno dopo* (*l'indomani*), *ieri* → *il giorno prima*, *questo* → *quello*, *venire* → *andare*.
 - **Use:** Narrating what was said, written and asked; minutes, summaries and news. When the content is still true at the time of reporting, the original tense may be kept.
-- **Pitfalls:** Condizionale presente for a reported future (*disse che verrebbe*): en, es, pt-BR and fr speakers all transfer their simple conditional (see `condizionale-passato`). Leaving deictics unshifted (*domani* in a report about last year) in all groups. hi speakers often keep the direct-speech tense and person after *ki* [I]; zh-Hans speakers have no backshift.
+- **Pitfalls:** Condizionale presente for a reported future (*disse che* + *verrebbe* instead of *sarebbe venuto*): en, es, pt-BR and fr speakers all transfer their simple conditional (see `condizionale-passato`). Leaving deictics unshifted (*domani* in a report about last year) in all groups. hi speakers often keep the direct-speech tense and person after *ki* [I]; zh-Hans speakers have no backshift.
 - **Teach and prove:** Transform direct to indirect speech with a past reporting verb (tense, person and deixis); choose-the-form for the reported future; reported question and reported command items. Productive use: one correct transformation that shifts the tense and at least one deictic.
 - **Sources:** Serianni, indirect speech (*discorso indiretto*) [I]; Maiden & Robustelli, reported speech [I]; placement [V-doc: docs/curriculum/it.md, B2 table].
 
 ### `passive-essere-venire-andare`
 - **Form:** *essere* + past participle in all tenses (agreement with the subject); *venire* + participle in **simple tenses only** (*viene, veniva, verrà, venisse*), never in compound tenses; *andare* + participle for obligation (*va fatto*, *andava detto*; simple tenses only) and, with verbs of loss and destruction, as a plain passive (*andare perso, andare distrutto*). The agent takes *da* and its articulated forms (*dal, dalla, dagli*). `si-passivante` is the B1 alternative.
 - **Use:** News, reports, instructions and formal prose. *venire* stresses the action or process and removes the state-reading ambiguity of *essere* + participle (*è chiuso* state vs *viene chiuso* action); *andare* carries "must be".
-- **Pitfalls:** *venire* in compound tenses (*è venuto fatto*), all natives. The agent introduced with *per*: es (*por*), pt-BR (*por*) and fr (*par*) speakers transfer it; en speakers try *by* → *per* or *con*. Forgetting agreement. zh-Hans speakers may expect the passive to carry an adverse sense (as zh *被* traditionally does) [I]; hi speakers transfer a *dvārā*-style agent phrase [I], which is fine as *da*.
+- **Pitfalls:** *venire* used as the passive auxiliary in compound tenses (*venuto* + participle), all natives. The agent introduced with *per*: es (*por*), pt-BR (*por*) and fr (*par*) speakers transfer it; en speakers try *by* → *per* or *con*. Forgetting agreement. zh-Hans speakers may expect the passive to carry an adverse sense (as zh *被* traditionally does) [I]; hi speakers transfer a *dvārā*-style agent phrase [I], which is fine as *da*.
 - **Teach and prove:** Transform active to passive with each auxiliary; choose-the-form between *essere*, *venire* and *andare* by meaning and tense; typed fill-blank of the agent preposition. Productive use: one passive with the right auxiliary for the tense, correct agreement and *da* for the agent.
 - **Sources:** Salvi & Vanelli, the passive [I]; Serianni, passive voice [I]; map row [V-doc: docs/curriculum/it.md, B2 table].
 
 ### `futuro-anteriore`
 - **Form:** Future of the auxiliary plus the past participle: *avrò, avrai, avrà, avremo, avrete, avranno* + participle, or *sarò, sarai, sarà, saremo, sarete, saranno* + participle (agreement with *essere*).
-- **Use:** (1) A future event completed before another future event, typically after *quando, appena, (non) appena, dopo che* with a futuro semplice in the main clause; (2) conjecture about the past (*avrà dimenticato* = he has probably forgotten), parallel to the epistemic futuro semplice for the present. In everyday speech the futuro semplice or the presente often replaces use (1); accepted.
+- **Use:** (1) A future event completed before another future event, typically after *quando, appena, (non) appena, dopo che* with a futuro semplice in the main clause; (2) conjecture about the past (*avrà* + participle, e.g. *dimenticato*: has probably forgotten), parallel to the epistemic futuro semplice for the present. In everyday speech the futuro semplice or the presente often replaces use (1); accepted.
 - **Pitfalls:** Reading the conjectural use as a real future (en, zh-Hans and hi speakers). es (*habrá olvidado*) and fr (*il aura oublié*) speakers have the same conjectural use (positive transfer); pt-BR speech prefers *deve ter* + participle [I], so pt-BR speakers produce *deve avere* instead (acceptable but less idiomatic in Italian). Auxiliary choice errors as in all compound tenses.
 - **Teach and prove:** Time-line choose-the-form in temporal clauses; interpret-the-meaning items for conjecture (certain vs probable); transform a *forse* + passato prossimo statement into a conjecture. Productive use: one futuro anteriore in an anterior-future slot or as a conjecture about the past.
 - **Sources:** Serianni, future tenses [I]; Maiden & Robustelli, epistemic future [I]; placement PLI B2 as recalled [V-doc: docs/curriculum/it.md, B2 table].
 
 ### `pronominal-verbs`
-- **Form:** Lexicalised verbs with fixed clitics: *andarsene* (*me ne vado*, *se n'è andato*), *farcela* (*ce la faccio*, *ce l'ho fatta*), *cavarsela*, *metterci* (*ci metto*), *volerci* (*ci vuole*, *ci vogliono*), *prendersela*, *entrarci* (*non c'entra*), *averla con*, *smetterla*, *sentirsela*, *fregarsene*. The clitic cluster changes with the person (*me ne, te ne, se ne, ce ne, ve ne*; *ce la, ce l'*). *-sene* and *-sela* verbs take *essere* in compound tenses; *farcela* takes *avere* with the participle agreeing with *la* (*fatta*).
+- **Form:** Lexicalised verbs with fixed clitics: *andarsene* (*me ne* + *vado*; *se n'* + *è andato*), *farcela* (*ce la* + *faccio*; *ce l'* + *ho fatta*), *cavarsela*, *metterci* (*ci metto*), *volerci* (*ci vuole*, *ci vogliono*), *prendersela*, *entrarci* (*c'entra*, mostly negative), *averla con*, *smetterla*, *sentirsela*, *fregarsene*. The clitic cluster changes with the person (*me ne, te ne, se ne, ce ne, ve ne*; *ce la, ce l'*). *-sene* and *-sela* verbs take *essere* in compound tenses; *farcela* takes *avere* with the participle agreeing with *la* (*fatta*).
 - **Use:** Very frequent in speech and informal writing, with meanings that are not compositional (manage, leave, get by, take offence, take time). *metterci* has a personal subject (the person takes time); *volerci* is impersonal, with the verb agreeing with the time or thing needed.
-- **Pitfalls:** Confusing *metterci* and *volerci* (all natives). Dropping a clitic (*faccio* for *ce la faccio*) or using the wrong auxiliary and agreement (*ce l'ho fatto*). es and pt-BR speakers lack *ci* and *ne* (es *irse* only maps *andarsene* in part); fr speakers have *s'en aller* and *en vouloir à* as partial models (positive). zh-Hans and hi speakers have no clitic system, so these are learnt as whole chunks first.
+- **Pitfalls:** Confusing *metterci* and *volerci* (all natives). Dropping the clitics of *farcela* (bare *faccio*) or using the wrong auxiliary and agreement (*fatto* for *fatta* after *ce l'*). es and pt-BR speakers lack *ci* and *ne* (es *irse* only maps *andarsene* in part); fr speakers have *s'en aller* and *en vouloir à* as partial models (positive). zh-Hans and hi speakers have no clitic system, so these are learnt as whole chunks first.
 - **Teach and prove:** Meaning matching for recognition first, then conjugation drills of the clitic cluster by person; typed fill-blank in the passato prossimo; choose *metterci* or *volerci*. Productive use: one correctly conjugated pronominal verb with its full clitic cluster (and the right auxiliary in a compound tense).
 - **Sources:** Serianni, pronominal verbs [I]; Maiden & Robustelli, clitic verbs [I]; map row and placement note [V-doc: docs/curriculum/it.md, B2 table].
 
 ### `fare-causative`
-- **Form:** *fare* + infinitive. With an intransitive infinitive the causee is a direct object; with a transitive one the causee takes *a* (or *da* to avoid ambiguity) and the object of the infinitive stays a direct object. Clitics go on *fare*, not on the infinitive (*lo faccio riparare*, *glielo faccio fare*); in compound tenses the participle *fatto* agrees with a preceding direct-object clitic. *farsi* + infinitive (have something done to or for oneself); *lasciare* + infinitive (let, allow), also *lasciare che* + subjunctive.
+- **Form:** *fare* + infinitive. With an intransitive infinitive the causee is a direct object; with a transitive one the causee takes *a* (or *da* to avoid ambiguity) and the object of the infinitive stays a direct object. Clitics go on *fare*, not on the infinitive (*lo* + *faccio* + infinitive; *glielo* + *faccio* + *fare*); in compound tenses the participle *fatto* agrees with a preceding direct-object clitic. *farsi* + infinitive (have something done to or for oneself); *lasciare* + infinitive (let, allow), also *lasciare che* + subjunctive.
 - **Use:** Having something done by someone else, making someone do something, and permission. Very frequent in services and everyday arrangements.
 - **Pitfalls:** *avere* for "have something done" (en). Clitic on the infinitive (*faccio ripararlo*), all natives except fr speakers, whose *faire faire* with preposed clitics is a close model. pt-BR speakers calque *mandar* + infinitive as *mandare a* + infinitive, which means "send to do". es *hacer* + infinitive transfers well, but es speakers place clitics on the infinitive by analogy with other verb chains. hi speakers look for a causative verb form (*-vā-*) [I]; zh-Hans speakers map *让* or *叫* onto either *fare* or *lasciare* without the distinction.
 - **Teach and prove:** Transform "I repair it" into "I get it repaired"; typed fill-blank of the clitic cluster before *fare*; choose *fare* or *lasciare* by meaning. Productive use: one causative with the clitic correctly placed on *fare* (and agreement in a compound tense when required).
@@ -1130,9 +1130,9 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Serianni, passato remoto (ch. XI as cited in the map) [V-doc: docs/curriculum/it.md, B2 table]; Berruto (1987) on its regional spoken distribution [I].
 
 ### `cleft-sentences`
-- **Form:** Explicit cleft: *essere* + focused element + *che* (the copula agrees with the focus: *sono loro che*); implicit cleft: *essere* + focus + *a* + infinitive (for subjects); presentational *c'è* / *ci sono* + noun + *che*; explanatory *è che* and *è per questo che*. The map row also includes right dislocation: a clitic copy before the verb with the full noun phrase after it.
+- **Form:** Explicit cleft: *essere* + focused element + *che* (the copula agrees with the focus: *sono* + *loro* + *che*); implicit cleft: *essere* + focus + *a* + infinitive (for subjects); presentational *c'è* / *ci sono* + noun + *che*; explanatory *è che* and *è per questo che*. The map row also includes right dislocation: a clitic copy before the verb with the full noun phrase after it.
 - **Use:** Contrastive focus, correcting someone, and presenting new referents; very frequent in speech (neo-standard), less in formal writing. Right dislocation marks given or afterthought information.
-- **Pitfalls:** A singular copula with a plural focus (*è loro che*): fr speakers transfer *c'est eux*. *chi* in place of *che* (es *es él quien*). Over-using clefts in formal writing (en speakers, who cleft freely). pt-BR speakers have *é… que* (positive transfer). zh-Hans has a *是…的* focus construction with partial overlap; hi marks focus with the particle *hī* [I], so hi speakers rarely cleft.
+- **Pitfalls:** A singular copula with a plural focus (*è* for *sono* before *loro* + *che*): fr speakers transfer *c'est eux*. *chi* in place of *che* (es *es él quien*). Over-using clefts in formal writing (en speakers, who cleft freely). pt-BR speakers have *é… que* (positive transfer). zh-Hans has a *是…的* focus construction with partial overlap; hi marks focus with the particle *hī* [I], so hi speakers rarely cleft.
 - **Teach and prove:** Transform a neutral statement to focus a given element; choose *che* or *a* + infinitive; copula agreement items. Productive use: one well-formed cleft with copula agreement, or one dislocation with its clitic copy, in a speaking or typed task.
 - **Sources:** Sabatini (1985) on clefts and dislocation in the uso medio [I]; Salvi & Vanelli, marked word order [I]; map row [V-doc: docs/curriculum/it.md, B2 table].
 
@@ -1349,7 +1349,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** Serianni, conditional [I]; Maiden & Robustelli [I]; map placement note (a reading feature of the press) [V-doc: docs/curriculum/it.md, C1 placement].
 
 ### `formal-impersonal-constructions`
-- **Form:** *si* impersonale and passivante in compound tenses, always with *essere*: participle in *-o* with no object (*si è parlato*), agreeing with the object in the passivante (*si sono vendute*), plural with *essere* verbs and with predicate adjectives (*si è arrivati, si è stanchi*); *ci si* for a reflexive verb used impersonally; *andare* + participle for obligation (simple tenses: *va sottolineato, andrebbe considerato*); *da* + infinitive (*è da evitare*, noun + *da fare*); impersonal verbs *occorre, bisogna, risulta, si ritiene che* + subjunctive.
+- **Form:** *si* impersonale and passivante in compound tenses, always with *essere*: participle in *-o* with no object (*si è parlato*), agreeing with the object in the passivante (*si sono vendute*), plural with *essere* verbs and with predicate adjectives (*si è* + *arrivati*; *si è* + *stanchi*); *ci si* for a reflexive verb used impersonally; *andare* + participle for obligation (simple tenses: *va sottolineato, andrebbe considerato*); *da* + infinitive (*è da evitare*, noun + *da fare*); impersonal verbs *occorre, bisogna, risulta, si ritiene che* + subjunctive.
 - **Use:** Formal prose, regulations, reports and academic writing, where no person is named.
 - **Pitfalls:** *si si* for *ci si* (all natives; es speakers also have *se* impersonal but no reflexive impersonal). Agreement errors in compound tenses. *andare* + participle in compound tenses. en *one/you* rendered with *uno* or *tu*, acceptable in speech but not in formal writing; fr *on* is similar. pt-BR speech drops impersonal *se*, so pt-BR speakers omit *si*. zh-Hans speakers use subjectless clauses.
 - **Teach and prove:** Transform personal sentences into impersonal ones in several tenses; choose *si* or *ci si*; rewrite a cited informal instruction formally. Productive use: one correct *si* construction in a compound tense, or one *andare* + participle, in a formal writing task.
@@ -1433,7 +1433,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Sources:** CEFR C1 vocabulary range [V-doc: docs/curriculum/can-do.md]; idioms [I].
 
 ### `irony-and-understatement`
-- **Form:** Antiphrasis carried by intonation (*complimenti, bravo*), litotes (*non male*, *non è stupido*), *figurati* (polite dismissal), *come no* (ironic agreement), belittling suffixes (*-uccio, -etto*), *mica* as negative reinforcement, rhetorical questions.
+- **Form:** Antiphrasis carried by intonation (*complimenti, bravo*), litotes (*non male*, *non* + *essere* + a negative adjective), *figurati* (polite dismissal), *come no* (ironic agreement), belittling suffixes (*-uccio, -etto*), *mica* as negative reinforcement, rhetorical questions.
 - **Use:** Recognising and using irony in conversation, media and online comments.
 - **Pitfalls:** Literal reading of ironic praise (all natives, especially in writing without intonation). *figurati* misread as a command. Irony and understatement norms differ by culture; zh-Hans and hi speakers may read ironic praise literally [I].
 - **Teach and prove:** Classify cited clips and comments as literal or ironic; scene target with one litotes. Productive use: one litotes or ironic marker used appropriately.

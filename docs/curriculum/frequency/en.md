@@ -158,7 +158,10 @@ CC BY-SA 4.0, so one share-alike boundary covers both.
    colour codes (`ch00ffff`, rank 7,533) and subtitle credit words that are inflated
    (`subtitles` rank 2,772, `sync` 3,718, `corrected` 4,665 [V computed]; real words, so
    down-weight, do not drop). Merge homoglyph artefacts into their ASCII word: `yöu` (rank 5,020)
-   and `yοu` with a Greek omicron (rank 8,474) are *you* [V computed]. Strip a trailing full stop
+   and `yοu` with a Greek omicron (rank 8,474) are *you* [V computed]; Turkish capital `İ`
+   (U+0130), a lower-casing artefact, is folded to `i` (`İt` rank 65,727, `İf` 149,368, `İs`
+   154,007 → *it*, *if*, *is*; `İstanbul` 227,786 → a name) [V computed, resolver recount of the
+   pinned file, 2026-12-09]. Strip a trailing full stop
    that is punctuation, not abbreviation (`yeah.`, `yes.`, `it.` are in the top 20,000
    [V computed]).
 4. **Abbreviations.** Forms with internal or final full stops (`mr.`, `dr.`, `mrs.`, `ms.`,
@@ -166,7 +169,9 @@ CC BY-SA 4.0, so one share-alike boundary covers both.
    are mapped to their word or abbreviation entry (`o.k.` and `ok` (215) → `okay` (82)); `u.s.`
    is kept as a proper-noun entry, excluded from teaching bands. Single letters followed by a
    full stop (`b.`, `j.`, spelled names) are dropped.
-5. **Case.** The file has no capital letters at all (0 entries [V computed]). So the pronoun *I*
+5. **Case.** The file has no ASCII capital letters (0 entries [V computed]); the only entries
+   that are not lower case are 139 containing Turkish capital `İ` (U+0130), a lower-casing
+   artefact handled in step 3 [V computed, resolver recount 2026-12-09]. So the pronoun *I*
    is `i` (rank 2), and homographs with names or titles merge: *may/May*, *will/Will*,
    *mark/Mark*, *bill/Bill*, *us/US* [I for which are frequent]. The hand list (step 8) fixes
    *I*; the rest are split by the recount ratio table (step 10).
@@ -221,7 +226,14 @@ CC BY-SA 4.0, so one share-alike boundary covers both.
 14. **Strong language.** Subtitles rank swear words high (`shit` 285, `fuck` 299 [V computed]).
     They are kept and flagged `strong`; they are never taught before
     `strong-language-awareness` (C1 [V-doc: `curriculum/en.md`]) whatever their rank, and the feed
-    labels them.
+    labels them. **Excluded from targets and known-word estimates:** lemmas flagged `strong`,
+    `foreign` (step 7) or proper-noun (`u.s.`-type entries, step 4; names, step 13) do not count
+    toward the cumulative lemma targets of §Targets and bands, and are never counted as known in a
+    learner's band estimate. In clip ranking and pre-teaching a `strong` lemma is treated as
+    unknown (and labelled) below C1; a `colloquial` lemma (clippings such as `'em`, `'cause`,
+    step 2) is treated as unknown below B1, where `spoken-fillers` first teaches reduced spoken
+    forms *(judgement)*. The band edges are unchanged; these lemmas keep their rank, so the
+    teachable lemmas of each band slide down to fill the target.
 15. **Output.** `lemma, pos, rank, band, count, ngsl_rank, flags` for the top 30,000 lemmas,
     with the pin (FrequencyWords commit and sha256, NGSL file sha256, script version) in the
     header. Glosses in a separate file (§Licence obligations).
@@ -231,11 +243,15 @@ CC BY-SA 4.0, so one share-alike boundary covers both.
 downloaded 9 December 2026 from https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv
 [V computed].
 
-**How NGSL adjusts the order** (A1–B1 only): the final rank of a lemma in the top 3,000 is the
-FrequencyWords lemma rank, except that an NGSL headword more than 3,000 places lower in
-FrequencyWords than in NGSL is lifted to the band of its NGSL rank (it is a written-core word that
-subtitles under-rank). Above rank 3,000 FrequencyWords alone decides. The rule is a planning
-choice *(judgement)*, tuned once the lemma-level overlap is computed (§Checks).
+**How NGSL adjusts the order** (A1–B1 bands): every NGSL 1.2 headword whose FrequencyWords lemma
+rank is more than 1,000 places below its NGSL rank, or is above 3,000 (wherever its NGSL rank
+puts it), is placed at its NGSL rank, and so in that rank's band (it is a written-core word that
+subtitles under-rank). Every other lemma keeps its FrequencyWords lemma rank, and the lemmas
+displaced by a lifted headword move down one place each. Above rank 3,000 FrequencyWords alone
+decides for non-NGSL lemmas. The rule is a planning choice *(judgement)*, tuned once the
+lemma-level overlap is computed (§Checks). *Corrected 2026-12-09 (review B, `reviews/en.md`): the
+first version applied only inside the top 3,000 and required a gap of 3,000 places, so it could
+never fire.*
 
 ## Targets and bands
 
@@ -291,7 +307,13 @@ transport) are taught at their concept's level whatever their rank, as in French
 
 **Which bands each vocabulary concept of the map draws from.** New words for a concept are drawn
 first from its own level's band, then from earlier bands (review), and from later bands only for
-the hand-pinned or situational words the concept needs. Concept ids are those of
+the hand-pinned or situational words the concept needs. **One exception, stated:** B1 and B2
+topic concepts may also reach **one band above** their own (B1 into band 5, B2 into band 6),
+capped at 30 words per concept, because topic vocabulary is less evenly spread by rank than core
+vocabulary *(judgement)*. **Until the lemma build runs** there are no lemma ranks: lessons then
+use the FrequencyWords form ranks with contractions rejoined and names, artefacts and `strong`
+entries removed (§Build steps 2–4, 13–14), with the NGSL 1.2 order for A1–B1 where the two
+disagree. Concept ids are those of
 `docs/curriculum/en.md` [V-doc]; none is added or changed here.
 
 | Level (band) | Concepts | Draws from |
@@ -303,12 +325,12 @@ the hand-pinned or situational words the concept needs. Concept ids are those of
 | A2 (band 3, 1,001–2,000) | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | Topic lists, rank-ordered, mainly ranks 1–2,000; NGSL headwords inside the topic are preferred when two words tie |
 | A2 | `common-phrasal-verbs` | Multiword `phrasal` entries (§Build step 11), ordered by recount count, until then by the hand list; their verbs from band 1–2 |
 | A2 phrasing and register | `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `informal-messages`, `polite-requests` | Function words and formulas from bands 1–3 |
-| B1 (band 4, 2,001–3,000) | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` | Topic lists, ranks up to 5,000; `everyday-admin-vocab` and `work-and-study-vocab` are written-register, so they rank NGSL headwords first (the companion's written bias is what they need) |
+| B1 (band 4, 2,001–3,000) | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` | Topic lists, ranks 2,001–3,000 first, then up to 5,000 under the one-band exception (cap 30 per concept); `everyday-admin-vocab` and `work-and-study-vocab` are written-register, so they rank NGSL headwords first (the companion's written bias is what they need) |
 | B1 | `false-friends` | Keyed by native language (es, pt-BR, fr mainly; hi and zh-Hans have few cognates [I]); pairs chosen among ranks 1–5,000 |
 | B1 | `phrasal-verbs-by-particle`, `dependent-prepositions`, `confusable-verb-pairs` | Phrasal and chunk entries grouped by particle or preposition, from the recount; confusable pairs are fixed by the map and all in the top 3,000 forms [I] |
 | B1 | `us-uk-spelling-and-vocabulary` | The `variant_of` links of §Build step 6 (spelling) and the hand-linked lexical pairs, ordered by the GA lemma's rank |
 | B1 phrasing | `spoken-fillers`, `idioms` and the other B1 phrasing concepts | Fillers are very frequent in subtitles (*yeah* 62, *okay* 82, *gonna* 96 [V computed]) and hand-pinned; idioms are multiword and **not ranked** by this list |
-| B2 (band 5, 3,001–5,000) | `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab` | Topic lists, ranks 3,001–8,000. Subtitles under-rank news vocabulary [I; the NGSL check in §Checks shows the effect for written-core words], so these concepts switch to a written companion (Leipzig once verified, or the NGSL 31k file once cleared) first |
+| B2 (band 5, 3,001–5,000) | `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab` | Topic lists, ranks 3,001–5,000 first, then up to 8,000 under the one-band exception (cap 30 per concept). Subtitles under-rank news vocabulary [I; the NGSL check in §Checks shows the effect for written-core words], so these concepts switch to a written companion (Leipzig once verified, or the NGSL 31k file once cleared) first |
 | B2 | `word-building`, `phrasal-verbs-idiomatic` | Derivation families from the lemmatiser's links (*-ness*, *-ment*, *un-*); idiomatic phrasal verbs from the `phrasal` entries above rank 1,000 |
 | B2 phrasing and register | `verb-noun-collocations`, `phrasal-vs-latinate-register` and the other B2 concepts | Multiword; not ranked by this list; content words from bands 1–5; `phrasal-vs-latinate-register` pairs a `phrasal` entry with its Latinate lemma |
 | C1 (band 6, 5,001–8,000) | `academic-lexicon`, `synonym-precision`, `proverbs-and-references`, `colloquial-and-slang-vocab` | `academic-lexicon` from the NGSL project's academic list NAWL 1.2 (960 words, same CC licence [V: word-lists page]) once downloaded and pinned, ranked by this list; `colloquial-and-slang-vocab` from entries flagged `colloquial` and `strong` (§Build steps 2 and 14; teaching of `strong` words governed by `strong-language-awareness`); the others from ranks 5,001–12,000 |
@@ -344,7 +366,9 @@ looks up each NGSL headword's rank among the forms]:
   95.8% (12,000), 97.2% (20,000), 98.7% (50,000), 99.2% (100,000).
 - Top of the list: *you, i, the, to, a, 's, it, and, that, 't* (ranks 1–10): conversational and
   second-person-heavy, typical of subtitles, with two contraction fragments in the top 10.
-- 0 entries with a capital letter; 40,247 with an apostrophe (none with a typographic one);
+- 0 entries with an ASCII capital letter; 139 entries contain Turkish capital `İ` (U+0130), a
+  lower-casing artefact (`İt`, `İf`, `İs`, `İstanbul`) [V computed, resolver recount of the
+  pinned file 2026-12-09]; 40,247 with an apostrophe (none with a typographic one);
   55,352 with a digit; 58,454 with a non-ASCII character; 225 entries outside `a–z`, apostrophe
   and hyphen in the top 20,000; 15 apostrophe entries in the top 3,000.
 - **NGSL headwords vs FrequencyWords forms.** NGSL top 1,000 headwords found as a form in the
@@ -354,7 +378,10 @@ looks up each NGSL headword's rank among the forms]:
   the form `be`'s rank). The 33 NGSL top-1,000 headwords outside the top 5,000 forms are
   written-register words (*involve*, *economic*, *regard*, *reduce*, *establish*, *occur*,
   *indicate*, *income*, *estimate*…), which is the spoken bias the NGSL adjustment (§Build)
-  corrects.
+  corrects. Under the corrected rule all 33 move: their form rank is above 5,000, so their lemma
+  rank is expected above 3,000 as well, and each is placed at its NGSL rank, inside the A1 band
+  (NGSL rank ≤ 1,000) [I: inference from the form ranks; the exact count of moved headwords,
+  all NGSL headwords included, is computed when the lemma build runs and recorded here].
 
 **Known data problems.**
 1. **Contractions split at the apostrophe** (`'s` rank 6, `'t` 10, `don` 31, `won` merging
@@ -362,8 +389,8 @@ looks up each NGSL headword's rank among the forms]:
 2. **Not lemmatised, lower-cased** (§Build steps 5 and 9): *I* is `i`; homographs with names
    (*will/Will*, *mark/Mark*) merge.
 3. **Mixed spelling varieties** (`colour` and `color` both ranked) (§Build step 6).
-4. **Encoding and OCR artefacts**: homoglyph *you* (`yöu`, Greek-omicron `yοu`), `'ii` for
-   `'ll`, backtick apostrophes, trailing full stops (§Build steps 2–3).
+4. **Encoding and OCR artefacts**: homoglyph *you* (`yöu`, Greek-omicron `yοu`), Turkish `İ`
+   for `i` (139 entries), `'ii` for `'ll`, backtick apostrophes, trailing full stops (§Build steps 2–3).
 5. **Subtitle boilerplate**: colour codes, `subtitles`, `sync`, `corrected`, URL parts (§Build
    step 3).
 6. **Names** high in the list (*john* 584, *jack* 614) (§Build step 13).

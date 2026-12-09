@@ -15,6 +15,16 @@ against Perini and Azevedo): `countries-and-place-names` (A1 grammar),
 `word-order-and-inversion` (B1 grammar). No id was renamed, removed or re-levelled. Total
 227 to 234 concepts.
 
+**Review resolution, 2026-12-09.** The two independent AI reviews (`docs/curriculum/reviews/pt-BR.md`)
+were resolved: `spoken-reductions-br` re-levelled B2 to A2 (id unchanged); twelve descriptions
+now end "Recognition only."; prerequisites added to `possessives-and-dele`,
+`personal-infinitive-intro`, `conditional-and-spoken-substitutes`,
+`subjunctive-in-relative-clauses`, `introducing-yourself` and `present-subjunctive-forms`;
+descriptions corrected for `noun-gender-pt`, `preterite-regular`,
+`present-stem-changing-verbs`, `oral-diphthongs-pt` and `double-participles`, and extended for
+`numbers-time` (ordinals) and `possessives-and-dele` (possessive pronouns). No id renamed,
+removed or added; still 234 concepts.
+
 **Variety taught.** Brazilian Portuguese as spoken and written by educated speakers in the
 large cities of the Southeast, with the 1990 Orthographic Agreement spelling (in force and
 mandatory in Brazil since 2016 [I]). Concretely:
@@ -45,8 +55,9 @@ the risk of fossilised *portunhol*, the personal infinitive and the future subju
 **Reference descriptions used.**
 - **Celpe-Bras**, Brazil's official certificate of proficiency in Portuguese for
   foreigners (INEP, Ministry of Education). A single integrated, task-based exam certifying
-  four levels: Intermediário, Intermediário Superior, Avançado and Avançado Superior [V,
-  from INEP's FAQ and university pages, read through search]. It publishes no grammar
+  four levels: Intermediário, Intermediário Superior, Avançado and Avançado Superior [I,
+  from search summaries of INEP's FAQ and university pages, not read at source; downgraded
+  from [V] in the 2026-12-09 review]. It publishes no grammar
   inventory, so it informs the communicative targets and the B1–C1 bands only; any
   equivalence with CEFR levels is my estimate, not an official mapping [I].
 - **QuaREPE** (Camões I.P. / Direção-Geral da Educação): the *Quadro de Referência para o
@@ -84,17 +95,19 @@ it.
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Gets through simple, predictable exchanges with help; você, ser and estar, ter for "there is" | Routine tasks; the past (preterite and imperfect); spoken object pronouns | Independent on familiar topics; subjunctive, future subjunctive, first personal infinitive | Fluent with fluent speakers; hypotheses, full personal infinitive, written norm, European Portuguese recognised | Practical fluency: register, slang, implicit meaning, long complex texts | Ease with virtually everything; fine shades of meaning; mediates between varieties and cultures |
-| **Concepts** | 51 | 48 | 46 | 40 | 31 | 18 |
+| **Concepts** | 51 | 49 | 46 | 39 | 31 | 18 |
 | Grammar | 21 | 24 | 23 | 17 | 10 | 3 |
 | Vocabulary | 15 | 10 | 7 | 7 | 5 | 2 |
-| Pronunciation | 8 | 6 | 3 | 2 | 1 | 2 |
+| Pronunciation | 8 | 7 | 3 | 1 | 1 | 2 |
 | Phrasing | 5 | 5 | 11 | 11 | 9 | 7 |
 | Register | 2 | 3 | 2 | 3 | 6 | 4 |
-| **Counted for level-up** (excluding pronunciation, D8) | 43 | 42 | 43 | 38 | 30 | 16 |
+| **Counted for level-up** (excluding pronunciation, D8, and the recognition-only concepts until FE-21) | 43 | 41 | 42 | 36 | 27 | 14 |
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, §3 below) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** (Brazilian Portuguese; European from B2) | Learner-directed, very slow, with visuals, Portuguese and native-language subtitles | Slow, clear vlogs and ads, Portuguese subtitles | Standard Brazilian speech at moderate speed: interviews, short news, series | Normal speed: Brazilian news, most films and telenovelas; clear European Portuguese | Fast, overlapping speech, slang, regional accents, podcasts and comedy | Anything, including dense debate, literary readings and wordplay-heavy comedy, in any major variety |
 
-**Total:** 234 concepts, of which 212 count for level-up. By category: grammar 98, vocabulary 46, pronunciation 22, phrasing 48, register 20.
+**Total:** 234 concepts, of which 203 count for level-up. By category: grammar 98, vocabulary 46, pronunciation 22, phrasing 48, register 20.
+
+**Recognition-only concepts.** Twelve concepts end their description with "Recognition only." (STANDARD §2.1, the `ln.md` §12 convention): `tu-regional-variety` (A2), `clitic-o-a-written-forms` (B1), `br-pt-lexical-differences` and `european-portuguese-recognition` (B2), `mesoclisis-recognition`, `synthetic-pluperfect` and `strong-language-awareness` (C1), `literary-narrative-tenses-pt` and `rare-and-literary-lexicon` (C2), and the pronunciation concepts `br-accent-recognition`, `european-portuguese-listening` and `regional-accents`. The nine outside pronunciation are left out of the counted row until the owner's FE-21 exemption; with the exemption the counted figures are 43, 42, 43, 38, 30 and 16 (212).
 
 The feed bands reuse the speech-rate and coverage thresholds of `curriculum-map.md` §10 as
 starting points. Brazilian Portuguese is usually described as spoken somewhat faster in
@@ -190,10 +203,10 @@ ter. Proclisis is taught at A2, not A1, because A1 needs no object pronouns *(ju
 
 Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 
-**Concepts (48)**
+**Concepts (49)**
 - Grammar (24): `preterite-regular`, `preterite-irregular`, `imperfect-tense`, `reflexive-verbs-pt`, `object-pronouns-spoken-br`, `proclitic-pronoun-placement`, `imperative-spoken-and-standard`, `demonstratives-esse-aquele`, `comparatives-superlatives-pt`, `noun-plurals-ao-and-l`, `contractions-pelo-num-neste`, `acabar-de-recent-past`, `time-expressions-faz-ha-desde`, `por-vs-para`, `obligation-ter-que-precisar`, `indefinites-todo-tudo`, `double-negation`, `adverbs-mente`, `relative-que-onde`, `diminutives-and-augmentatives`, `estar-com-expressions`, `present-stem-changing-verbs`, `verb-spelling-changes`, `prepositional-pronouns-mim-comigo`.
 - Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `ficar-uses`, `saber-vs-conhecer`.
-- Pronunciation (6): `open-closed-e-o`, `coda-l-vocalisation`, `coda-s-variation`, `am-ao-endings`, `epenthetic-vowel-br`, `oral-diphthongs-pt`.
+- Pronunciation (7): `open-closed-e-o`, `coda-l-vocalisation`, `coda-s-variation`, `am-ao-endings`, `epenthetic-vowel-br`, `oral-diphthongs-pt`, `spoken-reductions-br`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (3): `polite-requests`, `informal-messages`, `tu-regional-variety`.
 
@@ -257,7 +270,9 @@ only for recognition at B1, because Brazilian learners hear the former and read 
 você, which European-oriented materials teach as an error [I]; both forms are taught here
 because signs and instructions use the standard one. `estar-com-expressions` and
 `ficar-uses` are A2 because ficar and estar com carry so many A2 can-dos (feelings, health,
-location) *(judgement)*.
+location) *(judgement)*. `spoken-reductions-br` is A2 (re-levelled from B2 in the
+2026-12-09 review) because A1 and A2 input already uses tá, tô, pra and né, and their
+frequency ranks are very high (`frequency/pt-BR.md`) *(judgement)*.
 
 ### B1: Threshold
 
@@ -334,10 +349,10 @@ first-person-plural choices.
 
 Can-do statements: `can-do.md` §1, B2 (`cando.b2.*`).
 
-**Concepts (40)**
+**Concepts (39)**
 - Grammar (17): `imperfect-subjunctive`, `hypothetical-if-clauses`, `past-counterfactual-if-clauses`, `subjunctive-after-conjunctions`, `subjunctive-in-relative-clauses`, `personal-infinitive-full`, `infinitive-vs-subjunctive-choice`, `compound-future-subjunctive`, `passive-ser-estar-ficar`, `double-participles`, `reported-speech-full`, `relative-cujo-o-qual`, `pronoun-placement-written-norm`, `gerund-adverbial-clauses`, `adjective-position-meaning`, `future-of-probability`, `causative-fazer-deixar-mandar`.
 - Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `br-pt-lexical-differences`.
-- Pronunciation (2): `spoken-reductions-br`, `european-portuguese-listening`.
+- Pronunciation (1): `european-portuguese-listening`.
 - Phrasing (11): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`, `topicalisation-and-clefts`.
 - Register (3): `professional-writing-register`, `european-portuguese-recognition`, `norma-culta-vs-popular`.
 
@@ -510,7 +525,7 @@ Two adjustments to consider *(judgement)*:
 
 | Resource | What it gives | Licence and caveats |
 |---|---|---|
-| **Davies & Preto-Bay, *A Frequency Dictionary of Portuguese*** (Routledge, 2008) | The top 5,000 lemmas from a 20-million-word corpus of Brazilian and European texts, written and spoken, with English equivalents, an example each and notes on register and variety [V] | All rights reserved (commercial book). Internal checking only; do not ship its list or examples. Mixes Brazil and Portugal: variety notes must be used to filter |
+| **Davies & Preto-Bay, *A Frequency Dictionary of Portuguese*** (Routledge, 2008) | The top 5,000 lemmas from a 20-million-word corpus of Brazilian and European texts, written and spoken, with English equivalents, an example each and notes on register and variety [I, from search summaries; not read at source] | All rights reserved (commercial book). Internal checking only; do not ship its list or examples. Mixes Brazil and Portugal: variety notes must be used to filter |
 | **Corpus do Português** (Mark Davies; corpusdoportugues.org) | Historical and genre corpora and a much larger web/dialects corpus that separates Brazil and Portugal [I] | Free online queries with limits; downloadable full-text and frequency data are sold under licence [I]. Useful to check Brazilian against European frequency |
 | **SUBTLEX-PT-BR** (Tang 2012) | Word-form frequencies from Brazilian film and TV subtitles, tens of millions of words [I] (verify size and release) | Licence unclear [I]; the subtitle sources' rights are unclear. Closest to the speech the feed serves. Not lemmatised as released [I] |
 | **LexPorBR / Portal Min@s** (Brazilian lexical databases from Brazilian universities) | Lexical frequency and psycholinguistic norms for Brazilian Portuguese [I] (verify names and current hosting) | Licences not checked |
@@ -551,8 +566,14 @@ phonetics of Brazilian Portuguese (Azevedo 2005 is the check), except where a co
   and Northeast; before a vowel in the next word they become z (`coda-s-variation`,
   `connected-speech-pt`).
 - **Epenthesis.** Brazilians insert an i-like vowel to break consonant clusters and after
-  final consonants in loans, which learners should recognise and may imitate (note under
-  `connected-speech-pt`).
+  final consonants in loans, which learners should recognise and may imitate
+  (`epenthetic-vowel-br`, A2; `connected-speech-pt`).
+- **Oral diphthongs.** Open éi, éu, ói against closed ei, eu, oi; since the 1990 Agreement
+  the acute marks the open ones only in final stressed syllables and monosyllables (papéis,
+  céu, herói), not in ideia or heroico, which are still open [I, AO90]. In speech ou reduces
+  to o and ei to e before r, j and x (`oral-diphthongs-pt`, A2).
+- **Spoken reductions.** Tá, tô, pra, pro, cê and né are recognised from A2
+  (`spoken-reductions-br`), since learner input uses them from the start.
 - **Stress and written accents.** Stress falls on the penultimate syllable of words ending
   in a, e, o (with or without s), em and ens, and on the last syllable of other words; the
   acute and circumflex mark exceptions and vowel quality, the til nasality, the grave the
@@ -612,8 +633,9 @@ let mutual intelligibility carry the learner *(judgement)*.
 - `open-closed-e-o`, `unstressed-vowel-reduction`: seven stressed vowels against five, and
   reduced final vowels; Spanish speakers pronounce Portuguese as spelt, which marks them at
   once and hurts listening.
-- `sound-spelling-patterns-pt`, `coda-s-variation`: Portuguese has z and zh and voices
-  single s between vowels; Spanish has none of these. Lh and nh against Spanish ll and ñ;
+- `sound-spelling-patterns-pt`, `coda-s-variation`: Spanish has no phonemic /z/ or /ʒ/
+  ([z] occurs only as an allophone of /s/ before voiced consonants), so intervocalic s
+  pronounced z, the z and zh phonemes and the casa/caça contrast are new [I]. Lh and nh against Spanish ll and ñ;
   ç; the v and b distinction (Portuguese keeps v as a labiodental sound).
 - `r-sounds-br`: the Brazilian strong r is h-like, not a Spanish trill, and Spanish j does
   not exist in Portuguese (j is zh).
@@ -709,9 +731,11 @@ let mutual intelligibility carry the learner *(judgement)*.
   transfer.
 - `voce-and-o-senhor`: neither maps onto tu/vous; você is informal but takes third-person
   forms, and o senhor is a noun of address.
-- `proclitic-pronoun-placement`: French also puts pronouns before the verb; a positive
-  transfer for spoken Brazilian, but the written norm (`pronoun-placement-written-norm`)
-  forbids the sentence-initial pronoun French requires.
+- `proclitic-pronoun-placement`: French puts object pronouns before the finite verb, which
+  matches Brazilian proclisis (positive transfer); the written norm's ban on a
+  sentence-initial pronoun and its enclisis rules (`pronoun-placement-written-norm`) are new,
+  and the French affirmative imperative with a following pronoun is the one point where
+  spoken Brazilian (pronoun first) differs [I].
 - `compound-perfect-tenho-feito`: the passé composé is the Portuguese preterite, not ter +
   participle; the trap is as large as for Spanish speakers.
 - `preterite-vs-imperfect`: the passé composé/imparfait choice transfers well.
@@ -725,8 +749,9 @@ let mutual intelligibility carry the learner *(judgement)*.
 - `unstressed-vowel-reduction`, `stress-and-written-accents`: Portuguese has lexical stress
   with fixed rules, unlike French phrase-final stress; the acute and circumflex mark
   different things from French accents.
-- `noun-gender-pt`: mostly shared gender, with mismatches (the words for sea, milk, nose,
-  colour, the -agem/-age nouns).
+- `noun-gender-pt`: mostly shared gender, with mismatches such as the words for sea, tooth,
+  tree and bridge, and the -agem/-age nouns (feminine in Portuguese, masculine in French)
+  [I, dictionary genders to verify]; milk, nose and colour have the same gender in both.
 - `false-friends`: words for strange, to pretend, office, frightened, to stop, and others;
   English-style cognates are fewer than for en.
 
@@ -758,6 +783,19 @@ let mutual intelligibility carry the learner *(judgement)*.
     Celpe-Bras task types, but Celpe-Bras levels have no official CEFR equivalence;
     QuaREPE and CAPLE descriptors were not read. A reviewer with access should check the
     level order of the grammar points against the QuaREPE *Documento Orientador*.
+11. **Unreal present conditions at B2** (`imperfect-subjunctive`, `hypothetical-if-clauses`),
+    although `g-conditional-hypothesis` ends at B1 and the French map puts
+    si-clauses-imperfect at B1. Kept at B2 in the 2026-12-09 review (B1 covers the
+    conditional, the spoken imperfect substitute and real conditions with the future
+    subjunctive); the alternative is to re-level both ids to B1. Owner decision (review log).
+12. **simplemma's ODbL data in the frequency build** (`frequency/pt-BR.md`): whether lemma
+    assignments taken from ODbL lists may enter the CC BY-SA rank file. Until decided, the
+    fallback uses only simplemma's non-ODbL sources. Owner decision (review log).
+13. **Idiom selection threshold** (`idioms`, `proverbs-and-references`): items mined from
+    Okiri's Brazilian clip transcripts need a minimum number of distinct clips (3 proposed)
+    and a two-reviewer check. Owner to confirm the threshold.
+14. **Recognition-only concepts and level-up**: the counted figures in §1 exclude nine
+    recognition-only concepts until the FE-21 exemption is decided.
 
 ---
 
@@ -767,19 +805,20 @@ Verified in this session (existence, publisher, dates or level labels only):
 
 - **INEP / Ministério da Educação. Celpe-Bras** (Certificado de Proficiência em Língua
   Portuguesa para Estrangeiros). Frequently asked questions at gov.br/inep and university
-  pages (UFRGS) [V for the four certified levels, Intermediário to Avançado Superior, the
-  single integrated exam, and the 0–5 scoring with certification from 2.00, as reported
-  through search]. The *Documento Base do Exame Celpe-Bras* (INEP, 2020) is the
+  pages (UFRGS) [I for the four certified levels, Intermediário to Avançado Superior, the
+  single integrated exam, and the 0–5 scoring with certification from 2.00: from search
+  summaries, not read at source, so downgraded from [V] in the 2026-12-09 review]. The *Documento Base do Exame Celpe-Bras* (INEP, 2020) is the
   descriptor source [I: title and year from memory; not read].
 - **Direção-Geral da Educação / Camões I.P.** *QuaREPE: Quadro de Referência para o
   Ensino Português no Estrangeiro — Documento Orientador* (2011; coordinated by Maria José
   Grosso, with António Soares, Fernanda de Sousa and José Pascoal), dge.mec.pt [V for
   existence, authorship and the A1–C1 range]. The framework itself was approved
-  experimentally in 2005 and in revised form by Portaria 914/2009 [V through search]. Not
-  read.
+  experimentally in 2005 and in revised form by Portaria 914/2009 [I: from search summaries,
+  not read at source; downgraded from [V] in the 2026-12-09 review]. Not read.
 - **Davies, M. & Preto-Bay, A. M. R.** (2008). *A Frequency Dictionary of Portuguese: Core
-  Vocabulary for Learners.* Routledge (released late 2007, copyright 2008) [V: 5,000
-  lemmas, 20-million-word corpus of Brazilian and European texts, written and spoken].
+  Vocabulary for Learners.* Routledge (released late 2007, copyright 2008) [I: 5,000
+  lemmas, 20-million-word corpus of Brazilian and European texts, written and spoken, from
+  search summaries with no URL recorded; downgraded from [V] in the 2026-12-09 review].
 
 From knowledge, not checked in this session [I]:
 
@@ -823,7 +862,7 @@ g-personal-reference | subject-pronouns-br, a-gente-for-nos, prepositional-prono
 g-present-nonpast | present-regular-ar-er-ir, present-stem-changing-verbs | Three conjugations; stem-changing presents at A2 [I]
 g-core-irregular-verbs | present-irregular-core | Ser, estar, ter, ir, fazer and the other high-frequency irregulars [I]
 g-copula-existential | ser-vs-estar, ter-existential, haver-existential-written | Two copulas; ter as the spoken existential, haver in writing [I]
-g-possession | possessives-and-dele, ter-existential | Possessives agreeing with the thing owned, dele/dela for third person; ter for have [I]
+g-possession | possessives-and-dele, present-irregular-core | Possessives agreeing with the thing owned, dele/dela for third person, possessive pronouns o meu; ter for have, taught with the core irregular presents [I]
 g-negation-basic | negation-nao, echo-verb-answers | Não before the verb; short answers by echoing the verb [I]
 g-questions-basic | questions-pt, echo-verb-answers | Yes/no questions by intonation with statement order; question words [I]
 g-modification-basic | adjective-agreement-pt, adjective-position-meaning | Gender and number agreement, adjective usually after the noun; meaning shifts by position at B2 [I]
@@ -845,7 +884,7 @@ g-relative-basic | relative-que-onde | Que as the general relative, onde for pla
 g-necessity-obligation | obligation-ter-que-precisar | Ter que/de, precisar, dever, é preciso [I]
 g-word-order-clauses | word-order-and-inversion, proclitic-pronoun-placement, questions-pt, topicalisation-and-clefts | SVO in main and subordinate clauses, verb-subject order with arrival and appearance verbs, null subjects; topic-comment at B2 [I]
 g-case-system | n/a | Portuguese nouns and adjectives have no case; the case-like forms of personal pronouns (eu, me, mim, comigo; ele, o, lhe) are taught in g-personal-reference and g-object-reference [I]
-g-conditional-hypothesis | conditional-and-spoken-substitutes, hypothetical-if-clauses | Conditional and its spoken imperfect substitute at B1; se + imperfect subjunctive at B2 [I]
+g-conditional-hypothesis | conditional-and-spoken-substitutes, future-subjunctive-quando-se, hypothetical-if-clauses | Conditional and its spoken imperfect substitute at B1; real conditions with se + future subjunctive at B1; the unreal present condition (se + imperfect subjunctive) waits until B2 because it needs the imperfect subjunctive, taught at B2 with the other past subjunctive forms; at B1 unreal hypotheses use the conditional or the spoken imperfect in the result clause, and the if-clause is recognised (judgement call 11, owner) [I]
 g-mood-intro | present-subjunctive-forms, subjunctive-wishes-and-emotion, subjunctive-impersonal-expressions, future-subjunctive-quando-se | Present subjunctive and its first triggers; the future subjunctive after quando and se [I]
 g-anteriority-past | pluperfect-tinha-feito, synthetic-pluperfect | Tinha + participle in speech; one-word -ra pluperfect at C1 [I]
 g-pronoun-system-extended | possessives-and-dele, demonstratives-esse-aquele, questions-pt, indefinite-pronouns-qualquer | Possessive pronouns share the adjective forms (o meu); neuter demonstratives; interrogatives; no adverbial pronouns like French en and y [I]
@@ -857,7 +896,7 @@ g-passive | se-impersonal-and-passive, passive-ser-estar-ficar | Se passive at B
 g-counterfactual-past | past-counterfactual-if-clauses | Se + pluperfect subjunctive with conditional perfect, or tinha + participle in speech [I]
 g-mood-full | imperfect-subjunctive, subjunctive-after-conjunctions, subjunctive-in-relative-clauses, infinitive-vs-subjunctive-choice, mood-choice-nuance | Full subjunctive system and mood choice [I]
 g-reported-speech-full | reported-speech-full | Full backshift and reported commands [I]
-g-future-anteriority | compound-future-subjunctive, future-subjunctive-quando-se | Tiver + participle after quando and se; the future perfect [I]
+g-future-anteriority | compound-future-subjunctive | Tiver + participle after quando and se; the future perfect [I]
 g-causative | causative-fazer-deixar-mandar | Fazer, deixar, mandar + infinitive or que [I]
 g-information-structure | topicalisation-and-clefts | Topic-comment, é que/foi que clefts and focus ser [I]
 g-nonfinite-advanced | personal-infinitive-full, gerund-adverbial-clauses, double-participles, absolute-participial-clauses, personal-infinitive-nuance | Full personal infinitive, gerund and participle clauses [I]
@@ -872,7 +911,7 @@ p-sound-spelling | sound-spelling-patterns-pt, stress-and-written-accents | Lett
 p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with acute, circumflex, til, grave and cedilla [I]
 p-prosody-word | stress-and-written-accents, am-ao-endings | Lexical stress, predictable from spelling and accents [I]
 p-intonation | question-intonation, sentence-intonation-pt, expressive-intonation | Intonation alone marks yes/no questions [I]
-p-connected-speech | connected-speech-pt, spoken-reductions-br | Linking, vowel merging, reduced forms (tá, tô, pra, cê) [I]
+p-connected-speech | spoken-reductions-br, connected-speech-pt | Reduced forms (tá, tô, pra, cê) recognised from A2; linking and vowel merging at B1 [I]
 p-varieties | br-accent-recognition, european-portuguese-listening, regional-accents | Brazilian regional accents from B1, European Portuguese from B2 [I]
 r-address-system | voce-and-o-senhor, tu-regional-variety | Você by default, o senhor/a senhora for deference, regional tu [I]
 r-spoken-vs-written | spoken-vs-written-br, norma-culta-vs-popular | The large gap between spoken Brazilian and the written norm [I]
@@ -952,7 +991,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 voce-and-o-senhor | Você vs o senhor and a senhora | register | A1 | subject-pronouns-br, greetings-politeness | cando.a1.interaction, cando.a1.speaking | Você as the default "you"; o senhor and a senhora, with third-person verbs, for older people and deferential service; when to switch.
 ```
 
-### A2 (48 concepts)
+### A2 (49 concepts)
 
 ```concepts
 preterite-regular | Preterite: regular verbs | grammar | A2 | present-regular-ar-er-ir | cando.a2.grammar, cando.a2.speaking | Pretérito perfeito endings of the three conjugations for completed past events; the nós form of regular verbs of all three conjugations, identical to the present.
@@ -1057,7 +1096,7 @@ formal-register | Formal register | register | B1 | voce-and-o-senhor | cando.b1
 spoken-vs-written-br | Spoken vs written Brazilian Portuguese | register | B1 | a-gente-for-nos, ter-existential, object-pronouns-spoken-br | cando.b1.reading, cando.b1.writing, cando.b1.listening | The systematic gap between spoken Brazilian and the written norm: a gente against nós, ter against haver, ele against o as object, pronoun placement, and which to use where.
 ```
 
-### B2 (40 concepts)
+### B2 (39 concepts)
 
 ```concepts
 imperfect-subjunctive | Imperfect subjunctive | grammar | B2 | present-subjunctive-forms, preterite-irregular | cando.b2.grammar, cando.b2.writing | Forms built on the third-plural preterite stem; after past-tense triggers, in hypotheses with se, after como se and in quem dera.

@@ -151,7 +151,7 @@ Brazilian spelling follows the 1990 Orthographic Agreement, mandatory in Brazil 
 - **r** at the start of a word, **rr**, and r after n, l, s is the strong /r/. A single r
   between vowels or after a consonant in the same syllable is the tap [ɾ] [I, consistent with
   the [V] /r/–/ɾ/ contrast].
-- **h** is silent at the start of a word. It exists only in the digraphs ch, lh, nh.
+- **h** is never pronounced: it is silent at the start of a word (*hoje*, *hora*) and after a hyphen in compounds and prefixed words (*pré-história*), and otherwise occurs only in the digraphs ch, lh, nh [I, AO90].
 - **l** at the end of a syllable is [w] [V]. **s, z** at the end of a syllable follow
   `coda-s-variation`.
 - **t, d** are [t͡ʃ d͡ʒ] before [i] and [ɪ] [V], including before written final -e.
@@ -354,11 +354,11 @@ described here [I].
 - **Target:** read ch [ʃ], lh [ʎ], nh [ɲ ~ j̃], ç [s], ss [s], single s between vowels [z], x (four values), c and g before e and i, qu and gu, and silent h [V for the phonemes; I for the spellings].
 - **Common errors:**
   - en: s between vowels as [s]; lh as [l]+[j]; h pronounced; x always [ks] [I].
-  - es: no [z] or [ʒ]; lh and nh read through ll and ñ; v said as b (Portuguese keeps a labiodental v) [V-doc §5].
+  - es: no phonemic /z/ or /ʒ/ ([z] only as an allophone of /s/ before voiced consonants), so intervocalic s as [z] and the *casa* / *caça* contrast are new [I]; lh and nh read through ll and ñ; v said as b (Portuguese keeps a labiodental v) [V-doc §5].
   - zh-Hans: aspiration instead of voicing for b, d, g against p, t, k [V-doc §5].
   - hi: v and w merged; z and zh replaced by j [V-doc §5].
   - fr: ch transfers; lh confused with French ill; final consonants left silent [I].
-- **Minimal pairs:** *faca* / *vaca*, *saca* / *zaca*, *chaga* / *jaca*, *galo* / *galho*, *pata* / *bata*, *cata* / *gata* [V]; *caça* / *casa*, *assa* / *asa* [I, dictionary words].
+- **Minimal pairs:** *faca* / *vaca*, *chaga* / *jaca*, *galo* / *galho*, *pata* / *bata*, *cata* / *gata* [V]; *caça* / *casa*, *assa* / *asa*, *doce* / *doze* [I, dictionary words]. The [s]–[z] pair *saca* / *zaca* in the JIPA illustration is a list item, *zaca* not a common word: use it for illustration only, never as vocabulary [V for the list; review 2026-12-09].
 - **Scoring:** transcript match catches some of these when they change the word (*vaca* / *faca*). Reading-aloud errors on rare words are masked by the language model. Spelling is reliably scored in writing [I]. Pronunciation is display-only (D8) [V-doc].
 - **Sources:** Barbosa & Albano 2004 p. 228 [V]; Azevedo 2005; AO90 [I].
 
@@ -366,10 +366,10 @@ described here [I].
 - **Target:** the 26 letter names [I, AO90 added k, w, y]; accent names (*agudo*, *circunflexo*, *til*, *grave*, *cedilha*); the symbols for spelling an email address or ID number (at sign *arroba*, dot *ponto*, hyphen *hífen* or *traço*, underscore) [I].
 - **Common errors:**
   - en: English letter names for e, i, g, j, which confuse g and j (and h) [I].
-  - es: Spanish letter names, which are close but differ for some letters (j, x, h) [I].
+  - es: Spanish letter names, which are close but differ for g (*ge* against *gê*), h (*hache* against *agá*), x (*equis* against *xis*), y (*ye* or *i griega* against *ípsilon*) and w (*doble u* or *uve doble* against *dáblio*); *jota* is shared [I].
   - zh-Hans: pinyin or English letter names [I].
   - hi: English letter names [I].
-  - fr: French e, i, g, j names (French g and j are reversed against Portuguese) [I].
+  - fr: French e, i and j names: French j [ʒi] against *jota*; French g [ʒe] matches *gê* [I].
 - **Minimal pairs:** confusable letter names *gê* / *jota*, *é* / *i*, *erre* / *agá* [I].
 - **Scoring:** transcript match works reasonably for spelled sequences if the recogniser is set to pt-BR, but single letters are a known ASR weak spot (not measured) [I]. Score by typed answers. Pronunciation is display-only (D8) [V-doc].
 - **Sources:** AO90 [I]; CEFR A1 spelling can-do via `can-do.md` [V-doc].
@@ -414,7 +414,7 @@ described here [I].
 - **Target:** coda /S/ as [s] or [z], assimilating in voicing to the following sound, and [z] before a vowel across words [V]. Recognise carioca [ʃ ʒ] [I, Az]. Yodisation before /S/ (*arroz*, *mas* with a [j] glide) is a feature to recognise [V].
 - **Common errors:**
   - en: no voicing assimilation; final s always [s] [I].
-  - es: no [z] in Spanish, and coda s aspirated or dropped by Caribbean and Andalusian speakers [V-doc §5; I for the dialects].
+  - es: no phonemic /z/ in Spanish ([z] occurs only as an allophone before voiced consonants, which helps coda voicing), and coda s aspirated or dropped by Caribbean and Andalusian speakers [V-doc §5; I for the allophone and the dialects].
   - zh-Hans: s codas dropped or a vowel added after them [V-doc §5].
   - hi: z replaced by j [V-doc §5].
   - fr: final s left silent [I].
@@ -447,7 +447,7 @@ described here [I].
 - **Sources:** Barbosa & Albano 2004 p. 227 [V]; Azevedo 2005 [I].
 
 ### `oral-diphthongs-pt`
-- **Target:** falling oral diphthongs with [j] and [w] offglides. Open éi, éu, ói are marked with the acute where written; closed ei, eu, oi are not. Rising [kw] diphthongs (*quando*, *quais*) [V for the inventory and the [kw] forms; I for the spelling]. The casual reduction of ou to [o] and of ei to [e] before r, j, x [I, Az].
+- **Target:** falling oral diphthongs with [j] and [w] offglides. Open éi, éu, ói are marked with the acute only in final stressed syllables and monosyllables since the 1990 Agreement (*papéis*, *céu*, *herói*); in paroxytones they are unmarked but still open (*ideia*, *heroico*, *jiboia*) [I, AO90; corrected in the 2026-12-09 review]. Closed ei, eu, oi are never marked. Rising [kw] diphthongs (*quando*, *quais*) [V for the inventory and the [kw] forms; I for the spelling]. The casual reduction of ou to [o] and of ei to [e] before r, j, x [I, Az].
 - **Common errors:**
   - en: closed and open diphthongs merged [I].
   - es: no open–closed distinction [V-doc §5].
@@ -490,6 +490,7 @@ described here [I].
 - **Sources:** Barbosa & Albano 2004 pp. 228–229, citing Callou, Moraes & Leite 1996 [V]; Azevedo 2005 [I] (verify regional extent).
 
 ### `spoken-reductions-br`
+- **Level:** A2 (re-levelled from B2 in the 2026-12-09 review, id unchanged; recognition first, because A1 and A2 input already uses these forms).
 - **Target:** recognise and use *tá* (for *está*), *tô* (*estou*), *pra* and *pro* (*para*, *para o*), *cê* (*você*), *né* (*não é*), and how informal writing spells them [I, Bagno 2011].
 - **Common errors:**
   - en, zh-Hans, hi: the full forms are used in speech, which sounds stiff; reduced forms are not recognised [I].

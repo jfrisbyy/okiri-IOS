@@ -53,8 +53,7 @@ holds (§Checks).
 **Why Lexique 4.15 is the primary.** (1) Its licence was read today and is on the allowed list
 (commercial use allowed, derivatives allowed under share-alike). (2) It is the only French list
 with both that licence and lemmas, so no external lemmatiser is needed [V-doc §1.1]. (3) It is
-subtitle text (spoken-like), the register of the feed. (4) It is large: 316M words, against 1.7M
-for some other languages' subtitle lists. Its weakness is a frequency defect in 4.15, repaired in
+subtitle text (spoken-like), the register of the feed. (4) It is large: 316M words. Its weakness is a frequency defect in 4.15, repaired in
 the build (§Build step 2, §Checks).
 
 ## Licence obligations
@@ -159,7 +158,10 @@ Downloads are untrusted data, parsed as TSV with `python3 -I`, never executed.
    - greetings and politeness: *bonjour* 202, *salut* 195, *bonsoir* 664, *merci* 85, *pardon* 370,
      *excuser* 259, *plaire* 204, *désolé* 213 (all already in bands 1–2);
    - spoken particles kept despite their interjection tag: *hein* 255, *euh* 361, *ben* 1,005,
-     *bah* 2,592, *ouais* 145 (recognition at A1–A2, `argot-and-familiar-speech` for production).
+     *bah* 2,592, *ouais* 145 (recognition at A1–A2, with *ouais* in the informal register of
+     `informal-messages` and `dropped-ne-in-speech`; production of *hein*, *ben*, *bon*, *euh* in
+     `spoken-fillers` (B1) [V-doc notes/fr.md `spoken-fillers`]; `argot-and-familiar-speech` (C1)
+     only for true argot).
    - Belgian and Swiss *septante* (38,441) and *nonante* (34,245) are not pinned; `french-varieties`
      (C1) teaches them by contrast [V computed; V-doc map].
 10. **Ranks out.** `lemmas.tsv` (coverage rank, `book_rank` from Lexique 3.83 when `--book` is
@@ -174,14 +176,22 @@ in `PROVENANCE.json` by the builder [V-doc].
 **Cumulative receptive lemma targets** (curriculum-map D5, accepted by the owner; C2 is a proposal)
 [V-doc `curriculum-map.md` §4, `docs/curriculum/fr.md` "Vocabulary targets per level"]:
 
-| Level | Cumulative lemmas | Rank band owned | Spoken coverage at the target [V computed] |
-|---|---|---|---|
-| A1 | 1,000 | 1–1,000 | 88.5% |
-| A2 | 2,000 | 1,001–2,000 | 92.9% |
-| B1 | 3,000 | 2,001–3,000 | 95.0% |
-| B2 | 5,000 | 3,001–5,000 | 97.1% |
-| C1 | 8,000 | 5,001–8,000 | 98.4% |
-| C2 | 12,000 (proposed) | 8,001–12,000 | 99.2% |
+| Level | Cumulative lemmas | Rank band owned | Band numbers | Spoken coverage at the target [V computed] |
+|---|---|---|---|---|
+| A1 | 1,000 | 1–1,000 | 1–2 | 88.5% |
+| A2 | 2,000 | 1,001–2,000 | 3 | 92.9% |
+| B1 | 3,000 | 2,001–3,000 | 4 | 95.0% |
+| B2 | 5,000 | 3,001–5,000 | 5 | 97.1% |
+| C1 | 8,000 | 5,001–8,000 | 6 | 98.4% |
+| C2 | 12,000 (proposed) | 8,001–12,000 | 7 | 99.2% |
+| (beyond) | — | 12,001+ | 8 | gloss-on-tap only, except as below |
+
+**General rule** *(judgement, resolver 2026-12-09)*: a thematic concept at level L draws from
+its own bands and those below; it may reach the next band (L+1) for survival or topic words only,
+as the Lessons table states per concept. Band 8 words enter lessons only through the C2
+concepts `connotation-and-nuance` and `rare-and-literary-lexicon`, and there only when Lexique
+3.83 `book_rank` places them inside the top 20,000 written lemmas, or as named variety items of
+`french-varieties` (C1) [I for the cap; owner may change it].
 
 French keeps the default: these figures were set for French in the first place, from the same list
 (`vocabulary-frequency-plan.md` §3.7: 95% spoken coverage at about 3,000 lemmas, 98% at about
@@ -234,15 +244,20 @@ tokenisation as §Build); each clip stores lemma ids, counts and band shares (`l
 `feed-engine-build-plan.md`]. Pre-teaching picks up to `preTeachWordsPerClip` unknown, unflagged
 lemmas from the clip window inside the learner's next-words window, most frequent first; clip
 ranking uses comprehensibility from lemma coverage (FE-6), and `rareRankThreshold` (2,000) counts
-lemmas, not forms [V-doc `vocabulary-frequency-plan.md` §3.4–§3.5; `config.ts`]. The tap card's
+lemmas, not forms [V-doc `vocabulary-frequency-plan.md` §3.4–§3.5; `config.ts` for
+`rareRankThreshold`]. `preTeachWordsPerClip` (3) and `preTeachMaxLevel` (A1) are proposed
+parameters, not yet in `config.ts`: pre-teaching is for learners at or below A1 only [V-doc
+`vocabulary-frequency-plan.md` §3.4–§3.5 parameter table, not yet in config.ts]. The tap card's
 "Top 500 word" badge is a band, not a rank.
 
 ## Checks
 
 **Coverage of the primary (lemmas)** [V computed today: `Lexique4.15.txt` read with `python3 -I`;
 step 2 repair applied; folds of §Build steps 4–5; lemmas ranked by summed repaired FreqOrtho;
-coverage = cumulative share of the 949,922 per-million total over 65,125 lemmas; script
-`/tmp/claude-0/s/135755728672/scratchpad/fr/scripts/cov.py`, scratch only]:
+coverage = cumulative share of the 949,922 per-million total over 65,125 lemmas; the
+method is fully stated here; the script that ran it was a session scratch file and is not in the
+repository, so committing it (or the same logic) under `ios/tools/frequency/` is an owner item,
+`reviews/fr.md` log and map judgement call 16]:
 
 | Top N lemmas | 100 | 250 | 500 | 1,000 | 2,000 | 3,000 | 5,000 | 8,000 | 10,000 | 12,000 | 20,000 |
 |---|---|---|---|---|---|---|---|---|---|---|---|

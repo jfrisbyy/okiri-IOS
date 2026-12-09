@@ -48,7 +48,7 @@ SUBTLEX-DE's terms could not be read [V: page 404].
 | **wordfreq** (Robyn Speer) | Zipf form frequencies for German from Wikipedia, subtitles, news, books, web, Twitter, Reddit [V: README language table, German row] | mixed, to ~2021 | — | Apache-2.0 code, **CC BY-SA 4.0** data; includes Google Books Ngrams data under Google's terms [V: README "License"] | [V] | **Rejected as a source** (README: "the data is unlikely to be updated again" [V]; forms only; the author asks that it not be flattened to CSV, `vocabulary-frequency-plan.md` §1.1 [V-doc]). May be used as an internal sanity check of rank order |
 | **Wiktionary frequency lists** (en.wiktionary `Frequency_lists/German`) | A directory: a 2009 subtitle list, user lists, links to Leipzig and FrequencyWords | various | — | Wiktionary text CC BY-SA [V: page footer]; linked lists vary | [V] page read today | Directory only |
 | **Jones & Tschirner, *A Frequency Dictionary of German*** (Routledge 2006; 2nd ed. Tschirner & Möhring 2020 [V that Wiktionary lists it]) | Top ~4,000 lemmas with examples | mixed spoken and written | ~4,000 lemmas [I] | All rights reserved [I] | [I] | **Cross-check internal only**, by hand (spot checks of the A1–B1 bands); nothing copied or shipped |
-| **Goethe-Institut word lists** (Start Deutsch 1, A2, Zertifikat B1) | Exam vocabulary by level | exam specifications | ~650 (A1), ~2,400 (B1) [V-doc: `curriculum/de.md` §3] | publisher's copyright [I] | [V-doc] | **Cross-check internal only** for level placement (the "core to teach first", `curriculum/de.md` §3); not a ranking, never shipped |
+| **Goethe-Institut word lists** (Start Deutsch 1, A2, Zertifikat B1) | Exam vocabulary by level | exam specifications | ~650 (A1, "circa 650 Wörter/Einträge"), ~2,400 (B1, "circa 2400 lexikalische Einheiten") [V: https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf and https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf, read 2026-12-09] | publisher's copyright [I] | [V] | **Internal build gate** for the A1–A2 general vocabulary draw (see Lessons and feed) and cross-check for level placement; not a ranking, never shipped |
 | **Okiri's own clip pool** (German YouTube captions) | Counts from transcripts the pool already processes, with a contextual parser | YouTube captions | grows with the pool | Okiri's own counts; storing transcripts needs the terms review (`backend-clip-pool.md`, open question 4) [V-doc via `vocabulary-frequency-plan.md` §1.1] | [I] | **Long-term companion**: re-weights separable verbs, case-sensitive homographs and spoken forms toward what the feed actually says |
 
 **Why FrequencyWords.** It is the only German list whose licence I could read today and which
@@ -90,8 +90,12 @@ Generis Database Rights [V]):
   LICENSE.txt]) before bundling. Question for the lawyer, added to `vocabulary-frequency-plan.md`
   §1.5 when that file is next edited: can an ODbL-derived lemma map sit inside a CC BY-SA file?
 - **spaCy's German model** is published under MIT [V: model card], but it is trained on the TIGER
-  corpus [V: model card "Sources"], whose own licence I did not read [I]. We use it as a tool
-  (its outputs are counts), not redistribute it, so no obligation is expected [I].
+  corpus [V: model card "Sources"], whose own licence I did not read; TIGER is generally
+  distributed under a research-only licence [I]. We use it as a tool (its outputs are counts), not
+  redistribute it, so no obligation is expected [I]. Question for the lawyer, to add to
+  `vocabulary-frequency-plan.md` §1.5 when that file is next edited (and logged in
+  `curriculum/de.md` §6 item 12): does using an MIT-licensed model trained on the research-licensed
+  TIGER corpus in a commercial pipeline raise any obligation?
 - **Credits entry** (About → Credits): "German word frequencies: FrequencyWords (Hermit Dave),
   CC BY-SA 4.0, derived from OpenSubtitles 2018 (opensubtitles.org). Lemmatised and filtered by
   Okiri." Plus the simplemma credit if any of its output is bundled.
@@ -159,7 +163,7 @@ Generis Database Rights [V]):
      word: *anfangen*, *angefangen*). Documented as an approximation [I].
    - **Later:** a contextual recount with spaCy `de_core_news_sm` (MIT [V]) over Okiri's own clip
      transcripts and the CC BY-SA tagesschau explainers (`content-sources/…/germanic-nordic.md`
-     §1.2 [V-doc]); the TIGER label for the separable particle (`svp`, [I]) rejoins particle and
+     §1.2 [V-doc]); the TIGER label for the separable particle (`svp`, [V: model card parser label list, https://huggingface.co/spacy/de_core_news_sm/raw/main/README.md, 2026-12-09]) rejoins particle and
      verb. The recount gives the ratios for steps 6 and 9; the ranks stay FrequencyWords-based
      (the primary) until the owner switches.
 10. **Compounds.** Following the policy in `curriculum/de.md` §3 [V-doc]: compounds are split with
@@ -228,27 +232,43 @@ transport) are taught at their concept's level whatever their rank, as in French
 ## Lessons and feed
 
 **Which bands each vocabulary concept of the map draws from.** New words for a concept are drawn
-first from its own level's band, then from earlier bands (review), and from later bands only for
-the hand-pinned or situational words the concept needs. Concept ids are those of
-`docs/curriculum/de.md` [V-doc].
+first from its own level's band (the **primary** range), then from earlier bands (review), and
+from later bands only for the hand-pinned or situational words the concept needs. That
+**situational overflow** is capped at 20% of a lesson's new words *(judgement)*, except for the
+A1 hand-pinned sets and A1 topic lists (survival exception). Where a row gives a primary and an
+overflow range, the primary range wins; the notes' Band lines quote the same numbers. Concept ids
+are those of `docs/curriculum/de.md` [V-doc].
+
+**Subtitle rank orders words inside an approved set, never into it (A1–A2).** The subtitle list
+is skewed towards crime-film vocabulary: in `de_50k.txt` *töten* is rank 389, *Polizei* 406,
+*Waffe* 610, *Mörder* 874, *Mord* 909 and *Leiche* 966, while *Brötchen* is 8,261, *Fahrkarte*
+10,762, *Bäckerei* 11,355 and *Kartoffel* 14,091 [V computed: raw form ranks, https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt, downloaded
+2026-12-09]. So the A1–A2 general concepts draw only lemmas that are also in the Goethe Start
+Deutsch 1 or A2 word list, ordered by subtitle rank inside that set, and a **genre stop list**
+(crime, weapons, violence, police, English honorifics such as *Mr.*/*Sir*) is excluded below B1
+*(judgement; the list is reviewed once built, `curriculum/de.md` §6 item 13)*. The Goethe overlap
+is a **build gate**, not an optional check (§Checks).
 
 | Level (band) | Concepts | Draws from |
 |---|---|---|
-| A1 (bands 1–2, ranks 1–1,000) | `everyday-vocab`, `common-verbs`, `common-adjectives` | Ranks 1–1,000 only, by rank; separable verbs marked (§Build step 9) |
+| A1 (bands 1–2, ranks 1–1,000) | `everyday-vocab`, `common-verbs`, `common-adjectives` | Ranks 1–1,000, only lemmas also in the Goethe Start Deutsch 1 or A2 list, ordered by rank inside that set; genre stop list excluded; separable verbs marked (§Build step 9) |
 | A1 | `numbers-time`, `days-months-seasons`, `colors-vocab`, `directions-vocab` | **Hand-pinned closed sets**, whatever their rank |
 | A1 | `family-vocab`, `food-drink-vocab`, `home-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `jobs-vocab` | Topic lists (situational), ordered by rank inside the topic; words above rank 3,000 allowed (survival exception); Austrian and Swiss food and place names recognised, not taught |
 | A1 phrasing | `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information` | Formulas from the hand-pinned greetings and politeness list; their content words from band 1–2 |
-| A2 (band 3, 1,001–2,000) | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | Topic lists, rank-ordered, mainly ranks 1–2,000; `daily-routine-vocab` uses the separable and reflexive verbs of the step 9 list |
+| A2 (band 3, 1,001–2,000) | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` | Topic lists, rank-ordered. Primary: ranks 1,001–2,000 (own band), review 1–1,000; overflow: situational survival words at any rank, at most 20% of a lesson's new words; Goethe A2 overlap and genre stop list as for A1; `daily-routine-vocab` uses the separable and reflexive verbs of the step 9 list |
 | A2 | `confusable-verbs` | Fixed pairs from the map; all are in the top 2,000 forms [I] |
 | A2 phrasing | `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did` | Function words and formulas from bands 1–3 |
-| B1 (band 4, 2,001–3,000) | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` | Topic lists, ranks up to 5,000; `everyday-admin-vocab` is written-register, so once a written companion exists (Leipzig, pending) it ranks by that list instead [I] |
+| B1 (band 4, 2,001–3,000) | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` | Topic lists. Primary: ranks 2,001–3,000 (own band); overflow: 3,001–5,000, at most 20% of a lesson's new words; `everyday-admin-vocab` is written-register, so once a written companion exists (Leipzig, pending) it ranks by that list instead [I] |
 | B1 | `false-friends` | Keyed by native language (en, es, zh-Hans, hi, pt-BR, fr); pairs chosen among ranks 1–5,000 |
 | B1 | `separable-prefix-meanings` | The separable verbs of ranks 1–3,000 grouped by particle (§Build step 9 list) |
 | B1 phrasing | `modal-particles`, `spoken-fillers`, `idioms` and the other B1 phrasing concepts | Modal particles and fillers are hand-pinned and very frequent in subtitles (*mal* rank 57, *doch* in the top 100 [V computed]); idioms are multiword and **not ranked** by this list |
-| B2 (band 5, 3,001–5,000) | `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab` | Topic lists, ranks 3,001–8,000. Subtitles under-represent news vocabulary [I], so these concepts are the first to switch to a written companion list once one is licensed |
+| B2 (band 5, 3,001–5,000) | `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab` | Topic lists. Primary: ranks 3,001–5,000 (own band); overflow: 5,001–8,000, at most 20% of a lesson's new words. Subtitles under-represent news vocabulary [I], so these concepts are the first to switch to a written companion list once one is licensed |
 | B2 | `word-building`, `anglicisms-and-denglisch` | Compound and derivation families built from the split (§Build step 10); anglicisms from forms flagged `foreign` that are genuinely German usage (*okay*, *Handy* rank 899 [V computed]) |
 | B2 phrasing | `verb-noun-collocations` and the other B2 phrasing concepts | Multiword; not ranked by this list; content words from bands 1–5 |
-| C1 (band 6, 5,001–8,000) | `academic-lexicon`, `synonym-precision`, `proverbs-and-references`, `colloquial-lexicon` | `colloquial-lexicon` from forms flagged `colloquial` (§Build step 4) and the subtitle-typical slang that ranks high in this list (*scheiße* is in the top 300 [V computed]; its teaching is governed by `strong-language-awareness`); the others from ranks 5,001–12,000 |
+| C1 (band 6, 5,001–8,000) | `academic-lexicon`, `synonym-precision`, `proverbs-and-references`, `colloquial-lexicon` | `colloquial-lexicon` from forms flagged `colloquial` (§Build step 4) and the subtitle-typical slang that ranks high in this list (*scheiße* is in the top 300 [V computed]; its teaching is governed by `strong-language-awareness`); the others: primary ranks 5,001–8,000 (own band), overflow 8,001–12,000 at most 20% of a lesson's new words |
+| A1–B1 grammar | `perfekt-haben-sein`, `perfekt-participle-types`, `praeteritum-narrative` (strong and mixed verbs) | Verbs ordered by lemma rank; ranks 1–2,000 first, so the principal parts learnt first are the most frequent [I for the effect] |
+| A2–B1 grammar | `dative-verbs`, `prepositional-object-verbs`, `n-declension`, `separable-verbs`, `separable-prefix-meanings` | Members ordered by lemma rank; A2 and B1 items from bands 1–4 (ranks 1–3,000); the lists themselves come from the map and notes, the ranks only order them |
+| C1 grammar | `funktionsverbgefuege` | Noun–verb pairs ordered by the rank of the noun; nouns from ranks 1–8,000 first |
 | C2 (band 7, 8,001–12,000; band 8 above) | `connotation-and-nuance`, `rare-and-literary-lexicon` | Ranks above 8,000 and literary sources (Gutenberg and DTA texts, `germanic-nordic.md` §1.2 [V-doc]) |
 
 **The feed.**
@@ -266,9 +286,13 @@ the hand-pinned or situational words the concept needs. Concept ids are those of
 ## Checks
 
 **Cross-checks** (internal; nothing copied):
-- **Goethe-Institut lists** (A1 ~650, B1 ~2,400 entries [V-doc]): the share of their entries that
-  fall in ranks 1–1,000 and 1–3,000 of the built list. Expected high for A1; a low share flags a
-  lemmatisation or case-split error [I]. Not computed today (the lists were not downloaded).
+- **Goethe-Institut lists** (A1 ~650, B1 ~2,400 entries [V: https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf, https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf, read 2026-12-09]):
+  a **build gate**, not only a cross-check. The A1–A2 general draw is restricted to lemmas in
+  Start Deutsch 1 or A2 (Lessons and feed); the build fails if that set is empty for a band. The
+  share of their entries in ranks 1–1,000 and 1–3,000 of the built list is also reported;
+  expected high for A1, and a low share flags a lemmatisation or case-split error [I]. The
+  overlap is not computed today (the lemmatiser was not run). The lists are publisher's
+  copyright: used internally only, never shipped [I].
 - **Jones & Tschirner** top ~4,000 by hand for the A1–B1 bands [I].
 - **wordfreq** German rank order as a sanity check of the top 5,000 [I].
 - **Leipzig** (once its licence is read): spoken (subtitle) vs written rank divergence, as the
@@ -294,7 +318,9 @@ script that sums the second column and inspects the first]:
 4. **Old spelling** (*daß* rank 782) mixed in (§Build step 5).
 5. **Dubbing and translation artefacts**: English words, *Mr./Sir/Mrs.*, imperial units and
    American names, because much of the corpus is dubbed or translated foreign film [I for the
-   share; examples V computed].
+   share; examples V computed]. **Genre skew**: crime and police vocabulary ranks inside the top
+   1,000 while everyday shop words rank above 8,000 (Lessons and feed, [V computed]); handled by
+   the Goethe gate and the genre stop list below B1.
 6. **Subtitle boilerplate**: site names, colour codes, credit words (§Build step 2).
 7. **Register**: spoken and informal (*scheiße* top 300, *okay* top 120 [V computed]); written,
    administrative and news vocabulary are under-ranked [I]. A written companion is needed for
@@ -320,7 +346,8 @@ band; the top-1,000 overlap with the contextual clip-pool recount.
 - https://raw.githubusercontent.com/adbar/simplemma/main/README.md and …/LICENSE (lemmatiser);
   https://pypi.org/pypi/simplemma/json (released version 2.0.0, MIT).
 - https://huggingface.co/spacy/de_core_news_sm/raw/main/README.md (model card, version 3.7.0,
-  MIT, TIGER sources).
+  MIT, TIGER sources; `svp` in the parser label list), re-read 2026-12-09 in the review resolution.
+- https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf and https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf (Goethe word lists, introductions read in the review resolution, 2026-12-09).
 - https://raw.githubusercontent.com/stanfordnlp/stanza/main/LICENSE (Apache-2.0, an alternative
   contextual lemmatiser) and https://raw.githubusercontent.com/UniversalDependencies/UD_German-GSD/master/LICENSE.txt
   (CC BY-SA 4.0).

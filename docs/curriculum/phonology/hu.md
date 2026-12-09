@@ -47,10 +47,10 @@ each short and long. The accent marks length; the double acute marks long *ő* a
 
 | Letter (short / long) | Short | Long | SZ example words (gloss) | Note |
 |---|---|---|---|---|
-| i / í | /i/ | /iː/ | *visz* 'carry' / *víz* 'water' | short near-close, lax [V, secondary: WPH] |
-| ü / ű | /y/ | /yː/ | *üt* 'hit' / *tűz* 'fire' | front rounded |
-| u / ú | /u/ | /uː/ | *ujj* 'finger' / *út* 'road' | back rounded |
-| e / é | /ɛ/ | /eː/ | *ez* 'this' / *él* 'live' | **different quality:** long /eː/ "considerably higher and more peripheral" than short /ɛ/ [V: SZ]; /ɛ/ near-open [æ] for some speakers [V, secondary: WPH] |
+| i / í | /i/ | /iː/ | *visz* 'carry' / *víz* 'water' | short /i/ phonetically near-close [ɪ] [V, secondary: WPH, citing SZ p. 92] |
+| ü / ű | /y/ | /yː/ | *üt* 'hit' / *tűz* 'fire' | front rounded; short /y/ phonetically near-close [ʏ] [V, secondary: WPH, citing SZ p. 92] |
+| u / ú | /u/ | /uː/ | *ujj* 'finger' / *út* 'road' | back rounded; short /u/ phonetically near-close [ʊ] [V, secondary: WPH, citing SZ p. 92] |
+| e / é | /ɛ/ | /eː/ | *ez* 'this' / *él* 'live' | **different quality:** long /eː/ "considerably higher and more peripheral" than short /ɛ/ [V: SZ]; SZ's text calls /ɛ/ lower-mid [V: SZ]; WPH, citing SZ p. 92, gives it as phonetically near-open [æ], "somewhat less open [ɛ] in other dialects" [V, secondary: WPH, read 2026-12-09] |
 | ö / ő | /ø/ | /øː/ | *öl* 'kill' / *lő* 'shoot' | front rounded |
 | o / ó | /o/ | /oː/ | *ok* 'cause' / *tó* 'lake' | back rounded |
 | a / á | /ɒ/ | /aː/ | *hat* 'six' / *vár* 'castle' | **different quality:** short *a* is higher and backer than *á* and "has some rounding" [V: SZ]; Gósy describes it as [ɔ] [V, secondary: WPH] |
@@ -161,12 +161,12 @@ spellings, the digraphs, length marks, and a morphological spelling that hides a
   unstressed [V, secondary: WPH, citing Rounds]. In compounds the second member keeps a weaker
   stress on its first syllable [I; PH].
 - **Stress and length are independent.** Long vowels occur in unstressed syllables and short
-  vowels under stress (*kávé*, *mérnök*) [I]. English, Spanish, pt-BR and French speakers tend
+  vowels under stress: *barát* and *kabát* have a short stressed vowel and a long unstressed one, *kávé* has long vowels in both syllables [I]. English, Spanish, pt-BR and French speakers tend
   to put the stress on the long vowel, or to lengthen the stressed vowel [I]. Unstressed long
   vowels shorten somewhat in closed syllables in natural speech [V: SZ], so scoring must allow
   half-long values there *(judgement)*.
-- **Rhythm:** Hungarian has no vowel reduction to schwa; unstressed short vowels are only
-  slightly lax [V: SZ]. Rhythm is commonly described as close to syllable-timed [I].
+- **Rhythm:** short vowels are "to some extent reduced (lax)" [V: SZ]; there is no reduction
+  to schwa of the English kind [I]. Rhythm is commonly described as close to syllable-timed [I].
 - **Phrase stress and focus:** the focused constituent before the verb carries the main
   sentence stress and the verb after it is destressed (`focus-stress`) [I; É. Kiss, *The Syntax
   of Hungarian*, 2002, per the map]. A verbal prefix before the verb takes the stress of the
@@ -277,7 +277,8 @@ secondary], checked against SZ's transcription of the North Wind passage [V].
   spelling because French *u* is [y] [I]. zh-Hans: pinyin *ü* [y] helps; [ø] is new [I].
 - **Minimal pairs:** *tör* 'breaks' / *tor* 'feast', *kör* 'circle' / *kor* 'age', *sör* 'beer'
   / *sor* 'row', *tő* 'stem' / *tó* 'lake', *szűr* 'filters' / *szúr* 'stabs', *öl* 'kills' /
-  *el* 'away', *tör* / *tőr* 'dagger' [I, all; *öl*, *tó* glossed in SZ V].
+  *el* 'away' [I, all; *öl*, *tó* glossed in SZ V]. (*tör* / *tőr* 'dagger' is a length pair, not a
+  rounding pair: see `length-contrasts-in-words`.)
 - **Scoring:** *ö/o* and *ü/u* pairs that give other words are catchable by transcript match;
   *ő* against *ö* is length (see above). Formant-based checks are not available today [I].
   Feedback only for rounding *(judgement)*.

@@ -15,32 +15,32 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Use:** Gender has no meaning of its own for things; it drives agreement on articles, adjectives, possessives, demonstratives, some numbers (um/uma, dois/duas, the hundreds) and past participles. For people it usually follows sex, with paired forms (o menino, a menina) or a shared form with the article showing sex (o/a estudante, o/a artista).
 - **Pitfalls:** en and zh-Hans speakers have no grammatical gender and leave agreement out or default to the masculine; hi speakers know two genders but carry Hindi assignments across. es speakers transfer Spanish gender where Portuguese differs (Portuguese o leite, o nariz, a árvore, a ponte, a cor, o sangue, a viagem against the Spanish gender) and es and fr speakers make -agem nouns masculine by analogy with Spanish -aje and French -age (Portuguese a viagem, a mensagem, a garagem are feminine). fr speakers transfer le lait, la mer patterns (Portuguese o mar, o leite).
 - **Teach and prove:** Present each noun with its article in every vocabulary item; then choose-the-form (o/a, um/uma) and typed fill-blank with an article or agreeing adjective. One productive use = a noun produced with the correct article or agreeing adjective in a typed or spoken answer, for a noun not given with its article in the prompt.
-- **Sources:** Perini 2002, the chapter on nominal gender [I: chapter not checked]; Bagno 2011 on gender [I]; the map's A1 row and the Spanish and French contrast notes, `docs/curriculum/pt-BR.md` §2 and §5 [V-doc]. The note that only learned -ama nouns are masculine narrows the map's wording [I].
+- **Sources:** Perini 2002, the chapter on nominal gender [I: chapter not checked]; Bagno 2011 on gender [I]; the map's A1 row and the Spanish and French contrast notes, `docs/curriculum/pt-BR.md` §2 and §5 [V-doc]. The map row was narrowed to the learned -ema/-ama nouns in the 2026-12-09 review [V-doc: reviews/pt-BR.md].
 
 ### `articles-definite-indefinite`
 - **Form:** Definite o, a, os, as; indefinite um, uma, uns, umas. They fuse with prepositions (do, na, ao, pelo, num; see `contractions-de-em-with-articles`). The definite article commonly precedes possessives (o meu carro) and, in much of Brazil (more in the South and Southeast than the Northeast), first names (o João, a Maria).
-- **Use:** The definite article is used for known or unique referents and for generic statements and abstract nouns, where English drops it (the equivalent of "life", "Brazilian coffee" in general statements). Uns and umas mean "some" or "about" before numbers. No article with professions after ser (sou médico) and in many fixed expressions.
+- **Use:** The definite article is used for known or unique referents and for generic statements and abstract nouns, where English drops it (the equivalent of "life", "Brazilian coffee" in general statements). Uns and umas mean "some" or "about" before numbers. No article with a bare profession noun after ser, and in many fixed expressions.
 - **Pitfalls:** en speakers drop the generic article and add one before professions; zh-Hans and hi speakers have no articles and omit them widely. es speakers use the Spanish forms el, la, los, las by interference, and avoid the article before possessives and names (both optional in Brazil, so not an error, but frequent in input). fr speakers use the partitive (du, de la) where Portuguese has no article.
 - **Teach and prove:** Choose-the-form and typed fill-blank with the four forms; translate items that force a generic definite article. One productive use = a correct article (form and presence) in a typed or spoken answer for a noun in a new context.
 - **Sources:** Perini 2002, determiners and the article [I]; Azevedo 2005, morphology chapter [I]; regional variation in the article before names [I, to check in Castilho 2010]; map A1 row [V-doc].
 
 ### `noun-plurals-regular`
-- **Form:** Vowel-final nouns add -s (casa, casas); final -m becomes -ns (homem, homens; viagem, viagens); nouns ending in stressed -r, -z or -s add -es (flor, flores; luz, luzes; país, países; mês, meses). Unstressed final -s and -x do not change (o lápis, os lápis; o ônibus, os ônibus; o tórax). The -ão and -l plurals are A2 (`noun-plurals-ao-and-l`).
+- **Form:** Vowel-final nouns add -s (casa, casas); final -m becomes -ns (homem, homens; viagem, viagens); nouns ending in -r or -z, stressed or not, and in stressed -s add -es (flor, flores; luz, luzes; açúcar, açúcares; país, países; mês, meses). Unstressed final -s and -x do not change (o lápis, os lápis; o ônibus, os ônibus; o tórax). The -ão and -l plurals are A2 (`noun-plurals-ao-and-l`).
 - **Use:** Plural marks number on the noun, the article and every agreeing word in the standard language. In informal Brazilian speech the plural is often marked only on the first word of the noun phrase (the article), with the noun and adjective left singular; this is a stigmatised but very frequent pattern taught for recognition, not production.
-- **Pitfalls:** es speakers write -nes for -m nouns by analogy with Spanish (Portuguese -ns), and add -es after vowels. zh-Hans and hi speakers drop plural marking on the noun; en speakers forget to pluralise the article and adjective. All learners pluralise invariable -s nouns (ônibus).
+- **Pitfalls:** es speakers write -nes for -em nouns whose Spanish cognates end in -en and pluralise in -enes (imagem, origem against Spanish imagen, origen), instead of Portuguese -ns [I]. zh-Hans and hi speakers drop plural marking on the noun; en speakers forget to pluralise the article and adjective. All learners pluralise invariable -s nouns (ônibus).
 - **Teach and prove:** Transform singular to plural; typed fill-blank in short phrases with article and noun. One productive use = a correctly pluralised noun with its agreeing article in a typed or spoken answer, including at least the -m and -es types across the concept.
 - **Sources:** Perini 2002, noun inflection [I]; the informal first-word-only plural marking is described in Bagno 2011 and Castilho 2010 [I]. The invariable -s nouns are a precision the map's row does not state [I].
 
 ### `subject-pronouns-br`
 - **Form:** eu; você (informal and neutral "you", third-person verb); ele, ela; nós and a gente ("we"); vocês ("you" plural, third-person plural verb); eles, elas. Tu is regional (`tu-regional-variety`); o senhor, a senhora are deferential address nouns (`voce-and-o-senhor`). Spoken short forms: cê for você, ocê in some inland accents.
 - **Use:** Brazilian Portuguese expresses subject pronouns much more often than European Portuguese or Spanish, because você and a gente share the third-person verb form with ele and ela, so the verb ending alone does not tell who is meant. Eles covers mixed groups; elas only all-female groups.
-- **Pitfalls:** es speakers drop subjects as in Spanish, which is grammatical but sounds less Brazilian and can be ambiguous with você; they also use vosotros-style forms (vós is archaic). en and fr speakers expect a second-person verb with "you" and conjugate você with a -s ending (from tu forms). zh-Hans speakers use one form for he and she in speech (tā) and mix ele and ela.
+- **Pitfalls:** es speakers drop subjects as in Spanish, which is grammatical but sounds less Brazilian and can be ambiguous with você; they also use vosotros-style forms (vós is archaic). fr and es speakers conjugate você with a -s ending carried over from tu and tú forms. en speakers expect one form for singular and plural "you" and forget vocês with the -m plural ending. zh-Hans speakers use one form for he and she in speech (tā) and mix ele and ela.
 - **Teach and prove:** Choose-the-form for pronoun plus verb pairs; Say-it with a picture cue for who is acting. One productive use = a correct pronoun with a matching third-person verb for você or vocês in a typed or spoken answer.
 - **Sources:** Bagno 2011 and Perini 2002 on the Brazilian pronoun system [I]; Castilho 2010 on the rise of overt subjects [I]; map A1 row and §5 contrast notes [V-doc].
 
 ### `a-gente-for-nos`
 - **Form:** A gente (two words, literally "the people") with a third-person singular verb: a gente fala, a gente vai, a gente foi. Its object and possessive partners in speech are a gente and da gente (instead of nos and nosso). Nós takes -mos verbs and stays in writing and formal speech.
-- **Use:** A gente is the everyday spoken "we" in Brazil across social groups; nós is used in writing, formal speech and also in speech, especially in some regions. Learners produce a gente and recognise both. Mixing a gente with a -mos verb (a gente vamos) is a stigmatised non-standard form, heard but not taught.
+- **Use:** A gente is the everyday spoken "we" in Brazil across social groups; nós is used in writing, formal speech and also in speech, especially in some regions. Learners produce a gente and recognise both. Mixing a gente with a -mos verb (a gente + first-person-plural ending) is a stigmatised non-standard form, heard but not taught.
 - **Pitfalls:** es and en speakers read a gente as "the people" and miss that it means "we". Learners from all languages use a -mos verb with a gente. fr speakers have a close model in on with a third-person verb (positive transfer); hi and zh-Hans speakers need the third-person agreement made explicit.
 - **Teach and prove:** Listening items where a gente must be understood as "we"; transform nós sentences into a gente; choose-the-form for the verb. One productive use = a gente with a correct third-person singular verb in a typed or spoken answer.
 - **Sources:** Bagno 2011 and Castilho 2010 on a gente [I]; Perini 2002 [I]; map A1 row and French contrast note [V-doc].
@@ -48,7 +48,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 ### `present-regular-ar-er-ir`
 - **Form:** -ar (falar): falo, fala, falamos, falam; -er (comer): como, come, comemos, comem; -ir (partir): parto, parte, partimos, partem. The forms in Brazilian use are eu, the third singular (você, ele, ela, a gente), nós and the third plural (vocês, eles, elas). The tu forms (falas, comes, partes) are recognised for the South and Portugal; vós forms are archaic.
 - **Use:** The present covers habits, general truths, states, scheduled future and, in speech, actions happening now alongside `estar-gerund-progressive`. It also serves for near-future plans with a time word.
-- **Pitfalls:** zh-Hans speakers leave verbs in the infinitive or one fixed form. en speakers use the infinitive after a subject. es speakers use Spanish -as/-es endings with você (from tú) and Spanish vowel patterns for -ir (Spanish -imos matches; Spanish -en matches). fr speakers add -s to the você form. All learners mix the -er and -ir third plural (both -em).
+- **Pitfalls:** zh-Hans speakers leave verbs in the infinitive or one fixed form. en speakers use the infinitive after a subject. es speakers use the Spanish tú endings -as and -es with você. fr speakers add -s to the você form. All learners confuse the -er and -ir nós forms (-emos against -imos) [I].
 - **Teach and prove:** Choose-the-form and typed fill-blank for the four Brazilian persons; Say-it with person cues. One productive use = a correctly conjugated regular verb, in a person other than the one in the prompt, typed or spoken.
 - **Sources:** Perini 2002, verb inflection [I]; QuaREPE order of the present tense at A1 [I, descriptors not read; existence V-doc via map §7]; map A1 row [V-doc].
 
@@ -61,20 +61,20 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 
 ### `ser-vs-estar`
 - **Form:** Ser (sou, é, somos, são) and estar (estou, está, estamos, estão), both "to be".
-- **Use:** Ser for identity, nationality and origin, profession, material, time and dates, inherent or lasting characteristics, and the location of places and events (in Brazil also commonly ficar for places; see `ficar-uses`). Estar for temporary states and conditions, results, and the location of people and movable things. Some adjectives change meaning with the verb (ser chato is "be boring", estar chato is "be bored or annoying right now" [I]).
+- **Use:** Ser for identity, nationality and origin, profession, material, time and dates, inherent or lasting characteristics, and the location of places and events (in Brazil also commonly ficar for places; see `ficar-uses`). Estar for temporary states and conditions, results, and the location of people and movable things. Some adjectives change meaning with the verb (ser chato is "be boring or annoying" as a trait, estar chato is "be annoying or grumpy right now" [I]; "bored" is entediado, and "upset" is the separate word chateado [I]).
 - **Pitfalls:** en, fr, hi and zh-Hans speakers have one verb and over-use ser. es speakers transfer the split largely correctly, but use estar for the location of fixed places (towns, buildings), where Brazilian Portuguese prefers ficar or ser [I]. fr speakers translate être and choose ser everywhere.
 - **Teach and prove:** Choose-the-form between ser and estar with a reason (state, identity, location type); scene target describing people and places. One productive use = the correct verb chosen and conjugated in a typed or spoken answer whose context determines the choice.
 - **Sources:** Perini 2002 and Azevedo 2005 on ser and estar [I]; `launch-languages.md` §3.4 via the map [V-doc]; map English and French contrast notes [V-doc].
 
 ### `ter-existential`
 - **Form:** Ter in the third singular, invariable: tem ("there is, there are"), tinha ("there was, there were"), teve ("there was", an event), vai ter ("there will be"). Há, from haver, is the written equivalent, recognised on signs and in texts (taught for production at B1, `haver-existential-written`).
-- **Use:** Tem is the normal spoken Brazilian existential in all registers short of formal writing; the same verb means possession (eu tenho). The existential never agrees with the noun (tem duas lojas, not têm).
+- **Use:** Tem is the normal spoken Brazilian existential in all registers short of formal writing; the same verb means possession (eu tenho). The existential never agrees with the noun: invariable tem before a plural noun, never têm.
 - **Pitfalls:** es speakers use há or hay from Spanish hay; fr speakers look for an il y a equivalent and produce tem with a dummy subject; en speakers produce a plural têm for plural nouns. zh-Hans speakers have the same double meaning in yǒu (positive transfer). European-oriented materials teach only há, so learners using them may think tem is wrong.
 - **Teach and prove:** Scene target describing what is in a room or a street; choose-the-form between tem, têm and há with a register cue. One productive use = invariable existential tem in a typed or spoken answer about what exists somewhere.
 - **Sources:** Bagno 2011 and Castilho 2010 on existential ter in Brazil [I]; `launch-languages.md` §3.4 via the map [V-doc]; map Spanish and Mandarin contrast notes [V-doc].
 
 ### `negation-nao`
-- **Form:** Não immediately before the verb, and before any unstressed object pronoun (não me diga). In speech, Brazilian double negation (não ... não, with a second não at the end) and sentence-final não alone are common.
+- **Form:** Não immediately before the verb, and before any unstressed object pronoun (não + me + verb). In speech, Brazilian double negation (não ... não, with a second não at the end) and sentence-final não alone are common.
 - **Use:** Não is the only sentence negator; the doubled and final forms are informal and emphatic or responsive (contradicting or confirming), common in the Northeast and everywhere in casual speech. Learners produce pre-verbal não; double and final não are recognised.
 - **Pitfalls:** en speakers look for an auxiliary (do not) and put não after the verb or the pronoun. fr speakers look for a second part like pas and add nada or other words. es speakers transfer correctly, but write no. zh-Hans speakers may use não for adjectives with a copula left out.
 - **Teach and prove:** Transform affirmative to negative; listening items with final não. One productive use = não correctly placed before the verb (and before a pronoun when present) in a typed or spoken answer.
@@ -82,7 +82,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 
 ### `questions-pt`
 - **Form:** Yes/no questions keep statement order and are marked by intonation (and a question mark). Question words: o que (also que, quê at the end), quem, onde (aonde for "to where"), quando, como, quanto, quanta, quantos, quantas, qual, quais, por que. The reinforcement é que after a question word (onde é que) is very common in speech. Spelling: por que (separate, "why" in a question), por quê (stressed, at the end), porque ("because"), o porquê ("the reason").
-- **Use:** Question words often stay at the end in informal speech for echo or surprise (você vai onde) [I]. Qual is used before ser where English says "what" (qual é o seu nome). Quanto agrees with the noun.
+- **Use:** Question words often stay after the verb, at the end, in informal speech for echo or surprise (a post-verbal question word) [I]. Qual is used before ser where English says "what" (qual before é when asking for a name or a number). Quanto agrees with the noun.
 - **Pitfalls:** en speakers try to invert subject and verb or add an auxiliary; zh-Hans and hi speakers look for a question particle (zh-Hans ma, hi kyā) and need intonation alone. es speakers write qué and por qué with Spanish accents and use que where Portuguese prefers o que. All learners confuse the four por que spellings and use o que before ser where qual is required.
 - **Teach and prove:** Choose-the-form for question words and the por que spellings; transform statements into questions with a question word; Say-it with rising intonation (linked to `question-intonation`). One productive use = a well-formed question with the correct question word, typed or spoken, asking for information the scene requires.
 - **Sources:** Perini 2002 and Azevedo 2005, interrogatives [I]; the four por que spellings follow standard Brazilian orthographic practice [I]; map A1 row [V-doc].
@@ -105,14 +105,14 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** De (origin, possession, material), em (in, on, at; place and time), para (to, for; spoken pra and pro, pros), com (with), a (to, at; formal destination and time "at", à before feminine), por (through, by, along).
 - **Use:** First uses only: origin (sou de), location (moro em), destination (vou para; Brazilian speech also uses em with movement verbs, chegar em, ir no, recognised), company and means (com), time (às duas, em março, no sábado). Por versus para in depth is A2.
 - **Pitfalls:** es speakers use en for destination and a after ir where Brazilian speech prefers para; fr speakers translate à as a. hi speakers have postpositions and put the marker after the noun. en speakers translate "on" (on Monday) and "at" literally. All learners write pra in formal text.
-- **Teach and prove:** Choose-the-form with place and time cues; scene target giving origin and destination. One productive use = a correct preposition (with contraction where needed) in a typed or spoken answer.
+- **Teach and prove:** Choose-the-form with place and time cues; scene target giving origin and destination. À and às + hour are taught here as fixed chunks; a + article fusion comes in `contractions-pelo-num-neste` (A2) and the crase rule in `crase-written-a` (B1). One productive use = a correct preposition (with contraction where needed) in a typed or spoken answer.
 - **Sources:** Perini 2002, prepositions [I]; spoken pra and em with motion verbs in Bagno 2011 [I]; map A1 row and Hindi contrast note [V-doc].
 
 ### `possessives-and-dele`
-- **Form:** meu, minha, meus, minhas; seu, sua, seus, suas; nosso, nossa, nossos, nossas; dele, dela, deles, delas placed after the noun. The possessive adjective agrees with the thing owned, not the owner. Teu and tua appear where tu is used. Spoken da gente replaces nosso for many speakers.
-- **Use:** In Brazil seu and sua are normally understood as "your" (você); to say "his", "her", "their" speakers use the noun followed by dele, dela, deles or delas. The article before the possessive (o meu) is optional and common.
-- **Pitfalls:** es speakers use su for "his", "her", "their" and "your" and transfer it to seu, which Brazilians read as "your". fr speakers make the possessive agree as in French (son, sa) but still use seu for "his". en speakers make the possessive agree with the owner (seu for a male owner, sua for a female owner) rather than with the thing. zh-Hans and hi speakers place a possessive particle before the noun and may put dele before the noun.
-- **Teach and prove:** Choose-the-form for agreement; translate items forcing dele and dela; Say-it about family photos. One productive use = a possessive that agrees with the possessed noun, or a dele/dela construction for a third-person owner, typed or spoken.
+- **Form:** meu, minha, meus, minhas; seu, sua, seus, suas; nosso, nossa, nossos, nossas; dele, dela, deles, delas placed after the noun. The possessive adjective agrees with the thing owned, not the owner. Teu and tua appear where tu is used. Spoken da gente replaces nosso for many speakers. The same forms stand alone as possessive pronouns (o meu, a minha, o seu, o nosso: "mine", "yours", "ours"), with the article, and after ser with or without it (é meu, é o meu) [I].
+- **Use:** In Brazil seu and sua are normally understood as "your" (você); to say "his", "her", "their" speakers use the noun followed by dele, dela, deles or delas. The article before the possessive (o meu) is optional and common. The possessive pronoun replaces a noun phrase already mentioned; after ser the bare form states ownership and the form with the article picks one out from others [I].
+- **Pitfalls:** es speakers use su for "his", "her", "their" and "your" and transfer it to seu, which Brazilians read as "your". fr speakers transfer agreement with the possessed noun correctly (positive transfer, as French son, sa agree the same way), but map son and sa onto seu and sua for "his" and "her", which Brazilians read as "your". en speakers make the possessive agree with the owner (seu for a male owner, sua for a female owner) rather than with the thing. zh-Hans and hi speakers place a possessive particle before the noun and may put dele before the noun.
+- **Teach and prove:** Choose-the-form for agreement; translate items forcing dele and dela; transform items replacing a noun phrase with a possessive pronoun (o meu, a sua); Say-it about family photos. One productive use = a possessive that agrees with the possessed noun, or a dele/dela construction for a third-person owner, typed or spoken.
 - **Sources:** Bagno 2011 and Perini 2002 on possessives in Brazil [I]; map A1 placement note and English contrast note [V-doc].
 
 ### `adjective-agreement-pt`
@@ -165,10 +165,10 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Davies & Preto-Bay 2008 as an internal check only [V-doc: map §3 and §7, licence all rights reserved]; the shipped list comes from the frequency plan [V-doc: `docs/curriculum/pt-BR.md` §3]; the cognate pitfalls are [I].
 
 ### `numbers-time`
-- **Form:** Cardinals with gender for um/uma, dois/duas and the hundreds from duzentos/duzentas to novecentos/novecentas; cem for exactly 100, cento in 101–199; e joins tens and units and hundreds (cento e vinte e três); mil invariable, milhão a noun (um milhão de). Prices: real, reais, centavos, written R$ with a decimal comma (R$ 10,50). Time: é uma hora, são duas horas, meio-dia, meia-noite, e meia; the 24-hour clock in announcements. Dates day-month-year. Meia ("half", short for meia dúzia) is said for six in phone and document numbers.
-- **Use:** Prices, phone numbers, times, dates, ages (with ter), quantities. Meia for six is a Brazilian habit that trips listeners.
+- **Form:** Cardinals with gender for um/uma, dois/duas and the hundreds from duzentos/duzentas to novecentos/novecentas; cem for exactly 100, cento in 101–199; e joins tens and units and hundreds (cento e vinte e três); mil invariable, milhão a noun (um milhão de). Prices: real, reais, centavos, written R$ with a decimal comma (R$ 10,50). Time: é uma hora, são duas horas, meio-dia, meia-noite, e meia; the 24-hour clock in announcements. Dates day-month-year, with the ordinal primeiro for the first day of the month (cardinals for the other days) [I]. Ordinals first to tenth: primeiro, segundo, terceiro, quarto, quinto, sexto, sétimo, oitavo, nono, décimo, agreeing in gender and number (primeira, segundos), abbreviated 1º and 1ª. Meia ("half", short for meia dúzia) is said for six in phone and document numbers.
+- **Use:** Prices, phone numbers, times, dates, ages (with ter), quantities; ordinals for floors (andar), order in a queue or list, and the first of the month. Meia for six is a Brazilian habit that trips listeners.
 - **Pitfalls:** es speakers use Spanish forms (cinco, seis shared but siete/sete, nueve/nove, diez/dez) and Spanish y. en and zh-Hans speakers forget gender agreement (duas horas). Decimal comma and thousands point (1.000) confuse en and zh-Hans readers. All learners miss meia for six.
-- **Teach and prove:** Listening items for prices and times; typed fill-blank with digits to words; scene target buying or booking. One productive use = a number, price or time said or typed correctly, with gender agreement where it applies.
+- **Teach and prove:** Listening items for prices and times; typed fill-blank with digits to words; scene target buying or booking. Ordinals: read 1º and 1ª aloud, choose the agreeing ordinal. One productive use = a number, ordinal, price or time said or typed correctly, with gender agreement where it applies.
 - **Sources:** Perini 2002, numerals [I]; meia for six and R$ conventions from knowledge [I]; map A1 row [V-doc].
 
 ### `family-vocab`
@@ -209,7 +209,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 ### `clothing-vocab`
 - **Form:** camisa, camiseta, calça (singular in Brazil), saia, vestido, sapato, tênis, chinelo, casaco, bermuda; tamanho P, M, G; verbs usar, vestir, experimentar, calçar (shoes). Frequency band: A1 [I].
 - **Use:** Shopping and describing what someone is wearing (usar and estar de).
-- **Pitfalls:** es speakers use pantalones-style plurals (Portuguese a calça) and camiseta for vest. Portugal differs (calças, t-shirt, sapatilhas). en speakers translate "wear" with vestir only.
+- **Pitfalls:** es speakers use pantalones-style plurals (Portuguese a calça); camiseta (T-shirt) is shared (positive transfer). Portugal differs (calças, t-shirt, sapatilhas). en speakers translate "wear" with vestir only.
 - **Teach and prove:** Picture matching; scene target in a shop. One productive use = a clothing word with correct article and verb, typed or spoken.
 - **Sources:** Shared A1 target [V-doc: `can-do.md` §2]; word list and variety differences [I].
 
@@ -231,13 +231,13 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** esquerda, direita (à esquerda, à direita), reto or em frente (straight on), perto, longe, esquina, quarteirão (block), virar, seguir, atravessar, sinal or semáforo (traffic light). Frequency band: A1–A2 [I].
 - **Use:** Asking for and following directions.
 - **Pitfalls:** es speakers use derecho for straight on (Portuguese direito is "right" or "properly") and confuse direita and direto. en speakers drop the crase on à esquerda in writing.
-- **Teach and prove:** Listening to directions on a map; Say-it giving directions. One productive use = a direction phrase used correctly in a typed or spoken answer.
+- **Teach and prove:** Listening to directions on a map; Say-it giving directions. À esquerda and à direita are taught as fixed chunks; a + article fusion comes in `contractions-pelo-num-neste` (A2). One productive use = a direction phrase used correctly in a typed or spoken answer.
 - **Sources:** Shared A1 target [V-doc: `can-do.md` §2]; word list and es false friend [I].
 
 ### `jobs-vocab`
-- **Form:** professor, professora, médico, médica, enfermeiro, enfermeira, advogado, advogada, engenheiro, engenheira, estudante, motorista (common gender), garçom, garçonete, vendedor, vendedora. Said with ser and no article (sou professora). Frequency band: A1 [I].
+- **Form:** professor, professora, médico, médica, enfermeiro, enfermeira, advogado, advogada, engenheiro, engenheira, estudante, motorista (common gender), garçom, garçonete, vendedor, vendedora. Said with ser and no article (ser + bare profession noun). Frequency band: A1 [I].
 - **Use:** Introducing yourself and others.
-- **Pitfalls:** en speakers add um or uma (sou uma médica), which is wrong in the neutral case. zh-Hans and hi speakers omit gender. es speakers say camarero for garçom.
+- **Pitfalls:** en speakers add um or uma between ser and the profession, which is wrong in the neutral case. zh-Hans and hi speakers omit gender. es speakers say camarero for garçom.
 - **Teach and prove:** Choose-the-form for gender; transform with article removal. One productive use = a profession with ser, correct gender and no article, typed or spoken.
 - **Sources:** Perini 2002 on the bare predicate noun [I]; shared A1 target [V-doc: `can-do.md` §2].
 
@@ -266,56 +266,56 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Nasal vowels written with til (ã) or with m or n closing a syllable (am, em, im, om, um; an, en, in, on, un); nasal diphthongs ão, ãe, õe, final -em (heard as a nasal ei-like diphthong) and -am (unstressed ão-like), and nasal ui in muito. Full notes in `phonology/pt-BR.md`.
 - **Use:** Nasality distinguishes words (pairs such as mato and manto, lá and lã [I]) and marks very frequent endings (-ção, -ões, third plural -am, -em).
 - **Pitfalls:** es, en and zh-Hans speakers produce a vowel plus a full n or ng consonant; es speakers also drop nasality entirely. fr speakers have nasal vowels but use French qualities and lack the diphthongs. hi speakers have phonemic nasal vowels (positive transfer) but not ão and õe.
-- **Teach and prove:** Minimal-pair listening; Say-it with transcript matching. Pronunciation is outside the level-up count (D8); one productive use = a Say-it attempt whose transcript matches the nasal word.
+- **Teach and prove:** Minimal-pair listening; Say-it with feedback. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening discrimination + Say-it feedback.
 - **Sources:** Azevedo 2005, phonology chapter [I]; map §4 [V-doc]; detailed notes in the phonology file.
 
 ### `unstressed-vowel-reduction`
 - **Form:** Final unstressed -e raised to an i-like vowel and final -o to a u-like vowel; final -a weakened to a central vowel; pretonic e and o vary by region (closed in the Southeast, often open in the Northeast).
 - **Use:** Essential for listening: written leite and gato are heard with i-like and u-like endings; it also triggers palatal t and d.
 - **Pitfalls:** es and fr speakers pronounce final vowels as spelt (full e, o), which sounds foreign and hurts listening. en speakers reduce all unstressed vowels to schwa. zh-Hans and hi speakers may drop final vowels.
-- **Teach and prove:** Listening discrimination; Say-it. Outside level-up (D8); one productive use = a Say-it transcript match on a word with a final unstressed vowel.
+- **Teach and prove:** Listening discrimination; Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening discrimination + Say-it feedback.
 - **Sources:** Azevedo 2005 [I]; map §4 [V-doc].
 
 ### `t-d-palatalisation`
 - **Form:** T and d before an i sound (written i or the final unstressed -e) become ch-like and j-like affricates (as in tia, dia, leite, cidade). Absent or partial in parts of the Northeast and the South [I, verify regional extent].
 - **Use:** Part of the model accent; needed to recognise very frequent words in speech. Accepted absent in learner speech as a regional option.
 - **Pitfalls:** es, fr and zh-Hans speakers keep plain t and d and may not recognise words such as noite and tarde when heard. en speakers aspirate t. hi speakers influenced by Indian English may use retroflex t and d.
-- **Teach and prove:** Listening (written form to heard form); Say-it. Outside level-up (D8); one productive use = a Say-it transcript match, palatalised or not.
+- **Teach and prove:** Listening (written form to heard form); Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening discrimination + Say-it feedback; non-palatalised speech is never marked wrong.
 - **Sources:** Azevedo 2005 [I]; map §4 and judgement call 6 (regional extent unverified) [V-doc].
 
 ### `r-sounds-br`
 - **Form:** Tap between vowels and in clusters (caro, prato); strong r (word-initial, rr, after n, l, s: rua, carro, honra) as an h-like or velar/uvular fricative in most of Brazil; syllable-final r variable (h-like in Rio, retroflex in inland São Paulo and Minas, tap in the South); infinitive -r often dropped.
 - **Use:** Caro and carro differ only in tap against strong r; the dropped infinitive -r makes falar sound like falá.
 - **Pitfalls:** es speakers trill the strong r and read Spanish j values into r; en speakers use an English approximant r; zh-Hans speakers confuse the tap with l. fr speakers' uvular r is a good strong r but must learn the tap.
-- **Teach and prove:** Minimal pairs (caro and carro, a canonical pair [I]); Say-it. Outside level-up (D8); one productive use = a Say-it transcript match that keeps tap and strong r apart.
+- **Teach and prove:** Minimal pairs (caro and carro, a canonical pair [I]); Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening discrimination + Say-it feedback.
 - **Sources:** Azevedo 2005 [I]; map §4 and contrast notes [V-doc].
 
 ### `stress-and-written-accents`
 - **Form:** Default stress: penultimate syllable for words ending in a, e, o (with or without s), em, ens; final syllable otherwise (i, u, consonants other than s and m, nasal vowels). Accents: acute (open vowel and stress: café, avó), circumflex (closed vowel and stress: você, avô), til (nasality: mãe, irmão), grave (crase: à). Post-1990 rules removed the diaeresis and some accents (ideia, voo) [I].
 - **Use:** Reading aloud correctly; the accents also distinguish words (avô and avó; pôde and pode).
 - **Pitfalls:** es speakers apply Spanish stress (n and s endings) and ignore the circumflex; fr speakers read the acute and circumflex as French vowel markers; en speakers stress unpredictably. Typed answers: learners omit accents; the grader should accept pre-1990 spellings but teach current ones.
-- **Teach and prove:** Stress-mark choice items; typed answers checked for accents. Outside level-up (D8); one productive use = a correctly stressed Say-it or a correctly accented typed word.
+- **Teach and prove:** Stress-mark choice items; typed answers checked for accents. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); written accents are checked in typed answers of other concepts.
 - **Sources:** Azevedo 2005 [I]; AO90 rules [I]; map §4 [V-doc].
 
 ### `sound-spelling-patterns-pt`
 - **Form:** ch (sh sound), lh (palatal l), nh (palatal n), ç (s), ss (s), single s between vowels (z), x (sh in xícara, z in exame, s in próximo, ks in táxi), c and g before e and i (s and zh), qu and gu (silent u before e and i in most words), h silent.
 - **Use:** Reading unknown words aloud and spelling heard words.
 - **Pitfalls:** es speakers read lh and nh as l+h and n+h, and j and g as Spanish j; en speakers read ch as English ch; zh-Hans speakers need voicing contrasts b/p, d/t, g/k; hi speakers merge v and w and replace z and zh with j.
-- **Teach and prove:** Read-aloud Say-it; dictation (typed). Outside level-up (D8); one productive use = a correct reading or spelling of an unseen word with one of the patterns.
+- **Teach and prove:** Read-aloud Say-it; dictation (typed). Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = dictation + Say-it feedback.
 - **Sources:** Azevedo 2005 [I]; map §4 and contrast notes [V-doc].
 
 ### `alphabet-and-spelling-aloud`
 - **Form:** Letter names (a, bê, cê, dê, é, efe, gê, agá, i, jota, cá, ele, eme, ene, ó, pê, quê, erre, esse, tê, u, vê, dáblio, xis, ípsilon, zê) [I]; accent names (acento agudo, circunflexo, til, crase, cedilha); arroba (@), ponto, traço or hífen, underline. Document numbers read in digit groups, with meia for six.
 - **Use:** Spelling a name, an email address, a CPF or a phone number aloud.
 - **Pitfalls:** es speakers use Spanish letter names (jota is shared; ge, i griega differ); en speakers say English names for g and j (swapped values). All learners forget accent names.
-- **Teach and prove:** Dictation of spelled names; Say-it spelling. Outside level-up (D8); one productive use = a correctly spelled-aloud name or address with transcript match.
+- **Teach and prove:** Dictation of spelled names; Say-it spelling. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = dictation of spelled names + Say-it feedback.
 - **Sources:** Letter names from knowledge [I]; shared A1 target [V-doc: `can-do.md` §2].
 
 ### `question-intonation`
 - **Form:** A yes/no question has statement word order and a final pitch movement: a rise, or a rise-fall on the last stressed syllable in many Brazilian accents [I].
 - **Use:** The only marker of a yes/no question in speech.
 - **Pitfalls:** zh-Hans speakers may hear the pitch as a lexical tone and rely on a particle; hi speakers expect kyā; en speakers invert word order; es and fr speakers transfer a rising contour (largely adequate).
-- **Teach and prove:** Listening (question or statement); Say-it. Outside level-up (D8); one productive use = a Say-it question recognised as a question (where scoring can detect it; owner decision D8 on what transcripts can catch).
+- **Teach and prove:** Listening (question or statement); Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); transcript match cannot detect intonation; practice = listening discrimination + Say-it feedback.
 - **Sources:** Azevedo 2005 [I]; map §4 [V-doc].
 
 ### `introducing-yourself`
@@ -336,7 +336,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Ordering and paying words and frames: quanto custa, quanto é, eu queria, me vê (spoken request in a bakery) [I], a conta, a nota fiscal, cartão, dinheiro, Pix (instant transfer), débito, crédito, troco.
 - **Use:** Shops, bakeries, snack bars; queria and pode me dar soften requests.
 - **Pitfalls:** en speakers use bare imperatives; es speakers use la cuenta correctly but quiero, which sounds blunter than queria in Brazil [I]. zh-Hans speakers omit politeness words.
-- **Teach and prove:** Scene target (order and pay at a snack bar). One productive use = a completed transaction turn (request plus price question or payment choice) accepted by the scene judge.
+- **Teach and prove:** Scene target (order and pay at a snack bar). Eu queria and pode me dar are taught here as fixed chunks; the paradigms come in `imperfect-tense` and `object-pronouns-spoken-br`. One productive use = a completed transaction turn (request plus price question or payment choice) accepted by the scene judge.
 - **Sources:** Shared A1 target [V-doc: `can-do.md` §2]; Pix as the Brazilian instant payment system [I].
 
 ### `simple-online-posts`
@@ -374,7 +374,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Use:** Completed past events, including those that English expresses with the present perfect ("I have already eaten" is usually já comi). Context and words such as ontem or já resolve the nós ambiguity.
 - **Pitfalls:** en speakers look for a have-perfect and use tenho + participle (`compound-perfect-tenho-feito`). es speakers transfer Spanish endings (-é, -ó, -aron for -ei, -ou, -aram) and use the Spanish pretérito perfecto pattern. zh-Hans speakers use a bare verb with a time word or le. fr speakers translate the passé composé with ter + participle.
 - **Teach and prove:** Transform present to past; typed fill-blank; Say-it about yesterday. One productive use = a regular preterite form correctly conjugated, typed or spoken, for a completed event.
-- **Sources:** Perini 2002, past tenses [I]; QuaREPE ordering [I, not read]; map A2 row, which restricts the nós identity to -ar and -ir; this note extends it to -er [I].
+- **Sources:** Perini 2002, past tenses [I]; QuaREPE ordering [I, not read]; map A2 row, corrected in the 2026-12-09 review to all three conjugations [V-doc: reviews/pt-BR.md] (comemos [I]).
 
 ### `preterite-irregular`
 - **Form:** ser and ir share fui, foi, fomos, foram; ter: tive, teve, tivemos, tiveram; estar: estive, esteve; fazer: fiz, fez; poder: pude, pôde; querer: quis, quis; dizer: disse; trazer: trouxe; saber: soube; vir: vim, veio, viemos, vieram; ver: vi, viu, vimos, viram; pôr: pus, pôs; dar: dei, deu, demos, deram. The third plural stem feeds the future subjunctive (B1).
@@ -391,21 +391,21 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Perini 2002 [I]; map A2 row and contrast notes [V-doc].
 
 ### `reflexive-verbs-pt`
-- **Form:** Reflexive pronouns me, se (for você, ele, ela and also a gente in speech), nos, se: levantar-se, sentar-se, chamar-se, lembrar-se, deitar-se, vestir-se. In Brazilian speech the pronoun goes before the verb (eu me levanto) and is often dropped with some verbs (eu levanto, eu sento, eu lembro) [I].
+- **Form:** Reflexive pronouns me, se (for você, ele, ela and also a gente in speech), nos, se: levantar-se, sentar-se, chamar-se, lembrar-se, deitar-se, vestir-se. In Brazilian speech the pronoun goes before the verb (me + levanto) and is often dropped with some verbs (levantar, sentar, lembrar used without the pronoun) [I].
 - **Use:** Routine and movement verbs; chamar-se for names.
 - **Pitfalls:** es speakers use os and the Spanish placement after infinitives; fr speakers use nous with a gente. en and zh-Hans speakers omit the pronoun where writing requires it (acceptable in speech, so grading must accept both). All learners use the wrong person (eu se).
 - **Teach and prove:** Choose-the-form; transform; Say-it about the morning routine. One productive use = a reflexive verb with a correct pronoun (or an accepted spoken drop) in a typed or spoken answer.
 - **Sources:** Perini 2002 and Bagno 2011 [I]; map A2 row [V-doc].
 
 ### `object-pronouns-spoken-br`
-- **Form:** Me and te (also with você contexts in speech) as direct and indirect objects; ele, ela, eles, elas and você after the verb as direct objects (eu vi ele); the null object (the object left unexpressed when clear). Written o, a, os, as recognised (B1 `clitic-o-a-written-forms`).
+- **Form:** Me and te (also with você contexts in speech) as direct and indirect objects; ele, ela, eles, elas and você after the verb as direct objects (ele as the direct object after a verb such as ver); the null object (the object left unexpressed when clear). Written o, a, os, as recognised (B1 `clitic-o-a-written-forms`).
 - **Use:** This is the normal spoken Brazilian system across social groups; ele as object is avoided in formal writing [I].
 - **Pitfalls:** es speakers over-use lo and la (Portuguese o, a) in speech, sounding bookish; fr speakers place le and la before the verb with o and a. zh-Hans speakers over-apply the null object in writing. en speakers use ele correctly by transfer but then cannot read the written norm.
 - **Teach and prove:** Transform full nouns into pronouns; listening for null objects. One productive use = a spoken-norm object (me, te, ele as object, or a null object) used correctly in a typed or spoken answer; written o and a are accepted too.
 - **Sources:** Bagno 2011 and Castilho 2010 on the Brazilian pronominal system [I]; map judgement call 3 [V-doc].
 
 ### `proclitic-pronoun-placement`
-- **Form:** Unstressed pronouns (me, te, se, nos, lhe) go before the main verb in Brazilian speech, including at the start of a sentence (me dá, se lembra) and between an auxiliary and an infinitive or gerund (vou te ligar, estou me arrumando).
+- **Form:** Unstressed pronouns (me, te, se, nos, lhe) go before the main verb in Brazilian speech, including at the start of a sentence (me dá, se lembra) and between an auxiliary and an infinitive or gerund (ir + te + infinitive; estar + me + gerund).
 - **Use:** The spoken norm. The written norm (no sentence-initial pronoun, enclisis after an imperative or at the start) is B2.
 - **Pitfalls:** es speakers attach pronouns to infinitives and imperatives (Spanish dámelo) and refuse sentence-initial pronouns. fr speakers transfer proclisis (positive) but later meet the written ban on a sentence-initial pronoun. Learners using European materials write enclisis everywhere (dá-me), which is correct but sounds European.
 - **Teach and prove:** Choose-the-position items; transform. One productive use = a pronoun placed before the main verb (or between auxiliary and infinitive) in a typed or spoken answer; enclisis accepted as correct-but-other-norm.
@@ -415,7 +415,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Spoken Brazilian affirmative with você uses the form identical to the third singular present indicative (fala, come, abre, vem). The standard form, from the present subjunctive (fale, coma, abra, venha; plural falem), is used on signs, in instructions and in formal requests. Negative: não + subjunctive form in the standard (não fale), não + indicative-looking form in speech (não fala).
 - **Use:** Instructions, requests, advice; softening with por favor, pode, or diminutives (`polite-requests`).
 - **Pitfalls:** European-oriented materials present the spoken form as tu-imperative or as an error, confusing learners [I]. es speakers use usted-forms (hable) for informal speech. All learners use the indicative-looking form on formal signs and the subjunctive form in casual speech; both are accepted in grading per judgement call 4.
-- **Teach and prove:** Read-the-sign items for the standard form; Say-it for spoken commands; transform positive to negative. One productive use = a contextually appropriate imperative form, typed or spoken.
+- **Teach and prove:** Read-the-sign items for the standard form; Say-it for spoken commands; transform positive to negative. At A2 production targets the spoken form; the standard form is recognised on signs and in instructions, with the vowel swap (-ar verbs to -e, -er and -ir verbs to -a) as a reading aid; its forms are taught for production in `present-subjunctive-forms` (B1), which builds on this concept. One productive use = a contextually appropriate imperative form, typed or spoken.
 - **Sources:** Bagno 2011 and Perini 2002 [I]; map A2 placement note and judgement call 4 [V-doc].
 
 ### `demonstratives-esse-aquele`
@@ -456,7 +456,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 ### `time-expressions-faz-ha-desde`
 - **Form:** faz or há + period (both invariable): "ago" with the preterite, "for" with the present for something still going on; desde (since + point), desde que (since + clause), durante and por (for a duration), em (within), daqui a (in, from now).
 - **Use:** Stating how long ago and for how long. The present tense with faz or há is used for ongoing situations where English uses the present perfect continuous.
-- **Pitfalls:** en speakers use a perfect tense for ongoing duration and translate "for" with para. es speakers transfer hace as faz (positive) but use desde hace. fr speakers transfer il y a (há) and depuis (desde) mostly well. All learners pluralise faz (fazem) and há.
+- **Pitfalls:** en speakers use a perfect tense for ongoing duration and translate "for" with para. es speakers transfer hace as faz (positive) but use desde hace. fr speakers transfer il y a (há) and depuis (desde) mostly well. All learners pluralise faz (fazem) and há, and confuse há (past: "ago") with a (future: daqui a + period), which sound alike [I].
 - **Teach and prove:** Translate items; typed fill-blank; Say-it about how long you have lived somewhere. One productive use = a correct time expression with the right verb tense, typed or spoken.
 - **Sources:** Perini 2002 [I]; map A2 row [V-doc].
 
@@ -475,14 +475,14 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Perini 2002 [I]; map A2 row [V-doc].
 
 ### `indefinites-todo-tudo`
-- **Form:** todo, toda, todos, todas (agreeing; todo o dia "all day", todo dia "every day" in Brazil [I]); tudo (invariable, "everything"); algum, alguma, nenhum, nenhuma, cada (invariable), outro, outra (never with um before it in the sense "another"), muito, pouco, vários, várias.
+- **Form:** todo, toda, todos, todas (agreeing; todo o dia "all day", todo dia "every day" in Brazil [I]); tudo (invariable, "everything"); algum, alguma, nenhum, nenhuma, cada (invariable), outro, outra (usually without um in the sense "another"; um outro exists but is less frequent [I]), muito, pouco, vários, várias.
 - **Use:** Quantity and inclusion; tudo bem; todo mundo ("everybody").
 - **Pitfalls:** es speakers use todo for "everything" (Portuguese tudo) and un otro patterns (um outro is possible in Portuguese but less common [I]); en speakers confuse todo and tudo; fr speakers translate tout with tudo everywhere.
 - **Teach and prove:** Choose-the-form; translate. One productive use = a correctly chosen and agreeing indefinite, typed or spoken.
 - **Sources:** Perini 2002 [I]; map A2 row [V-doc].
 
 ### `double-negation`
-- **Form:** Não + verb + nada, ninguém, nunca, nenhum, nem; the same negative words before the verb without não (ninguém veio pattern: ninguém + verb).
+- **Form:** Não + verb + nada, ninguém, nunca, nenhum, nem; the same negative words before the verb without não (negative word + verb, no não).
 - **Use:** Negative concord is obligatory after the verb; before the verb the negative word alone is used.
 - **Pitfalls:** en speakers avoid the double negative and use algo or alguém after não. fr speakers transfer ne ... rien (positive) but may drop não. es speakers transfer correctly (positive). zh-Hans and hi speakers need the post-verbal pattern drilled.
 - **Teach and prove:** Transform affirmative to negative; choose-the-form. One productive use = a correct negative concord pattern, typed or spoken.
@@ -510,18 +510,18 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Bagno 2011 [I]; map A2 row and Spanish contrast note [V-doc].
 
 ### `estar-com-expressions`
-- **Form:** estar com + fome, sede, frio, calor, medo, pressa, sono, dor de, saudade(s); ter for age (tenho 30 anos). Ter fome and ter medo are also standard [I].
+- **Form:** estar com + fome, sede, frio, calor, medo, pressa, sono, dor de, saudade(s); ter for age (ter + number + anos). Ter fome and ter medo are also standard [I].
 - **Use:** Temporary physical and emotional states.
 - **Pitfalls:** en speakers use ser or estar + adjective (estou faminto exists but is marked); es and fr speakers transfer tener/avoir with ter (correct but less frequent than estar com in Brazil [I]). zh-Hans speakers use the adjective alone. hi speakers use a dative-like construction.
 - **Teach and prove:** Picture-to-phrase; Say-it. One productive use = an estar com expression correctly conjugated, typed or spoken.
 - **Sources:** Perini 2002 [I]; map A2 row and English contrast note [V-doc].
 
 ### `present-stem-changing-verbs`
-- **Form:** First-person singular stem changes: dormir (durmo), preferir (prefiro), sentir (sinto), seguir (sigo), vestir (visto), pedir (peço), medir (meço), ouvir (ouço), perder (perco), subir (subo, sobe in the third person). Verbs in -ear insert i in stressed forms (passear: passeio, passeia, passeamos); a small group of -iar verbs do the same (odiar: odeio; also mediar, ansiar, remediar, incendiar), while most -iar verbs are regular (copiar: copio). The eu stem feeds the present subjunctive (durma, peça, ouça).
+- **Form:** First-person singular stem changes: dormir (durmo), preferir (prefiro), sentir (sinto), seguir (sigo), vestir (visto), pedir (peço), medir (meço), ouvir (ouço), perder (perco). A separate pattern changes u to o in the stressed third persons with a regular eu form: subir (subo, sobe, sobem), fugir (foge), sacudir [I]. Verbs in -ear insert i in stressed forms (passear: passeio, passeia, passeamos); a small group of -iar verbs do the same (odiar: odeio; also mediar, ansiar, remediar, incendiar), while most -iar verbs are regular (copiar: copio). The eu stem feeds the present subjunctive (durma, peça, ouça).
 - **Use:** These verbs are frequent; errors in the eu form are very noticeable.
 - **Pitfalls:** es speakers transfer Spanish diphthongs (duermo, prefiero, pido) into Portuguese. en, zh-Hans and hi speakers regularise (dormo, pedo). fr speakers regularise from the infinitive.
 - **Teach and prove:** Choose-the-form for eu and ele; typed fill-blank. One productive use = a correct stem-changed form, typed or spoken.
-- **Sources:** Perini 2002 and Azevedo 2005 [I]; map A2 row; the map's wording "-iar verbs that add i" is narrowed here to the five-verb group [I].
+- **Sources:** Perini 2002 and Azevedo 2005 [I]; map A2 row; the map row was narrowed to the five-verb -iar group in the 2026-12-09 review [V-doc: reviews/pt-BR.md].
 
 ### `verb-spelling-changes`
 - **Form:** c to qu before e (ficar, fiquei, fique), g to gu before e (chegar, cheguei, chegue), ç to c before e (começar, comecei, comece), c to ç before a and o (conhecer, conheço, conheça), g to j before a and o (proteger, protejo; dirigir, dirijo), gu to g before a and o (seguir, sigo).
@@ -611,43 +611,50 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Stressed open e and o (written é, ó where marked) against closed e and o (ê, ô where marked); often unmarked (open e in festa, closed e in mesa [I]). Alternations: avó and avô; noun and verb pairs (the noun gosto with closed o against the verb form gosto with open o) [I]; plurals with metaphony (ovo, ovos).
 - **Use:** Distinguishes some words; mostly an accent feature. Not scored before A2 (map §4).
 - **Pitfalls:** es and hi speakers have five vowels and merge the pairs; zh-Hans speakers have no equivalent pair; fr speakers have the contrast but with different distribution. en speakers diphthongise closed vowels.
-- **Teach and prove:** Minimal pairs; Say-it. Outside level-up (D8); one productive use = a Say-it transcript match for an accent-marked pair.
+- **Teach and prove:** Minimal pairs; Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening discrimination + Say-it feedback.
 - **Sources:** Azevedo 2005 [I]; map §4 [V-doc].
 
 ### `coda-l-vocalisation`
 - **Form:** Syllable-final l is a u-like glide (Brasil, sol, alto), making mal and mau sound alike; a velarised l survives in parts of the South and in Portugal.
 - **Use:** Listening and a natural accent; spelling must still distinguish l and u.
 - **Pitfalls:** en speakers use a dark l (accepted); es and fr speakers use a clear l (accepted, foreign-sounding). All learners misspell (mau for mal) from the sound. zh-Hans speakers benefit from the glide.
-- **Teach and prove:** Dictation of l and u pairs; Say-it. Outside level-up (D8); one productive use = correct spelling of a dictated coda-l word.
+- **Teach and prove:** Dictation of l and u pairs; Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = dictation + Say-it feedback.
 - **Sources:** Azevedo 2005 [I]; map §4 [V-doc].
 
 ### `coda-s-variation`
 - **Form:** Syllable-final s and z: s or z (voiced before voiced consonants) in most of Brazil; sh and zh in Rio de Janeiro and parts of the North and Northeast [I, verify regional extent].
 - **Use:** Recognition of the carioca accent; model accent uses s.
 - **Pitfalls:** es speakers aspirate or drop final s (Caribbean and Andalusian habits); en speakers do not voice before voiced consonants. All learners fail to recognise a word with sh.
-- **Teach and prove:** Listening to both variants. Outside level-up (D8); one productive use = recognition of the word in both accents.
+- **Teach and prove:** Listening to both variants. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening items.
 - **Sources:** Azevedo 2005 [I]; map §4 and judgement call 6 [V-doc].
 
 ### `am-ao-endings`
 - **Form:** Unstressed -am (falaram, falavam: stress before the ending) against stressed -ão (falarão: stress on the ending); both share a nasal diphthong.
 - **Use:** Separates past third plural from future third plural in reading aloud and listening.
 - **Pitfalls:** es speakers read -am as Spanish -an with a full n; all learners stress -am. en speakers add a full m.
-- **Teach and prove:** Listening (past or future); Say-it. Outside level-up (D8); one productive use = a Say-it transcript match distinguishing the pair.
+- **Teach and prove:** Listening (past or future); Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); the past/future choice is checked in writing under the tense concepts.
 - **Sources:** Azevedo 2005 [I]; map §4 [V-doc].
 
 ### `epenthetic-vowel-br`
 - **Form:** An i-like vowel inserted after a consonant not followed by a vowel: advogado, pneu, ritmo, and final consonants of loanwords (internet, Facebook, rock), which can trigger palatal t and d [I, verify].
 - **Use:** Understanding loanwords and clusters in Brazilian speech; learners may imitate.
 - **Pitfalls:** en speakers fail to recognise English loans with the extra vowel; es speakers insert e (Spanish-style); zh-Hans speakers already insert vowels (partial transfer).
-- **Teach and prove:** Listening to loanwords. Outside level-up (D8); one productive use = recognising a heard loanword.
+- **Teach and prove:** Listening to loanwords. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening items.
 - **Sources:** Azevedo 2005 [I]; map A2 row (verify flag) [V-doc].
 
 ### `oral-diphthongs-pt`
 - **Form:** Open éi, éu, ói against closed ei, eu, oi. Since the 1990 Agreement the acute marks the open diphthong only in stressed final syllables and monosyllables (papéis, céu, herói), not in the penultimate syllable (ideia, heroico, jiboia, still open) [I]. Spoken reduction of ou to o (pouco, outro) and of ei to e before r, j and x (primeiro, beijo, peixe).
 - **Use:** Reading aloud and listening; spelling keeps the diphthong.
-- **Pitfalls:** es speakers have no open diphthongs; all learners write the reduced spoken form (poco, bejo, pexe). en speakers diphthongise further.
-- **Teach and prove:** Dictation; Say-it. Outside level-up (D8); one productive use = a correctly spelt dictated diphthong word.
-- **Sources:** Azevedo 2005 [I]; AO90 accent rule [I]; the map row says the open diphthongs are "marked with the acute", which holds only in final stressed syllables after AO90 [I].
+- **Pitfalls:** es speakers have no open diphthongs; all learners write the reduced spoken form (poco, bejo, pexe), and confuse mas and mais in writing because yodisation before s makes them sound alike in most of Brazil (native writers too) [I]. en speakers diphthongise further.
+- **Teach and prove:** Dictation (including mas against mais, which yodisation makes sound alike [I]); Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = dictation + Say-it feedback.
+- **Sources:** Azevedo 2005 [I]; AO90 accent rule [I]; the map row and the phonology file were corrected to the AO90 rule in the 2026-12-09 review [V-doc: reviews/pt-BR.md].
+
+### `spoken-reductions-br`
+- **Form:** Reduced forms: tá, tô, tava (estar), pra, pro, pros (para + article), cê (você), né (não é), num (não before a verb, and em + um), cadê (where is), vamo, tamo; final -r dropped in infinitives; written in chats as vc, tb, pq.
+- **Use:** Normal fast speech at every social level; pra, tá and né also appear in informal writing. Learners must understand them early and may use tá, pra and né in speech; cê and num are more casual.
+- **Pitfalls:** Spanish speakers hear pra as a Spanish pa' and over-produce it in writing; English and French speakers learn only full forms and lose comprehension at normal speed. Mandarin and Hindi speakers find the reduced syllables hard to segment.
+- **Teach and prove:** Listening items with dictation (write the full form from the reduced one), matching reduced to full forms, and Say-it with tá and pra. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = dictation (full form from the reduced one) + Say-it feedback.
+- **Sources:** Map row (pt-BR.md, re-levelled B2 to A2 in the 2026-12-09 review) [V-doc]; Bagno 2011 on spoken forms [I].
 
 ### `everyday-connectors`
 - **Form:** e, mas, porque, então, aí, depois, quando, também, ou.
@@ -688,7 +695,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** queria (imperfect of querer), podia, poderia, você pode, será que, por favor, diminutives (um minutinho), com licença.
 - **Use:** Softening requests in service and with strangers; bare imperatives are blunt.
 - **Pitfalls:** en and zh-Hans speakers use eu quero, which sounds demanding [I]; es speakers transfer quisiera with a subjunctive form (Portuguese uses the imperfect). fr speakers transfer je voudrais with the conditional (gostaria is correct but queria more natural in speech [I]).
-- **Teach and prove:** Transform blunt to polite; scene target. One productive use = a softened request accepted by the scene judge.
+- **Teach and prove:** Transform blunt to polite; scene target. Poderia is taught here as a fixed chunk; the conditional paradigm comes in `conditional-and-spoken-substitutes` (B1). One productive use = a softened request accepted by the scene judge.
 - **Sources:** Perini 2002 and Bagno 2011 [I]; shared A2 target [V-doc: `can-do.md` §2].
 
 ### `informal-messages`
@@ -699,9 +706,9 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Shared A2 target [V-doc: `can-do.md` §2]; abbreviations from knowledge [I].
 
 ### `tu-regional-variety`
-- **Form:** Tu with third-person verbs in much of Brazilian speech (tu vai), with second-person verbs (tu vais) in some areas and in Portugal; teu and tua possessives; te as object across Brazil, including with você [I].
+- **Form:** Tu with third-person verbs in much of Brazilian speech (tu + third-person form), with second-person verbs (tu + -s form) in some areas and in Portugal; teu and tua possessives; te as object across Brazil, including with você [I].
 - **Use:** Recognition: the South (notably Rio Grande do Sul), parts of the North and Northeast [I, verify regional extent].
-- **Pitfalls:** es and fr speakers assume tu is the standard informal "you" and use it everywhere; all learners treat tu vai as an error.
+- **Pitfalls:** es and fr speakers assume tu is the standard informal "you" and use it everywhere; all learners treat tu with a third-person verb as an error.
 - **Teach and prove:** Recognition only: listening items identifying who is addressed. Recognition only.
 - **Sources:** Bagno 2011 [I]; map A2 row (verify flag) [V-doc].
 
@@ -715,7 +722,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Perini 2002, past tenses and aspect [I]; map B1 row and contrast notes [V-doc].
 
 ### `irregular-past-participles`
-- **Form:** Regular -ado (-ar verbs) and -ido (-er, -ir); irregular feito, dito, escrito, visto, posto, aberto, coberto, vindo (same form as the gerund of vir). Verbs with two participles: the short form with ser and estar, and in Brazil increasingly also with ter (pago, ganho, gasto, aceito, entregue), the long form with ter in the standard (pagado, ganhado, gastado) [I].
+- **Form:** Regular -ado (-ar verbs) and -ido (-er, -ir); irregular feito, dito, escrito, visto, posto, aberto, coberto, vindo (same form as the gerund of vir). Verbs with two participles: the short form with ser and estar; with ter, current Brazilian usage has the short forms pago, ganho, gasto (and entregue, aceito) as the normal forms, while pagado, ganhado and gastado are traditional and rare [I, check Bagno 2011]. Accept both forms after ter (see `double-participles`).
 - **Use:** With ter (compound tenses), ser (passive), estar (resulting state); participles with ser and estar agree in gender and number; with ter they do not.
 - **Pitfalls:** es speakers produce Spanish forms (hecho, dicho, escrito shared, visto shared, puesto); fr speakers regularise (fazido) less often but agree participles with ter. en and zh-Hans speakers regularise (fazido, dizido, abrido). All learners make the ter participle agree.
 - **Teach and prove:** Choose-the-form; typed fill-blank with ter and estar. One productive use = a correct participle (form and agreement) in a typed or spoken answer.
@@ -737,7 +744,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 
 ### `present-subjunctive-forms`
 - **Form:** Built on the eu present stem: falo to fale, faça (fazer), tenha (ter), diga (dizer), possa (poder), veja (ver), venha (vir), peça (pedir), durma (dormir); -ar verbs take -e endings, -er and -ir take -a (fale, fales, fale, falemos, falem; coma, comamos, comam). Irregulars: ser (seja), estar (esteja), ir (vá), haver (haja), saber (saiba), querer (queira), dar (dê). Spelling changes (fique, chegue, comece).
-- **Use:** The forms for B1 subjunctive uses and the standard imperative.
+- **Use:** The forms for B1 subjunctive uses and the standard imperative, already met for recognition on signs in `imperative-spoken-and-standard` (A2, now a prerequisite).
 - **Pitfalls:** es speakers produce Spanish forms (sea, esté, vaya, tenga) and Spanish endings; fr speakers build from the infinitive or the French stem. en and zh-Hans speakers have no subjunctive forms and avoid them. All learners use the infinitive stem for stem-changing verbs.
 - **Teach and prove:** Choose-the-form; transform indicative to subjunctive after a trigger. One productive use = a correct present subjunctive form, typed or spoken, in a triggering context.
 - **Sources:** Perini 2002 [I]; QuaREPE ordering [I, not read]; map B1 row [V-doc].
@@ -745,7 +752,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 ### `subjunctive-wishes-and-emotion`
 - **Form:** Que + present subjunctive after querer, esperar, pedir, preferir, desejar, verbs of emotion (gostar de que, ter medo de que, ficar feliz que), doubt and denial (duvidar, não acreditar, não achar); tomara que + subjunctive; talvez + subjunctive (before the verb).
 - **Use:** The subjunctive marks a desired, feared or unasserted situation; achar que and acreditar que take the indicative when affirmative. With the same subject, an infinitive replaces que + subjunctive (quero sair).
-- **Pitfalls:** en speakers use the indicative or the infinitive with a different subject (eu quero você sair). fr speakers share most triggers but use the indicative after talvez (peut-être) and after espérer [I]. es speakers transfer triggers well but use the indicative after talvez when it follows the verb (Spanish quizás allows both). zh-Hans and hi speakers need the mood introduced from scratch; hi has a subjunctive for wishes (partial transfer).
+- **Pitfalls:** en speakers use the indicative, or querer + object + infinitive for a different subject (a calque of "want you to"). fr speakers share most triggers but use the indicative after talvez (peut-être) and after espérer [I]. es speakers transfer triggers well but use the indicative after talvez when it follows the verb (Spanish quizás allows both). zh-Hans and hi speakers need the mood introduced from scratch; hi has a subjunctive for wishes (partial transfer).
 - **Teach and prove:** Choose-the-mood; transform two sentences into one with que. One productive use = a trigger followed by a correct subjunctive (or the infinitive for the same subject), typed or spoken.
 - **Sources:** Perini 2002 [I]; map B1 row and French, Hindi contrast notes [V-doc].
 
@@ -771,8 +778,8 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Perini 2002 and Azevedo 2005 [I]; map B1 placement note and judgement call 2 [V-doc].
 
 ### `conditional-and-spoken-substitutes`
-- **Form:** Conditional: infinitive + -ia, -íamos, -iam (falaria, comeria); irregular faria, diria, traria. Spoken substitutes: the imperfect (eu queria, eu ia) and ia + infinitive (eu ia falar).
-- **Use:** Hypotheses, advice (você deveria), polite requests (poderia), future in the past (disse que viria). Brazilian speech often uses the imperfect or ia + infinitive where writing uses the conditional, including in the main clause of hypotheses (B2 with the imperfect subjunctive).
+- **Form:** Conditional: infinitive + -ia, -íamos, -iam (falaria, comeria); irregular faria, diria, traria, on the same stems as the synthetic future (`synthetic-future`, a prerequisite since the 2026-12-09 review). Spoken substitutes: the imperfect (eu queria, eu ia) and ia + infinitive (eu ia falar).
+- **Use:** Hypotheses, advice (você deveria), polite requests (poderia), future in the past (disse que viria). Brazilian speech often uses the imperfect or ia + infinitive where writing uses the conditional, including in the main clause of hypotheses. At B1 the if-clause of an unreal condition (se + imperfect subjunctive) is recognised in input, not produced; real conditions use se + future subjunctive (`future-subjunctive-quando-se`), and the unreal if-clause is taught at B2 (`hypothetical-if-clauses`; map judgement call 11).
 - **Pitfalls:** es and fr speakers use the conditional everywhere (correct, slightly formal in speech); en speakers use ia only as "was going to". zh-Hans speakers rely on modal words. All learners write the irregulars regularly (fazeria).
 - **Teach and prove:** Choose-the-form; transform; listening for ia + infinitive as hypothetical. One productive use = a conditional or accepted spoken substitute in a hypothetical or polite context, typed or spoken.
 - **Sources:** Bagno 2011 and Perini 2002 [I]; map B1 row [V-doc].
@@ -834,14 +841,14 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Perini 2002 [I]; map B1 row [V-doc].
 
 ### `crase-written-a`
-- **Form:** à, às (preposition a + article a, as); àquele, àquela, àquilo (a + aquele). Common contexts: before feminine nouns with the article after verbs and nouns requiring a (vou à praia, refiro-me à), in feminine time expressions (às duas horas), in adverbial phrases (à noite, à esquerda, à vista). Never before masculine nouns, verbs, most pronouns, and place names that take no article (vou a Portugal but vou à França).
+- **Form:** à, às (preposition a + article a, as); àquele, àquela, àquilo (a + aquele). Common contexts: before feminine nouns with the article after verbs and nouns requiring a (à before a feminine destination noun that takes the article after ir; refiro-me à), in feminine time expressions (às + hour), in adverbial phrases (à noite, à esquerda, à vista). Never before masculine nouns, verbs, most pronouns, and place names that take no article (a before article-less Portugal, à before França, which takes the article).
 - **Use:** Writing only: the crase is rarely audible in Brazilian speech, which uses para a or em for many of these contexts.
 - **Pitfalls:** es speakers write a la; all learners put the grave accent before masculine nouns and verbs or omit it before feminine nouns. Native writers also err, so the rule must be taught with the substitution test (replace with a masculine noun: ao means à) [I].
 - **Teach and prove:** Choose-the-form (a, à, as, às) in writing items. One productive use = a correct crase decision in a typed answer.
 - **Sources:** Perini 2002 [I]; AO90 keeps the grave accent for crase [I]; map B1 row [V-doc].
 
 ### `haver-existential-written`
-- **Form:** há, havia, houve, haverá, haja (subjunctive); always singular in the existential and "ago" uses (havia muitas pessoas, never haviam); há + time for "ago" (also faz).
+- **Form:** há, havia, houve, haverá, haja (subjunctive); always singular in the existential and "ago" uses (havia before a plural noun, never haviam); há + time for "ago" (also faz).
 - **Use:** Formal and written existential, replacing spoken tem; há is frequent in "ago" expressions in speech too [I].
 - **Pitfalls:** es speakers transfer hay (positive) and hubo; all learners pluralise (haviam, houveram) by agreement with the noun, an error also common among native writers [I]; en speakers use ter in writing.
 - **Teach and prove:** Transform spoken tem into written há; choose-the-form. One productive use = a correct invariable haver form in a formal written answer.
@@ -921,14 +928,14 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Linking a final consonant to a following vowel (final s heard as z before a vowel), vowel merging and dropping across word boundaries, reduced forms (pra, pro, tá, tô, cê, né, tamo, num for não before a verb) [I]; epenthesis (`epenthetic-vowel-br`).
 - **Use:** Listening to natural speech; the learner may imitate the common reductions.
 - **Pitfalls:** es and fr speakers expect each word in full; en speakers do not voice linked s; zh-Hans speakers separate syllables.
-- **Teach and prove:** Listening (dictation from natural clips). Outside level-up (D8); one productive use = a correct transcription of a reduced form.
+- **Teach and prove:** Listening (dictation from natural clips). Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = dictation from clips.
 - **Sources:** Azevedo 2005 [I]; map §4 [V-doc].
 
 ### `sentence-intonation-pt`
 - **Form:** Falling final pitch for statements and question-word questions; rise or rise-fall for yes/no questions; tag questions with né and não é; list intonation; contrastive stress on the focused word.
 - **Use:** Signalling question type, emphasis and continuation.
 - **Pitfalls:** zh-Hans speakers hear pitch as tone; en speakers rise on question-word questions; es and fr speakers transfer partly.
-- **Teach and prove:** Listening (identify type); Say-it. Outside level-up (D8); one productive use = a Say-it judged correct where the scorer can detect it (owner decision D8).
+- **Teach and prove:** Listening (identify type); Say-it. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening discrimination + Say-it feedback.
 - **Sources:** Azevedo 2005 [I]; map §4 [V-doc].
 
 ### `br-accent-recognition`
@@ -950,7 +957,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Use:** Understanding everyday speech and using a few high-frequency idioms naturally.
 - **Pitfalls:** All learners translate idioms literally; es speakers assume Spanish idioms carry over (some do, many differ); en speakers produce calques.
 - **Teach and prove:** Meaning-choice items from real clips; Say-it with a learned idiom. One productive use = an idiom used with its correct meaning in a suitable context, typed or spoken.
-- **Sources:** Shared B1 target [V-doc: `can-do.md` §2]; idiom source to be named by the content writer [I].
+- **Sources:** Shared B1 target [V-doc: `can-do.md` §2]. Selection procedure (2026-12-09 review): idioms are mined from Okiri's own Brazilian clip transcripts, kept when they occur in at least 3 distinct clips (provisional threshold, map judgement call 13) and pass a two-reviewer AI check of meaning and register; each is then quoted from its clip as an attested form [V-att, the clip named]. The Wiktionary Portuguese idioms category (CC BY-SA) may be used as a cross-check of meaning only, not copied [I].
 
 ### `sequencing-a-story`
 - **Form:** primeiro, depois, então, aí, em seguida, de repente, no fim, finalmente; preterite for events, imperfect for background (`preterite-vs-imperfect`).
@@ -1095,7 +1102,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Sources:** Map row (pt-BR.md, B2) [V-doc]; Perini 2002, the passive [I].
 
 ### `double-participles`
-- **Form:** Verbs with two participles: aceitar (aceitado, aceito), entregar (entregado, entregue), pagar (pagado, pago), ganhar (ganhado, ganho), gastar (gastado, gasto), acender (acendido, aceso), eleger (elegido, eleito), imprimir (imprimido, impresso), limpar (limpado, limpo), matar (matado, morto), prender (prendido, preso), salvar (salvado, salvo), soltar (soltado, solto). The norm: the regular form after ter and haver, the short form after ser, estar and ficar.
+- **Form:** Verbs with two participles: aceitar (aceitado, aceito), entregar (entregado, entregue), pagar (pagado, pago), ganhar (ganhado, ganho), gastar (gastado, gasto), acender (acendido, aceso), eleger (elegido, eleito), imprimir (imprimido, impresso), limpar (limpado, limpo), matar (matado, morto), prender (prendido, preso), salvar (salvado, salvo), soltar (soltado, solto). The traditional norm: the regular form after ter and haver, the short form after ser, estar and ficar; for pagar, ganhar and gastar (and increasingly aceitar, entregar) current Brazilian usage has the short form after ter too, consistent with `irregular-past-participles`.
 - **Use:** In current Brazilian usage the short forms pago, ganho, gasto and entregue are normal after ter too, and pagado and ganhado sound old or wrong to many speakers [I]; aceito and impresso are also spreading. Nonstandard short forms of other verbs (trago for trazido, chego for chegado) are heard and stigmatised: recognise, do not produce.
 - **Pitfalls:** Spanish speakers transfer the single Spanish participle (pagado, aceptado) and use only the regular form; French and English speakers do not expect two forms at all. All groups overgeneralise the short form to verbs that have none.
 - **Teach and prove:** Choose-the-form between the two participles by auxiliary, with both forms accepted after ter for pagar, ganhar and gastar; typed fill-blank. One productive use = a correct participle choice after ser, estar or ficar for one of the listed verbs.
@@ -1153,7 +1160,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 ### `news-and-media-vocab`
 - **Form:** The word field of news: manchete, reportagem, matéria (a news article, in Brazil), notícia, jornal, telejornal, jornalista, repórter, fonte, entrevista, editorial, colunista, imprensa, veículo (outlet), notícia falsa and fake news, plus headline verbs (anuncia, nega, aponta, revela). Frequency band roughly ranks 3,000–5,000 of the planning targets (cumulative ~5,000 at B2).
 - **Use:** Reading headlines and following broadcast news (Okiri's news feed from B1 up). Headline style: present tense for past events, omitted articles, and the infinitive or future for announced events [I].
-- **Pitfalls:** Matéria means an article in a newspaper as well as a school subject; English speakers read "notícia" as a single count noun equivalent to "news" (Portuguese uses it countably: uma notícia, as notícias). Spanish speakers transfer periódico (Portuguese jornal; periódico is a learned "periodical"). French speakers confuse journal (shared) with jornal also meaning daily wage in old usage (rare) [I].
+- **Pitfalls:** Matéria means an article in a newspaper as well as a school subject; English speakers read "notícia" as a single count noun equivalent to "news" (Portuguese uses it countably: uma notícia, as notícias). Spanish speakers transfer periódico (Portuguese jornal; periódico is a learned "periodical").
 - **Teach and prove:** Tap-to-learn in real headlines, matching headline to summary, typed fill-blank. One productive use = a field word used correctly in a learner summary of a news item.
 - **Sources:** Map row and §3 targets (pt-BR.md) [V-doc]; can-do ids cando.b2.vocabulary and cando.b2.listening (can-do.md §1) [V-doc]; word list [I].
 
@@ -1167,7 +1174,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 ### `business-and-economy-vocab`
 - **Form:** Empresa, companhia, sócio, lucro, prejuízo, faturamento, juros, inflação, imposto, taxa, real (the currency), salário, CLT (formal employment), carteira assinada, desemprego, PIB, mercado, ação (share), bolsa. Band roughly ranks 3,000–5,000.
 - **Use:** Reading economic news and talking about work conditions in Brazil, where formal and informal work (carteira assinada against informal) is a constant topic [I].
-- **Pitfalls:** English speakers misread taxa (a fee or rate, not only a tax), and the false friend "actual"; Spanish speakers transfer empresa (shared) but confuse juros (interest) with no Spanish cognate, and ação with acción (shared). French speakers transfer société for company (sociedade is the legal form, empresa the usual word).
+- **Pitfalls:** English speakers misread taxa (a fee or rate, not only a tax); Spanish speakers transfer empresa (shared) but confuse juros (interest) with no Spanish cognate, and ação with acción (shared). French speakers transfer société for company (sociedade is the legal form, empresa the usual word).
 - **Teach and prove:** Tap-to-learn on economic news, matching, typed fill-blank. One productive use = a field word used correctly in a summary or opinion answer.
 - **Sources:** Map row (pt-BR.md, B2) [V-doc]; can-do ids (can-do.md §1) [V-doc]; word list and Brazilian labour terms [I].
 
@@ -1198,13 +1205,6 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Pitfalls:** Some pairs are traps, not just differences: rapariga is neutral "girl" in Portugal and a slur in much of Brazil; bicha is "queue" in Portugal and an insult in Brazil; propina is a bribe in Brazil and a tuition fee in Portugal [I]. Spanish speakers sometimes find the Portuguese form closer to Spanish (zumo-like sumo), which is not the Brazilian one.
 - **Teach and prove:** Matching pairs, choose-the-variety for a word, a reading item with a European text. Recognition only (the map's description says "for recognition"): one correct identification or comprehension item = one use.
 - **Sources:** Map row (pt-BR.md, B2) [V-doc]; AO90 and Davies & Preto-Bay 2008 for variety marks [I]; the trap words [I].
-
-### `spoken-reductions-br`
-- **Form:** Reduced forms: tá, tô, tava (estar), pra, pro, pros (para + article), cê (você), né (não é), num (não before a verb, and em + um), cadê (where is), vamo, tamo; final -r dropped in infinitives; written in chats as vc, tb, pq.
-- **Use:** Normal fast speech at every social level; pra, tá and né also appear in informal writing. Learners must understand them early and may use tá, pra and né in speech; cê and num are more casual.
-- **Pitfalls:** Spanish speakers hear pra as a Spanish pa' and over-produce it in writing; English and French speakers learn only full forms and lose comprehension at normal speed. Mandarin and Hindi speakers find the reduced syllables hard to segment.
-- **Teach and prove:** Listening items with dictation (write the full form from the reduced one), matching reduced to full forms, and Say-it with tá and pra. One productive use = a natural reduced form in a spoken answer, or a correct full form in a dictation; scoring follows owner decision D8 (pronunciation not counted for level-up).
-- **Sources:** Map row (pt-BR.md, B2) [V-doc]; Bagno 2011 on spoken forms [I].
 
 ### `european-portuguese-listening`
 - **Form:** Strong reduction and deletion of unstressed vowels (unstressed e often deleted, unstressed o raised to u), velarised (dark) l in all positions, no palatalisation of t and d before i, sh and zh for syllable-final s and z, a uvular strong r in much of Portugal [I], and the central vowel in unstressed a.
@@ -1366,7 +1366,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Haver de + infinitive: hei de, há de, havemos de, hão de (no hyphen in current spelling [I]).
 - **Use:** Determination (first person), firm prediction and obligation, in writing and in some regional speech [I]; ter de and ter que are the neutral obligation forms.
 - **Pitfalls:** Spanish speakers transfer haber de as plain obligation and miss the determination nuance; French and English speakers read há as the existential. All learners hyphenate by old European spelling.
-- **Teach and prove:** Choose-the-meaning items on literary and journalistic excerpts. Mostly recognition; one correct interpretation = one use, and a correct production in writing also counts.
+- **Teach and prove:** Choose-the-meaning items on literary and journalistic excerpts; transform items rewriting a statement of determination or firm prediction with haver de. One productive use = a correct haver de + infinitive form (hei de, há de) produced in a typed transform or formal writing item; comprehension items are practice only.
 - **Sources:** Map row (pt-BR.md, C1) [V-doc]; Perini 2002 [I].
 
 ### `aspectual-periphrases-advanced`
@@ -1394,8 +1394,8 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Common proverbs (ditados populares), quoted song lines, telenovela catchphrases and meme phrases, often truncated or twisted. Texts are taught from cited sources only; this note names the field, not the items.
 - **Use:** Recognising allusions in speech, advertising and the media, and using a few proverbs appropriately.
 - **Pitfalls:** Learners translate their own proverbs literally; Spanish speakers have many near-identical proverbs with different wording, which tempts portunhol versions. Mandarin speakers' chéngyǔ habits make quoting feel natural but the references differ.
-- **Teach and prove:** Match a proverb to its meaning, complete a truncated proverb (from a cited source), explain a reference. Mostly recognition; one correct interpretation = one use.
-- **Sources:** Map row (pt-BR.md, C1) [V-doc]; items to be quoted only from a cited collection [I].
+- **Teach and prove:** Match a proverb to its meaning, complete a truncated proverb (from a cited source), explain a reference. One productive use = a cited proverb or reference used appropriately to comment on a situation in a typed or spoken answer, accepted by the judge; matching and completion items are practice only.
+- **Sources:** Map row (pt-BR.md, C1) [V-doc]; items quoted only from a cited source: Okiri clip transcripts, selected as for `idioms` (at least 3 distinct clips, two-reviewer check; map judgement call 13) [V-att, the clip named], or a cited public-domain text [I].
 
 ### `synonym-precision`
 - **Form:** Near-synonym sets differing in meaning, collocation or register: começar, iniciar, principiar; acabar, terminar, encerrar, concluir; falar, dizer, afirmar, declarar; ver, olhar, enxergar, observar; perceber, notar, reparar.
@@ -1415,14 +1415,14 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Cartório, certidão, procuração, requerimento, protocolo, prazo, cláusula, rescisão, vigência, firma (signature, in reconhecer firma), mediante, doravante, outrossim, supracitado; letter formulas built on vir por meio de, solicitar and requerer.
 - **Use:** Contracts, official notices, rental and employment documents and dealings with registry offices.
 - **Pitfalls:** Firma means signature here, not company; English speakers read protocolo as diplomatic protocol (it is a receipt or filing number); Spanish speakers transfer plazo as prazo correctly but juzgado-type terms differ.
-- **Teach and prove:** Reading items on a cited document, match the formula to its meaning. Mostly receptive; one correct comprehension item = one use, and a correctly used term in a formal email counts as productive.
+- **Teach and prove:** Reading items on a cited document, match the formula to its meaning, rewrite a formula in plain Portuguese. One productive use = a field term or formula used correctly in a typed formal message, or a correct plain-language rewrite of a cited formula, accepted by the judge; comprehension items are practice only.
 - **Sources:** Map row (pt-BR.md, C1) [V-doc]; term list [I].
 
 ### `expressive-intonation`
 - **Form:** Pitch patterns for surprise, irony, impatience and warmth; lengthened stressed vowels in emphatic speech; exclamatory interjections (nossa, ué, ah, poxa, imagina) with their tunes.
 - **Use:** Conveying attitude in speech, and reading attitude in fast media.
 - **Pitfalls:** Mandarin speakers hear pitch as lexical tone; English speakers transfer English irony contours, which can sound flat; Hindi, Spanish and French speakers transfer partially.
-- **Teach and prove:** Identify-the-attitude listening items, Say-it imitation. One productive use = an attitude correctly conveyed in a Say-it item; scoring follows D8 (not counted for level-up).
+- **Teach and prove:** Identify-the-attitude listening items, Say-it imitation. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening + Say-it feedback.
 - **Sources:** Map row (pt-BR.md, C1) [V-doc]; Azevedo 2005 on intonation [I].
 
 ### `idiomatic-fluency`
@@ -1464,7 +1464,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Puns (trocadilho), double meaning (duplo sentido), meme formats, zoeira; homophones created by Brazilian pronunciation: mal/mau, cela/sela, concerto/conserto, sessão/seção/cessão.
 - **Use:** Understanding Brazilian comedy and memes and joining in lightly.
 - **Pitfalls:** All learners miss puns based on coda-l vocalisation or homophones; double meanings with a sexual reading trap the unwary.
-- **Teach and prove:** Explain-the-joke items on cited clips, homophone matching. Mostly recognition; one correct explanation = one use.
+- **Teach and prove:** Explain-the-joke items on cited clips, homophone matching. One productive use = an explanation of the double meaning typed in the learner's own words (in Portuguese), accepted by the judge; matching items are practice only.
 - **Sources:** Map row (pt-BR.md, C1) [V-doc]; homophones from Brazilian pronunciation (§4) [V-doc]; humour claims [I].
 
 ### `synthesis-of-sources`
@@ -1506,21 +1506,21 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Swear words and insults by strength, from mild euphemisms (poxa, caramba, droga, nossa) to strong forms; cross-variety traps (rapariga, bicha; see `br-pt-lexical-differences`).
 - **Use:** Recognising strength and acceptability; production limited to the mild forms.
 - **Pitfalls:** Learners underestimate strength in a foreign language; European-Portuguese-trained learners use words that are slurs in Brazil.
-- **Teach and prove:** Rank by strength, judge acceptability in a setting. Recognition only for strong forms: one correct judgement = one use.
+- **Teach and prove:** Rank by strength, judge acceptability in a setting. Recognition only (the map description now ends "Recognition only."); the mild forms may be used in scenes but are not mastery evidence.
 - **Sources:** Map row (pt-BR.md, C1) [V-doc]; word senses [I].
 
 ### `literary-and-journalistic-register`
 - **Form:** Literary: synthetic pluperfect, enclisis and mesoclisis, inverted subjects, evaluative adjectives before the noun; journalistic: headline style, attribution with segundo, the passive, nominalisation, the lead (lide).
 - **Use:** Reading literature and the press and recognising genre.
 - **Pitfalls:** Learners imitate literary forms in speech, or misread headlines' present tense as present time.
-- **Teach and prove:** Identify-the-genre items, rewrite a headline as a full sentence. Mostly recognition; one correct analysis = one use.
+- **Teach and prove:** Identify-the-genre items, rewrite a headline as a full sentence. One productive use = a headline or passage rewritten correctly into neutral prose (or the reverse), typed, accepted by the judge; identification items are practice only.
 - **Sources:** Map row (pt-BR.md, C1) [V-doc]; genre features [I].
 
 ### `giria-and-youth-language`
 - **Form:** National slang (mano, cara, véi, parça, top, suave, rolê, zoar, mó), regional slang (bah in the South, uai and trem in Minas, oxe and massa in the Northeast), internet terms (crush, cringe, lacrar, mitar).
 - **Use:** Understanding young and informal speech; occasional use with peers. Slang ages fast: items need dating [I].
 - **Pitfalls:** Learners use dated or regional slang in the wrong place; trem in Minas means "thing", not only "train".
-- **Teach and prove:** Match slang to meaning in cited clips, judge the setting. Mostly recognition; one correct interpretation = one use.
+- **Teach and prove:** Match slang to meaning in cited clips, judge the setting. One productive use = a current, non-regional gíria item used in a suitable informal chat or scene, accepted by the judge; matching items are practice only.
 - **Sources:** Map row (pt-BR.md, C1) [V-doc]; Bagno 2011 on variation [I]; slang items [I].
 
 ### `indirectness-and-politeness-br`
@@ -1578,7 +1578,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Contrastive stress, focus accent, pausing; stress-distinguished words (sábia, sabia, sabiá; secretária, secretaria; país, pais).
 - **Use:** Making fine points clear in speech.
 - **Pitfalls:** French speakers place phrase-final stress; Mandarin speakers use tone; all mis-stress heterotonic cognates.
-- **Teach and prove:** Say-it with focus, minimal-pair stress items. One productive use = a correctly stressed contrast; D8 scoring.
+- **Teach and prove:** Say-it with focus, minimal-pair stress items. Display-only (D8): no productive-use criterion until phoneme scoring is calibrated (phonology file, Scoring); practice = listening + Say-it feedback.
 - **Sources:** Map row (pt-BR.md, C2) [V-doc]; word pairs [I].
 
 ### `fine-modification`
@@ -1606,7 +1606,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Intertextual references (Gonçalves Dias's Canção do exílio, often parodied [I]; Drummond; the national anthem), song lyrics, wordplay.
 - **Use:** Understanding and using allusion in literature, songs and comedy.
 - **Pitfalls:** Learners miss allusions or quote them uncited.
-- **Teach and prove:** Explain-the-allusion items from cited texts. Mostly recognition; one correct explanation = one use.
+- **Teach and prove:** Explain-the-allusion items from cited texts. One productive use = an explanation of a cited allusion or double meaning in the learner's own words (in Portuguese), accepted by the judge.
 - **Sources:** Map row (pt-BR.md, C2) [V-doc]; references [I].
 
 ### `explaining-how-a-text-works`
@@ -1634,7 +1634,7 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Stigmatised and prestige features (r for l in clusters, nonstandard agreement), accent stereotypes, the concept of preconceito linguístico (Bagno's term [I]).
 - **Use:** Understanding what features signal and how speakers play with variation.
 - **Pitfalls:** Learners mock or imitate stigmatised features.
-- **Teach and prove:** Discussion and analysis items. Mostly recognition; one correct analysis = one use.
+- **Teach and prove:** Discussion and analysis items. One productive use = a typed or spoken analysis in the learner's own words of what a variable feature signals in a cited clip, accepted by the judge.
 - **Sources:** Map row (pt-BR.md, C2) [V-doc]; Bagno 2011 [I].
 
 ### `institutional-and-diplomatic-register`
@@ -1655,5 +1655,5 @@ These are the grammar and usage notes for the Brazilian Portuguese concept map (
 - **Form:** Features of Portugal (see `european-portuguese-recognition`), Angola (bué, kota [I]) and Mozambique (machimbombo [I]); the CPLP countries [I]; uneven AO90 adoption [I].
 - **Use:** Reading and mediating texts from any Portuguese-speaking country.
 - **Pitfalls:** Learners assume Brazilian norms are universal.
-- **Teach and prove:** Identify-the-variety, mediate a cited text into Brazilian Portuguese. Recognition-led; one correct mediation item = one use.
+- **Teach and prove:** Identify-the-variety, mediate a cited text into Brazilian Portuguese. One productive use = a cited non-Brazilian text mediated (rewritten or summarised) into Brazilian Portuguese, accepted by the judge; identification items are practice only.
 - **Sources:** Map row (pt-BR.md, C2) [V-doc]; variety items [I].

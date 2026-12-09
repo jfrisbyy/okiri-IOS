@@ -126,8 +126,11 @@ reference. Rules are [I] unless marked; single-word examples are [I] unless mark
 
 **Length.** In a stressed syllable either the vowel or the following consonant is long. A single
 consonant letter after the vowel usually means a long vowel (*tak*); a double consonant means a
-short vowel (*takk*). Exceptions: many short function words with a short vowel and a single
-consonant (*han*, *hun*, *den*, *at*, *til*, *vil*) [I].
+short vowel (*takk*). This holds in most words, not all. Exceptions: (1) Bokmål never writes a
+final double *m*, so *hjem*, *dum*, *rom*, *som* and *fem* have short vowels despite the single
+letter [I]; (2) many short function words have a short vowel and a single consonant (*han*,
+*hun*, *den*, *at*, *til*, *vil*) [I]. A single consonant letter is therefore a long-vowel cue
+only in content words not ending in *m* [I].
 
 **Consonant letters and clusters.**
 - *rt, rd, rn, rl, rs* → retroflex [ʈ ɖ ɳ ɭ ʂ] in the East, also across word boundaries (*har
@@ -143,8 +146,9 @@ consonant (*han*, *hun*, *den*, *at*, *til*, *vil*) [I].
 - Final *d* is often silent after a long vowel (*god*, *med*) and in *-ld*, *-nd* (*kald*,
   *land*) — but *d* is pronounced in *dåd* (WP-HELP [V] lists it under /d/), so it is a word-level
   fact, taught word by word *(judgement)*.
-- Final *t* is silent in the neuter article *et* and in *det* [I]; the definite neuter ending
-  *-et* drops its t (*huset*) [I].
+- Final *t* is silent in the pronoun *det* and in the definite neuter suffix *-et* (*huset*)
+  [I]. The indefinite neuter article *et* keeps its t [I] (corrected 2026-12-09 after review A:
+  an earlier version said the article's t was silent).
 - *v* and *w* → /ʋ/; *z* → /s/; *c* → /s/ or /k/; *x* → /ks/ or /s/ (*xylofon* under /s/ in
   WP-HELP [V]); *q* → /k/ (names).
 - In loans: *-sjon* /ʂuːn/ (*stasjon*), *ch* /ʂ/ (*attaché* in WP-HELP [V]), *j* /ʂ/ in French
@@ -155,8 +159,10 @@ consonant (*han*, *hun*, *den*, *at*, *til*, *vil*) [I].
 *òg* [V]. Accents are optional in most of these and never graded *(judgement)*. Æ, ø, å are
 separate letters, not diacritic variants, and sort after z [I].
 
-**Homophones caused by spelling.** *og* and *å* are both [ɔ] (and, to), *hvile* and *vile* differ
-only in spelling, *hvit* and *vit* likewise [I]. Spelling errors, not pronunciation errors.
+**Homophones caused by spelling.** *og* and *å* are both [ɔ] (and, to) [I]: a spelling error,
+not a pronunciation error. *hvit* sounds like *vit*, but in Bokmål *vit* is only the imperative of
+*vite* (know!), not a noun [I, per review A's Bokmålsordboka check, 2026-12-09], so it is not used
+as a teaching pair.
 
 ---
 
@@ -172,9 +178,13 @@ Norse; accent 2 with words that had two (WP-NP [V, secondary]). Practical patter
 *(judgement, patterns [I] unless marked)*:
 - one-syllable words + the definite suffix keep accent 1 (*båten*, *bilen*, *boka*, *husa*
   "the houses": WP-NP [V, secondary]);
-- most native two-syllable words take accent 2 (infinitives in *-e*, plurals in *-er* of
-  monosyllabic stems mostly accent 2, weak past *-a*: *husa* "housed", *rota* "made a mess"
-  WP-NP [V, secondary]);
+- most native two-syllable words take accent 2: infinitives in *-e* and plurals in *-er* of
+  monosyllabic stems mostly take accent 2 [I]; the weak past in *-a* takes accent 2 (*husa*
+  "housed", *rota* "made a mess") and so does the definite form of two-syllable feminine nouns
+  (*bøtta*, *ruta*) (WP-NP [V, secondary, re-read 2026-12-09]);
+- exception to the plural pattern: umlaut plurals take accent 1, as *bønder* (farmers) against
+  *bønner* (beans, accent 2) (WP-HELP [V, https://en.wikipedia.org/w/index.php?title=Help:IPA/Norwegian&action=raw,
+  read 2026-12-09]);
 - loans with non-initial stress, and words with *be-*, *for-*: accent 1 [I];
 - compounds: in Eastern Norwegian all compounds take accent 2 (WP-NP map caption, "east and north
   of the isogloss" [V, secondary]); the accent of the first element is kept, the second loses it
@@ -185,12 +195,12 @@ syllables short with reduced [ə] [I]. Learners from syllable-timed languages (e
 zh-Hans) give every syllable equal weight [I].
 
 **Intonation.** In Eastern speech the phrase ends with a rise linked to the accent, and the final
-fall common in other languages "is either very small or absent" (WP-NP [V, secondary]). The map's
-summary (East ends low in statements and questions, West ends high) is [I]; WP-NP's description
-of the East (final rise, small or no final fall) differs, so the `question-intonation` and
-`dialect-melodies` content must be checked before it states which way a melody ends *(judgement:
-open finding)*. Yes/no questions are marked by verb-first order and tags (*ikke sant*, *eller*)
-rather than by a rise [I].
+fall common in other languages "is either very small or absent" (WP-NP [V, secondary, re-read
+2026-12-09]). The map and notes now follow this description (reconciled 2026-12-09 after both
+reviews): no file states that Eastern phrases "end low". How Western and Northern (high-tone)
+phrases end is [I] only (WP-NP describes their word accents, not the phrase end), so audio content
+states no direction for them until checked (map §6, judgement call). Yes/no questions are marked
+by verb-first order and tags (*ikke sant*, *eller*) rather than by a rise [I].
 
 **Ingressive *ja*.** *ja* and *nei* are sometimes said on an in-breath (WP-NP, citing Eklund 2008
 [V, secondary]). Recognition only.
@@ -276,8 +286,10 @@ All [I] unless marked; listed so content can teach recognition.
   [I]. es, pt-BR, fr: no phonemic length; doubled letters read as single [I]. zh-Hans: no length
   contrast; final consonants dropped or followed by a vowel [I]. hi: has vowel length and geminates
   (positive transfer) [I].
-- **Minimal pairs:** *tak* / *takk* (roof / thanks); *hat* / *hatt* (hate / hat); *vil* / *vill*
-  (wants / wild); *fin* / *finn* (fine / find) [I].
+- **Minimal pairs:** *tak* / *takk* (roof / thanks); *hat* / *hatt* (hate / hat); *fin* / *finn*
+  (fine / find) [I]. Not *vil* / *vill*: *vil* is a short-vowel function word, so the two are
+  homophones (review A, 2026-12-09). Words ending in *-m* are never used as long-vowel cues (no
+  final *-mm* in Bokmål) [I].
 - **Scoring:** These pairs are distinct words, so transcript matching catches a length error when
   the recogniser outputs the other word. With strong context it will often output the intended
   word anyway, so a pass does not prove correct length [I]. Practice only (D8 [V-doc]).
@@ -311,7 +323,8 @@ All [I] unless marked; listed so content can teach recognition.
   stops are a strong positive transfer [I]. zh-Hans: inserts a vowel between r and the consonant
   [I]. fr: uvular r + t, which is the Western pattern and is accepted [I].
 - **Minimal pairs:** No true pair, since retroflex and plain cluster are variants of one
-  sequence. For contrast, *barn* (retroflex [ɳ]) against *ban* (plain [n]) (child / ban) [I].
+  sequence; the retroflex is taught as a dialect variant of the cluster, without a contrast pair
+  (*ban* was removed 2026-12-09: no Bokmålsordboka headword, per review A).
   *gård* / *gal* is a thick-l contrast (WP-NP [V, secondary]), used in `thick-l-recognition`.
 - **Scoring:** Transcript matching cannot catch it: retroflex and plain cluster give the same
   word. Feedback only, since non-retroflex dialects are correct (map §4).
@@ -337,13 +350,13 @@ All [I] unless marked; listed so content can teach recognition.
 ### `sound-spelling-patterns`
 
 - **Target:** The rules in "Sound and spelling": silent *h* in *hv*, *hj*; silent final *d* in
-  *-ld*, *-nd* and after many long vowels; silent *t* in *det*, *et*, *-et*; *g* = /j/ before
+  *-ld*, *-nd* and after many long vowels; silent *t* in the pronoun *det* and the definite
+  suffix *-et* (the article *et* keeps its t); *g* = /j/ before
   front vowels; *-ig* = [ɪ] (WP-HELP [V] for *hvit*, *hjelpe*, *geit*; others [I]).
 - **Common errors:** en, fr, es, pt-BR: pronouncing every written letter (*h* in *hva*, *d* in
   *god*, *t* in *det*) [I]; zh-Hans: pinyin letter values (*j*, *q*, *x*) [I]; hi: reading via
   English spelling habits [I].
-- **Minimal pairs:** Homophones rather than pairs: *hvit* / *vit* (white / knowledge) [I];
-  *og* / *å* (and / to) [I].
+- **Minimal pairs:** Homophones rather than pairs: *og* / *å* (and / to) [I].
 - **Scoring:** Transcript matching rewards a correct word even if a silent letter was sounded, and
   an extra sounded letter rarely changes the word recognised. It cannot catch most of these errors
   [I]. Practice only (D8 [V-doc]).
@@ -408,10 +421,10 @@ All [I] unless marked; listed so content can teach recognition.
 ### `question-intonation`
 
 - **Target:** Know that questions are marked by verb-first order, *hv*-words and tags (*ikke
-  sant*, *eller*), not by pitch; Eastern statements and questions sound alike in melody (map
-  [V-doc]); WP-NP says Eastern phrases end with a rise and little or no final fall
-  [V, secondary]. Open finding: the map's "end low" summary must be reconciled with WP-NP before
-  audio content states a direction *(judgement)*.
+  sant*, *eller*), not by pitch; melodies differ by dialect. Eastern phrases end with a
+  phrase-accent rise and little or no final fall (WP-NP [V, secondary, re-read 2026-12-09]);
+  the map and notes were reconciled with this on 2026-12-09. No direction is stated for Western
+  phrase ends until checked (map §6) *(judgement)*.
 - **Common errors:** en, es, pt-BR, fr: expect a final rise for yes/no questions; learners add a
   rise (understood) and misread Western rises as questions [I]. zh-Hans: questions by particle
   (*ma*), positive analogue for tags [I]. hi: questions by *kya*, positive analogue [I].
@@ -482,8 +495,10 @@ All [I] unless marked; listed so content can teach recognition.
 
 ### `dialect-melodies`
 
-- **Target:** Hear the Eastern low-tone melodies against the Western and Northern high-tone ones
-  (WP-NP [V, secondary]) so that a rising or high end is not misread as a question.
+- **Target:** Hear the Eastern low-tone word melodies against the Western and Northern
+  high-tone ones (WP-NP [V, secondary]), and learn that a rise at a phrase end is a normal part of
+  Eastern statements (WP-NP [V, secondary]) and of other dialects' melodies [I], not a question
+  cue. Listening items state no claim about how Western phrases end until checked (map §6).
 - **Common errors:** en, es, pt-BR, fr: reading a high or rising end as a question [I]; all:
   taking a Bergen melody as anger or surprise [I].
 - **Minimal pairs:** Not applicable; same words in two dialect voices (ElevenLabs `no-oslo` vs
@@ -612,6 +627,7 @@ output; every request must set the code explicitly *(judgement)*.
 - Wikipedia, "Help:IPA/Norwegian" (WP-HELP). https://en.wikipedia.org/wiki/Help:IPA/Norwegian
   (raw wikitext read 2026-12-09) [V].
 - Kristoffersen, G. (2000). *The Phonology of Norwegian*. Oxford University Press. [I, not read]
+- Vanvik, A. (1979). *Norsk fonetikk*. Universitetet i Oslo. [I, not read; cited via WP-NP]
 - Vanvik, A. (1985). *Norsk uttaleordbok*. Fonetisk institutt, Universitetet i Oslo. [I, not read]
 - Wetterlin, A. (2010). *Tonal Accents in Norwegian*. De Gruyter. [I, not read]
 - Torp, A. (2001). Retroflex consonants and dorsal /r/. In *'r-atics*. [I, not read]

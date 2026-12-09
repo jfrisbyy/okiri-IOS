@@ -29,6 +29,11 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 910 } });
+  page.on("response", (response) => {
+    if (response.status() >= 400) console.error("Staff request rejected", {
+      path: new URL(response.url()).pathname, method: response.request().method(), status: response.status(),
+    });
+  });
   page.setDefaultTimeout(12_000);
   await page.goto(input.url);
   await page.getByLabel("School email").fill(input.email);
@@ -61,6 +66,8 @@ try {
   await page.getByLabel("Post text").fill("Une courte vidéo pour notre discussion");
   await page.getByLabel("Photo or recorded video").setInputFiles(input.video);
   await page.getByLabel("Media description").fill("Un exemple vidéo synthétique");
+  await page.getByLabel("Video caption").fill("[Sans parole]");
+  await page.getByLabel("Caption end (seconds)").fill("1");
   await page.getByRole("button", { name: "Submit", exact: true }).click();
   await page.getByText("Attachment is held. Retry after the required scan or approval.", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Discard draft attachment" }).click();

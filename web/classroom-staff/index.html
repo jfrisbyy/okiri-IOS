@@ -43,6 +43,10 @@
           <label>Post text<textarea name="text" rows="3" required></textarea></label>
           <label>Photo or recorded video<input name="media" type="file" accept="image/png,video/mp4"></label>
           <label>Media description<input name="description" maxlength="240"></label>
+          <div id="video-captions" class="pair" hidden>
+            <label>Video caption<input name="caption" maxlength="280"></label>
+            <label>Caption end (seconds)<input name="captionEnd" type="number" min="0.001" max="30" step="0.001"></label>
+          </div>
           <div class="actions"><button class="primary">Submit</button><button type="button" id="cancel-upload" hidden>Pause upload</button><button type="button" id="discard-upload" hidden>Discard draft attachment</button></div>
         </form>
         <div class="actions"><button id="refresh-posts" type="button">Refresh posts</button></div>

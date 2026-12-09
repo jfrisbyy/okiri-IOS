@@ -123,6 +123,7 @@ function clearClass() {
   uploadController?.abort();
   draft = undefined;
   byId("discard-upload").hidden = true;
+  byId("video-captions").hidden = true;
   postCursor = undefined;
   revokeObjects();
   for (const id of ["posts", "review-list", "polls", "threads"]) byId(id).replaceChildren();
@@ -358,9 +359,14 @@ byId("discard-upload").addEventListener("click", () => withStatus(byId("discard-
     draft = undefined;
     byId("discard-upload").hidden = true;
     byId("compose").elements.media.value = "";
+    byId("video-captions").hidden = true;
   }
   status("Draft attachment discarded.");
 }));
+
+byId("compose").elements.media.addEventListener("change", (event) => {
+  byId("video-captions").hidden = event.target.files[0]?.type !== "video/mp4";
+});
 
 onSubmit("compose", async (fields, form) => {
   const grant = selected;
@@ -380,7 +386,14 @@ onSubmit("compose", async (fields, form) => {
     return;
   }
   const mediaKind = type === "image/png" ? "photo" : "video";
-  const signature = JSON.stringify([grant.grant_id, kind, text, description, file?.name, file?.size, file?.lastModified]);
+  const caption = String(fields.get("caption") ?? "").trim();
+  const captionEndMs = Math.round(Number(fields.get("captionEnd")) * 1000);
+  if (hasFile && mediaKind === "video" && (!caption || captionEndMs <= 0 || captionEndMs > 30_000)) {
+    status("Add a caption and its end time for the recorded video.");
+    return;
+  }
+  const captions = hasFile && mediaKind === "video" ? [{ startMs: 0, endMs: captionEndMs, text: caption }] : [];
+  const signature = JSON.stringify([grant.grant_id, kind, text, description, file?.name, file?.size, file?.lastModified, captions]);
   if (draft?.signature !== signature) draft = { signature, operationId: crypto.randomUUID() };
   const current = draft;
   const controller = new AbortController();
@@ -391,7 +404,7 @@ onSubmit("compose", async (fields, form) => {
   try {
     if (!current.id) {
       const composed = await scoped("class-discussion", "compose", {
-        kind, text, operationId: current.operationId, ...(hasFile ? { reserveMedia: mediaKind } : {}),
+        kind, text, operationId: current.operationId, ...(hasFile ? { reserveMedia: mediaKind, description } : {}),
       }, context);
       current.id = composed.post.id;
     }
@@ -402,7 +415,7 @@ onSubmit("compose", async (fields, form) => {
           ...mediaScope,
           input: {
             kind: mediaKind, draftId: current.id, operationId: current.operationId, contentType: type,
-            byteLength: file.size, description,
+            byteLength: file.size, description, captions,
           },
         }, context);
         current.mediaId = reserved.mediaId;
@@ -428,6 +441,7 @@ onSubmit("compose", async (fields, form) => {
     draft = undefined;
     byId("discard-upload").hidden = true;
     form.reset();
+    byId("video-captions").hidden = true;
     await loadPosts();
     status(result.post?.state === "held" ? "Post held for review." : "Post submitted.");
   } finally {

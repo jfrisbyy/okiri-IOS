@@ -268,6 +268,12 @@ FOX_LINES = {
     "intro.listenAndRepeat": "Listen to me, then you say it too!",
     "intro.homeHunt": "Let's go on a hunt around your home!",
     "intro.story": "Get cosy. Here comes a story.",
+    "intro.colouring": "Let's colour a picture! Pick a colour, then tap a part.",
+    "intro.simonSays": "Let's play Simon says! Listen, then show me with your body.",
+    "simon.says": "Simon says…",
+    "simon.which": "Which one did you touch?",
+    "simon.giggle": "Hee hee! So wiggly! Here comes the next one.",
+    "colouring.done": "What a beautiful picture! You made it.",
     "praise.1": "Great try! Listen again…",
     "praise.2": "You did it!",
     "praise.3": "Nice listening!",
@@ -284,6 +290,16 @@ FOX_LINES = {
     "turn.grownUp": "Grown-up's turn!",
 }
 FOX_MAX_WORDS = 12
+
+# --------------------------------------------------------------------------------------------------
+# Simon says commands (optional in the pack; Simon says falls back to body words without them).
+# Filled by a content session ONLY with text found verbatim in checked content, e.g.
+#   {"id": "fr.command.touche-ton-nez", "target": "Touche ton nez.", "english": "Touch your nose.",
+#    "minBand": "4-6", "words": ["fr.body.nez"], "audio": None, "source": dict(FOUNDATION_SOURCE)}
+# Never write target-language text here from memory.
+# --------------------------------------------------------------------------------------------------
+COMMANDS: list[dict] = []
+COMMAND_BANDS = ("4-6", "7-9")   # Simon says is for 4-6 and 7-9 only
 
 # --------------------------------------------------------------------------------------------------
 # Kid-suitability: whole-word denylists. Any hit fails the build.
@@ -481,9 +497,10 @@ def build() -> tuple[dict, list[str]]:
     rhymes, rerrs = build_rhymes(words)
     errs += rerrs
     fox = [{"id": k, "text": v, "audio": None} for k, v in FOX_LINES.items()]
+    commands = [dict(c) for c in COMMANDS]
 
     # ---- validation
-    ids = [x["id"] for x in words + sentences + rhymes] + [x["id"] for x in fox]
+    ids = [x["id"] for x in words + sentences + rhymes + commands] + [x["id"] for x in fox]
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
         errs.append(f"duplicate ids: {dup}")
@@ -527,6 +544,18 @@ def build() -> tuple[dict, list[str]]:
                 errs.append(f"rhyme {r['id']}: empty line")
             for h in denied(line["text"], DENY_FR):
                 errs.append(f"rhyme {r['id']}: not kid-suitable ('{h}')")
+    for c in commands:
+        if not (c.get("target") or "").strip() or not (c.get("english") or "").strip():
+            errs.append(f"command {c.get('id')}: empty text")
+        if c.get("minBand") not in COMMAND_BANDS:
+            errs.append(f"command {c.get('id')}: band must be one of {COMMAND_BANDS}")
+        if not (c.get("source") or {}).get("title") or not (c.get("source") or {}).get("licence"):
+            errs.append(f"command {c.get('id')} has no source")
+        for k in c.get("words", []):
+            if k not in word_ids:
+                errs.append(f"command {c.get('id')}: word {k} is not a pack word")
+        for h in denied(c.get("english") or "", DENY_EN) + denied(c.get("target") or "", DENY_FR):
+            errs.append(f"command {c.get('id')}: not kid-suitable ('{h}')")
     for f in fox:
         if not f["text"].strip() or len(f["text"].split()) > FOX_MAX_WORDS:
             errs.append(f"fox line {f['id']}: empty or over {FOX_MAX_WORDS} words")
@@ -534,12 +563,13 @@ def build() -> tuple[dict, list[str]]:
                                                "hurry", "one more"}):
             errs.append(f"fox line {f['id']}: not allowed ('{h}')")
     kinds = ("listenAndTap", "memoryMatch", "singAlong", "teachTheFox", "sentenceBlocks",
-             "listenAndRepeat", "homeHunt", "story")
+             "listenAndRepeat", "homeHunt", "story", "colouring", "simonSays")
     fox_ids = {f["id"] for f in fox}
     for k in kinds:
         if f"intro.{k}" not in fox_ids:
             errs.append(f"fox line intro.{k} is missing")
-    for need in ("sleep.done", "sleep.limit", "praise.1", "stretch.1", "turn.child", "turn.grownUp"):
+    for need in ("sleep.done", "sleep.limit", "praise.1", "stretch.1", "turn.child", "turn.grownUp",
+                 "simon.says", "simon.which", "simon.giggle", "colouring.done"):
         if need not in fox_ids:
             errs.append(f"fox line {need} is missing")
 
@@ -552,6 +582,7 @@ def build() -> tuple[dict, list[str]]:
         "rhymes": sorted(rhymes, key=lambda x: x["id"]),
         "sentences": sorted(sentences, key=lambda x: x["id"]),
         "foxLines": sorted(fox, key=lambda x: x["id"]),
+        "commands": sorted(commands, key=lambda x: x["id"]),
     }
     return pack, errs
 
@@ -565,7 +596,8 @@ def summary(pack: dict) -> str:
     c = Counter((w["category"], w["minBand"]) for w in pack["words"])
     cats = sorted({k[0] for k in c})
     lines = [f"words {len(pack['words'])}, sentences {len(pack['sentences'])}, "
-             f"rhymes {len(pack['rhymes'])}, fox lines {len(pack['foxLines'])}"]
+             f"rhymes {len(pack['rhymes'])}, fox lines {len(pack['foxLines'])}, "
+             f"commands {len(pack['commands'])}"]
     for cat in cats:
         lines.append(f"  {cat:11s} " + "  ".join(f"{b}:{c[(cat, b)]}" for b in BANDS))
     sb = Counter(s["minBand"] for s in pack["sentences"])

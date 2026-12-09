@@ -14,3 +14,5 @@ Engine/ParentalGate.swift
 Engine/KidsProgressStore.swift
 Engine/ParentSummary.swift
 Engine/KidsLearnTogether.swift
+Engine/KidsColouring.swift
+Engine/KidsSimonSays.swift

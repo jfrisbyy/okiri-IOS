@@ -65,17 +65,24 @@ nonisolated enum KidsTuning {
     static func allowedActivities(_ band: KidsAgeBand) -> Set<KidsActivityKind> {
         switch band {
         case .early:
-            return [.listenAndTap, .memoryMatch, .singAlong, .teachTheFox, .homeHunt, .listenAndRepeat]
-        case .middle, .older:
+            return [.listenAndTap, .memoryMatch, .singAlong, .teachTheFox, .homeHunt, .listenAndRepeat,
+                    .colouring, .simonSays]
+        case .middle:
             return Set(KidsActivityKind.allCases)
+        case .older:
+            return Set(KidsActivityKind.allCases).subtracting(youngerOnlyActivities)
         }
     }
+
+    /// Games only for 4–6 and 7–9 (spec §5.5).
+    static let youngerOnlyActivities: Set<KidsActivityKind> = [.colouring, .simonSays]
 
     /// When the pack has nothing for a step (no fitting tale, sentence, colour word, rhyme).
     static func fallback(for kind: KidsActivityKind) -> KidsActivityKind {
         switch kind {
         case .singAlong, .story, .listenAndRepeat: return .listenAndTap
         case .sentenceBlocks, .homeHunt: return .teachTheFox
+        case .colouring, .simonSays: return .homeHunt
         case .listenAndTap, .memoryMatch, .teachTheFox: return .memoryMatch
         }
     }
@@ -142,10 +149,65 @@ nonisolated enum KidsTuning {
     /// tap there counts as recall; that is how a child with the microphone off can prove a word.
     static func evidenceKind(for activity: KidsActivityKind) -> KidsEvidenceKind {
         switch activity {
-        case .listenAndTap, .memoryMatch, .singAlong, .homeHunt, .story: return .recognition
+        case .listenAndTap, .memoryMatch, .singAlong, .homeHunt, .story, .colouring, .simonSays: return .recognition
         case .teachTheFox, .listenAndRepeat, .sentenceBlocks: return .recall
         }
     }
+
+    // MARK: - The practice slot: home hunt, Simon says, colouring (practice, not proof)
+
+    /// The recipe's practice slot. On each day it becomes one game of `practiceRotation`, in turn by
+    /// the day's number (days since 1970-01-01), so a child meets all three over three days. Lengths
+    /// and every other slot stay as they are; a game the pack can't fill falls back (`fallback`).
+    static let practiceSlot: KidsActivityKind = .homeHunt
+    static let practiceRotation: [KidsActivityKind] = [.homeHunt, .simonSays, .colouring]
+
+    // MARK: - Colouring pages (spec §5.5) — stays on the device
+
+    /// The category colouring takes its palette from (the same colour words as home hunt).
+    static let colouringPaletteCategory = "colors"
+
+    /// Colours in the palette (fewer when the pack has fewer). A page needs at least `colouringMinPalette`.
+    static func colouringPaletteSize(_ band: KidsAgeBand) -> Int {
+        band == .early ? 5 : 6
+    }
+
+    static let colouringMinPalette = 3
+
+    /// What each colour word paints with, keyed by its English meaning (lowercased, any "(…)" note
+    /// dropped). A colour word whose meaning isn't here never joins the palette.
+    static let colouringSwatches: [String: KidsRGB] = [
+        "red": KidsRGB(0.93, 0.33, 0.31),
+        "blue": KidsRGB(0.29, 0.53, 0.89),
+        "light blue": KidsRGB(0.62, 0.82, 0.96),
+        "green": KidsRGB(0.40, 0.73, 0.38),
+        "yellow": KidsRGB(1.00, 0.84, 0.25),
+        "orange": KidsRGB(0.98, 0.60, 0.22),
+        "pink": KidsRGB(0.98, 0.62, 0.76),
+        "purple": KidsRGB(0.62, 0.45, 0.82),
+        "brown": KidsRGB(0.60, 0.42, 0.28),
+        "black": KidsRGB(0.20, 0.20, 0.22),
+        "white": KidsRGB(1.00, 1.00, 1.00),
+        "grey": KidsRGB(0.62, 0.63, 0.66),
+    ]
+
+    // MARK: - Simon says (spec §5.5) — no elimination, no lives, no timers
+
+    /// Rounds in one Simon says step (fewer when the pack has fewer commands / body words).
+    static func simonSaysRounds(_ band: KidsAgeBand) -> Int {
+        band == .early ? 4 : 5
+    }
+
+    /// Pictures shown per round: 1 means "do it, then tap Done!" (or the picture); 2+ means "tap the
+    /// one you touched" (a wrong tap only gets a giggle and the next round).
+    static func simonSaysPictures(_ band: KidsAgeBand) -> Int {
+        band == .early ? 1 : 2
+    }
+
+    /// The category the body-word fallback uses when a pack has no commands.
+    static let simonSaysBodyCategory = "body"
+    /// Body words a child can't touch on themselves (matched on the English meaning).
+    static let simonSaysSkippedMeanings: Set<String> = ["beard"]
 
     // MARK: - Mastery (spec §5.5: "two days, recognition plus recall")
 

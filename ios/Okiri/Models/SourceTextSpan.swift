@@ -12,7 +12,7 @@ nonisolated struct SourceTextReference: Codable, Hashable, Sendable {
         [targetLanguage, itemId, cueId, textRevision, sourceLanguage]
     }
 
-    fileprivate var isComplete: Bool {
+    var isComplete: Bool {
         fields.allSatisfy { !$0.isEmpty }
     }
 

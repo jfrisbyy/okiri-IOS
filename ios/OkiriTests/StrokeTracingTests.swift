@@ -115,6 +115,24 @@ struct StrokeTracingTests {
         let points = [TracePoint(x: 180, y: -50), TracePoint(x: 220, y: -50)]
         #expect(StrokeTracing.score([points], against: glyph) == .accepted)
         #expect(StrokeTracing.score([Array(points.reversed())], against: glyph) == .direction)
+        let stationary = TracePoint(x: 200, y: -50)
+        #expect(StrokeTracing.score([[stationary]], against: glyph) == .shape)
+        #expect(StrokeTracing.score([[stationary, stationary]], against: glyph) == .shape)
+    }
+
+    @Test func approvedLocalDocumentWithoutMediansDisablesTracing() throws {
+        for document in [#"{"script":"Zyyy"}"#, #"{"script":"Zyyy","medians":[]}"#,
+                         #"{"script":"Zyyy","medians":[[]]}"#] {
+            let file = try installedFile(document)
+            defer { try? FileManager.default.removeItem(at: file) }
+            let adapter = StrokeAssetAdapter(files: [reference: [glyphID: file]],
+                                             approvals: [reference: approval(for: document)])
+            let resolution = adapter.resolve(activeTargetCode: "xx", reference: reference, glyph: glyphID)
+            guard case .unavailable(.invalidDocument) = resolution else {
+                Issue.record("An approved local document without medians enabled tracing")
+                continue
+            }
+        }
     }
 
     @Test func enforcesFinalDotAndHeadlineRules() throws {

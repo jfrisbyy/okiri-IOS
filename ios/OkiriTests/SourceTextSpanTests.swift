@@ -2,7 +2,8 @@ import Foundation
 import Testing
 @testable import Okiri
 
-extension LanguagePlumbingTests {
+@MainActor
+struct SourceTextSpanTests {
     private struct SourceSpanFixture: Decodable {
         let cue: SourceTextCue
         let span: SourceTextSpan
@@ -59,6 +60,30 @@ extension LanguagePlumbingTests {
             #expect(selected.utf16.elementsEqual(fixture.expectedText.utf16))
             #expect(Set([fixture.span, otherSpan]).count == 2)
         }
+    }
+
+    @Test func mixedDirectionCueKeepsExactBytesAndRejectsOpaqueLookalikes() throws {
+        let reference = SourceTextReference(targetLanguage: "ar", itemId: "synthetic-e\u{301}",
+                                            cueId: "synthetic-cue-rtl", textRevision: "synthetic-r1",
+                                            sourceLanguage: "ar")
+        let text = "e\u{301}😀 مرحبا 123 ABC عالم"
+        let cue = SourceTextCue(reference: reference, text: text)
+        let whole = SourceTextSpan(reference: reference, start: 0, end: 23)
+        let word = SourceTextSpan(reference: reference, start: 19, end: 23)
+        #expect(whole.text(in: cue)?.utf8.elementsEqual(text.utf8) == true)
+        #expect(word.text(in: cue)?.utf8.elementsEqual("عالم".utf8) == true)
+        #expect(SourceTextSpan(reference: reference, start: 23, end: 19).text(in: cue) == nil)
+        #expect(SourceTextSpan(reference: reference, start: 1, end: 23).text(in: cue) == nil)
+        #expect(SourceTextSpan(reference: reference, start: 3, end: 23).text(in: cue) == nil)
+
+        let lookalike = SourceTextReference(targetLanguage: "ar", itemId: "synthetic-é",
+                                            cueId: reference.cueId, textRevision: reference.textRevision,
+                                            sourceLanguage: "ar")
+        #expect(reference.itemId == lookalike.itemId)
+        #expect(reference != lookalike)
+        #expect(word.text(in: SourceTextCue(reference: lookalike, text: text)) == nil)
+        let data = try JSONEncoder().encode(word)
+        #expect(try JSONDecoder().decode(SourceTextSpan.self, from: data) == word)
     }
 
     @Test func sourceSpansPreserveNoSpaceTextAndTheOriginalElision() {

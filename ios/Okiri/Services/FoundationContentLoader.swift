@@ -86,17 +86,21 @@ nonisolated struct FoundationExampleContent: Codable, Hashable {
     let fr: String
     let en: String
     var note: String? = nil
+    /// The current worked example's cue, independent of its optional annotation.
+    let sourceReference: SourceTextReference?
     /// Optional editorial reading from the same reviewed teaching asset.
     let reviewedReading: ScriptReadingAid?
 
     private enum CodingKeys: String, CodingKey {
-        case fr, en, note, reviewedReading
+        case fr, en, note, sourceReference, reviewedReading
     }
 
-    init(fr: String, en: String, note: String? = nil, reviewedReading: ScriptReadingAid? = nil) {
+    init(fr: String, en: String, note: String? = nil, sourceReference: SourceTextReference? = nil,
+         reviewedReading: ScriptReadingAid? = nil) {
         self.fr = fr
         self.en = en
         self.note = note
+        self.sourceReference = sourceReference
         self.reviewedReading = reviewedReading
     }
 
@@ -105,6 +109,7 @@ nonisolated struct FoundationExampleContent: Codable, Hashable {
         fr = try c.decode(String.self, forKey: .fr)
         en = try c.decode(String.self, forKey: .en)
         note = try c.decodeIfPresent(String.self, forKey: .note)
+        sourceReference = try? c.decodeIfPresent(SourceTextReference.self, forKey: .sourceReference)
         reviewedReading = try? c.decodeIfPresent(ScriptReadingAid.self, forKey: .reviewedReading)
     }
 }

@@ -447,8 +447,16 @@ nonisolated struct FeedMicroLesson: Hashable, Sendable {
     /// The skill card's common mistake, when it has one.
     let commonMistake: String?
     let items: [FeedMicroItem]
+    var exampleSourceReference: SourceTextReference? = nil
     /// Reviewed annotation of the worked example, supplied by its content adapter.
     var exampleReadingAid: ScriptReadingAid? = nil
+
+    @MainActor
+    func readingPresentation(in store: AppStore) -> ScriptReadingAidPresentation {
+        guard let source = exampleFrench, let reference = exampleSourceReference,
+              let aid = exampleReadingAid else { return .unavailable }
+        return aid.presentation(for: SourceTextCue(reference: reference, text: source), conceptId: conceptId, in: store)
+    }
 }
 
 /// The learner's answers on one micro lesson card.

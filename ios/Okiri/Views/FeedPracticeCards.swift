@@ -55,7 +55,7 @@ struct FeedMicroLessonCard: View {
 
     /// "Next" taps on this card (the model keeps the answers themselves).
     @State private var advanced = 0
-    @State private var revealedReading = false
+    @State private var revealedReading: FeedReadingReveal?
 
     private var lesson: FeedMicroLesson? { (model.item(id: item.id) ?? item).microLesson }
 
@@ -71,7 +71,7 @@ struct FeedMicroLessonCard: View {
                 }
             }
         }
-        .onChange(of: lesson?.exampleReadingAid) { _, _ in revealedReading = false }
+        .onChange(of: lesson?.exampleReadingAid) { _, _ in revealedReading = nil }
     }
 
     private var backdrop: some View {
@@ -177,11 +177,25 @@ struct FeedMicroLessonCard: View {
     }
 }
 
+private struct FeedReadingReveal: Equatable {
+    let aid: ScriptReadingAid
+    let accountID: String?
+    let guestID: String?
+    let targetLanguage: String
+}
+
 /// The concept's rule and its one worked example, in a glass card.
 private struct FeedMicroRuleCard: View {
     let lesson: FeedMicroLesson
-    @Binding var revealedReading: Bool
+    @Binding var revealedReading: FeedReadingReveal?
     @Environment(AppStore.self) private var store
+
+    private var currentReveal: FeedReadingReveal? {
+        guard let aid = lesson.exampleReadingAid else { return nil }
+        let accountID = store.lastSignedInUserId
+        return FeedReadingReveal(aid: aid, accountID: accountID, guestID: accountID == nil ? store.guestRecordId : nil,
+                                 targetLanguage: store.activeLanguageCode)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
@@ -195,14 +209,17 @@ private struct FeedMicroRuleCard: View {
                     .foregroundStyle(Theme.warningText)
             }
             if let source = lesson.exampleFrench, !source.isEmpty {
-                let presentation = lesson.exampleReadingAid?.presentation(for: source, in: store) ?? .unavailable
+                let presentation = lesson.readingPresentation(in: store)
                 VStack(alignment: .leading, spacing: Space.xs) {
                     Text(source)
                         .scaledSerifDisplay(Layout.exampleSize, weight: .semibold)
                         .foregroundStyle(Theme.primaryText)
                         .fixedSize(horizontal: false, vertical: true)
-                    if presentation != .unavailable {
-                        FeedExampleReadingAid(presentation: presentation, revealed: $revealedReading)
+                    if presentation != .unavailable, let reveal = currentReveal {
+                        let isRevealed = revealedReading == reveal
+                        FeedExampleReadingAid(presentation: presentation, revealed: isRevealed) {
+                            revealedReading = isRevealed ? nil : reveal
+                        }
                     }
                     if let english = lesson.exampleEnglish, !english.isEmpty {
                         Text(english)
@@ -212,19 +229,21 @@ private struct FeedMicroRuleCard: View {
                     }
                 }
                 .accessibilityElement(children: presentation == .unavailable ? .combine : .contain)
-                .onChange(of: presentation) { _, _ in revealedReading = false }
+                .onChange(of: presentation) { _, _ in revealedReading = nil }
             }
         }
         .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .onChange(of: currentReveal) { _, _ in revealedReading = nil }
     }
 }
 
 /// The reveal belongs to this cue's view. Mastery changes only through graded answers.
 private struct FeedExampleReadingAid: View {
     let presentation: ScriptReadingAidPresentation
-    @Binding var revealed: Bool
+    let revealed: Bool
+    let onToggle: () -> Void
 
     var body: some View {
         if let reading = presentation.visibleReading(revealed: revealed) {
@@ -232,8 +251,9 @@ private struct FeedExampleReadingAid: View {
                 .scaledFont(14)
                 .foregroundStyle(.white.opacity(0.8))
                 .fixedSize(horizontal: false, vertical: true)
-        } else if case .faded = presentation {
-            Button("Show reading") { revealed = true }
+        }
+        if case .faded = presentation {
+            Button(revealed ? "Hide reading" : "Show reading", action: onToggle)
                 .buttonStyle(.plain)
                 .scaledFont(14, weight: .semibold)
                 .foregroundStyle(Theme.primaryText)

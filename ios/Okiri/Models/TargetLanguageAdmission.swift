@@ -24,6 +24,12 @@ nonisolated struct TargetLanguageProfile: Codable, Hashable, Sendable {
         return identifier
     }
 
+    func observation(for surface: TargetSurface) -> SurfaceEvidence? {
+        guard let observation = surfaces[surface.rawValue],
+              !observation.reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return observation
+    }
+
     static func normalizedCode(_ raw: String) -> String? {
         let code = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard (2...3).contains(code.utf8.count), code.utf8.allSatisfy({ (97...122).contains($0) }) else { return nil }
@@ -120,13 +126,16 @@ nonisolated struct TargetAdmission: Hashable, Sendable {
         let bundled = matching == .french
         let blockers = profileBlockers(code: code, config: config, bundled: bundled, allowsSynthetic: allowsSynthetic)
         let surfaces = TargetSurface.allCases.map { surface in
-            let measured = evidence(for: surface, config: matching, bundled: bundled)
+            let observation = profile?.observation(for: surface)
+            let measured = evidence(for: surface, config: matching, bundled: bundled, observation: observation)
             let control = surface.disableControl
             return TargetSurfaceAdmission(
                 target: code, surface: surface,
                 configVersion: profile?.configVersion ?? (bundled ? "bundled-fr" : nil),
                 packVersion: profile?.packVersion ?? (bundled ? "bundled-foundation-fr" : nil),
-                measured: measured, qualifiesAsEvidence: blockers.isEmpty, disableControl: control,
+                measured: measured,
+                qualifiesAsEvidence: blockers.isEmpty && (bundled || observation != nil),
+                disableControl: control,
                 disabledBySwitch: control.map { !effectiveConfig.isOn($0) } ?? false
             )
         }
@@ -162,7 +171,8 @@ nonisolated struct TargetAdmission: Hashable, Sendable {
         return reasons
     }
 
-    private static func evidence(for surface: TargetSurface, config: TargetLanguageConfig?, bundled: Bool) -> SurfaceEvidence {
+    private static func evidence(for surface: TargetSurface, config: TargetLanguageConfig?, bundled: Bool,
+                                 observation: SurfaceEvidence?) -> SurfaceEvidence {
         guard let config else { return SurfaceEvidence(status: .unverified, reason: "Target configuration is missing") }
         if bundled { return bundledEvidence(for: surface, config: config) }
 
@@ -173,11 +183,7 @@ nonisolated struct TargetAdmission: Hashable, Sendable {
             let missing = LanguageReadiness.feedReadyRequirements.filter { !config.has($0) }.map(\.rawValue)
             return SurfaceEvidence(status: .blocked, reason: "Feed data missing: \(missing.joined(separator: ", "))")
         default:
-            let observed = config.profile?.surfaces[surface.rawValue]
-            guard let observed, !observed.reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-                return SurfaceEvidence(status: .unverified, reason: "\(surface.rawValue) evidence is missing")
-            }
-            return observed
+            return observation ?? SurfaceEvidence(status: .unverified, reason: "\(surface.rawValue) evidence is missing")
         }
     }
 

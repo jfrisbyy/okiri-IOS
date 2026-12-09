@@ -54,14 +54,15 @@ struct AnswerGraderTests {
         #expect(custom.prompt(for: ko) == custom.prompt)
     }
 
-    private func typedSession(_ question: LessonQuestion) -> LessonSession {
+    private func typedSession(_ question: LessonQuestion, followedBy next: LessonQuestion? = nil) -> LessonSession {
+        let questions = [question] + (next.map { [$0] } ?? [])
         let selection = SelectionOutput(request: SelectionRequest(mode: .smart, now: EngineFixtures.now),
                                         targetConceptId: nil, items: [], headline: "test",
                                         rankedConcepts: [], learnerLevel: .A1)
-        let lesson = AssembledLesson(selection: selection, targetConcept: nil, gaps: [question.gap],
+        let lesson = AssembledLesson(selection: selection, targetConcept: nil, gaps: questions.map(\.gap),
                                      reasons: [:], headline: "test", probeGapId: nil)
         var session = LessonSession(lesson: lesson, isCapstone: false)
-        session.start(with: [question])
+        session.start(with: questions)
         return session
     }
 
@@ -75,12 +76,16 @@ struct AnswerGraderTests {
         var card = gap("한글", en: "Korean writing", ex: "한글 책.", blank: "한글")
         card.language = ko.code
         card.exampleTranslation = "A book in the Korean writing system."
-        store.gaps = [card]
+        var nextCard = gap("간", en: "Liver", ex: "간 요리.", blank: "간")
+        nextCard.language = ko.code
+        nextCard.exampleTranslation = "A liver dish."
+        store.gaps = [card, nextCard]
 
-        let model = LessonViewModel(gaps: [card], assembled: nil, isCapstone: true)
+        let model = LessonViewModel(gaps: [card, nextCard], assembled: nil, isCapstone: true)
         model.begin(store: store)
         #expect(model.stage == .practice)
-        #expect(model.current?.kind == .fillBlank)
+        let first = try #require(model.current)
+        #expect(first.kind == .fillBlank)
         let host = UIHostingController(rootView: LessonPracticeStage(model: model, onClose: {})
             .environment(store))
         let scene = try #require(UIApplication.shared.connectedScenes
@@ -101,25 +106,65 @@ struct AnswerGraderTests {
         let field = try #require(model.answerTextField)
         #expect(field.isFirstResponder)
 
-        // Leave a correct committed answer behind the active IME candidate.
-        // Check and Done must both refuse to grade during that composition.
-        field.insertText("한글")
-        let committedRange = try #require(field.textRange(from: field.beginningOfDocument, to: field.endOfDocument))
-        field.selectedTextRange = committedRange
-        let decomposed = "한글"
-        field.setMarkedText(decomposed, selectedRange: NSRange(location: decomposed.utf16.count, length: 0))
-        _ = try #require(field.markedTextRange)
+        let wrongVowel = first.correctAnswer == "한글" ? "헌글" : "건"
+        field.setMarkedText(wrongVowel, selectedRange: NSRange(location: wrongVowel.utf16.count, length: 0))
+        let markedRange = try #require(field.markedTextRange)
         model.check(store: store)
         _ = field.delegate?.textFieldShouldReturn?(field)
         #expect(model.answeredCount == 0)
-        #expect(store.gaps.first?.reviewCount == 0)
+        #expect(store.gaps.allSatisfy { $0.reviewCount == 0 })
 
+        // Model IME cancellation by discarding the marked range.
+        field.replace(markedRange, withText: "")
         field.unmarkText()
         #expect(field.markedTextRange == nil)
+        model.check(store: store)
+        _ = field.delegate?.textFieldShouldReturn?(field)
+        #expect(model.textAnswer.isEmpty && !model.canSubmit)
+        #expect(model.answeredCount == 0)
+        #expect(store.gaps.allSatisfy { $0.reviewCount == 0 })
+        #expect(store.errors.isEmpty)
+
+        field.insertText(wrongVowel)
+        model.check(store: store)
+        #expect(model.answeredCount == 1)
+        #expect(model.feedback?.isCorrect == false)
+        #expect(store.gaps.first { $0.id == first.gap.id }?.reviewCount == 1)
+        #expect(store.errors.first?.userAnswer == wrongVowel)
+        #expect(store.errors.first?.correctAnswer == first.correctAnswer)
+        model.check(store: store)
         _ = field.delegate?.textFieldShouldReturn?(field)
         #expect(model.answeredCount == 1)
+        #expect(store.gaps.first { $0.id == first.gap.id }?.reviewCount == 1)
+
+        model.advance(store: store)
+        let next = try #require(model.current)
+        #expect(next.id != first.id)
+        #expect(next.kind == .fillBlank)
+        for _ in 0..<40 where model.answerTextField?.isFirstResponder != true {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        let nextField = try #require(model.answerTextField)
+        #expect(nextField !== field)
+        #expect(nextField.isFirstResponder)
+        #expect(model.textAnswer.isEmpty)
+
+        let decomposed = next.correctAnswer.decomposedStringWithCanonicalMapping
+        nextField.setMarkedText(decomposed, selectedRange: NSRange(location: decomposed.utf16.count, length: 0))
+        _ = try #require(nextField.markedTextRange)
+        model.check(store: store)
+        _ = nextField.delegate?.textFieldShouldReturn?(nextField)
+        #expect(model.answeredCount == 1)
+        #expect(store.gaps.first { $0.id == next.gap.id }?.reviewCount == 0)
+        nextField.unmarkText()
+        #expect(nextField.markedTextRange == nil)
+        _ = nextField.delegate?.textFieldShouldReturn?(field)
+        #expect(model.answeredCount == 1)
+        _ = nextField.delegate?.textFieldShouldReturn?(nextField)
+        #expect(model.answeredCount == 2)
         #expect(model.feedback?.isCorrect == true)
-        #expect(store.gaps.first?.reviewCount == 1)
+        #expect(store.gaps.allSatisfy { $0.reviewCount == 1 })
+        #expect(store.errors.count == 1)
     }
     #endif
 
@@ -144,6 +189,41 @@ struct AnswerGraderTests {
             #expect(!outcome.correct)
             #expect(outcome.evidence.first?.loggedAnswer == wrong)
         }
+    }
+
+    @Test func koreanCancellationAndWrongVowelRecoverOnTheNextAnswer() throws {
+        let ko = TargetLanguageConfig.synthetic("ko")
+        var firstCard = gap("한글")
+        firstCard.language = ko.code
+        let first = LessonQuestion(gap: firstCard, kind: .translation, prompt: "Type the word", correctAnswer: "한글")
+        var nextCard = gap("고양이", alts: ["냥이"])
+        nextCard.language = ko.code
+        let next = LessonQuestion(gap: nextCard, kind: .translation, prompt: "Type the word", correctAnswer: "고양이")
+        var session = typedSession(first, followedBy: next)
+
+        #expect(session.submitTyped("헌글", hasMarkedText: true, target: ko) == nil)
+        #expect(session.submitTyped("", hasMarkedText: false, target: ko) == nil)
+        #expect(session.summary.answered == 0)
+        #expect(session.current?.id == first.id)
+
+        let submitted = session.submitTyped("헌글", hasMarkedText: false, target: ko)
+        let miss = try #require(submitted)
+        let missEvidence = try #require(miss.evidence.first)
+        #expect(!miss.correct && missEvidence.loggedAnswer == "헌글")
+        #expect(missEvidence.correctAnswer == first.correctAnswer)
+        #expect(session.submitTyped("한글", hasMarkedText: false, target: ko) == nil)
+        #expect(session.summary.answered == 1)
+
+        #expect(session.advance())
+        #expect(session.current?.id == next.id)
+        let alternate = "냥이".decomposedStringWithCanonicalMapping
+        #expect(session.submitTyped(alternate, hasMarkedText: true, target: ko) == nil)
+        let resubmitted = session.submitTyped(alternate, hasMarkedText: false, target: ko)
+        let correct = try #require(resubmitted)
+        #expect(correct.correct)
+        #expect(correct.evidence.first?.gapId == nextCard.id)
+        #expect(session.current?.correctAnswer == "고양이")
+        #expect(session.summary.answered == 2)
     }
 
     @Test func russianStressAndYoFoldWithoutFoldingDistinctLetters() {

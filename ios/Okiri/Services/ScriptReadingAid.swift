@@ -1,20 +1,29 @@
 import Foundation
 
-/// One reviewed reading for a whole cue. The content adapter supplies the exact
-/// source text and the concept ID of the reading unit in the target's curriculum.
+/// One reviewed reading bound to an immutable cue and curriculum concept.
 nonisolated struct ScriptReadingAid: Codable, Hashable, Sendable {
+    let reference: SourceTextReference
     let targetLanguageCode: String
     let conceptId: String
     let sourceText: String
     let reading: String
 
-    @MainActor
-    func presentation(for source: String, in store: AppStore) -> ScriptReadingAidPresentation {
-        guard targetLanguageCode == store.activeLanguageCode, !conceptId.isEmpty, !source.isEmpty,
-              sourceText.utf16.elementsEqual(source.utf16),
-              !reading.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .unavailable }
+    func matches(_ cue: SourceTextCue, conceptId: String) -> Bool {
+        reference.isComplete && reference == cue.reference
+            && targetLanguageCode.utf8.elementsEqual(reference.targetLanguage.utf8)
+            && targetLanguageCode.utf8.elementsEqual(reference.sourceLanguage.utf8)
+            && !conceptId.isEmpty && self.conceptId.utf8.elementsEqual(conceptId.utf8)
+            && !cue.text.isEmpty && sourceText.utf16.elementsEqual(cue.text.utf16)
+            && !reading.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
 
-        switch store.concept(conceptId)?.masteryStatus ?? .learning {
+    @MainActor
+    func presentation(for cue: SourceTextCue, conceptId: String, in store: AppStore) -> ScriptReadingAidPresentation {
+        guard targetLanguageCode.utf8.elementsEqual(store.activeLanguageCode.utf8),
+              matches(cue, conceptId: conceptId) else { return .unavailable }
+
+        let concept = store.concepts.first { $0.id.utf8.elementsEqual(conceptId.utf8) }
+        switch concept?.masteryStatus ?? .learning {
         case .learning: return .shown(reading)
         case .mastered: return .faded(reading)
         case .slipping: return .returned(reading)

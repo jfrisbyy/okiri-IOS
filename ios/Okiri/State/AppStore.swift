@@ -3406,13 +3406,21 @@ extension AppStore {
     /// confidence); otherwise tagging is queued. Returns what happened so the
     /// surface can say "Saved" / "Already in your deck".
     @discardableResult
-    func capture(_ draft: CaptureDraft, now: Date = Date()) -> CaptureOutcome {
+    func capture(_ draft: CaptureDraft, currentCue: SourceTextCue? = nil, now: Date = Date()) -> CaptureOutcome {
         if let span = draft.sourceSpan {
-            let cue = SourceTextCue(reference: span.reference, text: draft.contextSentence)
-            guard span.reference.targetLanguage == activeLanguageCode,
+            // Use the host's current cue. A pending draft carries its old snapshot.
+            guard let currentCue,
+                  span.reference.targetLanguage == activeLanguageCode,
                   span.reference.targetLanguage == currentTargetLanguage.code,
-                  let selected = span.text(in: cue),
-                  selected.utf16.elementsEqual(draft.frenchWord.utf16) else { return .rejected }
+                  currentCue.text.utf8.elementsEqual(draft.contextSentence.utf8),
+                  let selected = span.text(in: currentCue),
+                  selected.utf8.elementsEqual(draft.frenchWord.utf8) else { return .rejected }
+            if let existing = gaps.first(where: { !$0.isProbe && $0.originalContext?.sourceSpan == span }) {
+                guard existing.originalContext?.sentence.utf8.elementsEqual(currentCue.text.utf8) == true else {
+                    return .rejected
+                }
+                return .duplicate(existing)
+            }
         }
         let word = draft.frenchWord.trimmingCharacters(in: .whitespacesAndNewlines)
         // A headword has to be a word or a short phrase: "2030" or "%" picked out
@@ -3425,7 +3433,7 @@ extension AppStore {
         // away in every format the scheduler can build for it, while still booking
         // FSRS progress and concept evidence — so it is never a card (read-8-2).
         guard !CaptureBuilder.isSelfGlossed(headword: word, meaning: draft.englishTranslation) else { return .rejected }
-        if let existing = existingGap(forWord: word) {
+        if draft.sourceSpan == nil, let existing = existingGap(forWord: word) {
             // A form that two tenses spell the same way is ONE card in a deck
             // keyed by headword, so the conjugation tables ask for the second
             // reading to be folded into the card that already holds it (read-4-2)
@@ -3486,9 +3494,7 @@ extension AppStore {
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty && $0 != word }
         gap.acceptedAnswers = alternatives.isEmpty ? nil : alternatives
-        guard captureGap(gap) else {
-            return existingGap(forWord: word).map { .duplicate($0) } ?? .rejected
-        }
+        addGap(gap)
         noteLearnerSave()
         return .saved(gaps.first { $0.id == gap.id } ?? gap)
     }

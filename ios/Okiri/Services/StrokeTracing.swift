@@ -173,13 +173,17 @@ nonisolated enum StrokeTracing {
         guard paths.count == glyph.medians.count else { return .strokeCount }
         guard paths.allSatisfy({ !$0.isEmpty && $0.allSatisfy(\.isOnCanvas) }) else { return .shape }
 
-        let samples = paths.map(resample)
-        let medians = glyph.medians.map(resample)
+        let samples = paths.map { path in
+            (points: resample(path), moved: path.dropFirst().contains { $0 != path[0] })
+        }
+        let medians = glyph.medians.map { (points: resample($0), directed: $0.count > 1) }
         let matches = samples.map { stroke in
-            medians.map { median in
-                let forward = shapeError(stroke, median)
-                let reverse = shapeError(stroke, Array(median.reversed()))
-                if let reverse, reverse < (forward ?? .infinity) { return Result.direction }
+            medians.map { median -> Result in
+                // A tap carries no direction. Dot medians are explicitly represented by one point.
+                guard stroke.moved || !median.directed else { return .shape }
+                let forward = shapeError(stroke.points, median.points)
+                let reverse = shapeError(stroke.points, Array(median.points.reversed()))
+                if let reverse, reverse < (forward ?? .infinity) { return .direction }
                 return forward == nil ? .shape : .accepted
             }
         }

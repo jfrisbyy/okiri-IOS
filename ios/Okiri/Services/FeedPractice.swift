@@ -291,10 +291,16 @@ nonisolated enum FeedPractice {
         guard !rule.isEmpty else { return nil }
         let example = card?.examples.first
         let mistake = card?.commonMistake?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let readingAid = example.flatMap { example -> ScriptReadingAid? in
+            guard let reference = example.sourceReference, let aid = example.reviewedReading,
+                  aid.matches(SourceTextCue(reference: reference, text: example.fr), conceptId: concept.id)
+            else { return nil }
+            return aid
+        }
         return FeedMicroLesson(conceptId: concept.id, conceptName: concept.name, rule: rule,
                                exampleFrench: example?.fr, exampleEnglish: example?.en,
                                commonMistake: (mistake?.isEmpty ?? true) ? nil : mistake,
-                               items: items, exampleReadingAid: example?.reviewedReading)
+                               items: items, exampleSourceReference: example?.sourceReference, exampleReadingAid: readingAid)
     }
 
     /// What a missed typed item logs in the mistakes list: what was typed and the answer.

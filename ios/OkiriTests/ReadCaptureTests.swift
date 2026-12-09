@@ -287,26 +287,39 @@ struct ReadCaptureTests {
         let selection = fixture.span
         let target = TargetLanguageConfig.synthetic(cue.reference.targetLanguage)
         let scratch = ScratchDefaults()
-        scratch.defaults.set(try JSONEncoder().encode(LearnerLanguages(active: target.code)),
-                             forKey: AppStore.learnerLanguagesKey)
         let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, target], allowsSyntheticLanguages: true)
         store.conceptTagger = { _, _, _ in nil }
+        #expect(store.chooseLanguages(native: .english, targetCode: target.code))
 
         let gloss = WordGloss(term: term, translation: meaning, explanation: "",
                              example: "", exampleTranslation: "")
         let draft = try #require(CaptureDraft(selection: selection, in: cue, gloss: gloss, sourceTab: "read"))
         #expect(Array(draft.frenchWord.utf16) == Array(fixture.expectedText.utf16))
-        #expect(quietStore().capture(draft, now: now) == .rejected, "a French store cannot save the other target's capture")
+        #expect(quietStore().capture(draft, currentCue: cue, now: now) == .rejected, "a French store cannot save the other target's capture")
         var changed = draft
         changed.frenchWord = rejectedInput
-        #expect(store.capture(changed, now: now) == .rejected)
+        #expect(store.capture(changed, currentCue: cue, now: now) == .rejected)
 
-        let staleReference = SourceTextReference(targetLanguage: target.code, itemId: "synthetic-item",
+        let replacementReference = SourceTextReference(targetLanguage: target.code, itemId: "synthetic-item",
                                                  cueId: "cue-1", textRevision: "synthetic-r2",
                                                  sourceLanguage: target.code)
-        let staleCue = SourceTextCue(reference: staleReference, text: cue.text)
-        #expect(CaptureDraft(selection: selection, in: staleCue, gloss: gloss, sourceTab: "read") == nil)
-        guard case .saved(let gap) = store.capture(draft, now: now) else {
+        let replacementCue = SourceTextCue(reference: replacementReference, text: cue.text)
+        #expect(CaptureDraft(selection: selection, in: replacementCue, gloss: gloss, sourceTab: "read") == nil)
+        // A test reader can refresh or withdraw the displayed cue while its save sheet stays open.
+        var currentCue: SourceTextCue?
+        func saveFromReader(_ draft: CaptureDraft) -> CaptureOutcome {
+            store.capture(draft, currentCue: currentCue, now: now)
+        }
+        let beforeCapture = store.gaps
+        #expect(saveFromReader(draft) == .rejected)
+        currentCue = replacementCue
+        #expect(saveFromReader(draft) == .rejected)
+        currentCue = SourceTextCue(reference: cue.reference, text: cue.text.precomposedStringWithCanonicalMapping)
+        #expect(saveFromReader(draft) == .rejected)
+        #expect(store.gaps == beforeCapture)
+
+        currentCue = cue
+        guard case .saved(let gap) = saveFromReader(draft) else {
             Issue.record("the active synthetic profile should save the revisioned selection")
             return
         }
@@ -316,12 +329,38 @@ struct ReadCaptureTests {
         #expect(decoded.sourceSpan == selection)
         #expect(Array(decoded.sentence.utf16) == Array(cue.text.utf16))
         #expect(Array(gap.frenchWord.utf16) == Array(fixture.expectedText.utf16))
-        let question = LessonQuestion(gap: gap, kind: .translation, prompt: gap.englishTranslation,
-                                      correctAnswer: gap.frenchWord)
+        #expect(saveFromReader(draft) == .duplicate(gap))
+
+        let replacement = SourceTextSpan(reference: replacementReference, start: selection.start, end: selection.end)
+        let newDraft = try #require(CaptureDraft(selection: replacement, in: replacementCue, gloss: gloss, sourceTab: "read"))
+        currentCue = replacementCue
+        guard case .saved(let newGap) = saveFromReader(newDraft) else {
+            Issue.record("The same visible selection in the new revision should retain its own identity")
+            return
+        }
+        #expect(newGap.id != gap.id)
+        #expect(newGap.originalContext?.sourceSpan == replacement)
+        store.save(pushToCloud: false)
+        store.flush()
+
+        let reopened = AppStore(persistence: scratch.defaults, languageRegistry: [.french, target],
+                                allowsSyntheticLanguages: true)
+        let card = try #require(reopened.libraryCards(.words).first { $0.id == gap.id })
+        #expect(card.originalContext?.sourceSpan == selection)
+        #expect(card.originalContext?.sentence.utf8.elementsEqual(cue.text.utf8) == true)
+        #expect(reopened.libraryCards(.words).first { $0.id == newGap.id }?.originalContext?.sourceSpan == replacement)
+        #expect(reopened.switchTargetLanguage(to: "fr", now: now))
+        #expect(reopened.libraryCards(.words).allSatisfy { $0.id != gap.id && $0.id != newGap.id })
+        #expect(reopened.capture(newDraft, currentCue: replacementCue, now: now) == .rejected)
+        #expect(reopened.switchTargetLanguage(to: target.code, now: now))
+        #expect(reopened.libraryCards(.words).first { $0.id == gap.id }?.originalContext?.sourceSpan == selection)
+
+        let question = LessonQuestion(gap: card, kind: .translation, prompt: card.englishTranslation,
+                                      correctAnswer: card.frenchWord)
         let lessonSelection = SelectionOutput(request: SelectionRequest(mode: .smart, now: now),
                                               targetConceptId: nil, items: [], headline: "test",
                                               rankedConcepts: [], learnerLevel: .A1)
-        let lesson = AssembledLesson(selection: lessonSelection, targetConcept: nil, gaps: [gap],
+        let lesson = AssembledLesson(selection: lessonSelection, targetConcept: nil, gaps: [card],
                                      reasons: [:], headline: "test", probeGapId: nil)
         var accepted = LessonSession(lesson: lesson, isCapstone: false)
         accepted.start(with: [question])

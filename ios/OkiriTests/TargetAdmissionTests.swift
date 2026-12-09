@@ -5,7 +5,8 @@ import Testing
 @MainActor
 struct TargetAdmissionTests {
     /// Engineering evidence only. No Korean curriculum, enrolment or provider has been reviewed.
-    private func profile(withPack: Bool, analyzerID: String? = nil) throws -> TargetLanguageConfig {
+    private func profile(withPack: Bool, analyzerID: String? = nil,
+                         missingObservation: TargetSurface? = nil) throws -> TargetLanguageConfig {
         let raw = """
         {
           "code": "ko",
@@ -30,6 +31,11 @@ struct TargetAdmissionTests {
         """
         var object = try #require(JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any])
         object["analyzerID"] = analyzerID
+        if let missingObservation {
+            var surfaces = try #require(object["surfaces"] as? [String: Any])
+            surfaces.removeValue(forKey: missingObservation.rawValue)
+            object["surfaces"] = surfaces
+        }
         let encoded = try JSONSerialization.data(withJSONObject: object)
         let profile = try JSONDecoder().decode(TargetLanguageProfile.self, from: encoded)
         return try #require(TargetLanguageConfig(profile: profile))
@@ -58,6 +64,10 @@ struct TargetAdmissionTests {
         let policy = AppStore(persistence: nil, languageRegistry: registry)
         let hidden = policy.targetAdmission(code: "ko")
         #expect(!hidden.available, "synthetic evidence is test-only")
+        #expect(policy.firstLaunchTargetOptions(native: .english).first { $0.code == "ko" }?.isSelectable == false)
+        #expect(policy.addLanguageOptions.first { $0.code == "ko" }?.isSelectable == false)
+        #expect(!policy.chooseLanguages(native: .english, targetCode: "ko"))
+        #expect(!policy.switchTargetLanguage(to: "ko"))
         let measured = try #require(hidden.surfaces.first { $0.surface == .speak })
         #expect(measured.measured.status == .ready)
         #expect(!measured.access(releaseSelected: true, authorityGranted: true).allowed)
@@ -114,6 +124,46 @@ struct TargetAdmissionTests {
         let text = "e\u{0301}😀 한글"
         let range = try #require(Range(NSRange(location: 5, length: 4), in: text))
         #expect(String(text[range]) == "한글")
+    }
+
+    @Test func missingCoreObservationBlocksBothPickersAndKeepsSignedInFrench() throws {
+        let config = try profile(withPack: true, missingObservation: .grading)
+        let store = AppStore(persistence: nil, languageRegistry: [.french, config], allowsSyntheticLanguages: true)
+        let account = "synthetic-adult-french-account"
+        store.beginSession(userId: account)
+        #expect(store.chooseLanguages(native: .english, targetCode: "fr"))
+        store.hasCompletedAssessment = true
+        store.assessedLevel = .B1
+        let before = store.learnerLanguages
+
+        let first = try #require(store.firstLaunchTargetOptions(native: .english).first { $0.code == "ko" })
+        let add = try #require(store.addLanguageOptions.first { $0.code == "ko" })
+        #expect(first == add && !first.isSelectable)
+        #expect(first.statusDetail == "grading evidence is missing")
+        let grading = try #require(first.admission.surfaces.first { $0.surface == .grading })
+        #expect(grading.measured.status == .unverified && !grading.qualifiesAsEvidence)
+        #expect(!grading.access(releaseSelected: true, authorityGranted: true).allowed)
+        #expect(!store.chooseLanguages(native: .english, targetCode: "ko"))
+        #expect(!store.switchTargetLanguage(to: "ko"))
+
+        let french = try #require(store.firstLaunchTargetOptions(native: .english).first { $0.code == "fr" })
+        let frenchGrading = try #require(french.admission.surfaces.first { $0.surface == .grading })
+        #expect(french.isSelectable && frenchGrading.access(releaseSelected: true, authorityGranted: true).allowed)
+        #expect(store.currentTargetLanguage == .french && store.learnerLanguages == before)
+        #expect(store.hasCompletedAssessment && store.assessedLevel == .B1)
+        #expect(route(for: store, account: account) == .app)
+    }
+
+    @Test func missingOptionalObservationDeniesOnlyThatSurface() throws {
+        let config = try profile(withPack: true, missingObservation: .speak)
+        let admission = TargetAdmission.check(code: config.code, config: config, effectiveConfig: .defaults,
+                                              allowsSynthetic: true)
+        let speak = try #require(admission.surfaces.first { $0.surface == .speak })
+        let source = try #require(admission.surfaces.first { $0.surface == .sourceSelection })
+        #expect(admission.available && admission.reasons.isEmpty)
+        #expect(speak.measured.status == .unverified && !speak.qualifiesAsEvidence)
+        #expect(!speak.disabledBySwitch && !speak.access(releaseSelected: true, authorityGranted: true).allowed)
+        #expect(source.access(releaseSelected: true, authorityGranted: true).allowed)
     }
 
     @Test func unrelatedEvidenceCannotAdmitAnotherTarget() throws {

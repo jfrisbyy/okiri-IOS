@@ -355,7 +355,8 @@ private struct LessonIMEField: UIViewRepresentable {
         }
 
         func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-            guard textField.markedTextRange == nil, parent.model.current?.id == parent.questionID else { return false }
+            guard parent.model.answerTextField === textField,
+                  textField.markedTextRange == nil, parent.model.current?.id == parent.questionID else { return false }
             parent.onSubmit()
             return false
         }

@@ -111,7 +111,7 @@
           "id": "noun-gender-der-die-das.8",
           "fr": "Das Brötchen ist warm.",
           "en": "The bread roll is warm.",
-          "note": "Brötchen is neuter even though Brot itself has no diminutive ending.",
+          "note": "The diminutive suffix -chen makes Brötchen neuter.",
           "ex": "Das Brötchen ist warm.",
           "exEn": "The bread roll is warm.",
           "blank": "Das",
@@ -170,16 +170,16 @@
         },
         {
           "id": "noun-gender-der-die-das.p3",
-          "fr": "___ Name ist kurz.",
-          "en": "Der",
-          "ex": "Der Name ist kurz.",
-          "exEn": "The name is short.",
+          "fr": "___ Häuschen ist leer.",
+          "en": "Das",
+          "ex": "Das Häuschen ist leer.",
+          "exEn": "The little house is empty.",
+          "mode": "recognition",
           "options": [
-            "Das",
+            "Der",
             "Die",
             "Den"
-          ],
-          "mode": "recognition"
+          ]
         }
       ]
     },
@@ -353,17 +353,17 @@
         },
         {
           "id": "noun-capitalisation.p3",
-          "fr": "Beim Lesen ist es still.",
-          "en": "It names the activity of reading.",
-          "ex": "Beim Lesen ist es still.",
-          "exEn": "It is quiet during reading.",
-          "options": [
-            "It begins a new sentence.",
-            "It is a polite pronoun.",
-            "It is the name of a person."
-          ],
+          "fr": "Das Schwimmen macht mir Spaß.",
+          "en": "It names the activity of swimming.",
+          "ex": "Das Schwimmen macht mir Spaß.",
+          "exEn": "I enjoy swimming.",
           "mode": "recognition",
-          "ask": "In Beim Lesen ist es still, why does Lesen begin with a capital?"
+          "options": [
+            "It is at the beginning of the sentence.",
+            "It is a polite form of address.",
+            "It is a personal name."
+          ],
+          "ask": "Why does Schwimmen begin with a capital here?"
         }
       ]
     },
@@ -535,16 +535,16 @@
         },
         {
           "id": "articles-nominative.p3",
-          "fr": "___ Bus kommt jetzt.",
-          "en": "Der",
-          "ex": "Der Bus kommt jetzt.",
-          "exEn": "The bus is coming now.",
+          "fr": "___ Lampe steht dort.",
+          "en": "Eine",
+          "ex": "Eine Lampe steht dort.",
+          "exEn": "A lamp stands there.",
+          "mode": "recognition",
           "options": [
-            "Das",
-            "Dem",
-            "Den"
-          ],
-          "mode": "recognition"
+            "Ein",
+            "Einen",
+            "Einem"
+          ]
         }
       ]
     },
@@ -716,16 +716,16 @@
         },
         {
           "id": "personal-pronouns-nominative.p3",
-          "fr": "Was möchten ___, Frau Weber?",
-          "en": "Sie",
-          "ex": "Was möchten Sie, Frau Weber?",
-          "exEn": "What would you like, Ms. Weber?",
+          "fr": "Das Boot ist alt. ___ fährt noch.",
+          "en": "Es",
+          "ex": "Das Boot ist alt. Es fährt noch.",
+          "exEn": "The boat is old. It still runs.",
+          "mode": "recognition",
           "options": [
-            "du",
-            "ihr",
-            "er"
-          ],
-          "mode": "recognition"
+            "Er",
+            "Wir",
+            "Ihr"
+          ]
         }
       ]
     },
@@ -899,16 +899,16 @@
         },
         {
           "id": "present-regular-verbs.p3",
-          "fr": "Die Kinder ___ ein Bild.",
-          "en": "malen",
-          "ex": "Die Kinder malen ein Bild.",
-          "exEn": "The children are painting a picture.",
+          "fr": "Mein Vater ___ hier.",
+          "en": "arbeitet",
+          "ex": "Mein Vater arbeitet hier.",
+          "exEn": "My father works here.",
+          "mode": "recognition",
           "options": [
-            "malt",
-            "malst",
-            "male"
-          ],
-          "mode": "recognition"
+            "arbeiten",
+            "arbeitest",
+            "arbeite"
+          ]
         }
       ]
     },
@@ -1080,16 +1080,16 @@
         },
         {
           "id": "sein-and-haben.p3",
-          "fr": "Paul ___ heute Zeit.",
-          "en": "hat",
-          "ex": "Paul hat heute Zeit.",
-          "exEn": "Paul has time today.",
+          "fr": "Du ___ heute Glück.",
+          "en": "hast",
+          "ex": "Du hast heute Glück.",
+          "exEn": "You're lucky today.",
+          "mode": "recognition",
           "options": [
-            "haben",
-            "hast",
-            "bin"
-          ],
-          "mode": "recognition"
+            "hat",
+            "bin",
+            "seid"
+          ]
         }
       ]
     },
@@ -1107,8 +1107,8 @@
           },
           {
             "fr": "Er fährt nach Hause.",
-            "en": "He is going home by vehicle.",
-            "note": "Fahren changes a to ä with er."
+            "en": "He's heading home.",
+            "note": "Fahren refers to travel by vehicle here, and a changes to ä with er."
           }
         ],
         "contrast": [
@@ -1135,10 +1135,10 @@
         {
           "id": "present-stem-vowel-change.2",
           "fr": "Er fährt nach Hause.",
-          "en": "He is going home by vehicle.",
-          "note": "Fahren changes a to ä with er.",
+          "en": "He's heading home.",
+          "note": "Fahren refers to travel by vehicle here, and a changes to ä with er.",
           "ex": "Er fährt nach Hause.",
-          "exEn": "He is going home by vehicle.",
+          "exEn": "He's heading home.",
           "blank": "fährt",
           "alts": [],
           "testable": true
@@ -1190,10 +1190,10 @@
         {
           "id": "present-stem-vowel-change.7",
           "fr": "Ihr schlaft lange.",
-          "en": "You all sleep late.",
+          "en": "You all sleep for a long time.",
           "note": "Some strong verbs change a vowel in the present with du and er, sie or es. Compare lesen with du liest and fahren with sie fährt. The wir and ihr forms keep the infinitive's stem vowel. Learn the change with the verb.",
           "ex": "Ihr schlaft lange.",
-          "exEn": "You all sleep late.",
+          "exEn": "You all sleep for a long time.",
           "blank": "schlaft",
           "alts": [],
           "testable": true
@@ -1211,15 +1211,13 @@
         },
         {
           "id": "present-stem-vowel-change.9",
-          "fr": "Ich weiß deinen Namen.",
-          "en": "I know your name.",
-          "note": "Some strong verbs change a vowel in the present with du and er, sie or es. Compare lesen with du liest and fahren with sie fährt. The wir and ihr forms keep the infinitive's stem vowel. Learn the change with the verb.",
-          "ex": "Ich weiß deinen Namen.",
-          "exEn": "I know your name.",
-          "blank": "weiß",
-          "alts": [
-            "weiss"
-          ],
+          "fr": "Mia trägt die Tasche.",
+          "en": "Mia carries the bag.",
+          "note": "Tragen changes a to ä in trägt.",
+          "ex": "Mia trägt die Tasche.",
+          "exEn": "Mia carries the bag.",
+          "blank": "trägt",
+          "alts": [],
           "testable": true
         },
         {
@@ -1263,16 +1261,16 @@
         },
         {
           "id": "present-stem-vowel-change.p3",
-          "fr": "Ihr ___ lange.",
-          "en": "schlaft",
-          "ex": "Ihr schlaft lange.",
-          "exEn": "You all sleep late.",
+          "fr": "Ihr ___ die Bücher.",
+          "en": "tragt",
+          "ex": "Ihr tragt die Bücher.",
+          "exEn": "You all carry the books.",
+          "mode": "recognition",
           "options": [
-            "schläfst",
-            "schläft",
-            "schlafe"
-          ],
-          "mode": "recognition"
+            "trägst",
+            "trägt",
+            "trage"
+          ]
         }
       ]
     },
@@ -1446,17 +1444,17 @@
         },
         {
           "id": "verb-second-word-order.p3",
-          "fr": "dort • meine Tante • wohnen",
-          "en": "Dort wohnt meine Tante.",
-          "ex": "Dort wohnt meine Tante.",
-          "exEn": "My aunt lives there.",
-          "options": [
-            "Dort meine Tante wohnt.",
-            "Wohnt dort meine Tante?",
-            "Meine Tante wohnt dort."
-          ],
+          "fr": "Nach dem Essen • Nina • anrufen",
+          "en": "Nach dem Essen ruft Nina an.",
+          "ex": "Nach dem Essen ruft Nina an.",
+          "exEn": "Nina calls after the meal.",
           "mode": "recognition",
-          "ask": "Start the statement with Dort. Which order works?"
+          "options": [
+            "Nach dem Essen Nina ruft an.",
+            "Nach ruft dem Essen Nina an.",
+            "Nach dem Essen an Nina ruft."
+          ],
+          "ask": "Build a statement starting with Nach dem Essen. Which order works?"
         }
       ]
     },
@@ -1603,16 +1601,16 @@
         {
           "id": "questions-w-and-verb-first.p1",
           "fr": "das Herkunftsland",
-          "en": "Woher kommst du ursprünglich?",
-          "ex": "Woher kommst du ursprünglich?",
-          "exEn": "Where are you originally from?",
+          "en": "Woher kommst du?",
+          "ex": "Woher kommst du?",
+          "exEn": "Where are you from?",
+          "mode": "recognition",
           "options": [
             "Wann kommst du?",
             "Wie heißt du?",
             "Wer kommt heute?"
           ],
-          "mode": "recognition",
-          "ask": "Which question asks about someone's place of origin?"
+          "ask": "Which question asks about a person's origin?"
         },
         {
           "id": "questions-w-and-verb-first.p2",
@@ -1630,17 +1628,17 @@
         },
         {
           "id": "questions-w-and-verb-first.p3",
-          "fr": "sie • am Freitag • arbeiten",
-          "en": "Arbeitet sie am Freitag?",
-          "ex": "Arbeitet sie am Freitag?",
-          "exEn": "Does she work on Friday?",
-          "options": [
-            "Wann arbeitet sie?",
-            "Wer arbeitet am Freitag?",
-            "Sie arbeitet am Freitag."
-          ],
+          "fr": "die Schließzeit",
+          "en": "Wann schließt die Post?",
+          "ex": "Wann schließt die Post?",
+          "exEn": "When does the post office close?",
           "mode": "recognition",
-          "ask": "Which is a direct yes/no question about her working on Friday?"
+          "options": [
+            "Wo ist die Post?",
+            "Wer arbeitet bei der Post?",
+            "Wann öffnet die Post?"
+          ],
+          "ask": "Which question asks what time the post office closes?"
         }
       ]
     },
@@ -1812,16 +1810,16 @@
         },
         {
           "id": "kein-vs-nicht.p3",
-          "fr": "Hier gibt es ___ Bank.",
+          "fr": "Tim trinkt ___ Milch.",
           "en": "keine",
-          "ex": "Hier gibt es keine Bank.",
-          "exEn": "There is no bank here.",
+          "ex": "Tim trinkt keine Milch.",
+          "exEn": "Tim doesn't drink milk.",
+          "mode": "recognition",
           "options": [
             "keinen",
-            "kein",
-            "keinem"
-          ],
-          "mode": "recognition"
+            "keinem",
+            "keiner"
+          ]
         }
       ]
     },
@@ -1993,16 +1991,16 @@
         },
         {
           "id": "ja-nein-doch.p3",
-          "fr": "Magst du keinen Tee? – Doch, sehr sogar.",
-          "en": "Don't you like tea? – On the contrary, I like it very much.",
-          "ex": "Magst du keinen Tee? – Doch, sehr sogar.",
-          "exEn": "Don't you like tea? – On the contrary, I like it very much.",
+          "fr": "Hast du keine Karte? – ___, hier ist sie.",
+          "en": "Doch",
+          "ex": "Hast du keine Karte? – Doch, hier ist sie.",
+          "exEn": "Don't you have a ticket? – Yes I do, here it is.",
+          "mode": "recognition",
           "options": [
-            "I don't like tea at all.",
-            "I would rather have coffee.",
-            "I have no tea left."
-          ],
-          "mode": "recognition"
+            "Nein",
+            "Vielleicht",
+            "Leider nicht"
+          ]
         }
       ]
     },
@@ -2174,16 +2172,16 @@
         },
         {
           "id": "nominative-accusative-case.p3",
-          "fr": "___ Vogel sieht einen Wurm.",
-          "en": "Ein",
-          "ex": "Ein Vogel sieht einen Wurm.",
-          "exEn": "A bird sees a worm.",
+          "fr": "Sie besucht ___ Freund.",
+          "en": "einen",
+          "ex": "Sie besucht einen Freund.",
+          "exEn": "She is visiting a friend.",
+          "mode": "recognition",
           "options": [
-            "Einen",
-            "Eine",
-            "Einem"
-          ],
-          "mode": "recognition"
+            "ein",
+            "eine",
+            "einem"
+          ]
         }
       ]
     },
@@ -2355,16 +2353,16 @@
         },
         {
           "id": "plural-patterns.p3",
-          "fr": "Ein Buch, vier ___.",
-          "en": "Bücher",
-          "ex": "Ein Buch, vier Bücher.",
-          "exEn": "One book, four books.",
+          "fr": "Hier stehen zwei ___.",
+          "en": "Stühle",
+          "ex": "Hier stehen zwei Stühle.",
+          "exEn": "Two chairs stand here.",
+          "mode": "recognition",
           "options": [
-            "Buche",
-            "Buchs",
-            "Buch"
-          ],
-          "mode": "recognition"
+            "Stuhl",
+            "Stuhls",
+            "Stühlen"
+          ]
         }
       ]
     },
@@ -2536,16 +2534,16 @@
         },
         {
           "id": "possessive-determiners-by-case.p3",
-          "fr": "Ich kenne ___ Bruder.",
-          "en": "deinen",
-          "ex": "Ich kenne deinen Bruder.",
-          "exEn": "I know your brother.",
+          "fr": "Klara nimmt ___ Mantel mit.",
+          "en": "ihren",
+          "ex": "Klara nimmt ihren Mantel mit.",
+          "exEn": "Klara takes her coat along.",
+          "mode": "recognition",
           "options": [
-            "dein",
-            "deine",
-            "deinem"
-          ],
-          "mode": "recognition"
+            "ihr",
+            "ihre",
+            "ihrem"
+          ]
         }
       ]
     },
@@ -2717,16 +2715,17 @@
         },
         {
           "id": "separable-verbs.p3",
-          "fr": "Wir steigen am Markt aus.",
-          "en": "We get off at the market.",
-          "ex": "Wir steigen am Markt aus.",
-          "exEn": "We get off at the market.",
+          "fr": "Die Kinder stehen auf.",
+          "en": "They get up.",
+          "ex": "Die Kinder stehen auf.",
+          "exEn": "The children get up.",
+          "mode": "recognition",
           "options": [
-            "We get on at the market.",
-            "We walk around the market.",
-            "We drive past the market."
+            "They stay standing.",
+            "They sit down.",
+            "They lie down."
           ],
-          "mode": "recognition"
+          "ask": "What do the children do in Die Kinder stehen auf?"
         }
       ]
     },
@@ -2898,16 +2897,16 @@
         },
         {
           "id": "modal-verb-final-infinitive.p3",
-          "fr": "Ich will den Film ___.",
-          "en": "sehen",
-          "ex": "Ich will den Film sehen.",
-          "exEn": "I want to see the film.",
+          "fr": "Wir wollen heute ___.",
+          "en": "backen",
+          "ex": "Wir wollen heute backen.",
+          "exEn": "We want to bake today.",
+          "mode": "recognition",
           "options": [
-            "sieht",
-            "siehst",
-            "sah"
-          ],
-          "mode": "recognition"
+            "backt",
+            "backst",
+            "gebacken"
+          ]
         }
       ]
     },
@@ -3079,16 +3078,16 @@
         },
         {
           "id": "gern-and-moegen.p3",
-          "fr": "Sie möchte heute bleiben.",
-          "en": "She would like to stay today.",
-          "ex": "Sie möchte heute bleiben.",
-          "exEn": "She would like to stay today.",
+          "fr": "Ich möchte jetzt einen Saft.",
+          "en": "I'd like a juice now.",
+          "ex": "Ich möchte jetzt einen Saft.",
+          "exEn": "I'd like a juice now.",
+          "mode": "recognition",
           "options": [
-            "She always stays here.",
-            "She wants to leave today.",
-            "She had to stay yesterday."
-          ],
-          "mode": "recognition"
+            "I always enjoy juice.",
+            "I'd rather make juice myself.",
+            "I never drink juice."
+          ]
         }
       ]
     },
@@ -3260,16 +3259,17 @@
         },
         {
           "id": "imperative-forms.p3",
-          "fr": "Rufen Sie mich morgen an!",
-          "en": "Call me tomorrow! (formal)",
-          "ex": "Rufen Sie mich morgen an!",
-          "exEn": "Call me tomorrow! (formal)",
+          "fr": "mehrere Freunde",
+          "en": "Bleibt bitte im Haus!",
+          "ex": "Bleibt bitte im Haus!",
+          "exEn": "Please stay in the house! (a familiar group)",
+          "mode": "recognition",
           "options": [
-            "I will call you tomorrow.",
-            "Please visit me tomorrow.",
-            "Please call me today."
+            "Bleib bitte im Haus!",
+            "Bleiben Sie bitte im Haus!",
+            "Wir bleiben im Haus."
           ],
-          "mode": "recognition"
+          "ask": "Which command addresses several friends together?"
         }
       ]
     },
@@ -3441,16 +3441,17 @@
         },
         {
           "id": "basic-prepositions-time-place.p3",
-          "fr": "Der Laden ist ___ sechs offen.",
+          "fr": "Das Café ist ___ fünf geöffnet.",
           "en": "bis",
-          "ex": "Der Laden ist bis sechs offen.",
-          "exEn": "The shop is open until six.",
+          "ex": "Das Café ist bis fünf geöffnet.",
+          "exEn": "The café is open until five.",
+          "mode": "recognition",
           "options": [
-            "aus",
             "nach",
-            "zur"
+            "um",
+            "von"
           ],
-          "mode": "recognition"
+          "ask": "Choose the word for “until” in Das Café ist ___ fünf geöffnet."
         }
       ]
     },
@@ -3596,29 +3597,29 @@
       "probes": [
         {
           "id": "es-gibt-existential.p1",
-          "fr": "Gibt es ___ Aufzug?",
-          "en": "einen",
-          "ex": "Gibt es einen Aufzug?",
-          "exEn": "Is there an elevator?",
+          "fr": "Am Bahnhof ___ einen Kiosk.",
+          "en": "gibt es",
+          "ex": "Am Bahnhof gibt es einen Kiosk.",
+          "exEn": "There is a kiosk at the station.",
+          "mode": "recognition",
           "options": [
-            "ein",
-            "eine",
-            "einem"
-          ],
-          "mode": "recognition"
+            "geben es",
+            "gehört es",
+            "gibst du"
+          ]
         },
         {
           "id": "es-gibt-existential.p2",
-          "fr": "Dort gibt es ___ Wasser.",
-          "en": "kein",
-          "ex": "Dort gibt es kein Wasser.",
-          "exEn": "There is no water there.",
+          "fr": "In der Stadt ___ es viele Parks.",
+          "en": "gibt",
+          "ex": "In der Stadt gibt es viele Parks.",
+          "exEn": "There are many parks in the city.",
+          "mode": "recognition",
           "options": [
-            "keinen",
-            "keinem",
-            "keine"
-          ],
-          "mode": "recognition"
+            "geben",
+            "gebt",
+            "gibst"
+          ]
         },
         {
           "id": "es-gibt-existential.p3",
@@ -3805,17 +3806,17 @@
         },
         {
           "id": "compound-nouns.p3",
-          "fr": "Fahrkartenautomat",
-          "en": "a machine for tickets",
-          "ex": "Der Fahrkartenautomat ist kaputt.",
-          "exEn": "The ticket machine is broken.",
-          "options": [
-            "a ticket for a car",
-            "a driver's licence",
-            "an automatic door"
-          ],
+          "fr": "Haustür",
+          "en": "a door",
+          "ex": "Die Haustür ist grün.",
+          "exEn": "The front door is green.",
           "mode": "recognition",
-          "ask": "What does the whole word Fahrkartenautomat name?"
+          "options": [
+            "a house",
+            "a garden",
+            "a window"
+          ],
+          "ask": "What kind of object is a Haustür?"
         }
       ]
     },
@@ -3961,42 +3962,45 @@
       "probes": [
         {
           "id": "coordinating-conjunctions.p1",
-          "fr": "Es regnet, aber heute bleiben wir draußen.",
-          "en": "It's raining, but today we're staying outside.",
-          "ex": "Es regnet, aber heute bleiben wir draußen.",
-          "exEn": "It's raining, but today we're staying outside.",
+          "fr": "Wir brauchen Brot ___ Butter.",
+          "en": "und",
+          "ex": "Wir brauchen Brot und Butter.",
+          "exEn": "We need bread and butter.",
+          "mode": "recognition",
           "options": [
-            "We are buying bread and milk.",
-            "Are you going by vehicle or on foot?",
-            "The house is small but bright."
+            "oder",
+            "aber",
+            "denn"
           ],
-          "mode": "recognition"
+          "ask": "You need both things. Which word joins them?"
         },
         {
           "id": "coordinating-conjunctions.p2",
-          "fr": "Das Haus ist klein, aber hell.",
-          "en": "The house is small but bright.",
-          "ex": "Das Haus ist klein, aber hell.",
-          "exEn": "The house is small but bright.",
+          "fr": "Möchtest du Tee ___ Saft?",
+          "en": "oder",
+          "ex": "Möchtest du Tee oder Saft?",
+          "exEn": "Would you like tea or juice?",
+          "mode": "recognition",
           "options": [
-            "Tea or coffee?",
-            "Lena sings and Max dances.",
-            "Now or tomorrow?"
+            "und",
+            "denn",
+            "weil"
           ],
-          "mode": "recognition"
+          "ask": "Offer a choice between two drinks. Which word fits?"
         },
         {
           "id": "coordinating-conjunctions.p3",
-          "fr": "Der Bus kommt spät, aber er kommt.",
-          "en": "The bus is late, but it is coming.",
-          "ex": "Der Bus kommt spät, aber er kommt.",
-          "exEn": "The bus is late, but it is coming.",
+          "fr": "Es ist kalt, ___ die Sonne scheint.",
+          "en": "aber",
+          "ex": "Es ist kalt, aber die Sonne scheint.",
+          "exEn": "It is cold, but the sun is shining.",
+          "mode": "recognition",
           "options": [
-            "It's raining, but today we're staying outside.",
-            "Nora reads and Ben listens.",
-            "I am tired, but I will come along."
+            "oder",
+            "und",
+            "denn"
           ],
-          "mode": "recognition"
+          "ask": "Choose the connector that explicitly marks a contrast."
         }
       ]
     },
@@ -4168,16 +4172,16 @@
         },
         {
           "id": "perfekt-haben-sein.p3",
-          "fr": "Wir haben ein Lied ___.",
-          "en": "gehört",
-          "ex": "Wir haben ein Lied gehört.",
-          "exEn": "We listened to a song.",
+          "fr": "Der Film ___ schon begonnen.",
+          "en": "hat",
+          "ex": "Der Film hat schon begonnen.",
+          "exEn": "The film has already begun.",
+          "mode": "recognition",
           "options": [
-            "hören",
-            "hört",
-            "höre"
-          ],
-          "mode": "recognition"
+            "ist",
+            "sind",
+            "habe"
+          ]
         }
       ]
     },
@@ -4349,16 +4353,16 @@
         },
         {
           "id": "war-and-hatte.p3",
-          "fr": "Wo ___ ihr gestern?",
+          "fr": "Ihr ___ gestern im Park.",
           "en": "wart",
-          "ex": "Wo wart ihr gestern?",
-          "exEn": "Where were you all yesterday?",
+          "ex": "Ihr wart gestern im Park.",
+          "exEn": "You all were in the park yesterday.",
+          "mode": "recognition",
           "options": [
+            "warst",
             "waren",
-            "war",
-            "hattet"
-          ],
-          "mode": "recognition"
+            "hatten"
+          ]
         }
       ]
     },
@@ -4504,42 +4508,42 @@
       "probes": [
         {
           "id": "everyday-vocab.p1",
-          "fr": "Das Geld liegt auf dem Tisch.",
-          "en": "The money is on the table.",
-          "ex": "Das Geld liegt auf dem Tisch.",
-          "exEn": "The money is on the table.",
+          "fr": "Bitte zeig mir deinen Pass.",
+          "en": "Please show me your passport.",
+          "ex": "Bitte zeig mir deinen Pass.",
+          "exEn": "Please show me your passport.",
+          "mode": "recognition",
           "options": [
-            "I need a pen.",
-            "My cell phone is off.",
-            "The bill, please!"
-          ],
-          "mode": "recognition"
+            "Please show me your ticket.",
+            "Please show me your notebook.",
+            "Please show me your phone."
+          ]
         },
         {
           "id": "everyday-vocab.p2",
-          "fr": "Die Rechnung bitte!",
-          "en": "The bill, please!",
-          "ex": "Die Rechnung bitte!",
-          "exEn": "The bill, please!",
+          "fr": "Sie sucht die Fahrkarte.",
+          "en": "She's looking for the travel ticket.",
+          "ex": "Sie sucht die Fahrkarte.",
+          "exEn": "She's looking for the travel ticket.",
+          "mode": "recognition",
           "options": [
-            "A ticket to Bonn, please.",
-            "I can't find the key.",
-            "Where is my passport?"
-          ],
-          "mode": "recognition"
+            "She's looking for the key.",
+            "She's looking for the bill.",
+            "She's looking for the letter."
+          ]
         },
         {
           "id": "everyday-vocab.p3",
-          "fr": "Der Brief ist für dich.",
-          "en": "The letter is for you.",
-          "ex": "Der Brief ist für dich.",
-          "exEn": "The letter is for you.",
+          "fr": "Ist das deine Rechnung?",
+          "en": "Is that your bill?",
+          "ex": "Ist das deine Rechnung?",
+          "exEn": "Is that your bill?",
+          "mode": "recognition",
           "options": [
-            "The money is on the table.",
-            "The notebook belongs to Tom.",
-            "The bag is full."
-          ],
-          "mode": "recognition"
+            "Is that your pen?",
+            "Is that your bag?",
+            "Is that your map?"
+          ]
         }
       ]
     },
@@ -4687,42 +4691,42 @@
       "probes": [
         {
           "id": "numbers-time.p1",
-          "fr": "Es ist Viertel nach neun.",
-          "en": "It's a quarter past nine.",
-          "ex": "Es ist Viertel nach neun.",
-          "exEn": "It's a quarter past nine.",
+          "fr": "Wir beginnen um halb neun.",
+          "en": "We start at 8:30.",
+          "ex": "Wir beginnen um halb neun.",
+          "exEn": "We start at 8:30.",
+          "mode": "recognition",
           "options": [
-            "The film starts at a quarter to ten.",
-            "The coffee costs three euros fifty.",
-            "I need fourteen tickets."
-          ],
-          "mode": "recognition"
+            "We start at 9:30.",
+            "We start at 8:15.",
+            "We start at 9:15."
+          ]
         },
         {
           "id": "numbers-time.p2",
-          "fr": "Ich brauche vierzehn Karten.",
-          "en": "I need fourteen tickets.",
-          "ex": "Ich brauche vierzehn Karten.",
-          "exEn": "I need fourteen tickets.",
+          "fr": "Die Karte kostet vierundzwanzig Euro.",
+          "en": "The ticket costs 24 euros.",
+          "ex": "Die Karte kostet vierundzwanzig Euro.",
+          "exEn": "The ticket costs 24 euros.",
+          "mode": "recognition",
           "options": [
-            "We eat at half past seven.",
-            "The bus leaves at 21:00.",
-            "The number ends in zero eight."
-          ],
-          "mode": "recognition"
+            "The ticket costs 42 euros.",
+            "The ticket costs 14 euros.",
+            "The ticket costs 40 euros."
+          ]
         },
         {
           "id": "numbers-time.p3",
-          "fr": "Das Kind zählt bis hundert.",
-          "en": "The child counts to one hundred.",
-          "ex": "Das Kind zählt bis hundert.",
-          "exEn": "The child counts to one hundred.",
+          "fr": "Der Bus fährt um Viertel vor elf.",
+          "en": "The bus leaves at 10:45.",
+          "ex": "Der Bus fährt um Viertel vor elf.",
+          "exEn": "The bus leaves at 10:45.",
+          "mode": "recognition",
           "options": [
-            "It's a quarter past nine.",
-            "There are forty people at the entrance.",
-            "That costs thirty-two euros."
-          ],
-          "mode": "recognition"
+            "The bus leaves at 11:15.",
+            "The bus leaves at 11:45.",
+            "The bus leaves at 10:15."
+          ]
         }
       ]
     },
@@ -4868,42 +4872,42 @@
       "probes": [
         {
           "id": "family-vocab.p1",
-          "fr": "Mein Bruder ist jünger als ich.",
-          "en": "My brother is younger than I am.",
-          "ex": "Mein Bruder ist jünger als ich.",
-          "exEn": "My brother is younger than I am.",
+          "fr": "Mein Onkel ist hier.",
+          "en": "My uncle is here.",
+          "ex": "Mein Onkel ist hier.",
+          "exEn": "My uncle is here.",
+          "mode": "recognition",
           "options": [
-            "My sister is a university student.",
-            "Our daughter is five.",
-            "His son is playing in the courtyard."
-          ],
-          "mode": "recognition"
+            "My father is here.",
+            "My cousin is here.",
+            "My brother is here."
+          ]
         },
         {
           "id": "family-vocab.p2",
-          "fr": "Sein Sohn spielt im Hof.",
-          "en": "His son is playing in the courtyard.",
-          "ex": "Sein Sohn spielt im Hof.",
-          "exEn": "His son is playing in the courtyard.",
+          "fr": "Sie besucht ihre Schwester.",
+          "en": "She's visiting her sister.",
+          "ex": "Sie besucht ihre Schwester.",
+          "exEn": "She's visiting her sister.",
+          "mode": "recognition",
           "options": [
-            "My parents live here.",
-            "My mother's name is Eva.",
-            "My grandma is coming to visit."
-          ],
-          "mode": "recognition"
+            "She's visiting her aunt.",
+            "She's visiting her mother.",
+            "She's visiting her daughter."
+          ]
         },
         {
           "id": "family-vocab.p3",
-          "fr": "Mein Onkel wohnt nebenan.",
-          "en": "My uncle lives next door.",
-          "ex": "Mein Onkel wohnt nebenan.",
-          "exEn": "My uncle lives next door.",
+          "fr": "Unsere Eltern kommen mit.",
+          "en": "Our parents are coming along.",
+          "ex": "Unsere Eltern kommen mit.",
+          "exEn": "Our parents are coming along.",
+          "mode": "recognition",
           "options": [
-            "My brother is younger than I am.",
-            "I have two siblings.",
-            "My father is cooking today."
-          ],
-          "mode": "recognition"
+            "Our grandparents are coming along.",
+            "Our siblings are coming along.",
+            "Our children are coming along."
+          ]
         }
       ]
     },
@@ -5049,42 +5053,42 @@
       "probes": [
         {
           "id": "food-drink-vocab.p1",
-          "fr": "Wir kaufen frisches Brot.",
-          "en": "We buy fresh bread.",
-          "ex": "Wir kaufen frisches Brot.",
-          "exEn": "We buy fresh bread.",
+          "fr": "Bitte bringen Sie etwas Reis.",
+          "en": "Please bring some rice.",
+          "ex": "Bitte bringen Sie etwas Reis.",
+          "exEn": "Please bring some rice.",
+          "mode": "recognition",
           "options": [
-            "There is milk in the refrigerator.",
-            "The children would like ice cream.",
-            "We're having rice for dinner."
-          ],
-          "mode": "recognition"
+            "Please bring some milk.",
+            "Please bring some bread.",
+            "Please bring some butter."
+          ]
         },
         {
           "id": "food-drink-vocab.p2",
-          "fr": "Zum Abendessen gibt es Reis.",
-          "en": "We're having rice for dinner.",
-          "ex": "Zum Abendessen gibt es Reis.",
-          "exEn": "We're having rice for dinner.",
+          "fr": "Im Kühlschrank sind drei Eier.",
+          "en": "There are three eggs in the refrigerator.",
+          "ex": "Im Kühlschrank sind drei Eier.",
+          "exEn": "There are three eggs in the refrigerator.",
+          "mode": "recognition",
           "options": [
-            "I eat an egg for breakfast.",
-            "I drink a glass of water.",
-            "Would you like a banana?"
-          ],
-          "mode": "recognition"
+            "There are three bananas in the refrigerator.",
+            "There are three cheeses in the refrigerator.",
+            "There are three potatoes in the refrigerator."
+          ]
         },
         {
           "id": "food-drink-vocab.p3",
-          "fr": "Die Kartoffeln sind weich.",
-          "en": "The potatoes are soft.",
-          "ex": "Die Kartoffeln sind weich.",
-          "exEn": "The potatoes are soft.",
+          "fr": "Ich bestelle ein Glas Milch.",
+          "en": "I'm ordering a glass of milk.",
+          "ex": "Ich bestelle ein Glas Milch.",
+          "exEn": "I'm ordering a glass of milk.",
+          "mode": "recognition",
           "options": [
-            "We buy fresh bread.",
-            "I'll take some butter.",
-            "A cup of coffee, please."
-          ],
-          "mode": "recognition"
+            "I'm ordering a glass of juice.",
+            "I'm ordering a glass of water.",
+            "I'm ordering a glass of beer."
+          ]
         }
       ]
     },
@@ -5230,42 +5234,42 @@
       "probes": [
         {
           "id": "home-vocab.p1",
-          "fr": "Das Bett steht am Fenster.",
-          "en": "The bed is by the window.",
-          "ex": "Das Bett steht am Fenster.",
-          "exEn": "The bed is by the window.",
+          "fr": "Die Katze sitzt im Flur.",
+          "en": "The cat is sitting in the hallway.",
+          "ex": "Die Katze sitzt im Flur.",
+          "exEn": "The cat is sitting in the hallway.",
+          "mode": "recognition",
           "options": [
-            "The jacket is hanging in the hallway.",
-            "The bathroom is occupied.",
-            "The books are on the shelving unit."
-          ],
-          "mode": "recognition"
+            "The cat is sitting in the bathroom.",
+            "The cat is sitting in the kitchen.",
+            "The cat is sitting in the bedroom."
+          ]
         },
         {
           "id": "home-vocab.p2",
-          "fr": "Die Bücher stehen im Regal.",
-          "en": "The books are on the shelving unit.",
-          "ex": "Die Bücher stehen im Regal.",
-          "exEn": "The books are on the shelving unit.",
+          "fr": "Das Buch liegt auf dem Sofa.",
+          "en": "The book is on the sofa.",
+          "ex": "Das Buch liegt auf dem Sofa.",
+          "exEn": "The book is on the sofa.",
+          "mode": "recognition",
           "options": [
-            "I rent an apartment.",
-            "Our living room is bright.",
-            "My dress is hanging in the wardrobe."
-          ],
-          "mode": "recognition"
+            "The book is on the bed.",
+            "The book is on the floor.",
+            "The book is on the table."
+          ]
         },
         {
           "id": "home-vocab.p3",
-          "fr": "Auf dem Balkon stehen Blumen.",
-          "en": "There are flowers on the balcony.",
-          "ex": "Auf dem Balkon stehen Blumen.",
-          "exEn": "There are flowers on the balcony.",
+          "fr": "Wir sitzen auf dem Balkon.",
+          "en": "We are sitting on the balcony.",
+          "ex": "Wir sitzen auf dem Balkon.",
+          "exEn": "We are sitting on the balcony.",
+          "mode": "recognition",
           "options": [
-            "The bed is by the window.",
-            "The dog is lying on the sofa.",
-            "The kitchen is on the left."
-          ],
-          "mode": "recognition"
+            "We are sitting in the garden.",
+            "We are sitting in the kitchen.",
+            "We are sitting in the hallway."
+          ]
         }
       ]
     },
@@ -5413,42 +5417,42 @@
       "probes": [
         {
           "id": "colors-vocab.p1",
-          "fr": "Die Banane ist gelb.",
-          "en": "The banana is yellow.",
-          "ex": "Die Banane ist gelb.",
-          "exEn": "The banana is yellow.",
+          "fr": "Die Mütze ist blau.",
+          "en": "The cap is blue.",
+          "ex": "Die Mütze ist blau.",
+          "exEn": "The cap is blue.",
+          "mode": "recognition",
           "options": [
-            "The snow is white.",
-            "My backpack is black.",
-            "The clouds are gray."
-          ],
-          "mode": "recognition"
+            "The cap is brown.",
+            "The cap is green.",
+            "The cap is gray."
+          ]
         },
         {
           "id": "colors-vocab.p2",
-          "fr": "Die Wolken sind grau.",
-          "en": "The clouds are gray.",
-          "ex": "Die Wolken sind grau.",
-          "exEn": "The clouds are gray.",
+          "fr": "Die Äpfel sind gelb.",
+          "en": "The apples are yellow.",
+          "ex": "Die Äpfel sind gelb.",
+          "exEn": "The apples are yellow.",
+          "mode": "recognition",
           "options": [
-            "The leaf is green.",
-            "The tomato is red.",
-            "The ball is orange."
-          ],
-          "mode": "recognition"
+            "The apples are red.",
+            "The apples are green.",
+            "The apples are pink."
+          ]
         },
         {
           "id": "colors-vocab.p3",
-          "fr": "Die Blumen sind rosa.",
-          "en": "The flowers are pink.",
-          "ex": "Die Blumen sind rosa.",
-          "exEn": "The flowers are pink.",
+          "fr": "Sein Auto ist weiß.",
+          "en": "His car is white.",
+          "ex": "Sein Auto ist weiß.",
+          "exEn": "His car is white.",
+          "mode": "recognition",
           "options": [
-            "The banana is yellow.",
-            "Her coat is brown.",
-            "The shoes are blue."
-          ],
-          "mode": "recognition"
+            "His car is black.",
+            "His car is gray.",
+            "His car is orange."
+          ]
         }
       ]
     },
@@ -5596,42 +5600,42 @@
       "probes": [
         {
           "id": "body-vocab.p1",
-          "fr": "Öffnen Sie den Mund.",
-          "en": "Open your mouth.",
-          "ex": "Öffnen Sie den Mund.",
-          "exEn": "Open your mouth.",
+          "fr": "Mein Arm tut weh.",
+          "en": "My arm hurts.",
+          "ex": "Mein Arm tut weh.",
+          "exEn": "My arm hurts.",
+          "mode": "recognition",
           "options": [
-            "My stomach hurts today.",
-            "She holds the book in her arm.",
-            "I have something in my eye."
-          ],
-          "mode": "recognition"
+            "My knee hurts.",
+            "My head hurts.",
+            "My back hurts."
+          ]
         },
         {
           "id": "body-vocab.p2",
-          "fr": "Ich habe etwas im Auge.",
-          "en": "I have something in my eye.",
-          "ex": "Ich habe etwas im Auge.",
-          "exEn": "I have something in my eye.",
+          "fr": "Er zeigt auf die Nase.",
+          "en": "He points to his nose.",
+          "ex": "Er zeigt auf die Nase.",
+          "exEn": "He points to his nose.",
+          "mode": "recognition",
           "options": [
-            "I wash my hands.",
-            "My head hurts.",
-            "He carries the bag on his shoulder."
-          ],
-          "mode": "recognition"
+            "He points to his mouth.",
+            "He points to his eye.",
+            "He points to his ear."
+          ]
         },
         {
           "id": "body-vocab.p3",
-          "fr": "Der Schnee ist auf meiner Nase.",
-          "en": "The snow is on my nose.",
-          "ex": "Der Schnee ist auf meiner Nase.",
-          "exEn": "The snow is on my nose.",
+          "fr": "Sie bewegt die Schulter.",
+          "en": "She moves her shoulder.",
+          "ex": "Sie bewegt die Schulter.",
+          "exEn": "She moves her shoulder.",
+          "mode": "recognition",
           "options": [
-            "Open your mouth.",
-            "Show me your knee.",
-            "My feet hurt."
-          ],
-          "mode": "recognition"
+            "She moves her foot.",
+            "She moves her knee.",
+            "She moves her hand."
+          ]
         }
       ]
     },
@@ -5777,42 +5781,42 @@
       "probes": [
         {
           "id": "clothing-vocab.p1",
-          "fr": "Er trägt ein weißes Hemd.",
-          "en": "He is wearing a white shirt.",
-          "ex": "Er trägt ein weißes Hemd.",
-          "exEn": "He is wearing a white shirt.",
+          "fr": "Ich brauche einen Mantel.",
+          "en": "I need a coat.",
+          "ex": "Ich brauche einen Mantel.",
+          "exEn": "I need a coat.",
+          "mode": "recognition",
           "options": [
-            "My sweater is warm.",
-            "The socks are wet.",
-            "The skirt is blue."
-          ],
-          "mode": "recognition"
+            "I need a scarf.",
+            "I need a sweater.",
+            "I need a skirt."
+          ]
         },
         {
           "id": "clothing-vocab.p2",
-          "fr": "Der Rock ist blau.",
-          "en": "The skirt is blue.",
-          "ex": "Der Rock ist blau.",
-          "exEn": "The skirt is blue.",
+          "fr": "Der Rock ist schwarz.",
+          "en": "The skirt is black.",
+          "ex": "Der Rock ist schwarz.",
+          "exEn": "The skirt is black.",
+          "mode": "recognition",
           "options": [
-            "I put on my jacket.",
-            "The trousers are too long.",
-            "She needs a knitted cap."
-          ],
-          "mode": "recognition"
+            "The shirt is black.",
+            "The dress is black.",
+            "The jacket is black."
+          ]
         },
         {
           "id": "clothing-vocab.p3",
-          "fr": "Im Winter trage ich einen Schal.",
-          "en": "I wear a scarf in winter.",
-          "ex": "Im Winter trage ich einen Schal.",
-          "exEn": "I wear a scarf in winter.",
+          "fr": "Seine Schuhe sind sauber.",
+          "en": "His shoes are clean.",
+          "ex": "Seine Schuhe sind sauber.",
+          "exEn": "His shoes are clean.",
+          "mode": "recognition",
           "options": [
-            "He is wearing a white shirt.",
-            "The dress fits well.",
-            "The shoes are too small."
-          ],
-          "mode": "recognition"
+            "His socks are clean.",
+            "His trousers are clean.",
+            "His shirts are clean."
+          ]
         }
       ]
     },
@@ -5958,42 +5962,42 @@
       "probes": [
         {
           "id": "weather-vocab.p1",
-          "fr": "In den Bergen schneit es.",
-          "en": "It is snowing in the mountains.",
-          "ex": "In den Bergen schneit es.",
-          "exEn": "It is snowing in the mountains.",
+          "fr": "Morgen schneit es.",
+          "en": "It will snow tomorrow.",
+          "ex": "Morgen schneit es.",
+          "exEn": "It will snow tomorrow.",
+          "mode": "recognition",
           "options": [
-            "It is cold today.",
-            "It is going to be warm tomorrow.",
-            "The sky is blue."
-          ],
-          "mode": "recognition"
+            "It will rain tomorrow.",
+            "It will be sunny tomorrow.",
+            "It will be windy tomorrow."
+          ]
         },
         {
           "id": "weather-vocab.p2",
-          "fr": "Der Himmel ist blau.",
-          "en": "The sky is blue.",
-          "ex": "Der Himmel ist blau.",
-          "exEn": "The sky is blue.",
+          "fr": "Am See ist es neblig.",
+          "en": "It's foggy at the lake.",
+          "ex": "Am See ist es neblig.",
+          "exEn": "It's foggy at the lake.",
+          "mode": "recognition",
           "options": [
-            "The sun is shining again.",
-            "It is raining outside.",
-            "There is often fog in autumn."
-          ],
-          "mode": "recognition"
+            "It's sunny at the lake.",
+            "It's hot at the lake.",
+            "It's windy at the lake."
+          ]
         },
         {
           "id": "weather-vocab.p3",
-          "fr": "Wir warten auf besseres Wetter.",
-          "en": "We are waiting for better weather.",
-          "ex": "Wir warten auf besseres Wetter.",
-          "exEn": "We are waiting for better weather.",
+          "fr": "Heute ist der Himmel grau.",
+          "en": "The sky is gray today.",
+          "ex": "Heute ist der Himmel grau.",
+          "exEn": "The sky is gray today.",
+          "mode": "recognition",
           "options": [
-            "It is snowing in the mountains.",
-            "Thick clouds are coming.",
-            "It is windy today."
-          ],
-          "mode": "recognition"
+            "The sky is blue today.",
+            "The sky is clear today.",
+            "The sky is red today."
+          ]
         }
       ]
     },
@@ -6139,42 +6143,42 @@
       "probes": [
         {
           "id": "places-town-vocab.p1",
-          "fr": "Im Buchladen kauft Tom ein Heft.",
-          "en": "Tom buys a notebook at the bookstore.",
-          "ex": "Im Buchladen kauft Tom ein Heft.",
-          "exEn": "Tom buys a notebook at the bookstore.",
+          "fr": "Wir treffen uns vor der Apotheke.",
+          "en": "We are meeting outside the pharmacy.",
+          "ex": "Wir treffen uns vor der Apotheke.",
+          "exEn": "We are meeting outside the pharmacy.",
+          "mode": "recognition",
           "options": [
-            "The pharmacy is still open.",
-            "There is fruit at the market.",
-            "The town hall is on the square."
-          ],
-          "mode": "recognition"
+            "We are meeting outside the post office.",
+            "We are meeting outside the station.",
+            "We are meeting outside the library."
+          ]
         },
         {
           "id": "places-town-vocab.p2",
-          "fr": "Das Rathaus liegt am Platz.",
-          "en": "The town hall is on the square.",
-          "ex": "Das Rathaus liegt am Platz.",
-          "exEn": "The town hall is on the square.",
+          "fr": "Er geht zum Rathaus.",
+          "en": "He is going to the town hall.",
+          "ex": "Er geht zum Rathaus.",
+          "exEn": "He is going to the town hall.",
+          "mode": "recognition",
           "options": [
-            "I borrow books from the library.",
-            "Where is the nearest stop?",
-            "Sara is waiting outside the post office."
-          ],
-          "mode": "recognition"
+            "He is going to the hotel.",
+            "He is going to the bookstore.",
+            "He is going to the train station."
+          ]
         },
         {
           "id": "places-town-vocab.p3",
-          "fr": "Das Museum öffnet um zehn.",
-          "en": "The museum opens at ten.",
-          "ex": "Das Museum öffnet um zehn.",
-          "exEn": "The museum opens at ten.",
+          "fr": "Die Post ist hier links.",
+          "en": "The post office is on the left here.",
+          "ex": "Die Post ist hier links.",
+          "exEn": "The post office is on the left here.",
+          "mode": "recognition",
           "options": [
-            "Tom buys a notebook at the bookstore.",
-            "Children are playing in the park.",
-            "The train station is far away."
-          ],
-          "mode": "recognition"
+            "The bookstore is on the left here.",
+            "The pharmacy is on the left here.",
+            "The school is on the left here."
+          ]
         }
       ]
     },
@@ -6320,42 +6324,42 @@
       "probes": [
         {
           "id": "directions-vocab.p1",
-          "fr": "Gehen Sie über die Brücke.",
-          "en": "Go across the bridge.",
-          "ex": "Gehen Sie über die Brücke.",
-          "exEn": "Go across the bridge.",
+          "fr": "Am Markt biegen wir rechts ab.",
+          "en": "At the market we turn right.",
+          "ex": "Am Markt biegen wir rechts ab.",
+          "exEn": "At the market we turn right.",
+          "mode": "recognition",
           "options": [
-            "We stop at the traffic light.",
-            "The school is opposite.",
-            "Take the first street on the left."
-          ],
-          "mode": "recognition"
+            "At the market we turn left.",
+            "At the market we go straight ahead.",
+            "At the market we turn around."
+          ]
         },
         {
           "id": "directions-vocab.p2",
-          "fr": "Nehmen Sie die erste Straße links.",
-          "en": "Take the first street on the left.",
-          "ex": "Nehmen Sie die erste Straße links.",
-          "exEn": "Take the first street on the left.",
+          "fr": "Geh über die Brücke.",
+          "en": "Go across the bridge.",
+          "ex": "Geh über die Brücke.",
+          "exEn": "Go across the bridge.",
+          "mode": "recognition",
           "options": [
-            "The bank is to the right of the post office.",
-            "Please go straight ahead.",
-            "Go as far as the church."
-          ],
-          "mode": "recognition"
+            "Go under the bridge.",
+            "Go as far as the bridge.",
+            "Go around the bridge."
+          ]
         },
         {
           "id": "directions-vocab.p3",
-          "fr": "Die Post ist neben dem Kino.",
-          "en": "The post office is next to the cinema.",
-          "ex": "Die Post ist neben dem Kino.",
-          "exEn": "The post office is next to the cinema.",
+          "fr": "Der Laden ist neben der Bank.",
+          "en": "The shop is next to the bank.",
+          "ex": "Der Laden ist neben der Bank.",
+          "exEn": "The shop is next to the bank.",
+          "mode": "recognition",
           "options": [
-            "Go across the bridge.",
-            "The shop is just around the corner.",
-            "Turn left."
-          ],
-          "mode": "recognition"
+            "The shop is opposite the bank.",
+            "The shop is behind the bank.",
+            "The shop is inside the bank."
+          ]
         }
       ]
     },
@@ -6501,42 +6505,42 @@
       "probes": [
         {
           "id": "jobs-vocab.p1",
-          "fr": "Mein Bruder ist Verkäufer.",
-          "en": "My brother is a sales assistant.",
-          "ex": "Mein Bruder ist Verkäufer.",
-          "exEn": "My brother is a sales assistant.",
+          "fr": "Mein Onkel ist Friseur.",
+          "en": "My uncle is a hairdresser.",
+          "ex": "Mein Onkel ist Friseur.",
+          "exEn": "My uncle is a hairdresser.",
+          "mode": "recognition",
           "options": [
-            "Aylin works as a driver.",
-            "The baker starts very early.",
-            "The female doctor is in the room."
-          ],
-          "mode": "recognition"
+            "My uncle is a mechanic.",
+            "My uncle is a driver.",
+            "My uncle is a waiter."
+          ]
         },
         {
           "id": "jobs-vocab.p2",
-          "fr": "Die Ärztin ist im Zimmer.",
-          "en": "The female doctor is in the room.",
-          "ex": "Die Ärztin ist im Zimmer.",
-          "exEn": "The female doctor is in the room.",
+          "fr": "Sie arbeitet als Ärztin.",
+          "en": "She works as a doctor.",
+          "ex": "Sie arbeitet als Ärztin.",
+          "exEn": "She works as a doctor.",
+          "mode": "recognition",
           "options": [
-            "She is a good cook.",
-            "My aunt is a teacher.",
-            "My neighbor is a hairdresser."
-          ],
-          "mode": "recognition"
+            "She works as a teacher.",
+            "She works as a cook.",
+            "She works as a baker."
+          ]
         },
         {
           "id": "jobs-vocab.p3",
-          "fr": "Der Mechaniker repariert das Auto.",
-          "en": "The mechanic repairs the car.",
-          "ex": "Der Mechaniker repariert das Auto.",
-          "exEn": "The mechanic repairs the car.",
+          "fr": "Der Bäcker wohnt dort.",
+          "en": "The baker lives there.",
+          "ex": "Der Bäcker wohnt dort.",
+          "exEn": "The baker lives there.",
+          "mode": "recognition",
           "options": [
-            "My brother is a sales assistant.",
-            "The waiter brings the tea.",
-            "He is a doctor."
-          ],
-          "mode": "recognition"
+            "The mechanic lives there.",
+            "The doctor lives there.",
+            "The teacher lives there."
+          ]
         }
       ]
     },
@@ -6682,42 +6686,42 @@
       "probes": [
         {
           "id": "days-months-seasons.p1",
-          "fr": "Am Donnerstag kommt Lea.",
-          "en": "Lea is coming on Thursday.",
-          "ex": "Am Donnerstag kommt Lea.",
-          "exEn": "Lea is coming on Thursday.",
+          "fr": "Sie kommt am Mittwoch.",
+          "en": "She is coming on Wednesday.",
+          "ex": "Sie kommt am Mittwoch.",
+          "exEn": "She is coming on Wednesday.",
+          "mode": "recognition",
           "options": [
-            "On Saturdays I buy vegetables.",
-            "The tree blooms in spring.",
-            "Summer begins soon."
-          ],
-          "mode": "recognition"
+            "She is coming on Monday.",
+            "She is coming on Thursday.",
+            "She is coming on Sunday."
+          ]
         },
         {
           "id": "days-months-seasons.p2",
-          "fr": "Der Sommer beginnt bald.",
-          "en": "Summer begins soon.",
-          "ex": "Der Sommer beginnt bald.",
-          "exEn": "Summer begins soon.",
+          "fr": "Der Kurs beginnt im Herbst.",
+          "en": "The course starts in autumn.",
+          "ex": "Der Kurs beginnt im Herbst.",
+          "exEn": "The course starts in autumn.",
+          "mode": "recognition",
           "options": [
-            "It is often cold in January.",
-            "I have an appointment on Wednesday.",
-            "The winter lasts a long time."
-          ],
-          "mode": "recognition"
+            "The course starts in spring.",
+            "The course starts in winter.",
+            "The course starts in summer."
+          ]
         },
         {
           "id": "days-months-seasons.p3",
-          "fr": "Im Jänner beginnt das Jahr.",
-          "en": "The year begins in January (Austrian usage).",
-          "ex": "Im Jänner beginnt das Jahr.",
-          "exEn": "The year begins in January (Austrian usage).",
+          "fr": "Freitags habe ich frei.",
+          "en": "I have Fridays off.",
+          "ex": "Freitags habe ich frei.",
+          "exEn": "I have Fridays off.",
+          "mode": "recognition",
           "options": [
-            "Lea is coming on Thursday.",
-            "The leaves fall in autumn.",
-            "On Fridays we play cards."
-          ],
-          "mode": "recognition"
+            "I have Sundays off.",
+            "I have Saturdays off.",
+            "I have Mondays off."
+          ]
         }
       ]
     },
@@ -6865,42 +6869,42 @@
       "probes": [
         {
           "id": "common-adjectives.p1",
-          "fr": "Der Koffer ist leicht.",
-          "en": "The suitcase is light.",
-          "ex": "Der Koffer ist leicht.",
-          "exEn": "The suitcase is light.",
+          "fr": "Das Gepäck ist leicht.",
+          "en": "The luggage is light.",
+          "ex": "Das Gepäck ist leicht.",
+          "exEn": "The luggage is light.",
+          "mode": "recognition",
           "options": [
-            "The road is very long.",
-            "The coffee is still hot.",
-            "The towel is dry."
-          ],
-          "mode": "recognition"
+            "The luggage is heavy.",
+            "The luggage is wet.",
+            "The luggage is old."
+          ]
         },
         {
           "id": "common-adjectives.p2",
-          "fr": "Das Handtuch ist trocken.",
-          "en": "The towel is dry.",
-          "ex": "Das Handtuch ist trocken.",
-          "exEn": "The towel is dry.",
+          "fr": "Die Jacke ist trocken.",
+          "en": "The jacket is dry.",
+          "ex": "Die Jacke ist trocken.",
+          "exEn": "The jacket is dry.",
+          "mode": "recognition",
           "options": [
-            "The ticket is inexpensive.",
-            "The journey is short.",
-            "Our apartment is quiet."
-          ],
-          "mode": "recognition"
+            "The jacket is wet.",
+            "The jacket is warm.",
+            "The jacket is new."
+          ]
         },
         {
           "id": "common-adjectives.p3",
-          "fr": "Das Brot ist frisch.",
-          "en": "The bread is fresh.",
-          "ex": "Das Brot ist frisch.",
-          "exEn": "The bread is fresh.",
+          "fr": "Die Milch ist frisch.",
+          "en": "The milk is fresh.",
+          "ex": "Die Milch ist frisch.",
+          "exEn": "The milk is fresh.",
+          "mode": "recognition",
           "options": [
-            "The suitcase is light.",
-            "The task is difficult.",
-            "The kitchen is small."
-          ],
-          "mode": "recognition"
+            "The milk is hot.",
+            "The milk is cold.",
+            "The milk is cheap."
+          ]
         }
       ]
     },
@@ -7046,42 +7050,42 @@
       "probes": [
         {
           "id": "common-verbs.p1",
-          "fr": "Nora öffnet das Fenster.",
-          "en": "Nora opens the window.",
-          "ex": "Nora öffnet das Fenster.",
-          "exEn": "Nora opens the window.",
+          "fr": "Der Gast öffnet die Tür.",
+          "en": "The guest opens the door.",
+          "ex": "Der Gast öffnet die Tür.",
+          "exEn": "The guest opens the door.",
+          "mode": "recognition",
           "options": [
-            "The boy draws a tree.",
-            "We are looking for a table.",
-            "She finds the way."
-          ],
-          "mode": "recognition"
+            "The guest closes the door.",
+            "The guest paints the door.",
+            "The guest looks for the door."
+          ]
         },
         {
           "id": "common-verbs.p2",
-          "fr": "Sie findet den Weg.",
-          "en": "She finds the way.",
-          "ex": "Sie findet den Weg.",
-          "exEn": "She finds the way.",
+          "fr": "Ich suche das Bild.",
+          "en": "I am looking for the picture.",
+          "ex": "Ich suche das Bild.",
+          "exEn": "I am looking for the picture.",
+          "mode": "recognition",
           "options": [
-            "I'm walking home.",
-            "I'll go and get my bag.",
-            "Tom reads the card."
-          ],
-          "mode": "recognition"
+            "I am painting the picture.",
+            "I am hanging up the picture.",
+            "I am selling the picture."
+          ]
         },
         {
           "id": "common-verbs.p3",
-          "fr": "Die Frau fragt nach dem Preis.",
-          "en": "The woman asks about the price.",
-          "ex": "Die Frau fragt nach dem Preis.",
-          "exEn": "The woman asks about the price.",
+          "fr": "Wir holen das Buch.",
+          "en": "We go and get the book.",
+          "ex": "Wir holen das Buch.",
+          "exEn": "We go and get the book.",
+          "mode": "recognition",
           "options": [
-            "Nora opens the window.",
-            "I write my name.",
-            "We are bringing you water."
-          ],
-          "mode": "recognition"
+            "We buy the book.",
+            "We read the book.",
+            "We write the book."
+          ]
         }
       ]
     },
@@ -7255,17 +7259,17 @@
         },
         {
           "id": "vowel-length.p3",
-          "fr": "Blumen im Garten",
+          "fr": "Wir säen Blumen ins ___.",
           "en": "Beet",
-          "ex": "Das Beet hat Blumen.",
-          "exEn": "The flower bed has flowers.",
+          "ex": "Wir säen Blumen ins Beet.",
+          "exEn": "We sow flowers in the flower bed.",
+          "mode": "recognition",
           "options": [
             "Bett",
             "Brett",
-            "Becher"
+            "Bettchen"
           ],
-          "mode": "recognition",
-          "ask": "Which word names a flower bed and has a long vowel?"
+          "ask": "Which spelling means a flower bed and has a long vowel?"
         }
       ]
     },
@@ -12729,6 +12733,1818 @@
             "The shop will open earlier starting Monday.",
             "The ticket is valid starting tomorrow.",
             "We arrived a week ago."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "konjunktiv-ii-politeness",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+        "examples": [
+          {
+            "fr": "Ich hätte gern eine Auskunft.",
+            "en": "I'd like some information.",
+            "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event."
+          },
+          {
+            "fr": "Könnten Sie mir bitte helfen?",
+            "en": "Could you help me, please?",
+            "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das wäre sehr nett.",
+            "en": "That would be very kind.",
+            "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event."
+          }
+        ],
+        "commonMistake": "Ich hätte gern einen Tee means that you would like tea now. Ich hatte einen Tee reports that you had one earlier."
+      },
+      "items": [
+        {
+          "id": "konjunktiv-ii-politeness.1",
+          "fr": "Ich hätte gern eine Auskunft.",
+          "en": "I'd like some information.",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Ich hätte gern eine Auskunft.",
+          "exEn": "I'd like some information.",
+          "blank": "hätte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.2",
+          "fr": "Könnten Sie mir bitte helfen?",
+          "en": "Could you help me, please?",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Könnten Sie mir bitte helfen?",
+          "exEn": "Could you help me, please?",
+          "blank": "Könnten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.3",
+          "fr": "Das wäre sehr nett.",
+          "en": "That would be very kind.",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Das wäre sehr nett.",
+          "exEn": "That would be very kind.",
+          "blank": "wäre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.4",
+          "fr": "Ich würde gern einen Tisch buchen.",
+          "en": "I'd like to reserve a table.",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Ich würde gern einen Tisch buchen.",
+          "exEn": "I'd like to reserve a table.",
+          "blank": "würde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.5",
+          "fr": "Könntest du mir das zeigen?",
+          "en": "Could you show me that?",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Könntest du mir das zeigen?",
+          "exEn": "Could you show me that?",
+          "blank": "Könntest",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.6",
+          "fr": "Wir hätten gern zwei Karten.",
+          "en": "We'd like two tickets.",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Wir hätten gern zwei Karten.",
+          "exEn": "We'd like two tickets.",
+          "blank": "hätten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.7",
+          "fr": "Wäre morgen ein Termin frei?",
+          "en": "Would an appointment be available tomorrow?",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Wäre morgen ein Termin frei?",
+          "exEn": "Would an appointment be available tomorrow?",
+          "blank": "Wäre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.8",
+          "fr": "Würden Sie hier unterschreiben?",
+          "en": "Would you sign here?",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Würden Sie hier unterschreiben?",
+          "exEn": "Would you sign here?",
+          "blank": "Würden",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.9",
+          "fr": "Ich könnte am Freitag kommen.",
+          "en": "I could come on Friday.",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Ich könnte am Freitag kommen.",
+          "exEn": "I could come on Friday.",
+          "blank": "könnte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "konjunktiv-ii-politeness.10",
+          "fr": "Ein Platz am Fenster wäre schön.",
+          "en": "A seat by the window would be nice.",
+          "note": "Hätte, wäre, könnte and würde often soften a wish or request. Hätte gern introduces something wanted; könnte plus an infinitive asks about a possibility. These forms do not by themselves report a past event.",
+          "ex": "Ein Platz am Fenster wäre schön.",
+          "exEn": "A seat by the window would be nice.",
+          "blank": "wäre",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "konjunktiv-ii-politeness.p1",
+          "fr": "___ du mir das zeigen?",
+          "en": "Könntest",
+          "ex": "Könntest du mir das zeigen?",
+          "exEn": "Could you show me that?",
+          "options": [
+            "Könnte",
+            "Könnten",
+            "Könntet"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "konjunktiv-ii-politeness.p2",
+          "fr": "Wir ___ gern zwei Karten.",
+          "en": "hätten",
+          "ex": "Wir hätten gern zwei Karten.",
+          "exEn": "We'd like two tickets.",
+          "options": [
+            "hätte",
+            "hättet",
+            "hättest"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "konjunktiv-ii-politeness.p3",
+          "fr": "___ Sie hier unterschreiben?",
+          "en": "Würden",
+          "ex": "Würden Sie hier unterschreiben?",
+          "exEn": "Would you sign here?",
+          "options": [
+            "Würdest",
+            "Würdet",
+            "Würde"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "possession-s-and-von",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+        "examples": [
+          {
+            "fr": "Das ist Mias Rad.",
+            "en": "That is Mia's bike.",
+            "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater."
+          },
+          {
+            "fr": "Der Schlüssel von meinem Vater ist hier.",
+            "en": "My father's key is here.",
+            "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lenas Bruder wohnt nebenan.",
+            "en": "Lena's brother lives next door.",
+            "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater."
+          }
+        ],
+        "commonMistake": "In ordinary German possessive names such as Mias in Mias Tasche are written without an apostrophe. Names ending in an s sound follow a different spelling pattern."
+      },
+      "items": [
+        {
+          "id": "possession-s-and-von.1",
+          "fr": "Das ist Mias Rad.",
+          "en": "That is Mia's bike.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Das ist Mias Rad.",
+          "exEn": "That is Mia's bike.",
+          "blank": "Mias",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.2",
+          "fr": "Der Schlüssel von meinem Vater ist hier.",
+          "en": "My father's key is here.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Der Schlüssel von meinem Vater ist hier.",
+          "exEn": "My father's key is here.",
+          "blank": "meinem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.3",
+          "fr": "Lenas Bruder wohnt nebenan.",
+          "en": "Lena's brother lives next door.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Lenas Bruder wohnt nebenan.",
+          "exEn": "Lena's brother lives next door.",
+          "blank": "Lenas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.4",
+          "fr": "Das Buch ist von meiner Tante.",
+          "en": "The book is from my aunt.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Das Buch ist von meiner Tante.",
+          "exEn": "The book is from my aunt.",
+          "blank": "meiner",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.5",
+          "fr": "Ich kenne Leos Schwester.",
+          "en": "I know Leo's sister.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Ich kenne Leos Schwester.",
+          "exEn": "I know Leo's sister.",
+          "blank": "Leos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.6",
+          "fr": "Die Tasche von der Lehrerin ist schwer.",
+          "en": "The teacher's bag is heavy.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Die Tasche von der Lehrerin ist schwer.",
+          "exEn": "The teacher's bag is heavy.",
+          "blank": "der",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.7",
+          "fr": "Emils Hund ist klein.",
+          "en": "Emil's dog is small.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Emils Hund ist klein.",
+          "exEn": "Emil's dog is small.",
+          "blank": "Emils",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.8",
+          "fr": "Das Haus von meinen Großeltern ist alt.",
+          "en": "My grandparents' house is old.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Das Haus von meinen Großeltern ist alt.",
+          "exEn": "My grandparents' house is old.",
+          "blank": "meinen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.9",
+          "fr": "Hier liegt Noras Heft.",
+          "en": "Nora's notebook is lying here.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Hier liegt Noras Heft.",
+          "exEn": "Nora's notebook is lying here.",
+          "blank": "Noras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possession-s-and-von.10",
+          "fr": "Das Bild von unserem Sohn hängt dort.",
+          "en": "The picture by our son is hanging there.",
+          "note": "A person's name can come before a noun with a possessive -s, as in Mias Rad. A von phrase after the noun also shows who owns it. Von takes the dative, which is visible in forms like meinem Vater.",
+          "ex": "Das Bild von unserem Sohn hängt dort.",
+          "exEn": "The picture by our son is hanging there.",
+          "blank": "unserem",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "possession-s-and-von.p1",
+          "fr": "Der Schlüssel von ___ Vater ist hier.",
+          "en": "meinem",
+          "ex": "Der Schlüssel von meinem Vater ist hier.",
+          "exEn": "My father's key is here.",
+          "options": [
+            "meinen",
+            "mein",
+            "meines"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "possession-s-and-von.p2",
+          "fr": "Das Haus von ___ Großeltern ist alt.",
+          "en": "meinen",
+          "ex": "Das Haus von meinen Großeltern ist alt.",
+          "exEn": "My grandparents' house is old.",
+          "options": [
+            "meine",
+            "meiner",
+            "meinem"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "possession-s-and-von.p3",
+          "fr": "Das Bild von ___ Sohn hängt dort.",
+          "en": "unserem",
+          "ex": "Das Bild von unserem Sohn hängt dort.",
+          "exEn": "The picture by our son is hanging there.",
+          "options": [
+            "unseren",
+            "unser",
+            "unsere"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "man-and-indefinite-pronouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+        "examples": [
+          {
+            "fr": "Hier darf man sitzen.",
+            "en": "People are allowed to sit here.",
+            "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything."
+          },
+          {
+            "fr": "Jemand hat geklopft.",
+            "en": "Someone knocked.",
+            "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Niemand kennt die Antwort.",
+            "en": "No one knows the answer.",
+            "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything."
+          }
+        ],
+        "commonMistake": "Man is a pronoun written with one n. Der Mann, the man, is a noun written with two."
+      },
+      "items": [
+        {
+          "id": "man-and-indefinite-pronouns.1",
+          "fr": "Hier darf man sitzen.",
+          "en": "People are allowed to sit here.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Hier darf man sitzen.",
+          "exEn": "People are allowed to sit here.",
+          "blank": "man",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.2",
+          "fr": "Jemand hat geklopft.",
+          "en": "Someone knocked.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Jemand hat geklopft.",
+          "exEn": "Someone knocked.",
+          "blank": "Jemand",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.3",
+          "fr": "Niemand kennt die Antwort.",
+          "en": "No one knows the answer.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Niemand kennt die Antwort.",
+          "exEn": "No one knows the answer.",
+          "blank": "Niemand",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.4",
+          "fr": "Ich möchte etwas trinken.",
+          "en": "I would like something to drink.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Ich möchte etwas trinken.",
+          "exEn": "I would like something to drink.",
+          "blank": "etwas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.5",
+          "fr": "Im Glas ist nichts mehr.",
+          "en": "There is nothing left in the glass.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Im Glas ist nichts mehr.",
+          "exEn": "There is nothing left in the glass.",
+          "blank": "nichts",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.6",
+          "fr": "Alles ist fertig.",
+          "en": "Everything is ready.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Alles ist fertig.",
+          "exEn": "Everything is ready.",
+          "blank": "Alles",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.7",
+          "fr": "Viele kommen mit.",
+          "en": "Many people are coming along.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Viele kommen mit.",
+          "exEn": "Many people are coming along.",
+          "blank": "Viele",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.8",
+          "fr": "So macht man das.",
+          "en": "That is how you do that.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "So macht man das.",
+          "exEn": "That is how you do that.",
+          "blank": "macht",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.9",
+          "fr": "Ist hier jemand?",
+          "en": "Is anyone here?",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Ist hier jemand?",
+          "exEn": "Is anyone here?",
+          "blank": "jemand",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "man-and-indefinite-pronouns.10",
+          "fr": "Man braucht eine Karte.",
+          "en": "You need a ticket.",
+          "note": "Use man with a third-person singular verb when you mean people in general. Jemand and niemand refer to a person, while etwas and nichts refer to a thing or an unspecified amount. Alles means everything.",
+          "ex": "Man braucht eine Karte.",
+          "exEn": "You need a ticket.",
+          "blank": "Man",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "man-and-indefinite-pronouns.p1",
+          "fr": "Niemand kennt die Antwort.",
+          "en": "No one knows the answer.",
+          "ex": "Niemand kennt die Antwort.",
+          "exEn": "No one knows the answer.",
+          "options": [
+            "Someone knows the answer.",
+            "Everyone knows the answer.",
+            "Several people know the answer."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "man-and-indefinite-pronouns.p2",
+          "fr": "Im Glas ist nichts mehr.",
+          "en": "There is nothing left in the glass.",
+          "ex": "Im Glas ist nichts mehr.",
+          "exEn": "There is nothing left in the glass.",
+          "options": [
+            "There is a little left in the glass.",
+            "The glass is full again.",
+            "Something is under the glass."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "man-and-indefinite-pronouns.p3",
+          "fr": "So ___ man das.",
+          "en": "macht",
+          "ex": "So macht man das.",
+          "exEn": "That is how you do that.",
+          "options": [
+            "machen",
+            "machst",
+            "mache"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "der-words-dieser-welcher-jeder",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+        "examples": [
+          {
+            "fr": "Dieser Hut gefällt mir.",
+            "en": "I like this hat.",
+            "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel."
+          },
+          {
+            "fr": "Welche Jacke passt besser?",
+            "en": "Which jacket fits better?",
+            "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich nehme diesen Mantel.",
+            "en": "I'll take this coat.",
+            "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel."
+          }
+        ],
+        "commonMistake": "Do not use the nominative masculine ending after a verb taking a masculine direct object. Compare dieser Mantel with Ich nehme diesen Mantel."
+      },
+      "items": [
+        {
+          "id": "der-words-dieser-welcher-jeder.1",
+          "fr": "Dieser Hut gefällt mir.",
+          "en": "I like this hat.",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Dieser Hut gefällt mir.",
+          "exEn": "I like this hat.",
+          "blank": "Dieser",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.2",
+          "fr": "Welche Jacke passt besser?",
+          "en": "Which jacket fits better?",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Welche Jacke passt besser?",
+          "exEn": "Which jacket fits better?",
+          "blank": "Welche",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.3",
+          "fr": "Ich nehme diesen Mantel.",
+          "en": "I'll take this coat.",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Ich nehme diesen Mantel.",
+          "exEn": "I'll take this coat.",
+          "blank": "diesen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.4",
+          "fr": "Mit diesem Zug kommen wir früher an.",
+          "en": "We arrive earlier on this train.",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Mit diesem Zug kommen wir früher an.",
+          "exEn": "We arrive earlier on this train.",
+          "blank": "diesem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.5",
+          "fr": "Jedes Kind bekommt einen Stift.",
+          "en": "Each child gets a pen.",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Jedes Kind bekommt einen Stift.",
+          "exEn": "Each child gets a pen.",
+          "blank": "Jedes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.6",
+          "fr": "Welchen Bus brauchen wir?",
+          "en": "Which bus do we need?",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Welchen Bus brauchen wir?",
+          "exEn": "Which bus do we need?",
+          "blank": "Welchen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.7",
+          "fr": "Diese Schuhe sind bequem.",
+          "en": "These shoes are comfortable.",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Diese Schuhe sind bequem.",
+          "exEn": "These shoes are comfortable.",
+          "blank": "Diese",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.8",
+          "fr": "An jedem Montag hat der Laden zu.",
+          "en": "The shop is closed every Monday.",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "An jedem Montag hat der Laden zu.",
+          "exEn": "The shop is closed every Monday.",
+          "blank": "jedem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.9",
+          "fr": "Welches Zimmer ist frei?",
+          "en": "Which room is available?",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Welches Zimmer ist frei?",
+          "exEn": "Which room is available?",
+          "blank": "Welches",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.10",
+          "fr": "Ich kenne diese Frau.",
+          "en": "I know this woman.",
+          "note": "Dieser points to a particular item, welcher asks which one, and jeder means every or each. Choose their endings as you would for der, die or das: dieser Mantel, diesen Mantel, mit diesem Mantel.",
+          "ex": "Ich kenne diese Frau.",
+          "exEn": "I know this woman.",
+          "blank": "diese",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "der-words-dieser-welcher-jeder.p1",
+          "fr": "Ich nehme ___ Mantel.",
+          "en": "diesen",
+          "ex": "Ich nehme diesen Mantel.",
+          "exEn": "I'll take this coat.",
+          "options": [
+            "dieser",
+            "diesem",
+            "dieses"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.p2",
+          "fr": "Mit ___ Zug kommen wir früher an.",
+          "en": "diesem",
+          "ex": "Mit diesem Zug kommen wir früher an.",
+          "exEn": "We arrive earlier on this train.",
+          "options": [
+            "diesen",
+            "dieser",
+            "dieses"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "der-words-dieser-welcher-jeder.p3",
+          "fr": "___ Zimmer ist frei?",
+          "en": "Welches",
+          "ex": "Welches Zimmer ist frei?",
+          "exEn": "Which room is available?",
+          "options": [
+            "Welcher",
+            "Welchen",
+            "Welchem"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "sondern-vs-aber",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+        "examples": [
+          {
+            "fr": "Ich nehme keinen Tee, sondern Wasser.",
+            "en": "I'll have water instead of tea.",
+            "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order."
+          },
+          {
+            "fr": "Das Zimmer ist klein, aber ruhig.",
+            "en": "The room is small but quiet.",
+            "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich gehe, denn mein Bus kommt.",
+            "en": "I'm leaving because my bus is coming.",
+            "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order."
+          }
+        ],
+        "commonMistake": "Look for a genuine replacement after a negative. Ich komme nicht heute, sondern morgen replaces one day with another."
+      },
+      "items": [
+        {
+          "id": "sondern-vs-aber.1",
+          "fr": "Ich nehme keinen Tee, sondern Wasser.",
+          "en": "I'll have water instead of tea.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Ich nehme keinen Tee, sondern Wasser.",
+          "exEn": "I'll have water instead of tea.",
+          "blank": "sondern",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.2",
+          "fr": "Das Zimmer ist klein, aber ruhig.",
+          "en": "The room is small but quiet.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Das Zimmer ist klein, aber ruhig.",
+          "exEn": "The room is small but quiet.",
+          "blank": "aber",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.3",
+          "fr": "Ich gehe, denn mein Bus kommt.",
+          "en": "I'm leaving because my bus is coming.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Ich gehe, denn mein Bus kommt.",
+          "exEn": "I'm leaving because my bus is coming.",
+          "blank": "denn",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.4",
+          "fr": "Wir wohnen nicht in Bonn, sondern in Köln.",
+          "en": "We live in Cologne, not Bonn.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Wir wohnen nicht in Bonn, sondern in Köln.",
+          "exEn": "We live in Cologne, not Bonn.",
+          "blank": "sondern",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.5",
+          "fr": "Er ist müde, aber er liest weiter.",
+          "en": "He is tired but keeps reading.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Er ist müde, aber er liest weiter.",
+          "exEn": "He is tired but keeps reading.",
+          "blank": "aber",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.6",
+          "fr": "Sie wartet, denn die Tür ist zu.",
+          "en": "She is waiting because the door is closed.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Sie wartet, denn die Tür ist zu.",
+          "exEn": "She is waiting because the door is closed.",
+          "blank": "denn",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.7",
+          "fr": "Das war nicht rot, sondern blau.",
+          "en": "That was blue rather than red.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Das war nicht rot, sondern blau.",
+          "exEn": "That was blue rather than red.",
+          "blank": "sondern",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.8",
+          "fr": "Es regnet, aber wir gehen spazieren.",
+          "en": "It is raining, but we are going for a walk.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Es regnet, aber wir gehen spazieren.",
+          "exEn": "It is raining, but we are going for a walk.",
+          "blank": "aber",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.9",
+          "fr": "Ich frage nach, denn ich verstehe das nicht.",
+          "en": "I ask for clarification because I don't understand.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Ich frage nach, denn ich verstehe das nicht.",
+          "exEn": "I ask for clarification because I don't understand.",
+          "blank": "denn",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "sondern-vs-aber.10",
+          "fr": "Nicht er, sondern sie hat den Schlüssel.",
+          "en": "She has the key, not him.",
+          "note": "Sondern replaces a first idea that has been explicitly denied. Aber adds a contrast without requiring a correction. Denn supplies a reason and keeps ordinary main-clause word order.",
+          "ex": "Nicht er, sondern sie hat den Schlüssel.",
+          "exEn": "She has the key, not him.",
+          "blank": "sondern",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "sondern-vs-aber.p1",
+          "fr": "Wir wohnen nicht in Bonn, ___ in Köln.",
+          "en": "sondern",
+          "ex": "Wir wohnen nicht in Bonn, sondern in Köln.",
+          "exEn": "We live in Cologne, not Bonn.",
+          "options": [
+            "denn",
+            "oder",
+            "weil"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "sondern-vs-aber.p2",
+          "fr": "Sie wartet, ___ die Tür ist zu.",
+          "en": "denn",
+          "ex": "Sie wartet, denn die Tür ist zu.",
+          "exEn": "She is waiting because the door is closed.",
+          "options": [
+            "weil",
+            "sondern",
+            "damit"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "sondern-vs-aber.p3",
+          "fr": "Nicht er, ___ sie hat den Schlüssel.",
+          "en": "sondern",
+          "ex": "Nicht er, sondern sie hat den Schlüssel.",
+          "exEn": "She has the key, not him.",
+          "options": [
+            "oder",
+            "denn",
+            "weil"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "noch-schon-erst-mehr",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+        "examples": [
+          {
+            "fr": "Der Laden ist noch offen.",
+            "en": "The shop is still open.",
+            "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation."
+          },
+          {
+            "fr": "Das Essen ist schon fertig.",
+            "en": "The food is already ready.",
+            "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Der Zug ist noch nicht da.",
+            "en": "The train isn't here yet.",
+            "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation."
+          }
+        ],
+        "commonMistake": "Do not swap noch nicht and nicht mehr. A shop that has not opened yet and one that is no longer open are different situations."
+      },
+      "items": [
+        {
+          "id": "noch-schon-erst-mehr.1",
+          "fr": "Der Laden ist noch offen.",
+          "en": "The shop is still open.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Der Laden ist noch offen.",
+          "exEn": "The shop is still open.",
+          "blank": "noch",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.2",
+          "fr": "Das Essen ist schon fertig.",
+          "en": "The food is already ready.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Das Essen ist schon fertig.",
+          "exEn": "The food is already ready.",
+          "blank": "schon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.3",
+          "fr": "Der Zug ist noch nicht da.",
+          "en": "The train isn't here yet.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Der Zug ist noch nicht da.",
+          "exEn": "The train isn't here yet.",
+          "blank": "noch nicht",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.4",
+          "fr": "Sie arbeitet nicht mehr hier.",
+          "en": "She no longer works here.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Sie arbeitet nicht mehr hier.",
+          "exEn": "She no longer works here.",
+          "blank": "nicht mehr",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.5",
+          "fr": "Wir fahren erst morgen.",
+          "en": "We aren't leaving until tomorrow.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Wir fahren erst morgen.",
+          "exEn": "We aren't leaving until tomorrow.",
+          "blank": "erst",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.6",
+          "fr": "Es ist erst sechs Uhr.",
+          "en": "It is only six o'clock so far.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Es ist erst sechs Uhr.",
+          "exEn": "It is only six o'clock so far.",
+          "blank": "erst",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.7",
+          "fr": "Ich habe noch kein Ticket.",
+          "en": "I don't have a ticket yet.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Ich habe noch kein Ticket.",
+          "exEn": "I don't have a ticket yet.",
+          "blank": "noch kein",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.8",
+          "fr": "Heute fährt kein Bus mehr.",
+          "en": "There are no more buses running today.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Heute fährt kein Bus mehr.",
+          "exEn": "There are no more buses running today.",
+          "blank": "mehr",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.9",
+          "fr": "Wir sind schon zu Hause.",
+          "en": "We are already at home.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Wir sind schon zu Hause.",
+          "exEn": "We are already at home.",
+          "blank": "schon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noch-schon-erst-mehr.10",
+          "fr": "Ich brauche nur einen Stift.",
+          "en": "I need just one pen.",
+          "note": "Schon means already and noch can mean still. Noch nicht marks something that has not happened yet, while nicht mehr marks something that has stopped. Erst can mean not until or only so far, measured against an expectation.",
+          "ex": "Ich brauche nur einen Stift.",
+          "exEn": "I need just one pen.",
+          "blank": "nur",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "noch-schon-erst-mehr.p1",
+          "fr": "Der Zug ist noch nicht da.",
+          "en": "The train isn't here yet.",
+          "ex": "Der Zug ist noch nicht da.",
+          "exEn": "The train isn't here yet.",
+          "options": [
+            "The train isn't here anymore.",
+            "The train is already here.",
+            "The train is still here."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "noch-schon-erst-mehr.p2",
+          "fr": "Sie arbeitet nicht mehr hier.",
+          "en": "She no longer works here.",
+          "ex": "Sie arbeitet nicht mehr hier.",
+          "exEn": "She no longer works here.",
+          "options": [
+            "She doesn't work here yet.",
+            "She still works here.",
+            "She already works here."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "noch-schon-erst-mehr.p3",
+          "fr": "Wir fahren erst morgen.",
+          "en": "We aren't leaving until tomorrow.",
+          "ex": "Wir fahren erst morgen.",
+          "exEn": "We aren't leaving until tomorrow.",
+          "options": [
+            "We are leaving today.",
+            "We left yesterday.",
+            "We are already back."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "quantity-and-measure-expressions",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+        "examples": [
+          {
+            "fr": "Wir brauchen zwei Kilo Äpfel.",
+            "en": "We need two kilos of apples.",
+            "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair."
+          },
+          {
+            "fr": "Ich kaufe eine Flasche Saft.",
+            "en": "I am buying a bottle of juice.",
+            "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ein Paar Schuhe steht hier.",
+            "en": "A pair of shoes stands here.",
+            "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair."
+          }
+        ],
+        "commonMistake": "Do not insert von between a unit and the food in ordinary quantity expressions. Zwei Kilo Kartoffeln is enough."
+      },
+      "items": [
+        {
+          "id": "quantity-and-measure-expressions.1",
+          "fr": "Wir brauchen zwei Kilo Äpfel.",
+          "en": "We need two kilos of apples.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Wir brauchen zwei Kilo Äpfel.",
+          "exEn": "We need two kilos of apples.",
+          "blank": "Kilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.2",
+          "fr": "Ich kaufe eine Flasche Saft.",
+          "en": "I am buying a bottle of juice.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Ich kaufe eine Flasche Saft.",
+          "exEn": "I am buying a bottle of juice.",
+          "blank": "Flasche",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.3",
+          "fr": "Ein Paar Schuhe steht hier.",
+          "en": "A pair of shoes stands here.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Ein Paar Schuhe steht hier.",
+          "exEn": "A pair of shoes stands here.",
+          "blank": "Paar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.4",
+          "fr": "Ich kaufe ein paar Äpfel.",
+          "en": "I'm buying a few apples.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Ich kaufe ein paar Äpfel.",
+          "exEn": "I'm buying a few apples.",
+          "blank": "paar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.5",
+          "fr": "Gib mir ein bisschen Salz.",
+          "en": "Give me a little salt.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Gib mir ein bisschen Salz.",
+          "exEn": "Give me a little salt.",
+          "blank": "bisschen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.6",
+          "fr": "Wir haben wenig Zeit.",
+          "en": "We have little time.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Wir haben wenig Zeit.",
+          "exEn": "We have little time.",
+          "blank": "wenig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.7",
+          "fr": "Viele Gäste sind schon da.",
+          "en": "Many guests are already here.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Viele Gäste sind schon da.",
+          "exEn": "Many guests are already here.",
+          "blank": "Viele",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.8",
+          "fr": "Das sind hundert Gramm Käse.",
+          "en": "That is one hundred grams of cheese.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Das sind hundert Gramm Käse.",
+          "exEn": "That is one hundred grams of cheese.",
+          "blank": "Gramm",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.9",
+          "fr": "Ich nehme drei Liter Milch.",
+          "en": "I'll take three liters of milk.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Ich nehme drei Liter Milch.",
+          "exEn": "I'll take three liters of milk.",
+          "blank": "Liter",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "quantity-and-measure-expressions.10",
+          "fr": "Wir warten schon mehrere Tage.",
+          "en": "We've been waiting several days.",
+          "note": "German commonly puts a unit or container directly before what it measures: ein Kilo Reis, eine Flasche Wasser. In many unit expressions the unit has no plural ending after a number. Compare ein paar for a few with ein Paar for a pair.",
+          "ex": "Wir warten schon mehrere Tage.",
+          "exEn": "We've been waiting several days.",
+          "blank": "mehrere",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "quantity-and-measure-expressions.p1",
+          "fr": "Ein Paar Schuhe steht hier.",
+          "en": "A pair of shoes stands here.",
+          "ex": "Ein Paar Schuhe steht hier.",
+          "exEn": "A pair of shoes stands here.",
+          "options": [
+            "A few pairs of shoes are here.",
+            "Many shoes are missing.",
+            "There is only one shoe here."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "quantity-and-measure-expressions.p2",
+          "fr": "Ich kaufe ein paar Äpfel.",
+          "en": "I'm buying a few apples.",
+          "ex": "Ich kaufe ein paar Äpfel.",
+          "exEn": "I'm buying a few apples.",
+          "options": [
+            "I'm buying exactly one pair of apples.",
+            "I'm selling all the apples.",
+            "I'm buying no apples."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "quantity-and-measure-expressions.p3",
+          "fr": "Ich nehme drei Liter Milch.",
+          "en": "I'll take three liters of milk.",
+          "ex": "Ich nehme drei Liter Milch.",
+          "exEn": "I'll take three liters of milk.",
+          "options": [
+            "I'll take three bottles of milk.",
+            "I'll take three glasses of milk.",
+            "I'll take three cartons of milk."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "adjectives-as-adverbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+        "examples": [
+          {
+            "fr": "Die Frau spricht langsam.",
+            "en": "The woman speaks slowly.",
+            "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens."
+          },
+          {
+            "fr": "Das Kind singt leise.",
+            "en": "The child sings quietly.",
+            "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Der langsame Zug hält überall.",
+            "en": "The slow train stops everywhere.",
+            "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens."
+          }
+        ],
+        "commonMistake": "English adds -ly to many adverbs. German does not add an adjective ending when the word describes the action rather than a noun."
+      },
+      "items": [
+        {
+          "id": "adjectives-as-adverbs.1",
+          "fr": "Die Frau spricht langsam.",
+          "en": "The woman speaks slowly.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Die Frau spricht langsam.",
+          "exEn": "The woman speaks slowly.",
+          "blank": "langsam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.2",
+          "fr": "Das Kind singt leise.",
+          "en": "The child sings quietly.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Das Kind singt leise.",
+          "exEn": "The child sings quietly.",
+          "blank": "leise",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.3",
+          "fr": "Der langsame Zug hält überall.",
+          "en": "The slow train stops everywhere.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Der langsame Zug hält überall.",
+          "exEn": "The slow train stops everywhere.",
+          "blank": "langsame",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.4",
+          "fr": "Wir arbeiten heute schnell.",
+          "en": "We are working quickly today.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Wir arbeiten heute schnell.",
+          "exEn": "We are working quickly today.",
+          "blank": "schnell",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.5",
+          "fr": "Er erklärt das gut.",
+          "en": "He explains that well.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Er erklärt das gut.",
+          "exEn": "He explains that well.",
+          "blank": "gut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.6",
+          "fr": "Ich gehe oft schwimmen.",
+          "en": "I often go swimming.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Ich gehe oft schwimmen.",
+          "exEn": "I often go swimming.",
+          "blank": "oft",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.7",
+          "fr": "Sie sitzt dort.",
+          "en": "She is sitting over there.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Sie sitzt dort.",
+          "exEn": "She is sitting over there.",
+          "blank": "dort",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.8",
+          "fr": "Wir essen manchmal draußen.",
+          "en": "We sometimes eat outside.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Wir essen manchmal draußen.",
+          "exEn": "We sometimes eat outside.",
+          "blank": "manchmal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.9",
+          "fr": "Der Mann fährt sehr vorsichtig.",
+          "en": "The man drives very carefully.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Der Mann fährt sehr vorsichtig.",
+          "exEn": "The man drives very carefully.",
+          "blank": "vorsichtig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjectives-as-adverbs.10",
+          "fr": "Anna kommt immer pünktlich.",
+          "en": "Anna always arrives on time.",
+          "note": "A German adjective can describe how somebody does something without an extra ending. Compare der langsame Bus with Der Bus fährt langsam. Other adverbs tell when, how often or where an action happens.",
+          "ex": "Anna kommt immer pünktlich.",
+          "exEn": "Anna always arrives on time.",
+          "blank": "immer",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjectives-as-adverbs.p1",
+          "fr": "Wir arbeiten heute ___.",
+          "en": "schnell",
+          "ex": "Wir arbeiten heute schnell.",
+          "exEn": "We are working quickly today.",
+          "options": [
+            "schnelle",
+            "schnellen",
+            "schnellerem"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "adjectives-as-adverbs.p2",
+          "fr": "Er erklärt das ___.",
+          "en": "gut",
+          "ex": "Er erklärt das gut.",
+          "exEn": "He explains that well.",
+          "options": [
+            "guter",
+            "gutes",
+            "guten"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "adjectives-as-adverbs.p3",
+          "fr": "Der Mann fährt sehr ___.",
+          "en": "vorsichtig",
+          "ex": "Der Mann fährt sehr vorsichtig.",
+          "exEn": "The man drives very carefully.",
+          "options": [
+            "vorsichtige",
+            "vorsichtigen",
+            "vorsichtigem"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+        "examples": [
+          {
+            "fr": "Die Milch ist im Angebot.",
+            "en": "The milk is on special offer.",
+            "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment."
+          },
+          {
+            "fr": "Haben Sie Kleingeld?",
+            "en": "Do you have small change?",
+            "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hier ist Ihr Wechselgeld.",
+            "en": "Here is your change.",
+            "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment."
+          }
+        ],
+        "commonMistake": "Do not confuse the price with the change. Preis is what the item costs, and Wechselgeld is money you get back."
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "Die Milch ist im Angebot.",
+          "en": "The milk is on special offer.",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Die Milch ist im Angebot.",
+          "exEn": "The milk is on special offer.",
+          "blank": "Angebot",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Haben Sie Kleingeld?",
+          "en": "Do you have small change?",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Haben Sie Kleingeld?",
+          "exEn": "Do you have small change?",
+          "blank": "Kleingeld",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Hier ist Ihr Wechselgeld.",
+          "en": "Here is your change.",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Hier ist Ihr Wechselgeld.",
+          "exEn": "Here is your change.",
+          "blank": "Wechselgeld",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "Der Preis steht am Regal.",
+          "en": "The price is shown on the shelf.",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Der Preis steht am Regal.",
+          "exEn": "The price is shown on the shelf.",
+          "blank": "Preis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "Wir brauchen eine Packung Reis.",
+          "en": "We need a packet of rice.",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Wir brauchen eine Packung Reis.",
+          "exEn": "We need a packet of rice.",
+          "blank": "Packung",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "Bitte heben Sie den Kassenbon auf.",
+          "en": "Please keep the till receipt.",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Bitte heben Sie den Kassenbon auf.",
+          "exEn": "Please keep the till receipt.",
+          "blank": "Kassenbon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Kann ich das umtauschen?",
+          "en": "Can I exchange that?",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Kann ich das umtauschen?",
+          "exEn": "Can I exchange that?",
+          "blank": "umtauschen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Ich bezahle an der Kasse.",
+          "en": "I pay at the checkout.",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Ich bezahle an der Kasse.",
+          "exEn": "I pay at the checkout.",
+          "blank": "Kasse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "Die Äpfel kosten zwei Euro pro Kilo.",
+          "en": "The apples cost two euros per kilo.",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Die Äpfel kosten zwei Euro pro Kilo.",
+          "exEn": "The apples cost two euros per kilo.",
+          "blank": "Kilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "Die Kundin zahlt mit Bargeld.",
+          "en": "The customer pays in cash.",
+          "note": "At a shop, look for words that tell you the quantity, the price, how to pay and whether you get a receipt or change. Ein Angebot can mean an offer or a special deal. Das Wechselgeld is the change returned after payment.",
+          "ex": "Die Kundin zahlt mit Bargeld.",
+          "exEn": "The customer pays in cash.",
+          "blank": "Bargeld",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "Der Preis steht am Regal.",
+          "en": "The price is shown on the shelf.",
+          "ex": "Der Preis steht am Regal.",
+          "exEn": "The price is shown on the shelf.",
+          "options": [
+            "We need a packet of rice.",
+            "Please keep the till receipt.",
+            "Can I exchange that?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "Kann ich das umtauschen?",
+          "en": "Can I exchange that?",
+          "ex": "Kann ich das umtauschen?",
+          "exEn": "Can I exchange that?",
+          "options": [
+            "Here is your change.",
+            "The milk is on special offer.",
+            "The apples cost two euros per kilo."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "Die Kundin zahlt mit Bargeld.",
+          "en": "The customer pays in cash.",
+          "ex": "Die Kundin zahlt mit Bargeld.",
+          "exEn": "The customer pays in cash.",
+          "options": [
+            "The price is shown on the shelf.",
+            "I pay at the checkout.",
+            "Do you have small change?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+        "examples": [
+          {
+            "fr": "Der Zug hat zehn Minuten Verspätung.",
+            "en": "The train is ten minutes late.",
+            "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled."
+          },
+          {
+            "fr": "Unser Anschluss wartet nicht.",
+            "en": "Our connecting service will not wait.",
+            "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Der Bus fällt heute aus.",
+            "en": "The bus is cancelled today.",
+            "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled."
+          }
+        ],
+        "commonMistake": "A departure can be late or cancelled. Hat Verspätung and fällt aus communicate different things to passengers."
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "Der Zug hat zehn Minuten Verspätung.",
+          "en": "The train is ten minutes late.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Der Zug hat zehn Minuten Verspätung.",
+          "exEn": "The train is ten minutes late.",
+          "blank": "Verspätung",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "Unser Anschluss wartet nicht.",
+          "en": "Our connecting service will not wait.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Unser Anschluss wartet nicht.",
+          "exEn": "Our connecting service will not wait.",
+          "blank": "Anschluss",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "Der Bus fällt heute aus.",
+          "en": "The bus is cancelled today.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Der Bus fällt heute aus.",
+          "exEn": "The bus is cancelled today.",
+          "blank": "fällt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "Bitte auf Gleis fünf umsteigen.",
+          "en": "Please change trains at track five.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Bitte auf Gleis fünf umsteigen.",
+          "exEn": "Please change trains at track five.",
+          "blank": "umsteigen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "Die Abfahrt ist um halb neun.",
+          "en": "Departure is at half past eight.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Die Abfahrt ist um halb neun.",
+          "exEn": "Departure is at half past eight.",
+          "blank": "Abfahrt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "Unsere Ankunft ist für zwölf Uhr geplant.",
+          "en": "Our arrival is scheduled for noon.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Unsere Ankunft ist für zwölf Uhr geplant.",
+          "exEn": "Our arrival is scheduled for noon.",
+          "blank": "Ankunft",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "Ich brauche eine Rückfahrkarte.",
+          "en": "I need a return ticket.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Ich brauche eine Rückfahrkarte.",
+          "exEn": "I need a return ticket.",
+          "blank": "Rückfahrkarte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Wo ist der Bahnsteig?",
+          "en": "Where is the platform?",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Wo ist der Bahnsteig?",
+          "exEn": "Where is the platform?",
+          "blank": "Bahnsteig",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "Der nächste Zug fährt direkt.",
+          "en": "The next train goes directly there.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Der nächste Zug fährt direkt.",
+          "exEn": "The next train goes directly there.",
+          "blank": "direkt",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Wir fahren mit der Straßenbahn.",
+          "en": "We are taking the tram.",
+          "note": "Travel notices name a departure time, track, connection or delay. An Umstieg is a change from one service to another. An Anschluss is a connecting service. Look at whether a train arrives, departs or is cancelled.",
+          "ex": "Wir fahren mit der Straßenbahn.",
+          "exEn": "We are taking the tram.",
+          "blank": "Straßenbahn",
+          "alts": [
+            "Strassenbahn"
+          ],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "Bitte auf Gleis fünf umsteigen.",
+          "en": "Please change trains at track five.",
+          "ex": "Bitte auf Gleis fünf umsteigen.",
+          "exEn": "Please change trains at track five.",
+          "options": [
+            "Departure is at half past eight.",
+            "Our arrival is scheduled for noon.",
+            "I need a return ticket."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "Ich brauche eine Rückfahrkarte.",
+          "en": "I need a return ticket.",
+          "ex": "Ich brauche eine Rückfahrkarte.",
+          "exEn": "I need a return ticket.",
+          "options": [
+            "The bus is cancelled today.",
+            "The train is ten minutes late.",
+            "The next train goes directly there."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "Wir fahren mit der Straßenbahn.",
+          "en": "We are taking the tram.",
+          "ex": "Wir fahren mit der Straßenbahn.",
+          "exEn": "We are taking the tram.",
+          "options": [
+            "Please change trains at track five.",
+            "Where is the platform?",
+            "Our connecting service will not wait."
           ],
           "mode": "recognition"
         }

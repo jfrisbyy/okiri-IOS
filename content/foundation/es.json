@@ -1378,12 +1378,12 @@
         },
         {
           "id": "ser-vs-estar.7",
-          "fr": "es de madera",
-          "en": "it's made of wood",
-          "note": "Ser de can describe what something is made of.",
-          "ex": "La mesa es de madera.",
-          "exEn": "The table is made of wood.",
-          "blank": "es",
+          "fr": "son amigos",
+          "en": "they are friends",
+          "note": "Use ser to identify the relationship between these people.",
+          "ex": "Luis y Juan son amigos.",
+          "exEn": "Luis and Juan are friends.",
+          "blank": "son",
           "alts": [],
           "testable": true
         },
@@ -5582,14 +5582,14 @@
         },
         {
           "id": "weather-vocab.p3",
-          "fr": "La lluvia cae cuando ___.",
+          "fr": "Caen gotas de agua del cielo. Ahora ___.",
           "en": "llueve",
-          "ex": "Hoy llueve en mi ciudad.",
-          "exEn": "It's raining in my city today.",
+          "ex": "Toma un paraguas: está lloviendo.",
+          "exEn": "Take an umbrella: it’s raining.",
           "options": [
             "nieva",
             "hace sol",
-            "hace calor"
+            "hiela"
           ]
         }
       ],
@@ -5745,7 +5745,7 @@
             "en la panadería",
             "en el parque"
           ],
-          "ask": "Where should the speaker go?"
+          "ask": "Where can the speaker buy the medicine?"
         },
         {
           "id": "places-town-vocab.p2",
@@ -7142,6 +7142,2698 @@
           "ex": "Un año tiene doce meses.",
           "exEn": "A year has twelve months.",
           "blank": "año",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "tapped-and-trilled-r",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
+        "examples": [
+          {
+            "fr": "Quiero ir, pero no puedo.",
+            "en": "I want to go, but I can't.",
+            "note": "A single r between vowels represents a tap here."
+          },
+          {
+            "fr": "Mi perro corre.",
+            "en": "My dog runs.",
+            "note": "The double rr between vowels indicates a trill."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Rosa viene hoy.",
+            "en": "Rosa is coming today.",
+            "note": "The r starts the word and is written only once."
+          }
+        ],
+        "commonMistake": "Do not write rr at the start of a word. Rosa begins with r even though its initial sound is a trill."
+      },
+      "probes": [
+        {
+          "id": "tapped-and-trilled-r.p1",
+          "fr": "Entre dos vocales",
+          "en": "perro",
+          "ex": "Veo un perro.",
+          "exEn": "I see a dog.",
+          "options": [
+            "pero",
+            "pera",
+            "cara"
+          ],
+          "ask": "Which spelling here indicates a trill between vowels?"
+        },
+        {
+          "id": "tapped-and-trilled-r.p2",
+          "fr": "Al principio de una palabra",
+          "en": "ropa",
+          "ex": "Mi ropa está limpia.",
+          "exEn": "My clothes are clean.",
+          "options": [
+            "pero",
+            "cara",
+            "pera"
+          ],
+          "ask": "Which word begins with the trill written as one r?"
+        },
+        {
+          "id": "tapped-and-trilled-r.p3",
+          "fr": "pero / perro",
+          "en": "a tap versus a trill",
+          "ex": "Pero no tengo perro.",
+          "exEn": "But I don't have a dog.",
+          "options": [
+            "a different first vowel",
+            "a silent first letter",
+            "an extra syllable in pero"
+          ],
+          "ask": "What distinguishes the consonants in these two words?"
+        }
+      ],
+      "items": [
+        {
+          "id": "tapped-and-trilled-r.1",
+          "fr": "Quiero ir, pero no puedo.",
+          "en": "I want to go, but I can't.",
+          "note": "A single r between vowels represents a tap here.",
+          "ex": "Quiero ir, pero no puedo.",
+          "exEn": "I want to go, but I can't.",
+          "blank": "pero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.2",
+          "fr": "Mi perro corre.",
+          "en": "My dog runs.",
+          "note": "The double rr between vowels indicates a trill.",
+          "ex": "Mi perro corre.",
+          "exEn": "My dog runs.",
+          "blank": "perro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.3",
+          "fr": "Rosa viene hoy.",
+          "en": "Rosa is coming today.",
+          "note": "The r starts the word and is written only once.",
+          "ex": "Rosa viene hoy.",
+          "exEn": "Rosa is coming today.",
+          "blank": "Rosa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.4",
+          "fr": "La pera está madura.",
+          "en": "The pear is ripe.",
+          "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
+          "ex": "La pera está madura.",
+          "exEn": "The pear is ripe.",
+          "blank": "pera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.5",
+          "fr": "Lava la ropa.",
+          "en": "Wash the clothes.",
+          "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
+          "ex": "Lava la ropa.",
+          "exEn": "Wash the clothes.",
+          "blank": "ropa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.6",
+          "fr": "El carro es rojo.",
+          "en": "The car is red.",
+          "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
+          "ex": "El carro es rojo.",
+          "exEn": "The car is red.",
+          "blank": "carro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.7",
+          "fr": "Me duele la cara.",
+          "en": "My face hurts.",
+          "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
+          "ex": "Me duele la cara.",
+          "exEn": "My face hurts.",
+          "blank": "cara",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.8",
+          "fr": "La torre es alta.",
+          "en": "The tower is tall.",
+          "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
+          "ex": "La torre es alta.",
+          "exEn": "The tower is tall.",
+          "blank": "torre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.9",
+          "fr": "El coro canta.",
+          "en": "The choir is singing.",
+          "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
+          "ex": "El coro canta.",
+          "exEn": "The choir is singing.",
+          "blank": "coro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tapped-and-trilled-r.10",
+          "fr": "El río está cerca.",
+          "en": "The river is nearby.",
+          "note": "Between vowels, one written r and two written rr can distinguish words, as in pero and perro. The single r in pero is a tap; the rr in perro is a trill. At the start of a word, the trill is spelled with one r.",
+          "ex": "El río está cerca.",
+          "exEn": "The river is nearby.",
+          "blank": "río",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "b-v-merger",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
+        "examples": [
+          {
+            "fr": "Mi vaso está vacío.",
+            "en": "My glass is empty.",
+            "note": "Vaso is written with v even though its initial consonant sounds like that of beso."
+          },
+          {
+            "fr": "Me dio un beso.",
+            "en": "She gave me a kiss.",
+            "note": "Beso begins with b."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El tubo es largo.",
+            "en": "The tube is long.",
+            "note": "The noun tubo means tube; tuvo is a past-tense verb."
+          }
+        ],
+        "commonMistake": "Do not imitate an English v to mark a Spanish v. Learn the spelling of each word with a short example."
+      },
+      "probes": [
+        {
+          "id": "b-v-merger.p1",
+          "fr": "Ayer ___ una idea. (had)",
+          "en": "tuvo",
+          "ex": "Ayer tuvo una idea.",
+          "exEn": "She had an idea yesterday.",
+          "options": [
+            "tubo",
+            "vaso",
+            "vaca"
+          ]
+        },
+        {
+          "id": "b-v-merger.p2",
+          "fr": "Compró un ___ de metal. (tube)",
+          "en": "tubo",
+          "ex": "Compró un tubo de metal.",
+          "exEn": "He bought a metal tube.",
+          "options": [
+            "tuvo",
+            "beso",
+            "vela"
+          ]
+        },
+        {
+          "id": "b-v-merger.p3",
+          "fr": "tuvo / tubo",
+          "en": "spelling and meaning",
+          "ex": "El tubo tuvo un problema.",
+          "exEn": "There was a problem with the tube.",
+          "options": [
+            "a different initial consonant",
+            "a different vowel in the first syllable",
+            "a different number of syllables"
+          ],
+          "ask": "In the target variety, what distinguishes these words?"
+        }
+      ],
+      "items": [
+        {
+          "id": "b-v-merger.1",
+          "fr": "Mi vaso está vacío.",
+          "en": "My glass is empty.",
+          "note": "Vaso is written with v even though its initial consonant sounds like that of beso.",
+          "ex": "Mi vaso está vacío.",
+          "exEn": "My glass is empty.",
+          "blank": "vaso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.2",
+          "fr": "Me dio un beso.",
+          "en": "She gave me a kiss.",
+          "note": "Beso begins with b.",
+          "ex": "Me dio un beso.",
+          "exEn": "She gave me a kiss.",
+          "blank": "beso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.3",
+          "fr": "El tubo es largo.",
+          "en": "The tube is long.",
+          "note": "The noun tubo means tube; tuvo is a past-tense verb.",
+          "ex": "El tubo es largo.",
+          "exEn": "The tube is long.",
+          "blank": "tubo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.4",
+          "fr": "Ayer tuvo fiebre.",
+          "en": "Yesterday he had a fever.",
+          "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
+          "ex": "Ayer tuvo fiebre.",
+          "exEn": "Yesterday he had a fever.",
+          "blank": "tuvo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.5",
+          "fr": "Vamos en barco.",
+          "en": "We're going by boat.",
+          "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
+          "ex": "Vamos en barco.",
+          "exEn": "We're going by boat.",
+          "blank": "barco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.6",
+          "fr": "La vaca come pasto.",
+          "en": "The cow eats grass.",
+          "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
+          "ex": "La vaca come pasto.",
+          "exEn": "The cow eats grass.",
+          "blank": "vaca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.7",
+          "fr": "Vuelvo el viernes.",
+          "en": "I come back on Friday.",
+          "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
+          "ex": "Vuelvo el viernes.",
+          "exEn": "I come back on Friday.",
+          "blank": "viernes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.8",
+          "fr": "Mi bebé duerme.",
+          "en": "My baby is asleep.",
+          "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
+          "ex": "Mi bebé duerme.",
+          "exEn": "My baby is asleep.",
+          "blank": "bebé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.9",
+          "fr": "La bolsa está llena.",
+          "en": "The bag is full.",
+          "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
+          "ex": "La bolsa está llena.",
+          "exEn": "The bag is full.",
+          "blank": "bolsa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "b-v-merger.10",
+          "fr": "¿Tienes una vela?",
+          "en": "Do you have a candle?",
+          "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
+          "ex": "¿Tienes una vela?",
+          "exEn": "Do you have a candle?",
+          "blank": "vela",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "seseo-and-distincion",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
+        "examples": [
+          {
+            "fr": "La cena está lista.",
+            "en": "Dinner is ready.",
+            "note": "The c before e has the s sound in the Latin American model."
+          },
+          {
+            "fr": "Cierra la bolsa azul.",
+            "en": "Close the blue bag.",
+            "note": "Under seseo, the z in azul has the s sound."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La casa tiene patio.",
+            "en": "The house has a patio.",
+            "note": "Casa is spelled with s in both varieties."
+          }
+        ],
+        "commonMistake": "A word you hear with the Spanish th sound can be the same word you learned with s. Keep its conventional spelling."
+      },
+      "probes": [
+        {
+          "id": "seseo-and-distincion.p1",
+          "fr": "cena",
+          "en": "the s sound",
+          "ex": "Cenamos a las ocho.",
+          "exEn": "We eat dinner at eight.",
+          "options": [
+            "the k sound",
+            "the ch sound",
+            "the m sound"
+          ],
+          "ask": "What sound starts this word in the Latin American teaching model?"
+        },
+        {
+          "id": "seseo-and-distincion.p2",
+          "fr": "azul",
+          "en": "a variety with distinción",
+          "ex": "El cielo es azul.",
+          "exEn": "The sky is blue.",
+          "options": [
+            "a different color",
+            "a plural noun",
+            "a silent z"
+          ],
+          "ask": "What can it indicate if the z sounds like the th in English thin?"
+        },
+        {
+          "id": "seseo-and-distincion.p3",
+          "fr": "c ante i",
+          "en": "cine",
+          "ex": "Hoy voy al cine.",
+          "exEn": "I'm going to the movies today.",
+          "options": [
+            "cama",
+            "cosa",
+            "cuna"
+          ],
+          "ask": "Which word contains soft c before i?"
+        }
+      ],
+      "items": [
+        {
+          "id": "seseo-and-distincion.1",
+          "fr": "La cena está lista.",
+          "en": "Dinner is ready.",
+          "note": "The c before e has the s sound in the Latin American model.",
+          "ex": "La cena está lista.",
+          "exEn": "Dinner is ready.",
+          "blank": "cena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.2",
+          "fr": "Cierra la bolsa azul.",
+          "en": "Close the blue bag.",
+          "note": "Under seseo, the z in azul has the s sound.",
+          "ex": "Cierra la bolsa azul.",
+          "exEn": "Close the blue bag.",
+          "blank": "azul",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.3",
+          "fr": "La casa tiene patio.",
+          "en": "The house has a patio.",
+          "note": "Casa is spelled with s in both varieties.",
+          "ex": "La casa tiene patio.",
+          "exEn": "The house has a patio.",
+          "blank": "casa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.4",
+          "fr": "Veo cinco mesas.",
+          "en": "I see five tables.",
+          "note": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
+          "ex": "Veo cinco mesas.",
+          "exEn": "I see five tables.",
+          "blank": "cinco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.5",
+          "fr": "La taza tiene café.",
+          "en": "The cup has coffee in it.",
+          "note": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
+          "ex": "La taza tiene café.",
+          "exEn": "The cup has coffee in it.",
+          "blank": "taza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.6",
+          "fr": "Mi cita es hoy.",
+          "en": "My appointment is today.",
+          "note": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
+          "ex": "Mi cita es hoy.",
+          "exEn": "My appointment is today.",
+          "blank": "cita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.7",
+          "fr": "Busca la sal.",
+          "en": "Look for the salt.",
+          "note": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
+          "ex": "Busca la sal.",
+          "exEn": "Look for the salt.",
+          "blank": "sal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.8",
+          "fr": "Primero cruzamos la plaza.",
+          "en": "First we cross the square.",
+          "note": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
+          "ex": "Primero cruzamos la plaza.",
+          "exEn": "First we cross the square.",
+          "blank": "plaza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.9",
+          "fr": "Quiero una cereza.",
+          "en": "I want a cherry.",
+          "note": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
+          "ex": "Quiero una cereza.",
+          "exEn": "I want a cherry.",
+          "blank": "cereza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "seseo-and-distincion.10",
+          "fr": "El sol ya salió.",
+          "en": "The sun has already come out.",
+          "note": "Most Latin American speakers pronounce s, z, and c before e or i with the same s sound. In parts of Spain, z and soft c have a different sound, like the th in English thin. Both pronunciations belong to established varieties.",
+          "ex": "El sol ya salió.",
+          "exEn": "The sun has already come out.",
+          "blank": "sol",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "yeismo-variety",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
+        "examples": [
+          {
+            "fr": "Llevo dos bolsas.",
+            "en": "I'm carrying two bags.",
+            "note": "Initial ll is one consonant sound in llevo."
+          },
+          {
+            "fr": "Yo vivo al sur.",
+            "en": "I live in the south.",
+            "note": "Initial y shares that sound under yeísmo."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La calle está vacía.",
+            "en": "The street is empty.",
+            "note": "The two written l's form ll."
+          }
+        ],
+        "commonMistake": "A different local pronunciation of ll or y does not change the spelling or turn a familiar word into a different word."
+      },
+      "probes": [
+        {
+          "id": "yeismo-variety.p1",
+          "fr": "yo / llave",
+          "en": "the same consonant sound",
+          "ex": "Yo tengo la llave.",
+          "exEn": "I have the key.",
+          "options": [
+            "two silent letters",
+            "an initial k in llave",
+            "an initial m in yo"
+          ],
+          "ask": "Under yeísmo, what do the initial consonants share?"
+        },
+        {
+          "id": "yeismo-variety.p2",
+          "fr": "Con esto abro la puerta.",
+          "en": "llave",
+          "ex": "Busca la llave.",
+          "exEn": "Look for the key.",
+          "options": [
+            "yave",
+            "jave",
+            "chave"
+          ],
+          "ask": "Which is the standard spelling of the Spanish word for key?"
+        },
+        {
+          "id": "yeismo-variety.p3",
+          "fr": "calle",
+          "en": "street",
+          "ex": "Estamos en la calle.",
+          "exEn": "We're on the street.",
+          "options": [
+            "chair",
+            "key",
+            "rain"
+          ],
+          "ask": "If a Rioplatense speaker uses a sh-like sound here, what does the word mean?"
+        }
+      ],
+      "items": [
+        {
+          "id": "yeismo-variety.1",
+          "fr": "Llevo dos bolsas.",
+          "en": "I'm carrying two bags.",
+          "note": "Initial ll is one consonant sound in llevo.",
+          "ex": "Llevo dos bolsas.",
+          "exEn": "I'm carrying two bags.",
+          "blank": "Llevo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.2",
+          "fr": "Yo vivo al sur.",
+          "en": "I live in the south.",
+          "note": "Initial y shares that sound under yeísmo.",
+          "ex": "Yo vivo al sur.",
+          "exEn": "I live in the south.",
+          "blank": "Yo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.3",
+          "fr": "La calle está vacía.",
+          "en": "The street is empty.",
+          "note": "The two written l's form ll.",
+          "ex": "La calle está vacía.",
+          "exEn": "The street is empty.",
+          "blank": "calle",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.4",
+          "fr": "Ayer llovió mucho.",
+          "en": "It rained a lot yesterday.",
+          "note": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
+          "ex": "Ayer llovió mucho.",
+          "exEn": "It rained a lot yesterday.",
+          "blank": "llovió",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.5",
+          "fr": "El pollo está listo.",
+          "en": "The chicken is ready.",
+          "note": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
+          "ex": "El pollo está listo.",
+          "exEn": "The chicken is ready.",
+          "blank": "pollo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.6",
+          "fr": "¿Dónde está la llave?",
+          "en": "Where is the key?",
+          "note": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
+          "ex": "¿Dónde está la llave?",
+          "exEn": "Where is the key?",
+          "blank": "llave",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.7",
+          "fr": "Me llamo Sara.",
+          "en": "My name is Sara.",
+          "note": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
+          "ex": "Me llamo Sara.",
+          "exEn": "My name is Sara.",
+          "blank": "llamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.8",
+          "fr": "La silla está rota.",
+          "en": "The chair is broken.",
+          "note": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
+          "ex": "La silla está rota.",
+          "exEn": "The chair is broken.",
+          "blank": "silla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.9",
+          "fr": "Ya tengo todo.",
+          "en": "I have everything now.",
+          "note": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
+          "ex": "Ya tengo todo.",
+          "exEn": "I have everything now.",
+          "blank": "Ya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yeismo-variety.10",
+          "fr": "Veo una llama.",
+          "en": "I see a llama.",
+          "note": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
+          "ex": "Veo una llama.",
+          "exEn": "I see a llama.",
+          "blank": "llama",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "stress-and-written-accent",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
+        "examples": [
+          {
+            "fr": "Mi papá está aquí.",
+            "en": "My dad is here.",
+            "note": "The written accent marks final stress."
+          },
+          {
+            "fr": "Quiero otra papa.",
+            "en": "I want another potato.",
+            "note": "Papa has no written accent and is stressed on its first syllable."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El árbol es pequeño.",
+            "en": "The tree is small.",
+            "note": "Árbol ends in l but has first-syllable stress."
+          }
+        ],
+        "commonMistake": "Changing the accent can change the meaning. Papá means dad, whereas papa can mean potato."
+      },
+      "probes": [
+        {
+          "id": "stress-and-written-accent.p1",
+          "fr": "Mi padre",
+          "en": "papá",
+          "ex": "Mi papá se llama Luis.",
+          "exEn": "My dad's name is Luis.",
+          "options": [
+            "papa",
+            "papel",
+            "paso"
+          ],
+          "ask": "Which word means dad?"
+        },
+        {
+          "id": "stress-and-written-accent.p2",
+          "fr": "café",
+          "en": "fé",
+          "ex": "Quiero café.",
+          "exEn": "I want coffee.",
+          "options": [
+            "ca",
+            "both equally",
+            "neither"
+          ],
+          "ask": "Which syllable is stressed?"
+        },
+        {
+          "id": "stress-and-written-accent.p3",
+          "fr": "Tiene hojas y ramas.",
+          "en": "árbol",
+          "ex": "Mira ese árbol.",
+          "exEn": "Look at that tree.",
+          "options": [
+            "arból",
+            "arbol",
+            "árból"
+          ],
+          "ask": "Which spelling means tree?"
+        }
+      ],
+      "items": [
+        {
+          "id": "stress-and-written-accent.1",
+          "fr": "Mi papá está aquí.",
+          "en": "My dad is here.",
+          "note": "The written accent marks final stress.",
+          "ex": "Mi papá está aquí.",
+          "exEn": "My dad is here.",
+          "blank": "papá",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.2",
+          "fr": "Quiero otra papa.",
+          "en": "I want another potato.",
+          "note": "Papa has no written accent and is stressed on its first syllable.",
+          "ex": "Quiero otra papa.",
+          "exEn": "I want another potato.",
+          "blank": "papa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.3",
+          "fr": "El árbol es pequeño.",
+          "en": "The tree is small.",
+          "note": "Árbol ends in l but has first-syllable stress.",
+          "ex": "El árbol es pequeño.",
+          "exEn": "The tree is small.",
+          "blank": "árbol",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.4",
+          "fr": "Tomo café solo.",
+          "en": "I drink black coffee.",
+          "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
+          "ex": "Tomo café solo.",
+          "exEn": "I drink black coffee.",
+          "blank": "café",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.5",
+          "fr": "Llevo un lápiz rojo.",
+          "en": "I'm carrying a red pencil.",
+          "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
+          "ex": "Llevo un lápiz rojo.",
+          "exEn": "I'm carrying a red pencil.",
+          "blank": "lápiz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.6",
+          "fr": "El hotel es caro.",
+          "en": "The hotel is expensive.",
+          "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
+          "ex": "El hotel es caro.",
+          "exEn": "The hotel is expensive.",
+          "blank": "hotel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.7",
+          "fr": "Vivo en un pueblo.",
+          "en": "I live in a town.",
+          "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
+          "ex": "Vivo en un pueblo.",
+          "exEn": "I live in a town.",
+          "blank": "pueblo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.8",
+          "fr": "Necesito un teléfono.",
+          "en": "I need a telephone.",
+          "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
+          "ex": "Necesito un teléfono.",
+          "exEn": "I need a telephone.",
+          "blank": "teléfono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.9",
+          "fr": "Mi mamá lee.",
+          "en": "My mom reads.",
+          "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
+          "ex": "Mi mamá lee.",
+          "exEn": "My mom reads.",
+          "blank": "mamá",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stress-and-written-accent.10",
+          "fr": "Compró pan hoy.",
+          "en": "He bought bread today.",
+          "note": "Without an accent mark, words ending in a vowel, n or s are normally stressed on the next-to-last syllable. Other consonant endings normally take final stress. A written accent shows a different stress when needed and can distinguish some short words.",
+          "ex": "Compró pan hoy.",
+          "exEn": "He bought bread today.",
+          "blank": "Compró",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "inverted-question-exclamation-marks",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+        "examples": [
+          {
+            "fr": "¿Cómo te llamas?",
+            "en": "What's your name?",
+            "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts."
+          },
+          {
+            "fr": "¡Qué bien!",
+            "en": "That's great!",
+            "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ana, ¿tienes tiempo?",
+            "en": "Ana, do you have time?",
+            "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts."
+          }
+        ],
+        "commonMistake": "An opening question mark does not have to be the first character in a sentence: Ana, ¿vienes mañana?"
+      },
+      "probes": [
+        {
+          "id": "inverted-question-exclamation-marks.p1",
+          "fr": "Vienes hoy",
+          "en": "¿",
+          "ex": "¿Vienes hoy?",
+          "exEn": "Are you coming today?",
+          "options": [
+            "¡",
+            "!",
+            "?"
+          ],
+          "ask": "Which sign belongs at the beginning when making this a direct question?"
+        },
+        {
+          "id": "inverted-question-exclamation-marks.p2",
+          "fr": "Qué bonito",
+          "en": "¡",
+          "ex": "¡Qué bonito!",
+          "exEn": "How lovely!",
+          "options": [
+            "¿",
+            "?",
+            "!"
+          ],
+          "ask": "Which sign belongs at the beginning when making this an exclamation?"
+        },
+        {
+          "id": "inverted-question-exclamation-marks.p3",
+          "fr": "Preguntar la hora",
+          "en": "¿Qué hora es?",
+          "ex": "¿Qué hora es?",
+          "exEn": "What time is it?",
+          "options": [
+            "¡Qué hora es!",
+            "Qué hora es.",
+            "Qué hora es,"
+          ],
+          "ask": "Which punctuation asks for the time?"
+        }
+      ],
+      "items": [
+        {
+          "id": "inverted-question-exclamation-marks.1",
+          "fr": "¿Cómo te llamas?",
+          "en": "What's your name?",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "¿Cómo te llamas?",
+          "exEn": "What's your name?",
+          "blank": "Cómo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.2",
+          "fr": "¡Qué bien!",
+          "en": "That's great!",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "¡Qué bien!",
+          "exEn": "That's great!",
+          "blank": "Qué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.3",
+          "fr": "Ana, ¿tienes tiempo?",
+          "en": "Ana, do you have time?",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "Ana, ¿tienes tiempo?",
+          "exEn": "Ana, do you have time?",
+          "blank": "tienes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.4",
+          "fr": "¿Vas a salir?",
+          "en": "Are you going out?",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "¿Vas a salir?",
+          "exEn": "Are you going out?",
+          "blank": "Vas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.5",
+          "fr": "¡Muchas gracias!",
+          "en": "Thank you very much!",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "¡Muchas gracias!",
+          "exEn": "Thank you very much!",
+          "blank": "Muchas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.6",
+          "fr": "Pero ¿dónde está mi llave?",
+          "en": "But where is my key?",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "Pero ¿dónde está mi llave?",
+          "exEn": "But where is my key?",
+          "blank": "dónde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.7",
+          "fr": "¿A qué hora abre?",
+          "en": "What time does it open?",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "¿A qué hora abre?",
+          "exEn": "What time does it open?",
+          "blank": "hora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.8",
+          "fr": "¡Feliz cumpleaños!",
+          "en": "Happy birthday!",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "¡Feliz cumpleaños!",
+          "exEn": "Happy birthday!",
+          "blank": "Feliz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.9",
+          "fr": "¿Nos vemos mañana?",
+          "en": "Shall we meet tomorrow?",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "¿Nos vemos mañana?",
+          "exEn": "Shall we meet tomorrow?",
+          "blank": "mañana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "inverted-question-exclamation-marks.10",
+          "fr": "¡Qué sorpresa!",
+          "en": "What a surprise!",
+          "note": "Spanish puts an opening ¿ before a direct question and a closing ? at the end. Exclamations use ¡ and !. When only part of a sentence is a question, put the opening sign exactly where the question starts.",
+          "ex": "¡Qué sorpresa!",
+          "exEn": "What a surprise!",
+          "blank": "sorpresa",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+        "examples": [
+          {
+            "fr": "Ana se escribe a, ene, a.",
+            "en": "Ana is spelled A, N, A.",
+            "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot."
+          },
+          {
+            "fr": "Mi nombre lleva eñe.",
+            "en": "My name contains the letter ñ.",
+            "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Punto com.",
+            "en": "Dot com.",
+            "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot."
+          }
+        ],
+        "commonMistake": "The name of the letter y can be ye or i griega. Both names can refer to the same letter."
+      },
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "fr": "ñ",
+          "en": "eñe",
+          "ex": "España lleva eñe.",
+          "exEn": "España contains the letter ñ.",
+          "options": [
+            "ene",
+            "eme",
+            "ele"
+          ],
+          "ask": "What is this letter called?"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "fr": "Una dirección de correo",
+          "en": "arroba",
+          "ex": "Escribo la arroba.",
+          "exEn": "I'm writing the at sign.",
+          "options": [
+            "punto",
+            "hache",
+            "erre"
+          ],
+          "ask": "What is the Spanish name of the @ symbol?"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "fr": "eme",
+          "en": "m",
+          "ex": "Mi nombre comienza con eme.",
+          "exEn": "My name starts with M.",
+          "options": [
+            "n",
+            "ñ",
+            "l"
+          ],
+          "ask": "Which letter has this name?"
+        }
+      ],
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "Ana se escribe a, ene, a.",
+          "en": "Ana is spelled A, N, A.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "Ana se escribe a, ene, a.",
+          "exEn": "Ana is spelled A, N, A.",
+          "blank": "ene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "Mi nombre lleva eñe.",
+          "en": "My name contains the letter ñ.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "Mi nombre lleva eñe.",
+          "exEn": "My name contains the letter ñ.",
+          "blank": "eñe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "Punto com.",
+          "en": "Dot com.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "Punto com.",
+          "exEn": "Dot com.",
+          "blank": "Punto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "Mi apellido empieza con be.",
+          "en": "My last name begins with B.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "Mi apellido empieza con be.",
+          "exEn": "My last name begins with B.",
+          "blank": "be",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "Sara termina en a.",
+          "en": "Sara ends in A.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "Sara termina en a.",
+          "exEn": "Sara ends in A.",
+          "blank": "a",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "¿Con hache o sin hache?",
+          "en": "With H or without H?",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "¿Con hache o sin hache?",
+          "exEn": "With H or without H?",
+          "blank": "hache o sin hache",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "La letra eme va primero.",
+          "en": "The letter M goes first.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "La letra eme va primero.",
+          "exEn": "The letter M goes first.",
+          "blank": "eme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "Es una ele, no una erre.",
+          "en": "It's an L, not an R.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "Es una ele, no una erre.",
+          "exEn": "It's an L, not an R.",
+          "blank": "ele",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "Escriba una arroba.",
+          "en": "Write an at sign.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "Escriba una arroba.",
+          "exEn": "Write an at sign.",
+          "blank": "arroba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "Digo la letra ce.",
+          "en": "I'm saying the letter C.",
+          "note": "To spell a name aloud, say se escribe and give the letter names one at a time. Ñ is a separate letter called eñe. For contact details, arroba names the at sign in an email address and punto names the dot.",
+          "ex": "Digo la letra ce.",
+          "exEn": "I'm saying the letter C.",
+          "blank": "ce",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+        "examples": [
+          {
+            "fr": "Tienes tiempo.",
+            "en": "You have time.",
+            "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region."
+          },
+          {
+            "fr": "¿Tienes tiempo?",
+            "en": "Do you have time?",
+            "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Viene mañana.",
+            "en": "She's coming tomorrow.",
+            "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region."
+          }
+        ],
+        "commonMistake": "A question such as ¿Tienes tiempo? needs neither do nor a new Spanish verb. The words can stay the same as in Tienes tiempo."
+      },
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "fr": "Sí o no",
+          "en": "¿Tienes agua?",
+          "ex": "¿Tienes agua?",
+          "exEn": "Do you have water?",
+          "options": [
+            "Tengo agua.",
+            "Necesito agua.",
+            "Traigo agua."
+          ],
+          "ask": "Which option asks a yes-or-no question?"
+        },
+        {
+          "id": "question-intonation.p2",
+          "fr": "Vienes hoy. / ¿Vienes hoy?",
+          "en": "the punctuation",
+          "ex": "¿Vienes hoy?",
+          "exEn": "Are you coming today?",
+          "options": [
+            "the verb ending",
+            "the subject",
+            "the word order"
+          ],
+          "ask": "What distinguishes these two written utterances?"
+        },
+        {
+          "id": "question-intonation.p3",
+          "fr": "Una afirmación",
+          "en": "Trabajas mañana.",
+          "ex": "Trabajas mañana.",
+          "exEn": "You work tomorrow.",
+          "options": [
+            "¿Trabajas mañana?",
+            "¿Cuándo trabajas?",
+            "¿Dónde trabajas?"
+          ],
+          "ask": "Which option makes a statement?"
+        }
+      ],
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Tienes tiempo.",
+          "en": "You have time.",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "Tienes tiempo.",
+          "exEn": "You have time.",
+          "blank": "Tienes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "¿Tienes tiempo?",
+          "en": "Do you have time?",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "¿Tienes tiempo?",
+          "exEn": "Do you have time?",
+          "blank": "Tienes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "Viene mañana.",
+          "en": "She's coming tomorrow.",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "Viene mañana.",
+          "exEn": "She's coming tomorrow.",
+          "blank": "Viene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "¿Viene mañana?",
+          "en": "Is she coming tomorrow?",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "¿Viene mañana?",
+          "exEn": "Is she coming tomorrow?",
+          "blank": "Viene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "Hay café.",
+          "en": "There's coffee.",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "Hay café.",
+          "exEn": "There's coffee.",
+          "blank": "Hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "¿Hay café?",
+          "en": "Is there coffee?",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "¿Hay café?",
+          "exEn": "Is there coffee?",
+          "blank": "Hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "Trabajas aquí.",
+          "en": "You work here.",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "Trabajas aquí.",
+          "exEn": "You work here.",
+          "blank": "Trabajas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "¿Trabajas aquí?",
+          "en": "Do you work here?",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "¿Trabajas aquí?",
+          "exEn": "Do you work here?",
+          "blank": "Trabajas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "Abren hoy.",
+          "en": "They open today.",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "Abren hoy.",
+          "exEn": "They open today.",
+          "blank": "Abren",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "¿Abren hoy?",
+          "en": "Are they open today?",
+          "note": "A yes-or-no question can use exactly the same word order as a statement. When speaking, the intonation signals the question. When reading, look for the opening and closing question marks. Listen to the whole phrase because natural question melodies vary by region.",
+          "ex": "¿Abren hoy?",
+          "exEn": "Are they open today?",
+          "blank": "Abren",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+        "examples": [
+          {
+            "fr": "Me llamo Elena.",
+            "en": "My name is Elena.",
+            "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo."
+          },
+          {
+            "fr": "Soy Pablo.",
+            "en": "I'm Pablo.",
+            "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Soy de Quito.",
+            "en": "I'm from Quito.",
+            "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo."
+          }
+        ],
+        "commonMistake": "Me llamo Ana and soy Ana are alternatives. Do not put soy in front of me llamo."
+      },
+      "probes": [
+        {
+          "id": "introducing-yourself.p1",
+          "fr": "Me ___ Mateo. (my name is)",
+          "en": "llamo",
+          "ex": "Me llamo Mateo.",
+          "exEn": "My name is Mateo.",
+          "options": [
+            "llamas",
+            "llaman",
+            "llama"
+          ]
+        },
+        {
+          "id": "introducing-yourself.p2",
+          "fr": "Soy ___ Perú. (origin)",
+          "en": "de",
+          "ex": "Soy de Perú.",
+          "exEn": "I'm from Peru.",
+          "options": [
+            "con",
+            "en",
+            "hasta"
+          ]
+        },
+        {
+          "id": "introducing-yourself.p3",
+          "fr": "___ dieciséis años. (I am sixteen)",
+          "en": "Tengo",
+          "ex": "Tengo dieciséis años.",
+          "exEn": "I am sixteen years old.",
+          "options": [
+            "Soy",
+            "Estoy",
+            "Hay"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "introducing-yourself.1",
+          "fr": "Me llamo Elena.",
+          "en": "My name is Elena.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Me llamo Elena.",
+          "exEn": "My name is Elena.",
+          "blank": "llamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.2",
+          "fr": "Soy Pablo.",
+          "en": "I'm Pablo.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Soy Pablo.",
+          "exEn": "I'm Pablo.",
+          "blank": "Soy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.3",
+          "fr": "Soy de Quito.",
+          "en": "I'm from Quito.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Soy de Quito.",
+          "exEn": "I'm from Quito.",
+          "blank": "de",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.4",
+          "fr": "Vivo en Bogotá.",
+          "en": "I live in Bogotá.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Vivo en Bogotá.",
+          "exEn": "I live in Bogotá.",
+          "blank": "en",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.5",
+          "fr": "Tengo dieciocho años.",
+          "en": "I'm eighteen years old.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Tengo dieciocho años.",
+          "exEn": "I'm eighteen years old.",
+          "blank": "Tengo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.6",
+          "fr": "Mi apellido es Mora.",
+          "en": "My last name is Mora.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Mi apellido es Mora.",
+          "exEn": "My last name is Mora.",
+          "blank": "apellido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.7",
+          "fr": "Hablo español e inglés.",
+          "en": "I speak Spanish and English.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Hablo español e inglés.",
+          "exEn": "I speak Spanish and English.",
+          "blank": "Hablo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.8",
+          "fr": "Estudio en Lima.",
+          "en": "I study in Lima.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Estudio en Lima.",
+          "exEn": "I study in Lima.",
+          "blank": "Estudio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.9",
+          "fr": "Mucho gusto, soy Rosa.",
+          "en": "Nice to meet you, I'm Rosa.",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "Mucho gusto, soy Rosa.",
+          "exEn": "Nice to meet you, I'm Rosa.",
+          "blank": "gusto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.10",
+          "fr": "¿Y tú, cómo te llamas?",
+          "en": "And you, what's your name?",
+          "note": "Introduce yourself with me llamo or soy plus your name. Use soy de for your origin and vivo en for your present home. Give your age with tengo and name a language with hablo.",
+          "ex": "¿Y tú, cómo te llamas?",
+          "exEn": "And you, what's your name?",
+          "blank": "llamas",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "likes-and-dislikes",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+        "examples": [
+          {
+            "fr": "Me gusta caminar.",
+            "en": "I like walking.",
+            "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear."
+          },
+          {
+            "fr": "No me gusta correr.",
+            "en": "I don't like running.",
+            "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A mí también me gusta bailar.",
+            "en": "I like dancing too.",
+            "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear."
+          }
+        ],
+        "commonMistake": "If your friend says No me gusta and you also dislike it, use tampoco, not también."
+      },
+      "probes": [
+        {
+          "id": "likes-and-dislikes.p1",
+          "fr": "«No me gusta el té». Tú también lo rechazas: «A mí ___».",
+          "en": "tampoco",
+          "ex": "A mí tampoco me gusta el té.",
+          "exEn": "I don't like tea either.",
+          "options": [
+            "también",
+            "sí",
+            "mucho"
+          ]
+        },
+        {
+          "id": "likes-and-dislikes.p2",
+          "fr": "«Me gusta bailar». Tú estás de acuerdo: «A mí ___».",
+          "en": "también",
+          "ex": "A mí también me gusta bailar.",
+          "exEn": "I like dancing too.",
+          "options": [
+            "tampoco",
+            "no",
+            "nunca"
+          ]
+        },
+        {
+          "id": "likes-and-dislikes.p3",
+          "fr": "Me ___ los deportes. (I like sports)",
+          "en": "gustan",
+          "ex": "Me gustan los deportes.",
+          "exEn": "I like sports.",
+          "options": [
+            "gusta",
+            "gusto",
+            "gustamos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "likes-and-dislikes.1",
+          "fr": "Me gusta caminar.",
+          "en": "I like walking.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "Me gusta caminar.",
+          "exEn": "I like walking.",
+          "blank": "caminar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.2",
+          "fr": "No me gusta correr.",
+          "en": "I don't like running.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "No me gusta correr.",
+          "exEn": "I don't like running.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.3",
+          "fr": "A mí también me gusta bailar.",
+          "en": "I like dancing too.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "A mí también me gusta bailar.",
+          "exEn": "I like dancing too.",
+          "blank": "también",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.4",
+          "fr": "A mí tampoco me gusta el ruido.",
+          "en": "I don't like noise either.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "A mí tampoco me gusta el ruido.",
+          "exEn": "I don't like noise either.",
+          "blank": "tampoco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.5",
+          "fr": "Me encanta nadar.",
+          "en": "I love swimming.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "Me encanta nadar.",
+          "exEn": "I love swimming.",
+          "blank": "encanta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.6",
+          "fr": "Prefiero el café.",
+          "en": "I prefer coffee.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "Prefiero el café.",
+          "exEn": "I prefer coffee.",
+          "blank": "Prefiero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.7",
+          "fr": "No me gustan esas películas.",
+          "en": "I don't like those movies.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "No me gustan esas películas.",
+          "exEn": "I don't like those movies.",
+          "blank": "gustan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.8",
+          "fr": "¿Te gusta viajar?",
+          "en": "Do you like traveling?",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "¿Te gusta viajar?",
+          "exEn": "Do you like traveling?",
+          "blank": "gusta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.9",
+          "fr": "A mí sí me gusta el frío.",
+          "en": "I do like the cold.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "A mí sí me gusta el frío.",
+          "exEn": "I do like the cold.",
+          "blank": "sí",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.10",
+          "fr": "A mí no me gusta ese juego.",
+          "en": "I don't like that game.",
+          "note": "Use me gusta with a thing or activity you like. To agree with someone who likes it, say a mí también. To agree with a negative statement, say a mí tampoco. For disagreement, a mí sí or a mí no makes the contrast clear.",
+          "ex": "A mí no me gusta ese juego.",
+          "exEn": "I don't like that game.",
+          "blank": "no",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "everyday-transactions",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+        "examples": [
+          {
+            "fr": "Quisiera un vaso de agua.",
+            "en": "I'd like a glass of water.",
+            "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay."
+          },
+          {
+            "fr": "¿Me trae la carta, por favor?",
+            "en": "Could you bring me the menu, please?",
+            "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Cuánto cuestan esas naranjas?",
+            "en": "How much do those oranges cost?",
+            "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay."
+          }
+        ],
+        "commonMistake": "Addressing staff as usted uses a third-person verb form: ¿Me puede ayudar? Use the plural verb when the things being priced are plural."
+      },
+      "probes": [
+        {
+          "id": "everyday-transactions.p1",
+          "fr": "¿Cuánto ___ estos zapatos?",
+          "en": "cuestan",
+          "ex": "¿Cuánto cuestan estos zapatos?",
+          "exEn": "How much do these shoes cost?",
+          "options": [
+            "cuesta",
+            "cuesto",
+            "costar"
+          ]
+        },
+        {
+          "id": "everyday-transactions.p2",
+          "fr": "Quiero pagar en ___. (cash)",
+          "en": "efectivo",
+          "ex": "Puedo pagar en efectivo.",
+          "exEn": "I can pay cash.",
+          "options": [
+            "tarjeta",
+            "cuenta",
+            "mesa"
+          ]
+        },
+        {
+          "id": "everyday-transactions.p3",
+          "fr": "La ___, por favor. (the bill in a restaurant)",
+          "en": "cuenta",
+          "ex": "Nos trae la cuenta, por favor.",
+          "exEn": "Please bring us the bill.",
+          "options": [
+            "cama",
+            "tienda",
+            "calle"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "everyday-transactions.1",
+          "fr": "Quisiera un vaso de agua.",
+          "en": "I'd like a glass of water.",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "Quisiera un vaso de agua.",
+          "exEn": "I'd like a glass of water.",
+          "blank": "Quisiera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.2",
+          "fr": "¿Me trae la carta, por favor?",
+          "en": "Could you bring me the menu, please?",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "¿Me trae la carta, por favor?",
+          "exEn": "Could you bring me the menu, please?",
+          "blank": "carta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.3",
+          "fr": "¿Cuánto cuestan esas naranjas?",
+          "en": "How much do those oranges cost?",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "¿Cuánto cuestan esas naranjas?",
+          "exEn": "How much do those oranges cost?",
+          "blank": "cuestan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.4",
+          "fr": "¿Puedo pagar con tarjeta?",
+          "en": "Can I pay by card?",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "¿Puedo pagar con tarjeta?",
+          "exEn": "Can I pay by card?",
+          "blank": "tarjeta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.5",
+          "fr": "Pago en efectivo.",
+          "en": "I pay in cash.",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "Pago en efectivo.",
+          "exEn": "I pay in cash.",
+          "blank": "efectivo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.6",
+          "fr": "¿Tiene una mesa libre?",
+          "en": "Do you have a free table?",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "¿Tiene una mesa libre?",
+          "exEn": "Do you have a free table?",
+          "blank": "Tiene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.7",
+          "fr": "Eso es todo, gracias.",
+          "en": "That's all, thank you.",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "Eso es todo, gracias.",
+          "exEn": "That's all, thank you.",
+          "blank": "todo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.8",
+          "fr": "Quiero medio kilo de queso.",
+          "en": "I want half a kilo of cheese.",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "Quiero medio kilo de queso.",
+          "exEn": "I want half a kilo of cheese.",
+          "blank": "medio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.9",
+          "fr": "Para llevar, por favor.",
+          "en": "To go, please.",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "Para llevar, por favor.",
+          "exEn": "To go, please.",
+          "blank": "llevar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.10",
+          "fr": "¿Me da un recibo?",
+          "en": "Could you give me a receipt?",
+          "note": "To order politely, use quisiera or ask ¿Me trae…? To ask the price, say ¿Cuánto cuesta? for one thing or ¿Cuánto cuestan? for several. Afterward, ask for la cuenta and say how you want to pay.",
+          "ex": "¿Me da un recibo?",
+          "exEn": "Could you give me a receipt?",
+          "blank": "recibo",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "simple-online-posts",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+        "examples": [
+          {
+            "fr": "Me gusta este video.",
+            "en": "I like this video.",
+            "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests."
+          },
+          {
+            "fr": "Hoy estudio en casa.",
+            "en": "Today I'm studying at home.",
+            "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mi segundo apellido es Gil.",
+            "en": "My second family name is Gil.",
+            "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests."
+          }
+        ],
+        "commonMistake": "Fecha de nacimiento asks for your birth date, not today's date. Some forms provide a separate space for each family name."
+      },
+      "probes": [
+        {
+          "id": "simple-online-posts.p1",
+          "fr": "En una ficha, «apellido» pide un nombre de ___.",
+          "en": "familia",
+          "ex": "Mi apellido es Luna.",
+          "exEn": "My last name is Luna.",
+          "options": [
+            "ciudad",
+            "calle",
+            "comida"
+          ]
+        },
+        {
+          "id": "simple-online-posts.p2",
+          "fr": "«Fecha de ___» pregunta cuándo naciste.",
+          "en": "nacimiento",
+          "ex": "Escribe tu fecha de nacimiento.",
+          "exEn": "Write your date of birth.",
+          "options": [
+            "mensaje",
+            "correo",
+            "nombre"
+          ]
+        },
+        {
+          "id": "simple-online-posts.p3",
+          "fr": "Con formato día/mes, «04/03» es el cuatro de ___.",
+          "en": "marzo",
+          "ex": "Mi cita es el cuatro de marzo.",
+          "exEn": "My appointment is March fourth.",
+          "options": [
+            "abril",
+            "enero",
+            "mayo"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "simple-online-posts.1",
+          "fr": "Me gusta este video.",
+          "en": "I like this video.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Me gusta este video.",
+          "exEn": "I like this video.",
+          "blank": "video",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.2",
+          "fr": "Hoy estudio en casa.",
+          "en": "Today I'm studying at home.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Hoy estudio en casa.",
+          "exEn": "Today I'm studying at home.",
+          "blank": "Hoy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.3",
+          "fr": "Mi segundo apellido es Gil.",
+          "en": "My second family name is Gil.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Mi segundo apellido es Gil.",
+          "exEn": "My second family name is Gil.",
+          "blank": "segundo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.4",
+          "fr": "Escribe tu nombre aquí.",
+          "en": "Write your given name here.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Escribe tu nombre aquí.",
+          "exEn": "Write your given name here.",
+          "blank": "nombre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.5",
+          "fr": "Este es mi correo electrónico.",
+          "en": "This is my email address.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Este es mi correo electrónico.",
+          "exEn": "This is my email address.",
+          "blank": "correo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.6",
+          "fr": "Gracias por la foto.",
+          "en": "Thanks for the photo.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Gracias por la foto.",
+          "exEn": "Thanks for the photo.",
+          "blank": "foto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.7",
+          "fr": "Muy buena idea.",
+          "en": "Very good idea.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Muy buena idea.",
+          "exEn": "Very good idea.",
+          "blank": "idea",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.8",
+          "fr": "Publico un mensaje corto.",
+          "en": "I post a short message.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Publico un mensaje corto.",
+          "exEn": "I post a short message.",
+          "blank": "mensaje",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.9",
+          "fr": "Mi fecha de nacimiento está mal.",
+          "en": "My date of birth is wrong.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Mi fecha de nacimiento está mal.",
+          "exEn": "My date of birth is wrong.",
+          "blank": "nacimiento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.10",
+          "fr": "Leo los comentarios.",
+          "en": "I read the comments.",
+          "note": "Keep a short post to one clear message about an activity or preference. On a form, nombre asks for your given name and apellido for your family name. Copy the fields and date order exactly as the form requests.",
+          "ex": "Leo los comentarios.",
+          "exEn": "I read the comments.",
+          "blank": "comentarios",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "relaying-simple-information",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+        "examples": [
+          {
+            "fr": "El museo abre a las diez.",
+            "en": "The museum opens at ten.",
+            "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place."
+          },
+          {
+            "fr": "La entrada cuesta cinco pesos.",
+            "en": "Admission costs five pesos.",
+            "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La reunión es en la sala dos.",
+            "en": "The meeting is in room two.",
+            "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place."
+          }
+        ],
+        "commonMistake": "A time after a las is not a price. To relay the detail, first decide what the number on the notice describes."
+      },
+      "probes": [
+        {
+          "id": "relaying-simple-information.p1",
+          "fr": "Aviso: «Abre: 11:00». Abre a las ___.",
+          "en": "once",
+          "ex": "La tienda abre a las once.",
+          "exEn": "The shop opens at eleven.",
+          "options": [
+            "diez",
+            "doce",
+            "nueve"
+          ]
+        },
+        {
+          "id": "relaying-simple-information.p2",
+          "fr": "Aviso: «Entrada: 6 pesos». La entrada cuesta ___ pesos.",
+          "en": "seis",
+          "ex": "La entrada cuesta seis pesos.",
+          "exEn": "Admission costs six pesos.",
+          "options": [
+            "siete",
+            "cinco",
+            "diez"
+          ]
+        },
+        {
+          "id": "relaying-simple-information.p3",
+          "fr": "Aviso: «Salida: martes». Sale el ___.",
+          "en": "martes",
+          "ex": "El tren sale el martes.",
+          "exEn": "The train leaves on Tuesday.",
+          "options": [
+            "lunes",
+            "miércoles",
+            "domingo"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "relaying-simple-information.1",
+          "fr": "El museo abre a las diez.",
+          "en": "The museum opens at ten.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "El museo abre a las diez.",
+          "exEn": "The museum opens at ten.",
+          "blank": "diez",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.2",
+          "fr": "La entrada cuesta cinco pesos.",
+          "en": "Admission costs five pesos.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "La entrada cuesta cinco pesos.",
+          "exEn": "Admission costs five pesos.",
+          "blank": "cinco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.3",
+          "fr": "La reunión es en la sala dos.",
+          "en": "The meeting is in room two.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "La reunión es en la sala dos.",
+          "exEn": "The meeting is in room two.",
+          "blank": "dos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.4",
+          "fr": "Dice que hoy está cerrado.",
+          "en": "It says it's closed today.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "Dice que hoy está cerrado.",
+          "exEn": "It says it's closed today.",
+          "blank": "cerrado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.5",
+          "fr": "El tren sale a las nueve.",
+          "en": "The train leaves at nine.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "El tren sale a las nueve.",
+          "exEn": "The train leaves at nine.",
+          "blank": "nueve",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.6",
+          "fr": "La parada está en la calle Sol.",
+          "en": "The stop is on Sol Street.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "La parada está en la calle Sol.",
+          "exEn": "The stop is on Sol Street.",
+          "blank": "Sol",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.7",
+          "fr": "El concierto es el lunes.",
+          "en": "The concert is on Monday.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "El concierto es el lunes.",
+          "exEn": "The concert is on Monday.",
+          "blank": "lunes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.8",
+          "fr": "El menú cuesta ocho pesos.",
+          "en": "The set meal costs eight pesos.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "El menú cuesta ocho pesos.",
+          "exEn": "The set meal costs eight pesos.",
+          "blank": "ocho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.9",
+          "fr": "La clase empieza a la una.",
+          "en": "The class starts at one.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "La clase empieza a la una.",
+          "exEn": "The class starts at one.",
+          "blank": "una",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.10",
+          "fr": "El aviso dice entrada libre.",
+          "en": "The notice says free admission.",
+          "note": "When passing on a sign or a notice, keep the important detail unchanged. Say abre a las for an opening time, cuesta for a price or está en for a location. Check that the listener receives the original number or place.",
+          "ex": "El aviso dice entrada libre.",
+          "exEn": "The notice says free admission.",
+          "blank": "libre",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "greetings-politeness",
+      "category": "register",
+      "level": "A1",
+      "teaching": {
+        "rule": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+        "examples": [
+          {
+            "fr": "Buenos días, señora.",
+            "en": "Good morning, ma'am.",
+            "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention."
+          },
+          {
+            "fr": "Buenas tardes, doctor.",
+            "en": "Good afternoon, doctor.",
+            "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Buenas noches, nos vemos mañana.",
+            "en": "Good night, see you tomorrow.",
+            "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention."
+          }
+        ],
+        "commonMistake": "Buenas noches can be a greeting or a farewell. Which one it is depends on whether someone has just arrived or is leaving."
+      },
+      "probes": [
+        {
+          "id": "greetings-politeness.p1",
+          "fr": "Al llegar por la mañana: «Buenos ___».",
+          "en": "días",
+          "ex": "Buenos días a todos.",
+          "exEn": "Good morning, everyone.",
+          "options": [
+            "noches",
+            "tardes",
+            "mañanas"
+          ]
+        },
+        {
+          "id": "greetings-politeness.p2",
+          "fr": "Una respuesta a «Gracias» es «De ___».",
+          "en": "nada",
+          "ex": "De nada, Ana.",
+          "exEn": "You're welcome, Ana.",
+          "options": [
+            "días",
+            "noche",
+            "mañana"
+          ]
+        },
+        {
+          "id": "greetings-politeness.p3",
+          "fr": "Para llamar la atención de un desconocido: «___, ¿tiene hora?»",
+          "en": "Disculpe",
+          "ex": "Disculpe, ¿tiene hora?",
+          "exEn": "Excuse me, do you have the time?",
+          "options": [
+            "Adiós",
+            "Buenas",
+            "Hasta"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "greetings-politeness.1",
+          "fr": "Buenos días, señora.",
+          "en": "Good morning, ma'am.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Buenos días, señora.",
+          "exEn": "Good morning, ma'am.",
+          "blank": "Buenos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.2",
+          "fr": "Buenas tardes, doctor.",
+          "en": "Good afternoon, doctor.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Buenas tardes, doctor.",
+          "exEn": "Good afternoon, doctor.",
+          "blank": "tardes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.3",
+          "fr": "Buenas noches, nos vemos mañana.",
+          "en": "Good night, see you tomorrow.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Buenas noches, nos vemos mañana.",
+          "exEn": "Good night, see you tomorrow.",
+          "blank": "noches",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.4",
+          "fr": "Hola, Luis.",
+          "en": "Hi, Luis.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Hola, Luis.",
+          "exEn": "Hi, Luis.",
+          "blank": "Hola",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.5",
+          "fr": "Gracias por su ayuda.",
+          "en": "Thank you for your help.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Gracias por su ayuda.",
+          "exEn": "Thank you for your help.",
+          "blank": "Gracias",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.6",
+          "fr": "De nada, con gusto.",
+          "en": "You're welcome, my pleasure.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "De nada, con gusto.",
+          "exEn": "You're welcome, my pleasure.",
+          "blank": "nada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.7",
+          "fr": "Disculpe, ¿tiene un minuto?",
+          "en": "Excuse me, do you have a minute?",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Disculpe, ¿tiene un minuto?",
+          "exEn": "Excuse me, do you have a minute?",
+          "blank": "Disculpe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.8",
+          "fr": "Lo siento mucho.",
+          "en": "I'm very sorry.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Lo siento mucho.",
+          "exEn": "I'm very sorry.",
+          "blank": "siento",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.9",
+          "fr": "Hasta mañana, Ana.",
+          "en": "Until tomorrow, Ana.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Hasta mañana, Ana.",
+          "exEn": "Until tomorrow, Ana.",
+          "blank": "mañana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.10",
+          "fr": "Mucho gusto en conocerla.",
+          "en": "Nice to meet you, ma'am.",
+          "note": "Choose a greeting that fits the time and the situation. Buenos días, buenas tardes and buenas noches cover common parts of the day. Gracias thanks someone, de nada answers a thank-you and disculpe politely gets someone's attention.",
+          "ex": "Mucho gusto en conocerla.",
+          "exEn": "Nice to meet you, ma'am.",
+          "blank": "gusto",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "tu-usted-ustedes",
+      "category": "register",
+      "level": "A1",
+      "teaching": {
+        "rule": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+        "examples": [
+          {
+            "fr": "¿Quieres sentarte, Luis?",
+            "en": "Would you like to sit down, Luis?",
+            "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another."
+          },
+          {
+            "fr": "¿Quiere sentarse, señora?",
+            "en": "Would you like to sit down, ma'am?",
+            "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Quieren sentarse, señoras?",
+            "en": "Would you ladies like to sit down?",
+            "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another."
+          }
+        ],
+        "commonMistake": "Usted is singular and takes a third-person singular verb. Ustedes is plural. Do not pair ustedes with the tú ending."
+      },
+      "probes": [
+        {
+          "id": "tu-usted-ustedes.p1",
+          "fr": "Ustedes ___ aquí. (work)",
+          "en": "trabajan",
+          "ex": "Ustedes trabajan aquí.",
+          "exEn": "You all work here.",
+          "options": [
+            "trabajas",
+            "trabaja",
+            "trabajo"
+          ]
+        },
+        {
+          "id": "tu-usted-ustedes.p2",
+          "fr": "Señora, ¿cómo ___ llama usted?",
+          "en": "se",
+          "ex": "Señora, ¿cómo se llama usted?",
+          "exEn": "Ma'am, what is your name?",
+          "options": [
+            "te",
+            "me",
+            "nos"
+          ]
+        },
+        {
+          "id": "tu-usted-ustedes.p3",
+          "fr": "A un amigo de tú: «¿___ venir?» (want)",
+          "en": "Quieres",
+          "ex": "Luis, ¿quieres venir?",
+          "exEn": "Luis, do you want to come?",
+          "options": [
+            "Quiere",
+            "Quieren",
+            "Queremos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "tu-usted-ustedes.1",
+          "fr": "¿Quieres sentarte, Luis?",
+          "en": "Would you like to sit down, Luis?",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Quieres sentarte, Luis?",
+          "exEn": "Would you like to sit down, Luis?",
+          "blank": "Quieres",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.2",
+          "fr": "¿Quiere sentarse, señora?",
+          "en": "Would you like to sit down, ma'am?",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Quiere sentarse, señora?",
+          "exEn": "Would you like to sit down, ma'am?",
+          "blank": "Quiere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.3",
+          "fr": "¿Quieren sentarse, señoras?",
+          "en": "Would you ladies like to sit down?",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Quieren sentarse, señoras?",
+          "exEn": "Would you ladies like to sit down?",
+          "blank": "Quieren",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.4",
+          "fr": "¿Tú estudias aquí?",
+          "en": "Do you study here? (informal)",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Tú estudias aquí?",
+          "exEn": "Do you study here? (informal)",
+          "blank": "estudias",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.5",
+          "fr": "¿Usted trabaja aquí?",
+          "en": "Do you work here? (formal)",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Usted trabaja aquí?",
+          "exEn": "Do you work here? (formal)",
+          "blank": "trabaja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.6",
+          "fr": "¿Ustedes viven cerca?",
+          "en": "Do you all live nearby?",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Ustedes viven cerca?",
+          "exEn": "Do you all live nearby?",
+          "blank": "viven",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.7",
+          "fr": "¿Cómo se llama usted?",
+          "en": "What is your name? (formal)",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Cómo se llama usted?",
+          "exEn": "What is your name? (formal)",
+          "blank": "se llama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.8",
+          "fr": "¿Cómo te llamas tú?",
+          "en": "What is your name? (informal)",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Cómo te llamas tú?",
+          "exEn": "What is your name? (informal)",
+          "blank": "te llamas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.9",
+          "fr": "¿Les gusta el café a ustedes?",
+          "en": "Do you all like coffee?",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "¿Les gusta el café a ustedes?",
+          "exEn": "Do you all like coffee?",
+          "blank": "Les",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-usted-ustedes.10",
+          "fr": "Pase, por favor.",
+          "en": "Please come in. (formal singular)",
+          "note": "Tú commonly addresses one friend. Usted can show formality or respectful distance. For a group, the Latin American model uses ustedes with a plural verb. Local usage varies, so follow how people address one another.",
+          "ex": "Pase, por favor.",
+          "exEn": "Please come in. (formal singular)",
+          "blank": "Pase",
           "alts": [],
           "testable": true
         }

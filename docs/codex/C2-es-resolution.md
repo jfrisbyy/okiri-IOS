@@ -18,3 +18,7 @@ Source for the pedagogy findings: reviewed 810a41c (20 of 103 mapped A1/A2 skill
 | B: possessive-adjectives.p1 | Preserved the two-key and owner context; the distractors include alternatives in both number and possessor. |
 
 Source map and usage notes have the immutable pin in content/foundation/_maps/es.md. English teaching explanations and original target-language examples are AI-authored and their scoped review status is recorded here. Per-token empirical frequency ranks remain a separate input.
+
+On the a0355c9 pedagogy increment, places-town-vocab.p1 now asks where the medicine can be purchased, matching en la farmacia. Weather-vocab.p3 describes drops of water falling from the sky. Five-vowels and other text pronunciation probes exercise awareness of spelling and sound contrasts; auditory discrimination and spoken production remain unassessed without audio.
+
+Frequency supplement at a0355c9: replaced incidental madera in ser-vs-estar.7 with amigos. Corpus uncertainty and unresolved high-ranked incidental forms remain open for the batch.

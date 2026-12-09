@@ -22,7 +22,7 @@
 
 ## Next step
 
-Continue Spanish A1 from demonstratives. German and Italian writers own their separate drafts. Keep early drafts out of release admission pending independent review.
+Continue Spanish A2 from preterito-indefinido-regular. German and Italian writers own their separate drafts. Keep early drafts out of release admission pending independent review.
 
 ## Commit log
 
@@ -33,3 +33,5 @@ Continue Spanish A1 from demonstratives. German and Italian writers own their se
 - es: 20 structurally checked A1 skills at this draft checkpoint.
 - de: 30 structurally checked A1 skills at this draft checkpoint.
 - it: 10 structurally checked A1 skills at this draft checkpoint.
+
+- Spanish A1 reached 55/55 in the full structural validator; listening, independent editorial coverage and word-band review are tracked separately.

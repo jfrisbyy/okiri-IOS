@@ -1,0 +1,18 @@
+# German Foundation review resolutions
+
+Curriculum reference: a944b49147553693990e89ca92b7fe14ae762da1. These notes refer to the German Foundation JSON on the content branch. A disposition applies only to the reviewed slice; further increments require their own review.
+
+| Finding from the independent reviews | Resolution in the content |
+|---|---|
+| A, present-stem-vowel-change.9 | Replaced weiß with trägt, supplied an original matching example and identified tragen → trägt. |
+| A, present-stem-vowel-change.7 and .p3 | Changed the teaching gloss to “You all sleep for a long time.” The new independent probe instead tests ihr tragt. |
+| A, present-stem-vowel-change.2 | Used “He's heading home” and moved the vehicle distinction to the note. |
+| A, noun-gender-der-die-das.8 | The note names the -chen suffix as the reason for the neuter. |
+| B, 810a41c, capitalisation / verb-second / questions / compounds; B, 3541cbc, vowel-length | Metalinguistic probes have an explicit ask and a German cue. The actual questions(fromProbes:) consumer chooses ask before its fallback. Blanks/scenes replace answer-revealing cues where needed. Written pronunciation questions exercise spelling or explicit knowledge. Acoustic discrimination and productive pronunciation need separately delivered audio and scoring evidence. |
+| B, 810a41c, basic-prepositions-time-place.p3 | The authored stem specifies the intended English meaning “until” in a fresh example. |
+| B, 810a41c, es-gibt-existential.p1–p3 | Probes 1 and 2 now test the existential expression itself, including an unchanged gibt with plural Parks. Probe 3 retains the accusative check. |
+| B, 810a41c, coordinating-conjunctions | All three relations now appear. Context/ask explicitly specifies addition, alternatives or contrast. |
+| B, 810a41c, numbers-time/colors-vocab; B, 3541cbc, common-adjectives, body, clothing, places, common verbs, directions and days | Replaced the relevant probes with matched meanings: the incorrect options vary the target color, body part, location, direction, time or action while preserving the surrounding situation. Applied the same pattern to neighboring vocabulary skills. |
+| B, 810a41c, questions-w-and-verb-first.p1 | The probe uses the simple Woher kommst du? and a short origin cue. |
+| B, both increments, exact repetition across the first 40 concepts | Added at least one separate probe example per reviewed concept, with several concepts receiving three. A separate example is only a potential transfer check. The consuming service must know whether a learner has seen it before. Multiple choice demonstrates recognition only. |
+| Verified item-by-item frequency admission | A plan and independent judgments do not establish every token's rank in a particular frequency build. A pinned, licensed rank resource or approved admission decision is still needed for a verified band guarantee. |

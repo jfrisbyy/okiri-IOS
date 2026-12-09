@@ -882,17 +882,17 @@
         },
         {
           "id": "subject-pronoun-dropping.p2",
-          "fr": "Entrate adesso?",
-          "en": "Several people.",
-          "ex": "Entrate adesso?",
-          "exEn": "Are you all coming in now?",
+          "fr": "Dove abiti?",
+          "en": "Abito a Roma.",
+          "ex": "Dove abiti?",
+          "exEn": "Where do you live?",
           "options": [
-            "Only the speaker.",
-            "One friend.",
-            "Someone being spoken about."
+            "Io abito a Roma.",
+            "Tu abiti a Roma.",
+            "Loro abitano a Roma."
           ],
           "mode": "recognition",
-          "ask": "Entrate adesso? Who is being addressed?"
+          "ask": "In a neutral reply to “Dove abiti?”, which answer gives only the place, without an explicit subject pronoun?"
         },
         {
           "id": "subject-pronoun-dropping.p3",
@@ -1782,8 +1782,8 @@
           "exEn": "Giulia is sleepy.",
           "options": [
             "è",
-            "sei",
-            "hanno"
+            "fa",
+            "vuole"
           ],
           "mode": "recognition"
         },
@@ -2139,7 +2139,7 @@
       "probes": [
         {
           "id": "c-e-ci-sono.p1",
-          "fr": "In classe ___ una sedia libera.",
+          "fr": "In classe ___ una sedia libera. (there is)",
           "en": "c’è",
           "ex": "In classe c’è una sedia libera.",
           "exEn": "There is a free chair in the classroom.",
@@ -2152,7 +2152,7 @@
         },
         {
           "id": "c-e-ci-sono.p2",
-          "fr": "Qui ___ tre finestre.",
+          "fr": "Qui ___ tre finestre. (there are)",
           "en": "ci sono",
           "ex": "Qui ci sono tre finestre.",
           "exEn": "There are three windows here.",
@@ -3254,14 +3254,14 @@
         },
         {
           "id": "articulated-prepositions.p3",
-          "fr": "di + lo = ___",
+          "fr": "Cerco il numero ___ sportello. (of the counter)",
           "en": "dello",
-          "ex": "Il nome dello studente è qui.",
-          "exEn": "The student's name is here.",
+          "ex": "Cerco il numero dello sportello.",
+          "exEn": "I am looking for the number of the counter.",
           "options": [
-            "dei",
+            "del",
             "della",
-            "del"
+            "degli"
           ],
           "mode": "recognition"
         }
@@ -3785,7 +3785,7 @@
         },
         {
           "id": "modal-verbs.p2",
-          "fr": "Noi ___ mangiare qui. (We would like to eat here: use volere in the present.)",
+          "fr": "Noi ___ mangiare qui. (We want to eat here.)",
           "en": "vogliamo",
           "ex": "Noi vogliamo mangiare qui.",
           "exEn": "We want to eat here.",
@@ -3987,6 +3987,920 @@
             "entrati",
             "entrata",
             "entrato"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn expressions as short exchanges. Decide whether you are getting someone's attention, thanking a person, apologizing, or answering a request. Notice which forms address a friend and which suit a stranger.",
+        "examples": [
+          {
+            "fr": "Grazie per il libro.",
+            "en": "Thank you for the book.",
+            "note": "Grazie thanks someone for something."
+          },
+          {
+            "fr": "Prego, è un piacere.",
+            "en": "You're welcome, it's a pleasure.",
+            "note": "Prego is a common answer to grazie."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Scusa, hai un minuto?",
+            "en": "Excuse me, do you have a minute?",
+            "note": "Hai shows the same informal address as scusa."
+          }
+        ],
+        "commonMistake": "Scusi is an appropriate way to get a stranger's attention. Scusa is the usual equivalent when you address someone as tu."
+      },
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "grazie",
+          "en": "thank you",
+          "note": "Grazie thanks someone for something.",
+          "ex": "Grazie per il libro.",
+          "exEn": "Thank you for the book.",
+          "blank": "Grazie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "prego",
+          "en": "you're welcome",
+          "note": "Prego is a common answer to grazie.",
+          "ex": "Prego, è un piacere.",
+          "exEn": "You're welcome, it's a pleasure.",
+          "blank": "Prego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "scusa",
+          "en": "excuse me (informal)",
+          "note": "Hai shows the same informal address as scusa.",
+          "ex": "Scusa, hai un minuto?",
+          "exEn": "Excuse me, do you have a minute?",
+          "blank": "Scusa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "scusi",
+          "en": "excuse me (formal)",
+          "note": "Scusi suits a stranger on the bus.",
+          "ex": "Scusi, è libero questo posto?",
+          "exEn": "Excuse me, is this seat free?",
+          "blank": "Scusi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "per favore",
+          "en": "please",
+          "note": "The phrase can come at the end of a request.",
+          "ex": "Un bicchiere d'acqua, per favore.",
+          "exEn": "A glass of water, please.",
+          "blank": "per favore",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "va bene",
+          "en": "okay",
+          "note": "Va bene signals agreement here.",
+          "ex": "Alle sette va bene.",
+          "exEn": "Seven o'clock works for me.",
+          "blank": "va bene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "certo",
+          "en": "certainly",
+          "note": "Certo confirms the other person's request.",
+          "ex": "Certo, puoi entrare.",
+          "exEn": "Of course, you can come in.",
+          "blank": "Certo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "forse",
+          "en": "maybe",
+          "note": "Forse leaves the decision open.",
+          "ex": "Forse parto domani.",
+          "exEn": "Maybe I'll leave tomorrow.",
+          "blank": "Forse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "aiuto",
+          "en": "help",
+          "note": "Aiuto is a noun here.",
+          "ex": "Ho bisogno di aiuto.",
+          "exEn": "I need help.",
+          "blank": "aiuto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "a domani",
+          "en": "see you tomorrow",
+          "note": "A domani names when you expect to meet again.",
+          "ex": "Ciao, a domani!",
+          "exEn": "Bye, see you tomorrow!",
+          "blank": "a domani",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Scusi.",
+          "ex": "Scusi, posso passare?",
+          "exEn": "Excuse me, can I get through?",
+          "options": [
+            "Grazie mille.",
+            "A domani.",
+            "Forse."
+          ],
+          "mode": "recognition",
+          "ask": "A stranger on a train is blocking the door. Which opening uses formal address?"
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "fr": "Scegli la risposta.",
+          "en": "Prego.",
+          "ex": "Prego, è stato un piacere.",
+          "exEn": "You're welcome, it was a pleasure.",
+          "options": [
+            "A ieri.",
+            "Mi chiamo Anna.",
+            "Buona notte a tutti."
+          ],
+          "mode": "recognition",
+          "ask": "Someone says “Grazie per l’aiuto.” What is a customary reply?"
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "fr": "Scegli la risposta.",
+          "en": "forse",
+          "ex": "Forse verrò anch’io.",
+          "exEn": "Maybe I'll come too.",
+          "options": [
+            "certo",
+            "sempre",
+            "subito"
+          ],
+          "mode": "recognition",
+          "ask": "Which word signals uncertainty?"
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "When telling time use è l’una for one o'clock and sono le for other hours. At a shop, euro stays the same after a number. Listen for the difference between the time on the clock and the time of an appointment.",
+        "examples": [
+          {
+            "fr": "È l’una.",
+            "en": "It's one o'clock.",
+            "note": "Use the singular è with l’una."
+          },
+          {
+            "fr": "Sono le due.",
+            "en": "It's two o'clock.",
+            "note": "Use sono with plural hours."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pranziamo a mezzogiorno.",
+            "en": "We eat lunch at noon.",
+            "note": "Mezzogiorno names the middle of the day."
+          }
+        ],
+        "commonMistake": "Ask Che ore sono? for the current time. A che ora? asks when something is scheduled."
+      },
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "l’una",
+          "en": "one o’clock",
+          "note": "Use the singular è with l’una.",
+          "ex": "È l’una.",
+          "exEn": "It's one o'clock.",
+          "blank": "l’una",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "le due",
+          "en": "two o’clock",
+          "note": "Use sono with plural hours.",
+          "ex": "Sono le due.",
+          "exEn": "It's two o'clock.",
+          "blank": "le due",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "mezzogiorno",
+          "en": "noon",
+          "note": "Mezzogiorno names the middle of the day.",
+          "ex": "Pranziamo a mezzogiorno.",
+          "exEn": "We eat lunch at noon.",
+          "blank": "mezzogiorno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "mezzanotte",
+          "en": "midnight",
+          "note": "Mezzanotte marks the start of a new day.",
+          "ex": "Arriviamo a mezzanotte.",
+          "exEn": "We arrive at midnight.",
+          "blank": "mezzanotte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "un quarto",
+          "en": "a quarter of an hour",
+          "note": "E adds fifteen minutes to the hour.",
+          "ex": "Sono le sette e un quarto.",
+          "exEn": "It's a quarter past seven.",
+          "blank": "un quarto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "meno dieci",
+          "en": "ten to the hour",
+          "note": "Subtract ten minutes from nine.",
+          "ex": "Sono le nove meno dieci.",
+          "exEn": "It's ten to nine.",
+          "blank": "meno dieci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "due euro",
+          "en": "two euros",
+          "note": "Euro has the same written form here as after un.",
+          "ex": "Il biglietto costa due euro.",
+          "exEn": "The ticket costs two euros.",
+          "blank": "due euro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "cinquanta centesimi",
+          "en": "fifty cents",
+          "note": "A centesimo is one hundredth of a euro.",
+          "ex": "Mi mancano cinquanta centesimi.",
+          "exEn": "I'm fifty cents short.",
+          "blank": "cinquanta centesimi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "ventuno",
+          "en": "twenty-one",
+          "note": "Schedules often use a 24-hour clock.",
+          "ex": "Il treno parte alle ventuno.",
+          "exEn": "The train leaves at nine p.m.",
+          "blank": "ventuno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "quaranta",
+          "en": "forty",
+          "note": "Quaranta means four tens.",
+          "ex": "Questo costa quaranta euro.",
+          "exEn": "This costs forty euros.",
+          "blank": "quaranta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "fr": "Ci vediamo alle otto meno un quarto.",
+          "en": "7:45",
+          "ex": "Ci vediamo alle otto meno un quarto.",
+          "exEn": "We'll meet at a quarter to eight.",
+          "options": [
+            "8:15",
+            "8:45",
+            "7:15"
+          ],
+          "mode": "recognition",
+          "ask": "Sono le otto meno un quarto. What time is it?"
+        },
+        {
+          "id": "numbers-time.p2",
+          "fr": "Che ore sono? ___ l’una.",
+          "en": "È",
+          "ex": "È l’una in punto.",
+          "exEn": "It's exactly one o'clock.",
+          "options": [
+            "Sono",
+            "Hanno",
+            "Sei"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "numbers-time.p3",
+          "fr": "Scegli la risposta.",
+          "en": "cinquanta centesimi",
+          "ex": "Costa cinquanta centesimi.",
+          "exEn": "It costs fifty cents.",
+          "options": [
+            "cinque euro",
+            "quindici euro",
+            "un centesimo"
+          ],
+          "mode": "recognition",
+          "ask": "Which price is €0.50?"
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use family words to identify how people are related. A parent's sister is a zia; a sibling's child is a nipote. Nipote also means grandchild. The surrounding family relationship tells you which meaning is intended.",
+        "examples": [
+          {
+            "fr": "Mia madre vive qui.",
+            "en": "My mother lives here.",
+            "note": "Madre is a singular family noun."
+          },
+          {
+            "fr": "Suo padre lavora oggi.",
+            "en": "His or her father works today.",
+            "note": "Padre names a parent."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ho un fratello più grande.",
+            "en": "I have an older brother.",
+            "note": "Fratello refers to a male sibling."
+          }
+        ],
+        "commonMistake": "Fratello means brother and sorella means sister. Their plural fratelli can also mean siblings as a group."
+      },
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "madre",
+          "en": "mother",
+          "note": "Madre is a singular family noun.",
+          "ex": "Mia madre vive qui.",
+          "exEn": "My mother lives here.",
+          "blank": "madre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "padre",
+          "en": "father",
+          "note": "Padre names a parent.",
+          "ex": "Suo padre lavora oggi.",
+          "exEn": "His or her father works today.",
+          "blank": "padre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "fratello",
+          "en": "brother",
+          "note": "Fratello refers to a male sibling.",
+          "ex": "Ho un fratello più grande.",
+          "exEn": "I have an older brother.",
+          "blank": "fratello",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "sorella",
+          "en": "sister",
+          "note": "Sorella refers to a female sibling.",
+          "ex": "Mia sorella studia musica.",
+          "exEn": "My sister studies music.",
+          "blank": "sorella",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "figlia",
+          "en": "daughter",
+          "note": "Figlia is the feminine singular form.",
+          "ex": "Sua figlia si chiama Ada.",
+          "exEn": "Their daughter's name is Ada.",
+          "blank": "figlia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "figlio",
+          "en": "son",
+          "note": "The modifying phrase più piccolo goes with the article here.",
+          "ex": "Il mio figlio più piccolo ha tre anni.",
+          "exEn": "My youngest son is three.",
+          "blank": "figlio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "genitori",
+          "en": "parents",
+          "note": "Genitori names the parents together.",
+          "ex": "I miei genitori abitano in città.",
+          "exEn": "My parents live in the city.",
+          "blank": "genitori",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "nonna",
+          "en": "grandmother",
+          "note": "Nonna is a parent's mother.",
+          "ex": "Mia nonna cucina bene.",
+          "exEn": "My grandmother cooks well.",
+          "blank": "nonna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "zia",
+          "en": "aunt",
+          "note": "Preferita describes this aunt.",
+          "ex": "La mia zia preferita viene domani.",
+          "exEn": "My favorite aunt is coming tomorrow.",
+          "blank": "zia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "cugino",
+          "en": "male cousin",
+          "note": "A female cousin is a cugina.",
+          "ex": "Mio cugino vive al mare.",
+          "exEn": "My male cousin lives by the sea.",
+          "blank": "cugino",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "fr": "La madre di mio padre è mia ___.",
+          "en": "nonna",
+          "ex": "Mia nonna si chiama Lina.",
+          "exEn": "My grandmother's name is Lina.",
+          "options": [
+            "zia",
+            "cugina",
+            "sorella"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "family-vocab.p2",
+          "fr": "Il fratello di mia madre è mio ___.",
+          "en": "zio",
+          "ex": "Mio zio abita a Bari.",
+          "exEn": "My uncle lives in Bari.",
+          "options": [
+            "figlio",
+            "nonno",
+            "cugino"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "family-vocab.p3",
+          "fr": "Il figlio di mia sorella è mio ___.",
+          "en": "nipote",
+          "ex": "Mio nipote ha due anni.",
+          "exEn": "My nephew is two years old.",
+          "options": [
+            "zio",
+            "fratello",
+            "padre"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "At a café or grocery shop, learn the food name in a phrase that also tells you how much you want. A glass, a cup and a slice call for different words. Use di to attach the food or drink to the quantity.",
+        "examples": [
+          {
+            "fr": "Compro il pane ogni mattina.",
+            "en": "I buy bread every morning.",
+            "note": "Pane is a mass noun in this use."
+          },
+          {
+            "fr": "Verso il latte nella tazza.",
+            "en": "I pour the milk into the cup.",
+            "note": "Latte is masculine."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Taglio la mela a metà.",
+            "en": "I cut the apple in half.",
+            "note": "Mela is feminine; mele is its plural."
+          }
+        ],
+        "commonMistake": "In Italy, un caffè ordered on its own usually means an espresso. A cup of tea is una tazza di tè."
+      },
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "il pane",
+          "en": "bread",
+          "note": "Pane is a mass noun in this use.",
+          "ex": "Compro il pane ogni mattina.",
+          "exEn": "I buy bread every morning.",
+          "blank": "il pane",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "il latte",
+          "en": "milk",
+          "note": "Latte is masculine.",
+          "ex": "Verso il latte nella tazza.",
+          "exEn": "I pour the milk into the cup.",
+          "blank": "il latte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "la mela",
+          "en": "the apple",
+          "note": "Mela is feminine; mele is its plural.",
+          "ex": "Taglio la mela a metà.",
+          "exEn": "I cut the apple in half.",
+          "blank": "la mela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "le uova",
+          "en": "the eggs",
+          "note": "Uovo has the irregular plural uova.",
+          "ex": "Metto le uova in frigo.",
+          "exEn": "I put the eggs in the fridge.",
+          "blank": "le uova",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "un bicchiere",
+          "en": "a glass",
+          "note": "Bicchiere tells you the container.",
+          "ex": "Vorrei un bicchiere d'acqua.",
+          "exEn": "I'd like a glass of water.",
+          "blank": "un bicchiere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "una fetta",
+          "en": "a slice",
+          "note": "Fetta is a piece cut from a larger food.",
+          "ex": "Prendo una fetta di torta.",
+          "exEn": "I'll have a slice of cake.",
+          "blank": "una fetta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "il formaggio",
+          "en": "cheese",
+          "note": "Formaggio is masculine.",
+          "ex": "Passami il formaggio, per favore.",
+          "exEn": "Pass me the cheese, please.",
+          "blank": "il formaggio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "il pesce",
+          "en": "fish as a food",
+          "note": "Pesce ends in -e and takes il.",
+          "ex": "Stasera cucino il pesce.",
+          "exEn": "I'm cooking fish tonight.",
+          "blank": "il pesce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "il succo",
+          "en": "juice",
+          "note": "Di introduces the fruit in succo di mela.",
+          "ex": "Preferisco il succo di mela.",
+          "exEn": "I prefer apple juice.",
+          "blank": "il succo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "una bottiglia",
+          "en": "a bottle",
+          "note": "Bottiglia names the container.",
+          "ex": "Apriamo una bottiglia d'acqua.",
+          "exEn": "Let's open a bottle of water.",
+          "blank": "una bottiglia",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "fr": "Scegli la risposta.",
+          "en": "una fetta di pane",
+          "ex": "Vorrei una fetta di pane.",
+          "exEn": "I'd like a slice of bread.",
+          "options": [
+            "un bicchiere di latte",
+            "una mela",
+            "una bottiglia d'acqua"
+          ],
+          "mode": "recognition",
+          "ask": "Which would you ask for to get a slice of bread?"
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "fr": "Un succo di arancia, grazie.",
+          "en": "orange juice",
+          "ex": "Un succo di arancia, grazie.",
+          "exEn": "An orange juice, thank you.",
+          "options": [
+            "milk",
+            "black coffee",
+            "sparkling water"
+          ],
+          "mode": "recognition",
+          "ask": "Vorrei un succo di arancia. What drink did the guest order?"
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "fr": "Un uovo, due ___.",
+          "en": "uova",
+          "ex": "Mi servono due uova.",
+          "exEn": "I need two eggs.",
+          "options": [
+            "uovi",
+            "uove",
+            "uovo"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use room words to say where something is and object words to ask for what you need. Learn a small location phrase with each noun: in cucina, sul letto, alla finestra. Camera in a home often means bedroom.",
+        "examples": [
+          {
+            "fr": "Pulisco la cucina dopo cena.",
+            "en": "I clean the kitchen after dinner.",
+            "note": "Cucina refers to the room here."
+          },
+          {
+            "fr": "Il bagno è in fondo.",
+            "en": "The bathroom is at the end.",
+            "note": "Bagno names a room in a house."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Questa è la camera da letto.",
+            "en": "This is the bedroom.",
+            "note": "Da letto specifies the kind of room."
+          }
+        ],
+        "commonMistake": "A camera da letto is a bedroom. Use macchina fotografica when you mean a camera for taking photographs."
+      },
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "la cucina",
+          "en": "the kitchen",
+          "note": "Cucina refers to the room here.",
+          "ex": "Pulisco la cucina dopo cena.",
+          "exEn": "I clean the kitchen after dinner.",
+          "blank": "la cucina",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "il bagno",
+          "en": "the bathroom",
+          "note": "Bagno names a room in a house.",
+          "ex": "Il bagno è in fondo.",
+          "exEn": "The bathroom is at the end.",
+          "blank": "Il bagno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "la camera da letto",
+          "en": "the bedroom",
+          "note": "Da letto specifies the kind of room.",
+          "ex": "Questa è la camera da letto.",
+          "exEn": "This is the bedroom.",
+          "blank": "la camera da letto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "il soggiorno",
+          "en": "the living room",
+          "note": "Soggiorno here means the main sitting room.",
+          "ex": "Il soggiorno ha due finestre.",
+          "exEn": "The living room has two windows.",
+          "blank": "Il soggiorno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "il letto",
+          "en": "the bed",
+          "note": "Rifare il letto is the common expression.",
+          "ex": "Rifaccio il letto ogni mattina.",
+          "exEn": "I make the bed every morning.",
+          "blank": "il letto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "la finestra",
+          "en": "the window",
+          "note": "Una finestra lets light into the room.",
+          "ex": "Apri la finestra, per favore.",
+          "exEn": "Please open the window.",
+          "blank": "la finestra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "la sedia",
+          "en": "the chair",
+          "note": "Sedia is feminine.",
+          "ex": "Sposto la sedia vicino al tavolo.",
+          "exEn": "I move the chair close to the table.",
+          "blank": "la sedia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "il divano",
+          "en": "the sofa",
+          "note": "Divano is masculine.",
+          "ex": "Il divano è comodo.",
+          "exEn": "The sofa is comfortable.",
+          "blank": "Il divano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "la doccia",
+          "en": "the shower",
+          "note": "Italian uses fare here.",
+          "ex": "Faccio la doccia prima di uscire.",
+          "exEn": "I take a shower before going out.",
+          "blank": "la doccia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "il frigorifero",
+          "en": "the refrigerator",
+          "note": "Frigo is a common short form.",
+          "ex": "Chiudi il frigorifero.",
+          "exEn": "Close the refrigerator.",
+          "blank": "il frigorifero",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "fr": "Scegli la risposta.",
+          "en": "in cucina",
+          "ex": "Prepariamo la cena in cucina.",
+          "exEn": "We prepare dinner in the kitchen.",
+          "options": [
+            "in camera da letto",
+            "in bagno",
+            "in garage"
+          ],
+          "mode": "recognition",
+          "ask": "In quale stanza si prepara normalmente la cena?"
+        },
+        {
+          "id": "home-vocab.p2",
+          "fr": "Scegli la risposta.",
+          "en": "la finestra",
+          "ex": "Apro la finestra per cambiare aria.",
+          "exEn": "I open the window to let in fresh air.",
+          "options": [
+            "il divano",
+            "la sedia",
+            "il letto"
+          ],
+          "mode": "recognition",
+          "ask": "Which do you open to let fresh air into the room?"
+        },
+        {
+          "id": "home-vocab.p3",
+          "fr": "Which belongs in the phrase “fare la ___” for washing yourself under running water?",
+          "en": "doccia",
+          "ex": "Vado a fare la doccia.",
+          "exEn": "I'm going to take a shower.",
+          "options": [
+            "cucina",
+            "finestra",
+            "camera"
           ],
           "mode": "recognition"
         }

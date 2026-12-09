@@ -698,7 +698,7 @@ In rough order of impact:
   române* (GBLR), 2010 and 2016. [I]
 - Council of Europe (2020). *CEFR Companion Volume*. (Via `can-do.md`.)
 - Moldovan, V., Pop, L., & Uricaru, L. (2002). *Nivel prag. Pentru învățarea limbii române ca limbă
-  străină*. Strasbourg: Council of Europe. [V, secondary: cited at
+  străină*. Strasbourg: Council of Europe. [I: seen cited at
   https://www.diacronia.ro/indexing/details/V4042/pdf]
 - Council of Europe and the Republic of Moldova. National curriculum of Romanian for adult
   migrants and refugees (A1–B2). https://rm.coe.int/curriculumul-national-la-limba-romana/48802e12a5

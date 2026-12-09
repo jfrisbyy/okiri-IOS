@@ -525,23 +525,17 @@ Alexiou French X-Lex figures [I]; if one is found, the band edges may change (`l
 §3.3 allows that). Spanish has rich inflection, so all counts are of lemmas, and the frequency
 list must be lemmatised before ranking (a verb has dozens of forms).
 
-**Candidate frequency resources.**
-
-| Resource | What it gives | Licence and caveats |
-|---|---|---|
-| **Davies & Davies, *A Frequency Dictionary of Spanish*, 2nd ed.** (Routledge, 2018) | The top 5,000 lemmas, from a web corpus of more than 2 billion words from 21 Spanish-speaking countries, with thirty thematic lists [V] | Commercial book, all rights reserved [I]. Internal checking only; do not ship its list or examples. Its pan-Hispanic corpus suits the Latin American policy better than a Spain-only list |
-| **SUBTLEX-ESP** (Cuetos, González-Nosti, Barbón & Brysbaert 2011) | Word-form frequencies from 41.5 million words of film subtitles, validated against lexical decision and naming times [V] | Licence not verified; research distribution [I]. Not lemmatised. Subtitle Spanish is largely dubbing and translation, often Peninsular, so it under-represents Latin American usage [I] |
-| **EsPal** (Duchon, Perea, Sebastián-Gallés, Martí & Carreiras 2013) | Word properties and frequencies from written and subtitle corpora [V existence] | Licence not verified [I]; Peninsular-weighted sources [I] |
-| **RAE CORPES XXI frequency lists** | Frequencies from the RAE's 21st-century corpus, balanced between Spain and the Americas by design [I] | RAE terms of use; downloadable lists believed to exist but not verified [I]. The best match to the variety policy if the licence allows derived lists |
-| **RAE CREA frequency list** | The older word-form list from the CREA reference corpus, about 737,000 forms [I] | RAE terms of use [I]; not lemmatised; 1975–2004 texts |
-| **PCIC Nociones específicas** | Level-tagged thematic vocabulary inventories, A1 to C2 [I] | Instituto Cervantes copyright [I]. Use to check level placement of thematic words, as FLELex is proposed for French; do not ship its lists |
-| **ELELex** (CEFRLex project) | Lemma frequencies per CEFR level from Spanish-as-a-foreign-language textbooks (verify that it exists and its licence) [I] | If it exists under the CEFRLex terms, it is the closest Spanish equivalent of FLELex |
-| **FrequencyWords** (hermitdave, OpenSubtitles) | Word-form lists, Spanish included [I] | CC BY-SA 4.0 for the lists [I]; not lemmatised; subtitle rights unclear |
-
-**Recommendation** [I]: rank from a lemmatised CORPES XXI list if its terms allow derived
-lists, cross-checked against Davies & Davies for the top 5,000 and SUBTLEX-ESP for spoken
-frequency, with Latin American forms ranked above Peninsular equivalents where both exist.
-The licence research belongs in `docs/vocabulary-frequency-plan.md`, as for French (D4).
+**Frequency resource: see `docs/curriculum/frequency/es.md`** (the source of record; it
+supersedes the candidate list and recommendation this section held before 2026-12-09).
+- **Primary:** FrequencyWords 2018 Spanish (Hermit Dave, OpenSubtitles 2018), CC BY-SA 4.0
+  [V-doc: `frequency/es.md` gate block, licence read 2026-12-09], lemmatised at build time with the
+  ODbL Spanish lemma list plus hand-pinned rules; the Latin American variety policy is applied as a
+  reviewed teaching-rank adjustment.
+- **Internal cross-checks only:** ELELex (CEFRLex), CC BY-NC-SA 4.0, 14,290 items [V-doc:
+  `frequency/es.md`, read 2026-12-09]: NonCommercial, so never shipped; Davies & Davies (2018),
+  all rights reserved [I], internal checking only.
+- **Still unverified:** the terms of CORPES XXI, CREA, SUBTLEX-ESP, EsPal and the Leipzig news
+  lists (Judgement call 9).
 
 ---
 
@@ -558,8 +552,9 @@ have the same quality (`five-vowels`). Diphthongs with the weak vowels i and u
 - fricatives /f s x/, with /x/ realised as [h] in the Caribbean, Central America and parts of
   Colombia and Spain; seseo, so c before e and i, z and s are all /s/ (`seseo-and-distincion`);
 - affricate /tʃ/; palatal /ʝ/ for both ll and y (`yeismo-variety`);
-- nasals /m n ɲ/; laterals /l/ (the palatal lateral of ll survives only in some Andean and
-  Paraguayan speech [I]);
+- nasals /m n ɲ/; laterals /l/ (the palatal lateral of ll survives in some Andean and
+  Paraguayan speech [I] and in parts of non-urban Spain: JIPA 2003, p. 258 says it merged "in
+  all the large cities in the Iberian Peninsula" [V, via `phonology/es.md`]);
 - rhotics: the tap and the trill, contrastive only between vowels (`tapped-and-trilled-r`).
 
 **Stress and rhythm.** Lexical stress, predictable from spelling: the written accent marks
@@ -649,8 +644,9 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
 - `tapped-and-trilled-r`: neither exists in Mandarin; the trill is the hardest sound.
 - `b-v-merger`, `letter-sound-correspondences`, `spirant-b-d-g`: Mandarin contrasts
   aspiration, not voicing, so Spanish p and b may be heard as one sound.
-- `linking-and-synalepha`: Mandarin syllables end only in a vowel or a nasal; Spanish final
-  consonants and clusters (pr, tr, bl) need work.
+- `linking-and-synalepha` (which now covers onset clusters and final consonants): Mandarin
+  syllables end only in a vowel or a nasal; Spanish final consonants and clusters (pr, tr, bl)
+  need work.
 - `stress-and-written-accent`: Mandarin uses tone for word identity; learners may put pitch on
   every syllable rather than stress on one.
 - `alphabet-and-spelling-aloud`: Pinyin letter values differ from Spanish (x, j, q, z, h).
@@ -739,9 +735,13 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
 
 ## Judgement calls to verify
 
-1. **Every PCIC level placement tagged [I]**, starting with the Gramática inventory for the
-   subjunctive (here all at B1 and B2), `futuro-simple` (A2), `estar-gerund-progressive` (A1),
-   `personal-a` (A2) and the imperfect subjunctive (B2 here, partly B1 in the PCIC [I]).
+1. **PCIC level placements.** The Gramática A1–A2 and B1–B2 inventories were read on
+   2026-12-09 (header): the subjunctive, past tenses, conditional, pluperfect and personal a match
+   [V]. The map departs from the PCIC, by judgement, for `stem-changing-verbs` and the A2 part of
+   `irregular-yo-forms` (PCIC A2, here A1), `estar-gerund-progressive` (PCIC A2, here A1),
+   `futuro-simple` (PCIC B1, here A2) and `leismo-recognition` (PCIC B2, here B1). Still to check:
+   the C1–C2 Gramática inventory and every non-Gramática inventory row (Funciones, Nociones,
+   Pronunciación), all [I].
 2. **A1 size (55, 10 of them pronunciation).** Present-tense morphology is front-loaded; if beta
    error rates show overload, move `demonstratives`' aquel series and `contractions-al-del` to A2.
 3. **Production of the Latin American past-tense pattern** (`perfecto-vs-indefinido-variety`):
@@ -760,11 +760,25 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
    grammar.
 8. **Vocabulary targets:** no Spanish per-level vocabulary measurement was found; the French
    planning numbers are reused.
-9. **Frequency resource licences:** CORPES XXI, SUBTLEX-ESP, EsPal and ELELex terms are all
-   unverified.
+9. **Frequency resource licences:** FrequencyWords (CC BY-SA 4.0) and ELELex (CC BY-NC-SA 4.0)
+   were verified in `frequency/es.md`; the terms of CORPES XXI, CREA, SUBTLEX-ESP, EsPal and the
+   Leipzig news lists remain unverified.
 10. **What the transcript can score:** the list in the pronunciation notes assumes the speaking
     engine's recogniser is not biased towards the expected answer; check against
     `speaking-engine-design.md`.
+11. **Recognition-only concepts and FE-21 (owner).** Twelve non-pronunciation concepts end their
+    description with "Recognition only.": `vosotros-recognition` (A2); `leismo-recognition`,
+    `voseo-recognition` (B1); `variety-awareness` (B2); `ra-form-indicative-recognition`,
+    `regional-colloquial-lexicon`, `wordplay-and-humour`, `strong-language-awareness` (C1);
+    `future-subjunctive-recognition`, `literary-enclisis-and-archaism`,
+    `rare-and-literary-lexicon`, `social-meaning-of-variation` (C2). Their notes give no
+    productive proof, so until the owner grants the FE-21 exemption they cannot be completed
+    for level-up (C2 would be blocked by four of its 16 counted concepts). The owner decides:
+    exempt them, or ask for a typed recognition proof to count (`reviews/es.md`, log row 3).
+12. **Present irregulars and the future earlier than the PCIC (owner, confirm).** Keeping
+    `stem-changing-verbs` and `irregular-yo-forms` at A1 and `futuro-simple` at A2 is a deliberate
+    departure from the PCIC (call 1); the owner confirms or re-levels (ids unchanged either way;
+    `reviews/es.md`, log row 1).
 
 ---
 
@@ -777,7 +791,9 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
   Cervantes (cvc.cervantes.es). Verified: existence, structure (objectives and inventories by
   CEFR level), the 2006/2007 dating discrepancy, and, through a secondary source (a paper in
   the ASELE proceedings hosted on the CVC, as summarised by search), that the three past
-  tenses start at A2. The inventories themselves were not read.
+  tenses start at A2. On 2026-12-09 (review resolution) the Gramática inventories A1–A2 and
+  B1–B2 were read at cvc.cervantes.es (`.../plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm`
+  and `..._b1-b2.htm`); see the header for what they confirmed.
 - **Davies, M. & Davies, K. H. (2018).** *A Frequency Dictionary of Spanish: Core Vocabulary
   for Learners*, 2nd edition. Routledge (Routledge Frequency Dictionaries). ISBN
   978-1-138-68654-0. Verified: web corpus of over 2 billion words from 21 countries, 5,000
@@ -808,9 +824,10 @@ Notes on concepts, keyed by id, not new concepts. All are [I] unless marked.
   the Spanish figure was not re-read).
 - **Council of Europe (2020).** *Common European Framework of Reference for Languages:
   Companion volume*, via `docs/curriculum/can-do.md`.
-- **François, T. et al., CEFRLex project** (FLELex and sister resources); whether a Spanish
-  ELELex exists and under what licence is unverified.
-- **hermitdave/FrequencyWords** (GitHub), OpenSubtitles-derived lists.
+- **François, T. et al., CEFRLex project** (FLELex and sister resources). ELELex exists, CC
+  BY-NC-SA 4.0, 14,290 items [V-doc: `frequency/es.md`, read 2026-12-09].
+- **hermitdave/FrequencyWords** (GitHub), OpenSubtitles-derived lists; CC BY-SA 4.0 for content
+  [V-doc: `frequency/es.md`, README read 2026-12-09].
 
 **Repository documents:** `docs/curriculum/can-do.md`, `docs/curriculum-map.md` (§1, §7, §9,
 Implementation list), `docs/launch-languages.md` (§3, §3.4 first Spanish A1 list, refined
@@ -825,8 +842,10 @@ the concepts that realise it in Spanish (or `n/a` with a reason), and every rema
 listed in a `specific` row. All 103 shared communicative ids of `can-do.md` §2 are in the map, so
 no `shared:` row is needed. No domain starts above its latest level, so no row needs `late:`.
 Notes are [I] unless tagged otherwise. Checked against the Spanish learner difficulties in the
-contrast notes above and the PCIC inventory headings on 9 December 2026; the ten concepts added
-that day are listed in the header.
+contrast notes above and the PCIC inventory headings on 9 December 2026 [I] (headings from
+memory at the time; the Gramática A1–A2 and B1–B2 inventories were then read during the review
+resolution the same day, see the header); the ten concepts added that day are listed in the
+header.
 
 ```coverage
 g-nominal-classification | noun-gender | Two genders, masculine and feminine; the -o and -a tendency with exceptions [I]
@@ -844,7 +863,7 @@ g-space-basic | basic-prepositions, contractions-al-del, directions-vocab | Prep
 g-modality-basic | querer-poder-infinitive | Querer, poder and necesitar plus infinitive [I]
 g-future-near | ir-a-future | Ir a plus infinitive, the spoken default for plans [I]
 g-past-core | preterito-indefinido-regular, preterito-indefinido-irregular, preterito-perfecto, perfecto-vs-indefinido-variety | Preterite produced (Latin American pattern), perfect also taught; Peninsular perfect accepted [I]
-g-past-aspect | imperfecto, indefinido-vs-imperfecto, past-tenses-in-narrative | Preterite against imperfect; starts at A2, where the PCIC places the past tenses [V-doc: this map, Sources, secondary source]
+g-past-aspect | imperfecto, indefinido-vs-imperfecto, past-tenses-in-narrative | Preterite against imperfect; starts at A2, where the PCIC places the imperfect and preterite (9.1.2, 9.1.3, A2 column) [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]
 g-future-simple | futuro-simple, future-of-probability | Synthetic future, distinct from ir a; also used for conjecture [I]
 g-object-reference | direct-object-pronouns, indirect-object-pronouns, double-object-pronouns, personal-a, leismo-recognition | Clitic pronouns lo, la, le and se; personal a marks specific human objects [I]
 g-reflexive-middle | reflexive-verbs, accidental-se, verbs-of-change | Reflexive se, middle and accidental se, pseudo-reflexive verbs of change [I]
@@ -858,19 +877,19 @@ g-relative-basic | relative-que-donde | Que and donde [I]
 g-necessity-obligation | tener-que-hay-que | Tener que, hay que and deber [I]
 g-word-order-clauses | word-order-and-subject-position, double-object-pronouns, information-structure | SVO with flexible subject position; same order in main and subordinate clauses; clitics before the finite verb [I]
 g-case-system | n/a | Spanish nouns have no case morphology; case survives only in pronouns (yo, me, mí), covered by g-personal-reference and g-object-reference [I]
-g-conditional-hypothesis | si-clauses-real, condicional-simple, si-clauses-hypothetical | Real conditions with si plus indicative (B1); unreal present with imperfect subjunctive (B2) [I]
+g-conditional-hypothesis | si-clauses-real, condicional-simple, si-clauses-hypothetical | Real conditions with si plus indicative (A2, PCIC 15.3.6 [V, PCIC Gramática A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]); unreal present with imperfect subjunctive (B2) [I]
 g-mood-intro | presente-subjuntivo-forms, subjunctive-wishes-influence, subjunctive-emotion, subjunctive-doubt-denial, subjunctive-impersonal, subjunctive-time-clauses, para-que-purpose | Present subjunctive and its first triggers at B1 [I]
 g-anteriority-past | pluscuamperfecto | Pluperfect with había [I]
 g-pronoun-system-extended | stressed-possessives, neuter-lo, relative-lo-que-el-que, question-words | Possessive pronouns el mío; neuter lo and lo que; interrogative pronouns qué, cuál, quién [I]
 g-relative-extended | relative-lo-que-el-que, relatives-formal-cuyo, subjunctive-relative-clauses | El que, quien, el cual, cuyo; mood in relative clauses [I]
 g-nonfinite-basic | querer-poder-infinitive, preposition-plus-infinitive, verbal-periphrases | Verb plus infinitive, preposition plus infinitive, aspectual periphrases with gerund [I]
 g-reported-speech-basic | reported-speech-basic | Reporting statements with decir que [I]
-g-negation-extended | indefinite-and-negative-words, pero-vs-sino | Negative words with obligatory double negation (A2); sino after negation [I]
+g-negation-extended | indefinite-and-negative-words, pero-vs-sino | Negative words with obligatory double negation, ya no and todavía no (A2); sino after negation [I]
 g-passive | se-impersonal-passive, passive-voice | Passive se is the everyday form; ser plus participle mainly written [I]
 g-counterfactual-past | condicional-compuesto, pluscuamperfecto-subjuntivo, si-clauses-past-unreal | Habría plus participle and hubiera plus participle [I]
 g-mood-full | imperfecto-subjuntivo, perfecto-subjuntivo, subjunctive-adverbial-conjunctions, aunque-mood, como-si, mood-contrast-meaning, subjunctive-fine-contrasts | The full subjunctive system [I]
 g-reported-speech-full | reported-speech-backshift | Tense and mood backshift, reported questions and commands [I]
-g-future-anteriority | futuro-perfecto, subjunctive-time-clauses | Future perfect; present subjunctive (not future) after cuando for future time [I]
+g-future-anteriority | futuro-perfecto, perfecto-subjuntivo | Future perfect; perfect subjunctive after cuando for completion before a future point [I]
 g-causative | causative-hacer-dejar | Hacer and dejar plus infinitive [I]
 g-information-structure | cleft-sentences, information-structure | Ser clefts, fronted topics with clitic doubling [I]
 g-nonfinite-advanced | gerund-clauses, infinitive-constructions, gerund-norms | Adverbial gerund and infinitive clauses [I]
@@ -880,7 +899,7 @@ g-sequence-of-tenses | sequence-of-tenses, stylistic-tense-uses | Tense agreemen
 g-formal-syntax | impersonal-constructions-formal, conditional-variants, concessive-variants, normative-agreement-variation | Formal impersonals, conditional and concessive variants, normative agreement [I]
 g-aspectual-periphrases | verbal-periphrases, advanced-periphrases | Empezar a, dejar de, llevar plus gerund; andar, venir a, acabar por [I]
 g-nominal-style | nominalisation | Nominalisation in formal writing [I]
-p-segmental-inventory | five-vowels, tapped-and-trilled-r, b-v-merger, spirant-b-d-g, seseo-and-distincion, yeismo-variety | Five vowels, tap and trill, soft b d g; seseo and yeísmo taught [I]
+p-segmental-inventory | five-vowels, letter-sound-correspondences, tapped-and-trilled-r, b-v-merger, spirant-b-d-g, seseo-and-distincion, yeismo-variety | Five vowels, unaspirated p t k and dental t d, tap and trill, soft b d g; seseo and yeísmo taught [I]
 p-sound-spelling | letter-sound-correspondences, stress-and-written-accent, inverted-question-exclamation-marks | Highly regular spelling taught once and early [I]
 p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with ñ [I]
 p-prosody-word | stress-and-written-accent, diphthongs-and-hiatus | Free word stress marked by the written accent when not predictable [I]

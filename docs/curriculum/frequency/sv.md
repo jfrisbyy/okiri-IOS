@@ -39,10 +39,10 @@ the spoken re-ranking layer once they exist.
 |---|---|---|---|---|---|---|
 | 1 | **Språkbanken Text, Twitter Mix word statistics** (`stats_twitter.csv.zip`) | One row per token type and tag: `token`, `POS` (SUC tagset), `lemma`, `SALDO sense`, `lemgram`, `compound`, `count`. The header was read in the file | Tweets from "a selection of Swedish Twitter users". 499,986,353 tokens, 52,338,086 sentences, corpus updated 2022-11-09 [V https://sprakbanken.se/en/resources/twitter]. The token sum of the file equals the page figure [V computed]. Years covered are not stated on the page [I: roughly the 2010s to 2022] | **CC BY 4.0** for the statistics file, from the page's download table [V same URL]. CC BY 4.0 legal code read [V https://creativecommons.org/licenses/by/4.0/legalcode.en] | [V] page, licence and file (downloaded, 228,854,264 bytes, sha256 in the gate block) | **Primary.** It is lemmatised with lemgrams, has compound analysis, is informal (first and second person, spoken spellings present), and has no share-alike |
 | 2 | **FrequencyWords** (hermitdave), `content/2018/sv/sv_full.txt` and `sv_50k.txt` | Word **forms** with counts, not lemmatised and not cleaned | OPUS OpenSubtitles 2018 [V README]. `sv_full.txt` is 12,777,666 bytes (HTTP HEAD, etag `c2ad68e3…`) [V]. `sv_50k.txt` was downloaded (623,913 bytes); its top forms are *jag*, *det*, *är*, *du*, *att* [V-att: `sv_50k.txt`] | Content **CC BY-SA 4.0**, code MIT [V https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md and `/LICENSE`] | [V] | **Cross-check, internal.** Subtitle dialogue is the closest open proxy for speech. It is not lemmatised, and blending it into a bundled file would bring share-alike in, so it ranks nothing on its own |
-| 3 | **Okiri pool counts**: Swedish captions of allowlisted channels plus Scribe transcripts of radio (`docs/languages/sv.md` §2.1 rows 1–2) | Spoken forms as said (*dom*, *mej*, *nåt*) | Target ≥ 2M running words before use [V-doc: `docs/languages/sv.md` §2.1] | Okiri's own counts; transcripts are not redistributed [I] | Planned, not built | **Companion: spoken re-ranking layer** (Build step 6). It replaces nothing in the gate block until it exists and is pinned |
+| 3 | **Okiri pool counts**: Swedish captions of allowlisted channels plus Scribe transcripts of radio (`docs/languages/sv.md` §2.1 rows 1–2) | Spoken forms as said (*dom*, *mej*, *nåt*) | Target ≥ 2M running words before use [V-doc: `docs/languages/sv.md` §2.1] | Okiri's own counts; transcripts are not redistributed [I] | Planned, not built | **Companion: spoken re-ranking layer** (Build step 7). It replaces nothing in the gate block until it exists and is pinned |
 | 4 | **Språkbanken, 8 Sidor word statistics** (`stats_attasidor.csv.zip`) | Same Korp format | Easy-Swedish news, 5,704,414 tokens [V https://sprakbanken.se/en/resources/attasidor] | **CC BY 4.0** [V same URL] | [V] page | **Companion**: A2–B1 graded-reading profile and pre-teaching for easy news |
 | 5 | **Språkbanken, Swedish Wikipedia word statistics** (`stats_wikipedia-sv.csv.zip`) | Same Korp format | 235,438,718 tokens [V https://sprakbanken.se/en/resources/wikipedia-sv] | **CC BY 4.0** [V same URL] | [V] page | **Companion**: written and encyclopaedic profile for B2–C1 reading (`news-and-media-vocab`, `academic-lexicon`) |
-| 6 | **SUC 3.0 word statistics** (`stats_suc3.csv.zip`) | Same Korp format, from a balanced, hand-checked corpus | 1,166,593 tokens [V https://sprakbanken.se/en/resources/suc3] | **CC BY 4.0** [V same URL] | [V] page | **Cross-check, internal**: a balanced written baseline for the top 2,000 |
+| 6 | **SUC 3.0 word statistics** (`stats_suc3.csv.zip`) | Same Korp format, from a balanced, hand-checked corpus | 1,166,593 tokens [V https://sprakbanken.se/en/resources/suc3] | **CC BY 4.0** for the statistics file (and the scrambled SUCX download) only; the SUC 3.0 corpus itself "requires that every user signs an individual license" [V same URL, read again 2026-12-09 by the review resolver] | [V] page | **Cross-check, internal**: a balanced written baseline for the top 2,000 |
 | 7 | **Swedish Kelly list** | 8,425 lemmas with CEFR level (1–6), SALDO sense links | SweWAC web corpus, 114M words [V https://sprakbanken.se/en/resources/kelly] | Stated inconsistently: the text says "CC-BY-SA 3.0, LGPL 3.0", the download table says CC-BY-4.0 for both files [V same URL] | [V] page and `kelly.xml` downloaded (8,425 entries [V computed]) | **Cross-check, internal** (level hints). Nothing derived from it ships until Språkbanken confirms one licence |
 | 8 | **SVALex** (and SweLLex) | Per-CEFR-level frequencies from L2 coursebooks | 15,681 entries [V-doc: `docs/languages/sv.md` §2.1, S15] | **CC BY-NC-SA 4.0** [V-doc: same] | [V-doc] | **Cross-check, internal only** (NonCommercial). Never primary, never shipped |
 | 9 | **wordfreq** (Robyn Speer) | Form frequencies (Zipf), Swedish included with 5 sources [V README language table] | Subtitles, web, Wikipedia and others, up to about 2021 [I] | Code Apache 2.0, data **CC BY-SA 4.0**; "the data is unlikely to be updated again" [V https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md] | [V] | **Rejected**: not lemmatised, not updated, and the author asks that the data not be converted to CSV without attribution |
@@ -81,7 +81,7 @@ not CC BY-SA**, so there is no share-alike boundary for the primary.
 | **D. Glosses, examples and lesson content** | **Keep them in a separate file keyed by lemma**, never as extra columns of the rank file. This is not required by CC BY, but it keeps the pattern identical across languages and keeps any CC BY-SA companion (FrequencyWords, wordfreq) from ever touching Okiri's content |
 | **E. The SALDO lemgrams and sense ids** in the file | SALDO is CC BY 4.0 [V https://sprakbanken.se/en/resources/saldo]. Add SALDO (Borin, Forsberg, Lönngren) to the same credits entry if lemgrams ship in the bundled file |
 | **F. Cross-check sources** (FrequencyWords and wordfreq CC BY-SA; Kelly unresolved; SVALex NC) | **Never** merged into the bundled file or used to set a shipped rank. Internal comparison reports only. SVALex is NonCommercial, so even server-side use for a paid app needs the licensor's permission [I, as `vocabulary-frequency-plan.md` §1.2 infers for FLELex] |
-| **G. Okiri pool counts** (Sources row 3) | Okiri's own measurements. When they re-rank the list (Build step 6), the bundled file becomes a blend of a CC BY 4.0 source and Okiri's counts; attribution to Språkbanken stays [I] |
+| **G. Okiri pool counts** (Sources row 3) | Okiri's own measurements. When they re-rank the list (Build step 7), the bundled file becomes a blend of a CC BY 4.0 source and Okiri's counts; attribution to Språkbanken stays [I] |
 
 **Credits entry (About → Credits):** "Swedish word frequencies: Språkbanken Text, University of
 Gothenburg, Twitter Mix word statistics, CC BY 4.0, modified by Okiri. Lemmas: SALDO, CC BY 4.0."
@@ -116,6 +116,11 @@ The build script reads the pinned zip, never the live URL, and records the sha25
      form keys, then mapped by a hand table. Known cases in the top 1,000 [V computed]: *som*
      (the relative particle, with no lemgram in the file), *än*, *första*, *många*, *vilken*.
      They are function words and go to the pinned lists, step 5.
+   - **Mis-lemmatised *många*.** Its `JJ` rows are unlemmatised, but its `PN` rows (87,577 +
+     19,214 tokens) carry the archaic lemgram `mången..pn.1`. The hand table maps
+     `mången..pn.1` to *många*, so no spurious lemma *mången* is ranked and the count of *många*
+     is not split [V-att: Twitter Mix, rows *många* PN and *Många* PN, checked by reviewer A on
+     2026-12-09].
    - **Multiword lemgrams** (`_` in the key) are kept as entries for the phrasing concepts, not
      counted in the single-lemma ranks.
 4. **Swedish-specific tokenisation and folding.**
@@ -138,9 +143,12 @@ The build script reads the pinned zip, never the live URL, and records the sha25
      - *nåt*, *nån* to `någon`; *sa* to `säga`;
      - *dom*, *dem* to `de`.
 
-     The file also tags 22,001 tokens of *dom* as the article `en..al.1`; these are folded to
-     `de..pn.1` too [I: the definite plural article *de* is spoken as *dom*, so either fold is
-     consistent]. *å* is mostly unlemmatised (65,637 of 92,087 tokens [V computed]); fold it
+     The fold works on **lemgrams, not forms**: rows of *dom* and *dem* lemmatised as
+     `de..pn.1`, and the *dom* rows tagged as the article `en..al.1` (22,001 tokens), are mapped
+     to `de..pn.1` [I: the definite plural article *de* is spoken as *dom*, so either fold is
+     consistent]. The noun *dom* (verdict, cathedral), `dom..nn.1` (1,484 tokens lower-case, plus
+     capitalised rows [V-att: Twitter Mix, checked by reviewer A on 2026-12-09]), is left
+     untouched. *å* is mostly unlemmatised (65,637 of 92,087 tokens [V computed]); fold it
      by hand to *och* and *att* in the pool counts only.
    - **Discourse particles** that Sparv leaves without a lemma or tags oddly are pinned by hand
      (step 5): *asså* (24,306 of 24,324 tokens with no lemgram), *ba* (25,162 of 25,278),
@@ -152,6 +160,11 @@ The build script reads the pinned zip, never the live URL, and records the sha25
    - **Contractions and clitics.** Swedish has no apostrophe clitics in standard spelling [I].
      Tweet spellings like *va* (for *vad* or *var*) are ambiguous: they are not folded
      automatically, but counted in a review list [I].
+   - **Ambiguous spoken spellings.** These forms are homographs of other words and are never
+     folded to a single lemma [I]: *ja* (*jag*, or the answer word *ja*), *de* (*det*, or the
+     pronoun *de*), *sen* (*sedan*, or the adjective *sen*), *å* (*och* or *att*, or the noun *å*,
+     river), *va* (*vad*, *var*, or the tag *va*), *dom* (pronoun or article, or the noun *dom*).
+     `sv_forms.tsv` lists them with an `ambiguous` flag and all candidate lemmas (step 7).
 5. **Hand-pinned lists** (ranked above any frequency, flagged `pinned`):
    - personal and object pronouns in both written and spoken forms (`personal-pronouns`,
      `object-pronouns`, `spoken-reduced-forms`);
@@ -160,18 +173,32 @@ The build script reads the pinned zip, never the live URL, and records the sha25
    - discourse particles of the map (*ju*, *väl*, *nog*, *då*, *ba*, *liksom*, *typ*, *asså*
      [V-doc: `docs/languages/sv.md` §2.2]);
    - greetings and *tack* routines (*hej*, *hej då*, *tack*, *tack så mycket*);
-   - days, months, colours (closed sets, taught as sets at A1).
-6. **Spoken re-ranking (later).** Once the pool has at least 2M words of Swedish captions and
+   - days, months, colours (closed sets, taught as sets at A1);
+   - question words, possessives and demonstratives (closed sets of the A1 grammar concepts
+     `questions-and-inversion`, `possessive-determiners`, `demonstratives-den-har`).
+6. **Register blend before the A1 and A2 lists are frozen (now).** Raw Twitter Mix ranks skew
+   towards politics and news (Checks 4) and match only 55.8% of Kelly A1 headwords in their top
+   1,000 (Checks 2). The ranks that lessons use for A1–A2 are therefore a **blended rank**: the
+   geometric mean of the Twitter Mix rank and the ranks in the two CC BY 4.0 companions,
+   8 Sidor and SUC 3.0 statistics (Sources rows 4 and 6) [I: a proposal]. A lemma in the
+   Twitter top 2,000 that is absent from the top 5,000 of both companions is deferred to B1 or
+   later. Kelly and SVALex are used only as internal flags for the hand review (they never set
+   a shipped rank). `everyday-vocab`, `common-verbs` and `common-adjectives` draw from the
+   blended rank, not the raw Twitter Mix rank.
+7. **Spoken re-ranking (later).** Once the pool has at least 2M words of Swedish captions and
    radio transcripts [V-doc target], run the same Sparv pipeline (MIT
    [V https://raw.githubusercontent.com/spraakbanken/sparv/main/LICENSE]) over them. Blend the
    ranks per lemma: the geometric mean of the Twitter Mix rank and the pool rank [I: a
    proposal]. Lemmas over 3× more frequent in speech move up a band. Stanza Swedish
    (Apache-2.0 [V https://raw.githubusercontent.com/stanfordnlp/stanza/main/LICENSE]) is the
    fallback lemmatiser if Sparv cannot run in the worker.
-7. **Output.**
+8. **Output.**
    - `sv_frequency.tsv`: lemma, lemgram, POS, rank, band, count per million, compound-part
      count and a `pinned` flag. CC BY 4.0 attribution goes in the header comment.
-   - `sv_forms.tsv`: form to lemma, used by the grader and clip enrichment.
+   - `sv_forms.tsv`: form to lemma, used by the grader and clip enrichment, with an
+     `ambiguous` flag and a list of candidate lemmas for the forms of step 4 (*ja*, *de*, *sen*,
+     *å*, *va*, *dom*). The grader matches an ambiguous form against every candidate lemma;
+     clip enrichment counts it as known if any candidate is known.
    - Glosses stay in a separate file (Licence obligations, D).
 
 **Version pin:** as in the gate block. A new Språkbanken release is a new pin: re-run Checks and
@@ -235,6 +262,23 @@ in between. Neither is a coverage figure for **speech**; that waits for the pool
 
 ## Lessons and feed
 
+**Level-to-band mapping** (one table for feed code):
+
+| Level | Band indices it owns | Rank range |
+|---|---|---|
+| A1 | 1–2 | 1–1,000 |
+| A2 | 3 | 1,001–2,000 |
+| B1 | 4 | 2,001–3,000 |
+| B2 | 5 | 3,001–5,000 |
+| C1 | 6 | 5,001–8,000 |
+| C2 | 7 | 8,001–12,000 |
+| beyond | 8 | above 12,000 |
+
+"Draws from" in the table below may reach back into lower bands for topic words not yet taught
+(so an A2 topic set drawing from 2–3 is allowed band-2 words). For clip ranking, "known" means
+per-lemma mastery; the bands of the learner's level are only the prior for lemmas the learner
+has not met yet.
+
 **Rule (D4).** Within a concept, new items are introduced in rank order from the bands the
 concept draws from. Survival and closed-set words are taught at their concept's level whatever
 their rank (`vocabulary-frequency-plan.md` §3.7 [V-doc]). The bands below are where each
@@ -243,9 +287,9 @@ vocabulary concept of `docs/curriculum/sv.md` draws first. Bands: 1 = 1–500, 2
 
 | Level | Concept | Draws from | Notes |
 |---|---|---|---|
-| A1 | `everyday-vocab` | 1–2 | Nouns with *en*/*ett* and plural |
-| A1 | `common-verbs` | 1–2 | Particle verbs from the multiword lemgrams; irregular past forms flagged |
-| A1 | `common-adjectives` | 1–2 | With *-t* and *-a* forms |
+| A1 | `everyday-vocab` | 1–2 (blended rank, Build step 6) | Nouns with *en*/*ett* and plural |
+| A1 | `common-verbs` | 1–2 (blended rank) | Particle verbs from the multiword lemgrams; irregular past forms flagged |
+| A1 | `common-adjectives` | 1–2 (blended rank) | With *-t* and *-a* forms |
 | A1 | `numbers-time` | pinned | Closed set, spoken forms pinned |
 | A1 | `days-months-seasons`, `colors-vocab` | pinned | Closed sets |
 | A1 | `family-vocab`, `food-drink-vocab`, `home-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab` | 1–3, then survival words beyond | Topic sets. Survival words (menu, sign and shop words) allowed from any band. Compounds count as known when their parts are |
@@ -261,6 +305,16 @@ vocabulary concept of `docs/curriculum/sv.md` draws first. Bands: 1 = 1–500, 2
 | C1 | `colloquial-lexicon` | 5–7 and the pool | Tweet ranks plus pool counts once built; slang not in SALDO falls into the unlemmatised review list |
 | C2 | `connotation-and-nuance` | 6–7 | |
 | C2 | `rare-and-literary-lexicon` | 7–8 | Beyond 12k by design |
+
+**Lexis inside grammar and phrasing concepts** (item order within the concept, same rule D4):
+
+| Concept | Ordered by | Notes |
+|---|---|---|
+| `particle-verbs`, `particle-vs-prefixed-verbs` | rank of the multiword lemgram (`..vbm.`) | Hand-pinned top particle verbs first (Build step 4) |
+| `verb-noun-collocations`, `idioms` | rank of the multiword lemgram (keys with `_`) | Selection by hand; rank orders within the set |
+| `verb-and-adjective-prepositions` | rank of the verb or adjective lemma | |
+| `discourse-particles`, `spoken-fillers` | pinned list (Build step 5) | Particles are partly unlemmatised in the file |
+| `confusable-everyday-verbs` | rank of each verb lemma | Contrast, not new lemmas |
 
 **Feed** (as `vocabulary-frequency-plan.md` §3.4 [V-doc]):
 - **Pre-teaching.** In a clip, the most frequent lemmas (lowest rank) the learner does not know
@@ -309,11 +363,14 @@ Computed today, method stated; files under the session scratchpad, not committed
    - **Unlemmatised Swedish:** 24.5% of filtered word tokens have no lemgram [V computed],
      including *som*, *än*, *många*, *vilken*, *första* and the particles *asså*, *ba*. Fixed by
      the hand table and pinned lists.
-   - ***dom* split** between the pronoun and the article lemgram (Build step 4) [V-att].
+   - **Mis-lemmatised *många*:** its `PN` rows carry `mången..pn.1`; mapped to *många* by the
+     hand table (Build step 3) [V-att: Twitter Mix, rows *många* PN and *Många* PN].
+   - ***dom* split** between the pronoun and the article lemgram, folded by lemgram; the noun
+     `dom..nn.1` is kept apart (Build step 4) [V-att].
    - **Register:** written social media, not speech. Spoken forms are present but
      under-counted [I]. Topic skew towards politics and news is likely (the hashtag *svpol* is
-     in the top 1,000) [V computed for the hashtag; I for the skew]. The pool re-ranking (Build
-     step 6) is the fix.
+     in the top 1,000) [V computed for the hashtag; I for the skew]. The blended rank (Build step 6) is the fix
+     for A1–A2 now; the pool re-ranking (Build step 7) later.
    - **The corpus selection is not described** beyond "a selection of Swedish Twitter users"
      [V page]: the years and user mix are unknown [I].
 5. **Before shipping.**

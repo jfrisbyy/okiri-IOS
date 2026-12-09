@@ -222,4 +222,4 @@ Services/StrokeTracing.swift          # optional offline stroke tracing and medi
 Services/ScriptTeachingModels.swift
 Services/ScriptTeachingEngine.swift
 Services/ScriptTeachingProgress.swift
-Services/ScriptTeachingFixture.swift
+Services/ScriptTeachingPresentation.swift  # Feed/Learn session; its AVFoundation cue player (ScriptTeachingAudioPlayer.swift) stays out

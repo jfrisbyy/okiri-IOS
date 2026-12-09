@@ -1139,7 +1139,8 @@ nonisolated extension Tuning {
     static let feedProgressSlippingDays: Int = 7
     /// Most inserted cards (checks, prompts, micro lessons, progress) per content card: the feed stays mostly media.
     static let feedMaxInsertShare: Double = 0.4
-    static let feedScriptTeachingEvery = 3
+    /// Content clips between two script-teaching cards (Korean/Russian reading and writing practice).
+    static let feedScriptTeachingEvery: Int = 3
     /// Most content cards the on-device cache keeps from the last ranked page.
     static let feedCacheMaxCards: Int = 16
     /// Hours a cached page stays usable at launch; older caches are ignored.
@@ -2837,4 +2838,24 @@ nonisolated extension Tuning {
     static let ttsRemoteFeatureSharedCache: String = "tts_shared_cache"
     /// The premium voice (premium Kiri).
     static let ttsRemoteFeaturePremium: String = "tts_premium"
+}
+
+// MARK: - Script teaching (non-Latin reading and writing course; ScriptTeachingEngine, ScriptTeachingAudioPlayer)
+nonisolated extension Tuning {
+    /// Independent recognitions (distinct letter/confusable items) a unit needs before its production items and the next group open.
+    static let scriptTeachingUnitRecognitionsToUnlock: Int = 2
+    /// Words in one timed reading check.
+    static let scriptTeachingGateWordCount: Int = 10
+    /// Words read correctly in time for a reading check to pass.
+    static let scriptTeachingGateMinCorrect: Int = 9
+    /// Different days with a passed unaided reading check that complete the timed-reading milestone.
+    static let scriptTeachingGatePassDays: Int = 2
+    /// Most optional trace/build exercises Learn lists beside the next practice item.
+    static let scriptTeachingOptionalPracticeMax: Int = 2
+    /// Longest a script cue may take to play before it counts as failed, in seconds.
+    static let scriptTeachingCueTimeoutSeconds: Int = 15
+    /// Seconds before a cue's end at which playback counts as heard (capped at a quarter of the cue).
+    static let scriptTeachingCueEndToleranceSeconds: Double = 0.03
+    /// Milliseconds between two playback-position checks while a script cue plays.
+    static let scriptTeachingCuePollMilliseconds: Int = 60
 }

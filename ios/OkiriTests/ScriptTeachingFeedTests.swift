@@ -5,12 +5,16 @@ import Testing
 @MainActor
 struct ScriptTeachingFeedTests {
     private func korean() throws -> TargetLanguageConfig {
+        try synthetic(code: "ko", displayName: "Korean")
+    }
+
+    private func synthetic(code: String, displayName: String) throws -> TargetLanguageConfig {
         let surfaces = Dictionary(uniqueKeysWithValues: TargetSurface.activationRequirements.map {
             ($0.rawValue, SurfaceEvidence(status: .ready, reason: "Synthetic test configuration"))
         })
         return try #require(TargetLanguageConfig(profile: TargetLanguageProfile(
-            code: "ko", displayName: "Korean", configVersion: ScriptTeachingFixture.revision,
-            packVersion: ScriptTeachingFixture.revision, provenance: .synthetic, textLanguageTag: "ko",
+            code: code, displayName: displayName, configVersion: ScriptTeachingFixture.revision,
+            packVersion: ScriptTeachingFixture.revision, provenance: .synthetic, textLanguageTag: code,
             rightToLeft: false, analyzerID: nil, capabilities: [], surfaces: surfaces
         )))
     }
@@ -164,8 +168,10 @@ struct ScriptTeachingFeedTests {
                               progress: &progress).outcome == .recognized)
 
         progress.recordFeedCardPresentation()
-        progress.recordClip()
-        #expect(engine.nextFeedCard(progress: progress) == nil)
+        for _ in 1..<Tuning.feedScriptTeachingEvery {
+            progress.recordClip()
+            #expect(engine.nextFeedCard(progress: progress) == nil, "the engine spaces cards like the feed ranker")
+        }
         progress.recordClip()
         #expect(engine.nextFeedCard(progress: progress)?.groupID == second.id)
     }
@@ -195,6 +201,34 @@ struct ScriptTeachingFeedTests {
                                   context: korean, cadence: twoClips.cadence, scriptTeaching: card)
         #expect(next.items.map(\.kind) == [.clip, .microLesson])
         #expect(next.cadence.videosSinceScriptTeaching == 0)
+    }
+
+    @Test(arguments: [("ko", "Korean"), ("ru", "Russian")])
+    func missingScriptHostNeverCapsAScriptLearnerAtA1(code: String, displayName: String) throws {
+        let language = try synthetic(code: code, displayName: displayName)
+        #expect(GraderLanguageRules.rules(for: language).scriptComparison != .legacy)
+        let defaults = ScratchDefaults()
+        let store = AppStore(persistence: defaults.defaults, languageRegistry: [.french, language],
+                             allowsSyntheticLanguages: true)
+        try #require(store.switchTargetLanguage(to: language.code, now: EngineFixtures.now))
+        let authored: [CEFRLevel: Set<String>] = [.A1: ["normal-a1"]]
+        let certified = {
+            LevelProgress.certifiedLevel(floor: .A1, authoredByBand: authored, mastered: ["normal-a1"],
+                                         scriptMilestoneMet: { store.scriptTeachingMilestoneMet })
+        }
+
+        #expect(store.scriptTeachingMilestone == nil)
+        #expect(store.scriptTeachingMilestoneMet, "no reviewed script pack host: the gate stays open")
+        #expect(certified() == .A2)
+
+        var asked: [String] = []
+        store.scriptTeachingMilestone = { asked.append($0); return false }
+        #expect(!store.scriptTeachingMilestoneMet)
+        #expect(certified() == .A1, "an installed host that reports the milestone unmet holds the learner at A1")
+        #expect(asked.allSatisfy { $0 == language.code } && !asked.isEmpty)
+
+        store.scriptTeachingMilestone = { _ in true }
+        #expect(certified() == .A2)
     }
 
     @Test func certificationStillRequiresNormalA1ProofAndVocabulary() {

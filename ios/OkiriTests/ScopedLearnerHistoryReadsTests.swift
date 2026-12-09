@@ -27,6 +27,8 @@ extension MultiLanguageTests {
         let french = try #require(store.personalConceptHistory(conceptId: concept.id, language: "fr", now: inspectionAt))
         #expect(french.readiness == .mastered && french.owedProof.isEmpty)
         #expect(french.lastQualifyingSignalAt == independentAt && french.dueOpportunityAt == frenchDue)
+        #expect(store.personalConceptHistory(conceptId: concept.id, language: " FR ", now: inspectionAt) == french)
+        #expect(store.profilingFeedState(language: " FR ", now: inspectionAt).levelKnown)
         #expect(store.personalConceptHistory(conceptId: concept.id, language: "es", now: inspectionAt) == nil)
         #expect(!store.profilingFeedState(language: "es", now: inspectionAt).levelKnown)
 
@@ -34,9 +36,9 @@ extension MultiLanguageTests {
         store.concepts.append(concept)
         #expect(store.personalConceptHistory(conceptId: concept.id, language: "es", now: inspectionAt) == nil)
         #expect(store.personalConceptHistory(conceptId: concept.id, language: "fr", now: inspectionAt) == french)
-        #expect(store.profilingFeedState(language: "fr", now: inspectionAt).levelKnown)
+        #expect(store.profilingFeedState(language: " FR ", now: inspectionAt).levelKnown)
         var gap = EngineFixtures.gap("es-fixture", concept: concept.id, due: spanishDue)
-        gap.language = "es"
+        gap.language = " ES "
         var foreignGap = EngineFixtures.gap("foreign-fixture", concept: concept.id, due: inspectionAt)
         foreignGap.language = "fr"
         store.gaps.append(contentsOf: [gap, foreignGap])
@@ -49,7 +51,7 @@ extension MultiLanguageTests {
         let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: registry)
         #expect(relaunched.activeLanguageCode == "fr")
         #expect(relaunched.personalConceptHistory(conceptId: concept.id, language: "fr", now: inspectionAt) == french)
-        #expect(relaunched.personalConceptHistory(conceptId: concept.id, language: "es", now: inspectionAt) == spanish)
+        #expect(relaunched.personalConceptHistory(conceptId: concept.id, language: " ES ", now: inspectionAt) == spanish)
         #expect(relaunched.personalConceptHistory(conceptId: "missing", language: "fr", now: inspectionAt) == nil)
     }
 
@@ -107,10 +109,10 @@ extension ProfileAndProfilingTests {
         #expect(store.kiriPromptContext(language: "fr", consent: deniesAI, now: now) == nil)
 
         store.setKiriMemory(remembersJournals: false, now: now)
-        #expect(store.kiriPromptContext(language: "fr", consent: allowsAI, now: now)?.facts == [personal.label])
+        #expect(store.kiriPromptContext(language: " FR ", consent: allowsAI, now: now)?.facts == [personal.label])
         store.setKiriMemory(usesMemory: false, now: now)
         #expect(store.kiriPromptContext(language: "fr", consent: allowsAI, now: now) == nil)
-        #expect(store.learnerProfiles.kiriMemoryFacts(language: "fr", now: now).count == 2)
+        #expect(store.learnerProfiles.kiriMemoryFacts(language: " FR ", now: now).count == 2)
         store.setKiriMemory(usesMemory: true, now: now)
 
         #expect(store.switchTargetLanguage(to: "es", now: now))

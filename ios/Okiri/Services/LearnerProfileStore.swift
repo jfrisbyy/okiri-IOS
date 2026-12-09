@@ -15,6 +15,10 @@
 import Foundation
 import Observation
 
+private func learnerReadLanguageCode(_ code: String) -> String {
+    code.trimmingCharacters(in: .whitespaces).lowercased()
+}
+
 @MainActor
 @Observable
 final class LearnerProfileStore {
@@ -40,7 +44,7 @@ final class LearnerProfileStore {
 
     /// Learner-facing inspection of one target's saved facts.
     func kiriMemoryFacts(language code: String, now: Date = Date()) -> [KiriFact] {
-        KiriMemory.inspectableFacts(profile(language: code), now: now)
+        KiriMemory.inspectableFacts(profile(language: learnerReadLanguageCode(code)), now: now)
     }
 
     var memorySettings: KiriMemorySettings { book.memory }
@@ -144,7 +148,7 @@ nonisolated struct LearnerConceptHistory: Hashable, Sendable {
     /// The most recent qualifying signal. Older rows may have proof without an exact timestamp.
     let lastQualifyingSignalAt: Date?
     let owedProof: [MasteryRequirement]
-    /// The earliest review or check-in opportunity on the target's schedule.
+    /// The earliest review or check-in opportunity, which may be upcoming.
     let dueOpportunityAt: Date?
 }
 
@@ -163,8 +167,9 @@ extension AppStore {
     var learnerProfile: LearnerProfile { learnerProfiles.profile(language: activeLanguageCode) }
 
     /// Read the signed-in learner's personal record without switching the active target.
-    func personalConceptHistory(conceptId: String, language code: String,
+    func personalConceptHistory(conceptId: String, language requestedCode: String,
                                 now: Date = Date()) -> LearnerConceptHistory? {
+        let code = learnerReadLanguageCode(requestedCode)
         guard isLearning(code) else { return nil }
         let targetConcepts: [Concept]
         let targetGaps: [GapItem]
@@ -185,7 +190,7 @@ extension AppStore {
             ? ConceptTaxonomy.refreshed([stored]).first ?? stored : stored
         let dueOnCard = targetGaps.lazy.filter { gap in
             gap.conceptId == conceptId && !gap.isProbe && !gap.needsTranslation
-                && (gap.language ?? TargetLanguageConfig.legacySaveLanguageCode) == code
+                && learnerReadLanguageCode(gap.language ?? TargetLanguageConfig.legacySaveLanguageCode) == code
         }.map { gap in
             gap.isDueForMasteryCheck(at: now) ? min(now, gap.nextReviewAt) : gap.nextReviewAt
         }.min()
@@ -256,8 +261,9 @@ extension AppStore {
     }
 
     /// Read Kiri's permitted prompt context for an exact personal target.
-    func kiriPromptContext(language code: String, consent: KiriMemoryConsent = PrivacyStoreKiriConsent(),
+    func kiriPromptContext(language requestedCode: String, consent: KiriMemoryConsent = PrivacyStoreKiriConsent(),
                            now: Date = Date()) -> KiriPromptContext? {
+        let code = learnerReadLanguageCode(requestedCode)
         guard isLearning(code) else { return nil }
         return KiriMemory.promptContext(learnerProfiles.profile(language: code), settings: learnerProfiles.memorySettings,
                                         consent: consent, now: now)
@@ -275,8 +281,9 @@ extension AppStore {
 
     /// FE-23: what the ask scheduler reads about the learner in `code` (the feed adds its news share).
     /// `taste` is the feed's (nil: the active language's taste for its own code, none for another).
-    func profilingFeedState(language code: String, now: Date, taste given: FeedTaste? = nil,
+    func profilingFeedState(language requestedCode: String, now: Date, taste given: FeedTaste? = nil,
                             newsShare: Double = 0) -> ProfilingFeedState {
+        let code = learnerReadLanguageCode(requestedCode)
         let profile = learnerProfiles.profile(language: code)
         let prefs = newsPreferences.preferences(language: code)
         let newsAnswered = profile.profiling.record(.newsWanted).answered > 0
@@ -295,12 +302,13 @@ extension AppStore {
 
     private func assessmentCompleted(language code: String) -> Bool {
         if code == activeLanguageCode { return hasCompletedAssessment }
-        return parkedLanguageRecord(code)?.hasCompletedAssessment == true
+        return isLearning(code) && parkedLanguageRecord(code)?.hasCompletedAssessment == true
     }
 
     /// FE-23: `profileCompleteness` of `code` (0…1): taste, news, level and goals.
-    func profileCompleteness(language code: String, now: Date = Date(), taste: FeedTaste? = nil) -> Double {
-        ProfilingAsks.profileCompleteness(profile: learnerProfiles.profile(language: code),
+    func profileCompleteness(language requestedCode: String, now: Date = Date(), taste: FeedTaste? = nil) -> Double {
+        let code = learnerReadLanguageCode(requestedCode)
+        return ProfilingAsks.profileCompleteness(profile: learnerProfiles.profile(language: code),
                                           feed: profilingFeedState(language: code, now: now, taste: taste))
     }
 

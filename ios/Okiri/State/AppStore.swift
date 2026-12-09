@@ -162,7 +162,16 @@ final class AppStore {
     /// A wipe only happens when a DIFFERENT learner signs in — an involuntary
     /// sign-out (expired/revoked refresh token) must never destroy unsynced
     /// progress (store-1-2).
-    private(set) var lastSignedInUserId: String? = nil
+    private(set) var lastSignedInUserId: String? = nil {
+        didSet {
+            if lastSignedInUserId != oldValue { invalidateLearnerActivation() }
+        }
+    }
+
+    /// Identifies this feed's learner record and target activation for async work. One token
+    /// with `learnerActivation` (s01): the feed, its taste scope and follows are invalidated by
+    /// exactly what invalidates every other piece of delayed learner work.
+    var feedActivationID: UUID { learnerActivation.epoch }
 
     /// Timestamp of the last real, user-driven mutation. Drives newest-wins cloud
     /// reconciliation. Nil until the learner has actually changed something.
@@ -258,6 +267,7 @@ final class AppStore {
     /// The feed tastes of the OTHER target languages this learner has used (FE-21):
     /// `feedTaste` is always the current language's, and a language switch swaps them.
     @ObservationIgnored private var otherLanguageFeedTastes = LanguageKeyed<FeedTaste>()
+    @ObservationIgnored private var declaredFeedInterestsCache: [String: DeclaredFeedInterests] = [:]
     /// The target language `feedTaste` belongs to (FE-21).
     @ObservationIgnored private(set) var feedTasteLanguageCode: String = TargetLanguageConfig.legacySaveLanguageCode
     /// Cards saved from the feed, newest first, for the Profile grid.
@@ -332,7 +342,12 @@ final class AppStore {
     /// The learner's target languages and the active one. The live properties above hold
     /// the ACTIVE language's record (under the keys every earlier build used); the other
     /// languages' records wait in `parkedLanguageRecords` (multi-language block below).
-    var learnerLanguages = LearnerLanguages(active: TargetLanguageConfig.legacySaveLanguageCode)
+    var learnerLanguages = LearnerLanguages(active: TargetLanguageConfig.legacySaveLanguageCode) {
+        didSet {
+            // Any route that changes the active target (switch, relabel, restore) is a new activation.
+            if learnerLanguages.active != oldValue.active { invalidateLearnerActivation() }
+        }
+    }
     private var learnerActivationEpoch = UUID()
     /// Every non-active language's record, keyed by code.
     @ObservationIgnored fileprivate var parkedLanguageRecords = LanguageKeyed<LanguageRecord>()
@@ -2493,6 +2508,7 @@ final class AppStore {
         journeyStartedAt = nil
         feedTaste = FeedTaste()
         otherLanguageFeedTastes = LanguageKeyed()
+        clearDeclaredFeedInterestsForOutgoingRecord()
         resetVocabularyModels()   // FE-6: a learner's words go with their record
         resetSpeakEvidenceLedgers()   // wave 2 speaking: the speaking ledger goes with the record
         resetFollows()   // FE-22: the follow list goes with the record (the account keeps its copy)
@@ -2948,10 +2964,7 @@ final class AppStore {
         } else {
             defaults.removeObject(forKey: journeyStartedAtKey)
         }
-        if let data = try? encoder.encode(allFeedTastes) {
-            defaults.set(data, forKey: feedTastesByLanguageKey)
-            defaults.removeObject(forKey: feedTasteKey)   // migrated (FE-21)
-        }
+        _ = writeFeedTastes(allFeedTastes, to: defaults, encoder: encoder)
         if let data = try? encoder.encode(savedFeedItems) { defaults.set(data, forKey: savedFeedItemsKey) }
         writeLearnerLanguages(to: defaults, encoder: encoder)   // task #36
         if let languagePair, let data = try? encoder.encode(languagePair) {
@@ -4638,8 +4651,104 @@ extension AppStore {
     /// After the target language changes: park the old language's taste and bring
     /// back (or start) the new one's. A no-op when the language is unchanged.
     fileprivate func switchFeedTasteToCurrentLanguage() {
-        guard currentTargetLanguage.code != feedTasteLanguageCode else { return }
-        installFeedTastes(allFeedTastes)
+        let code = currentTargetLanguage.code
+        guard code != feedTasteLanguageCode else { return }
+        let all = allFeedTastes
+        installFeedTastes(all)
+        if all[code] == nil {
+            updateDeclaredFeedInterests { $0.startTarget(code) }
+        }
+    }
+
+    func feedTasteScope(targetLanguageCode: String, context: FeedTasteScope.Context = .personal) -> FeedTasteScope {
+        let learnerID = lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(guestRecordId)"
+        return FeedTasteScope(learnerID: learnerID, targetLanguageCode: targetLanguageCode, context: context,
+                              activationID: feedActivationID)
+    }
+
+    func canUsePersonalFollows(in scope: FeedTasteScope) -> Bool {
+        isCurrentPersonalTasteScope(scope)
+    }
+
+    func isCurrentPersonalTasteScope(_ scope: FeedTasteScope) -> Bool {
+        scope.context == .personal && scope.targetLanguageCode == currentTargetLanguage.code
+            && scope == feedTasteScope(targetLanguageCode: scope.targetLanguageCode)
+    }
+
+    /// Called only with the learner's own broad interest declaration.
+    func setDeclaredFeedInterests(_ topics: Set<FeedTopic>, in scope: FeedTasteScope, tree: FeedTopicTree) {
+        guard isCurrentPersonalTasteScope(scope) else { return }
+        updateDeclaredFeedInterests { $0.declare(topics, tree: tree) }
+    }
+
+    func declaredFeedInterests(in scope: FeedTasteScope) -> Set<FeedTopic> {
+        guard isCurrentPersonalTasteScope(scope) else { return [] }
+        return declaredFeedInterests(for: scope.learnerID).declaration
+    }
+
+    func declaredFeedInterestSeed(in scope: FeedTasteScope) -> Set<FeedTopic> {
+        guard isCurrentPersonalTasteScope(scope), feedTaste.allowsDeclaredInterestTieBreak, followList.isEmpty else {
+            return []
+        }
+        return declaredFeedInterests(for: scope.learnerID).targetSeeds[scope.targetLanguageCode] ?? []
+    }
+
+    private func declaredFeedInterests(for learnerID: String) -> DeclaredFeedInterests {
+        if let cached = declaredFeedInterestsCache[learnerID] { return cached }
+        let stored = persistence?.data(forKey: declaredFeedInterestsKey(learnerID))
+            .flatMap { try? JSONDecoder().decode(DeclaredFeedInterests.self, from: $0) }
+        let interests = stored ?? DeclaredFeedInterests()
+        declaredFeedInterestsCache[learnerID] = interests
+        return interests
+    }
+
+    private func updateDeclaredFeedInterests(_ change: (inout DeclaredFeedInterests) -> Void) {
+        let learnerID = feedTasteScope(targetLanguageCode: currentTargetLanguage.code).learnerID
+        var interests = declaredFeedInterests(for: learnerID)
+        change(&interests)
+        declaredFeedInterestsCache[learnerID] = interests
+        if let data = try? JSONEncoder().encode(interests) {
+            persistence?.set(data, forKey: declaredFeedInterestsKey(learnerID))
+        }
+    }
+
+    private func declaredFeedInterestsKey(_ learnerID: String) -> String {
+        "ff.declaredFeedInterests.v1.\(learnerID)"
+    }
+
+    private func clearDeclaredFeedInterestsForOutgoingRecord() {
+        let account = lastSignedInUserId.map { "account:\($0)" }
+        let guest = (guestRecordIdCache ?? persistence?.string(forKey: Self.guestRecordIdKey)).map { "guest:\($0)" }
+        for learnerID in [account, guest].compactMap({ $0 }) {
+            declaredFeedInterestsCache[learnerID] = nil
+            persistence?.removeObject(forKey: declaredFeedInterestsKey(learnerID))
+        }
+    }
+
+    /// Qualifying services capture the scope before starting their work. The
+    /// activation check also rejects responses from an earlier visit to this target.
+    @discardableResult
+    func receiveFeedTasteSignal(_ signal: ScopedFeedTasteSignal, tree: FeedTopicTree, now: Date = Date()) -> Bool {
+        guard loadError == nil, isCurrentPersonalTasteScope(signal.scope) else { return false }
+        var taste = feedTaste
+        guard taste.recordQualified(signal, tree: tree, now: now) else { return false }
+        if let defaults = persistence {
+            // Persist the effect and the event ID together before a producer can acknowledge it.
+            var tastes = allFeedTastes
+            tastes[feedTasteLanguageCode] = taste
+            guard writeFeedTastes(tastes, to: defaults, encoder: Self.makeEncoder()) else { return false }
+        }
+        feedTaste = taste
+        save(pushToCloud: false)
+        return true
+    }
+
+    private func writeFeedTastes(_ tastes: LanguageKeyed<FeedTaste>, to defaults: UserDefaults,
+                                 encoder: JSONEncoder) -> Bool {
+        guard let data = try? encoder.encode(tastes) else { return false }
+        defaults.set(data, forKey: feedTastesByLanguageKey)
+        defaults.removeObject(forKey: feedTasteKey)   // migrated (FE-21)
+        return true
     }
 }
 
@@ -5012,7 +5121,8 @@ extension AppStore {
     var follows: FollowStore {
         if let handle = followStoreHandle { return handle }
         let made = FollowStore(defaults: persistence, isSignedIn: { [weak self] in self?.lastSignedInUserId != nil },
-                               accountID: { [weak self] in self?.lastSignedInUserId })
+                               accountID: { [weak self] in self?.lastSignedInUserId },
+                               allowsPersonalScope: { [weak self] scope in self?.canUsePersonalFollows(in: scope) == true })
         followStoreHandle = made
         return made
     }

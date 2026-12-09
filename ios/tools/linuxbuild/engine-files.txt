@@ -28,6 +28,7 @@ Services/ArticleText.swift
 Services/AssessmentService.swift
 Services/CaptureBuilder.swift
 Services/ClipFinder.swift
+Services/AdaptiveMaterial.swift
 Services/CloudSync.swift
 Services/ConceptSelector.swift
 Services/ConceptTagger.swift

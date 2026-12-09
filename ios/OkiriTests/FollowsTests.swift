@@ -122,6 +122,16 @@ struct FollowsTests {
         refused.follow(channel(chA), at: now)
         refused.applyAccount([], sent: refused.pendingChanges, rejectedKeys: [FollowList.key(.channel, chA)], at: now)
         #expect(refused.pendingChanges.isEmpty && refused.isFollowing(.channel, chA))
+
+        // Refusing the earlier follow must leave its newer tombstone pending.
+        var editedWhileWaiting = FollowList()
+        editedWhileWaiting.follow(channel(chA), at: now)
+        let submitted = editedWhileWaiting.pendingChanges
+        editedWhileWaiting.unfollow(.channel, chA, at: now.addingTimeInterval(1))
+        editedWhileWaiting.applyAccount([], sent: submitted, rejectedKeys: [FollowList.key(.channel, chA)],
+                                        at: now.addingTimeInterval(2))
+        #expect(editedWhileWaiting.pendingChanges.count == 1)
+        #expect(editedWhileWaiting.pendingChanges.first?.removed == true)
     }
 
     @Test func oldTombstonesAreDroppedOnceTheAccountHasThem() {
@@ -388,10 +398,92 @@ struct FollowsTests {
 
     // MARK: - Through the feed model (French and "xx")
 
+    @Test func followingALinkedCreatorDoesNotTeachTasteForTheOpeningCard() throws {
+        let store = EngineFixtures.store()
+        let model = FeedModel(store: store, seed: 9)
+        model.tasteTree = try tree()
+        let opening = video("old-source", creator: "original", channel: chA, nodes: [basketball])
+        let linked = channel(chB, "Linked")
+        let before = store.feedTaste
+        #expect(model.follow(linked, on: opening, now: now) == .followed)
+        #expect(model.isFollowing(linked))
+        #expect(store.feedTaste == before)
+        #expect(model.unfollow(linked, on: opening, now: now.addingTimeInterval(1)))
+        #expect(store.feedTaste == before)
+
+        #expect(model.follow(channel(chA), on: opening, now: now) == .followed)
+        #expect(store.feedTaste != before, "the opening card's own canonical creator writes local taste")
+    }
+
+    @Test func aFollowReachesTheNextAuthorizedPoolRequestForItsTarget() async throws {
+        let scratch = ScratchDefaults()
+        let spanish = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let languages = [TargetLanguageConfig.french, spanish]
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: languages)
+        let tree = try tree()
+        let fixture = try #require(FeedContractFixtures.data("feed_v2_response.json"))
+        let transport = ScopedFixtureFeedTransport(fixture: fixture)
+        let sources = transport.sources(tree: tree, now: now)
+        let french = FeedModel(store: store, sources: sources, seed: 9)
+        french.tasteTree = tree
+        await french.refresh(now: now)
+        let baseline = await transport.requests
+        let first = try #require(baseline.last)
+        #expect(first.language == "fr")
+        #expect(first.follows == FeedV2Follows())
+
+        let basketballHandle = FeedFollowHandle(kind: .topic, ref: String(basketball), label: "Basketball")
+        let tennisHandle = FeedFollowHandle(kind: .topic, ref: String(tennis), label: "Tennis")
+        let classroom = store.feedTasteScope(targetLanguageCode: "fr", context: .school(classID: "class-fixture"))
+        #expect(french.follow(tennisHandle, scope: classroom, now: now) == .invalid)
+        #expect(french.follow(basketballHandle, scope: french.followScope, now: now) == .followed)
+        await french.refresh(now: now)
+        let frenchRequests = await transport.requests
+        let nextFrench = try #require(frenchRequests.last)
+        #expect(frenchRequests.count == baseline.count + 1)
+        #expect(nextFrench.language == "fr")
+        #expect(nextFrench.follows.topics == [basketball])
+
+        try #require(store.switchTargetLanguage(to: "es", now: now))
+        let firstSpanish = FeedModel(store: store, sources: sources, seed: 9)
+        firstSpanish.tasteTree = tree
+        #expect(firstSpanish.follow(tennisHandle, scope: french.followScope, now: now) == .invalid)
+        #expect(french.follow(tennisHandle, now: now) == .invalid, "the old model cannot mutate its parked target")
+        await firstSpanish.refresh(now: now)
+        let firstSpanishRequests = await transport.requests
+        let firstSpanishWire = try #require(firstSpanishRequests.last)
+        #expect(firstSpanishRequests.count == frenchRequests.count + 1)
+        #expect(firstSpanishWire.language == "es")
+        #expect(firstSpanishWire.follows == FeedV2Follows())
+        #expect(firstSpanish.follow(tennisHandle, scope: firstSpanish.followScope, now: now) == .followed)
+
+        let restarted = AppStore(persistence: scratch.defaults, languageRegistry: languages)
+        let restartedSpanish = FeedModel(store: restarted, sources: sources, seed: 9)
+        restartedSpanish.tasteTree = tree
+        await restartedSpanish.refresh(now: now)
+        let spanishRequests = await transport.requests
+        let nextSpanish = try #require(spanishRequests.last)
+        #expect(spanishRequests.count == firstSpanishRequests.count + 1)
+        #expect(nextSpanish.language == "es")
+        #expect(nextSpanish.follows.topics == [tennis])
+
+        try #require(restarted.switchTargetLanguage(to: "fr", now: now))
+        let restoredFrench = FeedModel(store: restarted, sources: sources, seed: 9)
+        restoredFrench.tasteTree = tree
+        await restoredFrench.refresh(now: now)
+        let restoredRequests = await transport.requests
+        let restored = try #require(restoredRequests.last)
+        #expect(restoredRequests.count == spanishRequests.count + 1)
+        #expect(restored.language == "fr")
+        #expect(restored.follows.topics == [basketball])
+    }
+
     @Test func followingGivesCrOneAndTheFloorAtOnceAndUnfollowTakesThemAway() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
-            let store = EngineFixtures.store()
+            let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+            try #require(store.switchTargetLanguage(to: language.code, now: now))
+            store.probeContent = EngineFixtures.syntheticProbes
             let a = video("fm-a", creator: "ca", channel: chA, nodes: [tennis])
             let b = video("fm-b", creator: "cb", channel: chB, nodes: [basketball])
             let log = PoolRequestLog()
@@ -433,7 +525,9 @@ struct FollowsTests {
     @Test func notInterestedOnAFollowedCreatorAsksUnfollowFirst() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
-            let store = EngineFixtures.store()
+            let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+            try #require(store.switchTargetLanguage(to: language.code, now: now))
+            store.probeContent = EngineFixtures.syntheticProbes
             let a = video("ni-a", creator: "ca", channel: chA, nodes: [tennis])
             let sources = FeedSources(fetch: { request in
                 var batch = FeedSourceBatch()

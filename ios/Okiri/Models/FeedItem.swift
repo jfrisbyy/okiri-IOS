@@ -245,6 +245,8 @@ nonisolated struct FeedVideo: Hashable, Sendable {
     /// A non-target-language video, allowed only as a clip once the transcript
     /// service yields captions in the feed language (`FeedModel.prepareClip`).
     let requiresTargetTranscript: Bool
+    /// A choice for this presentation only. It has no saved-excerpt grant.
+    var hasPreparedWindow = false
 
     /// The chosen window, once both ends are known.
     var clipWindow: ClipWindow? {

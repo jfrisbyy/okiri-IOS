@@ -253,7 +253,7 @@ struct FeedCardPage: View {
                 FeedActionRail(
                     isLiked: model.isLiked(item),
                     isSaved: model.isSaved(item),
-                    allowsSave: FeedChromeRules.allowsSave(item.kind),
+                    allowsSave: FeedChromeRules.allowsSave(item.kind) && model.canSaveCurrentMaterial(item),
                     onLike: { actions.toggleLike(item) },
                     onSave: { actions.toggleSave(item) },
                     onMore: { actions.showDetails(item) }

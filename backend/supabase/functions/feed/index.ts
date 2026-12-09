@@ -52,21 +52,22 @@ import type { CandidateRow } from "../_shared/feed_select.ts";
 import { adminClient, callerUserId, config, json, preflight } from "../_shared/runtime.ts";
 import type { Db } from "../_shared/runtime.ts";
 import { languageConfig, resolveLanguage } from "../_shared/languages.ts";
-import { buildResponse, demandTopics, parseFeedRequestV2, planRequest } from "../_shared/feed_v2_select.ts";
+import { buildResponse, candidateRejection, demandTopics, finalizeFeedPage, parseFeedRequestV2, planRequest } from "../_shared/feed_v2_select.ts";
 import type { NewsCandidateRow, PoolCandidateRow } from "../_shared/feed_v2_select.ts";
+import type { FeedV2Item } from "../_shared/feed_v2_contract.ts";
 import { TOPIC_TREE } from "../_shared/topics.ts";
 import type { Config } from "../_shared/config.ts";
 import { fromDbRows, orderFollowRows, withStoredFollows } from "../_shared/follows.ts";
 import type { FollowRow } from "../_shared/follows.ts";
 import { mayRecordNewsDemand } from "../_shared/news_guard.ts";
-import { officialParams, withOfficialItems } from "../_shared/official_accounts.ts";
+import { officialItemV2, officialParams, withOfficialItems } from "../_shared/official_accounts.ts";
 import type { OfficialCandidateRow } from "../_shared/official_accounts.ts";
 import { availabilityParams, learnerCountry } from "../_shared/availability.ts";
 import {
-  discoverParams, gentleNews, missingDiscoverVersions, toneLookup, toneQueryIds, wantsGentleNews, withDiscoverItems,
+  discoverItemV2, discoverParams, gentleNews, missingDiscoverVersions, toneLookup, toneQueryIds, wantsGentleNews, withDiscoverItems,
 } from "../_shared/first_open.ts";
 import type { DiscoverCandidateRow, ToneFlagRow } from "../_shared/first_open.ts";
-import { reverseParams, withReverseItems } from "../_shared/reverse.ts";
+import { reverseItemV2, reverseParams, withReverseItems } from "../_shared/reverse.ts";
 import type { ReverseCandidateRow } from "../_shared/reverse.ts";
 import { newsQualityParams } from "../_shared/news_quality.ts";
 import { articleIds, withHeadlineLines } from "../_shared/headline_lines.ts";
@@ -97,7 +98,7 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   ]);
   if (pool.error) {
     console.error(`feed_candidates_v2 failed: ${pool.error.message}`);
-    return json({ error: "pool unavailable" }, 503);
+    return json({ error: "pool unavailable" }, 503, { "cache-control": "private, no-store", "x-okiri-feed-empty-reason": "source-unavailable" });
   }
   if (news.error) console.error(`news_candidates_v2 failed: ${news.error.message}`); // the page is served without news
   if (discover.error) console.error(`discover_candidates_v2 failed: ${discover.error.message}`); // served without discover
@@ -111,11 +112,31 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   );
   const missingVersions = [...built.missingVersions, ...missingDiscoverVersions(discoverRows, cfg.levelVersions.maxQueuePerRequest)]
     .filter((id, i, all) => all.indexOf(id) === i);
-  // Task #35: the official Okiri accounts' items on their own small cap (a failure serves the page without them).
-  const withOfficial = withOfficialItems(TOPIC_TREE, built.response, await officialRows(db, request, userId), request);
-  const withDiscover = withDiscoverItems(TOPIC_TREE, withOfficial, discoverRows, request, plan.quotas);
-  // Wave 5 (reverse videos): native-audio videos with checked target subtitles, on their own share (a failure serves the page without them).
-  const response = withReverseItems(withDiscover, await reverseRows(db, request, plan.quotas, userId, poolParams, cfg), request, plan.quotas);
+  // An excluded extra must leave the eligible card it would otherwise displace in the page.
+  const rejection = candidateRejection(request, plan);
+  let excludedExtra = false;
+  function eligibleExtra(item: FeedV2Item | null): boolean {
+    if (!item) return false;
+    if (rejection(item) === null) return true;
+    excludedExtra = true;
+    return false;
+  }
+  const official = (await officialRows(db, request, userId))
+    .filter((row) => eligibleExtra(officialItemV2(TOPIC_TREE, row, 0, request.language)));
+  const withOfficial = withOfficialItems(TOPIC_TREE, built.response, official, request);
+  const eligibleDiscover = discoverRows.filter((row) => eligibleExtra(discoverItemV2(TOPIC_TREE, row, 0, request.language, request.level)));
+  const withDiscover = withDiscoverItems(TOPIC_TREE, withOfficial, eligibleDiscover, request, plan.quotas);
+  const reverse = (await reverseRows(db, request, plan.quotas, userId, poolParams, cfg))
+    .filter((row) => eligibleExtra(reverseItemV2(row, request, 0)));
+  const merged = withReverseItems(withDiscover, reverse, request, plan.quotas);
+  const { response, rejected } = finalizeFeedPage(request, plan, merged);
+  const headers: Record<string, string> = { "cache-control": "private, no-store" };
+  if (response.items.length === 0) {
+    headers["x-okiri-feed-empty-reason"] = excludedExtra || Object.keys(rejected).length > 0 ? "excluded-candidates"
+      : news.error || discover.error ? "source-unavailable"
+      : missingVersions.length > 0 ? "versions-pending"
+      : "no-eligible-supply";
+  }
   const sideEffects: PromiseLike<unknown>[] = [];
   if (missingVersions.length > 0) {
     sideEffects.push(db.rpc("queue_level_versions", {
@@ -134,7 +155,7 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   }
   // Wave 5 (the headline sandwich): stored native headlines and A1 target lines for the page's articles (a read failure serves none).
   const lines = await readHeadlineLines(db, articleIds(response), [request.language, request.nativeLanguage]);
-  return json(withHeadlineLines(response, lines, request.nativeLanguage), 200, { "cache-control": "private, no-store" });
+  return json(withHeadlineLines(response, lines, request.nativeLanguage), 200, headers);
 }
 
 /**

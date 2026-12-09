@@ -4,7 +4,7 @@
 - [x] Implement pinned, licence-checked, reproducible driver.
 - [x] Document manifest and adaptation contract.
 - [x] Prove loader headers, normalization, duplicate handling, bands and digest refusal.
-- [ ] es source, grant, mapping, measurement.
+- [x] es — measured 21,289 lemmas and 35,750 form–lemma rows. [Report](../../backend/tools/lexicon/languages/es/BUILD-REPORT.md)
 - [ ] de source, grant, mapping, measurement.
 - [ ] it source, grant, mapping, measurement.
 - [ ] pt-BR source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Record final measured results in each language report. Swedish, Swahili and corrected rank-edge replays are running.
+Publish checked report for de.
 
 ## Commits
 

@@ -107,6 +107,56 @@ class EditionReaders(unittest.TestCase):
         self.assertFalse(b.in_target_script("люdi","ru"))
         self.assertTrue(b.in_target_script("カレー","ja"))
 
+    def test_each_non_french_adapter_parses_authored_source_rows(self):
+        # Exercising the registered entry point catches an accidentally paired
+        # manifest and reader even if both reader families pass their own tests.
+        import bz2
+        for manifest_path in sorted(b.LANGUAGES.glob("*/manifest.json")):
+            m = json.loads(manifest_path.read_text())
+            code = m["language"]
+            if code == "fr":
+                continue  # manifest delegates to the existing French tool
+            with self.subTest(language=code):
+                read = b.read_adapter(manifest_path.with_name("adapter.py")).parse
+                if code == "ar":
+                    with self.assertRaisesRegex(ValueError, "Egyptian dialect"):
+                        list(read({}, m, {}))
+                    continue
+                word = {"ja":"あ", "zh":"天", "am":"ሃ", "hi":"वन", "ru":"дом", "ko":"문", "el":"το"}.get(code, "luma")
+                conllu = f"1\t{word}\t{word}\tNOUN\t_\t_\t0\troot\t_\t_\n"
+                row = f"0\tfile.wav\t{word}\t{word}\tz\t3\tM\n"
+                inputs = {"morph0":self.data("corpus", conllu), "frequencies":self.data("freq", f"{word} 11\n")}
+                for split in ("train","dev","test"):
+                    inputs[f"fleurs_{split}"] = self.data(split, row)
+                fmt = m["format"]
+                if fmt == "czech":
+                    inputs["statistics"] = self.archive("syn2015_lemma_utf8.tsv",f"1\t{word}\t4\t8\t2\t2\t4\n")
+                if fmt == "swedish":
+                    inputs["statistics"] = self.archive("stats_twitter.csv",
+                        "token\tPOS\tlemma\tSALDO sense\tlemgram\tcompound\tcount\n"
+                        + f"{word}\tNN.UTR\t{word}\t\t{word}..nn.1\t\t14\n")
+                if fmt == "wordfreq" or m.get("primary_format") == "wordfreq":
+                    encoded = word.encode("utf-8")
+                    header = bytes.fromhex("9282a6666f726d6174a26342a776657273696f6e0191")
+                    path = self.root / "cbpack.gz"
+                    path.write_bytes(gzip.compress(header + bytes((0xa0+len(encoded),)) + encoded))
+                    inputs["wordfreq"] = path
+                if fmt == "dictionary":
+                    entries = dict(word=word,lang_code=m.get("dictionary_codes",[code])[0],pos="noun",senses=[{}])
+                    inputs["dictionary"] = self.data("dict",json.dumps(entries)+"\n")
+                    primary=m["primary_format"]
+                    if primary == "wiki":
+                        xml=f'<mediawiki xmlns="urn:fixture"><page><ns>0</ns><revision><text>{word}</text></revision></page></mediawiki>'
+                        inp=self.root/"wiki.bz2"; inp.write_bytes(bz2.compress(xml.encode())); inputs["dump"]=inp
+                    elif primary == "transcripts":
+                        inputs["transcript_train"]=self.data("sentences",json.dumps([1,word])+"\n")
+                    elif primary == "voa":
+                        source='<meta name="Author" content="Fixture"><div class="wsw"><p>Our correspondent reports '+word+' in the original fixture today.</p></div>'
+                        inputs["example"] = self.data("article",source)
+                        m=dict(m,articles=[{"id":"example","authors":["Fixture"],"credit":"Our correspondent"}])
+                result=list(read(inputs,m,{}))
+                self.assertTrue(any(r[0]==word and r[1]==word for r in result), result)
+
     def test_registered_adapters_and_provenance(self):
         codes="fr es pt-BR it ca gl ro de nl en sv nb da fi af hu pl cs sk hr ru el tr ja ko zh hi ar id ms vi tl ceb sw ln ht jam pcm so tw kea ha am zu".split()
         self.assertEqual(set(codes),{p.parent.name for p in b.LANGUAGES.glob("*/manifest.json")})

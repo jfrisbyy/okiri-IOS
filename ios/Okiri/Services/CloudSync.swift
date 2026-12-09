@@ -102,6 +102,8 @@ nonisolated struct ProgressSnapshot: Codable, Sendable {
     var guestRecordId: String? = nil
     /// The guest records already folded into this account (so a retried migration never counts twice).
     var mergedGuestRecordIds: [String]? = nil
+    /// Opaque revision set by a cloud write. Older rows use their original timestamps.
+    var accountWriteId: String? = nil
 }
 
 nonisolated extension ProgressSnapshot {
@@ -197,11 +199,19 @@ nonisolated enum RemoteFetch: Sendable {
     /// The account has no snapshot row yet (first sign-in).
     case none
     /// The row, decoded, with the server's own `updated_at` when present.
-    case snapshot(ProgressSnapshot, serverUpdatedAt: Date?)
+    case snapshot(ProgressSnapshot, serverUpdatedAt: Date?, version: AccountRowVersion? = nil)
     /// The read did not succeed — network, auth, or an unreadable/too-new row.
     /// Never treated as "no data".
     case failed(Error)
 }
+
+nonisolated enum AccountRowVersion: Sendable {
+    case absent
+    case existing(updatedAt: String?, clientClock: String, writeId: String?)
+}
+
+/// An account row changed after it was read. The next attempt must read it again.
+nonisolated struct AccountSnapshotConflict: Error {}
 
 /// The cloud row was written by a newer app version than this one.
 nonisolated struct SchemaTooNew: Error, Sendable {
@@ -291,6 +301,8 @@ final class CloudSync {
     /// Bumped on every sign-out so a pass that started under a previous user
     /// can recognise it is stale after its network read returns.
     @ObservationIgnored private var userGeneration = 0
+    @ObservationIgnored private var knownRow: (userId: String, version: AccountRowVersion)?
+    @ObservationIgnored private var needsReadBeforeUpload = false
     /// Set when the learner left the local-data recovery screen without a restore
     /// (the account was unreachable). The device record is knowingly incomplete,
     /// so every later pass runs as a recovery pass — the account copy wins — until
@@ -307,6 +319,7 @@ final class CloudSync {
     @ObservationIgnored var runsLaunchTimer = true
     /// The user whose launch wait is running, and the timer that drives it.
     @ObservationIgnored private var launchWaitUserId: String?
+    @ObservationIgnored private var launchWaitId: UUID?
     @ObservationIgnored private var launchTimer: Task<Void, Never>?
     /// Set once the learner entered the app while their sign-in pass was still
     /// reading the row. That pass no longer runs behind a blocking screen, so it
@@ -323,6 +336,7 @@ final class CloudSync {
     private let markerUserKey = "ff.cloud.lastSyncedUserId.v1"
     private let markerLocalKey = "ff.cloud.lastSyncedLocalUpdatedAt.v1"
     private let markerServerKey = "ff.cloud.lastSyncedServerUpdatedAt.v1"
+    private let markerWriteIdKey = "ff.cloud.lastSyncedWriteId.v1"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -343,12 +357,17 @@ final class CloudSync {
     /// A learner-initiated sign-out clears them, because the record they describe
     /// is wiped with it.
     func setUser(_ id: String?, keepMarkers: Bool = false) {
+        let changed = userId != id
         userId = id
-        if id == nil {
+        if id == nil || changed {
             userGeneration += 1
             reconcileTask?.cancel()
             debounceTask?.cancel()
             debounceTask = nil
+            knownRow = nil
+            needsReadBeforeUpload = false
+        }
+        if id == nil {
             hasPendingChange = false
             changeDuringReconcile = false
             reconciledUserId = nil
@@ -404,7 +423,10 @@ final class CloudSync {
     /// `launchOfflineOfferDelay` the gate offers "Continue offline"
     /// (`continueOfflineAtLaunch`). Returns when the pass has finished.
     func reconcileAtLaunch(store: AppStore, userId uid: String) async {
+        guard store.lastSignedInUserId == uid else { return }
         endLaunchWait()
+        let waitId = UUID()
+        launchWaitId = waitId
         launchWaitUserId = uid
         if runsLaunchTimer {
             let checkpoints = [launchReconcileBudget, launchOfflineOfferDelay].sorted()
@@ -412,20 +434,17 @@ final class CloudSync {
                 let start = ContinuousClock.now
                 for checkpoint in checkpoints {
                     try? await Task.sleep(until: start.advanced(by: .seconds(checkpoint)), clock: .continuous)
-                    guard !Task.isCancelled, let self, let store else { return }
+                    guard !Task.isCancelled, let self, let store, self.launchWaitId == waitId else { return }
                     self.launchCheckpoint(store: store, userId: uid, elapsed: checkpoint)
                 }
             }
         }
         failedReadOffersOffline = false
         await reconcile(store: store, userId: uid, initial: true)
-        if launchWaitUserId == uid {
-            endLaunchWait()
-            // store-11-5: a read that failed for want of a network, on a device with
-            // nothing to show, keeps "Continue offline" on the unreachable screen.
-            offersOfflineContinue = failedReadOffersOffline && needsAccountBeforeContinuing
-                && reconciledUserId == uid
-        }
+        guard launchWaitId == waitId else { return }
+        endLaunchWait()
+        // A failed network read on an empty device keeps the offline offer on the retry screen.
+        offersOfflineContinue = failedReadOffersOffline && needsAccountBeforeContinuing && reconciledUserId == uid
         failedReadOffersOffline = false
     }
 
@@ -498,6 +517,7 @@ final class CloudSync {
         launchTimer?.cancel()
         launchTimer = nil
         launchWaitUserId = nil
+        launchWaitId = nil
         launchPassInBackgroundFor = nil
         offersOfflineContinue = false
     }
@@ -581,22 +601,38 @@ final class CloudSync {
     /// first when it belongs to another user), then runs this one as a tracked
     /// task so `setUser(nil)` can cancel it.
     private func run(store: AppStore, userId uid: String, initial: Bool, mode: ReconcileMode) async {
+        guard !Task.isCancelled, store.lastSignedInUserId == uid else { return }
+        if reconcileTaskUserId.map({ $0 != uid }) == true || userId.map({ $0 != uid }) == true {
+            userGeneration += 1
+            reconcileTask?.cancel()
+            debounceTask?.cancel()
+            debounceTask = nil
+            userId = nil
+            knownRow = nil
+            needsReadBeforeUpload = false
+        }
+        let generation = userGeneration
+        let origin = store.learnerActivation
         while let inFlight = reconcileTask {
-            if reconcileTaskUserId != uid {
-                userGeneration += 1
-                inFlight.cancel()
-            }
             await inFlight.value
+            guard requestIsCurrent(store: store, userId: uid, generation: generation, origin: origin) else { return }
         }
         let task = Task { [self] in
-            await perform(store: store, userId: uid, initial: initial, mode: mode)
+            await perform(store: store, userId: uid, initial: initial, mode: mode,
+                          generation: generation, origin: origin)
         }
         reconcileTask = task
         reconcileTaskUserId = uid
         await task.value
     }
 
-    private func perform(store: AppStore, userId uid: String, initial: Bool, mode requestedMode: ReconcileMode) async {
+    private func requestIsCurrent(store: AppStore, userId uid: String, generation: Int, origin: LearnerActivation) -> Bool {
+        !Task.isCancelled && userGeneration == generation && store.lastSignedInUserId == uid
+            && store.isCurrentActivation(origin)
+    }
+
+    private func perform(store: AppStore, userId uid: String, initial: Bool, mode requestedMode: ReconcileMode,
+                         generation: Int, origin: LearnerActivation) async {
         // A deferred restore (store-1-6) turns every ordinary pass into a recovery
         // pass until the account row has actually been read.
         var mode = requestedMode
@@ -617,6 +653,7 @@ final class CloudSync {
                 progressDidChange(store)
             }
         }
+        guard requestIsCurrent(store: store, userId: uid, generation: generation, origin: origin) else { return }
         guard client != nil || fetchOverride != nil else {
             syncState = .failed(SupabaseManager.configurationMessage)
             if initial { reconciledUserId = uid }
@@ -635,13 +672,15 @@ final class CloudSync {
         // A launch pass the learner was already let past (UX-09) never puts the
         // loading screen back up.
         if initial, launchPassInBackgroundFor != uid { isReconciling = true }
-        let generation = userGeneration
+        var origin = origin
 
         /// False once the signed-in user changed underneath this pass: nothing
         /// after an await may then touch markers, `userId` or `reconciledUserId`.
         func stillCurrent() -> Bool {
-            if !Task.isCancelled && generation == userGeneration { return true }
-            if case .syncing = syncState { syncState = .idle }
+            if requestIsCurrent(store: store, userId: uid, generation: generation, origin: origin) { return true }
+            if generation == userGeneration, store.lastSignedInUserId == uid, case .syncing = syncState {
+                syncState = .idle
+            }
             return false
         }
 
@@ -722,7 +761,12 @@ final class CloudSync {
         // with no row: a deferred restore pushes the device copy and settles the
         // debt; a restore the learner asked for fails without discarding anything
         // (store-2-1), since there is nothing in the account to restore.
-        if case .takeRemote = mode, case .snapshot(let remote, _) = fetch, remote.holdsNoLearnerActivity {
+        switch fetch {
+        case .none: knownRow = (uid, .absent)
+        case .snapshot(_, _, let version): knownRow = version.map { (uid, $0) }
+        case .failed: break
+        }
+        if case .takeRemote = mode, case .snapshot(let remote, _, _) = fetch, remote.holdsNoLearnerActivity {
             fetch = .none
         }
 
@@ -757,6 +801,7 @@ final class CloudSync {
             return
 
         case .none:
+            needsReadBeforeUpload = false
             if case .takeRemote(let discard, let requireRemoteRow) = mode {
                 if requireRemoteRow {
                     // store-2-1: the learner asked to restore from the account and
@@ -777,9 +822,9 @@ final class CloudSync {
             deferredRestore.clear()
             markReconciled(userId: uid, pushSucceeded: ok)
             store.syncFollowsAfterSignIn()   // wave 5: a guest's follows reach the account
-            if ok { store.settleGuestMerge() }   // wave 5: the guest record is the account's now
 
-        case .snapshot(let remote, let serverUpdatedAt):
+        case .snapshot(let remote, let serverUpdatedAt, _):
+            needsReadBeforeUpload = false
             let decision: SnapshotReconciler.Decision
             switch mode {
             case .takeRemote(let discard, _):
@@ -792,17 +837,23 @@ final class CloudSync {
                 // an account that already holds progress (made on another device, or before a
                 // sign-out): MERGE, never replace either side.
                 let deviceRecord = store.makeSnapshot()
-                if GuestRecordMerge.needsMerge(guestRecordSigningIn: store.owesGuestMerge(to: uid),
-                                               local: deviceRecord, account: remote) {
-                    store.apply(snapshot: GuestRecordMerge.merge(local: deviceRecord, account: remote, now: Date()))
-                    // The device now holds the row as read plus the guest's work: synced with that
-                    // row and dirty since, so a failed upload is retried by the ordinary rule and
-                    // never merged twice.
-                    saveMarkers(userId: uid, localUpdatedAt: remote.clientUpdatedAt, serverUpdatedAt: serverUpdatedAt)
+                let local = localState(store: store, userId: uid)
+                let guestSigningIn = store.owesGuestMerge(to: uid)
+                let guestMerge = GuestRecordMerge.needsMerge(guestRecordSigningIn: guestSigningIn,
+                                                            local: deviceRecord, account: remote)
+                let accountChanged = rowChangedSinceSync(local: local, remote: remote, serverUpdatedAt: serverUpdatedAt)
+                if guestMerge || (local.isDirty && accountChanged && !remote.holdsNoLearnerActivity) {
+                    let guestCounters = guestMerge ? store.guestCountersForMerge(local: deviceRecord) : nil
+                    store.apply(snapshot: GuestRecordMerge.merge(local: deviceRecord, account: remote, now: Date(),
+                                                                  foldingGuest: guestMerge, guestCounters: guestCounters))
+                    origin = store.learnerActivation
                     deferredRestore.clear()
                     decision = .pushLocal
+                } else if guestSigningIn && remote.holdsNoLearnerActivity {
+                    decision = .pushLocal
+                } else if !local.isDirty && accountChanged {
+                    decision = .applyRemote
                 } else {
-                    let local = localState(store: store, userId: uid)
                     let remoteState = SnapshotReconciler.RemoteState(
                         clientUpdatedAt: remote.clientUpdatedAt,
                         serverUpdatedAt: serverUpdatedAt
@@ -816,7 +867,9 @@ final class CloudSync {
                 // debt the marker records is settled.
                 deferredRestore.clear()
                 store.apply(snapshot: remote)
-                saveMarkers(userId: uid, localUpdatedAt: store.localUpdatedAt, serverUpdatedAt: serverUpdatedAt)
+                store.settleGuestMerge()
+                saveMarkers(userId: uid, localUpdatedAt: store.localUpdatedAt, serverUpdatedAt: serverUpdatedAt,
+                            writeId: remote.accountWriteId)
                 hasPendingChange = changeDuringReconcile
                 syncState = .synced(Date())
                 lastReconcileAt = Date()
@@ -833,8 +886,16 @@ final class CloudSync {
                 markReconciled(userId: uid)
             }
             store.syncFollowsAfterSignIn()   // wave 5: a guest's follows reach the account
-            if defaults.string(forKey: markerUserKey) == uid { store.settleGuestMerge() }   // wave 5: in step with the account
         }
+    }
+
+    private func rowChangedSinceSync(local: SnapshotReconciler.LocalState, remote: ProgressSnapshot,
+                                     serverUpdatedAt: Date?) -> Bool {
+        guard let lastSynced = local.lastSyncedUpdatedAt else { return false }
+        if let lastWrite = defaults.string(forKey: markerWriteIdKey), remote.accountWriteId != lastWrite { return true }
+        if let serverUpdatedAt, let lastServer = local.lastSyncedServerUpdatedAt,
+           !SnapshotReconciler.isSameInstant(serverUpdatedAt, lastServer) { return true }
+        return !SnapshotReconciler.isSameClientClock(remote.clientUpdatedAt, lastSynced)
     }
 
     /// A reconcile pass read the account successfully: uploads are now safe.
@@ -860,7 +921,7 @@ final class CloudSync {
         debounceTask = Task { [weak self, weak store] in
             try? await Task.sleep(for: Self.pushDebounce)
             guard !Task.isCancelled, let self, let store else { return }
-            _ = await self.pushNow(store: store, userId: uid)
+            _ = await self.pushPending(store: store, userId: uid)
         }
     }
 
@@ -897,7 +958,7 @@ final class CloudSync {
         }
         debounceTask?.cancel()
         debounceTask = nil
-        return await pushNow(store: store, userId: uid)
+        return await pushPending(store: store, userId: uid)
     }
 
     /// True when signing `uid` in would make `AppStore.beginSession` clear a record
@@ -955,6 +1016,15 @@ final class CloudSync {
            ) {
             return true
         }
+        return await pushPending(store: store, userId: uid)
+    }
+
+    private func pushPending(store: AppStore, userId uid: String) async -> Bool {
+        if needsReadBeforeUpload || store.owesGuestMerge(to: uid) {
+            guard !store.isLessonInProgress else { return false }
+            await reconcile(store: store, userId: uid, initial: false)
+            return userId == uid && !hasPendingChange
+        }
         return await pushNow(store: store, userId: uid)
     }
 
@@ -972,6 +1042,9 @@ final class CloudSync {
     /// in the row (store-10-3).
     @discardableResult
     func pushNow(store: AppStore, userId uid: String) async -> Bool {
+        let generation = userGeneration
+        let origin = store.learnerActivation
+        guard requestIsCurrent(store: store, userId: uid, generation: generation, origin: origin) else { return false }
         guard client != nil || uploadOverride != nil else {
             syncState = .failed(SupabaseManager.configurationMessage)
             return false
@@ -990,9 +1063,11 @@ final class CloudSync {
             pushWaiters += 1
             defer { pushWaiters -= 1 }
             while pushInFlight {
-                if Task.isCancelled { return false }
+                guard requestIsCurrent(store: store, userId: uid, generation: generation, origin: origin) else { return false }
                 try? await Task.sleep(for: Self.pushSettlePoll)
             }
+            guard requestIsCurrent(store: store, userId: uid, generation: generation, origin: origin),
+                  !needsReadBeforeUpload else { return false }
             // store-10-3: the upload just waited for may already have written
             // everything this caller wanted written. Backgrounding the app sends
             // both `.inactive` and `.background`, so two flushes always overlap;
@@ -1019,30 +1094,45 @@ final class CloudSync {
             pushCompletions &+= 1
         }
 
-        let snapshot = store.makeSnapshot()
+        var snapshot = store.makeSnapshot()
+        snapshot.accountWriteId = UUID().uuidString.lowercased()
+        if store.owesGuestMerge(to: uid), let id = snapshot.guestRecordId,
+           !(snapshot.mergedGuestRecordIds ?? []).contains(id) {
+            snapshot.mergedGuestRecordIds = (snapshot.mergedGuestRecordIds ?? []) + [id]
+        }
         let previous = syncState
         syncState = .syncing
+        var sentWrite = false
         do {
             // Off the MainActor: the record is a few hundred KB from day one and
             // this runs at the end of every lesson — encoding it on the answer
             // frame is a visible hitch (store-2-2).
             let snapshotJSON = try await Self.encodeForUpload(snapshot)
+            guard requestIsCurrent(store: store, userId: uid, generation: generation, origin: origin) else {
+                if generation == userGeneration, store.lastSignedInUserId == uid { syncState = previous }
+                return false
+            }
             let isoTimestamp = ISO8601DateFormatter().string(from: snapshot.clientUpdatedAt)
             let row = SnapshotRow(user_id: uid, snapshot: snapshotJSON, client_updated_at: isoTimestamp)
             let written: UpdatedAtRow
+            sentWrite = true
             if let uploadOverride {
                 written = UpdatedAtRow(updated_at: try await uploadOverride(snapshot))
-            } else if let client {
-                written = try await client
-                    .from(table)
-                    .upsert(row, onConflict: "user_id")
-                    .select("updated_at")
-                    .single()
-                    .execute()
-                    .value
+            } else if let client, let knownRow, knownRow.userId == uid {
+                written = try await write(row, version: knownRow.version, client: client)
             } else {
-                throw SupabaseManager.ConfigurationError()
+                throw AccountSnapshotConflict()
             }
+            guard requestIsCurrent(store: store, userId: uid, generation: generation, origin: origin) else {
+                if generation == userGeneration, store.lastSignedInUserId == uid {
+                    needsReadBeforeUpload = true
+                    syncState = previous
+                }
+                return false
+            }
+            knownRow = (uid, .existing(updatedAt: written.updated_at, clientClock: isoTimestamp, writeId: snapshot.accountWriteId))
+            needsReadBeforeUpload = false
+            store.acknowledgeGuestUpload(to: uid)
             // store-5-2: `snapshot` was taken BEFORE the round trip, so an answer
             // saved while it was in flight is not in the row that was just
             // written. Clearing the flag unconditionally marked that answer as
@@ -1055,7 +1145,8 @@ final class CloudSync {
             saveMarkers(
                 userId: uid,
                 localUpdatedAt: snapshot.clientUpdatedAt,
-                serverUpdatedAt: PostgresTimestamp.parse(written.updated_at)
+                serverUpdatedAt: PostgresTimestamp.parse(written.updated_at),
+                writeId: snapshot.accountWriteId
             )
             // No unconditional "a caller queued, so something is pending" here:
             // that overrode the store-5-2 answer above and forced a redundant
@@ -1064,6 +1155,16 @@ final class CloudSync {
             syncState = .synced(Date())
             return true
         } catch {
+            guard generation == userGeneration, store.lastSignedInUserId == uid else { return false }
+            guard store.isCurrentActivation(origin) else {
+                if sentWrite { needsReadBeforeUpload = true }
+                syncState = previous
+                return false
+            }
+            if error is AccountSnapshotConflict {
+                needsReadBeforeUpload = true
+                hasPendingChange = true
+            }
             if error is CancellationError {
                 syncState = previous
             } else {
@@ -1071,6 +1172,25 @@ final class CloudSync {
             }
             return false
         }
+    }
+
+    private func write(_ row: SnapshotRow, version: AccountRowVersion, client: SupabaseClient) async throws -> UpdatedAtRow {
+        let query: PostgrestFilterBuilder
+        switch version {
+        case .absent:
+            query = try client.from(table).upsert(row, onConflict: "user_id", ignoreDuplicates: true)
+        case .existing(let updatedAt, let clientClock, let writeId):
+            query = try client.from(table).update(row).eq("user_id", value: row.user_id)
+            if let writeId {
+                _ = query.eq("snapshot->>accountWriteId", value: writeId)
+            } else {
+                _ = query.eq("snapshot->>clientUpdatedAt", value: clientClock)
+            }
+            if let updatedAt { _ = query.eq("updated_at", value: updatedAt) }
+        }
+        let rows: [UpdatedAtRow] = try await query.select("updated_at").execute().value
+        guard let written = rows.first else { throw AccountSnapshotConflict() }
+        return written
     }
 
     /// Encode the snapshot into the JSON value the row carries, off the main
@@ -1144,7 +1264,12 @@ final class CloudSync {
             }
             do {
                 let snapshot = try await Self.decodeDownloaded(row.snapshot)
-                return .snapshot(snapshot, serverUpdatedAt: PostgresTimestamp.parse(row.updated_at))
+                guard let clientClock = row.snapshot.objectValue?["clientUpdatedAt"]?.stringValue else {
+                    return .failed(SnapshotUndecodable(underlying: "Missing clientUpdatedAt"))
+                }
+                let version = AccountRowVersion.existing(updatedAt: row.updated_at, clientClock: clientClock,
+                                                         writeId: snapshot.accountWriteId)
+                return .snapshot(snapshot, serverUpdatedAt: PostgresTimestamp.parse(row.updated_at), version: version)
             } catch {
                 return .failed(SnapshotUndecodable(underlying: String(describing: error)))
             }
@@ -1191,16 +1316,18 @@ final class CloudSync {
         )
     }
 
-    private func saveMarkers(userId uid: String, localUpdatedAt: Date?, serverUpdatedAt: Date?) {
+    private func saveMarkers(userId uid: String, localUpdatedAt: Date?, serverUpdatedAt: Date?, writeId: String?) {
         defaults.set(uid, forKey: markerUserKey)
         setDate(localUpdatedAt, forKey: markerLocalKey)
         setDate(serverUpdatedAt, forKey: markerServerKey)
+        defaults.set(writeId, forKey: markerWriteIdKey)
     }
 
     private func clearMarkers() {
         defaults.removeObject(forKey: markerUserKey)
         defaults.removeObject(forKey: markerLocalKey)
         defaults.removeObject(forKey: markerServerKey)
+        defaults.removeObject(forKey: markerWriteIdKey)
     }
 
     private func date(forKey key: String) -> Date? {

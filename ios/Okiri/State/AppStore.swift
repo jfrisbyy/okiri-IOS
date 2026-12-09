@@ -312,6 +312,7 @@ final class AppStore {
     @ObservationIgnored var mergedGuestRecordIdsCache: [String]? = nil
     /// The account a guest record signed in to and still owes its merge (`GuestMigration.swift`).
     @ObservationIgnored var guestMergeOwedCache: String? = nil
+    @ObservationIgnored var stagedGuestCounters: GuestRecordMerge.GuestCounters?
 
     // MARK: - Monetization stored state (MZ-7; edit only inside this block)
     /// The entitlement store (the server's last `entitlements` row, persisted), built on first use
@@ -2199,6 +2200,7 @@ final class AppStore {
         if let data = defaults.data(forKey: languagePairKey),
            let pair = try? decoder.decode(LanguagePair.self, from: data) {
             languagePair = pair
+            syncLanguagePairTarget()
         }
         // The current language's taste is live; the others wait (FE-21).
         installFeedTastes(keyedFeedTastes)
@@ -5117,16 +5119,14 @@ extension AppStore {
 
     // MARK: Persistence
 
-    /// Read the language list and the parked records. A save from before several languages
-    /// existed has neither: its live record is the first language's (the chosen pair's
-    /// target, or the language every earlier save was made in), and nothing moves.
+    /// Without a saved language list the live keys use the documented pre-language scope.
+    /// The old picker could encode a target choice, which does not identify the progress.
     fileprivate func loadLearnerLanguages(from defaults: UserDefaults, decoder: JSONDecoder) {
         if let data = defaults.data(forKey: Self.learnerLanguagesKey),
            let stored = try? decoder.decode(LearnerLanguages.self, from: data) {
             learnerLanguages = stored
         } else {
-            let pair = defaults.data(forKey: languagePairKey).flatMap { try? decoder.decode(LanguagePair.self, from: $0) }
-            learnerLanguages = .migrating(legacyActive: pair?.target.code ?? TargetLanguageConfig.legacySaveLanguageCode)
+            learnerLanguages = .migrating(legacyActive: TargetLanguageConfig.legacySaveLanguageCode)
         }
         if let data = defaults.data(forKey: Self.languageRecordsKey) {
             if let saved = try? decoder.decode(SpeakEvidenceParkedBlob.self, from: data) {

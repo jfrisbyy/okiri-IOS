@@ -258,3 +258,25 @@ store mode stays off live, caption pulls continue; this session changes neither)
      from a different path than `.noKey`.
   2. Search (07) shows third-party YouTube thumbnails with real people's faces. That is not usable as a store
      screenshot; choose another query, or crop before upload.
+- 2026-12-09 22:25 — (phase B session) On the two capture findings above: (1) fixed in `8c67ad0`: the reader's word
+  sheet tried the on-device translation after the lookup failed and reported a generic error when that failed too
+  (it does in the simulator); it now keeps the lookup's own reason, so a guest gets "Sign in to look up words". On a
+  phone the on-device translation normally answers and the guest sees a meaning. (2) Search screenshots: not a code
+  change; checklist A16 says to pick another query or crop, and to capture 03 and 06 signed in.
+  Also: review notes §5.2 follow the integrated Home (account button → Settings / Learn / Talk / Speak), guest lines
+  say "Sign in under Settings in the account menu", and `Package.resolved` is committed (A18).
+- HANDOVER claude/p24-store @ 8c67ad0: store phase B on the integrated tree (merged `claude/p24-integrate` cdffcc1).
+  Guest sign-in call to action through `FeatureGate.guestAccess` (Talk, Speak, Say it, guides, word lookups,
+  captions, video search, voice notice); guest feed fallback (one more ask, then Today plus Okiri's own practice
+  cards, honest notice, 30 s rest); scene and Say-it cards not composed for guests; review notes and screenshot
+  notes follow the integrated Home; `Package.resolved` committed.
+  Hot files: `FeedModel.swift` (two edits: `buildComposeInputs`, `compose`, plus `guestAccessOverride`),
+  `Tuning.swift` (one appended block), `PoolFeedService.swift` (on the feed line's scoped circuit). No new source
+  files, so no `project.pbxproj` change; `ios/.gitignore` un-ignores the one `Package.resolved`.
+  Checks: Linux harness full run 1936 tests on the merged tree with one failure (a fixture that expected scene cards
+  on an account-less store), fixed; touched suites re-run green (PoolFeed, MasteryRegression, FeatureGate, FeedScene,
+  FeedProving 71/71; FeatureGate, MediaSurface 59/59); 7 known issues (engine eval). macOS run 48409003207 green on
+  `49fc97f` (Xcode build plus 8 screens × 2). `8c67ad0` adds one view edit (`ContentScreens.swift`) and
+  `Package.resolved` after that run; its macOS run is the one triggered by this push. Lints and
+  `union_registries --check` clean at the merge. Not verified: anything on a phone, including the "Sign in" button
+  opening the account sheet. Owner-only rows O1–O12 are unchanged.

@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from atoms import atomize, sha256
 from catalogue_reader import COLLECTIONS, Source, read_catalogue, sources
 from cli import build, read_records
-from rights import PD_DECLARATIONS, assess, available_in
+from rights import PD_DECLARATIONS, apply_extension_evidence, assess, available_in
 from takedown import plan
 from works import edition_id, group
 
@@ -83,6 +83,17 @@ class Rights(unittest.TestCase):
         self.assertEqual(assess(row(first_published=1931),2027)["state"],"PUBLIC_DOMAIN")
         self.assertEqual(assess(row("kb_adl",first_published=1931))["state"],"UNKNOWN")
 
+    def test_wartime_checks_are_item_scoped_and_cannot_clear_preexisting_block(self):
+        candidate = source(row(storefront_blocks=["FR"]))
+        check = {"decision":"clear","row_sha256":candidate.fingerprint,
+                 "evidence_url":"https://example.org/fixture","checked_on":"2026-12-09"}
+        decision = apply_extension_evidence(candidate,assess(candidate.data),{"FR":check,"RU":check})
+        self.assertFalse(available_in(decision,"FR"))
+        self.assertTrue(available_in(decision,"RU"))
+        self.assertFalse(available_in(decision,None))
+        with self.assertRaisesRegex(ValueError,"stale"):
+            apply_extension_evidence(candidate,assess(candidate.data),{"RU":dict(check,row_sha256="b"*64)})
+
     def test_licences_are_exact_and_per_item(self):
         for label in ("CC BY-SA 4.0","CC BY 3.0","CC0 1.0"):
             decision=assess(row("global_storybooks",licence=label,storefront_blocks=["GB"]))
@@ -106,6 +117,7 @@ class Identity(unittest.TestCase):
         c=row("dbnl_pd",title="Café",language="nl")
         ids=group(list(map(source,(a,b,c))))
         self.assertEqual(ids[source(a).key],ids[source(b).key])
+        self.assertEqual(ids[source(a).key],group([source(a)])[source(a).key])
         self.assertNotEqual(ids[source(a).key],ids[source(c).key])
         self.assertNotEqual(edition_id(a),edition_id(b))
 
@@ -179,6 +191,7 @@ class CliReplay(unittest.TestCase):
             (catalogue/"kalliope.jsonl").write_text(json.dumps(a))
             first, summary, _ = build(catalogue, output)
             self.assertEqual(summary["atoms"],0)
+            self.assertEqual(next(read_records(output/first,"atom-manifests"))["atom_ids"],[])
             self.assertEqual(build(catalogue,output)[0],first)
             fixture = base/"tiny.txt"
             fixture.write_text("Alpha.\n\nBeta.")
@@ -190,6 +203,7 @@ class CliReplay(unittest.TestCase):
             self.assertNotEqual(first,second)
             self.assertEqual(summary["atoms"],2)
             records = list(read_records(output/second,"atoms"))
+            self.assertEqual(next(read_records(output/second,"atom-manifests"))["atom_ids"],[r["id"] for r in records])
             result = plan(a["collection"],read_records(output/second,"editions"),records,item=a["id"])
             self.assertIn(records[0]["edition_version"],result["block_hashes"])
             fixture.write_text("Edited without updating evidence.")

@@ -44,7 +44,8 @@ ALTER TABLE lib_editions ADD FOREIGN KEY(id,current_version)
     REFERENCES lib_edition_versions(edition_id,version) DEFERRABLE INITIALLY DEFERRED;
 CREATE TABLE lib_media (
     key text PRIMARY KEY, bucket text NOT NULL, bytes bigint NOT NULL CHECK (bytes >= 0),
-    mime text NOT NULL, width integer, height integer, duration_ms bigint, phash text
+    mime text NOT NULL, width integer, height integer, duration_ms bigint, phash text,
+    ref_count bigint NOT NULL DEFAULT 0 CHECK(ref_count >= 0)
 );
 CREATE INDEX lib_media_phash ON lib_media(phash);
 CREATE TABLE lib_atoms (

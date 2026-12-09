@@ -71,7 +71,7 @@ def group(sources):
         if name:
             by_name[name].append(s.key)
     for name, members in by_name.items():
-        if len(members) < 2 or len({c for c, _ in members}) < len(members):
+        if len({c for c, _ in members}) < len(members):
             continue
         anchors = {keys[k] for k in members if keys[k][0] == "external"}
         if len(anchors) > 1:

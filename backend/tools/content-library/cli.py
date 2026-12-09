@@ -12,7 +12,7 @@ import time
 
 from atoms import atomize
 from catalogue_reader import sources
-from rights import assess
+from rights import apply_extension_evidence, assess
 from takedown import plan
 from works import edition_id, group
 
@@ -52,9 +52,22 @@ def local_texts(path):
     return result
 
 
-def build(catalogue, output, year=2026, text_manifest=None):
+def extension_checks(path):
+    by_item = defaultdict(dict)
+    if path:
+        for record in json.loads(path.read_text(encoding="utf-8")):
+            key = record["collection"], record["id"]
+            territory = record["storefront"]
+            if territory in by_item[key]:
+                raise ValueError("duplicate territorial determination")
+            by_item[key][territory] = record
+    return by_item
+
+
+def build(catalogue, output, year=2026, text_manifest=None, territory_evidence=None):
     start = time.monotonic()
     material = local_texts(text_manifest)
+    extensions = extension_checks(territory_evidence)
     items = list(sources(catalogue))
     work_ids = group(items)
     by_work = defaultdict(list)
@@ -67,6 +80,8 @@ def build(catalogue, output, year=2026, text_manifest=None):
     for source in items:
         row = source.data
         rights = assess(row, year)
+        if source.key in extensions:
+            rights = apply_extension_evidence(source, rights, extensions.pop(source.key))
         state = rights["state"]
         states[state] += 1
         if state == "UNKNOWN":
@@ -97,6 +112,8 @@ def build(catalogue, output, year=2026, text_manifest=None):
             samples[source.catalogue].append({k: record[k] for k in (
                 "catalogue", "source_item", "language", "id", "work_id", "fingerprint", "atom_status"
             )} | {"rights_state": state, "reason": rights["reason"]})
+    if extensions:
+        raise ValueError(f"unknown territorial evidence key {next(iter(extensions))}")
     if material:
         raise ValueError(f"text manifest contains unknown source key {next(iter(material))}")
     output.mkdir(parents=True, exist_ok=True)
@@ -111,6 +128,14 @@ def build(catalogue, output, year=2026, text_manifest=None):
                       "edition_count": len(group_)}
                      for work, group_ in sorted(by_work.items())))
         write_records(directory, "atoms", all_atoms)
+        atom_ids = defaultdict(list)
+        for atom in all_atoms:
+            atom_ids[atom["edition_id"]].append(atom["id"])
+        write_records(directory, "atom-manifests", (
+            {"edition_id": e["id"], "language": e["language"], "formats": e["formats"],
+             "state": e["atom_status"], "source_row_sha256": e["fingerprint"],
+             "atom_ids": atom_ids.get(e["id"], [])} for e in editions
+        ))
         # Interleave each collection's first rows to preserve breadth in the committed sample.
         sample = [samples[k][i] for i in range(200) for k in sorted(samples) if i < len(samples[k])][:200]
         (directory / "sample.jsonl").write_text("".join(encoded(r) + "\n" for r in sample), encoding="utf-8")
@@ -145,6 +170,7 @@ def main():
     b.add_argument("--out", type=Path, default=Path("/tmp/content-library-out"))
     b.add_argument("--year", type=int, default=2026)
     b.add_argument("--text-manifest", type=Path)
+    b.add_argument("--territory-evidence", type=Path)
     t = commands.add_parser("takedown")
     t.add_argument("--snapshot", type=Path, required=True, help="specific snapshot directory")
     t.add_argument("--source", required=True)
@@ -153,7 +179,7 @@ def main():
     t.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "build":
-        snapshot, summary, elapsed = build(args.catalogue, args.out, args.year, args.text_manifest)
+        snapshot, summary, elapsed = build(args.catalogue, args.out, args.year, args.text_manifest, args.territory_evidence)
         print(encoded({"snapshot": snapshot, "rows": summary["rows"], "seconds": round(elapsed, 3)}))
     else:
         derivatives = []

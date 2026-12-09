@@ -1,13 +1,13 @@
 # Offline content library intake
 
-This Python 3.9+ tool imports the metadata snapshot under `backend/seed/catalogue`, models each collection, groups abstract works, preserves separately attributed editions and optionally splits a supplied local edition into versioned atoms. Source data stays in place. Outputs go under `/tmp/content-library-out`. No network, database client, application credential or installation is needed.
+This Python 3.10+ tool imports the metadata snapshot under `backend/seed/catalogue`, models each collection, groups abstract works, preserves separately attributed editions and optionally splits a supplied local edition into versioned atoms. Source data stays in place. Outputs go under `/tmp/content-library-out`. No network, database client, application credential or installation is needed.
 
 ```sh
 python3 -m unittest discover -s backend/tools/content-library/tests -v
 python3 backend/tools/content-library/cli.py build
 ```
 
-Read the snapshot ID in `/tmp/content-library-out/CURRENT`. Each snapshot contains compressed JSONL files named sources, works, editions and atoms, plus summary.json, sample.jsonl and checksums.json. The manifest is written last. A failure before publication leaves the previous CURRENT pointer intact. Identical inputs and code reproduce identical snapshot bytes. Select a specific snapshot for any plan.
+Read the snapshot ID in `/tmp/content-library-out/CURRENT`. Each snapshot contains compressed JSONL files named sources, works, editions, atom-manifests and atoms, plus summary.json, sample.jsonl and checksums.json. The manifest is written last. A failure before publication leaves the previous CURRENT pointer intact. Identical inputs and code reproduce identical snapshot bytes. Select a specific snapshot for any plan.
 
 ```sh
 python3 backend/tools/content-library/cli.py takedown \
@@ -25,7 +25,7 @@ Omit `--item` to evaluate the whole collection. Supply `--derivatives path.jsonl
 |---|---|
 | 0–1, principle | Metadata enters once. Every output keeps stable source identifiers. The tool never publishes or evaluates a learner. |
 | 2, object model | Reader yields one source-item envelope. `sources.jsonl.gz` records collections; a work owns separate editions; atoms carry item-specific attribution and revision. A collection-wide default never confers item rights. |
-| 3, presence and fetching | Default imports metadata only. The input row SHA and original per-item URL are provenance. A title creates no text atom. Optional strictly local input is described below. |
+| 3, presence and fetching | Default imports metadata only. The input row SHA and original per-item URL are provenance. Every edition has an atom manifest. Its list stays empty until verified local bytes yield actual spans. A title creates no text atom. Optional strictly local input is described below. |
 | 4, deduplication | Global Storybooks explicitly references African Storybook; LibriVox sometimes links the exact Gutenberg work. Otherwise use NFC/case-folded title, reviewed leading articles, language and all named authors. When multiple editions in a collection have the same name or external IDs conflict, retain them separately. Missing authors never trigger a title-only merge. |
 | 5, versioning | Deterministic UUIDs for works and source editions. Separate normalized-content SHA for local texts. Changed bytes create different atoms. Snapshot hashes identify the exact complete run. |
 | 6, rights and takedown | Review classes are PUBLIC_DOMAIN, OPEN_LICENSED, BLOCKED and UNKNOWN. Per-item evidence stays attached. Publication and all creator dates are both required for PD. Storefront blocks remain attached; absent or unrecognized storefront receives the union. Withdrawal traverses actual lineage and returns a plan. |
@@ -60,3 +60,8 @@ All 13 JSONL files use the documented common schema. File/line and SHA-256 prese
 Supply `--text-manifest path.json`. Use a JSON array of entries with collection, id, path relative to the manifest, sha256 of the exact bytes, evidence_url equal to the item URL, and form (prose, poem or rhyme). Supply only locally authorized text for that edition. The default run fetches nothing. Local atomisation checks rights class, declared text format and hash; it creates review records without activating an edition. Its evidence URL is a provenance assertion from the caller. Binding a URL and digest cannot authenticate an external licence.
 
 UTF-8 input is normalized to NFC and LF; offsets are half-open Unicode code-point ranges in that representation. Hash-prefixed chapter headings are explicit; text without one can have unparented paragraphs. Blank lines separate prose paragraphs and each nonempty verse line is its own atom. Oversized atoms fail the build rather than truncating text. A production source-specific splitter would additionally strip boilerplate and validate aligned media, exact-use rights and licensed format.
+
+
+## Territorial evidence
+
+An edition qualifying on dates retains conservative FR and RU holds pending curated wartime-extension determinations. Optional `--territory-evidence path.json` takes an array of separately reviewed records. Each names the exact collection, id, source row_sha256, storefront (FR or RU), decision (clear or block), evidence_url and ISO checked_on date. Stale, duplicate or unmatched determinations fail the run. Clearing an extension hold preserves any other explicit restriction in that edition's catalogue record. Unknown storefronts receive the union rule. French, Russian and other territorial eligibility can change with new evidence without rewriting the catalogue.

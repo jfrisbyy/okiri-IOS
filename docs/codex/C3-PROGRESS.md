@@ -9,8 +9,8 @@
 - [x] 7. Compute source withdrawal plans through derivative lineage.
 - [x] 8. Run all catalogues, capture counts and a reproducible 200-row sample.
 - [x] 9. Write draft-only schema.
-- [ ] 10. Write final report.
-- [ ] 11. Reconcile checklist, validate allowed changes and publish.
+- [x] 10. Write final report.
+- [x] 11. Reconcile checklist, validate allowed changes and publish.
 
 ## Decisions made
 
@@ -18,8 +18,8 @@ Use the catalogue snapshot as metadata. An item-level licence string and a publi
 
 ## Next step
 
-Complete final receipt, validate working tree and verify remote publication.
+No unchecked implementation items. Preserve this final package receipt for the source and integration owners.
 
 ## Commit log
 
-39e848d opened the ledger. 9d029e2 introduced the reader, rights, identity, atoms, withdrawal, CLI and initial tests. The branch history records each implementation checkpoint and exact object ID.
+39e848d opened the ledger. 9d029e2 introduced the reader, rights, identity, atoms, withdrawal, CLI and initial tests. 5e6b2ae captured the full inventory and schema draft. The final checklist commit includes exact territory evidence, a manifest for each edition, stable work keys, a replayed sample and the final report. The branch history records each implementation checkpoint and exact object ID.

@@ -1,5 +1,7 @@
 """Offline candidate classification. No result grants activation or delivery."""
 import re
+from datetime import date
+from urllib.parse import urlsplit
 
 OPEN_SOURCES = {"african_storybook", "global_storybooks"}
 # Match the exact declared rights basis for a known catalogue export. A changed
@@ -86,3 +88,24 @@ def available_in(decision, storefront):
     if storefront not in COUNTRY_CODES:
         return not blocks
     return storefront not in blocks
+
+
+def apply_extension_evidence(source, decision, checks):
+    """Apply item/row-specific FR/RU determinations without relaxing another explicit block."""
+    if decision["state"] != "PUBLIC_DOMAIN":
+        raise ValueError("territorial extension evidence requires a strict-date PD candidate")
+    blocks = set(decision["storefront_blocks"])
+    recorded = []
+    for territory, check in sorted(checks.items()):
+        if territory not in ("FR", "RU") or check["decision"] not in ("clear", "block"):
+            raise ValueError("unsupported wartime-extension determination")
+        if check["row_sha256"] != source.fingerprint:
+            raise ValueError("stale territorial evidence")
+        evidence = urlsplit(check["evidence_url"])
+        if evidence.scheme not in ("http", "https") or not evidence.hostname:
+            raise ValueError("territorial evidence needs a source URL")
+        date.fromisoformat(check["checked_on"])
+        if check["decision"] == "clear" and territory not in source.data["storefront_blocks"]:
+            blocks.discard(territory)
+        recorded.append(dict(check, storefront=territory))
+    return dict(decision, storefront_blocks=sorted(blocks), extension_evidence=recorded)

@@ -3,10 +3,10 @@
 [V] Two local CPython replays of the checked-in catalogue inputs on 9 December 2026 produced the same SHA-256 snapshot. The classification uses the 2026 cutoffs. No sources were downloaded and local atom fixtures were excluded from the full run.
 
 - Input repository revision `efee6dba8c60aa9cf6b05e11511801ed14cb69db`; catalogue subtree `cf7e5a654e750aea8fb324336e7bd433e01ac92c`.
-- Snapshot `26b29bf3eca9a7ed1f084e94167de592fe26ca49be9fe1214679607792825644`. Recorded elapsed times were 9.616 and 9.715 seconds.
+- Snapshot `cb0de27e4eeb5785460c9c8060156f69bd9b2aef8664486db16c47c0a765ed74`. Recorded elapsed times were 11.173 and 11.672 seconds.
 - 13 catalogue shards; 11 collections; 40 languages; 71,437 source items and distinct editions.
 - 65,999 work groups. 3,865 contain multiple editions, with 5,438 editions beyond one per work. These are deterministic associations under the documented conservative matching rules.
-- 0 source-text atoms. 0 learner-visible or Kids-approved releases. No source bytes were bundled.
+- 71,437 edition atom manifests. 0 source-text atoms. 0 learner-visible or Kids-approved releases. No source bytes were bundled.
 - The committed sample contains 200 metadata projections interleaved by catalogue in sorted file order.
 
 ## By catalogue

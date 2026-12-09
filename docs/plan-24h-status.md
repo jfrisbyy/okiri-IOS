@@ -155,7 +155,7 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
     worker change (needs the additive `delivered_at` column); lessons' `difficulty` v2 and the writer/judge keys
     (both null, so no behaviour change). Kids `0044`, the school range and `typed-search` (until session 4's fix) stay
     undeployed. No generation runs while OpenRouter is unfunded.
-- 9 Dec 21:50 · **Simulator tests on `main`** (`native-ui-candidate.yml`, two groups). Both commits compiled and ran.
+- 9 Dec 21:40 · **Simulator tests on `main`** (`native-ui-candidate.yml`, two groups). Both commits compiled and ran.
   - `14d5604`: home-and-playback 60 of 60; speech 17 of 18.
   - `a23d9e8`: home-and-playback 59 of 60; speech 17 of 18.
   - `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` failed on both. Cause: the DEBUG test host
@@ -164,10 +164,10 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   - `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` failed on `a23d9e8` only (the gloss
     header did not appear within 8 s after the tap or drag); it passed on `14d5604`. The failed jobs are re-running to
     tell a flake from a regression. Result to follow here.
-- 9 Dec 21:50 · Landed on `claude/p24-integrate` (docs and evaluation results; no product code besides the test host
+- 9 Dec 21:40 · Landed on `claude/p24-integrate` (docs and evaluation results; no product code besides the test host
   fix): session 6 Q1 (`ff5e805`), session 7 Q2 (`97cc66e`), session 8 Q2 (`6de1b64`). deno test 923/0, registries
   clean, acceptance report regenerated (gates unchanged).
-- 9 Dec 21:50 · **BOUNCED: session 4's typed-search fix (`claude/p24-backend` @ `11c5a1e`, tip `8fd3c12`).** Reasons:
+- 9 Dec 21:40 · **BOUNCED: session 4's typed-search fix (`claude/p24-backend` @ `11c5a1e`, tip `8fd3c12`).** Reasons:
   1. `deno task test` fails with it: `typed-search edge: guest request, class denial, and empty or unavailable
      transport` (`tests/typed_search_test.ts:357`) expects a signed-out request to get 200 with hits and now gets
      401 "sign in required". The Node shim skips this test (it is Deno-only), which is why 886/886 looked clean.
@@ -180,3 +180,24 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   change the test and the app's guest path with it. Run `deno task test` (Deno 2.5.6) before handing over. The two
   deploy-record commits on that branch are docs and will land with the re-handover. `typed-search` and `0036` stay
   undeployed meanwhile.
+- 9 Dec 22:10 · Simulator re-run on `a23d9e8` (same commit, second attempt): the Reader phrase-drag test passed;
+  `NativeClipPlayerUITests.testLocalClipWindowCaptionAndPause` failed instead (Play/Pause label at lines 57 and 59).
+  One different timing-sensitive UI test failed in each attempt and each passes in the other, so I read both as
+  flaky, not as regressions. The Talk language-switch test failed again, as expected before `ca5898e`.
+- 9 Dec 22:10 · macOS build gate run 48411803765 green on `5e8c1a4` (batch 4). **`main` was NOT fast-forwarded to it:**
+- 9 Dec 22:03 · **`main` was written by another session.** `a23d9e8..1509803`: `063c6ea` "Add the native UI design
+  kit" and `1509803` "Native kit, slice 1 (work in progress)", from the session "F7 Native UI full pass to the kit"
+  (branch `claude/p24-native-ui`; no handover line). 34 files, +6054/−1068, including the hot files `FeedModel.swift`,
+  `FeedView.swift` and `Tuning.swift`, and a behaviour change (Today is no longer pinned first in the feed). That
+  session's own summary says it pushed to `main` to get the full compile ("full compile running, then fast-forward
+  or fix"). It had no harness, gate or simulator result when it was pushed.
+  - What session 1 did: nothing was reverted and nothing was force-pushed. `main`'s two commits are merged into the
+    integrated tree in a scratch worktree (clean merge), lints and the closure-ternary check are clean, and the Linux
+    harness is running on the merge. The gate on `main` for `1509803` is running (session 1 cancelled it by mistake
+    as a duplicate of its own run, then re-ran it).
+  - **F7 session: do not push to `main`.** Push to `claude/p24-native-ui` and add a HANDOVER line; the build gate
+    runs on `claude/p24-integrate` when session 1 lands it, or ask session 1 to add your branch to the gate's
+    triggers. A second writer makes every fast-forward a race, and `main` is what Rork and the deploy session read.
+  - **Owner:** `main` at `1509803` carries a work-in-progress UI rewrite that nobody has verified. If that push was
+    your instruction, say so and session 1 keeps merging `main` back; if not, decide whether slice 1 stays on `main`
+    (session 1 will not remove it without your word).

@@ -52,13 +52,15 @@ struct FeedHomeActions {
 struct FeedView: View {
     @Environment(AppStore.self) private var store
     private let home: FeedHomeActions?
+    private let adaptiveMaterial: AdaptiveMaterialProvider
 
-    init() { home = nil }
-
-    init(home: FeedHomeActions) { self.home = home }
+    init(home: FeedHomeActions? = nil, adaptiveMaterial: AdaptiveMaterialProvider = .unavailable) {
+        self.home = home
+        self.adaptiveMaterial = adaptiveMaterial
+    }
 
     var body: some View {
-        FeedScreen(store: store, home: home)
+        FeedScreen(store: store, home: home, adaptiveMaterial: adaptiveMaterial)
             .id(store.feedActivationID)
     }
 }
@@ -183,6 +185,12 @@ private final class FeedPlayerCache {
 
 // MARK: - Screen
 
+private struct FeedReadingRequest: Identifiable {
+    let id: UUID
+    let article: NewsArticle
+    let prepared: Bool
+}
+
 private struct FeedScreen: View {
     @Environment(AppStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase
@@ -210,7 +218,8 @@ private struct FeedScreen: View {
     @State private var showSettings = false
     @State private var wordSelection: FeedWordSelection?
     @State private var watchRequest: FeedWatchRequest?
-    @State private var articleToRead: NewsArticle?
+    @State private var articleToRead: FeedReadingRequest?
+    @State private var latestReadingRequest: UUID?
     /// FE-8: opens a summary as the shared level version, or a paid learner's own.
     @State private var rewrites = NewsRewriteClient()
     @State private var speakPrompt: SpeakingPrompt?
@@ -228,8 +237,8 @@ private struct FeedScreen: View {
 
     private static let footerId = "feed.footer"
 
-    init(store: AppStore, home: FeedHomeActions? = nil) {
-        let model = FeedModel(store: store)
+    init(store: AppStore, home: FeedHomeActions?, adaptiveMaterial: AdaptiveMaterialProvider) {
+        let model = FeedModel(store: store, adaptiveMaterial: adaptiveMaterial)
         model.microPacks = MicroPackService.live(store: store).source()   // FE-13: the core-words track's packs
         _model = State(initialValue: model)
         self.home = home
@@ -399,6 +408,12 @@ private struct FeedScreen: View {
         if item.kind == .today, let today = liveToday ?? item.today {
             TodayCardPage(today: today, ring: store.levelRingBadge, showsDueCount: store.showsDueCount,
                           insets: insets, actions: todayActions)
+        } else if !model.canShowComprehensionCheck(item) {
+            ZStack {
+                AuraBackground()
+                FeedStatusView(systemImage: "rectangle.stack", title: "Check unavailable",
+                               message: "You can swipe to keep going.")
+            }
         } else {
             cardPage(item, insets: insets, savedKeys: savedKeys)
         }
@@ -928,13 +943,19 @@ private struct FeedScreen: View {
     }
 
     private func readArticle(_ item: FeedItem) {
-        guard item.article != nil else { return }
+        guard model.isCurrentActivation, item.article != nil else { return }
         Haptics.tap()
         model.openedFull(item)
-        // FE-8: a paid learner's personal version when the server gives one in time;
-        // otherwise (and for everyone else) the shared level version on the card.
+        let request = UUID()
+        latestReadingRequest = request
+        if let prepared = model.prepareArticle(for: item) {
+            articleToRead = FeedReadingRequest(id: request, article: prepared, prepared: true)
+            return
+        }
         Task {
-            articleToRead = await rewrites.readableArticle(for: item, store: store, language: model.language)
+            guard let article = await rewrites.readableArticle(for: item, store: store, language: model.language),
+                  model.isCurrentActivation, latestReadingRequest == request else { return }
+            articleToRead = FeedReadingRequest(id: request, article: article, prepared: false)
         }
     }
 
@@ -994,7 +1015,7 @@ private struct FeedSheetsModifier: ViewModifier {
     @Binding var showSettings: Bool
     @Binding var wordSelection: FeedWordSelection?
     @Binding var watchRequest: FeedWatchRequest?
-    @Binding var articleToRead: NewsArticle?
+    @Binding var articleToRead: FeedReadingRequest?
     @Binding var speakPrompt: SpeakingPrompt?
     @Binding var shadowingRequest: FeedShadowingRequest?
     let onDetailsDismissed: () -> Void
@@ -1026,9 +1047,9 @@ private struct FeedSheetsModifier: ViewModifier {
                                 onNextVideo: { onWatchNext(request.cardId) })
                     .environment(store)
             }
-            .fullScreenCover(item: $articleToRead) { article in
+            .fullScreenCover(item: $articleToRead) { request in
                 NavigationStack {
-                    ArticleReaderView(article: article, feedModel: model)
+                    ArticleReaderView(article: request.article, feedModel: model, startsPrepared: request.prepared)
                 }
                 .environment(store)
             }

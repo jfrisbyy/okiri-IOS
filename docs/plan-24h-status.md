@@ -259,3 +259,53 @@ Lands the four Codex packages C1–C4 (`docs/codex-handoff-2026-12-09.md`) and w
   holds no device-measured evidence (and `content` and `sourceSelection` cannot be `ready` without starter media
   under the target-pack rules: an owner decision, see the reference page). de, it, pt-BR, nl, sv, pl, tr, id fail
   R3 and R7: their packs are not bundled while their vocabulary review has open rows.
+
+### Codex wave 2 (session F8b, same branch; main `090938a` merged first)
+
+Only the wave-2 parts that passed their own package gates. Drafts stay on the Codex branches. Newest line last.
+
+- 9 Dec 22:20 UTC · `origin/main` merged (`e84fb94`; one conflict, this file, both sides kept). Every correction
+  in `docs/codex/Q3-corrections.md` re-checked by script against the content files: all present, including the
+  Dutch, Hindi and Korean fixes and the probe `mode` contract in the nine packs (0 violations).
+- HANDOVER claude/p24-codex-integration @ 76f0092: **C6 Spanish B1** (`codex/p24-content-b1` @ `d95f371`):
+  `content/foundation/es-b1.json` (49 skills, 490 items, 147 probes), the validator's B1 support and its test,
+  the Spanish C6 review records. The German and Italian B1 drafts were not taken. Loaded through the
+  per-language pack after A2: `build_target_pack.py` appends a language's B1 file only when it is named in
+  `B1_PACKS`, so the bundled Spanish pack is content version 2 with 152 concepts in the order A1, A2, B1.
+  Every B1 prerequisite resolves to an authored skill (42 of 49 name an A1 or A2 skill directly, 7 reach one
+  through another B1 skill). **Q4 corrections applied in this SHA** (`claude/p24-codex-qa` @ `24afda5`): the five
+  Latin American wording fixes, the map's B1 prerequisites on 16 skills, and the validator rule relaxed as Q4
+  asked. Q4's optional items (Peninsular perfects, minor notes) are not applied. Hot file touched:
+  `TargetLanguageConfig.swift`, two lines of `spanishPackProfile` (config hash and `packVersion: "2"`, content
+  reason). Checks: `validate_language_content.py` es A1 55/55, A2 48/48, **B1 49/49 `--full`**;
+  `content/foundation/tests` 11/11; `bundle_pack.py es --check` in step; `acceptance.py --lang es` unchanged
+  (R3 fails, lexicon not loaded; R7 passes); acceptance tests 12/12. Reference: `docs/languages/pack-languages.md`.
+- HANDOVER claude/p24-codex-integration @ 843496a: **C7 Russian and Modern Greek script primers**
+  (`codex/p24-scripts` @ `d94c2ea`) as data: `content/scripts/{ru,el,tools,README.md}`, C7 report and the ru/el
+  review records. ja, ko, zh, ar, hi and the Amharic survey were not taken. Checks: primer tests 9/9;
+  `validate_primer.py` structural and **`--strict` against lexicons rebuilt here from the pinned sources**: both
+  exit 0 with no holds, and the rebuilt tables match the digests in each `SOURCE.md`. No Swift. Nothing in the app
+  reads a primer. **`docs/script-primers-integration.md`** says what the app needs: the script course engine and
+  views are on main with no host and no reviewed pack; a primer needs a converter with reviewed distractors (the
+  engine wants two choices, a drill has one answer), concept ids per unit, and Greek needs a grading rule before
+  the engine will start. Q4: no corrections required.
+- HANDOVER claude/p24-codex-integration @ 26ea4da: **C8 graded readers** (`codex/p24-readers` @ `9d62b47`):
+  the 32 verified French and Indonesian A1/A2 readers, the validator and the fr/id review records. The 20 draft
+  manuscripts (`C8-reviews/checkpoint/`) were not taken. `content/readers/tools/bundle_readers.py` writes
+  `ios/Okiri/Resources/GradedReaders.json` (111 KB) and refuses any other language or level. In the app:
+  `GradedReaderLibrary.swift` (new, in `engine-files.txt`), `ReadingLibrary.pieces(for:)` returns the active
+  language's curated pieces then its readers, and the Read library (`ReadView.swift`, one expression) asks for
+  the active language. **French learners now see 16 more pieces in the library** (8 A1, 8 A2; the A1 and A2
+  ones also on the bridge shelf); the Indonesian 16 are bundled and shown to nobody, because Indonesian cannot be
+  the active language while it is gated. The reader's footer prints the source credit ("Okiri retelling of …",
+  author, edition) and links the edition (`ContentScreens.swift`, `ReaderView` only). `ReadRegion` gains
+  `indonesia` and `ReadRegionGroup` gains `asia`. The glossary, questions and discussion prompt are bundled and
+  not shown yet. Q4: no corrections required; its four optional wording notes are not applied.
+  Checks: `validate_reader.py` 32 valid, reader tool tests 2/2, `bundle_readers.py --check`; iOS harness
+  **127 tests in 6 suites passed** (GradedReader, LanguageCurriculum, ReadCapture, GatedLanguages, TargetAdmission, MultiLanguage; full run in progress, result in the next line); the four iOS lints clean, `kids_safety_lint` 0, `sync_feed_fixtures --check`.
+  **Not verified:** nothing compiled on macOS. `ReadView.swift` and `ContentScreens.swift` each change one
+  expression the Linux harness cannot see (`swiftc -parse` passes on both): this needs the Xcode build gate, and
+  the credit footer needs one look on a device. Trial merge onto `claude/p24-integrate` @ `f51b08c`: clean
+  except this status file.
+- **Q4 is complete** (`claude/p24-codex-qa` @ `bb3ec5e`): Spanish B1 corrections applied above; primers and
+  readers stand with no required corrections. **Which languages pass the gate: still French only.**

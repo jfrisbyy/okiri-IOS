@@ -323,6 +323,130 @@ struct LanguagePlumbingTests {
         #expect(relaunched.followList.isFollowing(topic))
     }
 
+    @Test func reusedMediaAndReceiptsStayWithTheirOwnTargetAcrossRestart() async throws {
+        let scratch = ScratchDefaults()
+        let spanish = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let languages = [TargetLanguageConfig.french, spanish]
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: languages)
+        let tree = try FeedTopicTreeTests.shippedTree()
+        let basketball = try #require(tree.id(forSlug: "basketball"))
+        let tennis = try #require(tree.id(forSlug: "tennis"))
+        let fixture = try #require(FeedContractFixtures.data("feed_v2_response.json"))
+        let transport = ScopedFixtureFeedTransport(fixture: fixture)
+        let sources = transport.sources(tree: tree, now: now)
+        func feed(_ store: AppStore) -> FeedModel {
+            let model = FeedModel(store: store, sources: sources, seed: 9)
+            model.tasteTree = tree
+            return model
+        }
+        let sharedMediaID = "yt:AAAAAAAAB02"
+        let started = now.addingTimeInterval(1)
+        func steering(_ scope: FeedTasteScope, topic: Int) -> ScopedFeedTasteSignal {
+            ScopedFeedTasteSignal(id: "same-catalogue-engagement", scope: scope,
+                                  contentTargetLanguageCode: scope.targetLanguageCode, isEligible: true, isQualified: true,
+                                  occurredAt: started, expiresAt: now.addingTimeInterval(600),
+                                  engagement: .hashtag(topics: [FeedTopicWeight(id: topic, w: 1)]))
+        }
+
+        let french = feed(store)
+        await french.refresh(now: now)
+        let frenchCard = try #require(french.item(id: sharedMediaID))
+        french.cardDidAppear(frenchCard, awaitingFrame: true, now: now)
+        french.cardPlaybackBecameUseful(frenchCard, now: now)
+        french.cardVisibilityChanged(frenchCard, visibleShare: 1, now: started)
+        #expect(store.feedTaste.hasSeen(sharedMediaID))
+        #expect(store.receiveFeedTasteSignal(steering(french.followScope, topic: basketball), tree: tree, now: started))
+
+        try #require(store.switchTargetLanguage(to: "es", now: started))
+        let firstSpanish = feed(store)
+        await firstSpanish.refresh(now: started)
+        let spanishRequests = await transport.requests
+        let freshSpanish = try #require(spanishRequests.last)
+        #expect(freshSpanish.language == "es")
+        #expect(!freshSpanish.exclude.contains(sharedMediaID))
+        #expect(!freshSpanish.topics.contains { $0.id == basketball })
+        #expect(firstSpanish.item(id: sharedMediaID) != nil)
+        #expect(store.receiveFeedTasteSignal(steering(firstSpanish.followScope, topic: tennis), tree: tree, now: started))
+
+        let restarted = AppStore(persistence: scratch.defaults, languageRegistry: languages)
+        let restartedSpanish = feed(restarted)
+        #expect(restartedSpanish.language.code == "es")
+        #expect(!restarted.receiveFeedTasteSignal(steering(restartedSpanish.followScope, topic: tennis), tree: tree, now: started))
+        await restartedSpanish.refresh(now: started)
+        let restartedRequests = await transport.requests
+        let nextSpanish = try #require(restartedRequests.last)
+        #expect(nextSpanish.language == "es")
+        #expect(nextSpanish.topics.contains { $0.id == tennis && $0.a > 0 })
+        #expect(!nextSpanish.topics.contains { $0.id == basketball })
+        #expect(restartedSpanish.item(id: sharedMediaID) != nil)
+
+        try #require(restarted.switchTargetLanguage(to: "fr", now: started))
+        let restoredFrench = feed(restarted)
+        #expect(!restarted.receiveFeedTasteSignal(steering(restoredFrench.followScope, topic: basketball), tree: tree, now: started))
+        await restoredFrench.refresh(now: started)
+        let restoredRequests = await transport.requests
+        let nextFrench = try #require(restoredRequests.last)
+        #expect(nextFrench.language == "fr")
+        #expect(nextFrench.exclude.contains(sharedMediaID))
+        #expect(nextFrench.topics.contains { $0.id == basketball && $0.a > 0 })
+        #expect(!nextFrench.topics.contains { $0.id == tennis })
+        #expect(restoredFrench.item(id: sharedMediaID) == nil)
+    }
+
+    @Test func expiredAndClassSteeringNeverReachThePersonalPoolRequest() async throws {
+        let store = EngineFixtures.store()
+        let tree = try FeedTopicTreeTests.shippedTree()
+        let basketball = try #require(tree.id(forSlug: "basketball"))
+        let tennis = try #require(tree.id(forSlug: "tennis"))
+        let music = try #require(tree.id(forSlug: "music"))
+        let fixture = try #require(FeedContractFixtures.data("feed_v2_response.json"))
+        let transport = ScopedFixtureFeedTransport(fixture: fixture)
+        let model = FeedModel(store: store, sources: transport.sources(tree: tree, now: now), seed: 9)
+        model.tasteTree = tree
+        await model.refresh(now: now)
+        let initialRequests = await transport.requests
+        let initial = try #require(initialRequests.last)
+        let initialTaste = store.feedTaste
+
+        let personal = model.followScope
+        let classroom = store.feedTasteScope(targetLanguageCode: "fr", context: .school(classID: "class-fixture"))
+        func steering(_ id: String, scope: FeedTasteScope, topic: Int, at: Date, expiry: Date) -> ScopedFeedTasteSignal {
+            ScopedFeedTasteSignal(id: id, scope: scope, contentTargetLanguageCode: "fr", isEligible: true, isQualified: true,
+                                  occurredAt: at, expiresAt: expiry,
+                                  engagement: .searchResult(topics: [FeedTopicWeight(id: topic, w: 1)]))
+        }
+
+        let expiry = now.addingTimeInterval(60)
+        let old = steering("yesterday", scope: personal, topic: basketball,
+                           at: now.addingTimeInterval(-86_400), expiry: now.addingTimeInterval(-1))
+        let classSignal = steering("school-today", scope: classroom, topic: tennis, at: now, expiry: expiry)
+        let oldClass = steering("school-yesterday", scope: classroom, topic: tennis,
+                                at: now.addingTimeInterval(-86_400), expiry: now.addingTimeInterval(-1))
+        #expect(!store.receiveFeedTasteSignal(old, tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(classSignal, tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(oldClass, tree: tree, now: now))
+        #expect(store.feedTaste == initialTaste)
+        await model.refresh(now: now)
+        let unchangedRequests = await transport.requests
+        let unchanged = try #require(unchangedRequests.last)
+        #expect(unchangedRequests.count > initialRequests.count)
+        #expect(unchanged.language == "fr")
+        #expect(unchanged.topics == initial.topics)
+        #expect(unchanged.profileTopics == initial.profileTopics)
+        #expect(unchanged.follows == initial.follows)
+        #expect(unchanged.searchTopics.isEmpty)
+
+        let current = steering("personal-today", scope: personal, topic: music, at: now, expiry: expiry)
+        #expect(store.receiveFeedTasteSignal(current, tree: tree, now: now))
+        await model.refresh(now: now)
+        let updatedRequests = await transport.requests
+        let updated = try #require(updatedRequests.last)
+        #expect(updatedRequests.count > unchangedRequests.count)
+        #expect(updated.topics.contains { $0.id == music && $0.a > 0 })
+        #expect(!updated.topics.contains { $0.id == basketball || $0.id == tennis })
+        #expect(updated.searchTopics.isEmpty)
+    }
+
     @Test func declaredBroadInterestsCopyOnceAndLoseToTargetSettings() throws {
         let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
         let de = TargetLanguageConfig.synthetic("de", capabilities: Set(LanguageReadiness.feedReadyRequirements))
@@ -457,5 +581,38 @@ struct LanguagePlumbingTests {
         #expect(store.receiveFeedTasteSignal(signal(scope: second, occurredAt: now, expiresAt: expiry),
                                             tree: tree, now: now))
         #expect(store.feedTaste.affinity(for: .music) > 0)
+    }
+}
+
+/// The production pool client sees the same synthetic inventory IDs for both targets.
+actor ScopedFixtureFeedTransport: PoolFeedTransport {
+    private let fixture: Data
+    private(set) var requests: [FeedV2Request] = []
+
+    init(fixture: Data) {
+        self.fixture = fixture
+    }
+
+    nonisolated func sources(tree: FeedTopicTree, now: Date) -> FeedSources {
+        FeedSources(fetch: PoolFeedService.poolFirst(
+            transport: self, circuit: PoolFeedCircuit(), tree: tree, enabled: true, directFallback: false,
+            direct: { _ in FeedSourceBatch() }, curated: { FeedSourceBatch(fallbackLanguageCode: $0.language.code) },
+            clock: { now }), transcript: { _ in .noCaptions })
+    }
+
+    func fetch(_ request: FeedV2Request) async -> PoolFetchResult {
+        requests.append(request)
+        guard var response = (try? JSONSerialization.jsonObject(with: fixture)) as? [String: Any],
+              let items = response["items"] as? [[String: Any]] else { return .failed(.invalidResponse) }
+        response["language"] = request.language
+        response["requestId"] = request.requestId
+        response["items"] = items.map { item in
+            var scoped = item
+            scoped["language"] = request.language
+            return scoped
+        }
+        guard let data = try? JSONSerialization.data(withJSONObject: response),
+              let wire = try? PoolFeedDecoding.response(from: data) else { return .failed(.invalidResponse) }
+        return .response(wire)
     }
 }

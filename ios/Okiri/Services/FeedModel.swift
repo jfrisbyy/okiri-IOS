@@ -735,6 +735,11 @@ final class FeedModel {
     /// FE-10: the comprehension zone the flow controller sees for a card (for measurement).
     func flowZone(for item: FeedItem) -> FeedSlotZone? { zones.zone(for: item) }
 
+    /// The vocabulary and support actually used by the current composition.
+    var composedComprehension: (vocabulary: VocabularySnapshot, context: ComprehensionContext)? {
+        currentComprehensionBasis.map { ($0.snapshot, $0.context) }
+    }
+
     // MARK: - FE-12: the slot plan, flow and comprehension checks
 
     /// The zone estimate in use: an injected one, else FE-6's coverage estimate for

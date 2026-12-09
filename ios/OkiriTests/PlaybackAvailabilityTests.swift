@@ -216,6 +216,45 @@ struct PlaybackAvailabilityTests {
         try TelemetryContractCheck.expectConforming(transport.batches, contract: contract, language: "fr")
     }
 
+    @Test func aPreloadedReturnRefusalPreservesShownCardsAndEarnsNoCredit() async throws {
+        let store = EngineFixtures.store()
+        let model = FeedModel(store: store, sources: sources((0..<6).map { short("return-\($0)") }), seed: 4)
+        model.firstCardBudgetMs = 0
+        await model.load(now: t0)
+        let videos = model.items.filter { $0.kind.isVideo }
+        try #require(videos.count >= 3)
+        let visible = videos[0]
+        let preloaded = videos[2]
+        model.cardDidAppear(visible, awaitingFrame: true, now: t0)
+        model.cardPlaybackBecameUseful(visible, now: t0)
+        let afterDwell = t0.addingTimeInterval(1)
+        model.cardVisibilityChanged(visible, visibleShare: 1, now: afterDwell)
+        let firstShown = try #require(model.items.firstIndex { $0.id == visible.id })
+        let shownPrefix = Array(model.items.prefix(firstShown + 1))
+        let learnedTopics = store.feedTaste.learnedTopics
+        let concepts = store.concepts
+        let gaps = store.gaps
+
+        let playback = try #require(FeedReturnPlaybackTarget(item: preloaded))
+        let request = FeedScopedReturn(id: UUID(), scope: model.followScope, itemID: preloaded.id, expectedPlayback: playback)
+        #expect(model.stageReturn(request) == preloaded.id)
+        var offers: [FeedQualifiedReturn] = []
+        model.onQualifiedReturn = {
+            offers.append($0)
+            return true
+        }
+        model.playbackUnavailable(preloaded, code: 150, preloaded: true, now: afterDwell)
+        model.cardPlaybackBecameUseful(preloaded, now: afterDwell.addingTimeInterval(1))
+        model.cardDidDisappear(preloaded, watchedSeconds: 0, now: afterDwell.addingTimeInterval(2))
+
+        #expect(model.item(id: preloaded.id) == nil && model.stageReturn(request) == nil)
+        #expect(Array(model.items.prefix(shownPrefix.count)) == shownPrefix)
+        #expect(model.hasQualifiedImpression(visible) && !model.hasQualifiedImpression(preloaded))
+        #expect(!store.feedTaste.hasSeen(preloaded.id) && store.feedTaste.learnedTopics == learnedTopics)
+        #expect(store.concepts == concepts && store.gaps == gaps)
+        #expect(offers.isEmpty && model.flushWatchCredit(now: t0.addingTimeInterval(60)) == 0)
+    }
+
     @Test func aVisibleVideoWithoutAFrameLeavesWithoutTasteOrCredit() async throws {
         let store = EngineFixtures.store()
         let cards = [short("timeout"), short("working"), short("preload")]
@@ -370,12 +409,17 @@ struct PlaybackAvailabilityTests {
         let wrongWindow = FeedReturnPlaybackTarget(assetID: expected.assetID, clipWindow: ClipWindow(start: 1, end: 2))
         #expect(model.stageReturn(FeedScopedReturn(id: UUID(), scope: exact.scope, itemID: exact.itemID,
                                                  expectedPlayback: wrongWindow)) == nil)
+        var rightsAreCurrent = true
         #expect(model.stageReturn(exact) == item.id)
         var offered: [FeedQualifiedReturn] = []
-        model.onQualifiedReturn = {
-            offered.append($0)
-            return offered.count == 2
+        var acknowledged: [FeedQualifiedReturn] = []
+        model.onQualifiedReturn = { proof in
+            offered.append(proof)
+            guard rightsAreCurrent else { return false }
+            acknowledged.append(proof)
+            return true
         }
+        rightsAreCurrent = false
         model.cardDidAppear(prepared, awaitingFrame: true, now: t0)
         model.cardVisibilityChanged(prepared, visibleShare: 1, now: t0.addingTimeInterval(1))
         #expect(offered.isEmpty)
@@ -384,14 +428,22 @@ struct PlaybackAvailabilityTests {
         model.cardVisibilityChanged(prepared, visibleShare: 1, now: firstFrame.addingTimeInterval(1))
         model.cardVisibilityChanged(prepared, visibleShare: 1, now: firstFrame.addingTimeInterval(2))
         #expect(offered == [FeedQualifiedReturn(request: exact, itemID: item.id, playback: expected, presentedAt: firstFrame)])
-        #expect(model.stageReturn(exact) == item.id)
+        #expect(acknowledged.isEmpty && model.stageReturn(exact) == item.id)
+        rightsAreCurrent = true
+        model.cardVisibilityChanged(prepared, visibleShare: 1, now: firstFrame.addingTimeInterval(2.5))
+        #expect(offered.count == 1 && acknowledged.isEmpty)
         model.cardDidDisappear(prepared, now: firstFrame.addingTimeInterval(3))
         let secondFrame = firstFrame.addingTimeInterval(4)
         model.cardDidAppear(prepared, awaitingFrame: true, now: secondFrame)
         model.cardPlaybackBecameUseful(prepared, now: secondFrame)
         model.cardVisibilityChanged(prepared, visibleShare: 1, now: secondFrame.addingTimeInterval(1))
-        #expect(offered.count == 2 && offered.last?.presentedAt == secondFrame)
+        let receipt = FeedQualifiedReturn(request: exact, itemID: item.id, playback: expected, presentedAt: secondFrame)
+        #expect(offered.count == 2 && acknowledged == [receipt])
         #expect(model.stageReturn(exact) == nil)
+        model.cardPlaybackBecameUseful(prepared, now: secondFrame.addingTimeInterval(2))
+        model.cardVisibilityChanged(prepared, visibleShare: 1, now: secondFrame.addingTimeInterval(3))
+        model.cardDidDisappear(prepared, now: secondFrame.addingTimeInterval(4))
+        #expect(offered.count == 2 && acknowledged == [receipt])
     }
 
     @Test func theFirstFrameReachesTelemetry() async throws {

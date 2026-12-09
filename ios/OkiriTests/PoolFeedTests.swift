@@ -574,6 +574,7 @@ struct PoolFeedTests {
 
         await model.load(now: now)
         #expect(model.items.contains { $0.kind == .today })
+        #expect(model.isExhausted && !model.items.contains { $0.kind.isContent })
         #expect(model.emptyInventoryMessage == "There are no videos or stories available for this feed right now.")
         let requests = transport.requests.count
         await model.refresh(now: now)
@@ -583,21 +584,30 @@ struct PoolFeedTests {
         clock.advance(301)
         await model.refresh(now: clock.now)
         #expect(model.items.contains { $0.kind.isContent })
-        #expect(model.emptyInventoryMessage == nil)
+        #expect(!model.isExhausted && model.emptyInventoryMessage == nil)
     }
 
     @Test(arguments: [false, true])
     func emptyFeedDistinguishesSourceFailureFromOffline(_ offline: Bool) async throws {
-        let transport = StubPoolTransport([], fallback: .failed(.timedOut))
+        let transport = EchoPoolTransport(fixture: try fixture(.french), firstFailure: .timedOut)
+        let clock = StubClock(now)
         let fetch = PoolFeedService.poolFirst(
-            transport: transport, circuit: PoolFeedCircuit(), tree: try tree(), enabled: true,
+            transport: transport, circuit: PoolFeedCircuit(retryAfter: 300), tree: try tree(), enabled: true,
             directFallback: false, direct: { _ in FeedSourceBatch() },
-            curated: { FeedSourceBatch(videoFailure: offline ? .offline : nil, fallbackLanguageCode: $0.language.code) })
+            curated: { FeedSourceBatch(videoFailure: offline ? .offline : nil, fallbackLanguageCode: $0.language.code) },
+            clock: { clock.now })
         let model = FeedModel(store: EngineFixtures.store(),
                               sources: FeedSources(fetch: fetch, transcript: { _ in .noCaptions }), seed: 12)
         await model.load(now: now)
-        #expect(model.isExhausted)
+        #expect(model.items.contains { $0.kind == .today })
+        #expect(model.isExhausted && !model.items.contains { $0.kind.isContent })
+        #expect(model.videoFailure == (offline ? .offline : nil))
         #expect(model.emptyInventoryMessage == (offline ? nil : "Videos and stories are temporarily unavailable. Try again in a moment."))
+
+        clock.advance(301)
+        await model.refresh(now: clock.now)
+        #expect(model.items.contains { $0.kind.isContent })
+        #expect(!model.isExhausted && model.videoFailure == nil && model.emptyInventoryMessage == nil)
     }
 
     @Test(arguments: TargetLanguageConfig.testRuns)
@@ -766,13 +776,15 @@ nonisolated final class EchoPoolTransport: PoolFeedTransport, @unchecked Sendabl
     private let lock = NSLock()
     private let fixture: Data
     private let emptyRequests: Int
+    private let firstFailure: PoolFetchFailure?
     private var seen: [FeedV2Request] = []
 
-    init(fixture: FeedV2Response, emptyRequests: Int = 0) {
+    init(fixture: FeedV2Response, emptyRequests: Int = 0, firstFailure: PoolFetchFailure? = nil) {
         // Re-read the bytes so the request id can be swapped in.
         let name = fixture.language == "xx" ? "feed_v2_response_xx.json" : "feed_v2_response.json"
         self.fixture = FeedContractFixtures.data(name) ?? Data()
         self.emptyRequests = emptyRequests
+        self.firstFailure = firstFailure
     }
 
     var requests: [FeedV2Request] {
@@ -785,6 +797,7 @@ nonisolated final class EchoPoolTransport: PoolFeedTransport, @unchecked Sendabl
     private func answer(_ request: FeedV2Request) -> PoolFetchResult {
         lock.lock(); defer { lock.unlock() }
         seen.append(request)
+        if seen.count == 1, let firstFailure { return .failed(firstFailure) }
         guard var json = (try? JSONSerialization.jsonObject(with: fixture)) as? [String: Any] else { return .failed(.network) }
         json["requestId"] = request.requestId
         if seen.count <= emptyRequests {

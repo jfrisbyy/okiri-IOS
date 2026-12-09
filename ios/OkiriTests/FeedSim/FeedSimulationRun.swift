@@ -90,6 +90,7 @@ struct SimSessionRecord: Sendable {
     var followItemsAtStart = 0
     /// FE-11: wall time of each per-swipe recompose (`FeedModel.recomposeMillis`), ms.
     var recomposeMillis: [Double] = []
+    var difficulty: SimDifficultySession? = nil
 
     var content: [SimCardRecord] { cards.filter { $0.isContent } }
     /// Cards that count toward the shares: everything but Today.
@@ -128,6 +129,8 @@ final class FeedSimulation {
     var prepare: ((AppStore, SyntheticViewer) -> Void)? = nil
     /// FE-10: runs on each session's `FeedModel` before it loads (tuning sweeps: e.g. a `RankerConfig`).
     var configureModel: ((FeedModel) -> Void)? = nil
+    /// Record diagnostic data without changing the candidate, scorer or viewer inputs.
+    var recordsDifficulty = false
     /// FE-15: FE-13's core-words track over the catalogue's lemmas, wired into every session.
     private(set) var packs: SimCorePacks
     /// FE-15: pack cards, review cards and single pack-word checks shown.
@@ -229,17 +232,24 @@ final class FeedSimulation {
         // covers a lost race).
         model.firstCardBudgetMs = 0
         configureModel?(model)
+        source.beginSession(day * viewer.spec.sessionsPerDay + index)
         let fetchesBefore = source.fetchCount
         let level = store.learnerLevel
         var t = start
         var composeMillis: [Double] = []
         var cards: [SimCardRecord] = []
         let clock = ContinuousClock()
+        let retrieval = recordsDifficulty ? store.vocabularySnapshot(now: t) : nil
 
         source.setContext(context(at: t))
         let began = clock.now
         await model.load(now: t)
         composeMillis.append(Self.millis(clock.now - began))
+        let sessionIndex = day * viewer.spec.sessionsPerDay + index
+        var difficulty = retrieval.map {
+            SimDifficultySession(retrieval: $0, model: model, viewer: viewer, page: source.recordedSupply.pages
+                .first { $0.sessionIndex == sessionIndex && $0.request.page == 0 })
+        }
         // FE-22: the follows and the followed cards the engine could serve as the session began.
         let followsAtStart = !model.followList.isEmpty
         let followSupplyAtStart = model.followSupply()
@@ -249,11 +259,19 @@ final class FeedSimulation {
             await model.prepareAhead(currentIndex: position)
             let item = model.items[position]
             model.cardDidAppear(item, now: t)
+            let priorSuccesses = model.flowState.successes
+            let priorFailures = model.flowState.failures
+            let prediction = difficulty == nil ? nil : SimDifficultyPrediction(model: model, item: item)
             let record: SimCardRecord
             if item.kind.isContent {
                 record = content(item, model: model, day: day, session: index, position: position, at: &t)
             } else {
                 record = insert(item, model: model, day: day, session: index, position: position, at: &t)
+            }
+            if let prediction {
+                difficulty?.displays.append(SimDifficultyDisplay(id: item.id, prediction: prediction,
+                    record: record, successes: model.flowState.successes - priorSuccesses,
+                    failures: model.flowState.failures - priorFailures))
             }
             cards.append(record)
             position += 1
@@ -274,6 +292,7 @@ final class FeedSimulation {
         session.followsAtStart = followsAtStart
         session.followItemsAtStart = followSupplyAtStart
         session.recomposeMillis = model.recomposeMillis
+        session.difficulty = difficulty
         sessions.append(session)
     }
 

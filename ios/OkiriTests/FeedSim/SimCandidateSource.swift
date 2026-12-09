@@ -47,6 +47,20 @@ struct SimRequestContext: Sendable {
 nonisolated final class SimCandidateSource: @unchecked Sendable {
     enum Mode: String, Sendable { case v1Compatibility, v2Quotas }
 
+    /// Responses as the model received them, in fetch order. Retain the simulator's
+    /// side data as well, since existing cards can outlive the fetch that supplied them.
+    struct Supply: Sendable {
+        struct Page: Sendable {
+            let sessionIndex: Int
+            let request: FeedSourceRequest
+            let batch: FeedSourceBatch
+            fileprivate let origins: [String: FeedCandidateSource]
+            fileprivate let rewrites: [String: SimItem]
+        }
+
+        fileprivate(set) var pages: [Page] = []
+    }
+
     let catalogue: SyntheticCatalogue
     let mode: Mode
     /// The wall-clock date of sim day 0.
@@ -58,6 +72,11 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
     private var originById: [String: FeedCandidateSource] = [:]
     private var rewritten: [String: SimItem] = [:]
     private var chartCache: [String: [Int]] = [:]
+    private var sessionIndex = 0
+    private var observedSupply: Supply?
+    private var replayPlan: Supply?
+    private var replayPosition = 0
+    private var replayMismatch = false
 
     // MARK: v1 compatibility parameters (mirroring `FeedSourceService` and `Tuning`)
 
@@ -122,6 +141,39 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
         context = new
     }
 
+    func beginSession(_ index: Int) {
+        lock.lock(); defer { lock.unlock() }
+        sessionIndex = index
+    }
+
+    func recordSupply() {
+        lock.lock(); defer { lock.unlock() }
+        observedSupply = Supply()
+        replayPlan = nil
+    }
+
+    func replaySupply(_ supply: Supply) {
+        lock.lock(); defer { lock.unlock() }
+        observedSupply = Supply()
+        replayPlan = supply
+        replayPosition = 0
+        replayMismatch = false
+        originById = [:]
+        rewritten = [:]
+    }
+
+    /// Actual requests and responses from the most recent opt-in capture or replay.
+    var recordedSupply: Supply {
+        lock.lock(); defer { lock.unlock() }
+        return observedSupply ?? Supply()
+    }
+
+    var replayedExactly: Bool {
+        lock.lock(); defer { lock.unlock() }
+        guard let replayPlan else { return false }
+        return !replayMismatch && replayPosition == replayPlan.pages.count
+    }
+
     var fetchCount: Int {
         lock.lock(); defer { lock.unlock() }
         return fetches
@@ -147,6 +199,30 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
     func fetch(_ request: FeedSourceRequest) -> FeedSourceBatch {
         lock.lock(); defer { lock.unlock() }
         fetches += 1
+        let batch: FeedSourceBatch
+        if let replayPlan {
+            if !replayMismatch, replayPosition < replayPlan.pages.count,
+               replayPlan.pages[replayPosition].sessionIndex == sessionIndex,
+               replayPlan.pages[replayPosition].request.page == request.page,
+               replayPlan.pages[replayPosition].request.language.code == request.language.code {
+                let page = replayPlan.pages[replayPosition]
+                replayPosition += 1
+                originById = page.origins
+                rewritten = page.rewrites
+                batch = page.batch
+            } else {
+                replayMismatch = true
+                batch = FeedSourceBatch()
+            }
+        } else {
+            batch = generatedBatch(request)
+        }
+        observedSupply?.pages.append(Supply.Page(sessionIndex: sessionIndex, request: request, batch: batch,
+                                                 origins: originById, rewrites: rewritten))
+        return batch
+    }
+
+    private func generatedBatch(_ request: FeedSourceRequest) -> FeedSourceBatch {
         switch mode {
         case .v1Compatibility: return v1Batch(request)
         case .v2Quotas:

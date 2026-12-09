@@ -349,7 +349,7 @@ toward the receptive lemma estimate, not toward level-up, which counts concepts 
 ### `days-months-seasons`
 - **Form:** ~25 lemmas: days, Czech month names (*leden* … *prosinec*), seasons; the date chunk for a birthday and today (ordinal with the genitive month), full dates in `numerals-ordinal-and-dates` (A2). Band: pinned. Entry data: lower-case spelling, the *v*/*ve* + accusative frame for days, the *v* + locative for months.
 - **Use:** Appointments, opening hours, birthdays and plans.
-- **Pitfalls:** en, fr: capital letters carried over; Latin-based month names expected; *v* with the wrong case for days and months.
+- **Pitfalls:** en: capital letters carried over (fr, es and pt-BR already write days and months in lower case); Latin-based month names expected; *v* with the wrong case for days and months.
 - **Teach and prove:** calendar items; the Slavic month names drilled against Latin ones. Mastery: all twelve months in recall.
 - **Sources:** CEFR; ÚJČ [I]; frequency plan [V-doc: `docs/curriculum/frequency/cs.md`]; map row and contrast notes [V-doc: `docs/curriculum/cs.md`]; Czech forms named here [I]; Use and Pitfalls lines added at the migration [I]
 
@@ -689,7 +689,7 @@ toward the receptive lemma estimate, not toward level-up, which counts concepts 
 ### `health-vocab`
 - **Form:** ~50 lemmas: illness, pain, surgery, pharmacy. Band: ranks 1,001–5,000; emergency words pinned. Entry data: gender, the *bolí mě* frame (accusative experiencer).
 - **Use:** Describing symptoms at the doctor's surgery and the pharmacy.
-- **Pitfalls:** en, es, fr: the person put in the nominative with *bolet* instead of the accusative (*bolí mě* type); the verb not agreeing with the body part.
+- **Pitfalls:** en, fr: the person put in the nominative with *bolet* instead of the accusative (*bolí mě* type); es, pt-BR: the dative (*mi*) calqued from *me duele*/*me dói* instead of the accusative; the verb not agreeing with the body part.
 - **Teach and prove:** doctor role-play. Mastery: describe two symptoms correctly.
 - **Sources:** CEFR; frequency plan [V-doc: `docs/curriculum/frequency/cs.md`]; map row and contrast notes [V-doc: `docs/curriculum/cs.md`]; Czech forms named here [I]; Use and Pitfalls lines added at the migration [I]
 
@@ -738,9 +738,9 @@ toward the receptive lemma estimate, not toward level-up, which counts concepts 
 ### `vedet-znat-umet`
 - **Form:** *vědět* (irregular present: *vím*, *víš*, *ví*, *víme*, *víte*, *vědí*) with *že* or a question word; *znát* (*znám*, *znáš*) with the accusative; *umět* (*umím*, *umíš*) with the infinitive or a language; against *moct* (`modal-verbs`) for being able or allowed. Entry data: the verb, its object pattern (clause, accusative, infinitive) and its contrast partner.
 - **Use:** Saying what one knows, whom and what one knows, and what one can do (languages, skills); asking whether someone knows a place, a person or an answer.
-- **Pitfalls:** en, zh-Hans, hi: one verb for know, so *znát* gets a *že* clause and *vědět* a person; fr, es, pt-BR: *savoir*/*saber* against *connaître*/*conhecer* is a partial bridge, but a learned skill takes *umět*, not *moct*; all: *moct* for skills and *umět* for permission.
+- **Pitfalls:** en: one verb for know, so *znát* gets a *že* clause and *vědět* a person, and *can* for a skill gives *moct* where Czech uses *umět*; hi: *jānnā* covers both a fact and a person, so *znát* and *vědět* are swapped [I]; zh-Hans: *zhīdào*, *rènshi* and *huì* line up roughly with *vědět*, *znát* and *umět*, a partial bridge [I]; fr, es, pt-BR: *savoir*/*saber* against *connaître*/*conhecer* is a partial bridge, but *savoir*/*saber* + infinitive for a skill is carried over as *vědět* + infinitive, where Czech uses *umět*; all: *moct* for skills and *umět* for permission.
 - **Teach and prove:** contrast cards by object type (fact, person or place, skill), then choose-the-verb items and typed fill-blank in the right person; productive use in a Talk or Text scene about skills and acquaintances. Mastery: QA target 9 of 10 choose-the-verb items, on two days.
-- **Sources:** RP A2 [I]; NA [I]; map row and contrast notes [V-doc: `docs/curriculum/cs.md`]; Czech forms named here [I]; whole entry written at the migration (domain `v-confusable-verbs`), not seen by the reviewers [I]
+- **Sources:** RP A2 [I]; NA [I]; map row and contrast notes [V-doc: `docs/curriculum/cs.md`]; Czech forms named here [I]; whole entry written at the migration (domain `v-confusable-verbs`), not seen by the reviewers [I]; Pitfalls line corrected by the post-migration check (reviewer C, `reviews/cs.md`) [I]
 
 ### `vowel-length-contrasts`
 - **Form:** length in endings and stems that changes the word or the case. Minimal-pair families: *-a/-á* endings, *-e/-é*, stems with *i/í*.

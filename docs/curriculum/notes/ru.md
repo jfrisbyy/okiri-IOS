@@ -759,10 +759,10 @@ this open queue carries most of the target, by design.
 
 ### `adverbs-from-adjectives`
 - **Form:** adverbs in -о or -е from adjectives (the same shape as the neuter short form: быстро, хорошо, искренне); по- + -ски from adjectives in -ский (по-русски, the language adverbs); the frequent adverbs not built this way (тоже, уже, ещё, очень) learnt as words [I].
-- **Use:** how an action is done and to what degree; the adverb, not the long adjective, follows a verb of doing or speaking (говорить хорошо, говорить по-русски); the same -о form is the predicate of the dative states (`impersonal-states`) [I]. Manner adverbs usually stand before the verb, with the order freer under emphasis [I].
+- **Use:** how an action is done and to what degree; the adverb, not the long adjective, modifies a verb of doing or speaking (хорошо говорить, говорить по-русски); the same -о form is the predicate of the dative states (`impersonal-states`) [I]. Manner adverbs in -о/-е usually stand before the verb, with the order freer under emphasis; the по-…-ски language adverbs usually follow the verb of speaking [I].
 - **Pitfalls:** the long adjective used after a verb (хороший for хорошо; en "good" for "well"); по-русски confused with the adjective русский (all, especially en, es, pt, fr, where one word serves both); stress of the adverb copied from the adjective although it may differ [I].
 - **Teach and prove:** derive-the-adverb tiles from known adjectives; choose adjective or adverb in a frame; Say-it line describing how someone speaks a language. Mastery: the default rule, with the productive use being a correct adverb after a verb in a typed or Say-it item.
-- **Sources:** RG80 [I]; added in the STANDARD.md migration for domain `g-adverbs` (not seen by the two reviewers; `ru.md` judgement call 24) [I]; reviewed in `reviews/ru.md` (post-review changes) [V-doc]
+- **Sources:** RG80 [I]; added in the STANDARD.md migration for domain `g-adverbs` (not seen by the two reviewers; checked by post-migration reviewer C, `ru.md` judgement call 24) [I]; reviewed in `reviews/ru.md` (post-review changes; post-migration check C1) [V-doc]
 
 ### `shopping-money-vocab`
 - **Form:** shops, packaging and quantities (genitive after them), prices, card payment, receipts; band to 2,000. Each entry carries: gender, stress, quantity frames.
@@ -1184,14 +1184,14 @@ this open queue carries most of the target, by design.
 ### `expressing-opinion`
 - **Form:** Frames by label: по-моему; думать + что; кажется with the dative; потому что.
 - **Use:** Situations: opinions with reasons. Register boundary: neutral; directness is normal [I].
-- **Pitfalls:** я думаю overused where по-моему is natural; кажется used with a nominative person; over-hedged opinions where directness is normal [I].
+- **Pitfalls:** я думаю overused where по-моему is natural; the experiencer of мне кажется put in the nominative (the parenthetical кажется, set off by commas, is correct with any subject); over-hedged opinions where directness is normal [I].
 - **Teach and prove:** opinion prompts; mastery: opinion plus reason.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; reviewed in `reviews/ru.md` [V-doc]
 
 ### `cause-and-consequence`
 - **Form:** Frames by label: потому что, так как, поэтому; из-за (negative cause) versus благодаря (positive cause).
 - **Use:** Situations: explaining reasons and results. Register boundary: так как more written.
-- **Pitfalls:** из-за used for good causes and благодаря for bad ones; так как used in casual speech; потому что placed at the start of the sentence as in en "because" answers without a main clause. [I]
+- **Pitfalls:** из-за used for good causes and благодаря for bad ones; так как and поскольку overused in casual speech, where потому что is the everyday choice; потому что put before the main clause, where Russian prefers так как or поскольку (as a short answer to почему, потому что alone is normal). [I]
 - **Teach and prove:** choose из-за/благодаря; mastery: correct choice.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; reviewed in `reviews/ru.md` [V-doc]
 
@@ -1426,7 +1426,7 @@ this open queue carries most of the target, by design.
 ### `concession-and-opposition`
 - **Form:** Frames by label: хотя, несмотря на, однако, зато, с одной стороны / с другой стороны.
 - **Use:** Situations: conceding and contrasting. Register boundary: neutral to formal.
-- **Pitfalls:** несмотря на followed by a clause without то что; хотя and но both used in one sentence (en "although…, but"); зато used for plain contrast. [I]
+- **Pitfalls:** несмотря на followed by a clause without то что; зато used for plain contrast. Note: хотя…, но in one sentence is accepted in Russian (unlike en "although…, but"), so it is not marked as an error, though careful style often drops the но. [I]
 - **Teach and prove:** argue-both-sides tasks; mastery: concession plus counter.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; reviewed in `reviews/ru.md` [V-doc]
 
@@ -1619,7 +1619,7 @@ this open queue carries most of the target, by design.
 ### `irony-and-understatement`
 - **Form:** Frames by label: ironic particles (ну да, ага as labels), intonation (IK-7), understatement.
 - **Use:** Situations: humour and deadpan. Register boundary: irony with strangers can misfire.
-- **Pitfalls:** irony used with strangers or in writing where it misfires; ну да and ага taken literally as agreement; deadpan understatement read as hostility (en, es, pt). [I]
+- **Pitfalls:** irony used with strangers or in writing where it misfires; ну да and ага taken literally as agreement; deadpan understatement read as hostility (not tied to one native language). [I]
 - **Teach and prove:** literal-or-ironic tasks with audio; mastery: accuracy.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; [I]; reviewed in `reviews/ru.md` [V-doc]
 
@@ -1876,8 +1876,10 @@ older references still resolve.
 16. **Per-block feed routes** (review B1): bespoke quick-check and Say-it targets per concept are
     still to be authored; the default rule and generic route bind every entry meanwhile. Log D5;
     map call 15.
-17. **`adverbs-from-adjectives`** (added in the migration): not seen by the reviewers; check in
-    the next review pass. Log D19; map call 24.
+17. **`adverbs-from-adjectives`** (added in the migration): checked by the post-migration
+    reviewer C (AI) on 9 Dec 2026: level A2 and prerequisite kept; word-order wording corrected
+    (the по-…-ски adverbs follow a verb of speaking). Resolved; log D19, `reviews/ru.md` C1. The
+    forms stay [I] (no native check).
 
 ## Sources
 

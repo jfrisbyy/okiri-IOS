@@ -49,7 +49,9 @@ notes (`notes/hr.md`, one five-field entry per concept), `phonology/hr.md`, `fre
 `reviews/hr.md`. No id renamed, removed or re-levelled. One concept added (231 to 232; 207 to 208
 counted for level-up): `adverbs-from-adjectives` (A2 grammar), because the universal domain
 `g-adverbs` had no concept. References to "notes §4" now point to `frequency/hr.md`. The review log's
-former open items are owner items 11–18 in §6.
+former open items are owner items 11–18 in §6. A third independent AI checker (reviewer C, 9 Dec
+2026) then checked the migration additions; its findings and fixes are in `reviews/hr.md`
+(post-migration check), and item 18 is closed.
 
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Croatian (*hrvatski standardni jezik*), the language
@@ -719,9 +721,9 @@ source read, or corpus evidence. In rough order of impact:
     211 concepts; the README's recognition-only list for hr has 3 of the 16 ids.
 17. **TTS pitch accent** (owner; O8): no native listener; AI listening checks plus vendor comparison
     stand in, an accepted risk until the owner decides otherwise.
-18. **`adverbs-from-adjectives`** (owner; O9): added in the STANDARD migration for the `g-adverbs`
-    domain and not seen by either reviewer; the next independent reviewer pass checks its forms
-    (HG [I]) and its A2 placement. The order of `sound-changes-in-endings` before the dative, locative
+18. **`adverbs-from-adjectives`** (resolved; O9): added in the STANDARD migration for the `g-adverbs`
+    domain; checked by the post-migration reviewer C (9 Dec 2026, `reviews/hr.md` C1): forms,
+    prerequisites and the A2 placement hold [I, AI reader from memory; HG not opened]. The order of `sound-changes-in-endings` before the dative, locative
     and plural (review D5) is checked with item 4.
 
 ---
@@ -767,8 +769,8 @@ The coverage block of `docs/languages/STANDARD.md` §3.4, built in the migration
 from the interim completeness table (moved here from the notes, kept below) and the map. Every domain
 of STANDARD §3.3 has a row; all 103 shared ids of `can-do.md` §2 are in the map, so no `shared:` row
 is needed; the `specific` rows list the concepts no domain or shared id accounts for. One domain had
-no concept (`g-adverbs`): `adverbs-from-adjectives` (A2) was added for it in the migration, without a
-reviewer pass (judgement call 18; `reviews/hr.md`, post-review changes).
+no concept (`g-adverbs`): `adverbs-from-adjectives` (A2) was added for it in the migration and checked
+afterwards by a third AI checker (judgement call 18; `reviews/hr.md`, post-migration check).
 
 ```coverage
 g-nominal-classification | noun-gender-endings, jobs-vocab | Three genders (masculine, feminine, neuter) read from the ending; animacy matters in the masculine accusative (accusative-singular)

@@ -3,7 +3,7 @@
 ```gate
 language: zu
 variety: standard isiZulu (school CAPS standard, Isolezwe, Ilanga, SABC Izindaba, Ukhozi FM; KwaZulu-Natal base), with urban Durban and Gauteng speech accepted and labelled
-inventory_source: Wikipedia, "Zulu language", section Phonology (vowel chart credited there to Wade 1996; the consonant table is uncited on the page), read 2026-12-09 [V, secondary]; Poulos and Msimang 1998 and Doke, Textbook of Zulu Grammar, not opened [I]
+inventory_source: Wikipedia, "Zulu language", section Phonology (vowel chart credited there to Wade 1996; the Consonants, Phonotactics and Prosody sections, including Stress and Tone, are uncited on the page; only the vowel and depressor paragraphs carry citations), read 2026-12-09 [V, secondary]; Poulos and Msimang 1998 and Doke, Textbook of Zulu Grammar, not opened [I]
 pronunciation_concepts: 18
 written_by: Claude (AI), session 8 (languages B), 2026-12-09; migrated from the interim notes/zu.md §3 and the pronunciation blocks
 ```
@@ -18,7 +18,11 @@ direction of high-tone shift (corrected, see Prosody), the attested tone pair, t
 
 **Evidence tags** as in `notes/zu.md`. [V, secondary] means a tertiary source (Wikipedia) read
 today that itself cites, or fails to cite, a primary description; it is better than [I] and
-worse than the grammar opened at the page.
+worse than the grammar opened at the page. **Most [V, secondary] claims here come from sections
+the page marks as uncited** (Consonants, Phonotactics, Prosody with Stress and Tone; re-read
+2026-12-09 in the reviewer C check): the consonant table, the tone pair, the syllable-count
+contrast and the direction of high-tone shift are [V, secondary, uncited] and need the grammar
+or reference audio before content (owner row O1 in `reviews/zu.md`).
 
 ---
 
@@ -122,7 +126,8 @@ x 1.1%, hl 5.3%, dl 2.9%. Clicks and laterals matter from A1.
   surfaces to the left of where it is underlyingly". The page read today says the opposite:
   "Underlying high tones tend to surface rightward from the syllables where they are
   underlyingly present, especially in longer words" [V, secondary: Wikipedia "Zulu language",
-  Tone, read 2026-12-09]. Taught as: a high tone often surfaces **further right**, commonly on
+  Tone, read 2026-12-09; the section is uncited]. The direction agrees with reviewer C's [I]
+  knowledge of isiZulu high-tone shift (towards the antepenult); still verify. Taught as: a high tone often surfaces **further right**, commonly on
   the antepenultimate syllable, so a word's pitch shape changes with suffixes and context [I for
   the antepenult detail; verify with reference audio, owner row O1 in `reviews/zu.md`].
 - **Tone pairs:** one pair is attested in a source read today: *umfundisi* 'priest' and
@@ -179,14 +184,14 @@ content is written [I unless tagged].
 
 ### `question-intonation`
 - **Target:** statement vs untagged yes/no question; contour not confirmed with reference audio (map judgement call 7). Yes/no questions without a tag are marked by intonation (working hypothesis: less penultimate lengthening and a higher pitch register, to verify with reference audio); hear and imitate the difference from a statement.
-- **Common errors:** en, es, fr, pt-BR: a native final rise on every question, or expecting inversion; zh-Hans: expecting a particle to be required.
+- **Common errors:** en, es, fr, pt-BR: a native final rise on every question; en, fr: expecting subject-verb inversion; zh-Hans: expecting a particle to be required.
 - **Minimal pairs:** same words, two contours; with and without a tag. Otherwise labels only [I].
 - **Scoring:** listening discrimination only at launch; outside level-up (D8). Pronunciation is outside level-up (D8). Practice and evidence: "question or statement?" listening. Mastery: 80% discrimination.
 - **Sources:** map row: [I] (verify the contour); interim notes §3 and block [V-doc `notes/zu.md`, interim].
 
 ### `five-vowels-zu`
 - **Target:** five full vowels in every syllable; final vowels carry grammar (-a, -e, -i, -ile). a, e, i, o, u, with no reduction; e and o vary slightly in height, not scored; final vowels carry grammar (-a, -e, -i, -ile).
-- **Common errors:** pt-BR: vowel reduction and nasal vowels; en: unstressed vowels reduced to schwa; fr: final vowels weakened or dropped.
+- **Common errors:** pt-BR: vowel reduction and nasal vowels; en: unstressed vowels reduced to schwa; fr: nasalising a vowel before n or m [I].
 - **Minimal pairs:** final -a vs -e vs -i (indicative, subjunctive, negative). Otherwise labels only [I].
 - **Scoring:** transcript-level (wrong final vowel = wrong word form); raised e/o variants not scored. Pronunciation is outside level-up (D8). Practice and evidence: final-vowel discrimination. Mastery: hears and says the final vowel that marks negation.
 - **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; interim notes §3 and block [V-doc `notes/zu.md`, interim]; Wikipedia "Zulu language", vowel chart (Wade 1996), read 2026-12-09 [V, secondary].
@@ -243,7 +248,7 @@ content is written [I unless tagged].
 ### `syllabic-nasals-and-prenasalised-zu`
 - **Target:** syllabic m in um- before polysyllabic stems; prenasalised mb, nd, ng, nk, nj, ny word-initially. The syllabic nasal of um- before consonant-initial stems (counted as a syllable, so it can carry the penultimate stress), the prenasalised clusters mb, nd, ng, nk, nj, ny at the start of words and syllables, and the velar nasal; English speakers insert a vowel or drop the nasal.
 - **Common errors:** en, es, fr, pt-BR: an epenthetic vowel before the nasal, or the nasal dropped.
-- **Minimal pairs:** um- + consonant vs umu- + consonant. Attested syllable-count contrast: *umpetshisi* (syllabic m, 5 syllables) / *impoko* (non-syllabic m, 3) [V, secondary: Wikipedia "Zulu language", Phonotactics, read 2026-12-09]. Otherwise labels only [I].
+- **Minimal pairs:** um- + consonant vs umu- + consonant. Attested syllable-count contrast, not a minimal pair (the words differ in more than the nasal): *umpetshisi* (syllabic m, 5 syllables) / *impoko* (non-syllabic m, 3) [V, secondary: Wikipedia "Zulu language", Phonotactics, read 2026-12-09]. Otherwise labels only [I].
 - **Scoring:** transcript-only. Pronunciation is outside level-up (D8). Practice and evidence: en, es, fr, pt-BR: epenthetic vowel or dropped nasal; count syllables, imitate (practice). Mastery: 80% on 'how many syllables' listening items; production reported, not required.
 - **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; interim notes §3 and block [V-doc `notes/zu.md`, interim]; Wikipedia "Zulu language", Phonotactics, read 2026-12-09 [V, secondary].
 
@@ -324,7 +329,7 @@ content is written [I unless tagged].
 - **TTS:** voice availability and quality are in `docs/languages/zu.md` §4 [V-doc]; the
   acceptance suite lists isiZulu in the ElevenLabs Eleven v4 language list (R4) [V-doc
   `ios/tools/languages/acceptance.py`]. Lwazi TTS data is CC BY-NC-ND and not usable commercially
-  without a licence [V-doc]. Whether the TTS voice renders clicks, depressor tone and penultimate
+  without a licence [V-doc `docs/languages/zu.md` §4]. Whether the TTS voice renders clicks, depressor tone and penultimate
   length well is **not measured**; reference audio for pronunciation cards must be checked against
   the learner corpus before use.
 - **What the pronunciation card shows** (interim §3.6, kept): the word in standard spelling,

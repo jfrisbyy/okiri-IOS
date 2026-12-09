@@ -795,6 +795,11 @@ open items, each an `owner` row of the disagreement log in `docs/curriculum/revi
     extended; `docs/languages/cs.md` §2.1 row 1 (commercial ORTOFON counts), its normaliser list
     (3pl *-aj*/*-ej*, stem *ej*) and §2.2 item 2 ("native review of 400 forms", against the AI-only
     rule) need their owner.
+24. **Yes/no question melody** (post-migration check, reviewer C, row C7 in
+    `docs/curriculum/reviews/cs.md`): `phonology/cs.md` (Prosody) and the `intonation-patterns`
+    Pitfalls line describe the rise-fall on the last word of a yes/no question as Bohemian [I];
+    JIPA 2012 does not cover intonation. Check against PAL (Palková 1997) whether the rise-fall
+    cadence is regional or general before the intonation cards are authored.
 
 ---
 

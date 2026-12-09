@@ -44,14 +44,15 @@ Philippine languages [V, secondary]; Okiri does not teach it.
 | | Bilabial | Dental / alveolar | Postalveolar / palatal | Velar | Glottal |
 |---|---|---|---|---|---|
 | Nasal | m | n | | ŋ (also word-initial) | |
-| Plosive, voiceless (unaspirated [I]) | p | t | (tʃ) | k | ʔ |
-| Plosive, voiced | b | d | (dʒ) | ɡ | |
+| Plosive (affricate in the palatal column), voiceless (unaspirated [I]) | p | t | (tʃ) | k | ʔ |
+| Plosive (affricate in the palatal column), voiced | b | d | (dʒ) | ɡ | |
 | Fricative | | s | (ʃ) | | h |
 | Approximant | w | l | j | | |
 | Rhotic | | ɾ | | | |
 
-Main allophones [V, secondary]: /p b/ unreleased phrase-finally; /t/ + /j/ may be [tʃ] and
-/s/ + /j/ [ʃ], especially in urban speech; /ŋ/ assimilates to [m] before /p b/ and to [n]
+Main allophones [V, secondary]: the stops are unreleased or nasally released phrase-finally;
+/t/ + /j/ may be [tʃ], /d/ + /j/ [dʒ] and /s/ + /j/ [ʃ], especially in urban speech (the
+article's own table lists /tʃ dʒ/ as marginal affricates); /ŋ/ assimilates to [m] before /p b/ and to [n]
 before /d t s l/; /ɾ/, traditionally an allophone of /d/, varies freely between [ɾ], [r] and
 [ɹ]. [f v z] occur in loans and are nativised by some speakers to [p b s] [V, secondary].
 
@@ -157,7 +158,7 @@ are outside level-up (owner decision D8).
 ### `stress-and-accent-marks`
 - **Target:** penultimate against final stress, with or without a final glottal stop: the four classes *malumay*, *mabilis*, *malumi*, *maragsa*; the optional accent marks that show them [V, secondary].
 - **Common errors:** fr: phrase-final stress; zh-Hans: pitch on every syllable; all: ignoring stress in pairs [I].
-- **Minimal pairs:** *baba* 'father', *babá* 'piggy back', *babà* 'chin', *babâ* 'descend'; *pito* 'whistle' against *pitó* 'seven'; *kaya* 'can' against *kayâ* 'so'; *sala* 'fault', *salá* 'interweaving', *salà* 'filtering', *salâ* 'broken' (single words and glosses from Wikipedia's homograph table) [V, secondary].
+- **Minimal pairs:** *baba* 'father', *babá* 'piggy back', *babà* 'chin', *babâ* 'descend'; *pito* 'whistle' against *pitó* 'seven'; *kaya* 'can' against *kayâ* 'so' (single words and glosses from Wikipedia's homograph table) [V, secondary]. The article's *sala* set is not used: its glosses ('fault' for unaccented *sala*) disagree with the dictionary senses known to the checker (*salà* 'fault, error'; unaccented *sala* 'living room') [I], so it waits for a dictionary check (post-migration check, reviews file).
 - **Scoring:** wrong stress is inferable only when it yields a different lexicon word; otherwise later. The marks themselves are recognition only. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label.
 - **Sources:** Wikipedia "Tagalog phonology", "Stress and final glottal stop" [V, secondary, 9 Dec 2026]; KWF 2014 via Wikipedia [V-doc: map]; S&O72 ch. 1 [I].
 

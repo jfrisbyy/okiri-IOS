@@ -218,8 +218,10 @@ applied to the lemma ranks after normalisation. No `ms` config exists on device 
 - **Vocabulary concepts and bands** (map §2, notes entries) *(judgement)*: A1 topic sets
   (`everyday-vocab`, `numbers-time`, `family-vocab` … `common-verbs`) draw from ranks 1–1,000
   plus the A1 pins; `everyday-vocab` takes about 400 lemmas of them. A2 sets
-  (`shopping-money-vocab` … `festivals-and-religion-vocab`, `confusable-verb-pairs`) draw from
-  1,001–2,000 plus A2 pins; B1 sets (`work-and-study-vocab`, `technology-internet-vocab`,
+  (`shopping-money-vocab` … `festivals-and-religion-vocab`) draw from
+  1,001–2,000 plus A2 pins (`confusable-verb-pairs` is the exception: its verbs rank 23–320
+  except *pinjam* 2,381 and the pinned lend form, so it reuses A1-band verbs and is keyed by pair,
+  not by band; reviewer C, 2026-12-09); B1 sets (`work-and-study-vocab`, `technology-internet-vocab`,
   `housing-vocab`, `everyday-admin-vocab`, `birth-order-kin-titles`) from 2,001–3,000; B2 sets
   (`news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`,
   `science-environment-vocab`, `arts-culture-vocab`) from 3,001–5,000, checked against a written
@@ -247,7 +249,9 @@ applied to the lemma ranks after normalisation. No `ms` config exists on device 
 - **Spoken–written ranks** [V computed, 2026-12-09]: *tak* 9 / *tidak* 12; *nak* 35 / *hendak*
   1,051; *je* 908 / *sahaja* 295; *kat* 517 / *di* 8. The variety, register and pronoun checks in
   "Sources" (from the old notes §4.1) were computed by the author and resolver on 9 December
-  2026 and were not all re-run in the migration.
+  2026; reviewer C (post-migration check) re-downloaded the file (same sha256) and re-ran all of
+  them and the `confusable-verb-pairs` ranks on 2026-12-09, and every figure matched
+  [V computed].
 - **Cross-check:** wordfreq `ms` rank agreement, server-side; not yet run.
 - **Known data problems:** subtitles are written translations, so *kat*, *je* and the spoken
   plurals are under-counted; film dialogue over-ranks *aku*, *kau*, *awak*; Indonesian leakage is

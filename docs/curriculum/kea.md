@@ -735,6 +735,11 @@ is row O3.
     the primary became the FLORES/FLEURS text under CC BY-SA 4.0 (bundled table share-alike) and
     FineWeb-2 an internal cross-check (`docs/curriculum/frequency/kea.md`). The owner may restore
     FineWeb-2 as primary by adding ODC-By 1.0 to the allowed set.
+23. **No true *a/á* minimal pair** (reviewer C, post-migration check, row C2 of
+    `docs/curriculum/reviews/kea.md`): *sabe* / *sábi* (AP30 F110) also differ in the final vowel,
+    so the "closed *a* vs open *á* separates words" claim rests on a near pair. Find a true minimal
+    pair in L02 or L12 (or drop the claim to "can help separate words") before `vowels-kea`
+    minimal-pair items are built; goes with call 14.
 
 ---
 
@@ -801,7 +806,7 @@ g-determiners-definiteness | no-definite-article, demonstratives-es-kel | No tru
 g-number | plural-marking-kea | One optional plural marker per phrase, on the first word that can take it [V AP30 F22]
 g-personal-reference | pronouns-kea, polite-address-nhu-nha | Short and stressed pronoun sets, topic a- forms; gendered polite nhu/nha
 g-present-nonpast | bare-verb-reading-kea, imperfective-ta, progressive-sa-ta | No conjugation: bare state verbs are present, ta and sa ta mark actions
-g-core-irregular-verbs | copula-e, ten-have-and-there-is, past-copula-forms, ser-and-serba | No conjugation classes; the only suppletion is in the copula (ê, éra, ser) and ten/tene [V AP30 F54, F77 via the map]
+g-core-irregular-verbs | copula-e, ten-have-and-there-is, past-copula-forms, ser-and-serba | No conjugation classes; the only suppletion is in the copula (ê, éra, ser, sérba) [V AP30 F54]; ten/tene split permanent and momentary possession, not tense [V AP30 F77]
 g-copula-existential | copula-e, copula-sta, ten-have-and-there-is | Two copulas plus subjectless ten for existence
 g-possession | possessive-adjectives-kea, possessor-di, independent-possessives, ten-have-and-there-is | Possessed before possessor (thing di owner); ten for have
 g-negation-basic | negation-ka, yes-no-answers-and-tags-kea | ka before the verb and markers, after ê
@@ -830,7 +835,7 @@ g-mood-intro | purpose-clauses-pa, si-clauses-kea | No subjunctive mood [I; note
 g-mood-full | modal-al, counterfactual-kea, purpose-clauses-pa | No mood category [I]; optative and inferential ál, éra/-ba irrealis and pa clauses cover what a mood system does
 g-anteriority-past | anterior-ba, tam-combinations-kea | -ba on action verbs = past before past
 g-pronoun-system-extended | independent-possessives, demonstratives-es-kel, questions-kea | di + pronoun for mine and yours; demonstratives as pronouns; question words
-g-relative-extended | relative-clauses-ki, advanced-relatives-kea | Resumptive pronouns because prepositions cannot be stranded [V AP30 F93 via the map]
+g-relative-extended | relative-clauses-ki, advanced-relatives-kea | Resumptive pronouns in instrument relatives because prepositions cannot be stranded [V AP30 F94]; optional resumption in object relatives [V AP30 F93]
 g-nonfinite-basic | modals-kre-pode-sabe, purpose-clauses-pa, verb-chains-kea | No infinitive morphology: bare verb after modals, pa + verb, verb chains
 g-reported-speech-basic | reported-speech-kea, complement-ma | fla ma, purgunta si
 g-negation-extended | negative-concord-kea | Negative words keep ka

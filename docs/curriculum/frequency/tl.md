@@ -24,8 +24,10 @@ written_by: session 8 migration agent, 2026-12-09, from notes/tl.md old §4 (aut
 an open major). ODC-By 1.0 allows commercial use (re-read today, below) but is **not in the
 licence set allowed by STANDARD §2.4** (CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, ODbL-1.0, PDDL-1.0,
 MIT, Apache-2.0, public-domain, okiri-own), so it cannot be the gated primary. The clearing
-primary is **FLEURS `fil_ph`**, the only Tagalog text in the allowed set whose licence was read
-at the source today, with Okiri's own caption counts as the re-ranker. This is also what the
+primary is **FLEURS `fil_ph`**, a Tagalog speech-transcript source in the allowed set whose
+licence was read at the source today, with Okiri's own caption counts as the re-ranker (the other
+allowed-set lists in the table, FrequencyWords 2016 and wordfreq `fil`, both CC BY-SA 4.0, are
+as small or forms-only and frozen, so they stay cross-checks *(judgement)*). This is also what the
 map's "Vocabulary targets per level" and the readiness brief already said: the list is built
 from real speech (pool captions, FLEURS, radio) and FineWeb-2 is "never the ranking source"
 [V-doc: `docs/languages/tl.md` §2.1]. FineWeb-2 becomes an **internal cross-check**; whether
@@ -85,8 +87,9 @@ So Okiri builds its own list.
 | Leipzig Corpora Collection Tagalog | Possibly news and web corpora | — | unknown | unknown (anti-bot page) | not verified | rejected for now (retry, map call 19) |
 | Common Voice `tl` | — | — | 0 validated hours [V-doc: brief] | CC0 | [V-doc] | rejected (no data yet) |
 
-**Why FLEURS, and its limit** *(judgement)*: it is the only Tagalog text in the allowed licence
-set whose licence was read at the source today. It is small (43,843 word tokens of read,
+**Why FLEURS, and its limit** *(judgement)*: its licence is in the allowed set and was read at
+the source today, it is transcribed speech, and the other allowed-set lists (FrequencyWords
+2016, 47,566 tokens; wordfreq `fil`, forms only and frozen) are no better. It is small (43,843 word tokens of read,
 translated sentences) and written in register: *ay* has 1,458 tokens and *kasi* and *po* none
 [V computed]. So it can order roughly the top 1,000 forms, with the hand-pinned spoken lists
 on top (Build); below that the order comes from the hand-pinned lists and, once the pool is
@@ -215,6 +218,10 @@ session does not touch config files).
   the top 1,000 74.8%. Top forms: *ng, sa, ang, na, mga, ay, at, isang, ito, para, hindi, may,
   o, kung, nang*. Register signals: *ay* 1,458, *upang* 171 against *para* 281, *dahil* 118
   against *kasi* 0, *po* 0; *ng* 3,315 against *nang* 191; English *the* 7.
+  Re-count by the post-migration checker (reviewer C, 9 Dec 2026, same commit, checksums
+  matched, first transcription kept per sentence id) [V computed]: 3,266 rows, 1,718 unique
+  sentences, 43,844 tokens, 8,334 types, the same coverage figures and register counts; the
+  one-token difference comes from which duplicate transcription is kept.
 - **FineWeb-2 test split** (cross-check) [V computed by the author, 9 Dec 2026,
   `data/fil_Latn/test/000_00000.parquet`, same tokeniser]:
 

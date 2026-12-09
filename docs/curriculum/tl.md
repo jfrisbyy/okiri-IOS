@@ -911,6 +911,15 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
 22. **Second concept for pseudo-verb + infinitive** (review log D1): the resolver kept one
     concept with B's prerequisite edge; a separate pseudo-verb + infinitive concept would be a
     new id, the owner's call.
+23. **The *sala* stress set** (review log D14, post-migration check C3): Wikipedia's homograph
+    table glosses unaccented *sala* as 'fault', against the checker's [I] knowledge (*salà*
+    'fault, error', *sala* 'living room'). The set was taken out of `stress-and-accent-marks`;
+    a dictionary (UP Diksiyonaryong Filipino or Rubino) settles the four glosses before it
+    returns.
+24. **Pitfalls of phrasing and register entries** (review log D15, post-migration check C12):
+    the migration filled these with the former "Register boundary" text (some read only
+    "neutral" or "formal"), not with learner errors as STANDARD §2.2 asks. The owner decides
+    whether a writing pass replaces them with typical errors by native language.
 
 ---
 

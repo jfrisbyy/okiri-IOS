@@ -10,7 +10,7 @@ findings_a: 15
 findings_b: 14
 applied: 28
 rejected: 1
-owner_rows: 15
+owner_rows: 14
 open: 0
 ```
 
@@ -161,7 +161,7 @@ verify", calls 13–26).
 | O8 | Author's open questions | Neither reviewer objected to the questions | — | Answering negative yes/no questions; intonation contours; the timing of strong language; Leipzig (unverified); the map's judgement calls 1–12; a paid linguist review (not assumed) | Need a published source or an owner decision (map call 24) | owner |
 | O9 | Per-entry feed lines and Talk-scene markers (B6/D6) | — | Wanted in every phrasing and register entry | Category default applies until entries are refined by hand | Content-authoring scope (map call 25) | owner |
 | M1 | Frequency primary licence under the standard (migration) | — | — | FineWeb-2's ODC-By 1.0 allows commercial use and has no ND term but is not in `STANDARD.md` §2.4's allowed set; FLEURS `am_et` (CC BY 4.0, read today) is the primary and FineWeb-2 a companion for ranks past ~300, pending the owner: add `odc-by-1.0` to the allowed set, accept it as a companion, or wait for the pool | The suite's licence rule; no source was dropped (map call 16) | owner |
-| M2 | New concept `confusable-verbs-am` (migration) | — | — | Added at B1 for the domain `v-confusable-verbs`, which had no concept; its pairs and the forms ወሰደ, አመጣ, ዐወቀ, ተዋወቀ are [I] | Not seen by either reviewer; verify the pairs before content is written (map call 26) | owner |
+| M2 | New concept `confusable-verbs-am` (migration) | — | — | Added at B1 for the domain `v-confusable-verbs`, which had no concept; checked by reviewer C (Post-migration check, C1): pairs, glosses, level and prerequisites agree with the checker's recall; the forms ወሰደ, አመጣ, ዐወቀ, ተዋወቀ stay [I] under the general rule for [I] forms (map call 6) | The independent check this row asked for is done; no text change was needed (map call 26) | resolved |
 
 ---
 
@@ -305,3 +305,50 @@ resolver were AI. **No native speaker checked this work.**
     - a paid linguist review, which is an owner decision and is not assumed.
 
 The interim open items 1–13 above are now the owner rows of the Disagreement log (D3, D4, D5, D7, O1–O9); none is open.
+
+---
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third AI checker (workflow reviewer C, 9 Dec 2026; lens: linguistic accuracy
+and evidence honesty), independent of reviewers A and B and of the migration author, checked only
+the material listed in "Post-review changes (migration)" above. **AI only:** no native speaker
+checked this either.
+
+**What was read or re-run today (9 Dec 2026):** `STANDARD.md` §2 ground rules; the new concept
+`confusable-verbs-am` (map row, implementation line, coverage row, notes entry); the coverage
+block's 65 domain rows and 7 `specific` rows; the Pitfalls of all 151 vocabulary, pronunciation,
+phrasing and register entries plus `reciprocal-stems` and `by-doing-be-me` (about 90 read in
+full, the rest scanned; grammar first), with their migration-written Form lines; the phonology
+IPA tables against Wikipedia's *Amharic* raw wikitext (consonant and vowel tables, allophones,
+stress, gemination; fetched with curl today [V, secondary]); all 34 **Common errors** and
+**Minimal pairs** lines; the frequency gate block, re-fetching `licence_url` (CC BY 4.0 legal code,
+HTTP 200, §2(a)(1) text present, no NonCommercial or NoDerivatives term [V]), the FLEURS card
+(`license: - cc-by-4.0`) and the Hugging Face API (commit `70bb2e84…`, tag `license:cc-by-4.0`)
+[V], ODC-By 1.0 §3.1 (quotation matches [V]) and the FLoRes-101 abstract (arXiv 2106.03193 [V]).
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | map, notes | `confusable-verbs-am` | minor | Checked: ወሰደ take (away) / አመጣ bring, ዐወቀ (also spelt አወቀ) know facts and people / ተዋወቀ get acquainted, ሄደ / ወጣ / ገባ agree with the checker's recall [I]; B1 and the prerequisites `common-verbs`, `verb-types-and-irregular-verbs-am` are sensible; the es/fr/pt-BR saber/savoir pitfall is right in direction. No text change. | applied (M2 resolved) |
+| C2 | notes | 71 phrasing and register entries (shared Pitfalls sentence) | minor | The migration's shared line "word-for-word transfer of the learner's own frame order (verb before object …)" was false for hi, which is verb-final like Amharic (map contrast notes, hi). Now names en, es, fr, pt-BR, zh-Hans for verb before object and says hi is verb-final. | applied |
+| C3 | notes | `family-vocab` | minor | Pitfall claimed en learners miss maternal/paternal distinctions, but English has none either; Amharic አጎት/አክስት cover both sides [I]. Rewritten: the side is said descriptively; hi and zh-Hans learners expect separate terms [I] (verify). | applied |
+| C4 | notes | `home-vocab` | minor | "ቤት is both house and room" overstated: room is ክፍል; ቤት heads compounds for rooms and places [I]. Rewritten, (verify). | applied |
+| C5 | notes | `cause-and-consequence` | minor | "ስለ- on a noun (about)" omitted "because of", its other common reading [I]. Now "about, or because of" against ስለ- + relative verb. | applied |
+| C6 | notes | `reciprocal-stems` | minor | Pitfall said en and fr learners wrongly "add each other as a separate word", but Amharic itself can add እርስ በርስ (the entry's own Use says so), and fr marks reciprocals with se. Rewritten. The Form gains the reduplicated type (ተረዳዳ type) [I] (verify). | applied |
+| C7 | map | coverage row `g-adverbs` | minor | "manner is a word + አለ" left out the main manner strategy, በ- + noun [I]. Row now names it and adds `prepositions-and-postpositions-am`. | applied |
+| C8 | map | coverage row `g-sequence-of-tenses` | minor | "reported speech keeps the speaker's tense" was ambiguous; now "a direct quote with አለ that keeps the original speaker's persons and tense" [I], matching `informal-go-between`. | applied |
+| C9 | frequency | Sources table, "Why FLEURS", Checks | minor | FLEURS text was called "Wikipedia-derived" without saying it is translated from English (FLoRes-101 abstract: "sentences extracted from English Wikipedia" [V]; translation [I]). Translation effects now stated as a known weakness of the primary. | applied |
+| C10 | phonology | Inventory, Length | minor | "Almost every consonant can be geminated" was tagged [V, secondary], but the Wikipedia section says only that gemination is contrastive, and is marked unreferenced. Tag split: contrast [V, secondary, unreferenced section]; "almost every" [I]. | applied |
+| C11 | phonology | Inventory, Tone | minor | "None [V, secondary: the article describes no tone]" used absence of mention as verification. Re-tagged [I]. | applied |
+| C12 | phonology | IPA tables, allophones, stress | none | Consonant and vowel tables, the four allophone rules and the stress quotation match the wikitext read today, including the Ethiopianist ⟨ə⟩/⟨ä⟩ notation. The hʷ flag stays [I]. | applied (no change needed) |
+| C13 | phonology | 34 Minimal pairs lines | none | Every line is letter labels, a description or real words: ገና gäna/gänna, አለ alä/allä, ሂድ/ሂጂ, ቋንቋ, ኳስ, ሥራ/ስራ. No line offers a non-pair as a pair; ብር bərr is honestly given as a single example. Nothing removed. | applied (no change needed) |
+| C14 | frequency | gate block | none | The primary did change (FineWeb-2 ODC-By → FLEURS `am_et` CC BY 4.0). `primary_licence: CC-BY-4.0`, `commercial_use: yes`, `share_alike: no` are accurate; `licence_url` re-read today (HTTP 200); `version_pin` matches the API. ODC-By stays out of the primary as the suite requires (M1 unchanged). | applied (no change needed) |
+| C15 | map, notes | C2–C9 corrections | minor | The corrections above rest on the checker's recall [I], like the reviewers' own. | owner (map call 27) |
+
+**Spot-check result.** About 90 migration-written Pitfalls and Form lines read in full, grammar
+first. Six had a false or misleading claim (C2–C6, C8). No invented target-language sentence was
+found in the migration material: every target-language string is a label, a single form or a
+two-word chunk. Remaining entries had no finding. **Counts:** 15 rows (12 minor, of which C1 needed no
+text change; 3 checks with severity none), 14 applied, 1 owner (C15, map call 27). The log's M2 is now resolved; `owner_rows` drops
+from 15 to 14. Nothing is open. Re-run after the edits: `validate.py` OK and
+`acceptance.py --lang am` C1–C6 pass.

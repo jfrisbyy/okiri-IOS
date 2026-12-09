@@ -242,7 +242,7 @@ clipped infinitives (*ić*, *doć*) and dropped *h* in colloquial speech.
 ### `pitch-accent-recognition`
 - **Target:** four accents (short/long, falling/rising) plus post-accent length; distribution: falling accents only on the first syllable or a one-syllable word, rising accents never on the last syllable [I]. Reading aid: the four dictionary accent marks are introduced here, not before (A1–A2 cards use a neutral stress mark and a macron for length) *(judgement)*.
 - **Common errors:** Over-investing in producing tones that many natives, including much of Zagreb, do not use; zh-Hans speakers mapping pitch accent onto lexical tone. [I]
-- **Minimal pairs:** the four accents heard on one word's forms: *lònac*, *lónca*, *lȏnci* [V, secondary: the phonology page cited under Inventory, read 9 Dec 2026].
+- **Minimal pairs:** the four accents heard on one word's forms: *lònac* (short rising), *lónca* (long rising), *lȏnci* (long falling), *lȍnācā* (short falling) [V, secondary: the phonology page cited under Inventory, read 9 Dec 2026].
 - **Scoring:** never scored. Recognition only.
 - **Sources:** HG (phonology) [I]; *(judgement)*. Notes text: `notes/hr.md` (author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`).
 

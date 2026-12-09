@@ -51,8 +51,8 @@ file; [V-doc] from an Okiri document; [I] the author's knowledge; *(judgement)* 
 | wordfreq | — | — | — | — | Swahili absent from the README language table [V, 9 Dec] | rejected |
 | TUKI *Kamusi ya Kiswahili Sanifu* | Headwords, lemma boundaries | dictionary | — | all rights reserved [I] | — | reference only (consulted, never copied) |
 
-**Reason for the choice.** Wikipedia is the only Swahili text source in the allowed set that is
-large enough for 12,000 lemmas (129,124 word-form types occur five times or more [V computed]),
+**Reason for the choice.** Wikipedia is the only Swahili text source in the allowed set found by
+this session (not an exhaustive search [I]) that is large enough for 12,000 lemmas (129,124 word-form types occur five times or more [V computed]),
 downloadable with a checksum, and read today. Its known skew (stubs, lists, saints and place
 articles, wiki markup) is handled by filtering (Build) and by cross-checking every band against
 FineWeb-2 internally (Checks) *(judgement)*.

@@ -337,7 +337,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `location-direction-source` | grammar | The three-way system где, куда, откуда: в with the prepositional, accusative and из with the genitive; на, на and с; у, к and от for people; здесь, сюда, отсюда, там, туда, оттуда, дома and домой | `prepositional-location`, `accusative-objects`, `genitive-uses`, `dative-case` | TRKI A2 [I]; RG80 [I] |
 | `spatial-prepositions` | grammar | над, под, перед, за, между and рядом с with the instrumental for position; под and за with the accusative for motion; около, напротив, вокруг and мимо with the genitive | `instrumental-case`, `location-direction-source` | RG80 [I] |
 | `duration-and-frequency` | grammar | The bare accusative for how long (imperfective), за with the accusative for time taken to finish (perfective), на with the accusative for intended duration, каждый and раз в for frequency, по with the dative plural for regular days, уже and ещё with and without negation | `time-expressions`, `aspect-pairs-intro` | RG80 [I]; TRKI A2 [I] |
-| `adverbs-from-adjectives` | grammar | Manner and degree adverbs from adjectives: -о or -е (the same form as the neuter short adjective), по- with -ски from adjectives in -ский (the language adverbs), and the frequent irregular adverbs; adverb versus long adjective after a verb; manner adverbs usually stand before the verb they modify | `adjective-agreement-nominative` | RG80 [I]; added in the STANDARD.md migration (domain g-adverbs) *(judgement)* |
+| `adverbs-from-adjectives` | grammar | Manner and degree adverbs from adjectives: -о or -е (the same form as the neuter short adjective), по- with -ски from adjectives in -ский (the language adverbs), and the frequent irregular adverbs; adverb versus long adjective after a verb; manner adverbs in -о/-е usually stand before the verb they modify, the по-…-ски language adverbs after a verb of speaking | `adjective-agreement-nominative` | RG80 [I]; added in the STANDARD.md migration (domain g-adverbs) *(judgement)* |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, packaging, prices, card payment and receipts | `everyday-transactions`, `genitive-plural` | CEFR |
 | `travel-transport-vocab` | vocabulary | Tickets, metro, trains, buses and taxis, stops and transfers, and announcements | `motion-verbs-uni-multi`, `instrumental-case` | CEFR |
 | `health-vocab` | vocabulary | Illness, symptoms with у меня болит, doctors, the pharmacy | `body-vocab`, `impersonal-states` | CEFR |
@@ -798,8 +798,9 @@ In rough order of impact:
     (FrequencyWords "Check only"): primary until Okiri's pool-caption and transcript counts
     exist, then a cross-check.
 24. **`adverbs-from-adjectives`** (A2, added in the STANDARD.md migration for domain
-    `g-adverbs`; log D19): not seen by either reviewer; check its forms and level in the next
-    review pass.
+    `g-adverbs`; log D19): not seen by either reviewer A or B; **checked** by the post-migration
+    reviewer C (AI, 9 Dec 2026): level and prerequisite kept, word-order wording corrected
+    (`reviews/ru.md`, C1). Resolved; the forms stay [I] until a native check.
 
 ---
 
@@ -1051,7 +1052,7 @@ quantifiers-ves-kazhdyy | весь, каждый, любой, другой | gra
 location-direction-source | Where, where to, where from | grammar | A2 | prepositional-location, accusative-objects, genitive-uses, dative-case | cando.a2.grammar, cando.a2.speaking | The three-way system где, куда, откуда: в with the prepositional, accusative and из with the genitive; на, на and с; у, к and от for people; здесь, сюда, отсюда, там, туда, оттуда, дома and домой
 spatial-prepositions | Spatial prepositions | grammar | A2 | instrumental-case, location-direction-source | cando.a2.grammar, cando.a2.listening | над, под, перед, за, между and рядом с with the instrumental for position; под and за with the accusative for motion; около, напротив, вокруг and мимо with the genitive
 duration-and-frequency | Duration, frequency and time taken | grammar | A2 | time-expressions, aspect-pairs-intro | cando.a2.grammar, cando.a2.speaking | The bare accusative for how long (imperfective), за with the accusative for time taken to finish (perfective), на with the accusative for intended duration, каждый and раз в for frequency, по with the dative plural for regular days, уже and ещё with and without negation
-adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | adjective-agreement-nominative | cando.a2.grammar, cando.a2.speaking | Manner and degree adverbs from adjectives: -о or -е (the same form as the neuter short adjective), по- with -ски from adjectives in -ский (the language adverbs), and the frequent irregular adverbs; adverb versus long adjective after a verb; manner adverbs usually stand before the verb they modify
+adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | adjective-agreement-nominative | cando.a2.grammar, cando.a2.speaking | Manner and degree adverbs from adjectives: -о or -е (the same form as the neuter short adjective), по- with -ски from adjectives in -ский (the language adverbs), and the frequent irregular adverbs; adverb versus long adjective after a verb; manner adverbs in -о/-е usually stand before the verb they modify, the по-…-ски language adverbs after a verb of speaking
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions, genitive-plural | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, packaging, prices, card payment and receipts
 travel-transport-vocab | Travel and transport | vocabulary | A2 | motion-verbs-uni-multi, instrumental-case | cando.a2.vocabulary, cando.a2.listening | Tickets, metro, trains, buses and taxis, stops and transfers, and announcements
 health-vocab | Health | vocabulary | A2 | body-vocab, impersonal-states | cando.a2.vocabulary, cando.a2.speaking | Illness, symptoms with у меня болит, doctors, the pharmacy

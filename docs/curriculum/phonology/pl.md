@@ -13,7 +13,10 @@ reviewed by the two AI reviewers (`docs/curriculum/reviews/pl.md`). AI-written o
 speaker or phonetician has checked it. **New at the migration and not seen by the reviewers:** the
 inventory was checked against Jassem (2003), the JIPA illustration, read today; the IPA tables,
 the place label of the *sz* series, the secondary stress and the minimal pairs quoted from
-Jassem are from that reading (logged in `reviews/pl.md`, "Post-review changes").
+Jassem are from that reading (logged in `reviews/pl.md`, "Post-review changes"). A third AI
+check of this migration material (reviewer C, same day, `reviews/pl.md`, "Post-migration check")
+re-read Jassem (2003) and corrected the nasal-vowel analysis, one column label, one pair label
+and three Common errors lines.
 
 **Evidence tags** as in `docs/languages/STANDARD.md`: [V] read today at the source named;
 [V-doc] another Okiri document; [I] the author's knowledge, unchecked; *(judgement)* a design
@@ -41,9 +44,11 @@ transcription uses the simplest characters). No length contrast and no reduction
 vowels [I]. Main allophony: little contextual allophony; *e* is half-close between palatals, *a*
 fronted in the same position [V: Jassem 2003, p. 106].
 
-**Nasal vowels** *ę* and *ą*: Jassem analyses them as an oral vowel plus a nasalised non-syllabic
-glide [w̃] or [j̃] (*kąski* with [w̃], *koński* with [j̃]), and notes that the glides can be treated
-as separate phonemes [V: Jassem 2003, pp. 103–104]. Realisations [I]: a nasal diphthong before
+**Nasal vowels** *ę* and *ą*: Jassem's table has no nasal vowels. He treats them as an oral vowel
+plus the nasal /ŋ/, which is [ŋ] before *k*, *g* and a nasalised non-syllabic vocoid elsewhere,
+and adds that "there are also reasons for treating the nasalized non-syllabic vocoids as
+separate phonemes", /w̃/ and /j̃/; his pair *koński* against *kąski* sets [j̃] (here from *ń*
+before a fricative) against [w̃] (from *ą*) [V: Jassem 2003, pp. 103–104]. Realisations [I]: a nasal diphthong before
 fricatives and finally; vowel plus a homorganic nasal consonant (m, n, ɲ, ŋ) before stops and
 affricates (*ręka* with [ŋ] [V: Jassem 2003, minimal-pair list]); denasalised before *l*, *ł*;
 final *ę* usually oral in everyday speech, final *ą* nasal (`nasal-vowels`,
@@ -52,7 +57,7 @@ final *ę* usually oral in everyday speech, final *ą* nasal (`nasal-vowels`,
 **Consonants** [V: Jassem 2003, consonant table, p. 103; IPA symbols normalised, Jassem's
 labels kept]:
 
-| | Labial | Labiodental | (Post)dental | Alveolar (laminal) | Alveolo-palatal | Palatal | Velar |
+| | Labial | Labiodental | (Post)dental | Alveolar | Alveolo-palatal | Palatal | Velar |
 |---|---|---|---|---|---|---|---|
 | Plosive | p b | | t d | | | c ɟ (*ki*, *gi*) | k g |
 | Fricative | | f v (*w*) | s z | ʂ ʐ (*sz*, *ż*/*rz*) | ɕ ʑ (*ś*/*si*, *ź*/*zi*) | | x (*ch*, *h*) |
@@ -72,7 +77,7 @@ Notes on the table:
   [V: Jassem 2003, p. 104]. English aspiration of *p*, *t*, *k* must not carry over.
 - **Affricates against stop plus fricative**: *cz* differs from *trz*, and *dż* from *drz*
   (Jassem's pair *wieczny* and *wietrzny*, and *dżem* against *drzewo*) [V: Jassem 2003, p. 104].
-- **ŋ** occurs before *k*, *g*; *ń* is [j̃] before fricatives [V: Jassem 2003, p. 104].
+- **ŋ** is listed as a phoneme: [ŋ] before *k*, *g*, a nasalised glide elsewhere (the nasal vowels above); *ń* is [j̃] before fricatives [V: Jassem 2003, p. 104].
 - **c ɟ** (before *i* and *e*: *kiel-*, *gie-*) contrast with *k*, *g* (*kielnia* against
   *kelner*; *drogie* against *drogę*) [V: Jassem 2003, minimal-pair list].
 - Voiced obstruents devoice word-finally and before voiceless consonants; *w* and *rz* devoice
@@ -194,7 +199,7 @@ for devoicing, and a regional note where it applies.
 
 ### `sibilant-series`
 - **Target:** dental *s z c dz*, retroflex *sz ż/rz cz dż*, alveolo-palatal *ś ź ć dź*.
-- **Common errors:** en, es, fr: only two places, so ś merges with sz or s; hi: ś and ć against sz and cz; zh-Hans: a partial bridge from s, sh, x.
+- **Common errors:** en, fr, pt-BR: two places (s and sh), so ś merges with sz or s; es: a single s and ch, so all three series merge; hi: ś and ć against sz and cz; zh-Hans: a partial bridge from s, sh, x.
 - **Minimal pairs:** dental vs retroflex vs alveolo-palatal for each of the four manners [I]; the three-way sets *kasa*, *kasza*, *Kasia*; *zet*, *żet*, *ziet*; *kace*, *kacze*, *kacie*, from Jassem (2003) [V].
 - **Scoring:** discrimination items (AXB, minimal-pair choice) prove it; production is feedback only until phoneme scoring exists (Speech technology notes below). Teach and test: discrimination first (AXB), then production practice. Mastery: QA target 85% discrimination.
 - **Sources:** launch-languages.md §3 (planning id) [V-doc]; DUN [I]; interim notes block [V-doc: `docs/curriculum/notes/pl.md`, migrated]; Jassem (2003), JIPA 33(1) [V, read 9 Dec 2026]; Common errors from the hard-contrast table above and the map contrast notes [I]
@@ -202,7 +207,7 @@ for devoicing, and a regional note where it applies.
 ### `soft-consonants-and-i`
 - **Target:** softness spelled by acute (*ś*, *ć*, *ń*, *ź*, *dź*) before consonants and word-finally, by *i* before vowels (*si*, *ci*, *ni*, *zi*, *dzi*); *ki*, *gi* palatalised.
 - **Common errors:** all: reading the i before a vowel as an extra syllable; en: s plus i for si.
-- **Minimal pairs:** *n* vs *ń*; *s* vs *ś* before vowels [I]; *Irenka*, *maleńka*, *ręka* (n, ń, ŋ) and *dania* against *Dania* (soft n against n plus j), from Jassem (2003) [V].
+- **Minimal pairs:** *n* vs *ń*; *s* vs *ś* before vowels [I]; *Irenka*, *maleńka*, *ręka* (n, ń, ŋ) and *dania* against *Dania* (*ń* against *ń* plus *j*), from Jassem (2003) [V].
 - **Scoring:** reading-choice and discrimination items; transcript feedback only (Speech technology notes below). Teach and test: reading items where *i* is not a vowel. Mastery: correct reading of *i* as softness in 9 of 10.
 - **Sources:** DUN [I]; interim notes block [V-doc: `docs/curriculum/notes/pl.md`, migrated]; Jassem (2003), JIPA 33(1) [V, read 9 Dec 2026]; Common errors from the hard-contrast table above and the map contrast notes [I]
 
@@ -243,7 +248,7 @@ for devoicing, and a regional note where it applies.
 
 ### `question-intonation`
 - **Target:** rise on yes/no questions without *czy*; fall on wh-questions.
-- **Common errors:** zh-Hans: pitch used on words instead of the clause; en: rising melody on question-word questions.
+- **Common errors:** zh-Hans: pitch used on words instead of the clause; all: a yes/no question without czy said with statement melody, so it is heard as a statement.
 - **Minimal pairs:** statement vs intonation question with identical words [I].
 - **Scoring:** feedback only. Teach and test: listening: question or statement. Mastery: 85% discrimination.
 - **Sources:** DUN [I]; interim notes block [V-doc: `docs/curriculum/notes/pl.md`, migrated]; Common errors from the hard-contrast table above and the map contrast notes [I]
@@ -251,7 +256,7 @@ for devoicing, and a regional note where it applies.
 ### `typing-polish-diacritics`
 - **Target:** nine letters (*ą ć ę ł ń ó ś ź ż*); iOS long press; the Polish programmer's layout (right Alt + base letter; *ż* on Alt+*z*, *ź* on Alt+*x*).
 - **Common errors:** *ż*/*ź* swapped on desktop; combining marks from some keyboards (normalised to NFC).
-- **Minimal pairs:** none (an input skill, not a sound contrast); the letter pairs *ż* and *ź* are the ones most often swapped [I] [I].
+- **Minimal pairs:** none (an input skill, not a sound contrast); the letter pairs *ż* and *ź* are the ones most often swapped [I].
 - **Scoring:** exact match in formal tasks; informal answers without diacritics restored and accepted with a note when unambiguous [V-doc: `docs/languages/pl.md` §2.3]. Teach and test: one input card at onboarding; key-row in answer fields. Mastery: none counted *(judgement: a skill, not knowledge)*; diacritics accuracy tracked.
 - **Sources:** `docs/languages/pl.md` §2.3 [V-doc]; [I]; added 9 Dec 2026; interim notes block [V-doc: `docs/curriculum/notes/pl.md`, migrated]; Common errors from the hard-contrast table above and the map contrast notes [I]
 
@@ -327,7 +332,7 @@ for devoicing, and a regional note where it applies.
 
 ### `prosody-for-precision`
 - **Target:** stress, melody and nasal vowels for fine meaning.
-- **Common errors:** all: focus marked by stress shift where Polish uses word order.
+- **Common errors:** en: focus marked only by moving the accent inside the sentence, where Polish more often moves the focused word to the end.
 - **Minimal pairs:** contrastive focus placement [I].
 - **Scoring:** feedback only. Teach and test: shadowing. Mastery: rubric.
 - **Sources:** CEFR; interim notes block [V-doc: `docs/curriculum/notes/pl.md`, migrated]; Common errors from the hard-contrast table above and the map contrast notes [I]

@@ -1,160 +1,167 @@
-# Arabic (ar): reviews, resolution and verdict
+# Arabic (ar): reviews and disagreement log
 
-**Status:** resolver pass, session 8 (languages B), 9 December 2026.
-**Files reviewed:** `docs/curriculum/ar.md` (the map) and `docs/curriculum/notes/ar.md` (the
-teaching notes), as written by the session 8 author (233 concepts, 22 added, 233 notes blocks).
-**Format:** `docs/curriculum/notes/README.md` §4. This is the interim format. `notes/README.md`
-says that `docs/languages/STANDARD.md` (session 7) now supersedes it, so migrating to STANDARD.md
-is an open item.
+```gate
+language: ar
+reviewer_a: workflow reviewA:ar 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:ar 2026-12-09 (learning design, evidence and frequency licence)
+independent: yes
+findings_a: 13
+findings_b: 10
+applied: 23
+rejected: 0
+owner_findings: 0
+owner_rows: 13
+open: 0
+```
 
-**Both reviewers were AI.** No native speaker of Arabic (Egyptian or any other variety), no Arabic
-linguist and no Arabic teacher checked the author's work, the reviews or the resolution, and none
-is promised. Reviewer A (linguistic accuracy) and Reviewer B (learning design and evidence)
-worked independently and did not see each other's findings. The resolver checked each finding on
-its merits. "Verified" below means checked against the resolver's own knowledge [I], against
-Okiri documents and code [V-doc], or computed today from the repository files [V computed].
-Reviewer A opened no source; every grammar reference it cites (Ryding 2005, Abdel-Massih et al.,
-Woidich 2006, Watson 2002, Hinds & Badawi 1986) is [I], and so are the resolver's checks of its
-linguistic claims. Reviewer B re-read the FineWeb-2 card, the ODC-By 1.0 text and the Common Crawl
-Terms of Use at the source today [V, per its report]; the resolver did not re-open them. Every
-Arabic form in the two files, including the labels the resolver added, is [I].
+**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/ar.md`
+(the map) and the interim `docs/curriculum/notes/ar.md` (teaching notes, completeness table,
+pronunciation section and frequency plan), as the author left them: 233 concepts, 233 notes
+blocks, `validate.py` OK. The review was run in the interim format
+(`docs/curriculum/notes/README.md` §4) and migrated the same day to `docs/languages/STANDARD.md`
+§2.6. Where a finding was about a section that has since moved, the file column names where it
+lives now: the old notes §1 is the map's `## Completeness checklist`, the old §3 is
+`phonology/ar.md`, the old §4 is `frequency/ar.md`.
 
----
+**AI only.** Both reviewers and the resolver are AI. **No native speaker of Arabic (Egyptian or
+any other variety), no Arabic linguist and no Arabic teacher checked any of this work, and none
+is promised.**
 
-## 1. Reviewer A: linguistic accuracy
+**Independence.** Each reviewer was a separate agent run, given only the language's files and the
+cited references, never the other's findings. Reviewer A (linguistic accuracy) opened no source;
+every grammar reference it cites (Ryding 2005, Abdel-Massih et al., Woidich 2006, Watson 2002,
+Hinds & Badawi 1986) is [I], and so are the resolver's checks of its linguistic claims. Reviewer B
+(learning design, evidence and the frequency licence) re-read the FineWeb-2 card, the ODC-By 1.0
+text and the Common Crawl Terms of Use at the source [V, per its report] and spot-checked the
+MASC, CAMeL Tools, calima and SAMA tags as honest; Leipzig's usage page is honestly marked unread.
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| A1 | major | No concept covers hamzat al-wasl (ٱ) or the dagger alif. Learners who pass the reading gate will misread هذا, هذه, ذلك, لكن, الله, هؤلاء (unwritten long aa) and say the article vowel and the i- of ابن, اسم, اثنان, Forms VII–X and imperatives after a preceding word. `script-long-vowels` implies long aa is always written with ا. | map script track; notes |
-| A2 | major | Level inversion: `bare-imperfect-uses` is B1, but `wanting-and-can-egy` (A1), `prohibitions-and-lets-egy`, `modals-extended-egy` and `time-clauses-lamma` (A2) grade the bare imperfect; the B1 concept even depends on `modals-extended-egy`. The bi-/bare contrast is A1 core in Cairene grammars. | map B1 row; notes `wanting-and-can-egy` |
-| A3 | major | `hypothetical-conditionals-egy` notes list "ha- in the result clause" as an error, but kaan + ha- imperfect is a standard and very frequent Cairene result frame; the grading would mark a correct form wrong. | notes |
-| A4 | major | The shipped sun-letter description ("t, d, s, sh, n, r, z and the emphatics") leaves out ث ذ ل and says nothing of Cairene ج (ig-g-) or optional ك ق; the notes block disagrees with the map. | map `sun-and-moon-letters` |
-| A5 | major | Example forms that are still full clauses because Egyptian drops subject pronouns: عايز قهوة, مش عارف, ما كتبتش, ما شفتهوش, لن يذهبَ، لم يذهبْ, الراجل اللي شفته, لما وصلت، قبل ما تمشي, and بنت حلوة (also readable as a nominal sentence). Single inflected words (شفته, قولّي) are borderline. | map Example-forms column |
-| A6 | minor | Cairene ظ given only as emphatic z; in everyday words it is emphatic d, and ث→s, ذ→z are mainly learned-word values (everyday t, d). | map `qaf-jim-and-interdentals`; notes |
-| A7 | minor | Cairene long vowels occur only under stress (they shorten when a suffix moves stress), not just in closed syllables; the `word-stress-egy` example shows the same word twice instead of Cairene madrása vs MSA/Levantine mádrasa. | map `vowel-length`, `word-stress-egy`; notes §3 |
-| A8 | minor | `msa-reading-aloud-pausal` (A2) requires q, th, dh, but `msa-standard-sounds` (B1), which teaches them, depends on it. | map |
-| A9 | minor | Wrong labels: (a) "shufit vs shaaft" (target is shuft); (b) "ana la2" glossed "me neither" (it is wala ana); (c) map "ba-ma3na aakhar, aqsud" (bi-ma3na aakhar, aqSid); (d) "faga2" (fag2a); (e) clothing gives qamiiS while asking for Egyptian pronunciation (2amiiS). | notes; map `reformulating` |
-| A10 | minor | `msa-passive-and-participles` describes the internal passive but its example تمّ is the periphrastic passive; `msa-suffix-pronouns` in the map omits object -nii. | map |
-| A11 | minor | §3 es note is muddled (Spanish has no phonemic /z/; Peninsular θ and [ð] help with ث ذ; "z s distinction" misdescribes seseo); the zh-Hans b/p point is not learner-relevant. | notes §3 |
-| A12 | minor | No home for suppletive imperatives (ta3aala, haat, khud, kul, iddi), the MSA feminine elative fu3laa, or the diminutive fu3ayyil. | notes `imperative-egy`, `comparatives-and-elatives`, `word-building` |
-| A13 | minor | `dual-forms` is A2, but time-unit duals (yomeen, sa3teen) are frequent in A1 speech; `numbers-0-to-100` should explain why "two + noun" is usually a dual. | map A1/A2 |
+**Resolution.** A third pass (resolver) checked each finding on its merits: against its own
+knowledge [I], Okiri documents and code [V-doc: `ConceptTaxonomy.swift` l.36, `productive` is the
+default; `languages/ar.md` §2 and §2.1; `non-latin-foundation.md` §6.2; `curriculum-map.md` §8],
+or computed from the repository [V computed]. Every Arabic form in the files, including the labels
+the resolver added, is [I].
 
-Reviewer A judged the rest sound: the dual-track design, the Egyptian grammar core, the MSA
-recognition-then-production ladder, the placement of case and mood, the pharyngeals, emphatics,
-qaf/jim correspondences, the ee/oo vs ay/aw split, the 28 MSA consonants, and "no tone". Its own
-verdict: PASS WITH OPEN ITEMS once the five majors are fixed.
+**Interim verdict: PASS WITH OPEN ITEMS.** No finding was a blocker; the ten majors (A1–A5,
+B1–B5) were fixed in the two files, B2 and B3 in part (the remainder is owner row OW4). After
+resolution the map had 234 concepts (1 added, 1 re-levelled, 1 re-filed, 2 prerequisite edges
+removed for B7 and 1 for A2) and the notes 234 blocks. Counts in the gate: 23 findings, all 23
+`applied` (20 in full; A13, B2 and B3 in part with the remainder logged), 0 rejected, 0 with
+outcome `owner`. The migration (below) added four concepts, so the map now has 238.
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer A (linguistic accuracy)
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| B1 | major | Five A2 MSA reading concepts filed as grammar (`msa-pronouns-demonstratives`, `msa-suffix-pronouns`, `msa-questions-reading`, `msa-tense-markers-reading`, `msa-sentence-types-reading`) count for level-up and are productive by default (`ConceptTaxonomy.swift`: `productive = !recognitionOnlyIds.contains(id)`), but their notes define recognition-only mastery and they are on no recognition-only list. | notes; map; README |
-| B2 | major | Mastery evidence ignores the feed path and the two-day rule; 58 blocks give a bare "N of 10" or percentage with no item type; C1–C2 "rubric pass" with no rubric; "audio later" with no interim evidence; `spoken-fillers` "used naturally" with no measure. | notes §2 |
-| B3 | major | No answer modality for A1 Egyptian production before the learner can type Arabic (`script-keyboard-input` is late in the script track; Arabizi only for chat tasks and the script track, `non-latin-foundation.md` §6.2). | notes; map |
-| B4 | major | `msa-spelling-rules` is pronunciation (uncounted, D8), outside the A1 gate and prerequisite of nothing: a dead-end leaf, so productive MSA spelling is never required on the formal-writing chain. | map |
-| B5 | major | The notes make FineWeb-2 written web text primary for both tracks, contradicting the brief's "real speech first" (MASC and pool captions primary for Egyptian); `arz_Arab` is MSA-heavy; no fallback is named (`notes/README.md` §3.5). | notes §4.1 |
-| B6 | minor | G28 cites no concept that teaches spoken ellipsis or cross-sentence reference; G3 says pro-drop is taught in `present-tense-egy` and `past-tense-egy`, which do not mention it (`pronouns-egy` does). | notes §1 |
-| B7 | minor | Prerequisites gate early chunks: `quantifiers-egy` ← `plurals-sound-and-broken`; `fiih-there-is` ← `negation-mish-ma-sh` (which needs both tenses); `reported-speech-egy` has no verb or suffix concept in its chain. | map |
-| B8 | minor | Clauses left in example forms (عايز قهوة; لن يذهبَ، لم يذهبْ; شفته، ما شفتهوش). Same defect as A5. | map |
-| B9 | minor | The map still promises native or community review (header line on example forms; judgement calls 8 and 10). README index row for ar is stale (211). | map; README |
-| B10 | minor | Implementation list is not prerequisite-safe in seven places, and the 22 added concepts are appended at the end of each level block instead of in teaching position. | map implementation list |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | ar.md; notes/ar.md | script track; `script-long-vowels` | major | No concept covers hamzat al-wasl (ٱ) or the dagger alif: learners who pass the reading gate will misread هذا, هذه, ذلك, لكن, الله, هؤلاء and say the article vowel and the i- of ابن, اسم, اثنان, Forms VII–X and imperatives after a preceding word; `script-long-vowels` implied long aa is always written with ا. Fix: new A1 concept `script-dagger-alif-and-wasla`, prerequisite of `script-reading-fluency`; `script-long-vowels` re-described; notes, completeness rows and connected-speech notes updated. | applied |
+| A2 | ar.md; notes/ar.md | `bare-imperfect-uses`, `wanting-and-can-egy` | major | Level inversion: `bare-imperfect-uses` was B1, but A1 and A2 concepts grade the bare imperfect, and the B1 concept depended on `modals-extended-egy`. Fix: re-levelled B1 → A1 (prerequisite `present-tense-egy`; the `modals-extended-egy` edge removed), and made a prerequisite of `wanting-and-can-egy`, `modals-extended-egy`, `prohibitions-and-lets-egy` and `time-clauses-lamma` (log D2). | applied |
+| A3 | notes/ar.md | `hypothetical-conditionals-egy` | major | The notes listed "ha- in the result clause" as an error, but kaan + ha- imperfect is a standard, very frequent Cairene result frame; grading would mark a correct form wrong. Fix: kaan + ha-, kaan + perfect and kaan + bi- all accepted; errors now bare ha- without kaan and omitting kaan (frequency claim: OW6). | applied |
+| A4 | ar.md; notes/ar.md; phonology/ar.md (old notes §3) | `sun-and-moon-letters` | major | The sun-letter description left out ث ذ ل and said nothing of Cairene ج or optional ك ق; notes and map disagreed. Fix: the 14 sun letters plus Cairo ج and optional ك ق in map, notes and phonology. | applied |
+| A5 | ar.md | Example-forms column | major | Example forms that are full clauses because Egyptian drops subject pronouns (عايز قهوة, مش عارف, ما كتبتش, ما شفتهوش, لن يذهبَ، لم يذهبْ, الراجل اللي شفته, لما وصلت، قبل ما تمشي, بنت حلوة); single inflected words borderline. Fix: eleven cells relabelled; header states the allowed label types; single-word paradigm cells and fixed formulas kept (log D1, OW8). | applied |
+| A6 | ar.md; notes/ar.md; phonology/ar.md | `qaf-jim-and-interdentals` | minor | Cairene ظ given only as emphatic z (everyday words have emphatic d); ث→s and ذ→z are mainly learned-word values. Fix: everyday/learned values in map, notes and the phonology correspondence table. | applied |
+| A7 | ar.md; notes/ar.md; phonology/ar.md | `vowel-length`, `word-stress-egy` | minor | Cairene long vowels occur only under stress; the stress example showed the same word twice. Fix: stress-bound length; the Cairene weight rule; example madrása against mádrasa. | applied |
+| A8 | ar.md; notes/ar.md | `msa-reading-aloud-pausal`, `msa-standard-sounds` | minor | The A2 pausal concept required q, th, dh, taught by the B1 concept that depends on it. Fix: A2 models MSA sounds and accepts Egyptian values; mastery is pausal endings and wasla elision (log D3). | applied |
+| A9 | notes/ar.md; ar.md | `weak-verbs-egy`, `likes-and-dislikes`, `reformulating`, `sequencing-a-story`, `clothing-vocab` | minor | Wrong labels (shufit for shuft; ana la2 glossed "me neither"; ba-ma3na aakhar; faga2; qamiiS asked as Egyptian). Fix: all five corrected. | applied |
+| A10 | ar.md; notes/ar.md | `msa-passive-and-participles`, `msa-suffix-pronouns` | minor | Internal passive described but periphrastic تمّ given as example; object -nii missing. Fix: both passives described; -nii added. | applied |
+| A11 | phonology/ar.md (old notes §3) | Varieties (hard contrasts es, zh-Hans) | minor | The es note was muddled (no phonemic /z/; Peninsular θ and [ð] help with ث ذ); the zh-Hans b/p point was not learner-relevant. Fix: both rewritten. | applied |
+| A12 | ar.md; notes/ar.md | `imperative-egy`, `comparatives-and-elatives`, `word-building` | minor | No home for suppletive imperatives, the MSA feminine elative fu3laa or the diminutive fu3ayyil. Fix: added inside the three concepts. | applied |
+| A13 | ar.md; notes/ar.md | `dual-forms`, `numbers-0-to-100` | minor | Time-unit duals are frequent in A1 speech; re-level `dual-forms` or explain two + noun at A1. Applied part: recognition note in `numbers-0-to-100` and `numbers-time`; no re-level (log D10). | applied |
 
-Reviewer B confirmed: `validate.py` OK at 233 concepts; exactly one notes block per id with
-matching level and category; V1 set difference is only the three example ids; the track table is
-consistent; all can-dos are served. It re-checked the FineWeb-2 licence (`license: odc-by`, ODC-By
-1.0 plus Common Crawl ToU), the ODC-By 1.0 text (§4.2, §4.3, no share-alike) and spot-checked the
-MASC, CAMeL Tools, calima and SAMA [V] tags as honest; Leipzig's usage page is honestly marked
-unread. Its own verdict: PASS WITH OPEN ITEMS if B1–B5 are resolved or logged.
+**Reviewer A overall:** the dual-track design, the Egyptian grammar core, the MSA
+recognition-then-production ladder, case and mood placement, the pharyngeals, emphatics, qaf/jim
+correspondences, the ee/oo against ay/aw split, the 28 MSA consonants and "no tone" judged sound.
+Its verdict: PASS WITH OPEN ITEMS once the five majors were fixed (they were).
 
----
+## Reviewer B (pedagogy and completeness)
 
-## 3. Resolution table
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes/ar.md; ar.md | `msa-pronouns-demonstratives`, `msa-suffix-pronouns`, `msa-questions-reading`, `msa-tense-markers-reading`, `msa-sentence-types-reading` | major | Five A2 MSA reading concepts filed as grammar are productive by default (`ConceptTaxonomy.swift`), but their notes defined recognition-only mastery. Fix: a productive route and threshold for each; map grading note 9 (log D4). | applied |
+| B2 | notes/ar.md | all entries (mastery) | major | Mastery evidence ignored the feed path and the two-day rule; bare thresholds; C1–C2 "rubric pass" without a rubric; "audio later" without interim evidence. Applied part: the Mastery-profiles table (G, R, V, S, P, F, O) with lesson and feed evidence, a profile on every entry, one open-task rubric, interim audio evidence; `prosody-for-precision` and `spoken-fillers` rewritten. Remainder (bespoke per-entry thresholds) logged (D9, OW4). | applied |
+| B3 | notes/ar.md; ar.md | A1 production before typing | major | No answer modality for A1 Egyptian production before `script-keyboard-input`. Applied part: one rule (Say it or joined tiles before typing) in the notes Preamble and map grading note 8; two entries name the modality. Remainder (per-entry wording) logged (D8, OW4). | applied |
+| B4 | ar.md | `msa-spelling-rules` | major | Pronunciation (uncounted, D8), outside the gate and prerequisite of nothing: productive MSA spelling never required on the formal-writing chain. Fix: re-filed as grammar, prerequisite of `msa-moods-in-writing` and `professional-writing-register` (log D5, OW7). | applied |
+| B5 | frequency/ar.md (old notes §4.1) | Sources | major | FineWeb-2 web text was primary for both tracks, against the brief's "real speech first"; `arz_Arab` is MSA-heavy; no fallback named. Fix: speech first for Egyptian (MASC, then pool captions), FineWeb-2 `arb_Arab` for MSA, fallbacks named per track (log D6, OW2). | applied |
+| B6 | ar.md (Completeness checklist, old notes §1); notes/ar.md | G3, G28; `topic-comment-and-clefts` | minor | G28 cited no concept teaching spoken ellipsis; G3 cited the wrong concepts for pro-drop. Fix: `pronouns-egy` for pro-drop; ellipsis and cross-sentence reference added to `topic-comment-and-clefts`. | applied |
+| B7 | ar.md | `quantifiers-egy`, `fiih-there-is`, `reported-speech-egy` | minor | Prerequisites gated early chunks behind later concepts; `reported-speech-egy` lacked verb and suffix prerequisites. Fix: two edges removed, two added (log D7, OW3). | applied |
+| B8 | ar.md | Example-forms column | minor | Clauses left in example forms (same defect as A5). Fix: as A5. | applied |
+| B9 | ar.md | header; judgement calls 8 and 10 | minor | The map still promised native or community review; the README index row for ar is stale. Fix: promises removed; the README row is outside this pass (OW1). | applied |
+| B10 | ar.md | Implementation list | minor | Not prerequisite-safe in seven places; added concepts appended at the end of each level. Fix: reordered within each level, siblings placed together, then a stable topological pass [V computed] (log D11). | applied |
 
-| Finding | Decision | What changed | Why |
-|---|---|---|---|
-| A1 | accepted | New A1 concept `script-dagger-alif-and-wasla` (Script, pronunciation; prereqs `script-long-vowels`, `script-hamza-seats`; can-dos `cando.a1.reading`, `cando.a1.phonology`), added to `script-reading-fluency`'s prerequisites and to script-track step 8. `script-long-vowels` now says long aa is usually written with ا and points to the exceptions. Notes block written (dagger-alif words and wasla/qat' by label); `msa-reading-aloud-pausal` and §3 connected speech mention wasla elision; §1 P3, P5, S1 and the Arabic-specific list updated. | Correct [I]: these are among the most frequent print words, and a "decoded" reading of them is wrong. It belongs before the gate. |
-| A2 | accepted | `bare-imperfect-uses` re-levelled B1 → A1 with a dated note in the description and the Revision 2 note; prerequisite now `present-tense-egy` (the `modals-extended-egy` prerequisite removed, since an A1 concept cannot depend on an A2 one); can-do `cando.b1.grammar` → `cando.a1.grammar`. Added as a prerequisite of `wanting-and-can-egy`, `modals-extended-egy`, `prohibitions-and-lets-egy` and `time-clauses-lamma`. Row moved to the A1 table; notes block moved and rewritten as a contrast pair with `present-tense-egy`; A1 Placement bullet added. | Verified in the files [V computed]: four earlier concepts graded the form. A offered A1 or A2; A1 is the only level that removes the inversion for `wanting-and-can-egy` (D2). |
-| A3 | accepted | Notes: the result clause takes kaan + ha- imperfect (most frequent), kaan + perfect or kaan + bi- imperfect, all accepted; typical errors now "bare ha- without kaan in an unreal result" and "omitting kaan". | Agrees with the resolver's knowledge of Cairene [I]; the old line would have failed correct answers (D15 for the frequency claim). |
-| A4 | accepted | Map row and implementation-list description: the 14 sun letters ت ث د ذ ر ز س ش ص ض ط ظ ل ن, plus Cairo assimilation to ج (g) and optional ك ق. Notes block aligned and says the Cairo forms are accepted in Egyptian items. | Correct [I]; the shipped text taught an incomplete set and contradicted the notes. |
-| A5 | accepted | Eleven Example-forms cells now hold labels: `adjective-agreement`, `bitaa3-possession`, `demonstratives-egy`, `negation-mish-ma-sh`, `wanting-and-can-egy`, `object-suffixes-egy`, `indirect-object-li`, `relative-illi`, `time-clauses-lamma`, `msa-verb-moods-recognition`, `arabizi-chat` (which held a greeting clause). The header line on example forms now states the allowed label types. Single-word paradigm cells (for example `present-tense-egy`, `past-tense-egy`) and fixed formulas were kept *(judgement, D1)*. | Hard rule (`can-do.md` §3). Checked by listing every Example-forms cell [V computed]. |
-| A6 | accepted | Map `qaf-jim-and-interdentals` (row and implementation list), the dual-track header table and notes §3/the block: ث t (everyday) / s (learned), ذ d / z, ظ emphatic d (everyday) / emphatic z (learned), cross-referenced to `learned-words-keep-qaf`. | Correct [I]. |
-| A7 | accepted | `vowel-length` (map and notes) and §3: long vowels only under stress, shortening when a suffix moves stress and before two consonants; map pronunciation inventory note updated. `word-stress-egy`: the Cairene weight rule stated, example now "Cairene madrása vs MSA/Levantine mádrasa". | Correct [I]; the old example was the same word twice. |
-| A8 | accepted | Option (a): `msa-reading-aloud-pausal` now models MSA q, th, dh and accepts Egyptian values until `msa-standard-sounds` (B1); its mastery is correct pausal endings and wasla elision. | Keeps the B1 concept's prerequisite chain intact and removes the inversion (D3). |
-| A9 | accepted | (a) `weak-verbs-egy`: target shuft, error *shaaft; (b) `likes-and-dislikes`: wala ana = me neither, ana la2 = not me; (c) map `reformulating`: bi-ma3na aakhar, aqSid (أقصد); (d) `sequencing-a-story`: fag2a; (e) `clothing-vocab`: 2amiiS with MSA qamiiS on tap. | Correct [I]. |
-| A10 | accepted | Map `msa-passive-and-participles` describes both passives (internal kutiba/yuktabu and tamma + verbal noun); example "kutiba / yuktabu (labels); تمّ + masdar". Map `msa-suffix-pronouns` lists object -nii. Notes aligned. | Correct [I]. |
-| A11 | accepted | Notes §3 es: no phonemic /z/ (ز devoiced), Peninsular θ and [ð] as stepping stones to ث ذ, r transfers; zh-Hans: voicing contrasts d/t and z/s, ب heard as unaspirated (voiceless) b. | Correct [I]. |
-| A12 | accepted | `imperative-egy` (map and notes): irregular imperatives ta3aala, haat, khud, kul, iddi. `comparatives-and-elatives` (map and notes): MSA fu3laa recognised at A2, produced in formal writing at B2. `word-building` notes: diminutive fu3ayyil. | Correct [I]; small additions inside existing concepts. |
-| A13 | partly | Not re-levelled. `numbers-0-to-100` (map and notes) and `numbers-time` (notes) now say time-unit duals are met as chunks at A1 and explain "two + noun"; the dual is still taught at A2. | A1 is already 78 concepts (author judgement call 3); the recognition note solves the listening problem without growing A1 (D10). |
-| B1 | accepted | Option (a): each of the five concepts now has a productive route at A2 in its notes and map description (typed MSA demonstrative or suffix, tile-built question, chosen tense marker in a frame, verb-first order rebuilt from tiles), with a productive threshold. Map "Proving content" item 9 states they are productive, so no recognition-only exemption is needed. | Checked against `ConceptTaxonomy.swift` l.36 [V-doc]: productive is the default. Option (b) would need edits to `docs/curriculum/README.md`, outside this task (D4). |
-| B2 | partly | Notes §2 now opens with a "Mastery profiles" table (G, R, V, S, P, F, O): lesson evidence, feed evidence once feed items carry tags, and the default two-day rule, tied to `curriculum-map.md` §8. Every one of the 234 blocks ends with its profile (G 70, V 45, O 37, F 36, S 20, P 18, R 8). One shared open-task rubric (four criteria, 0–2 each, pass ≥ 6/8 with no zero) defines every "rubric pass". Profile P states the interim evidence wherever a block says "audio later"; `prosody-for-precision` and `spoken-fillers` rewritten with measurable criteria. | The profile route covers all three points B asked for without 234 bespoke lines. **Partly** because the 58 bare "N of 10" thresholds were kept as content thresholds under the profile defaults rather than rewritten one by one (D9). |
-| B3 | partly | A1 modality rule in notes §2 preamble and map "Proving content" item 8: before `script-keyboard-input` is proved, A1 productive evidence is Say it (transcript) or joined tiles; typed Arabic only after. `everyday-vocab` and `possessive-suffixes-egy` name the modality. Arabizi scope unchanged. | Follows B's first option. **Partly** because the other A1 mastery lines rely on the rule instead of naming the modality one by one (D8). |
-| B4 | accepted | `msa-spelling-rules` re-filed pronunciation → grammar (id and level unchanged; dated note), now a prerequisite of `msa-moods-in-writing` and `professional-writing-register`. Notes block rewritten in grammar format with typed productive items; §1 S1 and §5 item 4 updated. | B recommended grammar; the author had left the category open (§5 item 4). It now counts and gates the writing chain (D5). |
-| B5 | accepted | Notes §4.1 now opens with "Which plan governs": Egyptian list = MASC-Egyptian then pool captions (the brief), with dialect-filtered `arz_Arab` as a written supplement only; MSA list = FineWeb-2 `arb_Arab`. Named fallbacks per track: MASC or pool captions alone for Egyptian; the Hindawi PD / CC BY 4.0 corpus [V-doc `content-sources/by-language/asian.md` §5] or Leipzig (once confirmed) for MSA. §4.5 and §4.7 aligned; the departure is logged as owner decision §5 item 10. | Verified against `languages/ar.md` §2 and §2.1 [V-doc]: the brief puts speech first. The licence reasoning for FineWeb-2 is unchanged and was confirmed by B (D6). |
-| B6 | accepted | §1 G3 now cites `pronouns-egy` for pro-drop. `topic-comment-and-clefts` (map and notes) now covers spoken ellipsis and cross-sentence reference (bare verb or participle answers, gapping after wi and bass, suffix pick-up), and G28 cites it first. | Verified: `grep -i ellip` found only the §1 row [V computed]. |
-| B7 | accepted | `quantifiers-egy` ← `definite-article-il`, `numbers-0-to-100`; `fiih-there-is` ← `nominal-sentences-egy` (mafiish as a chunk, explained later by `negation-mish-ma-sh`, noted in map and notes); `reported-speech-egy` adds `past-tense-egy`, `possessive-suffixes-egy`. | Correct; two prerequisites were removed, which the "add only" wording does not mention (D7). |
-| B8 | accepted | As A5. | Same defect (D1). |
-| B9 | accepted | Map header line on example forms now says they were checked by two AI reviewers and stay open until attested in a cited source; judgement call 8 (house spelling: owner decision, checked against Lisaan Masry and pool captions, AI review only) and judgement call 10 (AI review only; open until checked against published guidance) no longer promise human reviewers. The stale README row is passed on (open item O1). | Correct; the AI-only rule. `docs/curriculum/README.md` is outside this task's files. |
-| B10 | accepted | Implementation list reordered within each level: the 23 added or moved rows placed next to their siblings (for example `nisba-adjectives` after `adjective-agreement`, `bare-imperfect-uses` after `imperative-egy`), then a stable topological pass. Zero same-level rows now precede a prerequisite [V computed]. Ids unchanged. | Correct; the seeder can take list order as display or seed order (D11). |
+**Reviewer B overall:** `validate.py` OK; one notes block per id; the V1 set difference only the
+three example ids; track table consistent; all can-dos served; licence tags honest. Its verdict:
+PASS WITH OPEN ITEMS if B1–B5 were resolved or logged (they were).
 
-**Totals:** 23 findings (A 13, B 10). 20 accepted, 3 partly (A13, B2, B3), 0 rejected.
+## Disagreement log
 
-**Checks after the resolution** [V computed, today]:
-- `python3 docs/curriculum/validate.py docs/curriculum/ar.md` reports OK: 234 concepts (A1 78, A2
-  51, B1 38, B2 29, C1 22, C2 16), "ids unique, prerequisites resolve, none above its dependent,
-  no cycles, can-dos covered, bullets match". 194 count for level-up (40 pronunciation).
-- By track: Script 20, Egyptian 83, MSA 40, Both 91. Summary tables, level bullets,
-  implementation-list headings, the A1 total paragraph and judgement call 3 agree.
-- The notes have 234 `####` blocks, one per map id, none missing or extra, each block's level and
-  category matching the implementation list, in the order of the map's level bullets.
-- No implementation-list row comes before a same-level prerequisite.
-- No id was renamed or deleted. One id added, one re-levelled, one re-filed by category.
+Every rejected finding (none), every point where the reviewers' positions differ or overlap or a
+finding was applied only in part, and every item that needs the owner. Status is `resolved` or
+`owner`; the owner rows OW1–OW13 are also items 13–25 of the map's "Judgement calls to verify".
+The interim log's "open" items were each turned into an owner row in the migration.
 
----
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Invented sentences (A5 = B8) | Relabel clause-like cells; single inflected words borderline | Relabel the clauses left | All named clauses relabelled (11 cells); single-word paradigm cells and fixed formulas kept as labels | Hard rule for clauses; paradigm cells are single forms (STANDARD ground rules); the owner may want them relabelled too (OW8) | resolved |
+| D2 | Level of `bare-imperfect-uses` (A2) | A1, or A2 at the latest | (not raised) | A1 | `wanting-and-can-egy` (A1) grades it; only A1 removes the inversion; A1 load is OW5 | resolved |
+| D3 | A2 pausal reading (A8) | Lenient criterion, or move the MSA consonants to A2 | (not raised) | Lenient criterion | Keeps `msa-standard-sounds` at B1 and its chain intact | resolved |
+| D4 | A2 MSA reading grammar (B1) | (not raised) | Productive route, or recognition only with an index entry | Productive route | Avoids a README change and an FE-21 exemption | resolved |
+| D5 | Category of `msa-spelling-rules` (B4) | (not raised) | Grammar or vocabulary, and gate the writing chain; the author had kept it pronunciation | Grammar | It now counts and gates the writing chain; the id is not `script-`, so the A1 gate is unaffected; vocabulary remains the owner's option (OW7) | resolved |
+| D6 | Frequency primary (B5) | (not raised) | Speech first for Egyptian, a named fallback; the author had FineWeb-2 for both tracks | Per track: MASC then pool captions for Egyptian, FineWeb-2 `arb_Arab` for MSA, fallbacks named; in the migration MASC became the gate primary because ODC-By 1.0 is not in the allowed set | The brief puts speech first; legal confirmations and the ODC-By question are OW2 and OW13 | resolved |
+| D7 | Removing prerequisites (A2, B7) | Remove the `modals-extended-egy` edge | Remove two chunk-blocking edges | Three removed | The interim standard spoke of adding only; the ko and el resolvers did the same; owner confirms (OW3) | resolved |
+| D8 | A1 modality per entry (B3) | (not raised) | Name the modality in each A1 mastery line, or one rule | One rule plus two named entries | The rule covers every A1 entry; per-entry wording is authoring work (OW4) | resolved |
+| D9 | Mastery evidence per entry (B2) | (not raised) | Every line names recognition, recall, lesson and feed routes and a threshold | Seven profiles, a profile on every entry, one rubric, interim audio evidence | Every entry is now countable; bespoke thresholds are authoring work (OW4); the feed proves no concept today | resolved |
+| D10 | Dual at A1 (A13) | Re-level `dual-forms` to A1, or a recognition note | (not raised) | The note | A1 is already 78; the note solves the listening problem | resolved |
+| D11 | Order of rows (B10) | (not raised) | Topological order in the implementation list | Implementation list reordered; level bullets and notes keep the level-table order | Both orders are now consistent with their own rule | resolved |
+| D12 | A1 grows (A1, A2 against the author's judgement call 3) | Two fixes add to A1 | (not raised) | Both accepted; A1 78 (20 script) | Correctness first; the stall plan is OW5 | resolved |
+| D13 | Sun letters, map against notes (A4) | The map's list was incomplete | (not raised) | 14 letters plus Cairo ج everywhere | Correct [I] | resolved |
+| D14 | `msa-reading-aloud-pausal` and wasla (A1, A8) | A line on wasla in the pausal concept | (not raised) | Added; no new prerequisite needed | `script-reading-fluency` already requires the wasla concept | resolved |
+| D15 | Frequency claims and placements (A3 and generally) | "kaan + ha- is the most frequent result frame" [I] | (not raised) | Applied as [I] | No reference or corpus was opened (OW6) | resolved |
+| OW1 | README index drift (B9) | (not raised) | `docs/curriculum/README.md` row for ar is stale (211) | Not changed (outside this pass) | Its owner updates ar to 238 (A1 78, A2 52, B1 40, B2 30, C1 22, C2 16; 198 counted for level-up) | owner |
+| OW2 | Frequency plan and its legal checks (B5, D6) | (not raised) | Speech first; fallbacks | Per-track plan in `frequency/ar.md` | Owner confirms the plan; a lawyer confirms counts from Common Crawl text and server-side GPL-2.0 calima use; a person reads Leipzig's usage page; the `arz_Arab` dialect-ID threshold is set from a hand-checked sample; MASC chain of title for counts | owner |
+| OW3 | Removed prerequisites (D7) | One removal | Two removals | Three removed | Owner confirms removal is acceptable | owner |
+| OW4 | Mastery and modality wording (D8, D9) | (not raised) | Bespoke thresholds; per-entry A1 modality | Profiles and one rule | Content-authoring work; the feed proves no concept until feed items carry concept tags | owner |
+| OW5 | A1 and A2 load (D2, D12) | Two fixes grow A1 | (not raised) | A1 78, A2 52 | Watch for stalls; move candidates in map judgement call 3 | owner |
+| OW6 | Forms and placements resting on [I] (D15) | Every Arabic form and level placement is [I] | (not raised) | Applied as [I] | Check against Woidich, Abdel-Massih et al., Ryding and a published sequence (Al-Kitaab, ACTFL), including the kaan + ha- frequency claim | owner |
+| OW7 | Category of `msa-spelling-rules` (D5) | (not raised) | Grammar or vocabulary | Grammar | The owner may prefer vocabulary (as zh character sets); the id is unchanged either way | owner |
+| OW8 | Paradigm cells in Example forms (D1) | Borderline | (not raised) | Kept as labels | The owner may want them relabelled too | owner |
+| OW9 | Egyptian house spelling | (not raised) | (not raised; author's open question) | Undecided | Owner picks ده/دا, إيه/ايه, هـ/ح (map judgement call 8) | owner |
+| OW10 | Faith, occasion and taboo content | (not raised) | (not raised; author's open question) | AI review only | Check `everyday-faith-formulas`, `occasion-formulas-egy`, `religious-occasions-register`, `quranic-echoes-recognition`, `taboo-and-sensitive-topics` against published guidance before shipping | owner |
+| OW11 | No native review | (AI only) | (AI only) | None promised | The owner accepts AI-only review or commissions a check | owner |
+| OW12 | Migration additions not reviewed | (not seen) | (not seen) | See "Post-review changes (migration)" | A short third AI review pass should read them | owner |
+| OW13 | ODC-By 1.0 and the allowed licence set | (not raised) | (not raised) | MASC (CC BY 4.0) is the gate primary; FineWeb-2 `arb_Arab` (ODC-By 1.0) the MSA companion | Owner decides whether `odc-by-1.0` joins STANDARD §2.4's allowed set (as `frequency/am.md` also asks) or the MSA list moves to Hindawi or Leipzig | owner |
 
-## 4. Disagreement log
+## Post-review changes (migration)
 
-The reviewers did not contradict each other. The entries record where their findings overlap and
-every point where the resolver did not take a finding exactly as proposed. Nothing was rejected.
-
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | Invented sentences (A5 = B8) | Both: relabel the clause-like cells. A also called single inflected words "borderline: label them or keep them only as paradigm cells". Author: fourteen already relabelled. | All named clauses relabelled (11 cells). Single-word paradigm cells and fixed formulas kept as labels *(judgement)*. **Open (minor):** the owner may want the paradigm cells relabelled too (O9). |
-| D2 | Level of `bare-imperfect-uses` (A2) | A: A1, or A2 at the latest. Author (judgement call 3): A1 is already the largest level. Resolver: A1, because `wanting-and-can-egy` (A1) grades it. | **Settled** *(judgement)*. A1 is now 78; the stall plan in judgement call 3 still applies (O7). |
-| D3 | A2 pausal reading (A8) | A: lenient criterion, or move the MSA consonants to A2. Resolver: lenient. | **Settled.** Keeps `msa-standard-sounds` at B1. |
-| D4 | A2 MSA reading grammar (B1) | B: productive route, or recognition only with an index entry. Author: recognition mastery. Resolver: productive. | **Settled.** Avoids a README change and an FE-21 exemption. |
-| D5 | Category of `msa-spelling-rules` (B4) | Author: pronunciation, deliberately outside level-up and the gate (§5 item 4, an owner call). B: grammar or vocabulary, and gate the writing chain. Resolver: grammar. | **Settled** for this pass; the id is not `script-`, so the A1 gate is unaffected. **Open (minor):** the owner may prefer vocabulary (O8). |
-| D6 | Frequency primary source (B5) | Author: FineWeb-2 primary for both tracks. B: the brief's speech-first plan for Egyptian, with a named fallback. Resolver: per-track (speech first for Egyptian, FineWeb-2 `arb_Arab` for MSA), fallbacks named. | **Open:** owner confirms the plan (notes §5 item 10); a lawyer confirms Common Crawl ToU and server-side GPL use; a person reads Leipzig's usage page (O3). |
-| D7 | Removing prerequisites (A2, B7) | The standard says "add, re-level, re-describe or add prerequisites". A2 and B7 needed three removals. | Removed, as the ko and el resolvers did. **Open:** owner confirms (notes §5 item 11; O4). |
-| D8 | A1 modality per block (B3, partly) | B: name the modality in each A1 mastery line, or one rule. Resolver: one rule plus two named blocks. | **Partly settled.** **Open:** per-block wording at authoring time (O5). |
-| D9 | Mastery evidence per block (B2, partly) | B: every Teach-and-test line names recognition, recall, lesson and feed productive routes and a threshold. Resolver: seven profiles, a profile on every block, one rubric, interim audio evidence. | **Partly settled.** **Open:** bespoke thresholds beyond the profile defaults (O5). The feed proves no concept today. |
-| D10 | Dual at A1 (A13, partly) | A: re-level `dual-forms` to A1, or add a recognition note. Resolver: the note. | **Settled** *(judgement)*; settled differently only by learner data showing A1 listening fails on duals. |
-| D11 | Order of rows (B10) | B: topological order in the implementation list. The notes standard orders blocks by the level bullets. | Implementation list reordered; the level bullets and the notes keep the level-table order (new ids inserted beside siblings), so notes order still matches the bullets. **Settled.** |
-| D12 | A1 grows (A1, A2 against author judgement call 3) | A's two fixes add a script concept and move a grammar concept into A1. Author worried about A1 size. | Accepted both; A1 78 (20 script). **Open:** watch for stalls; `having-3and-ma3a` and `bitaa3-possession` remain the candidates to move (O7). |
-| D13 | Sun letters, map against notes (A4) | The notes had th, dh, l; the map did not. | Both now list the 14 letters plus Cairo ج. **Settled.** |
-| D14 | `msa-reading-aloud-pausal` and the new wasla concept (A1, A8) | A asked for a line on wasla in the pausal concept. | Added; no new prerequisite needed, since `script-reading-fluency` now requires the wasla concept. **Settled.** |
-| D15 | Frequency claims in A3 and placements generally | A's "kaan + ha- is the most frequent result frame" and all level placements (Al-Kitaab, ACTFL) are [I] for the author, both reviewers and the resolver. | **Open:** settled by opening Woidich 2006 or Abdel-Massih et al. on conditionals and a published Arabic sequence, or by counts on the pool captions (O6). |
-
----
-
-## 5. Verdict
-
-**PASS WITH OPEN ITEMS.**
-
-No blocker was raised. Of the ten majors, eight are fixed in full in the two ar files (A1–A5, B1,
-B4, B5's content). Two are only partly fixed (B2 mastery evidence, B3 A1 modality), and B5's plan
-needs owner and legal confirmation. Those residues and the items outside this session's files
-keep the verdict from a plain PASS.
-
-**Open items:**
-1. **O1.** `docs/curriculum/README.md` index row for ar is stale (211; 73/39/33/28/22/16). The map now has 234 concepts (A1 78, A2 51, B1 38, B2 29, C1 22, C2 16; 20 in the script track; 194 counted). That file's owner updates it. The recognition-only list there (three ar grammar ids) is still correct.
-2. **O2.** Migrate the three ar files to `docs/languages/STANDARD.md` (session 7).
-3. **O3 (B5, D6).** Owner confirms the per-track frequency plan; a lawyer confirms derived counts from Common Crawl text under ODC-By plus the Common Crawl ToU and server-side-only use of the GPL-2.0 calima databases; a person reads `wortschatz-leipzig.de/usage`; the dialect-ID threshold for `arz_Arab` is set from a hand-checked sample.
-4. **O4 (D7).** Owner confirms removing three unworkable prerequisites (`bare-imperfect-uses`, `quantifiers-egy`, `fiih-there-is`).
-5. **O5 (B2, B3 residue; D8, D9).** Bespoke per-concept thresholds and per-block A1 modality wording beyond the profile defaults; the feed proves no concept until feed items carry concept tags.
-6. **O6 (D15).** Every Arabic form and every level placement is [I]: check against Woidich, Abdel-Massih et al., Ryding and a published sequence (Al-Kitaab, ACTFL), including A's frequency claim for kaan + ha-.
-7. **O7 (D2, D12, author §5 item 3).** A1 is 78 and A2 51: watch for stalls; move candidates are named in map judgement call 3 and notes §5 item 3.
-8. **O8 (D5).** Owner may prefer vocabulary over grammar for `msa-spelling-rules`.
-9. **O9 (D1).** Single-word paradigm cells and fixed formulas in the Example-forms column were kept as labels; owner may want them relabelled.
-10. **O10.** Egyptian house spelling for Okiri text (ده/دا, إيه/ايه, هـ/ح) is undecided (map judgement call 8).
-11. **O11.** Faith, occasion and taboo concepts (`everyday-faith-formulas`, `occasion-formulas-egy`, `religious-occasions-register`, `quranic-echoes-recognition`, `taboo-and-sensitive-topics`) had AI-only review; check against published guidance before shipping.
-12. **O12.** There is no native review, and none is promised. Both reviewers and the resolver were AI.
+Substantive changes made on 9 December 2026 while migrating to `docs/languages/STANDARD.md`,
+which neither reviewer saw (owner row OW12):
+1. **Four new concepts**, because four universal domains of STANDARD §3.3 had no concept: A2
+   grammar `manner-adverbs-egy` (`g-adverbs`: bi- + noun, adjectives as adverbs, kida, izzaay,
+   awi, giddan), B1 grammar `past-perfect-kaan-egy` (`g-anteriority-past`: kaan + perfect or
+   participle), B1 vocabulary `confusable-verbs-egy` (`v-confusable-verbs`: gaab/khad/wadda,
+   saab/mishi/khalla, 2aal/itkallim/7aka, shaaf/baSS), B2 grammar `future-perfect-yikuun`
+   (`g-future-anteriority`: ha-yikuun + perfect, MSA sa-yakuunu qad). Map 234 → 238 (A2 52, B1
+   40, B2 30; 198 counted for level-up); `validate.py` OK; notes entries written; all forms [I],
+   levels *(judgement)*.
+2. **Completeness checklist** written in the map from the old notes §1 and the map: a row for
+   every STANDARD §3.3 domain (none `n/a`); no `shared:` rows (all 103 shared ids are in the map
+   [V computed]); seven `specific` rows (root-and-pattern morphology, MSA forms of the second
+   track, MSA conditionals, MSA print vocabulary, faith and occasion formulas, hospitality and
+   taboo, diglossia registers).
+3. **Notes fields renamed** to the standard's five (mapping in the notes header). The old
+   vocabulary and pronunciation blocks had no use field: their **Use** quotes the map row. The old
+   phrasing and register blocks had no errors field: their **Pitfalls** is the old Register
+   boundary. For 39 pronunciation concepts **Pitfalls** (and the phonology **Common errors**) were
+   written in the migration [I].
+4. **Phonology file** built from the old §3 and the 40 pronunciation blocks: the MSA consonant and
+   vowel tables now cite Wikipedia's "Standard Arabic phonology" (citing Thelwall 1990, JIPA, and
+   Watson 2002), read 9 Dec 2026 [V, secondary]; the Cairo correspondence table rests on the old
+   §3 [I]; new speech-technology "not measured" items and content rules *(judgement)*.
+5. **Frequency file:** the CC BY 4.0 legal code, the MASC API record and card, ODC-By 1.0 and the
+   FineWeb-2 API record were re-read with curl [V]. **The gate primary changed** from the
+   interim per-track pair to MASC (CC BY 4.0) alone, because the interim MSA primary FineWeb-2
+   (ODC-By 1.0) is not in the standard's allowed licence set; FineWeb-2 `arb_Arab` is now the MSA
+   companion (OW13). MASC's API record now reads `"gated": false` (the interim notes called it
+   gated; the card still carries the gating prompt). New: proposed band edges
+   `[900, 2000, 3500, 5500, 8000, 11000]` *(judgement)* and the credits wording.
+6. **Outcome mapping:** the interim "accepted" and "partly" decisions became `applied`, with the
+   unapplied remainder of A13, B2 and B3 logged (D8, D9, D10, OW4). The interim log's open items
+   and the verdict's open items O1–O12 became owner rows OW1–OW11 (O2, "migrate to STANDARD.md",
+   is done by this migration); OW12 and OW13 are new. All thirteen are map judgement calls 13–25.

@@ -1,166 +1,75 @@
-# Arabic (ar): teaching notes, completeness check and frequency plan
+# Arabic (ar): grammar and usage notes
 
-**Status:** author draft, session 8 (languages B), 9 December 2026, **revised by the resolver
-the same day** after two independent AI reviews (`docs/curriculum/reviews/ar.md`). AI only: no
-native speaker, Arabic linguist or Arabic teacher has reviewed these notes, and none is assumed
-or promised.
+```gate
+language: ar
+concepts: 238
+written_by: workflow author:ar (session 8, languages B) 2026-12-09, revised by the resolver after two AI reviews; migrated to STANDARD.md §2.2 on 2026-12-09
+```
 
-**Variety taught** (from the map, `docs/curriculum/ar.md` header): a dual track. **Cairene
-Egyptian Arabic** (il-3ammiyya il-masriyya) for listening, speaking and informal writing; **Modern
-Standard Arabic** (MSA, il-fuS7a) for reading, news and formal writing, read aloud in pausal form.
-Both are written in Arabic script, right to left. Other Egyptian speech (Sa'idi, Alexandrian),
-Levantine, Gulf and Maghrebi Arabic, classical and religious Arabic, and MSA case endings in
-production are recognition only until the levels the map sets. Track tags: `-egy` ids are
-Egyptian, `msa-` ids are MSA, `script-` ids are the script track, the rest are shared ("Both").
+**Status:** resolved, 9 December 2026 (session 8, languages B): author draft, two independent AI
+reviews and the resolver's fixes (`docs/curriculum/reviews/ar.md`: 23 findings, none rejected),
+then migrated the same day from the interim format (`docs/curriculum/notes/README.md`) to the
+shared standard `docs/languages/STANDARD.md` §2.2. Documents only; nothing here changes code. The
+concept map is `docs/curriculum/ar.md` (238 concepts; passes `validate.py` [V computed]). The
+readiness brief is `docs/languages/ar.md`. **AI only:** no native speaker, Arabic linguist or
+Arabic teacher has reviewed these notes, and none is assumed or promised.
 
-**What was verified today (9 December 2026):**
-- the map validates after this session's 22 additions (`python3 docs/curriculum/validate.py
-  docs/curriculum/ar.md`: 233 concepts, OK) and again after the resolver pass (234 concepts,
-  OK) [V computed];
-- the licence of **FineWeb-2** (`HuggingFaceFW/fineweb-2`) on its dataset card and API record,
-  the `arz_Arab` and `arb_Arab` configurations and their sizes, and the ODC-By 1.0 licence text at
-  opendatacommons.org [V], §4;
-- the Hugging Face licence tags of MASC (`pain/MASC`), ArzEn-MultiGenre and
-  `FineWeb2-Egyptian-Arabic`, and MASC's gating clause [V], §4;
-- the licence the Leipzig Corpora Collection declares in its API description, and that the
-  Arabic news, Egypt-domain web and Egyptian Wikipedia corpora are downloadable (the usage page
-  sits behind an anti-bot challenge and was **not** read) [V], §4;
-- the FrequencyWords README and LICENSE and its Arabic file, and the wordfreq README licence
-  section [V], §4;
-- the licence metadata of `camel-tools` 1.6.0 on PyPI and the CAMeL Tools morphology database
-  licences [V], §4;
-- token, type, coverage and dialect-marker counts on four samples (FineWeb-2 `arz_Arab` test
-  shard, Leipzig `ara_news_2022_10K` and `ara-eg_web_2015_10K`, FrequencyWords `ar_50k`)
-  [V computed], §4.2.
+**What moved in the migration.** The completeness table of the old §1 is now the map's
+`## Completeness checklist` coverage block. The pronunciation section (old §3) is
+`docs/curriculum/phonology/ar.md`. The frequency plan (old §4, with its sources from old §6) is
+`docs/curriculum/frequency/ar.md`. The open questions (old §5) are owner rows OW1–OW13 in
+`docs/curriculum/reviews/ar.md` and items 13–25 of the map's "Judgement calls to verify". The old
+per-concept blocks are below, one entry per concept, in the order of the map's level bullets
+(grammar, vocabulary, pronunciation, phrasing, register within each level), with their fields
+renamed to the five of the standard:
+- **Form** = old Form (grammar); Scope and size plus Each entry carries (vocabulary); Contrast
+  (pronunciation); Frame by label (phrasing and register).
+- **Use** = old Meaning and use (grammar); Situation (phrasing and register). The old vocabulary
+  and pronunciation blocks had no use field: their **Use** is the "What it covers" text of the
+  map row, quoted in the migration.
+- **Pitfalls** = old Typical errors (grammar, vocabulary, `script-dagger-alif-and-wasla`); old
+  Register boundary (phrasing and register, where the register and track limit is the main
+  trap). For the other 39 pronunciation concepts the old blocks had no errors field: their
+  **Pitfalls** were **written in the migration** [I] and are the same text as the Common errors
+  field of `phonology/ar.md`.
+- **Teach and prove** = old Teach and test (with its Mastery profile); for pronunciation also the
+  old Scoring and Families fields.
+- **Sources** = the map row's Source column with its tags, plus the standing [I] statement.
 
-**Evidence tags.** [V] read today at a source listed in §6; [V computed] computed today from a
-named file; [V-doc] from another Okiri document (named); [I] my own knowledge, unchecked;
-*(judgement)* a placement or policy choice. **In §2, every linguistic statement not tagged
-otherwise is [I]**; Arabic forms come from the map, whose forms are all [I]. No Arabic example
-sentences appear in this file: only letters, clitics, suffixes, prefixes, particles, function
-words, single citation forms and pattern labels (`can-do.md` §3). Transliteration follows the
-map's learner scheme (2 hamza, 3 ع, 7 ح, kh, sh, gh, doubled long vowels; capital S D T Z for
-the emphatics where it matters).
+Four concepts were added in the migration, with full entries written then:
+`manner-adverbs-egy` (A2), `past-perfect-kaan-egy` and `confusable-verbs-egy` (B1),
+`future-perfect-yikuun` (B2) (map header, "Migration to the shared standard"; review file,
+"Post-review changes (migration)").
 
-**Counts.** The map has **234** concepts (A1 78, A2 51, B1 38, B2 29, C1 22, C2 16) and §2 has
-**234** notes blocks, one per id, grouped by level and then by category (grammar, vocabulary,
-pronunciation, phrasing, register), in the order of the map's level bullets.
+**Variety taught** (from the map header): a dual track. **Cairene Egyptian Arabic**
+(il-3ammiyya il-masriyya) for listening, speaking and informal writing; **Modern Standard Arabic**
+(MSA, il-fuS7a) for reading, news and formal writing, read aloud in pausal form. Both are written
+in Arabic script, right to left. Other Egyptian speech (Sa'idi, Alexandrian), Levantine, Gulf and
+Maghrebi Arabic, classical and religious Arabic, and MSA case endings in production are
+recognition only until the levels the map sets. Track tags: `-egy` ids are Egyptian, `msa-` ids
+are MSA, `script-` ids are the script track, the rest are shared ("Both").
 
----
+**No invented Arabic sentences.** Only letters, clitics, suffixes, prefixes, particles, function
+words, single citation forms, fixed formulas and pattern labels appear (`can-do.md` §3). Item
+types are described, not written out. Transliteration follows the map's learner scheme (2 hamza,
+3 ع, 7 ح, kh, sh, gh, doubled long vowels; capital S D T Z for the emphatics where it matters).
 
-## §1 Completeness check
+**Evidence tags.** [V] read at a named source on the date given; [V computed] computed from a
+named file; [V-doc] from another Okiri document (named); [I] the author's knowledge, unchecked;
+*(judgement)* a placement or policy choice. **Every linguistic statement not tagged otherwise is
+[I]**; the Arabic forms come from the map, whose forms are all [I]. No Arabic reference grammar
+was opened by the author, the reviewers or the resolver (owner row OW6). Native-language
+abbreviations: en, es, zh-Hans, hi, pt-BR, fr.
 
-Checklist from `docs/curriculum/notes/README.md` §5. "added" marks a concept added to the map on
-9 December 2026 (the map's "Revision (9 Dec 2026, session 8)" note).
+**Counts.** 238 entries, one per concept id of the map, none extra [V computed: acceptance suite
+check C3].
 
-### Grammar
-
-| # | Area | Covered by | Note |
-|---|---|---|---|
-| G1 | Identity, description, existence, location | `nominal-sentences-egy`, `fiih-there-is`, `having-3and-ma3a`, `msa-sentence-types-reading`, `kaana-and-sisters` | Zero copula in the present in both tracks; كان for the past; laysa in MSA |
-| G2 | Nominal marking | `noun-gender`, `definite-article-il`, `adjective-agreement`, `idafa-construct`, `plurals-sound-and-broken`, `dual-forms`, `number-noun-agreement`, `nonhuman-plural-agreement`, `msa-case-endings-recognition`, added: `nisba-adjectives`, `collective-and-unit-nouns` | Two genders, three numbers, definiteness by article and idafa; case only in MSA; no classifiers (N/A) |
-| G3 | Pronouns, possessives, demonstratives, reflexives, pro-drop | `pronouns-egy`, `possessive-suffixes-egy`, `bitaa3-possession`, `demonstratives-egy`, `msa-pronouns-demonstratives`, `object-suffixes-egy`, added: `msa-suffix-pronouns`, `reflexive-and-reciprocal` | Pro-drop is taught in `pronouns-egy` (the verb carries person, so a pronoun marks emphasis or contrast); fronted and emphatic pronouns in `topic-comment-and-clefts` |
-| G4 | Verb agreement and person marking | `present-tense-egy`, `past-tense-egy`, `imperative-egy`, `weak-verbs-egy`, added: `msa-verb-conjugation` | Gender in 2nd and 3rd person singular in both tracks; dual and feminine plural only in MSA |
-| G5 | Present / non-past | `present-tense-egy`, `active-participles-egy`, `bare-imperfect-uses` (re-levelled to A1) | bi- imperfect for now and usually; the bare imperfect after modals from A1 |
-| G6 | Past / perfective | `past-tense-egy`, `kaan-and-past-habits`, `msa-tense-markers-reading` (lam) | |
-| G7 | Future / intention | `future-ha-egy`, `msa-tense-markers-reading` (sa-, sawfa, lan), `active-participles-egy` (raayi7 for going to) | |
-| G8 | Aspect | `present-tense-egy` (bi- progressive/habitual), `kaan-and-past-habits` (3ammaal), `active-participles-egy` (perfect-like states), added: `lissa-duration-frequency-egy`, `phase-verbs-egy` | Aspect is morphological (perfect vs imperfect) plus participles and auxiliaries |
-| G9 | Negation, negative pronouns, scope | `negation-mish-ma-sh`, `fiih-there-is` (mafiish), `msa-tense-markers-reading`, `msa-negation-system`, added: `negative-indefinites-egy`, `prohibitions-and-lets-egy` | |
-| G10 | Questions | `questions-egy`, `question-intonation`, `checking-understanding`, added: `msa-questions-reading` | Wh-in-situ in Egyptian, fronted in MSA; tags mish kida and walla eh in `questions-egy` notes |
-| G11 | Imperatives, requests, prohibitions, hortatives | `imperative-egy`, `polite-requests`, `bare-imperfect-uses` (suggestions), added: `prohibitions-and-lets-egy` | |
-| G12 | Modality | `wanting-and-can-egy`, `modals-extended-egy`, `bare-imperfect-uses`, `hedging-and-nuance` | |
-| G13 | Comparison | `comparatives-and-elatives`, added: `similarity-and-equality` | |
-| G14 | Quantity | `numbers-0-to-100`, `number-noun-agreement`, `dual-forms`, `msa-numbers-reading`, added: `quantifiers-egy`, `big-numbers-ordinals-fractions`, `collective-and-unit-nouns` | No measure words (N/A); unit nouns count collectives |
-| G15 | Space, motion, direction | `prepositions-with-suffixes`, `directions-vocab`, `places-town-vocab`, `travel-transport-vocab` | Motion verbs (raa7, gih, rigi3, tili3, nizil) taught as frequency vocabulary in `common-verbs` |
-| G16 | Time expressions | `numbers-time`, `days-months-seasons`, `time-clauses-lamma`, `daily-routine-vocab`, added: `lissa-duration-frequency-egy` | |
-| G17 | Coordination, connectors | `everyday-connectors`, `argument-connectors` | walla (or, in questions) against aw in `everyday-connectors` notes |
-| G18 | Adverbial subordination | `time-clauses-lamma`, `cause-and-consequence`, `bare-imperfect-uses` (purpose 3ashaan), `concession-and-opposition`, `msa-conditionals-concessive`, `msa-moods-in-writing` (li-, kay) | |
-| G19 | Relative clauses | `relative-illi`, `msa-connectives-reading`, added: `indefinite-relative-clauses` | Resumptive pronoun throughout |
-| G20 | Complement clauses, reported speech, indirect questions | `reported-speech-egy`, `msa-connectives-reading` (anna), `inna-and-sisters` | |
-| G21 | Conditionals | `real-conditionals-egy`, `hypothetical-conditionals-egy`, `msa-conditionals-concessive` | |
-| G22 | Voice and valency | `passive-it-egy`, `verb-forms-ii-to-x` (causative II/IV, reciprocal VI, middle VII, reflexive V/VIII), `msa-passive-and-participles`, added: `reflexive-and-reciprocal` | Valency is carried by the derived forms |
-| G23 | Mood | `msa-verb-moods-recognition`, `msa-moods-in-writing`, `modals-extended-egy` (ya reet), `occasion-formulas-egy` (optative formulas, added) | No evidentials (N/A) |
-| G24 | Non-finite forms | `bare-imperfect-uses` (no infinitive), `active-participles-egy`, `verbal-nouns-masdar`, `msa-passive-and-participles`, `hal-circumstantial` | No infinitive or converb (N/A); masdar and participles cover the role |
-| G25 | Information structure | `msa-sentence-types-reading` (VS against SV), `questions-egy` (in situ), `literary-msa-syntax`, added: `topic-comment-and-clefts` | |
-| G26 | Word formation | `roots-and-patterns`, `verb-forms-ii-to-x`, `verbal-nouns-masdar`, `word-building`, `comparatives-and-elatives`, added: `nisba-adjectives`, `collective-and-unit-nouns` | Root-and-pattern morphology; reduplication marginal (N/A as a system) |
-| G27 | Discourse particles | `spoken-fillers` (ya3ni, ba2a, maa, tab, khalaas), `everyday-connectors`, `hedging-and-nuance` | |
-| G28 | Ellipsis, cohesion, reference | `topic-comment-and-clefts` (spoken ellipsis: bare verb or participle answers, gapping after wi and bass, cross-sentence pronoun pick-up; resumptive reference), `written-cohesion`, `summarising-a-short-text`, `argument-connectors` | Spoken ellipsis added to `topic-comment-and-clefts` by the resolver |
-| G29 | Honorific and politeness morphology | N/A as morphology [I]: Arabic politeness is lexical. Covered by `polite-address-egy` (حضرتك), `polite-requests`, added: `names-titles-and-kunya` | |
-| G30 | Literary, archaic, formal-written grammar | `classical-arabic-recognition`, `literary-msa-syntax`, `formal-irab-production`, `quranic-echoes-recognition`, `literary-and-journalistic-register` | |
-
-### Pronunciation
-
-| # | Area | Covered by | Note |
-|---|---|---|---|
-| P1 | Segments and hard contrasts | `emphatic-consonants`, `pharyngeals-ain-ha`, `khaa-and-ghayn`, `qaf-jim-and-interdentals`, `learned-words-keep-qaf`, `msa-standard-sounds`, `gemination` | |
-| P2 | Stress, length, tone | `vowel-length`, `gemination`, `word-stress-egy`, added: `long-ee-oo-and-diphthongs` | No tone or pitch accent (N/A) |
-| P3 | Connected speech | `sun-and-moon-letters`, `connected-speech-egy`, `fast-speech-egy`, `script-dagger-alif-and-wasla` (wasla elision, added), `msa-reading-aloud-pausal` | |
-| P4 | Intonation | `question-intonation`, `expressive-intonation`, `prosody-for-precision` | |
-| P5 | Script–sound mapping, reading aloud | the 19 `script-` concepts (added: `script-dagger-alif-and-wasla`), `alphabet-and-spelling-aloud`, `msa-reading-aloud-pausal`, `msa-news-reading-aloud` | |
-| P6 | Regional accents (recognition) | `egyptian-regional-sounds`, `other-dialects-recognition`, `regional-accents` | |
-
-### Vocabulary
-
-| # | Area | Covered by | Note |
-|---|---|---|---|
-| V1 | Shared vocabulary ids (`can-do.md` §2) | All shared vocabulary, phrasing, register and pronunciation ids are present [V computed: set difference against `can-do.md` §2 is only the three example ids `ser-vs-estar`, `noun-class-m-wa`, `tma-markers`] | `numbers-0-to-100` added beside `numbers-time`, plus `big-numbers-ordinals-fractions` |
-| V2 | Cumulative lemma target per level | Map, § Vocabulary targets (~900 / 2,000 / 3,500 / 5,500 / 8,000+ / 11,000+); bands per track in §4.5 here | |
-| V3 | Word formation and collocation | `roots-and-patterns`, `word-building`, `verb-noun-collocations`, `synonym-precision` | |
-| V4 | Culture-bound vocabulary | `family-vocab` (paternal/maternal uncles and aunts), `food-drink-vocab`, `everyday-faith-formulas`, `religious-occasions-register`, `polite-address-egy`, `hospitality-insistence`, added: `occasion-formulas-egy`, `names-titles-and-kunya` | |
-
-### Register
-
-| # | Area | Covered by | Note |
-|---|---|---|---|
-| R1 | Address and politeness | `greetings-politeness`, `polite-address-egy`, `polite-requests`, `hospitality-insistence`, added: `names-titles-and-kunya` | No grammatical T/V; حضرتك plus titles |
-| R2 | Spoken vs written, online writing | `two-arabics-diglossia`, `informal-messages`, `arabizi-chat`, `writing-ammiya-or-fusha`, `online-tone-and-register` | Diglossia makes this the core register axis |
-| R3 | Varieties and code-switching | `two-arabics-diglossia`, `spoken-msa-on-tv`, `educated-spoken-arabic`, `register-switching`, `other-dialects-recognition`, `social-meaning-of-variation`, `pan-arab-dialect-mediation`, added: `code-switching-with-english` | |
-| R4 | Strong language and taboo | `strong-language-awareness` (C1, recognition only), added: `taboo-and-sensitive-topics` (A2) | |
-
-### Script and orthography
-
-| # | Area | Covered by | Note |
-|---|---|---|---|
-| S1 | Script track and reading gate | 19 `script-` concepts plus `alphabet-and-spelling-aloud`, including added `script-dagger-alif-and-wasla` (dagger alif, hamzat al-wasl); gate `script-reading-fluency` [V-doc `non-latin-foundation.md` §2.4]; added: `msa-spelling-rules` (B1 grammar, productive MSA spelling) | `msa-spelling-rules` is deliberately **not** a `script-` id, so it stays outside the A1 gate (the engine keys the gate on the prefix [V-doc `non-latin-foundation.md` §2]); re-filed as grammar so it counts and gates the formal-writing chain |
-| S2 | Typing and input | `script-keyboard-input`, `arabizi-chat` | |
-| S3 | Reading aids and fading | `script-harakat` (full, partial, none), transliteration fade at `script-reading-fluency`, track labels to B1 (map, § Reading aids) | |
-
-### Arabic-specific needs beyond the checklist
-
-Arabic needs these concepts whatever the checklist says; each is in the map:
-- **Diglossia as a design axis:** `two-arabics-diglossia`, `egy-msa-word-pairs`,
-  `writing-ammiya-or-fusha`, `spoken-msa-on-tv`, `educated-spoken-arabic`, `register-switching`.
-- **Root-and-pattern morphology:** `roots-and-patterns`, `verb-forms-ii-to-x`,
-  `verbal-nouns-masdar`, `word-building`, `weak-verbs-egy`, `comparatives-and-elatives`
-  (af3al), `nisba-adjectives`.
-- **Broken plurals, the dual and collective/unit nouns:** `plurals-sound-and-broken`,
-  `dual-forms`, `collective-and-unit-nouns`, `nonhuman-plural-agreement`.
-- **Construct state (idafa) and Egyptian analytic possession:** `idafa-construct`,
-  `bitaa3-possession`.
-- **Clitics written as one word:** `definite-article-il`, `sun-and-moon-letters`,
-  `prepositions-with-suffixes`, `possessive-suffixes-egy`, `object-suffixes-egy`,
-  `indirect-object-li` (the ma…sh circumfix wraps them all).
-- **MSA case and mood**, recognition first: `msa-case-endings-recognition`,
-  `msa-verb-moods-recognition`, then `msa-moods-in-writing`, `inna-and-sisters`,
-  `kaana-and-sisters`, `msa-adverbial-accusatives`, `formal-irab-production`.
-- **Egyptian sound correspondences:** `qaf-jim-and-interdentals`, `learned-words-keep-qaf`,
-  `long-ee-oo-and-diphthongs`, `script-egyptian-spelling`.
-- **Arabizi:** `arabizi-chat`, `online-comments-and-replies`.
-- **Unwritten and elided vowels:** `script-dagger-alif-and-wasla` (dagger alif, hamzat al-wasl),
-  `script-harakat`, `msa-reading-aloud-pausal`.
-- **Faith and occasion formulas used across religions:** `everyday-faith-formulas`,
-  `occasion-formulas-egy`, `religious-occasions-register`, `quranic-echoes-recognition`.
-- **Not needed** (checked and N/A): tones, classifiers, noun classes, evidentials, serial verbs,
-  honorific verb morphology, productive reduplication, ideophones as a class [I].
-
----
-
-## §2 Grammar and usage notes, per concept
+## Preamble
 
 **Mastery profiles** (added by the resolver, 9 December 2026). Okiri's mastery rule is correct
 answers on two different days, recognition and recall, and for grammar one productive use, with
 the lesson path and the feed path each able to meet it [V-doc `docs/curriculum-map.md` §8]. Every
-block's "Teach and test" line ends with its profile. The block's own "mastery =" clause sets the
+entry's "Teach and prove" field ends with its profile. The block's own "mastery =" clause sets the
 content and any stricter threshold; the profile says which items count and how the two days and
 the feed path work.
 
@@ -189,1790 +98,1699 @@ it. Arabizi input stays limited to chat-style tasks and the script track [V-doc
 `non-latin-foundation.md` §6.2]. Any A1 block that says "recall in Arabic script" means tiles or
 Say it before typing is proved.
 
-### A1
+## A1
 
-#### `nominal-sentences-egy` · A1 · grammar
+### `nominal-sentences-egy`
 - **Form:** subject + predicate with no verb "be" in the present: pronoun or noun + adjective, noun, participle or prepositional phrase. Negated with مش.
-- **Meaning and use:** identity, description and location in the present; the most frequent clause type in speech and print.
-- **Typical errors:** inserting a "be" word (en, es, pt-BR, fr learners reach for كان or a pronoun as copula); hi learners transfer है.
-- **Teach and test:** chunks first (ana + adjective, huwwa + noun), then contrast with كان in the past (A2); mastery = no inserted copula in free production across ten prompts. Mastery profile: G.
+- **Use:** identity, description and location in the present; the most frequent clause type in speech and print.
+- **Pitfalls:** inserting a "be" word (en, es, pt-BR, fr learners reach for كان or a pronoun as copula); hi learners transfer है.
+- **Teach and prove:** chunks first (ana + adjective, huwwa + noun), then contrast with كان in the past (A2); mastery = no inserted copula in free production across ten prompts. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `pronouns-egy` · A1 · grammar
+### `pronouns-egy`
 - **Form:** ana, inta, inti, huwwa, hiyya, i7na, intu, humma; no dual, no feminine plural in Egyptian.
-- **Meaning and use:** used for emphasis or contrast, since the verb already shows person (pro-drop); inta/inti marks the addressee's gender.
-- **Typical errors:** using inta to a woman (en, zh-Hans, hi learners with no gendered "you"); overusing pronouns before every verb (all).
-- **Teach and test:** scene cards with the addressee's gender set; mastery = correct inta/inti in 9 of 10 gender-cued prompts and no redundant subject pronoun in short answers. Mastery profile: G.
+- **Use:** used for emphasis or contrast, since the verb already shows person (pro-drop); inta/inti marks the addressee's gender.
+- **Pitfalls:** using inta to a woman (en, zh-Hans, hi learners with no gendered "you"); overusing pronouns before every verb (all).
+- **Teach and prove:** scene cards with the addressee's gender set; mastery = correct inta/inti in 9 of 10 gender-cued prompts and no redundant subject pronoun in short answers. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `noun-gender` · A1 · grammar
+### `noun-gender`
 - **Form:** masculine unmarked; feminine mostly with ة (-a); a few frequent feminines without it (body pairs, some places, sun, wind) and a few masculines in -a.
-- **Meaning and use:** drives agreement of adjectives, verbs, pronouns and demonstratives in both tracks.
-- **Typical errors:** es, pt-BR and fr learners assume their own language's gender for the same noun; zh-Hans and en learners skip agreement.
-- **Teach and test:** every noun card shows gender; masculine/feminine pairs for jobs (`jobs-vocab`); mastery = correct gender on 20 mixed nouns including five unmarked feminines. Mastery profile: G.
+- **Use:** drives agreement of adjectives, verbs, pronouns and demonstratives in both tracks.
+- **Pitfalls:** es, pt-BR and fr learners assume their own language's gender for the same noun; zh-Hans and en learners skip agreement.
+- **Teach and prove:** every noun card shows gender; masculine/feminine pairs for jobs (`jobs-vocab`); mastery = correct gender on 20 mixed nouns including five unmarked feminines. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `definite-article-il` · A1 · grammar
+### `definite-article-il`
 - **Form:** ال written on the noun; said il- in Egyptian, al- in MSA reading; assimilates before sun letters (`sun-and-moon-letters`). No indefinite article.
-- **Meaning and use:** definiteness; also generic reference ("bread in general" takes the article).
-- **Typical errors:** omitting it for generics (en, es); adding a word for "a" (fr, pt-BR, es); writing it as a separate word.
-- **Teach and test:** tap-to-split cards showing ال joined to the noun; mastery = article present or absent correctly in 15 noun phrases, and the article recognised inside joined print words. Mastery profile: G.
+- **Use:** definiteness; also generic reference ("bread in general" takes the article).
+- **Pitfalls:** omitting it for generics (en, es); adding a word for "a" (fr, pt-BR, es); writing it as a separate word.
+- **Teach and prove:** tap-to-split cards showing ال joined to the noun; mastery = article present or absent correctly in 15 noun phrases, and the article recognised inside joined print words. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `adjective-agreement` · A1 · grammar
+### `adjective-agreement`
 - **Form:** adjective after the noun, agreeing in gender, number and definiteness (ال on both or neither).
-- **Meaning and use:** the definiteness match separates a noun phrase from a sentence (noun with ال + adjective without ال is a nominal sentence).
-- **Typical errors:** adjective before noun (en, zh-Hans, hi); article on the noun only (all); missing feminine ة.
-- **Teach and test:** tile items building noun + adjective with and without ال; contrast item phrase vs sentence; mastery = three-way agreement correct in 8 of 10 productions. Mastery profile: G.
+- **Use:** the definiteness match separates a noun phrase from a sentence (noun with ال + adjective without ال is a nominal sentence).
+- **Pitfalls:** adjective before noun (en, zh-Hans, hi); article on the noun only (all); missing feminine ة.
+- **Teach and prove:** tile items building noun + adjective with and without ال; contrast item phrase vs sentence; mastery = three-way agreement correct in 8 of 10 productions. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `possessive-suffixes-egy` · A1 · grammar
+### `possessive-suffixes-egy`
 - **Form:** -i, -ak, -ik, -u, -ha, -na, -ku, -hum; after a vowel -ya, -k, -ki, -h; ة becomes -it- before a suffix.
-- **Meaning and use:** possession on nouns and the base of every other suffix set (prepositions, objects).
-- **Typical errors:** forgetting the -it- of ة (all); -ak/-ik mixed by addressee gender; using a separate word for "my".
-- **Teach and test:** paradigm tiles on three nouns (one with ة), Say it before typing is proved; listening discrimination -ak/-ik; mastery = correct suffix and ة handling in 10 of 12 items. Mastery profile: G.
+- **Use:** possession on nouns and the base of every other suffix set (prepositions, objects).
+- **Pitfalls:** forgetting the -it- of ة (all); -ak/-ik mixed by addressee gender; using a separate word for "my".
+- **Teach and prove:** paradigm tiles on three nouns (one with ة), Say it before typing is proved; listening discrimination -ak/-ik; mastery = correct suffix and ة handling in 10 of 12 items. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `idafa-construct` · A1 · grammar
+### `idafa-construct`
 - **Form:** noun + noun; only the last noun can take ال or a suffix; the first noun's ة is pronounced -it (Egyptian) / -at (MSA).
-- **Meaning and use:** "X of Y", compound names, addresses, signs (station names, street names); very frequent in MSA print.
-- **Typical errors:** putting ال on the first noun (all); inserting a word for "of" (en, es, fr, pt-BR); hi learners reverse the order (Y ka X).
-- **Teach and test:** sign-reading items and tile building; mastery = correct definiteness pattern in 10 constructs, including a ة first noun read with -it. Mastery profile: G.
+- **Use:** "X of Y", compound names, addresses, signs (station names, street names); very frequent in MSA print.
+- **Pitfalls:** putting ال on the first noun (all); inserting a word for "of" (en, es, fr, pt-BR); hi learners reverse the order (Y ka X).
+- **Teach and prove:** sign-reading items and tile building; mastery = correct definiteness pattern in 10 constructs, including a ة first noun read with -it. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `bitaa3-possession` · A1 · grammar
+### `bitaa3-possession`
 - **Form:** بتاع (m), بتاعة (f), بتوع (pl) after the possessed noun, with possessive suffixes; agrees with the possessed noun.
-- **Meaning and use:** the everyday Cairo alternative to suffixes and idafa, preferred with loanwords and long phrases; also "thing, whatsit" in speech. Absent from MSA.
-- **Typical errors:** agreement with the owner instead of the thing owned (es, pt-BR, fr transfer from "su/seu/son" logic is fine, but en learners guess); using it in MSA writing.
-- **Teach and test:** contrast cards suffix vs bitaa3 on the same noun; mastery = correct form and agreement in 8 of 10 and no bitaa3 in MSA-tagged items. Mastery profile: G.
+- **Use:** the everyday Cairo alternative to suffixes and idafa, preferred with loanwords and long phrases; also "thing, whatsit" in speech. Absent from MSA.
+- **Pitfalls:** agreement with the owner instead of the thing owned (es, pt-BR, fr transfer from "su/seu/son" logic is fine, but en learners guess); using it in MSA writing.
+- **Teach and prove:** contrast cards suffix vs bitaa3 on the same noun; mastery = correct form and agreement in 8 of 10 and no bitaa3 in MSA-tagged items. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `demonstratives-egy` · A1 · grammar
+### `demonstratives-egy`
 - **Form:** ده (m), دي (f), دول (pl), placed after a noun with ال, or alone as a pronoun.
-- **Meaning and use:** pointing in speech; one set for near and far in Egyptian (MSA's near/far split comes at A2).
-- **Typical errors:** placing ده before the noun (all, from MSA or own language); dropping ال on the noun.
-- **Teach and test:** picture-pointing items; contrast with MSA order at A2; mastery = postposed demonstrative with ال in 9 of 10. Mastery profile: G.
+- **Use:** pointing in speech; one set for near and far in Egyptian (MSA's near/far split comes at A2).
+- **Pitfalls:** placing ده before the noun (all, from MSA or own language); dropping ال on the noun.
+- **Teach and prove:** picture-pointing items; contrast with MSA order at A2; mastery = postposed demonstrative with ال in 9 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `plurals-sound-and-broken` · A1 · grammar
+### `plurals-sound-and-broken`
 - **Form:** sound masculine -iin (MSA -uun/-iin), sound feminine -aat, and broken plurals (internal patterns such as fu3uul, af3aal, fu3al).
-- **Meaning and use:** broken plurals are learnt per noun; sound plurals mostly for human masculine participles and feminines in ة.
-- **Typical errors:** applying -aat or -iin to every noun (all); es and fr learners add -s mentally and skip the plural.
-- **Teach and test:** every noun card carries its plural; pattern-family drills later (`roots-and-patterns`); mastery = recall of the plural for 30 high-frequency nouns. Mastery profile: G.
+- **Use:** broken plurals are learnt per noun; sound plurals mostly for human masculine participles and feminines in ة.
+- **Pitfalls:** applying -aat or -iin to every noun (all); es and fr learners add -s mentally and skip the plural.
+- **Teach and prove:** every noun card carries its plural; pattern-family drills later (`roots-and-patterns`); mastery = recall of the plural for 30 high-frequency nouns. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `prepositions-with-suffixes` · A1 · grammar
+### `prepositions-with-suffixes`
 - **Form:** في, على (3alee-), من (minn-), لـ (li-), مع (ma3aa-), عند (3and-) with possessive-type suffixes; stem changes before suffixes.
-- **Meaning and use:** location, possession (`having-3and-ma3a`), indirect objects; the clitic لـ and بـ join the next word in writing.
-- **Typical errors:** using the free pronoun after the preposition (all); missing the stem change (3ala → 3alee-).
-- **Teach and test:** paradigm cards for each preposition; mastery = correct stem + suffix in 10 of 12 items. Mastery profile: G.
+- **Use:** location, possession (`having-3and-ma3a`), indirect objects; the clitic لـ and بـ join the next word in writing.
+- **Pitfalls:** using the free pronoun after the preposition (all); missing the stem change (3ala → 3alee-).
+- **Teach and prove:** paradigm cards for each preposition; mastery = correct stem + suffix in 10 of 12 items. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `present-tense-egy` · A1 · grammar
+### `present-tense-egy`
 - **Form:** imperfect prefixes a-, ti-, yi-, ni- (with -i, -u endings) plus bi- (ba- for 1sg); written بـ / ب joined to the verb.
-- **Meaning and use:** bi- imperfect for ongoing and habitual action; the bare imperfect is a separate concept (`bare-imperfect-uses`).
-- **Typical errors:** dropping bi- (learners who know MSA); confusing ti- for "you (m)" and "she" (all).
-- **Teach and test:** person-marking tiles on three verbs; listening "who is doing it"; mastery = correct prefix/ending for all persons on a new regular verb. Mastery profile: G.
+- **Use:** bi- imperfect for ongoing and habitual action; the bare imperfect is a separate concept (`bare-imperfect-uses`).
+- **Pitfalls:** dropping bi- (learners who know MSA); confusing ti- for "you (m)" and "she" (all).
+- **Teach and prove:** person-marking tiles on three verbs; listening "who is doing it"; mastery = correct prefix/ending for all persons on a new regular verb. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `past-tense-egy` · A1 · grammar
+### `past-tense-egy`
 - **Form:** perfect suffixes -t (1sg, 2m), -ti (2f), -it (3f), -na, -tu, -u; stem from the citation form.
-- **Meaning and use:** completed actions; also the base form learners find in dictionaries.
-- **Typical errors:** -t for 3f (MSA -at heard as Egyptian -it is fine, but learners confuse -t "I/you" with -it "she"); dropping -u for "they".
-- **Teach and test:** paradigm on katab, shirib, raa7 (weak forms later); mastery = person correct on 10 of 12 in production, and 3f vs 1sg discriminated by ear. Mastery profile: G.
+- **Use:** completed actions; also the base form learners find in dictionaries.
+- **Pitfalls:** -t for 3f (MSA -at heard as Egyptian -it is fine, but learners confuse -t "I/you" with -it "she"); dropping -u for "they".
+- **Teach and prove:** paradigm on katab, shirib, raa7 (weak forms later); mastery = person correct on 10 of 12 in production, and 3f vs 1sg discriminated by ear. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `future-ha-egy` · A1 · grammar
+### `future-ha-egy`
 - **Form:** ha- (also written هـ or ح, heard as 7a-) + imperfect without bi-.
-- **Meaning and use:** plans and predictions; MSA sa-/sawfa recognised at A2.
-- **Typical errors:** keeping bi- after ha- (all); writing ح and هـ inconsistently (accepted, `script-egyptian-spelling`).
-- **Teach and test:** contrast bi- vs ha- on the same verb; mastery = ha- + bare imperfect in 9 of 10 future prompts. Mastery profile: G.
+- **Use:** plans and predictions; MSA sa-/sawfa recognised at A2.
+- **Pitfalls:** keeping bi- after ha- (all); writing ح and هـ inconsistently (accepted, `script-egyptian-spelling`).
+- **Teach and prove:** contrast bi- vs ha- on the same verb; mastery = ha- + bare imperfect in 9 of 10 future prompts. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `negation-mish-ma-sh` · A1 · grammar
+### `negation-mish-ma-sh`
 - **Form:** مش before nouns, adjectives, participles, the future and bi- verbs (in some uses); ما…ش as a circumfix around perfect and imperfect verbs, and around some prepositions (ma-3andii-sh).
-- **Meaning and use:** the two Egyptian negators; MSA lam/lan/laa/laysa come at A2–B2.
-- **Typical errors:** mish with perfect verbs (all); forgetting the final -sh; writing ما and ش apart.
-- **Teach and test:** sorting items "which negator"; mastery = correct negator choice in 10 of 12 mixed predicates. Mastery profile: G.
+- **Use:** the two Egyptian negators; MSA lam/lan/laa/laysa come at A2–B2.
+- **Pitfalls:** mish with perfect verbs (all); forgetting the final -sh; writing ما and ش apart.
+- **Teach and prove:** sorting items "which negator"; mastery = correct negator choice in 10 of 12 mixed predicates. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; Woidich 2006 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `questions-egy` · A1 · grammar
+### `questions-egy`
 - **Form:** إيه, مين, فين, إمتى, ليه, إزاي, كام, أنهي, usually left in place; yes/no by intonation; tags mish kida and walla eh.
-- **Meaning and use:** everyday questions; MSA fronted question words come at A2 (`msa-questions-reading`).
-- **Typical errors:** fronting every question word (en, es, fr, pt-BR); using MSA maadhaa in speech.
-- **Teach and test:** answer-slot items (where would the answer go); mastery = in-situ question word in 8 of 10 productions and correct word choice. Mastery profile: G.
+- **Use:** everyday questions; MSA fronted question words come at A2 (`msa-questions-reading`).
+- **Pitfalls:** fronting every question word (en, es, fr, pt-BR); using MSA maadhaa in speech.
+- **Teach and prove:** answer-slot items (where would the answer go); mastery = in-situ question word in 8 of 10 productions and correct word choice. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `having-3and-ma3a` · A1 · grammar
+### `having-3and-ma3a`
 - **Form:** 3and- + suffix (owning), ma3aa- + suffix (on you now), li- + suffix (relatives, what is owed); negated ma-…-sh; past with كان.
-- **Meaning and use:** Arabic has no verb "have"; the choice of preposition carries meaning.
-- **Typical errors:** looking for a verb (all); 3and for "I have the keys on me" (all).
-- **Teach and test:** three-way choice items with pictures; mastery = right preposition in 8 of 10, negation included. Mastery profile: G.
+- **Use:** Arabic has no verb "have"; the choice of preposition carries meaning.
+- **Pitfalls:** looking for a verb (all); 3and for "I have the keys on me" (all).
+- **Teach and prove:** three-way choice items with pictures; mastery = right preposition in 8 of 10, negation included. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `fiih-there-is` · A1 · grammar
+### `fiih-there-is`
 - **Form:** فيه (there is/are), مفيش (there is not), كان فيه (there was).
-- **Meaning and use:** existence and availability (shops, transport); also "is there…?" by intonation.
-- **Typical errors:** using a "be" word or 3and (es hay, fr il y a are fine as a frame); mish fiih instead of mafiish.
-- **Teach and test:** mafiish taught as a chunk first and explained later by `negation-mish-ma-sh` (prerequisite changed 9 December 2026); availability role plays (kiosk); mastery = correct fiih/mafiish/kaan fiih in 9 of 10. Mastery profile: G.
+- **Use:** existence and availability (shops, transport); also "is there…?" by intonation.
+- **Pitfalls:** using a "be" word or 3and (es hay, fr il y a are fine as a frame); mish fiih instead of mafiish.
+- **Teach and prove:** mafiish taught as a chunk first and explained later by `negation-mish-ma-sh` (prerequisite changed 9 December 2026); availability role plays (kiosk); mastery = correct fiih/mafiish/kaan fiih in 9 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `imperative-egy` · A1 · grammar
+### `imperative-egy`
 - **Form:** imperative stems with -i (f) and -u (pl), often with a prosthetic i-; the frequent irregular imperatives ta3aala, haat, khud, kul and iddi learnt as items; polite wrappers law samaHt, min faDlak.
-- **Meaning and use:** instructions, directions, offers (itfaDDal); softened with wrappers for strangers.
-- **Typical errors:** bare imperatives to strangers (all); masculine form to a woman.
-- **Teach and test:** addressee-gender cued prompts; mastery = correct gender/number form and a wrapper with strangers in 8 of 10. Mastery profile: G.
+- **Use:** instructions, directions, offers (itfaDDal); softened with wrappers for strangers.
+- **Pitfalls:** bare imperatives to strangers (all); masculine form to a woman.
+- **Teach and prove:** addressee-gender cued prompts; mastery = correct gender/number form and a wrapper with strangers in 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-
-#### `bare-imperfect-uses` · A1 · grammar
+### `bare-imperfect-uses`
 - **Form:** the imperfect stems (a-, ti-, yi-, ni-) without bi- after 3aayiz, mumkin, laazim and the other modals, after 3ashaan (purpose) and 2abl ma, in suggestions (yalla, khalliina) and wishes. Re-levelled from B1 on 9 December 2026.
-- **Meaning and use:** the Egyptian substitute for the infinitive and subjunctive; the bi-/bare contrast (habit or now against dependent verb) is core from the first lessons, because the A1 frames in `wanting-and-can-egy` need it.
-- **Typical errors:** bi- after modals (all, because the bi- form is learnt first); infinitive-like forms invented (en, es, fr, pt-BR look for an infinitive); hi learners transfer the -naa infinitive frame.
-- **Teach and test:** taught with `present-tense-egy` as a contrast pair: bi- or not sorting, then the frame chunks 3aayiz/mumkin/laazim + verb in Say it or tiles; mastery = 9 of 10 correct bi- or bare choices, plus one bare imperfect produced after a modal. Mastery profile: G.
+- **Use:** the Egyptian substitute for the infinitive and subjunctive; the bi-/bare contrast (habit or now against dependent verb) is core from the first lessons, because the A1 frames in `wanting-and-can-egy` need it.
+- **Pitfalls:** bi- after modals (all, because the bi- form is learnt first); infinitive-like forms invented (en, es, fr, pt-BR look for an infinitive); hi learners transfer the -naa infinitive frame.
+- **Teach and prove:** taught with `present-tense-egy` as a contrast pair: bi- or not sorting, then the frame chunks 3aayiz/mumkin/laazim + verb in Say it or tiles; mastery = 9 of 10 correct bi- or bare choices, plus one bare imperfect produced after a modal. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `wanting-and-can-egy` · A1 · grammar
+### `wanting-and-can-egy`
 - **Form:** عايز / عايزة / عايزين (participle) + noun or bare imperfect; ممكن + bare imperfect or noun; لازم + bare imperfect.
-- **Meaning and use:** wanting, asking permission and possibility, obligation; the most useful A1 frames for transactions.
-- **Typical errors:** agreement of 3aayiz with the speaker's gender missed (all); bi- after mumkin.
-- **Teach and test:** shop role plays; mastery = correct agreement and bare imperfect after the modal in 9 of 10. Mastery profile: G.
+- **Use:** wanting, asking permission and possibility, obligation; the most useful A1 frames for transactions.
+- **Pitfalls:** agreement of 3aayiz with the speaker's gender missed (all); bi- after mumkin.
+- **Teach and prove:** shop role plays; mastery = correct agreement and bare imperfect after the modal in 9 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `nisba-adjectives` · A1 · grammar
+### `nisba-adjectives`
 - **Form:** -i (m), -iyya (f), plural -iyyiin (Egyptian) / -iyyuun (MSA), sometimes a broken plural; ة of the base dropped.
-- **Meaning and use:** nationality and origin (masri), and many everyday adjectives from nouns (taHti, 3arabi); also forms the -iyya abstract nouns at B2 (`word-building`).
-- **Typical errors:** missing the feminine -iyya (all); es and pt-BR learners add their own nationality suffix.
-- **Teach and test:** introduce-yourself chunks first; then derive from five country names; mastery = correct m/f/pl for ten nisbas. Mastery profile: G.
+- **Use:** nationality and origin (masri), and many everyday adjectives from nouns (taHti, 3arabi); also forms the -iyya abstract nouns at B2 (`word-building`).
+- **Pitfalls:** missing the feminine -iyya (all); es and pt-BR learners add their own nationality suffix.
+- **Teach and prove:** introduce-yourself chunks first; then derive from five country names; mastery = correct m/f/pl for ten nisbas. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `quantifiers-egy` · A1 · grammar
+### `quantifiers-egy`
 - **Form:** kull + indefinite singular (every) or + definite (all of), ba3d (some of), shwayya, kitiir, kaam (+ singular noun).
-- **Meaning and use:** amounts in shops and daily talk; kitiir and shwayya also as adverbs.
-- **Typical errors:** kull + plural for "every" (all); kaam + plural noun (es, fr, pt-BR, en).
-- **Teach and test:** picture quantity items; mastery = correct definiteness after kull and singular after kaam in 8 of 10. Mastery profile: G.
+- **Use:** amounts in shops and daily talk; kitiir and shwayya also as adverbs.
+- **Pitfalls:** kull + plural for "every" (all); kaam + plural noun (es, fr, pt-BR, en).
+- **Teach and prove:** picture quantity items; mastery = correct definiteness after kull and singular after kaam in 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
+### `everyday-vocab`
+- **Form:** about 250 core lemmas for people, objects and daily life, Egyptian form first with the MSA word on tap where it differs; frequency band: Egyptian list ranks 1–500 (§4.5). Each entry carries: Arabic script with harakat (script track), transliteration (until faded), gender, plural (broken plural spelled out), root, track tag, the other-track equivalent, audio in Cairo speech.
+- **Use:** the situations of the map row: Core high-frequency words for people, objects and daily life, in their Egyptian forms, with the MSA word shown where it differs.
+- **Pitfalls:** learning only the MSA word from dictionaries (heritage and textbook learners); ignoring the plural.
+- **Teach and prove:** picture recognition, listening pick, then recall (Say it or joined tiles until `script-keyboard-input` is proved, typed Arabic after); mastery = recall plus correct plural for the first 150. Mastery profile: V.
+- **Sources:** CEFR (shared id); frequency list (docs/languages/ar.md §2) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `everyday-vocab` · A1 · vocabulary
-- **Scope and size:** about 250 core lemmas for people, objects and daily life, Egyptian form first with the MSA word on tap where it differs; frequency band: Egyptian list ranks 1–500 (§4.5).
-- **Each entry carries:** Arabic script with harakat (script track), transliteration (until faded), gender, plural (broken plural spelled out), root, track tag, the other-track equivalent, audio in Cairo speech.
-- **Typical errors:** learning only the MSA word from dictionaries (heritage and textbook learners); ignoring the plural.
-- **Teach and test:** picture recognition, listening pick, then recall (Say it or joined tiles until `script-keyboard-input` is proved, typed Arabic after); mastery = recall plus correct plural for the first 150. Mastery profile: V.
+### `numbers-0-to-100`
+- **Form:** Egyptian cardinals wa7id to miyya: the teens in -taashar, the tens in -iin, compounds units-first (wa7id w-3ishriin); Arabic-Indic digits alongside; MSA number words recognised in print only. The duals of time units (yomeen, sa3teen) are met as chunks here, and explain why two + noun is usually a dual; the dual itself is taught at A2 (`dual-forms`). Each entry carries: Egyptian form, digit in both systems, MSA form on tap; for 3–10 the short form used before nouns (talat, arba3) noted.
+- **Use:** the situations of the map row: Egyptian number forms (wa7id, itneen, talaata …, the -taashar teens, the tens), with Arabic-Indic digits; MSA number words recognised in print; the duals of time units (yomeen, sa3teen) are met as chunks, and the dual itself is taught at A2 (`dual-forms`).
+- **Pitfalls:** tens-first order (en, es, fr, pt-BR, zh-Hans; hi is units-first too, so positive transfer); MSA forms in speech.
+- **Teach and prove:** dictation of prices and phone numbers; mastery = 20 random numbers heard and written, 20 said, units-first order kept. Mastery profile: V.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `numbers-0-to-100` · A1 · vocabulary
-- **Scope and size:** Egyptian cardinals wa7id to miyya: the teens in -taashar, the tens in -iin, compounds units-first (wa7id w-3ishriin); Arabic-Indic digits alongside; MSA number words recognised in print only. The duals of time units (yomeen, sa3teen) are met as chunks here, and explain why two + noun is usually a dual; the dual itself is taught at A2 (`dual-forms`).
-- **Each entry carries:** Egyptian form, digit in both systems, MSA form on tap; for 3–10 the short form used before nouns (talat, arba3) noted.
-- **Typical errors:** tens-first order (en, es, fr, pt-BR, zh-Hans; hi is units-first too, so positive transfer); MSA forms in speech.
-- **Teach and test:** dictation of prices and phone numbers; mastery = 20 random numbers heard and written, 20 said, units-first order kept. Mastery profile: V.
+### `numbers-time`
+- **Form:** prices in gineeh and 2irsh, clock time with is-saa3a, wi-nuSS, wi-rub3, wi-tilt, illa, dates with month names (`days-months-seasons`); sa3teen and yomeen as chunks for two hours and two days. Each entry carries: the frame by label, digits in both systems, audio.
+- **Use:** the situations of the map row: Prices in pounds and piastres, telling the time with is-saa3a, wi-nuss and wi-rub3 and illa, and dates.
+- **Pitfalls:** "it is" before the time (all); confusing illa (to) and wi (past).
+- **Teach and prove:** clock and price-tag items; mastery = 10 times and 10 prices understood and produced. Mastery profile: V.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `numbers-time` · A1 · vocabulary
-- **Scope and size:** prices in gineeh and 2irsh, clock time with is-saa3a, wi-nuSS, wi-rub3, wi-tilt, illa, dates with month names (`days-months-seasons`); sa3teen and yomeen as chunks for two hours and two days.
-- **Each entry carries:** the frame by label, digits in both systems, audio.
-- **Typical errors:** "it is" before the time (all); confusing illa (to) and wi (past).
-- **Teach and test:** clock and price-tag items; mastery = 10 times and 10 prices understood and produced. Mastery profile: V.
+### `family-vocab`
+- **Form:** about 30 lemmas: parents, siblings, children, spouse, grandparents, and the four uncle/aunt words (3amm/3amma paternal, khaal/khaala maternal), cousins as "son of my 3amm" etc. Each entry carries: gender, plural, possessed forms (abuuya, akhuuya: the special stems of abb and akh), polite and child forms.
+- **Use:** the situations of the map row: Family words, including the separate words for uncles and aunts on the mother's and the father's side.
+- **Pitfalls:** one word for uncle (en, es, fr, pt-BR); hi learners have the paternal/maternal split (positive transfer: chacha/mama).
+- **Teach and prove:** family-tree items; mastery = paternal vs maternal choice correct in 8 of 10 and possessed forms of abb/akh produced. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `family-vocab` · A1 · vocabulary
-- **Scope and size:** about 30 lemmas: parents, siblings, children, spouse, grandparents, and the four uncle/aunt words (3amm/3amma paternal, khaal/khaala maternal), cousins as "son of my 3amm" etc.
-- **Each entry carries:** gender, plural, possessed forms (abuuya, akhuuya: the special stems of abb and akh), polite and child forms.
-- **Typical errors:** one word for uncle (en, es, fr, pt-BR); hi learners have the paternal/maternal split (positive transfer: chacha/mama).
-- **Teach and test:** family-tree items; mastery = paternal vs maternal choice correct in 8 of 10 and possessed forms of abb/akh produced. Mastery profile: V.
+### `food-drink-vocab`
+- **Form:** about 60 lemmas: everyday Egyptian dishes and staples (3eesh, fuul, Ta3miyya, koshari), drinks (shaay, 2ahwa, 3aSiir), and the MSA menu words. Each entry carries: track tag (menu MSA vs spoken Egyptian), collective/unit status where relevant (`collective-and-unit-nouns`), plural.
+- **Use:** the situations of the map row: Everyday Egyptian food and drink (ful, koshari, 3eesh for bread, shaay, ahwa) and the MSA menu words.
+- **Pitfalls:** MSA khubz for bread in speech; pronouncing ق in 2ahwa as q in Cairo speech.
+- **Teach and prove:** menu reading (MSA) plus ordering (Egyptian); mastery = 30 items recognised in print and 20 produced in speech. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `food-drink-vocab` · A1 · vocabulary
-- **Scope and size:** about 60 lemmas: everyday Egyptian dishes and staples (3eesh, fuul, Ta3miyya, koshari), drinks (shaay, 2ahwa, 3aSiir), and the MSA menu words.
-- **Each entry carries:** track tag (menu MSA vs spoken Egyptian), collective/unit status where relevant (`collective-and-unit-nouns`), plural.
-- **Typical errors:** MSA khubz for bread in speech; pronouncing ق in 2ahwa as q in Cairo speech.
-- **Teach and test:** menu reading (MSA) plus ordering (Egyptian); mastery = 30 items recognised in print and 20 produced in speech. Mastery profile: V.
+### `home-vocab`
+- **Form:** about 40 lemmas: rooms (2oDa, Saala, maTbakh, Hammaam), furniture, appliances (many loans). Each entry carries: gender, plural, loan origin where relevant.
+- **Use:** the situations of the map row: Rooms, furniture and everyday objects in a flat.
+- **Pitfalls:** MSA ghurfa in speech; plural of loans.
+- **Teach and prove:** picture labelling; mastery = 25 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `home-vocab` · A1 · vocabulary
-- **Scope and size:** about 40 lemmas: rooms (2oDa, Saala, maTbakh, Hammaam), furniture, appliances (many loans).
-- **Each entry carries:** gender, plural, loan origin where relevant.
-- **Typical errors:** MSA ghurfa in speech; plural of loans.
-- **Teach and test:** picture labelling; mastery = 25 recalled. Mastery profile: V.
+### `colors-vocab`
+- **Form:** basic colours in the af3al / fa3la / fu3l pattern (masculine, feminine, plural), plus loan colours (beej, bambi) that do not inflect. Each entry carries: all three forms; Egyptian feminine without final hamza (Hamra).
+- **Use:** the situations of the map row: Colour words and their masculine, feminine and plural forms.
+- **Pitfalls:** using the masculine for every noun (all); inflecting loan colours.
+- **Teach and prove:** agreement items with nouns of each gender; mastery = all three forms for eight colours. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `colors-vocab` · A1 · vocabulary
-- **Scope and size:** basic colours in the af3al / fa3la / fu3l pattern (masculine, feminine, plural), plus loan colours (beej, bambi) that do not inflect.
-- **Each entry carries:** all three forms; Egyptian feminine without final hamza (Hamra).
-- **Typical errors:** using the masculine for every noun (all); inflecting loan colours.
-- **Teach and test:** agreement items with nouns of each gender; mastery = all three forms for eight colours. Mastery profile: V.
+### `body-vocab`
+- **Form:** about 30 lemmas and the frame "my X hurts" (X + suffix + biywga3ni / waja3 by label). Each entry carries: gender (paired body parts are feminine), dual for pairs, plural.
+- **Use:** the situations of the map row: Body parts and saying where it hurts.
+- **Pitfalls:** masculine agreement with feminine paired parts (all).
+- **Teach and prove:** pharmacy role play; mastery = 20 parts plus the pain frame. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `body-vocab` · A1 · vocabulary
-- **Scope and size:** about 30 lemmas and the frame "my X hurts" (X + suffix + biywga3ni / waja3 by label).
-- **Each entry carries:** gender (paired body parts are feminine), dual for pairs, plural.
-- **Typical errors:** masculine agreement with feminine paired parts (all).
-- **Teach and test:** pharmacy role play; mastery = 20 parts plus the pain frame. Mastery profile: V.
+### `clothing-vocab`
+- **Form:** about 25 lemmas, many loans (bantaloon, 2amiiS with MSA qamiiS on tap, jakitta), sizes. Each entry carries: loan origin, plural, gender.
+- **Use:** the situations of the map row: Everyday clothes, with the loans Egyptians use.
+- **Pitfalls:** fr and en learners use the source-language pronunciation of loans.
+- **Teach and prove:** shop scene; mastery = 15 recalled with Egyptian pronunciation. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `clothing-vocab` · A1 · vocabulary
-- **Scope and size:** about 25 lemmas, many loans (bantaloon, 2amiiS with MSA qamiiS on tap, jakitta), sizes.
-- **Each entry carries:** loan origin, plural, gender.
-- **Typical errors:** fr and en learners use the source-language pronunciation of loans.
-- **Teach and test:** shop scene; mastery = 15 recalled with Egyptian pronunciation. Mastery profile: V.
+### `weather-vocab`
+- **Form:** about 15 lemmas: Harr, bard, shams, hawa, maTar, the frames "it is hot" (id-dunya Harr by label). Each entry carries: whether used as noun or adjective in the frame.
+- **Use:** the situations of the map row: Heat, cold, sun, wind and the rare rain.
+- **Pitfalls:** adding a subject "it" (en, fr).
+- **Teach and prove:** weather-icon items; mastery = 10 recalled in the frame. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `weather-vocab` · A1 · vocabulary
-- **Scope and size:** about 15 lemmas: Harr, bard, shams, hawa, maTar, the frames "it is hot" (id-dunya Harr by label).
-- **Each entry carries:** whether used as noun or adjective in the frame.
-- **Typical errors:** adding a subject "it" (en, fr).
-- **Teach and test:** weather-icon items; mastery = 10 recalled in the frame. Mastery profile: V.
+### `places-town-vocab`
+- **Form:** about 40 lemmas: street, square, metro station, pharmacy, mosque, church, market, kiosk, bank, hospital; many appear on MSA signs. Each entry carries: track (sign form vs spoken form where they differ), plural.
+- **Use:** the situations of the map row: Street, metro, pharmacy, mosque, church, market, kiosk and other public places.
+- **Pitfalls:** only the sign (MSA) form learnt; mispronouncing ق in place names.
+- **Teach and prove:** map items and sign reading; mastery = 25 recognised in print and 20 produced. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `places-town-vocab` · A1 · vocabulary
-- **Scope and size:** about 40 lemmas: street, square, metro station, pharmacy, mosque, church, market, kiosk, bank, hospital; many appear on MSA signs.
-- **Each entry carries:** track (sign form vs spoken form where they differ), plural.
-- **Typical errors:** only the sign (MSA) form learnt; mispronouncing ق in place names.
-- **Teach and test:** map items and sign reading; mastery = 25 recognised in print and 20 produced. Mastery profile: V.
+### `directions-vocab`
+- **Form:** yimiin, shimaal, 3ala Tuul, 2uddaam, wara, gamb, 2urayyib, b3iid, and the landmark style of Cairo directions. Each entry carries: whether it takes a suffix (gambi, 2uddaamak).
+- **Use:** the situations of the map row: Right, left, straight on, near and far, and landmarks as Cairenes give directions.
+- **Pitfalls:** shimaal heard as "north" (MSA meaning) instead of "left" (Egyptian); hi and en learners expect street names.
+- **Teach and prove:** route-following listening; mastery = a five-step route followed and given. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `directions-vocab` · A1 · vocabulary
-- **Scope and size:** yimiin, shimaal, 3ala Tuul, 2uddaam, wara, gamb, 2urayyib, b3iid, and the landmark style of Cairo directions.
-- **Each entry carries:** whether it takes a suffix (gambi, 2uddaamak).
-- **Typical errors:** shimaal heard as "north" (MSA meaning) instead of "left" (Egyptian); hi and en learners expect street names.
-- **Teach and test:** route-following listening; mastery = a five-step route followed and given. Mastery profile: V.
+### `jobs-vocab`
+- **Form:** about 30 jobs, each with its feminine (mostly ة) and plural. Each entry carries: m/f/pl, the title used in address where one exists (`names-titles-and-kunya`).
+- **Use:** the situations of the map row: Common jobs and their feminine forms.
+- **Pitfalls:** masculine for women (all).
+- **Teach and prove:** introduce-yourself items; mastery = m/f/pl for 15 jobs. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `jobs-vocab` · A1 · vocabulary
-- **Scope and size:** about 30 jobs, each with its feminine (mostly ة) and plural.
-- **Each entry carries:** m/f/pl, the title used in address where one exists (`names-titles-and-kunya`).
-- **Typical errors:** masculine for women (all).
-- **Teach and test:** introduce-yourself items; mastery = m/f/pl for 15 jobs. Mastery profile: V.
+### `days-months-seasons`
+- **Form:** days (il-7add to is-sabt), the European-derived months used in Egypt (yanaayir…), seasons; Levantine month names and Hijri months recognised. Each entry carries: the day–number link (it-tneen, it-talaat), the Hijri name for Ramadan and the Eids.
+- **Use:** the situations of the map row: Days of the week, the month names used in Egypt (the European-derived names; the Levantine names and Hijri months recognised) and seasons.
+- **Pitfalls:** expecting the week to start Monday; confusing il-7add (Sunday) with "one".
+- **Teach and prove:** calendar items; mastery = all days and months recognised and produced. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `days-months-seasons` · A1 · vocabulary
-- **Scope and size:** days (il-7add to is-sabt), the European-derived months used in Egypt (yanaayir…), seasons; Levantine month names and Hijri months recognised.
-- **Each entry carries:** the day–number link (it-tneen, it-talaat), the Hijri name for Ramadan and the Eids.
-- **Typical errors:** expecting the week to start Monday; confusing il-7add (Sunday) with "one".
-- **Teach and test:** calendar items; mastery = all days and months recognised and produced. Mastery profile: V.
+### `common-adjectives`
+- **Form:** about 60 adjectives with opposites (kwayyis/wiHish, kibiir/Sughayyar), with m/f/pl forms. Each entry carries: all forms including broken plurals (kubaar), the elative (`comparatives-and-elatives`).
+- **Use:** the situations of the map row: Frequent describing words and their opposites.
+- **Pitfalls:** masculine only (all); MSA jayyid in speech.
+- **Teach and prove:** opposite pairs, agreement items; mastery = 40 adjectives with correct agreement. Mastery profile: V.
+- **Sources:** CEFR (shared id); frequency list [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `common-adjectives` · A1 · vocabulary
-- **Scope and size:** about 60 adjectives with opposites (kwayyis/wiHish, kibiir/Sughayyar), with m/f/pl forms.
-- **Each entry carries:** all forms including broken plurals (kubaar), the elative (`comparatives-and-elatives`).
-- **Typical errors:** masculine only (all); MSA jayyid in speech.
-- **Teach and test:** opposite pairs, agreement items; mastery = 40 adjectives with correct agreement. Mastery profile: V.
+### `common-verbs`
+- **Form:** the 80 most frequent Egyptian verbs, each learnt as a past/present pair (raa7/yiruu7, 3amal/yi3mil) with its stem vowel. Each entry carries: both stems, root, verb form (I–X), weak-letter flag, masdar on tap.
+- **Use:** the situations of the map row: The most frequent verbs, learnt by their past and present stems.
+- **Pitfalls:** guessing the imperfect vowel (all); using MSA citation (3sg perfect) as an infinitive.
+- **Teach and prove:** pair recall; mastery = both stems for 50 verbs. Mastery profile: V.
+- **Sources:** CEFR (shared id); frequency list [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `common-verbs` · A1 · vocabulary
-- **Scope and size:** the 80 most frequent Egyptian verbs, each learnt as a past/present pair (raa7/yiruu7, 3amal/yi3mil) with its stem vowel.
-- **Each entry carries:** both stems, root, verb form (I–X), weak-letter flag, masdar on tap.
-- **Typical errors:** guessing the imperfect vowel (all); using MSA citation (3sg perfect) as an infinitive.
-- **Teach and test:** pair recall; mastery = both stems for 50 verbs. Mastery profile: V.
+### `signs-and-print-vocab-msa`
+- **Form:** about 80 MSA print words: dukhuul, khuruug, maftuuH, mughlaq, mamnuu3, idfa3, isHab, menu headings, price words; read, not spoken. Each entry carries: MSA form, Egyptian spoken equivalent, a photo-style context label.
+- **Use:** the situations of the map row: The MSA words of public print: entrance, exit, open, closed, no entry, pull, push, prices and menu headings; read, not spoken.
+- **Pitfalls:** reading them with Egyptian vowels (accepted) or not recognising them without harakat.
+- **Teach and prove:** sign recognition without harakat after the gate; mastery = 60 of 80 recognised unvowelled. Mastery profile: V.
+- **Sources:** Street print (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `signs-and-print-vocab-msa` · A1 · vocabulary
-- **Scope and size:** about 80 MSA print words: dukhuul, khuruug, maftuuH, mughlaq, mamnuu3, idfa3, isHab, menu headings, price words; read, not spoken.
-- **Each entry carries:** MSA form, Egyptian spoken equivalent, a photo-style context label.
-- **Typical errors:** reading them with Egyptian vowels (accepted) or not recognising them without harakat.
-- **Teach and test:** sign recognition without harakat after the gate; mastery = 60 of 80 recognised unvowelled. Mastery profile: V.
+### `script-arabic-basics`
+- **Form:** abjad vs alphabet: consonants and long vowels written, short vowels optional; joined letters; no capitals.
+- **Use:** the map row: Arabic is an abjad written right to left in joined letters: consonants and long vowels are letters, short vowels are optional marks, and there are no capital letters.
+- **Pitfalls:** expecting every vowel to be written and reading unvowelled words letter by letter (all, esp. en, es, pt-BR, fr); hi learners expect an inherent vowel as in Devanagari; zh-Hans learners expect one symbol per syllable.
+- **Teach and prove:** one explainer card, then real-word reading in set 1; mastery = learner explains why a word can be read two ways (multiple choice). Mastery profile: S. Scoring: recognition items only (no audio scoring); the concept is proved by later letter concepts. Minimal-pair families: word-shape cards showing the same root with and without harakat (by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-arabic-basics` · A1 · pronunciation
-- **Contrast:** abjad vs alphabet: consonants and long vowels written, short vowels optional; joined letters; no capitals.
-- **Scoring:** recognition items only (no audio scoring); the concept is proved by later letter concepts.
-- **Families:** word-shape cards showing the same root with and without harakat (by label).
-- **Teach and test:** one explainer card, then real-word reading in set 1; mastery = learner explains why a word can be read two ways (multiple choice). Mastery profile: S.
+### `script-reading-direction`
+- **Form:** right-to-left Arabic, left-to-right digits and Latin inside it.
+- **Use:** the map row: Lines, pages and books run right to left; digits and Latin words inside Arabic text run left to right, so a mixed line is read in both directions.
+- **Pitfalls:** reading digits inside an Arabic line right to left (all); losing the place when a Latin brand name or price breaks the line (all); assuming a book opens from the left (all except heritage learners).
+- **Teach and prove:** order-tapping items; mastery = 10 mixed lines tapped in the right order. Mastery profile: S. Scoring: tap-in-reading-order items; no audio. Minimal-pair families: mixed lines with prices and brand names. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Unicode bidirectional algorithm, UAX 9 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-reading-direction` · A1 · pronunciation
-- **Contrast:** right-to-left Arabic, left-to-right digits and Latin inside it.
-- **Scoring:** tap-in-reading-order items; no audio.
-- **Families:** mixed lines with prices and brand names.
-- **Teach and test:** order-tapping items; mastery = 10 mixed lines tapped in the right order. Mastery profile: S.
+### `script-letters-set-1`
+- **Form:** ا ل م ن ي و ه ر ب ت in all positions.
+- **Use:** the map row: The ten most frequent letters first (ا ل م ن ي و ه ر ب ت), each met in a real word in the first lesson.
+- **Pitfalls:** confusing ن ي ب ت in medial position, where only the dots differ (all); reading ه as a vowel ending (en, fr); hearing ر as the learner's own r (uvular for fr, approximant for en).
+- **Teach and prove:** `confusable` and `build` cards [V-doc `non-latin-foundation.md` §2]; mastery = two clean recognition proofs per letter. Mastery profile: S. Scoring: letter-to-sound and sound-to-letter recognition; transcript scoring of read-aloud words. Minimal-pair families: real two- and three-letter words from these letters. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Letter frequency (judgement; recount on the corpus in docs/languages/ar.md §2) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-letters-set-1` · A1 · pronunciation
-- **Contrast:** ا ل م ن ي و ه ر ب ت in all positions.
-- **Scoring:** letter-to-sound and sound-to-letter recognition; transcript scoring of read-aloud words.
-- **Families:** real two- and three-letter words from these letters.
-- **Teach and test:** `confusable` and `build` cards [V-doc `non-latin-foundation.md` §2]; mastery = two clean recognition proofs per letter. Mastery profile: S.
+### `script-letters-set-2`
+- **Form:** ك س ع د ف ق ح ج; first sounds English lacks (ع ح).
+- **Use:** the map row: ك س ع د ف ق ح ج, including the first two sounds English lacks (ع and ح).
+- **Pitfalls:** ع read as a vowel or skipped (all, esp. en, zh-Hans, pt-BR); ح merged with ه (all); ق given its Cairo value in MSA words or its MSA value in Egyptian words (all); ج read as English j in Egyptian words.
+- **Teach and prove:** as set 1; mastery = two recognition proofs per letter. Mastery profile: S. Scoring: recognition; ع/ح sounds scored only weakly by transcript. Minimal-pair families: set-2 letters against set-1 look-alikes. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Letter frequency (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-letters-set-2` · A1 · pronunciation
-- **Contrast:** ك س ع د ف ق ح ج; first sounds English lacks (ع ح).
-- **Scoring:** recognition; ع/ح sounds scored only weakly by transcript.
-- **Families:** set-2 letters against set-1 look-alikes.
-- **Teach and test:** as set 1; mastery = two recognition proofs per letter. Mastery profile: S.
+### `script-letters-set-3`
+- **Form:** ش ص خ ط ز ث ذ ض غ ظ ء; emphatic vs plain partners.
+- **Use:** the map row: The less frequent letters ش ص خ ط ز ث ذ ض غ ظ and the hamza ء, with each emphatic taught against its plain partner.
+- **Pitfalls:** emphatics read as their plain partners (all); ث ذ read as t d or s z in MSA reading (es, fr, pt-BR, zh-Hans); خ and غ confused with ح and ر (en, zh-Hans).
+- **Teach and prove:** as set 1; mastery = two recognition proofs per letter. Mastery profile: S. Scoring: recognition; emphatics weakly by transcript. Minimal-pair families: ص/س, ط/ت, ض/د, ظ/ز pairs. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Letter frequency (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-letters-set-3` · A1 · pronunciation
-- **Contrast:** ش ص خ ط ز ث ذ ض غ ظ ء; emphatic vs plain partners.
-- **Scoring:** recognition; emphatics weakly by transcript.
-- **Families:** ص/س, ط/ت, ض/د, ظ/ز pairs.
-- **Teach and test:** as set 1; mastery = two recognition proofs per letter. Mastery profile: S.
+### `script-dot-families`
+- **Form:** same base shape, different dots (ب ت ث ن ي; ج ح خ; د ذ; ر ز; س ش; ص ض; ط ظ; ع غ; ف ق).
+- **Use:** the map row: One base shape carries different letters by the number and place of dots (ب ت ث ن ي, ج ح خ, د ذ, ر ز, س ش, ص ض, ط ظ, ع غ, ف ق); the main look-alike set for reading.
+- **Pitfalls:** miscounting dots (two against three) in ت/ث and ش/س (all); forgetting that ي loses its dots in some fonts at word end as ى (all); ف and ق confused in final form (all).
+- **Teach and prove:** `confusable` cards; mastery = 90% across 30 mixed items. Mastery profile: S. Scoring: tap-to-place dots; pick the letter. Minimal-pair families: the nine families listed. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Confusability sets (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-dot-families` · A1 · pronunciation
-- **Contrast:** same base shape, different dots (ب ت ث ن ي; ج ح خ; د ذ; ر ز; س ش; ص ض; ط ظ; ع غ; ف ق).
-- **Scoring:** tap-to-place dots; pick the letter.
-- **Families:** the nine families listed.
-- **Teach and test:** `confusable` cards; mastery = 90% across 30 mixed items. Mastery profile: S.
+### `script-positional-forms`
+- **Form:** isolated, initial, medial, final shapes; large changes for ه ع غ ك ي.
+- **Use:** the map row: Each letter has isolated, initial, medial and final shapes; a few change a lot (ه ع غ ك ي), most only gain or lose a tail.
+- **Pitfalls:** not recognising medial ه and ع as the same letters (all); reading the final ي and ى as two letters (all); expecting space between letters of one word (all).
+- **Teach and prove:** build words from tiles that re-render joined [V-doc `languages/ar.md` §E.4]; mastery = 90% shape identification. Mastery profile: S. Scoring: match-the-shape and `build` items. Minimal-pair families: one letter across four positions in real words. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Unicode Arabic shaping [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-positional-forms` · A1 · pronunciation
-- **Contrast:** isolated, initial, medial, final shapes; large changes for ه ع غ ك ي.
-- **Scoring:** match-the-shape and `build` items.
-- **Families:** one letter across four positions in real words.
-- **Teach and test:** build words from tiles that re-render joined [V-doc `languages/ar.md` §E.4]; mastery = 90% shape identification. Mastery profile: S.
+### `script-non-joining-letters`
+- **Form:** ا د ذ ر ز و (and ة ء) do not join forward; gaps inside a word vs spaces between words.
+- **Use:** the map row: ا د ذ ر ز و (and ة and ء) never join the next letter, so words break into pieces; learners must tell gaps inside a word from spaces between words.
+- **Pitfalls:** taking the gap after ا د ذ ر ز و as a word boundary (all); trying to join the next letter when writing (all).
+- **Teach and prove:** count-the-words items; mastery = 10 lines segmented correctly. Mastery profile: S. Scoring: word-boundary tapping. Minimal-pair families: words with two or three breaks. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Unicode Arabic shaping [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-non-joining-letters` · A1 · pronunciation
-- **Contrast:** ا د ذ ر ز و (and ة ء) do not join forward; gaps inside a word vs spaces between words.
-- **Scoring:** word-boundary tapping.
-- **Families:** words with two or three breaks.
-- **Teach and test:** count-the-words items; mastery = 10 lines segmented correctly. Mastery profile: S.
+### `script-long-vowels`
+- **Form:** ا و ي as aa uu ii and as consonants w y; ى at word end; long aa is usually written with ا, and the dagger-alif words are the exception (`script-dagger-alif-and-wasla`).
+- **Use:** the map row: ا و ي as the long vowels aa, uu, ii, the same و and ي as the consonants w and y, and alif maqsura ى at the end of words; long aa is usually written with ا, and the frequent exceptions are taught in `script-dagger-alif-and-wasla`.
+- **Pitfalls:** reading و and ي as vowels when they are consonants w and y, or the reverse (all); reading ى as ii instead of aa at word end (all); treating every long aa as written with ا (all).
+- **Teach and prove:** sound-to-spelling items; mastery = long vowels written in dictation of 10 words. Mastery profile: S. Scoring: read-aloud transcript can catch wrong vowel quality only when it changes the word. Minimal-pair families: short/long pairs (`vowel-length`). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-long-vowels` · A1 · pronunciation
-- **Contrast:** ا و ي as aa uu ii and as consonants w y; ى at word end; long aa is usually written with ا, and the dagger-alif words are the exception (`script-dagger-alif-and-wasla`).
-- **Scoring:** read-aloud transcript can catch wrong vowel quality only when it changes the word.
-- **Families:** short/long pairs (`vowel-length`).
-- **Teach and test:** sound-to-spelling items; mastery = long vowels written in dictation of 10 words. Mastery profile: S.
+### `script-harakat`
+- **Form:** fatha, kasra, damma, sukun.
+- **Use:** the map row: Fatha, kasra and damma for short a, i and u, and sukun for no vowel; shown as a reading aid during the script track and faded with mastery.
+- **Pitfalls:** pronouncing sukun as a vowel (all); confusing kasra under a letter with a dot (all); stressing the word where the haraka sits (es, pt-BR, fr).
+- **Teach and prove:** full vocalisation in the script track, fading (map § Reading aids); mastery = 90% mark placement on 20 words. Mastery profile: S. Scoring: tap-to-place marks; reading vowelled words aloud. Minimal-pair families: one consonant skeleton read with different harakat. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-harakat` · A1 · pronunciation
-- **Contrast:** fatha, kasra, damma, sukun.
-- **Scoring:** tap-to-place marks; reading vowelled words aloud.
-- **Families:** one consonant skeleton read with different harakat.
-- **Teach and test:** full vocalisation in the script track, fading (map § Reading aids); mastery = 90% mark placement on 20 words. Mastery profile: S.
+### `script-shadda-tanwin`
+- **Form:** shadda (doubling) and tanwin -an -in -un; tanwin alif in fixed words (shukran, ahlan, jiddan).
+- **Use:** the map row: Shadda marks a doubled consonant, which changes meaning; tanwin marks -an, -in and -un, met in MSA and in fixed everyday words such as shukran and ahlan.
+- **Pitfalls:** ignoring shadda and so reading a different verb form (all, esp. en, zh-Hans, which have no consonant length); pronouncing tanwin in pausal reading and in Egyptian words (all).
+- **Teach and prove:** placement and reading; mastery = shadda placed in 9 of 10 known words. Mastery profile: S. Scoring: placement items; shadda audible through `gemination`. Minimal-pair families: doubled/undoubled verb pairs (darasa/darrasa by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-shadda-tanwin` · A1 · pronunciation
-- **Contrast:** shadda (doubling) and tanwin -an -in -un; tanwin alif in fixed words (shukran, ahlan, jiddan).
-- **Scoring:** placement items; shadda audible through `gemination`.
-- **Families:** doubled/undoubled verb pairs (darasa/darrasa by label).
-- **Teach and test:** placement and reading; mastery = shadda placed in 9 of 10 known words. Mastery profile: S.
+### `script-hamza-seats`
+- **Form:** hamza on alif (أ إ), waw (ؤ), ya (ئ), on the line (ء), madda (آ).
+- **Use:** the map row: The glottal stop hamza written on alif, waw, ya or the line, and alif madda; read at A1, with the hamza often left off in everyday writing (accepted).
+- **Pitfalls:** reading the seat letter (و, ي) as a vowel or consonant instead of the hamza (all); treating أ and ا as different words in search and typing (all; dropped hamza is accepted).
+- **Teach and prove:** read and match; dropped hamza in answers accepted with a note; mastery = recognition of all seats. Mastery profile: S. Scoring: recognition only at A1; productive seat rules at B1 (`msa-spelling-rules`). Minimal-pair families: common words with each seat. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-hamza-seats` · A1 · pronunciation
-- **Contrast:** hamza on alif (أ إ), waw (ؤ), ya (ئ), on the line (ء), madda (آ).
-- **Scoring:** recognition only at A1; productive seat rules at B1 (`msa-spelling-rules`).
-- **Families:** common words with each seat.
-- **Teach and test:** read and match; dropped hamza in answers accepted with a note; mastery = recognition of all seats. Mastery profile: S.
+### `script-dagger-alif-and-wasla`
+- **Form:** written against said: the dagger alif (unwritten long aa) in a fixed handful of very frequent words (هذا, هذه, ذلك, لكن, الله, هؤلاء as labels), and hamzat al-wasl, whose vowel is said only at the start of an utterance and drops after a preceding word (the article ال; ابن, اسم, اثنان; Forms VII–X, their verbal nouns and many imperatives), against hamzat al-qat' (أ إ), which is always said. Added 9 December 2026 (resolver pass).
+- **Use:** the map row: The long aa that is not written with ا in a few very frequent words (dagger alif, a small superscript alif in vowelled text: هذا, هذه, ذلك, لكن, الله, هؤلاء as labels), and hamzat al-wasl (ٱ): the vowel of the article and the initial i- of ابن, اسم, اثنان, of Forms VII–X and their verbal nouns and of many imperatives drops after a preceding word, unlike hamzat al-qat' (أ إ), which is always said.
+- **Pitfalls:** reading هذا as hadha with a short a, and لكن as lakin with a short a (all, since the spelling hides the long vowel); saying the article vowel after wa- and fi (all); dropping the hamza of أ (hamzat al-qat') by analogy.
+- **Teach and prove:** shown with the small alif and the wasla sign in fully vowelled text during the script track, then without; listening pick and read-aloud of short phrases; mastery = 9 of 10 dagger-alif words read with long aa, and wasla vs qat' sorted correctly in 9 of 10. Mastery profile: S. Scoring: recognition and read-aloud: a transcript sees a missing long aa only when it makes another word; the wasla elision is not visible in a transcript (audio scoring later). Interim evidence is listening and read-aloud matching. Minimal-pair families: the dagger-alif words by label; wasla words after a particle (wa-, fi, bi-) against the same words utterance-first; وصل and قطع pairs by label (اسم against أسماء). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
+### `script-special-shapes`
+- **Form:** ة (-a, -it/-at in construct), ى (final alif), the obligatory لا ligature.
+- **Use:** the map row: ة (the feminine ending said -a, or -it before a following noun or suffix), ى at the end of a word, and the required ligature لا.
+- **Pitfalls:** reading ة as h or t everywhere instead of -a and -it/-at in construct (all); reading ى as ii (all); writing ل + ا without the لا ligature by hand (all).
+- **Teach and prove:** reading items; mastery = ة read correctly in isolation and construct in 9 of 10. Mastery profile: S. Scoring: recognition and reading of construct forms. Minimal-pair families: ة words alone and in idafa. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Unicode Arabic shaping [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-dagger-alif-and-wasla` · A1 · pronunciation
-- **Contrast:** written against said: the dagger alif (unwritten long aa) in a fixed handful of very frequent words (هذا, هذه, ذلك, لكن, الله, هؤلاء as labels), and hamzat al-wasl, whose vowel is said only at the start of an utterance and drops after a preceding word (the article ال; ابن, اسم, اثنان; Forms VII–X, their verbal nouns and many imperatives), against hamzat al-qat' (أ إ), which is always said. Added 9 December 2026 (resolver pass).
-- **Scoring:** recognition and read-aloud: a transcript sees a missing long aa only when it makes another word; the wasla elision is not visible in a transcript (audio scoring later). Interim evidence is listening and read-aloud matching.
-- **Families:** the dagger-alif words by label; wasla words after a particle (wa-, fi, bi-) against the same words utterance-first; وصل and قطع pairs by label (اسم against أسماء).
-- **Typical errors:** reading هذا as hadha with a short a, and لكن as lakin with a short a (all, since the spelling hides the long vowel); saying the article vowel after wa- and fi (all); dropping the hamza of أ (hamzat al-qat') by analogy.
-- **Teach and test:** shown with the small alif and the wasla sign in fully vowelled text during the script track, then without; listening pick and read-aloud of short phrases; mastery = 9 of 10 dagger-alif words read with long aa, and wasla vs qat' sorted correctly in 9 of 10. Mastery profile: S.
+### `script-egyptian-spelling`
+- **Form:** same letters, Cairo sounds (ق as 2, ج as g, ث/ذ as t/s, d/z); colloquial spellings without a standard (ده/دا, إيه/ايه).
+- **Use:** the map row: Egyptian is written with the same letters but read with Cairo sounds (ق often a glottal stop, ج as g, ث and ذ as t, s, d or z); colloquial spelling has no fixed standard, so common variants are shown and accepted.
+- **Pitfalls:** reading Egyptian captions with MSA values (ق as q, ج as j) (all, esp. learners with MSA classroom background); marking variant spellings as errors (all).
+- **Teach and prove:** reveal cards; mastery = 10 Egyptian caption words read with Cairo values. Mastery profile: S. Scoring: reading Egyptian captions aloud scored against Cairo pronunciation; variant spellings accepted. Minimal-pair families: caption words with each correspondence. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Hinds & Badawi 1986 [I]; Woidich 2006 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-special-shapes` · A1 · pronunciation
-- **Contrast:** ة (-a, -it/-at in construct), ى (final alif), the obligatory لا ligature.
-- **Scoring:** recognition and reading of construct forms.
-- **Families:** ة words alone and in idafa.
-- **Teach and test:** reading items; mastery = ة read correctly in isolation and construct in 9 of 10. Mastery profile: S.
+### `script-eastern-digits`
+- **Form:** ٠–٩ against 0–9; look-alikes ٥ (5) vs 0, ٠ (0) as a dot, ٦ vs 7 shapes.
+- **Use:** the map row: The digits ٠١٢٣٤٥٦٧٨٩, used in Egypt on prices, number plates, buses and forms alongside 0 to 9; numbers are read left to right.
+- **Pitfalls:** confusing ٥ (5) with 0 and ٠ (0) with a dot (all); confusing ٦ (6) and ٧ (7) and ٢ (2) and ٣ (3) by shape (all); reading multi-digit numbers right to left (all).
+- **Teach and prove:** match and dictation; mastery = 20 multi-digit numbers read. Mastery profile: S. Scoring: recognition and typing. Minimal-pair families: prices, plates, phone numbers. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Unicode Arabic-Indic digits [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-egyptian-spelling` · A1 · pronunciation
-- **Contrast:** same letters, Cairo sounds (ق as 2, ج as g, ث/ذ as t/s, d/z); colloquial spellings without a standard (ده/دا, إيه/ايه).
-- **Scoring:** reading Egyptian captions aloud scored against Cairo pronunciation; variant spellings accepted.
-- **Families:** caption words with each correspondence.
-- **Teach and test:** reveal cards; mastery = 10 Egyptian caption words read with Cairo values. Mastery profile: S.
+### `script-handwriting-strokes`
+- **Form:** right-to-left strokes, body first, dots and marks last.
+- **Use:** the map row: Tracing each letter right to left, body first and dots and marks last, then joined forms in short words; practised by finger tracing.
+- **Pitfalls:** writing letters left to right (all); adding dots before the body (all); joining non-joining letters forward (all).
+- **Teach and prove:** tracing; mastery = each traced letter within tolerance twice. Mastery profile: S. Scoring: finger tracing against authored medians [V-doc `languages/ar.md` §E.6]. Minimal-pair families: 28 isolated letters; joins for the 12 most frequent. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** School primers [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-eastern-digits` · A1 · pronunciation
-- **Contrast:** ٠–٩ against 0–9; look-alikes ٥ (5) vs 0, ٠ (0) as a dot, ٦ vs 7 shapes.
-- **Scoring:** recognition and typing.
-- **Families:** prices, plates, phone numbers.
-- **Teach and test:** match and dictation; mastery = 20 multi-digit numbers read. Mastery profile: S.
+### `script-keyboard-input`
+- **Form:** the iOS Arabic layout; automatic joining; Arabizi in chat tasks.
+- **Use:** the map row: The iOS Arabic keyboard (the system joins letters automatically), harakat optional; Arabizi accepted in chat-style tasks.
+- **Pitfalls:** looking for positional forms on the keyboard (all); typing ة as ه or ى as ي (accepted with a note); switching keyboards mid-word for digits (all).
+- **Teach and prove:** short typing items; mastery = 10 words typed correctly. Mastery profile: S. Scoring: typed answers normalised (map, grading note 3; `languages/ar.md` §E.3). Minimal-pair families: letters in non-obvious key positions. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** iOS Arabic keyboard [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-handwriting-strokes` · A1 · pronunciation
-- **Contrast:** right-to-left strokes, body first, dots and marks last.
-- **Scoring:** finger tracing against authored medians [V-doc `languages/ar.md` §E.6].
-- **Families:** 28 isolated letters; joins for the 12 most frequent.
-- **Teach and test:** tracing; mastery = each traced letter within tolerance twice. Mastery profile: S.
+### `script-reading-fluency`
+- **Form:** decoding without transliteration; the reading gate.
+- **Use:** the map row: Decoding signs, menus, prices and short captions without the transliteration layer; the checkpoint where transliteration switches off by default and harakat begin to thin.
+- **Pitfalls:** falling back on transliteration (all); guessing unvowelled words from one letter without context (all); losing speed on mixed right-to-left and left-to-right lines (all).
+- **Teach and prove:** gate test; mastery = gate passed (transliteration off by default afterwards) [V-doc `non-latin-foundation.md` §2.4]. Mastery profile: S. Scoring: timed recognition of signs, menus and captions without the aid layer. Minimal-pair families: real signage and caption lines (by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Okiri script gate (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-keyboard-input` · A1 · pronunciation
-- **Contrast:** the iOS Arabic layout; automatic joining; Arabizi in chat tasks.
-- **Scoring:** typed answers normalised (map, grading note 3; `languages/ar.md` §E.3).
-- **Families:** letters in non-obvious key positions.
-- **Teach and test:** short typing items; mastery = 10 words typed correctly. Mastery profile: S.
+### `alphabet-and-spelling-aloud`
+- **Form:** letter names (alif, baa, taa …) and the traditional order (not the teaching order).
+- **Use:** the map row: The letter names (alif, ba, ta …) and the usual alphabet order, spelling a name aloud, and writing foreign names in Arabic letters.
+- **Pitfalls:** using the teaching order or the learner's own alphabet order for lookups (all); naming ة as taa (it is taa marbuuTa) (all); writing p and v with ب and ف inconsistently in foreign names (all).
+- **Teach and prove:** spell-your-name items; mastery = own name and two others spelled and written. Mastery profile: S. Scoring: spelling-aloud transcript checked letter by letter. Minimal-pair families: foreign names written in Arabic letters (p → ب, v → ف conventions). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `script-reading-fluency` · A1 · pronunciation
-- **Contrast:** decoding without transliteration; the reading gate.
-- **Scoring:** timed recognition of signs, menus and captions without the aid layer.
-- **Families:** real signage and caption lines (by label).
-- **Teach and test:** gate test; mastery = gate passed (transliteration off by default afterwards) [V-doc `non-latin-foundation.md` §2.4]. Mastery profile: S.
+### `emphatic-consonants`
+- **Form:** ص ض ط ظ against س د ت ز; vowel backing around emphatics.
+- **Use:** the map row: ص ض ط ظ are said with the tongue root pulled back, which darkens neighbouring vowels; practised in minimal pairs against س د ت and ز.
+- **Pitfalls:** emphatics said as plain س د ت ز and the vowels kept front (en, es, pt-BR, fr, zh-Hans); retroflex ट ड substituted for ط ض (hi); over-backing every neighbouring vowel (all).
+- **Teach and prove:** listening discrimination first, then production; mastery = 85% discrimination on pairs. Mastery profile: P. Scoring: transcript catches only word-changing errors (صيف/سيف); full scoring needs phoneme audio later. Minimal-pair families: minimal pairs by consonant pair. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `alphabet-and-spelling-aloud` · A1 · pronunciation
-- **Contrast:** letter names (alif, baa, taa …) and the traditional order (not the teaching order).
-- **Scoring:** spelling-aloud transcript checked letter by letter.
-- **Families:** foreign names written in Arabic letters (p → ب, v → ف conventions).
-- **Teach and test:** spell-your-name items; mastery = own name and two others spelled and written. Mastery profile: S.
+### `pharyngeals-ain-ha`
+- **Form:** ع vs hamza and ا; ح vs ه and خ.
+- **Use:** the map row: The voiced pharyngeal ع and the voiceless ح, contrasted with hamza and ه in very frequent words.
+- **Pitfalls:** ع dropped or replaced by a glottal stop (en, es, pt-BR, zh-Hans); ح said as h or as خ (en, es: Spanish j is velar, so ح tends to become خ); ه dropped (fr, which has no h).
+- **Teach and prove:** discrimination, then production in high-frequency words; mastery = 85% discrimination. Mastery profile: P. Scoring: transcript catches word-changing errors; ع dropped is the commonest failure. Minimal-pair families: pairs with ع/ء and ح/ه. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `emphatic-consonants` · A1 · pronunciation
-- **Contrast:** ص ض ط ظ against س د ت ز; vowel backing around emphatics.
-- **Scoring:** transcript catches only word-changing errors (صيف/سيف); full scoring needs phoneme audio later.
-- **Families:** minimal pairs by consonant pair.
-- **Teach and test:** listening discrimination first, then production; mastery = 85% discrimination on pairs. Mastery profile: P.
+### `khaa-and-ghayn`
+- **Form:** خ vs ك, ح; غ vs ر, ق.
+- **Use:** the map row: The back fricatives خ (as in Scottish loch) and غ (a gargled r), against ك, ق and ر.
+- **Pitfalls:** خ said as k or h (en, zh-Hans); غ said as g or as the learner's r (en, es, pt-BR); fr learners use their uvular r for غ and then use غ for ر (positive transfer with a trap).
+- **Teach and prove:** es (j) and fr (r) speakers get positive-transfer hints; mastery = 85% discrimination. Mastery profile: P. Scoring: transcript, weak. Minimal-pair families: pairs by contrast. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `pharyngeals-ain-ha` · A1 · pronunciation
-- **Contrast:** ع vs hamza and ا; ح vs ه and خ.
-- **Scoring:** transcript catches word-changing errors; ع dropped is the commonest failure.
-- **Families:** pairs with ع/ء and ح/ه.
-- **Teach and test:** discrimination, then production in high-frequency words; mastery = 85% discrimination. Mastery profile: P.
+### `qaf-jim-and-interdentals`
+- **Form:** Cairo 2 for ق and g for ج; ث is t in everyday words and s in learned ones, ذ is d (everyday) or z (learned), ظ is D (emphatic d, everyday) or Z (emphatic z, learned); the learned values go with `learned-words-keep-qaf`. MSA values when reading MSA.
+- **Use:** the map row: In Cairo speech ق is usually a glottal stop and ج is g; ث is t in everyday words and s in learned ones, ذ is d or z, and ظ is an emphatic d in everyday words and an emphatic z in learned ones (`learned-words-keep-qaf`); MSA reading keeps q, th and dh, with Egyptian g for ج accepted.
+- **Pitfalls:** MSA q, j, th, dh used in everyday Egyptian words (learners from MSA courses, heritage learners of other dialects); Cairo 2 and g carried into learned words that keep q (all); English th used for everyday ث words (en).
+- **Teach and prove:** reveal cards and listening; mastery = correct value by track in 9 of 10. Mastery profile: P. Scoring: track-aware: Cairo values expected in Egyptian items, MSA values (Egyptian g accepted) in MSA items. Minimal-pair families: everyday words with each letter. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Woidich 2006 [I]; Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `khaa-and-ghayn` · A1 · pronunciation
-- **Contrast:** خ vs ك, ح; غ vs ر, ق.
-- **Scoring:** transcript, weak.
-- **Families:** pairs by contrast.
-- **Teach and test:** es (j) and fr (r) speakers get positive-transfer hints; mastery = 85% discrimination. Mastery profile: P.
+### `vowel-length`
+- **Form:** short vs long vowels. In Cairo speech a long vowel occurs only in a stressed syllable: it shortens when a suffix moves the stress away, and before two consonants.
+- **Use:** the map row: Long and short vowels change meaning; in Egyptian a long vowel is kept only in a stressed syllable, so it shortens when a suffix moves the stress away and before two consonants, and the same word can sound shorter in a phrase.
+- **Pitfalls:** no phonemic length, so long and short vowels merge (en, es, pt-BR, fr, zh-Hans); long vowels kept unstressed when a suffix moves the stress (all); hi learners transfer their own long/short pairs well (positive transfer).
+- **Teach and prove:** discrimination then production; mastery = 85% discrimination. Mastery profile: P. Scoring: transcript catches word-changing length errors only. Minimal-pair families: short/long pairs (by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `qaf-jim-and-interdentals` · A1 · pronunciation
-- **Contrast:** Cairo 2 for ق and g for ج; ث is t in everyday words and s in learned ones, ذ is d (everyday) or z (learned), ظ is D (emphatic d, everyday) or Z (emphatic z, learned); the learned values go with `learned-words-keep-qaf`. MSA values when reading MSA.
-- **Scoring:** track-aware: Cairo values expected in Egyptian items, MSA values (Egyptian g accepted) in MSA items.
-- **Families:** everyday words with each letter.
-- **Teach and test:** reveal cards and listening; mastery = correct value by track in 9 of 10. Mastery profile: P.
+### `gemination`
+- **Form:** single vs doubled consonants (form I vs form II verbs, adjectives).
+- **Use:** the map row: Holding a doubled (shadda) consonant longer; doubling changes meaning and verb form.
+- **Pitfalls:** single consonant for a doubled one, which changes the verb form (en, zh-Hans, es, pt-BR, fr); hi learners transfer their geminates (positive transfer).
+- **Teach and prove:** discrimination; mastery = 85%. Mastery profile: P. Scoring: transcript catches verb-form changes. Minimal-pair families: form I/II pairs. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `vowel-length` · A1 · pronunciation
-- **Contrast:** short vs long vowels. In Cairo speech a long vowel occurs only in a stressed syllable: it shortens when a suffix moves the stress away, and before two consonants.
-- **Scoring:** transcript catches word-changing length errors only.
-- **Families:** short/long pairs (by label).
-- **Teach and test:** discrimination then production; mastery = 85% discrimination. Mastery profile: P.
+### `sun-and-moon-letters`
+- **Form:** l of the article assimilated before the 14 sun letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن: t th d dh r z s sh S D T Z l n) and kept before the moon letters; in Cairo speech it also commonly assimilates to ج (g, ig-g-) and optionally to ك and ق, both accepted in Egyptian items.
+- **Use:** the map row: The l of the article merges into a following sun letter (ت ث د ذ ر ز س ش ص ض ط ظ ل ن, 14 letters) and is kept before the moon letters; in Cairo speech it also commonly merges into ج (said g) and optionally into ك and ق; written ال either way.
+- **Pitfalls:** saying the l of the article before a sun letter (all); assimilating before moon letters (all, by over-generalising); in Cairo items, failing to recognise ig-g- before ج (all).
+- **Teach and prove:** sort items, then reading aloud; mastery = 90% correct sorting. Mastery profile: P. Scoring: read-aloud transcript cannot see it; audio scoring later. Minimal-pair families: sun vs moon noun lists. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `gemination` · A1 · pronunciation
-- **Contrast:** single vs doubled consonants (form I vs form II verbs, adjectives).
-- **Scoring:** transcript catches verb-form changes.
-- **Families:** form I/II pairs.
-- **Teach and test:** discrimination; mastery = 85%. Mastery profile: P.
+### `question-intonation`
+- **Form:** rising yes/no question vs falling statement on the same words; MSA adds hal in print.
+- **Use:** the map row: Egyptian yes/no questions keep statement order and rise at the end; written MSA adds hal.
+- **Pitfalls:** adding a question word or inversion where Egyptian keeps statement order (en, fr); flat contour (zh-Hans: tone used instead of intonation); falling contour on yes/no questions (all).
+- **Teach and prove:** listening pick then imitation; mastery = 90% listening discrimination. Mastery profile: P. Scoring: not scorable from transcript; audio later. Minimal-pair families: statement/question pairs by label. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `sun-and-moon-letters` · A1 · pronunciation
-- **Contrast:** l of the article assimilated before the 14 sun letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن: t th d dh r z s sh S D T Z l n) and kept before the moon letters; in Cairo speech it also commonly assimilates to ج (g, ig-g-) and optionally to ك and ق, both accepted in Egyptian items.
-- **Scoring:** read-aloud transcript cannot see it; audio scoring later.
-- **Families:** sun vs moon noun lists.
-- **Teach and test:** sort items, then reading aloud; mastery = 90% correct sorting. Mastery profile: P.
+### `long-ee-oo-and-diphthongs`
+- **Form:** Egyptian ee and oo where MSA reads ay and aw (same written ي and و after fatha).
+- **Use:** the map row: The same written ي and و after fatha are read as long ee and oo in Egyptian speech and as the diphthongs ay and aw in MSA reading; both are accepted in their track.
+- **Pitfalls:** reading ي and و after fatha as MSA ay and aw in Egyptian speech, or as ee and oo in MSA reading (all, esp. heritage learners); en learners glide ee and oo into diphthongs.
+- **Teach and prove:** reveal card with both readings; mastery = right reading for the track in 8 of 10. Mastery profile: P. Scoring: track-aware: either accepted in its track; transcripts cannot see the difference. Minimal-pair families: high-frequency words with the correspondence (house, day, why: by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `question-intonation` · A1 · pronunciation
-- **Contrast:** rising yes/no question vs falling statement on the same words; MSA adds hal in print.
-- **Scoring:** not scorable from transcript; audio later.
-- **Families:** statement/question pairs by label.
-- **Teach and test:** listening pick then imitation; mastery = 90% listening discrimination. Mastery profile: P.
+### `introducing-yourself`
+- **Form:** frames by label: ana + name; ana min + place / ana + nisba; bi- verb + job; ism + suffix + eh as the return question frame.
+- **Use:** first meetings in Cairo: name, origin (nisba), work, family and where you live; the questions Egyptians ask early (married? children? religion is rarely asked directly).
+- **Pitfalls:** register and track traps: Egyptian speech; with elders add حضرتك; MSA self-introduction only in formal writing (B1).
+- **Teach and prove:** scripted role play, then free intro; mastery = five facts given and two asked with correct gender forms. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `long-ee-oo-and-diphthongs` · A1 · pronunciation
-- **Contrast:** Egyptian ee and oo where MSA reads ay and aw (same written ي and و after fatha).
-- **Scoring:** track-aware: either accepted in its track; transcripts cannot see the difference.
-- **Families:** high-frequency words with the correspondence (house, day, why: by label).
-- **Teach and test:** reveal card with both readings; mastery = right reading for the track in 8 of 10. Mastery profile: P.
+### `likes-and-dislikes`
+- **Form:** frames by label: ba7ibb + noun/verb, mish ba7ibb, 3aagibni (agreeing with the thing liked), kamaan (me too), wala ana (me neither, by label); ana la2 means not me / I don't.
+- **Use:** food, football, films and music talk.
+- **Pitfalls:** register and track traps: Egyptian; MSA uHibbu recognised only.
+- **Teach and prove:** preference surveys; mastery = 3aagib agreeing with the liked thing in 8 of 10. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `introducing-yourself` · A1 · phrasing
-- **Situation:** first meetings in Cairo: name, origin (nisba), work, family and where you live; the questions Egyptians ask early (married? children? religion is rarely asked directly).
-- **Frame by label:** ana + name; ana min + place / ana + nisba; bi- verb + job; ism + suffix + eh as the return question frame.
-- **Register boundary:** Egyptian speech; with elders add حضرتك; MSA self-introduction only in formal writing (B1).
-- **Teach and test:** scripted role play, then free intro; mastery = five facts given and two asked with correct gender forms. Mastery profile: F.
+### `everyday-transactions`
+- **Form:** frames by label: bikaam; 3aayiz + item; mumkin + item; fakka (change); khaliiha 3alayya-type insistence recognised.
+- **Use:** kiosk, shop, market, koshari shop, pharmacy; paying cash or by phone wallet; friendly bargaining in markets.
+- **Pitfalls:** register and track traps: Egyptian; ya ustaaz / ya madaam to sellers; no bargaining in fixed-price shops (taught as culture).
+- **Teach and prove:** role plays with price dictation; mastery = complete purchase with price understood. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `likes-and-dislikes` · A1 · phrasing
-- **Situation:** food, football, films and music talk.
-- **Frame by label:** ba7ibb + noun/verb, mish ba7ibb, 3aagibni (agreeing with the thing liked), kamaan (me too), wala ana (me neither, by label); ana la2 means not me / I don't.
-- **Register boundary:** Egyptian; MSA uHibbu recognised only.
-- **Teach and test:** preference surveys; mastery = 3aagib agreeing with the liked thing in 8 of 10. Mastery profile: F.
+### `simple-online-posts`
+- **Form:** frames by label: perfect verb + place; 3aagibni; emoji; Arabizi accepted.
+- **Use:** a short post or comment about what you did or liked.
+- **Pitfalls:** register and track traps: colloquial Egyptian in Arabic script or Arabizi; MSA would sound stiff here.
+- **Teach and prove:** compose-a-caption items graded on content and track; mastery = two posts with correct past forms. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `everyday-transactions` · A1 · phrasing
-- **Situation:** kiosk, shop, market, koshari shop, pharmacy; paying cash or by phone wallet; friendly bargaining in markets.
-- **Frame by label:** bikaam; 3aayiz + item; mumkin + item; fakka (change); khaliiha 3alayya-type insistence recognised.
-- **Register boundary:** Egyptian; ya ustaaz / ya madaam to sellers; no bargaining in fixed-price shops (taught as culture).
-- **Teach and test:** role plays with price dictation; mastery = complete purchase with price understood. Mastery profile: F.
+### `relaying-simple-information`
+- **Form:** frames by label: biy2uul + info; maktuub + info (it says); in English or the learner's language where the task asks.
+- **Use:** passing on a price, time, platform, name or the gist of an MSA sign to a companion.
+- **Pitfalls:** register and track traps: reading MSA, relaying in Egyptian or the learner's language.
+- **Teach and prove:** sign-to-message items; mastery = 8 of 10 facts relayed correctly. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `simple-online-posts` · A1 · phrasing
-- **Situation:** a short post or comment about what you did or liked.
-- **Frame by label:** perfect verb + place; 3aagibni; emoji; Arabizi accepted.
-- **Register boundary:** colloquial Egyptian in Arabic script or Arabizi; MSA would sound stiff here.
-- **Teach and test:** compose-a-caption items graded on content and track; mastery = two posts with correct past forms. Mastery profile: F.
+### `everyday-faith-formulas`
+- **Form:** frames by label: the formulas as fixed chunks with their social function.
+- **Use:** formulas Muslims and Christians in Egypt both use daily: in shaa2 allaah (hope, polite maybe), il-7amdu lillaah (thanks, how are you reply), maa shaa2 allaah (admiring without envy), ya rabb.
+- **Pitfalls:** register and track traps: never drilled as jokes, games or wrong-answer distractors (map, grading note 7); learners of any or no faith use them socially.
+- **Teach and prove:** situation-to-formula matching; mastery = correct formula in 8 of 10 situations. Mastery profile: F.
+- **Sources:** Badawi 1973 [I]; cultural notes (docs/languages/ar.md §6); every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `relaying-simple-information` · A1 · phrasing
-- **Situation:** passing on a price, time, platform, name or the gist of an MSA sign to a companion.
-- **Frame by label:** biy2uul + info; maktuub + info (it says); in English or the learner's language where the task asks.
-- **Register boundary:** reading MSA, relaying in Egyptian or the learner's language.
-- **Teach and test:** sign-to-message items; mastery = 8 of 10 facts relayed correctly. Mastery profile: F.
+### `greetings-politeness`
+- **Form:** frames by label: call-and-response pairs, learnt as pairs.
+- **Use:** greetings with set replies: ahlan / ahlan biik; SabaaH il-kheer / SabaaH in-nuur; is-salaamu 3aleekum / wa-3aleekum is-salaam; thanks and apologies (shukran, 3afwan, aasif, ma3lesh).
+- **Pitfalls:** register and track traps: salaam greeting widely used; replies must match the greeting; gendered biik/biiki.
+- **Teach and prove:** reply-to-greeting items; mastery = right reply to 10 greetings. Mastery profile: F.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `everyday-faith-formulas` · A1 · phrasing
-- **Situation:** formulas Muslims and Christians in Egypt both use daily: in shaa2 allaah (hope, polite maybe), il-7amdu lillaah (thanks, how are you reply), maa shaa2 allaah (admiring without envy), ya rabb.
-- **Frame by label:** the formulas as fixed chunks with their social function.
-- **Register boundary:** never drilled as jokes, games or wrong-answer distractors (map, grading note 7); learners of any or no faith use them socially.
-- **Teach and test:** situation-to-formula matching; mastery = correct formula in 8 of 10 situations. Mastery profile: F.
+### `two-arabics-diglossia`
+- **Form:** frames by label: Egyptian = speech; MSA = print and news; one script for both.
+- **Use:** why there are two Arabics; which one each card uses (track labels).
+- **Pitfalls:** register and track traps: neither is presented as wrong or lesser (map header, point 5).
+- **Teach and prove:** sorting items (where would you meet this?); mastery = 9 of 10 contexts sorted. Mastery profile: F.
+- **Sources:** Ferguson 1959 [I]; Badawi 1973 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `greetings-politeness` · A1 · register
-- **Situation:** greetings with set replies: ahlan / ahlan biik; SabaaH il-kheer / SabaaH in-nuur; is-salaamu 3aleekum / wa-3aleekum is-salaam; thanks and apologies (shukran, 3afwan, aasif, ma3lesh).
-- **Frame by label:** call-and-response pairs, learnt as pairs.
-- **Register boundary:** salaam greeting widely used; replies must match the greeting; gendered biik/biiki.
-- **Teach and test:** reply-to-greeting items; mastery = right reply to 10 greetings. Mastery profile: F.
+### `polite-address-egy`
+- **Form:** frames by label: حضرتك (polite you, with 2nd-person verbs), ya ustaaz, ya madaam, ya 7agg/7agga, ya basha, ya ganaab, ya fandim recognised.
+- **Use:** strangers, elders, officials, shopkeepers.
+- **Pitfalls:** register and track traps: inta/inti with peers and children; ya basha and ya ganaab are street-friendly or ironic in some settings (noted).
+- **Teach and prove:** pick-the-address items by addressee age and role; mastery = 8 of 10. Mastery profile: F.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `two-arabics-diglossia` · A1 · register
-- **Situation:** why there are two Arabics; which one each card uses (track labels).
-- **Frame by label:** Egyptian = speech; MSA = print and news; one script for both.
-- **Register boundary:** neither is presented as wrong or lesser (map header, point 5).
-- **Teach and test:** sorting items (where would you meet this?); mastery = 9 of 10 contexts sorted. Mastery profile: F.
+## A2
 
-#### `polite-address-egy` · A1 · register
-- **Situation:** strangers, elders, officials, shopkeepers.
-- **Frame by label:** حضرتك (polite you, with 2nd-person verbs), ya ustaaz, ya madaam, ya 7agg/7agga, ya basha, ya ganaab, ya fandim recognised.
-- **Register boundary:** inta/inti with peers and children; ya basha and ya ganaab are street-friendly or ironic in some settings (noted).
-- **Teach and test:** pick-the-address items by addressee age and role; mastery = 8 of 10. Mastery profile: F.
-
-### A2
-
-#### `active-participles-egy` · A2 · grammar
+### `active-participles-egy`
 - **Form:** faa3il pattern (and mu- forms for derived verbs) with -a (f) and -iin (pl): raayi7, 3aarif, saakin, waakhid.
-- **Meaning and use:** states (knowing, living, wanting), going-to with motion verbs, and recent results (perfect-like).
-- **Typical errors:** bi- verb for states (3aarif vs biya3rif); missing agreement.
-- **Teach and test:** contrast cards participle vs bi- verb; mastery = 8 of 10 correct choices. Mastery profile: G.
+- **Use:** states (knowing, living, wanting), going-to with motion verbs, and recent results (perfect-like).
+- **Pitfalls:** bi- verb for states (3aarif vs biya3rif); missing agreement.
+- **Teach and prove:** contrast cards participle vs bi- verb; mastery = 8 of 10 correct choices. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; Woidich 2006 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `kaan-and-past-habits` · A2 · grammar
+### `kaan-and-past-habits`
 - **Form:** كان (inflected) + noun/adjective/prepositional phrase; كان + bi- imperfect (used to, was doing); 3ammaal + imperfect (going on and on).
-- **Meaning and use:** past states and past habits; the past of nominal sentences.
-- **Typical errors:** perfect for past habits (es, fr, pt-BR map imperfecto/imparfait well if shown); uninflected kaan.
-- **Teach and test:** then-and-now items; mastery = kaan + bi- for habits in 8 of 10. Mastery profile: G.
+- **Use:** past states and past habits; the past of nominal sentences.
+- **Pitfalls:** perfect for past habits (es, fr, pt-BR map imperfecto/imparfait well if shown); uninflected kaan.
+- **Teach and prove:** then-and-now items; mastery = kaan + bi- for habits in 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `object-suffixes-egy` · A2 · grammar
+### `object-suffixes-egy`
 - **Form:** -ni (me), -ak, -ik, -u/-h, -ha, -na, -ku, -hum on verbs; stress shifts and vowel lengthening before -sh in the negative.
-- **Meaning and use:** pronoun objects always attach; free pronouns are not objects.
-- **Typical errors:** -i instead of -ni for "me" (all); stress errors in negatives.
-- **Teach and test:** tile building; mastery = 9 of 12 correct, including two negatives. Mastery profile: G.
+- **Use:** pronoun objects always attach; free pronouns are not objects.
+- **Pitfalls:** -i instead of -ni for "me" (all); stress errors in negatives.
+- **Teach and prove:** tile building; mastery = 9 of 12 correct, including two negatives. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `indirect-object-li` · A2 · grammar
+### `indirect-object-li`
 - **Form:** -li, -lak, -lik, -lu, -laha, -lina, -luku, -luhum attached to the verb; double objects (direct + li-) on one verb.
-- **Meaning and use:** to/for someone: give, say, bring, send.
-- **Typical errors:** separate li- word; wrong order with two suffixes.
-- **Teach and test:** request items; mastery = 8 of 10 including two double-object forms. Mastery profile: G.
+- **Use:** to/for someone: give, say, bring, send.
+- **Pitfalls:** separate li- word; wrong order with two suffixes.
+- **Teach and prove:** request items; mastery = 8 of 10 including two double-object forms. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `comparatives-and-elatives` · A2 · grammar
+### `comparatives-and-elatives`
 - **Form:** af3al (akbar, a7san) with min (than); af3al + indefinite noun or idafa for superlative. Invariant in Egyptian; MSA has the feminine elative fu3laa (kubraa, uulaa) in attributive use, recognised at A2 and produced in formal writing at B2.
-- **Meaning and use:** comparison in both tracks.
-- **Typical errors:** a word for "more" with the base adjective (en, es, fr, pt-BR); feminine forms of af3al in Egyptian.
-- **Teach and test:** compare-two-items cards; mastery = 10 elatives formed and used. Mastery profile: G.
+- **Use:** comparison in both tracks.
+- **Pitfalls:** a word for "more" with the base adjective (en, es, fr, pt-BR); feminine forms of af3al in Egyptian.
+- **Teach and prove:** compare-two-items cards; mastery = 10 elatives formed and used. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `relative-illi` · A2 · grammar
+### `relative-illi`
 - **Form:** اللي (invariant) after a definite noun; resumptive pronoun in the clause for non-subjects.
-- **Meaning and use:** who, which, that; also free relatives (whoever).
-- **Typical errors:** missing the resumptive pronoun (en, es, fr, pt-BR); illi after an indefinite noun (`indefinite-relative-clauses`).
-- **Teach and test:** combine-two-ideas tiles; mastery = resumptive pronoun present in 8 of 10. Mastery profile: G.
+- **Use:** who, which, that; also free relatives (whoever).
+- **Pitfalls:** missing the resumptive pronoun (en, es, fr, pt-BR); illi after an indefinite noun (`indefinite-relative-clauses`).
+- **Teach and prove:** combine-two-ideas tiles; mastery = resumptive pronoun present in 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `roots-and-patterns` · A2 · grammar
+### `roots-and-patterns`
 - **Form:** three-consonant roots on patterns (fa3al, fi3aal, maf3al, faa3il …), by label.
-- **Meaning and use:** finding families of words and guessing meaning; the dictionary order of MSA dictionaries.
-- **Typical errors:** treating weak letters as root consonants or the reverse.
-- **Teach and test:** root-family cards; extract-the-root items; mastery = root found in 15 of 20 known words. Mastery profile: G.
+- **Use:** finding families of words and guessing meaning; the dictionary order of MSA dictionaries.
+- **Pitfalls:** treating weak letters as root consonants or the reverse.
+- **Teach and prove:** root-family cards; extract-the-root items; mastery = root found in 15 of 20 known words. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `weak-verbs-egy` · A2 · grammar
+### `weak-verbs-egy`
 - **Form:** hollow (shaaf/yishuuf), defective (mishi/yimshi), doubled (7abb/yi7ibb), and the frequent irregulars (gih, kal, khad).
-- **Meaning and use:** most of the top 50 verbs are weak; stems change with person.
-- **Typical errors:** regularising the past stem (target shuft, error *shaaft, by label); wrong imperfect vowel.
-- **Teach and test:** paradigm cards for each class; mastery = all persons for five weak verbs. Mastery profile: G.
+- **Use:** most of the top 50 verbs are weak; stems change with person.
+- **Pitfalls:** regularising the past stem (target shuft, error *shaaft, by label); wrong imperfect vowel.
+- **Teach and prove:** paradigm cards for each class; mastery = all persons for five weak verbs. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `modals-extended-egy` · A2 · grammar
+### `modals-extended-egy`
 - **Form:** il-mafruuD (should), yimkin (maybe), ya reet (I wish), Daruuri (necessary), with the bare imperfect.
-- **Meaning and use:** advice, possibility, wishes.
-- **Typical errors:** bi- after modals; ya reet with the wrong tense for past regrets (B1).
-- **Teach and test:** advice items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** advice, possibility, wishes.
+- **Pitfalls:** bi- after modals; ya reet with the wrong tense for past regrets (B1).
+- **Teach and prove:** advice items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `time-clauses-lamma` · A2 · grammar
+### `time-clauses-lamma`
 - **Form:** لما, قبل ما, بعد ما, أول ما with the perfect (past) or bare imperfect (future/general).
-- **Meaning and use:** when, before, after, as soon as.
-- **Typical errors:** future ha- inside the time clause (en, fr); missing ma after 2abl/ba3d.
-- **Teach and test:** sequence items; mastery = correct verb form in 8 of 10. Mastery profile: G.
+- **Use:** when, before, after, as soon as.
+- **Pitfalls:** future ha- inside the time clause (en, fr); missing ma after 2abl/ba3d.
+- **Teach and prove:** sequence items; mastery = correct verb form in 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `real-conditionals-egy` · A2 · grammar
+### `real-conditionals-egy`
 - **Form:** law or iza + perfect in the if-clause; result with ha-, imperative or bi-.
-- **Meaning and use:** real and likely conditions; the perfect does not mean past here.
-- **Typical errors:** imperfect in the if-clause (all); reading the perfect as past.
-- **Teach and test:** if-then tiles; mastery = perfect in the if-clause in 9 of 10. Mastery profile: G.
+- **Use:** real and likely conditions; the perfect does not mean past here.
+- **Pitfalls:** imperfect in the if-clause (all); reading the perfect as past.
+- **Teach and prove:** if-then tiles; mastery = perfect in the if-clause in 9 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `dual-forms` · A2 · grammar
+### `dual-forms`
 - **Form:** -een (Egyptian), -aan/-ayn (MSA), with ة becoming -it-/-at-; agreement in plural in Egyptian.
-- **Meaning and use:** two of a noun, replacing the number two; frequent with time units.
-- **Typical errors:** itneen + plural (all); dual agreement on Egyptian verbs.
-- **Teach and test:** count-two items; mastery = 10 duals including ة nouns. Mastery profile: G.
+- **Use:** two of a noun, replacing the number two; frequent with time units.
+- **Pitfalls:** itneen + plural (all); dual agreement on Egyptian verbs.
+- **Teach and prove:** count-two items; mastery = 10 duals including ة nouns. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `number-noun-agreement` · A2 · grammar
+### `number-noun-agreement`
 - **Form:** 3–10 + plural (short number forms), 11+ + singular; Egyptian simplifications; the MSA gender polarity recognised at B1.
-- **Meaning and use:** counting things and money.
-- **Typical errors:** plural after 11+ (all); full number forms before nouns.
-- **Teach and test:** price and count items; mastery = 9 of 10. Mastery profile: G.
+- **Use:** counting things and money.
+- **Pitfalls:** plural after 11+ (all); full number forms before nouns.
+- **Teach and prove:** price and count items; mastery = 9 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-sentence-types-reading` · A2 · grammar
+### `msa-sentence-types-reading`
 - **Form:** verb-first (VS) news sentences, nominal sentences (SV), laysa.
-- **Meaning and use:** recognising who does what in headlines and notices; at A2 the productive step is rebuilding verb-first order from tiles; free writing from B1.
-- **Typical errors:** reading the first noun as subject in VS order; missing the singular verb before a plural subject.
-- **Teach and test:** who-did-what items on short headlines, then tile rebuilds of verb-first order (singular verb before a plural subject); mastery = 8 of 10 recognised and 8 of 10 correct rebuilds. Mastery profile: G.
+- **Use:** recognising who does what in headlines and notices; at A2 the productive step is rebuilding verb-first order from tiles; free writing from B1.
+- **Pitfalls:** reading the first noun as subject in VS order; missing the singular verb before a plural subject.
+- **Teach and prove:** who-did-what items on short headlines, then tile rebuilds of verb-first order (singular verb before a plural subject); mastery = 8 of 10 recognised and 8 of 10 correct rebuilds. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-pronouns-demonstratives` · A2 · grammar
+### `msa-pronouns-demonstratives`
 - **Form:** anaa, anta, anti, huwa, hiya, naHnu, antum, hum; haadhaa, haadhihi, haa2ulaa2, dhaalika, tilka; demonstrative before the noun.
-- **Meaning and use:** print reference; near/far contrast.
-- **Typical errors:** Egyptian order (noun + ده) carried into MSA; haadhaa with feminine nouns.
-- **Teach and test:** pair cards Egyptian/MSA; productive route: choose and type the MSA demonstrative for a given noun (haadhaa/haadhihi by gender) and rebuild demonstrative + noun order from tiles; mastery = 9 of 10 recognised and 8 of 10 correct productive items. Mastery profile: G.
+- **Use:** print reference; near/far contrast.
+- **Pitfalls:** Egyptian order (noun + ده) carried into MSA; haadhaa with feminine nouns.
+- **Teach and prove:** pair cards Egyptian/MSA; productive route: choose and type the MSA demonstrative for a given noun (haadhaa/haadhihi by gender) and rebuild demonstrative + noun order from tiles; mastery = 9 of 10 recognised and 8 of 10 correct productive items. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-tense-markers-reading` · A2 · grammar
+### `msa-tense-markers-reading`
 - **Form:** sa-, sawfa (future), lam (past negative + jussive), lan (future negative), qad (+ perfect: has; + imperfect: may), maa, laa.
-- **Meaning and use:** time and negation in print.
-- **Typical errors:** reading lam + imperfect as present (all).
-- **Teach and test:** time-of-event items, then the productive route: choose the marker for a given time and polarity (sa-, lam, lan, qad) and place it in a tile frame; mastery = 9 of 10 recognised and 8 of 10 correct choices. Mastery profile: G.
+- **Use:** time and negation in print.
+- **Pitfalls:** reading lam + imperfect as present (all).
+- **Teach and prove:** time-of-event items, then the productive route: choose the marker for a given time and polarity (sa-, lam, lan, qad) and place it in a tile frame; mastery = 9 of 10 recognised and 8 of 10 correct choices. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `collective-and-unit-nouns` · A2 · grammar
+### `collective-and-unit-nouns`
 - **Form:** collective (masculine, uncountable) and unit noun in ة, with a sound plural -aat for counted units.
-- **Meaning and use:** produce, eggs, trees, animals, materials: the general kind vs one or several counted.
-- **Typical errors:** plural for the general kind (en, es, fr, pt-BR); counting with the collective.
-- **Teach and test:** market items by kilo vs by piece; mastery = collective/unit/plural chosen correctly in 8 of 10. Mastery profile: G.
+- **Use:** produce, eggs, trees, animals, materials: the general kind vs one or several counted.
+- **Pitfalls:** plural for the general kind (en, es, fr, pt-BR); counting with the collective.
+- **Teach and prove:** market items by kilo vs by piece; mastery = collective/unit/plural chosen correctly in 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `reflexive-and-reciprocal` · A2 · grammar
+### `reflexive-and-reciprocal`
 - **Form:** nafs- + suffix (myself, yourself; also "the same", "want to"); ba3d (each other) in Egyptian, ba3Duhum ba3Dan in MSA.
-- **Meaning and use:** reflexive and reciprocal reference; derived verb forms V, VI, VIII cover many reflexive/reciprocal verbs (B1).
-- **Typical errors:** nafs- meaning "same" misread as reflexive; es and fr se transfer to verbs.
-- **Teach and test:** contrast items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** reflexive and reciprocal reference; derived verb forms V, VI, VIII cover many reflexive/reciprocal verbs (B1).
+- **Pitfalls:** nafs- meaning "same" misread as reflexive; es and fr se transfer to verbs.
+- **Teach and prove:** contrast items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `lissa-duration-frequency-egy` · A2 · grammar
+### `lissa-duration-frequency-egy`
 - **Form:** lissa + participle/perfect (still, just), lissa + negation (not yet), khalaaS (already, done), ba2aa- + suffix + time (for how long), min + time (since/ago), kull, marra, daayman, saa3aat, abadan.
-- **Meaning and use:** duration, recency and frequency, constant in conversation.
-- **Typical errors:** a present-perfect structure transferred (en, es, fr, pt-BR); lissa read only as "still".
-- **Teach and test:** timeline items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** duration, recency and frequency, constant in conversation.
+- **Pitfalls:** a present-perfect structure transferred (en, es, fr, pt-BR); lissa read only as "still".
+- **Teach and prove:** timeline items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `negative-indefinites-egy` · A2 · grammar
+### `negative-indefinites-egy`
 - **Form:** negation + 7add (anyone), 7aaga (anything), wala + noun (not a single), abadan (never), khaaliS (at all); wala … wala (neither … nor).
-- **Meaning and use:** nobody, nothing, never; negation is still required on the verb.
-- **Typical errors:** dropping the verb negation (en "nobody came" transfer); es/pt-BR/fr negative concord is positive transfer.
-- **Teach and test:** answer-in-the-negative items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** nobody, nothing, never; negation is still required on the verb.
+- **Pitfalls:** dropping the verb negation (en "nobody came" transfer); es/pt-BR/fr negative concord is positive transfer.
+- **Teach and prove:** answer-in-the-negative items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-questions-reading` · A2 · grammar
+### `msa-questions-reading`
 - **Form:** hal, a-; maadhaa (with verbs), maa (with nouns), man, ayna, mataa, kayfa, kam (+ accusative singular), limaadhaa, ayy.
-- **Meaning and use:** questions in print, headlines, forms and news; each paired with its Egyptian word.
-- **Typical errors:** maadhaa vs maa confusion; using MSA forms in Egyptian speech items (flagged, not failed).
-- **Teach and test:** pair matching and reading items; productive route: build an MSA question from tiles (hal or the question word fronted); mastery = 9 of 10 recognised and 8 of 10 correct tile builds. Mastery profile: G.
+- **Use:** questions in print, headlines, forms and news; each paired with its Egyptian word.
+- **Pitfalls:** maadhaa vs maa confusion; using MSA forms in Egyptian speech items (flagged, not failed).
+- **Teach and prove:** pair matching and reading items; productive route: build an MSA question from tiles (hal or the question word fronted); mastery = 9 of 10 recognised and 8 of 10 correct tile builds. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `prohibitions-and-lets-egy` · A2 · grammar
+### `prohibitions-and-lets-egy`
 - **Form:** ma-ti-…-sh (negative imperative), balaash (+ noun or bare imperfect), mamnuu3 (signs); yalla, khalliina (+ bare imperfect); MSA laa + jussive recognised.
-- **Meaning and use:** telling someone not to do something, signs, and suggesting doing something together.
-- **Typical errors:** mish + imperative (all); bi- after yalla.
-- **Teach and test:** sign reading and role play; mastery = 8 of 10. Mastery profile: G.
+- **Use:** telling someone not to do something, signs, and suggesting doing something together.
+- **Pitfalls:** mish + imperative (all); bi- after yalla.
+- **Teach and prove:** sign reading and role play; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `similarity-and-equality` · A2 · grammar
+### `similarity-and-equality`
 - **Form:** zayy + noun/suffix, zayy ma + clause, nafs il- + noun, mish zayy; MSA mithl, ka- recognised.
-- **Meaning and use:** like, as, the same as, as … as (zayy for equality).
-- **Typical errors:** an elative with "as" (en "as big as" transfer).
-- **Teach and test:** comparison items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** like, as, the same as, as … as (zayy for equality).
+- **Pitfalls:** an elative with "as" (en "as big as" transfer).
+- **Teach and prove:** comparison items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-suffix-pronouns` · A2 · grammar
+### `msa-suffix-pronouns`
 - **Form:** -ii/-nii, -ka, -ki, -hu, -haa, -naa, -kum, -hum, -humaa, -hunna, -kunna (by label); vowel harmony -hi/-him after i.
-- **Meaning and use:** reading print, where these suffixes differ from Egyptian (-hu vs -u, -kum vs -ku).
-- **Typical errors:** reading ـه as Egyptian -u (accepted aloud in Egyptian items, flagged in MSA items).
-- **Teach and test:** pair cards; productive route: choose and type the MSA suffix on a given noun, verb or preposition; mastery = 9 of 10 recognised and 8 of 10 correct typed suffixes. Mastery profile: G.
+- **Use:** reading print, where these suffixes differ from Egyptian (-hu vs -u, -kum vs -ku).
+- **Pitfalls:** reading ـه as Egyptian -u (accepted aloud in Egyptian items, flagged in MSA items).
+- **Teach and prove:** pair cards; productive route: choose and type the MSA suffix on a given noun, verb or preposition; mastery = 9 of 10 recognised and 8 of 10 correct typed suffixes. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `shopping-money-vocab` · A2 · vocabulary
-- **Scope and size:** about 50 lemmas: price, change (fakka, baa2i), discount, size, return, receipt, phone wallet, instalments; Egyptian list ranks to ~1,500.
-- **Each entry carries:** track, plural, collocations (by label).
-- **Typical errors:** MSA words in market speech; English "cash" style loans not recognised.
-- **Teach and test:** role plays with receipts; mastery = 35 recalled. Mastery profile: V.
+### `manner-adverbs-egy`
+- **Form:** bi- + noun for manner (bi-sur3a, bi-raa7a by label); a masculine singular adjective after the verb used as an adverb (kwayyis, gamiil); kida (like this) and izzaay (how); degree words awi (after the word it modifies) and giddan (more formal); MSA -an adverbs recognised in print only (produced at B2 in `msa-adverbial-accusatives`).
+- **Use:** saying how something is done and how much; awi is the everyday intensifier, giddan sounds more formal or written [I].
+- **Pitfalls:** awi placed before the adjective (en, es, fr, pt-BR put "very" first); the adverbial adjective made to agree with the subject (all); MSA -an forms used in speech (learners from MSA courses); hi and zh-Hans learners look for a dedicated adverb suffix.
+- **Teach and prove:** choose-the-form (bi- + noun against adjective), transform an adjective into bi- + noun where both exist, Say it describing how someone does something; mastery = recognition and recall on two different days plus one productive use with awi after the word. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. (adverbials) [I]; Ryding 2005 (MSA adverbial accusative) [I]; written in the migration (9 Dec 2026), not seen by the two reviewers [V-doc `docs/curriculum/reviews/ar.md`, Post-review changes].
 
-#### `travel-transport-vocab` · A2 · vocabulary
-- **Scope and size:** about 50 lemmas: metro, microbus, taxi and ride apps, train, ticket, station, stop, platform, fare.
-- **Each entry carries:** track (station signs are MSA), plural, loans (uubar, taks).
-- **Typical errors:** MSA sign words in speech.
-- **Teach and test:** route and ticket items; mastery = 35 recalled. Mastery profile: V.
+### `shopping-money-vocab`
+- **Form:** about 50 lemmas: price, change (fakka, baa2i), discount, size, return, receipt, phone wallet, instalments; Egyptian list ranks to ~1,500. Each entry carries: track, plural, collocations (by label).
+- **Use:** the situations of the map row: Prices, change, sizes, returns, phone wallets and receipts.
+- **Pitfalls:** MSA words in market speech; English "cash" style loans not recognised.
+- **Teach and prove:** role plays with receipts; mastery = 35 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `health-vocab` · A2 · vocabulary
-- **Scope and size:** about 50 lemmas: symptoms, pharmacy, doctor, medicine forms, appointments.
-- **Each entry carries:** track (prescriptions and leaflets in MSA), gender, plural.
-- **Typical errors:** body-part gender (`body-vocab`); MSA symptom words in speech.
-- **Teach and test:** pharmacy role play; mastery = 35 recalled. Mastery profile: V.
+### `travel-transport-vocab`
+- **Form:** about 50 lemmas: metro, microbus, taxi and ride apps, train, ticket, station, stop, platform, fare. Each entry carries: track (station signs are MSA), plural, loans (uubar, taks).
+- **Use:** the situations of the map row: Metro, microbus, taxi and ride apps, trains, tickets and stations.
+- **Pitfalls:** MSA sign words in speech.
+- **Teach and prove:** route and ticket items; mastery = 35 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `daily-routine-vocab` · A2 · vocabulary
-- **Scope and size:** about 50 lemmas: getting up, meals (fiTaar, ghada, 3asha), work, prayer times as daily time markers, evenings out, sleep.
-- **Each entry carries:** verb pairs (past/present), time collocations.
-- **Typical errors:** ghada placed at noon (Egyptian lunch is mid-afternoon: culture note).
-- **Teach and test:** describe-your-day items; mastery = 35 recalled. Mastery profile: V.
+### `health-vocab`
+- **Form:** about 50 lemmas: symptoms, pharmacy, doctor, medicine forms, appointments. Each entry carries: track (prescriptions and leaflets in MSA), gender, plural.
+- **Use:** the situations of the map row: Symptoms, the pharmacy and the doctor.
+- **Pitfalls:** body-part gender (`body-vocab`); MSA symptom words in speech.
+- **Teach and prove:** pharmacy role play; mastery = 35 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `leisure-sports-vocab` · A2 · vocabulary
-- **Scope and size:** about 50 lemmas, football first (league, national team, goal, match, fan), films, music, outings, cafés.
-- **Each entry carries:** loans (gool, maatsh), plural.
-- **Typical errors:** none specific; register of club rivalry kept light.
-- **Teach and test:** football clip items; mastery = 35 recalled. Mastery profile: V.
+### `daily-routine-vocab`
+- **Form:** about 50 lemmas: getting up, meals (fiTaar, ghada, 3asha), work, prayer times as daily time markers, evenings out, sleep. Each entry carries: verb pairs (past/present), time collocations.
+- **Use:** the situations of the map row: Getting up, meals, work, prayer times as part of the day, evenings out and sleep.
+- **Pitfalls:** ghada placed at noon (Egyptian lunch is mid-afternoon: culture note).
+- **Teach and prove:** describe-your-day items; mastery = 35 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `describing-people` · A2 · vocabulary
-- **Scope and size:** about 40 adjectives for appearance and character, many in colour/defect pattern.
-- **Each entry carries:** m/f/pl, connotation flags (polite alternatives for weight and age).
-- **Typical errors:** blunt adjectives where Egyptians soften.
-- **Teach and test:** picture description; mastery = 25 recalled with agreement. Mastery profile: V.
+### `leisure-sports-vocab`
+- **Form:** about 50 lemmas, football first (league, national team, goal, match, fan), films, music, outings, cafés. Each entry carries: loans (gool, maatsh), plural.
+- **Use:** the situations of the map row: Football first (league and national team), films, music, outings and cafés.
+- **Pitfalls:** none specific; register of club rivalry kept light.
+- **Teach and prove:** football clip items; mastery = 35 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `feelings-vocab` · A2 · vocabulary
-- **Scope and size:** about 40 lemmas: emotions and states, many as participles (za3laan, mabsuuT, ta3baan, 2al2aan).
-- **Each entry carries:** m/f/pl, the frame with min or 3ala (by label).
-- **Typical errors:** agreement with the speaker's gender missed.
-- **Teach and test:** emoji-to-word items; mastery = 25 recalled. Mastery profile: V.
+### `describing-people`
+- **Form:** about 40 adjectives for appearance and character, many in colour/defect pattern. Each entry carries: m/f/pl, connotation flags (polite alternatives for weight and age).
+- **Use:** the situations of the map row: Appearance and character.
+- **Pitfalls:** blunt adjectives where Egyptians soften.
+- **Teach and prove:** picture description; mastery = 25 recalled with agreement. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `nature-and-animals-vocab` · A2 · vocabulary
-- **Scope and size:** about 40 lemmas: the Nile, sea, desert, seasons, common animals (collective/unit where relevant).
-- **Each entry carries:** collective/unit status, plural.
-- **Typical errors:** counting collectives (`collective-and-unit-nouns`).
-- **Teach and test:** picture items; mastery = 25 recalled. Mastery profile: V.
+### `feelings-vocab`
+- **Form:** about 40 lemmas: emotions and states, many as participles (za3laan, mabsuuT, ta3baan, 2al2aan). Each entry carries: m/f/pl, the frame with min or 3ala (by label).
+- **Use:** the situations of the map row: Emotions and states, many as participles and adjectives.
+- **Pitfalls:** agreement with the speaker's gender missed.
+- **Teach and prove:** emoji-to-word items; mastery = 25 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `egy-msa-word-pairs` · A2 · vocabulary
-- **Scope and size:** the 300 most frequent pairs where the tracks differ (now: dilwa2ti/al-aan; want: 3aayiz/uriidu; how: izzay/kayfa; good: kwayyis/jayyid; where: feen/ayna), linked across the two frequency lists (§4).
-- **Each entry carries:** both forms, root relation (same root or unrelated), which counts as two lemmas (map, § Vocabulary targets).
-- **Typical errors:** MSA words in Egyptian speech (heritage and textbook learners); Egyptian forms in formal writing.
-- **Teach and test:** pair cards in both directions; mastery = 200 pairs recognised both ways. Mastery profile: V.
+### `nature-and-animals-vocab`
+- **Form:** about 40 lemmas: the Nile, sea, desert, seasons, common animals (collective/unit where relevant). Each entry carries: collective/unit status, plural.
+- **Use:** the situations of the map row: The Nile, the sea, the desert, the seasons and common animals.
+- **Pitfalls:** counting collectives (`collective-and-unit-nouns`).
+- **Teach and prove:** picture items; mastery = 25 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `loanwords-in-egyptian` · A2 · vocabulary
-- **Scope and size:** about 100 everyday loans from English, French, Italian and Turkish, with Egyptian sounds and plurals (asanseer, tilifoon, bantaloon).
-- **Each entry carries:** source language, Egyptian plural, stress.
-- **Typical errors:** source-language pronunciation (en, fr); fr learners guess French meanings that drifted (`false-friends`).
-- **Teach and test:** listening recognition; mastery = 60 recognised, 30 produced with Egyptian sounds. Mastery profile: V.
+### `egy-msa-word-pairs`
+- **Form:** the 300 most frequent pairs where the tracks differ (now: dilwa2ti/al-aan; want: 3aayiz/uriidu; how: izzay/kayfa; good: kwayyis/jayyid; where: feen/ayna), linked across the two frequency lists (§4). Each entry carries: both forms, root relation (same root or unrelated), which counts as two lemmas (map, § Vocabulary targets).
+- **Use:** the situations of the map row: The everyday words that differ between the tracks (3aayiz/uriidu, dilwa2ti/al-aan, izzay/kayfa, kwayyis/jayyid, feen/ayna), learnt as pairs so reading and speaking reinforce each other.
+- **Pitfalls:** MSA words in Egyptian speech (heritage and textbook learners); Egyptian forms in formal writing.
+- **Teach and prove:** pair cards in both directions; mastery = 200 pairs recognised both ways. Mastery profile: V.
+- **Sources:** Al-Kitaab integrated approach [I]; Badawi 1973 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `big-numbers-ordinals-fractions` · A2 · vocabulary
-- **Scope and size:** miyya, miteen, the hundreds (tultumiyya …), alf, alfeen, talat t-alaaf, malyoon; ordinals awwil to 3aashir; fractions nuSS, rub3, tilt.
-- **Each entry carries:** Egyptian form, digit forms, MSA form on tap, the noun form after each (singular after miyya and alf).
-- **Typical errors:** tens-first order inside compounds; plural after miyya.
-- **Teach and test:** price, floor and date dictation; mastery = 20 large numbers and 10 ordinals. Mastery profile: V.
+### `loanwords-in-egyptian`
+- **Form:** about 100 everyday loans from English, French, Italian and Turkish, with Egyptian sounds and plurals (asanseer, tilifoon, bantaloon). Each entry carries: source language, Egyptian plural, stress.
+- **Use:** the situations of the map row: Everyday words from English, French, Italian and Turkish (and their Egyptian sounds and plurals), and English terms in tech and office talk.
+- **Pitfalls:** source-language pronunciation (en, fr); fr learners guess French meanings that drifted (`false-friends`).
+- **Teach and prove:** listening recognition; mastery = 60 recognised, 30 produced with Egyptian sounds. Mastery profile: V.
+- **Sources:** Hinds & Badawi 1986 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `word-stress-egy` · A2 · pronunciation
-- **Contrast:** Cairo stress by syllable weight: a heavy final syllable (CVVC, CVCC) takes it; otherwise a heavy penult; otherwise the penult or antepenult by the Cairene counting rule. It shifts with suffixes and differs from MSA and Levantine in some word shapes (Cairene madrása against MSA/Levantine mádrasa).
-- **Scoring:** not visible in transcripts; audio scoring later.
-- **Families:** a stem with and without suffixes (by label).
-- **Teach and test:** stress-tap items; mastery = 80% stress placement in listening. Mastery profile: P.
+### `big-numbers-ordinals-fractions`
+- **Form:** miyya, miteen, the hundreds (tultumiyya …), alf, alfeen, talat t-alaaf, malyoon; ordinals awwil to 3aashir; fractions nuSS, rub3, tilt. Each entry carries: Egyptian form, digit forms, MSA form on tap, the noun form after each (singular after miyya and alf).
+- **Use:** the situations of the map row: miyya, miteen and the hundreds, alf and alfeen, malyoon; ordinals (awwil, taani, taalit) and fractions (nuss, rub3, tilt), for prices, floors, dates and phone numbers.
+- **Pitfalls:** tens-first order inside compounds; plural after miyya.
+- **Teach and prove:** price, floor and date dictation; mastery = 20 large numbers and 10 ordinals. Mastery profile: V.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `connected-speech-egy` · A2 · pronunciation
-- **Contrast:** short-vowel elision, article and prepositions joined to the next word, helping vowels in clusters.
-- **Scoring:** transcripts tolerate it; listening items test it.
-- **Families:** citation form vs phrase form (by label).
-- **Teach and test:** slow-to-normal listening ladders; mastery = 80% comprehension at normal speed on learner clips. Mastery profile: P.
+### `word-stress-egy`
+- **Form:** Cairo stress by syllable weight: a heavy final syllable (CVVC, CVCC) takes it; otherwise a heavy penult; otherwise the penult or antepenult by the Cairene counting rule. It shifts with suffixes and differs from MSA and Levantine in some word shapes (Cairene madrása against MSA/Levantine mádrasa).
+- **Use:** the map row: Cairene stress falls on a heavy final syllable (CVVC, CVCC), otherwise on a heavy penult, otherwise on the penult or antepenult by the Cairene counting rule, and moves when suffixes are added; it differs from MSA and Levantine stress in some word shapes.
+- **Pitfalls:** stressing the first syllable by default (en); MSA or Levantine stress on Cairene words such as madrása (learners from MSA courses); not moving stress when a suffix is added (all).
+- **Teach and prove:** stress-tap items; mastery = 80% stress placement in listening. Mastery profile: P. Scoring: not visible in transcripts; audio scoring later. Minimal-pair families: a stem with and without suffixes (by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-reading-aloud-pausal` · A2 · pronunciation
-- **Contrast:** reading MSA without case endings at pauses, with the wasla vowel elided across words (`script-dagger-alif-and-wasla`); MSA q, th, dh modelled, Egyptian values accepted at A2.
-- **Scoring:** transcript checks words; sounds by later audio scoring.
-- **Families:** short notices and headlines.
-- **Teach and test:** read-aloud items; mastery = a short notice read with correct pausal endings and wasla elision; Egyptian consonant values accepted until `msa-standard-sounds` (B1). Mastery profile: P.
+### `connected-speech-egy`
+- **Form:** short-vowel elision, article and prepositions joined to the next word, helping vowels in clusters.
+- **Use:** the map row: Dropped short vowels, the article and prepositions running into the next word, and helping vowels between consonant clusters.
+- **Pitfalls:** pronouncing every short vowel of the citation form (all); failing to recognise prepositions and the article run into the next word (all); missing helping vowels and hearing a cluster as a new word (all).
+- **Teach and prove:** slow-to-normal listening ladders; mastery = 80% comprehension at normal speed on learner clips. Mastery profile: P. Scoring: transcripts tolerate it; listening items test it. Minimal-pair families: citation form vs phrase form (by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `learned-words-keep-qaf` · A2 · pronunciation
-- **Contrast:** Egyptians say q (and s, z for ث ذ) in learned, religious and news words, but 2 in everyday words.
-- **Scoring:** track-aware lexicon flag per word.
-- **Families:** everyday vs learned words from the same root (by label).
-- **Teach and test:** sort items; mastery = 8 of 10. Mastery profile: P.
+### `msa-reading-aloud-pausal`
+- **Form:** reading MSA without case endings at pauses, with the wasla vowel elided across words (`script-dagger-alif-and-wasla`); MSA q, th, dh modelled, Egyptian values accepted at A2.
+- **Use:** the map row: Reading print aloud without case endings at a pause (the everyday way), with the wasla vowel elided across words; MSA q, th and dh are modelled, and Egyptian values are accepted until `msa-standard-sounds` (B1).
+- **Pitfalls:** pronouncing case endings at a pause (learners from classical-style courses); pronouncing the wasla vowel after a preceding word (all); reading ة as -t at a pause (all).
+- **Teach and prove:** read-aloud items; mastery = a short notice read with correct pausal endings and wasla elision; Egyptian consonant values accepted until `msa-standard-sounds` (B1). Mastery profile: P. Scoring: transcript checks words; sounds by later audio scoring. Minimal-pair families: short notices and headlines. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `everyday-connectors` · A2 · phrasing
-- **Situation:** linking simple sentences in speech and short messages.
-- **Frame by label:** wi, bass, 3ashaan, ba3deen, 3ala fikra, walla (or, in questions) against aw; MSA wa, laakin, li-anna, thumma, aw, am.
-- **Register boundary:** Egyptian set in speech, MSA set in print.
-- **Teach and test:** link-two-ideas tiles; mastery = five connectors used correctly. Mastery profile: F.
+### `learned-words-keep-qaf`
+- **Form:** Egyptians say q (and s, z for ث ذ) in learned, religious and news words, but 2 in everyday words.
+- **Use:** the map row: Egyptians say q (and often th as s, dh as z) in words from MSA, religion and the news, while keeping the glottal stop in everyday words; both habits are taught.
+- **Pitfalls:** using Cairo 2 in learned, religious and news words that keep q (all); using q in everyday words (learners from MSA courses).
+- **Teach and prove:** sort items; mastery = 8 of 10. Mastery profile: P. Scoring: track-aware lexicon flag per word. Minimal-pair families: everyday vs learned words from the same root (by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Woidich 2006 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `invitations-and-arrangements` · A2 · phrasing
-- **Situation:** inviting, suggesting a time, accepting, declining politely.
-- **Frame by label:** ta3aala/ta3aali, ma tiigi, yalla, in shaa2 allaah (with its polite-maybe reading), maashi, khalliiha marra tanya.
-- **Register boundary:** an invitation is often declined once before acceptance (`hospitality-insistence`).
-- **Teach and test:** role play with a decline; mastery = invite, accept and decline each once. Mastery profile: F.
+### `everyday-connectors`
+- **Form:** frames by label: wi, bass, 3ashaan, ba3deen, 3ala fikra, walla (or, in questions) against aw; MSA wa, laakin, li-anna, thumma, aw, am.
+- **Use:** linking simple sentences in speech and short messages.
+- **Pitfalls:** register and track traps: Egyptian set in speech, MSA set in print.
+- **Teach and prove:** link-two-ideas tiles; mastery = five connectors used correctly. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `online-transactions` · A2 · phrasing
-- **Situation:** delivery and ride apps, phone-wallet payments, app messages in Egyptian with English words.
-- **Frame by label:** fixed app phrases (by label), location sharing, order status words.
-- **Register boundary:** colloquial plus English; MSA in app terms and conditions.
-- **Teach and test:** simulated app chats; mastery = complete an order chat. Mastery profile: F.
+### `invitations-and-arrangements`
+- **Form:** frames by label: ta3aala/ta3aali, ma tiigi, yalla, in shaa2 allaah (with its polite-maybe reading), maashi, khalliiha marra tanya.
+- **Use:** inviting, suggesting a time, accepting, declining politely.
+- **Pitfalls:** register and track traps: an invitation is often declined once before acceptance (`hospitality-insistence`).
+- **Teach and prove:** role play with a decline; mastery = invite, accept and decline each once. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `relaying-the-main-point` · A2 · phrasing
-- **Situation:** the main point of a short message, announcement or MSA notice, passed on in Egyptian.
-- **Frame by label:** biy2uul inn, il-mawDuu3 inn (by label).
-- **Register boundary:** MSA in, Egyptian out.
-- **Teach and test:** notice-to-voice-note items; mastery = main point relayed in 8 of 10. Mastery profile: F.
+### `online-transactions`
+- **Form:** frames by label: fixed app phrases (by label), location sharing, order status words.
+- **Use:** delivery and ride apps, phone-wallet payments, app messages in Egyptian with English words.
+- **Pitfalls:** register and track traps: colloquial plus English; MSA in app terms and conditions.
+- **Teach and prove:** simulated app chats; mastery = complete an order chat. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `group-task-language` · A2 · phrasing
-- **Situation:** small-group planning.
-- **Frame by label:** ra2y + suffix + eh (asking views), maashi, tamaam, ma3a + suffix (agreeing), khalliina + bare imperfect.
-- **Register boundary:** Egyptian; politeness to seniors (`polite-address-egy`).
-- **Teach and test:** group simulation; mastery = suggest, ask and agree. Mastery profile: F.
+### `relaying-the-main-point`
+- **Form:** frames by label: biy2uul inn, il-mawDuu3 inn (by label).
+- **Use:** the main point of a short message, announcement or MSA notice, passed on in Egyptian.
+- **Pitfalls:** register and track traps: MSA in, Egyptian out.
+- **Teach and prove:** notice-to-voice-note items; mastery = main point relayed in 8 of 10. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `hospitality-insistence` · A2 · phrasing
-- **Situation:** itfaDDal, the offer-refuse-insist exchange, accepting or declining food and help.
-- **Frame by label:** itfaDDal / itfaDDali; refusal chunks with wallaahi; acceptance after insistence.
-- **Register boundary:** a first refusal is polite, not final; guests praise food with set formulas (`occasion-formulas-egy`).
-- **Teach and test:** role play with two refusals; mastery = handles the exchange in three scenes. Mastery profile: F.
+### `group-task-language`
+- **Form:** frames by label: ra2y + suffix + eh (asking views), maashi, tamaam, ma3a + suffix (agreeing), khalliina + bare imperfect.
+- **Use:** small-group planning.
+- **Pitfalls:** register and track traps: Egyptian; politeness to seniors (`polite-address-egy`).
+- **Teach and prove:** group simulation; mastery = suggest, ask and agree. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `occasion-formulas-egy` · A2 · phrasing
-- **Situation:** everyday moments with a fixed wish and fixed reply: after a meal (bil-hana wish-shifa), shower or haircut (na3iiman), something new (mabruuk), illness (salaamtak / allaah yisallimak), return from travel (Hamdilla 3as-salaama), thanks for food (tislam iidak).
-- **Frame by label:** wish/reply pairs, gendered and plural forms.
-- **Register boundary:** used across faiths; MSA equivalents only in formal cards.
-- **Teach and test:** situation-to-pair matching, then reply production; mastery = correct reply in 8 of 10. Mastery profile: F.
+### `hospitality-insistence`
+- **Form:** frames by label: itfaDDal / itfaDDali; refusal chunks with wallaahi; acceptance after insistence.
+- **Use:** itfaDDal, the offer-refuse-insist exchange, accepting or declining food and help.
+- **Pitfalls:** register and track traps: a first refusal is polite, not final; guests praise food with set formulas (`occasion-formulas-egy`).
+- **Teach and prove:** role play with two refusals; mastery = handles the exchange in three scenes. Mastery profile: F.
+- **Sources:** Cultural notes (docs/languages/ar.md §6) [V-doc `docs/curriculum/ar.md`, level table]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `polite-requests` · A2 · register
-- **Situation:** asking strangers and service staff.
-- **Frame by label:** law samaHt / law samaHti, min faDlak, mumkin + حضرتك, ma3lesh, baraaHa (take your time).
-- **Register boundary:** bare imperatives only with peers and family.
-- **Teach and test:** request role plays; mastery = softened request in 9 of 10. Mastery profile: F.
+### `occasion-formulas-egy`
+- **Form:** frames by label: wish/reply pairs, gendered and plural forms.
+- **Use:** everyday moments with a fixed wish and fixed reply: after a meal (bil-hana wish-shifa), shower or haircut (na3iiman), something new (mabruuk), illness (salaamtak / allaah yisallimak), return from travel (Hamdilla 3as-salaama), thanks for food (tislam iidak).
+- **Pitfalls:** register and track traps: used across faiths; MSA equivalents only in formal cards.
+- **Teach and prove:** situation-to-pair matching, then reply production; mastery = correct reply in 8 of 10. Mastery profile: F.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `informal-messages` · A2 · register
-- **Situation:** messages as Egyptians write them: colloquial in Arabic script, free spellings, English words, emoji.
-- **Frame by label:** greeting openers, voice-note culture noted.
-- **Register boundary:** no MSA in personal chats (would sound cold or jokey).
-- **Teach and test:** reply-to-message items graded for track and content; mastery = three natural replies. Mastery profile: F.
+### `polite-requests`
+- **Form:** frames by label: law samaHt / law samaHti, min faDlak, mumkin + حضرتك, ma3lesh, baraaHa (take your time).
+- **Use:** asking strangers and service staff.
+- **Pitfalls:** register and track traps: bare imperatives only with peers and family.
+- **Teach and prove:** request role plays; mastery = softened request in 9 of 10. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `arabizi-chat` · A2 · register
-- **Situation:** Arabic in Latin letters with digits (2 ء, 3 ع, 5 خ, 7 ح, also 8/9 in some usage) in chats and comments.
-- **Frame by label:** digit conventions; English-like spellings of vowels.
-- **Register boundary:** chat and comments only; converted to Arabic script for feedback [V-doc `languages/ar.md` §E.2].
-- **Teach and test:** read Arabizi items, then accepted input; mastery = 10 Arabizi messages read. Mastery profile: F.
+### `informal-messages`
+- **Form:** frames by label: greeting openers, voice-note culture noted.
+- **Use:** messages as Egyptians write them: colloquial in Arabic script, free spellings, English words, emoji.
+- **Pitfalls:** register and track traps: no MSA in personal chats (would sound cold or jokey).
+- **Teach and prove:** reply-to-message items graded for track and content; mastery = three natural replies. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `names-titles-and-kunya` · A2 · register
-- **Situation:** name structure (given name + father + grandfather or family), kunya (umm X, abu X) used for parents, titles (doktoor, bashmuhandis, ustaaz/ustaaza, 7agg/7agga, abla).
-- **Frame by label:** ya + title + first name; kunya by eldest son's name (by label).
-- **Register boundary:** titles with professionals and elders; first name alone with peers; Coptic and Muslim naming both present.
-- **Teach and test:** pick-the-address items; mastery = 8 of 10. Mastery profile: F.
+### `arabizi-chat`
+- **Form:** frames by label: digit conventions; English-like spellings of vowels.
+- **Use:** Arabic in Latin letters with digits (2 ء, 3 ع, 5 خ, 7 ح, also 8/9 in some usage) in chats and comments.
+- **Pitfalls:** register and track traps: chat and comments only; converted to Arabic script for feedback [V-doc `languages/ar.md` §E.2].
+- **Teach and prove:** read Arabizi items, then accepted input; mastery = 10 Arabizi messages read. Mastery profile: F.
+- **Sources:** Real chat usage (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `taboo-and-sensitive-topics` · A2 · register
-- **Situation:** topics to avoid early or handle carefully: religion debates, politics, income, a woman's family members by name, criticism of Egypt; praising children or possessions without maa shaa2 allaah (the evil eye); left hand and shoe-sole gestures; alcohol and pork at shared meals.
-- **Frame by label:** maa shaa2 allaah as the praise softener.
-- **Register boundary:** awareness only, not rules for natives; strong language stays recognition-only at C1 (`strong-language-awareness`).
-- **Teach and test:** situation judgement items; mastery = 8 of 10 judgements. Mastery profile: F.
+### `names-titles-and-kunya`
+- **Form:** frames by label: ya + title + first name; kunya by eldest son's name (by label).
+- **Use:** name structure (given name + father + grandfather or family), kunya (umm X, abu X) used for parents, titles (doktoor, bashmuhandis, ustaaz/ustaaza, 7agg/7agga, abla).
+- **Pitfalls:** register and track traps: titles with professionals and elders; first name alone with peers; Coptic and Muslim naming both present.
+- **Teach and prove:** pick-the-address items; mastery = 8 of 10. Mastery profile: F.
+- **Sources:** Hinds & Badawi 1986 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-### B1
+### `taboo-and-sensitive-topics`
+- **Form:** frames by label: maa shaa2 allaah as the praise softener.
+- **Use:** topics to avoid early or handle carefully: religion debates, politics, income, a woman's family members by name, criticism of Egypt; praising children or possessions without maa shaa2 allaah (the evil eye); left hand and shoe-sole gestures; alcohol and pork at shared meals.
+- **Pitfalls:** register and track traps: awareness only, not rules for natives; strong language stays recognition-only at C1 (`strong-language-awareness`).
+- **Teach and prove:** situation judgement items; mastery = 8 of 10 judgements. Mastery profile: F.
+- **Sources:** — (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `hypothetical-conditionals-egy` · B1 · grammar
+## B1
+
+### `hypothetical-conditionals-egy`
 - **Form:** law + (kaan +) perfect or participle in the if-clause; the result takes kaan + ha- imperfect (the most frequent frame, would / would have), kaan + perfect (would have) or kaan + bi- imperfect; all three are accepted, and context decides present or past.
-- **Meaning and use:** unreal present and past conditions, regrets with ya reet.
-- **Typical errors:** a bare ha- imperfect without kaan in an unreal result; omitting kaan altogether; es, fr, pt-BR learners look for a conditional mood.
-- **Teach and test:** what-if items with unreal premises; mastery = 8 of 10 correct frames. Mastery profile: G.
+- **Use:** unreal present and past conditions, regrets with ya reet.
+- **Pitfalls:** a bare ha- imperfect without kaan in an unreal result; omitting kaan altogether; es, fr, pt-BR learners look for a conditional mood.
+- **Teach and prove:** what-if items with unreal premises; mastery = 8 of 10 correct frames. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `reported-speech-egy` · B1 · grammar
+### `reported-speech-egy`
 - **Form:** 2aal inn + suffix (innu, inn-aha); 2aal li- + suffix; iza / law for reported yes/no questions; question word kept for wh-questions.
-- **Meaning and use:** reporting statements, questions and requests; tense is not back-shifted.
-- **Typical errors:** back-shifting tenses (en, es, fr, pt-BR); dropping inn.
-- **Teach and test:** pass-the-message items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** reporting statements, questions and requests; tense is not back-shifted.
+- **Pitfalls:** back-shifting tenses (en, es, fr, pt-BR); dropping inn.
+- **Teach and prove:** pass-the-message items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `passive-it-egy` · B1 · grammar
+### `passive-it-egy`
 - **Form:** it- (form I passive: itkatab), in- (inkasar), itfa33al/itfaa3il for derived verbs.
-- **Meaning and use:** passive and change of state in speech; agent rarely expressed.
-- **Typical errors:** a "by" phrase added (en, es, fr); MSA internal passive used in speech.
-- **Teach and test:** what-happened-to-it items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** passive and change of state in speech; agent rarely expressed.
+- **Pitfalls:** a "by" phrase added (en, es, fr); MSA internal passive used in speech.
+- **Teach and prove:** what-happened-to-it items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Woidich 2006 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `verb-forms-ii-to-x` · B1 · grammar
+### `verb-forms-ii-to-x`
 - **Form:** forms II (fa33al), III (faa3il), IV (af3al, mostly MSA), V (itfa33al), VI (itfaa3il), VII (infa3al), VIII (ifta3al), X (istaf3al), in both tracks' shapes.
-- **Meaning and use:** causative, reciprocal, reflexive, middle and "seek/consider" meanings; predictive for new words, not exceptionless.
-- **Typical errors:** assuming every root has every form; Egyptian and MSA prefix shapes mixed.
-- **Teach and test:** root-to-form meaning items; mastery = meaning guessed for 12 of 20 unseen derived verbs. Mastery profile: G.
+- **Use:** causative, reciprocal, reflexive, middle and "seek/consider" meanings; predictive for new words, not exceptionless.
+- **Pitfalls:** assuming every root has every form; Egyptian and MSA prefix shapes mixed.
+- **Teach and prove:** root-to-form meaning items; mastery = meaning guessed for 12 of 20 unseen derived verbs. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `verbal-nouns-masdar` · B1 · grammar
+### `verbal-nouns-masdar`
 - **Form:** masdar per form (form I unpredictable; II taf3iil; III mufaa3ala; V tafa33ul; VIII ifti3aal; X istif3aal …).
-- **Meaning and use:** verbal nouns in headlines and formal speech ("the signing of"), and after modals in MSA.
-- **Typical errors:** not recognising a masdar as an action noun.
-- **Teach and test:** headline-to-verb items; mastery = 15 of 20 masdars linked to their verbs. Mastery profile: G.
+- **Use:** verbal nouns in headlines and formal speech ("the signing of"), and after modals in MSA.
+- **Pitfalls:** not recognising a masdar as an action noun.
+- **Teach and prove:** headline-to-verb items; mastery = 15 of 20 masdars linked to their verbs. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-case-endings-recognition` · B1 · grammar
+### `msa-case-endings-recognition`
 - **Form:** -u, -a, -i, tanwin -un -an -in, sound plural -uuna/-iina, dual -aani/-ayni, diptotes; recognition only.
-- **Meaning and use:** reading fully vowelled text and hearing news; most print omits them.
-- **Typical errors:** treating case vowels as part of the word.
-- **Teach and test:** identify-the-role items on vowelled text; recognition-only exemption [V-doc map grading note 1]; mastery = 8 of 10 roles identified. Mastery profile: R.
+- **Use:** reading fully vowelled text and hearing news; most print omits them.
+- **Pitfalls:** treating case vowels as part of the word.
+- **Teach and prove:** identify-the-role items on vowelled text; recognition-only exemption [V-doc map grading note 1]; mastery = 8 of 10 roles identified. Mastery profile: R.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-verb-moods-recognition` · B1 · grammar
+### `msa-verb-moods-recognition`
 - **Form:** subjunctive -a / dropped nuun after an, lan, li-, kay; jussive (sukun, dropped nuun, shortened weak verbs) after lam, laa (prohibition), li- (command); recognition only.
-- **Meaning and use:** reading print where the mood shows in the spelling of plural and weak forms.
-- **Typical errors:** reading lam + jussive as present.
-- **Teach and test:** which-particle items; mastery = 8 of 10 recognised. Mastery profile: R.
+- **Use:** reading print where the mood shows in the spelling of plural and weak forms.
+- **Pitfalls:** reading lam + jussive as present.
+- **Teach and prove:** which-particle items; mastery = 8 of 10 recognised. Mastery profile: R.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `nonhuman-plural-agreement` · B1 · grammar
+### `nonhuman-plural-agreement`
 - **Form:** MSA non-human plurals take feminine singular agreement; Egyptian often uses plural agreement.
-- **Meaning and use:** accepted per track.
-- **Typical errors:** plural agreement in MSA writing; marking Egyptian plural agreement wrong.
-- **Teach and test:** track-aware agreement items; mastery = 8 of 10 in MSA items. Mastery profile: G.
+- **Use:** accepted per track.
+- **Pitfalls:** plural agreement in MSA writing; marking Egyptian plural agreement wrong.
+- **Teach and prove:** track-aware agreement items; mastery = 8 of 10 in MSA items. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-connectives-reading` · B1 · grammar
+### `msa-connectives-reading`
 - **Form:** alladhii, allatii, alladhiina; anna, inna; li-anna; Hattaa; also an + subjunctive.
-- **Meaning and use:** complex print sentences and short formal writing.
-- **Typical errors:** confusing anna (that) and an (to).
-- **Teach and test:** sentence-joining items with labels; mastery = 8 of 10. Mastery profile: G.
+- **Use:** complex print sentences and short formal writing.
+- **Pitfalls:** confusing anna (that) and an (to).
+- **Teach and prove:** sentence-joining items with labels; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-numbers-reading` · B1 · grammar
+### `msa-numbers-reading`
 - **Form:** MSA number words, gender polarity for 3–10, accusative singular after 11–99, genitive after 100 and 1,000; years and percentages.
-- **Meaning and use:** reading numbers in news.
-- **Typical errors:** expecting the noun to match the number's gender.
-- **Teach and test:** read-the-figure items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** reading numbers in news.
+- **Pitfalls:** expecting the noun to match the number's gender.
+- **Teach and prove:** read-the-figure items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `phase-verbs-egy` · B1 · grammar
+### `phase-verbs-egy`
 - **Form:** ba2a + bi- imperfect (started to, has become), fiDil + imperfect (kept on), ibtada + imperfect, rigi3 + imperfect (did again), 2a3ad + imperfect (stayed doing).
-- **Meaning and use:** beginnings, continuation and change; frequent in storytelling.
-- **Typical errors:** ba2a read only as "remained" (MSA baqiya); bare/bi- choice.
-- **Teach and test:** story-retelling items; mastery = three phase verbs used correctly. Mastery profile: G.
+- **Use:** beginnings, continuation and change; frequent in storytelling.
+- **Pitfalls:** ba2a read only as "remained" (MSA baqiya); bare/bi- choice.
+- **Teach and prove:** story-retelling items; mastery = three phase verbs used correctly. Mastery profile: G.
+- **Sources:** Woidich 2006 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `indefinite-relative-clauses` · B1 · grammar
+### `indefinite-relative-clauses`
 - **Form:** indefinite noun + clause with resumptive pronoun, no illi / alladhii.
-- **Meaning and use:** "a man I know", "a place where …" in both tracks.
-- **Typical errors:** inserting illi or alladhii (all, from A2 practice).
-- **Teach and test:** definite vs indefinite antecedent items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** "a man I know", "a place where …" in both tracks.
+- **Pitfalls:** inserting illi or alladhii (all, from A2 practice).
+- **Teach and prove:** definite vs indefinite antecedent items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `topic-comment-and-clefts` · B1 · grammar
+### `topic-comment-and-clefts`
 - **Form:** fronted topic + resumptive suffix; pronoun + illi (cleft); stressed independent pronoun; MSA ammaa … fa- recognised.
-- **Meaning and use:** contrast and emphasis; very frequent in Egyptian speech. Also spoken ellipsis and reference across sentences: answering with the bare verb or participle, gapping after wi and bass, and picking a referent up with a suffix in the next sentence (G28).
-- **Typical errors:** fronting without the resumptive pronoun.
-- **Teach and test:** which-is-emphasised items, then production; mastery = 8 of 10. Mastery profile: G.
+- **Use:** contrast and emphasis; very frequent in Egyptian speech. Also spoken ellipsis and reference across sentences: answering with the bare verb or participle, gapping after wi and bass, and picking a referent up with a suffix in the next sentence (G28).
+- **Pitfalls:** fronting without the resumptive pronoun.
+- **Teach and prove:** which-is-emphasised items, then production; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Watson 2002 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-verb-conjugation` · B1 · grammar
+### `msa-verb-conjugation`
 - **Form:** MSA perfect and imperfect including dual (-aa, -aani), feminine plural (-na), indicative -uuna; weak and hamzated verbs; the derived forms' MSA shapes.
-- **Meaning and use:** reading print and writing short formal texts (prerequisite of `formal-register`).
-- **Typical errors:** Egyptian forms in MSA writing (bi-, ha-, -u for "they" without -na); missing silent alif (`msa-spelling-rules`).
-- **Teach and test:** paradigm cards, then cloze in formal notes; mastery = 8 of 10 forms correct in writing. Mastery profile: G.
+- **Use:** reading print and writing short formal texts (prerequisite of `formal-register`).
+- **Pitfalls:** Egyptian forms in MSA writing (bi-, ha-, -u for "they" without -na); missing silent alif (`msa-spelling-rules`).
+- **Teach and prove:** paradigm cards, then cloze in formal notes; mastery = 8 of 10 forms correct in writing. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-
-#### `msa-spelling-rules` · B1 · grammar
+### `msa-spelling-rules`
 - **Form:** productive MSA spelling: hamza seat by the strongest neighbouring vowel (kasra > damma > fatha > sukun), ة against ت (and ة → ت before a suffix), ى against ا at word end, the silent alif after the plural verb ending -uu (ـوا), the tanwin alif (ـًا), and the punctuation ، ؛ ؟. Re-filed from pronunciation to grammar on 9 December 2026, so it counts for level-up and gates `msa-moods-in-writing` and `professional-writing-register`.
-- **Meaning and use:** writing MSA that an Arab reader accepts as correct; everyday print and typing drop hamza often, which is tolerated in other items [V-doc `languages/ar.md` §E.3], but formal-writing items compare before normalisation.
-- **Typical errors:** Egyptian spelling habits in MSA (ة written ه, ى written ي); missing silent alif after -uu (all); hamza always on alif (all); en, es, fr and pt-BR learners use Latin punctuation (, ; ?) instead of ، ؛ ؟.
-- **Teach and test:** spelling-choice tiles per rule, then typed correction of a given word and short typed formal notes; mastery = 85% on choice items on two days and 8 of 10 correct spellings in a typed formal note. Not a `script-` id, so it stays outside the A1 gate. Mastery profile: G.
+- **Use:** writing MSA that an Arab reader accepts as correct; everyday print and typing drop hamza often, which is tolerated in other items [V-doc `languages/ar.md` §E.3], but formal-writing items compare before normalisation.
+- **Pitfalls:** Egyptian spelling habits in MSA (ة written ه, ى written ي); missing silent alif after -uu (all); hamza always on alif (all); en, es, fr and pt-BR learners use Latin punctuation (, ; ?) instead of ، ؛ ؟.
+- **Teach and prove:** spelling-choice tiles per rule, then typed correction of a given word and short typed formal notes; mastery = 85% on choice items on two days and 8 of 10 correct spellings in a typed formal note. Not a `script-` id, so it stays outside the A1 gate. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `work-and-study-vocab` · B1 · vocabulary
-- **Scope and size:** about 80 lemmas: office, university, exams, applications, interviews; MSA forms in documents.
-- **Each entry carries:** track, plural, collocations.
-- **Typical errors:** English office terms where Egyptians also use English (accepted).
-- **Teach and test:** job-ad and conversation items; mastery = 50 recalled. Mastery profile: V.
+### `past-perfect-kaan-egy`
+- **Form:** كان (inflected) + perfect verb (had done); كان (inflected) + active participle (had gone, had already eaten: a state resulting from an earlier event); often with lissa (had just) or khalaaS (had already); MSA kaana qad + perfect recognised in print.
+- **Use:** an event before a past reference point in stories and explanations; kaan + participle is the usual Cairene way to state a resulting state in the past [I].
+- **Pitfalls:** a plain perfect where the order of events matters (all; accepted in speech when context makes the order clear, so graded only in order-of-events items); kaan left uninflected (all); en, es, fr, pt-BR learners look for an auxiliary have; kaan + bi- imperfect (used to) taken for the past perfect (all).
+- **Teach and prove:** timeline items (which happened first), choose kaan + perfect against kaan + bi- imperfect, transform in a story frame by label, Say it retelling; mastery = recognition and recall on two different days, order-of-events items 8 of 10, plus one productive use. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; Woidich 2006 [I]; Ryding 2005 (kaana qad) [I]; written in the migration (9 Dec 2026), not seen by the two reviewers [V-doc `docs/curriculum/reviews/ar.md`, Post-review changes].
 
-#### `technology-internet-vocab` · B1 · vocabulary
-- **Scope and size:** about 60 lemmas, many English loans with Egyptian verbs (sayyiv, 2ablood by label).
-- **Each entry carries:** loan origin, verb derived from it, MSA equivalent on tap.
-- **Typical errors:** MSA tech terms in speech.
-- **Teach and test:** app-scene items; mastery = 40 recalled. Mastery profile: V.
+### `work-and-study-vocab`
+- **Form:** about 80 lemmas: office, university, exams, applications, interviews; MSA forms in documents. Each entry carries: track, plural, collocations.
+- **Use:** the situations of the map row: Office life, university, exams and job hunting.
+- **Pitfalls:** English office terms where Egyptians also use English (accepted).
+- **Teach and prove:** job-ad and conversation items; mastery = 50 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `housing-vocab` · B1 · vocabulary
-- **Scope and size:** about 50 lemmas: renting, landlord, deposit, the bawwaab, building life, utilities.
-- **Each entry carries:** track, plural.
-- **Typical errors:** none specific.
-- **Teach and test:** flat-hunting role play; mastery = 35 recalled. Mastery profile: V.
+### `technology-internet-vocab`
+- **Form:** about 60 lemmas, many English loans with Egyptian verbs (sayyiv, 2ablood by label). Each entry carries: loan origin, verb derived from it, MSA equivalent on tap.
+- **Use:** the situations of the map row: Apps, phones and online services, many as English loans in Egyptian.
+- **Pitfalls:** MSA tech terms in speech.
+- **Teach and prove:** app-scene items; mastery = 40 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `everyday-admin-vocab` · B1 · vocabulary
-- **Scope and size:** about 60 lemmas: ID, forms, bank, post, ministry offices; the form words are MSA.
-- **Each entry carries:** MSA form-field word and spoken equivalent.
-- **Typical errors:** not recognising form fields unvowelled.
-- **Teach and test:** fill-a-form items; mastery = a form completed. Mastery profile: V.
+### `housing-vocab`
+- **Form:** about 50 lemmas: renting, landlord, deposit, the bawwaab, building life, utilities. Each entry carries: track, plural.
+- **Use:** the situations of the map row: Renting, landlords, the doorman (bawwaab) and building life.
+- **Pitfalls:** none specific.
+- **Teach and prove:** flat-hunting role play; mastery = 35 recalled. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `false-friends` · B1 · vocabulary
-- **Scope and size:** loanwords with Egyptian meanings and Arabic words that look like cognates, keyed by native language (fr and en loans especially; es and pt-BR Arabic-origin words that shifted meaning).
-- **Each entry carries:** native language key, the trap meaning.
-- **Typical errors:** assuming the source meaning.
-- **Teach and test:** trap items per native language; mastery = 8 of 10. Mastery profile: V.
+### `everyday-admin-vocab`
+- **Form:** about 60 lemmas: ID, forms, bank, post, ministry offices; the form words are MSA. Each entry carries: MSA form-field word and spoken equivalent.
+- **Use:** the situations of the map row: Banks, ID cards, forms and offices, where the forms are in MSA.
+- **Pitfalls:** not recognising form fields unvowelled.
+- **Teach and prove:** fill-a-form items; mastery = a form completed. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `easy-news-vocab-msa` · B1 · vocabulary
-- **Scope and size:** about 300 MSA headline words (announce, government, ministry, president, agreement, price, rise), MSA list ranks to ~1,500.
-- **Each entry carries:** root, masdar status, Egyptian equivalent.
-- **Typical errors:** not linking a masdar to its verb.
-- **Teach and test:** headline gist items; mastery = 200 recognised unvowelled. Mastery profile: V.
+### `false-friends`
+- **Form:** loanwords with Egyptian meanings and Arabic words that look like cognates, keyed by native language (fr and en loans especially; es and pt-BR Arabic-origin words that shifted meaning). Each entry carries: native language key, the trap meaning.
+- **Use:** the situations of the map row: Loanwords with Egyptian meanings and Arabic words that look like cognates, keyed by native language.
+- **Pitfalls:** assuming the source meaning.
+- **Teach and prove:** trap items per native language; mastery = 8 of 10. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-standard-sounds` · B1 · pronunciation
-- **Contrast:** q, th, dh, Z (emphatic dh), j (Egyptian g accepted), MSA stress.
-- **Scoring:** track-aware; Egyptian g never marked wrong.
-- **Families:** words that differ only by Cairo vs MSA value.
-- **Teach and test:** read-aloud of short MSA texts; mastery = MSA values in 8 of 10 target words. Mastery profile: P.
+### `easy-news-vocab-msa`
+- **Form:** about 300 MSA headline words (announce, government, ministry, president, agreement, price, rise), MSA list ranks to ~1,500. Each entry carries: root, masdar status, Egyptian equivalent.
+- **Use:** the situations of the map row: The few hundred MSA words that carry most headlines (announce, government, ministry, president, agreement, price, rise).
+- **Pitfalls:** not linking a masdar to its verb.
+- **Teach and prove:** headline gist items; mastery = 200 recognised unvowelled. Mastery profile: V.
+- **Sources:** Frequency list on news text (docs/languages/ar.md §2) [V-doc `docs/curriculum/ar.md`, level table]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `fast-speech-egy` · B1 · pronunciation
-- **Contrast:** heavy vowel loss, contractions (ma-3rafsh by label), run-together phrases.
-- **Scoring:** listening comprehension only.
-- **Families:** citation vs fast form pairs.
-- **Teach and test:** clip listening at full speed; mastery = 75% gist on unscripted clips. Mastery profile: P.
+### `confusable-verbs-egy`
+- **Form:** about 15 verbs in four sets, by label: gaab / khad / wadda (bring, take, take someone or something somewhere); saab / mishi / khalla (leave something, leave a place, let or leave behind); 2aal / itkallim / 7aka (say, speak, tell); shaaf / baSS (see, look); each with both stems and the MSA pair on tap; frequency band: Egyptian list ranks 1–2,500 (`docs/curriculum/frequency/ar.md`, Targets and bands).
+- **Use:** errands, directions and telling what happened; the verb depends on direction (towards or away from the speaker) and on what is left behind [I].
+- **Pitfalls:** one verb for bring and take (en, es, fr, pt-BR split bring and take but have no wadda; zh-Hans 带 covers several); khalla read only as "let" (all); mishi used for leaving a thing (all); MSA verbs used in Egyptian speech (learners from MSA courses).
+- **Teach and prove:** choose-the-verb in a scene by direction; picture items; typed fill-blank once `script-keyboard-input` is proved; Say it in errand scenes; mastery = the four sets recalled correctly on two different days and one productive use per set. Mastery profile: V.
+- **Sources:** Hinds & Badawi 1986 [I]; Abdel-Massih et al. [I]; written in the migration (9 Dec 2026), not seen by the two reviewers [V-doc `docs/curriculum/reviews/ar.md`, Post-review changes].
 
-#### `spoken-fillers` · B1 · phrasing
-- **Situation:** natural talk.
-- **Frame by label:** ya3ni, ba2a, ya3am, Tab, khalaaS, maa, 2umaal, aho.
-- **Register boundary:** speech and chat only.
-- **Teach and test:** clip spotting, then use; mastery = 8 of 10 fillers matched to their function in clips, and three different fillers used in function in Say-it or scene turns on two days (checked against the frame list). Mastery profile: F.
+### `msa-standard-sounds`
+- **Form:** q, th, dh, Z (emphatic dh), j (Egyptian g accepted), MSA stress.
+- **Use:** the map row: q, th, dh, the emphatic dh and the j of MSA (Egyptian g accepted), and MSA word stress, for reading aloud and formal speech.
+- **Pitfalls:** Cairo values in MSA reading (2 for ق, t/s for ث, d/z for ذ) (all, esp. heritage Egyptian speakers); ظ and ض merged (all); over-correcting Egyptian g to j where g is accepted (none should be marked).
+- **Teach and prove:** read-aloud of short MSA texts; mastery = MSA values in 8 of 10 target words. Mastery profile: P. Scoring: track-aware; Egyptian g never marked wrong. Minimal-pair families: words that differ only by Cairo vs MSA value. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `idioms` · B1 · phrasing
-- **Situation:** frequent Egyptian idioms attested in Okiri captions (map, grading note 6).
-- **Frame by label:** idiom cards with literal and real meaning; no invented idioms.
-- **Register boundary:** informal speech; some unsuitable with elders (flagged).
-- **Teach and test:** meaning-in-context items; mastery = 20 recognised, 8 used. Mastery profile: F.
+### `fast-speech-egy`
+- **Form:** heavy vowel loss, contractions (ma-3rafsh by label), run-together phrases.
+- **Use:** the map row: Heavy vowel loss, contractions and run-together phrases in films, series and street talk.
+- **Pitfalls:** not recognising contracted negatives and run-together phrases (all); imitating fast forms in slow, careful speech (all).
+- **Teach and prove:** clip listening at full speed; mastery = 75% gist on unscripted clips. Mastery profile: P. Scoring: listening comprehension only. Minimal-pair families: citation vs fast form pairs. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Spoken observation [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `sequencing-a-story` · B1 · phrasing
-- **Situation:** telling what happened, a film plot.
-- **Frame by label:** il-awwil, ba3deen, wi ba3d kida, fi l-aakhir, fag2a.
-- **Register boundary:** Egyptian speech; MSA thumma, ba3da dhaalika in writing.
-- **Teach and test:** picture-story retelling; mastery = a five-step story with past forms. Mastery profile: F.
+### `spoken-fillers`
+- **Form:** frames by label: ya3ni, ba2a, ya3am, Tab, khalaaS, maa, 2umaal, aho.
+- **Use:** natural talk.
+- **Pitfalls:** register and track traps: speech and chat only.
+- **Teach and prove:** clip spotting, then use; mastery = 8 of 10 fillers matched to their function in clips, and three different fillers used in function in Say-it or scene turns on two days (checked against the frame list). Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `expressing-opinion` · B1 · phrasing
-- **Situation:** giving and asking for opinions.
-- **Frame by label:** ana shaayif inn, fi ra2yi, a3ta2id inn (formal), ra2yak eh.
-- **Register boundary:** a3taqid sounds formal in speech.
-- **Teach and test:** opinion prompts; mastery = three frames used. Mastery profile: F.
+### `idioms`
+- **Form:** frames by label: idiom cards with literal and real meaning; no invented idioms.
+- **Use:** frequent Egyptian idioms attested in Okiri captions (map, grading note 6).
+- **Pitfalls:** register and track traps: informal speech; some unsuitable with elders (flagged).
+- **Teach and prove:** meaning-in-context items; mastery = 20 recognised, 8 used. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `cause-and-consequence` · B1 · phrasing
-- **Situation:** explaining why and what follows.
-- **Frame by label:** 3ashaan, 3ashaan kida, bi-sabab, li-anna, fa-.
-- **Register boundary:** li-anna formal.
-- **Teach and test:** cause-effect tiles; mastery = 8 of 10. Mastery profile: F.
+### `sequencing-a-story`
+- **Form:** frames by label: il-awwil, ba3deen, wi ba3d kida, fi l-aakhir, fag2a.
+- **Use:** telling what happened, a film plot.
+- **Pitfalls:** register and track traps: Egyptian speech; MSA thumma, ba3da dhaalika in writing.
+- **Teach and prove:** picture-story retelling; mastery = a five-step story with past forms. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `complaints-and-problems` · B1 · phrasing
-- **Situation:** a problem at a shop, office or with a landlord.
-- **Frame by label:** fii + mushkila, mish + participle (not working), law samaHt + request.
-- **Register boundary:** firm but polite; titles used.
-- **Teach and test:** complaint role plays; mastery = problem, request and follow-up. Mastery profile: F.
+### `expressing-opinion`
+- **Form:** frames by label: ana shaayif inn, fi ra2yi, a3ta2id inn (formal), ra2yak eh.
+- **Use:** giving and asking for opinions.
+- **Pitfalls:** register and track traps: a3taqid sounds formal in speech.
+- **Teach and prove:** opinion prompts; mastery = three frames used. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `hopes-plans-ambitions` · B1 · phrasing
-- **Situation:** wishes and plans.
-- **Frame by label:** nifsi, naawi, ya reet, 3aayiz ba3dein.
-- **Register boundary:** in shaa2 allaah naturally added (`everyday-faith-formulas`).
-- **Teach and test:** plan-talk prompts; mastery = three frames used. Mastery profile: F.
+### `cause-and-consequence`
+- **Form:** frames by label: 3ashaan, 3ashaan kida, bi-sabab, li-anna, fa-.
+- **Use:** explaining why and what follows.
+- **Pitfalls:** register and track traps: li-anna formal.
+- **Teach and prove:** cause-effect tiles; mastery = 8 of 10. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `online-comments-and-replies` · B1 · phrasing
-- **Situation:** comment sections in Arabic script and Arabizi.
-- **Frame by label:** reaction chunks, tagging, replies.
-- **Register boundary:** informal; hostile styles recognised only (C1).
-- **Teach and test:** reply-to-comment items; mastery = three apt replies. Mastery profile: F.
+### `complaints-and-problems`
+- **Form:** frames by label: fii + mushkila, mish + participle (not working), law samaHt + request.
+- **Use:** a problem at a shop, office or with a landlord.
+- **Pitfalls:** register and track traps: firm but polite; titles used.
+- **Teach and prove:** complaint role plays; mastery = problem, request and follow-up. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `summarising-a-short-text` · B1 · phrasing
-- **Situation:** the gist of an MSA article, passed on in Egyptian.
-- **Frame by label:** il-maqaal biy2uul inn, il-khulaaSa.
-- **Register boundary:** MSA in, Egyptian out.
-- **Teach and test:** article-to-summary items; mastery = main points in 3 sentences, graded on content. Mastery profile: F.
+### `hopes-plans-ambitions`
+- **Form:** frames by label: nifsi, naawi, ya reet, 3aayiz ba3dein.
+- **Use:** wishes and plans.
+- **Pitfalls:** register and track traps: in shaa2 allaah naturally added (`everyday-faith-formulas`).
+- **Teach and prove:** plan-talk prompts; mastery = three frames used. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `checking-understanding` · B1 · phrasing
-- **Situation:** confirming and repeating back.
-- **Frame by label:** ya3ni + repeated content, 2aSd + suffix, mumkin + bare imperfect of a repeat verb.
-- **Register boundary:** حضرتك with strangers.
-- **Teach and test:** clarification items; mastery = three checks used. Mastery profile: F.
+### `online-comments-and-replies`
+- **Form:** frames by label: reaction chunks, tagging, replies.
+- **Use:** comment sections in Arabic script and Arabizi.
+- **Pitfalls:** register and track traps: informal; hostile styles recognised only (C1).
+- **Teach and prove:** reply-to-comment items; mastery = three apt replies. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `informal-go-between` · B1 · phrasing
-- **Situation:** relaying between an Egyptian speaker and someone else.
-- **Frame by label:** biy2uul inn, 3aayiz yi3raf.
-- **Register boundary:** Egyptian ↔ learner's language.
-- **Teach and test:** three-party simulation; mastery = 8 of 10 points relayed. Mastery profile: F.
+### `summarising-a-short-text`
+- **Form:** frames by label: il-maqaal biy2uul inn, il-khulaaSa.
+- **Use:** the gist of an MSA article, passed on in Egyptian.
+- **Pitfalls:** register and track traps: MSA in, Egyptian out.
+- **Teach and prove:** article-to-summary items; mastery = main points in 3 sentences, graded on content. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `formal-register` · B1 · register
-- **Situation:** short formal writing in MSA (emails, forms, notices) and polite formal speech in Egyptian with MSA words.
-- **Frame by label:** opening and closing formulas (by label), MSA verb forms (`msa-verb-conjugation`).
-- **Register boundary:** no Egyptian forms in formal writing; formal speech stays Egyptian-based.
-- **Teach and test:** write-a-notice items; mastery = a short formal email with no Egyptian forms. Mastery profile: F.
+### `checking-understanding`
+- **Form:** frames by label: ya3ni + repeated content, 2aSd + suffix, mumkin + bare imperfect of a repeat verb.
+- **Use:** confirming and repeating back.
+- **Pitfalls:** register and track traps: حضرتك with strangers.
+- **Teach and prove:** clarification items; mastery = three checks used. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `writing-ammiya-or-fusha` · B1 · register
-- **Situation:** choosing colloquial or MSA by genre.
-- **Frame by label:** genre-to-variety table.
-- **Register boundary:** colloquial in chats, ads, some fiction; MSA in news, forms, books.
-- **Teach and test:** sorting and rewriting items; mastery = 9 of 10 genres sorted. Mastery profile: F.
+### `informal-go-between`
+- **Form:** frames by label: biy2uul inn, 3aayiz yi3raf.
+- **Use:** relaying between an Egyptian speaker and someone else.
+- **Pitfalls:** register and track traps: Egyptian ↔ learner's language.
+- **Teach and prove:** three-party simulation; mastery = 8 of 10 points relayed. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `religious-occasions-register` · B1 · register
-- **Situation:** Ramadan, the two Eids, Coptic Christmas and Easter, condolences.
-- **Frame by label:** greeting/reply pairs (ramaDaan kariim / allaahu akram; kull sana w-inta Tayyib) and condolence formulas.
-- **Register boundary:** no faith assumed; used respectfully.
-- **Teach and test:** occasion-to-formula items; mastery = 8 of 10. Mastery profile: F.
+### `formal-register`
+- **Form:** frames by label: opening and closing formulas (by label), MSA verb forms (`msa-verb-conjugation`).
+- **Use:** short formal writing in MSA (emails, forms, notices) and polite formal speech in Egyptian with MSA words.
+- **Pitfalls:** register and track traps: no Egyptian forms in formal writing; formal speech stays Egyptian-based.
+- **Teach and prove:** write-a-notice items; mastery = a short formal email with no Egyptian forms. Mastery profile: F.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `code-switching-with-english` · B1 · register
-- **Situation:** educated Cairo speech at work, in tech and online mixing English words and phrases.
-- **Frame by label:** English nouns with Arabic article and suffixes; English discourse markers.
-- **Register boundary:** natural with peers and at work; kept out with elders and formal settings; it signals class and education (`social-meaning-of-variation`).
-- **Teach and test:** recognition in clips, then judgement items; mastery = 8 of 10 judgements. Mastery profile: F.
+### `writing-ammiya-or-fusha`
+- **Form:** frames by label: genre-to-variety table.
+- **Use:** choosing colloquial or MSA by genre.
+- **Pitfalls:** register and track traps: colloquial in chats, ads, some fiction; MSA in news, forms, books.
+- **Teach and prove:** sorting and rewriting items; mastery = 9 of 10 genres sorted. Mastery profile: F.
+- **Sources:** Badawi 1973 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-### B2
+### `religious-occasions-register`
+- **Form:** frames by label: greeting/reply pairs (ramaDaan kariim / allaahu akram; kull sana w-inta Tayyib) and condolence formulas.
+- **Use:** Ramadan, the two Eids, Coptic Christmas and Easter, condolences.
+- **Pitfalls:** register and track traps: no faith assumed; used respectfully.
+- **Teach and prove:** occasion-to-formula items; mastery = 8 of 10. Mastery profile: F.
+- **Sources:** Cultural notes (docs/languages/ar.md §6) [V-doc `docs/curriculum/ar.md`, level table]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-moods-in-writing` · B2 · grammar
+### `code-switching-with-english`
+- **Form:** frames by label: English nouns with Arabic article and suffixes; English discourse markers.
+- **Use:** educated Cairo speech at work, in tech and online mixing English words and phrases.
+- **Pitfalls:** register and track traps: natural with peers and at work; kept out with elders and formal settings; it signals class and education (`social-meaning-of-variation`).
+- **Teach and prove:** recognition in clips, then judgement items; mastery = 8 of 10 judgements. Mastery profile: F.
+- **Sources:** Badawi 1973 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
+
+## B2
+
+### `msa-moods-in-writing`
 - **Form:** subjunctive after an, lan, li-, kay, Hattaa; jussive after lam, laa (prohibition), li- (command), in- (conditional).
-- **Meaning and use:** correct formal writing.
-- **Typical errors:** indicative -uuna after an/lan; missing shortened weak forms.
-- **Teach and test:** cloze in formal texts; mastery = 85%. Mastery profile: G.
+- **Use:** correct formal writing.
+- **Pitfalls:** indicative -uuna after an/lan; missing shortened weak forms.
+- **Teach and prove:** cloze in formal texts; mastery = 85%. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-passive-and-participles` · B2 · grammar
+### `msa-passive-and-participles`
 - **Form:** both passives: the internal passive (kutiba, yuktabu) and participles (faa3il, maf3uul, mu-forms), and tamma + masdar.
-- **Meaning and use:** news and reports.
-- **Typical errors:** reading the passive as active in unvowelled text.
-- **Teach and test:** who-did-it items on news; mastery = 8 of 10. Mastery profile: G.
+- **Use:** news and reports.
+- **Pitfalls:** reading the passive as active in unvowelled text.
+- **Teach and prove:** who-did-it items on news; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-conditionals-concessive` · B2 · grammar
+### `msa-conditionals-concessive`
 - **Form:** idhaa (+ perfect), in (+ jussive or perfect), law … la-; raghma anna, wa-in.
-- **Meaning and use:** argument and news.
-- **Typical errors:** Egyptian law for every condition in writing.
-- **Teach and test:** rewrite items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** argument and news.
+- **Pitfalls:** Egyptian law for every condition in writing.
+- **Teach and prove:** rewrite items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `inna-and-sisters` · B2 · grammar
+### `inna-and-sisters`
 - **Form:** inna, anna, laakinna, ka-anna, layta, la3alla + accusative subject (pronoun suffixes attach).
-- **Meaning and use:** emphasis and complement clauses in formal text.
-- **Typical errors:** nominative subject after inna in vowelled text.
-- **Teach and test:** vowelled cloze; mastery = 8 of 10. Mastery profile: G.
+- **Use:** emphasis and complement clauses in formal text.
+- **Pitfalls:** nominative subject after inna in vowelled text.
+- **Teach and prove:** vowelled cloze; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `kaana-and-sisters` · B2 · grammar
+### `kaana-and-sisters`
 - **Form:** kaana, laysa, aSbaHa, Zalla, maa zaala, Saara + accusative predicate.
-- **Meaning and use:** formal past, change and continuation.
-- **Typical errors:** nominative predicate in vowelled text.
-- **Teach and test:** vowelled cloze; mastery = 8 of 10. Mastery profile: G.
+- **Use:** formal past, change and continuation.
+- **Pitfalls:** nominative predicate in vowelled text.
+- **Teach and prove:** vowelled cloze; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-negation-system` · B2 · grammar
+### `msa-negation-system`
 - **Form:** laa (present), lam (past), lan (future), maa (past, formal speech), laysa (nominal), ghayr (non-, other than), illaa (except).
-- **Meaning and use:** formal writing and speech.
-- **Typical errors:** maa + perfect where lam is expected in writing; ghayr misread.
-- **Teach and test:** choose-the-negator items; mastery = 9 of 10. Mastery profile: G.
+- **Use:** formal writing and speech.
+- **Pitfalls:** maa + perfect where lam is expected in writing; ghayr misread.
+- **Teach and prove:** choose-the-negator items; mastery = 9 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `hal-circumstantial` · B2 · grammar
+### `hal-circumstantial`
 - **Form:** wa- + pronoun + predicate clauses; accusative participle (Haal).
-- **Meaning and use:** while/as clauses in narrative and news.
-- **Typical errors:** reading the accusative participle as an adjective.
-- **Teach and test:** paraphrase items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** while/as clauses in narrative and news.
+- **Pitfalls:** reading the accusative participle as an adjective.
+- **Teach and prove:** paraphrase items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-adverbial-accusatives` · B2 · grammar
+### `msa-adverbial-accusatives`
 - **Form:** -an adverbs (jiddan, ayDan, ta2kiidan), cognate object (maf3uul muTlaq), purpose accusative, tamyiz.
-- **Meaning and use:** news and formal emphasis.
-- **Typical errors:** tanwin alif omitted in writing; cognate object read as repetition.
-- **Teach and test:** recognise-and-explain items, then writing; mastery = 8 of 10. Mastery profile: G.
+- **Use:** news and formal emphasis.
+- **Pitfalls:** tanwin alif omitted in writing; cognate object read as repetition.
+- **Teach and prove:** recognise-and-explain items, then writing; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Badawi, Carter & Gully 2004 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `news-and-media-vocab` · B2 · vocabulary
-- **Scope and size:** about 400 MSA news lemmas; MSA list ranks to ~3,000.
-- **Each entry carries:** root, masdar and participle family, Egyptian equivalent.
-- **Typical errors:** none specific.
-- **Teach and test:** news-clip items; mastery = 250 recognised. Mastery profile: V.
+### `future-perfect-yikuun`
+- **Form:** ha- + yikuun (inflected) + perfect verb or active participle; MSA sa-yakuunu (inflected) + qad + perfect, recognised in print and produced in formal writing.
+- **Use:** will have done by a future point, and confident inference about the past (must have done), which is the more frequent use in speech [I]; the MSA form in news and formal writing.
+- **Pitfalls:** a plain ha- + imperfect where anteriority matters (all); yikuun left uninflected (all); the inference use read as a future (en, zh-Hans); es and pt-BR use their future perfect the same double way, so positive transfer is possible.
+- **Teach and prove:** choose between ha- + imperfect and ha-yikuun + perfect in timeline items; recognise MSA sa-yakuunu qad in news; Say it guessing why someone is late; mastery = recognition and recall on two different days plus one productive use. Mastery profile: G.
+- **Sources:** Abdel-Massih et al. [I]; Ryding 2005 [I]; written in the migration (9 Dec 2026), not seen by the two reviewers [V-doc `docs/curriculum/reviews/ar.md`, Post-review changes].
 
-#### `society-politics-vocab` · B2 · vocabulary
-- **Scope and size:** about 250 lemmas: elections, government, policy, social issues.
-- **Each entry carries:** neutral vs loaded synonyms flagged.
-- **Typical errors:** loaded terms used neutrally.
-- **Teach and test:** article items; mastery = 150 recognised. Mastery profile: V.
+### `news-and-media-vocab`
+- **Form:** about 400 MSA news lemmas; MSA list ranks to ~3,000. Each entry carries: root, masdar and participle family, Egyptian equivalent.
+- **Use:** the situations of the map row: News vocabulary in MSA.
+- **Pitfalls:** none specific.
+- **Teach and prove:** news-clip items; mastery = 250 recognised. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `business-and-economy-vocab` · B2 · vocabulary
-- **Scope and size:** about 250 lemmas: prices, inflation, the pound, companies, work.
-- **Each entry carries:** MSA and the English term Egyptians use.
-- **Typical errors:** none specific.
-- **Teach and test:** report items; mastery = 150 recognised. Mastery profile: V.
+### `society-politics-vocab`
+- **Form:** about 250 lemmas: elections, government, policy, social issues. Each entry carries: neutral vs loaded synonyms flagged.
+- **Use:** the situations of the map row: Elections, government, policy and social issues.
+- **Pitfalls:** loaded terms used neutrally.
+- **Teach and prove:** article items; mastery = 150 recognised. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `science-environment-vocab` · B2 · vocabulary
-- **Scope and size:** about 250 lemmas: climate, water, the Nile, health, technology.
-- **Each entry carries:** root family links.
-- **Typical errors:** none specific.
-- **Teach and test:** explainer items; mastery = 150 recognised. Mastery profile: V.
+### `business-and-economy-vocab`
+- **Form:** about 250 lemmas: prices, inflation, the pound, companies, work. Each entry carries: MSA and the English term Egyptians use.
+- **Use:** the situations of the map row: Prices, inflation, the pound, companies and work.
+- **Pitfalls:** none specific.
+- **Teach and prove:** report items; mastery = 150 recognised. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `arts-culture-vocab` · B2 · vocabulary
-- **Scope and size:** about 200 lemmas: film, music, literature, heritage.
-- **Each entry carries:** track (reviews MSA, talk Egyptian).
-- **Typical errors:** none specific.
-- **Teach and test:** review items; mastery = 120 recognised. Mastery profile: V.
+### `science-environment-vocab`
+- **Form:** about 250 lemmas: climate, water, the Nile, health, technology. Each entry carries: root family links.
+- **Use:** the situations of the map row: Climate, water, the Nile, health and technology.
+- **Pitfalls:** none specific.
+- **Teach and prove:** explainer items; mastery = 150 recognised. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `word-building` · B2 · vocabulary
-- **Scope and size:** productive patterns: maf3al/maf3ala (place), fa33aal (profession, intensive), -iyya (abstract), mif3aal (instrument), af3al (elative), the diminutive fu3ayyil (Sughayyar, kuwayyis, by label).
-- **Each entry carries:** pattern label and examples (single words).
-- **Typical errors:** over-generating unattested words.
-- **Teach and test:** guess-the-meaning items; mastery = 15 of 20 unseen words guessed. Mastery profile: V.
+### `arts-culture-vocab`
+- **Form:** about 200 lemmas: film, music, literature, heritage. Each entry carries: track (reviews MSA, talk Egyptian).
+- **Use:** the situations of the map row: Film, music, literature and heritage.
+- **Pitfalls:** none specific.
+- **Teach and prove:** review items; mastery = 120 recognised. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `msa-news-reading-aloud` · B2 · pronunciation
-- **Contrast:** broadcaster style: case endings where they matter, pausal forms elsewhere.
-- **Scoring:** transcript for words; endings by later audio scoring.
-- **Families:** short news items.
-- **Teach and test:** read-aloud; mastery = an item read with correct consonants and key endings. Mastery profile: P.
+### `word-building`
+- **Form:** productive patterns: maf3al/maf3ala (place), fa33aal (profession, intensive), -iyya (abstract), mif3aal (instrument), af3al (elative), the diminutive fu3ayyil (Sughayyar, kuwayyis, by label). Each entry carries: pattern label and examples (single words).
+- **Use:** the situations of the map row: Deriving nouns, adjectives and places from roots and patterns (maf3al, fa33aal, -iyya), the main way to guess new MSA words.
+- **Pitfalls:** over-generating unattested words.
+- **Teach and prove:** guess-the-meaning items; mastery = 15 of 20 unseen words guessed. Mastery profile: V.
+- **Sources:** CEFR (shared id); Ryding 2005 [I]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `egyptian-regional-sounds` · B2 · pronunciation
-- **Contrast:** Sa'idi g for ق and other features; Alexandrian speech; recognition only.
-- **Scoring:** listening comprehension; never marked wrong in learner speech.
-- **Families:** clip sets by region.
-- **Teach and test:** which-region items; mastery = 70% identification. Mastery profile: R.
+### `msa-news-reading-aloud`
+- **Form:** broadcaster style: case endings where they matter, pausal forms elsewhere.
+- **Use:** the map row: Reading a news item aloud as broadcasters do: case endings where they matter, pausal forms elsewhere.
+- **Pitfalls:** full case endings on every word (over-correction, all); no case endings where a broadcaster keeps them (all); Egyptian values for MSA sounds in news reading (all).
+- **Teach and prove:** read-aloud; mastery = an item read with correct consonants and key endings. Mastery profile: P. Scoring: transcript for words; endings by later audio scoring. Minimal-pair families: short news items. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Broadcast observation [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `argument-connectors` · B2 · phrasing
-- **Situation:** structured talk and writing.
-- **Frame by label:** kamaan, bi-l-iDaafa li, min naa7ya tanya; MSA bi-l-iDaafa ilaa, min jihatin ukhraa, fa-, idh.
-- **Register boundary:** Egyptian in speech, MSA in writing.
-- **Teach and test:** link-the-argument items; mastery = six connectors used across both tracks. Mastery profile: O.
+### `egyptian-regional-sounds`
+- **Form:** Sa'idi g for ق and other features; Alexandrian speech; recognition only.
+- **Use:** the map row: Upper Egyptian (Sa'idi) g for ق and other features, and Alexandrian speech, recognised without being marked wrong; recognition only.
+- **Pitfalls:** taking Sa'idi g for ق as Cairo ج (all); treating regional forms as errors (all); recognition only, so no production pitfall is graded.
+- **Teach and prove:** which-region items; mastery = 70% identification. Mastery profile: R. Scoring: listening comprehension; never marked wrong in learner speech. Minimal-pair families: clip sets by region. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** Woidich 2006 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `concession-and-opposition` · B2 · phrasing
-- **Situation:** conceding and contrasting.
-- **Frame by label:** ma3a inn, raghma anna, wa-laakin, bi-r-raghm min.
-- **Register boundary:** raghma anna formal.
-- **Teach and test:** contrast items; mastery = 8 of 10. Mastery profile: O.
+### `argument-connectors`
+- **Form:** frames by label: kamaan, bi-l-iDaafa li, min naa7ya tanya; MSA bi-l-iDaafa ilaa, min jihatin ukhraa, fa-, idh.
+- **Use:** structured talk and writing.
+- **Pitfalls:** register and track traps: Egyptian in speech, MSA in writing.
+- **Teach and prove:** link-the-argument items; mastery = six connectors used across both tracks. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `facilitating-a-discussion` · B2 · phrasing
-- **Situation:** inviting views and moving on.
-- **Frame by label:** ra2y + Hadrit- + suffix + eh, khalliina + bare imperfect (moving on), turn-giving chunks by label.
-- **Register boundary:** seniority respected.
-- **Teach and test:** chairing simulation; mastery = invite, summarise, move on. Mastery profile: O.
+### `concession-and-opposition`
+- **Form:** frames by label: ma3a inn, raghma anna, wa-laakin, bi-r-raghm min.
+- **Use:** conceding and contrasting.
+- **Pitfalls:** register and track traps: raghma anna formal.
+- **Teach and prove:** contrast items; mastery = 8 of 10. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `hedging-and-nuance` · B2 · phrasing
-- **Situation:** softening claims.
-- **Frame by label:** yimkin, ghaaliban, taqriiban, ma3 inn, in shaa2 allaah as hedge.
-- **Register boundary:** both tracks.
-- **Teach and test:** soften-the-claim items; mastery = 8 of 10. Mastery profile: O.
+### `facilitating-a-discussion`
+- **Form:** frames by label: ra2y + Hadrit- + suffix + eh, khalliina + bare imperfect (moving on), turn-giving chunks by label.
+- **Use:** inviting views and moving on.
+- **Pitfalls:** register and track traps: seniority respected.
+- **Teach and prove:** chairing simulation; mastery = invite, summarise, move on. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `online-collaboration` · B2 · phrasing
-- **Situation:** work group chats in Egyptian with English terms.
-- **Frame by label:** task, deadline and status chunks.
-- **Register boundary:** colloquial plus English; MSA for formal announcements.
-- **Teach and test:** group-chat simulation; mastery = coordinate a task. Mastery profile: O.
+### `hedging-and-nuance`
+- **Form:** frames by label: yimkin, ghaaliban, taqriiban, ma3 inn, in shaa2 allaah as hedge.
+- **Use:** softening claims.
+- **Pitfalls:** register and track traps: both tracks.
+- **Teach and prove:** soften-the-claim items; mastery = 8 of 10. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `polite-disagreement` · B2 · phrasing
-- **Situation:** disagreeing with elders and seniors.
-- **Frame by label:** respect opener (ma3a + iHtiraam + suffix), bass + ana shaayif, mumkin + bare imperfect (offering another angle).
-- **Register boundary:** never blunt with seniors.
-- **Teach and test:** disagreement role plays; mastery = two polite disagreements. Mastery profile: O.
+### `online-collaboration`
+- **Form:** frames by label: task, deadline and status chunks.
+- **Use:** work group chats in Egyptian with English terms.
+- **Pitfalls:** register and track traps: colloquial plus English; MSA for formal announcements.
+- **Teach and prove:** group-chat simulation; mastery = coordinate a task. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `reformulating` · B2 · phrasing
-- **Situation:** saying it another way.
-- **Frame by label:** ya3ni, bi-ma3naa aakhar, aqSid.
-- **Register boundary:** aqSid formal.
-- **Teach and test:** rephrase items; mastery = 8 of 10. Mastery profile: O.
+### `polite-disagreement`
+- **Form:** frames by label: respect opener (ma3a + iHtiraam + suffix), bass + ana shaayif, mumkin + bare imperfect (offering another angle).
+- **Use:** disagreeing with elders and seniors.
+- **Pitfalls:** register and track traps: never blunt with seniors.
+- **Teach and prove:** disagreement role plays; mastery = two polite disagreements. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `relaying-detailed-arguments` · B2 · phrasing
-- **Situation:** passing on arguments from MSA news in Egyptian.
-- **Frame by label:** reporting verbs (ashaar, akkad, nafaa by label) mapped to Egyptian 2aal.
-- **Register boundary:** MSA in, Egyptian out.
-- **Teach and test:** article-to-spoken summary; mastery = all key arguments relayed. Mastery profile: O.
+### `reformulating`
+- **Form:** frames by label: ya3ni, bi-ma3naa aakhar, aqSid.
+- **Use:** saying it another way.
+- **Pitfalls:** register and track traps: aqSid formal.
+- **Teach and prove:** rephrase items; mastery = 8 of 10. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `structuring-an-argument` · B2 · phrasing
-- **Situation:** talks and essays in MSA.
-- **Frame by label:** intro, points, conclusion formulas (by label).
-- **Register boundary:** MSA.
-- **Teach and test:** essay outline and short essay; mastery = rubric pass. Mastery profile: O.
+### `relaying-detailed-arguments`
+- **Form:** frames by label: reporting verbs (ashaar, akkad, nafaa by label) mapped to Egyptian 2aal.
+- **Use:** passing on arguments from MSA news in Egyptian.
+- **Pitfalls:** register and track traps: MSA in, Egyptian out.
+- **Teach and prove:** article-to-spoken summary; mastery = all key arguments relayed. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `verb-noun-collocations` · B2 · phrasing
-- **Situation:** fixed verb + noun pairs.
-- **Frame by label:** akhad qaraar, 3amal mushkila, MSA ittakhadha qaraaran (labels).
-- **Register boundary:** Egyptian and MSA collocations differ.
-- **Teach and test:** collocation matching; mastery = 30 pairs. Mastery profile: O.
+### `structuring-an-argument`
+- **Form:** frames by label: intro, points, conclusion formulas (by label).
+- **Use:** talks and essays in MSA.
+- **Pitfalls:** register and track traps: MSA.
+- **Teach and prove:** essay outline and short essay; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `professional-writing-register` · B2 · register
-- **Situation:** office emails and letters in MSA; the colloquial-with-English style of internal chats.
-- **Frame by label:** opening and closing formulas; request formulas.
-- **Register boundary:** external letters MSA; internal chats mixed.
-- **Teach and test:** write an email; mastery = rubric pass. Mastery profile: O.
+### `verb-noun-collocations`
+- **Form:** frames by label: akhad qaraar, 3amal mushkila, MSA ittakhadha qaraaran (labels).
+- **Use:** fixed verb + noun pairs.
+- **Pitfalls:** register and track traps: Egyptian and MSA collocations differ.
+- **Teach and prove:** collocation matching; mastery = 30 pairs. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `news-msa-register` · B2 · register
-- **Situation:** headline style and broadcast phrases.
-- **Frame by label:** VS order, tamma + masdar, set phrases (by label).
-- **Register boundary:** recognition and short production.
-- **Teach and test:** headline rewrite; mastery = 8 of 10. Mastery profile: O.
+### `professional-writing-register`
+- **Form:** frames by label: opening and closing formulas; request formulas.
+- **Use:** office emails and letters in MSA; the colloquial-with-English style of internal chats.
+- **Pitfalls:** register and track traps: external letters MSA; internal chats mixed.
+- **Teach and prove:** write an email; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `spoken-msa-on-tv` · B2 · register
-- **Situation:** talk shows, interviews and sermons that move between MSA and Egyptian in one turn.
-- **Frame by label:** switch markers (MSA connectors inside Egyptian syntax).
-- **Register boundary:** recognition and following.
-- **Teach and test:** clip comprehension; mastery = 75% gist on mixed clips. Mastery profile: O.
+### `news-msa-register`
+- **Form:** frames by label: VS order, tamma + masdar, set phrases (by label).
+- **Use:** headline style and broadcast phrases.
+- **Pitfalls:** register and track traps: recognition and short production.
+- **Teach and prove:** headline rewrite; mastery = 8 of 10. Mastery profile: O.
+- **Sources:** Badawi 1973 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-### C1
+### `spoken-msa-on-tv`
+- **Form:** frames by label: switch markers (MSA connectors inside Egyptian syntax).
+- **Use:** talk shows, interviews and sermons that move between MSA and Egyptian in one turn.
+- **Pitfalls:** register and track traps: recognition and following.
+- **Teach and prove:** clip comprehension; mastery = 75% gist on mixed clips. Mastery profile: O.
+- **Sources:** Badawi 1973 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `formal-irab-production` · C1 · grammar
+## C1
+
+### `formal-irab-production`
 - **Form:** case and mood endings produced in formal speech and fully vowelled writing.
-- **Meaning and use:** speeches and prepared readings; most natives use them selectively.
-- **Typical errors:** over-applying endings at pauses; diptote errors.
-- **Teach and test:** prepared reading; mastery = 85% correct endings in a scored passage. Mastery profile: G.
+- **Use:** speeches and prepared readings; most natives use them selectively.
+- **Pitfalls:** over-applying endings at pauses; diptote errors.
+- **Teach and prove:** prepared reading; mastery = 85% correct endings in a scored passage. Mastery profile: G.
+- **Sources:** Ryding 2005 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `literary-msa-syntax` · C1 · grammar
+### `literary-msa-syntax`
 - **Form:** long sentences, fronting for emphasis, inverted order, chains of idafa and Haal.
-- **Meaning and use:** essays and fiction.
-- **Typical errors:** losing the subject in long VS sentences.
-- **Teach and test:** parse-and-paraphrase items; mastery = 8 of 10. Mastery profile: G.
+- **Use:** essays and fiction.
+- **Pitfalls:** losing the subject in long VS sentences.
+- **Teach and prove:** parse-and-paraphrase items; mastery = 8 of 10. Mastery profile: G.
+- **Sources:** Badawi, Carter & Gully 2004 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `academic-lexicon` · C1 · vocabulary
-- **Scope and size:** about 600 academic MSA lemmas; MSA list ranks to ~6,000.
-- **Each entry carries:** root family, register.
-- **Typical errors:** none specific.
-- **Teach and test:** reading items; mastery = 400 recognised. Mastery profile: V.
+### `academic-lexicon`
+- **Form:** about 600 academic MSA lemmas; MSA list ranks to ~6,000. Each entry carries: root family, register.
+- **Use:** the situations of the map row: Academic MSA vocabulary.
+- **Pitfalls:** none specific.
+- **Teach and prove:** reading items; mastery = 400 recognised. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `proverbs-and-references` · C1 · vocabulary
-- **Scope and size:** about 100 attested Egyptian proverbs and references to films, songs and football.
-- **Each entry carries:** literal and real meaning, source attestation (map, grading note 6).
-- **Typical errors:** using proverbs out of place.
-- **Teach and test:** meaning-in-context; mastery = 60 recognised, 15 used. Mastery profile: V.
+### `proverbs-and-references`
+- **Form:** about 100 attested Egyptian proverbs and references to films, songs and football. Each entry carries: literal and real meaning, source attestation (map, grading note 6).
+- **Use:** the situations of the map row: Egyptian proverbs and references to films, songs and football.
+- **Pitfalls:** using proverbs out of place.
+- **Teach and prove:** meaning-in-context; mastery = 60 recognised, 15 used. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `synonym-precision` · C1 · vocabulary
-- **Scope and size:** Egyptian, MSA and loan synonym sets by register.
-- **Each entry carries:** register label per member.
-- **Typical errors:** register mismatch.
-- **Teach and test:** pick-the-word items; mastery = 85%. Mastery profile: V.
+### `synonym-precision`
+- **Form:** Egyptian, MSA and loan synonym sets by register. Each entry carries: register label per member.
+- **Use:** the situations of the map row: Choosing between Egyptian, MSA and loan synonyms by register.
+- **Pitfalls:** register mismatch.
+- **Teach and prove:** pick-the-word items; mastery = 85%. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `quranic-echoes-recognition` · C1 · vocabulary
-- **Scope and size:** Quranic and classical phrases that run through speech, songs and speeches; recognition only.
-- **Each entry carries:** meaning and usual social use; respectful framing.
-- **Typical errors:** using them jokingly (never drilled as jokes or distractors).
-- **Teach and test:** recognition items; mastery = 30 recognised. Mastery profile: R.
+### `quranic-echoes-recognition`
+- **Form:** Quranic and classical phrases that run through speech, songs and speeches; recognition only. Each entry carries: meaning and usual social use; respectful framing.
+- **Use:** the situations of the map row: Recognising the Quranic and classical phrases that run through everyday speech, songs and speeches, treated with respect; recognition only.
+- **Pitfalls:** using them jokingly (never drilled as jokes or distractors).
+- **Teach and prove:** recognition items; mastery = 30 recognised. Mastery profile: R.
+- **Sources:** Cultural notes (judgement) [V-doc `docs/curriculum/ar.md`, level table]; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `expressive-intonation` · C1 · pronunciation
-- **Contrast:** sarcasm, surprise, teasing and emphasis contours in Egyptian.
-- **Scoring:** not transcript-scorable; audio later.
-- **Families:** same words, different attitudes (by label).
-- **Teach and test:** attitude identification; mastery = 80%. Mastery profile: P.
+### `expressive-intonation`
+- **Form:** sarcasm, surprise, teasing and emphasis contours in Egyptian.
+- **Use:** the map row: Intonation for sarcasm, surprise, teasing and emphasis in Egyptian.
+- **Pitfalls:** flat contour that hides sarcasm or teasing (en, zh-Hans); reading a wide pitch range as anger (all); recognition first, production feedback only.
+- **Teach and prove:** attitude identification; mastery = 80%. Mastery profile: P. Scoring: not transcript-scorable; audio later. Minimal-pair families: same words, different attitudes (by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `debate-and-persuasion` · C1 · phrasing
-- **Situation:** talk-show style argument mixing MSA and Egyptian.
-- **Frame by label:** argument and rebuttal formulas.
-- **Register boundary:** educated speech.
-- **Teach and test:** debate simulation; mastery = rubric pass. Mastery profile: O.
+### `debate-and-persuasion`
+- **Form:** frames by label: argument and rebuttal formulas.
+- **Use:** talk-show style argument mixing MSA and Egyptian.
+- **Pitfalls:** register and track traps: educated speech.
+- **Teach and prove:** debate simulation; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `explaining-cultural-references` · C1 · phrasing
-- **Situation:** explaining film, song, football and festival references.
-- **Frame by label:** il-2iSSa inn, min + source (by label).
-- **Register boundary:** both tracks.
-- **Teach and test:** explain-the-reference items; mastery = 8 of 10. Mastery profile: O.
+### `explaining-cultural-references`
+- **Form:** frames by label: il-2iSSa inn, min + source (by label).
+- **Use:** explaining film, song, football and festival references.
+- **Pitfalls:** register and track traps: both tracks.
+- **Teach and prove:** explain-the-reference items; mastery = 8 of 10. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `idiomatic-fluency` · C1 · phrasing
-- **Situation:** attested idioms used naturally.
-- **Frame by label:** idiom cards from captions.
-- **Register boundary:** informal.
-- **Teach and test:** use-in-context; mastery = 15 idioms used. Mastery profile: O.
+### `idiomatic-fluency`
+- **Form:** frames by label: idiom cards from captions.
+- **Use:** attested idioms used naturally.
+- **Pitfalls:** register and track traps: informal.
+- **Teach and prove:** use-in-context; mastery = 15 idioms used. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `irony-and-understatement` · C1 · phrasing
-- **Situation:** Egyptian irony and teasing (2afsha).
-- **Frame by label:** ironic praise markers, understatement chunks.
-- **Register boundary:** among friends; not with seniors.
-- **Teach and test:** literal-or-ironic items; mastery = 80%. Mastery profile: O.
+### `irony-and-understatement`
+- **Form:** frames by label: ironic praise markers, understatement chunks.
+- **Use:** Egyptian irony and teasing (2afsha).
+- **Pitfalls:** register and track traps: among friends; not with seniors.
+- **Teach and prove:** literal-or-ironic items; mastery = 80%. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `steering-a-discussion` · C1 · phrasing
-- **Situation:** leading a meeting or family discussion.
-- **Frame by label:** turn-giving and summarising chunks.
-- **Register boundary:** seniority respected.
-- **Teach and test:** simulation; mastery = rubric pass. Mastery profile: O.
+### `steering-a-discussion`
+- **Form:** frames by label: turn-giving and summarising chunks.
+- **Use:** leading a meeting or family discussion.
+- **Pitfalls:** register and track traps: seniority respected.
+- **Teach and prove:** simulation; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `storytelling-and-anecdote` · C1 · phrasing
-- **Situation:** stories as Egyptian storytellers and comics tell them.
-- **Frame by label:** openers, suspense markers, punchline timing.
-- **Register boundary:** Egyptian.
-- **Teach and test:** tell-a-story items; mastery = rubric pass. Mastery profile: O.
+### `storytelling-and-anecdote`
+- **Form:** frames by label: openers, suspense markers, punchline timing.
+- **Use:** stories as Egyptian storytellers and comics tell them.
+- **Pitfalls:** register and track traps: Egyptian.
+- **Teach and prove:** tell-a-story items; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `synthesis-of-sources` · C1 · phrasing
-- **Situation:** combining several MSA articles or clips into one account.
-- **Frame by label:** attribution formulas.
-- **Register boundary:** MSA writing or Egyptian speech by task.
-- **Teach and test:** synthesis task; mastery = rubric pass. Mastery profile: O.
+### `synthesis-of-sources`
+- **Form:** frames by label: attribution formulas.
+- **Use:** combining several MSA articles or clips into one account.
+- **Pitfalls:** register and track traps: MSA writing or Egyptian speech by task.
+- **Teach and prove:** synthesis task; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `wordplay-and-humour` · C1 · phrasing
-- **Situation:** puns, 2afsha battles, nokta.
-- **Frame by label:** pun on roots and homophones (labels).
-- **Register boundary:** informal.
-- **Teach and test:** explain-the-joke items; mastery = 70%. Mastery profile: O.
+### `wordplay-and-humour`
+- **Form:** frames by label: pun on roots and homophones (labels).
+- **Use:** puns, 2afsha battles, nokta.
+- **Pitfalls:** register and track traps: informal.
+- **Teach and prove:** explain-the-joke items; mastery = 70%. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `written-cohesion` · C1 · phrasing
-- **Situation:** linking a long MSA text.
-- **Frame by label:** reference chains, connectors, paragraph openers.
-- **Register boundary:** MSA.
-- **Teach and test:** essay; mastery = rubric pass. Mastery profile: O.
+### `written-cohesion`
+- **Form:** frames by label: reference chains, connectors, paragraph openers.
+- **Use:** linking a long MSA text.
+- **Pitfalls:** register and track traps: MSA.
+- **Teach and prove:** essay; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `register-switching` · C1 · register
-- **Situation:** street Egyptian, educated Egyptian and MSA in one conversation.
-- **Frame by label:** Badawi's levels (map header).
-- **Register boundary:** switching signals topic and stance.
-- **Teach and test:** switch-identification and production; mastery = 80%. Mastery profile: O.
+### `register-switching`
+- **Form:** frames by label: Badawi's levels (map header).
+- **Use:** street Egyptian, educated Egyptian and MSA in one conversation.
+- **Pitfalls:** register and track traps: switching signals topic and stance.
+- **Teach and prove:** switch-identification and production; mastery = 80%. Mastery profile: O.
+- **Sources:** CEFR (shared id); Badawi 1973 [I]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `online-tone-and-register` · C1 · register
-- **Situation:** creator, comment and hostile styles in Arabic script and Arabizi.
-- **Frame by label:** tone markers.
-- **Register boundary:** hostile styles recognised, not produced.
-- **Teach and test:** tone identification; mastery = 80%. Mastery profile: O.
+### `online-tone-and-register`
+- **Form:** frames by label: tone markers.
+- **Use:** creator, comment and hostile styles in Arabic script and Arabizi.
+- **Pitfalls:** register and track traps: hostile styles recognised, not produced.
+- **Teach and prove:** tone identification; mastery = 80%. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `strong-language-awareness` · C1 · register
-- **Situation:** swearing and insults in films and online; recognition only, never produced.
-- **Frame by label:** severity scale (no forms listed here).
-- **Register boundary:** never in tasks.
-- **Teach and test:** severity judgement items; mastery = 80%. Mastery profile: R.
+### `strong-language-awareness`
+- **Form:** frames by label: severity scale (no forms listed here).
+- **Use:** swearing and insults in films and online; recognition only, never produced.
+- **Pitfalls:** register and track traps: never in tasks.
+- **Teach and prove:** severity judgement items; mastery = 80%. Mastery profile: R.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `literary-and-journalistic-register` · C1 · register
-- **Situation:** editorials, columns, modern fiction.
-- **Frame by label:** genre markers.
-- **Register boundary:** MSA, with colloquial dialogue in some fiction.
-- **Teach and test:** genre identification and reading; mastery = 80%. Mastery profile: O.
+### `literary-and-journalistic-register`
+- **Form:** frames by label: genre markers.
+- **Use:** editorials, columns, modern fiction.
+- **Pitfalls:** register and track traps: MSA, with colloquial dialogue in some fiction.
+- **Teach and prove:** genre identification and reading; mastery = 80%. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `educated-spoken-arabic` · C1 · register
-- **Situation:** lectures, explainers, professional talk mixing MSA and Egyptian.
-- **Frame by label:** MSA vocabulary in Egyptian grammar.
-- **Register boundary:** educated settings.
-- **Teach and test:** clip comprehension and short talk; mastery = rubric pass. Mastery profile: O.
+### `educated-spoken-arabic`
+- **Form:** frames by label: MSA vocabulary in Egyptian grammar.
+- **Use:** lectures, explainers, professional talk mixing MSA and Egyptian.
+- **Pitfalls:** register and track traps: educated settings.
+- **Teach and prove:** clip comprehension and short talk; mastery = rubric pass. Mastery profile: O.
+- **Sources:** Badawi 1973 [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `other-dialects-recognition` · C1 · register
-- **Situation:** Levantine and Gulf in films, songs and clips; recognition only.
-- **Frame by label:** signposts (demonstratives, negation, future markers, q/g values by label).
-- **Register boundary:** never marked wrong in learner speech (map, grading note 5).
-- **Teach and test:** which-dialect items; mastery = 75%. Mastery profile: R.
+### `other-dialects-recognition`
+- **Form:** frames by label: signposts (demonstratives, negation, future markers, q/g values by label).
+- **Use:** Levantine and Gulf in films, songs and clips; recognition only.
+- **Pitfalls:** register and track traps: never marked wrong in learner speech (map, grading note 5).
+- **Teach and prove:** which-dialect items; mastery = 75%. Mastery profile: R.
+- **Sources:** Dialect descriptions [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-### C2
+## C2
 
-#### `classical-arabic-recognition` · C2 · grammar
+### `classical-arabic-recognition`
 - **Form:** classical prose and poetry structures, religious-text structures; recognition only.
-- **Meaning and use:** reading quoted classical lines and older prose with respect.
-- **Typical errors:** reading classical structures as MSA errors.
-- **Teach and test:** recognition items; recognition-only exemption; mastery = 70%. Mastery profile: R.
+- **Use:** reading quoted classical lines and older prose with respect.
+- **Pitfalls:** reading classical structures as MSA errors.
+- **Teach and prove:** recognition items; recognition-only exemption; mastery = 70%. Mastery profile: R.
+- **Sources:** Wright's grammar [I]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `connotation-and-nuance` · C2 · vocabulary
-- **Scope and size:** connotation across Egyptian, MSA and loan layers.
-- **Each entry carries:** connotation and register labels.
-- **Typical errors:** loaded word choice.
-- **Teach and test:** pick-the-nuance items; mastery = 85%. Mastery profile: V.
+### `connotation-and-nuance`
+- **Form:** connotation across Egyptian, MSA and loan layers. Each entry carries: connotation and register labels.
+- **Use:** the situations of the map row: Connotation across Egyptian, MSA and loan layers.
+- **Pitfalls:** loaded word choice.
+- **Teach and prove:** pick-the-nuance items; mastery = 85%. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `rare-and-literary-lexicon` · C2 · vocabulary
-- **Scope and size:** rare and literary MSA words; MSA list ranks 8,000+.
-- **Each entry carries:** root and pattern.
-- **Typical errors:** none specific.
-- **Teach and test:** reading items; mastery = 70% recognition. Mastery profile: V.
+### `rare-and-literary-lexicon`
+- **Form:** rare and literary MSA words; MSA list ranks 8,000+. Each entry carries: root and pattern.
+- **Use:** the situations of the map row: Rare and literary MSA words.
+- **Pitfalls:** none specific.
+- **Teach and prove:** reading items; mastery = 70% recognition. Mastery profile: V.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `prosody-for-precision` · C2 · pronunciation
-- **Contrast:** stress and phrasing that separate meanings.
-- **Scoring:** audio scoring later; interim evidence is listening only (pick the meaning a phrasing signals) plus the transcript check that the words are right.
-- **Families:** phrasing-ambiguous pairs (by label).
-- **Teach and test:** listening and imitation; mastery = 85% on listening items on two days (production joins once audio scoring exists). Mastery profile: P.
+### `prosody-for-precision`
+- **Form:** stress and phrasing that separate meanings.
+- **Use:** the map row: Using stress and phrasing to separate meanings.
+- **Pitfalls:** phrasing that attaches a modifier to the wrong word (all); placing focus by word order only, without pitch (all).
+- **Teach and prove:** listening and imitation; mastery = 85% on listening items on two days (production joins once audio scoring exists). Mastery profile: P. Scoring: audio scoring later; interim evidence is listening only (pick the meaning a phrasing signals) plus the transcript check that the words are right. Minimal-pair families: phrasing-ambiguous pairs (by label). (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `regional-accents` · C2 · pronunciation
-- **Contrast:** fast regional and pan-Arab speech, including Maghrebi; recognition only.
-- **Scoring:** comprehension.
-- **Families:** clip sets by region.
-- **Teach and test:** comprehension; mastery = 70% gist. Mastery profile: R.
+### `regional-accents`
+- **Form:** fast regional and pan-Arab speech, including Maghrebi; recognition only.
+- **Use:** the map row: Following fast regional and pan-Arab speech, including Maghrebi Arabic in media; recognition only.
+- **Pitfalls:** reading Maghrebi or Gulf features as errors or as a different language (all); recognition only, so no production pitfall is graded.
+- **Teach and prove:** comprehension; mastery = 70% gist. Mastery profile: R. Scoring: comprehension. Minimal-pair families: clip sets by region. (full entry: `docs/curriculum/phonology/ar.md`, Concept notes).
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `allusion-and-wordplay` · C2 · phrasing
-- **Situation:** allusions to films, songs, poetry, proverbs; layered wordplay.
-- **Frame by label:** allusion cards (attested only).
-- **Register boundary:** informal and literary.
-- **Teach and test:** explain-the-allusion; mastery = 70%. Mastery profile: O.
+### `allusion-and-wordplay`
+- **Form:** frames by label: allusion cards (attested only).
+- **Use:** allusions to films, songs, poetry, proverbs; layered wordplay.
+- **Pitfalls:** register and track traps: informal and literary.
+- **Teach and prove:** explain-the-allusion; mastery = 70%. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `building-consensus` · C2 · phrasing
-- **Situation:** agreement in a family or office hierarchy.
-- **Frame by label:** consensus chunks, deferring to seniors.
-- **Register boundary:** seniority.
-- **Teach and test:** simulation; mastery = rubric pass. Mastery profile: O.
+### `building-consensus`
+- **Form:** frames by label: consensus chunks, deferring to seniors.
+- **Use:** agreement in a family or office hierarchy.
+- **Pitfalls:** register and track traps: seniority.
+- **Teach and prove:** simulation; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `explaining-how-a-text-works` · C2 · phrasing
-- **Situation:** slant, framing and register choice in Arabic news.
-- **Frame by label:** analysis vocabulary.
-- **Register boundary:** MSA or educated speech.
-- **Teach and test:** analysis task; mastery = rubric pass. Mastery profile: O.
+### `explaining-how-a-text-works`
+- **Form:** frames by label: analysis vocabulary.
+- **Use:** slant, framing and register choice in Arabic news.
+- **Pitfalls:** register and track traps: MSA or educated speech.
+- **Teach and prove:** analysis task; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `fine-modification` · C2 · phrasing
-- **Situation:** fine shades of certainty and politeness.
-- **Frame by label:** hedges and intensifiers by strength.
-- **Register boundary:** both tracks.
-- **Teach and test:** rank-the-strength items; mastery = 85%. Mastery profile: O.
+### `fine-modification`
+- **Form:** frames by label: hedges and intensifiers by strength.
+- **Use:** fine shades of certainty and politeness.
+- **Pitfalls:** register and track traps: both tracks.
+- **Teach and prove:** rank-the-strength items; mastery = 85%. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `genre-conventions` · C2 · phrasing
-- **Situation:** invitations, condolences, speeches, columns.
-- **Frame by label:** genre templates (labels).
-- **Register boundary:** mostly MSA.
-- **Teach and test:** genre writing; mastery = rubric pass. Mastery profile: O.
+### `genre-conventions`
+- **Form:** frames by label: genre templates (labels).
+- **Use:** invitations, condolences, speeches, columns.
+- **Pitfalls:** register and track traps: mostly MSA.
+- **Teach and prove:** genre writing; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `managing-online-friction` · C2 · phrasing
-- **Situation:** calming a heated thread.
-- **Frame by label:** de-escalation chunks.
-- **Register boundary:** informal, Arabic script or Arabizi.
-- **Teach and test:** thread simulation; mastery = rubric pass. Mastery profile: O.
+### `managing-online-friction`
+- **Form:** frames by label: de-escalation chunks.
+- **Use:** calming a heated thread.
+- **Pitfalls:** register and track traps: informal, Arabic script or Arabizi.
+- **Teach and prove:** thread simulation; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `self-repair-and-restructuring` · C2 · phrasing
-- **Situation:** restructuring mid-sentence smoothly.
-- **Frame by label:** repair markers (ya3ni, ma3lesh, aqSid).
-- **Register boundary:** Egyptian speech.
-- **Teach and test:** speaking tasks; mastery = rubric pass. Mastery profile: O.
+### `self-repair-and-restructuring`
+- **Form:** frames by label: repair markers (ya3ni, ma3lesh, aqSid).
+- **Use:** restructuring mid-sentence smoothly.
+- **Pitfalls:** register and track traps: Egyptian speech.
+- **Teach and prove:** speaking tasks; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `social-meaning-of-variation` · C2 · register
-- **Situation:** what MSA words, English mixing, Cairo or Sa'idi features and other dialects say about a speaker.
-- **Frame by label:** variation-to-meaning table.
-- **Register boundary:** no variety ranked as better.
-- **Teach and test:** judgement items; mastery = 80%. Mastery profile: O.
+### `social-meaning-of-variation`
+- **Form:** frames by label: variation-to-meaning table.
+- **Use:** what MSA words, English mixing, Cairo or Sa'idi features and other dialects say about a speaker.
+- **Pitfalls:** register and track traps: no variety ranked as better.
+- **Teach and prove:** judgement items; mastery = 80%. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `institutional-and-diplomatic-register` · C2 · register
-- **Situation:** official, parliamentary and ceremonial MSA.
-- **Frame by label:** ceremonial formulas (labels).
-- **Register boundary:** MSA.
-- **Teach and test:** reading and short production; mastery = rubric pass. Mastery profile: O.
+### `institutional-and-diplomatic-register`
+- **Form:** frames by label: ceremonial formulas (labels).
+- **Use:** official, parliamentary and ceremonial MSA.
+- **Pitfalls:** register and track traps: MSA.
+- **Teach and prove:** reading and short production; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `cross-cultural-mediation` · C2 · register
-- **Situation:** mediating family, hospitality, faith and directness norms between Egyptians and others.
-- **Frame by label:** explanation frames.
-- **Register boundary:** respectful.
-- **Teach and test:** mediation task; mastery = rubric pass. Mastery profile: O.
+### `cross-cultural-mediation`
+- **Form:** frames by label: explanation frames.
+- **Use:** mediating family, hospitality, faith and directness norms between Egyptians and others.
+- **Pitfalls:** register and track traps: respectful.
+- **Teach and prove:** mediation task; mastery = rubric pass. Mastery profile: O.
+- **Sources:** CEFR (shared id) [V-doc `docs/curriculum/ar.md`, level table]; shared id [V-doc `docs/curriculum/can-do.md` §2]; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
-#### `pan-arab-dialect-mediation` · C2 · register
-- **Situation:** shifting towards educated, MSA-leaning speech so speakers of other dialects follow.
-- **Frame by label:** levelling choices (labels).
-- **Register boundary:** cross-dialect settings.
-- **Teach and test:** simulation with a non-Egyptian partner; mastery = rubric pass. Mastery profile: O.
+### `pan-arab-dialect-mediation`
+- **Form:** frames by label: levelling choices (labels).
+- **Use:** shifting towards educated, MSA-leaning speech so speakers of other dialects follow.
+- **Pitfalls:** register and track traps: cross-dialect settings.
+- **Teach and prove:** simulation with a non-Egyptian partner; mastery = rubric pass. Mastery profile: O.
+- **Sources:** Badawi 1973 [I]; judgement; placement *(judgement)*; every linguistic statement and Arabic form in this entry is [I] unless tagged (review owner row OW6).
 
----
+## Sources
 
-## §3 Pronunciation, tone and phoneme notes
+**Reference descriptions, from knowledge, not checked [I]:** Abdel-Massih, Abdel-Malek & Badawi,
+*A Reference Grammar of Egyptian Arabic*; Woidich (2006) *Das Kairenisch-Arabische*; Hinds &
+Badawi (1986) *A Dictionary of Egyptian Arabic*; Ryding (2005) *A Reference Grammar of Modern
+Standard Arabic*; Badawi, Carter & Gully (2004) *Modern Written Arabic*; Watson (2002) *The
+Phonology and Morphology of Arabic*; Badawi (1973) on the levels of Arabic in Egypt; Ferguson
+(1959) "Diglossia"; Brustad, Al-Batal & Al-Tonsi, *Al-Kitaab*.
 
-All statements [I] unless tagged.
+**From other Okiri documents [V-doc]:** `docs/curriculum/ar.md` (the map), `docs/languages/ar.md`
+(§1 dialect, §2 frequency plan, §E engine, §4 speech routing, §9 sources), `docs/non-latin-foundation.md`
+(§2 script track and reading gate, §6.2 Arabizi input), `docs/curriculum-map.md` §8 (mastery
+rule), `docs/curriculum/can-do.md` §1–4, `ios/Okiri/Models/ConceptTaxonomy.swift` (concepts load
+by id; ids never renamed; `productive` is the default).
 
-**Consonants.** MSA has 28 consonant phonemes [I]: labials b f m w; dental/alveolar t d s z n l r;
-interdentals th dh and emphatic Z (ظ); the emphatics S T D (ص ط ض) and Z; palatal/post-alveolar
-sh, j (ج), y; velars k, and in Cairo g for ج; uvulars q (ق), kh (خ), gh (غ); pharyngeals 7 (ح)
-and 3 (ع); glottals 2 (hamza) and h. **Cairo correspondences** (`qaf-jim-and-interdentals`):
-ق → 2 in everyday words, ج → g; ث → t in everyday words and s in learned ones, ذ → d (everyday)
-or z (learned), ظ → D (emphatic d, everyday) or Z (emphatic z, learned); learned words keep q and
-take s, z, Z (`learned-words-keep-qaf`). Egyptian also has marginal v, p, and emphatic r, l, m, b
-in some words [I]. **Gemination** is contrastive for every consonant (`gemination`).
-
-**Vowels.** MSA: a i u short and aa ii uu long, diphthongs ay aw. Cairo: the same short and long
-three plus long ee and oo where MSA has ay and aw (`long-ee-oo-and-diphthongs`); long vowels
-occur only in stressed syllables, so they shorten when a suffix moves the stress away, and
-before two consonants; short vowels drop in unstressed open syllables
-(`connected-speech-egy`, `fast-speech-egy`). Emphatics, q, kh, gh and r back neighbouring vowels
-(a heard nearer [ɑ]); this colouring is the main audible cue for emphasis.
-
-**Length, stress, tone.** No tone or pitch accent. Length is phonemic. Stress is predictable from
-syllable weight: a heavy final syllable (CVVC, CVCC) is stressed; otherwise a heavy penult;
-otherwise the penult or antepenult by the Cairene counting rule. It differs between Cairene and
-MSA/Levantine in some word shapes (Cairene madrása against mádrasa), and moves when suffixes are
-added (`word-stress-egy`).
-
-**Hard contrasts by native language** (concept ids in brackets):
-- **en:** emphatic vs plain (`emphatic-consonants`), ع vs nothing and ح vs h
-  (`pharyngeals-ain-ha`), خ غ (`khaa-and-ghayn`), gemination and length (en has no phonemic
-  length of this kind), flapped/trilled r.
-- **es:** ع ح emphatics; خ positive transfer from j; Spanish has no phonemic /z/, so learners
-  devoice ز; Peninsular θ and the [ð] allophone of d are stepping stones to ث and ذ in MSA
-  (positive transfer); tapped and trilled r transfer well; final consonant clusters.
-- **zh-Hans:** emphatics, pharyngeals; Mandarin stops contrast aspiration, not voicing, so the
-  voicing contrasts d/t and z/s need attention, and Arabic ب is heard as Mandarin unaspirated b
-  (perceived as voiceless); consonant clusters and final consonants;
-  learners may add tone to stressed syllables (`word-stress-egy`).
-- **hi:** nuqta sounds ख़ ग़ क़ ज़ prepare خ غ ق ز (positive transfer); retroflex vs emphatic
-  confusion (hi speakers may substitute retroflex ट ड for ط ض) is the main trap.
-- **pt-BR:** emphatics, pharyngeals; palatalisation of t d before i (pt-BR tchi/dji) must be
-  suppressed; nasal vowels must not spread.
-- **fr:** uvular r is close to غ (positive transfer), but learners then use غ for ر; ع ح;
-  h is absent in fr, so ه is dropped; gemination.
-
-**Connected speech.** Article assimilation (`sun-and-moon-letters`), short-vowel elision and
-epenthetic vowels to break three-consonant clusters in Cairo (`connected-speech-egy`), the
--it- of ة in construct, the negative -sh attaching across suffixes and shifting stress, and
-fast-speech contractions (`fast-speech-egy`). In MSA reading, the wasla vowel (article,
-ابن, اسم, Forms VII–X) drops after a preceding word (`script-dagger-alif-and-wasla`), and pausal forms drop final short
-vowels and tanwin, and ة is read -ah or -a at a pause (`msa-reading-aloud-pausal`).
-
-**Intonation.** Yes/no questions keep statement order and rise (`question-intonation`); wh-
-questions fall; Egyptian uses wide pitch range for surprise, teasing and irony
-(`expressive-intonation`); list intonation and focus by pitch prominence (`prosody-for-precision`).
-
-**Script–sound mapping.** Consonants map one-to-one in MSA; short vowels are unwritten without
-harakat; ا و ي double as long vowels and consonants; ة ى and hamza seats are orthographic
-(`script-special-shapes`, `script-hamza-seats`). Egyptian uses the same letters with Cairo values
-and no standard spelling (`script-egyptian-spelling`). Reading aloud requires knowing the word:
-unvowelled print is under-determined, which is why harakat fade only with mastery.
-
-**What ASR and TTS can and cannot do** [V-doc `docs/languages/ar.md` §4, from its sources S1–S8]:
-- ASR: Egyptian is supported by Deepgram (`ar-EG`), Azure (`ar-EG`) and ElevenLabs (`ara`), but
-  the known risk is MSA-isation of Egyptian speech in transcripts; Omnilingual `arz_Arab` has only
-  5.7 h of training data (CER 9.9) against `arb_Arab` 1,146.2 h (CER 2.4). A transcript can
-  catch only word-changing errors (an emphatic or pharyngeal that makes another word, a missing
-  shadda that changes the verb form); it cannot see emphasis colouring, length that leaves the
-  word intact, stress or intonation.
-- TTS: Egyptian voices exist (ElevenLabs library, Azure `ar-EG`); MSA TTS needs vowelled input
-  because voices misread unvowelled text.
-- Phoneme scoring (later): the scorer described in `languages/ar.md` §4 scores emphatics,
-  pharyngeals, خ غ, gemination, vowel length and Cairo ق ج in Egyptian items; stress and
-  intonation are feedback only.
-
-**What the pronunciation card must show.** The word in Arabic script with full harakat (while the
-learner needs them), the learner transliteration (until faded), the track label, Cairo audio for
-Egyptian items and broadcast MSA audio for MSA items, the minimal-pair partner where the item
-tests a contrast (by label), a mouth/throat placement note for emphatics and pharyngeals, and
-for MSA items the note that Egyptian g for ج is accepted.
-
----
-
-## §4 Frequency vocabulary plan
-
-### 4.1 Decision
-
-**Which plan governs (resolver, 9 December 2026).** The readiness brief's principle, "real speech
-first" [V-doc `languages/ar.md` §2 and §2.1], governs the **Egyptian** list; this section governs
-the **MSA** list and the licence reasoning. Per track:
-
-| Track | Primary ranking source | Supplement | Named fallback |
-|---|---|---|---|
-| **Egyptian (speech)** | **MASC** filtered to Egyptian segments by dialect ID (CC BY 4.0, licence tag read today [V]), then **Okiri pool captions** as the main signal once they reach ~3M Egyptian words [V-doc `languages/ar.md` §2.1 rows 1–2] | FineWeb-2 `arz_Arab`, dialect-ID filtered (§4.2), as a written-Egyptian supplement for chat and social register only | MASC alone, then pool captions alone if MASC's gating terms are refused |
-| **MSA (print)** | **FineWeb-2 `arb_Arab`** (ODC-By 1.0, below) | allowlisted news text, counts only [V-doc `languages/ar.md` §2.1 row 7] | the **Hindawi** PD / CC BY 4.0 book corpus (1,745 books) [V-doc `content-sources/by-language/asian.md` §5], or Leipzig's Arabic news corpora once its usage page is confirmed (§4.7) |
-
-The author draft made FineWeb-2 primary for both tracks; that departs from the brief, because
-`arz_Arab` is written web text with many MSA markers (§4.2) and news domains among its sources,
-so it ranks below speech for the Egyptian list. Owner decision logged in §5.
-
-**MSA primary source, licence verified at the source today: FineWeb-2** (Hugging Face,
-`HuggingFaceFW/fineweb-2`), configuration **`arb_Arab`** (Standard Arabic, the MSA print list),
-with **`arz_Arab`** (Egyptian Arabic) as the written-Egyptian supplement [V].
-- **Licence, quoted from the dataset card (read 9 December 2026):** "The dataset is released
-  under the **Open Data Commons Attribution License (ODC-By) v1.0** … The use of this dataset is
-  also subject to CommonCrawl's Terms of Use." The API record carries the tag `license:odc-by`;
-  the card was last modified 2025-10-27 [V].
-- **ODC-By 1.0 text** (opendatacommons.org, read today) [V]: §4.2 "If You Publicly Convey this
-  Database, any Derivative Database, or the Database as part of a Collective Database, then You
-  must: a. Do so only under the terms of this License; b. Include a copy of this License or its
-  Uniform Resource Identifier (URI) …; c. Keep intact any copyright or Database Right notices …";
-  §4.3 "Creating and Using a Produced Work does not require the notice in Section 4.2. However,
-  if you Publicly Use a Produced Work, You must include a notice … that Content was obtained from
-  the Database …", with the example notice "Contains information from DATABASE NAME which is
-  made available under the ODC Attribution License." The licence "only governs the rights over
-  the Database, and not the contents of the Database individually" [V]. There is no
-  NonCommercial term and no share-alike clause comparable to ODbL's [V: none found in the text].
-- **Sizes, from the card's table** [V]: `arb_Arab` 32,812,858,120 words, 61,977,525 documents,
-  293.59 GB; `arz_Arab` 345,040,810 words, 853,290 documents, 2.92 GB.
-- **Common Crawl Terms of Use** (commoncrawl.org/terms-of-use, read today): the crawled content
-  remains subject to its owners' rights; the ToU exists "to properly balance the interests of our
-  users and the owners of the websites that the Service has crawled" [V]. Okiri uses counts
-  (facts) derived from the text, never the text itself, so the content copyrights are not
-  reproduced *(judgement; a lawyer should confirm, §5)*.
-- **Why primary for MSA:** it is the only Arabic source checked today whose licence wording was
-  read at the source in full, that allows commercial use, carries no share-alike on produced
-  works, and covers MSA print at scale. For Egyptian it is a supplement only (table above). Its limits: written web text, not speech; the `arz_Arab` split
-  is mixed with MSA (§4.2); web boilerplate and template text need filtering.
-
-**Egyptian spoken sources (primary for the Egyptian list):**
-1. **Okiri pool captions** (counts only, server-side) [V-doc `languages/ar.md` §2.1, source 2]:
-   becomes the main Egyptian ranking signal once the pool reaches about 3M Egyptian words
-   [V-doc].
-2. **MASC** (`pain/MASC`): licence tag `license:cc-by-4.0` on the API record and `license:
-   - cc-by-4.0` in the card's front matter [V]; access is gated with the clause "you also agree
-   to not attempt to determine the identity of speakers in the MASC dataset" [V]. 1,000 h from
-   700+ YouTube channels [V], multi-dialect, so it is filtered to Egyptian segments by dialect ID
-   before counting. Chain-of-title caveat: the audio and subtitles come from YouTube channels;
-   the CC BY 4.0 is the compilers' licence for the dataset [I], so Okiri uses it for counts only.
-3. **ArzEn-MultiGenre** (`HeshamHaroon/ArzEn-MultiGenre`, tag `license:cc-by-4.0` [V]): song
-   lyrics, novels and TV subtitles; register profile and checks only, same chain-of-title caveat.
-
-**Cross-checks (not primary):**
-- **Leipzig Corpora Collection:** its API description declares
-  `"license":{"name":"CC BY 4.0","url":"http://creativecommons.org/licenses/by/4.0/"}` with terms
-  of service at `https://wortschatz-leipzig.de/usage` [V]. `ara_news_2022_10K`,
-  `ara_news_2020_10K`, `ara_news_2022_1M`, `ara_wikipedia_2021_10K`, `arz_wikipedia_2021_10K`,
-  `arz_wikipedia_2016_10K` and `ara-eg_web_2015_10K` answered HTTP 200 [V]. **Not verified:** the
-  usage page returned an anti-bot (Anubis) challenge that I did not get around, and the
-  downloaded archives contain no licence file [V computed: file list]. Use: MSA news ranks as a
-  check on `arb_Arab`.
-- **FrequencyWords** (hermitdave): README "MIT License for code. CC-by-sa-4.0 for content."; the
-  LICENSE file is the MIT text [V]. The Arabic file `content/2018/ar/ar_50k.txt` was downloaded
-  [V]. It is OpenSubtitles-derived, word forms not lemmas, and its register is **dubbing and
-  subtitle MSA**, not Egyptian (§4.2). Share-alike on any shipped derivative. Cross-check only.
-- **wordfreq:** README: data "may be redistributed under a Creative Commons
-  Attribution-ShareAlike 4.0 license"; "the data is unlikely to be updated again"; Arabic is
-  listed [V]. Not used (`vocabulary-frequency-plan.md` §1.1 reasoning [V-doc]).
-- **FineWeb2-Egyptian-Arabic** (`Omartificial-Intelligence-Space/…`, tag `license:odc-by` [V]): a
-  filtered derivative of the same `arz_Arab` data; usable as a pre-cleaned copy, same licence.
-- **Not used for shipped data:** QASR (CC BY-NC 2.0), SADA 2022 (CC BY-NC-SA 4.0), UD Arabic PADT
-  (CC BY-NC-SA 3.0), LDC CALLHOME (paid), Buckwalter & Parkinson's *Frequency Dictionary of
-  Arabic* (copyright; hand cross-check only) [V-doc `languages/ar.md` §2.1].
-
-### 4.2 What the samples show
-
-[V computed] today with a script that strips harakat and tatweel, folds أ إ آ ٱ to ا, and counts
-Arabic-letter tokens (no clitic segmentation, so these are **word forms**, not lemmas); "Egyptian
-markers" are 20 frequent Egyptian-only function words (ده, دي, مش, عايز, إيه, بتاع, دلوقتي,
-إزاي, فين, كده, لسه, عشان …) and "MSA markers" 15 MSA-only ones (هذا, هذه, الذي, ليس, سوف, لقد,
-ماذا, كيف, أين, الآن …), per 10,000 tokens:
-
-| Sample | Tokens | Form types | Top 1,000 forms cover | Top 3,500 cover | Egyptian markers | MSA markers |
-|---|---|---|---|---|---|---|
-| FineWeb-2 `arz_Arab` test shard (5,736 docs) | 1,975,641 | 189,567 | 44.5% | 60.1% | 133.2 | 90.8 |
-| Leipzig `ara_news_2022_10K` | 237,963 | 43,867 | 48.1% | 66.1% | 7.9 | 216.8 |
-| Leipzig `ara-eg_web_2015_10K` (Egypt-domain web) | 208,520 | 40,987 | 47.1% | 65.5% | 8.6 | 195.8 |
-| FrequencyWords `ar_50k` (counts) | 140,569,571 | 40,510 (capped list) | 65.0% | 78.6% | 4.3 | 617.1 |
-
-What follows:
-- **`arz_Arab` is genuinely Egyptian-leaning but mixed:** Egyptian markers are about 15 times the
-  news rate, yet MSA markers are still frequent. Segment-level dialect ID (CAMeL Tools,
-  `languages/ar.md` §E.1) must split it before counting, or MSA words will inflate the Egyptian
-  list.
-- **Egypt-domain web is MSA,** no more Egyptian than news: an `.eg` domain filter is not a
-  dialect filter.
-- **FrequencyWords is subtitle MSA** (top forms include هل, ماذا, لقد, حسناً, the register of
-  dubbed films); its marker profile is the opposite of what the Egyptian speaking track needs.
-- **Coverage figures are low because these are forms:** clitics (و، ال، ب، ل، ف) make one lemma
-  appear as many forms; 44–45% of news tokens begin with a clitic-like prefix [V computed, a
-  rough prefix count]. Lemma coverage after segmentation will be much higher; these are floors.
-
-### 4.3 Lemmatiser and segmenter
-
-- **CAMeL Tools** `camel-tools` 1.6.0: PyPI metadata `license: MIT`, classifier "License :: OSI
-  Approved :: MIT License" [V]. Clitic segmentation, morphological analysis, lemma, root and
-  pattern, disambiguation, dialect ID.
-- **Morphology databases:** the CAMeL Tools documentation states "The `calima-msa-r13` database
-  is distributed under the GNU General Public License version 2" and the same for
-  `calima-egy-r13`; `calima-glf-01` is CC BY 4.0; `calima-msa-s31` "requires a licensed copy of
-  SAMA 3.1" [V]. Okiri runs the GPL-2.0 databases **server-side only**; nothing from them ships in
-  the app, so GPL distribution terms are not triggered *(judgement; lawyer to confirm,
-  `languages/ar.md` §E.1 [V-doc])*. The rank table holds Okiri's own lemma ids, not database
-  records.
-- **Disambiguation:** CAMeLBERT models (Apache-2.0) [V-doc `languages/ar.md` S12].
-- **Not used:** Farasa (research only [I]), Stanza Arabic (UD PADT, CC BY-NC-SA) [V-doc].
-
-### 4.4 Normalisation rules
-
-Before counting, and mirrored in grading (`languages/ar.md` §E.3 [V-doc]):
-- Unicode NFC for storage, NFKC for comparison (folds presentation forms); remove tatweel, bidi
-  controls (RLM, LRM, ALM), ZWJ/ZWNJ.
-- Harakat stripped for counting; the vowelled form is stored per lemma for display.
-- Alef forms أ إ آ ٱ → ا for matching; final ى ↔ ي and ة ↔ ه folded for matching only; the
-  standard spelling is kept as the display form.
-- Persian/Urdu look-alike code points (ی ک ھ) mapped to Arabic.
-- Digits: Arabic-Indic, Extended Arabic-Indic and Western equal; numbers excluded from ranks.
-- Clitics split (و + ب + ال + noun; verb + object suffixes) and counted as grammar tokens, not
-  lemmas.
-- Egyptian spelling variants (ده/دا, إيه/ايه, هـ/ح future) mapped to one house form
-  (open question, §5).
-- Arabizi in Egyptian web text converted to Arabic script or excluded; English spans in Latin
-  letters excluded; English loans in Arabic letters kept and tagged as loans.
-- Per-segment track tag (Egyptian, MSA, mixed) from dialect ID; mixed segments counted to both
-  lists at half weight *(judgement)*.
-- Boilerplate (menus, cookie banners, template Wikipedia text) removed by line-frequency
-  filtering; documents dominated by Quranic quotation excluded from ranking (they would distort
-  everyday ranks) *(judgement)*.
-
-### 4.5 Rank bands per level
-
-Cumulative lemma targets come from the map (§ Vocabulary targets). Split per track *(judgement)*;
-shared-root pairs count once (map rule):
-
-| Level | Map target (cumulative) | Egyptian list ranks | MSA list ranks | Hand-pinned lists |
-|---|---|---|---|---|
-| A1 | ~900 | 1–700 | signs and menus ~200 (`signs-and-print-vocab-msa`) | numbers, pronouns, clitics, greetings, faith and occasion formulas, address terms |
-| A2 | ~2,000 | 1–1,500 | 1–500, plus the top 300 `egy-msa-word-pairs` | big numbers, ordinals, loans |
-| B1 | ~3,500 | 1–2,500 | 1–1,500 (`easy-news-vocab-msa`) | admin form words |
-| B2 | ~5,500 | 1–3,000 | 1–3,000 (B2 news domains) | — |
-| C1 | ~8,000+ | 1–4,000 plus attested idioms and proverbs | 1–6,000 (`academic-lexicon`) | proverbs, references |
-| C2 | ~11,000+ | open | 6,000–10,000+ (`rare-and-literary-lexicon`) | — |
-
-Below B1 the Egyptian list leads, ranked from MASC-Egyptian and then the pool captions, with
-filtered `arz_Arab` as a supplement only; from B2 the MSA list (FineWeb-2 `arb_Arab`) leads. If the
-§4.7 confirmations fail for FineWeb-2, the MSA bands are rebuilt from the Hindawi corpus.
-
-### 4.6 Share-alike consequence
-
-- **Primary source (ODC-By 1.0):** no share-alike. A rank table **held server-side** and used to
-  order teaching is a Produced Work used by Okiri; nothing must be released. If lesson orderings
-  or per-clip band shares are shown publicly, §4.3 asks for a notice such as "Contains information
-  from FineWeb-2, which is made available under the ODC Attribution License" in the app's credits
-  [V: licence text]. If a **derived rank table is bundled in the app** (publicly conveyed
-  Derivative Database), §4.2 requires conveying that file under ODC-By with the licence URI and
-  notices kept: this is a licence-carry obligation for the rank file only, not share-alike on the
-  app, lessons or glosses *(judgement from the text read today)*. Keep glosses in a separate file
-  keyed by lemma (`vocabulary-frequency-plan.md` §1.2 pattern [V-doc]).
-- **CC BY 4.0 sources (MASC, ArzEn-MultiGenre, Leipzig if confirmed):** attribution only.
-- **FrequencyWords and wordfreq (CC BY-SA 4.0):** share-alike would apply to any shipped
-  derivative (`vocabulary-frequency-plan.md` §1.2 [V-doc]); they are cross-checks only and never
-  feed a shipped file.
-
-### 4.7 What would fully clear the plan
-
-- A lawyer's confirmation that counts derived from Common Crawl text under ODC-By plus Common
-  Crawl's ToU are usable in a commercial app, and that server-side use of the GPL-2.0 CAMeL
-  databases does not reach the app.
-- Leipzig's usage page read by a person (the anti-bot challenge blocked it) to confirm CC BY 4.0
-  for the Arabic corpora.
-- If the Common Crawl ToU check fails: the MSA list falls back to the Hindawi PD / CC BY 4.0 book
-  corpus (with per-book rights rows) or Leipzig news once confirmed, and `arz_Arab` is dropped as a
-  supplement.
-- A larger Egyptian **spoken** count: the pool captions at ~3M words, or a licensed conversational
-  corpus if the bake-off needs one.
-
----
-
-## §5 Open questions and owner decisions
-
-1. **Example-form clean-up in the map.** Fourteen clause-like example forms were relabelled by the
-   author and eleven more by the resolver (both reviewers found clauses left). Single-word
-   paradigm cells (for example a conjugated verb in `present-tense-egy`) and fixed formulas are
-   kept as labels *(judgement)*; an owner may prefer those relabelled too.
-2. **`docs/curriculum/README.md` index row for ar** still shows 211 concepts; that file is shared
-   and was not touched in this task. Its owner should update the row to 234 (A1 78, A2 51, B1 38,
-   B2 29, C1 22, C2 16; 194 counted for level-up).
-3. **A2 load.** A2 grew from 39 to 51 (35 → 47 counted for level-up). If learners stall,
-   candidates to move to B1: `msa-suffix-pronouns`, `msa-questions-reading`,
-   `similarity-and-equality` *(judgement)*.
-4. **`msa-spelling-rules` category.** Re-filed as grammar by the resolver (reviewer B4), so it
-   counts for level-up and gates `msa-moods-in-writing` and `professional-writing-register`. The
-   owner may still prefer vocabulary (as zh character sets); the id is unchanged either way.
-5. **Egyptian house spelling** for Okiri's own text (ده/دا, إيه/ايه, هـ/ح): still open (map
-   judgement call 8).
-6. **Licence confirmations** in §4.7 (Common Crawl ToU for derived counts; GPL server-side;
-   Leipzig usage page).
-7. **Dialect-ID threshold for `arz_Arab`:** what share of MSA per segment still counts as
-   Egyptian; to be set from a hand-checked sample *(judgement)*.
-8. **Faith and occasion formulas** (`everyday-faith-formulas`, `occasion-formulas-egy`,
-   `religious-occasions-register`, `quranic-echoes-recognition`): framing reviewed only by AI
-   reviewers; no community review is available for this pass.
-9. **`taboo-and-sensitive-topics` content** is a judgement list; reviewers should check it does
-   not stereotype.
-10. **Frequency plan departure** (§4.1): the Egyptian list is speech-first (MASC, then pool
-    captions), as the readiness brief says; FineWeb-2 `arb_Arab` is primary for MSA only. Owner to
-    confirm.
-11. **Prerequisites removed by the resolver** (`bare-imperfect-uses` ← `modals-extended-egy`,
-    `quantifiers-egy` ← `plurals-sound-and-broken`, `fiih-there-is` ← `negation-mish-ma-sh`): the
-    standard lists only adding prerequisites; owner to confirm removal is acceptable (the ko and el
-    resolvers did the same).
-12. **Feed path:** the mastery profiles in §2 say what the feed can prove once feed items carry
-    concept tags; today the feed proves no concept (`curriculum-map.md` §2).
-
----
-
-## §6 Sources
-
-**Read today (9 December 2026):**
-- FineWeb-2 dataset card and API record:
-  https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/main/README.md and
-  https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2 (licence section, `arb_Arab` and
-  `arz_Arab` rows and configurations) [V]; the `arz_Arab` test shard
-  https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/main/data/arz_Arab/test/000_00000.parquet
-  (downloaded) [V computed].
-- ODC-By 1.0: https://opendatacommons.org/licenses/by/1-0/ [V].
-- Common Crawl Terms of Use: https://commoncrawl.org/terms-of-use [V].
-- MASC: https://huggingface.co/api/datasets/pain/MASC and
-  https://huggingface.co/datasets/pain/MASC/raw/main/README.md (licence front matter, gating
-  clause, summary) [V].
-- ArzEn-MultiGenre and FineWeb2-Egyptian-Arabic API records:
-  https://huggingface.co/api/datasets/HeshamHaroon/ArzEn-MultiGenre,
-  https://huggingface.co/api/datasets/Omartificial-Intelligence-Space/FineWeb2-Egyptian-Arabic
-  [V: licence tags].
-- Leipzig Wortschatz API description: https://api.wortschatz-leipzig.de/ws/v3/api-docs [V];
-  corpus downloads https://downloads.wortschatz-leipzig.de/corpora/ara_news_2022_10K.tar.gz and
-  ara-eg_web_2015_10K.tar.gz (downloaded) and HEAD checks on the other names in §4.1 [V];
-  https://wortschatz-leipzig.de/usage and https://wortschatz.uni-leipzig.de/en/usage returned an
-  anti-bot page (not read).
-- FrequencyWords README, LICENSE and Arabic list:
-  https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md, /LICENSE,
-  /content/2018/ar/ar_50k.txt [V].
-- wordfreq README: https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md [V].
-- CAMeL Tools: https://pypi.org/pypi/camel-tools/json [V];
-  https://raw.githubusercontent.com/CAMeL-Lab/camel_tools/master/docs/source/api/morphology/database.rst
-  [V].
-
-**From other Okiri documents [V-doc]:** `docs/curriculum/ar.md` (map, now 233 concepts),
-`docs/languages/ar.md` (§1 dialect, §2 frequency plan, §E engine, §4 speech routing, §9 sources
-S1–S17), `docs/non-latin-foundation.md` (§2 script track and reading gate, §5 segmenter, §7
-normalisation), `docs/vocabulary-frequency-plan.md` §1, `docs/content-sources/by-language/asian.md`
-§5, `docs/curriculum/can-do.md` §1–4, `docs/curriculum/README.md`,
-`docs/curriculum/notes/README.md`, `ios/Okiri/Models/ConceptTaxonomy.swift` (concepts load by id;
-ids never renamed).
-
-**From knowledge, not checked [I]:** Abdel-Massih, Abdel-Malek & Badawi, *A Reference Grammar of
-Egyptian Arabic*; Woidich (2006) *Das Kairenisch-Arabische*; Hinds & Badawi (1986) *A Dictionary
-of Egyptian Arabic*; Ryding (2005) *A Reference Grammar of Modern Standard Arabic*; Badawi,
-Carter & Gully (2004) *Modern Written Arabic*; Watson (2002) *The Phonology and Morphology of
-Arabic*; Badawi (1973) on the levels of Arabic in Egypt; Ferguson (1959) "Diglossia"; Brustad,
-Al-Batal & Al-Tonsi, *Al-Kitaab*.
-
-**Method.** Downloads went into a private scratch folder, were treated as untrusted data and
-parsed with `python3 -I`; no anti-bot challenge was bypassed. Nothing in the repository changed
-except `docs/curriculum/ar.md` and this file.
+**Computed [V computed], 9 December 2026:** `python3 docs/curriculum/validate.py
+docs/curriculum/ar.md` (238 concepts, OK) and `python3 ios/tools/languages/acceptance.py --lang ar
+-v` (C1–C6).

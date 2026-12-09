@@ -754,7 +754,10 @@ row of `docs/curriculum/reviews/zu.md`):**
 13. **O1, AI-memory forms:** read Poulos and Msimang or Doke at the page (or commission the one
     paid linguist review of `docs/languages/zu.md` §7) for the demonstrative and augment rule,
     ukube … ngabe, -zange and -kaze, the kin possessives, the imperative forms, high-tone shift
-    and the question contour.
+    and the question contour; also the IPA consonant table, the *umfundisi* tone pair, the
+    *umpetshisi*/*impoko* syllable contrast and the high-tone shift direction of
+    `phonology/zu.md`, which come from uncited sections of Wikipedia "Zulu language" (reviewer C,
+    C10).
 14. **O2, ZulMorph wrapper:** until captions are segmented, grammar concepts earn evidence on the
     lesson path only.
 15. **O3, curriculum index:** `docs/curriculum/README.md` should read zu 53 | 48 | 45 | 30 | 23 |
@@ -857,7 +860,7 @@ g-comparison | comparison-kuno, similarity-njenga-zu, superlative-zu | kuna-/kun
 g-adverbs | instrumental-nga-zu, duration-and-frequency-zu | Manner adverbs with ka- and ngoku-; frequency with njalo, ka- + numeral
 g-time-relations | duration-and-frequency-zu, time-clauses-uma-lapho, aspect-sa-se, exclusive-ka-not-yet | kusukela, kuze kube; still, already and not yet by verb aspect markers
 g-deixis | demonstratives-zu | Three positions of demonstratives agreeing by class
-g-quantity | quantifiers-onke-nye, numerals-above-five-and-ordinals-zu, numbers-with-nouns-zu | -onke, -nye, -phi; numerals above five are nouns
+g-quantity | quantifiers-onke-nye, numerals-above-five-and-ordinals-zu, numbers-with-nouns-zu | -onke, -nye, -ngaki; numerals above five are nouns
 g-relative-basic | relative-stems-zu, relative-clauses-zu | Relative concord met with relative stems at A2; verbal relative clauses at B1
 g-necessity-obligation | obligation-kufanele | kufanele, kumele, kumelwe + subjunctive or uku-
 g-word-order-clauses | present-tense-ya-long-form, subject-inversion-and-topic-zu | SVO with head-marking concords; conjoint/disjoint verb forms and subject inversion with ku- mark information structure; subordinate clauses keep SVO in the participial, subjunctive or relative form

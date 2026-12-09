@@ -316,7 +316,7 @@ the same ids and apply to the entries below even where an entry names no native 
 ### `colors-vocab`
 - **Form:** ~12 colour adjectives. Frequency band: top 3,000. Entry data: hard or soft type and the short form after a long syllable.
 - **Use:** describing clothes, objects and people; shopping.
-- **Pitfalls:** the soft type (*-í*) given hard endings; the long ending kept after a long syllable; the colour left without agreement.
+- **Pitfalls:** the long ending kept after a long syllable (*biely*, *čierny* take the short ending); the colour left without agreement; the ~12 core colour words are hard-type adjectives, so a soft-type error is not a typical colour pitfall [I; corrected in the post-migration check, reviewer C].
 - **Teach and prove:** agreement with clothing and objects. Mastery: correct agreement.
 - **Sources:** CEFR can-do layer [V-doc: `docs/curriculum/can-do.md`]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Use line and Pitfalls line added at the migration [I]
 
@@ -794,7 +794,7 @@ the same ids and apply to the entries below even where an entry names no native 
 ### `vediet-and-poznat`
 - **Form:** *vedieť* (know a fact; know how, with an infinitive), *poznať* (know a person, place or thing; be acquainted with), *môcť* (be able, be allowed); *vedieť* with a clause (*že*, *kde*, *kto*), *poznať* with a noun in the accusative. Frequency band: pinned; forms of all three are in the top 1,000 of FrequencyWords `sk_full` (*viem* 76, *môžem* 117, *poznám* 532) [V computed, 9 Dec 2026, `docs/curriculum/frequency/sk.md`]. Entry data: base fields plus the frame each verb takes.
 - **Use:** every conversation that says what someone knows or can do, and who or what someone knows.
-- **Pitfalls:** en, es, fr, pt-BR: one verb for every know (*vedieť* for people and places); *môcť* for a learnt skill where *vedieť* is used; *poznať* with a clause.
+- **Pitfalls:** en (and other one-verb languages): one verb for every know, so *vedieť* for people and places; es, fr, pt-BR already split know (*saber*/*conocer*, *savoir*/*connaître*, *saber*/*conhecer*) and transfer the split well, but may use *môcť* where their *poder*/*pouvoir* covers a skill that Slovak gives to *vedieť*; en: *môcť* for a learnt skill where *vedieť* is used; *poznať* with a clause [I; native-language claim corrected in the post-migration check, reviewer C].
 - **Teach and prove:** contrast cards in clips (recognition: choose the verb for a frame), then typed fill-blank with an unseen person, place, fact or skill (recall), and a scene reply that says who one knows and what one can do. Mastery: per the evidence convention; vocabulary needs recognition and recall.
 - **Sources:** MSJ [I]; added at the migration for the domain `v-confusable-verbs` [V-doc: `docs/languages/STANDARD.md` §3.3]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; entry written at the migration, not seen by the reviewers [I]
 
@@ -878,7 +878,7 @@ the same ids and apply to the entries below even where an entry names no native 
 ### `titles-and-address`
 - **Form:** *pán*, *pani* + surname (women's *-ová* surnames in the nominative) or title; academic titles.
 - **Use:** Addressing people at work and in letters. Register: titles expected in formal letters and at universities [I].
-- **Pitfalls:** a first name with *pán* or *pani*; titles left out in formal letters; women's surnames without *-ová*.
+- **Pitfalls:** *pán* or *pani* with a first name used in formal letters or with strangers (it is a familiar, semi-formal use among colleagues and neighbours, not an error in itself [I]); titles left out in formal letters; women's surnames without *-ová* [Pitfalls corrected in the post-migration check, reviewer C].
 - **Teach and prove:** address-choice items. Mastery: correct address in a formal email.
 - **Sources:** cultural note [I]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Pitfalls line added at the migration [I]
 
@@ -1132,7 +1132,7 @@ the same ids and apply to the entries below even where an entry names no native 
 ### `expressing-opinion`
 - **Form:** *myslím si, že*; *podľa mňa*; *súhlasím*.
 - **Use:** Discussions. Register: neutral.
-- **Pitfalls:** *myslím, že* without *si*, or with the comma left out; opinions without softening sound blunt.
+- **Pitfalls:** the comma before *že* left out; opinions without softening sound blunt (both *myslím, že* and *myslím si, že* are standard [I]; the earlier claim that *si* is required was removed in the post-migration check, reviewer C).
 - **Teach and prove:** opinion prompts. Mastery: gives and justifies an opinion.
 - **Sources:** CEFR can-do layer (shared id) [V-doc: `docs/curriculum/can-do.md`]; map row and contrast notes [V-doc: `docs/curriculum/sk.md`]; Slovak forms named here [I]; Pitfalls line added at the migration [I]
 

@@ -144,7 +144,7 @@ research findings):
 | Level | Cumulative lemmas | Band after normalisation | Pinned hand lists added on top |
 |---|---|---|---|
 | A1 | ~1,000 | ranks 1–1,000 | numbers, classifiers, pronouns, address titles, days and months, *ya*, *kan*, *nih*, *tuh* (reviewer B15) |
-| A2 | ~2,000 | 1,001–2,000 | colloquial members of the top 500 pairs, religious formulas, holidays |
+| A2 | ~2,000 | 1,001–2,000 | colloquial members of the top 500 pairs, religious formulas, holidays, the *pinjam*/*meminjamkan* pair |
 | B1 | ~3,000 | 2,001–3,000 | particles *sih*, *dong*, *kok*, *deh*, *lho* with `discourse-particles` |
 | B2 | ~5,000 | 3,001–5,000 | acronyms and blends counted as lemmas from here |
 | C1 | ~8,000+ | 5,001–8,000 | regional words, Malaysian look-alikes (recognition) |
@@ -163,7 +163,8 @@ pool captions are large enough or a Leipzig corpus clears its licence.
 - **Vocabulary concepts draw from the bands** as their notes entries state (`notes/id.md`):
   `everyday-vocab`, `common-adjectives`, `common-verbs` from ranks 1–1,000; A1 themed sets from
   1–3,000 with dish names, numbers and days pinned; A2 sets (`shopping-money-vocab` 1,000–3,000
-  and the rest) and `tahu-kenal-and-confusable-verbs` from 1–2,000; B1 sets
+  and the rest) and `tahu-kenal-and-confusable-verbs` from 1–2,000, with the *pinjam*/*meminjamkan*
+  pair pinned (form ranks 3,394–7,189 [V computed, 9 Dec 2026]); B1 sets
   (`work-and-study-vocab` 2,000–4,000); B2 sets (`news-and-media-vocab` 3,000–6,000, with
   written sources weighing more); C1 `academic-lexicon` 5,000–8,000; C2
   `rare-and-literary-lexicon` 8,000–12,000+.

@@ -8,7 +8,7 @@ primary_licence: CC-BY-4.0
 licence_url: https://creativecommons.org/licenses/by/4.0/legalcode.en
 licence_checked: 2026-12-09 [V] (CC BY 4.0 legal code read at licence_url; FLEURS card read at primary_url, YAML "license: cc-by-4.0" and "All datasets are licensed under the Creative Commons license (CC-BY)")
 commercial_use: yes
-share_alike: no
+share_alike: no (the FLEURS card licence; the transcript text is FLoRes, whose own release is CC BY-SA 4.0, so a shipped derived file is treated as share-alike until the owner decides: Licence obligations, map judgement call 21)
 lemmatised: no
 lemmatiser: Okiri's own Cebuano affix analyser on the Tagalog analyser engine (Okiri code, okiri-own; rules not derived from a licensed database)
 version_pin: google/fleurs dataset commit 70bb2e84b976b7e960aa89f1c648e09c59f894dd (last modified 2026-05-15T09:35:34Z per the Hugging Face API, read 2026-12-09) [V]
@@ -42,6 +42,15 @@ readiness brief's rule that FineWeb-2 is "never the ranking source" [V-doc:
   `raw/main/README.md`): YAML `license: - cc-by-4.0`; text "All datasets are licensed under the
   Creative Commons license (CC-BY)"; `ceb_ph` is configuration 11 of the card. API: commit
   `70bb2e84b976b7e960aa89f1c648e09c59f894dd`, `cardData.license` `cc-by-4.0`.
+- **Upstream text licence (reviewer C, 9 December 2026)** [V]: the FLEURS card says "Fleurs is
+  the speech version of the FLoRes machine translation benchmark" and that it uses "2009 n-way
+  parallel sentences from the FLoRes dev and devtest publicly available sets". The FLoRes
+  repository README (https://github.com/facebookresearch/flores, read with curl) lists
+  "FLORES-200: CC-BY-SA 4.0". FLEURS was built on FLoRes-101; that its Cebuano sentences carry
+  the same CC BY-SA 4.0 terms is [I] (the FLoRes-101 release terms were not opened). The card's
+  CC BY 4.0 therefore may not be the whole story for the transcript text. Both licences allow
+  commercial use and are in the STANDARD §2.4 allowed set, so the gate result does not change;
+  what may change is share-alike on a shipped derived file (Licence obligations).
 - **ODC-By 1.0**, https://opendatacommons.org/licenses/by/1-0/, re-read with curl: "These
   rights explicitly include commercial use, and do not exclude any field of endeavour." (for
   the FineWeb-2 cross-check row).
@@ -81,6 +90,11 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
   release. If counts derived from FLEURS ship in a bundled rank file, or are shared in modified
   form, About → Credits carries the CC BY attribution to FLEURS (Conneau et al., Google), a
   link to the licence and a note that the data were modified (CC BY 4.0 §3(a)) [V].
+  **Upstream share-alike, conservatively:** the sentences are FLoRes text (CC BY-SA 4.0 for
+  FLORES-200 [V], assumed for FLoRes-101 [I]). Until the owner (with a lawyer, if needed)
+  decides whether a word-count table is an adaptation of that text, a FLEURS-derived rank
+  file that ships is released as its own CC BY-SA 4.0 file with FLoRes credited, separate
+  from Okiri's glosses; a server-side table needs no release (map judgement call 21).
 - **Okiri's caption counts (okiri-own):** no third-party licence; the transcript-storage terms
   review is a separate gate (`backend-clip-pool.md`).
 - **FineWeb-2 (ODC-By 1.0), as a cross-check:** if FineWeb-2 counts ever shape the shipped order

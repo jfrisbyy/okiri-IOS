@@ -300,7 +300,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `even-stress` | pronunciation | Light word stress, usually on the next-to-last syllable unless it holds a schwa; the end of the phrase carries the prominence | — | SAD [I] (stress is disputed; verify) |
 | `alphabet-and-spelling-aloud` | pronunciation | The Indonesian letter names (be, ce, de, ef, ha, je, ka, ki for q, fe for v, eks, ye, zet), for names, emails and plates | `digraphs-ng-ny-kh-sy` | EYD letter names [V] |
 | `question-intonation` | pronunciation | A final rise marks yes/no questions that look like statements; questions with a question word end level or falling | `yes-no-questions` | SAD [I] |
-| `unaspirated-stops-and-final-h` | pronunciation | p, t and k without the puff of air English and Hindi speakers add; h said between like vowels and lightly at the end of a word | — | SAD [I]; added 9 Dec 2026 (P1) |
+| `unaspirated-stops-and-final-h` | pronunciation | p, t and k without the puff of air English speakers add; h said between like vowels and lightly at the end of a word | — | SAD [I]; added 9 Dec 2026 (P1) |
 | `introducing-yourself` | phrasing | Name, where you are from, where you live, job and languages, and asking others the same | `personal-pronouns`, `zero-copula`, `question-words`, `greetings-politeness`, `address-terms` | CEFR (as French D3) |
 | `likes-and-dislikes` | phrasing | suka, nggak suka and senang, with banget and sekali for strength | `adjective-predicates`, `negation-tidak-nggak-bukan` | CEFR (as French D3) |
 | `everyday-transactions` | phrasing | Ordering, asking prices, choosing, paying, bargaining gently at the market, and asking for takeaway with bungkus | `numbers-time`, `modal-words-mau-bisa-harus`, `yang-the-one` | CEFR; setting |
@@ -862,9 +862,10 @@ ranks). No native-speaker review is done or promised; what they cannot settle st
 22. **Flagged colloquial forms** (O11): see item 11.
 23. **Colloquial ranks and the pair table** (O12): check the top 500 pairs until pool captions
     reach ~3M tokens.
-24. **Migration additions** (O13): `tahu-kenal-and-confusable-verbs` and the [I] Use, Pitfalls
-    and Common-errors text written in the migration were not seen by the two reviewers; a short
-    third AI review pass should read them.
+24. **Migration additions** (O13, resolved 9 Dec 2026): `tahu-kenal-and-confusable-verbs` and
+    the [I] Use, Pitfalls and Common-errors text written in the migration were read by a third AI
+    checker (reviewer C); eight minor fixes applied (`reviews/id.md`, "Post-migration check
+    (reviewer C)").
 
 ---
 
@@ -1146,7 +1147,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 address-terms | Names and titles instead of "you" | register | A1 | personal-pronouns | cando.a1.interaction, cando.a1.writing | Bapak or Pak, Ibu or Bu, Mas, Mbak, Kak, Bang, Dik, Om and Tante where English says you; Kak also as a neutral term in shops and online service; Anda in ads and forms; kamu only to friends and younger people; titles of address written with a capital (EYD)
 formal-and-colloquial-pairs | Written and spoken pairs | register | A1 | negation-tidak-nggak-bukan, time-words-not-tense | cando.a1.listening, cando.a1.reading | The pairs met from the first day: tidak and nggak, sudah and udah, saja and aja, bagaimana and gimana, seperti and kayak, membuat and bikin; say either, read both
 place-nouns-atas-bawah-dalam | Place words: atas, bawah, dalam | grammar | A1 | basic-prepositions-di-ke-dari | cando.a1.grammar, cando.a1.listening | di, ke or dari plus a place noun (atas, bawah, dalam, luar, depan, belakang, samping or sebelah, antara, dekat) for on, under, in, outside, in front of, behind, next to, between and near; the place noun can also stand alone
-unaspirated-stops-and-final-h | Unaspirated p, t, k and final h | pronunciation | A1 | - | cando.a1.phonology | p, t and k without the puff of air English and Hindi speakers add; h said between like vowels and lightly at the end of a word
+unaspirated-stops-and-final-h | Unaspirated p, t, k and final h | pronunciation | A1 | - | cando.a1.phonology | p, t and k without the puff of air English speakers add; h said between like vowels and lightly at the end of a word
 ```
 
 ### A2 (46 concepts)

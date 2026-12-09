@@ -172,7 +172,7 @@ are given by label only, never as invented words or sentences.
 ### `alphabet-and-spelling-aloud`
 - **Target:** letter names; Latin letters said the Greek way in emails and brands. Map: Greek letter names, spelling a name aloud letter by letter, and Latin letters said the Greek way in emails and brands.
 - **Common errors:** maths-Greek learners (wrong names).
-- **Minimal pairs:** Not a sound contrast. Letter names learners confuse, by label: ήτα, ιώτα and ύψιλον (all said with i), and the Latin letters said the Greek way in addresses [I, added in the migration].
+- **Minimal pairs:** Not a sound contrast. Letters that sound the same are told apart by name when spelling aloud, by label: ήτα, γιώτα (written ιώτα; the name starts with a glide, not a full i) and ύψιλον for the three letters read /i/, όμικρον and ωμέγα for the two read /o/; and the Latin letters said the Greek way in addresses [I, added in the migration; corrected by the post-migration check C2].
 - **Scoring:** transcript match of letter names. Today speech is scored by transcript matching only, which measures intelligibility, not accuracy; pronunciation is excluded from level-up (owner decision D8). Items: spell-your-name task; email dictation listening.
 - **Sources:** CEFR can-do layer [V-doc: can-do.md] [I]; interim notes block, reviewed by two AI passes [V-doc: reviews/el.md]
 

@@ -120,7 +120,7 @@ unless the block says otherwise) *(judgement)*:
 ### `inclusive-exclusive-we`
 - **Form:** *tayo* / *natin* / *atin* (with the listener) vs *kami* / *namin* / *amin* (without). *kita* as the dual "you and I" is rare and recognition only; the frequent *kita* is the *ko* + *ka* portmanteau (`ng-pronouns`).
 - **Use:** every "we" chooses; *kami* to a listener excludes them socially; *tayo* is also the hortative "let's".
-- **Pitfalls:** all six native languages lack the split; learners default to *kami*. zh-Hans speakers may know the 咱们/我们 split, a positive transfer [I].
+- **Pitfalls:** en, es, fr, pt-BR and hi lack the split, so learners default to *kami*; zh-Hans speakers may know the colloquial 咱们/我们 split (not used by every speaker), a positive transfer [I].
 - **Teach and prove:** picture scenes with the listener inside or outside the group. Choose the form; produce it in *let's* invitations. Mastery: 8 of 10 scene choices.
 - **Sources:** S&O72 ch. 3 [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
@@ -260,7 +260,7 @@ unless the block says otherwise) *(judgement)*:
 ### `family-vocab`
 - **Form:** parents, siblings with older/younger distinctions (*ate*, *kuya*), grandparents, in-laws, godparents (*ninong*, *ninang*), *kapatid*, *pinsan*. Size and band: ~40 items, mostly band 1–2,000.
 - **Use:** Family members and kinship terms, with the separate words for older sibling and the in-law terms.
-- **Pitfalls:** looking for separate brother and sister words where Tagalog splits siblings by age (*ate*, *kuya*) and has the neutral *kapatid*; expecting gendered words for sibling and cousin (*kapatid*, *pinsan*); missing the godparent terms (*ninong*, *ninang*).
+- **Pitfalls:** expecting separate everyday brother and sister nouns where Tagalog has the gender-neutral *kapatid*; missing that *kuya* (older brother) and *ate* (older sister) mark both age and gender and double as address titles (`kinship-address-terms`); es, pt-BR, fr: expecting a gendered word for cousin (*pinsan* is neutral); missing the godparent terms (*ninong*, *ninang*).
 - **Teach and prove:** Entry data: kin term, address-term use (`kinship-address-terms`), loan origin (Chinese-derived *ate/kuya* [I], Spanish-derived *tito/tita*). family-tree tasks; heritage learners describe their own family. Mastery: names relations and uses the right title.
 - **Sources:** CEFR (shared id); [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
@@ -281,7 +281,7 @@ unless the block says otherwise) *(judgement)*:
 ### `colors-vocab`
 - **Form:** colour words, mostly Spanish loans, with native *pula*, *puti*, *itim*; linker attachment; reduplicated "-ish" forms at B1 (`reduplication-tl`). Size and band: ~15 items.
 - **Use:** Colour words, most of them Spanish loans used with the linker.
-- **Pitfalls:** forgetting the linker between colour and noun; assuming every colour word is a loan (*pula*, *puti*, *itim* are native) or that none is.
+- **Pitfalls:** forgetting the linker between colour and noun; assuming every colour word is a loan (*pula*, *puti*, *itim*, *dilaw* are native) or that none is.
 - **Teach and prove:** Entry data: loan flag, linker form. describe objects with colour + linker. Mastery: ten colours with correct linker.
 - **Sources:** CEFR (shared id); [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
@@ -719,7 +719,7 @@ unless the block says otherwise) *(judgement)*:
 ### `weather-vocab`
 - **Form:** heat, rain, humidity, typhoon signals (*signal no.*), floods (*baha*). Size and band: ~30 items; moved from A1 (map).
 - **Use:** Hot, rainy and humid weather, typhoon signals and flood words.
-- **Pitfalls:** confusing *ulan* (rain) with *bagyo* (typhoon) in news; reading typhoon *signal no.* levels as a wind measurement rather than a warning level.
+- **Pitfalls:** confusing *ulan* (rain) with *bagyo* (typhoon) in news; reading a typhoon *signal no.* as a wind speed measured on the spot rather than a public warning level for the winds expected.
 - **Teach and prove:** Entry data: English terms in forecasts. weather report listening. Mastery: understands a forecast.
 - **Sources:** CEFR (shared id); [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
@@ -740,7 +740,7 @@ unless the block says otherwise) *(judgement)*:
 ### `spanish-loan-layer`
 - **Form:** Spanish-derived everyday words (household, food, time, religion), their respelling (*k* for *c/qu*) and shifted meanings. Size and band: several hundred across bands; this concept teaches the pattern, not a list.
 - **Use:** The Spanish-derived words of everyday Tagalog (household, food, time, religion), their respelling, and their shifted meanings.
-- **Pitfalls:** es, pt-BR, fr: assuming the Spanish sense, spelling and stress of a loan (respelled with *k* and *s*); shifted meanings (`false-friends`).
+- **Pitfalls:** es and pt-BR (fr through shared Romance roots): assuming the source sense, spelling and stress of a loan (respelled, e.g. *k* for *c*/*qu*, *s* for *z*); shifted meanings (`false-friends`).
 - **Teach and prove:** Entry data: Spanish etymon, meaning shift flag. es and pt-BR learners: recognise-and-respell tasks; others: pattern awareness. Mastery: reads and spells 20 loans.
 - **Sources:** Rubino [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
@@ -1017,7 +1017,7 @@ unless the block says otherwise) *(judgement)*:
 ### `false-friends`
 - **Form:** Spanish- and English-derived words whose meanings shifted, keyed by native language. Size and band: ~40 items per native language list.
 - **Use:** Spanish- and English-derived words whose meaning shifted in Tagalog, keyed by native language.
-- **Pitfalls:** es, pt-BR, fr: trusting the Spanish sense of a loan; en: English loans with Philippine senses taken in their home sense.
+- **Pitfalls:** es and pt-BR (fr through shared Romance roots): trusting the source-language sense of a Spanish loan; en: English loans with Philippine senses taken in their home sense.
 - **Teach and prove:** Entry data: source word, Tagalog meaning, native-language trap. es/pt-BR/fr: trap-identification; en: English-loan shifts. Mastery: 80% on trap items.
 - **Sources:** CEFR (shared id); [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
@@ -1238,7 +1238,7 @@ unless the block says otherwise) *(judgement)*:
 ### `arts-culture-vocab`
 - **Form:** OPM, teleserye, film, literature, festivals. Size and band: ~80 items.
 - **Use:** OPM, teleserye, film, literature, festivals and fiestas.
-- **Pitfalls:** *teleserye* taken as any TV series; OPM taken as any music made in the Philippines.
+- **Pitfalls:** *teleserye* taken as any TV series rather than the Filipino TV drama serial; OPM read as one genre rather than a label for Filipino popular music across genres.
 - **Teach and prove:** Entry data: proper names separate from lemmas. reviews and discussions. Mastery: discusses a show.
 - **Sources:** CEFR (shared id); [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 

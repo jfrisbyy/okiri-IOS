@@ -4,11 +4,11 @@
 language: ha
 primary_source: FLEURS ha_ng transcripts (google/fleurs, data/ha_ng train.tsv, dev.tsv, test.tsv; text column only)
 primary_url: https://huggingface.co/datasets/google/fleurs
-primary_licence: CC-BY-4.0
-licence_url: https://creativecommons.org/licenses/by/4.0/legalcode.en
+primary_licence: CC-BY-SA-4.0
+licence_url: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
 licence_checked: 2026-12-09 [V]
 commercial_use: yes
-share_alike: no
+share_alike: yes
 lemmatised: no
 lemmatiser: Okiri's own rule-based Hausa lemmatiser (Okiri code, no third-party licence; to be built, readiness brief §2.2); no open commercial Hausa lemmatiser exists (MasakhaPOS data is CC BY-NC 4.0)
 version_pin: google/fleurs commit 70bb2e84b976b7e960aa89f1c648e09c59f894dd (lastModified 2026-05-15), read via the Hugging Face API 2026-12-09 [V]
@@ -22,14 +22,16 @@ B7 and B8). It applies `docs/vocabulary-frequency-plan.md` (French) to Hausa: th
 surface first, in lessons and in the feed (owner decision D4). **AI only**; counsel has not
 reviewed any licence reading here.
 
-**The primary changed in the migration** (post-review change M3 in `reviews/ha.md`). The interim
+**The primary changed in the migration** (item 3 of "Post-review changes (migration)" and log
+row M1 in `reviews/ha.md`). The interim
 plan made **FineWeb-2 `hau_Latn`** the launch primary. Its licence, the Open Data Commons
 Attribution License 1.0 (ODC-By 1.0), allows commercial use ("These rights explicitly include
 commercial use, and do not exclude any field of endeavour", §3.1, re-read today at
 https://opendatacommons.org/licenses/by/1-0/ [V, 2026-12-09]) and has no NoDerivatives term, but
 **ODC-By 1.0 is not in the standard's allowed set** (`STANDARD.md` §2.4 lists CC0-1.0, CC-BY-4.0,
 CC-BY-SA-4.0, ODbL-1.0, PDDL-1.0, MIT, Apache-2.0, public-domain, okiri-own). So the primary that
-clears the rule is **FLEURS `ha_ng`** (CC BY 4.0, re-read today). FineWeb-2 stays in the plan as
+clears the rule is **FLEURS `ha_ng`** (card CC BY 4.0; text treated as CC BY-SA 4.0, see
+below). FineWeb-2 stays in the plan as
 a **companion** for ranks past the FLEURS core, conditional on an owner decision (owner row in
 `reviews/ha.md`, map judgement call 13): either the standard's allowed set gains `odc-by-1.0`, or
 the owner accepts FineWeb-2 as a companion, or ranks past the core wait for the pool.
@@ -45,8 +47,18 @@ the owner accepts FineWeb-2 as a companion, or ranks past the core wait for the 
   (CC-BY)"; the Hugging Face API lists the tag `license:cc-by-4.0`, commit
   `70bb2e84b976b7e960aa89f1c648e09c59f894dd`, and the files `data/ha_ng/train.tsv`, `dev.tsv`,
   `test.tsv` [V].
+- **The FLEURS text is the FLoRes sentences** (card: "Fleurs is the speech version of the FLoRes
+  machine translation benchmark ... 2009 n-way parallel sentences from the FLoRes dev and devtest
+  publicly available sets") [V, card read 9 Dec 2026]. The FLORES repository README
+  (https://github.com/facebookresearch/flores) lists "FLORES-200: CC-BY-SA 4.0" [V, read 9 Dec
+  2026 by reviewer C]; FLORES-200 carries the FLoRes-101 dev/devtest sentences [I]. The gate
+  therefore records the stricter licence of the text column Okiri counts, **CC BY-SA 4.0**, whose
+  legal code was read today at https://creativecommons.org/licenses/by-sa/4.0/legalcode.en (§2(a)(1)
+  as in CC BY; §3(b) adapter's licence "with the same License Elements"; no NonCommercial or
+  NoDerivatives term) [V, 2026-12-09]. Commercial use is allowed under either reading; whether the
+  card's CC BY 4.0 governs the transcripts is a counsel question (reviews/ha.md, C9).
 - **ODC-By 1.0** (companion) at https://opendatacommons.org/licenses/by/1-0/: §3.1 quoted above
-  [V]. The interim notes' further quotations (definition of Convey, §4.2, §4.3) and the Common
+  [V, re-read 9 Dec 2026 by reviewer C]. The interim notes' further quotations (definition of Convey, §4.2, §4.3) and the Common
   Crawl terms were read on 9 Dec 2026 by the author and re-checked by reviewer B [V, per
   `reviews/ha.md`].
 
@@ -56,7 +68,7 @@ the owner accepts FineWeb-2 as a companion, or ranks past the core wait for the 
 
 | Source | What it gives | Corpus | Size | Licence | Status | Use |
 |---|---|---|---|---|---|---|
-| FLEURS `ha_ng` transcripts | Word-form counts from read sentences | FLoRes sentences read aloud by Nigerian speakers | 1,973 unique sentences, 48,365 tokens [V-doc: map, counted 8 Dec 2026] | CC BY 4.0 | [V] 2026-12-09 | **Primary**: ranks the A1 core (about the top 300 lemmas) and is the A1–A2 eligibility filter |
+| FLEURS `ha_ng` transcripts | Word-form counts from read sentences | FLoRes sentences read aloud by Nigerian speakers | 1,973 unique sentences, 48,365 tokens [V-doc: map, counted 8 Dec 2026] | card CC BY 4.0; text from FLoRes, CC BY-SA 4.0 (FLORES README) | [V] 2026-12-09 | **Primary**: ranks the A1 core (about the top 300 lemmas) and is the A1–A2 eligibility filter |
 | FineWeb-2 `hau_Latn` | Web-text counts at scale | Common Crawl, GlotLID-filtered; news-heavy (hausa.legit.ng, leadership, BBC, VOA, DW) | test split 5,579 docs, 2,420,415 tokens, 76,605 types [V computed, 9 Dec 2026]; full config ~273.4M words [V-doc: `african-languages.md` via `docs/languages/ha.md`] | ODC-By 1.0 + Common Crawl terms | [V] 2026-12-09 (ODC-By §3.1 re-read) | **Companion** for ranks 301+, pending the owner decision above; not in the standard's allowed set |
 | Okiri pool and radio transcripts | Spoken counts | Okiri's clip pool | grows with ingestion | okiri-own counts; storing transcripts needs the terms review in `backend-clip-pool.md` [V-doc] | planned | Long-term primary (spoken) once ≥ 1.5M running words *(judgement)* |
 | Common Voice `ha` | Sentence counts | Crowd-sourced read sentences | not counted | brief says CC0 [V-doc]; datasets moved to Mozilla Data Collective from Oct 2025 [V, 9 Dec 2026, HF card]; licence there **not re-checked** | [I] | Cross-check once the licence is read at the Data Collective |
@@ -65,7 +77,8 @@ the owner accepts FineWeb-2 as a companion, or ranks past the core wait for the 
 | MasakhaPOS Hausa | POS-tagged data | news | — | data **CC BY-NC 4.0**, code MIT [V: README, 9 Dec 2026] | [V] | **Rejected**: NonCommercial; not used to train a tagger or lemmatiser |
 
 **Why FLEURS as primary** *(judgement)*: it is the only source verified today whose licence is in
-the allowed set, and it is spoken-style (read aloud), which matches the brief's spoken-first
+the allowed set under either reading (CC BY 4.0 or CC BY-SA 4.0), and it is spoken-style (read
+aloud), which matches the brief's spoken-first
 principle (`docs/languages/ha.md` §2.1). Its weakness is size: 48k tokens can rank only the top
 ~300 lemmas reliably. Past that, the plan uses FineWeb-2 once the owner clears it, or waits for
 the pool.
@@ -73,11 +86,13 @@ the pool.
 ## Licence obligations
 
 Following `vocabulary-frequency-plan.md` §1.2:
-- **FLEURS (CC BY 4.0), primary.** Attribution only, no share-alike. Server-side ranking (Supabase
+- **FLEURS (text treated as CC BY-SA 4.0), primary.** Server-side ranking (Supabase
   `word_frequency`, "teach next" lists, per-clip band shares) shares nothing; a rank file bundled
-  in the app is an adapted work and carries the CC BY 4.0 credit (FLEURS, Google, the licence URI,
-  "modified: lemmatised and ranked") in the file header and in About → Credits. No sentence from
-  FLEURS is shown to learners as content.
+  in the app is treated as Adapted Material under CC BY-SA 4.0: it carries the credit (FLEURS,
+  Google, FLoRes, the licence URI, "modified: lemmatised and ranked") in the file header and in
+  About → Credits, is itself offered under CC BY-SA 4.0, and stays separate from Okiri's glosses
+  file, as for the Wiktionary sound lines. No sentence from FLEURS is shown to learners as
+  content. If counsel holds that the card's CC BY 4.0 governs, the share-alike step drops.
 - **FineWeb-2 (ODC-By 1.0), companion, if cleared.** No share-alike in the CC BY-SA sense, but
   §4.2a: a Derivative Database Okiri *publicly conveys* (a rank table bundled in the app) goes out
   under ODC-By 1.0 with the licence URI and the FineWeb-2 credit, with Okiri's glosses in a
@@ -94,7 +109,7 @@ Following `vocabulary-frequency-plan.md` §1.2:
   carries no share-alike *(inferred; for counsel)*.
 - **For counsel** (owner row): whether ODC-By §4.2a reaches per-clip rank payloads; whether the
   Common Crawl terms add anything for counts-only commercial use; the Common Voice licence at the
-  Data Collective.
+  Data Collective; whether the FLEURS transcripts are CC BY 4.0 (card) or CC BY-SA 4.0 (FLoRes).
 
 ## Build
 

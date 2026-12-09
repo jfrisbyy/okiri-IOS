@@ -158,7 +158,7 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `possessives-moj-twoj`
 - **Form:** *mój*, *twój*, *nasz*, *wasz* agree; *jego*, *jej*, *ich* invariable.
 - **Use:** the agreeing set behaves like adjectives; the invariable set like genitives.
-- **Pitfalls:** all: making *jego* or *jej* agree; fr: agreeing with possessor, not possessed.
+- **Pitfalls:** all: making *jego* or *jej* agree; fr, pt-BR: *jego*/*jej* chosen by the gender of the thing possessed (as *son*/*sa*, *seu*/*sua*), not of the possessor.
 - **Teach and prove:** contrast card agreeing vs invariable; family cards. Mastery: 4 of 5 correct in family descriptions.
 - **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
@@ -277,7 +277,7 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `numbers-time`
 - **Form:** 0–1,000, *dwa*/*dwie*, *złoty* with its three forms, age with *lat*, clock times as fixed chunks (*o* + ordinal, taught as a system in `ordinals-and-dates`, A2). Entry data: each numeral with its case behaviour (1; last digit 2–4 except 12–14; everything else from 5).
 - **Use:** prices, ages, phone numbers, clock times and quantities in shops, tickets and appointments.
-- **Pitfalls:** cardinal for clock times; *lata* for ages from 5 to 21 and for 25–31 (*lat*), but *lata* for 22–24.
+- **Pitfalls:** cardinal for clock times; *lata* used for ages 5–21 and 25–31, which take *lat* (*lata* only after 2–4 and 22–24, 32–34 and so on).
 - **Teach and prove:** dictation of prices and times (typed recall); listening at speed (recognition). Mastery: per the rule; QA target 90% on dictation.
 - **Sources:** PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Use line added at the migration [I]
 
@@ -382,7 +382,7 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `sibilant-series`
 - **Form:** dental *s z c dz*, retroflex *sz ż/rz cz dż*, alveolo-palatal *ś ź ć dź*. Minimal-pair families: dental vs retroflex vs alveolo-palatal for each of the four manners.
 - **Use:** the main intelligibility contrast for most learners: many common words differ only in the series.
-- **Pitfalls:** en, es, fr: only two places, so ś merges with sz or s; hi: ś and ć against sz and cz; zh-Hans: a partial bridge from s, sh, x.
+- **Pitfalls:** en, fr, pt-BR: two places (s and sh), so ś merges with sz or s; es: a single s and ch, so all three series merge; hi: ś and ć against sz and cz; zh-Hans: a partial bridge from s, sh, x.
 - **Teach and prove:** discrimination first (AXB), then production practice. Mastery: QA target 85% discrimination. Scoring: discrimination items (AXB, minimal-pair choice) prove it; production is feedback only until phoneme scoring exists (`docs/curriculum/phonology/pl.md`). Full target, errors and scoring: `docs/curriculum/phonology/pl.md`.
 - **Sources:** launch-languages.md §3 (planning id) [V-doc]; DUN [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Use line added at the migration [I], Pitfalls from the hard-contrast table (`docs/curriculum/phonology/pl.md`, Concept notes) [I]
 
@@ -431,7 +431,7 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `question-intonation`
 - **Form:** rise on yes/no questions without *czy*; fall on wh-questions. Minimal-pair families: statement vs intonation question with identical words.
 - **Use:** yes/no questions without czy in speech are marked by melody alone.
-- **Pitfalls:** zh-Hans: pitch used on words instead of the clause; en: rising melody on question-word questions.
+- **Pitfalls:** zh-Hans: pitch used on words instead of the clause; all: a yes/no question without czy said with statement melody, so it is heard as a statement.
 - **Teach and prove:** listening: question or statement. Mastery: 85% discrimination. Scoring: feedback only. Full target, errors and scoring: `docs/curriculum/phonology/pl.md`.
 - **Sources:** DUN [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Use line added at the migration [I], Pitfalls from the hard-contrast table (`docs/curriculum/phonology/pl.md`, Concept notes) [I]
 
@@ -445,14 +445,14 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `introducing-yourself`
 - **Form:** *nazywać się* or *mieć na imię*; *jestem* + instrumental job; *mieszkać* + *w* locative; *mieć* + *lat*.
 - **Use:** First meetings, forms, classes. Register: *ty* with peers, *pan*/*pani* with officials and older adults.
-- **Pitfalls:** en, fr: nominative after jestem with a job; all: ty with officials or pan with peers; mieć lat for age.
+- **Pitfalls:** en, fr: nominative after jestem with a job; all: ty with officials or pan with peers; en: być instead of mieć for age; all: *lata* and *lat* confused after the number.
 - **Teach and prove:** guided self-introduction; role-play both registers. Mastery: 6 facts given in one turn.
 - **Sources:** CEFR can-do layer, as French D3 [V-doc: `docs/curriculum/can-do.md`]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Pitfalls line added at the migration [I]
 
 ### `likes-and-dislikes`
 - **Form:** *lubić*, *nie lubić* + genitive, *podobać się*, *uwielbiać*, *nienawidzić* + genitive.
 - **Use:** Small talk, online profiles. Register: neutral.
-- **Pitfalls:** all: object form kept after nie lubić; en: lubić used for how something looks (podobać się).
+- **Pitfalls:** all: the accusative kept after nie lubić (the genitive is needed); en: lubić used for how something looks (podobać się).
 - **Teach and prove:** preference surveys. Mastery: three likes and dislikes with correct case.
 - **Sources:** CEFR can-do layer, as French D3 [V-doc: `docs/curriculum/can-do.md`]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Pitfalls line added at the migration [I]
 
@@ -487,7 +487,7 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `pan-pani-formal`
 - **Form:** *pan*, *pani*, *państwo* + 3rd-person verb; *proszę pana*/*pani* (genitive) to get attention.
 - **Use:** Strangers, service, work, older people. Register: *wy* to one person is regional or dated; the older or senior person offers *ty* (*przejście na ty*).
-- **Pitfalls:** fr, es: *wy* as polite singular; en: *ty* to everyone.
+- **Pitfalls:** fr: *wy* as polite singular (from *vous*); es, pt-BR: positive transfer from *usted* and *o senhor*/*a senhora* with third-person verbs; en: *ty* to everyone.
 - **Teach and prove:** register sorting; conversion items *ty* ↔ *pan*. Mastery: correct address in 9 of 10 scenarios.
 - **Sources:** launch-languages.md §3 (planning id) [V-doc]; PSO A1 [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]
 
@@ -735,9 +735,9 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `wiedziec-znac-umiec`
 - **Form:** three verbs and their complements: *wiedzieć* (irregular present *wiem*, *wiesz*, *wiedzą*) with *że*, *czy* or a question word; *znać* (*-m*, *-sz* type) with the object form; *umieć* (*-m*, *-sz* type, *umiem*, *umieją*) with an infinitive; set against *móc* for being able. Scope: these four verbs and their negatives (the genitive after *nie znać*).
 - **Use:** *wiedzieć* for facts and answers, *znać* for people, places, languages and works, *umieć* for learnt skills (swimming, a language as a skill), *móc* for possibility or permission. Neutral in every register.
-- **Pitfalls:** en, fr, es, pt-BR: one verb for know (*know*, *savoir*/*connaître* map only partly, *saber*/*conocer*), so *znać* is used with a clause or *wiedzieć* with a person; en: *móc* for know how (the contrast already flagged in `modal-verbs`); all: the object form kept after *nie znać*.
+- **Pitfalls:** en: one verb, *know*, so *znać* is used with a clause or *wiedzieć* with a person, and *móc* or *wiedzieć jak* for know how (the *móc* contrast is already flagged in `modal-verbs`); fr, es, pt-BR: two verbs (*savoir*/*connaître*, *saber*/*conocer*, *saber*/*conhecer*) that map only partly: *savoir* or *saber* + infinitive for a skill is *umieć*, not *wiedzieć*; all: the accusative kept after *nie znać* (the genitive is needed, `genitive-of-negation`).
 - **Teach and prove:** a contrast card with the three complements; choose-the-verb items keyed to the complement (recognition); typed fill-blank of the right verb and form (recall). Mastery: per the rule (vocabulary: recognition and recall, no productive use required); QA target the right verb in 9 of 10 mixed items.
-- **Sources:** SAD [I]; contrast with `modal-verbs` notes [V-doc: this file]; domain `v-confusable-verbs` [V-doc: `docs/languages/STANDARD.md` §3.3]; concept and entry added at the migration, 9 Dec 2026, not seen by the reviewers [I]
+- **Sources:** SAD [I]; contrast with `modal-verbs` notes [V-doc: this file]; domain `v-confusable-verbs` [V-doc: `docs/languages/STANDARD.md` §3.3]; concept and entry added at the migration, 9 Dec 2026, not seen by reviewers A and B; Pitfalls corrected and prerequisite `genitive-of-negation` added by the post-migration check (reviewer C, `reviews/pl.md`) [I]
 
 ### `nasal-vowel-variants`
 - **Form:** *ę*/*ą* before stops (*en*/*on* with *m*, *n*, *ń*, [ŋ]), before *l*/*ł* (denasalised), final *ą* nasal, final *ę* oral. Minimal-pair families: final *-ą* vs *-a*: feminine instrumental or accusative against the nominative (adjective and noun endings).
@@ -791,7 +791,7 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `group-task-language`
 - **Form:** 1pl imperatives (*-my*), *może*, *myśleć* in questions.
 - **Use:** Simple shared task. Register: *ty* among peers.
-- **Pitfalls:** all: the 1sg instead of the 1pl imperative; bare imperatives to peers sound bossy.
+- **Pitfalls:** all: a 2sg imperative or a plain 1pl statement where the 1pl imperative (*-my*) is meant; bare imperatives to peers sound bossy.
 - **Teach and prove:** planning task. Mastery: 3 moves used.
 - **Sources:** CEFR can-do layer, as French D9 [V-doc: `docs/curriculum/can-do.md`]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Pitfalls line added at the migration [I]
 
@@ -805,7 +805,7 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `polite-requests`
 - **Form:** *czy* + conditional of *móc* + *pan*/*pani*; *chwileczkę*.
 - **Use:** Service, offices, neighbours. Register: bare imperative is rude to strangers.
-- **Pitfalls:** en: bare imperatives to strangers; fr, es: wy as polite singular.
+- **Pitfalls:** en: bare imperatives to strangers; fr: wy as polite singular (from vous).
 - **Teach and prove:** rewrite rude requests politely. Mastery: 4 of 5.
 - **Sources:** CEFR can-do layer [V-doc: `docs/curriculum/can-do.md`]; [I]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Pitfalls line added at the migration [I]
 
@@ -1587,7 +1587,7 @@ same ids and apply to the blocks below even where a block names no native langua
 ### `prosody-for-precision`
 - **Form:** stress, melody and nasal vowels for fine meaning. Minimal-pair families: contrastive focus placement.
 - **Use:** fine distinctions of focus and attitude in careful speech.
-- **Pitfalls:** all: focus marked by stress shift where Polish uses word order.
+- **Pitfalls:** en: focus marked only by moving the accent inside the sentence, where Polish more often moves the focused word to the end.
 - **Teach and prove:** shadowing. Mastery: rubric. Scoring: feedback only. Full target, errors and scoring: `docs/curriculum/phonology/pl.md`.
 - **Sources:** CEFR can-do layer [V-doc: `docs/curriculum/can-do.md`]; map row and contrast notes [V-doc: `docs/curriculum/pl.md`]; Polish forms named here [I]; Use line added at the migration [I], Pitfalls from the hard-contrast table (`docs/curriculum/phonology/pl.md`, Concept notes) [I]
 

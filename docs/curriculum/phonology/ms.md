@@ -164,7 +164,7 @@ today.
 
 ### `six-vowels`
 - **Target:** *a*, *i*, *u*, *o*, schwa, *é*; the letter *e* writes two sounds [I]. Level A1.
-- **Common errors:** es, pt-BR and fr learners, with no schwa of their own, read every *e* as *é*; en learners reduce unstressed vowels towards schwa; the schwa is familiar to hi learners (map §5) [I].
+- **Common errors:** es and pt-BR learners, with no schwa of their own, read every *e* as *é*; fr learners have a schwa (the *e caduc*) but follow French spelling habits, where an unaccented *e* is not reliably *é*, so they still mix the two; en learners reduce unstressed vowels towards schwa; the schwa is familiar to hi learners (map §5) [I]. Corrected by reviewer C, 2026-12-09: French does have a schwa.
 - **Minimal pairs:** schwa vs *é* pairs (developed in `two-e-sounds`); *i*/*é* and *u*/*o* in closed final syllables, where the spelling and sound vary [I].
 - **Scoring:** transcript-only today (did the ASR return the intended word); phoneme scoring later on MMS/Omnilingual alignment. Owner decision D8: pronunciation never counts for level-up. Card: every *e* marked on A1–A2 word cards (S3 aid).
 - **Sources:** DBP [I]; AHO [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (six-vowel table)
@@ -192,9 +192,9 @@ today.
 
 ### `r-sound`
 - **Target:** tapped or trilled *r*; final *r* weak or dropped in much Peninsular speech, accepted [I]. Level A1.
-- **Common errors:** fr learners use a uvular *r* and en learners an approximant *r* (feedback only); es and pt-BR transfer positively (map §5) [I].
+- **Common errors:** fr learners use a uvular *r* and en learners an approximant *r* (feedback only); es transfers positively; pt-BR learners transfer the tap between vowels but tend to carry their word-initial and doubled-*rr* sound (a glottal or velar fricative, [h] or [x]) onto word-initial Malay *r* (map §5 lists only the tap) [I]. Corrected by reviewer C, 2026-12-09.
 - **Minimal pairs:** *r* against *l* by label, for zh-Hans learners [I]; final *r* said or dropped is not a contrast in the taught norm (schwa-varieties drop it, per Wikipedia "Malay phonology", read 2026-12-09 [V, secondary]).
-- **Scoring:** feedback only for uvular or approximant *r* (fr, en); never blocks. Owner decision D8: pronunciation never counts for level-up. Card: both final realisations playable. Teaching: es, pt-BR transfer positive.
+- **Scoring:** feedback only for uvular, approximant or fricative *r* (fr, en, pt-BR); never blocks. Owner decision D8: pronunciation never counts for level-up. Card: both final realisations playable. Teaching: es transfer positive; pt-BR positive between vowels only.
 - **Sources:** AHO [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (trill, flap, final r)
 
 ### `even-stress`
@@ -226,7 +226,7 @@ today.
 - **Sources:** AHO [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (unaspirated, dental /t/)
 
 ### `h-sound`
-- **Target:** *h* is pronounced word-finally and between like vowels (the *mahal*, *bahasa* type), where it is what keeps two like vowels apart, against the glottal break of `vowel-sequences` (the *maaf* type). Between unlike vowels (the *tahu*, *lihat* type) and word-initially (the *hitam*, *hutan* type) it is often weak or dropped in everyday speech, which is accepted [I]. Level A1.
+- **Target:** *h* is pronounced word-finally and between like vowels (the *mahal*, *bahasa* type), where it is what keeps two like vowels apart, against the glottal break of `vowel-sequences` (the *maaf* type). Between unlike vowels (the *tahu*, *lihat* type) and word-initially (the *hitam*, *hutan* type) it is often weak or dropped in everyday speech, which is accepted [I]. Wikipedia "Malay phonology" (read 2026-12-09 [V, secondary]) also lists a light or silent final *h* for some speakers (the *indah* type); the taught norm keeps final *h*, and a dropped final *h* gets feedback only. Level A1.
 - **Common errors:** fr, es, pt-BR learners drop *h* everywhere, including the stable positions (map §5, fr).
 - **Minimal pairs:** *h* between like vowels vs glottal break (the *mahal* vs *maaf* type); final *-h* vs open syllable. Linked to `vowel-sequences`.
 - **Scoring:** transcript-only; dropped *h* in the weak positions accepted; a missing *h* between like vowels gets feedback only. Owner decision D8: pronunciation never counts for level-up.
@@ -234,7 +234,7 @@ today.
 
 ### `two-e-sounds`
 - **Target:** schwa vs *é* in otherwise identical spellings [I]. Level A2.
-- **Common errors:** es, pt-BR and fr learners read every *e* as *é* from the spelling, en learners every *e* as schwa; the spelling never shows which (map §4) [I].
+- **Common errors:** es and pt-BR learners read every *e* as *é* from the spelling, en learners every *e* as schwa; fr learners know both sounds but Malay writes no accent to tell them apart; the spelling never shows which (map §4) [I].
 - **Minimal pairs:** homographs differing only in the *e*; frequent words of each kind.
 - **Scoring:** transcript-only now; phoneme scoring later (map §4 lists it as reliably scoreable, to verify). Owner decision D8: pronunciation never counts for level-up. Card: the *e* mark (S3), fading from B1.
 - **Sources:** AHO [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (six-vowel table)

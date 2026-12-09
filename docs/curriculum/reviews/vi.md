@@ -138,7 +138,8 @@ Every point where the reviewers disagreed with the author or each other, every f
 only in part, and every item the interim review left open. Status is `resolved` or `owner`; no
 row is `open`. Rows 1–9 are the interim log D1–D9 (the interim table is kept below as history);
 rows 10–20 are the interim "Open" parts and the interim verdict's open items 1–10, now owner
-rows, each also an item of the map's "Judgement calls to verify" (§6, items 14–24).
+rows, each also an item of the map's "Judgement calls to verify" (§6, items 14–24). Row 20 was
+resolved by the post-migration check (reviewer C); row 21 is reviewer C's owner row (map item 25).
 
 | # | topic | reviewer A | reviewer B | resolution | reason | status |
 |---|---|---|---|---|---|---|
@@ -161,7 +162,8 @@ rows, each also an item of the map's "Judgement calls to verify" (§6, items 14�
 | 17 | `typing-telex-and-vni` category (interim open item 8) | not raised | not raised | Filed as pronunciation (no level-up weight) | No category fits typing; owner may prefer another | owner |
 | 18 | Tone scoring (interim open item 9; B6) | not raised | Raised the ASR auto-correction risk | Transcript-only today; pitch and voice-quality scoring to be validated | Needs learner audio | owner |
 | 19 | Mastery defaults (interim open item 10; D6) | not raised | B8 | Defaults kept; per-entry refinement is content authoring | Scheduling is the owner's | owner |
-| 20 | Migration additions not reviewed | not seen | not seen | `confusable-verbs`, the coverage block and the IPA tables were added after the reviews (Post-review changes below) | They passed the suite, not a review; the next review pass checks them | owner |
+| 20 | Migration additions not reviewed | not seen | not seen | Checked by reviewer C (post-migration check, below, 2026-12-09): `confusable-verbs`, the coverage block, the 136 Pitfalls written in the migration, the phonology tables and minimal pairs, the frequency file; 11 fixes applied, 1 new owner row (21) | The check this row asked for is done | resolved |
+| 21 | *biết* vs *quen* for knowing a person (`confusable-verbs`, reviewer C finding C2) | not seen | not seen | Pitfalls now say *biết* is also used for knowing (of) a person and *quen* is the acquaintance sense, marked (verify) | Reviewer C's [I]; no dictionary was opened | owner |
 
 ### Interim disagreement log (history)
 
@@ -298,3 +300,68 @@ opened today; they are listed below so they are not hidden.
    gives tone feedback.
 10. **Mastery defaults (D6):** 52 rubric lines and 150 feed lines are category or level defaults;
     refining them per block is content-authoring work.
+
+---
+
+## Post-migration check (reviewer C)
+
+**Reviewer C:** workflow reviewC:vi, 9 December 2026 (session 8), an independent third AI checker
+with the lens linguistic accuracy and evidence honesty, given only the material listed in
+"Post-review changes (migration)" and log row 20, never the other reviewers' context. AI only;
+no native speaker.
+
+**What was checked.** The new concept `confusable-verbs` (map row, implementation row, notes
+entry, level, prerequisites, coverage row); the coverage block (every domain row's language note);
+all 136 Pitfalls fields written in the migration (blocks that had no "Typical errors" line in the
+interim file at commit 652f980, found by script: 31 vocabulary boilerplates, 47 phrasing
+boilerplates, 28 register boundaries, 30 contrast-note or pronunciation lines), with the
+grammar, pronunciation and register ones read one by one; the phonology inventory tables, tone
+table, allophone notes and every Minimal pairs field; the frequency gate block and figures.
+
+**What was opened or computed today** [V, V computed, 2026-12-09]:
+- Wikipedia "Vietnamese phonology" (wikitext via `action=raw`): the initial-consonant table
+  (including the Southern rhotic spanning dental and retroflex), the vowel and final notes, the
+  six-tone table (33; 21 or 31; 35; 3ˀ2ʔ or 3ˀ1ʔ; 313, 323 or 31; 3ˀ5 or 4ˀ5, with *ba*, *bà*,
+  *bá*, *bạ*, *bả*, *bã*), the Southern tones (*hỏi*/*ngã* 214, *nặng* 12 or 212), the *da*,
+  *gia*, *ra*; *chẻ*, *trẻ*; *xinh*, *sinh* comparison and the *đục*, *độc*, *đọc* and *đáp*,
+  *mát*, *khác* examples. The phonology file matches the article on every point checked.
+- FrequencyWords: README "License" section re-read with curl ("MIT License for code.<br>
+  CC-by-sa-4.0 for content."), LICENSE (MIT, "Copyright (c) 2016 Hermit Dave"), HEAD
+  `525f9b560de45753a5ea01069454e72e9aa541c6`, `vi_full.txt` 94,644 lines, sha256
+  `b9063a8e…ebaf07`, 26,485,901 tokens, 3,726 non-NFC entries, 91,215 after NFC merging: all as
+  in the gate block. The CC BY-SA 4.0 legal code URL answers HTTP 200. The primary did not change
+  in the migration; `commercial_use: yes` and `share_alike: yes` are right for CC BY-SA 4.0.
+- NFC-merged ranks recomputed: the ten `confusable-verbs` ranks (*biết* 28 … *quen* 706), *hòa*
+  878 / *hoà* 2,407, and the register, variety and spelling-variant ranks in the frequency
+  "Checks" section (*ạ* 2,965, *dạ* 1,105, *mày* 97, *tao* 117, *nhé* 183, *nha* 927, *bát*
+  2,381, *chén* 1,977, *thìa* 5,256, *muỗng* 4,803, *nghìn* 1,803, *ngàn* 1,051, *ốm* 1,679,
+  *bệnh* 343, *thủy* 923, *thuỷ* 2,290, *khỏe* 635, *khoẻ* 1,735, *kỹ* 899, *kĩ* 1,502, *lý* 221,
+  *lí* 887): all match.
+- `ios/Okiri/Models/TargetLanguageConfig.swift` line 250: the French band edges 500 / 1,000 /
+  2,000 / 3,000 / 5,000 / 8,000 / 12,000, as the frequency file says [V-doc].
+
+No Vietnamese grammar or dictionary was opened; linguistic judgements below are [I].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | phonology/vi.md | `final-consonants`, Minimal pairs | minor | *đáp*, *mát*, *khác* were given as minimal pairs; they differ in onset and vowel too, so they are not a minimal set (the source uses them only to illustrate unreleased finals) | applied: relabelled as illustrations; finals contrasted by label |
+| C2 | notes/vi.md | `confusable-verbs`, Pitfalls | minor | "es, pt-BR, fr split *biết*/*quen* like saber/conocer, which helps for people" overstates the match: *biết* is also used for knowing (of) a person, *quen* is the acquaintance sense | applied: softened, marked (verify); owner row 21 for a dictionary check |
+| C3 | notes/vi.md | `summarising-a-short-text`, `relaying-detailed-arguments`, `structuring-an-argument`, `argument-connectors`, `written-cohesion`, `genre-conventions`, `explaining-how-a-text-works`, `synthesis-of-sources`, `literary-and-journalistic-register`, Pitfalls | minor | The migration boilerplate named "the wrong pronoun pair or register for the listener" as the typical failure for written-text concepts with no listener: an unsupported claim | applied: the tail now names the spoken-versus-written trap the author recorded for `formal-clause-linking`, [I] |
+| C4 | notes/vi.md | `verb-noun-collocations`, `idioms`, Pitfalls | minor | Same pronoun-pair boilerplate on lexical concepts, where it does not apply | applied: says no specific failure was recorded and names the expected trap as not checked [I] |
+| C5 | notes/vi.md | `northern-southern-vocabulary`, Pitfalls | minor | Same boilerplate on a variety-vocabulary concept | applied: the trap is treating the other region's word as wrong (map header rule) |
+| C6 | notes/vi.md | `common-verbs`, `common-adjectives`, `four-syllable-idioms`, `proverbs-and-references`, `synonym-precision`, `connotation-and-nuance`, Pitfalls | minor | The vocabulary boilerplate "nouns are learnt with their classifier" on fields that are verbs, adjectives or multi-word expressions | applied: clause removed there; kept on the noun fields |
+| C7 | notes/vi.md, vi.md | `false-friends` Pitfalls and map §5 (es) | minor | "French loans (*ga*, *cà phê*) are recognisable through Spanish cognates": *ga* (French gare) has no Spanish cognate | applied in both files (a note may correct the map, STANDARD §2.2): *cà phê*/café yes, *ga* no [I] |
+| C8 | notes/vi.md, phonology/vi.md | `regional-accents`, Pitfalls / Common errors | minor | Tagged [V, secondary] for "the *n*/*l* merger in parts of the Red River Delta", but the article says "many regions of Northern Vietnam" | applied: wording matches the source |
+| C9 | vi.md | coverage block, `g-personal-reference` | minor | "clusive *chúng tôi*/*chúng ta*" (typo) | applied: exclusive *chúng tôi*, inclusive *chúng ta* |
+| C10 | vi.md | coverage block, `g-passive` | minor | "*được* and *bị* (adversative/beneficial)" pairs the labels in the wrong order | applied: *bị* adversative, *được* beneficial |
+| C11 | reviews/vi.md, vi.md | log row 20, judgement call 24 | minor | The check they asked for is now done | applied: row 20 resolved; item 24 marked done; item 25 added for row 21 |
+
+**Confirmed without change:** `confusable-verbs` is right for Vietnamese as labelled (*mang*,
+*đem*, *đưa*, *lấy*; *nói*, *kể*, *bảo*), its B1 placement as contrast work on A1 verbs and its
+prerequisites `common-verbs`, `modal-verbs` are sensible, and its notes entry is complete; the
+coverage block's other notes; the consonant, vowel and tone tables; the minimal pairs *ba* …
+*bã*, *bả*/*bã*, *da*/*gia*/*ra*, *xinh*/*sinh*, *chẻ*/*trẻ* (Hanoi homophones), *đục*/*độc*/
+*đọc*, *da*/*đa*, *can*/*căn*/*cân* (real words, one contrast each) [I for the last two]; the
+register-boundary and pronunciation Pitfalls. No id was renamed or deleted, no level or
+prerequisite changed, no example sentence was added. Gate counts are unchanged (the suite does
+not count reviewer C); `open` stays 0.

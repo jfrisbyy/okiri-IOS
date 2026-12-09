@@ -43,7 +43,9 @@ five distinct vowels. Unstressed vowels stay full: no reduction to schwa.
 penultimate vowel length (Wolff 1972); the two are notational variants for the card, and
 lexicon imports convert W72 length marks to stress [I] (review finding A12). Stress and the
 final glottal stop are lexical and contrastive; KWF's four accent marks (acute, grave,
-circumflex, macron) encode their combinations [V-doc: map, KWF 2022 §1.2, §9]. No tone and no
+circumflex, macron) encode their combinations [V-doc: map, KWF 2022 §1.2, §9; §9 re-read 9 Dec 2026:
+acute *dápit* 'invite', grave *dapìt* 'place', circumflex for a final glottal stop, macron for
+shortened forms]. No tone and no
 pitch accent [I].
 
 ## Sound and spelling
@@ -155,7 +157,7 @@ decision D8: pronunciation stays outside level-up until phoneme scoring exists.
 
 ### `alphabet-and-spelling-aloud`
 - **Target:** 20 native letters with *ng* as one letter, plus c, f, j, ñ, q, v, x, z for loans and names [V-doc: map, KWF 2022 §1.1]; *mga* read *manga*.
-- **Common errors:** Every group: reading *mga* letter by letter instead of *manga*; splitting *ng* into two letters [V-doc: map]. es, fr: using their own letter names where Okiri teaches English-style names [I].
+- **Common errors:** Every group: reading *mga* letter by letter instead of *manga*; splitting *ng* into two letters [V-doc: map]. es, fr: using their own letter names where Okiri teaches the English-style names that the KWF guide prints (*ey, bi, key, di* …) [V: KWF 2022 §1.1 alphabet table, re-read 9 Dec 2026]; the error itself [I].
 - **Minimal pairs:** n/a. [I unless tagged]
 - **Scoring:** spelling dictation can be scored from text. (D8: practice only, outside level-up.)
 - **Sources:** KWF 2022 §1.1 [V-doc: map]

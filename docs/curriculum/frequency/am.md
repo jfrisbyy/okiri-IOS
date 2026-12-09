@@ -56,7 +56,7 @@ captions.
 
 | Source | What it gives | Corpus | Size | Licence | Status | Use |
 |---|---|---|---|---|---|---|
-| FLEURS `am_et` transcripts | Word-form counts from read sentences | FLoRes sentences (Wikipedia-derived) read aloud | 1,922 sentences, 31,914 Ethiopic word tokens, 12,867 form types; 1,011 forms occur 5+ times [V computed, 9 Dec 2026] | CC BY 4.0 | [V] 2026-12-09 | **Primary**: ranks the A1 core (about the top 300 lemmas) and is the A1–A2 eligibility filter |
+| FLEURS `am_et` transcripts | Word-form counts from read sentences | FLoRes sentences read aloud: extracted from English Wikipedia (FLoRes-101 abstract, arXiv 2106.03193, read 2026-12-09 [V]) and translated into Amharic [I], so the text is translated, not original Amharic | 1,922 sentences, 31,914 Ethiopic word tokens, 12,867 form types; 1,011 forms occur 5+ times [V computed, 9 Dec 2026] | CC BY 4.0 | [V] 2026-12-09 | **Primary**: ranks the A1 core (about the top 300 lemmas) and is the A1–A2 eligibility filter |
 | FineWeb-2 `amh_Ethi`, spam-filtered | Web-text counts at scale | Common Crawl, news and web pages | test split 3,973 documents, 3,754 after the spam filter, 1,518,621 Ethiopic word tokens, 178,086 folded form types [V computed, 9 Dec 2026, interim notes]; full config 239.9M words [V-doc: brief S14] | ODC-By 1.0 + Common Crawl terms | [V] 2026-12-09 (§3.1 re-read) | **Companion** for ranks 301+, pending the owner; not in the standard's allowed set |
 | Okiri pool captions | Spoken counts | Okiri's clip pool | grows with ingestion | okiri-own counts [V-doc: brief §2.1] | planned | Long-term primary once about 2M words *(judgement)* |
 | Leyu Amharic dialect corpora (Addis Ababa and four regional sets) | Read-speech transcripts | mobile-recorded read speech, 8 kHz; Addis Ababa 123.71 h [V-doc: brief S12] | not counted | CC BY 4.0 (Hugging Face API metadata) | [V] 2026-12-09 (resolver) | **Cross-check**, preferred spoken column (no share-alike); provenance to check |
@@ -72,7 +72,10 @@ captions.
 **Why FLEURS as primary** *(judgement)*: it is the only Amharic source read today whose licence
 is in the standard's allowed set and whose text has been counted. Its weaknesses are size (32k
 tokens rank only the top ~300 lemmas reliably) and register: the sentences are FLoRes sentences
-taken from Wikipedia-type text and read aloud, so conversational words are thin (እኔ 3 tokens,
+extracted from English Wikipedia ("3001 sentences extracted from English Wikipedia", FLoRes-101
+abstract, arXiv 2106.03193, read 2026-12-09 [V]), translated into Amharic [I] and read aloud, so
+the counts carry translation effects as well as the encyclopaedic register, and conversational
+words are thin (እኔ 3 tokens,
 አንቺ and አንተ 0 [V computed]). The A1 core is therefore FLEURS plus the hand-pinned lists
 (pronouns by gender and politeness, greetings, numbers, time words), checked against the CC BY
 spoken and learner-text columns. Past the core, the plan uses FineWeb-2 once the owner clears it,
@@ -190,7 +193,7 @@ edge shape cut at the map's targets.
   million against 504 in FineWeb-2; አንቺ 0 against 30).
 - **To count** (owner row D5): Leyu and BDU transcripts and the CC BY storybook texts, each
   compared with FLEURS and FineWeb-2 by top-1,000 overlap, before the A1–A2 bands are frozen.
-- **Known data problems:** web spam (handled by the filter above); FLEURS's Wikipedia register
+- **Known data problems:** web spam (handled by the filter above); FLEURS's Wikipedia register and translated (not original) text
   and small size; homophone spellings (folded); clitics attached (lemmatiser); English spans and
   romanised Amharic in web text (tagged, not counted) [V computed / I].
 - **Unverified:** the Leipzig licence; the HornMorpho licence file; the WAXAL collection protocol

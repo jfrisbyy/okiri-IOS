@@ -135,7 +135,7 @@ Every point where the reviewers disagreed or a finding was only partly applied. 
 | 7 | Readiness brief reconciliation (B6, B7c) | not raised | Edit `docs/languages/ms.md` §2.1 and §2.2 | Map and notes fixed; the brief not edited | The brief is outside this session's files; its owner adds the interim-primary note and replaces the native-review step (map §6, item 14) | owner |
 | 8 | Overlaps (A18 with B13; A16 with the A1 spoken-pairs policy) | "eight" vs ten; *camtu*/*je* taught twice | "eight" vs ten | Both fixed once | Same fix; no contradiction between A's linguistic and B's design findings elsewhere | resolved |
 | 9 | FE-21 exemption for recognition-only grammar ids (from B2) | not raised | Recognition-only flags must be machine-readable | Flags applied; `pronoun-clitics-ku-mu`, `classical-sentence-markers`, `classical-malay-reading` need the owner's FE-21 exemption to count for level-up | The exemption is an owner decision by definition (STANDARD §2.1) (map §6, item 15) | owner |
-| 10 | `confusable-verb-pairs` (added in the migration) | not seen | not seen | Added at A2 to cover the STANDARD domain `v-confusable-verbs` | Neither reviewer saw it; its level and pairs are [I] and need the owner's check or a later review pass (map §6, item 16) | owner |
+| 10 | `confusable-verb-pairs` (added in the migration) | not seen | not seen | Added at A2 to cover the STANDARD domain `v-confusable-verbs`; checked by reviewer C after the migration (C1, C2 below): level, prerequisites and pairs kept, colloquial *pinjam* for lend accepted in speech | The later review pass this row asked for has been done; nothing left for the owner (map §6, item 16, struck) | resolved |
 
 ---
 
@@ -247,3 +247,61 @@ remaining part is outside this session's files (B6).
 10. **Index and sibling map:** `docs/curriculum/README.md` still lists ms at 199 concepts (now
     218); the 19 author-added ms concepts have no counterparts in `id.md`, and the map's
     shared-id plan has not been reconciled with `id.md`.
+
+---
+
+## Post-migration check (reviewer C)
+
+**Who and when:** an independent third AI checker (workflow post-migration check, 9 December
+2026), lens: linguistic accuracy and evidence honesty, limited to the material listed under
+"Post-review changes (migration)". It did not see reviewers A or B at work; it read
+`docs/languages/STANDARD.md` §2 and the five ms files. AI only; no native speaker.
+
+**What was checked and how:**
+- **New concept `confusable-verb-pairs`:** map row, implementation line, coverage row, notes
+  entry, frequency mentions. `ms_full.txt` re-downloaded (sha256 `35e1840a…554d0`, same as the
+  pin); all nine ranks re-computed and matched (*tahu* 23, *pergi* 32, *bawa* 170, *balik* 234,
+  *pulang* 275, *kenal* 320, *pinjam* 2,381, *pinjamkan* 5,545, *meminjamkan* 11,575)
+  [V computed]. Level A2 and prerequisites (`common-verbs` A1, `suffix-kan` A2) are sensible
+  *(judgement)*.
+- **Migration-written text in the notes:** all 14 new pronunciation Pitfalls, all 10 new
+  phrasing and register Pitfalls, the new entry's Form, Use and Pitfalls, and 12 of the
+  vocabulary Pitfalls carried over from "Each entry carries" (`everyday-vocab`, `numbers-time`,
+  `family-vocab`, `home-vocab`, `colors-vocab`, `clothing-vocab`, `directions-vocab`,
+  `common-verbs`, `nature-and-animals-vocab`, `technology-internet-vocab`,
+  `birth-order-kin-titles`, `society-politics-vocab`): 39 entries. No Malay sentence was found
+  in any of them; the false or incomplete claims are rows C3–C5 and C1.
+- **Phonology file:** the IPA consonant and vowel tables, the allophone notes and the
+  prosody, connected-speech and varieties facts were compared with the raw text of Wikipedia
+  "Malay phonology" fetched today with curl [V, secondary]: the consonant inventory (with loan
+  phonemes in parentheses), six vowels, coda glottal stop, no liaison, glottal stop at
+  *di-*/*ke-* boundaries, the floating final *r*, RTM broadcasters' final *r*, the /a/- and
+  schwa-variety regions, the three diphthongs and the *kedai*/*kain* type, the hamzah in Jawi,
+  "no stress" and "more syllable-based than British English" all match. The table puts /w/
+  under labial and /ʔ/ without parentheses where the source has /w/ under velar and (ʔ); both
+  are common presentations and the notes explain the glottal stop, so no change. Every
+  "minimal pair" entry is a label or "none" with a reason; none claims a pair of real words
+  that is not one.
+- **Frequency file:** primary unchanged (FrequencyWords 2018, CC BY-SA 4.0). The README licence
+  section was re-read with curl today ("MIT License for code. CC-by-sa-4.0 for content.") and
+  the CC BY-SA 4.0 legal code URL answered HTTP 200 [V]; commercial use yes, share-alike yes,
+  not NoDerivatives, so the STANDARD rule is met. Token total (11,054,078), the coverage
+  figures at 1k–20k, and the variety, register and pronoun ranks were re-run and all match
+  [V computed].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `confusable-verb-pairs` (Pitfalls) | minor | Called *pinjam* for "lend" a learner error without saying that colloquial Malaysian speech uses *pinjam* (and *bagi pinjam*) in that sense, so a speaking task would mark a native spoken form wrong (map policy 3); the zh-Hans positive model 知道/认识 was missing. Both added [I]; written tasks still expect *meminjamkan*. | applied |
+| C2 | map, notes, frequency | `confusable-verb-pairs` (level, prerequisites, ranks) | minor | Confirmed: A2 with `common-verbs` and `suffix-kan` is sensible, the pairs are real Malay contrasts [I], every rank matches [V computed]. Log row 10 and map §6 item 16 were waiting for this check; both now resolved. | applied |
+| C3 | notes, phonology | `six-vowels` (Pitfalls / Common errors, written in the migration) | major | False claim: "es, pt-BR and fr learners, with no schwa of their own". French has a schwa (*e caduc*). Re-worded: es and pt-BR have none; fr learners have the sound but French spelling habits still mislead them. | applied |
+| C4 | notes, phonology | `two-e-sounds` (Pitfalls / Common errors) | minor | Same grouping of fr with es and pt-BR; re-worded so fr learners know both sounds but get no accent mark in Malay. | applied |
+| C5 | notes, phonology | `r-sound` (Pitfalls, Common errors, Scoring) | minor | "pt-BR transfer positively" is only half true: Brazilian word-initial and doubled *r* is a glottal or velar fricative, which pt-BR learners carry onto word-initial Malay *r*; only the tap between vowels transfers [I]. Pitfalls, Scoring and Teaching re-worded. | applied |
+| C6 | phonology | `h-sound` (Target) | minor | The source the migration cites also lists a light or silent final *h* for some speakers (the *indah* type); the Target said only that final *h* is pronounced. Added, with the taught norm kept and a dropped final *h* given feedback only. | applied |
+| C7 | frequency | "Lessons and feed" | minor | `confusable-verb-pairs` was said to draw from the A2 band 1,001–2,000, but its verbs rank 23–320 (*pinjam* 2,381; the lend form pinned). Now keyed by pair, not by band. | applied |
+| C8 | frequency | "Checks" (evidence tag) | minor | The file said the variety, register and pronoun checks were "not all re-run in the migration". Reviewer C re-ran them all today; the line now says so, with [V computed]. | applied |
+| C9 | map | Completeness checklist, `p-varieties` row | minor | Note said "Recognition only", but `broadcast-pronunciation` is optional in production and Singapore and Brunei forms are accepted in grading. Note corrected. | applied |
+| C10 | notes | 21 other migration-written Pitfalls (`final-a-as-schwa`, `alphabet-and-spelling-aloud`, `final-diphthongs-in-speech`, `old-spellings-and-names`, `connected-speech-reductions`, `contrastive-emphasis`, `broadcast-pronunciation`, `expressive-intonation`, `dialect-phonology-recognition`, `prosody-for-precision`, `regional-accents`, and the 10 phrasing and register entries `relaying-simple-information` … `self-repair-and-restructuring`) | minor | No false claim found; the native-language attributions agree with map §5 and are tagged [I]; the vocabulary Pitfalls are the old "Each entry carries" lists with a fixed lead-in, not new claims. No change. | applied |
+
+**Result:** 10 findings (1 major, 9 minor), all applied, none for the owner; no blocker. No id
+was added, renamed, deleted or re-levelled; counts unchanged (219 concepts). The gate block
+counts above are for reviewers A and B and are unchanged; open stays 0.

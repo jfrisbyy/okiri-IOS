@@ -691,7 +691,8 @@ Notes on concepts, not new concepts. Each starts with the concept id it attaches
 - `aspect-da-dang-se`: Spanish speakers expect a past form for every verb.
 - `final-consonants`: Spanish rarely ends syllables in stops; learners add a vowel or drop the
   final.
-- `false-friends`: few; French loans (*ga*, *cà phê*) are recognisable through Spanish cognates.
+- `false-friends`: few; some French loans are recognisable through Spanish cognates (*cà phê*,
+  café), others are not (*ga*, from French gare) [I].
 
 ### Simplified Chinese (zh-Hans)
 
@@ -808,8 +809,12 @@ the source; none blocks the curriculum gate:
 23. **Mastery defaults** (log 19): per-entry refinement of the 52 rubric lines and 150 feed lines
     that are category or level defaults (content authoring).
 24. **Migration additions not reviewed** (log 20): `confusable-verbs`, the coverage block and the
-    IPA tables of `docs/curriculum/phonology/vi.md` were added after the two reviews; the next
-    review pass checks them.
+    IPA tables of `docs/curriculum/phonology/vi.md` were added after the two reviews. **Done
+    (resolved):** checked by reviewer C on 9 Dec 2026 (review file, "Post-migration check
+    (reviewer C)"); 11 fixes applied.
+25. ***biết* vs *quen* for knowing a person** (log 21): reviewer C says *biết* is also used for
+    knowing (of) a person and *quen* is the acquaintance sense (`confusable-verbs` Pitfalls,
+    marked verify); check against a dictionary read at the source.
 
 ---
 
@@ -867,7 +872,7 @@ are always shown and never faded (header, `tone-marks`).
 g-nominal-classification | classifiers-basic, classifiers-extended, measure-words-and-containers | No grammatical gender, noun class or case; nouns are classified by the classifier they take (con, cái, chiếc ...) [I]
 g-determiners-definiteness | demonstratives, classifiers-basic, plural-cac-nhung | No articles; classifier plus noun reads as specific, demonstratives and các mark known sets [I]
 g-number | plural-cac-nhung | Nouns do not change; các, những, numerals and nhiều mark number when it matters [I]
-g-personal-reference | personal-reference-kinship, plural-and-third-person-pronouns | Kinship words as I and you, few true pronouns, clusive chúng tôi/chúng ta, free subject drop [I]
+g-personal-reference | personal-reference-kinship, plural-and-third-person-pronouns | Kinship words as I and you, few true pronouns, exclusive chúng tôi and inclusive chúng ta, free subject drop [I]
 g-present-nonpast | no-inflection, time-words-not-tense | No tense morphology: the bare verb is non-past or past by context and time words [I]
 g-core-irregular-verbs | n/a | No inflection, so no irregular or suppletive verbs; the high-frequency verbs are vocabulary (common-verbs) and là/có have their own concepts (copula-la, co-have-and-there-is) [I]
 g-copula-existential | copula-la, adjective-predicates, co-have-and-there-is | là only before nouns; adjectives are predicates with no copula; có for existence [I]
@@ -901,7 +906,7 @@ g-relative-extended | relative-clauses-ma, long-noun-phrases | mà clauses and l
 g-nonfinite-basic | serial-verbs-and-directionals, purpose-de, modal-verbs | No infinitive or gerund: verbs chain directly, để for purpose [I]
 g-reported-speech-basic | reported-speech | nói, bảo, hỏi with rằng or là; no tense shift [I]
 g-negation-extended | negation-extended, indefinite-question-words | chẳng, chả, không ... đâu, không hề; question words as negative indefinites [I]
-g-passive | passive-duoc-bi, passive-agent-do-boi | được and bị (adversative/beneficial) at A2; do and bởi agents at B2 [I]
+g-passive | passive-duoc-bi, passive-agent-do-boi | bị (adversative) and được (beneficial) at A2; do and bởi agents at B2 [I]
 g-counterfactual-past | counterfactuals-gia-ma-le-ra | giá mà, lẽ ra with đã; no verb change [I]
 g-mood-full | n/a | No mood category (see g-mood-intro); hedging and irrealis are lexical, in epistemic-hedges and hedging-and-nuance [I]
 g-reported-speech-full | reported-speech, indirect-questions | Reported questions with có ... không and liệu; no tense shift to learn [I]

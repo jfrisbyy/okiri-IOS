@@ -2,6 +2,7 @@
 language: pl
 reviewer_a: workflow reviewA:pl 2026-12-09 (linguistic accuracy)
 reviewer_b: workflow reviewB:pl 2026-12-09 (pedagogy and completeness)
+reviewer_c: workflow checkC:pl 2026-12-09 (post-migration check of the migration material only: linguistic accuracy and evidence honesty)
 independent: yes
 resolver: workflow resolver:pl 2026-12-09; migrated to STANDARD.md §2.6 by the session 8 migration agent 2026-12-09
 findings_a: 15
@@ -248,3 +249,61 @@ inventory, and owner decisions remain.
    the shared standard (`docs/languages/STANDARD.md`) to settle.
 
 Both reviewers and the resolver are AI. No native speaker checked this work.
+
+---
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third, independent AI checker (workflow checkC:pl, 9 December 2026), lens
+linguistic accuracy and evidence honesty, given only the material listed under "Post-review
+changes (migration)" above, which neither reviewer A nor reviewer B saw: the new concept
+`wiedziec-znac-umiec`, the map's completeness checklist, the notes lines written at the
+migration (Use lines of the 43 vocabulary and 22 pronunciation entries, Pitfalls lines of the
+phrasing, register and pronunciation entries, Sources lines), the phonology file and the
+frequency file. No native speaker or Polish linguist was involved.
+
+**What was re-read at the source today** [V]: Jassem (2003), *JIPA* 33(1) 103–107, the full PDF
+(https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100303001191,
+read 9 Dec 2026), against every [V: Jassem] claim in the phonology file; the CC BY-SA 4.0 legal
+code at the gate's `licence_url` (HTTP 200; the grant and §3(b) quotes match; no NonCommercial
+term); the FrequencyWords README ("MIT License for code." "CC-by-sa-4.0 for content.") and
+`LICENSE` (MIT, "Copyright (c) 2016 Hermit Dave"); `pl_full.txt` downloaded again: sha256
+`8b69a097…abae3cf`, 19,211,289 bytes, 1,491,400 lines and 237,307,833 tokens, all matching the
+gate [V computed]; spot ranks (*pan* 45, *proszę* 53, *żeby* 77, *powinien* 563, *spoko* 1,267,
+*wigilię* 17,072, *imieniny* 120,202) and coverage at 1,000, 2,000 and 12,000 forms (64.1%,
+70.4%, 84.9%) recomputed and matching [V computed].
+
+**Entries read.** The new concept's map rows and notes entry; all 43 vocabulary and 22
+pronunciation Use lines; all 22 pronunciation Pitfalls and Common errors lines; the Pitfalls
+lines of the 71 phrasing and register entries; 16 grammar entries sampled at random (Form, Use,
+Pitfalls, Sources); 25 coverage rows of the completeness checklist; every Jassem quotation.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `wiedziec-znac-umiec`, Pitfalls | major | Said fr, es and pt-BR have "one verb for know"; they have two (*savoir*/*connaître*, *saber*/*conocer*, *saber*/*conhecer*), and the real Romance trap (*savoir*/*saber* + infinitive for a skill, which is *umieć*) was missing. "The object form kept after *nie znać*" was ambiguous. Rewritten by native language [I]; the error after *nie znać* named as the accusative kept where the genitive is needed. | applied |
+| C2 | map, notes | `wiedziec-znac-umiec`, prerequisites | minor | The entry teaches the genitive after *nie znać* but did not depend on `genitive-of-negation` (A1). Added to both map rows; `validate.py` OK. | applied |
+| C3 | map | `wiedziec-znac-umiec`, category | minor | As vocabulary it needs no productive use for mastery, although it carries a complement-selection rule and a case rule that grammar would prove productively. A product choice; the id stays either way. | owner (map judgement call 22) |
+| C4 | phonology | Inventory, nasal vowels | major | Evidence honesty: the [V: Jassem] sentence misreported the source. Jassem's table has no nasal vowels: he treats them as vowel plus /ŋ/ ([ŋ] before *k*, *g*, a nasalised non-syllabic vocoid elsewhere), with /w̃ j̃/ as separate phonemes only as an alternative; his pair *koński* : *kąski* sets [j̃] from *ń* before a fricative against [w̃] from *ą*, so *koński* is not a nasal-vowel example. Rewritten from the PDF with a short quotation; the *ŋ* note updated. | applied |
+| C5 | phonology | Inventory, consonant table | minor | The column header "Alveolar (laminal)" put *r* under a laminal label. Jassem's column is "Alveolar"; only *sz*, *ż*, *cz*, *dż* are called "laminal alveolar" (kept in the note below the table). | applied |
+| C6 | phonology | `soft-consonants-and-i`, Minimal pairs | minor | *dania* against *Dania* was labelled "soft n against n plus j"; Jassem's pair is /ɲ/ against /ɲj/ (*ń* against *ń* plus *j*). | applied |
+| C7 | notes, phonology | `sibilant-series`, Pitfalls and Common errors | minor | Spanish grouped with English and French as having "two places"; Spanish has one sibilant fricative *s* (plus *ch*), so all three series merge for its speakers; pt-BR (with *s* and *ch* [ʃ]) belongs with en and fr [I]. | applied |
+| C8 | notes, phonology | `question-intonation`, Pitfalls and Common errors | minor | "en: rising melody on question-word questions" is unsupported: English question-word questions normally fall, as Polish ones do. Replaced by the general error of a yes/no question without *czy* said with statement melody [I]. | applied |
+| C9 | notes, phonology | `prosody-for-precision`, Pitfalls and Common errors | minor | "all: focus marked by stress shift where Polish uses word order" overgeneralised to every native language and implied Polish never uses accent for focus. Narrowed to en, "more often" [I]. | applied |
+| C10 | notes | `introducing-yourself`, Pitfalls | minor | "*mieć lat* for age" listed the correct Polish frame as the error. Now: en *być* for *mieć* with age; *lata* and *lat* confused [I]. | applied |
+| C11 | notes | `group-task-language`, Pitfalls | minor | "the 1sg instead of the 1pl imperative": Polish has no 1sg imperative. Now: a 2sg imperative or a plain 1pl statement where the *-my* imperative is meant. | applied |
+| C12 | notes | `polite-requests`, Pitfalls | minor | "es: *wy* as polite singular": Spanish *usted* takes third-person verbs, a positive transfer to *pan*/*pani*; only fr (*vous*) transfers *wy*. | applied |
+| C13 | notes | `likes-and-dislikes`, Pitfalls | minor | "object form kept after *nie lubić*" was ambiguous; now says the accusative is kept where the genitive is needed. | applied |
+| C14 | notes | `pan-pani-formal`, Pitfalls (pre-review text, found in passing) | minor | Same Spanish claim as C12; es and pt-BR now listed as positive transfer (*usted*, *o senhor*/*a senhora*) [I]. | applied |
+| C15 | notes | `possessives-moj-twoj`, Pitfalls (pre-review text, found in passing) | minor | "fr: agreeing with possessor, not possessed" is backwards: French *son*/*sa* agree with the thing possessed, so fr and pt-BR learners pick *jego*/*jej* by the possessed noun's gender [I]. | applied |
+| C16 | notes | `numbers-time`, Pitfalls (pre-review text, found in passing) | minor | The *lata*/*lat* line contradicted itself. Rewritten: *lata* only after 2–4, 22–24, 32–34 and so on; *lat* for 5–21 and 25–31 [I]. | applied |
+| C17 | phonology | `typing-polish-diacritics`, Minimal pairs | minor | Doubled tag "[I] [I]". | applied |
+| C18 | phonology | every [V: Jassem 2003] item | minor | Checked against the PDF: the vowel series *bity*, *byty*, *buty*, *bety*, *baty*, *boty*; *kasa*/*kasza*/*Kasia*; *zet*/*żet*/*ziet*; *kace*/*kacze*/*kacie*; *Irenka*/*maleńka*/*ręka*; *ból*/*bór*; *maja*/*mała*; *wieczny*/*wietrzny*; *dżem*/*drzewo*; *kielnia*/*kelner*; *drogie*/*drogę*; *wzgląd*, *dżdżysty*; the quotations on clusters, voicing, aspiration, laminal alveolars, spelling and secondary stress; page numbers. All are in the source and all are real words; every pair is a true minimal pair or is labelled as a contrast. Nothing else to change. | applied (verified; no change) |
+| C19 | frequency | gate block and Sources | minor | Primary unchanged (FrequencyWords 2018 `pl_full`, interim, lemmatised by Okiri); CC-BY-SA-4.0 is in the allowed set; `commercial_use: yes` and `share_alike: yes` are accurate; licence URL, quotes, checksum and counts re-verified today (above). Nothing to change. | applied (verified; no change) |
+| C20 | map, notes | completeness checklist; remaining migration lines | minor | The 25 coverage rows read (no sequence of tenses, no subjunctive, no future perfect, archaic pluperfect recognised, *im … tym*, *kazać*/*pozwolić*, negative concord and others), the Use lines and the remaining Pitfalls lines contain no false claim about Polish and no invented sentence; single forms only. | applied (verified; no change) |
+
+Counts: 20 findings; 19 applied (16 with a change, 3 verified with no change), 1 owner (C3,
+map judgement call 22). The gate block's counts stay those of reviewers A and B (the suite does
+not count reviewer C); `open` stays 0. **No owner row asked for this check** (the disagreement
+log has none naming it), so none is removed. `validate.py` and the acceptance suite (C1–C6) pass
+after the changes.
+

@@ -257,3 +257,69 @@ the resolver were AI, and no native speaker checked this work.
    - a joking-relationships (*abokin wasa*) concept;
    - the category of `typing-hooked-letters-ha`: it stays grammar, following the Greek
      precedent. Neither reviewer objected *(judgement)*.
+
+---
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third independent AI checker (workflow reviewer C, 9 Dec 2026; lens:
+linguistic accuracy and evidence honesty), with no access to reviewers A and B's context, checked
+**only** the material listed in "Post-review changes (migration)" above: the map's coverage block
+(all 65 domain rows and seven `specific` rows), the new **Pitfalls** text of the 135 vocabulary,
+pronunciation, phrasing and register entries in `notes/ha.md` (all read) and the "Contrast notes
+(map)" lines added to grammar entries (all read), the IPA tables, varieties and concept entries of
+`phonology/ha.md`, and `frequency/ha.md`. **AI only:** no native speaker or Hausa linguist was
+involved; grammar judgements below are [I] unless tagged.
+
+**Re-checked today [V, 9 Dec 2026]:**
+- the Wikipedia "Hausa language" Phonology section (consonant and vowel tables, glottalic
+  consonants, diphthongs, tones) against `phonology/ha.md`: the phonemes, allophones, the ch'
+  note, [j̰] for 'y and the four diphthongs match the source; one column placement was wrong (C1);
+- https://creativecommons.org/licenses/by/4.0/legalcode.en (§2(a)(1), §3(a), no NC or ND term);
+- https://creativecommons.org/licenses/by-sa/4.0/legalcode.en (§2(a)(1), §3(b) "same License
+  Elements", no NC or ND term);
+- the FLEURS card (`license: cc-by-4.0`; "the speech version of the FLoRes machine translation
+  benchmark") and the Hugging Face API (commit `70bb2e84b976b7e960aa89f1c648e09c59f894dd`,
+  `license:cc-by-4.0`);
+- the FLORES repository README ("FLORES-200: CC-BY-SA 4.0");
+- https://opendatacommons.org/licenses/by/1-0/ §3.1 ("These rights explicitly include commercial
+  use").
+
+**Did the primary change?** Yes, as item 3 above says: FineWeb-2 (ODC-By 1.0, not in the allowed
+set) → FLEURS `ha_ng`. That change stands. The licence recorded for FLEURS was tightened (C11).
+Commercial use is allowed under every reading; the gate's `commercial_use: yes` is accurate.
+
+**No change needed (checked):**
+- the coverage `n/a` row (`g-case-system`) and the `late:` row (`g-determiners-definiteness`);
+- the other coverage rows except C8 and C9;
+- the vowel table, tone notes, Sound and spelling, Prosody, Connected speech, Varieties and
+  Speech technology sections (claims tagged; unmeasured items say "not measured");
+- the boilerplate vocabulary, phrasing and register Pitfalls (generic but not false).
+
+The *ai*/*au* values "closer to [ei] and [ou]" are a pre-review map claim already marked
+(verify); they were left as they are.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | `phonology/ha.md` | Inventory, consonant table | minor | j ⟨y⟩ and j̰ ⟨'y⟩ were placed in the post-alveolar column; the cited table puts them in the palatal column. Moved, and the column renamed "Palatal / velar, palatalised" | applied |
+| C2 | `notes/ha.md`, `phonology/ha.md` | `implosives-b-d` Pitfalls / Common errors | minor | "Yoruba or Igbo first-language learners also lack them" overstated the map's contrast note ("lack most of them"). Aligned to the map | applied |
+| C3 | `notes/ha.md`, `phonology/ha.md`, map contrast notes | `alphabet-and-spelling-aloud` | minor | Pinyin "c, q, x, z mislead": q and x are not Boko letters. Now c and z (Hausa c [tʃ], z [z]), with q and x noted as absent | applied |
+| C4 | `notes/ha.md`, `phonology/ha.md` | `ejectives-k-ts` Pitfalls / Common errors | minor | "pinyin c and ts letter values": ts is not a pinyin spelling. Now pinyin c [tsʰ] and z [ts] against Hausa ts (ejective) and c [tʃ] | applied |
+| C5 | `phonology/ha.md`, `notes/ha.md` | `palatalised-labialised-consonants-ha` Minimal pairs | minor | Bare label only, though the cited source gives a real near-minimal set. Added /kʲʼaːɽa/ 'grass', /kʼaːɽaː/ 'to increase', /kʷʼaːɽaː/ 'shea-nuts' [V, secondary: Wikipedia, citing Schuh and Yalwa 1999 p. 91], with the note that final length also differs | applied |
+| C6 | `phonology/ha.md`, `notes/ha.md`, map grading note 2 | `implosives-b-d` Minimal pairs | major | *dan*/*ɗan* is given as a minimal pair but no separate word *dan* is glossed. Plain *dan* is the commonest web spelling of *ɗan* (4,844 against 1,170 [V computed]) or a spelling of *don* [I]. The phonology and notes now call it "not a confirmed pair". Whether grading note 2 should keep it pinned is an owner decision: pinning it could reject the commonest chat spelling. Map judgement call 23 | owner |
+| C7 | `phonology/ha.md` | `ejectives-k-ts`, `implosives-b-d` Minimal pairs | minor | The hook pairs (*da*/*ɗa*, *kasa*/*ƙasa*, *kafa*/*ƙafa*) are pairs in spelling and may also differ in tone and length [I]. Said so, so they are not taught as pure segmental minimal pairs | applied |
+| C8 | `ha.md` | Coverage `v-confusable-verbs` | minor | "come/go pairs follow the ventive grade" is wrong for the commonest pair: *zo* and *je* are separate verbs. Reworded: the ventive gives *kawo* beside *kai* and *tafo* beside *tafi*, and *zo*/*je* are learnt as a pair [I] | applied |
+| C9 | `ha.md` | Coverage `g-number` | minor | "Noun stays singular after a number" was stated as a rule, next to a [V, secondary] tag that the source (Wikipedia) does not support for this claim; the notes themselves say "often singular". Now "often singular, though plurals also occur [I] (verify)", and the tag is limited to the plural-class count | applied |
+| C10 | `notes/ha.md` | `numbers-with-nouns-ha`, `noun-plurals-ha` Pitfalls (pre-migration text) | minor | Both list a plural noun after a number as a learner error; reviewer C recalls [I] that plurals also occur there. This is a grading risk if a grader marks a plural wrong. Not edited, because it is reviewed pre-migration grammar text and the claim needs a grammar at the page. Map judgement call 24 | owner |
+| C11 | `frequency/ha.md` | Gate block, Sources, Licence obligations | major | The gate recorded CC BY 4.0 and `share_alike: no` from the FLEURS card. But the transcripts Okiri counts are the FLoRes sentences, and the FLORES README licenses them CC BY-SA 4.0 [V]. The gate now records the stricter `CC-BY-SA-4.0` (still in the allowed set; `commercial_use: yes` holds) with `share_alike: yes`, the CC BY-SA legal code is the `licence_url` (read today), and the obligations say a bundled rank file goes out under CC BY-SA 4.0, kept separate from the glosses | applied |
+| C12 | `frequency/ha.md` | Licence obligations, For counsel | minor | Whether the card's CC BY 4.0 or FLoRes's CC BY-SA 4.0 governs the transcripts is a legal reading. Added to the counsel list; map judgement call 25 | owner |
+| C13 | `frequency/ha.md` | Status | minor | "post-review change M3" pointed to a row that does not exist. Now points to item 3 of "Post-review changes (migration)" and log row M1 | applied |
+
+**Counts:** 13 findings (3 major, 10 minor; no blocker): **10 applied, 3 owner** (C6, C10,
+C12), **0 rejected**, 0 open.
+- No concept id was added, renamed, re-levelled or removed, and no prerequisite changed.
+- No target-language sentence was added. The only new forms are single forms used as labels
+  (*kawo*, *kai*, *tafo*, *tafi*, *zo*, *je* [I]) and the IPA set quoted from the cited source.
+- The gate counts above (findings_a/b, applied, owner_rows) are reviewers A and B's and were not
+  changed: the suite does not count reviewer C's rows. `open` stays 0.
+- No earlier owner row asked for this check, so none is marked resolved.

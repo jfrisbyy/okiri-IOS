@@ -36,7 +36,7 @@ mid front /e/ and schwa /ə/. No phonemic length.
 | | Front | Central | Back |
 |---|---|---|---|
 | Close | /i/ (*i*) | | /u/ (*u*) |
-| Mid | /e/ (*e*, *é* taling) | /ə/ (*e*, optional *ê*, *pepet*) | /o/ (*o*) |
+| Mid | /e/ (*e*, *taling*; Okiri's *é* badge, not EYD) | /ə/ (*e*, optional *ê*, *pepet*) | /o/ (*o*) |
 | Open | | /a/ (*a*) | |
 
 Main allophones [I]: /i/ and /u/ are often lowered towards [ɪ] and [ʊ] in closed final
@@ -44,8 +44,8 @@ syllables; /e/ and /o/ towards [ɛ] and [ɔ]. EYD V states that *ê* is pronounc
 
 **Diphthongs** (EYD V *Gabungan Huruf Vokal* [V, 2026-12-09]): *ai*, *au*, *ei*, *oi*. In
 speech final *-ai* and *-au* are often monophthongs [e] and [o] (`diphthongs-ai-au-ei-oi`; CJI
-[I]). EYD V also lists a monophthong *eu* pronounced [ɘ], used in names and words from regional
-languages [V].
+[I]). EYD V also lists a monophthong *eu* pronounced [ɘ], with the examples *eurih*, *seudati*, *sadeu*
+[V]; these come from regional languages [I].
 
 **Consonants** (phonemes from SAD and JIPA as recalled [I]; letters from EYD V *Huruf Konsonan*
 and *Gabungan Huruf Konsonan* [V, 2026-12-09]).
@@ -163,7 +163,7 @@ level-up (D8).
 
 ### `r-sound`
 - **Target:** a tapped or trilled *r*, pronounced in every position including word-final.
-- **Common errors:** en learners drop final *r* or use an approximant; fr and pt learners use a uvular *r*; zh learners confuse *r* and *l* [I].
+- **Common errors:** en learners drop final *r* or use an approximant; fr learners use a uvular *r*; pt-BR learners use their *h*-like *r* at the start and end of a word; zh learners confuse *r* and *l* [I].
 - **Minimal pairs:** *r* against *l* (labels) [I].
 - **Scoring:** feedback only; audio models for en, fr, pt and zh learners.
 - **Sources:** SAD [I].
@@ -191,7 +191,7 @@ level-up (D8).
 
 ### `unaspirated-stops-and-final-h`
 - **Target:** unaspirated *p*, *t*, *k*; *h* audible between like vowels and lightly at word end.
-- **Common errors:** en, hi, zh learners aspirate stops; fr learners drop *h* [I].
+- **Common errors:** en learners aspirate initial stops; zh learners map *p*, *t*, *k* onto pinyin's aspirated *p*, *t*, *k*; hi learners already have unaspirated stops (positive transfer); fr learners drop *h* [I].
 - **Minimal pairs:** none in Indonesian; aspiration is accent, not meaning [I].
 - **Scoring:** feedback only; aspiration does not change meaning.
 - **Sources:** SAD [I]; added 9 Dec 2026 (old checklist item P1) [V-doc: map].
@@ -290,5 +290,5 @@ level-up (D8).
   publishing *(judgement)*.
 - **What the pronunciation card shows:** the word with the *e* vowel marked; the glottal stop on
   final *k*; *ng*/*ny* as one sound; the spoken variant with a register badge where it differs; a
-  "no puff of air" hint for en, hi and zh speakers; a phrase contour for question and particle
+  "no puff of air" hint for en and zh speakers; a phrase contour for question and particle
   items; never word-stress marks.

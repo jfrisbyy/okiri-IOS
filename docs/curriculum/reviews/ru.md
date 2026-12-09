@@ -124,7 +124,7 @@ the interim file left open. Status `owner` rows are also judgement calls in `ru.
 | D16 | Sensitive vocabulary and glosses | — | — | Every gloss in `culture-bound-realia`, `society-politics-vocab`, `mixed-speech-and-code-switching`, `social-meaning-of-variation` passes the brief §6 editorial policy before authoring (map call 22) | Editorial policy, owner-owned | owner |
 | D17 | Script-concept category across non-Latin maps | — | — | `grammar` here, `pronunciation` in `ko.md`; one convention is an owner decision (map call 11) | Cross-language consistency | owner |
 | D18 | FrequencyWords as primary against brief §2.1 (B10) | — | Log the reversal | Bootstrap primary until pool and transcript counts exist, then a cross-check (map call 23) | Only licence-cleared list today | owner |
-| D19 | `adverbs-from-adjectives` added in the migration | Not seen | Not seen | Added for domain `g-adverbs`; check its forms and level in the next review pass (map call 24) | Neither reviewer saw it | owner |
+| D19 | `adverbs-from-adjectives` added in the migration | Not seen | Not seen | Added for domain `g-adverbs`; checked by post-migration reviewer C (row C1): level A2 and prerequisite kept, word-order wording corrected (map call 24 marked checked) | Neither reviewer saw it; the requested check is done; the forms stay [I] like every form in the map | resolved |
 
 ## Resolution detail (resolver, 9 Dec 2026)
 
@@ -166,7 +166,7 @@ The interim resolution table, kept so the reasons stay with the findings.
 | B13 | applied | Migrated to STANDARD.md on 9 Dec 2026 (D8). | This pass. |
 
 **Counts:** 32 findings (A 19, B 13): 27 applied, 5 owner (A4, A5, B1, B3, B12), 0 rejected.
-Disagreement log: 19 rows, 3 resolved, 16 owner, 0 open.
+Disagreement log: 19 rows, 4 resolved, 15 owner, 0 open (D19 resolved by the post-migration check, below).
 
 ## Post-review changes (migration)
 
@@ -228,3 +228,57 @@ rule; a defined rubric), with per-entry feed routes and unbuilt formats left ope
 migration every open item is an `owner` row above, and the suite's gate counts `open: 0`.
 **Both reviewers and the resolver were AI; no native speaker checked this work, and none is
 promised.**
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third, independent AI checker (workflow reviewer C, 9 December 2026; lens:
+linguistic accuracy and evidence honesty) checked only the material listed under "Post-review
+changes (migration)", which reviewers A and B never saw. It read `docs/languages/STANDARD.md` §2,
+the new concept (map row, implementation list, coverage row, notes entry), all 71 migration-era
+**Pitfalls** lines of the phrasing and register entries, a sample of the migration-era **Use**
+lines (vocabulary and pronunciation entries), every IPA table, prosody statement and minimal pair
+in `phonology/ru.md`, and `frequency/ru.md`. **Re-checked at source today [V]:** the CC BY-SA 4.0
+legal code at the `licence_url` (curl, HTTP 200; the grant to "reproduce and Share the Licensed
+Material, in whole or in part; and produce, reproduce, and Share Adapted Material" and §3(b)
+ShareAlike text found; the word "NonCommercial" does not occur), and the FrequencyWords README
+("MIT License for code." / "CC-by-sa-4.0 for content."). **Recomputed [V computed]:**
+`ru_full.txt` downloaded again: sha256 `32dfd941…d511a30`, 28,999,417 bytes, 1,423,050 lines and
+154,661,944 tokens all match `version_pin`; the top 50,000 lines hold 144,780,175 tokens (93.6%),
+as stated. No grammar reference or TRKI standard was opened: every judgement on Russian forms
+below is [I]. **No native speaker checked this pass.**
+
+**Verdict.** The primary source did not change (FrequencyWords, CC-BY-SA-4.0, now pinned to
+`ru_full.txt` instead of the `ru_50k.txt` sample); the licence and commercial-use claims are
+accurate. The phonology tables and minimal pairs hold: every single-word pair checked is a real
+pair of real words differing in the stated feature (мат/мать, брат/брать, угол/уголь, лук/люк;
+был/бил, мыл/мил, быть/бить; луг/лук, код/кот, плод/плот; шёлк/щёлк, шил/сил; рад/лад, рак/лак,
+рад/ряд; за́мок/замо́к, му́ка/мука́, пла́чу/плачу́; руки́/ру́ки; лиса/леса under ikanye), so none was
+removed. The new concept is correctly placed. Four migration-era Pitfalls lines made false or
+over-broad claims and were corrected; one native-language attribution was removed.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | map, notes | `adverbs-from-adjectives` | minor | Level A2, category grammar and the prerequisite `adjective-agreement-nominative` are sensible, and the forms (-о/-е = neuter short form, по-…-ски, stress that can differ from the adjective) are right [I]. But the Use line said the adverb "follows" a verb while the same entry and the map row say manner adverbs stand before the verb; the по-…-ски language adverbs in fact normally follow a verb of speaking. Reworded in the notes entry and in both map descriptions (row and implementation list); log D19 resolved, map call 24 marked checked. | applied |
+| C2 | notes | `cause-and-consequence` (Pitfalls) | major | False claim: the line made "потому что at the start, as an answer without a main clause" an error. A bare потому что answering почему is normal Russian; the real point is that before the main clause Russian prefers так как or поскольку. "так как used in casual speech" was also too strong (it is not wrong in speech). Rewritten. | applied |
+| C3 | notes | `concession-and-opposition` (Pitfalls) | major | False error claim: хотя…, но in one sentence was listed as an error by en transfer. Russian accepts this pairing (unlike English); careful style often drops the но [I]. Rewritten as a note that it is not marked as an error; the other two pitfalls kept. | applied |
+| C4 | notes | `expressing-opinion` (Pitfalls) | minor | "кажется used with a nominative person" would mark the correct parenthetical (я, кажется, …) as an error. Narrowed to the experiencer of мне кажется put in the nominative, with the parenthetical stated as correct. | applied |
+| C5 | notes | `irony-and-understatement` (Pitfalls) | minor | Native-language attribution not supported: deadpan understatement read as hostility was tied to en, es, pt, although English speakers use understatement widely. Attribution removed ("not tied to one native language"); the pitfall kept [I]. | applied |
+| C6 | phonology | Inventory, Concept notes (minimal pairs) | minor | Checked, no change: phoneme tables match the JIPA-tagged statements; every single-word minimal pair is a real pair of real words; label-only pairs are labels; no invented sentence. The pt-BR "palatalised t/d before i" as positive transfer is a simplification (pt-BR affricates them), left as written and [I]. | applied |
+| C7 | frequency | gate block, Sources, Checks | minor | Checked, no change: the primary did not change; CC-BY-SA-4.0, `commercial_use: yes`, `share_alike: yes` are accurate against the legal code read again today [V]; checksum, line and token counts and the 93.6% share reproduce exactly [V computed]. | applied |
+
+**Spot-check coverage.** Pitfalls lines checked against Russian usage [I] (all 71; the ones not
+listed above were found accurate or harmless), including `introducing-yourself`,
+`likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `short-reactions`,
+`greetings-politeness`, `ty-vs-vy` (the long adjective stays singular with polite вы: correct),
+`everyday-connectors`, `invitations-and-arrangements`, `relaying-the-main-point`,
+`group-task-language`, `telling-what-you-did`, `polite-requests`, `informal-messages`,
+`names-and-patronymics`, `discourse-particles`, `hopes-plans-ambitions`,
+`summarising-a-short-text`, `informal-go-between`, `formal-register`, `argument-connectors`,
+`relaying-detailed-arguments`, `verb-noun-collocations`, `imperative-politeness-by-aspect`,
+`written-cohesion`, `mixed-speech-and-code-switching`. Use lines sampled: 12 vocabulary and the
+21 pronunciation entries (taken from the map rows; no false claim found).
+
+**Counts.** Reviewer C: 7 rows, 7 applied, 0 owner, 0 rejected. No new owner row, so nothing new
+goes to the map's "Judgement calls to verify"; call 24 is marked checked. The gate block's
+`findings_a`, `findings_b`, `applied`, `rejected` and `owner` count reviewers A and B and are
+unchanged; `open` stays 0.

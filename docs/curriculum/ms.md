@@ -768,9 +768,12 @@ added in the STANDARD migration, 9 Dec 2026):
     reviewers) need the brief's owner.
 15. **FE-21 exemption** for the recognition-only grammar ids `pronoun-clitics-ku-mu`,
     `classical-sentence-markers` and `classical-malay-reading` (log row 9).
-16. **`confusable-verb-pairs`** (added in the migration, not seen by the reviewers): its level
+16. ~~**`confusable-verb-pairs`** (added in the migration, not seen by the reviewers): its level
     (A2) and its pairs, especially *pinjam*/*meminjamkan* and *balik*/*pulang*, are [I] (log
-    row 10).
+    row 10).~~ *Resolved 9 Dec 2026 by the post-migration check (reviewer C,
+    `docs/curriculum/reviews/ms.md` "Post-migration check (reviewer C)"): level, prerequisites and
+    pairs confirmed [I], ranks re-computed [V computed]; colloquial *pinjam* for lend now accepted
+    in speech. No owner decision left.*
 
 ---
 
@@ -868,7 +871,7 @@ p-alphabet-script | alphabet-and-spelling-aloud, jawi-script-recognition | Latin
 p-prosody-word | even-stress, final-a-as-schwa | Not tonal; light penultimate stress; no phonemic length
 p-intonation | question-intonation, particle-intonation, contrastive-emphasis, expressive-intonation, prosody-for-precision | Final rise in yes/no questions; particle pitch
 p-connected-speech | connected-speech-reductions, final-diphthongs-in-speech, vowel-sequences | Contractions, reduced diphthongs, glides
-p-varieties | dialect-phonology-recognition, regional-accents, broadcast-pronunciation, singapore-and-brunei-malay | Recognition only
+p-varieties | dialect-phonology-recognition, regional-accents, broadcast-pronunciation, singapore-and-brunei-malay | Regional and community accents recognition only; broadcast speech optional in production; Singapore and Brunei forms accepted
 r-address-system | address-terms, birth-order-kin-titles, honorifics-in-the-news, royal-language | Pronoun avoidance by names and kinship titles
 r-spoken-vs-written | spoken-and-written-pairs, informal-messages, formal-register | tak/tidak type pairs from A1
 r-register-levels | formal-register, professional-writing-register, colloquial-malaysian-malay, register-switching | Formal, neutral and colloquial Malay

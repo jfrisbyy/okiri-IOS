@@ -60,10 +60,10 @@ labels; there are no example sentences.
 **Not in the source table:**
 - A labialised h (hʷ, the ኈ row) is in the map's `labialised-consonants-am` [I]; whether it is a
   separate phoneme in Addis speech is to verify.
-- **Length:** almost every consonant can be geminated, contrastively, and the script does not
-  write it (አለ alä "he said" / allä "there is") [V, secondary: Wikipedia; V: gemination dataset
-  cards, via the map].
-- **Tone:** none [V, secondary: the article describes no tone; I].
+- **Length:** gemination is contrastive and the script does not write it (አለ alä "he said" /
+  allä "there is") [V, secondary: Wikipedia "Gemination", a section marked unreferenced there; V:
+  gemination dataset cards, via the map]; that almost every consonant can be geminated is [I].
+- **Tone:** none [I; the Wikipedia article read today describes no tone, which is absence of mention, not a source].
 
 **Hard contrasts by native language** [I, keyed to the map's contrast notes]:
 - **en:** ejectives (said as plain), gemination, ä/ɨ merged into schwa, the feminine palatal

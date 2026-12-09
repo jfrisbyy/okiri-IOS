@@ -53,7 +53,8 @@ no native speaker or Hausa linguist has reviewed this revision either.
   `## Completeness checklist` coverage block (from the former `notes/ha.md` §1) and judgement
   calls 13–22 (the reviews' owner rows). The notes moved to the standard's five fields
   (`notes/ha.md`); the pronunciation notes are now `phonology/ha.md` and the frequency plan
-  `frequency/ha.md`, whose primary is now FLEURS (CC BY 4.0) with FineWeb-2 as a companion
+  `frequency/ha.md`, whose primary is now FLEURS (CC BY 4.0 card; text treated as CC BY-SA 4.0
+  since reviewer C's check) with FineWeb-2 as a companion
   pending the owner (call 13). No concept added, renamed, re-levelled or removed.
 - **[V computed: FineWeb-2 top 60]** in the new rows means the form is among the 60 most
   frequent word forms of the FineWeb-2 `hau_Latn` test split (5,579 documents, 2,420,415
@@ -703,7 +704,7 @@ Notes on concepts, not new concepts, keyed by id.
   visually, one slot at a time.
 - `person-aspect-complex`: Mandarin aspect particles (*le*, *zài*) give a useful parallel for
   aspect over tense.
-- `alphabet-and-spelling-aloud`: pinyin letter values mislead (c, q, x, z, ts differ).
+- `alphabet-and-spelling-aloud`: pinyin letter values mislead (c, z and ts differ; q and x are not Boko letters).
 
 ### Hindi (hi)
 
@@ -838,7 +839,8 @@ Notes on concepts, not new concepts, keyed by id.
 **Owner rows from the reviews** (`docs/curriculum/reviews/ha.md`, disagreement log, status
 `owner`; added in the migration to `docs/languages/STANDARD.md`, 9 Dec 2026):
 
-13. **Frequency primary** (log D4, O2, M1): FLEURS `ha_ng` (CC BY 4.0) is the primary that
+13. **Frequency primary** (log D4, O2, M1): FLEURS `ha_ng` (card CC BY 4.0; its FLoRes text
+    treated as CC BY-SA 4.0, reviews C9) is the primary that
     clears the standard's licence rule; FineWeb-2 (ODC-By 1.0, commercial, not in the allowed
     set) ranks past the FLEURS core only if the owner adds `odc-by-1.0` to the allowed set or
     accepts it as a companion. Also: the pool size at which spoken counts take over (proposed
@@ -866,6 +868,23 @@ Notes on concepts, not new concepts, keyed by id.
     (53/47/38/31/24/17), not 197.
 22. **Joking relationships and one category** (log O9): add an *abokin wasa* concept or keep it
     a culture note; `typing-hooked-letters-ha` stays grammar (Greek precedent) *(judgement)*.
+
+**Owner rows from the post-migration check** (`docs/curriculum/reviews/ha.md`, "Post-migration
+check (reviewer C)", 9 Dec 2026; AI only):
+
+23. **The *dan*/*ɗan* pinned pair** (C6): no separate word *dan* is glossed anywhere in these
+    files, and plain *dan* is the commonest web spelling of *ɗan* (4,844 against 1,170 in
+    FineWeb-2 [V computed]). Until a dictionary page shows a real *dan*, should grading note 2
+    stop treating *dan* as "the other word of a pinned pair", so chat answers spelled *dan* are
+    not rejected? *da*/*ɗa*, *kasa*/*ƙasa* and *kafa*/*ƙafa* stay pinned [I] (verify).
+24. **Plural nouns after numbers** (C10): `numbers-with-nouns-ha` and `noun-plurals-ha` list "a
+    plural noun after the number" as a learner error. Reviewer C recalls [I] that both singular
+    and plural nouns occur after numerals; check Newman (2000) or Jaggar (2001) before any grader
+    marks a plural there wrong.
+25. **FLEURS licence reading** (C12): the dataset card says CC BY 4.0, but the transcripts are
+    the FLoRes sentences, which the FLORES repository licenses CC BY-SA 4.0 [V, 9 Dec 2026].
+    `frequency/ha.md` now records the stricter CC BY-SA 4.0 (commercial use allowed either way);
+    counsel to say which governs a bundled rank file.
 
 ---
 
@@ -940,7 +959,7 @@ map itself. Notes that carried substance in the interim table are kept in the ro
 ```coverage
 g-nominal-classification | noun-gender-ha | Two genders in the singular, none in the plural; no noun classes; Zaria and Bauchi dialects drop gender in places [V, secondary: Wikipedia "Hausa language"]
 g-determiners-definiteness | definite-reference-n-r, demonstratives-ha | late: Hausa has no articles; A1 uses bare nouns and demonstratives (A1), and the previous-reference suffix -n/-r, the nearest thing to a definite article, starts at A2 because it is told apart from the linker by tone [I]
-g-number | numbers-with-nouns-ha, noun-plurals-ha | Noun stays singular after a number (A1); about 20 plural classes learnt per noun (A2) [V, secondary]
+g-number | numbers-with-nouns-ha, noun-plurals-ha | Noun after a number, often singular, though plurals also occur [I] (verify; judgement call 24) (A1); about 20 plural classes learnt per noun (A2) [V, secondary: Wikipedia, Newman 2000's count]
 g-personal-reference | independent-pronouns-ha, person-aspect-complex, object-pronouns-ha, indirect-object-ma | Person is marked on the pronoun before the verb (obligatory); independent pronouns are optional and emphatic
 g-present-nonpast | continuous-aspect, habitual-kan, aspect-not-tense-ha | Aspect, not tense: the continuous set covers present ongoing and habitual action
 g-core-irregular-verbs | common-verbs, verb-grades-intro | Hausa verbs do not inflect for person or tense; the high-frequency verbs (yi, je, zo, ce) are learnt with their verbal nouns and pre-object forms [I]
@@ -1001,7 +1020,7 @@ r-spoken-vs-written | informal-messages, formal-register, formal-letter-conventi
 r-register-levels | formal-register, professional-writing-register, respect-and-court-register-ha, register-switching | Plain, formal, professional and court/emirate registers
 r-informal-and-youth | informal-messages, youth-slang-ha, strong-language-awareness | Slang and strong language are recognition only
 v-variety-and-borrowing | loanword-layers-ha, english-mixing-ha, arabic-loan-layer-ha, dialect-lexical-differences-ha, code-switching-awareness-ha | Arabic, English (Nigeria) and French (Niger) layers; regional words labelled
-v-confusable-verbs | verb-grades-full, common-verbs, false-friends | Hausa marks direction on the verb: bring is the ventive of take and come/go pairs follow the ventive grade (verb-grades-full); confusable everyday verbs are flagged on common-verbs cards [I]
+v-confusable-verbs | verb-grades-full, common-verbs, false-friends | Hausa marks direction towards the speaker with the ventive grade (verb-grades-full): bring (kawo) pairs with take (kai), and some go verbs have a ventive come form (tafi/tafo), but come (zo) and go (je) are separate verbs to learn as a pair; confusable everyday verbs are flagged on common-verbs cards [I]
 v-institutional-lexicon | everyday-admin-vocab, titles-and-emirate-vocab, society-politics-vocab, institutional-and-diplomatic-register | Forms and offices (B1), emirate titles, politics and diplomatic register
 specific | relative-continuous-ke | The relative continuous set (ke, nake, yake, suke) after focus, question words and relatives; with relative-completive the core of Hausa focus grammar
 specific | da-and-kuma, concessive-ko-da-yake, reference-tracking-long-text-ha | Coordination (da, kuma, amma, ko), concession (ko da yake) and long-text cohesion with ellipsis: interim rows G17, G18 and G28

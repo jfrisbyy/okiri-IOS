@@ -132,7 +132,7 @@ each became an `owner` row (2–5, 7), and the open items of the interim verdict
 | 10 | Index `docs/curriculum/README.md` counts and the recognition-only line (interim verdict item 6) | not raised | B1 | left to the integrator; now 229 (60/53/46/29/24/17) | outside this session's files | owner (map judgement call 16) |
 | 11 | Category of typing concepts across languages (interim verdict item 7) | not raised | not raised | pronunciation here, as pl and hr | `docs/languages/STANDARD.md` does not settle it | owner (map judgement call 17) |
 | 12 | The recognition-only flag in the bundle and the FE-21 exemption (interim notes §5 item 16) | not raised | B1 | the flag is declared in the map header | the bundle loader and the FE-21 rule are owned elsewhere | owner (map judgement call 19) |
-| 13 | `vediet-and-poznat` added at the migration | not seen | not seen | added at A2 for the domain `v-confusable-verbs` | AI placement, not reviewed; check with the placement sources of row 2 | owner (map judgement call 18) |
+| 13 | `vediet-and-poznat` added at the migration | not seen | not seen | added at A2 for the domain `v-confusable-verbs`; the map row, prerequisites, notes entry and frequency ranks were checked after the migration by reviewer C (one native-language pitfall corrected, C1); the A2 placement is checked with every other placement under row 2 | the "not reviewed" concern is closed by the post-migration check; the remaining placement question is row 2's, not a separate one | resolved (reviewer C, 9 Dec 2026) |
 
 No finding was rejected. No blocker was raised by either reviewer, so no concept is pending.
 
@@ -215,6 +215,58 @@ no blocker, so no blocker had to be resolved; nothing below reverses a reviewed 
 6. **This file**: the findings tables were put in the standard columns; B2 (formerly "partly") is
    `applied` with its remainder logged as an `owner` row; the log took the standard columns and
    statuses, and every former open item is an `owner` row and a map judgement call.
+
+---
+
+## Post-migration check (reviewer C)
+
+**Who and what.** An independent third AI checker (lens: linguistic accuracy and evidence
+honesty), 9 December 2026, workflow run on branch `claude/p24-langs-b`. It saw only the material
+listed in "Post-review changes (migration)" above, plus `docs/languages/STANDARD.md` §2, and none
+of reviewer A's or B's working. No native speaker or Slovak linguist was involved.
+
+**What was re-checked at the source today.**
+- Hanulíková and Hamann (2010) was downloaded again from the Cambridge URL in
+  `phonology/sk.md` and read as text [V]: the consonant and vowel tables, the tap *r*, the *v*
+  realisations, *ä* merging with /ɛ/, /ɔː/ in loans only, the four rising diphthongs and their
+  example words, the *dz* note (*dzekať*, *dziny*), the voicing examples (*stred*/*stret*, *hádka*,
+  *z tela*, *včela*, *platba*, *k domu*, *sval*, *s vakom*, *vlak ide*, *kruh*), stress on
+  preposition phrases (*na stole*), the rhythmic law (*biely*, *malý*), eastern penultimate stress,
+  no eastern quantity, the western rhythmic-law breaking, western *ľ* neutralisation and western
+  [n] for soft *ň* (*neviem*), and the speakers (Bratislava, Košice). All quoted as in the file,
+  except the two items below (C5, C6).
+- FrequencyWords `sk_full.txt` re-downloaded with curl [V computed]: sha256
+  `83e57bd8…348632`, 750,446 lines and 50,858,874 tokens, matching `version_pin`; the ranks quoted
+  in the migration text match (*viem* 76, *môžem* 117, *poznám* 532, *no* 45, *hej* 48, *teda* 204,
+  *veď* 328, *proste* 348). The primary did **not** change at the migration (FrequencyWords 2018,
+  interim primary, as reviewed).
+- Licence: `licence_url` (CC BY-SA 4.0 legal code) re-read with curl [V]: §2(a)(1)(B) "produce,
+  reproduce, and Share Adapted Material" with no non-commercial limit, §3(b) "a BY-SA Compatible
+  License"; the FrequencyWords README still reads "MIT License for code." and "CC-by-sa-4.0 for
+  content." [V]. `commercial_use: yes` and `share_alike: yes` are accurate.
+- The new concept `vediet-and-poznat`: the meanings in the map row (*vedieť* fact and know-how,
+  *poznať* acquaintance, *môcť* able or allowed) are right [I]; A2 with prerequisites
+  `modals-and-infinitive` and `accusative-singular` (both A1) is sensible; the notes entry's Form
+  is right; one Pitfalls claim was wrong (C1). The coverage block's 65 domain rows and six
+  `specific` rows were read for false claims about Slovak; none found [I].
+- Notes: 45 entries with Use or Pitfalls lines written at the migration were read in full
+  (vocabulary, pronunciation, phrasing and register; grammar entries kept their reviewed lines).
+  Three false claims found (C2–C4); no invented target-language sentence found (all Slovak is
+  single forms or set frames).
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `vediet-and-poznat` (Pitfalls) | minor | "en, es, fr, pt-BR: one verb for every know" is false for es, fr and pt-BR, which split know (*saber*/*conocer*, *savoir*/*connaître*, *saber*/*conhecer*); the one-verb error is English's. | applied: en named for the one-verb error; es, fr, pt-BR noted as transferring the split, with their own *poder*/*pouvoir* risk; tagged [I] |
+| C2 | notes | `expressing-opinion` (Pitfalls) | minor | "*myslím, že* without *si*" is listed as an error; both *myslím, že* and *myslím si, že* are standard [I]. | applied: claim removed; the comma pitfall kept |
+| C3 | notes | `titles-and-address` (Pitfalls) | minor | "a first name with *pán* or *pani*" is listed as an error; *pani* or *pán* with a first name is a normal familiar, semi-formal use in Slovak [I]; the error is using it in formal letters or with strangers. | applied: reworded to the register error |
+| C4 | notes | `colors-vocab` (Pitfalls) | minor | "the soft type (*-í*) given hard endings" is not a colour pitfall: the core colour adjectives are hard type [I]. | applied: replaced by the rhythmic-law trap with *biely*, *čierny* as labels |
+| C5 | phonology | `dz-dz-and-ch` (Minimal pairs) | minor | "*chata* against *hady* (*ch* against *h*)" presents two HH 2010 word-list items as a contrast pair; they are not a minimal pair. | applied: labelled word-list items, not pairs; *ch*/*h*/*k* pairs left to a reviewed list [I] |
+| C6 | phonology | Connected speech (voicing) | minor | *vrana* was given as a voiceless–voiced cluster voiced by assimilation; it has no voiceless consonant. HH 2010 does list it in that sentence, so the quote was faithful but misleading as a teaching example. | applied: removed from the example list, with a note on why |
+
+**Outcome.** Six minor findings, all applied; no blocker, no major, no `owner` row. Log row 13 (the
+concept "not seen by the reviewers") is now `resolved`; its placement question stays with row 2
+(map judgement calls 3 and 10). `validate.py` and the acceptance suite were re-run after the edits
+(see the session report).
 
 ---
 

@@ -232,7 +232,7 @@ and Scoring follow the old notes and map §4, plus the additions marked in the s
 ### `final-consonants`
 - **Target:** Unreleased final *p*, *t*, *c*, *ch*; checked syllables take only *sắc* or *nặng*; lip closure in final *-ng*, *-c* after rounded vowels [I; KB]. Target for mastery: correct final letter in dictation.
 - **Common errors:** es, pt-BR add a vowel; fr, en release the stop; zh-Hans drop it. es: Spanish rarely ends syllables in stops; learners add a vowel or drop the final. hi: Hindi speakers already contrast aspirated and unaspirated stops, which helps with *t* versus *th*; final unreleased stops and *ng* at the start of a word need practice. pt-BR: Brazilian speakers tend to add a vowel after a final stop. fr: French speakers release final stops. (map §5 contrast notes [I])
-- **Minimal pairs:** *đáp*, *mát*, *khác* (unreleased p, t, c) [V, secondary: Wikipedia "Vietnamese phonology", read 2026-12-09]; *-n*/*-ng*, *-t*/*-c* by label [I].
+- **Minimal pairs:** No quoted minimal pair: *-p*/*-t*/*-c* and *-n*/*-ng* by label [I]. *đáp*, *mát*, *khác* are the source's illustrations of the unreleased finals p, t, c [V, secondary: Wikipedia "Vietnamese phonology", read 2026-12-09], not a minimal set (they differ in onset and vowel too).
 - **Scoring:** Transcript-only: a dropped or changed final shows as a different word when the recogniser does not auto-correct it; release is not scored (D8).
 - **Sources:** KB [I]; TH [I]; Wikipedia "Vietnamese phonology" (https://en.wikipedia.org/wiki/Vietnamese_phonology), read 2026-12-09 [V, secondary]; map row and §4, `docs/curriculum/vi.md` [V-doc]
 
@@ -357,7 +357,7 @@ and Scoring follow the old notes and map §4, plus the additions marked in the s
 
 ### `regional-accents`
 - **Target:** Any regional and diaspora speech at natural speed. Receptive target: 8 of 10 comprehension items on unsubtitled regional clips, on two days.
-- **Common errors:** All: comprehension drops on rural Northern features (for example the *n*/*l* merger) and on diaspora speech with English or French mixing [I]; the *n*/*l* merger in parts of the Red River Delta is described [V, secondary: Wikipedia "Vietnamese phonology", read 2026-12-09].
+- **Common errors:** All: comprehension drops on rural Northern features (for example the *n*/*l* merger) and on diaspora speech with English or French mixing [I]; the *n*/*l* merger in many areas of Northern Vietnam is described [V, secondary: Wikipedia "Vietnamese phonology", read 2026-12-09].
 - **Minimal pairs:** No minimal pairs: *n*/*l* merger and other regional features by label [V, secondary: Wikipedia "Vietnamese phonology", read 2026-12-09].
 - **Scoring:** Recognition only: comprehension items; never scored in speech. Owner decision D8: pronunciation never enters level-up; transcript matching cannot see pitch, voice quality or release, only the letters the recogniser outputs.
 - **Sources:** CEFR [I]; Wikipedia "Vietnamese phonology" (https://en.wikipedia.org/wiki/Vietnamese_phonology), read 2026-12-09 [V, secondary]; map row and §4, `docs/curriculum/vi.md` [V-doc]

@@ -918,8 +918,14 @@ Notes on concepts, keyed by id. All are [I].
     the timing of strong language; Leipzig (unverified); a paid linguist review.
 25. **Per-entry feed evidence** (O9, B6/D6): feed lines and Talk-scene markers for the phrasing
     and register entries the resolver did not edit.
-26. **`confusable-verbs-am`** (M2, added in the migration, not seen by the reviewers): the pairs
-    and their forms ወሰደ, አመጣ, ዐወቀ, ተዋወቀ are [I].
+26. **`confusable-verbs-am`** (M2, added in the migration, not seen by reviewers A and B):
+    checked by the post-migration reviewer C on 9 Dec 2026 (`reviews/am.md`, C1) and resolved;
+    the forms ወሰደ, አመጣ, ዐወቀ, ተዋወቀ stay [I] and fall under call 6.
+27. **Post-migration check, reviewer C** (`reviews/am.md`, "Post-migration check (reviewer C)"):
+    the Pitfalls corrected there (`family-vocab`, `home-vocab`, `reciprocal-stems`, with the
+    reduplicated reciprocal type added to its Form, and `cause-and-consequence`) and the
+    FLEURS-is-translated-text note rest on AI recall [I]; verify with the grammar readings of
+    call 17.
 
 ---
 
@@ -1002,7 +1008,7 @@ g-object-reference | object-marker-n, object-suffixes-on-verbs | Accusative -ን
 g-reflexive-middle | reflexive-ras, passive-te | Reflexive with ራስ + possessive (A2); middle and reflexive meanings of the ተ- stem (B1) [I]
 g-imperative | imperatives-am, jussive-lets | Imperative by gender, number and politeness (A1); jussive let me, let's, may he (A2) [I]
 g-comparison | comparison-am | ከ- than, the verb to exceed, superlative from all, equality with እንደ and እኩል [I]
-g-adverbs | compound-verbs-ale, time-duration-frequency-am, sov-word-order-am | No adverb-forming suffix: manner is a word + አለ or its converb (A2), frequency and duration words in time-duration-frequency-am, and adverbs stand before the verb [I]
+g-adverbs | compound-verbs-ale, time-duration-frequency-am, sov-word-order-am, prepositions-and-postpositions-am | No adverb-forming suffix: manner is often በ- + a noun ("with speed" for quickly) or a word + አለ in its converb (A2), frequency and duration words in time-duration-frequency-am, and adverbs stand before the verb [I]
 g-time-relations | time-duration-frequency-am, present-perfect-al, present-progressive-eye | Since (ከ- … ጀምሮ), ago (ከ- … በፊት), duration and every; just done by the present perfect; in progress by እየ- [I]
 g-deixis | demonstratives-am | This and that by gender and number, spoken ይሄ beside written ይህ [V-doc: map, attested]
 g-quantity | indefinite-and-negative-pronouns-am, numbers-time, plural-och | All, some, other, none (A2); numbers and the plural after numerals (A1); no classifiers [I]
@@ -1028,7 +1034,7 @@ g-information-structure | relative-as-noun-and-cleft, topic-and-discourse-clitic
 g-nonfinite-advanced | by-doing-be-me, nominalised-clauses-mehon, converb-chains | በ- + infinitive, መሆን + suffixes for the fact that, long converb clauses [I]
 g-indefinites | indefinite-and-negative-pronouns-am | Question words + -ም, ሁሉ/ሁሉም, አንዳንድ, ሌላ, someone with አንድ [V computed: FineWeb-2 sample, via map]
 g-literary-forms | literary-converb-style, geez-and-archaic-forms-recognition | Literary converb style (C1); Ge'ez and archaic forms, recognition only (C2) [I]
-g-sequence-of-tenses | converb-chains, reported-speech-ale | No sequence-of-tenses rule: converbs and subordinate imperfectives take their time from the main verb, and reported speech keeps the speaker's tense [I]
+g-sequence-of-tenses | converb-chains, reported-speech-ale | No sequence-of-tenses rule: converbs and subordinate imperfectives take their time from the main verb, and reported speech is a direct quote with አለ that keeps the original speaker's persons and tense [I]
 g-formal-syntax | formal-register, headline-news-style-am, literary-converb-style | Formal pronouns and verbs (B1), news syntax with ሲሆን and መሆኑን (B2), long converb chains (C1) [I]
 g-aspectual-periphrases | aspectual-auxiliaries-am, present-progressive-eye | Converb + ዐወቀ, ኖረ, ጨረሰ, infinitive + ጀመረ, እየ- … ቆየ; progressive እየ- + ነው [I]
 g-nominal-style | verbal-nouns-am, nominalised-clauses-mehon, headline-news-style-am | Verbal nouns and nominalised clauses carry news and formal writing [I]

@@ -331,7 +331,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · vocabulary*
 - **Form:** Scope: parents, siblings, children, grandparents, uncles and aunts, in-laws; kin terms used for address belong to `titles-and-address-terms`. Each entry carries: gender, possessive forms (my mother), romanisation, audio. Frequency band: lemma ranks 1–1,000 of `docs/curriculum/frequency/am.md` (the level band; hand-pinned items regardless of rank).
 - **Use:** Family words and the habit of naming people by their relation [V-doc: map row].
-- **Pitfalls:** en: missing maternal/paternal distinctions where Amharic uses descriptive phrases (mother's brother) [I]. Homophone spellings (ሥ/ስ, ሀ/ሐ/ኀ, አ/ዐ) are both correct and are never marked wrong, while a different row or order is a different word; unwritten gemination can hide which word is meant; nouns for people take gendered agreement [V-doc: map, "Proving content and grading notes" item 2; I].
+- **Pitfalls:** አጎት (uncle) and አክስት (aunt) cover both sides of the family, as in English; the side is said by a descriptive phrase (mother's brother) when needed; hi and zh-Hans learners look for separate maternal and paternal terms [I] (verify). Homophone spellings (ሥ/ስ, ሀ/ሐ/ኀ, አ/ዐ) are both correct and are never marked wrong, while a different row or order is a different word; unwritten gemination can hide which word is meant; nouns for people take gendered agreement [V-doc: map, "Proving content and grading notes" item 2; I].
 - **Teach and prove:** family-tree cards; mastery is describing one's own family with possessives.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: እናት, አባት, ወንድም, እህት, ልጅ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -347,7 +347,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · vocabulary*
 - **Form:** Scope: rooms, furniture, the compound (ግቢ), kitchen items, everyday objects. Each entry carries: gender, plural, audio; Addis housing words (condominium) wait for `housing-vocab`. Frequency band: lemma ranks 1–1,000 of `docs/curriculum/frequency/am.md` (the level band; hand-pinned items regardless of rank).
 - **Use:** Rooms, furniture and household objects [V-doc: map row].
-- **Pitfalls:** ቤት is both house and room in many uses; the compound (ግቢ) has no exact English equivalent [I]. Homophone spellings (ሥ/ስ, ሀ/ሐ/ኀ, አ/ዐ) are both correct and are never marked wrong, while a different row or order is a different word; unwritten gemination can hide which word is meant; nouns for people take gendered agreement [V-doc: map, "Proving content and grading notes" item 2; I].
+- **Pitfalls:** ቤት is house, and also the head of compounds for rooms and places (bedroom, toilet, restaurant types: … ቤት), while a room as such is ክፍል [I] (verify); the compound (ግቢ) has no exact English equivalent [I]. Homophone spellings (ሥ/ስ, ሀ/ሐ/ኀ, አ/ዐ) are both correct and are never marked wrong, while a different row or order is a different word; unwritten gemination can hide which word is meant; nouns for people take gendered agreement [V-doc: map, "Proving content and grading notes" item 2; I].
 - **Teach and prove:** picture labelling and location tasks with `prepositions-and-postpositions-am`; mastery is describing where three things are.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ቤት [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -611,7 +611,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · phrasing*
 - **Form:** possessive suffix + name + copula; origin with ከ- … ነኝ; job with the copula. Prerequisites now include `possessive-suffixes` and `prepositions-and-postpositions-am` (resolver pass), so the ስሜ and ከ- frames are taught, not only chunked.
 - **Use:** first meetings: name (ስሜ frame), origin, job, family, and the questions asked back.
-- **Pitfalls:** Register boundary: polite you to elders and officials; familiar to peers. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: polite you to elders and officials; familiar to peers. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** role play with gendered addressees; mastery is a four-part typed introduction (feed) or the same in a Talk scene.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ስሜ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -619,7 +619,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · phrasing*
 - **Form:** the verb for liking (ወደደ) in the present, its negative; ደስ አለ with an object suffix for "please, enjoy" [I] (verify which is more natural for likes).
 - **Use:** food, music, sport preferences.
-- **Pitfalls:** ወደደ against ደስ አለ for liking is unverified; en and fr learners look for one like verb [I] (verify). Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** ወደደ against ደስ አለ for liking is unverified; en and fr learners look for one like verb [I] (verify). Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** preference surveys; mastery is two likes and one dislike.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -627,7 +627,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · phrasing*
 - **Form:** ስንት / ዋጋ question frames, the polite imperative, numbers in birr.
 - **Use:** prices, bargaining politely, paying cash or by phone.
-- **Pitfalls:** Register boundary: bargaining is expected in markets, not in supermarkets [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: bargaining is expected in markets, not in supermarkets [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** market role play with audio prices; mastery is completing a purchase.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ዋጋ, ስንት [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -635,7 +635,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · phrasing*
 - **Form:** past verb + object; fidel or romanised Amharic.
 - **Use:** a short post or comment on what you did or liked.
-- **Pitfalls:** Romanised and fidel spellings are both accepted; homophone variants are never marked wrong [V-doc: map grading notes]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Romanised and fidel spellings are both accepted; homophone variants are never marked wrong [V-doc: map grading notes]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** comment-writing task on a feed clip; mastery is one accepted post.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -643,7 +643,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · phrasing*
 - **Form:** the fact + the clock time read where needed.
 - **Use:** passing on a time, price, place or name from a sign or a person (mediation).
-- **Pitfalls:** Times relayed without saying whether they are Ethiopian or international (A7: 7 a.m. is 1 o'clock) [V-doc: review A7]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Times relayed without saying whether they are Ethiopian or international (A7: 7 a.m. is 1 o'clock) [V-doc: review A7]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** read a sign, tell a friend in English or Amharic; mastery is a correct typed relay with an Ethiopian clock time read correctly (no date conversion at A1).
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -651,7 +651,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · register*
 - **Form:** No fixed form of its own in this situation [V-doc: map row]; forms named in the map: ሰላም, ጤና ይስጥልኝ, እንደምን, ደህና (+ copula 1sg, label), አመሰግናለሁ [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** hello, time-of-day greetings by gender and number of the person greeted, how are you and its answers, thanks, goodbye (ሰላም, ጤና ይስጥልኝ, እንደምን, ደህና + copula 1sg, አመሰግናለሁ [V-doc: map]). The "and you?" reply uses the -ስ clitic, taught here as a chunk before `topic-and-discourse-clitics-am` (B1).
-- **Pitfalls:** Register boundary: ሰላም everywhere; ጤና ይስጥልኝ more formal [I]; greetings are long and repeated with elders. gendered greeting forms misapplied; cutting the exchange short. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: ሰላም everywhere; ጤና ይስጥልኝ more formal [I]; greetings are long and repeated with elders. gendered greeting forms misapplied; cutting the exchange short. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** greeting sequences by addressee; recall by typed reply to a recorded greeting; mastery is a full exchange with an elder (**Talk scene**), after typed recall on two days.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: Leslau 2000 [I]; FineWeb-2 counts [V computed: FineWeb-2 sample or Unicode, via map]; map example forms: ሰላም, ጤና ይስጥልኝ, እንደምን, ደህና (+ copula 1sg, label), አመሰግናለሁ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -659,7 +659,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`personal-pronouns-am`, `greetings-politeness`) in this situation [V-doc: map row]; forms named in the map: እርስዎ, ነዎት, እባክዎ [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** strangers, elders, officials: እርስዎ with **3rd-person-plural verb agreement** (the ይሄዳሉ and ሄዱ types; polite command ይሂዱ), the polite copula ነዎት and the possessive -ዎ (እባክዎ) [V-doc: map; agreement I, Leslau 2000].
-- **Pitfalls:** Register boundary: default with strangers; familiar forms with peers and children. fr, hi (and en learners taught "you plural = polite"): 2nd-person-plural forms (-ኣችሁ, ናችሁ) with እርስዎ, because vous and आप are 2pl in form; en learners forget it. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: default with strangers; familiar forms with peers and children. fr, hi (and en learners taught "you plural = polite"): 2nd-person-plural forms (-ኣችሁ, ናችሁ) with እርስዎ, because vous and आप are 2pl in form; en learners forget it. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** addressee-switch drills; recognition and typed recall of the polite verb and copula; mastery evidence is typed polite forms in two items on two days, then polite forms throughout a short role play (**Talk scene**).
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: Leslau 2000 [I]; map example forms: እርስዎ, ነዎት, እባክዎ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -667,7 +667,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`polite-you-ersso`) in this situation [V-doc: map row]; forms named in the map: አቶ, ወይዘሮ, ወይዘሪት [V-att: FineWeb-2 `amh_Ethi` sample, via map]; ጋሼ, እትዬ [I].
 - **Use:** አቶ, ወይዘሮ, ወይዘሪት before the first name; kin-style terms for older strangers (ጋሼ, እትዬ) [V-doc: map, I].
-- **Pitfalls:** Register boundary: titles with the first name, never the father's name alone [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: titles with the first name, never the father's name alone [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** name-card tasks; mastery is addressing three people correctly.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: Leslau 2000 [I]; naming practice [I]; map example forms: አቶ, ወይዘሮ, ወይዘሪት [V-att: FineWeb-2 `amh_Ethi` sample, via map]; ጋሼ, እትዬ [I]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -675,7 +675,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`greetings-politeness`) in this situation [V-doc: map row]; forms named in the map: እግዚአብሔር ይመስገን [V-att: FineWeb-2 `amh_Ethi` sample, via map]; ተመስገን [I].
 - **Use:** thanks-to-God answers in greetings: the Christian እግዚአብሔር ይመስገን, the short faith-neutral ተመስገን, and the Muslim Arabic-origin formula (al-hamdu lillah type, written in fidel; spelling to verify) [V-doc: map; I].
-- **Pitfalls:** Register boundary: recognised and used naturally, never required; Okiri never asks the learner's faith. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: recognised and used naturally, never required; Okiri never asks the learner's faith. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** **recognition only** (on the map's list since the resolver pass): recognition in greeting audio on two days; no recall or production is asked.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: [I]; map example forms: እግዚአብሔር ይመስገን [V-att: FineWeb-2 `amh_Ethi` sample, via map]; ተመስገን [I]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -990,7 +990,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · phrasing*
 - **Form:** clause + connector; ደግሞ is very frequent in both samples (FW2 2,576) [V computed].
 - **Use:** linking ideas: ግን, ወይም, ደግሞ [V-doc: map], then, also.
-- **Pitfalls:** እና between clauses where Amharic uses a converb; ደግሞ over-used [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** እና between clauses where Amharic uses a converb; ደግሞ over-used [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** joining tasks; mastery is three connectors in a short text.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ግን, ወይም, ደግሞ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -998,7 +998,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · phrasing*
 - **Form:** jussive let's; polite decline with a reason.
 - **Use:** inviting, accepting, declining politely, fixing a time saying which clock.
-- **Pitfalls:** Register boundary: insisting and refusing several times is polite in hospitality [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: insisting and refusing several times is polite in hospitality [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** message exchange; mastery is fixing a time with the clock named and one full date converted between the Ethiopian and Gregorian calendars (moved here from `ethiopian-time-and-calendar`, resolver pass).
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1006,7 +1006,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`shopping-money-vocab`) in this situation [V-doc: map row].
 - **Use:** ordering, paying by phone, messaging a seller.
-- **Pitfalls:** Mixing chat spellings into formal order messages [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Mixing chat spellings into formal order messages [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** chat role play; mastery is completing an order.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1014,7 +1014,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · phrasing*
 - **Form:** converb chain + reporting verb.
 - **Use:** passing on the main point of a short message or announcement.
-- **Pitfalls:** Relaying word for word instead of with a converb chain and a reporting verb [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Relaying word for word instead of with a converb chain and a reporting verb [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** listen-and-relay; mastery is a correct main point.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1022,7 +1022,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · phrasing*
 - **Form:** jussive, question words, polite you.
 - **Use:** suggesting, asking opinions, assigning roles.
-- **Pitfalls:** Bare imperatives to peers where the jussive (let's) is expected [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Bare imperatives to peers where the jussive (let's) is expected [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** group-chat tasks; mastery is one suggestion and one assignment.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1030,7 +1030,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`polite-you-ersso`, `prepositional-suffixes-l-b`) in this situation [V-doc: map row]; forms named in the map: እባክህ, እባክሽ, እባክዎ [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** please by addressee (እባክህ, እባክሽ, እባክዎ) and requests with the for-me suffix [V-doc: map].
-- **Pitfalls:** Register boundary: polite form to strangers; softeners with the jussive. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: polite form to strangers; softeners with the jussive. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** request role plays; mastery is a polite request with -ል-.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: Leslau 2000 [I]; map example forms: እባክህ, እባክሽ, እባክዎ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1038,7 +1038,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`simple-online-posts`) in this situation [V-doc: map row].
 - **Use:** chat in fidel or romanised Amharic, casual punctuation (::) and spellings.
-- **Pitfalls:** Register boundary: never graded down for casual spelling in chat tasks. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: never graded down for casual spelling in chat tasks. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** reply-to-a-friend tasks; mastery is an accepted chat reply.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: [I]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1046,7 +1046,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`polite-you-ersso`) in this situation [V-doc: map row]; forms named in the map: እሳቸው, ተናግረዋል [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** እሳቸው and plural agreement for respected people, heard in news (ተናግረዋል) [V-doc: map].
-- **Pitfalls:** Register boundary: for elders, officials, and polite reference to parents [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: for elders, officials, and polite reference to parents [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** news recognition, then talking about a teacher; mastery is consistent honorific agreement.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: Leslau 2000 [I]; map example forms: እሳቸው, ተናግረዋል [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1054,7 +1054,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`loanword-layers-am`) in this situation [V-doc: map row]; forms named in the map: ኦኬ [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** urban and diaspora mixing (ኦኬ [V-doc: map]).
-- **Pitfalls:** Register boundary: accepted in speaking and chat, never required; flagged in formal items from B1. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: accepted in speaking and chat, never required; flagged in formal items from B1. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** recognition in vlogs (which English insertions natives use); recall is typing the Amharic frame around a given English word (the English is never required); mastery is both on two days.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: [I]; map example forms: ኦኬ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1062,7 +1062,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *A2 · register* *(added 9 Dec 2026)*
 - **Form:** fixed formula + gender and number ending for the addressee.
 - **Use:** holiday and new-year wishes (እንኳን አደረሳችሁ / አደረሰን), congratulations (እንኳን ደስ አለህ / አለሽ / አላችሁ), get well, condolence [V computed: FW2 እንኳን 1,066, አደረሳችሁ 21, ደስ 222; condolence formulas I, verify].
-- **Pitfalls:** Register boundary: used across faiths for national and religious holidays; Okiri offers the wish for every faith's holidays evenly. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: used across faiths for national and religious holidays; Okiri offers the wish for every faith's holidays evenly. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** holiday-card and comment tasks; mastery is the right formula with the right ending.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: [I]; map example forms: እንኳን, አደረሳችሁ, ደስ [V computed: FineWeb-2 sample, 9 Dec 2026]; condolence formulas [I] (verify); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1143,9 +1143,9 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 ### `reciprocal-stems`
 *B1 · grammar*
-- **Form:** ተ- + long a stem (ተ-C-a-C-C pattern) [V-doc: map, I].
+- **Form:** ተ- + long a stem (ተ-C-a-C-C pattern) [V-doc: map, I]; also a reduplicated type (ተረዳዳ type, from ረዳ "help") [I] (verify; added by reviewer C, 9 Dec 2026).
 - **Use:** each other (meet, help each other); also እርስ በርስ (FW2 እርስ 214) [V computed].
-- **Pitfalls:** Confusing the reciprocal ተ- + long a stem with the passive ተ- stem; en, fr learners add each other as a separate word [I].
+- **Pitfalls:** Confusing the reciprocal ተ- + long a stem with the passive ተ- stem; en learners rely on a separate word for each other and leave the verb unmarked (Amharic may add እርስ በርስ, but the verb still takes the reciprocal stem); fr learners map it onto their reflexive se [I].
 - **Teach and prove:** recognition first; mastery is two reciprocals.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: Leslau 1995 [I]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1257,7 +1257,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** sentence-initial or final filler.
 - **Use:** small words of talk (እኮ, ታዲያ, ማለት, እንዴ, ኧረ [V-doc: map]).
-- **Pitfalls:** Over-using one filler (እኮ); fillers in formal writing [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Over-using one filler (እኮ); fillers in formal writing [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** filler-spotting in clips; mastery is natural use of two.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); FineWeb-2 counts [V computed: FineWeb-2 sample or Unicode, via map]; map example forms: እኮ, ታዲያ, ማለት, እንዴ, ኧረ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1265,7 +1265,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`compound-verbs-ale`) in this situation [V-doc: map row].
 - **Use:** frequent idioms attested in Okiri's captions only (map attestation rule).
-- **Pitfalls:** Only idioms attested in Okiri's captions; learners translate their own idioms literally [V-doc: map attestation rule]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Only idioms attested in Okiri's captions; learners translate their own idioms literally [V-doc: map attestation rule]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** meaning-choice items (recognition); recall is typing the missing word of an attested idiom; mastery is ten idioms recognised and five recalled, on two days.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1273,7 +1273,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`converb-chains`, `temporal-clauses-after-before`) in this situation [V-doc: map row].
 - **Use:** first, then, after that, in the end with converb chains.
-- **Pitfalls:** Finite verbs in every clause instead of a converb chain [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Finite verbs in every clause instead of a converb chain [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** picture-story telling; mastery is a five-step story.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1281,7 +1281,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`possibility-yichalal`, `complement-clauses-ende`) in this situation [V-doc: map row]; forms named in the map: ይመስለኛል [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** I think, in my view, I agree or not (ይመስለኛል [V-doc: map]).
-- **Pitfalls:** ይመስለኛል placed first as in English I think [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** ይመስለኛል placed first as in English I think [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** opinion prompts; mastery is an opinion with a reason.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ይመስለኛል [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1289,7 +1289,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`because-sile`) in this situation [V-doc: map row]; forms named in the map: ስለዚህ, ምክንያት [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** because, so, that is why (ስለዚህ, ምክንያት [V-doc: map]).
-- **Pitfalls:** ስለ- on a noun (about) confused with ስለ- on a verb (because) [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** ስለ- + noun (about, or because of) confused with ስለ- + relative verb (because) [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** cause-effect tasks; mastery is a two-link chain.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ስለዚህ, ምክንያት [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1297,7 +1297,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`prepositional-suffixes-l-b`) in this situation [V-doc: map row]; forms named in the map: ችግር [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** explaining a problem politely with the against-me suffix (ችግር [V-doc: map]).
-- **Pitfalls:** Register boundary: polite you and softeners with officials. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: polite you and softeners with officials. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** complaint role play; mastery is a polite complaint.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ችግር [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1305,7 +1305,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** ሊ- intention, እንዲ- purpose, infinitive መሆን + ፈለገ for wanting to become (`past-copula-neber`).
 - **Use:** hoping, planning, wanting to become.
-- **Pitfalls:** Want to become needs መሆን (`past-copula-neber`), not ነው [V-doc: review A6]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Want to become needs መሆን (`past-copula-neber`), not ነው [V-doc: review A6]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** future-self tasks; mastery is three typed plans, one with "become".
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1313,7 +1313,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`informal-messages`) in this situation [V-doc: map row].
 - **Use:** YouTube, Telegram, TikTok comments in fidel and romanised Amharic.
-- **Pitfalls:** Public comments in familiar forms to older or unknown people; romanised spelling variants accepted [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Public comments in familiar forms to older or unknown people; romanised spelling variants accepted [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** comment-reply tasks; mastery is an accepted reply.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1321,7 +1321,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** reporting verbs and converb chains.
 - **Use:** main points of a short article or clip.
-- **Pitfalls:** Copying sentences instead of summarising with reporting verbs [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Copying sentences instead of summarising with reporting verbs [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** typed summary of a 100–150-word text in at most 40 words. Observable criteria: names the two or three key points listed by the item author, uses one reporting verb with አለ or a converb chain, copies no clause of more than four words from the source. Graded by the frontier model with a second-model cross-check; feed path: choose the best summary (recognition) plus the typed version.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1329,7 +1329,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`question-words-am`) in this situation [V-doc: map row].
 - **Use:** do you mean, did I understand right, say it again.
-- **Pitfalls:** Echo questions without the polite forms to elders [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Echo questions without the polite forms to elders [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** clarification role plays; mastery is two strategies used.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1337,7 +1337,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`reported-speech-ale`) in this situation [V-doc: map row].
 - **Use:** relaying between family members or in a shop.
-- **Pitfalls:** Losing the persons when relaying (the quote keeps its own persons with አለ) [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Losing the persons when relaying (the quote keeps its own persons with አለ) [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** three-party relay; mastery is a correct relay with persons kept.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1345,7 +1345,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`honorific-third-person`) in this situation [V-doc: map row].
 - **Use:** official letters, speeches, news: polite pronouns, Ge'ez-derived vocabulary, written conventions.
-- **Pitfalls:** Register boundary: no English mixing; no spoken demonstratives. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: no English mixing; no spoken demonstratives. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** register sorting; mastery is a short formal message.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1353,7 +1353,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`demonstratives-am`, `formal-register`) in this situation [V-doc: map row]; forms named in the map: ይህ/ይሄ [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** forms that differ between writing and speech (ይህ/ይሄ), news against chat spelling [V-doc: map].
-- **Pitfalls:** Register boundary: both accepted; Okiri marks which is which. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: both accepted; Okiri marks which is which. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** convert spoken to written; mastery is a correct conversion.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: FineWeb-2 counts [V computed: FineWeb-2 sample or Unicode, via map]; [I]; map example forms: ይህ/ይሄ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1476,7 +1476,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`cause-and-consequence`) in this situation [V-doc: map row]; forms named in the map: በተጨማሪ, ይሁን እንጂ, ስለሆነም, ለምሳሌ [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** moreover, however, therefore, for example (በተጨማሪ, ይሁን እንጂ, ስለሆነም, ለምሳሌ [V-doc: map]).
-- **Pitfalls:** Formal connectors (ስለሆነም) in casual speech [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Formal connectors (ስለሆነም) in casual speech [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** argument building; mastery is four connectors used.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: በተጨማሪ, ይሁን እንጂ, ስለሆነም, ለምሳሌ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1484,7 +1484,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** ቢሆንም, ምንም እንኳን + ቢ-.
 - **Use:** although, even if, despite, whereas.
-- **Pitfalls:** ቢሆንም and ምንም እንኳን + ቢ- mixed in one clause [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** ቢሆንም and ምንም እንኳን + ቢ- mixed in one clause [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** balanced-argument writing; mastery is two concessions.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1492,7 +1492,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`expressing-opinion`) in this situation [V-doc: map row].
 - **Use:** inviting reactions, building on ideas.
-- **Pitfalls:** Interrupting elders; bare imperatives [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Interrupting elders; bare imperatives [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** group-task roles; mastery is leading one round.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1500,7 +1500,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`possibility-yichalal`) in this situation [V-doc: map row].
 - **Use:** perhaps, it seems, as far as I know (ምናልባት FW2 223 [V computed]).
-- **Pitfalls:** Over-hedging with ምናልባት in every clause [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Over-hedging with ምናልባት in every clause [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** hedge-insertion tasks; mastery is three hedges.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1508,7 +1508,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`online-comments-and-replies`) in this situation [V-doc: map row].
 - **Use:** group chats, linking posts, sorting misunderstandings.
-- **Pitfalls:** Tone misread in text; familiar forms in work groups [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Tone misread in text; familiar forms in work groups [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** group-chat simulation; mastery is resolving one misunderstanding.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1516,7 +1516,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`expressing-opinion`, `polite-you-ersso`) in this situation [V-doc: map row].
 - **Use:** disagreeing while keeping face, especially with elders.
-- **Pitfalls:** Register boundary: polite you, softeners, indirectness with elders. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: polite you, softeners, indirectness with elders. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** typed reply or **Talk scene** with an elder. Observable criteria: polite pronoun and 3rd-plural agreement throughout, one hedge from the taught list (ይመስለኛል, ምናልባት type), an acknowledgement before the contrast, no bare imperative. Frontier model with a second-model cross-check.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1524,7 +1524,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`checking-understanding`) in this situation [V-doc: map row]; forms named in the map: ማለት [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** in other words (ማለት [V-doc: map]).
-- **Pitfalls:** ማለት over-used as a filler [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** ማለት over-used as a filler [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** paraphrase tasks; mastery is two reformulations.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ማለት [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1532,7 +1532,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`summarising-a-short-text`) in this situation [V-doc: map row].
 - **Use:** passing on arguments and significance of a text or talk.
-- **Pitfalls:** Reporting with the learner's own tense shift; Amharic keeps the quote's tense [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Reporting with the learner's own tense shift; Amharic keeps the quote's tense [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** mediation tasks; mastery is a complete relay.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1540,7 +1540,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`argument-connectors`) in this situation [V-doc: map row].
 - **Use:** introducing, developing, concluding.
-- **Pitfalls:** English-style thesis-first order where a slower build-up is expected in formal speech [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** English-style thesis-first order where a slower build-up is expected in formal speech [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** short essay; mastery is a three-part structure.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1548,7 +1548,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`compound-verbs-ale`) in this situation [V-doc: map row].
 - **Use:** fixed verb-noun pairs, many with አደረገ and compound verbs.
-- **Pitfalls:** Calques of the learner's own verb + noun pairs instead of the Amharic verb with አደረገ or a compound verb [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Calques of the learner's own verb + noun pairs instead of the Amharic verb with አደረገ or a compound verb [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** collocation matching; mastery is ten correct pairs.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1556,7 +1556,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`formal-register`) in this situation [V-doc: map row].
 - **Use:** letters, reports, minutes in standard written Amharic.
-- **Pitfalls:** Register boundary: formal pronouns, no chat spelling, Ethiopic punctuation. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: formal pronouns, no chat spelling, Ethiopic punctuation. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** email-to-an-office tasks; mastery is an accepted formal email.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1564,7 +1564,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`society-politics-vocab`) in this situation [V-doc: map row].
 - **Use:** ethnic and regional references in news and talk; Amharic framed as one of Ethiopia's languages [V-doc: map, brief §6].
-- **Pitfalls:** Register boundary: recognition only; Okiri never asks a learner's ethnicity. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: recognition only; Okiri never asks a learner's ethnicity. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** recognition and explanation items; no production.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: [I]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1572,7 +1572,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`amharic-english-mixing`) in this situation [V-doc: map row].
 - **Use:** where English fits (youth, diaspora, tech) and where Amharic is expected (news, elders, formal).
-- **Pitfalls:** Heavy English in formal or elder settings [V-doc: map grading note 5]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Heavy English in formal or elder settings [V-doc: map grading note 5]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** register judgement items; mastery is 80% correct judgements.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: [I]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1631,7 +1631,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`structuring-an-argument`) in this situation [V-doc: map row].
 - **Use:** persuading and rebutting.
-- **Pitfalls:** Direct contradiction of an elder without face-saving forms [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Direct contradiction of an elder without face-saving forms [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** typed rebuttal to a 3–4-sentence position, or a **Talk scene**. Observable criteria: restates the opposing point, gives one reason with ምክንያቱም or ስለ-, one concession (ቢሆንም type), one conclusion marker; frontier model with a second-model cross-check.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1639,7 +1639,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`holidays-and-religious-life-vocab`) in this situation [V-doc: map row].
 - **Use:** history, religion, songs, films.
-- **Pitfalls:** Explaining one faith's references as if they were everyone's [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Explaining one faith's references as if they were everyone's [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** explain-the-reference tasks; mastery is two explained.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1647,7 +1647,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`idioms`) in this situation [V-doc: map row].
 - **Use:** using idioms naturally.
-- **Pitfalls:** Over-using one idiom; idioms outside their register [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Over-using one idiom; idioms outside their register [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** conversation with idiom prompts; mastery is three natural uses.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1655,7 +1655,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`expressive-intonation`) in this situation [V-doc: map row].
 - **Use:** teasing, irony, understatement.
-- **Pitfalls:** Irony read literally, or literal statements read as irony [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Irony read literally, or literal statements read as irony [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** recognition (choose the intended meaning of an attested clip line); recall is typing a short plain paraphrase of the intended meaning; mastery is four of five recognised and two recalled, on two days.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1663,7 +1663,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`facilitating-a-discussion`) in this situation [V-doc: map row].
 - **Use:** guiding a group with questions and summaries.
-- **Pitfalls:** Summaries that drop the polite forms [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Summaries that drop the polite forms [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** moderation tasks; mastery is one steered discussion.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1671,7 +1671,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`sequencing-a-story`) in this situation [V-doc: map row].
 - **Use:** timing, voices, teret-style openings as labels.
-- **Pitfalls:** Finite verbs instead of converb chains; no timing [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Finite verbs instead of converb chains; no timing [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** typed anecdote (or **Talk scene**) of 6–10 clauses. Observable criteria: an opening frame, at least three events in order with converb chains or ከዚያ/በኋላ, one reported line with አለ, a closing line; frontier model with a second-model cross-check.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1679,7 +1679,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`relaying-detailed-arguments`) in this situation [V-doc: map row].
 - **Use:** combining several sources.
-- **Pitfalls:** Sources quoted without reporting verbs [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Sources quoted without reporting verbs [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** two-source synthesis; mastery is an accurate combined account.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1687,7 +1687,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`irony-and-understatement`) in this situation [V-doc: map row].
 - **Use:** puns and jokes in comedy and social media.
-- **Pitfalls:** Puns explained rather than played; wax and gold missed [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Puns explained rather than played; wax and gold missed [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** explain-the-joke items; mastery is three explained.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1695,7 +1695,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`structuring-an-argument`) in this situation [V-doc: map row].
 - **Use:** reference, ellipsis and connectors across long texts (ይህም, ሲሆን chains).
-- **Pitfalls:** Repeating nouns where Amharic uses ይህም and ellipsis; over-long ሲሆን chains [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Repeating nouns where Amharic uses ይህም and ellipsis; over-long ሲሆን chains [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** cohesion-repair tasks; mastery is a cohesive paragraph.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1703,7 +1703,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`wordplay-and-humour`) in this situation [V-doc: map row]; forms named in the map: ሰምና ወርቅ [I].
 - **Use:** ሰምና ወርቅ, a surface and a hidden meaning in poetry, songs and speech [V-doc: map].
-- **Pitfalls:** Register boundary: recognition only; only cited or attested lines. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: recognition only; only cited or attested lines. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** explain-both-meanings items; no production.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: [I]; map example forms: ሰምና ወርቅ [I]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1711,7 +1711,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`code-switching-awareness-am`, `formal-register`) in this situation [V-doc: map row].
 - **Use:** formal, everyday, mixed and street registers.
-- **Pitfalls:** Mixing Ge'ez-layer words into street register, or slang into formal register [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Mixing Ge'ez-layer words into street register, or slang into formal register [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** rewrite across registers; mastery is two correct rewrites.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1719,7 +1719,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`online-collaboration`) in this situation [V-doc: map row].
 - **Use:** public comments, private chats, work groups.
-- **Pitfalls:** Familiar forms in public comments to strangers [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Familiar forms in public comments to strangers [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** tone-adjustment tasks; mastery is three accepted rewrites.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1727,7 +1727,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`register-switching`) in this situation [V-doc: map row].
 - **Use:** insults and taboo words and their weight.
-- **Pitfalls:** Register boundary: recognition only; never produced in tasks. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: recognition only; never produced in tasks. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** weight-rating items; mastery is correct ranking.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1735,7 +1735,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`headline-news-style-am`) in this situation [V-doc: map row].
 - **Use:** editorials, columns, novels.
-- **Pitfalls:** Producing literary forms in speech [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Producing literary forms in speech [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** style-identification; mastery is 80%.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1743,7 +1743,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C1 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`register-switching`) in this situation [V-doc: map row]; forms named in the map: አራዳ [V-att: FineWeb-2 `amh_Ethi` sample, via map].
 - **Use:** arada slang of young Addis speakers (አራዳ [V-doc: map]).
-- **Pitfalls:** Register boundary: recognition only; attested items only. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: recognition only; attested items only. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** meaning-choice items; no production.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: [I]; map example forms: አራዳ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1794,7 +1794,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`wax-and-gold`) in this situation [V-doc: map row].
 - **Use:** allusions to scripture, history, songs, films.
-- **Pitfalls:** Missing scriptural allusions; explaining them as one faith's [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Missing scriptural allusions; explaining them as one faith's [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** explain-the-allusion items; mastery is three explained.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1802,7 +1802,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`steering-a-discussion`) in this situation [V-doc: map row].
 - **Use:** guiding a group to agreement.
-- **Pitfalls:** Pressing for agreement without face-saving forms [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Pressing for agreement without face-saving forms [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** **Talk scene** with two simulated speakers. Observable criteria: summarises each position, names the shared point, proposes one compromise with a jussive (let's), checks agreement with a question; frontier model with a second-model cross-check.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1810,7 +1810,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`synthesis-of-sources`) in this situation [V-doc: map row].
 - **Use:** a text's slant, register, irony.
-- **Pitfalls:** Judging slant by the learner's own culture's cues [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Judging slant by the learner's own culture's cues [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** analysis tasks; mastery is an accurate analysis.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1818,7 +1818,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`hedging-and-nuance`) in this situation [V-doc: map row].
 - **Use:** precise qualification and degree.
-- **Pitfalls:** Degree words stacked; checked against an answer set [V-doc: review B8]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Degree words stacked; checked against an answer set [V-doc: review B8]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** rewrite-with-precision tasks: given a plain statement and a target degree, add the matching qualifier from the taught set (degree words, hedges, ብቻ/እንኳ type); mastery is three correct typed rewrites, checked against the item's answer set.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1826,7 +1826,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`written-cohesion`) in this situation [V-doc: map row].
 - **Use:** letters, reports, speeches, eulogies, wedding speeches.
-- **Pitfalls:** Transferring the learner's own letter and speech formulas [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Transferring the learner's own letter and speech formulas [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** genre writing; mastery is one accepted text per genre tested.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1834,7 +1834,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`online-tone-and-register`) in this situation [V-doc: map row].
 - **Use:** calming conflict, hostile comments.
-- **Pitfalls:** Answering hostility in kind; familiar forms to strangers [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Answering hostility in kind; familiar forms to strangers [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** typed de-escalation reply to a hostile comment. Observable criteria: no insult or sarcasm, acknowledges the poster's point, polite or neutral address, one de-escalating move (offer to continue privately, correct a fact neutrally); frontier model with a second-model cross-check.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1842,7 +1842,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · phrasing*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`reformulating`) in this situation [V-doc: map row].
 - **Use:** restructuring mid-sentence smoothly.
-- **Pitfalls:** Restarting the whole clause instead of repairing [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Restarting the whole clause instead of repairing [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** typed items that interrupt a sentence and ask the learner to restart it with ማለቴ or a reformulation marker and a grammatical new frame; **Talk scene** for the spoken version. Observable criteria: the repair marker, a complete clause after it, agreement intact. Fluency itself is not scored.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1850,7 +1850,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`register-switching`) in this situation [V-doc: map row].
 - **Use:** what accent, mixing and slang say about a speaker.
-- **Pitfalls:** Treating regional or mixed speech as wrong [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Treating regional or mixed speech as wrong [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** speaker-profile items; mastery is 80%.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1858,7 +1858,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`professional-writing-register`) in this situation [V-doc: map row].
 - **Use:** parliament, diplomacy, ceremony.
-- **Pitfalls:** Everyday words where Ge'ez-layer formal words are expected [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Everyday words where Ge'ez-layer formal words are expected [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** speech recognition and a formal address; mastery is an accepted address.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1866,7 +1866,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`explaining-cultural-references`) in this situation [V-doc: map row].
 - **Use:** between regions, faiths, generations, and Ethiopia and the diaspora.
-- **Pitfalls:** Assuming one faith, region or generation speaks for all [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Assuming one faith, region or generation speaks for all [I]. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** mediation scenarios; mastery is a balanced mediation.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
@@ -1874,7 +1874,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *C2 · register*
 - **Form:** No fixed form of its own: it uses the frames of its prerequisites (`regional-accents`) in this situation [V-doc: map row].
 - **Use:** regional words and forms in songs and regional media (Gojjam, Gondar, Wollo, rural northern Shewa) [V-doc: map].
-- **Pitfalls:** Register boundary: recognition only. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (verb before object, a connector before every clause) [V-doc: map contrast notes; I].
+- **Pitfalls:** Register boundary: recognition only. Familiar you to an elder or stranger where `polite-you-ersso` applies, or the wrong gender ending for the person addressed (`gender-in-verbs-and-address`); word-for-word transfer of the learner's own frame order (en, es, fr, pt-BR, zh-Hans: verb before object; all: a connector before every clause; hi is verb-final like Amharic) [V-doc: map contrast notes; I].
 - **Teach and prove:** recognition items (choose the standard equivalent of a regional form); mastery is four of five, on two days. ---
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: WP [V, secondary]; Leyu dialect datasets [V]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 

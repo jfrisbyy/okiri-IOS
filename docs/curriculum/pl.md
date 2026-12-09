@@ -349,7 +349,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `feelings-vocab` | vocabulary | Feelings and moods, many with a dative person | `dative-experiencer` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Forests, mountains, lakes, the sea, plants and animals | `locative-case-full` | CEFR |
 | `holidays-and-customs-vocab` | vocabulary | Wigilia and its customs, Easter, All Saints' Day, imieniny and the name-day wish, and what is expected of a guest at each | `days-months-seasons`, `food-drink-vocab` | CEFR; [I]; added 9 Dec 2026 |
-| `wiedziec-znac-umiec` | vocabulary | The three verbs English and Romance speakers merge into know: wiedzieć for a fact (with że, czy or a question word), znać for a person, place or thing (with the object form), umieć for a skill (with an infinitive), kept apart from móc for being able | `modal-verbs`, `accusative-singular` | SAD [I]; added 9 Dec 2026 (migration, STANDARD §3.3 `v-confusable-verbs`) *(judgement)* |
+| `wiedziec-znac-umiec` | vocabulary | The three verbs English and Romance speakers merge into know: wiedzieć for a fact (with że, czy or a question word), znać for a person, place or thing (with the object form), umieć for a skill (with an infinitive), kept apart from móc for being able | `modal-verbs`, `accusative-singular`, `genitive-of-negation` | SAD [I]; added 9 Dec 2026 (migration, STANDARD §3.3 `v-confusable-verbs`) *(judgement)* |
 | `nasal-vowel-variants` | pronunciation | How ą and ę sound before each kind of consonant, the final ą kept nasal (idą), and the everyday e for final ę accepted everywhere | `nasal-vowels` | DUN [I]; MAD [I] |
 | `consonant-clusters` | pronunciation | Long clusters (wszystko, pstrąg, chrząszcz) said without inserted vowels | `sibilant-series`, `voicing-assimilation` | DUN [I] |
 | `stress-exceptions-and-variation` | pronunciation | The careful stress: antepenultimate in past -liśmy and -liście, in the conditional singular and 3pl (-łbym, -łbyś, -łby, -liby) and in -yka and -ika loans (matematyka); fourth from the end in the conditional -libyśmy and -libyście; the everyday second-last stress accepted throughout | `penultimate-stress` | DUN [I]; PWN [I] |
@@ -800,6 +800,11 @@ status `owner`) at the migration to the shared standard, 9 December 2026:
     read 226 (61/46/45/33/24/17) with the pl recognition-only list. Outside this session's files.
 21. **Category of typing concepts** across languages (log 14): `typing-polish-diacritics` is
     pronunciation here (excluded from level-up), grammar in Greek; STANDARD.md does not settle it.
+22. **Category of `wiedziec-znac-umiec`** (post-migration check, reviewer C, `reviews/pl.md`):
+    placed as vocabulary, so mastery needs recognition and recall only, yet it carries a
+    complement-selection rule (clause, object or infinitive) and the genitive after *nie znać*,
+    which as grammar would need a productive use. Keep as vocabulary or move to grammar (the id
+    stays).
 
 ---
 
@@ -1075,7 +1080,7 @@ describing-people | Describing people | vocabulary | A2 | adjective-declension-s
 feelings-vocab | Feelings | vocabulary | A2 | dative-experiencer | cando.a2.vocabulary | Feelings and moods, many with a dative person
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | locative-case-full | cando.a2.vocabulary | Forests, mountains, lakes, the sea, plants and animals
 holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons, food-drink-vocab | cando.a2.vocabulary, cando.a2.interaction | Wigilia and its customs, Easter, All Saints' Day, imieniny and the name-day wish, and what is expected of a guest at each
-wiedziec-znac-umiec | Knowing: wiedzieć, znać, umieć | vocabulary | A2 | modal-verbs, accusative-singular | cando.a2.vocabulary, cando.a2.grammar | The three verbs English and Romance speakers merge into know: wiedzieć for a fact (with że, czy or a question word), znać for a person, place or thing (with the object form), umieć for a skill (with an infinitive), kept apart from móc for being able
+wiedziec-znac-umiec | Knowing: wiedzieć, znać, umieć | vocabulary | A2 | modal-verbs, accusative-singular, genitive-of-negation | cando.a2.vocabulary, cando.a2.grammar | The three verbs English and Romance speakers merge into know: wiedzieć for a fact (with że, czy or a question word), znać for a person, place or thing (with the object form), umieć for a skill (with an infinitive), kept apart from móc for being able
 nasal-vowel-variants | ą and ę in detail | pronunciation | A2 | nasal-vowels | cando.a2.phonology | How ą and ę sound before each kind of consonant, the final ą kept nasal (idą), and the everyday e for final ę accepted everywhere
 consonant-clusters | Consonant clusters | pronunciation | A2 | sibilant-series, voicing-assimilation | cando.a2.phonology | Long clusters (wszystko, pstrąg, chrząszcz) said without inserted vowels
 stress-exceptions-and-variation | Stress exceptions | pronunciation | A2 | penultimate-stress | cando.a2.phonology, cando.a2.listening | The careful stress: antepenultimate in past -liśmy and -liście, in the conditional singular and 3pl (-łbym, -łbyś, -łby, -liby) and in -yka and -ika loans (matematyka); fourth from the end in the conditional -libyśmy and -libyście; the everyday second-last stress accepted throughout

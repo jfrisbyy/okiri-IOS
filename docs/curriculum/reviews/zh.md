@@ -1,86 +1,126 @@
-# Chinese, Mandarin (zh): reviews, resolution and verdict
+```gate
+language: zh
+reviewer_a: workflow reviewA:zh 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:zh 2026-12-09 (pedagogy and completeness)
+independent: yes
+resolver: workflow resolver:zh 2026-12-09; migrated to STANDARD.md §2.6 by the session 8 migration agent 2026-12-09
+findings_a: 16
+findings_b: 14
+applied: 27
+rejected: 0
+owner: 3
+open: 0
+```
 
-**Status:** resolver pass, session 8 (languages B), 9 December 2026.
-**Files reviewed:** `docs/curriculum/zh.md` (the map) and `docs/curriculum/notes/zh.md` (the
-teaching notes), as written by the session 8 author (251 concepts, 19 added, 251 notes blocks).
-**Format:** `docs/curriculum/notes/README.md` §4. This is the interim format. `notes/README.md`
-says that `docs/languages/STANDARD.md` (session 7) now supersedes it. This review was checked
-against the interim format, and migrating to STANDARD.md is an open item.
+# Chinese, Mandarin (zh): reviews and disagreement log
 
-**Both reviewers were AI.** No native speaker of Mandarin, Chinese linguist or Chinese-language
-teacher checked the author's work, the reviews or the resolution, and none is promised. Reviewer
-A (linguistic accuracy) and Reviewer B (learning design and evidence) worked independently and
-did not see each other's findings. The resolver checked each finding on its merits. "Verified"
-below means checked against the resolver's own knowledge [I], against Okiri documents and code
-[V-doc], or at a source opened today [V]. The resolver re-downloaded `hsk30-grammar.csv` and
-`hsk30.csv` from https://github.com/ivankra/hsk30 and re-read the wordfreq README
-(https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md) today [V]. No reference
-grammar (Li & Thompson, Chao, Duanmu) was opened in any of the three passes, so every claim
-resting on them stays [I]. Every Chinese form in the two files, including the labels the
-resolver added, is [I].
+**Status:** resolver's file, session 8 (languages B), 9 December 2026, migrated the same day to
+the shared standard (`docs/languages/STANDARD.md` §2.6). Files reviewed and resolved:
+`docs/curriculum/zh.md` (the map: 251 concepts as reviewed, 257 after the resolver) and the
+interim `docs/curriculum/notes/zh.md` (251 blocks, then 257), whose pronunciation and frequency
+sections are now `docs/curriculum/phonology/zh.md` and `docs/curriculum/frequency/zh.md`.
+Changes made after the reviews are listed at the end ("Post-review changes (migration)").
+Counts: 30 findings (A 16, B 14); 27 applied (A15 and B10 with a part rejected and logged in D1),
+0 rejected outright, 3 ending as owner (B3, B7, B11); no blocker was raised.
 
----
+**Who reviewed.** Both reviewers and the resolver were AI. Reviewer A (linguistic accuracy) and
+Reviewer B (learning design and evidence) worked independently and did not see each other's
+findings. **No native speaker of Mandarin, Chinese linguist or Chinese-language teacher checked
+the author's work, the reviews or the resolution, and none is promised.** The resolver checked
+each finding on its merits. "Verified" means checked against the resolver's own knowledge [I],
+against Okiri documents and code [V-doc], or at a source opened that day [V]. Where the AI passes
+could not settle a point, it is logged below with status `owner` and added to the map's
+"Judgement calls to verify" (calls 12–23), not hidden.
 
-## 1. Reviewer A: linguistic accuracy
+**What each pass opened.** Reviewer A's reference inventory was HSK 3.0 (GF 0025-2021) through
+the `hsk30` dataset, downloaded by the reviewer [V]; phonology and usage from Duanmu 2007, Li &
+Thompson 1981 and Chao 1968 [I]. Reviewer B re-checked at the source: wordfreq data CC BY-SA 4.0
+and code Apache-2.0; the SUBTLEX and OpenSubtitles wording; FrequencyWords CC BY-SA 4.0 content
+and MIT code; hsk30, jieba and pkuseg MIT; OpenSLR 121 CC BY 4.0; CC-CEDICT and UD GSDSimp CC
+BY-SA 4.0 [V]; it confirmed `validate.py` OK at 251 and reproduced the wordfreq and
+FrequencyWords measurements. The resolver re-downloaded `hsk30-grammar.csv` and `hsk30.csv` from
+https://github.com/ivankra/hsk30 and re-read the wordfreq README today [V]. No reference grammar
+(Li & Thompson, Chao, Duanmu) was opened in any pass, so every claim resting on them stays [I].
 
-Reference inventory: HSK 3.0 (GF 0025-2021) through the `hsk30` dataset, downloaded by the
-reviewer [V]; phonology and usage from Duanmu 2007, Li & Thompson 1981 and Chao 1968 [I].
+**Reviewer A's other checks.** It sampled the HSK citations and found them correct (可以 L2,
+得 děi L4, 进行态 L1, 存现句 L2/L4, 离合词 L3, 竟然 L4, 居然/毕竟/倒是 L5, 将 L5, 一点儿也不 L3), and
+judged the tone values, the 21 initials, the three sibilant series, ü spelling, the 啊 variants,
+the 一/不 basics, 东西 dōngxi/dōngxī, 堂/表, 送钟/送终, the cross-strait pairs and the traditional
+forms correct. It found no invented sentences beyond A15. Its verdict: FAIL until A1–A8 are
+resolved (all eight were resolved; log D12).
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| A1 | major | 已经, 刚, 刚刚 and 刚才 appear nowhere in the map or the notes, though they are HSK level 2 time adverbs and words; 已经…了 is the main "already" frame and 刚 against 刚才 is a known learner error. G6, G8 and G16 are marked covered without them. | map; notes §1 |
-| A2 | major | G17 is marked covered, but none of the HSK paired coordination frames is present: 一边…一边 (level 1), 又…又, 一会儿…一会儿, 不是…就是 (level 3), 不是…而是 and 既…又/也 (level 4). | map; notes §1 |
-| A3 | major | Modality gaps: 可能 and 也许 (HSK level 2) appear only in B2 `hedging-and-nuance`; 愿意, 该 / 该…了, 敢 and 需要 are in no concept. | map `modal-obligation`, `hedging-and-nuance` |
-| A4 | major | `want-xiang-yao` says 不要 means "don't", lists 不要 for "I don't want to" as an error and sets "不想 for refusal of a wish" as mastery. 不要 + N, bare 不要 and 不要了 are the normal way to decline an object; 不想 + N means "not miss". | map row; notes block |
-| A5 | major | Native forms marked as errors: (a) `a-not-a-questions` flags 没 in place of 不, though V没V and V了没有 are standard past-event questions (and `guo-experience` already uses V过没有); (b) `negation-bu-mei` flags 没 + 了, though 没(有) + N + 了 "none left" is grammatical. | notes blocks; grading note 6 |
-| A6 | major | `complex-modifier-order` gives one fixed order and flags "demonstrative placed after the clause" as an error; clause-的 + 那 + MW + N is grammatical and frequent (restrictive against descriptive). | notes block |
-| A7 | major | Normalisation in notes §4.4 would corrupt counts: folding 着/著 after simplification merges 著 (著名, 显著) into 着; merging 哪儿 → 哪 confuses "where" with "which"; erhua words with their own meaning (头儿, 信儿) must not be merged. The same rule is in `docs/languages/zh.md` §E.3. | notes §4.4 items 3 and 5 |
-| A8 | major | The English aspiration note is backwards: English word-initial b d g are voiceless unaspirated, close to pinyin b d g; the "hear b as p" trap belongs to es, fr and pt-BR speakers. The map, the §2 block and §3 disagree. | map contrast notes; notes |
-| A9 | minor | Adjective reduplication (AA, AABB) is HSK level 2 but appears only at B2; 挺…的, 多(么)…啊 (level 1–2) and measure-word reduplication 个个/天天 (level 3) are absent. | map; notes §1 G26 |
-| A10 | minor | `yi-bu-tone-changes` omits the neutral 不/一 in A-not-A, V一V and potential complements; `third-tone-sandhi` flags "over-applying to 3 + neutral", though underlying-3 neutral syllables do trigger sandhi in doubled verbs and some words (想想, 小姐) but not kin terms (姐姐). | map; notes |
-| A11 | minor | Pinyin letters with unexpected values are not taught: ian/yan, the four values of e, the hidden vowels in iu/ui/un, ong/iong. | `script-pinyin-finals`, `script-pinyin-spelling-rules` |
-| A12 | minor | 零 for internal zeros is in no number concept; the 多 placement rule in `quantifiers-and-approximation` is garbled. | `numbers-time`, `big-numbers-wan-yi`, notes |
-| A13 | minor | Coverbs 对于, 关于, 对…来说, 按照/根据, 为/替 and 自从 are missing; `bi-comparison` lacks the 得 orders (比较句4); 差点儿 is absent. | map |
-| A14 | minor | `purpose-weile` says 为了 "never means 'because'", but 为(了) + NP before feeling and dispute verbs gives the cause. | notes block |
-| A15 | minor | Some "fixed formulas" are full clauses with a subject: 我没听清楚, 我考虑一下, 我不太同意, 请再说一遍, 有个问题, 认识你很高兴 (author open question 9). | map and notes, several rows |
-| A16 | minor | (a) `separable-verbs` flags 了 after the whole word, though sentence-final 结婚了 is fine; (b) the pt-BR x [ʃ] note contradicts itself across map, block and §3; (c) `modal-obligation` omits 不必. | notes blocks |
+## Reviewer A (linguistic accuracy)
 
-Reviewer A sampled the HSK citations and found them correct (可以 L2, 得 děi L4, 进行态 L1, 存现句
-L2/L4, 离合词 L3, 竟然 L4, 居然/毕竟/倒是 L5, 将 L5, 一点儿也不 L3), and judged the tone values, the
-21 initials, the three sibilant series, ü spelling, the 啊 variants, the 一/不 basics, 东西
-dōngxi/dōngxī, 堂/表, 送钟/送终, the cross-strait pairs and the traditional forms correct. It found
-no invented sentences beyond A15. Its verdict: FAIL until A1–A8 are resolved.
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | map; notes §1 (now the map's Completeness checklist) | major | 已经, 刚, 刚刚 and 刚才 appear nowhere in the map or the notes, though they are HSK level 2 time adverbs and words; 已经…了 is the main "already" frame and 刚 against 刚才 is a known learner error. G6, G8 and G16 are marked covered without them. | applied |
+| A2 | map, notes | map; notes §1 (now the map's Completeness checklist) | major | G17 is marked covered, but none of the HSK paired coordination frames is present: 一边…一边 (level 1), 又…又, 一会儿…一会儿, 不是…就是 (level 3), 不是…而是 and 既…又/也 (level 4). | applied |
+| A3 | map | map `modal-obligation`, `hedging-and-nuance` | major | Modality gaps: 可能 and 也许 (HSK level 2) appear only in B2 `hedging-and-nuance`; 愿意, 该 / 该…了, 敢 and 需要 are in no concept. | applied |
+| A4 | map, notes | map row; notes block | major | `want-xiang-yao` says 不要 means "don't", lists 不要 for "I don't want to" as an error and sets "不想 for refusal of a wish" as mastery. 不要 + N, bare 不要 and 不要了 are the normal way to decline an object; 不想 + N means "not miss". | applied |
+| A5 | notes | notes blocks; grading note 6 | major | Native forms marked as errors: (a) `a-not-a-questions` flags 没 in place of 不, though V没V and V了没有 are standard past-event questions (and `guo-experience` already uses V过没有); (b) `negation-bu-mei` flags 没 + 了, though 没(有) + N + 了 "none left" is grammatical. | applied |
+| A6 | notes | notes block | major | `complex-modifier-order` gives one fixed order and flags "demonstrative placed after the clause" as an error; clause-的 + 那 + MW + N is grammatical and frequent (restrictive against descriptive). | applied |
+| A7 | notes | `frequency/zh.md` Build (was notes §4.4) | major | Normalisation in notes §4.4 would corrupt counts: folding 着/著 after simplification merges 著 (著名, 显著) into 着; merging 哪儿 → 哪 confuses "where" with "which"; erhua words with their own meaning (头儿, 信儿) must not be merged. The same rule is in `docs/languages/zh.md` §E.3. | applied; residue owner (log D11) |
+| A8 | map, notes | map contrast notes; notes | major | The English aspiration note is backwards: English word-initial b d g are voiceless unaspirated, close to pinyin b d g; the "hear b as p" trap belongs to es, fr and pt-BR speakers. The map, the §2 block and §3 disagree. | applied |
+| A9 | map, notes | map; notes §1 (now the map's Completeness checklist) G26 | minor | Adjective reduplication (AA, AABB) is HSK level 2 but appears only at B2; 挺…的, 多(么)…啊 (level 1–2) and measure-word reduplication 个个/天天 (level 3) are absent. | applied; level load owner (log D3) |
+| A10 | map, notes | map; notes | minor | `yi-bu-tone-changes` omits the neutral 不/一 in A-not-A, V一V and potential complements; `third-tone-sandhi` flags "over-applying to 3 + neutral", though underlying-3 neutral syllables do trigger sandhi in doubled verbs and some words (想想, 小姐) but not kin terms (姐姐). | applied |
+| A11 | map, notes | `script-pinyin-finals`, `script-pinyin-spelling-rules` | minor | Pinyin letters with unexpected values are not taught: ian/yan, the four values of e, the hidden vowels in iu/ui/un, ong/iong. | applied |
+| A12 | notes | `numbers-time`, `big-numbers-wan-yi`, notes | minor | 零 for internal zeros is in no number concept; the 多 placement rule in `quantifiers-and-approximation` is garbled. | applied |
+| A13 | map | map | minor | Coverbs 对于, 关于, 对…来说, 按照/根据, 为/替 and 自从 are missing; `bi-comparison` lacks the 得 orders (比较句4); 差点儿 is absent. | applied |
+| A14 | notes | notes block | minor | `purpose-weile` says 为了 "never means 'because'", but 为(了) + NP before feeling and dispute verbs gives the cause. | applied |
+| A15 | map, notes | map and notes, several rows | minor | Some "fixed formulas" are full clauses with a subject: 我没听清楚, 我考虑一下, 我不太同意, 请再说一遍, 有个问题, 认识你很高兴 (author open question 9). | applied; part rejected (see log D1) |
+| A16 | notes | notes blocks | minor | (a) `separable-verbs` flags 了 after the whole word, though sentence-final 结婚了 is fine; (b) the pt-BR x [ʃ] note contradicts itself across map, block and §3; (c) `modal-obligation` omits 不必. | applied |
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| B1 | major | Teachable order is broken for location: `zai-location` (A1) defers localizers to A2, yet 在 with a common noun needs one; `directions-vocab` (A1) already teaches position words after the noun; HSK puts 方位名词 at level 1. | map; notes |
-| B2 | major | Spoken numbers, prices and dates are gated behind handwriting: `numbers-time` ← `script-first-characters` (mastery includes tracing) ← `script-basic-strokes`, and prerequisites are hard gates in the app (`ConceptSelector.isPrerequisiteBlocked`), so seven number-dependent concepts wait on tracing. | map; app code |
-| B3 | major | Mastery evidence is not stated in terms the engine proves (`MasteryRule`: two days, recognition and recall, productive use for grammar, both lesson and feed paths); 140 of 251 "Mastery:" lines have no count; several are unmeasurable; only about 15 name a feed item. | notes §2 |
-| B4 | major | Recognition-only concepts are not flagged for `productive = false`. `ConceptTaxonomy.recognitionOnlyIds` holds only two French ids, so at least ten zh concepts (e.g. `strong-language-awareness`, a counted C1 concept) can never be mastered. | notes; app code |
-| B5 | major | Pronunciation mastery requires production that no scorer can grade today (`third-tone-sandhi`, `neutral-tone`, `four-tones`), and these sit at the head of prerequisite chains. | notes |
-| B6 | major | Notes §4.6 misreads the wordfreq README: the README refuses CSV conversion even with header attribution, which is exactly the notes' fix. The SUBTLEX permission is "to distribute these wordlists in wordfreq", so its scope outside wordfreq is a counsel question, not settled. Every other licence claim re-checked correct. | notes §4.1, §4.6 |
-| B7 | major | Four Okiri documents name different Chinese frequency sources (notes §4, map character plan, readiness brief §2, `docs/curriculum/README.md`:182); the switch to an OpenSubtitles-derived list as primary is not logged as a decision and ignores the brief's "rights unclear" flag. | map; notes; brief; index |
-| B8 | minor | "A documented licence chain for every source" overstates wordfreq: only SUBTLEX and OpenSubtitles permissions are documented. | notes §4.1 |
-| B9 | minor | The reading gate is defined three ways; `non-latin-foundation.md` §2.4 (two passes, 10 known words, 9 of 10, time budget) should be quoted. | notes `script-reading-fluency`; map |
-| B10 | minor | Same as A15: 我没听清楚, 我考虑一下, 我不太同意, 请再说一遍 read as composed sentences; 不客气, 改天吧 and 认识你很高兴 are defensible set phrases. | map; notes |
-| B11 | minor | Placements depart from cited HSK levels without a *(judgement)* note: 存现句1 is level 2 but the concept is B1; 要不是 (HSK 7–9) is produced at B2; 最 and 常常 (level 1) arrive only at A2. | map; notes |
-| B12 | minor | R3 code-switching is covered only by letter words; Chinese–English mixing in speech and Mandarin–Cantonese/Hokkien switching are absent. | notes §1 R3 |
-| B13 | minor | Measurement wording: the 81.8M tokens are the sum of the 50k list, not the corpus; "130 English tokens" is 130 non-Han (124 Latin); the blend mixes two segmentations while §4.3 claims consistency. | notes §4.2, §4.3 |
-| B14 | minor | `simple-online-posts` (A1) demands a typed post but does not require `script-pinyin-typing`. | map |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map, notes | map; notes | major | Teachable order is broken for location: `zai-location` (A1) defers localizers to A2, yet 在 with a common noun needs one; `directions-vocab` (A1) already teaches position words after the noun; HSK puts 方位名词 at level 1. | applied |
+| B2 | map, app code | map; app code | major | Spoken numbers, prices and dates are gated behind handwriting: `numbers-time` ← `script-first-characters` (mastery includes tracing) ← `script-basic-strokes`, and prerequisites are hard gates in the app (`ConceptSelector.isPrerequisiteBlocked`), so seven number-dependent concepts wait on tracing. | applied; owner confirms (log D5) |
+| B3 | notes | notes (all entries) | major | Mastery evidence is not stated in terms the engine proves (`MasteryRule`: two days, recognition and recall, productive use for grammar, both lesson and feed paths); 140 of 251 "Mastery:" lines have no count; several are unmeasurable; only about 15 name a feed item. | owner (log D6) |
+| B4 | notes, app code | notes; app code | major | Recognition-only concepts are not flagged for `productive = false`. `ConceptTaxonomy.recognitionOnlyIds` holds only two French ids, so at least ten zh concepts (e.g. `strong-language-awareness`, a counted C1 concept) can never be mastered. | applied; residue owner (log D7) |
+| B5 | notes | notes | major | Pronunciation mastery requires production that no scorer can grade today (`third-tone-sandhi`, `neutral-tone`, `four-tones`), and these sit at the head of prerequisite chains. | applied |
+| B6 | notes | `frequency/zh.md` (was `frequency/zh.md` (was notes §4.1), §4.6) | major | Notes §4.6 misreads the wordfreq README: the README refuses CSV conversion even with header attribution, which is exactly the notes' fix. The SUBTLEX permission is "to distribute these wordlists in wordfreq", so its scope outside wordfreq is a counsel question, not settled. Every other licence claim re-checked correct. | applied |
+| B7 | map, notes, brief, index | map; notes; brief; index | major | Four Okiri documents name different Chinese frequency sources (notes §4, map character plan, readiness brief §2, `docs/curriculum/README.md`:182); the switch to an OpenSubtitles-derived list as primary is not logged as a decision and ignores the brief's "rights unclear" flag. | owner (log D8) |
+| B8 | notes | `frequency/zh.md` (was notes §4.1) | minor | "A documented licence chain for every source" overstates wordfreq: only SUBTLEX and OpenSubtitles permissions are documented. | applied |
+| B9 | map, notes | notes `script-reading-fluency`; map | minor | The reading gate is defined three ways; `non-latin-foundation.md` §2.4 (two passes, 10 known words, 9 of 10, time budget) should be quoted. | applied |
+| B10 | map, notes | map; notes | minor | Same as A15: 我没听清楚, 我考虑一下, 我不太同意, 请再说一遍 read as composed sentences; 不客气, 改天吧 and 认识你很高兴 are defensible set phrases. | applied; part rejected (see log D1) |
+| B11 | map, notes | map; notes | minor | Placements depart from cited HSK levels without a *(judgement)* note: 存现句1 is level 2 but the concept is B1; 要不是 (HSK 7–9) is produced at B2; 最 and 常常 (level 1) arrive only at A2. | owner (log D9) |
+| B12 | notes | notes §1 (now the map's Completeness checklist) R3 | minor | R3 code-switching is covered only by letter words; Chinese–English mixing in speech and Mandarin–Cantonese/Hokkien switching are absent. | applied |
+| B13 | notes | `frequency/zh.md` (was notes §4.2, §4.3) | minor | Measurement wording: the 81.8M tokens are the sum of the 50k list, not the corpus; "130 English tokens" is 130 non-Han (124 Latin); the blend mixes two segmentations while §4.3 claims consistency. | applied |
+| B14 | map | map | minor | `simple-online-posts` (A1) demands a typed post but does not require `script-pinyin-typing`. | applied |
 
-Reviewer B confirmed: `validate.py` OK at 251; exactly one notes block per id with matching
-level and category; the §1 claims hold on spot-checks; every HSK level cited for the 19 additions
-matches `hsk30-grammar.csv`; the wordfreq and FrequencyWords measurements reproduce exactly; the
-[V] tags are honest. It re-checked at the source: wordfreq data CC BY-SA 4.0 and code Apache-2.0;
-the SUBTLEX and OpenSubtitles wording; FrequencyWords CC BY-SA 4.0 content and MIT code; hsk30,
-jieba and pkuseg MIT; OpenSLR 121 CC BY 4.0; CC-CEDICT and UD GSDSimp CC BY-SA 4.0. Its verdict:
-hold PASS until B1–B7 are resolved or logged as open owner items.
+Reviewer B's verdict: hold PASS until B1–B7 are resolved or logged as owner items (log D12).
 
----
+## Disagreement log
 
-## 3. Resolution table
+Every point where the reviewers' findings overlapped or interacted, every finding the resolver
+did not take exactly as proposed, every correction the resolver made to a reviewer's evidence,
+and every item the interim file left open. The two reviewers did not contradict each other on
+any point. Status `owner` rows are also judgement calls in the map (the call number is given);
+no row is `open`.
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Formula boundary (A15, B10; author open question 9) | Strip every subject-bearing formula, including 有个问题, and reduce 认识你很高兴 to a chunk | Strip 我没听清楚, 我考虑一下, 我不太同意, 请再说一遍; 不客气, 改天吧 and 认识你很高兴 are defensible | Subject pronouns removed; subjectless chunks (有个问题, 改天吧, 不太方便) kept; the greeting given as the frame 认识 + 你/您 + 很高兴 | *(judgement)*: a subjectless chunk with no open slot is a label under the no-invented-sentences rule; ruling recorded in notes, Open questions item 9 | resolved |
+| D2 | Where possibility lives (A3; B2 `hedging-and-nuance`) | 可能 and 也许 are A2 modals; the author had them only as B2 hedges | No finding | Both kept: possibility at A2 (`possibility-and-willingness`), softening at B2 | Different functions, both attested at their levels (HSK rows 49, 67 [V]) | resolved |
+| D3 | New concept or re-description (A9) | Re-describe `adjective-predicates-hen` or add a concept | No finding (the author's open question 2 worried about A2 size) | A new A2 concept, `adjective-reduplication-and-degree`, listed as a candidate to move to B1 if A2 is too heavy | Keeps the A1 concept small; whether A2 (64) stalls is settled by learner pacing data (map call 12; former O8) | owner |
+| D4 | Re-level or fold (B1) | No finding | Re-level `localizers-shang-li` to A1, or fold N + 上/里 into `zai-location` | Re-levelled to A1, id unchanged | The localizer is its own pattern and HSK level 1 (row 1 [V]) | resolved |
+| D5 | Removing a prerequisite (B2) | No finding | Remove `numbers-time` ← `script-first-characters` (or log for the owner) | Removed, logged | The interim rule said "add prerequisites" only; the owner confirms that removing a blocking prerequisite is acceptable (map call 14; former O7) | owner |
+| D6 | Mastery evidence per block (B3) | No finding | Rewrite every Teach-and-test line with three items and a feed proof | One profile table (notes, Conventions) plus a profile on every entry, and bespoke rewrites for the unmeasurable criteria B named | Every entry is provable through its profile; per-concept thresholds beyond the defaults and the F0 tone scorer are for the owner and data (map call 15; former O9) | owner |
+| D7 | Engine list for recognition-only ids (B4) | No finding | Name the ids and ask the owner | The ten ids named in the map (grading note 1) and the notes (Open questions item 1) | The fix that makes them masterable is a Swift change outside the curriculum documents (map call 16; former O1) | owner |
+| D8 | Frequency source (B7) | No finding | Log the switch as an owner decision and make the documents agree | Logged; map, notes and `frequency/zh.md` agree; brief and index flagged | The interim source passes the licence rule (`frequency/zh.md`), but the switch from the brief's plan is the owner's call (map call 17; former O2) | owner |
+| D9 | Existential sentences level (B11) | No finding | Split 存现句1 into A2 recognition | Kept at B1 for production with a judgement note on A2 recognition | To avoid growing A2; settled by learner data or an owner preference on A2 size (map call 13) | owner |
+| D10 | Reviewer A's HSK levels (A2, A13) | 又…又 at level 3; the A13 coverbs at levels 2–3 | No finding | The map and notes cite 又……又 at level 2 (row 94) and 对于, 关于, 替, 根据 at level 4 (rows 225–228) | The resolver's download [V]; A's substance is unaffected | resolved |
+| D11 | Normalisation in the brief (A7) | Flag `docs/languages/zh.md` §E.3 to its owner | No finding | The notes (now `frequency/zh.md`) are fixed; the brief is outside this session | Settled when the brief's owner changes §E.3 (map call 18; former O4) | owner |
+| D12 | Verdict conditions | FAIL until A1–A8 are resolved | Hold PASS until B1–B7 are resolved or logged as owner items | A1–A8 fixed in the files; B1–B3, B5, B6 fixed; B4 and B7 fixed in the files with owner residues (D7, D8) | Interim verdict PASS WITH OPEN ITEMS; no blocker was raised | resolved |
+| D13 | [I] claims no reviewer could check | No reference grammar opened | No reference grammar opened | Listed: the clause–demonstrative reading, the 3 + neutral sandhi list, 差点儿没, 又…又 polarity, regional kinship terms, the taboo list | Settled by opening Li & Thompson, Chao and Duanmu, or a reviewed teaching grammar, and re-tagging (map call 19; former O10) | owner |
+| D14 | Stale index counts (former O3) | No finding | No finding (raised by the resolver) | `docs/curriculum/README.md` still says 232 concepts; it should read 257 (71/64/51/32/23/16) | The index is outside this session's files (map call 20) | owner |
+| D15 | Counsel questions (B6, B7; former O5) | No finding | SUBTLEX permission scope; FrequencyWords upstream | Logged; nothing derived from wordfreq is bundled until answered | Legal questions for counsel: jieba wordlist provenance, SUBTLEX scope, OpenSubtitles upstream, "substantial portion" (map call 21) | owner |
+| D16 | Terms not read (former O6) | No finding | No finding (author: Leipzig blocked; WenetSpeech form unread) | Neither source is used until a person reads the terms | Automated clients could not read them (map call 22) | owner |
+| D17 | Migration to STANDARD.md (former O11) | No finding | No finding | Done 9 Dec 2026: five files per the standard; see Post-review changes | The migration-written content (coverage block, new Pitfalls, Use and Sources fields, phonology tables and minimal pairs, frequency pin and bands) was seen by neither reviewer; a later pass or the owner checks it (map call 23) | owner |
+| D18 | No native review (former O12) | No finding | No finding | Stated in every file; every Chinese label is [I] | A standing condition of the standard (AI only), not a decision to make | resolved |
+
+## Resolution detail (resolver, 9 Dec 2026)
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -131,33 +171,70 @@ hold PASS until B1–B7 are resolved or logged as open owner items.
 - No added label is a sentence: the additions are particles, frames with placeholders, number
   phrases and single citation forms.
 
----
+**Checks after the resolution** [V computed, 9 Dec 2026]: `validate.py` passes with 257 concepts
+(A1 71, A2 64, B1 51, B2 32, C1 23, C2 16); the notes had one block per map id with matching level
+and category; no id was renamed or removed; one id was re-levelled with a dated note
+(`localizers-shang-li`); six ids were added; one prerequisite was removed and one added; no added
+label is a sentence.
 
-## 4. Disagreement log
+## Post-review changes (migration)
 
-The two reviewers did not contradict each other on any point. The entries cover where their
-findings interact, every point where the resolver did not take a finding exactly as proposed,
-and the corrections the resolver made to a reviewer's evidence.
+Made at the migration to `docs/languages/STANDARD.md` on 9 December 2026 by the session 8
+migration agent. **Neither reviewer saw these.** The interim verdict was PASS WITH OPEN ITEMS
+with no blocker, so no blocker had to be resolved; nothing below reverses a reviewed decision.
+No concept was added, renamed, removed or re-levelled: every universal domain of STANDARD §3.3
+already had a concept or a true `n/a`.
 
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | Formula boundary (A15, B10; author open question 9) | A: strip every subject-bearing formula, including 有个问题, and reduce 认识你很高兴 to a chunk. B: strip 我没听清楚, 我考虑一下, 我不太同意, 请再说一遍; 不客气, 改天吧 and 认识你很高兴 are defensible. Resolver: subject pronouns removed; subjectless chunks (有个问题, 改天吧, 不太方便) kept; the greeting given as the frame 认识 + 你/您 + 很高兴. | **Settled** *(judgement)*, ruling recorded in notes §5 item 9. |
-| D2 | Where possibility lives (A3 and the B2 `hedging-and-nuance`) | A: 可能 and 也许 are A2 modals. The author had them only as B2 hedges. | Both kept: possibility at A2 (`possibility-and-willingness`), softening at B2. **Settled.** |
-| D3 | New concept or re-description (A9) | A offered either a re-description of `adjective-predicates-hen` or a new concept. Author's open question 2 worried about A2 size. Resolver: a new A2 concept, so the A1 concept stays small, and it is listed as a candidate to move to B1 if A2 is too heavy. | **Open:** settled by learner data on whether A2 (now 64) stalls. |
-| D4 | Re-level or fold (B1) | B offered re-levelling `localizers-shang-li` to A1, or folding N + 上/里 into `zai-location`. Resolver: re-level. | **Settled.** The localizer is its own pattern and HSK level 1. |
-| D5 | Removing a prerequisite (B2) | The standard lists "add prerequisites" and does not mention removing one. B asked for the removal (or an owner log). Resolver: removed, logged in notes §5 item 11, as the ko resolver did (`reviews/ko.md` D6). | **Settled** *(judgement)*, flagged for the owner. |
-| D6 | Mastery evidence per block (B3) | B: rewrite every Teach-and-test line with three items and a feed proof. Resolver: one profile table plus a profile line on every block, and bespoke rewrites for the unmeasurable criteria B named. | **Partly settled.** **Open:** per-concept thresholds beyond the defaults, tuned with data. |
-| D7 | Engine list for recognition-only ids (B4) | B: name the ids and ask the owner. The docs now do so. The fix that makes them masterable is a Swift change. | **Open:** settled when the ten ids are on the engine's recognition-only list (out of scope here). |
-| D8 | Frequency source (B7) | B: log the switch as an owner decision and make the documents agree. Resolver: logged, map and notes agree, brief and index flagged. | **Open:** owner decision; then `docs/languages/zh.md` §2 and `docs/curriculum/README.md` follow. |
-| D9 | Existential sentences level (B11) | B offered splitting 存现句1 into A2 recognition. Resolver: kept at B1 for production with a judgement note on A2 recognition, to avoid growing A2. | **Open:** settled by learner data or an owner preference on A2 size. |
-| D10 | Reviewer A's HSK levels | A cited 又…又 at level 3 and the A13 coverbs at "levels 2–3". The resolver's download shows 又……又 at level 2 (row 94, 固定格式) as well as level 3 (row 193), and 对于, 关于, 替, 根据 at level 4 (rows 225–228). | **Settled:** the map and notes cite the levels as found; A's substance is unaffected. |
-| D11 | Normalisation in the brief (A7) | A asked to flag `docs/languages/zh.md` §E.3 to its owner. The notes are fixed; the brief is outside this session. | **Open:** settled when the brief's owner changes §E.3. |
-| D12 | Verdict conditions | A: FAIL until A1–A8 are resolved. B: hold PASS until B1–B7 are resolved or logged as open owner items. | A1–A8 are fixed in the two files. B1–B3, B5, B6 are fixed; B4 and B7 are fixed in the files and logged as owner items for what lies outside them. **Settled** as PASS WITH OPEN ITEMS. |
-| D13 | [I] claims no reviewer could check | Neither reviewer opened a reference grammar. Unverified: the restrictive/descriptive reading of clause–demonstrative order, the 3 + neutral sandhi word list, the 差点儿没 reading, the polarity of 又…又, the regional kinship terms and the taboo list. | **Open:** settled by opening Li & Thompson, Chao and Duanmu, or a reviewed teaching grammar, and re-tagging. |
+1. **Map: `## Completeness checklist`** with the ```` ```coverage ```` block before the
+   implementation list: one row for each of the 65 domains; one `n/a` (`g-case-system`: no case
+   morphology); no `late:` row (every domain's first concept is at or below its latest level);
+   domains Mandarin realises differently (no articles, no tense, no mood inflection, no
+   pluperfect, no future perfect, no tense agreement, no irregular verbs) are mapped to the
+   concepts that do the work, with the difference stated; one `shared:` row
+   (`question-intonation`, n/a: questions are marked by particles); seven `specific` rows for the
+   38 concepts no domain names. The interim completeness tables (G1–G30, P/V/R/S, the
+   Chinese-specific list) moved under it. Judgement calls 12–23 added (the former open items and
+   this migration). A migration paragraph added to the map header; pointers to
+   `phonology/zh.md` and `frequency/zh.md` replace the old "notes §4/§5" references.
+2. **Notes reformatted to the five standard fields** (`notes/zh.md`). Existing text was moved,
+   not reworded: Form → Form; Meaning and use → Use; Typical errors / Errors to expect →
+   Pitfalls; Teach and test (plus Scoring for pronunciation) → Teach and prove; vocabulary Scope,
+   Size and band and Each entry carries → Form; phrasing and register Frames by label → Form and
+   Situation + Register boundary → Use. **New text:** the Pitfalls of the 56 vocabulary and 66
+   phrasing and register entries (the interim blocks had no errors field for them), the Use of the
+   36 pronunciation entries, the Use of the vocabulary entries (the map description with its
+   can-dos) and every Sources line (the map row's source cell with its tags, HSK citations, the
+   review marker, plus [I] for the entry itself). All new text is [I] and follows the
+   no-invented-sentences rule (labels and single forms only).
+3. **Phonology file** (`phonology/zh.md`, from interim notes §3 and the 36 pronunciation blocks).
+   New: IPA consonant, vowel and tone tables checked against Wikipedia, "Standard Chinese
+   phonology", read today, which adapts them from Lee & Zee (2003, JIPA), Duanmu and Lin [V,
+   secondary; the primaries were not opened]; the Varieties section as a section; a **Minimal
+   pairs** line for every pronunciation concept (single words or labels [I]; script concepts that
+   are not sound contrasts say so); speech-technology lines on numbers, letter words, variety and
+   erhua, each "not measured". **One wording made precise:** the inventory gives the e value in
+   ei/ie/üe as [e] (also described as [ɛ]), where the reviewed notes say [ɛ] in ie and üe and [e]
+   in ei; both are in the literature and the entry keeps the reviewed wording.
+4. **Frequency file** (`frequency/zh.md`, from interim notes §4). The CC BY-SA 4.0 legal code and
+   the wordfreq and FrequencyWords READMEs were read again today [V]. The interim primary
+   (wordfreq blended with FrequencyWords, both CC-BY-SA-4.0) passes the licence rule and stays the
+   gate's primary; the caption pool remains the long-term primary as the brief says. New: the
+   version pin (wheel and data-file sha256, FrequencyWords file sha256) [V computed]; band edges
+   [300, 600, 1,500, 3,000, 5,500, 8,500, 11,000] (the map's targets plus an A1 sub-band, not the
+   D5 defaults) *(judgement)*; the per-concept band mapping [I]; the standard source table. **One
+   correction:** the interim notes tagged CC BY-SA 4.0's "reasonable manner" attribution clause
+   [I]; it is now quoted from §3(a)(2) of the legal code read today [V].
+5. **This file** rewritten to the standard tables: every finding kept with its severity and
+   text; outcomes mapped (accepted → applied; partly → applied with the rejected part logged
+   (A15, B10) or owner with a log row (B3, B7, B11)); every former open item (O1–O12) made an
+   `owner` row or, where nothing is left to decide, a `resolved` row (D18) — the migration item
+   itself (O11) is done, with its unreviewed content as an `owner` row (D17).
 
----
+## Interim verdict (before the migration)
 
-## 5. Verdict
+Kept as written by the resolver. After the migration every open item below is an `owner` row in the
+disagreement log (O1 = D7, O2 = D8, O3 = D14, O4 = D11, O5 = D15, O6 = D16, O7 = D5, O8 = D3 and
+D9, O9 = D6, O10 = D13, O11 = D17) or a `resolved` row (O12 = D18); the gate counts `open: 0`.
 
 **PASS WITH OPEN ITEMS.**
 

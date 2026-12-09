@@ -630,10 +630,11 @@ minimal-pair family is taught by word and phrase.
   da/ɗa and dan/ɗan are tested in listening [V-doc: map row].
 - **Pitfalls:** All six native languages lack implosives and replace ɓ ɗ with plain b d, which
   changes words; hi: ɗ is not the retroflex ड; Nigerian learners with Yoruba or Igbo as first
-  language also lack them [V-doc: map contrast notes; I].
+  language also lack most of them [V-doc: map contrast notes; I].
 - **Teach and prove:** hi learners: ɗ is not retroflex; mirror and audio; listening first. Minimal
-  pairs: pinned plain/hooked pairs *da*/*ɗa* (and, with / son) and *dan*/*ɗan* [I] (verify at a
-  dictionary page); further word-initial pairs from the verified lexicon. Scoring: scored (the
+  pairs: pinned plain/hooked pair *da*/*ɗa* (and, with / son) [I] (verify at a dictionary page);
+  *dan*/*ɗan* is not a confirmed pair (no separate *dan* is glossed; see `phonology/ha.md`);
+  further word-initial pairs from the verified lexicon. Scoring: scored (the
   alignment model writes ɓ ɗ as separate letters; map). Full entry in
   `docs/curriculum/phonology/ha.md`.
 - **Sources:** Map row [V-doc: `docs/curriculum/ha.md`]: Wiki [V, secondary]; New00 [I]; map example
@@ -647,8 +648,8 @@ minimal-pair family is taught by word and phrase.
   and s; ƙ is the most frequent hooked letter in text; pinned plain/hooked pairs such as kasa/ƙasa
   and kafa/ƙafa are tested in listening [V-doc: map row].
 - **Pitfalls:** All six lack ejectives: ƙ becomes k and ts becomes s or [ts], which changes words
-  (the pinned pairs); zh-Hans: pinyin c and ts letter values mislead; hi: aspirated stops are not
-  ejectives [V-doc: map contrast notes and old notes §3; I].
+  (the pinned pairs); zh-Hans: pinyin c [tsʰ] and z [ts] mislead for Hausa ts (an ejective) and
+  c [tʃ]; hi: aspirated stops are not ejectives [V-doc: map contrast notes and old notes §3; I].
 - **Teach and prove:** all six lack ejectives; listening, then production with feedback. Minimal
   pairs: pinned plain/hooked pairs *kasa*/*ƙasa* (fail / land) and *kafa*/*ƙafa* (establish / foot)
   [I: AI reviewer A, confirmed by the resolver from memory; verify at a dictionary page]; these
@@ -678,7 +679,8 @@ minimal-pair family is taught by word and phrase.
   ky, the apostrophe for the glottal stop inside words (as in a'a, the word for no; unwritten at the
   start of a word), spelling a name aloud, and reading short written text aloud letter by letter
   [V-doc: map row].
-- **Pitfalls:** zh-Hans: pinyin values of c, q, x, z mislead (Hausa c is [tʃ]); en: reads c as [k]
+- **Pitfalls:** zh-Hans: pinyin values of c and z mislead (Hausa c is [tʃ], z is [z]; q and x are
+  not Boko letters); en: reads c as [k]
   and j as English j (close enough); all: treat the apostrophe as punctuation, drop the hooks when
   spelling aloud, and expect the spelling to show tone and length [V-doc: map contrast notes; I].
 - **Teach and prove:** spell a name aloud; read short written text aloud letter by letter (P5
@@ -1442,8 +1444,9 @@ minimal-pair family is taught by word and phrase.
   geminates as single consonants; all: fail to recognise s/sh, t/c, z/j, d/j alternants of the same
   word in plurals and grade forms [I].
 - **Teach and prove:** listening first; alternations recognised when meeting plurals and grade
-  forms. Minimal pairs: k/kw and g/gw initial pairs; singleton/geminate medial pairs from the
-  verified lexicon. Scoring: transcript-only; the digraphs are spelled, so transcript evidence is
+  forms. Minimal pairs: the near-minimal set /kʲʼaːɽa/, /kʼaːɽaː/, /kʷʼaːɽaː/ [V, secondary:
+  Wikipedia, citing Schuh and Yalwa 1999] (see `phonology/ha.md`); k/kw and g/gw initial pairs and
+  singleton/geminate medial pairs from the verified lexicon. Scoring: transcript-only; the digraphs are spelled, so transcript evidence is
   meaningful. Full entry in `docs/curriculum/phonology/ha.md`.
 - **Sources:** Map row [V-doc: `docs/curriculum/ha.md`]: New00 [I] (verify); map example forms:
   *fy*, *gw*, *kw*, *ƙw*, *ky* [V-doc: map pronunciation notes]; interim notes block (9 Dec 2026),

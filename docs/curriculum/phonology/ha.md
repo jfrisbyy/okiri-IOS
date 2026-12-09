@@ -33,7 +33,7 @@ any of this. Claims are [I] unless tagged.
 consonant phonemes depending on the speaker"). Spelling in brackets where it differs from the IPA
 symbol (spelling: map and Wiki [V, secondary]).
 
-| | Labial | Alveolar | Post-alveolar | Velar, palatalised | Velar, plain | Velar, labialised | Glottal |
+| | Labial | Alveolar | Post-alveolar | Palatal / velar, palatalised | Velar, plain | Velar, labialised | Glottal |
 |---|---|---|---|---|---|---|---|
 | Nasal | m | n | | | | | |
 | Plosive/affricate, voiceless | | t | tʃ ⟨c⟩ | kʲ ⟨ky⟩ | k | kʷ ⟨kw⟩ | ʔ ⟨'⟩ |
@@ -42,8 +42,8 @@ symbol (spelling: map and Wiki [V, secondary]).
 | Implosive | ɓ ⟨ɓ⟩ | ɗ ⟨ɗ⟩ | | | | | |
 | Fricative, voiceless | ɸ ~ f ~ p ⟨f⟩ | s | ʃ ⟨sh⟩ | | | | h |
 | Fricative, voiced | | z | | | | | |
-| Approximant | | l | j ⟨y⟩ | | | w | |
-| Approximant, creaky | | | j̰ ⟨'y, ƴ⟩ | | | | |
+| Approximant | | l | | j ⟨y⟩ | | w | |
+| Approximant, creaky | | | | j̰ ⟨'y, ƴ⟩ | | | |
 | Vibrant | | r (apical tap or trill) | ɽ (retroflex flap; both spelled ⟨r⟩) | | | | |
 
 Notes:
@@ -199,9 +199,13 @@ One entry per pronunciation concept of the map (20), in map order.
   listening first.
 - **Common errors:** All six native languages lack implosives and replace ɓ ɗ with plain b d, which
   changes words; hi: ɗ is not the retroflex ड; Nigerian learners with Yoruba or Igbo as first
-  language also lack them [V-doc: map contrast notes; I].
-- **Minimal pairs:** pinned plain/hooked pairs *da*/*ɗa* (and, with / son) and *dan*/*ɗan* [I]
-  (verify at a dictionary page); further word-initial pairs from the verified lexicon.
+  language also lack most of them [V-doc: map contrast notes; I].
+- **Minimal pairs:** pinned plain/hooked pair *da*/*ɗa* (and, with / son) [I] (verify at a
+  dictionary page; a hook pair in spelling, which may also differ in tone and length). *dan*/*ɗan*
+  is **not a confirmed pair**: no gloss is given for a separate word *dan*, and plain *dan* may be
+  only the hookless spelling of *ɗan* (4,844 plain against 1,170 hooked in FineWeb-2 [V computed])
+  or a spelling of *don*; it stays a label until a dictionary page is read (reviews/ha.md, C6).
+  Further word-initial pairs from the verified lexicon.
 - **Scoring:** scored (the alignment model writes ɓ ɗ as separate letters; map). (owner decision D8:
   pronunciation is not counted for level-up; transcript matching cannot see tone or length, see
   Speech technology notes).
@@ -214,11 +218,13 @@ One entry per pronunciation concept of the map (20), in map order.
 - **Target:** ƙ against k; ts against s. Teaching: all six lack ejectives; listening, then
   production with feedback.
 - **Common errors:** All six lack ejectives: ƙ becomes k and ts becomes s or [ts], which changes
-  words (the pinned pairs); zh-Hans: pinyin c and ts letter values mislead; hi: aspirated stops are
-  not ejectives [V-doc: map contrast notes and old notes §3; I].
+  words (the pinned pairs); zh-Hans: pinyin c [tsʰ] and z [ts] mislead for Hausa ts (an ejective)
+  and c [tʃ]; hi: aspirated stops are not ejectives [V-doc: map contrast notes and old notes §3;
+  I].
 - **Minimal pairs:** pinned plain/hooked pairs *kasa*/*ƙasa* (fail / land) and *kafa*/*ƙafa*
   (establish / foot) [I: AI reviewer A, confirmed by the resolver from memory; verify at a
-  dictionary page]; these drive the grading rule in map note 2.
+  dictionary page; pairs in spelling, which may also differ in tone and length]; these drive the
+  grading rule in map note 2.
 - **Scoring:** scored as for implosives. (owner decision D8: pronunciation is not counted for
   level-up; transcript matching cannot see tone or length, see Speech technology notes).
 - **Sources:** Map row [V-doc: `docs/curriculum/ha.md`]: New00 [I]; map example forms: *ƙasa*,
@@ -243,7 +249,8 @@ One entry per pronunciation concept of the map (20), in map order.
   the glottal stop inside words (*a'a*), unwritten at word start [I]. Teaching: spell a name aloud;
   read short written text aloud letter by letter (P5 reading aloud; transcript-scored); zh-Hans:
   pinyin letter values mislead (c, ts).
-- **Common errors:** zh-Hans: pinyin values of c, q, x, z mislead (Hausa c is [tʃ]); en: reads c as
+- **Common errors:** zh-Hans: pinyin values of c and z mislead (Hausa c is [tʃ], z is [z]; q and x
+  are not Boko letters); en: reads c as
   [k] and j as English j (close enough); all: treat the apostrophe as punctuation, drop the hooks
   when spelling aloud, and expect the spelling to show tone and length [V-doc: map contrast notes;
   I].
@@ -334,8 +341,10 @@ One entry per pronunciation concept of the map (20), in map order.
 - **Common errors:** All: drop the w or y of kw, gw, ky, ƙw (k/kw initial pairs); en, es, fr: say
   geminates as single consonants; all: fail to recognise s/sh, t/c, z/j, d/j alternants of the same
   word in plurals and grade forms [I].
-- **Minimal pairs:** k/kw and g/gw initial pairs; singleton/geminate medial pairs from the verified
-  lexicon.
+- **Minimal pairs:** the near-minimal set /kʲʼaːɽa/ 'grass', /kʼaːɽaː/ 'to increase',
+  /kʷʼaːɽaː/ 'shea-nuts' (final length also differs) [V, secondary: Wiki-phon, citing Schuh and
+  Yalwa 1999 p. 91]; further k/kw and g/gw initial pairs and singleton/geminate medial pairs from
+  the verified lexicon.
 - **Scoring:** transcript-only; the digraphs are spelled, so transcript evidence is meaningful.
   (owner decision D8: pronunciation is not counted for level-up; transcript matching cannot see tone
   or length, see Speech technology notes).

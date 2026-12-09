@@ -24,9 +24,9 @@ the reviewers did not see** (below).
 
 **Change at the migration: the primary source.** The interim plan made **FineWeb-2 `kea_Latn`
 (ODC-By 1.0)** the primary source of the bundled rank table and kept FLEURS server-side (review
-B1, route (a)). STANDARD §2.4 allows only CC0-1.0, CC-BY-4.0, CC-BY-3.0, CC-BY-SA-4.0,
-CC-BY-SA-3.0, ODbL-1.0, PDDL-1.0, MIT, Apache-2.0, public-domain or okiri-own as the primary
-licence; **ODC-By 1.0 is not in that set**, so FineWeb-2 cannot be the primary. The clearing
+B1, route (a)). STANDARD §2.4 lists CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, ODbL-1.0, PDDL-1.0, MIT, Apache-2.0,
+public-domain and okiri-own as the allowed primary licences (the acceptance suite also accepts
+CC-BY-3.0 and CC-BY-SA-3.0); **ODC-By 1.0 is not in that set**, so FineWeb-2 cannot be the primary. The clearing
 choice is the **FLORES-200 `kea_Latn` text, counted through the FLEURS `kea_cv` transcripts**,
 under the stricter of its two stated licences, **CC BY-SA 4.0** (FLORES upstream; the FLEURS card
 says CC BY 4.0). This is route (b) of review B1: the bundled table is released under CC BY-SA 4.0,

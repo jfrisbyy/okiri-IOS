@@ -117,7 +117,7 @@ needs the owner. Status is `resolved` or `owner`; owner items are also in the ma
 | O10 | Mastery defaults per block | (not raised) | B1 (log D5) | 120 entries carry category-default criteria | Refining them per entry is content-authoring work | owner |
 | O11 | Flagged colloquial forms | (not raised) | B4 | *pas*, *biar*, *mending*, *bilang*, *pengin* and the chat spellings remain [I] | Only AI reviewers and corpus evidence can check them | owner |
 | O12 | Colloquial ranks and the pair table | (not raised) | (not raised; author's own item) | Colloquial forms inherit their partner's rank until pool captions reach ~3M tokens | Over-ranks Jakarta-only items; the top 500 pair table needs an AI check | owner |
-| O13 | Migration additions not reviewed | (not seen) | (not seen) | See "Post-review changes (migration)" below: one new concept and new [I] Use/Pitfalls/Common-errors text | A short third AI review pass should read them | owner |
+| O13 | Migration additions not reviewed | (not seen) | (not seen) | See "Post-review changes (migration)" below: one new concept and new [I] Use/Pitfalls/Common-errors text | Done: reviewer C read them on 9 Dec 2026 and fixed what was wrong ("Post-migration check (reviewer C)" below) | resolved |
 
 ## Post-review changes (migration)
 
@@ -144,3 +144,41 @@ which neither reviewer saw (owner row O13):
    edges stated (D5 defaults) and a Lessons and feed section written from the notes entries
    *(judgement)*. The interim primary passes the licence rule and is kept.
 6. **Map §6** gains items 12–24, one per owner row.
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third independent AI checker (lens: linguistic accuracy and evidence
+honesty), 9 December 2026, given only the five files and STANDARD.md, never A's or B's working.
+Scope: only the migration additions listed above (owner row O13). Read: the new concept in the
+map and notes; the completeness checklist; all 45 vocabulary and 20 pronunciation Use and
+Pitfalls fields written in the migration; 28 grammar entries spot-checked (every third grammar
+entry in map order); the phonology file in full (IPA tables, minimal pairs, common errors); the
+frequency file. Re-opened at the source with curl today [V]: EYD V *Huruf Vokal* (the *teras*/
+*têras*, *seri*/*sêri*, *seret*/*sêrêt* pairs and "dilafalkan [ə]" hold), *Gabungan Huruf
+Vokal* (*eu* [ɘ] with *eurih*, *seudati*, *sadeu*; diphthongs *ai*, *au*, *ei*, *oi*), *Huruf
+Konsonan* (21 letters; *q*/*x* rule and *x* = [s] initially, [ks] elsewhere); the FrequencyWords
+README "License" section ("MIT License for code." / "CC-by-sa-4.0 for content.", HTTP 200);
+`id_50k.txt` (MD5 `6e15e6cb530ff762f72a1b069fe18b7f`, unchanged); the CC BY-SA 4.0 legal code
+§3(b). The primary source did not change in the migration, and its commercial-use claim (CC BY-SA
+4.0 permits it, with share-alike on a shared rank table) is accurate.
+
+**Held up.** The new concept is correct for Indonesian, sensibly placed at A2 with
+`common-verbs` (A1) and `suffix-kan` (A2) as prerequisites, and fills `v-confusable-verbs`; the
+three `n/a` coverage rows (no case, no grammatical mood) are true; the IPA tables (six vowels,
+no length or tone; /ʔ/, /ɲ/, /ŋ/, tapped or trilled /r/, loan phonemes bracketed) and every
+minimal pair are real EYD pairs or honest labels; no invented Indonesian sentence was found.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes/id.md; frequency/id.md | `tahu-kenal-and-confusable-verbs` (Form); Lessons and feed; Targets and bands | minor | "All in rank band 1–2,000" was false: computed on `id_50k.txt`, *tahu* 19, *pergi* 36, *membawa* 223, *bawa* 281, *kenal* 565, *berangkat* 993, but *meminjam* 3,394, *pinjam* 4,011, *meminjamkan* 7,189 [V computed]. Fix: ranks stated; the *pinjam*/*meminjamkan* pair pinned at A2. | applied |
+| C2 | notes/id.md | `tahu-kenal-and-confusable-verbs` (Pitfalls) | minor | Listed es, fr, pt learners as making the *tahu*-for-a-person error while saying their own split helps (self-contradictory). Fix: the error is en's; es, pt, fr, zh and hi have a comparable split (positive transfer, boundaries not identical) [I]. | applied |
+| C3 | notes/id.md | `food-drink-vocab` (Pitfalls, migration text) | minor | "*pedas* misread as just hot in temperature" had the error backwards (*pedas* never means hot in temperature). Fix: en learners say *panas* for spicy food where Indonesian uses *pedas* [I]. | applied |
+| C4 | notes/id.md; phonology/id.md; id.md | `unaspirated-stops-and-final-h` (Form, Pitfalls, Common errors, card hint, map description) | minor | Wrong native-language claim: Hindi has unaspirated stops as phonemes, so hi learners do not add aspiration (positive transfer). Fix: en and zh only (zh via pinyin *p*, *t*, *k*); hi noted as positive; the map row's description changed from "English and Hindi speakers" to "English speakers" (ids and levels unchanged). | applied |
+| C5 | notes/id.md; phonology/id.md | `r-sound` (Pitfalls, Common errors) | minor | "pt learners use a uvular *r*" is inaccurate for Brazilian Portuguese, which has a tap between vowels and an *h*-like *r* at the start and end of a word. Fix: reworded for pt-BR [I]. | applied |
+| C6 | phonology/id.md | Inventory, vowel table | minor | The table wrote "*é* taling" as if *é* were an EYD letter; EYD V gives only *ê* (log D2). Fix: "*taling*; Okiri's *é* badge, not EYD". | applied |
+| C7 | phonology/id.md | Inventory, diphthongs (*eu*) | minor | "Used in names and words from regional languages [V]" was more than the page says; it gives only the examples. Fix: the examples are [V]; their regional origin is [I]. | applied |
+| C8 | notes/id.md | `frequency-and-habit-words` (Pitfalls; pre-migration text, seen in the spot-check) | minor | "en learners place the adverb after the verb" is unsupported: English frequency adverbs go before the main verb, as Indonesian ones do. Fix: the clause removed; no replacement claim invented. | applied |
+
+**Verdict.** Pass: 8 minor findings, all applied, none open; no blocker or major. The Use and
+Pitfalls text written in the migration stays [I] (AI only, no native speaker). Owner row O13 is
+resolved; no new owner row.

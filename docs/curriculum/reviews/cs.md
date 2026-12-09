@@ -299,3 +299,62 @@ inventory was read by anyone, and owner decisions remain.
 
 Both reviewers and the resolver are AI. No native speaker checked this work, and none is
 promised.
+
+---
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third independent AI checker (lens: linguistic accuracy and evidence honesty),
+9 December 2026, given only `docs/languages/STANDARD.md` §2 and the material listed under
+"Post-review changes (migration)" above; it did not re-open the findings of reviewers A and B.
+No native speaker or Czech linguist took part.
+
+**What was checked.**
+- The new concept `vedet-znat-umet`: map row, implementation line, placement (A2) and
+  prerequisites (`modal-verbs`, `accusative-singular`, both A1), coverage row
+  `v-confusable-verbs` and the notes entry. Correct for Czech; placement stays AI judgement (map
+  judgement call 13). The notes entry's Pitfalls line had wrong native-language claims (C2).
+- The `## Completeness checklist` coverage block: all 71 rows read against Czech grammar [I]; no
+  false claim found (for example no subjunctive, no sequence of tenses, no future perfect, the
+  pluperfect only literary, *-oucí*/*-ící* participles, *totiž* never clause-initial).
+- Notes text written at the migration: the Use and Pitfalls lines of all 136 vocabulary,
+  pronunciation, phrasing and register entries were read, and, prioritising grammar, the Form and
+  Pitfalls lines of the 45 A1–A2 grammar entries (moved, not rewritten) were read for drift.
+  Three wrong native-language claims corrected (C1–C3); no invented Czech sentence found; the
+  new Sources lines are honestly tagged ([I] for every unread reference, [V-doc] for Okiri files).
+- Phonology: the IPA tables and every [V] statement re-read against the JIPA 2012 PDF, downloaded
+  again today from http://www.fon.hum.uva.nl/katerina/documents/illustration-of-Czech.pdf [V, 9 Dec
+  2026]. The consonant chart, the commutation words (*rád*/*řád*, *ťápota*, *ďábel*, *ňadra*,
+  *chápat*, *hádka*, *cár*, *čáp*), the vowel words (*syt*/*sít*), *uhel*/*úhel*, *plocha*/*plochá*,
+  *moře*/*do moře*, *vlk*, *kopr*, *pstruh*, *mzda*, *pták*, *lpět*, *dbát*, *která*, *jednou*,
+  *hodně*, *závod aut*, *bez dechu*/*bez tebe*, *prosba*, *lebka*, *k lesu*, *vplout*, *tvar*,
+  *sval*, *kouř*, *přes*, *oči*/*voči*, *malé*/*malý*, *délka*/*dýlka*, the 1.3 and 1.7 duration
+  ratios, the 3.5 frequency ratio and the *v* correction (log item 4 of the migration) are all in
+  the article as quoted. Every quoted minimal pair is a real pair of real words. Two
+  descriptions were inexact (C4, C5).
+- Frequency: the primary did not change (SYN2015 lemma file, CC BY 4.0). Re-checked today with
+  curl [V, 9 Dec 2026]: the CC BY 4.0 legal code at
+  https://creativecommons.org/licenses/by/4.0/legalcode.en (HTTP 200; the grant to "reproduce
+  and Share … and produce, reproduce, and Share Adapted Material" and the §3(a) retention list
+  are there; no NonCommercial term); the CNC comparative-lists page (HTTP 200; "Toto dílo
+  podléhá licenci Creative Commons CC BY 4.0 International — Michal Křen" and the citation text
+  quoted in the file); the lemma zip re-downloaded: sha256
+  4536f9ac59b373f15eb002ae7befe9a4a6700a9c5b5c2b8aa80bbebd1c35fa4f, 1,273,063 bytes, 126,973
+  lines, 98,386,634 tokens, coverage 63.5 / 72.0 / 76.8 / 82.5 / 87.0 / 90.3% at 1k / 2k / 3k /
+  5k / 8k / 12k, and *vědět*, *znát*, *umět* on lines 55, 218 and 391 [V computed]. The gate
+  values `commercial_use: yes` and `share_alike: no` are accurate. No finding (C6).
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | notes | `days-months-seasons` (Pitfalls, written at the migration) | minor | "en, fr: capital letters carried over": French writes days and months in lower case, as Czech does; only en transfers capitals among the six native languages served. | applied: en only, with fr, es, pt-BR named as lower-case |
+| C2 | notes | `vedet-znat-umet` (Pitfalls, new entry) | major | "en, zh-Hans, hi: one verb for know" is false for zh-Hans (*zhīdào* / *rènshi* / *huì* roughly match *vědět* / *znát* / *umět*) and only half true for hi; the fr/es/pt-BR error named (*moct* for a skill) is the English transfer, while the Romance transfer is *savoir*/*saber* + infinitive carried over as *vědět* + infinitive. | applied: Pitfalls line rewritten per language (new claims about hi and zh-Hans tagged [I]); Sources line notes the correction |
+| C3 | notes | `health-vocab` (Pitfalls, written at the migration) | minor | "en, es, fr: the person in the nominative with *bolet*": es (and pt-BR) use a dative experiencer (*me duele*, *me dói*), so their transfer is the dative *mi*, not the nominative. | applied: en, fr nominative; es, pt-BR dative |
+| C4 | phonology | Inventory, vowel table (*í*, *ý*, Bohemian column) | minor | Given as iː; JIPA 2012 deliberately does not give the Bohemian long high front vowel the full length mark (only about 1.3 times as long; quality carries the contrast). | applied: cell reworded to say so |
+| C5 | phonology | `vowel-length`, `vowel-length-contrasts` (Minimal pairs) | minor | *plocha* / *plochá* called "a case-ending contrast"; in JIPA 2012 it is the noun 'area' against the adjective 'flat (f)', two different words. The pair is a real minimal pair and stays. | applied: description corrected in both entries |
+| C6 | frequency | gate block, Sources, Checks | — | Primary unchanged; licence, commercial-use and share-alike claims, checksum, counts, coverage and the three `vedet-znat-umet` line positions all reproduce today. | applied (no change needed) |
+| C7 | phonology, notes | Prosody (intonation); `intonation-patterns` Common errors and Pitfalls | minor | The yes/no rise-fall is called Bohemian [I]; JIPA 2012 does not cover intonation, and the checker could not settle whether the cadence is regional or general Czech. Text left as is, tagged [I]. | owner (map judgement call 24) |
+
+**Result.** 7 rows: 5 corrections applied, 1 check with no change, 1 `owner`. No blocker, no
+concept added, renamed, re-levelled or deleted, no open item. The gate counts above are those of
+reviewers A and B and are unchanged; open stays 0. No owner row of the disagreement log asked for
+this check, so none was removed.

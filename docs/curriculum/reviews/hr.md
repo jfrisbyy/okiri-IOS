@@ -133,7 +133,7 @@ records a rejection. Status is `resolved` or `owner`; none is open.
 | O6 | Points confirmed only from memory (A7, A13, A15, A10, A8, A11 residuals) | *se je*, *si*, possessive dative, *ko*/*šta*, phone grouping, affinal kinship set, *sela*/*žena* families, accent distribution [I] | No position | All applied as A stated, still [I] | A read of HG or HJP at a source settles each; map judgement call 15 | owner |
 | O7 | Counts elsewhere | No position | No position | `docs/curriculum/README.md` and `docs/languages/hr.md` still say 211 concepts (now 232) | Files outside this task; map judgement call 16 | owner |
 | O8 | TTS pitch accent | No position | No position | No native listener; AI listening checks plus vendor comparison stand in | Accepted risk pending the owner; map judgement call 17 | owner |
-| O9 | `adverbs-from-adjectives` (migration) | Not reviewed | Not reviewed | Added in the migration for the `g-adverbs` domain (STANDARD §3.3) | Neither reviewer saw it; the next independent pass checks forms and placement; map judgement call 18 | owner |
+| O9 | `adverbs-from-adjectives` (migration) | Not reviewed | Not reviewed | Added in the migration for the `g-adverbs` domain (STANDARD §3.3); checked by the post-migration reviewer C (row C1 below): forms, prerequisites and A2 placement hold, no change | Reviewer C did the check this row asked for; the forms stay [I] (HG not opened); map judgement call 18 marked resolved | resolved |
 
 ## Resolution table (interim, kept)
 
@@ -243,3 +243,58 @@ it.
    `frequency/hr.md`; judgement calls 11–18 added for the owner rows.
 7. **Log statuses:** D5, D8, D9, D10 and D11 were "open" or partly open in the interim log; they are
    `owner` rows now, with the same substance.
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third independent AI checker (workflow label "reviewer C", 9 December 2026;
+lens: linguistic accuracy and evidence honesty) checked only the material listed under "Post-review
+changes (migration)" above. It did not see the reviewer A or B runs; it read STANDARD §2, this
+section and the five hr files. **AI only; no native speaker checked this.** What it checked:
+- the new concept `adverbs-from-adjectives` (map row, implementation list, coverage row, notes entry);
+- 138 migration-written Pitfalls read in full, with every grammar entry among them
+  (`literary-and-archaic-forms`, `stylistic-word-order`, `orthography-and-norm-points`, plus the
+  new concept) and at least 40 vocabulary, phrasing and register entries checked claim by claim;
+  the 7 migration Form lines and a sample of the 74 map-copied Use lines (copies of the map, no new claims);
+- `phonology/hr.md`: the vowel and consonant tables, allophones, pitch-accent statements and all 24
+  Minimal pairs fields, re-checked against the cited secondary source (the Wikipedia
+  "Serbo-Croatian phonology" wikitext, fetched with curl today [V, secondary]);
+- `frequency/hr.md`: primary unchanged (FrequencyWords 2018, CC BY-SA 4.0 for content; the
+  migration only named build option 1 explicitly). Re-checked today with curl [V]: the licence URL
+  `https://creativecommons.org/licenses/by-sa/4.0/legalcode.en` returns HTTP 200, is the
+  Attribution-ShareAlike 4.0 International legal code and contains no NonCommercial or NoDerivatives
+  term, so `commercial_use: yes` and `share_alike: yes` are accurate for the declared grant (the
+  upstream chain-of-title caveat stays, O3); the README "License" section still reads "CC-by-sa-4.0
+  for content."; `hr_50k.txt` at the pinned commit has SHA-256 prefix `725f57e0bd122f46`, 50,000
+  lines, 630,560 bytes; recomputed: 202,438,751 tokens, top 1,000 forms 72.1%, top 5,000 85.8%,
+  19 Cyrillic forms, *hiljada*/*tisuća* 12.3%, *voz*/*vlak* 11.8% [V computed]; band edges equal
+  the French `TargetLanguageConfig.swift` edges [V-doc].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | hr.md, notes/hr.md | `adverbs-from-adjectives` | minor | Checked: adverb = neuter singular in -*o*/-*e* (*dobro*, *loše*), -*ski*/-*čki* adverbs equal to the adjective form (*hrvatski*), comparative adverbs (*bolje*, *više*, *brže*), *naj*- superlative, the *hladno je* predicate type: all correct [I]. Prerequisites `adjective-agreement` (A1) and `comparative-superlative` (A2) are sensible; A2 placement fits. Pitfalls (agreeing adjective for the adverb; *bolji* for *bolje*; suffix hunting by Romance speakers) are plausible and tagged [I]. No change; O9 resolved. | applied (no change needed) |
+| C2 | notes/hr.md | `invitations-and-arrangements` (Pitfalls) | major | False claim: "u with the hour" was given as an error, but *u* + clock time (the *u osam* type) is the normal Croatian form. Rewritten: the place left in the nominative after *u*/*na*, and the clock-time noun after *u* in the wrong form. | applied |
+| C3 | notes/hr.md | `body-vocab` (Pitfalls) | minor | *ruke* is the regular nominative plural of *ruka*; its irregularity is the genitive plural *ruku*. "Dative or accusative experiencer" for pain: the *boli me* frame takes the accusative. Both corrected. | applied |
+| C4 | notes/hr.md | `expressing-opinion` (Pitfalls) | minor | Wrong native-language claim: es, pt-BR and fr use the indicative after an affirmative "I think that", so "subjunctive transfer after *mislim da*" was wrong. Rewritten to the negated opinion verb, where those languages use the subjunctive [I]. | applied |
+| C5 | notes/hr.md | `professional-writing-register`, `formal-register` (Pitfalls) | minor | *Lijep pozdrav* was called an error in formal emails; it is a common close in work emails [I]. Narrowed to closing an official letter to an institution, where *S poštovanjem* is expected; *Bok*/*ćao* kept as the error. | applied |
+| C6 | notes/hr.md | `spoken-fillers` (Pitfalls) | minor | *kaj* is the Kajkavian pronoun for *što*, not a filler. Reworded as a regional word. | applied |
+| C7 | notes/hr.md | `introducing-yourself` (Pitfalls) | minor | "my name is" translated word for word was called wrong, but the literal frame is possible Croatian, only less usual than *zovem se* [I]. Softened. | applied |
+| C8 | notes/hr.md | `word-building` (Pitfalls) | minor | -*ist* and -*ment* were given as wrongly transferred suffixes, but Croatian has many established loans in both. Replaced with en -*ness*, -*ity* as the analogy example. | applied |
+| C9 | phonology/hr.md | `pitch-accent-recognition` (Minimal pairs) | minor | "The four accents on one word's forms" listed only three forms. Added the fourth from the same source, *lȍnācā* (genitive plural, short falling), and labelled each accent [V, secondary: re-read today]. | applied |
+| C10 | phonology/hr.md | Inventory, allophones, Minimal pairs | minor | Checked against the source: 5 vowels with length, 25 consonants, the retroflex and alveolo-palatal series, the allophones (incl. "retracted" *š*/*ž* before *ć*/*đ*, the source's wording), the pitch-accent statements, *kȓv* as syllabic *r*, and the *grad* city/hail length pair [I]. Every Minimal pairs field is a label, an alternation inside one word, or a real single word; no field claims a minimal pair that is not one. No change. | applied (no change needed) |
+| C11 | frequency/hr.md | gate, Sources | minor | Primary unchanged; licence and commercial-use claims accurate; pinned hash and figures reproduce (see above). No change. | applied (no change needed) |
+
+**Other Pitfalls checked with no finding** (sample): `numbers-time` (*sat*/*sata*/*sati*, *pola* +
+next hour), `food-drink-vocab` (genitive singular of mass nouns), `clothing-vocab` (*hlače*,
+*naočale*), `places-town-vocab` (*na pošti*, *u ljekarni*), `days-months-seasons` (Latin month names
+of the neighbours, ordinal full stop), `travel-transport-vocab` (bare instrumental, *voz*/*vlak*),
+`health-vocab`, `leisure-sports-vocab` (accusative after *igrati*), `feelings-vocab` (dative *žao mi
+je*), `nature-and-animals-vocab` (*na otoku*), `kinship-terms` (*stric*/*ujak*), `relaying-the-main-point`
+and `relaying-detailed-arguments` (no backshift), `cause-and-consequence` (*zato*/*zato što*),
+`hopes-plans-ambitions` (*volio*/*voljela bih*, *nadam se da*), `reformulating` (*odnosno*),
+`society-politics-vocab` (unicameral Sabor), `dialect-pronunciation` (ikavian *mliko*, *dite*),
+`literary-and-archaic-forms`, `stylistic-word-order`, `orthography-and-norm-points` (*neću*/*ne ću*).
+All remain [I] (AI reader from memory).
+
+**Counts.** 11 rows: 8 changes applied, 3 checks with no change; 0 rejected, 0 owner, 0 open. No id
+renamed, deleted or re-levelled; no example sentence added. Changed blocks carry "corrected in the
+post-migration check" in their tag. The gate block counts cover reviewers A and B and are unchanged.

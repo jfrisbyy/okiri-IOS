@@ -131,8 +131,9 @@ grading.
 - **Final devoicing** neutralises pairs (*stred* and *stret* both [strɛt]) [V]; *h* devoices to [x]
   (*kruh*) [V].
 - **Regressive voicing assimilation**, also across word boundaries: voiced–voiceless clusters become
-  voiceless (*hádka*, *z tela*, *včela*) and voiceless–voiced ones voiced (*platba*, *k domu*,
-  *vrana*) [V]. No assimilation before *v* inside an onset (*sval*), but across a word boundary
+  voiceless (*hádka*, *z tela*, *včela*) and voiceless–voiced ones voiced (*platba*, *k domu*) [V].
+  (HH 2010 also lists *vrana* in that sentence; it has no voiceless consonant, so it is not used
+  here as a voicing example.) No assimilation before *v* inside an onset (*sval*), but across a word boundary
   it applies (*s vakom*) [V].
 - **Voicing before vowels across words:** a final obstruent is voiced before a vowel of the next word
   (*vlak ide*) [V]; this is the Slovak feature `assimilation-across-words` teaches (the interim
@@ -274,7 +275,7 @@ list (KSSJ check) before use, never generated.
 ### `dz-dz-and-ch`
 - **Target:** *dz* and *dž* as single affricates; *ch* as the velar fricative [x] and one letter.
 - **Common errors:** all: *dz* as *d* plus *z*; *ch* read as English *ch* or as *k*; es: Spanish *ch*.
-- **Minimal pairs:** *cudzia*, *džavot*, *chata* against *hady* (*ch* against *h*) [V].
+- **Minimal pairs:** *cudzia*, *džavot*, *chata*, *hady* (HH 2010 word-list items, not minimal pairs) [V]; *ch* against *h* and *k* pairs from a reviewed list [I].
 - **Scoring:** *ch* scorable where words differ; *dz*, *dž* with care.
 - **Sources:** HH 2010 [V]; PSP [I]
 

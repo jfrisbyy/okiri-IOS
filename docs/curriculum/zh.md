@@ -64,6 +64,15 @@ the reviews or this revision. No id renamed or removed. 251 to 257 concepts.
   `non-latin-foundation.md` §2.4 (B9); the character-frequency source in step 1 of the
   character plan (B7).
 
+**Migration to the shared standard (9 Dec 2026, session 8).** The language now follows
+`docs/languages/STANDARD.md`: this map gains `## Completeness checklist` (the coverage block,
+with the interim completeness tables from the notes kept under it); the notes
+(`docs/curriculum/notes/zh.md`) are one five-field entry per concept; the pronunciation notes are
+`docs/curriculum/phonology/zh.md`; the frequency plan is `docs/curriculum/frequency/zh.md`; the
+review file follows STANDARD §2.6. No concept was added, renamed, removed or re-levelled at the
+migration: every universal domain of STANDARD §3.3 already had a concept or a true `n/a`. The
+former open review items are judgement calls 12–22, and the migration itself is call 23.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label. Chinese is in the third non-Latin group, with Japanese
 (`redesign-pass3-notes.md`, "Non-Latin languages added"), and the default chosen there is
@@ -731,9 +740,9 @@ HSK 3.0 character list [V]:
 **How a character enters the plan** *(judgement)*:
 1. rank by Okiri's pool frequency (spoken first) once the pool holds 3M characters of
    native-made captions; until then rank by character frequency from FrequencyWords `zh_cn`
-   (CC BY-SA 4.0 content; notes §4.5 measures 75.7% coverage at 300 characters [V computed]),
+   (CC BY-SA 4.0 content; `docs/curriculum/frequency/zh.md` measures 75.7% coverage at 300 characters [V computed]),
    with the stand-alone SUBTLEX-CH files as an internal check only. This interim source is an
-   owner decision still open (notes §5, review B7), and `docs/languages/zh.md` §2 and
+   owner decision still open (notes, Open questions item 2; review B7; judgement call 17), and `docs/languages/zh.md` §2 and
    `docs/curriculum/README.md` still name the earlier plan;
 2. pull a character forward if it is in a top-500 **word** that the learner meets in a concept;
 3. group each batch of 10–15 characters by shared component (`script-components-and-radicals`)
@@ -749,7 +758,7 @@ are the spine; vocabulary growth comes from a **spoken frequency list of segment
 through tap-to-learn, reviews and micro-drills, most frequent first, with ranks kept
 server-side. The corpora and licences are in `docs/languages/zh.md` §2; the interim word list
 (wordfreq `zh` blended with FrequencyWords `zh_cn`, both CC BY-SA 4.0) and its open licence
-questions are in `docs/curriculum/notes/zh.md` §4 and §5.
+questions are in `docs/curriculum/frequency/zh.md` and the notes' Open questions.
 
 | Level | Receptive target (cumulative words) | HSK 3.0 words by the mapped level [M] | Main domains added |
 |---|---|---|---|
@@ -770,6 +779,10 @@ sentence counts as one word; reduplicated forms count as their base *(judgement)
 ---
 
 ## Pronunciation inventory notes (for the pronunciation card)
+
+A short summary. The full notes (IPA inventory with its source, sound and spelling, prosody,
+connected speech, varieties, one entry per pronunciation concept and the speech-technology
+notes) are in `docs/curriculum/phonology/zh.md` (STANDARD §2.3).
 
 **Syllables.** About 400 toneless syllables and about 1,300 with tones [I]; HSK 3.0 is reported to list 1,110
 syllables across all levels [I]. Every syllable is (initial) + final + tone. Okiri teaches the
@@ -893,7 +906,7 @@ and Sino-xenic vocabulary: strong positive transfer for reading, false friends o
      `youdian-vs-yidian`).
 
    These ten ids need `productive = false` in the engine (`ConceptTaxonomy.recognitionOnlyIds`),
-   or the mastery rule asks them for recall they cannot give (review B4; notes §5). Two of them
+   or the mastery rule asks them for recall they cannot give (review B4; notes, Open questions item 1; judgement call 16). Two of them
    are grammar (`classical-chinese-recognition`, `classical-fragments-in-modern-text`) and need
    the same recognition-only exemption from the "one productive use" rule as `ln.md` §12
    (granted for round 1 by the pass-3 notes; confirm for Chinese). `potential-complements-chunks` and `ba-in-requests` are
@@ -951,6 +964,45 @@ and Sino-xenic vocabulary: strong positive transfer for reading, false friends o
 11. **Sensitive vocabulary.** `society-politics-vocab` and the news concepts are taught neutrally;
     the never-auto-publish list is in the brief (§6). A reviewer should check that no example
     or gloss takes a side.
+12. **A2 load** (review log D3; former open item O8). A2 has 64 concepts after the review. If
+    learners stall, the first candidates to move to B1 are `quantifiers-and-approximation`,
+    `ziji-and-reciprocal-pronouns` and `adjective-reduplication-and-degree`. Settled by learner
+    pacing data.
+13. **Existential sentences** (review log D9). `existential-sentences` stays B1 for production,
+    with place + V着 recognised in A2 captions *(judgement)*; HSK 3.0 has 存现句1 at level 2 [V].
+    Settled by learner data or an owner preference on A2 size.
+14. **Removed prerequisite** (review log D5; O7). `numbers-time` no longer depends on
+    `script-first-characters`; the interim rule said "add prerequisites" only. The owner confirms.
+15. **Mastery thresholds** (review log D6; O9). Per-concept thresholds beyond the profile
+    defaults in the notes' Conventions, and the F0 tone scorer that will add imitation evidence to
+    profile P.
+16. **Recognition-only ids** (review log D7; O1). The ten ids in grading note 1 need
+    `ConceptTaxonomy.recognitionOnlyIds` (or the zh bundle's flag), and the two grammar ids the
+    productive-use exemption; Swift code is outside the curriculum documents.
+17. **Frequency source** (review log D8; O2). The owner accepts the interim word source (wordfreq
+    `zh` blended with FrequencyWords `zh_cn`, server-side) and character source (FrequencyWords
+    `zh_cn`) until the caption pool reaches 3M characters (`docs/curriculum/frequency/zh.md`);
+    then `docs/languages/zh.md` §2 and `docs/curriculum/README.md` follow.
+18. **Normalisation in the brief** (review log D11; O4). `docs/languages/zh.md` §E.3 still folds
+    着/著 and 台/臺; its owner should rely on OpenCC phrase conversion and adopt the erhua rule in
+    `frequency/zh.md` (Build).
+19. **Unverified [I] claims** (review log D13; O10). The clause–demonstrative reading, the
+    3 + neutral sandhi word list, the 差点儿没 reading, the polarity of 又…又, the regional kinship
+    terms and the taboo list (stereotyping risk). Settled by opening Li & Thompson, Chao and
+    Duanmu, or a reviewed teaching grammar, and re-tagging.
+20. **Index counts** (review log D14; O3). `docs/curriculum/README.md` lists zh at 232 concepts;
+    it should read 257 (71/64/51/32/23/16), 221 counted for level-up. Outside this session's files.
+21. **Counsel questions** (review log D15; O5). The jieba wordlist's provenance; the scope of the
+    SUBTLEX permission outside wordfreq; FrequencyWords' content licence given the unlicensed
+    OpenSubtitles upstream; the "substantial portion" question. Until answered, nothing derived
+    from wordfreq is bundled.
+22. **Terms not read** (review log D16; O6). The WenetSpeech download form (wenet.org.cn) and the
+    Leipzig Chinese terms page must be read by a person before either source is used.
+23. **Migration content not reviewed** (review log D17). The coverage block below, the Pitfalls of
+    the vocabulary, phrasing and register notes, the Use of the pronunciation notes, every Sources
+    line, the phonology file's IPA tables, minimal pairs and speech-technology notes, and the
+    frequency file's version pin and band edges were written at the migration and seen by neither
+    AI reviewer (`reviews/zh.md`, Post-review changes). A later review pass or the owner checks them.
 
 ---
 
@@ -983,6 +1035,190 @@ Characters (2013).
 `docs/launch-languages.md`, `docs/redesign-pass3-notes.md` (non-Latin decisions),
 `docs/curriculum/es.md`, `de.md` and `ko.md` (format and the script-track pattern),
 `docs/languages/zh.md` (engine, speech and sources).
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, added at the migration to the shared
+standard (9 December 2026, session 8). One row per universal domain of STANDARD §3.3 (the
+concepts that realise it, or `n/a` with the reason); no domain starts above its latest level, so
+there is no `late:` row; one `shared:` row (`question-intonation`, the only one of the 103 shared
+ids of `can-do.md` §2 that the map leaves out [V computed: acceptance suite, 9 Dec 2026]); and
+`specific` rows for the Chinese concepts that no domain or shared id covers, so every one of the
+257 concepts is accounted for. Where Mandarin has no category for a domain (case, mood, tense
+agreement, pluperfect, future perfect), the row names the concepts that do the work and says so.
+The domain choices are the migration agent's *(judgement)*; the Chinese-language claims are [I].
+Neither AI reviewer saw this block (`reviews/zh.md`, Post-review changes; judgement call 23).
+
+```coverage
+g-nominal-classification | measure-words-basic, measure-words-extended | No grammatical gender or noun class [I]; nouns are classified only by the measure word (classifier) that a numeral or demonstrative takes, from A1
+g-determiners-definiteness | demonstratives-zhe-na, bare-nouns-and-definiteness | No articles [I]; pointing with 这/那 + MW at A1; definiteness carried by word position, 这/那 and 一个, taught as a concept at B1
+g-number | pronouns-and-men, measure-words-basic, er-vs-liang | Nouns do not inflect for number [I]; 们 for people only, numerals through measure words, 两 against 二
+g-personal-reference | pronouns-and-men, topic-chains-and-ellipsis | One pronoun set with 们 and polite 您 at A1; pro-drop and zero reference through topic chains (B2), recognised from A1
+g-present-nonpast | word-order-time-place-verb, progressive-zai-ne | No tense [I]: the bare verb with time words for present and habit (A1); 在/正在…呢 for in progress (A2)
+g-core-irregular-verbs | shi-identity, you-have-and-there-is, common-verbs | No irregular or suppletive verbs: verbs never inflect [I]; the domain is met as the high-frequency verbs 是, 有 and the common verb set
+g-copula-existential | shi-identity, adjective-predicates-hen, you-have-and-there-is, zai-location, existential-sentences | 是 for identity, adjectives as predicates with no 是, 有 for existence, 在 for location (A1); place-first existential sentences at B1
+g-possession | possessive-de, you-have-and-there-is | 的 for possession (dropped with close relations), 有 for have
+g-negation-basic | negation-bu-mei | 不 against 没(有); short answers repeat the negated verb
+g-questions-basic | ma-questions, question-words-in-place, a-not-a-questions, ne-and-haishi-questions | 吗, question words in place, A-not-A, 呢 and 还是; no inversion
+g-modification-basic | adjective-predicates-hen, possessive-de | No agreement [I]; adjectives as predicates with 很 and as modifiers before the noun with or without 的
+g-space-basic | zai-location, localizers-shang-li, directions-vocab, coverbs-cong-dao-li-wang | 在 + place + localizer (A1), direction words, coverbs 从, 到, 离, 往 (A2)
+g-modality-basic | want-xiang-yao, can-hui-neng-keyi | 想 and 要; 会, 能 and 可以
+g-future-near | want-xiang-yao, imminent-yao-le, future-hui-and-jiang | Plans with 要 and 想 and time words (A1); 快要…了 and 会/将 at A2
+g-past-core | le-completed-action, guo-experience | No past tense [I]; completed events with 了 (A1) and experience with 过 (A2)
+g-past-aspect | aspect-in-narrative, zhe-durative, progressive-zai-ne, frequency-adverbs | No imperfective past [I]; habitual and background past are unmarked or carried by adverbs, durative 着 and 在; the choice of 了 or no marker in a narrative at B1
+g-future-simple | future-hui-and-jiang | No future tense [I]; 会 for prediction and written 将, distinct from the near-future 要
+g-object-reference | pronouns-and-men, topic-chains-and-ellipsis | Object pronouns are the subject forms in object position (A1); known objects are dropped (B2, recognised early); no object agreement [I]
+g-reflexive-middle | ziji-and-reciprocal-pronouns | 自己 and reciprocal 互相; no reflexive verb form [I]
+g-imperative | ba-suggestions-and-guesses, modal-obligation, ba-in-requests, verb-reduplication | Bare verb imperatives; softening with 吧 (A1), 别/不要 (A2), 把 in requests and V一下/VV (A2)
+g-comparison | bi-comparison, yue-yue, youdian-vs-yidian | 比, 没有…那么, 一样; 最 is in adjective-predicates-hen (A1); 越…越 at B1
+g-adverbs | frequency-adverbs, adjective-reduplication-and-degree, de-complement-manner, de-de-de-in-writing | Adverbs go before the verb; frequency adverbs and reduplicated adjectives with 地 at A2; manner after the verb with 得 (A2); the 的/地/得 distinction at B1
+g-time-relations | duration-and-frequency, already-and-just-yijing-gang, progressive-zai-ne, time-clauses-de-shihou, jiu-and-cai-time | Duration after the verb, 已经…了 and 刚, in progress with 在, 的时候, 就 and 才
+g-deixis | demonstratives-zhe-na | 这/那/哪 with a measure word; 这儿/那儿
+g-quantity | measure-words-basic, quantifiers-and-approximation, percent-fractions-multiples, youdian-vs-yidian | Measure words (A1); 每, 所有, 多 and approximation (A2); fractions and percentages (B1)
+g-relative-basic | de-relative-clauses | Prenominal clause + 的, no relative pronoun
+g-necessity-obligation | modal-obligation | 得 děi, 应该, 必须, 不用, 不必, 别
+g-word-order-clauses | word-order-time-place-verb, topic-comment-fronting, de-relative-clauses, complex-modifier-order | SVO with time and place before the verb (A1); topic-comment (A2); every modifier, clause included, before its head
+g-case-system | n/a | No case morphology on nouns or pronouns [I]; roles are carried by word order, coverbs (g-space-basic) and the 把 and 被 constructions
+g-conditional-hypothesis | if-then-dehua, conditions-zhiyao-zhiyou | 如果/要是…(的话)…就 at A2; 只要 and 只有 at B1; no verb form marks the hypothesis [I]
+g-mood-intro | possibility-and-willingness, sentence-final-particles, ba-suggestions-and-guesses | No subjunctive or mood inflection [I]; irrealis and attitude are carried by modal verbs (可能, 也许), suggestion 吧 and the final particles
+g-anteriority-past | already-and-just-yijing-gang, le-completed-action, time-clauses-de-shihou | No pluperfect [I]; 已经…了, V了 and 以后/的时候 clauses order past events
+g-pronoun-system-extended | possessive-de, demonstratives-zhe-na, question-words-extended, question-words-indefinite, ziji-and-reciprocal-pronouns | 我的 and 这个 as pronouns (A1), further question words (A2), question words as indefinites (B1)
+g-relative-extended | de-relative-clauses, complex-modifier-order, written-function-words | One prenominal 的 clause for every role [I]; stacked modifiers (B2); written 所 recognised (B2)
+g-nonfinite-basic | serial-verbs-basic, want-xiang-yao, can-hui-neng-keyi | No infinitive or gerund [I]; verb + verb complements after modal verbs and serial verbs do the work from A1
+g-reported-speech-basic | complement-clauses-and-reported-speech | 说 + clause with no conjunction and no tense shift [I]
+g-negation-extended | negation-scope, question-words-indefinite, lian-dou-even, youdian-vs-yidian | 不都 against 都不, 谁也不, 一点儿也不, 连…都不
+g-passive | bei-passive, advanced-ba-bei | 被 (and spoken 叫/让) for adversity, and the unmarked notional passive
+g-counterfactual-past | counterfactual-conditionals | No verb form marks counterfactuals [I]; 要不是, 早知道 and context
+g-mood-full | concessive-and-unconditional, counterfactual-conditionals, attitude-adverbs | No mood category [I]; concession, unconditionals, counterfactuals and stance adverbs do what mood choice does elsewhere
+g-reported-speech-full | complement-clauses-and-reported-speech, relaying-detailed-arguments | Embedded questions keep their question word or A-not-A; no tense shift [I]; reporting verbs at B2
+g-future-anteriority | already-and-just-yijing-gang, time-clauses-de-shihou, jiu-and-cai-time | No future perfect [I]; V了 + 以后 and 就 order future events
+g-causative | causative-rang-jiao-qing, causative-shi-ling | 让, 叫, 请 (B1); written 使 and 令 (B2)
+g-information-structure | topic-comment-fronting, shi-de-emphasis, lian-dou-even, emphatic-patterns, existential-sentences | Topic first (A2), 是…的 cleft (A2), 连…都 focus, emphatic patterns, presentational existentials
+g-nonfinite-advanced | zhe-durative, news-and-formal-constructions, complex-multi-clause-sentences | No participles [I]; V1着 V2 for manner (A2), condensed written clauses (B2–C1)
+g-indefinites | question-words-indefinite | Question words as indefinites (什么, 谁, 哪儿 + 都/也)
+g-literary-forms | written-function-words, classical-fragments-in-modern-text, classical-chinese-recognition | Written function words (B2), classical fragments in modern text (C1) and classical Chinese (C2), recognition only for the last two
+g-sequence-of-tenses | complement-clauses-and-reported-speech | No tense, so no tense agreement [I]; embedded clauses keep their own time words
+g-formal-syntax | news-and-formal-constructions, written-function-words, advanced-ba-bei | Formal written patterns (据…, 予以, 加以), written function words, formal 把/被 uses
+g-aspectual-periphrases | progressive-zai-ne, resultative-complements-basic, complex-directional-complements, aspect-in-narrative | Aspect is carried by 在, verb complements (起来, 下去, 完) and particles from A2
+g-nominal-style | news-and-formal-constructions, four-character-patterns, word-building | Nominal written style in news and reports, four-character style, -化/-性 nominalisation
+p-segmental-inventory | script-pinyin-initials, script-pinyin-finals, sibilant-series-zh-z-j, aspiration-contrast-zh, mandarin-vowels-u-umlaut-e, nasal-finals-n-ng | The 21 initials, three sibilant series, aspiration, ü and e, -n against -ng
+p-sound-spelling | script-pinyin-spelling-rules, script-tone-marks, script-polyphonic-characters, script-phonetic-series, script-reading-fluency | Pinyin spelling rules and tone marks (A1); characters do not spell sound, so polyphones and phonetic series come at A2
+p-alphabet-script | script-how-chinese-writing-works, script-basic-strokes, script-stroke-order-rules, script-components-and-radicals, script-confusable-characters, script-words-without-spaces, script-punctuation-and-layout, script-pinyin-typing, script-handwriting-tracing, alphabet-and-spelling-aloud | The script track; spelling aloud is pinyin letters plus naming a character by its parts (弓长张)
+p-prosody-word | four-tones, neutral-tone, third-tone-sandhi, yi-bu-tone-changes, tone-pairs, neutral-tone-in-words, prosody-and-stress-zh | Lexical tone with sandhi from A1; word stress is secondary (B2)
+p-intonation | sentence-intonation-and-tones, expressive-intonation, prosody-for-precision | Intonation on top of tones (A2); questions are marked by particles, so there is no question-intonation concept (see the shared row)
+p-connected-speech | connected-speech-reductions, erhua-recognition | Erhua (A2) and fast-speech reductions (B1, recognition only); tone sandhi is in p-prosody-word
+p-varieties | taiwan-and-southern-accent-recognition, regional-mandarin-recognition, regional-accents | Taiwan and southern Mandarin from B1, regional Mandarin at C1, strong accents at C2 (recognition only)
+r-address-system | pronouns-and-men, address-terms-zh, kinship-terms-for-strangers, greetings-politeness | 你 against 您 and titles from A1; kinship terms for strangers at A2
+r-spoken-vs-written | informal-messages, de-de-de-in-writing, spoken-vs-written-register, written-function-words | Chat style (A2), the written 的/地/得 (B1), spoken and written word pairs (B2)
+r-register-levels | polite-requests, formal-register, professional-writing-register, register-switching | Polite requests (A2), formal service register (B1), work writing (B2), switching (C1)
+r-informal-and-youth | informal-messages, internet-slang-recognition, online-tone-and-register, strong-language-awareness | Chat style from A2; net slang, online tone and strong language recognised at C1
+v-variety-and-borrowing | loanwords-and-letter-words, traditional-characters-recognition, taiwan-and-traditional-text-reading, regional-mandarin-recognition | Loanwords and letter words (A2), traditional characters (B1), cross-strait vocabulary (C1)
+v-confusable-verbs | can-hui-neng-keyi, clothing-vocab, false-friends, synonym-precision | 会/能/可以 and 穿/戴 at A1; false friends (B1) and near-synonyms (C1); 知道 against 认识 is in everyday-vocab [I]
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Admin words (B1), society and politics (B2), institutional register (C2)
+shared:question-intonation | n/a | Questions are marked by particles (吗, 呢, 吧), question words and A-not-A, not by intonation [I]; the echo-question rise is taught in sentence-intonation-and-tones
+specific | he-gen-ye-dou, haishi-vs-huozhe, yibian-and-paired-coordination, not-only-but-also, bushi-ershi-and-ji-you, chule-yiwai | Coordination and paired frames (interim G17): 和/跟 for nouns only, 也 and 都, 还是 against 或者, 一边…一边, 又…又, 不但…而且, 不是…而是, 除了…以外
+specific | because-although, sequence-xian-ranhou, purpose-weile, coverbs-duiyu-guanyu-anzhao, you-zai-hai-again, rhetorical-questions | Clause linking and adverb frames (interim G18, G16): cause and concession, 先…然后, 为了, the B1 coverbs (对于, 关于, 按照, 自从), 又/再/还 for again, rhetorical questions
+specific | le-change-of-state, directional-complements-simple, potential-complements-chunks, potential-complements, degree-complements, verb-copying | Verb complements and sentence-final 了, the core of the Mandarin verb phrase with no universal domain (interim Chinese-specific list)
+specific | ba-construction, gei-and-double-objects, separable-verbs | Disposal 把, 给 and double objects, separable verb-object words
+specific | script-first-characters, script-hanzi-core-100, script-hanzi-core-300, hanzi-set-a2, hanzi-set-b1, hanzi-set-b2, hanzi-set-c1, hanzi-set-c2 | The character sets per level (map § Character-frequency plan; interim S1)
+specific | big-numbers-wan-yi, compound-word-logic, festivals-and-zodiac-vocab, kinship-system, chengyu-everyday, chengyu-common | Counting by 万 and 亿, compound transparency, culture-bound vocabulary and four-character idioms (interim G14, V3, V4)
+specific | thanks-and-modest-replies, face-and-indirect-refusal, taboo-and-superstition-awareness | Modest replies, face and indirect refusal, taboo and superstition (interim R1, R4)
+```
+
+### Interim completeness tables (kept from the notes, 9 Dec 2026)
+
+The item-by-item check against the interim checklist (`docs/curriculum/notes/README.md` §5), as
+written by the author and updated by the resolver; "added" means added to the map on 9 December
+2026. HSK levels are from the HSK 3.0 grammar list read that day [V] unless marked otherwise.
+
+#### Grammar (G)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `shi-identity`, `adjective-predicates-hen` (adjectives as predicates, no 是), `you-have-and-there-is`, `zai-location`; **added: `existential-sentences`** | Zero copula before adjectives is the core A1 point; place-first existential sentences (place + V着 + N) were missing |
+| G2 | Nominal marking | `measure-words-basic`, `measure-words-extended`, `er-vs-liang`, `pronouns-and-men` (们), `demonstratives-zhe-na`, `possessive-de`; **added: `bare-nouns-and-definiteness`, `quantifiers-and-approximation`** | No gender, case or articles [I]; classifiers are the measure words; number is optional (们 for people only); definiteness is word position, 这/那 and 一个 |
+| G3 | Pronouns, pro-drop | `pronouns-and-men`, `demonstratives-zhe-na`, `possessive-de`, `topic-chains-and-ellipsis`, `topic-comment-fronting`; **added: `ziji-and-reciprocal-pronouns`** | Reflexive 自己 was missing; pro-drop is taught through topic chains (B2) and recognised from A1 |
+| G4 | Verb agreement, person | N/A: Mandarin verbs never inflect for person, number or tense [I]; stated in `word-order-time-place-verb` | |
+| G5 | Present / non-past | `word-order-time-place-verb` (unmarked verb), `progressive-zai-ne`, `frequency-adverbs` (added) | No tense; time words and aspect do the work |
+| G6 | Past / perfective | `le-completed-action`, `le-change-of-state`, `guo-experience`, `shi-de-emphasis`, `aspect-in-narrative`, `a-not-a-questions` (V没V); **added at review: `already-and-just-yijing-gang`** | 了 is aspect, not tense; habitual past takes none; 已经…了 is the main "already" frame (review A1) |
+| G7 | Future / intention | `want-xiang-yao`, `imminent-yao-le`, `hopes-plans-ambitions`; **added: `future-hui-and-jiang`** | 会 for prediction was only implicit in `can-hui-neng-keyi` (skill sense) |
+| G8 | Aspect | `le-completed-action`, `le-change-of-state`, `guo-experience`, `progressive-zai-ne`, `zhe-durative`, `resultative-complements-basic`, `complex-directional-complements` (起来, 下去), `aspect-in-narrative`, `verb-reduplication` (delimitative); **added: `frequency-adverbs`** (habitual); **added at review: `already-and-just-yijing-gang`** (perfect-like 已经, recent past 刚) | Completive aspect is the resultative complements |
+| G9 | Negation, negative pronouns, scope | `negation-bu-mei`, `modal-obligation` (别, 不用), `question-words-indefinite` (谁也不), `lian-dou-even` (一…也不), `potential-complements`; **added: `negation-scope`, `youdian-vs-yidian`** (一点儿也不) | 不都/都不 and 不太 were not a concept |
+| G10 | Questions | `ma-questions`, `question-words-in-place`, `a-not-a-questions`, `ne-and-haishi-questions`, `question-words-extended`, `ba-suggestions-and-guesses` (tag-like 吧), `rhetorical-questions`, `checking-understanding` (是不是 tags) | Questions are marked by particles and question words, so there is no `question-intonation` concept; the echo rise is in `sentence-intonation-and-tones` |
+| G11 | Imperatives, requests, prohibitions, hortatives | `ba-suggestions-and-guesses` (hortative 吧), `modal-obligation` (别, 不要), `verb-reduplication`, `ba-in-requests`, `polite-requests` | Bare verb imperatives need no form; softening is the hard part |
+| G12 | Modality | `want-xiang-yao` (re-described at review: 不要 + N), `can-hui-neng-keyi`, `modal-obligation` (re-described at review: 该, 该…了, 不必), `potential-complements-chunks`, `potential-complements`, `hedging-and-nuance` (softening only); **added: `future-hui-and-jiang`** (likelihood); **added at review: `possibility-and-willingness`** (可能, 也许, 愿意, 敢, 需要) | Possibility was only at B2 and willingness and daring nowhere (review A3) |
+| G13 | Comparison, superlative, equality | `bi-comparison` (**re-described**: 更, 还, 最, the amount after the adjective, and at review the two 得 orders), `adjective-predicates-hen` (最 at A1, review), `yue-yue`; **added: `youdian-vs-yidian`**; **added at review: `adjective-reduplication-and-degree`** (挺…的, 多么…啊) | |
+| G14 | Quantity | `numbers-time`, `measure-words-basic`, `measure-words-extended`, `er-vs-liang`, `big-numbers-wan-yi`, `duration-and-frequency`; **added: `quantifiers-and-approximation`, `percent-fractions-multiples`** | |
+| G15 | Space, motion, direction | `zai-location`, `directions-vocab`, `directional-complements-simple`, `complex-directional-complements`, `serial-verbs-basic`; **added: `localizers-shang-li`** (re-levelled A2 → A1 at review, B1), **`coverbs-cong-dao-li-wang`**; **added at review: `coverbs-duiyu-guanyu-anzhao`** (按照, 根据, 对…来说) | Localizers (N + 上/里) are needed by every A1 在-phrase with a common noun |
+| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `duration-and-frequency`, `jiu-and-cai-time`, `sequence-xian-ranhou`, `you-zai-hai-again`; **added: `time-clauses-de-shihou`, `frequency-adverbs`**; **added at review: `already-and-just-yijing-gang`** (已经, 刚, 刚才), `coverbs-duiyu-guanyu-anzhao` (自从) | |
+| G17 | Coordination | `he-gen-ye-dou`, `haishi-vs-huozhe`, `everyday-connectors`, `not-only-but-also`; **added at review: `yibian-and-paired-coordination`** (一边…一边, 又…又, 一会儿…一会儿; A2), **`bushi-ershi-and-ji-you`** (不是…而是, 不是…就是, 既…又; B1) | 和 joins nouns, never clauses: the core error. The HSK paired frames were missing (review A2) |
+| G18 | Adverbial subordination | `because-although`, `if-then-dehua`, `conditions-zhiyao-zhiyou`, `concessive-and-unconditional`, `cause-and-consequence`; **added: `time-clauses-de-shihou`, `purpose-weile`** (re-described at review: 为 + cause); **added at review: `coverbs-duiyu-guanyu-anzhao`** (自从 clauses) | Purpose (为了) was missing |
+| G19 | Relative clauses | `de-relative-clauses`, `complex-modifier-order`, `written-function-words` (所 recognised) | Prenominal, no relative pronoun |
+| G20 | Complement clauses, reported speech, indirect questions | **added: `complement-clauses-and-reported-speech`**; `checking-understanding`, `relaying-detailed-arguments` | Was not covered as grammar |
+| G21 | Conditionals | `if-then-dehua`, `conditions-zhiyao-zhiyou`, `concessive-and-unconditional`; **added: `counterfactual-conditionals`** | No verb form marks counterfactuals; 要不是 and 早知道 do |
+| G22 | Voice and valency | `bei-passive`, `advanced-ba-bei`, `ba-construction`, `causative-rang-jiao-qing`, `causative-shi-ling`, `gei-and-double-objects`; reciprocal 互相 in **added `ziji-and-reciprocal-pronouns`** | Notional passive (no marker) in `bei-passive`; no applicative [I] |
+| G23 | Mood, evidentials | N/A as morphology: no subjunctive or evidential inflection [I]. Hearsay 听说 and 据说 in the added `complement-clauses-and-reported-speech` and `news-and-formal-constructions` (据…报道); epistemic stance in `hedging-and-nuance` and the added `attitude-adverbs` | |
+| G24 | Non-finite forms, serial verbs | `serial-verbs-basic`, `causative-rang-jiao-qing` (pivot), `zhe-durative` (V1着 V2), `verb-copying`, `de-relative-clauses` (的 nominalisation) | No infinitives or participles [I]; serial verbs are the key concept |
+| G25 | Information structure | `topic-comment-fronting`, `shi-de-emphasis` (cleft), `lian-dou-even`, `topic-chains-and-ellipsis`, `emphatic-patterns`, `ba-construction` (object fronting); **added: `existential-sentences`, `bare-nouns-and-definiteness`** | |
+| G26 | Word formation | `compound-word-logic`, `word-building`, `verb-reduplication`, `four-character-patterns`, `separable-verbs`, `loanwords-and-letter-words`, `chengyu-everyday`, `chengyu-common`; **added at review: `adjective-reduplication-and-degree`** (AA, AABB at A2), `quantifiers-and-approximation` (MW reduplication 个个, 天天) | Reduplication of verbs and adjectives at A2 (HSK level 2 [V], review A9); ABB and productive four-character frames at B2 |
+| G27 | Discourse and sentence-final particles | `sentence-final-particles`, `ba-suggestions-and-guesses`, `ne-and-haishi-questions`, `spoken-fillers`, `informal-messages`; **added: `attitude-adverbs`** | Stance adverbs (居然, 果然, 难怪) carry much of what particles do in other languages |
+| G28 | Ellipsis, cohesion, reference | `topic-chains-and-ellipsis`, `written-cohesion`, `complex-multi-clause-sentences`; **added: `bare-nouns-and-definiteness`** | |
+| G29 | Honorific and politeness morphology | Not grammaticalised beyond 您 and a few honorific words (贵, 令, 府上) [I]: `pronouns-and-men` (您), `formal-register` (贵姓), `address-terms-zh`, `polite-requests`, `institutional-and-diplomatic-register` | |
+| G30 | Literary, archaic, formal-written (recognition) | `written-function-words`, `news-and-formal-constructions`, `classical-fragments-in-modern-text`, `classical-chinese-recognition`, `literary-and-journalistic-register` | |
+
+#### Pronunciation (P), vocabulary (V), register (R), script (S)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| P1 | Segments and hard contrasts | `script-pinyin-initials`, `script-pinyin-finals`, `sibilant-series-zh-z-j`, `aspiration-contrast-zh`, `mandarin-vowels-u-umlaut-e`, `nasal-finals-n-ng` | |
+| P2 | Tone | `four-tones`, `neutral-tone`, `tone-pairs`, `neutral-tone-in-words`, `script-tone-marks` | Lexical tone; stress is secondary (`prosody-and-stress-zh`) |
+| P3 | Connected speech, sandhi | `third-tone-sandhi`, `yi-bu-tone-changes`, `connected-speech-reductions`, `erhua-recognition` | |
+| P4 | Intonation | `sentence-intonation-and-tones`, `prosody-and-stress-zh`, `expressive-intonation`, `prosody-for-precision` | |
+| P5 | Script–sound mapping, reading aloud | `script-how-chinese-writing-works`, `script-pinyin-spelling-rules`, `script-polyphonic-characters`, `script-phonetic-series`, `script-reading-fluency` | Characters do not spell sound; the sound component is a partial hint only |
+| P6 | Regional accents (recognition) | `taiwan-and-southern-accent-recognition` (B1), `regional-mandarin-recognition` (C1), `regional-accents` (C2) | |
+| V1 | Shared vocabulary ids (`can-do.md` §2) | All shared vocabulary, phrasing and register ids are present at their default level [V computed: map compared with `can-do.md` §2 today]; `question-intonation` left out (questions are not marked by intonation, see G10) | |
+| V2 | Cumulative lemma (word) target per level | Map § Vocabulary targets (600 / 1,500 / 3,000 / 5,500 / 8,500 / 11,000+ words) and § Character-frequency plan (300 / 700 / 1,200 / 1,900 / 2,800 / 3,500+ characters); rank bands in `frequency/zh.md` (Targets and bands) | |
+| V3 | Word formation and collocation | `compound-word-logic`, `word-building`, `separable-verbs`, `verb-noun-collocations`, `chengyu-everyday`, `chengyu-common`, `four-character-patterns` | |
+| V4 | Culture-bound vocabulary | `family-vocab`, `kinship-terms-for-strangers`, `address-terms-zh`, `food-drink-vocab`; **added: `kinship-system`, `festivals-and-zodiac-vocab`** | The map promised a B1 kinship system that did not exist |
+| R1 | Address and politeness | `pronouns-and-men` (您), `address-terms-zh`, `kinship-terms-for-strangers`, `thanks-and-modest-replies`, `polite-requests`, `formal-register`, `face-and-indirect-refusal` | |
+| R2 | Spoken against written, online writing | `informal-messages`, `online-comments-and-replies`, `spoken-vs-written-register`, `written-function-words`, `online-tone-and-register`, `de-de-de-in-writing` | |
+| R3 | Varieties and code-switching | `taiwan-and-southern-accent-recognition` (re-described at review: English words in Mandarin speech, Cantonese and Hokkien switches recognised), `traditional-characters-recognition`, `taiwan-and-traditional-text-reading`, `regional-mandarin-recognition`, `loanwords-and-letter-words` (English letter words), `social-meaning-of-variation` (re-described at review: what code-switching signals) | Code-switching was only nominally covered (review B12) |
+| R4 | Strong language and taboo | `strong-language-awareness` (C1); **added: `taboo-and-superstition-awareness`** (B1) | Taboo awareness was only at C1 |
+| S1 | Script track | 17 A1 `script-` concepts and the gate `script-reading-fluency`; `script-polyphonic-characters`, `script-phonetic-series` (A2); character sets `script-first-characters`, `script-hanzi-core-100`, `script-hanzi-core-300`, `hanzi-set-a2` … `hanzi-set-c2` | Characters never "finish": a set per level |
+| S2 | Typing and input | `script-pinyin-typing` (pinyin IME, nine-key and handwriting recognised), `script-handwriting-tracing` | |
+| S3 | Reading aids and their fading | Map § Reading aids (pinyin ruby faded per character, per reading for polyphones; back on slip); `script-reading-fluency` is the gate; zhuyin recognised in `taiwan-and-traditional-text-reading` | |
+
+#### Chinese-specific concepts beyond the checklist
+
+The checklist is cross-linguistic; Mandarin needs these as separate concepts, all present in
+the map:
+- **Tones and sandhi:** `four-tones`, `neutral-tone`, `third-tone-sandhi`, `yi-bu-tone-changes`,
+  `tone-pairs`, `neutral-tone-in-words`.
+- **Classifiers:** `measure-words-basic`, `measure-words-extended` (including verbal measures 次,
+  遍, 下), `er-vs-liang`.
+- **Verb complements**, the core of Mandarin verb phrases: `resultative-complements-basic`,
+  `directional-complements-simple`, `complex-directional-complements`,
+  `potential-complements-chunks`, `potential-complements`, `de-complement-manner`,
+  `degree-complements`, `verb-copying`.
+- **Disposal and pivot constructions:** `ba-in-requests`, `ba-construction`, `advanced-ba-bei`,
+  `causative-rang-jiao-qing`.
+- **Separable verbs:** `separable-verbs`.
+- **Serial verbs and coverbs:** `serial-verbs-basic`, `coverbs-cong-dao-li-wang` (added),
+  `gei-and-double-objects`.
+- **Reduplication:** `verb-reduplication`, `four-character-patterns`.
+- **Adverb-based focus:** `jiu-and-cai-time`, `lian-dou-even`, `you-zai-hai-again`,
+  `attitude-adverbs` (added).
+- **Four-character expressions:** `chengyu-everyday`, `chengyu-common`, `four-character-patterns`,
+  `proverbs-and-references` (歇后语).
+- **Two standard scripts:** `traditional-characters-recognition`,
+  `taiwan-and-traditional-text-reading`.
+- **Face and indirect refusal:** `face-and-indirect-refusal`, `thanks-and-modest-replies`.
+- **Not applicable to Mandarin** [I]: noun classes, gender, case, verb agreement, evidential
+  morphology, honorific verb morphology, ideophones as a word class (onomatopoeia exists, e.g.
+  ABB adjectives and sound words, and is folded into `four-character-patterns` and
+  `wordplay-and-humour`).
 
 ---
 

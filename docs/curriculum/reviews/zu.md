@@ -133,7 +133,7 @@ verify", calls 13–28).
 | D9 | bh and the Hindi note (A12) | bh is a depressor | (no finding) | The map now follows the notes and A; the Hindi note says "closer start, not identical, verify" | The map contradicted the notes; the exact phonation is O15 | resolved |
 | D10 | Feed path per entry (B3) | (no finding) | A feed-path clause in each block | One feed-path table in `notes/zu.md` ("Feed path and mastery evidence") states the rule for all categories; grammar earns lesson-path evidence only until ZulMorph exists | Repeating the rule 216 times adds no information; ZulMorph is O2 | resolved |
 | D11 | Thin C1–C2 entries (B9) | (no finding) | Measurable mastery and fuller C1–C2 blocks | Measurable lines written for the named blocks; a level-wide rule at the head of C1 in `notes/zu.md` gives every C1–C2 phrasing and register entry its evidence | The rule makes each mastery line measurable; fuller text is content authoring, O10 | resolved |
-| O1 | Grammar and tone corrections rest on AI memory [I] | Demonstrative and augment rule, ukube … ngabe, -zange and -kaze, kin possessives, imperative forms, question contour | (agrees these are [I]) | Read Poulos and Msimang or Doke at the page, or the one paid linguist review proposed in `docs/languages/zu.md` §7, before content is written on them. High-tone shift direction now rests on a secondary source read in the migration | No source grammar was opened; AI only | owner |
+| O1 | Grammar and tone corrections rest on AI memory [I] | Demonstrative and augment rule, ukube … ngabe, -zange and -kaze, kin possessives, imperative forms, question contour | (agrees these are [I]) | Read Poulos and Msimang or Doke at the page, or the one paid linguist review proposed in `docs/languages/zu.md` §7, before content is written on them. High-tone shift direction now rests on a secondary source read in the migration, in a section Wikipedia marks as uncited, as do the IPA consonant table, the *umfundisi* tone pair and the *umpetshisi*/*impoko* contrast (reviewer C, C10) | No source grammar was opened; AI only | owner |
 | O2 | ZulMorph wrapper | — | Needed for feed grammar evidence (B3) | Owner: `docs/languages/zu.md` §2.2; until then grammar earns evidence on the lesson path only | Engineering dependency | owner |
 | O3 | Curriculum index row (B12) | — | Stale 197 | `docs/curriculum/README.md` should read zu **53 \| 48 \| 45 \| 30 \| 23 \| 17 \| 216** (after the migration's `confusable-verbs-zu`) | File owned by another session | owner |
 | O4 | FE-21 recognition-only exemption | — | — | `izibongo-and-poetic-language` and `archaic-and-literary-forms-zu` need the grammar exemption (map grading note 1) | Owner's FE-21 decision | owner |
@@ -329,3 +329,72 @@ alternative, and no finding was rejected outright. The validator passes: 215 con
    residual-lemma concepts (B5) or an A1 reading concept (B6).
 9. **Thin C1–C2 blocks.** They are covered by the level-wide mastery rule but should be expanded
    in the `docs/languages/STANDARD.md` migration (B9).
+
+---
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third independent AI checker (workflow reviewer C, 9 Dec 2026; lens:
+linguistic accuracy and evidence honesty), given `docs/languages/STANDARD.md` §2 and the material
+listed under "Post-review changes (migration)" above (M1–M7); it did not re-open the findings of
+reviewers A and B. AI only: no native speaker or isiZulu linguist took part, and the checker's
+own knowledge is [I].
+
+**What was checked.**
+- **M2, `confusable-verbs-zu`:** map row, implementation line, coverage row, level (B1),
+  prerequisites (`common-verbs` A1, `verb-extension-families` B1) and the notes entry. The glosses
+  (-azi/-qonda, -zwa/-lalela, -bona/-buka, -letha/-thatha/-yisa, -hamba/-suka/-shiya,
+  -funda/-fundisa) agree with the checker's [I] knowledge; the stems stay [I] under map call 2.
+  No change (C1).
+- **M1, coverage block:** all 69 rows read; one note corrected (C2), no other false claim
+  (for example `g-case-system` n/a with its reason, no tense backshift, the deficient verbs).
+- **M4, notes text written at the migration:** the Use and Pitfalls lines of all 40 vocabulary
+  entries (39 plus `confusable-verbs-zu`) and all 18 pronunciation entries were read, and about
+  30 grammar Sources lines spot-checked for honest tags (the grammar Form, Use and Pitfalls were
+  moved, not rewritten). Eight lines corrected or completed (C3–C9, C12). No invented isiZulu
+  sentence found; forms are stems, affixes and single words.
+- **M5, phonology:** the vowel and consonant tables, the tone and stress statements, *ithambo*,
+  *umfundisi*, *umpetshisi*/*impoko*, *igremu*, *ikhompiyutha*, the medial ɠ and the [ŋ]
+  reduction were re-read on https://en.wikipedia.org/wiki/Zulu_language (HTTP 200, 9 Dec 2026)
+  [V, secondary] and match the page. But the page marks its Consonants, Phonotactics and Prosody
+  (Stress, Tone) sections as uncited; only the vowel paragraph [18] and the depressor paragraph
+  carry citations (C10). The direction of high-tone shift (rightward, towards the antepenult)
+  agrees with the checker's [I] knowledge.
+- **M3, frequency:** the primary did change (NCHLT, CC BY 2.5 ZA → FLEURS `zu_za`, CC BY 4.0).
+  Re-checked with curl on 9 Dec 2026 [V]: https://creativecommons.org/licenses/by/4.0/legalcode.en
+  (HTTP 200; "reproduce and Share the Licensed Material, in whole or in part; and produce,
+  reproduce, and Share Adapted Material" and the §3(a)(1) retention text present; no
+  NonCommercial or ShareAlike term); the Hub API for `google/fleurs` (sha
+  70bb2e84b976b7e960aa89f1c648e09c59f894dd, lastModified 2026-05-15, tag `license:cc-by-4.0`);
+  the CC BY 2.5 ZA legal code (HTTP 200; the Derivative Works grant quoted in the file present,
+  no "commercial" restriction). The three TSVs re-downloaded at that commit match the pinned
+  sha256 prefixes; 4,066 rows and 1,970 unique ids; 30,201 tokens and 14,842 types with the
+  checker's tokeniser (the file's 30,205 and 14,843 differ by tokeniser only); the top ten forms,
+  *woza* 2, *yiza* 0, *yini* 17, *angithi* 0, *phakathi* 108, *namuhla* 27, *namhlanje* 1 and the
+  map's [V-att: FLEURS] forms sampled (*umuntu*, *isikhathi*, *edolobheni*, *itekisi*, *ukuze*,
+  *ngenxa*, *wathi*, *ukusebenzisa*) all reproduce [V computed]. `commercial_use: yes` and
+  `share_alike: no` are accurate for CC BY 4.0 (C14).
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | map, notes | `confusable-verbs-zu` (new concept, M2) | — | Pairs, glosses, B1 level and prerequisites are sensible; the notes entry is honest ([I], stems to be checked under map call 2). | applied (no change needed) |
+| C2 | map | coverage row `g-quantity` | minor | The note listed *-phi* ('which') as a quantity word. | applied: *-ngaki* (how many) instead |
+| C3 | notes | `daily-routine-vocab` Pitfalls | major | "washing and dressing verbs take the reflexive -zi-" is false [I]: -geza and -gqoka are normally used without -zi-; the real trap is es, fr, pt-BR carrying their reflexive over. | applied: line rewritten, tagged [I] |
+| C4 | notes | `body-vocab` Pitfalls | minor | "'it hurts' is not built with a verb" overstated: *kubuhlungu* is a descriptive copulative, but other complaints use verbs (-qaqamba, -phethwe) [I]. | applied |
+| C5 | notes | `weather-vocab` Pitfalls | minor | "rain is a verb (-na) with a class 5 subject concord" omitted *imvula* as subject; stated as a rule. | applied: "usually", with *imvula* named, [I] |
+| C6 | notes | `directions-vocab` Pitfalls | minor | "eduze and kude need a complement": both also stand alone. | applied: complement when the reference point is named |
+| C7 | notes | `common-verbs` Pitfalls | minor | Said monosyllabic roots change in the infinitive; *ukudla*, *ukuza* are regular; only vowel-initial roots contract (ukw-). | applied: split by root type, [I] |
+| C8 | notes, phonology | `question-intonation` Pitfalls / Common errors | minor | "es, pt-BR: expecting inversion" is a wrong native-language claim (Spanish and Portuguese yes/no questions do not invert). | applied: inversion for en, fr only |
+| C9 | notes, phonology | `five-vowels-zu` Pitfalls / Common errors | minor | "fr: final vowels weakened or dropped" is not a typical French transfer. | applied: nasalising a vowel before n or m [I] |
+| C10 | phonology | gate `inventory_source`, Evidence tags, Prosody, tone pair, syllable contrast | major | Evidence honesty: the file said only the consonant table was uncited, but the Phonotactics and Prosody (Stress, Tone) sections are uncited too, so the *umfundisi* pair, *umpetshisi*/*impoko* and the high-tone shift correction rest on uncited text. | applied: gate line, tag note and Prosody bullet say so; owner row O1 and map call 13 extended (no new owner row) |
+| C11 | phonology | `syllabic-nasals-and-prenasalised-zu` Minimal pairs | minor | *umpetshisi* / *impoko* is a syllable-count contrast, not a minimal pair. | applied: labelled "not a minimal pair" |
+| C12 | notes | `family-vocab` Pitfalls | minor | Missing the main trap: *umfowethu*, *udadewethu* are built on -ethu 'our' and serve as 'my brother/sister' [I]. | applied: added, [I] |
+| C13 | phonology | Speech technology notes (Lwazi) | minor | "[V-doc]" did not name the document. | applied: `docs/languages/zu.md` §4 |
+| C14 | frequency | gate block, Sources, Checks | — | Primary changed (M3); licence, commercial-use and share-alike claims, commit, hashes and counts reproduce today; band edges are marked *(judgement)*. | applied (no change needed) |
+| C15 | phonology | Inventory tables | — | IPA vowel and consonant cells match the page, including kxʼ ‹kl›, ɠ, slack-voiced m, n, j, w and (ŋʱ). | applied (no change needed) |
+
+**Result.** 15 rows: 12 corrections applied, 3 checks with no change, no new `owner` row (C10's
+residue is folded into the existing O1 and map call 13). No blocker, no concept added, renamed,
+re-levelled or deleted, no open item. The gate counts above are those of reviewers A and B and
+the resolver and are unchanged; open stays 0. No owner row of the disagreement log asked for this
+check (M2's "it has had no review" is now answered by C1), so none was removed.

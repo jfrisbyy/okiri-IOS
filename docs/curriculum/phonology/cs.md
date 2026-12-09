@@ -61,7 +61,7 @@ from voicing: [x] for /ɦ/ in devoicing contexts, [ɣ] (or [ɦ]) for /x/ in voic
 | Spelling | Bohemian Czech | Moravian Czech | Note |
 |---|---|---|---|
 | *i*, *y* | ɪ | i | short high front; *i* and *y* sound the same |
-| *í*, *ý* | iː (closer than ɪ) | iː | Bohemia contrasts quality more than length; Moravia mainly length |
+| *í*, *ý* | i, long (closer than ɪ; only about 1.3 times as long, so JIPA 2012 does not give it the full length mark ː for Bohemia) | iː | Bohemia contrasts quality more than length; Moravia mainly length |
 | *e*, *ě* (after the consonant) | ɛ | ɛ | |
 | *é* | ɛː | ɛː | infrequent in Bohemian speech, where many native morphemes have *í*/*ý* instead |
 | *a* / *á* | a / aː | a / aː | |
@@ -189,7 +189,7 @@ mastery threshold.
 ### `vowel-length`
 - **Target:** five short against five long vowels (*a/á*, *e/é*, *i,y/í,ý*, *o/ó*, *u/ú,ů*); length independent of stress. Reading aid: length colour on cards, off after B1 (one fade schedule, "Sound and spelling" above).
 - **Common errors:** en, pt-BR, fr: long vowels shortened when unstressed and stressed short vowels lengthened; es, zh-Hans: no length contrast, so length is ignored; hi: positive transfer.
-- **Minimal pairs:** short/long in stems and in case endings (by label: *-a/-á*, *-e/-é*, *-i/-í*). [I]; *syt* and *sít*, *uhel* and *úhel*, *plocha* and *plochá*, quoted from Šimáčková et al. (2012), JIPA 42(2) [V, read 9 Dec 2026]
+- **Minimal pairs:** short/long in stems and in case endings (by label: *-a/-á*, *-e/-é*, *-i/-í*). [I]; *syt* and *sít*, *uhel* and *úhel*, *plocha* and *plochá* (noun and adjective, not a case-ending pair), quoted from Šimáčková et al. (2012), JIPA 42(2) [V, read 9 Dec 2026]
 - **Scoring:** transcript-only today (length shows in the written word); duration ratio when phoneme scoring arrives. Teach and test: length highlighted on cards to B1; discrimination before production. Mastery: 90% discrimination on pairs.
 - **Sources:** PAL [I]; interim notes block [V-doc: `docs/curriculum/notes/cs.md` before the migration]; map row and pronunciation inventory notes [V-doc: `docs/curriculum/cs.md`]; Common errors from the hard-contrast list in Prosody and Connected speech below and the map contrast notes [I]; Šimáčková et al. (2012), JIPA 42(2) [V, read 9 Dec 2026]
 
@@ -266,7 +266,7 @@ mastery threshold.
 ### `vowel-length-contrasts`
 - **Target:** length in endings and stems that changes the word or the case.
 - **Common errors:** As `vowel-length`; length dropped in endings in fast speech.
-- **Minimal pairs:** *-a/-á* endings, *-e/-é*, stems with *i/í*. [I]; *uhel* and *úhel*, *plocha* and *plochá* (a case-ending contrast), quoted from Šimáčková et al. (2012), JIPA 42(2) [V, read 9 Dec 2026]
+- **Minimal pairs:** *-a/-á* endings, *-e/-é*, stems with *i/í*. [I]; *uhel* and *úhel*, *plocha* 'area' and *plochá* 'flat (f)' (a final-vowel contrast between a noun and an adjective, not a case ending; glosses as in JIPA 2012), quoted from Šimáčková et al. (2012), JIPA 42(2) [V, read 9 Dec 2026]
 - **Scoring:** duration ratios when available; transcript today. Teach and test: minimal-pair listening then reading. Mastery: 90% discrimination; correct length in read-aloud pairs.
 - **Sources:** PAL [I]; interim notes block [V-doc: `docs/curriculum/notes/cs.md` before the migration]; map row and pronunciation inventory notes [V-doc: `docs/curriculum/cs.md`]; Common errors from the hard-contrast list in Prosody and Connected speech below and the map contrast notes [I]; Šimáčková et al. (2012), JIPA 42(2) [V, read 9 Dec 2026]
 

@@ -25,7 +25,11 @@ the IPA" for Swahili was consulted.
 **Vowels** (source: the Wikipedia Phonology section above [V, secondary], agreeing with map §4
 [V-doc]). Five vowels, no length contrast (a double vowel is two syllables), no reduction in
 unstressed position (`five-vowels`, `vowel-sequences-and-glides`). The secondary source writes
-them /ɑ ɛ i ɔ u/; this file uses the broad /a e i o u/ of the map.
+them /ɑ ɛ i ɔ u/; this file uses the broad /a e i o u/ of the map. The "no reduction" claim
+follows Contini-Morava 1997 as the secondary source reports it; the same article also reports
+Polomé 1967 describing laxer unstressed allophones and a possible [ə] for word-final a, and
+calls doubled vowels long vowels (not phonemic) from a lost l; the teaching target here stays
+full vowels and a double vowel counted as two syllables for stress [V, secondary; Polomé not read].
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -41,7 +45,7 @@ parentheses mark the Arabic-loan fricatives and the non-contrastive aspirates).
 |---|---|---|---|---|---|---|
 | Nasal | m | | n | ɲ ⟨ny⟩ | ŋ ⟨ng'⟩ | |
 | Prenasalised stop / affricate | ᵐb ⟨mb⟩ | | ⁿd ⟨nd⟩ | ⁿdʒ ⟨nj⟩ | ᵑɡ ⟨ng⟩ | |
-| Voiced stop (often implosive) | b ~ ɓ | | d ~ ɗ | dʒ ~ ʄ ⟨j⟩ | ɡ ~ ɠ | |
+| Voiced stop (plosive or implosive) | b ~ ɓ | | d ~ ɗ | dʒ ~ ʄ ⟨j⟩ | ɡ ~ ɠ | |
 | Voiceless stop / affricate | p | | t | tʃ ⟨ch⟩ | k | |
 | (Aspirated, some varieties) | (pʰ) | | (tʰ) | (tʃʰ) | (kʰ) | |
 | Prenasalised fricative | ᶬv ⟨mv⟩ | | ⁿz ⟨nz⟩ | | | |
@@ -56,7 +60,8 @@ Notes on the table:
 - Implosive realisation of b, d, j, g: listed by the secondary source as variants [V, secondary];
   the map (§4, §6 item 6) keeps it out of graded content; the card accepts both.
 - Aspiration: the secondary source says some dialects may have aspirated phonemes, unmarked in
-  the spelling (citing Lodhi 2003) [V, secondary]; not taught, not contrastive in the standard
+  the spelling, voiceless /pʰ tʰ tʃʰ kʰ/ and also breathy voiced /bʱ dʱ dʒʱ ɡʱ/ (citing Lodhi 2003)
+  [V, secondary; the breathy voiced set is not in the table above]; not taught, not contrastive in the standard
   as taught here [I].
 - Syllabic nasals: m (and n) as a syllable before a consonant in the class 1, 3 and 18 prefixes
   and the class 9/10 nasal before a monosyllabic stem (the mtu, mbwa and nchi types), stressed in
@@ -191,15 +196,15 @@ One entry per pronunciation concept of the map (18), in map order.
 
 ### `vowel-sequences-and-glides`
 - **Target:** adjacent vowels as separate syllables; w and y glides; prefix-stem coalescence. (A2; Adjacent vowels each forming a syllable (and counting for stress), w and y glides, and the coalescence of prefix vowels with stem vowels)
-- **Common errors:** en, pt-BR, fr: merging two identical vowels into one long vowel or a diphthong, although a double vowel is two syllables [I]; all: miscounting syllables and so misplacing the penultimate stress [I]. Practice: syllable counting, read-aloud; mastery item: correct syllabification of double vowels.
+- **Common errors:** en, pt-BR, fr: merging two identical vowels into one long vowel (and two different vowels into a diphthong), although a double vowel is two syllables [I]; all: miscounting syllables and so misplacing the penultimate stress [I]. Practice: syllable counting, read-aloud; mastery item: correct syllabification of double vowels.
 - **Minimal pairs:** double-vowel words versus single (syllable count) (labels only; any word pairs are to be drawn from the lemma list or TUKI04, none invented here) [I].
 - **Scoring:** transcript-only. Under owner decision D8 pronunciation is outside level-up; listening discrimination on two days; production is practice feedback until phoneme/prosody scoring; outside level-up (D8).
 - **Sources:** map row and §4 `docs/curriculum/sw.md` [V-doc]; old notes §3 and §2 block (9 Dec 2026, migrated here) [V-doc]; map source column Moh01; Ash44 (not read) [I].
 
 ### `palatal-and-velar-nasals`
 - **Target:** ny /ɲ/ and ng' /ŋ/ as single consonants, word-initial too; versus n and versus ng /ŋg/. (A2; The palatal nasal ny and the velar nasal ng' as single consonants, including word-initially, kept apart from n and from the prenasalised stop ng; how each is written)
-- **Common errors:** es, pt-BR, fr have ñ/nh/gn (advantage for ny); en, zh-Hans have /ŋ/ only finally. Mastery: word-initial ng' and ny produced and spelt.
-- **Minimal pairs:** ng' versus ng; ny versus n + y across a syllable boundary (labels only; any word pairs are to be drawn from the lemma list or TUKI04, none invented here) [I].
+- **Common errors:** es, pt-BR, fr have ñ/nh/gn (advantage for ny); en, zh-Hans never have /ŋ/ word-initially. Mastery: word-initial ng' and ny produced and spelt.
+- **Minimal pairs:** ng' versus ng; ny versus n before the same vowel (labels only; ny is always one consonant in the spelling, so the earlier "n + y across a syllable boundary" label was dropped; any word pairs are to be drawn from the lemma list or TUKI04, none invented here) [I].
 - **Scoring:** transcript-only; the spelling must match (ng' versus ng). Under owner decision D8 pronunciation is outside level-up; listening discrimination on two days; production is practice feedback until phoneme/prosody scoring; outside level-up (D8).
 - **Sources:** map row and §4 `docs/curriculum/sw.md` [V-doc]; old notes §3 and §2 block (9 Dec 2026, migrated here) [V-doc]; map source column Moh01; Ash44 (not read) [I].
 

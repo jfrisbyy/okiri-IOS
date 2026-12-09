@@ -250,7 +250,7 @@ concept's flag.
 ### `food-drink-vocab`
 - **Form:** rice, noodles, common dishes, drinks, tastes (*pedas*, *manis*), ordering words, *bungkus* for takeaway. Size and band: ~60 lemmas; band 1–3,000, with dish names pinned.
 - **Use:** Ordering at a warung, on a delivery app, at home.
-- **Pitfalls:** Translating dish names that are used as names; *pedas* misread as just hot in temperature; not knowing *bungkus* for takeaway; halal context missed [I].
+- **Pitfalls:** Translating dish names that are used as names; en learners say *panas* (hot in temperature) for spicy food, where Indonesian uses *pedas*; not knowing *bungkus* for takeaway; halal context missed [I].
 - **Teach and prove:** warung and delivery-app scenes. Mastery: 80% recall of the set and the word recognised in 8 of 10 clip taps. Each word card carries: whether the item is a dish name (not translated), the halal context where relevant.
 - **Sources:** map row: CEFR; setting (judgement) [V-doc: CEFR can-do layer, `can-do.md` §1–§2]; notes text by the AI author from the reference grammars as recalled, not re-read [I].
 
@@ -362,7 +362,7 @@ concept's flag.
 ### `r-sound`
 - **Form:** tapped or trilled *r*, pronounced in every position.
 - **Use:** Every *r*, including word-final.
-- **Pitfalls:** en learners drop final *r* or use an approximant; fr and pt learners use a uvular *r*; zh learners confuse *r* and *l* [I].
+- **Pitfalls:** en learners drop final *r* or use an approximant; fr learners use a uvular *r*; pt-BR learners use their *h*-like *r* at the start and end of a word; zh learners confuse *r* and *l* [I].
 - **Teach and prove:** Card shows: "pronounce final *r*". Minimal-pair family: *r* vs *l*. Scoring: feedback only; en, fr, pt (uvular or approximant *r*) and zh learners helped with audio. Full entry: `docs/curriculum/phonology/id.md`.
 - **Sources:** map row: SAD [I]; notes text by the AI author from the reference grammars as recalled, not re-read [I].
 
@@ -451,9 +451,9 @@ concept's flag.
 - **Sources:** map row: TBBBI [I]; SAD [I]; added 9 Dec 2026 (G15); notes text by the AI author from the reference grammars as recalled, not re-read [I].
 
 ### `unaspirated-stops-and-final-h`
-- **Form:** unaspirated *p*, *t*, *k* (en, hi, zh learners aspirate); *h* audible between like vowels and lightly at word end; added today.
+- **Form:** unaspirated *p*, *t*, *k* (en and zh learners aspirate); *h* audible between like vowels and lightly at word end; added today.
 - **Use:** Every *p*, *t*, *k*; *h* between like vowels and at word end.
-- **Pitfalls:** en, hi, zh learners aspirate stops; fr learners drop *h* [I].
+- **Pitfalls:** en learners aspirate initial stops; zh learners map *p*, *t*, *k* onto pinyin's aspirated *p*, *t*, *k* (hi learners already have unaspirated stops, a positive transfer); fr learners drop *h* [I].
 - **Teach and prove:** Card shows: "no puff of air" hint for en, hi, zh speakers. Minimal-pair family: none in Indonesian; the contrast is accent, not meaning. Scoring: feedback only; aspiration does not change meaning. Full entry: `docs/curriculum/phonology/id.md`.
 - **Sources:** map row: SAD [I]; added 9 Dec 2026 (P1); notes text by the AI author from the reference grammars as recalled, not re-read [I].
 
@@ -742,7 +742,7 @@ concept's flag.
 ### `frequency-and-habit-words`
 - **Form:** *selalu*, *sering*, *biasanya*, *kadang-kadang*, *jarang*, *tidak pernah*; *setiap*/*tiap*; *selama*; spoken habitual *suka* recognised; added today.
 - **Use:** habits and frequency without a verb form; *suka* as "tend to" is colloquial [I].
-- **Pitfalls:** reading spoken *suka* as "like"; en learners place the adverb after the verb.
+- **Pitfalls:** reading spoken *suka* as "like".
 - **Teach and prove:** routine descriptions; placement tiles. Mastery: routine description with three frequency words.
 - **Sources:** map row: TBBBI [I]; usage [I]; added 9 Dec 2026 (G8, G16); notes text by the AI author from the reference grammars as recalled, not re-read [I].
 
@@ -768,9 +768,9 @@ concept's flag.
 - **Sources:** map row: Usage [I]; setting (judgement); added 9 Dec 2026 (V4); notes text by the AI author from the reference grammars as recalled, not re-read [I].
 
 ### `tahu-kenal-and-confusable-verbs`
-- **Form:** *tahu* (know a fact, know that or whether) against *kenal* (know a person, place or thing by acquaintance); *pinjam* and *meminjam* (borrow) against *meminjamkan* (lend); *membawa*/spoken *bawa* for both bring and take; *pergi* (go away, leave) against *berangkat* (set off, depart on a trip). Size and band: about eight verbs, all in rank band 1–2,000 [I; to confirm on the frequency list].
+- **Form:** *tahu* (know a fact, know that or whether) against *kenal* (know a person, place or thing by acquaintance); *pinjam* and *meminjam* (borrow) against *meminjamkan* (lend); *membawa*/spoken *bawa* for both bring and take; *pergi* (go away, leave) against *berangkat* (set off, depart on a trip). Size and band: about eight verbs; in `id_50k.txt` *tahu* (form rank 19), *pergi* (36), *membawa* (223), *bawa* (281), *kenal* (565) and *berangkat* (993) are in the top 1,000 forms, but the borrow/lend family is not (*meminjam* 3,394, *pinjam* 4,011, *meminjamkan* 7,189) [V computed, 9 Dec 2026], so that pair is pinned.
 - **Use:** Talking about knowing facts and people, borrowing and lending, bringing and leaving; daily from A2.
-- **Pitfalls:** en, es, fr, pt learners use *tahu* for knowing a person (es and fr have the same split as *saber*/*conocer* and *savoir*/*connaître*, which helps); en learners use *pinjam* for lend; looking for two verbs for bring and take [I].
+- **Pitfalls:** en learners use *tahu* for knowing a person; es, pt and fr learners can map their own split (*saber*/*conocer*, *saber*/*conhecer*, *savoir*/*connaître*), and zh and hi learners theirs (*zhīdào*/*rènshi*, *jānnā*/*pahcānnā*), though the boundaries are not identical; en learners use *pinjam* for lend; looking for two verbs for bring and take [I].
 - **Teach and prove:** Contrast card per pair with a meaning picture; choose-the-form items in scenes (a fact or a person; borrow or lend); typed fill-blank for *meminjamkan*. Mastery: the right member of each pair in 8 of 10 scene items and one productive use of *kenal* and of *meminjamkan*. Feed: a tap on the verb plus an in-clip check of what is known or lent.
 - **Sources:** TBBBI [I]; SAD [I]; *tahu*/*kenal* split as in the reference grammars as recalled, not re-read [I]; added in the migration to `docs/languages/STANDARD.md`, 9 Dec 2026, not seen by the two reviewers (`reviews/id.md`, post-review changes).
 

@@ -39,12 +39,14 @@ F107 [V]; symbols [I].
 | | Front | Central | Back |
 |---|---|---|---|
 | Close | i | | u |
-| Close-mid | e | ɐ (allophone, "rather resembles a closed a" [V AP30 F123]) | o |
-| Open-mid | ɛ | | ɔ |
+| Close-mid | e | | o |
+| Open-mid | ɛ | ɐ (closed *a*: a mid central vowel that "rather resembles a closed a with the same degree of aperture as the open e and the open o" [V AP30 F123]) | ɔ |
 | Open | | a | |
 
 - **Closed *a* against open *á* separates words**: the verb *sabe* 'know' has a closed *a*, the
-  adjective *sábi* 'nice' an open one [V AP30 F110]. The mid central [ɐ] is "a major allophone"
+  adjective/noun *sábi* 'beautiful; joy, luck' (everyday 'nice') an open one [V AP30 F110]. The
+  two words also differ in their final vowel (*-e* / *-i*), so they are a near pair, not a
+  minimal pair; no true *a/á* minimal pair has been verified [I; reviewer C]. The mid central [ɐ] is "a major allophone"
   [V AP30 F123], so the *a/á* pair is taught as a lexical contrast, not as unstressed reduction
   (review A5). Whether the contrast holds in stressed syllables in general is **not** settled:
   F110 gives one lexical pair and says nothing of stress position [I; owner row O2 in
@@ -55,7 +57,7 @@ F107 [V]; symbols [I].
 **Nasal vowels.** "Present in a prominent way" [V-doc AP30 F122]; written vowel + *n* in ALUPEC
 (and *m* before *p, b* in some spellings [I]).
 
-**Consonants.** Source: AP30 F119, F125, F127–F130 and AP32 F125, F129 [V-doc map]; symbols and
+**Consonants.** Source: AP30 F119, F125, F127–F130 and AP32 F125, F129 [V-doc map]; AP30 F126 [V]; symbols and
 the rhotic [I].
 
 | | Labial | Alveolar | Post-alveolar | Palatal | Velar |
@@ -70,8 +72,10 @@ the rhotic [I].
 
 - [ʃ] and [ʒ] are major in Santiago, limited in São Vicente [V-doc AP30, AP32 F125]; [ɲ] is major
   [V-doc AP30 F128].
-- Prenasalised onsets exist in Santiago only [V-doc AP30 F129, AP32 F129]; *N* (I) is a syllable
-  of its own before the verb [V-doc AP30 ex 30-36].
+- [z] is a major allophone but "mostly found in recent loanwords" [V AP30 F126, read 9 Dec
+  2026 by reviewer C].
+- Prenasalised onsets exist in Santiago only [V-doc AP30 F129, AP32 F129]; *N* (I) stands before the verb (*N=ta=bai* [V AP30 ex 30-36]);
+  that it forms a syllable of its own is [I].
 - No [h] [V-doc AP30 F130]; no interdental fricatives [V-doc AP30 F127]; codas are limited to
   *l, r, s* in Santiago [V-doc AP30 F119]; São Vicente has complex codas [V-doc AP32 F119].
 
@@ -108,7 +112,7 @@ values [V-doc map decision 2; W secondary; I in detail]:
 - **Word stress** is lexical, with a two-way default: words ending in a vowel are stressed on the
   next-to-last syllable, words ending in a consonant or a nasal vowel on the last; exceptions
   carry the accent in careful ALUPEC [I; verify with L12 and the ALUPEC decree text] (review A8).
-  Open and closed vowels separate some words (*sabe/sábi* [V AP30 F110]).
+  Open and closed *a* separate at least one word pair (*sabe/sábi*, a near pair [V AP30 F110]).
 - **Rhythm:** Santiago keeps unstressed final vowels; the northern varieties drop many [V-doc
   AP30, AP32]; rhythm itself [I].
 - **Intonation:** yes/no questions are marked by a final rise alone [V-doc AP30 F103]; focus by
@@ -147,8 +151,8 @@ only until phoneme scoring exists. Common errors by native language are [I] unle
 
 ### `vowels-kea`
 - **Target:** seven oral vowels *i e ɛ a ɔ o u* with open and closed *e* and *o*; closed *a* vs open *á* as a lexical contrast (*sabe/sábi*) [V AP30 F110]; quality taken from the lemma table, not the glyph [V AP30 F107].
-- **Common errors:** en: diphthongised vowels, no open/closed *e/o*; es, zh-Hans: open vs closed mid vowels are new; hi: open vs closed *o*; fr: *u* [u] read as French [y]; all: reading quality from the accent glyph.
-- **Minimal pairs:** *sabe* / *sábi* [V AP30 F110]; further open/closed pairs to be drawn from the frequency list and checked against L02 [I].
+- **Common errors:** en: diphthongising closed *e* and *o* (as in English *day*, *go*); es, zh-Hans: open vs closed mid vowels are new; hi: open and closed *e/o* exist in Hindi (ए/ऐ, ओ/औ), so transfer is expected to be good [I]; fr: *u* [u] read as French [y]; all: reading quality from the accent glyph.
+- **Minimal pairs:** none verified. Label: closed *a* vs open *á* (near pair *sabe* / *sábi*, which also differ in the final vowel [V AP30 F110]); open vs closed *e*, *o* pairs to be drawn from the frequency list and checked against L02 [I].
 - **Scoring:** transcript-only today (word recognised or not). With forced alignment (Omnilingual or MMS `kea`, `docs/languages/kea.md` §4) vowel identity, including open/closed *e, o* and closed *a* vs open *á*, becomes scorable; not built.
 - **Sources:** AP30 F107, F110, F121, F123 [V]; interim notes §2 and §3 [V-doc `notes/kea.md`].
 
@@ -167,7 +171,7 @@ only until phoneme scoring exists. Common errors by native language are [I] unle
 - **Sources:** AP30 F125, F128 [V-doc map]; letter values W [V, secondary, via the map]; interim notes §3 [V-doc `notes/kea.md`].
 
 ### `syllabic-n-and-prenasals`
-- **Target:** syllabic *N* (I) before the verb (*N ta bai* [V-doc AP30 ex 30-36]); Santiago prenasalised onsets *mb, nd, ng* (*nguli* [V-doc AP30 ex 30-208]), absent in São Vicente [V-doc AP30, AP32 F129].
+- **Target:** *N* (I) before the verb (*N ta bai* [V AP30 ex 30-36]; its syllabic status [I]); Santiago prenasalised onsets *mb, nd, ng* (*nguli* [V-doc AP30 ex 30-208]), absent in São Vicente [V-doc AP30, AP32 F129].
 - **Common errors:** all: missing the *N* in fast speech, which changes who did it; en, zh-Hans: prenasals split into two syllables or dropped.
 - **Minimal pairs:** none verified; *N* + verb against the bare verb is a listening contrast cut from clips [I].
 - **Scoring:** recognition of *N* as the subject in listening items; no production scoring at A1.
@@ -211,7 +215,7 @@ only until phoneme scoring exists. Common errors by native language are [I] unle
 ### `stress-kea`
 - **Target:** stress placement by the two-way default (vowel-final: next-to-last syllable; consonant- or nasal-final: last), exceptions accented in careful ALUPEC [I; verify with L12]; open/closed vowels separating words [V AP30 F110].
 - **Common errors:** fr: phrase-final stress; en: vowel reduction in unstressed syllables; pt-BR: Portuguese stress where the Kriolu word differs [I].
-- **Minimal pairs:** *sabe* / *sábi* [V AP30 F110]; stress-shift pairs to be drawn from the frequency list and checked [I].
+- **Minimal pairs:** none verified. Label: stress-shift pairs, to be drawn from the frequency list and checked against L02 [I] (*sabe* / *sábi* is a vowel-quality near pair, not a stress pair [V AP30 F110]).
 - **Scoring:** transcript-only now; stress placement via alignment later.
 - **Sources:** AP30 F110 [V]; stress rule [I] (review A8); interim notes §2 and §3 [V-doc `notes/kea.md`].
 

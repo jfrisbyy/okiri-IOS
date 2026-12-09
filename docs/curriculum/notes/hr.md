@@ -316,7 +316,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 ### `body-vocab`
 - **Form:** Scope and size: ~35 lemmas; irregular plurals *oči*, *uši*, *ruke* (with old dual-like forms). Each entry carries: gender, irregular plural, dative pain frame link (`health-vocab`); band 1–2,000.
 - **Use:** Parts of the body, with the irregular plurals of eye, ear and hand [V-doc: map row, `docs/curriculum/hr.md`].
-- **Pitfalls:** Regular plural endings forced onto oči, uši and ruke; pain said with a nominative subject instead of the dative or accusative experiencer. [I; written in the STANDARD migration]
+- **Pitfalls:** Regular plural endings forced onto oko and uho (plurals oči, uši), and the irregular genitive plural of ruka (ruku) built regularly; pain said with the learner as nominative subject instead of the accusative experiencer of the boli me type. [I; written in the STANDARD migration; corrected in the post-migration check]
 - **Teach and prove:** labelling; health dialogues at A2 reuse them. Mastery: lessons: each lemma recalled (form, plus gender for nouns) and recognised by ear; feed: graded taps on the lemma in clips (8/10); the concept counts as mastered when 80% of its lemmas are proven.
 - **Sources:** CEFR; HG [I]. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
@@ -456,7 +456,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 ### `introducing-yourself`
 - **Form:** Frame by label: name frame with *zvati se*, origin with *iz* + genitive, residence with *u* + locative, age with *imati* + years, languages with *govoriti*.
 - **Use:** Situation: first meeting, class, online profile. Register boundary: *ti* among peers, *Vi* with strangers and officials.
-- **Pitfalls:** Nominative after iz and u in the chunk (case slot left unmarked); using the wrong ti or Vi form with strangers; translating my name is word for word instead of the fixed zvati se chunk. [I; written in the STANDARD migration]
+- **Pitfalls:** Nominative after iz and u in the chunk (case slot left unmarked); using the wrong ti or Vi form with strangers; relying only on a literal my name is frame (possible in Croatian, but less usual) instead of the everyday zvati se chunk. [I; written in the STANDARD migration; corrected in the post-migration check]
 - **Teach and prove:** model dialogue by label, then roleplay. The case slots (*iz* + genitive, *u* + locative, *imati* + years) are taught here as fixed chunks; the prerequisites `locative-place`, `genitive-in-chunks`, `imati-and-nema` and `numbers-time` come first; mastery = six facts given with the chunk forms, graded on meaning first and on the chunk ending second.
 - **Sources:** CEFR (shared id); Croaticum A1 [I]. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
@@ -816,7 +816,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 ### `invitations-and-arrangements`
 - **Form:** Frame by label: *može*, *ajmo*, future and modal frames.
 - **Use:** Situation: coffee invitation (*na kavu* frame), accepting, declining, fixing time and place. Register boundary: informal with friends; *Vi* with colleagues as appropriate.
-- **Pitfalls:** Declining too bluntly with ne alone; time and place in the wrong case (u with the hour, na with the place). [I; written in the STANDARD migration]
+- **Pitfalls:** Declining too bluntly with ne alone; the meeting place left in the nominative after u or na instead of the locative; the clock-time noun after u in the wrong form (sat, sata, sati by the numeral). [I; written in the STANDARD migration; corrected in the post-migration check]
 - **Teach and prove:** agent roleplay. Mastery: lessons: 4/5 recognising the frame and its function, 4/5 producing it in a described situation; feed: 3 graded clip items (pick the frame or its function); productive use: one Talk/Text scene turn with the frame in the right register, on 2 different days.
 - **Sources:** CEFR (shared id); spoken-usage note [I]. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
@@ -1092,7 +1092,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 ### `spoken-fillers`
 - **Form:** Frame by label: *znači*, *kao*, *ono*, *mislim*, *ovaj*, *dakle*.
 - **Use:** Situation: gaining time. Register boundary: spoken; some regional.
-- **Pitfalls:** Using regional fillers (kaj) outside their region; overusing ono and znači in formal speech; translating en like as kao everywhere. [I; written in the STANDARD migration]
+- **Pitfalls:** Using regional words such as Kajkavian kaj (for što) outside their region; overusing ono and znači in formal speech; translating en like as kao everywhere. [I; written in the STANDARD migration; corrected in the post-migration check]
 - **Teach and prove:** clip identification; use in agent conversation. Mastery: lessons: 4/5 recognising the frame and its function, 4/5 producing it in a described situation; feed: 3 graded clip items (pick the frame or its function); productive use: one Talk/Text scene turn with the frame in the right register, on 2 different days.
 - **Sources:** CEFR (shared id); spoken-usage note [I]. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
@@ -1113,7 +1113,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 ### `expressing-opinion`
 - **Form:** Frame by label: *mislim da*, *po meni*, the verb *slagati se* and its negation (labels).
 - **Use:** Situation: discussions, reviews, comments; *mislim da* + clause with clitic second inside it.
-- **Pitfalls:** Subjunctive-like forms after mislim da (es, pt-BR, fr transfer the mood); slagati se without its reflexive se or with the wrong case for the person agreed with. [I; written in the STANDARD migration]
+- **Pitfalls:** After a negated opinion verb (the ne mislim da type), es, pt-BR and fr speakers, whose languages use the subjunctive there, may reach for the conditional, where Croatian keeps the indicative; slagati se without its reflexive se or with the wrong case for the person agreed with. [I; written in the STANDARD migration; corrected in the post-migration check]
 - **Teach and prove:** opinion tasks. Mastery: lessons: 4/5 recognising the frame and its function, 4/5 producing it in a described situation; feed: 3 graded clip items (pick the frame or its function); productive use: one Talk/Text scene turn with the frame in the right register, on 2 different days.
 - **Sources:** CEFR (shared id). Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
@@ -1169,7 +1169,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 ### `formal-register`
 - **Form:** Frame by label: *Poštovani* / *Poštovana*, *S poštovanjem*; *Vi* throughout; conditional of courtesy.
 - **Use:** Vi throughout, formal openings and closings (Poštovani, S poštovanjem), and the conditional of courtesy [V-doc: map row]. Register boundary: emails to institutions.
-- **Pitfalls:** Switching from Vi to ti in the middle of a formal text; lower-case Vi in a letter to one person; closing formulas mixed (Lijep pozdrav in a formal letter). [I; written in the STANDARD migration]
+- **Pitfalls:** Switching from Vi to ti in the middle of a formal text; lower-case Vi in a letter to one person; closing formulas mixed (Lijep pozdrav, common in work emails, closing a letter to an institution where S poštovanjem is expected). [I; written in the STANDARD migration; corrected in the post-migration check]
 - **Teach and prove:** formal email writing. Mastery: lessons: 8/10 register choices (which form fits this reader or listener); feed: 3 graded clip items (pick the register or address form heard); productive use: one Talk/Text scene turn or typed answer in the right register, on 2 different days.
 - **Sources:** CEFR (shared id); Pravopis [I]. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
@@ -1284,7 +1284,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 ### `word-building`
 - **Form:** Scope: suffixes -*ost*, -*nje*, -*telj*, -*ač*, -*ica*, -*ski*, -*ni*, -*ov*; prefixes on nouns and verbs; word families. Size: ~40 affixes, ~200 derived lemmas *(judgement)*. Each entry carries: root, family members, meaning of the affix. Rank band: drawn first from the B2 band, ranks 3,001–5,000 (`frequency/hr.md` (Targets and bands)); items outside the band are pinned by hand and flagged.
 - **Use:** Suffixes and prefixes for nouns, adjectives and verbs, and word families [V-doc: map row, `docs/curriculum/hr.md`].
-- **Pitfalls:** Adding suffixes by native-language analogy (-ist, -ment); missing the sound changes a suffix brings (sound-changes-in-endings). [I; written in the STANDARD migration]
+- **Pitfalls:** Coining words with native-language suffixes by analogy (en -ness, -ity); missing the sound changes a suffix brings (sound-changes-in-endings). [I; written in the STANDARD migration; corrected in the post-migration check]
 - **Teach and prove:** derive-the-word and guess-the-meaning items; mastery = 70% correct guesses on unseen derived words.
 - **Sources:** CEFR (shared id); HG [I]. Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 
@@ -1389,7 +1389,7 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr.
 ### `professional-writing-register`
 - **Form:** Frame by label: *Poštovani*, *S poštovanjem*, impersonal *se*, conditional of courtesy.
 - **Use:** Situation: emails, reports, formal letters. Register boundary: no colloquial forms or particles.
-- **Pitfalls:** Lijep pozdrav or Bok in formal emails; ti in professional emails; missing capital Vi. [I; written in the STANDARD migration]
+- **Pitfalls:** Bok or ćao in work emails; ti in professional emails; missing capital Vi; Lijep pozdrav, common in work emails, used to close an official letter where S poštovanjem is expected. [I; written in the STANDARD migration; corrected in the post-migration check]
 - **Teach and prove:** write a formal email; graded on register markers. Mastery: lessons: 8/10 register choices (which form fits this reader or listener); feed: 3 graded clip items (pick the register or address form heard); productive use: one Talk/Text scene turn or typed answer in the right register, on 2 different days.
 - **Sources:** CEFR (shared id). Notes text: author and resolver, 9 Dec 2026, reviewed in `reviews/hr.md`; Croatian forms are labels and [I] unless tagged.
 

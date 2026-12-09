@@ -889,6 +889,11 @@ adding a second Philippine language, and Tagalog speakers moving to Cebu or Dava
     machine-translated before FineWeb-2 is used even as a cross-check. Owner item.
 20. **`docs/curriculum/README.md`** (review log D9) still shows ceb at 200 concepts; the index
     owner updates it to 210 (54/48/41/28/22/17).
+21. **Upstream licence of the FLEURS text** (post-migration check C3): FLEURS transcripts are
+    FLoRes sentences, and the FLoRes README lists CC BY-SA 4.0 (FLORES-200 [V]; FLoRes-101
+    assumed [I]). The plan treats a shipped FLEURS-derived rank file as share-alike until the
+    owner decides whether counts are an adaptation (`docs/curriculum/frequency/ceb.md`,
+    Licence obligations). Owner item; it does not change the allowed-licence gate.
 
 ---
 

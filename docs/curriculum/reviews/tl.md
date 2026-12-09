@@ -6,6 +6,7 @@ reviewer_a: workflow reviewA:tl 2026-12-09
 reviewer_b: workflow reviewB:tl 2026-12-09
 resolver: workflow resolver:tl 2026-12-09
 migration: session 8 migration agent 2026-12-09 (format to STANDARD; see Post-review changes)
+reviewer_c: workflow post-migration checker:tl 2026-12-09 (migration additions only; see Post-migration check)
 independent: yes
 findings_a: 16
 findings_b: 11
@@ -189,6 +190,8 @@ the interim verdict and of the interim notes §5. `owner` rows are also map judg
 | D11 | `docs/curriculum/README.md` count (B11; interim open item 8) | — | Update the index from 202. | Outside this session's files. | The index owner updates tl to 217 (55/53/43/28/22/16) (map call 20). | owner |
 | D12 | `interjections-tl` category (interim open item 9; notes §5 item 8) | — | — | Filed as vocabulary (counts for level-up). | Moving it to phrasing is a category change only, no rename; the owner's call (map call 21). | owner |
 | D13 | FLoRes licence behind FLEURS (B6; notes §5 item 11) | — | FLEURS derives from FLoRes, whose licence may be CC BY-SA [I]. | Read in the migration: the FLORES README states "FLORES-200: CC-BY-SA 4.0" [V, 9 Dec 2026]. The frequency plan treats FLEURS `fil_ph` as CC BY-SA 4.0 (the stricter licence) and ships derived counts, if ever, as their own CC BY-SA file. | Both licences are in the allowed set; the stricter reading costs only a separate file and the attribution. | resolved |
+| D14 | The *sala* stress set in `stress-and-accent-marks` (post-migration check C3) | — | — | Removed from the minimal pairs; the other Wikipedia sets (*baba*, *bata*, *pito*, *kaya*) stay. | Wikipedia's glosses conflict with the checker's [I] dictionary knowledge; a dictionary settles it (map call 23). | owner |
+| D15 | Phrasing and register **Pitfalls** hold register guidance, not learner errors (post-migration check C12) | — | — | Kept as written; the field mapping is disclosed in the notes header. | Replacing the 65 entries with typical errors is new authoring, the owner's call (map call 24). | owner |
 
 No other conflicts: A's linguistic findings and B's design findings did not contradict each
 other elsewhere, and A16 and B8 overlap and agree.
@@ -236,3 +239,53 @@ resolution; **the reviewers did not see these**:
    section.
 4. **Map:** a migration note in the header; judgement calls 12–22 added (every former open
    item); the reference to the interim notes' §4 and §5 repointed.
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third, independent AI checker (lens: linguistic accuracy and evidence
+honesty), run on 9 December 2026 after the migration, given STANDARD §2, this file's
+"Post-review changes (migration)" list and the five tl files. It checked **only the migration
+additions**: the coverage block rows (all 72 rows read), the 46 vocabulary **Pitfalls** (all
+read), the phrasing and register **Pitfalls** (all read), the **Use** and **Sources** fields of
+about 30 entries, the phonology file (IPA tables, allophones, every minimal pair, Speech
+technology notes) and the frequency file. AI only; no native speaker.
+
+**Re-checked at the source today:**
+- Wikipedia "Tagalog phonology" (raw wikitext, curl, 9 Dec 2026) [V, secondary]: the five vowel
+  phonemes /i ɛ a ɔ u/, the consonant table, the allophones and the homograph table match the
+  phonology file, except C1–C3 below. *baba*/*babá*/*babà*/*babâ*, *bata*/*batà*,
+  *pito*/*pitó* and *kaya*/*kayâ* are in the article with the glosses the file gives.
+- Licences (curl, 9 Dec 2026) [V]: the CC BY-SA 4.0 legal code at `licence_url` (HTTP 200; the
+  §2(a)(1) grant quoted in the frequency file is verbatim; License Elements "Attribution and
+  ShareAlike"; no NonCommercial or NoDerivatives term); the FLEURS card (`license: - cc-by-4.0`);
+  the Hugging Face API (commit `70bb2e84…`, last modified 2026-05-15, `['cc-by-4.0']`); the
+  FLORES README ("FLORES-200: CC-BY-SA 4.0"). `commercial_use: yes` and `share_alike: yes` are
+  accurate; the primary did change in the migration (FineWeb-2 → FLEURS `fil_ph`), as declared.
+- FLEURS `fil_ph` TSVs downloaded at the pinned commit: all three sha256 checksums match the gate
+  block; the counts reproduce within one token (C13) [V computed].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | phonology | Inventory, consonant table | minor | /tʃ dʒ/ sat in rows labelled "Plosive"; the source's own allophone table lists them as (marginal) affricates. Row labels now say so. | applied |
+| C2 | phonology | Inventory, main allophones | minor | Only /p b/ were said to be unreleased phrase-finally; the source says this of all the stops, and /d/ + /j/ → [dʒ] was missing. Fixed to the source. | applied |
+| C3 | phonology | `stress-and-accent-marks`, minimal pairs | major | The *sala* set copied Wikipedia's glosses ('fault' for unaccented *sala*), which conflict with dictionary senses known to the checker (*salà* 'fault, error'; *sala* 'living room') [I]. A minimal pair with doubtful glosses would be taught; the set was removed and a dictionary check logged. | applied; owner (D14, map call 23) |
+| C4 | notes | `family-vocab`, Pitfalls | major | Said Tagalog "splits siblings by age (*ate*, *kuya*)" instead of brother/sister words; *kuya* and *ate* mark both age and gender (older brother, older sister). Rewritten: neutral *kapatid*, *kuya*/*ate* as age-and-gender titles, neutral *pinsan* (gendered cousin words expected by es, pt-BR, fr). | applied |
+| C5 | frequency | Status and "Why FLEURS" | minor | Called FLEURS "the only Tagalog text in the allowed set whose licence was read"; the source table itself lists FrequencyWords 2016 and wordfreq `fil` as CC BY-SA 4.0 [V]. Reworded to the real reasons (transcribed speech; the others are as small, or forms-only and frozen) *(judgement)*. | applied |
+| C6 | notes | `colors-vocab`, Pitfalls | minor | The native colour words named omitted the common native *dilaw*; added. | applied |
+| C7 | notes | `weather-vocab`, Pitfalls | minor | "wind measurement rather than a warning level" set up a false contrast (the signals warn of expected wind strength). Reworded: a signal number read as a wind speed measured on the spot rather than a public warning of the winds expected. | applied |
+| C8 | notes | `arts-culture-vocab`, Pitfalls | minor | "OPM taken as any music made in the Philippines" stated a narrower sense of OPM than its common use. Reworded: OPM read as one genre rather than a label for Filipino popular music across genres; *teleserye* glossed as the Filipino TV drama serial [I]. | applied |
+| C9 | notes | `false-friends`, `spanish-loan-layer`, Pitfalls | minor | French speakers were credited with assuming "the Spanish sense, spelling and stress" of loans. Now es and pt-BR, with fr only through shared Romance roots; the respelling example made concrete (*k* for *c*/*qu*, *s* for *z*). | applied |
+| C10 | notes | `inclusive-exclusive-we`, Pitfalls (pre-migration text, met in the spot-check) | minor | "All six native languages lack the split" contradicted the next clause (zh-Hans 咱们/我们). Now en, es, fr, pt-BR and hi lack it; zh-Hans colloquial split as possible positive transfer [I]. | applied |
+| C11 | map | Completeness checklist rows | minor | All 72 rows read; no false claim found. *g-core-irregular-verbs* "no irregular conjugation" is [I] and stays tagged; suffixed stems such as *kunin*, *dalhin* are morphophonology (`affix-sound-changes`), not conjugation classes. No change. | applied (no change needed) |
+| C12 | notes | phrasing and register entries, Pitfalls | minor | These hold the former "Register boundary" text (some read only "neutral" or "formal"), not learner errors as STANDARD §2.2 asks. Not false, and the mapping is disclosed in the notes header, but not what the field is for. | owner (D15, map call 24) |
+| C13 | frequency | Checks, FLEURS counts | minor | Re-count gave 43,844 tokens and 8,334 types against 43,843 and 8,335; every other figure identical. The difference is which duplicate transcription is kept; the re-count is recorded in Checks. | applied |
+
+**Spot-check without findings:** the other vocabulary Pitfalls (*bigas*/*kanin*, *merienda*,
+*masakit*/*may sakit*, *palengke*, *sari-sari*, *tag-init*/*tag-ulan*, *sukli*/*bayad*,
+*para po*, *hiya*/*tampo*/*kilig*, *Undas*, *sige*, *load*, *barangay*, *nasawi*/*sugatan*,
+*ka-* … *-an*, *pala-*/*mapag-*, swardspeak, *salawikain*) agree with the checker's knowledge
+[I]; the phonology Speech technology notes match `acceptance.py` (`fil` in the ElevenLabs
+Eleven v4 table) and the brief (no `tl` recogniser routed) [V-doc]. No target-language sentence
+was found in the migration text; no id was renamed or deleted. No owner row asked for this
+check, so none is closed. Gate counts are unchanged (the suite reads only `open`, which stays
+0); `reviewer_c` was added to the gate block.

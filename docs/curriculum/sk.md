@@ -678,8 +678,9 @@ review left open is an `owner` row of the disagreement log in `docs/curriculum/r
     header. Outside this session's files; left to the integrator.
 17. **Category of typing concepts** (log row 11): `typing-slovak-diacritics` is pronunciation here, as
     pl and hr; `docs/languages/STANDARD.md` does not settle it.
-18. **`vediet-and-poznat` at A2** (log row 13): added at the migration by AI judgement, not seen by
-    the reviewers; check the placement with item 3.
+18. **`vediet-and-poznat` at A2** (log row 13, now resolved): added at the migration by AI
+    judgement; its content was checked after the migration by a third AI checker (reviewer C,
+    `reviews/sk.md`, "Post-migration check"); the placement is checked with item 3.
 19. **Recognition-only flag** (log row 12): the `productive == false` list in this header must reach
     the bundle loader, and the FE-21 exemption applies before these concepts count for level-up.
 

@@ -8,8 +8,12 @@ findings_a: 10
 findings_b: 11
 applied: 21
 rejected: 0
-owner: 10
+owner: 11
 open: 0
+reviewer_c: workflow reviewerC:kea 2026-12-09 (AI, post-migration check: linguistic accuracy and evidence honesty)
+findings_c: 12
+applied_c: 11
+owner_c: 1
 ```
 
 # Cape Verdean Creole (kea, Kriolu): reviews and disagreement log
@@ -189,9 +193,62 @@ reviewers did not see them; a later review pass should.
 5. **Review file** restructured to the STANDARD tables; open items became owner rows O1–O11 (with
    O5, O12, O13 resolved), and the map's judgement calls 14–22 were added for them.
 
+## Post-migration check (reviewer C)
+
+An independent third AI checker (Claude; lens: linguistic accuracy and evidence honesty), run on 9
+December 2026 in a separate session with no shared context, checked **only** the material listed
+under "Post-review changes (migration)". No native speaker took part. Re-read at the source in this
+session [V]: the APiCS CLDF `values.csv`, `examples.csv`, `parameters.csv`, `codes.csv`
+(AP30 F1–F7, F9, F12–F17, F19, F22, F25–F29, F33–F37, F40, F43, F51, F54, F59, F65, F77, F86–F96,
+F100–F130; AP32 F100–F130; examples 30-11, 30-13, 30-29, 30-30, 30-36, 30-40, 30-42, 30-46, 30-48,
+30-100, 30-106, 30-108, 30-109, 30-113, 30-118, 30-121, 30-142, 30-143, 30-158, 30-162, 30-186,
+30-192, 30-208, 30-213, 30-225); the FLORES README licence section and `flores200/README.md`
+(`kea_Latn` listed); the CC BY-SA 4.0 legal code (§2(a)(1), §3(b)); the FLEURS card
+(`license: cc-by-4.0`, FLoRes dev + devtest); the Hugging Face API for google/fleurs (commit
+`70bb2e84…`, lastModified 2026-05-15; the three `kea_cv` blob ids and sizes match the gate).
+Recounted the FLEURS primary [V computed]: 1,931 unique sentence ids, 42,034 tokens, 8,004 forms
+with this checker's tokeniser (the file's 42,042 / 8,006 differ by the tokeniser only); the head
+(*di, ta, na, y, pa, un, ki, é, ku, es, más, ka, el, ô, ma, ten, bu, pode*; *ser* 192, *foi* 166,
+*tinha* 76) matches.
+
+**What was checked.** (1) No concept was added at the migration (190 ids, levels and
+prerequisites unchanged), so there was no new concept to check; the 69 coverage rows were read
+against the cited features. (2) Migration-written **Form/Use/Pitfalls** text in 38 notes entries
+(priority grammar): `no-inflection-kea`, `bare-verb-reading-kea`, `imperfective-ta`,
+`progressive-sa-ta`, `copula-e`, `copula-sta`, `negation-ka`, `no-definite-article`,
+`plural-marking-kea`, `possessive-adjectives-kea`, `possessor-di`, `polite-address-nhu-nha`,
+`anterior-ba`, `past-copula-forms`, `complement-ma`, `everyday-connectors`,
+`cause-and-consequence`, `expressing-opinion`, `polite-requests`, `group-task-language`,
+`titles-and-kin-address`, `idioms`, `portuguese-continuum`, `kriolu-and-portuguese`,
+`diaspora-code-switching`, `false-friends`, `everyday-vocab`, `numbers-time`, `body-vocab`,
+`colors-vocab`, `weather-vocab`, `common-adjectives`, `jobs-vocab`, `vowels-kea`,
+`nasal-vowels-kea`, `tx-dj-x-j-sounds`, `syllabic-n-and-prenasals`, `alupec-spelling`; plus the
+four generic [I] pitfall texts (frame, word field, register, pronunciation). Every Kriolu form in
+them is a single form or traces to a numbered APiCS example; **no invented sentence was found**.
+The native-language claims were sound except row C5. (3) The phonology inventory, concept notes
+and minimal pairs. (4) The frequency gate, licence and commercial-use claim.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | phonology | Inventory, vowel table | major | [ɐ] (closed *a*) was placed in the close-mid row; AP30 F123 says it has "the same degree of aperture as the open e and the open o", i.e. open-mid. | applied (moved to the open-mid row, F123 quoted) |
+| C2 | phonology, map | `vowels-kea`, `stress-kea`; Inventory; Prosody | major | *sabe* / *sábi* is given as a minimal pair, but the words also differ in the final vowel (*-e/-i*): a near pair. It was also listed as the stress-kea minimal pair, which it is not (it is a vowel-quality pair). The gloss 'nice' is not F110's ('beautiful; joy, luck'). | applied (both Minimal pairs fields now "none verified" with labels; near pair stated; F110 gloss quoted); owner: find a true *a/á* minimal pair (map judgement call 23, with call 14) |
+| C3 | phonology | Inventory, consonants; `syllabic-n-and-prenasals` | minor | "*N* is a syllable of its own before the verb [V-doc AP30 ex 30-36]": the example shows *N=ta=bai* but says nothing of syllabicity; the tag over-claims. | applied (form [V ex 30-36]; syllabicity [I]) |
+| C4 | phonology | Inventory, consonants | minor | [z] listed without AP30 F126's comment that it is "mostly found in recent loanwords". | applied (bullet added [V F126]) |
+| C5 | phonology, notes | `vowels-kea` common errors; Hard-for lists in `vowels-kea`, `tx-dj-x-j-sounds` | minor | "hi: open vs closed *o*" as a difficulty is doubtful: standard Hindi has ओ/औ and ए/ऐ. "en: no open/closed *e/o*" is also inaccurate (English has /ɛ/ and, in many accents, /ɔ/; the trap is diphthongising closed *e, o*). | applied (hi: transfer expected [I]; en: diphthongisation) |
+| C6 | notes | `tx-dj-x-j-sounds`, `alupec-spelling`, one pronunciation entry (pt-BR Hard-for line) | minor | "Portuguese spelling habits (*c, ç, qu, h, lh*)" contradicts the ALUPEC rows that list *lh* as an ALUPEC letter. | applied (clarified: *lh* where Santiago has *dj*, as in *fidju* [V ex 30-213]; *lh* is itself ALUPEC) |
+| C7 | map | coverage `g-relative-extended` | minor | "Resumptive pronouns because prepositions cannot be stranded [V AP30 F93]": the no-stranding comment is in F94 (instrument relatives); F93 has optional resumption in object relatives. | applied (F94 and F93 cited for what each says) |
+| C8 | map | coverage `g-core-irregular-verbs` | minor | ten/tene called suppletion with F77; F77 describes permanent vs momentary possession, not tense suppletion (F54 covers the copula, including *sérba*). | applied (reworded) |
+| C9 | frequency | Status, "Change at the migration" | minor | Claimed STANDARD §2.4 allows CC-BY-3.0 and CC-BY-SA-3.0; the STANDARD list does not name them (the acceptance suite accepts them). | applied (reworded) |
+| C10 | frequency | gate, licence | minor (no defect) | Primary did change (FineWeb-2 ODC-By → FLORES/FLEURS CC BY-SA 4.0). Licence URL re-fetched with curl: "FLORES-200: CC-BY-SA 4.0"; `kea_Latn` listed; CC BY-SA 4.0 has no NC/ND element, so `commercial_use: yes` and `share_alike: yes` are accurate; version pin matches the API. No change needed. | applied (verified; no edit) |
+| C11 | map | coverage, other rows | minor (no defect) | Read against F3, F9, F22, F28, F29, F33, F40, F59, F87, F89, F103, F120 and ex 30-186 (*ka bu* prohibitive): consistent. `g-modification-basic` "mostly after the noun" is an interpretation of F3 (both orders, Romance-like rules), kept. | applied (verified; no edit) |
+| C12 | notes | generic [I] pitfall texts; map-row Use fills | minor (no defect) | Accurate and honestly tagged (the optional feminine *-a* matches F40; Use fills are verbatim map rows the reviewers saw). The pronunciation Hard-for lists are copied whole into each entry, so some lines are off-topic for the concept (pedagogy, not accuracy). | applied (verified; no edit) |
+
+No owner row asked for this check (the post-review section said "a later review pass should"), so
+none is removed; that request is now done. One new owner item: C2 (map judgement call 23).
+
 ## Verdict
 
-**PASS WITH OPEN ITEMS** (interim verdict, kept). Gate status after the migration: no open row; ten owner rows.
+**PASS WITH OPEN ITEMS** (interim verdict, kept). Gate status after the migration and reviewer C's check: no open row; eleven owner rows (ten in the log, plus C2).
 
 Every major finding (A1–A5, B1–B6) has been applied in the map and the notes; `validate.py`
 reports 190 concepts, OK; the notes have exactly 190 blocks, one per id, in map order. No concept id

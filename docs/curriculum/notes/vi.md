@@ -338,14 +338,14 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `common-adjectives`
 - **Form:** Frequent describing words and opposites, ranked from the spoken list. *Size and band:* about 80 items (40 opposite pairs), drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
 - **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.speaking`); the field as the map describes it: frequent describing words and their opposites.
-- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
+- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted [I].
 - **Teach and prove:** Opposite pairs; mastery = recall in description tasks. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** Frequency plan [V-doc: `docs/curriculum/frequency/vi.md`]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `common-verbs`
 - **Form:** Most frequent verbs from the spoken list; light verbs (*làm*, *đi*, *có*, *được*) linked to their grammar concepts. *Size and band:* about 100 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
 - **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: the most frequent verbs from the spoken list.
-- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
+- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted [I].
 - **Teach and prove:** Picture-action matching; mastery = recall with tones. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** Frequency plan [V-doc: `docs/curriculum/frequency/vi.md`]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -775,7 +775,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `northern-southern-vocabulary`
 - **Form:** Frames and forms named in the map row (labels only): The frequent pairs (bowl, spoon, pork, corn, fruit, ill, yes); Northern produced, both accepted
 - **Use:** Frequent pairs (bowl, spoon, pork, corn, fruit, ill, yes); Northern produced, both accepted.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `food-drink-vocab`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `food-drink-vocab`), and the general trap is treating the other region's word as wrong: both are accepted, never marked wrong (map header) [I].
 - **Teach and prove:** Pair matching; mastery = recognise both forms. *Feed:* a Talk/Text scene target with the addressee's age, relation or setting given, judged for the pronoun pair or register marker, plus a later-day quick check (preamble of this file).
 - **Sources:** Usage [I]; NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1002,7 +1002,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `false-friends`
 - **Form:** French-era loans with shifted meaning; Sino-Vietnamese words whose meaning differs from the Chinese source (zh-Hans); keyed by native language. *Size and band:* about 30 items per native language; hand-picked *(planning number)*.
 - **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: words that look like words in the learner's language but differ in meaning, keyed by native language.
-- **Pitfalls:** es: few; French loans (*ga*, *cà phê*) are recognisable through Spanish cognates. fr: French loans from the colonial period are frequent in everyday words (food, household, transport) and recognisable once respelt; a few have shifted meaning. (map §5 contrast notes [I])
+- **Pitfalls:** es: few; some French loans are recognisable through Spanish cognates (*cà phê*, café), others are not (*ga*, from French gare) [I]. fr: French loans from the colonial period are frequent in everyday words (food, household, transport) and recognisable once respelt; a few have shifted meaning. (map §5 contrast notes [I])
 - **Teach and prove:** Contrast cards per native language; mastery = correct meaning in context. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; contrast notes [V-doc: map §5]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1051,7 +1051,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `idioms`
 - **Form:** Frames and forms named in the map row (labels only): High-frequency idioms of everyday speech, with their register
 - **Use:** High-frequency idioms with register labels.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `everyday-vocab`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `everyday-vocab`), and no typical failure specific to idioms was recorded; using an idiom literally or in the wrong register is expected but not checked [I].
 - **Teach and prove:** Meaning-in-context; mastery = correct use of three idioms. *Mastery evidence:* in a 60–90-word message or a four-turn exchange, the frame used correctly at least twice; AI-judge rubric (task, frame, register) at least 3 of 4 on each; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1100,7 +1100,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `summarising-a-short-text`
 - **Form:** Frames and forms named in the map row (labels only): Passing on the information in a clear, short text on a familiar subject
 - **Use:** Passing on a short clear text.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `relaying-the-main-point`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `relaying-the-main-point`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Summary tasks; mastery = key points kept. *Mastery evidence:* in a 60–90-word message or a four-turn exchange, the frame used correctly at least twice; AI-judge rubric (task, frame, register) at least 3 of 4 on each; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1170,7 +1170,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `confusable-verbs`
 - **Form:** *biết*, *quen*, *hiểu*; *mang*, *đem*, *đưa*, *lấy*; *nói*, *kể*, *bảo* (single verbs, labels only) [I]. The motion verbs *đi*, *về*, *đến* stay in `location-o-and-motion-verbs`, and *biết* plus a verb for a skill in `modal-verbs`. *Size and band:* ten verbs, all in rank band 1–1,000 of the syllable list (*biết* 28, *nói* 29, *đưa* 151, *bảo* 154, *hiểu* 158, *lấy* 159, *mang* 327, *kể* 357, *đem* 689, *quen* 706) [V computed, FrequencyWords `vi_full.txt`, 9 Dec 2026]; hand-pinned at B1 for the contrast work.
 - **Use:** *biết* for knowing a fact or how to do something, *quen* for being acquainted with a person or used to something, *hiểu* for understanding; *mang* for carrying or bringing along, *đem* for bringing or taking something somewhere, *đưa* for handing over or taking someone somewhere, *lấy* for taking or fetching; *nói* for saying or speaking, *kể* for telling a story or account, *bảo* for telling someone (to do something) [I]. Needed for B1 talk about people, errands and what others said (`cando.b1.vocabulary`, `cando.b1.speaking`).
-- **Pitfalls:** en learners map English know, bring, take, say and tell one to one and pick by the English verb; es, pt-BR and fr learners split *biết*/*quen* like saber/conocer, savoir/connaître, which helps for people but not for *hiểu*; *nói* used where *bảo* is needed for an instruction, and *kể* missed for stories [I].
+- **Pitfalls:** en learners map English know, bring, take, say and tell one to one and pick by the English verb; es, pt-BR and fr learners may split *biết*/*quen* like saber/conocer, savoir/connaître, which helps only in part: *biết* is also used for knowing (of) a person, and *quen* is the acquaintance sense (verify), and the split says nothing about *hiểu*; *nói* used where *bảo* is needed for an instruction, and *kể* missed for stories [I].
 - **Teach and prove:** Choose-the-verb items in short pictured situations (a fact, a person, a skill; an object handed, carried, fetched; a story, an instruction), then a typed fill-blank and a Say-it line per set; mastery = 8 of 10 choices right on two days and one productive use of each set in a Talk/Text scene target. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and three Say-it lines with accepted variants (preamble).
 - **Sources:** TH [I]; usage [I]; ranks [V computed: FrequencyWords `vi_full.txt`, downloaded 2026-12-09, see `docs/curriculum/frequency/vi.md`]; added in the STANDARD migration (not seen by the reviewers: `docs/curriculum/reviews/vi.md`, Post-review changes)
 
@@ -1285,7 +1285,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `argument-connectors`
 - **Form:** Frames and forms named in the map row (labels only): Adding, contrasting, conceding and concluding in an argument
 - **Use:** Adding, contrasting, conceding, concluding.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `formal-clause-linking`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `formal-clause-linking`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Argument outlines; mastery = connectors in a structured argument. *Mastery evidence:* in a 120–150-word text or a six-turn exchange, the named frames or connectors used correctly at least three times; rubric (task, accuracy, coherence, register) at least 3 of 4 on each; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1334,21 +1334,21 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `relaying-detailed-arguments`
 - **Form:** Frames and forms named in the map row (labels only): Passing on detailed information and arguments from complex texts
 - **Use:** Relaying detailed information and arguments.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `summarising-a-short-text`, `reported-speech`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `summarising-a-short-text`, `reported-speech`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Mediation tasks; mastery = arguments relayed accurately. *Mastery evidence:* in a 120–150-word text or a six-turn exchange, the named frames or connectors used correctly at least three times; rubric (task, accuracy, coherence, register) at least 3 of 4 on each; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `structuring-an-argument`
 - **Form:** Frames and forms named in the map row (labels only): Introducing, developing and concluding a line of argument
 - **Use:** Introducing, developing, concluding.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `argument-connectors`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `argument-connectors`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Essay plans; mastery = coherent structure. *Mastery evidence:* in a 120–150-word text or a six-turn exchange, the named frames or connectors used correctly at least three times; rubric (task, accuracy, coherence, register) at least 3 of 4 on each; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `verb-noun-collocations`
 - **Form:** Frames and forms named in the map row (labels only): Fixed verb and noun pairs of formal Vietnamese
 - **Use:** Fixed verb-noun pairs of formal Vietnamese.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `nominalisers`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `nominalisers`), and no typical failure specific to collocations was recorded; the trap of building a collocation word for word from the native language is expected but not checked [I].
 - **Teach and prove:** Collocation matching; mastery = correct pairs in formal writing. *Mastery evidence:* in a 120–150-word text or a six-turn exchange, the named frames or connectors used correctly at least three times; rubric (task, accuracy, coherence, register) at least 3 of 4 on each; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1414,21 +1414,21 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `proverbs-and-references`
 - **Form:** Proverbs, folk verse, classic lines quoted in speech; PD sources only (`asian.md` §8 [V-doc]). *Size and band:* about 100 items, drawn from rank band 5,001–8,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
 - **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`, `cando.c1.mediation`); the field as the map describes it: proverbs, folk verse and lines of classic poetry quoted in speech and writing.
-- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
+- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted [I].
 - **Teach and prove:** Meaning-in-context; mastery = explain three proverbs. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `synonym-precision`
 - **Form:** Sino-Vietnamese versus native near-synonyms by register and tone. *Size and band:* about 100 items, drawn from rank band 5,001–8,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
 - **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`, `cando.c1.writing`); the field as the map describes it: choosing between Sino-Vietnamese and native near-synonyms by register and tone.
-- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
+- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted [I].
 - **Teach and prove:** Choose-the-word by register; mastery = correct register choice. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `four-syllable-idioms`
 - **Form:** Four-syllable fixed expressions and doubled patterns. *Size and band:* about 100 items, drawn from rank band 5,001–8,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
 - **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`); the field as the map describes it: four-syllable fixed expressions and four-syllable doubled patterns of speech and writing.
-- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
+- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted [I].
 - **Teach and prove:** Meaning-in-context; mastery = use three appropriately. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1491,7 +1491,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `synthesis-of-sources`
 - **Form:** Frames and forms named in the map row (labels only): Combining several sources into one account
 - **Use:** Combining sources into one account.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `relaying-detailed-arguments`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `relaying-detailed-arguments`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Multi-source summaries; mastery = accurate synthesis. *Mastery evidence:* in a 200–250-word text or an eight-turn exchange; rubric (task, accuracy, coherence, register) at least 3 of 4 on each, with the judge naming the devices it credited; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1505,7 +1505,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `written-cohesion`
 - **Form:** Frames and forms named in the map row (labels only): Cohesion devices for long, well-structured texts
 - **Use:** Cohesion in long texts.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `argument-connectors`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `argument-connectors`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Essay revision; mastery = cohesive essay. *Mastery evidence:* in a 200–250-word text or an eight-turn exchange; rubric (task, accuracy, coherence, register) at least 3 of 4 on each, with the judge naming the devices it credited; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1533,7 +1533,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `literary-and-journalistic-register`
 - **Form:** Frames and forms named in the map row (labels only): The style of literature, essays and the press
 - **Use:** Style of literature, essays, press.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `news-and-media-vocab`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `news-and-media-vocab`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Style identification; mastery = register named and explained. *Mastery evidence:* in a 200–250-word text or an eight-turn exchange; rubric (task, accuracy, coherence, register) at least 3 of 4 on each, with the judge naming the devices it credited; on two days. *Feed:* a Talk/Text scene target with the addressee's age, relation or setting given, judged for the pronoun pair or register marker, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1564,7 +1564,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `connotation-and-nuance`
 - **Form:** Connotation across near-synonyms and word layers. *Size and band:* about 120 items, drawn from rank band 8,001–12,000+ (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
 - **Use:** Recognised and recalled in the situations of its can-dos (`cando.c2.vocabulary`); the field as the map describes it: awareness of connotation across near-synonyms and word layers.
-- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
+- **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted [I].
 - **Teach and prove:** Nuance ranking; mastery = correct connotation judgements. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1585,7 +1585,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `regional-accents`
 - **Form:** Any regional and diaspora speech at natural speed.
 - **Use:** Serves `cando.c2.listening`, `cando.c2.phonology`: following any regional Vietnamese and diaspora speech at natural speed.
-- **Pitfalls:** All: comprehension drops on rural Northern features (for example the *n*/*l* merger) and on diaspora speech with English or French mixing [I]; the *n*/*l* merger in parts of the Red River Delta is described [V, secondary: Wikipedia "Vietnamese phonology", read 2026-12-09].
+- **Pitfalls:** All: comprehension drops on rural Northern features (for example the *n*/*l* merger) and on diaspora speech with English or French mixing [I]; the *n*/*l* merger in many areas of Northern Vietnam is described [V, secondary: Wikipedia "Vietnamese phonology", read 2026-12-09].
 - **Teach and prove:** Unsubtitled clips; mastery = full comprehension. *Mastery (receptive, reachable without speech scoring):* 8 of 10 comprehension items on unsubtitled regional clips, on two days.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1606,7 +1606,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `explaining-how-a-text-works`
 - **Form:** Frames and forms named in the map row (labels only): Explaining slant, register, understatement and irony in a text
 - **Use:** Slant, register, irony in a text.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `synthesis-of-sources`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `synthesis-of-sources`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Text analysis; mastery = clear analysis. *Mastery evidence:* in a 250–350-word text or a ten-turn exchange; rubric (task, accuracy, coherence, register) at least 4 of 4 on two dimensions and 3 on the others; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1620,7 +1620,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `genre-conventions`
 - **Form:** Frames and forms named in the map row (labels only): Conventions of genres from speeches to reviews
 - **Use:** Speeches, reviews, reports, letters.
-- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `written-cohesion`), and at this level the typical failure is a frame used with the wrong pronoun pair or register for the listener [I].
+- **Pitfalls:** No pitfall of its own was recorded by the author or the reviewers; the traps are those of the concepts it combines (prerequisites: `written-cohesion`), and at this level the typical failure is a spoken word or frame used in a text that needs the written one, or the reverse [I] (the same trap the author recorded for `formal-clause-linking`).
 - **Teach and prove:** Genre writing; mastery = conventions met. *Mastery evidence:* in a 250–350-word text or a ten-turn exchange; rubric (task, accuracy, coherence, register) at least 4 of 4 on two dimensions and 3 on the others; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 

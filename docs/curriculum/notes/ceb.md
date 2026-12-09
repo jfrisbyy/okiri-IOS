@@ -97,7 +97,7 @@ file has one entry per id, in map order.
 ### `inclusive-exclusive-we-ceb`
 - **Form:** *kita/ta* (with listener), *kami/mi* (without); genitives *nato*, *namo*; *ta* also makes let's.
 - **Use:** every "we" must choose; choosing *kami* to a listener excludes them socially.
-- **Pitfalls:** all six native languages lack the split except via context; learners default to *kami*.
+- **Pitfalls:** en, es, fr, pt-BR and hi have no grammatical inclusive/exclusive split; zh-Hans has inclusive *zánmen* only in northern and colloquial use, so the split is not automatic either; learners default to *kami*.
 - **Teach and prove:** picture scenarios with the listener inside or outside the group; test by choosing the form for a described scene; production with hortative *ta*. Mastery: recognition and recall each 8 of 10 correct on two different days, plus one productive use (typed answer, Say it or scene) judged correct. Feed proof: micro lesson for recognition, 2 recall quick checks, 3 Say-it lines and 1 Talk or Text scene naming this concept as a target.
 - **Sources:** B&Y71 [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
@@ -356,7 +356,7 @@ file has one entry per id, in map order.
 ### `alphabet-and-spelling-aloud`
 - **Form:** 20 native letters with *ng* as one letter, plus c, f, j, ñ, q, v, x, z for loans and names [V-doc: map, KWF 2022 §1.1]; *mga* read *manga*. Minimal-pair families: n/a.
 - **Use:** The 20-letter native alphabet with ng as one letter, eight more letters for loans and names, mga said manga, and spelling a name aloud with English-style letter names. Full notes in `docs/curriculum/phonology/ceb.md`.
-- **Pitfalls:** Every group: reading *mga* letter by letter instead of *manga*; splitting *ng* into two letters [V-doc: map]. es, fr: using their own letter names where Okiri teaches English-style names [I].
+- **Pitfalls:** Every group: reading *mga* letter by letter instead of *manga*; splitting *ng* into two letters [V-doc: map]. es, fr: using their own letter names where Okiri teaches the English-style names that the KWF guide prints (*ey, bi, key, di* …) [V: KWF 2022 §1.1 alphabet table, re-read 9 Dec 2026]; the error itself [I].
 - **Teach and prove:** spell names aloud with English-style letter names; test dictation of names and plates. Mastery for practice: 4 of 5 Say-it lines that isolate the contrast match the expected transcript on two different days. Outside level-up until phoneme scoring exists (D8). Feed proof: Say-it lines that isolate the sound, graded on the transcript. Scoring: spelling dictation can be scored from text.
 - **Sources:** KWF 2022 §1.1 [V] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
@@ -993,7 +993,7 @@ file has one entry per id, in map order.
 
 ### `cause-and-consequence`
 - **Form:** *kay, tungod kay, mao nga, busa*.
-- **Use:** Kay, tungod kay, mao nga, busa. Situations: explaining why.
+- **Use:** giving a cause (*kay*, *tungod kay* 'because') and a consequence (*mao nga* 'that is why', *busa* 'therefore', the more formal). Situations: explaining why.
 - **Pitfalls:** Register boundary the learner must not cross: *busa* more formal.
 - **Teach and prove:** cause-effect pairs. Mastery: choose the fitting frame for a situation (8 of 10) and recall it from English (4 of 5) on two different days, plus one task (scene, message or mediation task) completed with the frame judged appropriate. Feed proof: 1 Talk or Text scene prompt with this situation and a correct-use check, 3 Say-it lines of the frame, and 2 recall quick checks.
 - **Sources:** CEFR (shared id); [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
@@ -1309,7 +1309,7 @@ file has one entry per id, in map order.
 
 ### `youth-slang-recognition-ceb`
 - **Form:** Bisaya gay lingo and fast-changing online slang. Entry data: date-stamped attestation; expiry review *(judgement)*.
-- **Use:** Bisaya gay lingo and fast-changing online slang; recognition only, never graded as production recognition only.
+- **Use:** Bisaya gay lingo and fast-changing online slang; recognition only, never graded as production.
 - **Pitfalls:** n/a for production.
 - **Teach and prove:** recognition only; never graded as production. Mastery (recognition only): meaning chosen correctly for 80% of the set's items heard or read in real clips, on two different days; never graded as production. Feed proof: tap-to-learn on caption spans that carry the form, plus recognition quick checks on clips (no Say-it or scene, by design).
 - **Sources:** [I] (map source column). Map row and description: `docs/curriculum/ceb.md` [V-doc]. Statements in this entry not tagged otherwise are [I].

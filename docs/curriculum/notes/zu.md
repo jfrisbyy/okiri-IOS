@@ -265,7 +265,7 @@ from clip band shares uses the same lemma table.
 ### `family-vocab`
 - **Form:** umama, ubaba, ugogo, umkhulu, ingane, abazali, umfowethu, udadewethu, umfana, intombazane, kin plurals in 2a (o-); the special kin possessives umame, unyoko, uyihlo, unina, uyise as citation forms. Size target: ~30. Each entry carries: class 1a/2a marking, possessive short forms, address use (vocative) link to `kin-and-respect-address-zu`.
 - **Use:** situations and scope (map): umama, ubaba, ugogo, umkhulu, ingane, izingane, abazali, umfowethu and udadewethu, and the special kin possessives (umame, unyoko, uyihlo, unina, uyise) as citation forms; family words double as respectful address (register).
-- **Pitfalls:** en: brother/sister terms depend on the speaker's sex in some forms [I] (verify).
+- **Pitfalls:** en: brother/sister terms depend on the speaker's sex in some forms [I] (verify); all: *umfowethu* and *udadewethu* contain -ethu 'our' and are the usual 'my brother', 'my sister' [I].
 - **Teach and prove:** family-tree tasks. Mastery: describes own family with correct plurals.
 - **Sources:** map row: [I]; forms attested in the map's example cell: *umama*, *ingane*, *izingane*, *umfana*, *indoda* [V-att: FLEURS]; *abazali* [V-att: Ilanga] (map reading of 8 Dec 2026) [V-doc `zu.md`]; teaching notes AI-written, unchecked [I].
 
@@ -293,7 +293,7 @@ from clip band shares uses the same lemma table.
 ### `body-vocab`
 - **Form:** ikhanda, isandla, unyawo, amehlo, and pain with -buhlungu. Size target: ~30. Each entry carries: class pair (irregular plurals flagged), locative.
 - **Use:** situations and scope (map): Body parts, saying what hurts (kubuhlungu).
-- **Pitfalls:** all: irregular plurals (flagged per entry); -buhlungu is a relative stem, so 'it hurts' is not built with a verb; en, es, fr, pt-BR: translating 'my head hurts' word for word.
+- **Pitfalls:** all: irregular plurals (flagged per entry); -buhlungu is a relative stem, so *kubuhlungu* is a descriptive copulative, not a verb (other complaints do use verbs, such as -qaqamba 'ache' or the passive -phethwe) [I]; en, es, fr, pt-BR: translating 'my head hurts' word for word.
 - **Teach and prove:** point-and-name; clinic role-play. Mastery: says what hurts.
 - **Sources:** map row: [I]; teaching notes AI-written, unchecked [I].
 
@@ -307,7 +307,7 @@ from clip band shares uses the same lemma table.
 ### `weather-vocab`
 - **Form:** rain (-na with class 5 subject), sun, cold, heat, wind; weather as a greeting topic. Size target: ~20. Each entry carries: verb vs noun use, class.
 - **Use:** situations and scope (map): Rain, sun, cold and heat; weather is a standard opener after greetings.
-- **Pitfalls:** all: rain is a verb (-na) with a class 5 subject concord, not a noun with 'fall'; en, fr, es, pt-BR: looking for a dummy 'it'.
+- **Pitfalls:** all: raining is usually the verb -na with the class 5 subject concord li- (of *izulu*), or with *imvula* as subject, never a noun with a verb for 'fall' [I]; en, fr, es, pt-BR: looking for a dummy 'it'.
 - **Teach and prove:** weather icons to word; listening to a forecast clip. Mastery: rec 80% on forecast items, recall 80% of the ~20 items from icons.
 - **Sources:** map row: [I]; teaching notes AI-written, unchecked [I].
 
@@ -321,7 +321,7 @@ from clip band shares uses the same lemma table.
 ### `directions-vocab`
 - **Form:** left, right, straight on, near (eduze), far (kude), kuphi; landmarks. Size target: ~20. Each entry carries: locative or adverb status.
 - **Use:** situations and scope (map): Left, right, straight on, near and far; asking kuphi.
-- **Pitfalls:** all: eduze and kude need a complement (na- or kwa-, A2 `locative-adverbs-kwa-zu`); -phi attaches to the verb rather than standing first; the left and right terms are unverified [I].
+- **Pitfalls:** all: eduze and kude take na- or kwa- when the reference point is named (A2 `locative-adverbs-kwa-zu`), though both also stand alone [I]; -phi attaches to the verb rather than standing first; the left and right terms are unverified [I].
 - **Teach and prove:** follow-the-route listening. Mastery: follows and gives two-step directions.
 - **Sources:** map row: [I]; forms attested in the map's example cell: *kuphi* [V-att: FLEURS] (map reading of 8 Dec 2026) [V-doc `zu.md`]; teaching notes AI-written, unchecked [I].
 
@@ -349,7 +349,7 @@ from clip band shares uses the same lemma table.
 ### `common-verbs`
 - **Form:** the 40–60 most frequent verb roots (-hamba, -za, -dla, -funa, -azi, -bona, -thi, -enza, -sebenza, -hlala). Size target: ~60. Each entry carries: root, monosyllabic or vowel-initial flag (affects imperative, infinitive, passive), recent-past form.
 - **Use:** situations and scope (map): The 40–60 most frequent verb stems (go, come, eat, want, know, see, say, do, work, live).
-- **Pitfalls:** all: monosyllabic roots (-dla, -za) and vowel-initial roots (-azi, -enza) change in the imperative, infinitive and passive, and learners apply the regular pattern; en: one English verb for several isiZulu roots (see B1 `confusable-verbs-zu`).
+- **Pitfalls:** all: monosyllabic roots (-dla, -za) change in the imperative (yi-) and passive (-iwa), and vowel-initial roots (-azi, -enza) in the imperative (y-), the infinitive (ukw-) and the passive, and learners apply the regular pattern [I]; en: one English verb for several isiZulu roots (see B1 `confusable-verbs-zu`).
 - **Teach and prove:** verb-in-frame recall; conjugation by tap. Mastery: uses 40 roots in the A1 tenses.
 - **Sources:** map row: frequency plan, `frequency/zu.md` [V-doc]; forms attested in the map's example cell: *kusho* [V-att: FLEURS]; *-hamba*, *-funa* [I] (map reading of 8 Dec 2026) [V-doc `zu.md`]; teaching notes AI-written, unchecked [I].
 
@@ -363,14 +363,14 @@ from clip band shares uses the same lemma table.
 ### `question-intonation`
 - **Form:** statement vs untagged yes/no question; contour not confirmed with reference audio (map judgement call 7). Pairs and families: same words, two contours; with and without a tag.
 - **Use:** Yes/no questions without a tag are marked by intonation (working hypothesis: less penultimate lengthening and a higher pitch register, to verify with reference audio); hear and imitate the difference from a statement. Full notes: `phonology/zu.md`, Concept notes.
-- **Pitfalls:** en, es, fr, pt-BR: a native final rise on every question, or expecting inversion; zh-Hans: expecting a particle to be required.
+- **Pitfalls:** en, es, fr, pt-BR: a native final rise on every question; en, fr: expecting subject-verb inversion; zh-Hans: expecting a particle to be required.
 - **Teach and prove:** "question or statement?" listening. Mastery: 80% discrimination. Scoring today: listening discrimination only at launch; outside level-up (D8).
 - **Sources:** map row: [I] (verify the contour); teaching notes AI-written, unchecked [I].
 
 ### `five-vowels-zu`
 - **Form:** five full vowels in every syllable; final vowels carry grammar (-a, -e, -i, -ile). Pairs and families: final -a vs -e vs -i (indicative, subjunctive, negative).
 - **Use:** a, e, i, o, u, with no reduction; e and o vary slightly in height, not scored; final vowels carry grammar (-a, -e, -i, -ile). Full notes: `phonology/zu.md`, Concept notes.
-- **Pitfalls:** pt-BR: vowel reduction and nasal vowels; en: unstressed vowels reduced to schwa; fr: final vowels weakened or dropped.
+- **Pitfalls:** pt-BR: vowel reduction and nasal vowels; en: unstressed vowels reduced to schwa; fr: nasalising a vowel before n or m [I].
 - **Teach and prove:** final-vowel discrimination. Mastery: hears and says the final vowel that marks negation. Scoring today: transcript-level (wrong final vowel = wrong word form); raised e/o variants not scored.
 - **Sources:** map row: Poulos and Msimang 1998 (PM98), not opened [I]; teaching notes AI-written, unchecked [I].
 
@@ -667,7 +667,7 @@ from clip band shares uses the same lemma table.
 ### `daily-routine-vocab`
 - **Form:** waking, washing, cooking, working, sleeping verbs and times of day. Size target: ~35. Each entry carries: root, reflexive or applicative forms.
 - **Use:** situations and scope (map): Waking, washing, work, school, cooking, sleeping.
-- **Pitfalls:** all: washing and dressing verbs take the reflexive -zi-; completed routine steps take the recent past; times of day need their locative or nga- forms.
+- **Pitfalls:** es, fr, pt-BR: carrying the native reflexive over: washing and dressing are usually plain verbs (-geza, -gqoka) without the reflexive -zi- [I]; completed routine steps take the recent past; times of day need their locative or nga- forms.
 - **Teach and prove:** routine narration. Mastery: describes a day with time words.
 - **Sources:** map row: [I]; teaching notes AI-written, unchecked [I].
 

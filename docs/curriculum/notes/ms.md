@@ -344,7 +344,7 @@ Deliberately productive (explicit criterion in the block instead): `verbs-as-who
 ### `six-vowels`
 - **Form:** *a*, *i*, *u*, *o*, schwa, *é*; the letter *e* writes two sounds [I].
 - **Use:** The map's scope: a, i, u, o, the schwa e and the é; spelling writes both e's the same, so each word's e is learnt with it.
-- **Pitfalls:** es, pt-BR and fr learners, with no schwa of their own, read every *e* as *é*; en learners reduce unstressed vowels towards schwa; the schwa is familiar to hi learners (map §5) [I].
+- **Pitfalls:** es and pt-BR learners, with no schwa of their own, read every *e* as *é*; fr learners have a schwa (the *e caduc*) but follow French spelling habits, where an unaccented *e* is not reliably *é*, so they still mix the two; en learners reduce unstressed vowels towards schwa; the schwa is familiar to hi learners (map §5) [I]. Corrected by reviewer C, 2026-12-09: French does have a schwa.
 - **Teach and prove:** Minimal pairs: schwa vs *é* pairs (developed in `two-e-sounds`); *i*/*é* and *u*/*o* in closed final syllables, where the spelling and sound vary [I]. Scoring: transcript-only today (did the ASR return the intended word); phoneme scoring later on MMS/Omnilingual alignment. Card: every *e* marked on A1–A2 word cards (S3 aid). Full notes: `phonology/ms.md`.
 - **Sources:** DBP [I]; AHO [I]
 
@@ -372,7 +372,7 @@ Deliberately productive (explicit criterion in the block instead): `verbs-as-who
 ### `r-sound`
 - **Form:** tapped or trilled *r*; final *r* weak or dropped in much Peninsular speech, accepted [I].
 - **Use:** The map's scope: A tapped or trilled r; a weak or dropped final r, as in much Peninsular speech, is accepted, as is a full r.
-- **Pitfalls:** fr learners use a uvular *r* and en learners an approximant *r* (feedback only); es and pt-BR transfer positively (map §5) [I].
+- **Pitfalls:** fr learners use a uvular *r* and en learners an approximant *r* (feedback only); es transfers positively; pt-BR learners transfer the tap between vowels but tend to carry their word-initial and doubled-*rr* sound (a glottal or velar fricative, [h] or [x]) onto word-initial Malay *r* (map §5 lists only the tap) [I]. Corrected by reviewer C, 2026-12-09.
 - **Teach and prove:** es, pt-BR transfer positive. Scoring: feedback only for uvular or approximant *r* (fr, en); never blocks. Card: both final realisations playable. Full notes: `phonology/ms.md`.
 - **Sources:** AHO [I]
 
@@ -661,7 +661,7 @@ Deliberately productive (explicit criterion in the block instead): `verbs-as-who
 ### `two-e-sounds`
 - **Form:** schwa vs *é* in otherwise identical spellings [I].
 - **Use:** The map's scope: Words that differ only in schwa or é, and the most frequent words of each kind.
-- **Pitfalls:** es, pt-BR and fr learners read every *e* as *é* from the spelling, en learners every *e* as schwa; the spelling never shows which (map §4) [I].
+- **Pitfalls:** es and pt-BR learners read every *e* as *é* from the spelling, en learners every *e* as schwa; fr learners know both sounds but Malay writes no accent to tell them apart; the spelling never shows which (map §4) [I].
 - **Teach and prove:** Minimal pairs: homographs differing only in the *e*; frequent words of each kind. Scoring: transcript-only now; phoneme scoring later (map §4 lists it as reliably scoreable, to verify). Card: the *e* mark (S3), fading from B1. Full notes: `phonology/ms.md`.
 - **Sources:** AHO [I]
 
@@ -794,7 +794,7 @@ Deliberately productive (explicit criterion in the block instead): `verbs-as-who
 ### `confusable-verb-pairs`
 - **Form:** *tahu* (know a fact) and *kenal* (know a person or place); *pinjam* (borrow) and *meminjamkan* (lend; spoken *pinjamkan*); *bawa* for both bring and take; *balik* and *pulang* (go back, go home) against *pergi* (go) [I]. Ranks in the FrequencyWords Malay list [V computed, 2026-12-09, `ms_full.txt`, see `frequency/ms.md`]: *tahu* 23, *pergi* 32, *bawa* 170, *balik* 234, *pulang* 275, *kenal* 320, *pinjam* 2,381, *pinjamkan* 5,545, *meminjamkan* 11,575, so the lend form is hand-pinned with the pair.
 - **Use:** Everyday talk about people and places one knows, lending and borrowing, carrying things and going home. Serves `cando.a2.vocabulary`, `cando.a2.speaking`.
-- **Pitfalls:** en learners use *tahu* for people and *pinjam* for lend, and look for separate bring and take verbs; es, pt-BR and fr learners have a ready model in *saber*/*conocer*, *saber*/*conhecer* and *savoir*/*connaître* for *tahu*/*kenal* (positive transfer) [I].
+- **Pitfalls:** en learners use *tahu* for people and look for separate bring and take verbs; *pinjam* in the lend sense is an error in writing, but colloquial speech also uses *pinjam* (and *bagi pinjam*) for lend, so in speaking tasks it is accepted and gets feedback only, in line with map policy 3 [I]; es, pt-BR and fr learners have a ready model in *saber*/*conocer*, *saber*/*conhecer* and *savoir*/*connaître* for *tahu*/*kenal*, and zh-Hans learners in 知道/认识 (positive transfer) [I]. Checked by reviewer C (post-migration, 2026-12-09): ranks re-computed and matched; colloquial lend use and the zh-Hans model added.
 - **Teach and prove:** a contrast card per pair; choose-the-form and typed fill-blank items with the frame given by labels; the lend form after `suffix-kan`. Mastery: the default rule, with one production item per pair.
 - **Sources:** TD [I]; usage [I]. Added in the STANDARD migration, 9 Dec 2026; not seen by the two reviewers (`reviews/ms.md` "Post-review changes (migration)").
 

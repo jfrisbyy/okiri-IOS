@@ -237,7 +237,8 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
             if case .proxy = Self.qualityKnowledge {
                 wired.items = wired.items.map { card in
                     var card = card
-                    if let item = truthItem(for: card.id) { card.priors = Self.serverPriors(item) }
+                    // Not `truthItem(for:)`: this runs inside `fetch`, which already holds the lock.
+                    if let item = rewritten[card.id] ?? catalogue.item(feedId: card.id) { card.priors = Self.serverPriors(item) }
                     return card
                 }
             }

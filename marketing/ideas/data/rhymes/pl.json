@@ -1,0 +1,402 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "pl",
+ "items": [
+  {
+   "id": "the-bee-and-the-hornet",
+   "kind": "fable",
+   "title": "Pszczoła i szerszeń",
+   "title_en": "The bee and the hornet",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247716",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Pszczoła i szerszeń”, scan leaves 7–7 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247716"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral",
+    "verbal threat; fable questions the threat",
+    "mild conflict"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-bee-and-the-hornet.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-books",
+   "kind": "fable",
+   "title": "Księgi",
+   "title_en": "The books",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247665",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Księgi”, scan leaves 19–19 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247665"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-books.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-brook-and-the-fountains",
+   "kind": "fable",
+   "title": "Strumyk i fontanny",
+   "title_en": "The brook and the fountains",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247732",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Strumyk i fontanny”, scan leaves 12–12 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247732"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-brook-and-the-fountains.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-cart-driver-and-the-butterfly",
+   "kind": "fable",
+   "title": "Furman i motyl",
+   "title_en": "The cart driver and the butterfly",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247639",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Furman i motyl”, scan leaves 23–24 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247639"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral",
+    "religious farewell"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-cart-driver-and-the-butterfly.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-diamond-and-the-crystal",
+   "kind": "fable",
+   "title": "Dyament i kryształ",
+   "title_en": "The diamond and the crystal",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247627",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Dyament i kryształ”, scan leaves 18–18 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247627"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral",
+    "historical moral about birth and status; present as a character’s view"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-diamond-and-the-crystal.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-gardener-and-his-trees",
+   "kind": "fable",
+   "title": "Gospodarz i drzewa",
+   "title_en": "The gardener and his trees",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247640",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Gospodarz i drzewa”, scan leaves 15–15 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247640"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-gardener-and-his-trees.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-inkwell-and-the-pen",
+   "kind": "fable",
+   "title": "Kałamarz i pióro",
+   "title_en": "The inkwell and the pen",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247653",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Kałamarz i pióro”, scan leaves 22–22 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247653"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-inkwell-and-the-pen.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-lump-of-ice-and-the-crystal",
+   "kind": "fable",
+   "title": "Bryła lodu i kryształ",
+   "title_en": "The lump of ice and the crystal",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247604",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Bryła lodu i kryształ”, scan leaves 8–8 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247604"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-lump-of-ice-and-the-crystal.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-nightingale-and-the-goldfinch",
+   "kind": "fable",
+   "title": "Słowik i szczygieł",
+   "title_en": "The nightingale and the goldfinch",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247742",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Słowik i szczygieł”, scan leaves 17–17 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247742"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-nightingale-and-the-goldfinch.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-oak-and-the-pumpkin",
+   "kind": "fable",
+   "title": "Dąb i dynia",
+   "title_en": "The oak and the pumpkin",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247630",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Dąb i dynia”, scan leaves 9–9 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247630"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral",
+    "figurative reference to dying"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-oak-and-the-pumpkin.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-ox-and-the-ants",
+   "kind": "fable",
+   "title": "Wół i mrówki",
+   "title_en": "The ox and the ants",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247770",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Wół i mrówki”, scan leaves 23–23 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247770"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-ox-and-the-ants.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-torrent-and-the-river",
+   "kind": "fable",
+   "title": "Potok i rzeka",
+   "title_en": "The torrent and the river",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247711",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Potok i rzeka”, scan leaves 4–4 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247711"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-torrent-and-the-river.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-tortoise-and-the-mouse",
+   "kind": "fable",
+   "title": "Żółw i mysz",
+   "title_en": "The tortoise and the mouse",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247779",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Żółw i mysz”, scan leaves 24–24 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247779"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-tortoise-and-the-mouse.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-tulip-and-the-violet",
+   "kind": "fable",
+   "title": "Tulipan i fijołek",
+   "title_en": "The tulip and the violet",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247750",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Tulipan i fijołek”, scan leaves 23–23 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247750"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral",
+    "mild conflict"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-tulip-and-the-violet.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-two-tortoises",
+   "kind": "fable",
+   "title": "Dwa żółwie",
+   "title_en": "The two tortoises",
+   "author": "Ignacy Krasicki",
+   "source": {
+    "url": "https://pl.wikisource.org/w/index.php?oldid=3247626",
+    "edition": "Ignacy Krasicki, Bajki i przypowieści, issued by Kazimierz Józef Turowski, printed by Karol Pollak, Sanok, 1856",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Complete fable “Dwa żółwie”, scan leaves 6–7 in the Pedagogiczna Biblioteka Cyfrowa edition, Wikisource revision 3247626"
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical Polish spelling",
+    "spoken delivery",
+    "figurative moral"
+   ],
+   "note_en": "Fable. Read the exact text and literal gloss in content/rhymes/pl/the-two-tortoises.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

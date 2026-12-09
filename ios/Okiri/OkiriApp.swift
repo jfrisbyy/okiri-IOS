@@ -17,6 +17,11 @@ struct OkiriApp: App {
     init() {
         // RL-1: the notification delegate is set before launch finishes, so a tap that opened the app is seen.
         NotificationScheduler.installDelegate()
+#if DEBUG
+        // App Store screenshots (ios/tools/screenshots/README.md): an in-memory store with the preview
+        // sample record, so the app opens straight on the home with no onboarding and writes nothing.
+        if let seeded = ScreenshotSeed.store() { _store = State(initialValue: seeded) }
+#endif
     }
 
     var body: some Scene {
@@ -37,6 +42,7 @@ struct OkiriApp: App {
     }
 
 #if DEBUG
+    /// The article fixture for `-test-article-reader`: the bundled preview pieces (ArticlePreviewData).
     private static var readerTestArticle: NewsArticle {
         if ProcessInfo.processInfo.arguments.contains("short") { return ArticlePreviewData.news }
         var article = ArticlePreviewData.discover
@@ -65,3 +71,25 @@ struct OkiriApp: App {
             }
     }
 }
+
+#if DEBUG
+/// The App Store screenshot run (`-screenshots`, ios/OkiriUITests/AppStoreScreenshotTests.swift).
+/// It swaps the app's store for `AppStore.preview`: in memory only (nothing read from or written to
+/// this device), the bundled sample words, placed (so no language pick or placement choice), a guest
+/// (so no account screens), with practice preferences set (so the onboarding preferences ask stays
+/// away). Every other screen keeps its real data source: the feed, glosses and search are the live
+/// server's. Compiled out of release builds.
+enum ScreenshotSeed {
+    static let launchArgument = "-screenshots"
+
+    static var isOn: Bool { ProcessInfo.processInfo.arguments.contains(launchArgument) }
+
+    /// The seeded store for a screenshot run; nil on any other launch.
+    static func store() -> AppStore? {
+        guard isOn else { return nil }
+        let store = AppStore.preview
+        store.preferences = .default
+        return store
+    }
+}
+#endif

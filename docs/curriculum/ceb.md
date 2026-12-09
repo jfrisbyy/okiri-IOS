@@ -47,8 +47,10 @@ AI reviews (`docs/curriculum/reviews/ceb.md`). AI only: no native speaker checke
 (built from the interim completeness check); the notes, phonology, frequency plan and reviews
 are now five files (`notes/`, `phonology/`, `frequency/`, `reviews/` under
 `docs/curriculum/`). No concept was added, renamed, removed or re-levelled. The frequency
-plan's primary source changed from FineWeb-2 (ODC-By 1.0, not in the STANDARD §2.4 allowed
-set) to FLEURS `ceb_ph` (CC BY 4.0); see judgement call 18. Open review items became owner
+plan's primary source changed from FineWeb-2 (ODC-By 1.0, then not in the STANDARD §2.4 allowed
+set) to FLEURS `ceb_ph` (CC BY 4.0), and the evidence pass of 9 December restored FineWeb-2
+(ODC-By-1.0 is now allowed, licence page read) as primary with FLEURS as companion; see
+judgement call 18. Open review items became owner
 items, judgement calls 14–20. AI only.
 
 **Launch level.** The owner decided on 8 December 2026 that Cebuano launches at full launch
@@ -883,7 +885,9 @@ adding a second Philippine language, and Tagalog speakers moving to Cebu or Dava
     Okiri's caption counts as the re-ranker; FineWeb-2 is an internal cross-check. The owner
     decides whether ODC-By 1.0 joins the allowed set (and FineWeb-2 may rank), and a lawyer
     answers the Common Crawl third-party-copyright question
-    (`docs/curriculum/frequency/ceb.md`).
+    (`docs/curriculum/frequency/ceb.md`). **Evidence pass, 9 December:** ODC-By-1.0 is now in the
+    allowed set and the FineWeb-2 card and the ODC-By text were read, so FineWeb-2 is primary
+    again and FLEURS is the companion cross-check; the Common Crawl question stays open.
 19. **Leipzig and machine-translated web text:** retry the Leipzig Cebuano download page
     (anti-bot page on 9 December 2026) and confirm that the `ceb.*` subdomain sites are
     machine-translated before FineWeb-2 is used even as a cross-check. Owner item.

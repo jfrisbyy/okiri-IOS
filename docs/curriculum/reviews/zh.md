@@ -10,6 +10,11 @@ applied: 27
 rejected: 0
 owner: 3
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 15
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 15
+evidence_claims_corrected: 3
 ```
 
 # Chinese, Mandarin (zh): reviews and disagreement log
@@ -119,6 +124,7 @@ no row is `open`.
 | D16 | Terms not read (former O6) | No finding | No finding (author: Leipzig blocked; WenetSpeech form unread) | Neither source is used until a person reads the terms | Automated clients could not read them (map call 22) | owner |
 | D17 | Migration to STANDARD.md (former O11) | No finding | No finding | Done 9 Dec 2026: five files per the standard; see Post-review changes | The migration-written content (coverage block, new Pitfalls, Use and Sources fields, phonology tables and minimal pairs, frequency pin and bands) was seen by neither reviewer; checked 9 Dec 2026 by a third independent AI pass (reviewer C, "Post-migration check" below): 22 findings, all applied, none left to the owner (map call 23, resolved) | resolved |
 | D18 | No native review (former O12) | No finding | No finding | Stated in every file; every Chinese label is [I] | A standing condition of the standard (AI only), not a decision to make | resolved |
+| D19 | HSK 3.0 grammar-point counts and issuer (evidence pass, 9 Dec 2026) | Levels taken from the `hsk30` dataset [M] | No finding | Map: level 2 has 81 grammar points in the standard's table (572 in all), 82 in the dataset (573 rows); the frequency plan and notes said 624 rows (a physical line count); the issuer is the Ministry of Education with the National Language Commission, drafted by the Center for Language Education and Cooperation | The standard's own page-1 and page-2 tables were read as page images; the concepts keep the dataset's levels and ids | resolved |
 
 ## Resolution detail (resolver, 9 Dec 2026)
 
@@ -314,3 +320,48 @@ placeholders.
 
 **Gate counts.** The gate block counts reviewers A and B and is unchanged (the suite does not
 require reviewer C's rows to be counted); `open: 0` holds.
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 9 December 2026 (agent for `zh`): the sources the five files cite were fetched and
+read; tags were changed only where a passage supports the claim. The Mandarin Chinese standard
+itself (GF 0025-2021) is a scanned PDF with no text layer: its cover, foreword and the quantitative
+table (pages 1-2) were read as page images; the 260-page word and grammar lists were not read, so
+level placements of individual concepts still rest on the `hsk30` dataset.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Lee & Zee (2003), "Standard Chinese (Beijing)", JIPA 33(1) | https://doi.org/10.1017/S0025100303001208 | fetched 2026-12-09 (landing page; PDF from cambridge.org read with pdftotext, 4 pages) | consonant and vowel inventory, tone descriptions, sandhi, voicing in neutral tone, "no retroflex sounds" note | 0 (added as primary support to existing [V, secondary] lines; also cited in the third-tone-sandhi notes entry) | 0 |
+| 2 | Wikipedia, "Standard Chinese phonology" | https://en.wikipedia.org/wiki/Standard_Chinese_phonology | fetched 2026-12-09 (page and raw wikitext) | syllable counts, third-tone chains, 不/一 rules, A-not-A and V一V neutral cases, j q x dental variants, 啊 variants, weak-syllable voicing | 5 (400/1,300 syllables in the map; third-tone chains and the 不/一 neutral cases in the phonology file; the third-tone-sandhi and yi-bu notes entries) | 0 |
+| 3 | GF 0025-2021 (HSK 3.0 standard), MOE PDF | http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf | fetched 2026-12-09 (scanned, pages 1-2 read as images) | title, number, issuer, dates, per-level syllables, characters, words, grammar points | 4 | 3 |
+| 4 | MOE announcement page for GF 0025-2021 | http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/t20210329_523304.html | unreachable: HTTP 503 and a curl timeout | none | 0 | 0 |
+| 5 | `hsk30` dataset (README, `hsk30.csv`, `hsk30-grammar.csv`, `hsk30-chars.csv`, LICENSE) | https://github.com/ivankra/hsk30 | fetched 2026-12-09 | word, character and grammar counts per level, writing levels, MIT licence | 0 | 1 (grammar rows 624 to 573) |
+| 6 | Make Me a Hanzi README | https://github.com/skishore/makemeahanzi | fetched 2026-12-09 | PRC stroke order, decomposition, radical, pictophonetic etymology fields, licence split | 6 (decompositions and phonetic hints, in the map, notes and phonology files) | 0 |
+| 7 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | licence section, Chinese source row, jieba, "unlikely to be updated", Oversimplified Chinese | 0 (already [V]; confirmed) | 0 |
+| 8 | wordfreq LICENSE.txt | https://raw.githubusercontent.com/rspeer/wordfreq/master/LICENSE.txt | fetched 2026-12-09 | Apache-2.0, "Copyright 2022 Robyn Speer" | 0 (already [V]; confirmed) | 0 |
+| 9 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | grant, attribution and ShareAlike terms, no NonCommercial or NoDerivatives term, no downstream restrictions | 0 (`licence_checked` already 2026-12-09 [V]; confirmed) | 0 |
+| 10 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | "MIT License for code. CC-by-sa-4.0 for content."; the README does not mention `zh_cn` | 0 (already [V]; confirmed) | 0 |
+| 11 | SUBTLEX-CH page (UGent) | https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexch | fetched 2026-12-09 | no licence stated, citation request, Cai & Brysbaert (2010) | 0 | 0 |
+| 12 | jieba LICENSE | https://raw.githubusercontent.com/fxsjy/jieba/master/LICENSE | fetched 2026-12-09 (header "The MIT License (MIT)") | MIT | 0 (already [V]) | 0 |
+| 13 | spacy-pkuseg LICENSE | https://raw.githubusercontent.com/explosion/spacy-pkuseg/master/LICENSE | fetched 2026-12-09 (header "MIT License") | MIT | 0 (already [V]) | 0 |
+| 14 | OpenSLR SLR121 (WenetSpeech) | https://www.openslr.org/121/ | fetched 2026-12-09 | CC BY 4.0, YouTube and podcasts, 10,000+ h, category shares, download via a form | 0 (already [V]; confirmed) | 0 |
+| 15 | UD_Chinese-GSDSimp README; CC-CEDICT page | https://raw.githubusercontent.com/UniversalDependencies/UD_Chinese-GSDSimp/master/README.md ; https://www.mdbg.net/chinese/dictionary?page=cc-cedict | fetched 2026-12-09 | both CC BY-SA 4.0 | 0 (already [V]; confirmed) | 0 |
+| 16 | Leipzig Corpora Collection (Chinese) | https://wortschatz.uni-leipzig.de/en/download/Chinese | unreachable: Anubis anti-bot challenge page | none; the row stays [V: failure] | 0 | 0 |
+
+Not fetched: the Azure Speech language-support page cited in the map (not attempted), the Hanyu Pinyin
+scheme (1958), GB/T 16159, Duanmu (2007), Chao (1968) and the other books and standards, which have no
+fetchable URL; their tags stay [I]. Row 15 counts as one source in the gate (two pages); the gate's
+fetched count is 15 and unreachable 2.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `frequency/zh.md`, `notes/zh.md` | source table row for the `hsk30` dataset; "What was verified" | 624 grammar rows | 573 grammar rows (624 was the physical line count of a CSV with multi-line fields); the standard's table gives 572 | `hsk30-grammar.csv` parsed with csv; GF 0025-2021 p. 2 |
+| 2 | `zh.md` | Reference descriptions, HSK 3.0, grammar points per level | 48, 82, 81, 76, 71, 67, 148 | standard: 48, 81, 81, 76, 71, 67, 148 (572); dataset: 573 rows, one more at level 2; concept levels unchanged | GF 0025-2021 pp. 1-2; `hsk30-grammar.csv` |
+| 3 | `zh.md` | Reference descriptions, HSK 3.0 issuer | Ministry of Education of the PRC and the Center for Language Education and Cooperation, 2021 [I] | issued by the Ministry of Education and the National Language Commission (published 2021-03-24, in force 2021-07-01), proposed and drafted by the Center for Language Education and Cooperation | GF 0025-2021 cover and foreword |
+
+No claim was downgraded. Additions that are not corrections: `phonology/zh.md` now records that Lee & Zee's
+Note 1 finds "no retroflex sounds" in their Beijing speakers and class zh ch sh r as apical post-alveolar,
+so "retroflex" there is the pinyin and teaching label; and that their tone descriptions carry no Chao
+numbers (the contour numbers in the file are Wikipedia's).

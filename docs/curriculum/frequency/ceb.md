@@ -69,9 +69,9 @@ Cebuano [I, not checked]. So Okiri builds its own list.
 
 | Name | What it gives | Corpus | Size | Licence | Status | Use |
 |---|---|---|---|---|---|---|
-| FLEURS `ceb_ph` (`google/fleurs`) | Read-speech transcripts | Translated FLoRes sentences read by speakers | 1,932 unique sentences, 48,769 words [V-doc: `docs/languages/ceb.md` §2.1] | CC BY 4.0 | [V] 9 Dec 2026 | **primary** (base ranks for the top band, speech-side sanity check) |
+| FLEURS `ceb_ph` (`google/fleurs`) | Read-speech transcripts | Translated FLoRes sentences read by speakers | 1,932 unique sentences, 48,769 words [V-doc: `docs/languages/ceb.md` §2.1] | CC BY 4.0 | [V] 9 Dec 2026 | **companion, internal cross-check** (speech-side sanity check; not the ranking base) |
 | Okiri pool captions | Counts from Okiri's Cebuano clip pool (vlogs, vines, radio, *Balitang Bisdak*) | Spoken, Bislish as spoken | Grows with the pool; re-ranks from ~2M running words *(judgement)* | okiri-own (Okiri's measurements); transcript storage waits on the terms review in `backend-clip-pool.md` [V-doc: as cited in `vocabulary-frequency-plan.md` §1.1] | [V-doc] | **companion**: re-ranker, blend weight moving to speech as the pool grows |
-| FineWeb-2 `ceb_Latn` (`HuggingFaceFW/fineweb-2`), filtered | Web text, 1,135,183 tokens in the test split [V computed] | Common Crawl web pages | train parquet 278,729,603 bytes; test 2,891,938 bytes [V] | ODC-By 1.0, plus Common Crawl Terms of Use | [V] 9 Dec 2026 | **cross-check internal** (not in the STANDARD allowed set; owner decision, map call 18) |
+| FineWeb-2 `ceb_Latn` (`HuggingFaceFW/fineweb-2`), filtered | Web text, 1,135,183 tokens in the test split [V computed] | Common Crawl web pages | train parquet 278,729,603 bytes; test 2,891,938 bytes [V] | ODC-By 1.0, plus Common Crawl Terms of Use [V] | [V] 9 Dec 2026 | **primary** (base ranks, filtered; ODC-By-1.0 is in the STANDARD §2.4 allowed set, licence page re-read 2026-12-09) |
 | kaikki.org Cebuano (English Wiktionary extract) | 16,218 distinct words [V] | Wiktionary | — | Not stated on the page; Wiktionary is CC BY-SA and GFDL [I] | [V] page read; licence [I] | **cross-check internal**: analyser lexicon, server-side validation only |
 | UD Cebuano-GJA | Annotated sentences (Tatoeba, Bunye & Yap, Tanangkingsing) | Treebank | small | CC BY-SA 4.0 [V] | [V] | **cross-check internal**: analyser test set, never shipped or quoted |
 | FrequencyWords 2018 | — | OpenSubtitles | no Cebuano file (HTTP 404) [V] | CC BY-SA 4.0 | [V] | rejected (no data) |
@@ -79,19 +79,29 @@ Cebuano [I, not checked]. So Okiri builds its own list.
 | Cebuano Wikipedia | Encyclopaedia text | Mostly Lsjbot stubs (about 6.1M articles, 6,116,371 on the page read 2026-12-09; about 99 % of the 1.4M articles of end 2015 bot-made [V Wikipedia Cebuano Wikipedia, en.wikipedia.org/wiki/Cebuano_Wikipedia, read 2026-12-09]) | — | CC BY-SA 4.0 | [V, secondary] | rejected (bot text) |
 | Bible texts, KWF 2022 guide | — | — | — | Bible: various; KWF: all rights reserved [V-doc] | — | rejected (register; KWF for rules only) |
 
-**Why FLEURS, and its limit** *(judgement)*: it is the only Cebuano text in the allowed licence
-set whose licence was read at the source today. It is small (about 49k words of read,
-translated sentences), so it can order roughly the top 1,000 forms; below that the order comes
-from the hand-pinned lists and, once the pool is large enough, from Okiri's caption counts.
-FineWeb-2 may inform the order internally (a cross-check) until the owner decides.
+**Why FineWeb-2 is primary, and its limit** *(judgement)*: it is the largest openly licensed
+Cebuano text with a licence read at the source (ODC-By 1.0, commercial use explicit, no
+share-alike), about 1.1 million tokens in the test split alone, so it can order well beyond the
+top 3,000 forms. Its limits are register (written web text, not Bislish as spoken), bot and
+machine-translated pages (filtered below) and the Common Crawl Terms of Use. FLEURS is small
+(about 49k words of read, translated sentences) and only checks the speech side; below the
+corpus-supported ranks the order comes from the hand-pinned lists and, once the pool is large
+enough, from Okiri's caption counts.
 
 ## Licence obligations
 
-**Lead change (9 Dec, after reviewer C on ha):** the gate now declares the stricter licence of the underlying FLORES-200 text, CC BY-SA 4.0, so a rank file bundled in the app is released as a separate CC BY-SA 4.0 file with attribution (to FLORES-200/Meta and FLEURS/Google). Server-side ranking triggers nothing. Which licence governs the transcripts is a question for counsel (owner).
+**Evidence pass (9 Dec):** the primary is FineWeb-2 (ODC-By 1.0) again, so a bundled rank file carries the ODC-By attribution notice and no share-alike. The earlier lead change (stricter FLORES-200 CC BY-SA 4.0 licence for FLEURS-derived counts) now applies only to the FLEURS companion: any file that ships FLEURS-derived counts is released as a separate CC BY-SA 4.0 file with attribution (FLORES-200/Meta, FLEURS/Google); server-side ranking triggers nothing. Which licence governs the FLEURS transcripts is a question for counsel (owner).
 
 
 Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
-- **FLEURS (CC BY 4.0): attribution, no share-alike.** A server-side rank table needs no
+- **FineWeb-2 (ODC-By 1.0), the primary:** attribution, no share-alike. A server-side rank table
+  needs no release. If FineWeb-2 counts shape a shipped rank file, the §4.3 notice "Contains
+  information from FineWeb-2 which is made available under the ODC Attribution License" goes in
+  About → Credits in every case, and a shipped derived table goes out under ODC-By with notices
+  intact [V, interim notes §4.6; ODC-By text re-read 2026-12-09]. The card also makes use subject
+  to Common Crawl's Terms of Use [V]; the lawyer question on its third-party-copyright clause
+  stays open (map call 18).
+- **FLEURS (CC BY 4.0), as the companion cross-check: attribution, no share-alike.** A server-side rank table needs no
   release. If counts derived from FLEURS ship in a bundled rank file, or are shared in modified
   form, About → Credits carries the CC BY attribution to FLEURS (Conneau et al., Google), a
   link to the licence and a note that the data were modified (CC BY 4.0 §3(a)) [V].
@@ -102,12 +112,6 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
   from Okiri's glosses; a server-side table needs no release (map judgement call 21).
 - **Okiri's caption counts (okiri-own):** no third-party licence; the transcript-storage terms
   review is a separate gate (`backend-clip-pool.md`).
-- **FineWeb-2 (ODC-By 1.0), as a cross-check:** if FineWeb-2 counts ever shape the shipped order
-  (only after the owner admits ODC-By), the §4.3 notice "Contains information from FineWeb-2
-  which is made available under the ODC Attribution License" goes in About → Credits in every
-  case, and a shipped derived table goes out under ODC-By with notices intact [V, interim notes
-  §4.6, ODC-By re-read today]. Lawyer question on Common Crawl's third-party-copyright clause
-  stays open (map call 18).
 - **Wiktionary/kaikki (CC BY-SA, [I]) and UD Cebuano-GJA (CC BY-SA 4.0 [V]):** server-side only.
   If a lemma map derived from Wiktionary must ship, it ships as its own CC BY-SA 4.0 file,
   DRM-free at a public URL, separate from the rank table and from Okiri's glosses.
@@ -134,15 +138,15 @@ Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
   assigned by the analyser from context, with the ambiguity rate reported; accent marks
   stripped (KWF: not used in writing [V-doc]).
 - **Filtering.** English and Tagalog spans, proper names, digits and URLs excluded from Cebuano
-  ranks. For the FineWeb-2 cross-check: remove `ceb.wikipedia.org`, other `ceb.*` subdomain
+  ranks. For the FineWeb-2 primary: remove `ceb.wikipedia.org`, other `ceb.*` subdomain
   hosts (likely machine translation [I]) and religious publishers (`www.jw.org`,
   `www.biblica.com`) [V computed].
 - **Hand-pinned at A1 whatever the corpus says:** markers (*ang, sa, og, si, ni, kang, mga*),
   the three pronoun sets, kin titles, the particles of `basic-particles-ceb`, the three number
   systems, the three wheres (map and brief).
-- **Version pin:** FLEURS commit `70bb2e84b976b7e960aa89f1c648e09c59f894dd` [V]; FineWeb-2
-  cross-check commit `af9c13333eb981300149d5ca60a8e9d659b276b9` (last modified 2025-10-27)
-  [V, interim notes §4.1].
+- **Version pin:** FineWeb-2 (primary) commit `af9c13333eb981300149d5ca60a8e9d659b276b9`, last
+  modified 2025-10-27T18:32:07Z (Hugging Face API, read 2026-12-09) [V]; FLEURS (companion) commit
+  `70bb2e84b976b7e960aa89f1c648e09c59f894dd` [V].
 
 ## Targets and bands
 
@@ -201,6 +205,6 @@ session does not touch config files).
   text; *og*/*ug* is ambiguous by form. Coverage on speech must be measured on captions
   (not computed yet).
 - **Cross-checks to run when the list is built:** FLEURS top 1,000 against the FineWeb-2
-  filtered top 3,000 (internal) and against caption counts; report rank correlation and the
+  filtered top 3,000 and against caption counts; report rank correlation and the
   hand-pinned items missing from each.
 - **Open:** Leipzig retry and the machine-translation classifier (map call 19).

@@ -25,7 +25,6 @@
 
 import Foundation
 import Observation
-import Supabase
 
 // MARK: - Wire (v1)
 
@@ -131,15 +130,23 @@ nonisolated enum FollowSync {
     }
 
     static func iso(_ date: Date) -> String {
-        let f = ISO8601DateFormatter()
-        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        return f.string(from: date)
+        fractionalFormatter().string(from: date)
     }
 
     static func date(_ text: String) -> Date? {
-        let fraction = ISO8601DateFormatter()
-        fraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        return fraction.date(from: text) ?? ISO8601DateFormatter().date(from: text)
+        fractionalFormatter().date(from: text) ?? ISO8601DateFormatter().date(from: text)
+    }
+
+    /// The account clock has millisecond precision, as does the v1 wire.
+    static func canonicalTimestamp(_ date: Date) -> Date {
+        let formatter = fractionalFormatter()
+        return formatter.date(from: formatter.string(from: date)) ?? date
+    }
+
+    private static func fractionalFormatter() -> ISO8601DateFormatter {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
     }
 }
 
@@ -196,29 +203,53 @@ nonisolated protocol FollowSyncTransport: Sendable {
     /// The account's answer, or nil on any failure (signed out, offline, a timeout, an error).
     func sync(_ request: FollowSyncRequest) async -> FollowSyncResponse?
     func check(_ request: FollowCheckRequest) async -> FollowCheckResponse?
+    func sync(_ request: FollowSyncRequest, accountID: String?) async -> FollowSyncResponse?
+    func check(_ request: FollowCheckRequest, accountID: String?) async -> FollowCheckResponse?
+}
+
+nonisolated extension FollowSyncTransport {
+    func sync(_ request: FollowSyncRequest, accountID: String?) async -> FollowSyncResponse? {
+        await sync(request)
+    }
+
+    func check(_ request: FollowCheckRequest, accountID: String?) async -> FollowCheckResponse? {
+        await check(request)
+    }
 }
 
 nonisolated struct SupabaseFollowSyncTransport: FollowSyncTransport {
     var timeoutSeconds: Double = Tuning.followSyncTimeoutSeconds
 
     func sync(_ request: FollowSyncRequest) async -> FollowSyncResponse? {
-        await invoke(request)
+        await sync(request, accountID: nil)
     }
 
     func check(_ request: FollowCheckRequest) async -> FollowCheckResponse? {
-        await invoke(request)
+        await check(request, accountID: nil)
     }
 
-    private func invoke<Body: Encodable & Sendable, Reply: Decodable & Sendable>(_ body: Body) async -> Reply? {
-        guard let client = await MainActor.run(body: { SupabaseManager.client }) else { return nil }
+    func sync(_ request: FollowSyncRequest, accountID: String?) async -> FollowSyncResponse? {
+        await invoke(request, accountID: accountID)
+    }
+
+    func check(_ request: FollowCheckRequest, accountID: String?) async -> FollowCheckResponse? {
+        await invoke(request, accountID: accountID)
+    }
+
+    private func invoke<Body: Encodable & Sendable, Reply: Decodable & Sendable>(
+        _ body: Body, accountID: String?
+    ) async -> Reply? {
+        guard ProxyClient.isAvailable, let url = ProxyClient.functionURL(Tuning.followSyncFunction),
+              let body = try? JSONEncoder().encode(body) else { return nil }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: timeoutSeconds)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = body
+        guard let signed = await ProxyClient.authorized(request, expectedUserID: accountID) else { return nil }
         return await PoolTimeout.race(seconds: timeoutSeconds, timedOut: nil) {
-            do {
-                let reply: Reply = try await client.functions.invoke(
-                    Tuning.followSyncFunction, options: FunctionInvokeOptions(body: body))
-                return reply
-            } catch {
-                return nil
-            }
+            guard let (data, response) = try? await URLSession.shared.data(for: signed),
+                  (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+            return try? JSONDecoder().decode(Reply.self, from: data)
         }
     }
 }
@@ -247,18 +278,22 @@ final class FollowStore {
     @ObservationIgnored private let defaults: UserDefaults?
     @ObservationIgnored private let transport: any FollowSyncTransport
     @ObservationIgnored private let isSignedIn: () -> Bool
-    @ObservationIgnored private var inFlight: Set<String> = []
+    @ObservationIgnored private let accountID: () -> String?
+    @ObservationIgnored private var recordID = UUID()
+    @ObservationIgnored private var inFlight: [String: UUID] = [:]
     @ObservationIgnored private var pushTasks: [String: Task<Void, Never>] = [:]
     /// Seconds between the last change and its push (tests set 0 or call `sync` directly).
     @ObservationIgnored var debounceSeconds: Double = Tuning.followSyncDebounceSeconds
 
     init(defaults: UserDefaults?, transport: any FollowSyncTransport = SupabaseFollowSyncTransport(),
-         isSignedIn: @escaping () -> Bool) {
+         isSignedIn: @escaping () -> Bool, accountID: @escaping () -> String? = { nil }) {
         self.defaults = defaults
         self.transport = transport
         self.isSignedIn = isSignedIn
+        self.accountID = accountID
         if let data = defaults?.data(forKey: Self.defaultsKey),
-           let decoded = try? JSONDecoder().decode(LanguageKeyed<FollowList>.self, from: data) {
+           var decoded = try? JSONDecoder().decode(LanguageKeyed<FollowList>.self, from: data) {
+            for code in decoded.languageCodes { decoded[code]?.normalizeStoredTimestamps() }
             lists = decoded
         } else {
             lists = LanguageKeyed()
@@ -298,6 +333,8 @@ final class FollowStore {
     func reset() {
         for task in pushTasks.values { task.cancel() }
         pushTasks = [:]
+        recordID = UUID()
+        inFlight = [:]
         lists = LanguageKeyed()
         revision += 1
         defaults?.removeObject(forKey: Self.defaultsKey)
@@ -324,29 +361,48 @@ final class FollowStore {
         let l = list(language: code)
         let stale = l.lastSyncedAt.map { now.timeIntervalSince($0) >= Tuning.followSyncMinIntervalSeconds } ?? true
         guard stale || !l.pendingChanges.isEmpty else { return }
-        Task { [weak self] in _ = await self?.sync(language: code, now: now) }
+        let recordID = self.recordID
+        Task { [weak self] in
+            guard let self, self.recordID == recordID else { return }
+            _ = await self.sync(language: code, now: now)
+        }
     }
 
     /// One round trip for `code`: push the unconfirmed changes, merge the account's list.
     /// True when the account answered.
     @discardableResult
     func sync(language code: String, now: Date = Date()) async -> Bool {
-        guard isSignedIn(), !inFlight.contains(code) else { return false }
-        inFlight.insert(code)
-        defer { inFlight.remove(code) }
+        guard isSignedIn(), inFlight[code] == nil else { return false }
+        let recordID = self.recordID
+        inFlight[code] = recordID
+        defer {
+            if inFlight[code] == recordID { inFlight[code] = nil }
+        }
+        let owner = accountID()
         let sent = list(language: code).pendingChanges
-        guard let reply = await transport.sync(FollowSync.syncRequest(language: code, changes: sent)),
+        let request = FollowSync.syncRequest(language: code, changes: sent)
+        guard let reply = await transport.sync(request, accountID: owner),
+              self.recordID == recordID, isSignedIn(), accountID() == owner,
               FollowSync.matches(reply, language: code) else { return false }
         var l = list(language: code)   // the list may have changed while the request was out
         l.applyAccount(FollowSync.entries(reply.entries), sent: sent, rejectedKeys: FollowSync.rejectedKeys(reply), at: now)
         store(l.compacted(now: now), language: code)
+        if l.pendingChanges.contains(where: { pending in
+            sent.first(where: { $0.key == pending.key }).map { pending.wins(over: $0) } ?? true
+        }) {
+            schedulePush(language: code)
+        }
         return true
     }
 
     /// The follow sheet's question about a channel; nil without an answer.
     func check(channelId: String, language code: String) async -> FollowChannelCheck? {
-        guard isSignedIn(), let request = FollowSync.checkRequest(language: code, channelId: channelId),
-              let reply = await transport.check(request), reply.v == FollowSync.wireVersion,
+        guard isSignedIn(), let request = FollowSync.checkRequest(language: code, channelId: channelId) else { return nil }
+        let recordID = self.recordID
+        let owner = accountID()
+        guard let reply = await transport.check(request, accountID: owner),
+              self.recordID == recordID, isSignedIn(), accountID() == owner,
+              reply.v == FollowSync.wireVersion,
               reply.language == code, reply.check.channelId == channelId else { return nil }
         return reply.check
     }

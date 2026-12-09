@@ -21,6 +21,16 @@
 import Foundation
 
 nonisolated enum SearchTaste {
+    /// The personal intake payload contains only canonical topic IDs and an opaque submission ID.
+    struct Feedback: Hashable, Sendable {
+        let id: UUID
+        let scope: SearchHistoryScope
+        let intentName: String
+        let resultCount: Int
+        let topics: [FeedTopicWeight]
+        let at: Date
+    }
+
     /// The query's topic nodes with weights summing to 1 (empty when no row carries any).
     static func topics(opened: [SmartSearchResult], shown: [SmartSearchResult], tree: FeedTopicTree) -> [FeedTopicWeight] {
         let basis = opened.isEmpty ? Array(shown.prefix(max(0, Tuning.searchTasteTopShown))) : opened

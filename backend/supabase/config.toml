@@ -180,3 +180,14 @@ verify_jwt = false
 # The scope endpoint verifies the user's JWT in code and as an authenticated PostgREST caller.
 [functions.school-scope]
 verify_jwt = false
+
+[functions.typed-search]
+verify_jwt = false
+
+[functions.speak-assist]
+verify_jwt = false
+
+[functions.speak-analyze]
+verify_jwt = false
+
+# Signed-in endpoints verify the caller before resolving a classroom grant or returning audited progress.

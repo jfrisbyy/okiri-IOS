@@ -20,10 +20,11 @@ import {
 import type { SourceEpisode, SourcePageCacheRow, SourcePageResponse, SourceVideoRow } from "../_shared/source_page.ts";
 import { accountOf, handleSourcePage, officialRefs, PLAY_COUNTER } from "../_shared/source_page_handler.ts";
 import type { ChannelInfo, SourcePageDeps } from "../_shared/source_page_handler.ts";
+import { sourceCursorKey } from "../_shared/source_page_cursor.ts";
 import { storedTranscript } from "../_shared/captions_reuse.ts";
 import { TOPIC_TREE } from "../_shared/topics.ts";
 import type { VideoRow, YTVideoItem } from "../_shared/types.ts";
-import { languageRuns } from "./support/synthetic_language.ts";
+import { configWithXx, languageRuns } from "./support/synthetic_language.ts";
 
 const CH = "UC" + "a".repeat(22);
 const CH2 = "UC" + "b".repeat(22);
@@ -35,7 +36,7 @@ const vid = (n: number) => `vid${String(n).padStart(8, "0")}`;
 
 function upload(n: number, opts: Partial<{
   lang: string; seconds: number; kids: boolean; age: boolean; embeddable: boolean; views: number; category: string;
-  published: string; allowed: string[]; blocked: string[]; channel: string;
+  published: string; allowed: string[]; blocked: string[]; channel: string; privacy: string;
 }> = {}): YTVideoItem {
   const s = opts.seconds ?? 60;
   return {
@@ -51,7 +52,7 @@ function upload(n: number, opts: Partial<{
       ...(opts.allowed || opts.blocked ? { regionRestriction: { allowed: opts.allowed, blocked: opts.blocked } } : {}),
     },
     statistics: { viewCount: String(opts.views ?? 1000 * n) },
-    status: { embeddable: opts.embeddable ?? true, privacyStatus: "public", madeForKids: opts.kids ?? false },
+    status: { embeddable: opts.embeddable ?? true, privacyStatus: opts.privacy ?? "public", madeForKids: opts.kids ?? false },
   };
 }
 
@@ -90,6 +91,25 @@ interface Fake {
   limiter: MemoryLimiter;
 }
 
+function fixtureCatalogue<T extends { published_at: string | null }>(
+  rows: T[], p: Record<string, unknown>, wireId: (row: T) => string, prefix = "",
+): T[] {
+  if (p.catalogue !== true) return rows;
+  const after = p.after as { id: string; publishedAt: string | null } | undefined;
+  const when = (value: string | null) => value === null ? "" : value;
+  return rows.filter((row) => (!p.entryId || p.entryId === wireId(row)) && (!after ||
+    when(row.published_at) < when(after.publishedAt) ||
+    (when(row.published_at) === when(after.publishedAt) && prefix + wireId(row) > after.id)))
+    .sort((a, b) => when(b.published_at).localeCompare(when(a.published_at)) || wireId(a).localeCompare(wireId(b)))
+    .slice(0, Number(p.limit));
+}
+
+function fixtureArticles<T extends NewsCandidateRow | DiscoverCandidateRow>(rows: T[], p: Record<string, unknown>): T[] {
+  const candidates = p.catalogue === true ? rows.filter((row) =>
+    Boolean(row.version_headline && row.version_paragraphs?.length) !== (p.pending === true)) : rows;
+  return fixtureCatalogue(candidates, p, (row) => `news:${row.original_id}:${p.language}:${p.level}`, "article:");
+}
+
 function fake(cfg: Config, over: Partial<{
   channel: ChannelInfo | null; pool: SourceVideoRow[]; cache: SourcePageCacheRow | null; uploads: YTVideoItem[];
   reserve: boolean; inPool: string[]; excluded: string[]; news: NewsCandidateRow[]; official: OfficialCandidateRow[];
@@ -104,11 +124,11 @@ function fake(cfg: Config, over: Partial<{
     tree: TOPIC_TREE,
     now: () => NOW,
     channel: () => Promise.resolve(over.channel === undefined ? { status: "approved", language: "fr", title: "Channel", subscriber_count: 1234, description: null } : over.channel),
-    poolVideos: () => Promise.resolve(over.pool ?? []),
+    poolVideos: (p) => Promise.resolve(fixtureCatalogue(over.pool ?? [], p, (row) => row.id)),
     exclusions: (ids) => Promise.resolve(new Set(ids.filter((id) => (over.excluded ?? []).includes(id)))),
-    newsItems: () => Promise.resolve(over.news ?? []),
-    officialItems: () => Promise.resolve(over.official ?? []),
-    discoverItems: () => Promise.resolve(over.discover ?? []),
+    newsItems: (p) => Promise.resolve(fixtureArticles(over.news ?? [], p)),
+    officialItems: (p) => Promise.resolve(fixtureCatalogue(over.official ?? [], p, (row) => row.video_id, "episode:")),
+    discoverItems: (p) => Promise.resolve(fixtureArticles(over.discover ?? [], p)),
     queueVersions: (_l, _lv, ids) => {
       f.queued.push(ids);
       return Promise.resolve();
@@ -141,6 +161,7 @@ function fake(cfg: Config, over: Partial<{
     consumeDaily: () => Promise.resolve(over.dailyOk ?? true),
     limiter: f.limiter,
     ipSalt: "test",
+    cursorKey: () => sourceCursorKey("synthetic-source-cursor-key"),
     inPool: (id) => Promise.resolve((over.inPool ?? []).includes(id)),
     addToPool: (row) => {
       f.added.push(row);
@@ -169,6 +190,133 @@ function play(body: unknown, install = true): Request {
 function freshCache(items: YTVideoItem[], fetchedAt = "2026-12-08T06:00:00Z", next: string | null = "NEXT"): SourcePageCacheRow {
   return { kind: "video", source_id: CH, profile: { title: "Cached name", pictureUrl: null, subscriberCount: 42, description: null }, uploads: items, next_page_token: next, fetched_at: fetchedAt };
 }
+
+const channelV2 = `kind=video&id=${CH}&lang=fr&pageVersion=2`;
+
+Deno.test("source v2: a capped store walks tied and null-dated pool rows before proven provider exhaustion", async () => {
+  const sameTime = "2026-12-07T10:00:00.000002Z";
+  const f = fake(CONFIG, {
+    pool: [poolRow(3, "fr", { published_at: null }), poolRow(2, "fr", { published_at: sameTime }),
+      poolRow(1, "fr", { published_at: sameTime })],
+    cache: freshCache([], undefined, null), youtube: false,
+  });
+  const reads: Record<string, unknown>[] = [];
+  const read = f.deps.poolVideos;
+  f.deps.poolVideos = (p) => {
+    reads.push(p);
+    return read(p);
+  };
+  f.deps.page = { ...SOURCE_PAGE_CONFIG, latestCount: 1, maxPoolVideos: 2 };
+  const first = await page(await handleSourcePage(get(channelV2), f.deps));
+  assert(first.pagination?.state === "more");
+  const second = await page(await handleSourcePage(get(`${channelV2}&cursor=${first.pagination.cursor}`), f.deps));
+  assert(second.pagination?.state === "more");
+  const third = await page(await handleSourcePage(get(`${channelV2}&cursor=${second.pagination.cursor}`), f.deps));
+  assertEquals([first, second, third].flatMap((payload) => payload.episodes.map((episode) => episode.videoId)), [vid(1), vid(2), vid(3)]);
+  assertEquals(third.pagination, { state: "end" });
+  assertEquals(reads.map((params) => [params.limit, params.after]), [
+    [2, undefined], [2, { id: vid(1), publishedAt: sameTime }], [2, { id: vid(2), publishedAt: sameTime }],
+  ]);
+});
+
+Deno.test("source v2: overlapping provider pages produce a retryable scoped delta and preserve both chapters", async () => {
+  const withdrawn: string[] = [];
+  const f = fake(configWithXx(), {
+    pool: [poolRow(1, "fr", { clip_start: 12, clip_end: 37 }), poolRow(1, "fr", { clip_start: 49, clip_end: 95 })],
+    cache: freshCache([upload(1), upload(2)]), uploads: [upload(1), upload(2), upload(3), upload(4)], excluded: withdrawn,
+  });
+  let viewer = "viewer-A";
+  f.deps.viewer = () => Promise.resolve(viewer);
+  const first = await page(await handleSourcePage(get(channelV2), f.deps));
+  assertEquals(first.v, 1);
+  assertEquals(first.followHandle, { kind: "channel", ref: CH });
+  assertEquals(first.episodes.map((episode) => episode.videoId).sort(), [vid(1), vid(2)]);
+  assertEquals(first.episodes.find((episode) => episode.videoId === vid(1))?.moments.map((moment) => moment.start), [12, 49]);
+  assert(first.pagination?.state === "more");
+  const token = first.pagination.cursor;
+  const nextURL = `${channelV2}&cursor=${token}`;
+  assert(!JSON.stringify(first).includes('"NEXT"'));
+  for (const mismatch of [nextURL.replace(CH, CH2), nextURL.replace("lang=fr", "lang=xx"), `${nextURL}&country=CA`,
+    `${nextURL}&scope=personal`, `${nextURL}&workspaceId=personal`]) {
+    const rejected = await handleSourcePage(get(mismatch), f.deps);
+    assertEquals(rejected.status, 400);
+    assertEquals(await rejected.json(), { status: "invalid_cursor" });
+  }
+  viewer = "viewer-B";
+  assertEquals((await handleSourcePage(get(nextURL), f.deps)).status, 400);
+  viewer = "viewer-A";
+  const provider = f.deps.youtube;
+  f.deps.youtube = null;
+  const unavailable = await page(await handleSourcePage(get(nextURL), f.deps));
+  assertEquals(unavailable.episodes, []);
+  assertEquals(unavailable.pagination, { state: "unavailable", cursor: token });
+  withdrawn.push(vid(4));
+  f.deps.youtube = provider;
+  const next = await page(await handleSourcePage(get(nextURL), f.deps));
+  assertEquals(next.episodes.map((episode) => episode.videoId), [vid(3)]);
+  assertEquals(next.pagination, { state: "end" });
+  const repeat = await page(await handleSourcePage(get(nextURL), f.deps));
+  assertEquals(repeat, next);
+  const cachedEntry = get(`${channelV2}&entryId=episode:${vid(2)}`);
+  assertEquals((await handleSourcePage(cachedEntry, f.deps)).status, 200);
+  withdrawn.push(vid(2));
+  assertEquals((await handleSourcePage(cachedEntry, f.deps)).status, 404);
+  assertEquals(f.ytCalls.length, 2, "one provider page and one details call");
+});
+
+Deno.test("source v2: a known singleton ends while unavailable cache never supplies stale uploads", async () => {
+  const f = fake(CONFIG, { pool: [poolRow(1, "fr")], cache: freshCache([], undefined, null), youtube: false });
+  const singleton = await page(await handleSourcePage(get(channelV2), f.deps));
+  assertEquals(singleton.episodes.map((episode) => episode.videoId), [vid(1)]);
+  assertEquals(singleton.pagination, { state: "end" });
+  f.deps.cached = () => Promise.resolve(freshCache([upload(2)], "2026-12-05T06:00:00Z"));
+  const stale = await page(await handleSourcePage(get(channelV2), f.deps));
+  assertEquals(stale.episodes.map((episode) => episode.videoId), [vid(1)]);
+  assertEquals(stale.uploads, "stale");
+  assertEquals(stale.pagination, { state: "unavailable" });
+});
+
+Deno.test("source v2: class reads and first plays fail closed before catalogue or provider ports", async () => {
+  const f = fake(CONFIG, { cache: freshCache([upload(1)]), inPool: [vid(1)] });
+  f.deps.channel = () => { throw new Error("unexpected catalogue"); };
+  f.deps.inPool = () => { throw new Error("unexpected pool lookup"); };
+  for (const suffix of ["&scope=class&classId=class-A", "&scope=class&classId=class-B", "&scope=public&class_id=class-A",
+    "&workspaceId=a0000000-0000-4000-8000-00000000000a", "&workspaceId=personal&workspaceId=a0000000-0000-4000-8000-00000000000b"]) {
+    assertEquals((await handleSourcePage(get(channelV2 + suffix), f.deps)).status, 403);
+  }
+  for (const explicitClass of [{ scope: "class" }, { scope: { kind: "class", id: "class-A" } }, { classId: "class-B" },
+    { workspaceId: "a0000000-0000-4000-8000-00000000000a" }]) {
+    const response = await handleSourcePage(play({ action: "play", videoId: vid(1), channelId: CH, language: "fr", ...explicitClass }), f.deps);
+    assertEquals(response.status, 403);
+  }
+  assertEquals(f.limiter.calls, []);
+  assertEquals(f.ytCalls, []);
+});
+
+Deno.test("source v2: entry checks validate a fresh upload and exact moment, without fetching or writing", async () => {
+  const item = poolRow(1, "fr", { clip_start: 49, clip_end: 95 });
+  const f = fake(CONFIG, {
+    pool: [item], cache: freshCache([upload(2), upload(3), upload(4, { privacy: "unlisted" }), upload(5, { privacy: "private" }),
+      upload(6, { channel: CH2 })]),
+    excluded: [vid(3)],
+  });
+  const moment = `${channelV2}&entryId=episode:${vid(1)}&start=49&end=95`;
+  const results = await Promise.all([
+    handleSourcePage(get(moment), f.deps),
+    handleSourcePage(get(moment.replace("start=49", "start=50")), f.deps),
+    handleSourcePage(get(`${channelV2}&entryId=episode:${vid(2)}`), f.deps),
+    handleSourcePage(get(`${channelV2}&entryId=episode:${vid(3)}`), f.deps),
+    handleSourcePage(get(`${channelV2}&entryId=episode:${vid(4)}`), f.deps),
+    handleSourcePage(get(`${channelV2}&entryId=episode:${vid(5)}`), f.deps),
+    handleSourcePage(get(`${channelV2}&entryId=episode:${vid(6)}`), f.deps),
+  ]);
+  assertEquals(results.map((response) => response.status), [200, 404, 200, 404, 404, 404, 404]);
+  assertEquals(await results[0].json(), { status: "available" });
+  f.deps.poolVideos = () => Promise.resolve([]);
+  assertEquals((await handleSourcePage(get(moment), f.deps)).status, 404);
+  assertEquals(f.ytCalls, []);
+  assertEquals(f.stored, []);
+});
 
 // MARK: - Request
 
@@ -419,6 +567,27 @@ function newsRow(n: number, version: boolean): NewsCandidateRow {
     version_headline: version ? `Level headline ${n}` : null, version_paragraphs: version ? [`Level paragraph ${n}.`] : null, version_lex: null,
   };
 }
+
+Deno.test("source v2: publisher uses stable outlet credit, pages ties and rechecks the exact article", async () => {
+  const sameTime = "2026-12-01T00:00:00Z";
+  const f = fake(CONFIG, { news: [3, 2, 1].map((n) => ({ ...newsRow(n, true), published_at: sameTime, outlet_name: "Le Phare" })) });
+  f.deps.page = { ...SOURCE_PAGE_CONFIG, latestCount: 2 };
+  const query = "kind=news&id=outlet.example&lang=fr&level=B1&pageVersion=2";
+  const first = await page(await handleSourcePage(get(query), f.deps));
+  const id = (n: number) => `news:${newsRow(n, true).original_id}:fr:B1`;
+  assertEquals(first.articles.map((article) => article.id), [id(1), id(2)]);
+  assertEquals(first.profile.name, "Le Phare");
+  assertEquals(first.followHandle, { kind: "outlet", ref: "outlet.example" });
+  assert(first.pagination?.state === "more");
+  const second = await page(await handleSourcePage(get(`${query}&cursor=${first.pagination.cursor}`), f.deps));
+  assertEquals(second.articles.map((article) => article.id), [id(3)]);
+  assertEquals(second.pagination, { state: "end" });
+  const open = `${query}&entryId=article:${id(3)}`;
+  assertEquals((await handleSourcePage(get(open), f.deps)).status, 200);
+  f.deps.newsItems = () => Promise.resolve([newsRow(3, false)]);
+  assertEquals((await handleSourcePage(get(open), f.deps)).status, 404);
+  assertEquals(f.queued, []);
+});
 
 for (const { code, cfg } of languageRuns()) {
   Deno.test(`source handler (${code}): an outlet's page is its stories at the learner's level; missing versions are queued`, async () => {

@@ -221,6 +221,52 @@ struct FollowsTests {
         #expect(defaults.data(forKey: FollowStore.defaultsKey) == nil)
     }
 
+    @Test func aLateFollowReplyCannotRestoreAPreviousLearnersFollows() async throws {
+        let transport = HeldFollowReply()
+        let store = FollowStore(defaults: nil, transport: transport, isSignedIn: { true })
+        let oldRequest = Task { await store.sync(language: "fr", now: now) }
+        var requests = transport.requests.makeAsyncIterator()
+        let received = await requests.next()
+        let request = try #require(received)
+        #expect(request.language == "fr")
+
+        // Another learner now owns the same personal store and target.
+        store.reset()
+        let oldEntry = FollowEntry(kind: .topic, ref: String(basketball), label: "Basketball",
+                                   createdAt: now, updatedAt: now, removed: false)
+        await transport.complete(FollowSyncResponse(v: request.v, language: "fr", entries: [FollowSync.wire(oldEntry)],
+                                                   rejected: [], max: nil))
+        #expect(await oldRequest.value == false)
+        #expect(store.list(language: "fr").isEmpty)
+    }
+
+    @Test func theAccountConfirmsAPreciseDeviceClockAndFastRetaps() async throws {
+        let account = StubFollowAccount()
+        var signedIn = false
+        let store = FollowStore(defaults: nil, transport: account, isSignedIn: { signedIn })
+        let precise = now.addingTimeInterval(0.123456)
+        let frenchTopic = FeedFollowHandle(kind: .topic, ref: String(basketball), label: "Basketball")
+        #expect(store.follow(frenchTopic, language: "fr", now: precise) == .followed)
+        let firstStamp = try #require(store.list(language: "fr").pendingChanges.first?.updatedAt)
+        #expect(firstStamp < precise, "rounds to the account's millisecond clock")
+        signedIn = true
+        #expect(await store.sync(language: "fr", now: precise))
+        #expect(store.list(language: "fr").pendingChanges.isEmpty)
+
+        signedIn = false
+        #expect(store.unfollow(frenchTopic, language: "fr", now: precise.addingTimeInterval(0.0001)))
+        let tombstoneStamp = try #require(store.list(language: "fr").pendingChanges.first?.updatedAt)
+        #expect(store.follow(frenchTopic, language: "fr", now: precise.addingTimeInterval(0.0002)) == .followed)
+        let refollowStamp = try #require(store.list(language: "fr").pendingChanges.first?.updatedAt)
+        #expect(firstStamp < tombstoneStamp && tombstoneStamp < refollowStamp)
+        signedIn = true
+        #expect(await store.sync(language: "fr", now: precise.addingTimeInterval(1)))
+        #expect(store.list(language: "fr").pendingChanges.isEmpty)
+        #expect(account.stored("fr").first?.updatedAt == refollowStamp)
+        #expect(account.stored("fr").first?.removed == false)
+        #expect(account.stored("xx").isEmpty)
+    }
+
     @Test func theFollowSheetOffersTheLinkedChannelOrTheTopicsForAnotherLanguagesCreator() throws {
         let tree = try tree()
         let handle = channel(chA, "Creator")
@@ -408,6 +454,31 @@ struct FollowsTests {
             #expect(!model.isFollowing(channel(chA)) && !store.feedTaste.allows(a), "\(language.code)")
         }
     }
+}
+
+private actor HeldFollowReply: FollowSyncTransport {
+    nonisolated let requests: AsyncStream<FollowSyncRequest>
+    private let newRequest: AsyncStream<FollowSyncRequest>.Continuation
+    private var reply: CheckedContinuation<FollowSyncResponse?, Never>?
+
+    init() {
+        (requests, newRequest) = AsyncStream.makeStream(of: FollowSyncRequest.self)
+    }
+
+    func sync(_ request: FollowSyncRequest) async -> FollowSyncResponse? {
+        await withCheckedContinuation {
+            reply = $0
+            newRequest.yield(request)
+        }
+    }
+
+    func complete(_ response: FollowSyncResponse) {
+        reply?.resume(returning: response)
+        reply = nil
+        newRequest.finish()
+    }
+
+    func check(_ request: FollowCheckRequest) async -> FollowCheckResponse? { nil }
 }
 
 /// The account side of the `follows` function, in memory (the server's merge rule).

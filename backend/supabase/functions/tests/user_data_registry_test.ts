@@ -38,6 +38,11 @@ const SCHOOL_SCOPE = {
   "school.data_access_log.subject_id": "school audit; retain under the school's DPA and legal holds",
 };
 
+const SCHOOL_RECORDS = new Set([
+  "public.classroom_activity_ledger.student_id",
+  "public.classroom_assignments.target_id",
+]);
+
 const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email|actor_id|subject_id|child_ref)$|user_id$|install_id$|learner_id$/;
 
 interface Column {
@@ -124,7 +129,7 @@ export function learnerColumns(file: string, sql: string): Column[] {
     const table = `${(m[1] ?? "public.").toLowerCase()}${m[2].toLowerCase()}`;
     cols.push({ file, table, column: m[3].toLowerCase(), type: m[4].toLowerCase(), authFk: /references auth\.users/i.test(m[5]) });
   }
-  return cols.filter((c) => c.authFk || LEARNER_NAME.test(c.column));
+  return cols.filter((c) => c.authFk || LEARNER_NAME.test(c.column) || SCHOOL_RECORDS.has(`${c.table}.${c.column}`));
 }
 
 // Account deletion drops these school links through the declared auth foreign keys.
@@ -146,7 +151,7 @@ function covered(c: Column): boolean {
   // Expiry removes the artifacts before account-deleted export tombstones can be purged.
   if (schoolColumn === "school.class_export_jobs.account_id") return c.type === "uuid";
 
-  if (Object.hasOwn(SCHOOL_SCOPE, schoolColumn)) return true;
+  if (SCHOOL_RECORDS.has(schoolColumn) || Object.hasOwn(SCHOOL_SCOPE, schoolColumn)) return true;
   if (schoolColumn === "school.class_export_audit.actor_id") return c.type === "uuid"; // 0052 purge_class_export_audit.
   if (schoolColumn === "public.classroom_assignments.subject_id") return c.type === "text"; // Content item or concept.
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;

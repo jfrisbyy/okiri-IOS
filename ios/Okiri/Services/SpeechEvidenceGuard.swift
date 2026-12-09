@@ -44,6 +44,7 @@ nonisolated struct SpeakConceptInfo: Hashable, Sendable {
 nonisolated enum SpeakGuard: String, Codable, Hashable, Sendable {
     case g1Echo, g2Language, g3Unfinalised, g4RecogniserConfidence, g5Inaudible, g6NearHomophone
     case g7ModelConfidence, g8AboveBand, g9Pronunciation, g10SessionFloor, g11Assisted
+    case conflictingGrade
     /// The taxonomy says this kind is never a miss (unnatural, undeclared register, spelling, no concept).
     case neverEvidence
 }
@@ -63,6 +64,21 @@ nonisolated struct GuardedIssue: Hashable, Sendable {
     func nameableConcept(_ info: [String: SpeakConceptInfo]) -> String? {
         guard counts, !asBetterPhrasing, let id = issue.conceptId, info[id]?.teachable == true else { return nil }
         return id
+    }
+}
+
+/// The evidence guards' result without the learner's words or the matched form.
+nonisolated struct SpeakMatchOutcome: Codable, Hashable, Sendable {
+    let conceptId: String
+    let range: SpeakWordRange
+    let failed: [SpeakGuard]
+
+    var counts: Bool { failed.isEmpty }
+    var assisted: Bool { failed.contains(.g11Assisted) }
+
+    /// These findings attach to this occurrence even if its input changes during a retry.
+    var blocksReplay: Bool {
+        failed.contains { [.g2Language, .g3Unfinalised, .g4RecogniserConfidence, .g11Assisted, .conflictingGrade].contains($0) }
     }
 }
 
@@ -128,7 +144,8 @@ nonisolated enum SpeechEvidenceGuard {
 
     /// G3: no word of the span is unfinalised (or still volatile).
     static func isFinal(_ range: SpeakWordRange, in session: SpeakSession) -> Bool {
-        session.words(in: range).allSatisfy { $0.state == .final }
+        range.first >= 0 && range.last < session.words.count
+            && session.words(in: range).allSatisfy { $0.state == .final }
     }
 
     /// G4: the lowest recogniser confidence over the span and its margin words clears the
@@ -178,7 +195,7 @@ nonisolated enum SpeechEvidenceGuard {
             GuardedIssue(issue: issue, shown: false, counts: false, asBetterPhrasing: false, failed: [g])
         }
         // G1 (the parser already dropped non-echoes; checked again for issues built elsewhere).
-        guard issue.range.last < session.words.count,
+        guard issue.range.first >= 0, issue.range.last < session.words.count,
               ShadowingScorer.parts(of: session.text(in: issue.range)) == ShadowingScorer.parts(of: issue.said) else {
             return dropped(.g1Echo)
         }
@@ -243,12 +260,23 @@ nonisolated enum SpeechEvidenceGuard {
     /// A pattern match may credit only when its words pass G2–G4 and G11, its concept is
     /// in band (G8) and not pronunciation, and the session counts (G10).
     static func matchCounts(_ match: SpeakMatch, _ context: SpeechGuardContext, quality: SpeakSessionQuality) -> Bool {
-        guard quality.counts, match.range.last < context.session.words.count,
-              let info = context.concepts[match.conceptId], info.category != .pronunciation else { return false }
-        return isTarget(match.range, in: context.session)
-            && isFinal(match.range, in: context.session)
-            && isConfidentlyHeard(match.range, in: context)
-            && !isAssisted(match.range, in: context.session)
-            && isInBand(match.conceptId, context)
+        guardMatch(match, context, quality: quality).counts
+    }
+
+    static func guardMatch(_ match: SpeakMatch, _ context: SpeechGuardContext, quality: SpeakSessionQuality) -> SpeakMatchOutcome {
+        let session = context.session
+        let range = match.range
+        guard range.first >= 0, range.last < session.words.count else {
+            return SpeakMatchOutcome(conceptId: match.conceptId, range: range, failed: [.g1Echo])
+        }
+        var failed: [SpeakGuard] = []
+        if !isTarget(range, in: session) { failed.append(.g2Language) }
+        if !isFinal(range, in: session) { failed.append(.g3Unfinalised) }
+        if !isConfidentlyHeard(range, in: context) { failed.append(.g4RecogniserConfidence) }
+        if !isInBand(match.conceptId, context) { failed.append(.g8AboveBand) }
+        if context.concepts[match.conceptId]?.category == .pronunciation { failed.append(.g9Pronunciation) }
+        if !quality.counts { failed.append(.g10SessionFloor) }
+        if isAssisted(range, in: session) { failed.append(.g11Assisted) }
+        return SpeakMatchOutcome(conceptId: match.conceptId, range: range, failed: failed)
     }
 }

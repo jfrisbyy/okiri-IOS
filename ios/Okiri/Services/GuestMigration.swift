@@ -26,13 +26,13 @@
 //
 //  The merge (`GuestRecordMerge`), pure and idempotent:
 //  - per language: cards and saved clips united by id (the side with more reviews wins a shared
-//    card), concepts by id (more observations wins), answers united, practice counters (minutes,
+//    card), concepts by id with compatible proof combined, answers united, practice counters (minutes,
 //    lessons, sessions, XP) ADDED, bests and unlocks united, the earliest start kept; placement:
 //    the account's when it placed, else the guest's, else the side with more evidence;
 //  - each guest record carries an id (`guestRecordId`); the account row lists the records already
 //    folded into it (`mergedGuestRecordIds`). A record already folded in (a retry after a failed
-//    upload, a relaunch mid-migration) is merged with MAX instead of SUM, so nothing is counted
-//    twice; a second device's guest record has its own id and adds.
+//    upload, a relaunch mid-migration) contributes its original counters only to rows that do
+//    not yet contain it. A second device's guest record has its own id and adds.
 //  - vocabulary, the learner profile and taste come from the account side and are merged into the
 //    device's own by `AppStore.apply(snapshot:)` (per lemma / per fact / per node), as on every apply.
 //
@@ -42,21 +42,55 @@ import Foundation
 // MARK: - The pure merge
 
 nonisolated enum GuestRecordMerge {
+    /// Original guest counters, saved locally until the account acknowledges the migration.
+    /// A row that changed after a failed upload can still receive its guest contribution once.
+    struct GuestCounters: Codable, Sendable {
+        var xp: Int = 0
+        var records: [String: LanguageCounters] = [:]
+
+        init(snapshot: ProgressSnapshot) {
+            xp = snapshot.xp ?? 0
+            records = GuestRecordMerge.records(of: snapshot).mapValues(LanguageCounters.init)
+        }
+    }
+
+    struct LanguageCounters: Codable, Sendable {
+        var sessionIndex: Int
+        var activityProgress: [String: Int]
+        var lifetimeMinutes: [String: Int]
+        var lessonMinutes: [String: Int]
+        var totalLessonMinutes: Int
+        var lessonsCompletedByDay: [String: Int]
+
+        init(_ record: LanguageRecord) {
+            sessionIndex = record.sessionIndex
+            activityProgress = record.activityProgress
+            lifetimeMinutes = record.lifetimeMinutes
+            lessonMinutes = record.lessonMinutes
+            totalLessonMinutes = record.totalLessonMinutes
+            lessonsCompletedByDay = record.lessonsCompletedByDay
+        }
+    }
+
     /// The guest record `local` merged into the account's `account`. The result's active language
     /// is the device's (the learner is using it now); the device's vocabulary, profile and taste
     /// join on apply.
-    static func merge(local: ProgressSnapshot, account: ProgressSnapshot, now: Date) -> ProgressSnapshot {
-        let guestId = local.guestRecordId
-        let folded = guestId.map { id in
-            (account.mergedGuestRecordIds ?? []).contains(id) || (local.mergedGuestRecordIds ?? []).contains(id)
-        } ?? true
+    static func merge(local: ProgressSnapshot, account: ProgressSnapshot, now: Date,
+                      foldingGuest: Bool = true, guestCounters: GuestCounters? = nil) -> ProgressSnapshot {
+        let guestId = foldingGuest ? local.guestRecordId : nil
+        let accountIncludesGuest = guestId.map { accountIncludesGuestRecord($0, in: account) } ?? true
+        let localIncludesGuest = guestId.map { (local.mergedGuestRecordIds ?? []).contains($0) } ?? true
+        let folded = accountIncludesGuest || localIncludesGuest
+        let contribution = localIncludesGuest && !accountIncludesGuest ? guestCounters : nil
         let localActive = activeCode(local)
         var guestRecords = records(of: local)
         var accountRecords = records(of: account)
         var merged: [String: LanguageRecord] = [:]
         for code in Set(guestRecords.keys).union(accountRecords.keys) {
             switch (guestRecords.removeValue(forKey: code), accountRecords.removeValue(forKey: code)) {
-            case let (g?, a?): merged[code] = mergeRecord(guest: g, account: a, folded: folded)
+            case let (g?, a?):
+                merged[code] = mergeRecord(guest: g, account: a, folded: folded,
+                                           guestContribution: contribution?.records[code])
             case let (g?, nil): merged[code] = g
             case let (nil, a?): merged[code] = a
             default: break
@@ -68,7 +102,7 @@ nonisolated enum GuestRecordMerge {
         out.clientUpdatedAt = max(now, local.clientUpdatedAt, account.clientUpdatedAt)
         install(top, into: &out)
         // The learner as a whole.
-        out.xp = folded ? max(local.xp ?? 0, account.xp ?? 0) : (local.xp ?? 0) + (account.xp ?? 0)
+        out.xp = mergeCounter(account.xp ?? 0, local.xp ?? 0, folded: folded, contribution: contribution?.xp)
         out.preferences = account.preferences ?? local.preferences
         out.masteryDays = Array(Set(account.masteryDays).union(local.masteryDays)).sorted()
         out.activeLanguage = localActive
@@ -89,8 +123,13 @@ nonisolated enum GuestRecordMerge {
         var ids = account.mergedGuestRecordIds ?? []
         for id in (local.mergedGuestRecordIds ?? []) + [guestId].compactMap({ $0 }) where !ids.contains(id) { ids.append(id) }
         out.mergedGuestRecordIds = ids.isEmpty ? nil : ids
-        out.guestRecordId = guestId
+        out.guestRecordId = local.guestRecordId
         return out
+    }
+
+    static func accountIncludesGuestRecord(_ id: String, in snapshot: ProgressSnapshot) -> Bool {
+        // Early rows could create the account directly from a guest and carry only the writer id.
+        snapshot.guestRecordId == id || (snapshot.mergedGuestRecordIds ?? []).contains(id)
     }
 
     /// The language a snapshot's top-level record belongs to.
@@ -138,7 +177,7 @@ nonisolated enum GuestRecordMerge {
     /// Put a record into a snapshot's top-level fields.
     static func install(_ r: LanguageRecord, into s: inout ProgressSnapshot) {
         s.gaps = r.gaps
-        s.concepts = r.concepts ?? s.concepts
+        s.concepts = r.concepts ?? ConceptTaxonomy.seed()
         s.errors = r.errors
         s.abilityTheta = r.abilityTheta
         s.latchedLevel = r.latchedLevel
@@ -163,16 +202,25 @@ nonisolated enum GuestRecordMerge {
 
     /// One language's guest record merged into the account's. `folded`: the guest record is
     /// already in the account (counters take the max, never the sum).
-    static func mergeRecord(guest g: LanguageRecord, account a: LanguageRecord, folded: Bool) -> LanguageRecord {
+    static func mergeRecord(guest g: LanguageRecord, account a: LanguageRecord, folded: Bool,
+                            guestContribution: LanguageCounters? = nil) -> LanguageRecord {
         var r = LanguageRecord()
         r.gaps = mergeById(a.gaps, g.gaps, id: \.id) { mine, theirs in
             (theirs.reviewCount, theirs.lastReviewedAt ?? .distantPast) > (mine.reviewCount, mine.lastReviewedAt ?? .distantPast)
         }
         switch (a.concepts, g.concepts) {
         case let (ac?, gc?):
-            r.concepts = mergeById(ac, gc, id: \.id) { mine, theirs in
-                (theirs.observationCount, theirs.lastTestedAt ?? .distantPast) > (mine.observationCount, mine.lastTestedAt ?? .distantPast)
+            var concepts: [Concept] = []
+            var indices: [String: Int] = [:]
+            for concept in ac + gc {
+                if let index = indices[concept.id] {
+                    concepts[index] = concepts[index].mergingEvidence(from: concept)
+                } else {
+                    indices[concept.id] = concepts.count
+                    concepts.append(concept)
+                }
             }
+            r.concepts = concepts
         case let (ac?, nil): r.concepts = ac
         case let (nil, gc?): r.concepts = gc
         default: r.concepts = nil
@@ -186,13 +234,18 @@ nonisolated enum GuestRecordMerge {
         r.hasCompletedAssessment = a.hasCompletedAssessment || g.hasCompletedAssessment
         r.assessedLevel = primary.assessedLevel
         r.displayLevel = primary.displayLevel
-        let add = { (x: Int, y: Int) in folded ? max(x, y) : x + y }
-        r.sessionIndex = add(a.sessionIndex, g.sessionIndex)
-        r.activityProgress = a.activityProgress.merging(g.activityProgress, uniquingKeysWith: add)
-        r.lifetimeMinutes = a.lifetimeMinutes.merging(g.lifetimeMinutes, uniquingKeysWith: add)
-        r.lessonMinutes = a.lessonMinutes.merging(g.lessonMinutes, uniquingKeysWith: add)
-        r.totalLessonMinutes = add(a.totalLessonMinutes, g.totalLessonMinutes)
-        r.lessonsCompletedByDay = a.lessonsCompletedByDay.merging(g.lessonsCompletedByDay, uniquingKeysWith: add)
+        r.sessionIndex = mergeCounter(a.sessionIndex, g.sessionIndex, folded: folded,
+                                      contribution: guestContribution?.sessionIndex)
+        r.activityProgress = mergeCounters(a.activityProgress, g.activityProgress, folded: folded,
+                                           contribution: guestContribution?.activityProgress)
+        r.lifetimeMinutes = mergeCounters(a.lifetimeMinutes, g.lifetimeMinutes, folded: folded,
+                                          contribution: guestContribution?.lifetimeMinutes)
+        r.lessonMinutes = mergeCounters(a.lessonMinutes, g.lessonMinutes, folded: folded,
+                                        contribution: guestContribution?.lessonMinutes)
+        r.totalLessonMinutes = mergeCounter(a.totalLessonMinutes, g.totalLessonMinutes, folded: folded,
+                                            contribution: guestContribution?.totalLessonMinutes)
+        r.lessonsCompletedByDay = mergeCounters(a.lessonsCompletedByDay, g.lessonsCompletedByDay, folded: folded,
+                                                 contribution: guestContribution?.lessonsCompletedByDay)
         r.gapsSinceLastLesson = max(a.gapsSinceLastLesson, g.gapsSinceLastLesson)
         r.lessonsSinceCapstone = max(a.lessonsSinceCapstone, g.lessonsSinceCapstone)
         r.personalBests = a.personalBests.merging(g.personalBests) { mine, theirs in
@@ -207,6 +260,20 @@ nonisolated enum GuestRecordMerge {
         r.savedFeedItems = mergeById(a.savedFeedItems, g.savedFeedItems, id: \.id) { _, _ in false }
         r.savedScenarios = mergeScenarios(a.savedScenarios, g.savedScenarios)
         return r
+    }
+
+    private static func mergeCounter(_ account: Int, _ local: Int, folded: Bool, contribution: Int?) -> Int {
+        folded ? max(local, account + (contribution ?? 0)) : account + local
+    }
+
+    private static func mergeCounters(_ account: [String: Int], _ local: [String: Int], folded: Bool,
+                                      contribution: [String: Int]?) -> [String: Int] {
+        var result = account
+        for key in local.keys {
+            result[key] = mergeCounter(account[key] ?? 0, local[key] ?? 0, folded: folded,
+                                       contribution: contribution?[key])
+        }
+        return result
     }
 
     /// `first` with `second`'s new elements appended (first's order kept); for a shared id,
@@ -272,6 +339,7 @@ extension AppStore {
     static let guestMergeOwedKey = "ff.guestMergeOwed.v1"
     /// Defaults key of the guest records folded into this record's account.
     static let mergedGuestRecordIdsKey = "ff.mergedGuestRecordIds.v1"
+    private static let stagedGuestCountersKey = "ff.stagedGuestCounters.v1"
 
     /// This record's id as a guest record, made on first use (a new one for every new record).
     var guestRecordId: String {
@@ -381,10 +449,37 @@ extension AppStore {
         (guestMergeOwedCache ?? firstOpenDefaults?.string(forKey: Self.guestMergeOwedKey)) == userId
     }
 
-    /// The record and the account agree now (merged and marked, uploaded, or applied): nothing is owed.
+    func guestCountersForMerge(local: ProgressSnapshot) -> GuestRecordMerge.GuestCounters? {
+        if let stagedGuestCounters { return stagedGuestCounters }
+        if let data = firstOpenDefaults?.data(forKey: Self.stagedGuestCountersKey),
+           let staged = try? JSONDecoder().decode(GuestRecordMerge.GuestCounters.self, from: data) {
+            stagedGuestCounters = staged
+            return staged
+        }
+        guard let id = local.guestRecordId, !(local.mergedGuestRecordIds ?? []).contains(id) else { return nil }
+        let staged = GuestRecordMerge.GuestCounters(snapshot: local)
+        if let data = try? JSONEncoder().encode(staged) {
+            firstOpenDefaults?.set(data, forKey: Self.stagedGuestCountersKey)
+        }
+        stagedGuestCounters = staged
+        return staged
+    }
+
+    /// Acknowledged by the account, including a guest record written into an empty account.
+    func acknowledgeGuestUpload(to userId: String) {
+        guard owesGuestMerge(to: userId) else { return }
+        var ids = mergedGuestRecordIds
+        if !ids.contains(guestRecordId) { ids.append(guestRecordId) }
+        setMergedGuestRecordIds(ids)
+        settleGuestMerge()
+    }
+
+    /// The account now holds this learner's migrated record.
     func settleGuestMerge() {
         guestMergeOwedCache = nil
+        stagedGuestCounters = nil
         firstOpenDefaults?.removeObject(forKey: Self.guestMergeOwedKey)
+        firstOpenDefaults?.removeObject(forKey: Self.stagedGuestCountersKey)
     }
 
     // MARK: The account ask (`SignUpPrompt.swift`)

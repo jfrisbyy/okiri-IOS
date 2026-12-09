@@ -32,6 +32,7 @@ struct PrivacyConsentTests {
 
     @Test func onlyLearnerContentCallsNeedConsent() {
         #expect(AIConsentPolicy.needsConsent(request(Tuning.proxySTTFunction)), "a recording is the learner's voice")
+        #expect(AIConsentPolicy.needsConsent(request(Tuning.speakAssistFunction)), "assist always carries the learner's words")
         #expect(AIConsentPolicy.needsConsent(request(Tuning.proxyLLMFunction, marked: true)))
         #expect(!AIConsentPolicy.needsConsent(request(Tuning.proxyLLMFunction)), "a caption translation sends no learner data")
         #expect(!AIConsentPolicy.needsConsent(request(Tuning.proxyTTSFunction)))

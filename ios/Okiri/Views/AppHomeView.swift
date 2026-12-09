@@ -2,17 +2,7 @@
 //  AppHomeView.swift
 //  Okiri
 //
-//  The feed-first home (redesign pass 2): For you is the whole screen, with no
-//  tab bar. Its first card is the daily Today card; two small glass buttons stay
-//  at the top — the level ring (left) opens Learn, the avatar (right) opens
-//  Profile — and the bottom stays free for subtitles.
-//
-//  This view owns what the old Home owned at the root: the Today card's lesson,
-//  mixed session and review (each through `AppStore.lessonOutcome`, the one
-//  pipeline), the plan-of-record refreshes, the "Home is presenting" report the
-//  onboarding preferences ask waits on (UX-06), and the level-up moment. The
-//  onboarding flow shows it once onboarding is done.
-//
+//  Owns the workspace toolbar and Home presentations after AppEntry.
 
 import Combine
 import Foundation
@@ -34,11 +24,37 @@ private struct HomeBanner: Equatable {
 
 struct AppHomeView: View {
     @Environment(AppStore.self) private var store
+    @Environment(AuthManager.self) private var auth
+
+    var body: some View {
+        let scope = FeedSelectionScope(accountID: auth.user?.id, target: store.activeLanguageCode)
+        AppHomeScreen(scope: scope)
+            .id(store.learnerActivation)
+            .id(scope)
+    }
+}
+
+private struct AppHomeScreen: View {
+    @Environment(AppStore.self) private var store
+    @Environment(AuthManager.self) private var auth
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var showLearn = false
-    @State private var showProfile = false
+    @State private var presentation: HomeDestination?
+    @State private var queuedStart: LearnStart?
+    @State private var menu: HomeMenu?
+    @State private var searchOpen = false
+    @State private var selection: FeedSelection
+    @State private var feedActivation = FeedHomeActivation()
+    @State private var classroom: FeedClassMembership?
+    @State private var classGrant: WorkspaceGrant?
+    @State private var classes: FeedClassDirectoryState = .disabled
+    @State private var directoryRefresh = 0
+    @State private var classRefresh = 0
+    @State private var applyTask: Task<Void, Never>?
+    @State private var pickerNotice: String?
+    @AccessibilityFocusState private var toolbarFocus: HomeMenu?
     /// A lesson started from the Today card — always assembled by the pipeline.
     @State private var activeLesson: AssembledLesson? = nil
     /// The feed has one of its own sheets or covers up.
@@ -52,19 +68,42 @@ struct AppHomeView: View {
     @State private var showAddLanguage = false
     @State private var chosenLanguage: String? = nil
 
-    init() {}
+    let scope: FeedSelectionScope
+
+    init(scope: FeedSelectionScope) {
+        self.scope = scope
+        _selection = State(initialValue: scope.loadSelection())
+    }
 
     /// One of the home's own covers is over the feed.
-    private var isCovered: Bool { showLearn || showProfile || activeLesson != nil || showAddLanguage }
+    private var isCovered: Bool {
+        showLearn || presentation != nil || activeLesson != nil || showAddLanguage || menu != nil
+            || searchOpen || store.needsAccount
+    }
 
     /// Any presentation on screen, reported to the store so the onboarding
     /// preferences ask waits for it to close (UX-06).
     private var isPresenting: Bool { isCovered || feedOverlay }
 
     var body: some View {
-        FeedView(home: homeActions)
-            .id(store.activeLanguageCode)   // task #36: a language switch builds the feed afresh
+        GeometryReader { geometry in
+            ZStack(alignment: .top) {
+                workspace
+                    .accessibilityHidden(menu != nil)
+                toolbar
+                    .accessibilityHidden(menu != nil)
+                if let menu {
+                    menuOverlay(menu, maxHeight: geometry.size.height)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
             .overlay(alignment: .top) { bannerView }
+            .task(id: directoryRefresh) { await loadDirectory() }
+            .task(id: ClassRefresh(membership: classroom, revision: classRefresh, foreground: scenePhase == .active)) {
+                await validateClassroom()
+            }
+            .onDisappear { applyTask?.cancel() }
             .sheet(isPresented: $showAddLanguage, onDismiss: addLanguageClosed) {
                 AddLanguageView(onChoose: { code in
                     chosenLanguage = code
@@ -72,8 +111,12 @@ struct AppHomeView: View {
                 }, onClose: { showAddLanguage = false })
                 .environment(store)
             }
-            .modifier(AppHomePresentations(store: store, showLearn: $showLearn, showProfile: $showProfile,
+            .modifier(AppHomePresentations(store: store, showLearn: $showLearn,
                                            activeLesson: $activeLesson, onDismiss: coverClosed))
+            .fullScreenCover(item: $presentation, onDismiss: destinationClosed) { route in
+                destination(route)
+                    .environment(store)
+            }
             .modifier(PlanRefresh(store: store))
             .modifier(EntitlementRefresh(store: store))   // MZ-7: the plan from the `entitlements` function
             .modifier(RetentionLifecycle(store: store, covered: isPresenting))   // RL-1: local notifications and the soft ask
@@ -86,6 +129,11 @@ struct AppHomeView: View {
                 if phase == .active {
                     _ = store.todaysPlan(now: Date())
                     refreshToken += 1
+                    directoryRefresh += 1
+                    classRefresh += 1
+                } else if classroom != nil {
+                    classGrant = nil
+                    presentation = nil
                 }
             }
             // The level-up moment, once nothing covers the feed (after the lesson
@@ -100,11 +148,294 @@ struct AppHomeView: View {
             refreshToken: refreshToken,
             isCovered: isCovered,
             openLearn: { showLearn = true },
-            openProfile: { showProfile = true },
-            addLanguage: { showAddLanguage = true },
+            selection: selection,
+            scope: scope,
+            activation: feedActivation,
+            openPicker: { open(.feed) },
+            resetFormats: { applySelection(FeedSelection(stream: selection.stream), nil) },
             start: { start($0) },
             overlayChanged: { feedOverlay = $0 }
         )
+    }
+
+    private var identity: NativeAccountIdentity {
+        NativeAccountIdentity(name: auth.user?.name, avatarURL: auth.user?.avatarURL, isGuest: store.isGuest)
+    }
+
+    private var currentClassGrant: WorkspaceGrant? {
+        guard let classGrant, classGrant.expiresAt > Date() else { return nil }
+        return classGrant
+    }
+
+    @ViewBuilder private var workspace: some View {
+        if let classroom {
+            if let grant = currentClassGrant {
+                NativeClassroomFeed(membership: classroom, grant: grant) { present(.classProgress) }
+            } else {
+                ContentUnavailableView {
+                    Label("Classroom access unavailable", systemImage: "lock")
+                } description: {
+                    Text("Check your current enrollment and try again.")
+                } actions: {
+                    Button("Retry") { classRefresh += 1 }
+                    Button("Return to Personal") { classroom = nil }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.feedPaper.ignoresSafeArea())
+                .foregroundStyle(Theme.feedInk)
+            }
+        } else {
+            FeedView(home: homeActions)
+                .id(selection)
+        }
+    }
+
+    private var toolbar: some View {
+        ZStack {
+            HStack(spacing: 0) {
+                Button {
+                    open(.account)
+                } label: {
+                    HStack(spacing: Space.xs) {
+                        NativeAccountAvatar(identity: identity, size: 30)
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 9, weight: .semibold))
+                    }
+                    .padding(.horizontal, Space.sm)
+                    .frame(minHeight: Theme.minimumHitTarget)
+                    .glassSurface(in: Capsule(), interactive: true)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.white)
+                .accessibilityLabel("Account menu")
+                .accessibilityIdentifier("home-account")
+                .accessibilityFocused($toolbarFocus, equals: .account)
+                Spacer(minLength: 8)
+                if classroom == nil, RemoteConfigStore.shared.isOn(.smartSearch) {
+                    SmartSearchTopButton(isOpen: $searchOpen)
+                } else {
+                    Color.clear.frame(width: SmartSearchChrome.iconSize)
+                        .accessibilityHidden(true)
+                }
+            }
+            Button {
+                open(.feed)
+            } label: {
+                VStack(spacing: 1) {
+                    Text(classroom?.title ?? (selection.stream == .following ? "Following" : "For you"))
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                    if !selection.formats.isEmpty || classroom != nil {
+                        Text(formatLabel).font(.caption2).lineLimit(1)
+                    }
+                }
+                .overlay(alignment: .trailing) {
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 9, weight: .semibold))
+                        .offset(x: 14)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: Theme.minimumHitTarget)
+                .padding(.horizontal, Space.xl)
+                .frame(maxWidth: 185)
+                .glassSurface(in: Capsule(), interactive: true)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.white)
+            .accessibilityIdentifier("home-feed-picker")
+            .accessibilityLabel("Feed picker")
+            .accessibilityValue("\(classroom?.title ?? (selection.stream == .following ? "Following" : "For you")), \(formatLabel)")
+            .accessibilityFocused($toolbarFocus, equals: .feed)
+        }
+        .padding(.horizontal, Space.lg)
+        .padding(.top, Space.xs)
+    }
+
+    private var formatLabel: String {
+        if classroom != nil { return "Class Library" }
+        if selection.formats.isEmpty { return "All formats" }
+        return selection.formats.count == 1 ? selection.formats.first?.title ?? "All formats" : "Mixed formats"
+    }
+
+    private func menuOverlay(_ menu: HomeMenu, maxHeight: CGFloat) -> some View {
+        ZStack(alignment: menu == .account ? .topLeading : .top) {
+            Color.black.opacity(0.35)
+                .ignoresSafeArea()
+                .contentShape(Rectangle())
+                .onTapGesture { closeMenu() }
+                .accessibilityHidden(true)
+            Group {
+                switch menu {
+                case .account:
+                    NativeAccountMenu(identity: identity, context: classroom?.title ?? "Personal",
+                                      target: classroom?.targetName ?? store.currentTargetLanguage.displayName,
+                                      actions: accountActions,
+                                      languages: classroom == nil ? store.languageSwitcherMenu.rows : [],
+                                      onLanguage: { code in
+                                          closeMenu()
+                                          _ = store.switchTargetLanguage(to: code)
+                                      },
+                                      onClose: closeMenu)
+                case .feed:
+                    VStack(spacing: 0) {
+                        NativeFeedPicker(selection: selection, activeClass: classroom, classes: classes,
+                                         formats: FeedFormat.allCases,
+                                         onApply: applySelection, onRetry: { directoryRefresh += 1 },
+                                         onClose: closeMenu)
+                        if let pickerNotice {
+                            Text(pickerNotice)
+                                .font(.footnote)
+                                .multilineTextAlignment(.center)
+                                .padding(Space.sm)
+                                .frame(maxWidth: .infinity)
+                                .foregroundStyle(Theme.feedInk)
+                                .background(Theme.feedPaper, in: RoundedRectangle(cornerRadius: 12))
+                        }
+                    }
+                }
+            }
+            .frame(maxWidth: 400, maxHeight: max(110, maxHeight - Layout.bannerTop - Space.md), alignment: .top)
+            .padding(.top, Layout.bannerTop)
+            .padding(.horizontal, Space.lg)
+            .accessibilityAddTraits(.isModal)
+            .accessibilityAction(.escape) { closeMenu() }
+            .onKeyPress(.escape) {
+                closeMenu()
+                return .handled
+            }
+        }
+    }
+
+    private var accountActions: [NativeAccountAction] {
+        if classroom != nil {
+            return [
+                .init(title: "My class progress", symbol: "chart.bar", action: { present(.classProgress) }),
+                .init(title: "Class Library", symbol: "books.vertical", action: closeMenu)
+            ]
+        }
+        var actions: [NativeAccountAction] = [
+            .init(title: "My learning", symbol: "graduationcap", action: { present(.learning) }),
+            .init(title: "Learn", symbol: "book", action: { closeMenu(); showLearn = true }),
+            .init(title: "Library", symbol: "books.vertical", action: { present(.library) })
+        ]
+        if RemoteConfigStore.shared.isOn(.kiriChat) {
+            actions.append(.init(title: "Talk", symbol: "phone", action: { present(.talk) }))
+        }
+        if RemoteConfigStore.shared.isOn(.speech) {
+            actions.append(.init(title: "Speak", symbol: "mic", action: { present(.speak) }))
+        }
+        if !store.addableTargetLanguages.isEmpty {
+            actions.append(.init(title: "Learn a new language", symbol: "plus", action: {
+                closeMenu()
+                showAddLanguage = true
+            }))
+        }
+        actions.append(.init(title: "Settings", symbol: "gearshape", action: { present(.settings) }))
+        return actions
+    }
+
+    private func open(_ value: HomeMenu) {
+        Haptics.tap()
+        menu = value
+        if value == .feed { directoryRefresh += 1 }
+    }
+
+    private func closeMenu() {
+        applyTask?.cancel()
+        applyTask = nil
+        pickerNotice = nil
+        toolbarFocus = menu
+        menu = nil
+    }
+
+    private func present(_ route: HomeDestination) {
+        closeMenu()
+        presentation = route
+    }
+
+    @ViewBuilder private func destination(_ route: HomeDestination) -> some View {
+        switch route {
+        case .learning:
+            MyLearningView { action in
+                queuedStart = action
+                presentation = nil
+            }
+        case .library:
+            DeckView(onClose: { presentation = nil })
+        case .talk:
+            ConverseView(onClose: { presentation = nil })
+        case .speak:
+            SpeakView(onClose: { presentation = nil })
+        case .settings:
+            ProfileView()
+        case .classProgress:
+            if let classroom, let grant = currentClassGrant {
+                NativeClassProgressView(membership: classroom, grant: grant)
+            }
+        }
+    }
+
+    private func destinationClosed() {
+        coverClosed()
+        guard let action = queuedStart else { return }
+        queuedStart = nil
+        start(action)
+    }
+
+    private func loadDirectory() async {
+        if FeedClassroomClient.enabled, scope.accountID != nil { classes = .loading }
+        let directory = await FeedClassroomClient().directory(accountID: scope.accountID)
+        guard !Task.isCancelled, scope.accountID == auth.user?.id else { return }
+        classes = directory
+    }
+
+    private func applySelection(_ draft: FeedSelection, _ membership: FeedClassMembership?) {
+        applyTask?.cancel()
+        guard let membership else {
+            if classroom != nil || selection != draft { feedActivation.epoch = UUID() }
+            classroom = nil
+            classGrant = nil
+            selection = draft
+            scope.saveSelection(draft)
+            closeMenu()
+            return
+        }
+        pickerNotice = "Checking classroom access…"
+        applyTask = Task {
+            let grant = await FeedClassroomClient().verify(membership)
+            guard !Task.isCancelled, scope.accountID == auth.user?.id, menu == .feed else { return }
+            guard let grant, grant.expiresAt > Date() else {
+                pickerNotice = "Classroom access could not be confirmed. Try again or choose Personal."
+                return
+            }
+            if classroom != membership { feedActivation.epoch = UUID() }
+            classroom = membership
+            classGrant = grant
+            closeMenu()
+        }
+    }
+
+    private func validateClassroom() async {
+        guard let classroom, scenePhase == .active else { return }
+        var grant = currentClassGrant
+        while !Task.isCancelled, self.classroom == classroom, scope.accountID == auth.user?.id {
+            if let grant {
+                let interval = min(30, max(0, grant.expiresAt.timeIntervalSinceNow))
+                try? await Task.sleep(for: .seconds(interval))
+                guard !Task.isCancelled else { return }
+                if grant.expiresAt <= Date() {
+                    classGrant = nil
+                    presentation = nil
+                }
+            }
+            grant = await FeedClassroomClient().verify(classroom)
+            guard !Task.isCancelled, self.classroom == classroom, scope.accountID == auth.user?.id else { return }
+            classGrant = grant
+            if grant == nil {
+                presentation = nil
+                return
+            }
+        }
     }
 
     // MARK: Starts
@@ -183,6 +514,22 @@ struct AppHomeView: View {
     }
 }
 
+private enum HomeMenu: Hashable {
+    case account, feed
+}
+
+private enum HomeDestination: String, Identifiable {
+    case learning, library, talk, speak, settings, classProgress
+
+    var id: String { rawValue }
+}
+
+private struct ClassRefresh: Equatable {
+    var membership: FeedClassMembership?
+    var revision: Int
+    var foreground: Bool
+}
+
 /// What the level-up task waits on: a pending event, and whether a cover is up.
 private struct LevelUpTrigger: Equatable {
     let event: LevelUpEvent?
@@ -196,7 +543,6 @@ private struct LevelUpTrigger: Equatable {
 private struct AppHomePresentations: ViewModifier {
     let store: AppStore
     @Binding var showLearn: Bool
-    @Binding var showProfile: Bool
     @Binding var activeLesson: AssembledLesson?
     let onDismiss: () -> Void
 
@@ -204,10 +550,6 @@ private struct AppHomePresentations: ViewModifier {
         content
             .fullScreenCover(isPresented: $showLearn, onDismiss: onDismiss) {
                 LearnView(onClose: { showLearn = false })
-                    .environment(store)
-            }
-            .sheet(isPresented: $showProfile, onDismiss: onDismiss) {
-                ProfileView()
                     .environment(store)
             }
             .fullScreenCover(item: $activeLesson, onDismiss: onDismiss) { lesson in

@@ -16,6 +16,15 @@ import Foundation
 nonisolated struct FoundationContentFile: Codable {
     let version: Int
     let skills: [FoundationSkillContent]
+    var target: FoundationContentTarget? = nil
+    var synthetic: Bool? = nil
+}
+
+nonisolated struct FoundationContentTarget: Codable, Hashable {
+    let code: String
+    let variety: String
+
+    var resourceName: String { "FoundationContent.\(code).\(variety)" }
 }
 
 nonisolated struct FoundationSkillContent: Codable {
@@ -28,9 +37,13 @@ nonisolated struct FoundationSkillContent: Codable {
     /// Content v2: diagnostic multiple-choice probes (3 per concept). Absent in v1 files.
     var probes: [FoundationProbeContent] = []
     let items: [FoundationItemContent]
+    var level: CEFRLevel? = nil
+    var name: String? = nil
+    var description: String? = nil
+    var prerequisites: [String] = []
 
     enum CodingKeys: String, CodingKey {
-        case id, category, teaching, probes, items
+        case id, category, teaching, probes, items, level, name, description, prerequisites
     }
 
     init(id: String, category: String, teaching: FoundationTeachingContent? = nil,
@@ -50,6 +63,10 @@ nonisolated struct FoundationSkillContent: Codable {
         teaching = try c.decodeIfPresent(FoundationTeachingContent.self, forKey: .teaching)
         probes = try c.decodeIfPresent([FoundationProbeContent].self, forKey: .probes) ?? []
         items = try c.decodeIfPresent([FoundationItemContent].self, forKey: .items) ?? []
+        level = try c.decodeIfPresent(CEFRLevel.self, forKey: .level)
+        name = try c.decodeIfPresent(String.self, forKey: .name)
+        description = try c.decodeIfPresent(String.self, forKey: .description)
+        prerequisites = try c.decodeIfPresent([String].self, forKey: .prerequisites) ?? []
     }
 }
 
@@ -86,6 +103,32 @@ nonisolated struct FoundationExampleContent: Codable, Hashable {
     let fr: String
     let en: String
     var note: String? = nil
+    /// The current worked example's cue, independent of its optional annotation.
+    let sourceReference: SourceTextReference?
+    /// Optional editorial reading from the same reviewed teaching asset.
+    let reviewedReading: ScriptReadingAid?
+
+    private enum CodingKeys: String, CodingKey {
+        case fr, en, note, sourceReference, reviewedReading
+    }
+
+    init(fr: String, en: String, note: String? = nil, sourceReference: SourceTextReference? = nil,
+         reviewedReading: ScriptReadingAid? = nil) {
+        self.fr = fr
+        self.en = en
+        self.note = note
+        self.sourceReference = sourceReference
+        self.reviewedReading = reviewedReading
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        fr = try c.decode(String.self, forKey: .fr)
+        en = try c.decode(String.self, forKey: .en)
+        note = try c.decodeIfPresent(String.self, forKey: .note)
+        sourceReference = try? c.decodeIfPresent(SourceTextReference.self, forKey: .sourceReference)
+        reviewedReading = try? c.decodeIfPresent(ScriptReadingAid.self, forKey: .reviewedReading)
+    }
 }
 
 /// Content v2 diagnostic probe: `fr` is the prompt, `en` the correct answer, and
@@ -211,6 +254,32 @@ nonisolated enum FoundationContentLoader {
     /// Decoded once and cached for the process lifetime.
     static let file: FoundationContentFile? = decodeBundled()
 
+    /// The shipped bundle is immutable. Only files with a matching target-qualified
+    /// resource name are admitted, and synthetic staging resources stay out of live reads.
+    private static let targetFiles: [FoundationContentTarget: FoundationContentFile] = {
+        let urls = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []
+        var files: [FoundationContentTarget: FoundationContentFile] = [:]
+        for resource in urls {
+            let url = resource as URL
+            guard url.lastPathComponent.hasPrefix("FoundationContent."),
+                  let content = try? load(from: url),
+                  let target = content.target, content.synthetic == false,
+                  url.lastPathComponent == "\(target.resourceName).json" else { continue }
+            files[target] = content
+        }
+        return files
+    }()
+
+    /// Resolve the active code when the bundle has one variety for that code.
+    /// A caller that has selected a variety can request it explicitly.
+    static func file(for targetLanguage: String, variety: String? = nil) -> FoundationContentFile? {
+        if let variety { return targetFiles[FoundationContentTarget(code: targetLanguage, variety: variety)] }
+        let candidates = targetFiles.filter { $0.key.code == targetLanguage }
+        if candidates.count == 1 { return candidates.first?.value }
+        if candidates.isEmpty, targetLanguage == "fr" { return file }
+        return nil
+    }
+
     private static func decodeBundled() -> FoundationContentFile? {
         guard let url = Bundle.main.url(forResource: "FoundationContent", withExtension: "json") else {
             print("[FoundationContent] FoundationContent.json missing from bundle — using fallback")
@@ -237,6 +306,25 @@ nonisolated enum FoundationContentLoader {
         try decode(Data(contentsOf: url))
     }
 
+    /// A qualified read for staging inspection. A file from another target is absent.
+    static func load(from url: URL, target: FoundationContentTarget,
+                     allowSynthetic: Bool = false) throws -> FoundationContentFile? {
+        let content = try load(from: url)
+        guard content.target == target, content.synthetic == false || allowSynthetic else { return nil }
+        return content
+    }
+
+    /// Taxonomy declared by a qualified file. Existing French content uses its bundled taxonomy.
+    static func concepts(from file: FoundationContentFile) -> [Concept] {
+        guard file.target != nil else { return ConceptTaxonomy.seed() }
+        return file.skills.compactMap { skill in
+            guard let category = GapCategory(rawValue: skill.category), let level = skill.level,
+                  let name = skill.name, let description = skill.description else { return nil }
+            return Concept(id: skill.id, name: name, category: category, cefrLevel: level,
+                           prerequisites: skill.prerequisites, description: description)
+        }
+    }
+
     // MARK: Lookups (content v2)
 
     static func skill(for conceptId: String, in file: FoundationContentFile? = file) -> FoundationSkillContent? {
@@ -253,6 +341,10 @@ nonisolated enum FoundationContentLoader {
         (skill(for: conceptId, in: file)?.probes ?? []).filter { $0.isUsable }
     }
 
+    static func probes(for conceptId: String, targetLanguage: String, variety: String? = nil) -> [FoundationProbeContent] {
+        probes(for: conceptId, in: file(for: targetLanguage, variety: variety))
+    }
+
     /// The raw items of a concept's skill.
     static func items(for conceptId: String, in file: FoundationContentFile? = file) -> [FoundationItemContent] {
         skill(for: conceptId, in: file)?.items ?? []
@@ -266,13 +358,21 @@ nonisolated enum FoundationContentLoader {
         return gaps(from: file, now: now)
     }
 
+    static func gaps(targetLanguage: String, variety: String? = nil, now: Date = Date()) -> [GapItem] {
+        if let content = file(for: targetLanguage, variety: variety) { return gaps(from: content, now: now) }
+        if targetLanguage == "fr", variety == nil, !targetFiles.keys.contains(where: { $0.code == targetLanguage }) {
+            return FoundationCurriculum.fallbackGaps()
+        }
+        return []
+    }
+
     /// Seeded gaps for a decoded content file (v1 or v2). Content v2 fields ride
     /// along: `blankForm` only when the blank occurs verbatim in the example,
     /// `acceptedAnswers` from `alts`, `isTestable` from `testable`.
     static func gaps(from file: FoundationContentFile, now: Date = Date()) -> [GapItem] {
         // CEFR level per concept, so each gap inherits its skill's level.
         let levels: [String: CEFRLevel] = Dictionary(
-            ConceptTaxonomy.seed().map { ($0.id, $0.cefrLevel) },
+            concepts(from: file).map { ($0.id, $0.cefrLevel) },
             uniquingKeysWith: { first, _ in first }
         )
         var result: [GapItem] = []
@@ -282,7 +382,7 @@ nonisolated enum FoundationContentLoader {
             let level = levels[skill.id] ?? .A1
             for (idx, item) in skill.items.enumerated() {
                 result.append(gap(from: item, conceptId: skill.id, index: idx,
-                                  category: category, level: level, now: now))
+                                  category: category, level: level, now: now, target: file.target))
             }
         }
         return result
@@ -297,10 +397,13 @@ nonisolated enum FoundationContentLoader {
     /// `difficulty` overrides the item's own tag (a missed item is seeded `.hard`).
     static func gap(from item: FoundationItemContent, conceptId: String, index: Int,
                     category: GapCategory, level: CEFRLevel,
-                    difficulty override: GapDifficulty? = nil, now: Date) -> GapItem {
+                    difficulty override: GapDifficulty? = nil, now: Date,
+                    target: FoundationContentTarget? = nil) -> GapItem {
         let difficulty = override ?? (GapDifficulty(rawValue: item.diff ?? "okay") ?? .okay)
+        let legacyId = "\(conceptId)-\(index)"
+        let id = target.map { "foundation-\($0.code):\($0.variety):\(item.id ?? legacyId)" } ?? "foundation-\(legacyId)"
         var gap = GapItem(
-            id: "foundation-\(conceptId)-\(index)",
+            id: id,
             frenchWord: item.fr,
             englishTranslation: item.en,
             explanation: item.note,
@@ -331,6 +434,7 @@ nonisolated enum FoundationContentLoader {
         gap.contentItemId = item.id
         gap.contentFingerprint = contentFingerprint(of: gap)
         gap.fsrs = FSRS.makeUnseenState(now: now)
+        gap.language = target?.code
         return gap
     }
 

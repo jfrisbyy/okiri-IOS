@@ -147,6 +147,17 @@ nonisolated struct SourceSectionWire: Codable, Hashable, Sendable {
     let ids: [String]
 }
 
+/// The incremental listing contract adds pagination without changing the response version.
+nonisolated struct SourcePagePaginationWire: Codable, Hashable, Sendable {
+    let state: String
+    var cursor: String? = nil
+}
+
+nonisolated struct SourcePageFollowWire: Codable, Hashable, Sendable {
+    let kind: FeedFollowHandle.Kind
+    let ref: String
+}
+
 /// GET /source — a source's page.
 nonisolated struct SourcePageWire: Codable, Hashable, Sendable {
     let v: Int
@@ -163,10 +174,13 @@ nonisolated struct SourcePageWire: Codable, Hashable, Sendable {
     /// fresh | stale | unavailable | none
     let uploads: String
     let more: Bool
+    let pagination: SourcePagePaginationWire?
+    let followHandle: SourcePageFollowWire?
 
     init(v: Int = SourcePageWire.version, kind: String, id: String, language: String, level: CEFRLevel?,
          profile: SourceProfileWire, layout: String, episodes: [SourceEpisodeWire] = [], articles: [FeedV2Item] = [],
-         sections: [SourceSectionWire] = [], uploads: String = "none", more: Bool = false) {
+         sections: [SourceSectionWire] = [], uploads: String = "none", more: Bool = false,
+         pagination: SourcePagePaginationWire? = nil, followHandle: SourcePageFollowWire? = nil) {
         self.v = v
         self.kind = kind
         self.id = id
@@ -179,13 +193,16 @@ nonisolated struct SourcePageWire: Codable, Hashable, Sendable {
         self.sections = sections
         self.uploads = uploads
         self.more = more
+        self.pagination = pagination
+        self.followHandle = followHandle
     }
 
     /// The contract version this build reads (SOURCE_PAGE_CONFIG.version).
     static let version = 1
+    static let incrementalVersion = 2
 
     private enum CodingKeys: String, CodingKey {
-        case v, kind, id, language, level, profile, layout, episodes, articles, sections, uploads, more
+        case v, kind, id, language, level, profile, layout, episodes, articles, sections, uploads, more, pagination, followHandle
     }
 
     init(from decoder: Decoder) throws {
@@ -202,6 +219,10 @@ nonisolated struct SourcePageWire: Codable, Hashable, Sendable {
         sections = ((try? c.decodeIfPresent([SourceLossy<SourceSectionWire>].self, forKey: .sections)) ?? []).compactMap(\.value)
         uploads = (try? c.decodeIfPresent(String.self, forKey: .uploads)) ?? "none"
         more = (try? c.decodeIfPresent(Bool.self, forKey: .more)) ?? false
+        pagination = c.contains(.pagination)
+            ? (try? c.decode(SourcePagePaginationWire.self, forKey: .pagination)) ?? SourcePagePaginationWire(state: "unavailable")
+            : nil
+        followHandle = try? c.decodeIfPresent(SourcePageFollowWire.self, forKey: .followHandle)
     }
 }
 

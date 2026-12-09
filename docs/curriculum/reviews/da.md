@@ -10,6 +10,11 @@ findings_b: 26
 applied: 46
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 11
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 6
+evidence_claims_corrected: 0
 ```
 
 Two independent AI reviews of the four Danish curriculum files (`docs/curriculum/da.md`,
@@ -109,3 +114,38 @@ map now has 220 concepts (two added, four re-levelled B1 → A2, no id renamed o
 | 5 | Raw FrequencyWords as primary (A7) | Explain the departure from `vocabulary-frequency-plan.md` item 6 | (not raised; B accepted the primary) | Paragraph added under "Why this choice"; deliberate deviation | French had Lexique, a cleaned and lemmatised CC BY-SA list; Danish has no equivalent in the allowed licence set, so the plan's Build steps 3–7 do that cleaning | resolved |
 | 6 | Readiness brief comma wording (A10, B16) | Header and brief §2.3 share the wrong wording | Same; suggests the brief's owner change it | Map header fixed; `docs/languages/da.md` §2.3 is outside the resolver's files and is left to its owner (map §6 call 13) | The resolver may edit only the five curriculum files | owner |
 | 7 | Re-levelling four B1 concepts to A2 (B1, B2, B4, B5) | (not raised; A sampled levels and found them mostly right) | Re-level `relative-clauses-som-der`, `object-shift`, `adjective-irregularities`, `da-vs-naar` to A2 | All four re-levelled, ids unchanged; prerequisites already at A2; counts, bullets, coverage and notes order updated | Ranks re-checked from the pinned file (*som* 36, *der* 19, *da* 77, *når* 87, *gamle* 288, *små* 576) and A1–A2 concepts already use them; map §6 call 4 keeps the spoken-frequency check | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 under `docs/languages/STANDARD.md` §2.6. Existing `[V]` tags that cite
+a fetched source were re-checked against it; none had to be downgraded. Nothing was fetched for
+the notes' grammar entries (DCG, GDS and RO are books or not reachable), so those stay `[I]`.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Grønnum 1998, JIPA Danish illustration (PDF, 7 pages) | https://doi.org/10.1017/S0025100300006290 | fetched 2026-12-09 (PDF from Cambridge Core, text extracted; IPA symbols garbled, keywords and statements readable) | 22 | 3 | 0 |
+| 2 | Wikipedia, Danish phonology | https://en.wikipedia.org/wiki/Danish_phonology | fetched 2026-12-09 | 14 | 2 | 0 |
+| 3 | Wikipedia, Stød | https://en.wikipedia.org/wiki/St%C3%B8d | fetched 2026-12-09 | 6 | 0 | 0 |
+| 4 | lex.dk, Retskrivningsreformen i 1948 | https://lex.dk/retskrivningsreformen_i_1948 | fetched 2026-12-09 | 3 | 1 | 0 |
+| 5 | lex.dk, Komma | https://lex.dk/komma | fetched 2026-12-09 | 3 | 0 | 0 |
+| 6 | Dansk Sprognævn, Det Centrale Ordregister | https://ordregister.dk | fetched 2026-12-09 | 4 | 0 | 0 |
+| 7 | COR old versions | https://ordregister.dk/doc/Gamle-udgaver.html | fetched 2026-12-09 | 1 | 0 | 0 |
+| 8 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | 2 | 0 | 0 |
+| 9 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 3 | 0 | 0 |
+| 10 | DSL open licence | https://korpus.dsl.dk/resources/licences/dsl-open.html | fetched 2026-12-09 | 1 | 0 | 0 |
+| 11 | Ministry of Immigration and Integration, tests equivalent to Danish test 1 | https://www.nyidanmark.dk/en-GB/Words-and-concepts/US/Diverse-US/Tests-equivalent-to-or-higher-than-the-Danish-language-test-1 | fetched 2026-12-09; names no CEFR level, so the exam levels stay `[I]` | 2 | 0 | 0 |
+| 12 | Den Danske Ordbog | https://ordnet.dk/ddo/ordbog?query=hund | unreachable: page returned no content to the fetch tool (HTTP 401 to scripts, as recorded earlier) | 0 | 0 | 0 |
+| 13 | Prøve i Dansk level descriptions (sprogproever.dk) | https://www.sprogproever.dk/prove-i-dansk-1 | unreachable: host not resolvable from this session (outside the allowed network domains) | 0 | 0 | 0 |
+
+Upgrades (6): `phonology/da.md` Sound and spelling (aa as the pre-1948 spelling of å, kept in names:
+source 4; written b d g against p t k and the lenition of final obstruents: source 1); `da.md` map
+rows `vowel-inventory` and `unit-accent-and-rhythm` (source 1), `vocalised-r` and
+`schwa-and-reduced-endings` (sources 1 and 2). The map's Sources list gained the JIPA and Wikipedia
+URLs. Not upgraded although fetched: COR1 1.5.1.0 licence (the ordregister.dk pages state CC0 for
+COR.TALE, COR.EXT, COR.SEM 1.0 and COR.SOEGEHJAELP 1.0 and one "Licens: CC0" for the old-versions
+page, but none for COR1 1.5.1.0 itself); `licence_checked` was already `2026-12-09 [V]` and the
+README, the CC BY-SA 4.0 legal code and the DSL terms read today agree with it.
+
+### Corrections and downgrades
+
+No claim was contradicted by a fetched source.

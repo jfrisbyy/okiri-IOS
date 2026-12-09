@@ -140,7 +140,7 @@ much less than "spelling to likely sound" [I]. Forms are single words; tags per 
 
 **Letters and diacritics.**
 - The alphabet adds **æ, ø, å** after z [V, JIPA p. 99: "extended with æ, ø, å"]. *aa* is the
-  pre-1948 spelling of å, kept in names (*Aarhus*, *Aalborg*) [I]; it alphabetises as å [I].
+  pre-1948 spelling of å, kept in names (*Aarhus*, *Aalborg*) [V lex.dk Retskrivningsreformen i 1948, lex.dk/retskrivningsreformen_i_1948, read 2026-12-09]; it alphabetises as å [I].
 - Danish has no diacritics on native words; *é* is optional for stress in a few words and loans
   (*allé*, *idé*) [I].
 
@@ -171,7 +171,7 @@ much less than "spelling to likely sound" [I]. Forms are single words; tags per 
   *-er* is a single vowel sound [ɐ] [V, secondary, WIKI: /ɐ/ from the fusion of |ər|, |rə|, |rər|].
 - **b, d, g** are written for the unaspirated, voiceless series, **p, t, k** for the aspirated one;
   word-finally the written difference often disappears in speech (*gat* versus *kat* keeps it at
-  the start) [V, JIPA keywords; final neutralisation [I]].
+  the start) [V, JIPA keywords; no aspirated plosive occurs after a vowel and obstruents are strongly lenited syllable-finally; [V Grønnum 1998 JIPA p. 99-100, doi.org/10.1017/S0025100300006290, read 2026-12-09]].
 - **sj** is [ɕ] (*sjat*) [V, JIPA keyword]; **ng** is [ŋ] (*længe*) [V, JIPA keyword]; **nk** is
   [ŋk] [I].
 - **Silent or weak endings:** final unstressed *-e* is schwa, often assimilated or lost (see
@@ -711,6 +711,7 @@ adapter `dan`, Whisper (FLEURS WER 13.8). [V-doc: `docs/languages/da.md` §1 and
   Mees (2012), Grønnum and Tøndering (2007), Torp (2001) and others, not read today.
 - Wikipedia, "Stød". https://en.wikipedia.org/wiki/St%C3%B8d [V, secondary, read 2026-12-09];
   cites Riad (2003) and dialekt.ku.dk.
+- lex.dk, "Retskrivningsreformen i 1948". https://lex.dk/retskrivningsreformen_i_1948 [V, read 2026-12-09].
 - Basbøll, H. (2005). *The Phonology of Danish*. Oxford University Press. [I]
 - Grønnum, N. (2005). *Fonetik og fonologi: Almen og dansk*, 3rd ed. Akademisk Forlag. [I]
 - Grønnum, N. (1992). *The Groundworks of Danish Intonation*. Museum Tusculanum Press. [I]

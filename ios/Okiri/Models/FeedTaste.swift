@@ -506,8 +506,8 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     }
 
     /// The learner's mean topic delta per impression for a kind, decayed to `now` (0 before any).
-    /// Engine audit A1: impressions only (a like or a "not interested" is not what the
-    /// learner "usually gives a card"), and shrunk toward 0 by `Tuning.tasteKindMeanShrink`
+    /// Engine audit A1: watched and read impressions only (a like, a "not interested" or a
+    /// fast skip is not what the learner "usually gives a card"), and shrunk toward 0 by `Tuning.tasteKindMeanShrink`
     /// impressions so one early card does not set the bar.
     func meanDelta(_ kind: FeedKind, now: Date) -> Double {
         guard let totals = kindTotals[kind]?.decayed(to: now), totals.weight > 1e-9 else { return 0 }
@@ -719,19 +719,25 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
             let dwelt = min(1, max(0, fraction.isFinite ? fraction : 0))
             topicDelta = Tuning.feedTasteWatchedWeight * (dwelt - Tuning.tasteTopicNeutralFraction)
         case .skippedFast:
-            // With the centring artefact gone (the mean used to carry every like, so an
-            // ordinary skip was written at −0.5 and more), a skip needs its own weight:
-            // at −0.1 a domain skipped EVERY time could read no lower than −0.4 and kept
-            // a third of its share. A domain always skipped now reads near −0.8.
+            // A fast skip is a rejection, not an amount of dwell: it is written at its
+            // own weight and is NOT centred on the learner's usual dwell. Centred, a
+            // learner who skips much of what they are shown (a beginner, most of it too
+            // hard) had every skip read as "usual", and the domains they dislike kept
+            // half their share. (Before the centring fix the mean carried every like, so
+            // an ordinary skip was written at −0.5 and more; that strength, not its order
+            // dependence, is kept.) A domain always skipped reads near −0.8; a skip of a
+            // card above the window still counts `feedSkipBelowWindowTasteFactor` only.
             topicDelta = effect.topic * Tuning.tasteSkipTopicScale
         default:
             topicDelta = effect.topic
         }
+        let dwelt = impression > 0 && signal != .skippedFast
         if (topicDelta != 0 || impression > 0) && !nodes.isEmpty {
             for t in nodes {
-                applyNode(delta: topicDelta * t.w, impressions: impression * t.w, kind: f.kind, to: t.id, tree: tree, now: now)
+                applyNode(delta: topicDelta * t.w, impressions: impression * t.w, kind: dwelt ? f.kind : nil,
+                          to: t.id, tree: tree, now: now)
             }
-            if impression > 0 {
+            if dwelt {
                 kindTotals[f.kind] = (kindTotals[f.kind] ?? .empty(now)).adding(topicDelta, impressions: impression, now: now)
             }
         }

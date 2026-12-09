@@ -181,7 +181,11 @@ nonisolated struct Concept: Codable, Identifiable, Hashable {
         observationCount += weight
         if untested { inferredObservations += weight }
         lastTestedAt = max(lastTestedAt ?? now, now)
-        let proofKinds = productive ? evidence : evidence.intersection([.recognition])
+        // A recognition-only concept is proven by recognising it, and PRODUCING a form is
+        // at least recognising it: a correct typed answer books recognition there. It
+        // used to book nothing, so such a concept answered by typing on its second day
+        // stayed unproven until a multiple-choice item happened along (engine audit E3).
+        let proofKinds: Set<MasteryEvidenceKind> = productive ? evidence : (evidence.isEmpty ? [] : [.recognition])
         if correct && !untested && !proofKinds.isEmpty && !dayKey.isEmpty {
             // Engine audit B9: "another day" means another SITTING. A correct answer on a
             // new calendar day that lands within `Tuning.masteryProofMinSpacing` of the

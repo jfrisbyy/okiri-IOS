@@ -145,10 +145,12 @@ nonisolated enum MasteryRule {
     /// recognition on `Tuning.masteryProofMinDays` days.
     static func missingProof(_ proof: MasteryProof, category: GapCategory, productive: Bool = true) -> [MasteryRequirement] {
         var missing: [MasteryRequirement] = []
-        if !proof.has(.recognition) { missing.append(.recognition) }
+        // For a recognition-only concept any correct answer recognised it (engine audit
+        // E3): a record whose second day was a typed answer keeps its proof.
+        if !(productive ? proof.has(.recognition) : !proof.isEmpty) { missing.append(.recognition) }
         if productive && !proof.has(.recall) { missing.append(.recall) }
         if productive && Tuning.masteryRequiresProductiveUse(category) && !proof.has(.productive) { missing.append(.productive) }
-        let qualifyingDays = productive ? proof.correctDays : Set(proof.recognitionDays)
+        let qualifyingDays = proof.correctDays
         if qualifyingDays.count < max(1, Tuning.masteryProofMinDays) { missing.append(.anotherDay) }
         return missing
     }

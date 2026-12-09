@@ -2027,7 +2027,8 @@ final class FeedModel {
         if verdict.isNearMiss {
             // Engine audit B4: an accent-only slip on a grammar item ("parle" for
             // "parlé") is not independent proof of the form; it books as assisted.
-            let accentOnGrammar = verdict == .closeAccents && gap.category == .grammar
+            var accentOnGrammar = false
+            if case .closeAccents = verdict { accentOnGrammar = gap.category == .grammar }
             store.recordGradedAnswer(gapId: gap.id, grade: .hard, format: format, isCheckIn: false, now: now,
                                      firstTry: !accentOnGrammar)
         } else {

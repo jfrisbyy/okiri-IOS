@@ -135,7 +135,7 @@ Brazilian Portuguese (pt-BR), French (fr). Contrast notes are in §5.
 - **TH:** Thompson, *A Vietnamese Reference Grammar* [I].
 - **NDH:** Nguyễn Đình-Hoà, *Vietnamese* (a reference description of the language) [I].
 - **KB:** Kirby, "Vietnamese (Hanoi Vietnamese)", an *Illustration of the IPA* in the *Journal of
-  the International Phonetic Association* (2011) [I], for the Hanoi sound system.
+  the International Phonetic Association* (2011) [V JIPA 41(3) 381–392, doi 10.1017/S0025100311000181, cambridge.org, read 2026-12-09; citation only, full text not reachable], for the Hanoi sound system.
 - **QD:** the Ministry of Education's 2018 spelling decision for textbooks [V, secondary], and
   its tone-placement rule (mark on the main vowel), which I have only from a secondary page
   [V, secondary; contradictory example on that page].
@@ -840,7 +840,7 @@ the source; none blocks the curriculum gate:
 - **Unicode:** Python `unicodedata` (Unicode 14.0) for the decompositions of *ế*, *ặ*, *ờ*, *ữ*
   [V computed].
 - **KB:** Kirby, J. P. (2011). Vietnamese (Hanoi Vietnamese). *Journal of the International
-  Phonetic Association* 41(3). [I]
+  Phonetic Association* 41(3): 381–392, doi:10.1017/S0025100311000181. [V cambridge.org landing page, https://www.cambridge.org/core/product/identifier/S0025100311000181/type/journal_article, read 2026-12-09; citation only]
 - **NDH:** Nguyễn Đình-Hoà (1997). *Vietnamese: Tiếng Việt không son phấn*. John Benjamins. [I]
 - **TH:** Thompson, L. C. *A Vietnamese Reference Grammar* (University of Hawaii Press reprint
   of the 1965 *Vietnamese Grammar*). [I]

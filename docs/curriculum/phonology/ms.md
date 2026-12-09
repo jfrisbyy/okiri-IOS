@@ -69,7 +69,7 @@ vowels in Standard Malay"), read 2026-12-09 [V, secondary].
   including Kuala Lumpur) and /a/ in the /a/-varieties (Brunei, Sabah, Sarawak, the north-west of
   the Peninsula) and in Singapore's Baku norm; some words (recent loans, coinages) keep /a/ even
   in schwa-varieties (`final-a-as-schwa`) [V, secondary].
-- Diphthongs *ai*, *au*, *oi* in open final syllables; some analyses treat them as vowel plus
+- Diphthongs *ai*, *au*, *oi* in open syllables; some analyses treat them as vowel plus
   glide; they differ from two vowels in two syllables (`final-diphthongs-in-speech`,
   `vowel-sequences`) [V, secondary].
 
@@ -121,7 +121,7 @@ The 1972 common Roman spelling is near one-to-one, with these rules a learner ne
 - Spoken contractions (`connected-speech-reductions`, recognition only) and the A1 spoken forms
   (`spoken-and-written-pairs`) [I].
 - Weak or dropped *h* between unlike vowels and word-initially, while *h* between like vowels
-  stays (`h-sound`) [I; consistent with V, secondary].
+  stays (`h-sound`) [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09].
 - Dropped *meN-* on frequent verbs in speech (`verbs-as-whole-words`) [I].
 - Reduced final diphthongs (`final-diphthongs-in-speech`) [I].
 - Vowel sequences: a glottal stop between like vowels (the *saat* type) and glides between
@@ -163,21 +163,21 @@ decision D8: pronunciation is never counted for level-up, and only transcript ma
 today.
 
 ### `six-vowels`
-- **Target:** *a*, *i*, *u*, *o*, schwa, *é*; the letter *e* writes two sounds [I]. Level A1.
+- **Target:** *a*, *i*, *u*, *o*, schwa, *é*; the letter *e* writes two sounds [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]. Level A1.
 - **Common errors:** es and pt-BR learners, with no schwa of their own, read every *e* as *é*; fr learners have a schwa (the *e caduc*) but follow French spelling habits, where an unaccented *e* is not reliably *é*, so they still mix the two; en learners reduce unstressed vowels towards schwa; the schwa is familiar to hi learners (map §5) [I]. Corrected by reviewer C, 2026-12-09: French does have a schwa.
 - **Minimal pairs:** schwa vs *é* pairs (developed in `two-e-sounds`); *i*/*é* and *u*/*o* in closed final syllables, where the spelling and sound vary [I].
 - **Scoring:** transcript-only today (did the ASR return the intended word); phoneme scoring later on MMS/Omnilingual alignment. Owner decision D8: pronunciation never counts for level-up. Card: every *e* marked on A1–A2 word cards (S3 aid).
 - **Sources:** DBP [I]; AHO [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (six-vowel table)
 
 ### `final-a-as-schwa`
-- **Target:** final open *-a* weak, schwa-like, in the Malaysian norm; full *a* (Singapore school norm) accepted [I; history V, secondary, per map]. Level A1.
+- **Target:** final open *-a* weak, schwa-like, in the Malaysian norm; full *a* (Singapore school norm) accepted [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09] (final *a* is schwa in the schwa-varieties, /a/ in the /a/-varieties and in Baku; history V, secondary, per map). Level A1.
 - **Common errors:** learners trained on Singapore or Indonesian material say a full final *a*, which is accepted; the real risk is in grading, marking either norm wrong; pt-BR unstressed *a* is a positive model (map §5) [I].
 - **Minimal pairs:** none: not a contrast; full *a* and the schwa-like final *a* are two norms for the same words (the /a/-varieties and schwa-varieties of Wikipedia "Malay phonology", read 2026-12-09 [V, secondary]).
 - **Scoring:** never scored as wrong in either form; intelligibility only. Owner decision D8: pronunciation never counts for level-up. Card: shows the Malaysian realisation with the alternative noted. Teaching: listening exposure to both; reference audio Malaysian.
 - **Sources:** AHO [I]; sebutan baku history [V, secondary]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (/a/- and schwa-varieties)
 
 ### `final-k-glottal-stop`
-- **Target:** *k* at the end of a syllable in native and older loan words is a glottal stop: word-final, and also inside a word before another consonant (the *rakyat*, *maklum* type); some recent English loans keep a *k*; final *p*, *t* unreleased [I]. Apostrophe spellings for a glottal stop (the *Dato'* type) are read the same way. Level A1.
+- **Target:** *k* at the end of a syllable in native and older loan words is a glottal stop in Malaysian Malay: word-final, and also inside a word before another consonant (the source's example is *tindakan*) [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]; the *rakyat*, *maklum* type and "older loan words" [I]; some recent English loans keep a *k* [I]; final *p*, *t* unreleased in codas [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]. Apostrophe spellings for a glottal stop (the *Dato'* type) are read the same way. Level A1.
 - **Common errors:** en, fr, es release the stop, word-finally and medially; zh-Hans learners drop it entirely.
 - **Minimal pairs:** final glottal stop vs open syllable; medial glottal stop before a consonant vs released *k*.
 - **Scoring:** phoneme scoring later (released vs glottal); transcript-only now. Owner decision D8: pronunciation never counts for level-up.
@@ -191,14 +191,14 @@ today.
 - **Sources:** DBP [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (orthographic notes)
 
 ### `r-sound`
-- **Target:** tapped or trilled *r*; final *r* weak or dropped in much Peninsular speech, accepted [I]. Level A1.
+- **Target:** tapped or trilled *r*; final *r* weak or dropped in much Peninsular speech (silent in the schwa-varieties, said in the /a/-varieties and in Baku; trill, flap or approximant), accepted [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]. Level A1.
 - **Common errors:** fr learners use a uvular *r* and en learners an approximant *r* (feedback only); es transfers positively; pt-BR learners transfer the tap between vowels but tend to carry their word-initial and doubled-*rr* sound (a glottal or velar fricative, [h] or [x]) onto word-initial Malay *r* (map §5 lists only the tap) [I]. Corrected by reviewer C, 2026-12-09.
 - **Minimal pairs:** *r* against *l* by label, for zh-Hans learners [I]; final *r* said or dropped is not a contrast in the taught norm (schwa-varieties drop it, per Wikipedia "Malay phonology", read 2026-12-09 [V, secondary]).
 - **Scoring:** feedback only for uvular, approximant or fricative *r* (fr, en, pt-BR); never blocks. Owner decision D8: pronunciation never counts for level-up. Card: both final realisations playable. Teaching: es transfer positive; pt-BR positive between vowels only.
 - **Sources:** AHO [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (trill, flap, final r)
 
 ### `even-stress`
-- **Target:** weak lexical stress, usually penultimate unless the penult has schwa; phrase-final prominence [I]. Level A1.
+- **Target:** no reliable word stress (instrumental work finds none, phonemic or predictable; English-speaking listeners perceive penultimate stress unless the penult has schwa) [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]; phrase-final prominence [I]. Level A1.
 - **Common errors:** en learners reduce unstressed vowels.
 - **Minimal pairs:** none: stress is not contrastive in Malay (Wikipedia "Malay phonology", read 2026-12-09 [V, secondary], "Stress": instrumental work finds no stress, neither phonemic nor predictable).
 - **Scoring:** not scored; feedback on heavy English-style stress only. Owner decision D8: pronunciation never counts for level-up. Teaching: rhythm shadowing on short phrases.
@@ -219,7 +219,7 @@ today.
 - **Sources:** AHO [I]
 
 ### `unaspirated-stops`
-- **Target:** *p*, *t*, *k* without aspiration; *t*, *d* dental to alveolar [I]. Level A1.
+- **Target:** *p*, *t*, *k* without aspiration, *t* dental in most varieties [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]; *d* dental to alveolar [I]. Level A1.
 - **Common errors:** en and zh-Hans aspirate; hi learners carry retroflex *t*, *d* or aspirated series.
 - **Minimal pairs:** none inside Malay: aspiration is not contrastive; feedback contrasts aspirated and unaspirated *p*, *t*, *k* by label [I].
 - **Scoring:** not scored for level-up; intelligibility only, since aspiration rarely changes words [I]. Owner decision D8: pronunciation never counts for level-up. Teaching: contrast audio with en aspirated versions; feedback on request.
@@ -233,7 +233,7 @@ today.
 - **Sources:** AHO [I]; usage [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (h clear between like vowels, light or silent elsewhere for some speakers)
 
 ### `two-e-sounds`
-- **Target:** schwa vs *é* in otherwise identical spellings [I]. Level A2.
+- **Target:** schwa vs *é* in otherwise identical spellings (*e* writes [e], [ɛ] and [ə]; Malay marks [e] as *é* and [ə] as *e* in dictionaries) [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]. Level A2.
 - **Common errors:** es and pt-BR learners read every *e* as *é* from the spelling, en learners every *e* as schwa; fr learners know both sounds but Malay writes no accent to tell them apart; the spelling never shows which (map §4) [I].
 - **Minimal pairs:** homographs differing only in the *e*; frequent words of each kind.
 - **Scoring:** transcript-only now; phoneme scoring later (map §4 lists it as reliably scoreable, to verify). Owner decision D8: pronunciation never counts for level-up. Card: the *e* mark (S3), fading from B1.
@@ -247,14 +247,14 @@ today.
 - **Sources:** AHO [I]; usage, to verify [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] ("Diphthongs")
 
 ### `loanword-sounds`
-- **Target:** *f*, *v*, *z*, *sy*, *kh*, *gh*; clusters in English loans [I]. Level A2.
+- **Target:** *f*, *v*, *z*, *sy*, *kh*, *gh* occur only in loans [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]; clusters in English loans [I]. Level A2.
 - **Common errors:** none serious; en learners pronounce loans the English way (accepted if intelligible).
 - **Minimal pairs:** *f* vs *p*, *z* vs *j*, *sy* vs *s* in loans, by label [I].
 - **Scoring:** transcript-only; inserted vowels in clusters accepted when natives do the same. Owner decision D8: pronunciation never counts for level-up. Card: Malay-spelled loan with audio.
 - **Sources:** DBP [I]; Wikipedia "Malay phonology", read 2026-12-09 [V, secondary] (loan consonants)
 
 ### `vowel-sequences`
-- **Target:** like vowels separated by a glottal break (the *maaf* type); unlike vowels joined by a glide [I]. Against *h* between like vowels (the *mahal* type, `h-sound`), which is said. Level A2.
+- **Target:** like vowels separated by a glottal break (the *maaf* type, source examples *saat*, *bacaan*); unlike vowels joined by a glide [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]. Against *h* between like vowels (the *mahal* type, `h-sound`), which is said. Level A2.
 - **Common errors:** merging like vowels into one long vowel (all); putting an *h* where the break is, or dropping the *h* of the *mahal* type.
 - **Minimal pairs:** sequence vs single vowel; glottal break vs *h* between like vowels.
 - **Scoring:** not scored; feedback only. Owner decision D8: pronunciation never counts for level-up.

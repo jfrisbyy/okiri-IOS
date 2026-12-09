@@ -140,14 +140,16 @@ fast refresher (judgement call 7).
 **Reference descriptions.** There is no CEFR reference description for Korean that I know of
 [I]. The ordering rests on:
 - **ISC:** NIKL, *International Standard Curriculum for Korean* (국제 통용 한국어 표준
-  교육과정), developed in four stages from 2010 to 2017, with six levels grouped as beginner
-  (1–2), intermediate (3–4) and advanced (5–6) [V, secondary: NIKL newsletter, 2018]. Its
+  교육과정), developed from the 2010-2011 model study through four research stages, a 2016 revision and a 2017
+  application study, with six levels grouped as beginner (1–2), intermediate (3–4) and advanced
+  (5–6) plus an open-ended "6+" level with no stated targets (an earlier seven-level design was
+  converted to six to match TOPIK) [V NIKL 새국어생활 2018 no. 2 (Kim Jungseop), korean.go.kr/nkview/nklife/2018_2/28_0202.pdf, read 2026-12-09]. The article states no CEFR equivalence per level. Its
   inventories were **not** read in this pass; every "ISC level n" in the Source column is my
   placement from knowledge of the curriculum and of TOPIK-aligned textbooks [I]. I map ISC
   level 1 to A1, 2 to A2, 3 to B1, 4 to B2 and 5–6 to C1–C2 *(judgement)*.
 - **NIKL 2003 learner vocabulary list** (한국어 학습용 어휘 목록): 5,965 words in three grades
   (A 982, B 2,111, C 2,872), ranked by the 2002 *Survey of the frequency of modern Korean*,
-  free to reuse with attribution under the Korea Open Government Licence type 1 [V].
+  free to reuse with attribution under the Korea Open Government Licence type 1 [V NIKL list page, korean.go.kr/front_eng/down/down_02V.do?etc_seq=70, read 2026-12-09; KOGL type 1: commercial use and derivatives allowed with attribution, kogl.or.kr/info/licenseType1.do, read 2026-12-09].
 - **Sohn 1999:** Sohn, H.-M., *The Korean Language*, Cambridge University Press [I].
 - **Yeon & Brown:** Yeon, J. & Brown, L., *Korean: A Comprehensive Grammar*, Routledge [I].
 - **Standard pronunciation rules** (표준 발음법, part 2 of the 1988 standard language rules) and
@@ -689,7 +691,7 @@ primary source, is `docs/curriculum/frequency/ko.md`.
 | C2 | ~12,000+ | Literary and rare words, connotation |
 
 **These are planning numbers, not research findings** [I]. Two checks are available:
-- the NIKL 2003 learner list puts 982 words in grade A and 3,093 in grades A–B [V], close to
+- the NIKL 2003 learner list puts 982 words in grade A and 3,093 in grades A–B (982 + 2,111) [V NIKL list page, korean.go.kr/front_eng/down/down_02V.do?etc_seq=70, read 2026-12-09], close to
   the A1 and B1 targets here;
 - TOPIK-aligned graded word lists, if found under a usable licence, would replace these.
 
@@ -918,10 +920,10 @@ brackets).
 - **NIKL, 한국어 학습용 어휘 목록** (learner vocabulary list, May 2003): 5,965 words, grades
   A/B/C (982, 2,111, 2,872), ranks from the 2002 frequency survey, Korea Open Government
   Licence type 1: https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70 (via search;
-  re-read by the resolver on 9 December 2026, KOGL type 1 statement present [V]).
+  re-read by the resolver and again by the evidence pass on 9 December 2026, KOGL type 1 statement present [V NIKL list page, korean.go.kr, read 2026-12-09]).
 - **NIKL, 국제 통용 한국어 표준 교육과정** (International Standard Curriculum for Korean):
   development stages 2010–2017 and level grouping, through the NIKL newsletter
-  https://www.korean.go.kr/nkview/nklife/2018_2/28_0202.pdf (via search) [V, secondary].
+  https://www.korean.go.kr/nkview/nklife/2018_2/28_0202.pdf, full text read in the evidence pass on 9 December 2026 (levels 1-2 / 3-4 / 5-6 plus 6+; stages 2010-2017) [V NIKL 새국어생활 2018, korean.go.kr, read 2026-12-09].
 - **NIKL Standard Korean Dictionary** https://stdict.korean.go.kr and NIKL
   https://www.korean.go.kr (HTTP 200 today).
 

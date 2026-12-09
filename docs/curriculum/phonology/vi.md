@@ -3,7 +3,7 @@
 ```gate
 language: vi
 variety: Northern Vietnamese as spoken in Hanoi (six tones), taught and graded; Southern (Ho Chi Minh City) recognised from A2 and accepted in production; Central recognition only from C1
-inventory_source: Wikipedia "Vietnamese phonology" (https://en.wikipedia.org/wiki/Vietnamese_phonology), initial-consonant, vowel and tone tables and notes, read 2026-12-09 with curl [V, secondary]; its vowel table cites Kirby 2011 (JIPA 41(3), "Vietnamese (Hanoi Vietnamese)") p. 384, which was not opened [I]
+inventory_source: Wikipedia "Vietnamese phonology" (https://en.wikipedia.org/wiki/Vietnamese_phonology), initial-consonant, vowel and tone tables and notes, read 2026-12-09 with curl [V, secondary]; its vowel table cites Kirby 2011 (JIPA 41(3), "Vietnamese (Hanoi Vietnamese)") p. 384, which could not be opened (the author PDF at lel.ed.ac.uk and the Cambridge full text were not reachable on 2026-12-09; only the article's Cambridge landing page, https://www.cambridge.org/core/product/identifier/S0025100311000181/type/journal_article, doi:10.1017/S0025100311000181, pp. 381–392, was read) [I]
 pronunciation_concepts: 26
 written_by: session 8 migration agent, 2026-12-09, from notes/vi.md §3, map §4 and the 26 pronunciation blocks (author and resolver, 9 Dec 2026)
 ```
@@ -62,7 +62,7 @@ cites Kirby 2011 p. 384]):
 
 All vowels are unrounded except /u, o, ɔ, uə/; in the South the high vowels are diphthongised in
 open syllables [V, secondary]. Twelve vowel letters, eleven qualities (*i* and *y* largely one
-sound); *ă* and *â* are short [I; old notes §3].
+sound); *ă* and *â* are short and occur only in closed syllables [V Wikipedia "Vietnamese phonology", en.wikipedia.org, read 2026-12-09, "Vowel nuclei" notes].
 
 **Finals** [V, secondary for the stops and the labial closure; I for the rest]: /p, t, k/
 unreleased [p̚, t̚, k̚] (*đáp*, *mát*, *khác*); after /u, o, ɔ/ final /k, ŋ/ are doubly

@@ -3,7 +3,7 @@
 ```gate
 language: ko
 variety: Standard Korean as spoken in Seoul (표준어), younger speakers' norm; Hangul in the 1988 orthography (NIKL)
-inventory_source: Lee, Hyun Bok (1993), "Korean", Journal of the International Phonetic Association 23(1), Illustrations of the IPA [I, not opened]; Sohn 1999 (The Korean Language, CUP) ch. 7 [I]; standard pronunciation rules (표준 발음법, 1988) [I]
+inventory_source: Lee, Hyun Bok (1993), "Korean", Journal of the International Phonetic Association 23(1), Illustrations of the IPA [I, text not opened; its existence as PHOIBLE's Korean source confirmed at phoible.org/sources/kor_lee1993, read 2026-12-09; four allophone claims checked at en.wikipedia.org/wiki/Help:IPA/Korean]; Lee 1999, Handbook of the IPA pp. 120-123 (the Handbook illustration that Help:IPA/Korean cites) [I, not opened]; Sohn 1999 (The Korean Language, CUP) ch. 7 [I]; standard pronunciation rules (표준 발음법, 1988) [I]
 pronunciation_concepts: 28
 written_by: session 8 author agent, 9 Dec 2026 (interim notes §3 and the pronunciation blocks); migrated to STANDARD.md §2.3 by the session 8 migration agent, 9 Dec 2026
 ```
@@ -40,7 +40,7 @@ the diphthong realisation of ㅚ/ㅟ describe younger Seoul speakers [I].
   [wi]. Glides /j w/ combine with the vowels (ㅑ ㅕ ㅛ ㅠ ㅒ ㅖ ㅘ ㅙ ㅝ ㅞ) [I].
 - ㅢ is [ɯi] word-initially, [i] after a consonant, [e] as the possessive particle, [i] or [ɯi]
   elsewhere [I].
-- Vowel length is historically distinctive but lost for most speakers under about 50 [I]; not
+- Vowel length is historically distinctive but has mostly been lost in the spoken language [V Help:IPA/Korean, en.wikipedia.org/wiki/Help:IPA/Korean, read 2026-12-09]; "under about 50" is [I]; not
   taught.
 
 **Consonants** (source: Lee 1993, Sohn 1999 [I]):
@@ -55,10 +55,10 @@ the diphthong realisation of ㅚ/ㅟ describe younger Seoul speakers [I].
 | Nasal | m ㅁ | n ㄴ | | ŋ ㅇ (final only) | |
 | Liquid | | l ~ ɾ ㄹ | | | |
 
-- Lax stops and affricates are voiceless word-initially and voiced between voiced sounds [I].
-- ㅅ and ㅆ are palatalised before /i/ [ɕ ɕ͈] [I].
+- Lax stops and affricates are voiced between voiced sounds [V Help:IPA/Korean, en.wikipedia.org/wiki/Help:IPA/Korean, read 2026-12-09]; voiceless word-initially [I].
+- ㅅ and ㅆ are palatalised before /i/ [ɕ ɕ͈] [V Help:IPA/Korean, en.wikipedia.org/wiki/Help:IPA/Korean, read 2026-12-09].
 - ㄹ is a flap [ɾ] initially and between vowels, [l] finally and as ㄹㄹ [I].
-- Codas are unreleased and neutralise to seven sounds: [k̚ n t̚ l m p̚ ŋ] [I].
+- Stop codas are unreleased and neutralise to [k̚ t̚ p̚], and ㅇ is [ŋ] syllable-finally [V Help:IPA/Korean, en.wikipedia.org/wiki/Help:IPA/Korean, read 2026-12-09]; the full set of seven coda sounds [k̚ n t̚ l m p̚ ŋ] [I].
 - ㅇ is silent as an initial and [ŋ] as a final.
 
 **No lexical tone.** Seoul Korean has no lexical tone or stress; see Prosody. Gyeongsang and
@@ -394,3 +394,9 @@ S5), `docs/non-latin-foundation.md` §2, `docs/curriculum-map.md` D8, `speaking-
 Phonetic Association* 23(1), Illustrations of the IPA; Sohn, H.-M. (1999) *The Korean Language*,
 CUP, ch. 7; the standard pronunciation rules (표준 발음법, 1988); Jun, S.-A. (1993, 2005) on Seoul
 Korean intonational phonology; work on the pitch-based lax/aspirated contrast in Seoul Korean.
+
+## Sources checked in the evidence pass (9 December 2026)
+
+- Help:IPA/Korean (English Wikipedia, a secondary summary built on Lee 1999): https://en.wikipedia.org/wiki/Help:IPA/Korean, read 2026-12-09.
+- PHOIBLE source page for Lee (1993), JIPA 23: https://phoible.org/sources/kor_lee1993, read 2026-12-09 (one Korean inventory; no segment list on that page).
+- Not opened: the JIPA illustration itself (the Cambridge article URL answered HTTP 404).

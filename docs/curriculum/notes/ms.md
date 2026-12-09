@@ -377,8 +377,8 @@ Deliberately productive (explicit criterion in the block instead): `verbs-as-who
 - **Sources:** AHO [I]
 
 ### `even-stress`
-- **Form:** weak lexical stress, usually penultimate unless the penult has schwa; phrase-final prominence [I].
-- **Use:** The map's scope: Light word stress, usually on the next-to-last syllable unless it holds a schwa; the end of the phrase carries the prominence.
+- **Form:** no reliable word stress (instrumental work finds none; English listeners perceive penultimate stress unless the penult has schwa) [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_phonology, read 2026-12-09]; phrase-final prominence [I].
+- **Use:** The map's scope: Light word stress: instrumental work finds no reliable word stress, and English listeners perceive it on the next-to-last syllable unless that holds a schwa; the end of the phrase carries the prominence.
 - **Pitfalls:** en learners reduce unstressed vowels.
 - **Teach and prove:** rhythm shadowing on short phrases. Scoring: not scored; feedback on heavy English-style stress only. Full notes: `phonology/ms.md`.
 - **Sources:** AHO [I]

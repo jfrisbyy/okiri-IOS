@@ -262,7 +262,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `final-k-glottal-stop` | pronunciation | k at the end of a syllable in native and older loan words is a glottal stop, both word-final and before another consonant inside a word (the rakyat type); some recent English loans keep a k; final p and t are unreleased | — | AHO [I] |
 | `digraphs-ng-ny-sy` | pronunciation | ng and ny as single sounds, also at the start of a word; sy, kh, gh, f and z in Arabic and English loans | — | DBP [I] |
 | `r-sound` | pronunciation | A tapped or trilled r; a weak or dropped final r, as in much Peninsular speech, is accepted, as is a full r | — | AHO [I] |
-| `even-stress` | pronunciation | Light word stress, usually on the next-to-last syllable unless it holds a schwa; the end of the phrase carries the prominence | — | AHO [I] |
+| `even-stress` | pronunciation | Light word stress: instrumental work finds no reliable word stress, and English listeners perceive it on the next-to-last syllable unless that holds a schwa; the end of the phrase carries the prominence | — | AHO [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names close to the English ones in Malaysia (Indonesian uses different names), for names, emails and car plates | `digraphs-ng-ny-sy` | [I] (verify) |
 | `question-intonation` | pronunciation | A final rise marks yes/no questions that look like statements; questions with a question word end level or falling | `yes-no-questions` | AHO [I] |
 | `unaspirated-stops` | pronunciation | p, t and k are unaspirated; t and d are dental to alveolar, never retroflex; scored for intelligibility only | — | AHO [I] |
@@ -868,7 +868,7 @@ g-nominal-style | nominal-style, pe-an-and-per-an-nouns | Nominal style from B2 
 p-segmental-inventory | six-vowels, final-k-glottal-stop, digraphs-ng-ny-sy, r-sound, unaspirated-stops, h-sound, two-e-sounds, loanword-sounds, vowel-sequences | Six vowels, glottal stop, ng and ny, tapped r
 p-sound-spelling | six-vowels, two-e-sounds, digraphs-ng-ny-sy, old-spellings-and-names | Near one-to-one except the letter e
 p-alphabet-script | alphabet-and-spelling-aloud, jawi-script-recognition | Latin script; Jawi recognition only at C1
-p-prosody-word | even-stress, final-a-as-schwa | Not tonal; light penultimate stress; no phonemic length
+p-prosody-word | even-stress, final-a-as-schwa | Not tonal; no reliable word stress (English listeners hear it penultimate); no phonemic length
 p-intonation | question-intonation, particle-intonation, contrastive-emphasis, expressive-intonation, prosody-for-precision | Final rise in yes/no questions; particle pitch
 p-connected-speech | connected-speech-reductions, final-diphthongs-in-speech, vowel-sequences | Contractions, reduced diphthongs, glides
 p-varieties | dialect-phonology-recognition, regional-accents, broadcast-pronunciation, singapore-and-brunei-malay | Regional and community accents recognition only; broadcast speech optional in production; Singapore and Brunei forms accepted
@@ -1033,7 +1033,7 @@ final-a-as-schwa | Final -a in Malaysian speech | pronunciation | A1 | six-vowel
 final-k-glottal-stop | Final k as a catch | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | k at the end of a syllable in native and older loan words is a glottal stop, both word-final and before another consonant inside a word (the rakyat type); some recent English loans keep a k; final p and t are unreleased
 digraphs-ng-ny-sy | ng, ny, sy, kh and gh | pronunciation | A1 | - | cando.a1.phonology, cando.a1.reading | ng and ny as single sounds, also at the start of a word; sy, kh, gh, f and z in Arabic and English loans
 r-sound | The r sound | pronunciation | A1 | - | cando.a1.phonology | A tapped or trilled r; a weak or dropped final r, as in much Peninsular speech, is accepted, as is a full r
-even-stress | Light, even stress | pronunciation | A1 | - | cando.a1.phonology | Light word stress, usually on the next-to-last syllable unless it holds a schwa; the end of the phrase carries the prominence
+even-stress | Light, even stress | pronunciation | A1 | - | cando.a1.phonology | Light word stress: instrumental work finds no reliable word stress, and English listeners perceive it on the next-to-last syllable unless that holds a schwa; the end of the phrase carries the prominence
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | digraphs-ng-ny-sy | cando.a1.writing, cando.a1.phonology | Letter names close to the English ones in Malaysia (Indonesian uses different names), for names, emails and car plates
 question-intonation | Question intonation | pronunciation | A1 | yes-no-questions | cando.a1.phonology, cando.a1.interaction | A final rise marks yes/no questions that look like statements; questions with a question word end level or falling
 introducing-yourself | Introducing yourself | phrasing | A1 | personal-pronouns, zero-copula, question-words, greetings-politeness, address-terms | cando.a1.speaking, cando.a1.interaction | Name, where you are from, where you live, job and languages, and asking others the same

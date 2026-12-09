@@ -170,7 +170,7 @@ only until phoneme scoring exists. Common errors by native language are [I] unle
 - **Sources:** AP30 F122 [V-doc map]; interim notes §2 and §3 [V-doc `notes/kea.md`].
 
 ### `tx-dj-x-j-sounds`
-- **Target:** *tx* vs *x* [ʃ], *dj* vs *j* [ʒ]; *tx, dj* are palatal plosives [c ɟ] in AP30's Santiago analysis and [tʃ dʒ] in São Vicente (AP30 F139, F140, F145, F146; AP32 F139, F140) [V APiCS, apics-online.info/contributions/30 and /32, read 2026-12-09]; whether the app models [c ɟ] or [tʃ dʒ] for learners is an owner choice; *nh* [ɲ], *lh* [ʎ] [V-doc AP30 F125, F128].
+- **Target:** *tx* vs *x* [ʃ], *dj* vs *j* [ʒ]; *tx, dj* are palatal plosives [c ɟ] in AP30's Santiago analysis and [tʃ dʒ] in São Vicente (AP30 F139, F140, F145, F146; AP32 F139, F140) [V APiCS, apics-online.info/contributions/30 and /32, read 2026-12-09]; which of [c ɟ] or [tʃ dʒ] to model for learners is a teaching choice the sources do not settle [I]; *nh* [ɲ], *lh* [ʎ] [V-doc AP30 F125, F128].
 - **Common errors:** es: no [ʃ] or [ʒ]; pt-BR: *tx, dj* are not phonemes in Portuguese, while Brazilian *t, d* before *i* turn into affricates that Kriolu keeps as [t d] (AP30 lists no affricates for Santiago [V]); zh-Hans, hi: [ʒ] and [z].
 - **Minimal pairs:** affricate vs fricative at the same place [I; no pair verified].
 - **Scoring:** transcript-only now; *tx/dj* vs *x/j* by alignment later.

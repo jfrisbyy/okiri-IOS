@@ -14,6 +14,11 @@ reviewer_c: workflow reviewerC:kea 2026-12-09 (AI, post-migration check: linguis
 findings_c: 12
 applied_c: 11
 owner_c: 1
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 16
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 10
+evidence_claims_corrected: 1
 ```
 
 # Cape Verdean Creole (kea, Kriolu): reviews and disagreement log
@@ -272,3 +277,45 @@ Former open items (now owner rows; see the log):
    reviewers can only check written sources; none is promised.
 7. **`docs/curriculum/README.md` hand-off** (counts, recognition-only list, FE-21 exemption).
 8. **FineWeb-2 test split** to be included in the build script's counts.
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (AI, one agent, sources read before any tag was changed). Reading
+method: web pages through WebFetch; the APiCS CLDF files, the FLORES, FLEURS, FineWeb-2, wordfreq and
+MMS texts downloaded and searched with a script (feature values joined to `codes.csv` and
+`parameters.csv`; examples searched by form).
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | APiCS Online, structure dataset 30 (Santiago), page and segment chart | https://apics-online.info/contributions/30 | fetched 2026-12-09 | consonant and vowel inventory, affricates, palatal plosives, orthography statement | 2 | 1 |
+| 2 | APiCS Online, structure dataset 32 (São Vicente), page and segment chart | https://apics-online.info/contributions/32 | fetched 2026-12-09 | consonant chart (affricates), orthography statement | 0 (supports the correction) | 0 |
+| 3 | APiCS CLDF `values.csv`, `codes.csv`, `parameters.csv`, `languages.csv` | https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/values.csv | fetched 2026-12-09 | AP30/AP32 F3, F12, F17, F19, F22, F35, F37, F40, F43, F48, F59, F65, F67, F95, F103, F110, F119-F130, F139, F140, F145, F146; existing [V] tags agree | 0 | 1 (F139, F140, F145, F146) |
+| 4 | APiCS CLDF `examples.csv` | https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/examples.csv | fetched 2026-12-09 | ex 30-16, 30-20, 30-29, 30-36, 30-40, 30-48, 30-98, 30-100, 30-109, 30-142, 30-143, 30-161, 30-163, 30-190, 30-200, 30-205, 30-213, 30-218, 30-223, 30-258, 30-259, 32-216 | 4 (*óra ki*, *debe*, *dexa*, *mai*) | 0 |
+| 5 | APiCS CLDF `LICENSE` | https://raw.githubusercontent.com/cldf-datasets/apics/master/LICENSE | fetched 2026-12-09 (opens "Attribution 4.0 International") | licence of the companion source | 0 | 0 |
+| 6 | Wikipedia, Cape Verdean Creole | https://en.wikipedia.org/wiki/Cape_Verdean_Creole | fetched 2026-12-09 (first 100,000 of about 133,000 characters read; the inventory table and the ALUPEC section are in that part) | Decree-Law 67/98 and 8/2009, not mandatory, letters tx x j k, eight oral vowels | 3 | 0 |
+| 7 | FLORES README (licences) | https://raw.githubusercontent.com/facebookresearch/flores/main/README.md | fetched 2026-12-09 ("FLORES-200: CC-BY-SA 4.0") | primary licence | 0 (already [V]; agrees) | 0 |
+| 8 | FLORES-200 language list | https://raw.githubusercontent.com/facebookresearch/flores/main/flores200/README.md | fetched 2026-12-09 ("Kabuverdianu, kea_Latn") | `kea_Latn` is in FLORES-200 | 0 (already [V]) | 0 |
+| 9 | FLEURS dataset card | https://huggingface.co/datasets/google/fleurs/raw/main/README.md | fetched 2026-12-09 (`license: cc-by-4.0`; "2009 n-way parallel sentences from the FLoRes dev and devtest") | card licence and text source | 0 (already [V]) | 0 |
+| 10 | FineWeb-2 dataset card | https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/main/README.md | fetched 2026-12-09 (`license: odc-by`; "also subject to CommonCrawl's Terms of Use"; `kea_Latn` config with train and test) | licence, config | 0 (already [V]) | 0 |
+| 11 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09 | §2.4, §4.2, §4.3 as quoted in `frequency/kea.md` | 0 (already [V]) | 0 |
+| 12 | Common Crawl Terms of Use | https://commoncrawl.org/terms-of-use | fetched 2026-12-09 (§3 advises legal counsel "before making any use, including commercial use") | quotation | 0 (already [V]) | 0 |
+| 13 | Afrobarometer article on officialising Kriolu | https://www.afrobarometer.org/articles/a-oficializacao-do-crioulo-continua-a-nao-ser-um-tema-consensual-entre-os-cabo-verdianos/ | fetched 2026-12-09 (Portuguese official, Constitution art. 9; 2024 survey: 56 % for official status, 41 % widely spoken but not official) | "making Kriolu official is debated" | 0 (already [V]; agrees) | 0 |
+| 14 | Leipzig Corpora Collection API | https://api.wortschatz-leipzig.de/ws/corpora/availableCorpora | fetched 2026-12-09 (104 corpora, none `kea`) | no `kea` corpus | 0 (already [V]) | 0 |
+| 15 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 (supported-language table has no `kea`) | no `kea` in wordfreq | 1 | 0 |
+| 16 | MMS-1b-all `kea` vocabulary | https://huggingface.co/facebook/mms-1b-all/resolve/main/vocabs/kea.txt | fetched 2026-12-09 (contains é á í ô ó ê ú) | accent letters in the ASR vocabulary | 0 (already [V]; agrees) | 0 |
+| 17 | FrequencyWords (OpenSubtitles) | https://github.com/hermitdave/FrequencyWords | unreachable: HTTP 403 from the agent proxy for the repository tree and API | whether `kea` is listed | 0 | 0 |
+
+The ALUPEC decree text itself (Decree-Law 67/98, 8/2009) is cited by no URL in the five files and was
+not located; the decree claims are now verified against Wikipedia only (secondary). The CC BY-SA 4.0
+legal code was not re-fetched in this pass; its existing [V] tag stands from the earlier reading.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `phonology/kea.md` | Inventory, consonant table; Sound and spelling letter table; `tx-dj-x-j-sounds` target and common-errors lines | Santiago has the affricates [tʃ dʒ] (written *tx, dj*) | Santiago: palatal plosives [c ɟ] in APiCS's analysis (AP30 F139 and F140 "does not exist", F145 and F146 "exists as a major allophone", ex 30-258 *txuba*, 30-259 *djondjo*; AP30 chart lists c, ɟ and no affricate); São Vicente: [tʃ] major, [dʒ] minor allophone (AP32 F139, F140). Wikipedia's letter value (*tx* = [tʃ]) is kept as the letter value. Added [ŋ], [j], [w] and the trill note from the AP30 chart | https://apics-online.info/contributions/30 ; https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/values.csv ; https://apics-online.info/contributions/32 |
+| 2 | `notes/kea.md` | `tx-dj-x-j-sounds`, `portuguese-style-spelling`-adjacent pt-BR hard-for lines (three entries) | "*tx, dj* are the affricates" | "*tx, dj* are palatal plosives [c ɟ] in AP30's analysis of Santiago and affricates only in São Vicente" | same as row 1 |
+
+No existing [V] tag was downgraded: every [V] tag whose source was fetched in this pass agreed with
+the text read. No correction contradicts a reviewer finding or a resolved log row (neither reviewer
+treated the affricate status), so the Disagreement log is unchanged.

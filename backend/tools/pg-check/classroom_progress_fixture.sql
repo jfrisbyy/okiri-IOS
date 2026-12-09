@@ -87,6 +87,10 @@ insert into public.classroom_activity_ledger (
   (:'class_b', :'student', :'b_grant', '25000000-0000-4000-8000-000000000105', '25000000-0000-4000-8000-000000000205',
    :'b_assignment', 'fr', 'synthetic-item', 'interpretive', true, true, 1, true, 400, :'date_from', :'date_from');
 
+insert into public.events (user_id, install_id, session_id, event_name, properties, client_ts)
+values (:'student', '25000000-0000-4000-8000-000000000301', 'synthetic_personal',
+  'lesson_complete', '{"targetLanguage":"fr","itemId":"synthetic-item","activeSeconds":999}', :'date_from');
+
 \if :{?seed_classroom_export}
 \else
 select pg_temp.expect(
@@ -116,7 +120,7 @@ select pg_temp.expect(
   and :'snapshot'::jsonb #>> '{activity,0,activeSeconds}' = '80'
   and :'snapshot'::jsonb #>> '{activity,0,completions}' = '1'
   and :'snapshot'::jsonb #>> '{activity,0,attempts}' = '4',
-  'A snapshot includes group and student assignments, first grades, and unassigned time; B time is excluded'
+  'A snapshot includes group and student assignments, first grades, and unassigned time, excluding B and Personal time'
 );
 select pg_temp.expect(
   public.resolve_classroom_progress_grant(:'coteacher', :'class_a', null, true, false, false, :'view_at') ->> 'role' = 'co_teacher'
@@ -242,6 +246,19 @@ update public.classrooms set lifecycle_state = 'archived' where id = :'class_a';
 select pg_temp.expect(
   public.resolve_classroom_progress_grant(:'teacher', :'class_a', null, true, true, true, :'view_at') is null,
   'An early archived class cannot be read during term'
+);
+select pg_temp.expect(
+  public.read_classroom_progress_snapshot(
+    :'class_b', 'fr', array[:'student'::uuid], '{}'::jsonb, :'date_from', :'date_until', :'view_at'
+  ) #>> '{activity,0,activeSeconds}' = '400',
+  'The same learner retains independently credited B time after A revocation and archive'
+);
+reset role;
+select pg_temp.expect(
+  (select count(*) = 1 and min((properties->>'activeSeconds')::integer) = 999
+    from public.events where user_id = :'student' and target_language = 'fr'
+      and properties->>'itemId' = 'synthetic-item'),
+  'Class reads, exports, revocation and archive preserve the same Personal event'
 );
 \endif
 commit;

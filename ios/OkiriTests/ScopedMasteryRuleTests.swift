@@ -1,0 +1,96 @@
+import Foundation
+import Testing
+@testable import Okiri
+
+@MainActor
+struct ScopedMasteryRuleTests {
+    private let now = EngineFixtures.now
+
+    @Test func anAuthorizedAnswerUsesItsTargetAndOriginalDay() throws {
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        let id = "present-er-verbs"
+        store.foundationContent = EngineFixtures.syntheticContent(for: [id])
+        store.concepts = [EngineFixtures.mastered(id)]
+        store.recordConceptAnswer(conceptId: id, correct: true, evidence: [.recognition, .recall], now: now,
+                                  originalDayKey: "2027-01-10")
+        #expect(store.masteryNeeds(id) == [.productive, .anotherDay])
+        #expect(store.switchTargetLanguage(to: "es", now: now))
+        #expect(store.concept(id)?.proof.isEmpty == true)
+
+        let later = now.addingTimeInterval(EngineFixtures.day)
+        let remaining = store.recordAuthorizedPersonalConceptAnswer(
+            conceptId: id, correct: true, weight: 1, evidence: [.recognition],
+            targetLanguageCode: "fr", occurredAt: later, originalDayKey: "2027-01-11"
+        )
+        #expect(remaining == [.productive])
+        #expect(store.concept(id)?.proof.isEmpty == true)
+
+        let ungraded = store.recordAuthorizedPersonalConceptAnswer(
+            conceptId: id, correct: nil, weight: 1, evidence: [.productive],
+            targetLanguageCode: "fr", occurredAt: later, originalDayKey: "2027-01-11"
+        )
+        #expect(ungraded == [.productive])
+        #expect(store.switchTargetLanguage(to: "fr", now: later))
+        let french = try #require(store.concept(id))
+        #expect(french.proof.recognitionDays == ["2027-01-10", "2027-01-11"])
+        #expect(french.proof.productiveDays.isEmpty)
+        #expect(french.lastQualifyingEvidenceAt == later)
+    }
+
+    @Test func recognitionOnlyNeedsTwoRecognitionDaysAndTheEarnLine() {
+        let id = "recognition-only-fixture"
+        var concept = EngineFixtures.mastered(id)
+        concept.productive = false
+        concept.proof.record([.recognition], dayKey: "2027-01-10")
+        concept.proof.record([.recall, .productive], dayKey: "2027-01-11")
+        #expect(MasteryRule.needs(concept) == [.anotherDay])
+        concept.proof.record([.recognition], dayKey: "2027-01-11")
+        #expect(concept.isProvenMastered)
+        concept.alpha = 1
+        #expect(MasteryRule.needs(concept) == [.estimate])
+    }
+
+    @Test func aRetryAndAProvisionalAnswerCannotSetIndependentRecency() throws {
+        let id = "present-er-verbs"
+        var gap = EngineFixtures.gap("synthetic-grammar-gap", concept: id)
+        gap.lemmaId = 13
+        gap.frequencyBand = 1
+        let store = EngineFixtures.store(concepts: [EngineFixtures.mastered(id)], gaps: [gap])
+        store.foundationContent = EngineFixtures.syntheticContent(for: [])
+        store.recordAnswer(gapId: gap.id, correct: true, format: .translation, firstTry: false,
+                           isCheckIn: false, now: now)
+        let afterRetry = try #require(store.concept(id))
+        #expect(afterRetry.proof.isEmpty)
+        #expect(afterRetry.lastQualifyingEvidenceAt == nil)
+        #expect(afterRetry.alpha > 9)
+        #expect(afterRetry.testedObservations == 8)
+        #expect(store.vocabularyModel.trackedCount == 0)
+        store.recordGradedAnswer(gapId: gap.id, grade: .hard, format: .translation,
+                                 isCheckIn: false, now: now, firstTry: false)
+        #expect(store.concept(id)?.proof.isEmpty == true)
+        #expect(store.vocabularyModel.trackedCount == 0)
+
+        store.concepts[0].isProvisional = true
+        store.recordAnswer(gapId: gap.id, correct: true, format: .translation, firstTry: true,
+                           isCheckIn: true, now: now)
+        let provisional = try #require(store.concept(id))
+        #expect(provisional.isProvisional)
+        #expect(provisional.lastQualifyingEvidenceAt == nil)
+    }
+
+    @Test func mergingTheSameConceptPreservesProofAndAnEarnedStampWithoutAddingCounts() {
+        var account = EngineFixtures.mastered("synthetic-concept")
+        account.applyMasteryAnswer(correct: true, weight: 1, isCheckIn: false, untested: false,
+                                   evidence: [.recognition], at: now, dayKey: "2027-01-10")
+        var device = EngineFixtures.mastered(account.id)
+        let later = now.addingTimeInterval(EngineFixtures.day)
+        device.applyMasteryAnswer(correct: true, weight: 1, isCheckIn: false, untested: false,
+                                  evidence: [.recall, .productive], at: later, dayKey: "2027-01-11")
+        let merged = account.mergingEvidence(from: device)
+        #expect(merged.isProvenMastered)
+        #expect(merged.provenAt == later)
+        #expect(merged.lastQualifyingEvidenceAt == later)
+        #expect(merged.testedObservations == device.testedObservations)
+        #expect(merged.mergingEvidence(from: device) == merged)
+    }
+}

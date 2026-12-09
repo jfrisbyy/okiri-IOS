@@ -928,7 +928,7 @@ final class AppStore {
     /// pay for the `Tuning.minObservations` floor (talkmedia-11-3, the engine-9-3 rule).
     ///
     /// `evidence` (D6, `MasteryRule`): the kinds of proof a CORRECT, tested answer
-    /// shows — recognition, recall, a productive use — booked on today's day key in
+    /// shows — recognition, recall, a productive use — booked on its original day in
     /// the concept's proof ledger. Untested evidence and misses never write proof, and
     /// evidence with no kinds (a swipe, a watched clip) proves nothing. When the
     /// concept crosses into mastery under the rule its `provenAt` is stamped, and a
@@ -936,49 +936,14 @@ final class AppStore {
     /// came from (lesson, feed card, scene).
     func recordConceptAnswer(conceptId: String?, correct: Bool, weight: Double = 1,
                              isCheckIn: Bool = false, untested: Bool = false,
-                             evidence: Set<MasteryEvidenceKind> = [], now: Date = Date()) {
-        guard let conceptId, weight > 0,
+                             evidence: Set<MasteryEvidenceKind> = [], now: Date = Date(),
+                             originalDayKey: String? = nil) {
+        guard let conceptId, weight.isFinite, weight > 0,
               let idx = concepts.firstIndex(where: { $0.id == conceptId }) else { return }
         var concept = concepts[idx]
-        let wasMastered = concept.state == .mastered
-        let wasProvenMastered = concept.isProvenMastered
-        let lambda = Tuning.evidenceRecency
-        concept.alpha = 1 + (concept.alpha - 1) * lambda
-        concept.beta = 1 + (concept.beta - 1) * lambda
-        let applied = (isCheckIn && !correct) ? weight * Tuning.checkInMissWeight : weight
-        if correct { concept.alpha += applied } else { concept.beta += applied }
-        concept.observationCount += weight
-        if untested { concept.inferredObservations += weight }
-        concept.lastTestedAt = now
-        if correct && !untested && !evidence.isEmpty {
-            concept.proof.record(evidence, dayKey: dayKey(now))
-        }
-        // Wave 2 hysteresis: mastery the rule counted is held until it really slips.
-        concept.settleMasteryHold(wasMastered: wasProvenMastered, graded: !untested, now: now)
-        if !wasMastered && concept.state == .mastered {
-            // Newly mastered through practice: verify it in a week.
-            concept.isProvisional = false
-            concept.provisionalPasses = 0
-            concept.checkInIntervalDays = Tuning.checkInInitialDays
-            concept.nextCheckInAt = now.addingTimeInterval(Tuning.checkInInitialDays * 86_400)
-            concept.stallAttempts = 0
-            concept.lapsedAt = nil
-        } else if wasMastered && concept.state != .mastered {
-            // Lost mastery: it is real evidence now, not a seed, and the schedule
-            // restarts when it is earned again. Mastery that PRACTICE had earned is
-            // marked lapsed so the selector re-teaches it (engine-8-3): one missed
-            // check-in at `Tuning.checkInMissWeight` is enough to drop the engine's
-            // belief, and nothing else brings the ranker back to it. (What the learner
-            // sees does not move with it: the rule's hysteresis holds their mastery
-            // until it really slips, `Concept.settleMasteryHold`.) A failed
-            // placement seed is not marked: it was a guess, and its own Foundation
-            // items open up for teaching (B7/B9).
-            if !concept.isProvisional { concept.lapsedAt = now }
-            concept.isProvisional = false
-            concept.provisionalPasses = 0
-            concept.nextCheckInAt = nil
-            concept.checkInIntervalDays = nil
-        }
+        concept.applyMasteryAnswer(correct: correct, weight: weight, isCheckIn: isCheckIn,
+                                   untested: untested, evidence: evidence, at: now,
+                                   dayKey: originalDayKey ?? dayKey(now))
         commitConcept(concept, at: idx, now: now)
         // Whatever surface produced this evidence (lesson, probe, placement retake,
         // Speak, Converse), the concept is now observed — so it leaves the frontier
@@ -987,6 +952,40 @@ final class AppStore {
         // the plan forever with an empty spine and could never become a lesson target
         // (engine-5-1). The first evidence therefore opens the skill's material too.
         seedConceptContentIfNeeded(conceptId, now: now)
+    }
+
+    /// Apply a grade after intake has authorized the learner and personal scope.
+    /// A missing grade exposes what is still required without changing the estimate or proof.
+    /// Intake saves this mutation together with its receipt.
+    @discardableResult
+    func recordAuthorizedPersonalConceptAnswer(conceptId: String, correct: Bool?, weight: Double,
+                                               evidence: Set<MasteryEvidenceKind>,
+                                               targetLanguageCode: String, occurredAt: Date,
+                                               originalDayKey: String? = nil) -> [MasteryRequirement]? {
+        let code = targetLanguageCode.trimmingCharacters(in: .whitespaces).lowercased()
+        guard isLearning(code) else { return nil }
+        let day = originalDayKey ?? dayKey(occurredAt)
+        if code == activeLanguageCode {
+            if let correct {
+                recordConceptAnswer(conceptId: conceptId, correct: correct, weight: weight,
+                                    evidence: evidence, now: occurredAt, originalDayKey: day)
+            }
+            return concept(conceptId).map(MasteryRule.needs)
+        }
+        guard var record = parkedLanguageRecords[code] else { return nil }
+        var parkedConcepts = ConceptTaxonomy.refreshed(record.concepts ?? [])
+        guard let idx = parkedConcepts.firstIndex(where: { $0.id == conceptId }) else { return nil }
+        if let correct, weight.isFinite, weight > 0 {
+            parkedConcepts[idx].applyMasteryAnswer(correct: correct, weight: weight, isCheckIn: false,
+                                                  untested: false, evidence: evidence, at: occurredAt, dayKey: day)
+            if parkedConcepts[idx].provenAt == nil && parkedConcepts[idx].isProvenMastered {
+                parkedConcepts[idx].provenAt = occurredAt
+            }
+            record.concepts = parkedConcepts
+            parkedLanguageRecords[code] = record
+            learnerLanguagesDirty = true
+        }
+        return MasteryRule.needs(parkedConcepts[idx])
     }
 
     /// Store an updated concept. The first time the rule counts it mastered
@@ -1573,8 +1572,11 @@ final class AppStore {
     /// `format` is how the item was asked: it decides the proof the answer shows
     /// (`Tuning.masteryEvidence`, D6). Nil — a self-judged swipe, or a caller that
     /// does not know — books concept evidence but proves nothing.
+    /// A correct retry keeps its review grade and can move the concept estimate.
+    /// It cannot qualify as independent proof, a vocabulary sample or a passed check-in.
     func recordReview(gapId: String, correct: Bool, grade: ReviewGrade? = nil, conceptWeight: Double = 1,
-                      isCheckIn: Bool? = nil, format: AnswerFormat? = nil, now: Date = Date()) {
+                      isCheckIn: Bool? = nil, format: AnswerFormat? = nil, now: Date = Date(),
+                      independentAnswer: Bool = true) {
         guard let idx = gaps.firstIndex(where: { $0.id == gapId }) else { return }
         var gap = gaps[idx]
         let g = grade ?? (correct ? .good : .again)
@@ -1615,7 +1617,10 @@ final class AppStore {
             gap.masteredAt = nil
         }
         gaps[idx] = gap
-        recordGapVocabularyEvidence(gap, correct: correct, format: format, now: now)   // FE-6
+        let assistedSuccess = correct && !independentAnswer
+        if !assistedSuccess {
+            recordGapVocabularyEvidence(gap, correct: correct, format: format, now: now)
+        }
         // Concept mastery moves only when the concept is actually re-tested here
         // (no timer-based decay) — weight scales slightly with item difficulty.
         let weight: Double
@@ -1625,8 +1630,9 @@ final class AppStore {
         case .okay: weight = 1.0
         }
         recordConceptAnswer(conceptId: gap.conceptId, correct: correct, weight: weight * conceptWeight,
-                            isCheckIn: checkIn, evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now)
-        if checkIn, let cid = gap.conceptId {
+                            isCheckIn: checkIn, untested: assistedSuccess,
+                            evidence: format.map(Tuning.masteryEvidence(for:)) ?? [], now: now)
+        if checkIn, !assistedSuccess, let cid = gap.conceptId {
             recordCheckIn(conceptId: cid, passed: correct, now: now)
         }
         save()
@@ -1642,7 +1648,8 @@ final class AppStore {
         let grade = Tuning.gradeMapping(format: format, correct: correct, firstTry: firstTry)
         let weight = Tuning.formatEvidenceWeight(format) * conceptWeight
         recordReview(gapId: gapId, correct: correct, grade: grade, conceptWeight: weight,
-                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now)
+                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now,
+                     independentAnswer: firstTry)
     }
 
     /// The check-in role an answer in this format is allowed to carry. A format that
@@ -2980,10 +2987,12 @@ extension AppStore {
     /// weight, exactly as `recordAnswer` does for a format-derived grade. `.again`
     /// is a miss; every other grade is a correct answer.
     func recordGradedAnswer(gapId: String, grade: ReviewGrade, format: AnswerFormat,
-                            conceptWeight: Double = 1, isCheckIn: Bool? = nil, now: Date = Date()) {
+                            conceptWeight: Double = 1, isCheckIn: Bool? = nil, now: Date = Date(),
+                            firstTry: Bool = true) {
         let weight = Tuning.formatEvidenceWeight(format) * conceptWeight
         recordReview(gapId: gapId, correct: grade != .again, grade: grade, conceptWeight: weight,
-                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now)
+                     isCheckIn: Self.checkInRole(isCheckIn, format: format), format: format, now: now,
+                     independentAnswer: firstTry)
     }
 }
 

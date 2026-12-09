@@ -26,17 +26,18 @@ nonisolated struct WorkspaceGrant: Equatable, Sendable {
         case teen
     }
 
-    enum Role: Sendable {
+    enum Role: String, Codable, Sendable {
         case learner
         case student
         case teacher
-        case coTeacher
+        case coTeacher = "co_teacher"
         case substitute
     }
 
     let origin: WorkspaceOrigin
     let ageTier: AgeTier
     let role: Role
+    let grantID: UUID?
     let policyRevision: String
     let expiresAt: Date
 }
@@ -44,6 +45,8 @@ nonisolated struct WorkspaceGrant: Equatable, Sendable {
 nonisolated struct WorkspaceActionOrigin: Codable, Equatable, Sendable {
     let origin: WorkspaceOrigin
     let operationID: UUID
+    let role: WorkspaceGrant.Role
+    let grantID: UUID?
 }
 
 /// The selector owns this state. A restored route follows the same request
@@ -66,9 +69,9 @@ nonisolated struct WorkspaceContext {
               response.expiresAt > now else { return false }
         switch response.origin.workspace {
         case .personal:
-            guard response.ageTier == .adult, response.role == .learner else { return false }
+            guard response.ageTier == .adult, response.role == .learner, response.grantID == nil else { return false }
         case .classroom:
-            guard response.role != .learner else { return false }
+            guard response.role != .learner, response.grantID != nil else { return false }
         }
         grant = response
         return true
@@ -86,8 +89,8 @@ nonisolated struct WorkspaceContext {
     }
 
     func actionOrigin(for completed: WorkspaceRequest, operationID: UUID, now: Date) -> WorkspaceActionOrigin? {
-        guard permitsResult(for: completed, now: now) else { return nil }
-        return WorkspaceActionOrigin(origin: completed.origin, operationID: operationID)
+        guard let grant = currentGrant(for: completed, now: now) else { return nil }
+        return WorkspaceActionOrigin(origin: grant.origin, operationID: operationID, role: grant.role, grantID: grant.grantID)
     }
 
     mutating func invalidate(_ origin: WorkspaceOrigin) {

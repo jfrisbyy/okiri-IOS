@@ -1,6 +1,6 @@
 -- Class grants and read-only workspace discovery. Session 10 owns class lifecycle
--- and joins; its schema can add the FK to class_id once 0050 has run. A class ID
--- without a valid row in school.roster_class_lifecycle is unusable.
+-- and joins. The canonical order is 0048 organizations, 0049 classrooms, then 0050
+-- grants. Without 0049, the lifecycle projection stays empty for independent checks.
 begin;
 
 create table if not exists school.class_memberships (
@@ -33,6 +33,28 @@ create table if not exists school.support_class_grants (
   check (isfinite(valid_from) and isfinite(valid_until) and valid_until > valid_from)
 );
 create index if not exists school_support_class_grants_actor_idx on school.support_class_grants (actor_id, class_id, org_id);
+
+-- Preserve the empty 0048 projection on a roster-only branch. In the combined
+-- chain, admit adult-app classes from the S10 table and exclude in-progress archives.
+do $$
+begin
+  if to_regclass('public.classrooms') is not null then
+    create or replace view school.roster_class_lifecycle as
+    select c.id as class_id, c.organization_id as org_id, c.target_language,
+           case when c.lifecycle_state = 'archiving' then 'reconciling' else c.lifecycle_state end as status,
+           c.term_starts_at as term_start, c.term_ends_at as term_end, c.policy_revision::text as policy_revision
+    from public.classrooms c
+    join school.orgs o on o.id = c.organization_id and o.kind = 'school'
+    where c.grade in ('higher_ed', 'adult_programme')
+      and c.lifecycle_effective_at <= statement_timestamp();
+
+    alter table school.class_memberships
+      add constraint school_class_memberships_class_fk foreign key (class_id) references public.classrooms (id);
+    alter table school.support_class_grants
+      add constraint school_support_class_grants_class_fk foreign key (class_id) references public.classrooms (id);
+  end if;
+end;
+$$;
 
 alter table school.class_memberships enable row level security;
 alter table school.support_class_grants enable row level security;

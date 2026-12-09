@@ -2020,6 +2020,8 @@ nonisolated extension Tuning {
     static let packFunction: String = "lessons"
     /// A track or pack request that has not answered by now is dropped (no pack this time).
     static let packRequestTimeoutSeconds: Double = 8
+    /// Seconds a reviewed source-analysis request (`lessons` `op: "reviewedScript"`) may take before the cue shows no reviewed analysis.
+    static let reviewedScriptRequestTimeout: TimeInterval = 8
     /// The track is asked again at most this often per language (the shelf refills from what it has).
     static let packRefreshMinIntervalSeconds: Double = 600
     /// Graded checks on pack words (recall or recognition) offered to the planner per compose.

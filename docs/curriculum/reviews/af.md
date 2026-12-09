@@ -15,6 +15,7 @@ evidence_sources_fetched: 16
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 29
 evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four Afrikaans curriculum files (`docs/curriculum/af.md`,
@@ -142,3 +143,15 @@ Counts in the gate block: 16 of the 17 pages above were fetched (rows 3, 7, 14 g
 | 2 | notes | `diminutives` Form (downgrade) | "Plural of a diminutive is *-s*" covered by the blanket `[V, secondary: WP ...]` | `[I: the WP page says nothing about the plural of diminutives]` | Wikipedia, Afrikaans grammar (diminutive section read; no plural rule) |
 
 Open points left as they are: the Kaaps dictionary launch month ("April 2026") could not be checked (the UWC page is dated 5 June 2026 and does not give the month; the IOL article was unreachable); the title "Woordeboek/Wordbook/Dictionary" and the Heal the Hood link to the 2026 dictionary are not on the UWC page (Heal the Hood is on the 2021 LitNet release); the *pers* / *pêrs* spelling stays an owner call (A6, log row 1).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (31 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-af-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 11 | `notes/af.md:69` | [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_gra… | hold | Afrikaans grammar raw: '-ng and a stressed vowel get -tjie, e.g. ringetjie, dingetjie' |
+| 14 | `notes/af.md:408` | [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_gra… | hold | raw: *opgestaan*, -ge- between the two parts |
+| 22 | `notes/af.md:485` | [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_gra… | hold | raw: dummy pronouns with natural phenomena, *Dit reën* |
+| 26 | `notes/af.md:690` | [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_gra… | hold | raw: preposition + wie for a personal antecedent, waar + preposition otherwise; waarmee, waarin |
+| 30 | `frequency/af.md:59` | [V UD Afrikaans-AfriBooms, universaldependencies.org/treeban… | hold | UD af_afribooms page: public government documents; Afrikaans section of the NCHLT Annotated Text Corpora |

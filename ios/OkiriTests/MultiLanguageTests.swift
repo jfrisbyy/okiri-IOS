@@ -184,6 +184,10 @@ struct MultiLanguageTests {
         #expect(unopenedSpanish.comprehension?.level == nil && unopenedSpanish.comprehension?.tolerance == 0)
         #expect(unopenedSpanish.vocabulary?.trackedKnown[lemma] == nil)
         #expect(spanishFeed.flowZone(for: card) == .hard)
+        let initialTaste = s.feedTaste
+        spanishFeed.record(.liked, for: card, now: now)
+        spanishFeed.setStretch(true)
+        #expect(s.feedTaste == initialTaste)
 
         #expect(s.switchTargetLanguage(to: spanish.code, now: now))
         #expect(frenchFeed.flowZone(for: card) == .hard, "the old activation's memoized French evidence is stale")

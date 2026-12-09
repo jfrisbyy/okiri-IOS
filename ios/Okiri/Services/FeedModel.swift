@@ -1176,6 +1176,7 @@ final class FeedModel {
     }
 
     private func markUsefulExposure(_ item: FeedItem, now: Date) {
+        guard readsActiveLearningTarget else { return }
         var taste = store.feedTaste
         taste.markSeen(item.id)
         if case .levelUp(let level)? = item.progress?.moment { taste.levelBaseline = level }
@@ -1292,7 +1293,7 @@ final class FeedModel {
     /// the session layer) and persist it. FE-9: where the card sat for the learner
     /// (its comprehension zone) decides how much a skip says about taste.
     func record(_ signal: FeedSignal, for item: FeedItem, now: Date = Date()) {
-        guard followScope.activationID == store.feedActivationID else { return }
+        guard readsActiveLearningTarget else { return }
         var taste = store.feedTaste
         let features = tasteFeatures(for: item)
         let fit = item.kind.isContent ? TasteFitClass(zone: zones.zone(for: item)) : .unknown
@@ -1770,7 +1771,7 @@ final class FeedModel {
     /// Turn a card kind off or on. Upcoming cards of a hidden kind leave the feed.
     /// The Today card cannot be hidden.
     func setHidden(_ kind: FeedKind, _ hidden: Bool) {
-        guard followScope.activationID == store.feedActivationID, kind.isHideable else { return }
+        guard readsActiveLearningTarget, kind.isHideable else { return }
         var taste = store.feedTaste
         taste.markExplicitFeedPreference()
         if hidden { taste.hiddenKinds.insert(kind) } else { taste.hiddenKinds.remove(kind) }
@@ -1783,7 +1784,7 @@ final class FeedModel {
     var stretch: Bool { store.feedTaste.stretch }
 
     func setStretch(_ on: Bool) {
-        guard followScope.activationID == store.feedActivationID else { return }
+        guard readsActiveLearningTarget else { return }
         var taste = store.feedTaste
         taste.markExplicitFeedPreference()
         taste.stretch = on
@@ -1796,7 +1797,7 @@ final class FeedModel {
 
     /// Forget what the feed learned (settings stay).
     func resetTaste(now: Date = Date()) {
-        guard followScope.activationID == store.feedActivationID else { return }
+        guard readsActiveLearningTarget else { return }
         var taste = store.feedTaste
         taste.reset()
         store.feedTaste = taste
@@ -1942,8 +1943,6 @@ nonisolated struct FeedComposeInputs: Sendable {
     var dayKey: String? = nil
 }
 
-/// The queue owner resolves eligibility for the selected personal feed before peeking.
-/// Composition validates the target and activation and still applies card eligibility.
 extension FeedModel {
     private var lastShownIndex: Int {
         items.lastIndex { shownItemIDs.contains($0.id) } ?? -1

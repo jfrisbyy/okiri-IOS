@@ -227,6 +227,40 @@ nonisolated enum SayItGrader {
 // MARK: - Store-reading builders
 
 extension AppStore {
+    /// A clean, displayed assistance occurrence is a practice signal. Matching against the
+    /// original saved card keeps a different expression in the same skill from resolving it.
+    func pendingSpeakPractice(at now: Date) -> [(origin: SpeakEvidenceOrigin, conceptID: String, gap: GapItem?)] {
+        let receipts = activePackSpeakReceipts.filter { $0.origin.occurredAt <= now }
+        var retrieved: [String: Date] = [:]
+        for receipt in receipts {
+            for link in receipt.independentLibraryMatches where eligibleJournalCard(for: link) != nil {
+                let at = receipt.origin.occurredAt
+                retrieved[link.gapID] = max(retrieved[link.gapID] ?? at, at)
+            }
+        }
+        var needs: [(SpeakEvidenceOrigin, String, GapItem?)] = []
+        let today = dayKey(now)
+        for receipt in receipts {
+            for occurrence in receipt.blockedMatches ?? [] where occurrence.failed == [.g11Assisted] {
+                let skill = occurrence.conceptId
+                let links = (receipt.origin.libraryMatches ?? []).filter { $0.conceptId == skill && $0.range == occurrence.range }
+                if links.isEmpty {
+                    if let concept = concept(skill),
+                       !concept.proof.recallDays.contains(where: { $0 > receipt.origin.dayKey && $0 <= today }) {
+                        needs.append((receipt.origin, skill, nil))
+                    }
+                }
+                for link in links {
+                    guard let gap = eligibleJournalCard(for: link),
+                          (gap.lastIndependentRecallAt ?? .distantPast) < receipt.origin.occurredAt,
+                          (retrieved[gap.id] ?? .distantPast) < receipt.origin.occurredAt else { continue }
+                    needs.append((receipt.origin, skill, gap))
+                }
+            }
+        }
+        return needs
+    }
+
     /// The proving candidates: teachable concepts that count toward the level, at or
     /// below the displayed level's band, that some answer has already touched.
     func feedProvingCandidates(now: Date = Date()) -> [FeedProvingCandidate] {
@@ -260,8 +294,33 @@ extension AppStore {
                           rng: inout LessonRandom) -> [FeedItem] {
         guard limit > 0, currentTargetLanguage.code == language.code else { return [] }
         let day = dayKey(now)
+        var due: [String: (gap: GapItem, origin: SpeakEvidenceOrigin)] = [:]
+        let needs = language.readiness.offersConceptCards ? pendingSpeakPractice(at: now) : []
+        for need in needs {
+            guard let gap = need.gap, gap.nextReviewAt <= now, !gap.isProbe, !gap.needsTranslation,
+                  LessonScheduler.isProducible(gap), !gap.englishTranslation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  let skill = concept(need.conceptID), skill.productive, !skill.isProvisional,
+                  skill.cefrLevel.order <= certifiedLevel.order,
+                  skill.proof.recognitionDays.contains(where: { $0 < day }),
+                  due[gap.id].map({ $0.origin.occurredAt >= need.origin.occurredAt }) != true else { continue }
+            due[gap.id] = (gap, need.origin)
+        }
+        let ordered = due.values.map(\.gap).sorted { ($0.nextReviewAt, $0.id) < ($1.nextReviewAt, $1.id) }
+        var exactByConcept: [String: [GapItem]] = [:]
+        for gap in ordered {
+            if let skill = gap.conceptId { exactByConcept[skill, default: []].append(gap) }
+        }
+        var remaining = Set(exactByConcept.keys)
         var queues: [(FeedProvingTarget, [GapItem])] = targets.map { target in
-            (target, FeedPractice.microCandidates(gaps(forConcept: target.conceptId), conceptId: target.conceptId, now: now))
+            if let exact = exactByConcept[target.conceptId] {
+                remaining.remove(target.conceptId)
+                return (target, exact)
+            }
+            return (target, FeedPractice.microCandidates(gaps(forConcept: target.conceptId), conceptId: target.conceptId, now: now))
+        }
+        // An individually owed expression can still be due after the wider skill has enough proof.
+        for id in remaining.sorted() {
+            queues.append((FeedProvingTarget(conceptId: id, requirement: .recall, needs: [.recall]), exactByConcept[id] ?? []))
         }
         var out: [FeedItem] = []
         var progressed = true
@@ -270,12 +329,14 @@ extension AppStore {
             for index in queues.indices where out.count < limit {
                 while let gap = queues[index].1.first {
                     queues[index].1.removeFirst()
-                    guard let prompt = FeedProving.recallPrompt(for: gap, rng: &rng) else { continue }
+                    guard var prompt = FeedProving.recallPrompt(for: gap, rng: &rng) else { continue }
+                    prompt.practiceOrigin = due[gap.id]?.origin
                     let target = queues[index].0
                     let concept = concept(target.conceptId)
+                    let tag = prompt.practiceOrigin == nil ? target.tag : FeedProvingTag(conceptId: target.conceptId, requirement: .recall)
                     out.append(FeedProving.recallCheckItem(prompt, title: concept?.name ?? gap.frenchWord,
                                                            level: concept?.cefrLevel, dayKey: day,
-                                                           tag: target.tag, language: language,
+                                                           tag: tag, language: language,
                                                            refresher: target.isRefresher))
                     progressed = true
                     break

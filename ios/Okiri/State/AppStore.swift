@@ -318,6 +318,8 @@ final class AppStore {
     /// use (nil = not read yet). Device-only, written through on each booking.
     @ObservationIgnored fileprivate var speakEvidenceLedgersStore: LanguageKeyed<SpeakEvidenceLedger>? = nil
     /// Idempotency receipts encoded with the corresponding local concept record.
+    /// Current reviewed edition for each target. A withdrawn edition resolves to nil.
+    @ObservationIgnored var speakPackInventory: ((String) -> SpeakEvidencePack?)?
     @ObservationIgnored private var speakEvidenceReceipts = LanguageKeyed<[SpeakEvidenceReceipt]>()
 
     // MARK: - First open stored state (wave 5; edit only inside this block)
@@ -1639,6 +1641,10 @@ final class AppStore {
 
         gap.fsrs = FSRS.review(state: gap.fsrs, grade: g, now: now)
         gap.lastReviewedAt = now
+        if correct, independentAnswer, gap.reviewedSense != nil, let format,
+           Tuning.masteryEvidence(for: format).contains(.recall) {
+            gap.lastIndependentRecallAt = max(gap.lastIndependentRecallAt ?? now, now)
+        }
         gap.nextReviewAt = gap.fsrs?.dueAt ?? now.addingTimeInterval(86_400)
         gap.reviewCount += 1
         // Pass 2: any answered item is a learning action, so the day counts toward
@@ -2472,6 +2478,7 @@ final class AppStore {
             try? libraryMediaReturns.removePersonalRequests(learnerID: context.learnerID)
         }
         invalidateLearnerActivation()
+        speakPackInventory = nil   // learning loop: the reviewed edition is re-installed for the next record
         saveTask?.cancel()
         saveTask = nil
         // A background encode of the OLD record must never land after the wipe.
@@ -4989,6 +4996,13 @@ extension AppStore {
 
     var speakEvidenceLearner: SpeakEvidenceLearner {
         lastSignedInUserId.map(SpeakEvidenceLearner.account) ?? .guest(guestRecordId)
+    }
+
+    var activePackSpeakReceipts: [SpeakEvidenceReceipt] {
+        guard let pack = activeSpeakEvidencePack else { return [] }
+        return (speakEvidenceReceipts[activeLanguageCode] ?? []).filter {
+            $0.origin.learner == speakEvidenceLearner && $0.origin.scope == .personal && $0.origin.pack == pack
+        }
     }
 
     func speakEvidenceConcepts(for language: String) -> [Concept]? {

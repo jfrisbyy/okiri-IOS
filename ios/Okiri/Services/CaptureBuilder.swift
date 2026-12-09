@@ -31,6 +31,7 @@ nonisolated enum CaptureBuilder {
         }
         draft.frenchWord = selection.surfaceForm
         if let reviewed {
+            draft.conceptId = reviewed.conceptID
             draft.exampleSentence = reviewed.sense.examples.first?.text ?? ""
             draft.exampleTranslation = reviewed.sense.examples.first?.translation ?? ""
         }

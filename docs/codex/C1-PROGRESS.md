@@ -31,7 +31,7 @@
 - [x] ko — measured 4,355 lemmas and 4,390 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ko/BUILD-REPORT.md)
 - [x] zh — measured 297,111 lemmas and 297,111 form–lemma rows. [Report](../../backend/tools/lexicon/languages/zh/BUILD-REPORT.md)
 - [x] hi — measured 8,201 lemmas and 12,396 form–lemma rows. [Report](../../backend/tools/lexicon/languages/hi/BUILD-REPORT.md)
-- [BLOCKED] ar — inspected all 913,400 MASC rows. Exact Egyptian segment decisions and morphology are missing.
+- [BLOCKED] ar — Pinned multi-dialect MASC transcript CSVs contain no approved Egyptian/MSA segment classification. The required dialect decision and compatible morphology have no archived input. Mixed Arabic cannot be labeled an Egyptian teaching lexicon. Inspected rows: {'dev': 19521, 'test': 18006, 'train': 875873}.
 - [ ] ms source, grant, mapping, measurement.
 - [ ] vi source, grant, mapping, measurement.
 - [ ] tl source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for ar.
+Publish checked report for ms.
 
 ## Commits
 

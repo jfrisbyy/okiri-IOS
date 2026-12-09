@@ -16,6 +16,11 @@ extension LanguagePlumbingTests {
         #expect(fixture.span.reference.textRevision == "synthetic-r1")
         #expect(fixture.cue.text[range].utf16.elementsEqual(fixture.expectedText.utf16))
         #expect(SourceTextSpan(range: range, in: fixture.cue) == fixture.span)
+        #expect(fixture.span.characterRange(in: fixture.cue) == 3..<5)
+        #expect(SourceTextSpan(characterRange: 3..<5, in: fixture.cue) == fixture.span)
+        for bounds in [-1..<1, 3..<3, 3..<Int.max] {
+            #expect(SourceTextSpan(characterRange: bounds, in: fixture.cue) == nil)
+        }
         let wire = try JSONEncoder().encode(fixture.span)
         #expect(try JSONDecoder().decode(SourceTextSpan.self, from: wire) == fixture.span)
 
@@ -48,6 +53,7 @@ extension LanguagePlumbingTests {
         for reference in otherReferences {
             let otherCue = SourceTextCue(reference: reference, text: fixture.cue.text)
             #expect(fixture.span.range(in: otherCue) == nil)
+            #expect(fixture.span.characterRange(in: otherCue) == nil)
             let otherSpan = SourceTextSpan(reference: reference, start: fixture.span.start, end: fixture.span.end)
             let selected = try #require(otherSpan.text(in: otherCue))
             #expect(selected.utf16.elementsEqual(fixture.expectedText.utf16))

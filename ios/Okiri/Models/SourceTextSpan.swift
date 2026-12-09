@@ -61,6 +61,16 @@ nonisolated struct SourceTextSpan: Codable, Hashable, Sendable {
         guard self.range(in: cue) == range else { return nil }
     }
 
+    /// Bridges a host selection whose half-open bounds count Swift Characters.
+    init?(characterRange: Range<Int>, in cue: SourceTextCue) {
+        guard characterRange.lowerBound >= 0, !characterRange.isEmpty,
+              let lower = cue.text.index(cue.text.startIndex, offsetBy: characterRange.lowerBound,
+                                         limitedBy: cue.text.endIndex),
+              let upper = cue.text.index(lower, offsetBy: characterRange.count, limitedBy: cue.text.endIndex)
+        else { return nil }
+        self.init(range: lower..<upper, in: cue)
+    }
+
     /// Resolves only in the same target, item, cue, source language and text revision.
     func range(in cue: SourceTextCue) -> Range<String.Index>? {
         guard reference.isComplete, reference == cue.reference,
@@ -73,5 +83,12 @@ nonisolated struct SourceTextSpan: Codable, Hashable, Sendable {
     func text(in cue: SourceTextCue) -> Substring? {
         guard let range = range(in: cue) else { return nil }
         return cue.text[range]
+    }
+
+    /// Converts validated wire bounds to logical, half-open Character offsets for a host UI.
+    func characterRange(in cue: SourceTextCue) -> Range<Int>? {
+        guard let range = range(in: cue) else { return nil }
+        let lower = cue.text.distance(from: cue.text.startIndex, to: range.lowerBound)
+        return lower..<(lower + cue.text.distance(from: range.lowerBound, to: range.upperBound))
     }
 }

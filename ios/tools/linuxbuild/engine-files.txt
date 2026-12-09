@@ -186,3 +186,5 @@ Services/SourcePageService.swift    # wave 5 source pages: signed-out client of 
 Services/FeedModel+SourcePage.swift # wave 5 source pages: FeedModel's query, open signal and event, Follow from the page
 Services/VoiceRouting.swift           # task #41 TTS routing: router, shared-line key, SHA-256
 State/AppStore+VoiceRouting.swift     # task #41 the learner context the voice router reads
+Services/ContinuousPlacementEstimator.swift
+Services/ContinuousPlacementStore.swift

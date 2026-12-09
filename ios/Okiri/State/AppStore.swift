@@ -405,6 +405,7 @@ final class AppStore {
     /// written to UserDefaults. The headless driver and tests use that so the
     /// REAL engine runs on synthetic gaps/concepts without touching a device.
     private let persistence: UserDefaults?
+    private let continuousPlacement: ContinuousPlacementStore
     /// The content seeded gaps are refreshed against (engine-10-6): on launch, and
     /// whenever a cloud row is applied (store-11-4). The bundled file in the app;
     /// nil (the inline fallback) refreshes nothing. Tests inject a file.
@@ -437,6 +438,7 @@ final class AppStore {
     init(persistence: UserDefaults? = .standard,
          languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped) {
         self.persistence = persistence
+        self.continuousPlacement = ContinuousPlacementStore(defaults: persistence)
         self.languageRegistry = languageRegistry   // task #36
         load()
     }
@@ -2421,6 +2423,7 @@ final class AppStore {
     /// deliberate wipe (`resetProgress`) or another learner taking over the device
     /// removes them.
     private func resetAllState(discardCorruptBlobs: Bool) {
+        continuousPlacement.discard(learner: speakEvidenceLearner)
         invalidateLearnerActivation()
         saveTask?.cancel()
         saveTask = nil
@@ -4175,7 +4178,7 @@ extension AppStore {
     /// and while Home has any sheet or cover of its own up, so it waits for that
     /// to close rather than collide with it.
     var shouldAskPreferences: Bool {
-        hasCompletedAssessment && loadError == nil && !hasSetPreferences
+        (hasCompletedAssessment || hasStartedContinuousPlacement) && loadError == nil && !hasSetPreferences
             && !isInFoundation && !isLessonInProgress && !isHomePresenting
     }
 
@@ -4194,7 +4197,7 @@ extension AppStore {
     /// (`alreadyShowing`) a reconcile starting mid-placement does not pull Home in
     /// under the learner. A reconciled record that already placed ends it.
     func showsFirstRunPlacement(reconciling: Bool, alreadyShowing: Bool) -> Bool {
-        guard !hasCompletedAssessment, loadError == nil else { return false }
+        guard !hasCompletedAssessment, !hasStartedContinuousPlacement, loadError == nil else { return false }
         return alreadyShowing || !reconciling
     }
 }
@@ -4209,7 +4212,7 @@ extension AppStore {
 
     /// Onboarding has the two languages. A learner placed before pass 2 had no
     /// language step and only one pair ever existed, so a placed record counts.
-    var hasChosenLanguages: Bool { languagePair != nil || hasCompletedAssessment }
+    var hasChosenLanguages: Bool { languagePair != nil || hasCompletedAssessment || hasStartedContinuousPlacement }
 
     /// Store the onboarding choice. Returns false (and stores nothing) for a pair
     /// that is not on offer — a "Coming soon" language can never be saved.
@@ -4255,7 +4258,7 @@ extension AppStore {
     /// Offer "Take a placement test" or "Let Okiri figure it out": the learner has
     /// an account and has not placed yet.
     var needsPlacementChoice: Bool {
-        !isGuest && !hasCompletedAssessment && loadError == nil
+        !isGuest && !hasCompletedAssessment && !hasStartedContinuousPlacement && loadError == nil
     }
 
     private var bundledPlacementIdentity: PlacementPackIdentity? {
@@ -4318,12 +4321,135 @@ extension AppStore {
     func applyPlacementTest(_ result: PlacementResult, now: Date = Date()) {
         guard let activation = result.activation, isCurrentActivation(activation),
               result.isDeclaredBeginner || result.packIdentity != nil else { return }
-        applyPlacement(result, isFirstRun: !hasCompletedAssessment, now: now)
+        applyPlacement(result, isFirstRun: !hasCompletedAssessment && !hasStartedContinuousPlacement, now: now)
     }
 
-    /// "Let Okiri figure it out": the existing declared-beginner placement. The
-    /// learner starts in Foundation at A1 and the level then adapts from feed and
-    /// lesson answers. A learner already placed keeps their placement.
+    var hasStartedContinuousPlacement: Bool {
+        continuousPlacement.hasStarted(learner: speakEvidenceLearner, languageCode: activeLanguageCode)
+    }
+
+    /// Choose the no-test route without altering the existing placement or mastery record.
+    func startContinuousPlacement(now: Date = Date()) {
+        guard !hasCompletedAssessment, loadError == nil else { return }
+        if !hasStartedContinuousPlacement, placementInventory == nil, isInFoundation {
+            let starter = foundationSlice(conceptIds: FoundationSeeder.baseConceptIds,
+                                          excludedHeadwords: Set(gaps.map { FoundationSeeder.headwordKey($0.frenchWord) }),
+                                          existingIds: Set(gaps.map(\.id)), now: now)
+            if !starter.isEmpty {
+                gaps.append(contentsOf: starter)
+                save()
+                flush()
+            }
+        }
+        let variety = currentPlacementPackIdentity?.variety
+            ?? languageConfig(code: activeLanguageCode)?.allowedVarieties.first ?? ""
+        activateContinuousPlacement(variety: variety)
+        continuousPlacement.start(now: now)
+    }
+
+    private func activateContinuousPlacement(variety: String) {
+        continuousPlacement.activate(
+            ContinuousPlacementScope(learner: speakEvidenceLearner, workspace: .personal,
+                                     languageCode: activeLanguageCode, variety: variety),
+            epoch: learnerActivation.epoch
+        )
+    }
+
+    /// Existing Personal lesson entry point. Only exact authored, first-exposure
+    /// tasks supply a seed estimate. Generated and saved user material need
+    /// their own verified assessment inventory.
+    func beginContinuousLessonAttempt(
+        _ question: LessonQuestion, previouslyExposed: Bool, now: Date = Date()
+    ) -> ContinuousPlacementAttempt? {
+        guard hasStartedContinuousPlacement, !hasCompletedAssessment, loadError == nil,
+              !previouslyExposed, question.source == .local, !question.isRemedial,
+              let pack = currentPlacementPackIdentity,
+              let item = continuousLessonItem(question) else { return nil }
+        activateContinuousPlacement(variety: pack.variety)
+        continuousPlacement.start(now: now)
+        return continuousPlacement.begin(itemID: item.id, inventory: .init(pack: pack, items: [item]), now: now)
+    }
+
+    func recordContinuousLessonOutcome(
+        _ attempt: ContinuousPlacementAttempt, correct: Bool, assisted: Bool, now: Date = Date()
+    ) {
+        guard hasStartedContinuousPlacement, !hasCompletedAssessment, loadError == nil,
+              let pack = currentPlacementPackIdentity else { return }
+        activateContinuousPlacement(variety: pack.variety)
+        continuousPlacement.record(attempt, outcome: .graded(correct: correct, assisted: assisted),
+                                   inventory: .init(pack: pack, items: [attempt.capturedItem]), now: now)
+    }
+
+    /// A working estimate for Personal content selection. Callers can use the
+    /// individual reading and listening beliefs independently.
+    func continuousPlacementEstimate(now: Date = Date()) -> ContinuousPlacementEstimate? {
+        guard hasStartedContinuousPlacement, let pack = currentPlacementPackIdentity else { return nil }
+        activateContinuousPlacement(variety: pack.variety)
+        return continuousPlacement.estimate(pack: pack, now: now)
+    }
+
+    func continuousPlacementStartingPoint(now: Date = Date()) -> CEFRLevel? {
+        guard hasStartedContinuousPlacement, let pack = currentPlacementPackIdentity else { return nil }
+        activateContinuousPlacement(variety: pack.variety)
+        return continuousPlacement.startingPoint(pack: pack, now: now)
+    }
+
+    private func continuousLessonItem(_ question: LessonQuestion) -> ContinuousPlacementItem? {
+        let gap = question.gap
+        guard gap.sourceType == .foundation, gap.reviewCount == 0, gap.lastReviewedAt == nil,
+              !gaps.contains(where: { $0.id == gap.id && $0.reviewCount > 0 }),
+              let id = gap.contentItemId, let concept = gap.conceptId,
+              let level = gap.cefrLevel, gap.category == .vocabulary || gap.category == .grammar else { return nil }
+        if question.isProbe {
+            let probes = placementInventory == nil ? FoundationContentLoader.probes(for: concept)
+                : authorizedPlacementInput()?.probes[concept] ?? []
+            guard question.kind == .multipleChoice,
+                  let authored = probes.first(where: { $0.id == id && $0.isUsable }),
+                  authored.fr == gap.frenchWord, authored.en == question.correctAnswer,
+                  authored.ask == gap.probePrompt,
+                  Set(question.options) == Set(authored.options + [authored.en]),
+                  question.options.count == authored.options.count + 1 else { return nil }
+            let skill: ContinuousPlacementSkill = gap.category == .grammar ? .grammar : .vocabulary
+            return ContinuousPlacementItem(id: id, stimulusID: id, skill: skill,
+                                           difficulty: Tuning.irtDifficulty(for: level),
+                                           guess: 1 / Double(question.options.count))
+        }
+        let items: [FoundationItemContent]
+        if placementInventory != nil {
+            guard let input = authorizedPlacementInput() else { return nil }
+            items = input.items[concept] ?? []
+        } else {
+            items = FoundationContentLoader.items(for: concept)
+        }
+        guard let source = items.first(where: { $0.id == id }), source.fr == gap.frenchWord,
+              source.en == gap.englishTranslation, source.ex == gap.exampleSentence else { return nil }
+        let skill: ContinuousPlacementSkill
+        let guess: Double
+        switch question.kind {
+        case .multipleChoice:
+            guard Set(question.options).count == question.options.count, question.options.count >= 2,
+                  question.correctAnswer == (question.isReversed ? source.fr : source.en),
+                  question.options.contains(question.correctAnswer) else { return nil }
+            skill = gap.category == .grammar ? .grammar : .vocabulary
+            guess = 1 / Double(question.options.count)
+        case .trueFalse:
+            guard let shown = question.claimedMeaning,
+                  question.correctAnswer == (shown == source.en ? "True" : "False") else { return nil }
+            skill = gap.category == .grammar ? .grammar : .vocabulary
+            guess = 0.5
+        case .fillBlank, .translation:
+            let expected = question.kind == .fillBlank ? source.verifiedBlank : source.fr
+            guard question.correctAnswer == expected else { return nil }
+            skill = gap.category == .grammar ? .grammar : .writing
+            guess = 0
+        case .arrange, .match:
+            return nil
+        }
+        return ContinuousPlacementItem(id: id, stimulusID: id, skill: skill,
+                                       difficulty: Tuning.irtDifficulty(for: level), guess: guess)
+    }
+
+    /// Explicit beginner declaration keeps the existing Foundation entry and floor.
     func placeAsDeclaredBeginner(now: Date = Date()) {
         guard !hasCompletedAssessment else { return }
         var engine = makePlacementTest()

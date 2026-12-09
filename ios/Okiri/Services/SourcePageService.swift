@@ -73,6 +73,7 @@ nonisolated enum SourcePageAnswers {
 /// The live client.
 nonisolated struct LiveSourcePageSources: SourcePageSources {
     var session: URLSession = .shared
+    var routeIsCurrent: (@MainActor @Sendable () -> Bool)? = nil
 
     private var anonKey: String { OkiriBackend.key }
 
@@ -94,6 +95,7 @@ nonisolated struct LiveSourcePageSources: SourcePageSources {
     private func get(_ query: [URLQueryItem], installId: String) async -> (Int, Data)? {
         guard ProxyClient.isAvailable else { return nil }
         let token = await SupabaseManager.accessToken()
+        guard !Task.isCancelled, await routeIsCurrent?() != false else { return nil }
         guard var request = SmartSearchRequests.get(
             function: Tuning.sourcePageFunction, query: query, anonKey: anonKey, sessionToken: token,
             installId: installId, timeout: Tuning.sourcePageTimeout) else { return nil }
@@ -109,6 +111,7 @@ nonisolated struct LiveSourcePageSources: SourcePageSources {
     func firstPlay(videoId: String, channelId: String, languageCode: String, installId: String) async -> SourceFirstPlay {
         guard ProxyClient.isAvailable else { return .unknown }
         let token = await SupabaseManager.accessToken()
+        guard !Task.isCancelled, await routeIsCurrent?() != false else { return .refused }
         guard let request = SmartSearchRequests.post(
             function: Tuning.sourcePageFunction,
             body: SourcePageRequests.playBody(videoId: videoId, channelId: channelId, languageCode: languageCode),
@@ -117,3 +120,54 @@ nonisolated struct LiveSourcePageSources: SourcePageSources {
         return SourcePageAnswers.firstPlay(status: (response as? HTTPURLResponse)?.statusCode ?? 0, data: data)
     }
 }
+
+#if DEBUG
+/// Synthetic publisher used only when the Search launcher injects its UI-test transport.
+nonisolated enum SourcePageSearchFixture {
+    static var sources: any SourcePageSources { Publisher() }
+
+    private struct Publisher: SourcePageSources {
+        private let outlet = FeedV2Outlet(id: "le-phare.example", name: "Le Phare")
+
+        func page(_ query: SourcePageQuery, installId: String) async -> SourcePageFetch {
+            guard matches(query) else { return .noPage }
+            let language = query.languageCode
+            let summary = FeedV2NewsSummary(
+                storyId: "source-profile-fixture", summary: "Fixture article for checking Search navigation.",
+                summaryLevel: query.level, sourceOutlet: outlet, originalUrl: "https://le-phare.example/interview",
+                sourceLanguage: language, sourceHeadline: nil, bucket: "intl", countryCodes: []
+            )
+            let article = FeedV2Item(
+                v: FeedContract.version, id: articleID(query), kind: "news", language: language,
+                topic: "news", topics: [], level: query.level, levelIsEstimate: false, title: "Fixture interview",
+                source: FeedV2Source(creator: "Okiri", platform: "okiri", url: summary.originalUrl),
+                publishedAt: nil, video: nil, news: summary, difficulty: nil, lex: nil, priors: nil,
+                origin: FeedOrigin(source: "source_page", score: 0, propensity: 1),
+                starterBand: nil, sensitive: false, channelId: nil, learnerFriendly: true
+            )
+            return .page(SourcePageWire(
+                kind: "news", id: outlet.id, language: language, level: query.level,
+                profile: SourceProfileWire(name: outlet.name, platform: "news"), layout: "news", articles: [article],
+                pagination: SourcePagePaginationWire(state: "end")
+            ))
+        }
+
+        func entryAvailable(_ entry: SourcePageEntryCheck, on query: SourcePageQuery, installId: String) async -> Bool {
+            matches(query) && entry == .article(id: articleID(query))
+        }
+
+        func firstPlay(videoId: String, channelId: String, languageCode: String, installId: String) async -> SourceFirstPlay {
+            .refused
+        }
+
+        private func matches(_ query: SourcePageQuery) -> Bool {
+            query.scope == .personal && query.ref.kind == .news && query.ref.id == outlet.id
+                && query.pageVersion == SourcePageWire.incrementalVersion && query.cursor == nil
+        }
+
+        private func articleID(_ query: SourcePageQuery) -> String {
+            "news:source-profile-fixture:\(query.languageCode):\(query.level.rawValue)"
+        }
+    }
+}
+#endif

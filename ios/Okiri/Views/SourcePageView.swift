@@ -23,6 +23,17 @@ struct SourcePageRequest: Identifiable {
     var scope: SourcePageScope = .personal
     /// The host may revalidate the exact source item before opening a previewed or scoped destination.
     var revalidate: (@MainActor (SourcePageDestination) async -> Bool)? = nil
+    var searchContext: SourcePageSearchContext? = nil
+}
+
+/// Search supplies the context it used to authorize this source, along with its live route ticket.
+struct SourcePageSearchContext {
+    let language: FeedLanguage
+    let level: CEFRLevel
+    let nativeCode: String?
+    let countryCode: String?
+    let installId: String
+    let isCurrent: @MainActor @Sendable () -> Bool
 }
 
 enum SourcePageDestination {
@@ -33,13 +44,15 @@ enum SourcePageDestination {
 /// Presents a source's page over a screen.
 struct SourcePagePresentation: ViewModifier {
     @Binding var request: SourcePageRequest?
-    let model: FeedModel
+    var model: FeedModel? = nil
     let store: AppStore
+    var sources: (any SourcePageSources)? = nil
 
     func body(content: Content) -> some View {
         content.fullScreenCover(item: $request) { r in
-            SourcePageView(request: r, model: model, isPresented: { request?.id == r.id },
-                           onClose: { request = nil })
+            SourcePageView(request: r, model: model,
+                           sources: sources ?? LiveSourcePageSources(routeIsCurrent: r.searchContext?.isCurrent),
+                           isPresented: { request?.id == r.id }, onClose: { request = nil })
                 .environment(store)
         }
     }
@@ -87,7 +100,7 @@ private enum PageLayout {
 
 struct SourcePageView: View {
     let request: SourcePageRequest
-    let model: FeedModel
+    let model: FeedModel?
     var sources: any SourcePageSources = LiveSourcePageSources()
     var isPresented: () -> Bool = { true }
     let onClose: () -> Void
@@ -125,22 +138,46 @@ struct SourcePageView: View {
         let query: SourcePageQuery
         let targetLanguage: String
         let allowsReverse: Bool
+        let installId: String
     }
 
+    private var language: FeedLanguage { request.searchContext?.language ?? model?.language ?? store.currentTargetLanguage }
+
     private var context: Context {
-        var query = model.sourcePageQuery(for: request.ref)
+        let search = request.searchContext
+        var query = model?.sourcePageQuery(for: request.ref) ?? SourcePageQuery(
+            ref: request.ref, languageCode: language.code, level: search?.level ?? store.learnerLevel,
+            nativeCode: search?.nativeCode, countryCode: search?.countryCode
+        )
         query.pageVersion = SourcePageWire.incrementalVersion
         query.scope = request.scope
         return Context(requestID: request.id, query: query, targetLanguage: store.currentTargetLanguage.code,
-                       allowsReverse: model.sourcePageAllowsReverse)
+                       allowsReverse: model?.sourcePageAllowsReverse ?? RemoteConfigState.current.isOn(.reverseVideos),
+                       installId: search?.installId ?? model?.sourcePageInstallId ?? store.telemetry.installId)
+    }
+
+    private var hostIsCurrent: Bool {
+        guard !closed, isPresented() else { return false }
+        if let search = request.searchContext {
+            return model == nil && request.origin == .search && request.scope == .personal
+                && store.currentTargetLanguage.code == search.language.code && store.learnerLevel == search.level
+                && (search.nativeCode == nil || search.nativeCode == store.currentLanguagePair.native.code)
+                && search.isCurrent()
+        }
+        return model != nil
     }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Theme.background.ignoresSafeArea()
-                if activeContext == context { content }
-                else { loadingIndicator("Loading the page") }
+                if !hostIsCurrent {
+                    noticeText("This source page isn't available here.")
+                } else if activeContext == context {
+                    content
+                } else {
+                    loadingIndicator("Loading the page")
+                }
             }
             .navigationTitle(request.ref.name)
             .navigationBarTitleDisplayMode(.inline)
@@ -154,6 +191,13 @@ struct SourcePageView: View {
             }
         }
         .task(id: context) { [context] in await load(context) }
+        .onChange(of: hostIsCurrent) { _, current in
+            if !current {
+                watch = nil
+                article = nil
+                itemUnavailable = false
+            }
+        }
         .alert("Item unavailable", isPresented: $itemUnavailable) {
             Button("OK", role: .cancel) { }
         } message: {
@@ -210,6 +254,7 @@ struct SourcePageView: View {
                 .padding(.bottom, Space.section)
             }
             .scrollPosition(id: $visibleSection)
+            .accessibilityIdentifier("discovery-source-page")
         }
     }
 
@@ -217,7 +262,7 @@ struct SourcePageView: View {
 
     private func header(_ page: SourcePageModel) -> some View {
         let h = page.header
-        let following = page.eligibleFollowHandle != nil && model.isFollowingSource(page)
+        let following = isFollowing(page)
         return VStack(alignment: .leading, spacing: Space.md) {
             HStack(alignment: .center, spacing: Space.md) {
                 avatar(h)
@@ -248,7 +293,7 @@ struct SourcePageView: View {
                 if page.eligibleFollowHandle != nil {
                     Button {
                         Haptics.select()
-                        model.toggleFollowSource(page, opening: request.opening)
+                        toggleFollow(page)
                     } label: {
                         Text(following ? "Following" : "Follow")
                     }
@@ -264,6 +309,32 @@ struct SourcePageView: View {
             }
         }
         .padding(.top, Space.md)
+    }
+
+    private func isFollowing(_ page: SourcePageModel) -> Bool {
+        guard let handle = page.eligibleFollowHandle else { return false }
+        return model?.isFollowingSource(page) ?? store.follows.isFollowing(handle, language: language.code)
+    }
+
+    private func toggleFollow(_ page: SourcePageModel) {
+        guard hostIsCurrent, activeContext == context, request.scope == .personal, mayOpenContent,
+              let handle = page.eligibleFollowHandle else { return }
+        if let model {
+            model.toggleFollowSource(page, opening: request.opening)
+            return
+        }
+        let code = language.code
+        let following = !store.follows.isFollowing(handle, language: code)
+        let changed = following
+            ? store.follows.follow(handle, language: code) == .followed
+            : store.follows.unfollow(handle, language: code)
+        if changed {
+            store.telemetry.record(
+                TelemetryEvents.follow(following, kind: handle.kind.rawValue, ref: handle.ref,
+                                       surface: FollowSurface.sourcePage.rawValue),
+                language: code
+            )
+        }
     }
 
     private func followTint(_ following: Bool) -> Color? {
@@ -382,7 +453,7 @@ struct SourcePageView: View {
 
     private func shortTile(_ entry: SourcePageEntry, page: SourcePageModel) -> some View {
         Button {
-            play(page.playTarget(for: entry, learnerLevel: model.sourcePageLevel))
+            play(page.playTarget(for: entry, learnerLevel: context.query.level))
         } label: {
             ZStack(alignment: .bottomLeading) {
                 thumbnail(entry.thumbnailURL, width: nil, aspect: 9.0 / 16.0)
@@ -400,13 +471,14 @@ struct SourcePageView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("discovery-source-entry-\(entry.videoId)")
         .accessibilityLabel(entry.title)
         .accessibilityValue(SourcePageText.level(of: entry) ?? "")
     }
 
     private func episodeRow(_ entry: SourcePageEntry, page: SourcePageModel) -> some View {
         Button {
-            play(page.playTarget(for: entry, learnerLevel: model.sourcePageLevel))
+            play(page.playTarget(for: entry, learnerLevel: context.query.level))
         } label: {
             HStack(alignment: .top, spacing: Space.md) {
                 ZStack(alignment: .bottomTrailing) {
@@ -451,6 +523,7 @@ struct SourcePageView: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("discovery-source-entry-\(entry.videoId)")
     }
 
     private func momentCard(_ moment: SourcePageMoment, page: SourcePageModel) -> some View {
@@ -508,7 +581,7 @@ struct SourcePageView: View {
                             .scaledFont(12, weight: .bold)
                             .foregroundStyle(Theme.primaryText)
                     }
-                    Text("Read it in \(model.language.displayName)")
+                    Text("Read it in \(language.displayName)")
                         .scaledFont(12, weight: .semibold)
                         .foregroundStyle(Theme.textMuted)
                 }
@@ -520,10 +593,12 @@ struct SourcePageView: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("discovery-source-article-\(item.id)")
     }
 
     private var reverseBadge: some View {
-        Text(SourcePageText.reverseBadge(native: model.sourcePageNativeCode, target: model.language.code))
+        Text(SourcePageText.reverseBadge(native: context.query.nativeCode ?? store.currentLanguagePair.native.code,
+                                         target: language.code))
             .scaledFont(10, weight: .heavy)
             .foregroundStyle(.white)
             .padding(.horizontal, 5)
@@ -603,12 +678,12 @@ struct SourcePageView: View {
     }
 
     private func isCurrent(_ requested: Context, generation: UUID) -> Bool {
-        !Task.isCancelled && !closed && isPresented() && activeContext == requested
+        !Task.isCancelled && hostIsCurrent && activeContext == requested
             && context == requested && self.generation == generation
     }
 
     private func load(_ requested: Context) async {
-        guard !Task.isCancelled, !closed, isPresented(), requested == context else { return }
+        guard !Task.isCancelled, hostIsCurrent, requested == context else { return }
         let generation = UUID()
         self.generation = generation
         activeContext = requested
@@ -624,7 +699,7 @@ struct SourcePageView: View {
             phase = .message("Reopen the source to see items in your current language.", retry: false)
             return
         }
-        let fetch = await sources.page(requested.query, installId: model.sourcePageInstallId)
+        let fetch = await sources.page(requested.query, installId: requested.installId)
         guard isCurrent(requested, generation: generation) else { return }
         var layout: SourcePageLayout?
         var resumed = false
@@ -648,11 +723,19 @@ struct SourcePageView: View {
         }
         guard !opened else { return }
         opened = true
-        model.openedSourcePage(request.ref, from: request.opening, origin: request.origin, layout: layout, resumed: resumed)
+        if let model {
+            model.openedSourcePage(request.ref, from: request.opening, origin: request.origin, layout: layout, resumed: resumed)
+        } else {
+            store.telemetry.record(TelemetryEvents.sourcePageOpen(ref: request.ref, origin: request.origin, itemId: nil,
+                                                                  layout: layout, resumed: resumed),
+                                   language: requested.query.languageCode)
+        }
     }
 
     private func buildPage(_ wire: SourcePageWire, in requested: Context) -> SourcePageModel? {
-        SourcePageModel.build(ref: requested.query.ref, wire: wire, language: model.language,
+        // A Search route must have the listing contract that supports exact item revalidation.
+        guard request.searchContext == nil || wire.pagination != nil else { return nil }
+        return SourcePageModel.build(ref: requested.query.ref, wire: wire, language: language,
                               learnerLevel: requested.query.level, opening: request.opening,
                               allowsReverse: requested.allowsReverse, scope: requested.query.scope)
     }
@@ -670,7 +753,7 @@ struct SourcePageView: View {
             return
         }
         appendPhase = .loading
-        let fetch = await sources.page(query, installId: model.sourcePageInstallId)
+        let fetch = await sources.page(query, installId: requested.installId)
         guard isCurrent(requested, generation: generation) else { return }
         if fetch == .noPage || fetch == .invalidCursor {
             appendPhase = .refresh
@@ -701,7 +784,7 @@ struct SourcePageView: View {
             return false
         }
         if requested.query.scope == .personal, page.usesIncrementalContract {
-            return await sources.entryAvailable(entry, on: requested.query, installId: model.sourcePageInstallId)
+            return await sources.entryAvailable(entry, on: requested.query, installId: requested.installId)
         }
         return true
     }
@@ -735,7 +818,7 @@ struct SourcePageView: View {
                 preparing = videoID
                 let outcome = await sources.firstPlay(videoId: videoID, channelId: channel,
                                                       languageCode: requested.query.languageCode,
-                                                      installId: model.sourcePageInstallId)
+                                                      installId: requested.installId)
                 guard isCurrent(requested, generation: generation) else { return }
                 preparing = nil
                 guard outcome.mayPlay else {
@@ -768,7 +851,7 @@ struct SourcePageView: View {
                 return
             }
             let readable = requested.query.scope == .personal
-                ? await rewrites.readableArticle(for: item, store: store, language: model.language)
+                ? await rewrites.readableArticle(for: item, store: store, language: language)
                 : item.article
             guard isCurrent(requested, generation: generation), mayOpenContent else { return }
             if let readable {

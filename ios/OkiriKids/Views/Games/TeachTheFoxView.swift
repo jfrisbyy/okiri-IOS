@@ -21,6 +21,7 @@ struct TeachTheFoxView: View {
     @State private var taught = false
     @State private var micTries = 0
     @State private var useMic: Bool
+    @State private var turns: KidsTurns
 
     init(model: KidsAppModel, step: AdventureStep) {
         self.model = model
@@ -32,10 +33,12 @@ struct TeachTheFoxView: View {
         }
         _round = State(initialValue: built)
         _useMic = State(initialValue: model.canListen)
+        _turns = State(initialValue: KidsTurns.forStep(step.kind, together: model.isLearningTogether))
     }
 
     var body: some View {
         VStack(spacing: 22) {
+            TurnBanner(model: model, turns: turns)
             Spacer(minLength: 8)
             if let round {
                 foxAsks(round)
@@ -54,7 +57,7 @@ struct TeachTheFoxView: View {
                     .buttonStyle(KidsButtonStyle(color: selectedId == nil ? KidsStyle.neutralSlot : KidsStyle.leaf))
                     .disabled(selectedId == nil || taught)
                     .accessibilityLabel("Teach the fox")
-                    if useMic {
+                    if useMic && turns.isChildTurn {
                         micButton(round)
                     }
                 }
@@ -65,7 +68,11 @@ struct TeachTheFoxView: View {
         .animation(.easeInOut(duration: 0.2), value: selectedId)
         .task {
             // Nothing to teach (the pack lost the word): move on gently.
-            if round == nil { await model.finishGame(step, evidence: []) }
+            if round == nil {
+                await model.finishGame(step, evidence: [])
+            } else if turns.isTwoPlayer {
+                await model.sayFox(turns.lineId)
+            }
         }
     }
 
@@ -182,10 +189,31 @@ struct TeachTheFoxView: View {
     private func succeed(_ round: TeachTheFoxRound) {
         taught = true
         selectedId = round.word.id
-        let rows = evidence.map { [$0] } ?? []
+        // Only the child's answer is kept; on the grown-up's turn `record` keeps nothing.
+        if let evidence { turns.record(evidence) }
+        if turns.isTwoPlayer && turns.isChildTurn {
+            Task {
+                await model.sayWord(round.word)
+                await model.sayFox("praise.6")
+                handOverToGrownUp()
+            }
+            return
+        }
+        let rows = turns.childEvidence
         Task {
             await model.sayWord(round.word)
             await model.finishGame(step, evidence: rows, line: "praise.6")
         }
+    }
+
+    /// Learn-together: after the child taught the fox, the grown-up has a go (nothing is recorded).
+    private func handOverToGrownUp() {
+        guard model.currentStep?.id == step.id else { return }
+        turns.passTurn()
+        evidence = nil
+        micTries = 0
+        selectedId = nil
+        taught = false
+        model.sayFoxNow(turns.lineId)
     }
 }

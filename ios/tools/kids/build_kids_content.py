@@ -279,6 +279,9 @@ FOX_LINES = {
     "stretch.2": "Let's wiggle and take a big, slow breath.",
     "sleep.done": "All done for today! See you tomorrow.",
     "sleep.limit": "That's our playtime for today. Time to rest. See you soon.",
+    # Learn-together turns (spec §5.7): the child always goes first.
+    "turn.child": "Your turn!",
+    "turn.grownUp": "Grown-up's turn!",
 }
 FOX_MAX_WORDS = 12
 
@@ -536,7 +539,7 @@ def build() -> tuple[dict, list[str]]:
     for k in kinds:
         if f"intro.{k}" not in fox_ids:
             errs.append(f"fox line intro.{k} is missing")
-    for need in ("sleep.done", "sleep.limit", "praise.1", "stretch.1"):
+    for need in ("sleep.done", "sleep.limit", "praise.1", "stretch.1", "turn.child", "turn.grownUp"):
         if need not in fox_ids:
             errs.append(f"fox line {need} is missing")
 

@@ -61,6 +61,7 @@ The Kids target has **no package dependencies** (the lint checks the project fil
 | `ParentalGate.swift` | Adult-level challenge generator + verifier + short lockout; PIN set/verify (salted hash) |
 | `KidsProgressStore.swift` | Codable family state (profiles, evidence, rewards, controls, minutes) + a file store protocol |
 | `ParentSummary.swift` | What a parent sees: words proven, songs learned, stories finished, minutes per day |
+| `KidsLearnTogether.swift` | Learn-together (spec §5.7): the session flag, the turn-taking state machine (`KidsTurns`: child first; a grown-up's answers are never recorded), the grown-up's hint line and heritage "use these at home" words from pack data, and a weekly count of starts |
 
 ## 4. Backend (main project, Kids-only schema, decision K1 noted)
 

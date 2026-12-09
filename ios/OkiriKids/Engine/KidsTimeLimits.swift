@@ -90,6 +90,11 @@ nonisolated struct KidsControls: Codable, Hashable, Sendable {
     var microphoneAllowed: Bool         // off until a parent turns it on (and grants the permission)
     var guidedTalkAllowed: Bool
     var bedtimeModeAllowed: Bool
+    /// "We speak <language> at home" (learn-together home words). Optional so state saved before it
+    /// existed still decodes; nil means off. Read it through `speaksLanguageAtHome`.
+    var heritageAtHome: Bool? = nil
+
+    var speaksLanguageAtHome: Bool { heritageAtHome ?? false }
 
     static func defaults(for band: KidsAgeBand) -> KidsControls {
         KidsControls(

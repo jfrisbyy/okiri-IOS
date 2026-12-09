@@ -36,8 +36,9 @@ struct AdventureView: View {
                 VStack(spacing: 0) {
                     AdventureTopBar(model: model, step: step, done: session.stepsDone, total: session.stepsTotal)
                     StepHost(model: model, step: step)
-                        .id(step.id)
+                        .id(StepHost.identity(step, together: model.isLearningTogether))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    LearnTogetherStrip(model: model, step: step)
                 }
             } else {
                 GettingReadyView(model: model)

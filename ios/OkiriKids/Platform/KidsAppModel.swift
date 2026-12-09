@@ -26,6 +26,9 @@ final class KidsAppModel {
     private(set) var newSticker: KidsSticker?
     /// Set when a content pack could not load (a build problem; the parent area shows it).
     private(set) var loadProblem: String?
+    /// Learn-together (spec §5.7): set only from the parent area, kept in memory only, ended when the
+    /// child leaves the adventure or a grown-up ends it behind the gate.
+    private(set) var together: KidsTogetherSession?
 
     let audio = KidsAudio()
     let speech = KidsSpeech()
@@ -102,6 +105,7 @@ final class KidsAppModel {
         speech.stop()
         session = nil
         activeProfileId = nil
+        together = nil
         persist()
     }
 
@@ -250,6 +254,38 @@ final class KidsAppModel {
         leaveToPicker()
         family = .empty
         persist()
+    }
+
+    // MARK: Learn together (parent area only; nothing is recorded about the grown-up)
+
+    var isLearningTogether: Bool { together != nil && together?.profileId == activeProfileId }
+
+    /// "Play together" for a child: switches to that child if needed and turns the session flag on.
+    /// Only the start is counted (for "played together N times this week").
+    func startPlayingTogether(_ id: UUID) {
+        guard family.record(for: id) != nil else { return }
+        let day = today
+        let switching = activeProfileId != id
+        if switching { leaveToPicker() }
+        together = KidsTogetherSession(profileId: id, day: day)
+        try? family.update(id) { KidsLearnTogether.noteStarted(&$0.togetherStarts, day: day) }
+        persist()
+        if switching { choose(id) }
+    }
+
+    /// A grown-up ends learn-together (behind the gate); the child carries on alone.
+    func endPlayingTogether() {
+        together = nil
+    }
+
+    func setSpeaksLanguageAtHome(_ on: Bool, for id: UUID) {
+        guard var c = family.record(for: id)?.controls else { return }
+        c.heritageAtHome = on
+        setControls(c, for: id)
+    }
+
+    func timesPlayedTogetherThisWeek(_ id: UUID) -> Int {
+        KidsLearnTogether.timesThisWeek(family.record(for: id)?.togetherStarts, today: now(), calendar: calendar)
     }
 
     func summary(for id: UUID) -> ParentSummary? {

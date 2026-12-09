@@ -70,10 +70,16 @@ nonisolated struct GuardedIssue: Hashable, Sendable {
 /// The evidence guards' result without the learner's words or the matched form.
 nonisolated struct SpeakMatchOutcome: Codable, Hashable, Sendable {
     let conceptId: String
+    let range: SpeakWordRange
     let failed: [SpeakGuard]
 
     var counts: Bool { failed.isEmpty }
     var assisted: Bool { failed.contains(.g11Assisted) }
+
+    /// These findings attach to this occurrence even if its input changes during a retry.
+    var blocksReplay: Bool {
+        failed.contains { [.g2Language, .g3Unfinalised, .g4RecogniserConfidence, .g11Assisted, .conflictingGrade].contains($0) }
+    }
 }
 
 /// The session-level checks (G10 and the audio-quality floor).
@@ -261,7 +267,7 @@ nonisolated enum SpeechEvidenceGuard {
         let session = context.session
         let range = match.range
         guard range.first >= 0, range.last < session.words.count else {
-            return SpeakMatchOutcome(conceptId: match.conceptId, failed: [.g1Echo])
+            return SpeakMatchOutcome(conceptId: match.conceptId, range: range, failed: [.g1Echo])
         }
         var failed: [SpeakGuard] = []
         if !isTarget(range, in: session) { failed.append(.g2Language) }
@@ -271,6 +277,6 @@ nonisolated enum SpeechEvidenceGuard {
         if context.concepts[match.conceptId]?.category == .pronunciation { failed.append(.g9Pronunciation) }
         if !quality.counts { failed.append(.g10SessionFloor) }
         if isAssisted(range, in: session) { failed.append(.g11Assisted) }
-        return SpeakMatchOutcome(conceptId: match.conceptId, failed: failed)
+        return SpeakMatchOutcome(conceptId: match.conceptId, range: range, failed: failed)
     }
 }

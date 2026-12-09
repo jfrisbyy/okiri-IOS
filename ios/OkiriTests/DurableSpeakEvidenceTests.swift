@@ -71,8 +71,11 @@ struct DurableSpeakEvidenceTests {
         let spanishEcho = session("echo-id", language: "es", at: now, assisted: true)
         let spanishOrigin = try origin(spanishEcho, in: reloaded)
         #expect(reloaded.recordSpeakSession(spanishEcho, origin: spanishOrigin, analysis: nil, matches: [match]).decisions.isEmpty)
-        #expect(reloaded.recordSpeakSession(echo, origin: echoOrigin, analysis: nil, matches: [match]).decisions.isEmpty)
-        #expect(reloaded.recordSpeakSession(uncertain, origin: uncertainOrigin, analysis: nil, matches: [match]).decisions.isEmpty)
+        #expect(reloaded.speakEvidenceReceipt(for: echoOrigin)?.blockedMatches?.first?.assisted == true)
+        let replayedEcho = session(echo.id, at: now)
+        let replayedUncertainty = session(uncertain.id, at: now)
+        #expect(reloaded.recordSpeakSession(replayedEcho, origin: echoOrigin, analysis: nil, matches: [match]).decisions.isEmpty)
+        #expect(reloaded.recordSpeakSession(replayedUncertainty, origin: uncertainOrigin, analysis: nil, matches: [match]).decisions.isEmpty)
         #expect(reloaded.recordSpeakSession(spanishEcho, origin: echoOrigin, analysis: nil, matches: [match]).bookingStatus == .rejected)
         #expect(reloaded.recordSpeakSession(independent, origin: classOrigin, analysis: nil, matches: [match]).bookingStatus == .held)
         #expect(reloaded.parkedLanguageRecord("fr")?.concepts?.first { $0.id == conceptId }?.proof.isEmpty == true)
@@ -82,7 +85,7 @@ struct DurableSpeakEvidenceTests {
         defaults.interruptNextMarker = true
         let interrupted = reloaded.recordSpeakSession(independent, origin: queuedOrigin, analysis: nil, matches: [match])
         #expect(interrupted.bookingStatus == .held)
-        #expect(reloaded.speakEvidenceLedger(language: "fr").booked[independent.id] == nil)
+        #expect(reloaded.speakEvidenceLedger(language: "fr").booked[queuedOrigin.plannerSessionId] == nil)
         #expect(reloaded.speakEvidenceReceipt(for: queuedOrigin)?.decisions.map(\.correct) == [true])
 
         let retry = AppStore(persistence: defaults, languageRegistry: registry)
@@ -92,6 +95,7 @@ struct DurableSpeakEvidenceTests {
             #expect(replay.decisions.isEmpty)
         }
         #expect(retry.activeLanguageCode == "es")
+        #expect(retry.speakEvidenceLedger(language: "fr").booked[queuedOrigin.plannerSessionId] == ["c:\(conceptId)"])
         #expect(retry.concept(conceptId)?.proof.isEmpty == true)
         #expect(retry.concept(conceptId)?.observationCount == 0)
         try #require(retry.switchTargetLanguage(to: "fr", now: now + 4 * EngineFixtures.day))
@@ -104,6 +108,20 @@ struct DurableSpeakEvidenceTests {
         #expect(reopened.recordSpeakSession(independent, origin: queuedOrigin, analysis: nil, matches: [match]).bookingStatus == .duplicate)
         let snapshot = String(decoding: try JSONEncoder().encode(reopened.makeSnapshot()), as: UTF8.self)
         #expect(!snapshot.contains(independent.id) && !snapshot.contains("private-source") && !snapshot.contains(match.form))
+    }
+
+    @Test func firstSignInDoesNotReuseAGuestPlannerMarkerForTheSameEventId() throws {
+        let store = AppStore(persistence: nil)
+        let guest = session("guest-and-account-event", at: now)
+        let guestOrigin = try origin(guest, in: store)
+        #expect(store.recordSpeakSession(guest, origin: guestOrigin, analysis: nil, matches: [match]).bookingStatus == .booked)
+        #expect(!store.beginSession(userId: "new-account"))
+
+        let account = session(guest.id, at: now + EngineFixtures.day)
+        let accountOrigin = try origin(account, in: store)
+        #expect(store.recordSpeakSession(account, origin: accountOrigin, analysis: nil, matches: [match]).bookingStatus == .booked)
+        #expect(store.recordSpeakSession(guest, origin: guestOrigin, analysis: nil, matches: [match]).bookingStatus == .rejected)
+        #expect(store.concept(conceptId)?.proof.productiveDays == [guestOrigin.dayKey, accountOrigin.dayKey])
     }
 
     @Test func targetAndLearnerIdentityArePartOfBooking() throws {

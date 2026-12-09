@@ -4650,7 +4650,8 @@ extension AppStore {
         save()
     }
 
-    func applySpeakEvidence(_ decisions: [SpeakEvidenceDecision], origin: SpeakEvidenceOrigin) {
+    func applySpeakEvidence(_ decisions: [SpeakEvidenceDecision], blockedMatches: [SpeakMatchOutcome],
+                           origin: SpeakEvidenceOrigin) {
         let language = origin.languageCode
         for decision in decisions {
             recordAuthorizedPersonalConceptAnswer(conceptId: decision.conceptId, correct: decision.correct,
@@ -4661,8 +4662,10 @@ extension AppStore {
         var receipts = speakEvidenceReceipts[language] ?? []
         if let index = receipts.firstIndex(where: { $0.origin.identifiesSameEvent(as: origin) }) {
             receipts[index].decisions += decisions
+            if !blockedMatches.isEmpty { receipts[index].blockedMatches = (receipts[index].blockedMatches ?? []) + blockedMatches }
         } else {
-            receipts.append(SpeakEvidenceReceipt(origin: origin, decisions: decisions))
+            receipts.append(SpeakEvidenceReceipt(origin: origin, decisions: decisions,
+                                                 blockedMatches: blockedMatches.isEmpty ? nil : blockedMatches))
         }
         speakEvidenceReceipts[language] = receipts
         save()

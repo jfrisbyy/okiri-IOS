@@ -8,6 +8,21 @@ particles and the respect system. It is not a translation of the French map. Cla
 it from reference grammars and general knowledge. No native speaker or Filipino linguist has
 reviewed it, and it says so concept by concept.
 
+**Revision (9 Dec 2026, session 8).** Completeness check against
+`docs/curriculum/notes/README.md` §5 (teaching notes in `docs/curriculum/notes/tl.md`). AI
+only: no native speaker reviewed it, and none is promised.
+- **Added (13):** at A2 `reflexive-sarili` (G3), `negative-indefinites-tl` (G9),
+  `quantifiers-tl` (G14), `spatial-nouns-motion-tl` (G15), `time-frequency-tl` (G16),
+  `religion-and-fiesta-vocab-tl` (V4), `interjections-tl` (G27, V4) and
+  `hyphen-and-loan-spelling` (S1); at B1 `epistemic-baka-siguro` (G12), `time-clauses-tl`
+  (G16, G18), `complement-clauses-tl` (G20) and `reduplication-tl` (G26); at B2
+  `ellipsis-and-reference-tl` (G28). 202 → 215 concepts (A2 43 → 51, B1 39 → 43, B2 27 → 28).
+- **Re-levelled:** none. **Renamed or removed:** none.
+- **Example column:** 23 entries that were Tagalog sentences or sentence-like chunks were
+  replaced with labels (markers, particles, affixes, citation forms or a named frame), per
+  `can-do.md` §3. Descriptions are unchanged.
+- `python3 docs/curriculum/validate.py docs/curriculum/tl.md` passes after the revision.
+
 **Launch level.** The owner decided on 8 December 2026 that Tagalog launches at full launch
 level, with no beta label and content as immersive as French or Spanish. Nothing in this map
 is labelled beta. Where the speech stack routes differently from Spanish, see
@@ -121,13 +136,13 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 24 | 22 | 17 | 8 | 3 | 2 | 76 |
-| Vocabulary | 14 | 11 | 6 | 6 | 5 | 2 | 44 |
-| Pronunciation | 8 | 3 | 2 | 1 | 1 | 2 | 17 |
+| Grammar | 24 | 27 | 21 | 9 | 3 | 2 | 86 |
+| Vocabulary | 14 | 13 | 6 | 6 | 5 | 2 | 46 |
+| Pronunciation | 8 | 4 | 2 | 1 | 1 | 2 | 18 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 4 | 2 | 3 | 2 | 4 | 3 | 18 |
-| **All concepts** | 55 | 43 | 39 | 27 | 22 | 16 | 202 |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 40 | 37 | 26 | 21 | 14 | 185 |
+| **All concepts** | 55 | 51 | 43 | 28 | 22 | 16 | 215 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 47 | 41 | 27 | 21 | 14 | 197 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -135,7 +150,7 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,000+ | ~10,000+ |
 | **Feed media the learner can follow** | Learner-directed Tagalog, kids' songs and cartoons, slow cooking and family vlogs with strong visuals | Vlogs, cooking, simple interviews, ads, OPM ballads with lyrics | Talk shows, radio *teleradyo*, celebrity interviews, slow TV news | Primetime news (*24 Oras*, *TV Patrol*), teleserye, films, podcasts | Fast comedy, noontime shows, Twitch-style streams, rap and hip-hop lyrics, satire | Anything: provincial radio, literature readings, Senate hearings, wordplay-heavy comedy |
 
-**Total:** 202 concepts. Grammar is front-loaded:
+**Total:** 215 concepts (202 before the 9 December revision). Grammar is front-loaded:
 - **A1–B1** carry markers, focus, aspect, clitics and particles.
 - **B2 and up** lean on register, Taglish control and phrasing, as in the Haitian Creole and
   Swahili maps *(judgement)*.
@@ -173,7 +188,7 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `predicate-first-order` | grammar | The basic order: the predicate (a noun, adjective or verb) comes first and the ang-phrase it is about follows; there is no verb to be | *Guro ako.* 'I'm a teacher' [I] | — | S&O72 ch. 2 [I]; K93 [I] |
+| `predicate-first-order` | grammar | The basic order: the predicate (a noun, adjective or verb) comes first and the ang-phrase it is about follows; there is no verb to be | frame: predicate + topic (label) | — | S&O72 ch. 2 [I]; K93 [I] |
 | `ang-topic-marker` | grammar | Ang marks the noun the sentence is about (the topic, usually definite); mga before a noun marks plural | *ang bata*, *ang mga bata* [I] | `predicate-first-order` | S&O72 ch. 2 [I] |
 | `ng-marker` | grammar | The marker ng (written ng, said nang) for possessors and for non-topic actors and objects, which are often indefinite | *bahay ng lola* [I] | `ang-topic-marker` | S&O72 ch. 2 [I]; H05 [I] |
 | `sa-marker` | grammar | Sa for place, direction, recipient and definite non-topic objects; nasa and nasaan for where something or someone is | *sa palengke*, *nasa kusina* [I] | `ang-topic-marker` | S&O72 ch. 2 [I] |
@@ -181,22 +196,22 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 | `ang-pronouns` | grammar | Ako, ka or ikaw, siya, kami, tayo, kayo, sila: the topic pronouns, with ka after the predicate and ikaw at the start; siya for he and she alike | — | `predicate-first-order` | S&O72 ch. 3 [I] |
 | `inclusive-exclusive-we` | grammar | Two words for we: tayo includes the listener and kami excludes them, with the matching natin and namin; the dual kita for recognition | — | `ang-pronouns` | S&O72 ch. 3 [I] |
 | `ng-pronouns` | grammar | Ko, mo, niya, namin, natin, ninyo, nila: possessors after the noun and non-topic actors after the verb | *bahay ko* [I] | `ang-pronouns`, `ng-marker` | S&O72 ch. 3 [I] |
-| `sa-pronouns` | grammar | Akin, iyo, kaniya, amin, atin, inyo, kanila: possession before the noun with the linker, as a predicate (mine), and after sa | *akin ito* [I] | `ng-pronouns`, `sa-marker` | S&O72 ch. 3 [I] |
+| `sa-pronouns` | grammar | Akin, iyo, kaniya, amin, atin, inyo, kanila: possession before the noun with the linker, as a predicate (mine), and after sa | *akin*, *iyo*, *kanila* [I] | `ng-pronouns`, `sa-marker` | S&O72 ch. 3 [I] |
 | `linker-na-ng` | grammar | The linker that joins a modifier and a noun in either order: -ng after a vowel, -g after n, na after other consonants | *magandang bahay* / *bahay na maganda* [I] | `predicate-first-order` | S&O72 ch. 3 [I]; K93 [I] |
 | `ma-adjectives` | grammar | Ma- adjectives and bare-root adjectives, placed before or after the noun with the linker, and their plural with mga | *maganda*, *malaki* [I] | `linker-na-ng` | S&O72 ch. 4 [I] |
-| `ang-exclamatives` | grammar | Ang plus the adjective root for how hot, how pretty: the most frequent evaluative frame in vlogs and conversation | *Ang init!* [I] | `ma-adjectives`, `ang-topic-marker` | S&O72 ch. 4 [I]; frequency (judgement) |
+| `ang-exclamatives` | grammar | Ang plus the adjective root for how hot, how pretty: the most frequent evaluative frame in vlogs and conversation | frame: *ang* + adjective root (label) | `ma-adjectives`, `ang-topic-marker` | S&O72 ch. 4 [I]; frequency (judgement) |
 | `demonstratives-tl` | grammar | Ito, iyan, iyon with their ng and sa forms, a three-way distance system, dito, diyan, doon, and the spoken 'to, 'yan, 'yun | *ito*, *'yan*, *dito* [I] | `ang-topic-marker` | S&O72 ch. 3 [I] |
-| `existential-may-wala` | grammar | May and mayroon (spoken meron) for there is and have, wala for there is not and do not have; may goes straight before the noun | *May tubig?* *Wala.* [I] | `ng-marker` | S&O72 ch. 6 [I] |
-| `negation-hindi-huwag` | grammar | Hindi negates a predicate, wala negates existence and having, huwag (spoken 'wag) negates a command | *Hindi ako …*, *'Wag!* [I] | `predicate-first-order` | S&O72 ch. 6 [I] |
-| `clitic-pronoun-position` | grammar | Short pronouns sit right after the first word of the clause, so they come before the verb after hindi, a question word and similar words | *Hindi ko alam.* [I] | `ang-pronouns`, `ng-pronouns`, `negation-hindi-huwag` | S&O72 ch. 6 [I]; K93 [I] |
+| `existential-may-wala` | grammar | May and mayroon (spoken meron) for there is and have, wala for there is not and do not have; may goes straight before the noun | *may*, *mayroon*, *meron*, *wala* [I] | `ng-marker` | S&O72 ch. 6 [I] |
+| `negation-hindi-huwag` | grammar | Hindi negates a predicate, wala negates existence and having, huwag (spoken 'wag) negates a command | *hindi*, *wala*, *huwag*, *'wag* [I] | `predicate-first-order` | S&O72 ch. 6 [I] |
+| `clitic-pronoun-position` | grammar | Short pronouns sit right after the first word of the clause, so they come before the verb after hindi, a question word and similar words | frame: *hindi* + short pronoun + verb (label) | `ang-pronouns`, `ng-pronouns`, `negation-hindi-huwag` | S&O72 ch. 6 [I]; K93 [I] |
 | `um-verbs-aspect` | grammar | Actor-focus -um- verbs in four forms: infinitive, completed, ongoing or habitual, and contemplated; Tagalog marks aspect, not tense | *kumain*, *kumakain*, *kakain* [I] | `predicate-first-order`, `ang-pronouns` | S&O72 ch. 5 [I]; H05 [I] |
 | `mag-verbs-aspect` | grammar | Actor-focus mag- verbs and their nag-, nag- plus reduplication and mag- plus reduplication forms, for many everyday activities | *nagluto*, *nagluluto*, *magluluto* [I] | `um-verbs-aspect` | S&O72 ch. 5 [I] |
-| `pseudo-verbs-gusto` | grammar | Want, not want, need, can and should: pseudo-verbs that take a ng-actor and an infinitive or a noun | *Gusto ko ng kape.* [I] | `ng-pronouns`, `um-verbs-aspect` | S&O72 ch. 5 [I] |
-| `yes-no-questions-ba` | grammar | Yes/no questions by rising intonation, with or without the particle ba; answers oo, opo and hindi | *Gutom ka ba?* [I] | `clitic-pronoun-position` | S&O72 ch. 6 [I] |
-| `question-words-tl` | grammar | Ano, sino, saan, kailan, bakit, paano, ilan, magkano, alin and nasaan, placed first and often followed by ang | *Magkano 'to?* [I] | `predicate-first-order` | S&O72 ch. 6 [I] |
-| `basic-particles` | grammar | The first particles: na (already, now), pa (still, yet, more), lang (only, just) and din or rin (also) | *Tara na.* [I] | `clitic-pronoun-position` | S&O72 ch. 6 [I]; frequency (judgement) |
+| `pseudo-verbs-gusto` | grammar | Want, not want, need, can and should: pseudo-verbs that take a ng-actor and an infinitive or a noun | *gusto*, *ayaw*, *kailangan*, *puwede*, *dapat* [I] | `ng-pronouns`, `um-verbs-aspect` | S&O72 ch. 5 [I] |
+| `yes-no-questions-ba` | grammar | Yes/no questions by rising intonation, with or without the particle ba; answers oo, opo and hindi | *ba*, *oo*, *opo*, *hindi* [I] | `clitic-pronoun-position` | S&O72 ch. 6 [I] |
+| `question-words-tl` | grammar | Ano, sino, saan, kailan, bakit, paano, ilan, magkano, alin and nasaan, placed first and often followed by ang | *ano*, *saan*, *magkano* [I] | `predicate-first-order` | S&O72 ch. 6 [I] |
+| `basic-particles` | grammar | The first particles: na (already, now), pa (still, yet, more), lang (only, just) and din or rin (also) | *na*, *pa*, *lang*, *din*/*rin* [I] | `clitic-pronoun-position` | S&O72 ch. 6 [I]; frequency (judgement) |
 | `paki-requests` | grammar | Paki- with a verb root for an everyday polite request, the closest thing to please | *Pakiulit.* [I] | `um-verbs-aspect` | S&O72 ch. 5 [I] |
-| `imperatives-tl` | grammar | Commands with the infinitive and ka or kayo, let's with tayo, and tara for come on, let's go | *Kain tayo.* [I] | `um-verbs-aspect`, `ang-pronouns` | S&O72 ch. 5 [I] |
+| `imperatives-tl` | grammar | Commands with the infinitive and ka or kayo, let's with tayo, and tara for come on, let's go | infinitive + *ka*/*kayo*/*tayo*; *tara* [I] | `um-verbs-aspect`, `ang-pronouns` | S&O72 ch. 5 [I] |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, including the English words natives use for them | — | — | CEFR; frequency list |
 | `numbers-time` | vocabulary | Native Tagalog numbers, how to say a price and a date, and telling the time | — | — | CEFR (shared id); [I] |
 | `family-vocab` | vocabulary | Family members and kinship terms, with the separate words for older sibling and the in-law terms | — | — | CEFR (shared id); [I] |
@@ -224,9 +239,9 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 | `everyday-transactions` | phrasing | Buying at a store or market, asking the price, ordering food, riding a jeepney or tricycle and paying the fare | — | `three-number-systems`, `question-words-tl`, `paki-requests` | CEFR (shared id); [I] |
 | `simple-online-posts` | phrasing | A short post or comment about what you did or liked, a reaction to a post, and a simple online form | — | `likes-and-dislikes`, `ang-exclamatives` | CEFR (shared id); [I] |
 | `relaying-simple-information` | phrasing | Passing on a name, time, price or place from a sign, a notice or another person | — | `three-number-systems`, `sa-marker` | CEFR (shared id); [I] |
-| `greetings-politeness` | register | Kumusta, salamat, pasensya, ingat and the greetings by time of day; leave-taking, and mano po to elders | *Salamat po.* [I] | — | [I] |
-| `po-opo-respect` | register | Po and opo with anyone older or in authority, and kayo and ninyo used to one person as extra respect | *Opo.* [I] | `greetings-politeness`, `ang-pronouns` | S&O72 [I] |
-| `kinship-address-terms` | register | Kin terms used as titles for family and for strangers: Ate, Kuya, Tita, Tito, Lola, Lolo, and Manong and Manang | *Kuya, bayad po.* [I] | `family-vocab`, `po-opo-respect` | [I] |
+| `greetings-politeness` | register | Kumusta, salamat, pasensya, ingat and the greetings by time of day; leave-taking, and mano po to elders | *salamat*, *kumusta*, *ingat* [I] | — | [I] |
+| `po-opo-respect` | register | Po and opo with anyone older or in authority, and kayo and ninyo used to one person as extra respect | *po*, *opo* [I] | `greetings-politeness`, `ang-pronouns` | S&O72 [I] |
+| `kinship-address-terms` | register | Kin terms used as titles for family and for strangers: Ate, Kuya, Tita, Tito, Lola, Lolo, and Manong and Manang | *Ate*, *Kuya*, *Tita* [I] | `family-vocab`, `po-opo-respect` | [I] |
 | `taglish-everyday-register` | register | Everyday Manila speech mixes English words into Tagalog sentences; the learner may use the English nouns natives use, and pure Tagalog is never wrong | — | `predicate-first-order` | Bau04 [I]; Thompson 2003 [I] |
 
 **Placement.**
@@ -246,35 +261,40 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (22): `in-object-focus`, `i-object-focus`, `an-locative-focus`, `focus-choice-basic`, `ma-perception-verbs`, `ma-intransitive-verbs`, `nakaka-adjectives`, `recent-perfective-ka`, `past-time-reference`, `future-plans`, `ang-clefts`, `relative-linker-clauses`, `comparatives-mas`, `intensifiers-tl`, `enclitic-order`, `pa-na-nuances`, `kapag-when`, `para-purpose`, `tag-questions-diba`, `english-words-tagalog-grammar`, `ay-inversion`, `ordinal-distributive-numbers`.
-- Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `weather-vocab`, `clothing-vocab`, `spanish-loan-layer`.
-- Pronunciation (3): `d-r-alternation`, `colloquial-contractions`, `affix-sound-changes`.
+- Grammar (27): `in-object-focus`, `i-object-focus`, `an-locative-focus`, `focus-choice-basic`, `ma-perception-verbs`, `ma-intransitive-verbs`, `nakaka-adjectives`, `recent-perfective-ka`, `past-time-reference`, `future-plans`, `ang-clefts`, `relative-linker-clauses`, `comparatives-mas`, `intensifiers-tl`, `enclitic-order`, `pa-na-nuances`, `kapag-when`, `para-purpose`, `tag-questions-diba`, `english-words-tagalog-grammar`, `ay-inversion`, `ordinal-distributive-numbers`, `reflexive-sarili`, `negative-indefinites-tl`, `quantifiers-tl`, `spatial-nouns-motion-tl`, `time-frequency-tl`.
+- Vocabulary (13): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `weather-vocab`, `clothing-vocab`, `spanish-loan-layer`, `religion-and-fiesta-vocab-tl`, `interjections-tl`.
+- Pronunciation (4): `d-r-alternation`, `colloquial-contractions`, `affix-sound-changes`, `hyphen-and-loan-spelling`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (2): `polite-requests`, `informal-messages`.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `in-object-focus` | grammar | The object as topic: -in verbs in completed, ongoing and contemplated forms, with the actor in the ng-form | *kinain ko* [I] | `um-verbs-aspect`, `ng-pronouns` | S&O72 ch. 5 [I]; H05 [I] |
+| `in-object-focus` | grammar | The object as topic: -in verbs in completed, ongoing and contemplated forms, with the actor in the ng-form | *kinain* (infix *-in-*) [I] | `um-verbs-aspect`, `ng-pronouns` | S&O72 ch. 5 [I]; H05 [I] |
 | `i-object-focus` | grammar | I- verbs where the topic is the thing moved, given, put or cooked: ibigay, ilagay, iluto | *ibinigay* [I] | `in-object-focus` | S&O72 ch. 5 [I] |
 | `an-locative-focus` | grammar | -an verbs where the topic is the place, the person affected or the surface: puntahan, tulungan, bayaran | *tinulungan* [I] | `in-object-focus`, `sa-marker` | S&O72 ch. 5 [I] |
 | `focus-choice-basic` | grammar | The A2 rule of thumb: a definite object becomes the topic with an object-focus verb; an indefinite one stays with ng after an actor-focus verb | — | `in-object-focus`, `mag-verbs-aspect` | S&O72 ch. 5 [I]; K93 [I] |
-| `ma-perception-verbs` | grammar | Ma- object-focus verbs of seeing, hearing, understanding and forgetting, much more frequent in speech than other forms of these roots | *Nakita ko.* [I] | `in-object-focus` | S&O72 ch. 5 [I] |
+| `ma-perception-verbs` | grammar | Ma- object-focus verbs of seeing, hearing, understanding and forgetting, much more frequent in speech than other forms of these roots | *nakita*, *narinig* [I] | `in-object-focus` | S&O72 ch. 5 [I] |
 | `ma-intransitive-verbs` | grammar | Intransitive ma- verbs and their na-, na- plus reduplication and ma- plus reduplication forms, for body actions and states | *natulog* [I] | `um-verbs-aspect` | S&O72 ch. 5 [I] |
 | `nakaka-adjectives` | grammar | Nakaka- plus a root for things that make you laugh, annoy you or embarrass you; constant in vlogs and comments | *nakakatawa*, *nakakainis* [I] | `ma-adjectives`, `um-verbs-aspect` | S&O72 [I]; frequency (judgement) |
-| `recent-perfective-ka` | grammar | Ka- plus reduplication for an action just completed, usually with lang and the ng-actor | *Kakakain ko lang.* [I] | `um-verbs-aspect`, `basic-particles` | S&O72 ch. 5 [I] |
+| `recent-perfective-ka` | grammar | Ka- plus reduplication for an action just completed, usually with lang and the ng-actor | *kakakain* (*ka-* + reduplication) [I] | `um-verbs-aspect`, `basic-particles` | S&O72 ch. 5 [I] |
 | `past-time-reference` | grammar | The completed form with kahapon, kanina, noong and last week for past events; the ongoing form with dati or noon for past habits | — | `um-verbs-aspect`, `mag-verbs-aspect` | S&O72 ch. 5 [I] |
 | `future-plans` | grammar | The contemplated form with bukas, mamaya and next week for plans, and balak and plano for intentions | — | `um-verbs-aspect` | S&O72 ch. 5 [I] |
-| `ang-clefts` | grammar | Putting a noun or pronoun first and the verb after ang to answer who or which: Sino ang …? Ako ang … | *Sino ang nagluto?* [I] | `ang-topic-marker`, `um-verbs-aspect` | S&O72 ch. 9 [I] |
+| `ang-clefts` | grammar | Putting a noun or pronoun first and the verb after ang to answer who or which: Sino ang …? Ako ang … | frames: *sino ang …*, *ako ang …* (labels) | `ang-topic-marker`, `um-verbs-aspect` | S&O72 ch. 9 [I] |
 | `relative-linker-clauses` | grammar | The linker as relative marker (the person who …), and why the verb's focus must match the noun being described | *ang batang kumakain* [I] | `linker-na-ng`, `um-verbs-aspect` | S&O72 ch. 3 [I]; K93 [I] |
 | `comparatives-mas` | grammar | Comparison with mas and kaysa (spoken kesa), the superlative pinaka-, and kasing- and pareho for equal | *mas mura* [I] | `ma-adjectives` | S&O72 ch. 4 [I] |
 | `intensifiers-tl` | grammar | Degree: napaka-, sobra plus the linker, the English super and very, reduplicated adjectives, and ang … ng … exclamations | *sobrang sarap* [I] | `ang-exclamatives` | S&O72 ch. 4 [I]; frequency (judgement) |
 | `enclitic-order` | grammar | The order when several short words stack after the first word: pronouns before particles, one-syllable pronouns first, then na or pa, ba and the rest | — | `basic-particles`, `clitic-pronoun-position` | S&O72 ch. 6 [I]; K93 [I] |
 | `pa-na-nuances` | grammar | Hindi na (not anymore), hindi pa (not yet), wala na, meron pa, and pa for more | — | `basic-particles`, `negation-hindi-huwag` | S&O72 ch. 6 [I] |
 | `kapag-when` | grammar | Kapag or pag with the contemplated or ongoing form for whenever and when in the future | — | `um-verbs-aspect` | S&O72 ch. 7 [I] |
-| `para-purpose` | grammar | Purpose and beneficiary: para sa plus a noun, para plus an infinitive or clause | *para sa 'yo* [I] | `sa-marker` | S&O72 ch. 7 [I] |
+| `para-purpose` | grammar | Purpose and beneficiary: para sa plus a noun, para plus an infinitive or clause | *para*, *para sa* [I] | `sa-marker` | S&O72 ch. 7 [I] |
 | `tag-questions-diba` | grammar | Sentence-final tags and softeners: di ba (right?), ha (OK?), 'no, and eh for giving a reason | — | `yes-no-questions-ba` | [I]; frequency (judgement) |
-| `english-words-tagalog-grammar` | grammar | How natives turn English roots into Tagalog verbs with affixes and aspect, and attach English adjectives with the linker | *nag-text*, *i-send mo* [I] | `mag-verbs-aspect`, `in-object-focus`, `taglish-everyday-register` | Bau04 [I]; K93 [I] |
+| `english-words-tagalog-grammar` | grammar | How natives turn English roots into Tagalog verbs with affixes and aspect, and attach English adjectives with the linker | *nag-text*, *i-send* [I] | `mag-verbs-aspect`, `in-object-focus`, `taglish-everyday-register` | Bau04 [I]; K93 [I] |
 | `ay-inversion` | grammar | The topic-first order with ay, usual in writing, news, speeches and prayer and rare in casual talk: recognised at A2, produced in formal register from B1 | — | `predicate-first-order` | S&O72 ch. 9 [I]; frequency (judgement) |
+| `reflexive-sarili` | grammar | Reflexive and emphatic self: sarili with a possessive pronoun, sarili as own with the linker, and mag-isa for by oneself | *sarili*, *mag-isa* [I] | `ng-pronouns`, `sa-pronouns` | S&O72 ch. 3 [I] |
+| `negative-indefinites-tl` | grammar | Nobody, nothing, nowhere, never: wala plus the linker before a noun or an indefinite, wala … kahit isa, hindi … kailanman, and the formal sinuman and anuman | *walang*, *kailanman*, *sinuman* [I] | `negation-hindi-huwag`, `existential-may-wala`, `question-words-tl`, `linker-na-ng` | S&O72 ch. 6 [I] |
+| `quantifiers-tl` | grammar | Lahat, marami, kaunti, ilan, iba, bawat and kalahati with the linker before a noun; a numeral plus the linker for counting (Tagalog has no classifiers); mga before a number for about | *lahat*, *marami*, *bawat* [I] | `linker-na-ng`, `numbers-time` | S&O72 ch. 8 [I] |
+| `spatial-nouns-motion-tl` | grammar | Position with sa plus a relational noun plus ng (loob, labas, ilalim, ibabaw, tabi, harap, likod); source with galing and mula sa; goal with papunta and hanggang; the motion verbs of going, leaving and arriving | *sa loob ng*, *galing sa* [I] | `sa-marker`, `um-verbs-aspect`, `directions-vocab` | S&O72 ch. 7 [I] |
+| `time-frequency-tl` | grammar | Frequency and duration: tuwing (every), araw-araw, lagi or palagi, madalas, minsan, and hindi … kailanman; duration with a time span, and mula … hanggang (from … until) | *tuwing*, *araw-araw*, *minsan* [I] | `numbers-time`, `um-verbs-aspect` | S&O72 ch. 7 [I] |
 | `ordinal-distributive-numbers` | grammar | Ika- ordinals and una, the distributive tig- (each), and isa-isa (one by one) | *ikalawa*, *tig-isa* [I] | `numbers-time` | S&O72 ch. 8 [I] |
 | `shopping-money-vocab` | vocabulary | Prices, change, discounts, sizes, the peso and sentimo, haggling at the market and paying by e-wallet | — | `numbers-time`, `three-number-systems` | CEFR (shared id); [I] |
 | `travel-transport-vocab` | vocabulary | Jeepney, tricycle, bus, MRT and LRT, ride-hailing, traffic, the fare and getting off (para po) | — | `places-town-vocab` | CEFR (shared id); [I] |
@@ -287,15 +307,18 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 | `weather-vocab` | vocabulary | Hot, rainy and humid weather, typhoon signals and flood words | — | `days-months-seasons` | CEFR (shared id); [I] |
 | `clothing-vocab` | vocabulary | Clothes and accessories, mostly English and Spanish loans, and the barong and Filipiniana | — | — | CEFR (shared id); [I] |
 | `spanish-loan-layer` | vocabulary | The Spanish-derived words of everyday Tagalog (household, food, time, religion), their respelling, and their shifted meanings | *kutsara*, *sapatos* [I] | `everyday-vocab` | Rubino [I] |
+| `religion-and-fiesta-vocab-tl` | vocabulary | Church and Mass, the patron saint and the town fiesta, Simbang Gabi, Noche Buena, Undas and Holy Week, and the Muslim and other faiths of the Philippines named respectfully | — | `days-months-seasons` | [I] |
+| `interjections-tl` | vocabulary | Interjections and reaction words (naku, aray, hay, ay, uy, grabe, sayang, sige): what each signals, how strong it is and where it fits | *naku*, *aray*, *sayang* [I] | `ang-exclamatives` | [I]; frequency (judgement) |
 | `d-r-alternation` | pronunciation | D becomes r between vowels in some words and particles: din and rin, daw and raw, dito and rito | — | `five-vowels-tl` | S&O72 ch. 1 [I] |
 | `colloquial-contractions` | pronunciation | The shortened forms of speech and chat: 'di, 'yan, 'yun, 'to, 'wag, meron, and kase for kasi | — | `demonstratives-tl`, `negation-hindi-huwag` | [I]; frequency (judgement) |
 | `affix-sound-changes` | pronunciation | What happens when a suffix is added: o becomes u, stress moves, an h or n is inserted, and some vowels drop | *inom* → *inumin* [I] | `in-object-focus` | S&O72 ch. 1 [I] |
+| `hyphen-and-loan-spelling` | pronunciation | Spelling beyond ng and mga: the hyphen after a consonant-final prefix before a vowel (it shows the glottal stop), before English roots and in full reduplication; o and u in suffixed forms; respelled and unrespelled loans | *mag-aral*, *nag-text* [I] | `glottal-stop`, `spelling-ng-mga` | KWF 2014 [V, secondary, loans only]; [I] |
 | `everyday-connectors` | phrasing | At saka, pero, kasi, kaya, tapos and pagkatapos for linking simple sentences | — | `predicate-first-order` | CEFR (shared id); [I] |
 | `invitations-and-arrangements` | phrasing | Inviting with tara and gusto mo ba, accepting, declining kindly, and fixing a time and place | — | `future-plans`, `imperatives-tl` | CEFR (shared id); [I] |
 | `online-transactions` | phrasing | Ordering food or goods online, delivery and courier messages, and simple app and seller chats in Taglish | — | `everyday-transactions`, `shopping-money-vocab` | CEFR (shared id); [I] |
 | `relaying-the-main-point` | phrasing | Telling someone the main point of a short message, notice or announcement | — | `relaying-simple-information`, `everyday-connectors` | CEFR (shared id); [I] |
 | `group-task-language` | phrasing | Asking what others think, suggesting and agreeing in a simple shared task | — | `invitations-and-arrangements` | CEFR (shared id); [I] |
-| `polite-requests` | register | Softening requests with paki-, puwede po ba, sana and naman, and the respect forms with elders and staff | *Puwede po bang …?* [I] | `paki-requests`, `po-opo-respect` | [I] |
+| `polite-requests` | register | Softening requests with paki-, puwede po ba, sana and naman, and the respect forms with elders and staff | *puwede po ba*, *paki-* [I] | `paki-requests`, `po-opo-respect` | [I] |
 | `informal-messages` | register | How chats open and close, Taglish texting, common abbreviations, and the spelling natives use online | — | `greetings-politeness`, `colloquial-contractions` | [I] |
 
 **Placement.**
@@ -314,12 +337,18 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 - **`ay-inversion` is A2 for recognition only.** A2 readers meet it in every sign and news
   headline; production is expected only in formal register from B1 (`formal-register`).
 - **`nakaka-adjectives` is A2,** for its frequency in vlogs and comments *(judgement)*.
+- **Added 9 December 2026 at A2:** `reflexive-sarili`, `negative-indefinites-tl`,
+  `quantifiers-tl`, `spatial-nouns-motion-tl` and `time-frequency-tl` close checklist gaps
+  G3, G9, G14, G15 and G16 (`docs/curriculum/notes/README.md` §5); `religion-and-fiesta-vocab-tl`
+  and `interjections-tl` cover culture-bound and reaction vocabulary (V4); `hyphen-and-loan-spelling`
+  covers the spelling rules learners need once they write affixed and Taglish forms (S1)
+  *(judgement)*.
 
 ### B1: Threshold
 
 **Can do:** `cando.b1.*` in `can-do.md` §1.
 
-- Grammar (17): `focus-selection`, `abilitative-maka`, `involuntary-na`, `causative-pa`, `social-maki`, `reciprocal-mag-an`, `pag-gerund`, `nang-vs-ng`, `manner-adverbs`, `kung-conditionals`, `sana-optative`, `reported-speech-daw`, `indefinites-kahit`, `repetitive-actions`, `past-narrative-aspect`, `um-mag-contrast`, `discourse-particles`.
+- Grammar (21): `focus-selection`, `abilitative-maka`, `involuntary-na`, `causative-pa`, `social-maki`, `reciprocal-mag-an`, `pag-gerund`, `nang-vs-ng`, `manner-adverbs`, `kung-conditionals`, `sana-optative`, `reported-speech-daw`, `indefinites-kahit`, `repetitive-actions`, `past-narrative-aspect`, `um-mag-contrast`, `discourse-particles`, `epistemic-baka-siguro`, `time-clauses-tl`, `complement-clauses-tl`, `reduplication-tl`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `cultural-values-vocab`.
 - Pronunciation (2): `nasal-assimilation`, `intonation-and-particles`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -331,7 +360,7 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 | `abilitative-maka` | grammar | Ability and managing to do something: maka- and makapag- forms, and nakaka- for being able now | *nakapunta* [I] | `um-verbs-aspect`, `mag-verbs-aspect` | S&O72 ch. 5 [I] |
 | `involuntary-na` | grammar | Na- forms for things that happen by accident or without intending them: dropped, broken, forgotten | *nahulog*, *nasira* [I] | `ma-perception-verbs` | S&O72 ch. 5 [I] |
 | `causative-pa` | grammar | Having or letting someone do something: magpa- (get a haircut), pa- … -in, and ipa- | *magpagupit* [I] | `mag-verbs-aspect`, `in-object-focus` | S&O72 ch. 5 [I] |
-| `social-maki` | grammar | Maki- for joining others and the polite makiki- forms for passing through or asking a favour | *Makikiraan po.* [I] | `mag-verbs-aspect` | S&O72 ch. 5 [I] |
+| `social-maki` | grammar | Maki- for joining others and the polite makiki- forms for passing through or asking a favour | *makiki-*, *makikiraan* [I] | `mag-verbs-aspect` | S&O72 ch. 5 [I] |
 | `reciprocal-mag-an` | grammar | Mag- … -an for doing something to each other (talk, fight, text each other) and magka- for mutual relations | *nag-usap* [I] | `mag-verbs-aspect` | S&O72 ch. 5 [I] |
 | `pag-gerund` | grammar | Pag- and pagka- nominalisations used as topics, objects and time clauses (pagdating …, upon arriving) | *pagluluto* [I] | `mag-verbs-aspect` | S&O72 ch. 7 [I] |
 | `nang-vs-ng` | grammar | Nang as when, so that, the manner linker and too much, against the marker ng: the same sound, a spelling rule natives often miss | — | `ng-marker`, `linker-na-ng` | KWF 2014 [V, secondary]; S&O72 [I] |
@@ -343,7 +372,11 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 | `repetitive-actions` | grammar | Verb plus nang plus verb for doing again and again, reduplicated roots, and paulit-ulit | *kain nang kain* [I] | `um-verbs-aspect` | S&O72 ch. 5 [I] |
 | `past-narrative-aspect` | grammar | Combining completed, ongoing and just-completed forms with noon, tapos, habang and bigla to tell a story | — | `past-time-reference`, `ma-intransitive-verbs` | S&O72 ch. 5 [I] |
 | `um-mag-contrast` | grammar | Roots that take both affixes with a change of meaning, and roots that take only one | — | `um-verbs-aspect`, `mag-verbs-aspect` | S&O72 ch. 5 [I] |
-| `discourse-particles` | grammar | Particles that soften, insist, wonder, mark surprise and hedge: naman, nga, kaya, pala, yata, talaga | *Ikaw pala!* [I] | `basic-particles`, `enclitic-order` | S&O72 ch. 6 [I] |
+| `discourse-particles` | grammar | Particles that soften, insist, wonder, mark surprise and hedge: naman, nga, kaya, pala, yata, talaga | *naman*, *pala*, *yata* [I] | `basic-particles`, `enclitic-order` | S&O72 ch. 6 [I] |
+| `epistemic-baka-siguro` | grammar | Degrees of likelihood: baka (maybe, it might; also lest), siguro (probably), malamang (most likely), sigurado and tiyak (surely), and formal maaari; baka with the contemplated form for warnings | *baka*, *siguro*, *malamang* [I] | `pseudo-verbs-gusto`, `basic-particles` | S&O72 ch. 6 [I] |
+| `time-clauses-tl` | grammar | Time clauses: bago (before), habang (while), pagkatapos (after), hanggang (until), noong and nang (when, in the past), and pag- plus a root (upon) | *bago*, *habang*, *noong* [I] | `time-frequency-tl`, `kapag-when`, `pag-gerund` | S&O72 ch. 7 [I] |
+| `complement-clauses-tl` | grammar | That-clauses with na after verbs of knowing, saying and thinking (alam, sabi, akala, sa tingin), and indirect questions with kung or a question word | *na* (complementiser), *kung* [I] | `linker-na-ng`, `question-words-tl`, `kung-conditionals` | S&O72 ch. 7 [I]; K93 [I] |
+| `reduplication-tl` | grammar | Reduplication beyond aspect: full reduplication for every and one by one, for pretend or toy versions with -an, for somewhat with colours and adjectives, and for intensity | *araw-araw*, *bahay-bahayan* [I] | `repetitive-actions`, `intensifiers-tl` | S&O72 ch. 8 [I]; H05 [I] |
 | `work-and-study-vocab` | vocabulary | Office, BPO and call-centre work, school levels, exams and enrolment, largely in Taglish | — | `jobs-vocab` | CEFR (shared id); [I] |
 | `technology-internet-vocab` | vocabulary | Phones, load, data, apps, social media and the Taglish verbs built on them | — | `english-words-tagalog-grammar` | CEFR (shared id); [I] |
 | `housing-vocab` | vocabulary | Renting, the boarding house and condo, utilities, the barangay and neighbours | — | `home-vocab` | CEFR (shared id); [I] |
@@ -376,12 +409,15 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
   only in chunks.
 - **`nang-vs-ng` is B1** because it is a spelling contrast, and writing at length starts at
   B1. Natives often confuse the two [I].
+- **Added 9 December 2026 at B1:** `epistemic-baka-siguro` (G12), `time-clauses-tl` (G16,
+  G18), `complement-clauses-tl` (G20) and `reduplication-tl` (G26), each needing the A2 and
+  B1 morphology first *(judgement)*.
 
 ### B2: Vantage
 
 **Can do:** `cando.b2.*` in `can-do.md` §1.
 
-- Grammar (8): `benefactive-ipag`, `instrumental-ipang`, `stacked-affixes`, `counterfactuals`, `formal-connectors`, `nominalised-predicates`, `agentless-object-focus`, `aspect-nuance`.
+- Grammar (9): `benefactive-ipag`, `instrumental-ipang`, `stacked-affixes`, `counterfactuals`, `formal-connectors`, `nominalised-predicates`, `agentless-object-focus`, `aspect-nuance`, `ellipsis-and-reference-tl`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (1): `connected-speech-reductions`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -397,6 +433,7 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 | `nominalised-predicates` | grammar | Clefts and nominalised verbs for focus and contrast in argument (what he did was …) | — | `pag-gerund`, `ang-clefts` | S&O72 ch. 9 [I] |
 | `agentless-object-focus` | grammar | Object focus with no actor as Tagalog's equivalent of the passive in news reports and notices | — | `focus-selection` | K93 [I]; H05 [I] |
 | `aspect-nuance` | grammar | Contemplated forms for the imminent and the hypothetical, ongoing forms for repeated past, and aspect in requests | — | `past-narrative-aspect` | S&O72 ch. 5 [I] |
+| `ellipsis-and-reference-tl` | grammar | Leaving out a known topic or actor, referring back with demonstratives and their ng and sa forms, and keeping track of who did what when the focus changes from clause to clause | — | `focus-selection`, `demonstratives-tl`, `clitic-pronoun-position` | H05 [I]; K93 [I] |
 | `news-and-media-vocab` | vocabulary | Broadcast and tabloid news vocabulary: balita, ulat, nasawi, sugatan, imbestigasyon | — | `formal-register` | CEFR (shared id); [I] |
 | `society-politics-vocab` | vocabulary | Government, elections, the barangay, the Senate and courts, and social issues | — | `news-and-media-vocab` | CEFR (shared id); [I] |
 | `business-and-economy-vocab` | vocabulary | Prices, inflation, jobs, overseas work and remittances, mostly in Taglish | — | `shopping-money-vocab` | CEFR (shared id); [I] |
@@ -420,6 +457,8 @@ I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on
 **Placement.**
 - **The remaining focus types arrive at B2.** Benefactive and instrumental focus are rare in
   speech [I], so the instrumental is recognition only.
+- **`ellipsis-and-reference-tl` was added at B2 on 9 December 2026** (G28): tracking zero
+  topics across focus changes needs `focus-selection` first *(judgement)*.
 - **B2 is where formal Filipino becomes a production target.** That means news register,
   formal connectors, and leaving the actor out as the equivalent of a passive.
 - **`taglish-social-varieties` is B2 recognition.** Learners now meet conyo and class-marked
@@ -878,7 +917,7 @@ kinship-address-terms | Ate, Kuya, Tito, Tita, Lola | register | A1 | family-voc
 taglish-everyday-register | Taglish is normal | register | A1 | predicate-first-order | cando.a1.listening, cando.a1.vocabulary | Everyday Manila speech mixes English words into Tagalog sentences; the learner may use the English nouns natives use, and pure Tagalog is never wrong
 ```
 
-### A2 (43 concepts)
+### A2 (51 concepts)
 
 ```concepts
 in-object-focus | -in verbs (object focus) | grammar | A2 | um-verbs-aspect, ng-pronouns | cando.a2.grammar, cando.a2.speaking | The object as topic: -in verbs in completed, ongoing and contemplated forms, with the actor in the ng-form
@@ -902,6 +941,11 @@ para-purpose | Para and para sa | grammar | A2 | sa-marker | cando.a2.grammar | 
 tag-questions-diba | Di ba, ha, 'no, eh | grammar | A2 | yes-no-questions-ba | cando.a2.grammar, cando.a2.interaction | Sentence-final tags and softeners: di ba (right?), ha (OK?), 'no, and eh for giving a reason
 english-words-tagalog-grammar | English words in Tagalog grammar | grammar | A2 | mag-verbs-aspect, in-object-focus, taglish-everyday-register | cando.a2.grammar, cando.a2.online | How natives turn English roots into Tagalog verbs with affixes and aspect, and attach English adjectives with the linker
 ay-inversion | Ay inversion | grammar | A2 | predicate-first-order | cando.a2.grammar, cando.a2.reading | The topic-first order with ay, usual in writing, news, speeches and prayer and rare in casual talk: recognised at A2, produced in formal register from B1
+reflexive-sarili | Sarili (self, own) | grammar | A2 | ng-pronouns, sa-pronouns | cando.a2.grammar | Reflexive and emphatic self: sarili with a possessive pronoun, sarili as own with the linker, and mag-isa for by oneself
+negative-indefinites-tl | Nobody, nothing, never | grammar | A2 | negation-hindi-huwag, existential-may-wala, question-words-tl, linker-na-ng | cando.a2.grammar | Nobody, nothing, nowhere, never: wala plus the linker before a noun or an indefinite, wala … kahit isa, hindi … kailanman, and the formal sinuman and anuman
+quantifiers-tl | Lahat, marami, bawat | grammar | A2 | linker-na-ng, numbers-time | cando.a2.grammar | Lahat, marami, kaunti, ilan, iba, bawat and kalahati with the linker before a noun; a numeral plus the linker for counting (Tagalog has no classifiers); mga before a number for about
+spatial-nouns-motion-tl | Position, source and goal | grammar | A2 | sa-marker, um-verbs-aspect, directions-vocab | cando.a2.grammar, cando.a2.speaking | Position with sa plus a relational noun plus ng (loob, labas, ilalim, ibabaw, tabi, harap, likod); source with galing and mula sa; goal with papunta and hanggang; the motion verbs of going, leaving and arriving
+time-frequency-tl | How often and how long | grammar | A2 | numbers-time, um-verbs-aspect | cando.a2.grammar, cando.a2.speaking | Frequency and duration: tuwing (every), araw-araw, lagi or palagi, madalas, minsan, and hindi … kailanman; duration with a time span, and mula … hanggang (from … until)
 ordinal-distributive-numbers | Ordinals and distributives | grammar | A2 | numbers-time | cando.a2.grammar | Ika- ordinals and una, the distributive tig- (each), and isa-isa (one by one)
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time, three-number-systems | cando.a2.vocabulary | Prices, change, discounts, sizes, the peso and sentimo, haggling at the market and paying by e-wallet
 travel-transport-vocab | Travel and transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary | Jeepney, tricycle, bus, MRT and LRT, ride-hailing, traffic, the fare and getting off (para po)
@@ -914,9 +958,12 @@ nature-and-animals-vocab | Nature and animals | vocabulary | A2 | weather-vocab 
 weather-vocab | Weather | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary | Hot, rainy and humid weather, typhoon signals and flood words
 clothing-vocab | Clothing | vocabulary | A2 | - | cando.a2.vocabulary | Clothes and accessories, mostly English and Spanish loans, and the barong and Filipiniana
 spanish-loan-layer | The Spanish loan layer | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary, cando.a2.reading | The Spanish-derived words of everyday Tagalog (household, food, time, religion), their respelling, and their shifted meanings
+religion-and-fiesta-vocab-tl | Faith, fiestas and holidays | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary, cando.a2.reading | Church and Mass, the patron saint and the town fiesta, Simbang Gabi, Noche Buena, Undas and Holy Week, and the Muslim and other faiths of the Philippines named respectfully
+interjections-tl | Naku, aray, sayang | vocabulary | A2 | ang-exclamatives | cando.a2.vocabulary, cando.a2.listening | Interjections and reaction words (naku, aray, hay, ay, uy, grabe, sayang, sige): what each signals, how strong it is and where it fits
 d-r-alternation | D becomes r | pronunciation | A2 | five-vowels-tl | cando.a2.phonology | D becomes r between vowels in some words and particles: din and rin, daw and raw, dito and rito
 colloquial-contractions | Spoken short forms | pronunciation | A2 | demonstratives-tl, negation-hindi-huwag | cando.a2.phonology, cando.a2.listening | The shortened forms of speech and chat: 'di, 'yan, 'yun, 'to, 'wag, meron, and kase for kasi
 affix-sound-changes | Sound changes with suffixes | pronunciation | A2 | in-object-focus | cando.a2.phonology | What happens when a suffix is added: o becomes u, stress moves, an h or n is inserted, and some vowels drop
+hyphen-and-loan-spelling | Hyphens and loanword spelling | pronunciation | A2 | glottal-stop, spelling-ng-mga | cando.a2.phonology, cando.a2.writing | Spelling beyond ng and mga: the hyphen after a consonant-final prefix before a vowel (it shows the glottal stop), before English roots and in full reduplication; o and u in suffixed forms; respelled and unrespelled loans
 everyday-connectors | Everyday connectors | phrasing | A2 | predicate-first-order | cando.a2.writing, cando.a2.speaking | At saka, pero, kasi, kaya, tapos and pagkatapos for linking simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | future-plans, imperatives-tl | cando.a2.interaction, cando.a2.online | Inviting with tara and gusto mo ba, accepting, declining kindly, and fixing a time and place
 online-transactions | Online transactions | phrasing | A2 | everyday-transactions, shopping-money-vocab | cando.a2.online, cando.a2.reading | Ordering food or goods online, delivery and courier messages, and simple app and seller chats in Taglish
@@ -926,7 +973,7 @@ polite-requests | Polite requests | register | A2 | paki-requests, po-opo-respec
 informal-messages | Informal messages and chat | register | A2 | greetings-politeness, colloquial-contractions | cando.a2.writing, cando.a2.online | How chats open and close, Taglish texting, common abbreviations, and the spelling natives use online
 ```
 
-### B1 (39 concepts)
+### B1 (43 concepts)
 
 ```concepts
 focus-selection | Choosing the verb's focus | grammar | B1 | focus-choice-basic, i-object-focus, an-locative-focus | cando.b1.grammar, cando.b1.speaking | Choosing among actor, object and locative focus in connected speech by what is definite and what the talk is about
@@ -946,6 +993,10 @@ repetitive-actions | Repeated and continuing actions | grammar | B1 | um-verbs-a
 past-narrative-aspect | Aspect in a story | grammar | B1 | past-time-reference, ma-intransitive-verbs | cando.b1.grammar, cando.b1.speaking | Combining completed, ongoing and just-completed forms with noon, tapos, habang and bigla to tell a story
 um-mag-contrast | Um- vs mag- | grammar | B1 | um-verbs-aspect, mag-verbs-aspect | cando.b1.grammar | Roots that take both affixes with a change of meaning, and roots that take only one
 discourse-particles | Naman, nga, kaya, pala, yata | grammar | B1 | basic-particles, enclitic-order | cando.b1.grammar, cando.b1.listening | Particles that soften, insist, wonder, mark surprise and hedge: naman, nga, kaya, pala, yata, talaga
+epistemic-baka-siguro | Baka, siguro, malamang | grammar | B1 | pseudo-verbs-gusto, basic-particles | cando.b1.grammar, cando.b1.speaking | Degrees of likelihood: baka (maybe, it might; also lest), siguro (probably), malamang (most likely), sigurado and tiyak (surely), and formal maaari; baka with the contemplated form for warnings
+time-clauses-tl | Bago, habang, pagkatapos | grammar | B1 | time-frequency-tl, kapag-when, pag-gerund | cando.b1.grammar, cando.b1.writing | Time clauses: bago (before), habang (while), pagkatapos (after), hanggang (until), noong and nang (when, in the past), and pag- plus a root (upon)
+complement-clauses-tl | That-clauses and indirect questions | grammar | B1 | linker-na-ng, question-words-tl, kung-conditionals | cando.b1.grammar, cando.b1.mediation | That-clauses with na after verbs of knowing, saying and thinking (alam, sabi, akala, sa tingin), and indirect questions with kung or a question word
+reduplication-tl | Reduplication (every, pretend, somewhat) | grammar | B1 | repetitive-actions, intensifiers-tl | cando.b1.grammar, cando.b1.vocabulary | Reduplication beyond aspect: full reduplication for every and one by one, for pretend or toy versions with -an, for somewhat with colours and adjectives, and for intensity
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Office, BPO and call-centre work, school levels, exams and enrolment, largely in Taglish
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | english-words-tagalog-grammar | cando.b1.vocabulary | Phones, load, data, apps, social media and the Taglish verbs built on them
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, the boarding house and condo, utilities, the barangay and neighbours
@@ -970,7 +1021,7 @@ indirect-refusals-hiya | Indirect refusals and hiya | register | B1 | polite-req
 taglish-register-choice | When to mix and when not to | register | B1 | taglish-everyday-register, formal-register | cando.b1.speaking, cando.b1.writing | Where heavy Taglish fits (friends, vlogs, offices) and where Filipino is expected (news, ceremonies, elders in the province, formal writing)
 ```
 
-### B2 (27 concepts)
+### B2 (28 concepts)
 
 ```concepts
 benefactive-ipag | Benefactive focus (ipag-, i-) | grammar | B2 | focus-selection | cando.b2.grammar | The person something is done for as topic: ipag- and i- (cook for, buy for)
@@ -981,6 +1032,7 @@ formal-connectors | Formal connectors | grammar | B2 | ay-inversion, cause-and-c
 nominalised-predicates | Nominalised predicates and contrast | grammar | B2 | pag-gerund, ang-clefts | cando.b2.grammar, cando.b2.speaking | Clefts and nominalised verbs for focus and contrast in argument (what he did was …)
 agentless-object-focus | Leaving the actor out | grammar | B2 | focus-selection | cando.b2.grammar, cando.b2.reading | Object focus with no actor as Tagalog's equivalent of the passive in news reports and notices
 aspect-nuance | Aspect beyond time | grammar | B2 | past-narrative-aspect | cando.b2.grammar | Contemplated forms for the imminent and the hypothetical, ongoing forms for repeated past, and aspect in requests
+ellipsis-and-reference-tl | Ellipsis and reference | grammar | B2 | focus-selection, demonstratives-tl, clitic-pronoun-position | cando.b2.grammar, cando.b2.writing | Leaving out a known topic or actor, referring back with demonstratives and their ng and sa forms, and keeping track of who did what when the focus changes from clause to clause
 news-and-media-vocab | News and media | vocabulary | B2 | formal-register | cando.b2.vocabulary, cando.b2.reading | Broadcast and tabloid news vocabulary: balita, ulat, nasawi, sugatan, imbestigasyon
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary | Government, elections, the barangay, the Senate and courts, and social issues
 business-and-economy-vocab | Business and economy | vocabulary | B2 | shopping-money-vocab | cando.b2.vocabulary | Prices, inflation, jobs, overseas work and remittances, mostly in Taglish

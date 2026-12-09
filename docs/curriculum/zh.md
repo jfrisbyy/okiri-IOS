@@ -9,6 +9,27 @@ it from the HSK 3.0 standard (read today through a cleaned copy of its lists), a
 frequency list measured today, reference grammars and general knowledge. No native speaker or
 Chinese-language teacher has reviewed it.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the item-by-item
+check and a teaching-notes block for every concept are in `docs/curriculum/notes/zh.md`. AI
+only: no native speaker reviewed this revision. No id was renamed or removed and nothing was
+re-levelled. 232 to 251 concepts.
+- **Added (19):** A2 `ziji-and-reciprocal-pronouns` (G3 reflexive, G22 reciprocal),
+  `future-hui-and-jiang` (G7), `frequency-adverbs` (G8 habitual, G16), `localizers-shang-li`
+  (G15), `coverbs-cong-dao-li-wang` (G15), `time-clauses-de-shihou` (G16, G18),
+  `quantifiers-and-approximation` (G14), `youdian-vs-yidian` (G13, a top learner error),
+  `festivals-and-zodiac-vocab` (V4); B1 `existential-sentences` (G1), `negation-scope` (G9),
+  `purpose-weile` (G18), `complement-clauses-and-reported-speech` (G20),
+  `percent-fractions-multiples` (G14), `bare-nouns-and-definiteness` (G2 definiteness),
+  `kinship-system` (V4; the "full kinship system waits for B1" promised by `family-vocab`),
+  `taboo-and-superstition-awareness` (R4 below C1); B2 `counterfactual-conditionals` (G21),
+  `attitude-adverbs` (G27 stance adverbs).
+- **Re-described:** `bi-comparison` (adds 更, 还, 最 and how-much after the adjective, G13).
+- **Example forms:** 53 example cells in the level tables that were clauses or sentences are
+  replaced by labels (patterns with placeholders, particles, set phrases), and two clause
+  examples in the A1 placement note likewise, per `can-do.md` §3. The HSK 3.0 levels cited for
+  the added concepts were read today in `hsk30-grammar.csv` and `hsk30.csv` [V].
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label. Chinese is in the third non-Latin group, with Japanese
 (`redesign-pass3-notes.md`, "Non-Latin languages added"), and the default chosen there is
@@ -121,13 +142,13 @@ Chinese, not a one-off script hurdle *(judgement)*.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 21 | 26 | 18 | 9 | 2 | 1 | 77 |
-| Vocabulary | 18 | 12 | 8 | 8 | 5 | 3 | 54 |
+| Grammar | 21 | 34 | 24 | 11 | 2 | 1 | 93 |
+| Vocabulary | 18 | 13 | 9 | 8 | 5 | 3 | 56 |
 | Pronunciation | 23 | 6 | 2 | 1 | 2 | 2 | 36 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
-| Register | 3 | 3 | 2 | 2 | 5 | 3 | 18 |
-| **All concepts** | 70 | 52 | 41 | 30 | 23 | 16 | 232 |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 46 | 39 | 29 | 21 | 14 | 196 |
+| Register | 3 | 3 | 3 | 2 | 5 | 3 | 19 |
+| **All concepts** | 70 | 61 | 49 | 32 | 23 | 16 | 251 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 55 | 47 | 31 | 21 | 14 | 215 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -136,7 +157,7 @@ Chinese, not a one-off script hurdle *(judgement)*.
 | **Receptive vocabulary, cumulative words (planning numbers)** | ~600 | ~1,500 | ~3,000 | ~5,500 | ~8,500 | ~11,000+ |
 | **Feed media the learner can follow** | Kids' songs and cartoons (BabyBus, Peppa Pig Chinese), learner channels, food and craft videos with strong visuals | Slow vlogs, cooking (Chef Wang), comprehensible-input channels, song choruses with the two-line limit | Variety shows with on-screen text, easy news, dramas with Chinese subtitles, learner podcasts | TV news, dramas, explainers, talk shows, most creators | Stand-up, crosstalk, fast vlogs, rap, regional film dialogue | Anything: debates, historical dramas, classical poetry, wordplay-heavy comedy |
 
-**Total:** 232 concepts. A1 (70) is the largest level because it carries the
+**Total:** 251 concepts (232 before the session 8 revision). A1 (70) is the largest level because it carries the
 script track: 17 `script-` concepts (pinyin, strokes, components, the first 300 characters,
 typing, tracing and the gate) plus `alphabet-and-spelling-aloud`. Without those 18, A1 has 52
 concepts, in line with es (55) and de (55); eight of the 52 are tone and sound concepts. Two
@@ -171,27 +192,27 @@ every character is met inside a real high-frequency word.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `word-order-time-place-verb` | grammar | Subject, verb, object, with time and place words before the verb; verbs never change for person or tense | 我明天在家吃饭 [I] | — | HSK3 G-L1 (adverbials of time and place) [V] |
-| `shi-identity` | grammar | 是 links two nouns for identity, job and nationality, and is negated with 不; it is not used before adjectives | 我是学生, 不是 [I] | `word-order-time-place-verb` | HSK3 G-L1 是-sentences [V] |
-| `adjective-predicates-hen` | grammar | Adjectives work like verbs, with no 是; a plain adjective sounds contrastive, so 很 is added and often means little; 太…了, 真 and 非常 for strong degree | 很好, 太贵了 [I] | `word-order-time-place-verb` | HSK3 G-L1 adjective predicates, degree adverbs [V] |
-| `negation-bu-mei` | grammar | 不 for habits, wishes, adjectives and the future; 没 or 没有 for what did not happen and for not having | 不去, 没去, 没有钱 [I] | `word-order-time-place-verb` | HSK3 G-L1 negative adverbs [V] |
-| `ma-questions` | grammar | Adding 吗 to a statement makes a yes/no question; the answer repeats the verb rather than saying yes or no | 你忙吗？忙。 [I] | `word-order-time-place-verb` | HSK3 G-L1 [V] |
-| `question-words-in-place` | grammar | 什么, 谁, 哪, 哪儿 or 哪里, 几, 多少 and 怎么 sit where the answer goes, with no change of word order | 你叫什么？多少钱？ [I] | `word-order-time-place-verb` | HSK3 G-L1 question pronouns [V] |
+| `word-order-time-place-verb` | grammar | Subject, verb, object, with time and place words before the verb; verbs never change for person or tense | S + time + 在 + place + V + O (labels) [I] | — | HSK3 G-L1 (adverbials of time and place) [V] |
+| `shi-identity` | grammar | 是 links two nouns for identity, job and nationality, and is negated with 不; it is not used before adjectives | N 是 N; 不是 [I] | `word-order-time-place-verb` | HSK3 G-L1 是-sentences [V] |
+| `adjective-predicates-hen` | grammar | Adjectives work like verbs, with no 是; a plain adjective sounds contrastive, so 很 is added and often means little; 太…了, 真 and 非常 for strong degree | 很 + Adj; 太 + Adj + 了; 真, 非常 [I] | `word-order-time-place-verb` | HSK3 G-L1 adjective predicates, degree adverbs [V] |
+| `negation-bu-mei` | grammar | 不 for habits, wishes, adjectives and the future; 没 or 没有 for what did not happen and for not having | 不 + V; 没 + V; 没有 + N [I] | `word-order-time-place-verb` | HSK3 G-L1 negative adverbs [V] |
+| `ma-questions` | grammar | Adding 吗 to a statement makes a yes/no question; the answer repeats the verb rather than saying yes or no | statement + 吗; answer = the verb repeated [I] | `word-order-time-place-verb` | HSK3 G-L1 [V] |
+| `question-words-in-place` | grammar | 什么, 谁, 哪, 哪儿 or 哪里, 几, 多少 and 怎么 sit where the answer goes, with no change of word order | 什么, 谁, 哪, 几 + MW, 多少钱 [I] | `word-order-time-place-verb` | HSK3 G-L1 question pronouns [V] |
 | `a-not-a-questions` | grammar | Verb or adjective plus its negative as a neutral question, very frequent in speech; never combined with 吗 | 去不去, 是不是, 有没有 [I] | `negation-bu-mei` | HSK3 G-L1 正反问句 [V] |
-| `ne-and-haishi-questions` | grammar | A noun or pronoun plus 呢 for and you, and where is; 还是 for either-or questions | 你呢？茶还是咖啡？ [I] | `ma-questions` | HSK3 G-L1 还是 questions, G-L2 呢 ellipsis [V] |
+| `ne-and-haishi-questions` | grammar | A noun or pronoun plus 呢 for and you, and where is; 还是 for either-or questions | N + 呢; A 还是 B [I] | `ma-questions` | HSK3 G-L1 还是 questions, G-L2 呢 ellipsis [V] |
 | `pronouns-and-men` | grammar | 我, 你, polite 您, 他, 她, 它 and 们 for people; 他, 她 and 它 sound the same; inclusive 咱们 recognised | 我们, 您 [I] | — | HSK3 G-L1 personal pronouns [V] |
-| `measure-words-basic` | grammar | Number, then measure word, then noun; 个 is the everyday default in speech; 本, 杯, 张, 块, 口, 家, 位 and 件 for their objects | 一个人, 两杯咖啡 [I] | — | HSK3 G-L1 measure words [V] |
+| `measure-words-basic` | grammar | Number, then measure word, then noun; 个 is the everyday default in speech; 本, 杯, 张, 块, 口, 家, 位 and 件 for their objects | Num + MW + N; 个, 杯, 本, 张 [I] | — | HSK3 G-L1 measure words [V] |
 | `er-vs-liang` | grammar | 两 before measure words, 二 in counting, ordinals, dates and phone numbers (where 1 is often said yāo) | 两个, 第二, 二月 [I] | `measure-words-basic` | HSK3 G-L1 二/两 [V] |
 | `demonstratives-zhe-na` | grammar | This, that and which with a measure word; here and there as 这儿 and 那儿 (northern) or 这里 and 那里 (both taught); 这个 often said zhèige | 这个, 那儿, 哪里 [I] | `measure-words-basic` | HSK3 G-L1 demonstratives [V] |
-| `possessive-de` | grammar | 的 for possession and before descriptions longer than one syllable; dropped with family members and close groups | 我的手机, 我妈妈 [I] | `word-order-time-place-verb` | HSK3 G-L1 的 [V] |
-| `you-have-and-there-is` | grammar | 有 for having and for there is, with a place first; always negated as 没有 | 我有一个哥哥, 这儿有银行吗？ [I] | `negation-bu-mei` | HSK3 G-L1 有-sentences [V] |
-| `zai-location` | grammar | 在 as a verb for where someone is, and before the verb for where an action happens | 他在家, 在公司上班 [I] | `word-order-time-place-verb` | HSK3 G-L1 在 [V] |
-| `le-completed-action` | grammar | 了 after a verb for a completed action with a counted object, and the frequent chunks with sentence-final 了 for a new situation; the full contrast between the two waits for A2 | 买了三本书, 我饿了 [I] | `word-order-time-place-verb` | HSK3 G-L1 了1 and 了2 [V] |
-| `want-xiang-yao` | grammar | 想 for would like and miss, 要 for want, ordering and will; 不想 means not want to, while 不要 means don't | 我想去, 我要这个 [I] | `word-order-time-place-verb` | HSK3 G-L1 想, 要 [V] |
-| `can-hui-neng-keyi` | grammar | 会 for skills you learned, 能 for being able in the circumstances, 可以 for permission; the core uses only | 我会说中文, 可以进来吗？ [I] | `word-order-time-place-verb` | HSK3 G-L1 会, 能; G-L2 可以 [V] |
-| `serial-verbs-basic` | grammar | Going somewhere to do something, and the means before the action, with 去 and 来 | 去超市买东西, 坐地铁去 [I] | `word-order-time-place-verb` | HSK3 G-L2 连动句1 [V]; placed at A1 for frequency (judgement) |
-| `he-gen-ye-dou` | grammar | 和 and 跟 join nouns, never clauses, and 跟 also means with; 也 and 都 always come before the verb, with 都 after a plural subject | 我和你, 我们都是 [I] | `word-order-time-place-verb` | HSK3 G-L1 [V] |
-| `ba-suggestions-and-guesses` | grammar | 吧 at the end for let's and for checking a guess | 走吧, 你是老师吧？ [I] | `ma-questions` | HSK3 G-L1 吧1, G-L2 吧 questions [V] |
+| `possessive-de` | grammar | 的 for possession and before descriptions longer than one syllable; dropped with family members and close groups | Pron + 的 + N; 我妈妈 (的 dropped with kin) [I] | `word-order-time-place-verb` | HSK3 G-L1 的 [V] |
+| `you-have-and-there-is` | grammar | 有 for having and for there is, with a place first; always negated as 没有 | S + 有 + N; place + 有 + N; 没有 [I] | `negation-bu-mei` | HSK3 G-L1 有-sentences [V] |
+| `zai-location` | grammar | 在 as a verb for where someone is, and before the verb for where an action happens | S + 在 + place; 在 + place + V [I] | `word-order-time-place-verb` | HSK3 G-L1 在 [V] |
+| `le-completed-action` | grammar | 了 after a verb for a completed action with a counted object, and the frequent chunks with sentence-final 了 for a new situation; the full contrast between the two waits for A2 | V + 了 + Num MW O; Adj/V + 了 chunks [I] | `word-order-time-place-verb` | HSK3 G-L1 了1 and 了2 [V] |
+| `want-xiang-yao` | grammar | 想 for would like and miss, 要 for want, ordering and will; 不想 means not want to, while 不要 means don't | 想 + V; 要 + N/V; 不想, 不要 [I] | `word-order-time-place-verb` | HSK3 G-L1 想, 要 [V] |
+| `can-hui-neng-keyi` | grammar | 会 for skills you learned, 能 for being able in the circumstances, 可以 for permission; the core uses only | 会 + V; 能 + V; 可以 + V; 可以吗 [I] | `word-order-time-place-verb` | HSK3 G-L1 会, 能; G-L2 可以 [V] |
+| `serial-verbs-basic` | grammar | Going somewhere to do something, and the means before the action, with 去 and 来 | 去 + place + V (O); 坐 + vehicle + 去 [I] | `word-order-time-place-verb` | HSK3 G-L2 连动句1 [V]; placed at A1 for frequency (judgement) |
+| `he-gen-ye-dou` | grammar | 和 and 跟 join nouns, never clauses, and 跟 also means with; 也 and 都 always come before the verb, with 都 after a plural subject | A 和 B; 跟 + N; 也 + V; 都 + V [I] | `word-order-time-place-verb` | HSK3 G-L1 [V] |
+| `ba-suggestions-and-guesses` | grammar | 吧 at the end for let's and for checking a guess | V + 吧 (let's); statement + 吧 (guess) [I] | `ma-questions` | HSK3 G-L1 吧1, G-L2 吧 questions [V] |
 | `script-first-characters` | vocabulary | The numbers one to ten, hundred, thousand and ten thousand as they appear on prices and signs, plus a handful of picture-like characters met in real words | 一 二 三 十 百 千 万; 人 口 大 小 中 [I] | `script-basic-strokes` | HSK3 C-L1 [V]; frequency (§ Character plan) [M] |
 | `script-hanzi-core-100` | vocabulary | The first 100 characters of Okiri's spoken frequency list, each met inside real words from the feed; in SUBTLEX-CH they cover about 58% of the character tokens in subtitles | 我 的 你 是 了 不 们 这 一 他 [M] | `script-first-characters`, `script-components-and-radicals` | SUBTLEX-CH character list, measured today [M] |
 | `script-hanzi-core-300` | vocabulary | The next 200 characters by spoken frequency, reaching the 300 of the A1 target; frequency-ordered, the first 300 cover about 77% of subtitle tokens against about 67% for the HSK 3.0 level-1 character set | 地 再 因 呢 女 告 最 手 前 找 [M] | `script-hanzi-core-100` | SUBTLEX-CH, measured today [M]; HSK3 C-L1 [V] |
@@ -251,7 +272,7 @@ every character is met inside a real high-frequency word.
   proved. The two character-set concepts are vocabulary and count normally. This is an engine
   rule, not a new category (judgement call 1).
 - **了 at A1.** HSK 3.0 puts both 了 at level 1 [V]. Okiri teaches the completed-action 了 and
-  the commonest sentence-final chunks (我饿了, 下雨了) at A1, and the contrast at A2
+  the commonest sentence-final chunks (Adj + 了 and weather verb + 了) at A1, and the contrast at A2
   (`le-change-of-state`), because the contrast is where learners fail [I].
 - **Serial verbs at A1, though HSK 3.0 lists them at level 2** [V]: going somewhere to do
   something is an A1 can-do and is in nearly every beginner exchange *(judgement)*.
@@ -264,40 +285,48 @@ every character is met inside a real high-frequency word.
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (26): `le-change-of-state`, `guo-experience`, `progressive-zai-ne`, `zhe-durative`, `de-complement-manner`, `resultative-complements-basic`, `directional-complements-simple`, `potential-complements-chunks`, `bi-comparison`, `shi-de-emphasis`, `verb-reduplication`, `duration-and-frequency`, `imminent-yao-le`, `jiu-and-cai-time`, `because-although`, `if-then-dehua`, `sequence-xian-ranhou`, `haishi-vs-huozhe`, `de-relative-clauses`, `gei-and-double-objects`, `modal-obligation`, `topic-comment-fronting`, `ba-in-requests`, `sentence-final-particles`, `measure-words-extended`, `question-words-extended`.
-- Vocabulary (12): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `hanzi-set-a2`, `big-numbers-wan-yi`, `compound-word-logic`, `loanwords-and-letter-words`.
+- Grammar (34): `le-change-of-state`, `guo-experience`, `progressive-zai-ne`, `zhe-durative`, `de-complement-manner`, `resultative-complements-basic`, `directional-complements-simple`, `potential-complements-chunks`, `bi-comparison`, `shi-de-emphasis`, `verb-reduplication`, `duration-and-frequency`, `imminent-yao-le`, `jiu-and-cai-time`, `because-although`, `if-then-dehua`, `sequence-xian-ranhou`, `haishi-vs-huozhe`, `de-relative-clauses`, `gei-and-double-objects`, `modal-obligation`, `topic-comment-fronting`, `ba-in-requests`, `sentence-final-particles`, `measure-words-extended`, `question-words-extended`, `ziji-and-reciprocal-pronouns`, `future-hui-and-jiang`, `frequency-adverbs`, `localizers-shang-li`, `coverbs-cong-dao-li-wang`, `time-clauses-de-shihou`, `quantifiers-and-approximation`, `youdian-vs-yidian`.
+- Vocabulary (13): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `hanzi-set-a2`, `big-numbers-wan-yi`, `compound-word-logic`, `loanwords-and-letter-words`, `festivals-and-zodiac-vocab`.
 - Pronunciation (6): `tone-pairs`, `neutral-tone-in-words`, `script-polyphonic-characters`, `script-phonetic-series`, `erhua-recognition`, `sentence-intonation-and-tones`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (3): `polite-requests`, `informal-messages`, `kinship-terms-for-strangers`.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `le-change-of-state` | grammar | 了 at the end of a sentence for a change or a new situation, both 了 in one sentence for up to now, and 不…了 for not any more | 下雨了, 我学了两年了, 不去了 [I] | `le-completed-action` | HSK3 G-L1 了2 [V]; full contrast at A2 (judgement) |
+| `le-change-of-state` | grammar | 了 at the end of a sentence for a change or a new situation, both 了 in one sentence for up to now, and 不…了 for not any more | … + 了 (new situation); V 了 + duration + 了; 不 + V + 了 [I] | `le-completed-action` | HSK3 G-L1 了2 [V]; full contrast at A2 (judgement) |
 | `guo-experience` | grammar | 过 after the verb for experience, negated with 没 | 去过, 没吃过 [I] | `le-completed-action` | HSK3 G-L2 过 [V] |
-| `progressive-zai-ne` | grammar | 在 or 正在 before the verb, often with 呢 at the end, for what is happening now | 我在吃饭呢 [I] | `zai-location` | HSK3 G-L1 进行态 [V] |
-| `zhe-durative` | grammar | 着 for a lasting state and for doing one thing while another goes on | 门开着, 坐着吃 [I] | `progressive-zai-ne` | HSK3 G-L2 着 [V] |
-| `de-complement-manner` | grammar | Verb plus 得 plus a description for how well or how something is done; with an object, the verb is repeated or the object comes first | 说得很好, 他中文说得不错 [I] | `adjective-predicates-hen` | HSK3 G-L2 状态补语1 [V] |
+| `progressive-zai-ne` | grammar | 在 or 正在 before the verb, often with 呢 at the end, for what is happening now | (正)在 + V (O) + (呢) [I] | `zai-location` | HSK3 G-L1 进行态 [V] |
+| `zhe-durative` | grammar | 着 for a lasting state and for doing one thing while another goes on | V + 着 (state); V1 着 + V2 [I] | `progressive-zai-ne` | HSK3 G-L2 着 [V] |
+| `de-complement-manner` | grammar | Verb plus 得 plus a description for how well or how something is done; with an object, the verb is repeated or the object comes first | V + 得 + (很) Adj; (V) O + V 得 + Adj [I] | `adjective-predicates-hen` | HSK3 G-L2 状态补语1 [V] |
 | `resultative-complements-basic` | grammar | A verb plus a result: 完, 懂, 好, 到, 见, 错 and 清楚; negated with 没 | 看完, 听懂, 找到 [I] | `le-completed-action` | HSK3 G-L2 and G-L3 结果补语 [V] |
 | `directional-complements-simple` | grammar | 来 and 去 after a verb for movement towards or away from the speaker, and 上, 下, 进, 出, 回, 过 and 起 | 进来, 回去, 拿出 [I] | `serial-verbs-basic` | HSK3 G-L2 趋向补语1 [V] |
 | `potential-complements-chunks` | grammar | The most frequent can't forms learnt as chunks, because natives say them constantly; the productive pattern comes at B1 | 听不懂, 看不见, 来不及, 买不到 [I] | `resultative-complements-basic` | HSK3 G-L3 可能补语1 [V]; placed at A2 for frequency (judgement) |
-| `bi-comparison` | grammar | A 比 B plus adjective (never with 很), 没有…那么 for not as, and 跟…一样 for the same | 今天比昨天冷, 跟你一样 [I] | `adjective-predicates-hen` | HSK3 G-L1 and G-L2 比较句 [V] |
-| `shi-de-emphasis` | grammar | 是…的 to ask and tell the time, place, means or person of something already known to have happened; 是 is often dropped | 你是怎么来的？坐地铁来的。 [I] | `le-completed-action` | HSK3 G-L2 是…的句1 [V] |
+| `bi-comparison` | grammar | A 比 B plus adjective (never with 很), with 更 or 还 for even more and 一点儿, 多了 or a number after the adjective for how much; 最 for the most; 没有…那么 for not as; 跟…一样 for the same | A 比 B + Adj (+ 一点儿/多了); 更, 还; 最; A 没有 B 那么 + Adj; A 跟 B 一样 [I] | `adjective-predicates-hen` | HSK3 G-L1 and G-L2 比较句 [V] |
+| `shi-de-emphasis` | grammar | 是…的 to ask and tell the time, place, means or person of something already known to have happened; 是 is often dropped | (是) + time/place/means + V + 的 [I] | `le-completed-action` | HSK3 G-L2 是…的句1 [V] |
 | `verb-reduplication` | grammar | A doubled verb, or verb 一 verb, for a quick try or a casual request | 看看, 试一试, 休息休息 [I] | `common-verbs` | HSK3 G-L2 动词重叠 [V] |
-| `duration-and-frequency` | grammar | Time spans and counts after the verb, with 次 and 遍 | 学了两年, 去过三次 [I] | `le-completed-action`, `measure-words-basic` | HSK3 G-L2 and G-L3 数量补语 [V] |
-| `imminent-yao-le` | grammar | Something is about to happen | 快到了, 要下雨了 [I] | `le-change-of-state` | HSK3 G-L2 [V] |
-| `jiu-and-cai-time` | grammar | 就 for earlier or easier than expected, 才 for later or harder | 八点就来了, 十点才起床 [I] | `word-order-time-place-verb` | HSK3 G-L2 就, 才 [V] |
-| `because-although` | grammar | 因为…所以 and 虽然…但是 or 可是, with natives often keeping only one half; 不过 as a softer but | 因为下雨, 所以… [I] | `word-order-time-place-verb` | HSK3 G-L2 因果, 转折复句 [V] |
-| `if-then-dehua` | grammar | Conditions with 如果 or spoken 要是, the 的话 ending and 就 in the second half | 要是下雨的话, 我就不去了 [I] | `word-order-time-place-verb` | HSK3 G-L2 假设复句 [V] |
-| `sequence-xian-ranhou` | grammar | Ordering actions with 先, 再, 然后 and 以后 | 先吃饭, 再去 [I] | `word-order-time-place-verb` | HSK3 G-L2 承接复句 [V] |
-| `haishi-vs-huozhe` | grammar | 还是 in questions and 或者 in statements | 我们周六或者周日去 [I] | `ne-and-haishi-questions` | HSK3 G-L1 还是, G-L2 或者 [V] |
-| `de-relative-clauses` | grammar | A whole clause before 的 to describe a noun, and the noun dropped when clear | 我昨天买的书, 红的 [I] | `possessive-de` | HSK3 G-L2 的字短语, G-L3 [V] |
-| `gei-and-double-objects` | grammar | 给 as a verb with two objects and as a preposition for to or for someone | 给我一杯水, 给妈妈打电话 [I] | `word-order-time-place-verb` | HSK3 G-L2 给, 双宾语句 [V] |
-| `modal-obligation` | grammar | 应该, spoken 得 (děi), 要 and 必须; 不用 for don't need to; 别 and 不要 for don't | 我得走了, 不用了, 别客气 [I] | `can-hui-neng-keyi` | HSK3 G-L1 别, G-L2 应该, 必须, G-L4 得 [V] |
-| `topic-comment-fronting` | grammar | Putting the topic first and then commenting on it, constantly heard in speech | 这个电影我看过 [I] | `word-order-time-place-verb` | HSK3 G-L3 主谓谓语句 [V]; A2 for frequency (judgement) |
-| `ba-in-requests` | grammar | The commonest 把 frames as chunks for asking someone to do something to a thing; the full construction comes at B1 | 把门关上, 把手机给我 [I] | `resultative-complements-basic`, `directional-complements-simple` | HSK3 G-L3 把字句1 [V]; chunks at A2 (judgement) |
+| `duration-and-frequency` | grammar | Time spans and counts after the verb, with 次 and 遍 | V 了 + duration; V 过 + Num 次 [I] | `le-completed-action`, `measure-words-basic` | HSK3 G-L2 and G-L3 数量补语 [V] |
+| `imminent-yao-le` | grammar | Something is about to happen | 快 + V + 了; 要 + V + 了; 快…了 [I] | `le-change-of-state` | HSK3 G-L2 [V] |
+| `jiu-and-cai-time` | grammar | 就 for earlier or easier than expected, 才 for later or harder | time + 就 + V + 了; time + 才 + V [I] | `word-order-time-place-verb` | HSK3 G-L2 就, 才 [V] |
+| `because-although` | grammar | 因为…所以 and 虽然…但是 or 可是, with natives often keeping only one half; 不过 as a softer but | 因为…, 所以…; 虽然…, 但是/可是… [I] | `word-order-time-place-verb` | HSK3 G-L2 因果, 转折复句 [V] |
+| `if-then-dehua` | grammar | Conditions with 如果 or spoken 要是, the 的话 ending and 就 in the second half | 如果/要是 … (的话), (S) 就 … [I] | `word-order-time-place-verb` | HSK3 G-L2 假设复句 [V] |
+| `sequence-xian-ranhou` | grammar | Ordering actions with 先, 再, 然后 and 以后 | 先 V1, 再/然后 V2 [I] | `word-order-time-place-verb` | HSK3 G-L2 承接复句 [V] |
+| `haishi-vs-huozhe` | grammar | 还是 in questions and 或者 in statements | A 或者 B (statement); A 还是 B (question) [I] | `ne-and-haishi-questions` | HSK3 G-L1 还是, G-L2 或者 [V] |
+| `de-relative-clauses` | grammar | A whole clause before 的 to describe a noun, and the noun dropped when clear | [clause] + 的 + N; Adj + 的 (noun dropped) [I] | `possessive-de` | HSK3 G-L2 的字短语, G-L3 [V] |
+| `gei-and-double-objects` | grammar | 给 as a verb with two objects and as a preposition for to or for someone | 给 + person + thing; 给 + person + V [I] | `word-order-time-place-verb` | HSK3 G-L2 给, 双宾语句 [V] |
+| `modal-obligation` | grammar | 应该, spoken 得 (děi), 要 and 必须; 不用 for don't need to; 别 and 不要 for don't | 得 děi + V; 应该 + V; 不用; 别 + V [I] | `can-hui-neng-keyi` | HSK3 G-L1 别, G-L2 应该, 必须, G-L4 得 [V] |
+| `topic-comment-fronting` | grammar | Putting the topic first and then commenting on it, constantly heard in speech | topic, S + V (labels) [I] | `word-order-time-place-verb` | HSK3 G-L3 主谓谓语句 [V]; A2 for frequency (judgement) |
+| `ba-in-requests` | grammar | The commonest 把 frames as chunks for asking someone to do something to a thing; the full construction comes at B1 | 把 + O + V + complement (chunk frames) [I] | `resultative-complements-basic`, `directional-complements-simple` | HSK3 G-L3 把字句1 [V]; chunks at A2 (judgement) |
 | `sentence-final-particles` | grammar | 啊 and its sound-linked forms 呀, 哪 and 哇 for liveliness and softening, 嘛 for obviously, 啦, and 哦 for oh I see; produced with 啊 and 吧, the rest recognised | 好啊, 是嘛, 走啦 [I] | `ba-suggestions-and-guesses` | HSK3 G-L2 啊, G-L6 啦 嘛 [V]; spoken frequency (judgement) |
 | `measure-words-extended` | grammar | 条, 件, 只, 双, 层, 种 and the verbal measures 次, 遍 and 下 | 一条鱼, 一双鞋 [I] | `measure-words-basic` | HSK3 G-L2 and G-L3 量词 [V] |
-| `question-words-extended` | grammar | 为什么, 怎么样, 多久, 什么时候; 怎么 meaning both how and how come | 怎么了？多久了？ [I] | `question-words-in-place` | HSK3 G-L2 [V] |
+| `question-words-extended` | grammar | 为什么, 怎么样, 多久, 什么时候; 怎么 meaning both how and how come | 为什么, 怎么样, 多久, 什么时候, 怎么了 [I] | `question-words-in-place` | HSK3 G-L2 [V] |
+| `ziji-and-reciprocal-pronouns` | grammar | 自己 for oneself, alone or after a pronoun for emphasis; 大家 for everyone and 别人 for other people; 互相 before the verb for each other | 自己, Pron + 自己, 大家, 别人, 互相 + V [I] | `pronouns-and-men` | HSK3 G-L2 人称代词 (别人, 大家, 自己), G-L3 方式副词 (互相) [V] |
+| `future-hui-and-jiang` | grammar | No future tense: time words carry it; 会 for what will probably happen and 不会 for will not, 要 and 打算 for plans, 将 and 将要 recognised in news and formal writing | 会 + V, 不会 + V, 打算 + V, 将 (written) [I] | `can-hui-neng-keyi`, `want-xiang-yao` | HSK3 G-L1 能愿动词 会; G-L5 时间副词 将, 将要 [V] |
+| `frequency-adverbs` | grammar | Frequency adverbs before the verb: 常常 and 经常, 总是 and spoken 老是, 有时候, 一直, 从来不 and 从来没 (+ 过) for never; habits take no 了 | 常常, 经常, 总是, 老是, 有时候, 从来不, 从来没 + V 过 [I] | `word-order-time-place-verb`, `negation-bu-mei` | HSK3 G-L1 常常; G-L2 经常, 老是; G-L3 总是, 从来 [V] |
+| `localizers-shang-li` | grammar | A common noun becomes a place with a localizer after it (上, 里, 下, 外, 旁边, 对面), short or with 边 or 面; country and city names and place nouns need none | N + 上/里/下; N + 旁边; 在 + N + 里 [I] | `zai-location`, `directions-vocab` | HSK3 G-L1 方位名词 [V]; A2 as a pattern, A1 meets it in chunks (judgement) |
+| `coverbs-cong-dao-li-wang` | grammar | Prepositions (coverbs) before the main verb: 从…到 for from…to, 离 + place + 远 or 近 for distance, 往 and 向 for towards, 对 for to or towards a person | 从…到…, 离 + place + 远/近, 往 + direction + V, 对 + person [I] | `zai-location`, `serial-verbs-basic` | HSK3 G-L1 从; G-L2 往, 向, 离 [V] |
+| `time-clauses-de-shihou` | grammar | Time clauses always come first: …的时候 for when, …以前 and …以后 for before and after, 一…就 for as soon as | [clause] 的时候; [clause] 以前/以后; 一 + V1, 就 + V2 [I] | `word-order-time-place-verb`, `sequence-xian-ranhou` | HSK3 G-L2 (在)…以前/以后, 一…就 [V] |
+| `quantifiers-and-approximation` | grammar | 一些 and 有的 for some, 每 + measure word with 都 for every, 所有 for all, 几 + measure word for a few, and approximate numbers with 多, 左右, 大概 and two adjacent numbers | 一些, 有的, 每 + MW + 都, 所有, 几 + MW, Num + 多, Num + 左右, 两三 [I] | `measure-words-basic` | HSK3 G-L2 概数表示法1, G-L3 概数表示法2, 每 [V] |
+| `youdian-vs-yidian` | grammar | 有(一)点儿 before an adjective for a bit too (usually a complaint), 一点儿 after an adjective for a bit more (comparing or asking), and 一点儿也不 for not at all | 有点儿 + Adj; Adj + 一点儿; 一点儿也不 + Adj [I] | `adjective-predicates-hen`, `measure-words-basic` | HSK3 G-L3 一点儿也不 [V]; contrast (judgement) |
 | `shopping-money-vocab` | vocabulary | Prices, bargaining at markets, mobile payment, delivery and returns | — | `numbers-time` | CEFR (shared id) |
 | `travel-transport-vocab` | vocabulary | High-speed rail, the metro, ride-hailing, buying tickets and ID checks | — | — | CEFR (shared id) |
 | `health-vocab` | vocabulary | Symptoms, the pharmacy and the hospital | — | `body-vocab` | CEFR (shared id) |
@@ -308,6 +337,7 @@ every character is met inside a real high-frequency word.
 | `nature-and-animals-vocab` | vocabulary | Landscape, plants and common animals | — | — | CEFR (shared id) |
 | `hanzi-set-a2` | vocabulary | Characters 301 to 700 by spoken frequency, always met inside known words; the first 700 cover about 90% of subtitle tokens | — | `script-reading-fluency` | SUBTLEX-CH, measured today [M]; HSK3 C-L2 [V] |
 | `big-numbers-wan-yi` | vocabulary | Counting in ten-thousands (万) and hundred-millions (亿), as in prices, salaries, populations and views | 三万, 一亿 [I] | `numbers-time` | HSK3 G-L2 千, 万, 亿 [V] |
+| `festivals-and-zodiac-vocab` | vocabulary | The lunar calendar, the main festivals and their customs (red envelopes, reunion dinner, mooncakes, dragon boats), the twelve zodiac animals and birth-year talk | 春节, 红包, 中秋节, 端午节, 农历, 生肖 [I] | `days-months-seasons` | HSK3 W-L2 春节, W-L4 红包, W-L5 中秋节 [V]; V4 culture-bound (judgement) |
 | `compound-word-logic` | vocabulary | Most words combine known characters with readable logic, so a new word is often guessable from its parts | 电 + 脑 = 电脑; 火车 [I] | `script-reading-fluency` | Packard 2000 [I] |
 | `loanwords-and-letter-words` | vocabulary | Sound loans and the Latin-letter words natives type and say | 咖啡, 沙发, WiFi, App, K歌 [I] | `hanzi-set-a2` | Spoken usage (judgement) [I] |
 | `tone-pairs` | pronunciation | The 20 tone combinations of two-syllable words, practised as units because words are heard that way | 北京, 中国, 学生 [I] | `four-tones`, `third-tone-sandhi` | Duanmu 2007 [I] |
@@ -315,7 +345,7 @@ every character is met inside a real high-frequency word.
 | `script-polyphonic-characters` | pronunciation | The frequent characters read differently by word, taught word by word, never as lists | 了 le/liǎo, 行 xíng/háng, 长 cháng/zhǎng, 还 hái/huán [I] | `script-reading-fluency` | Okiri polyphone list from pypinyin and g2pW (brief §E.2) [I] |
 | `script-phonetic-series` | pronunciation | Families of characters that share a sound component, as a memory aid and a guess for unknown characters; the hint is often only approximate | 青 清 请 情 晴; 马 妈 吗 骂 [I] | `script-components-and-radicals`, `hanzi-set-a2` | Make Me a Hanzi phonetic hints [I] |
 | `erhua-recognition` | pronunciation | The r-colouring heard in Beijing and northern speech; a few words with -r are standard (一点儿, 哪儿, 玩儿) and taught with their southern equivalents; heavy erhua is recognised, not taught | 哪儿/哪里, 一点儿 [I] | `four-tones` | HSK3 suffix -儿 G-L3 [V]; usage (judgement) |
-| `sentence-intonation-and-tones` | pronunciation | Tones keep their shape while a whole sentence rises, falls, speeds up or slows down; a rising echo question without 吗; emotion carried by particles and pitch range | 你不去？ [I] | `tone-pairs` | Chao 1968 [I]; Xu 1999 on tone and intonation [I] |
+| `sentence-intonation-and-tones` | pronunciation | Tones keep their shape while a whole sentence rises, falls, speeds up or slows down; a rising echo question without 吗; emotion carried by particles and pitch range | statement + rise (no 吗) [I] | `tone-pairs` | Chao 1968 [I]; Xu 1999 on tone and intonation [I] |
 | `everyday-connectors` | phrasing | 然后 (said constantly as a filler too), 所以, 但是, 可是, 而且, 不过 at the start of a sentence | — | `because-although`, `sequence-xian-ranhou` | CEFR (shared id) |
 | `invitations-and-arrangements` | phrasing | Inviting, proposing a time, accepting, and saying no gently | — | `ba-suggestions-and-guesses`, `if-then-dehua` | CEFR (shared id) |
 | `online-transactions` | phrasing | Delivery apps, online orders, booking forms and verification codes | — | `shopping-money-vocab` | CEFR (shared id) |
@@ -331,43 +361,54 @@ chunks because natives say them constantly *(judgement)*: the can't complements
 (`topic-comment-fronting`) and 把 in everyday requests (`ba-in-requests`). Their full patterns
 are at B1. Polyphonic characters and sound components (`script-polyphonic-characters`,
 `script-phonetic-series`) start once the learner reads 300 characters without pinyin.
+The session 8 additions (localizers, coverbs, time clauses, frequency adverbs, quantifiers,
+有点儿/一点儿, 自己 and the future with 会) are HSK 3.0 levels 1–3 [V] and were missing as
+concepts; with them A2 has 61 concepts. If A2 proves too heavy, `quantifiers-and-approximation`
+and `ziji-and-reciprocal-pronouns` are the first to move to B1 *(judgement)*.
 
 ### B1: Threshold
 
 **Can do:** `cando.b1.*` in `can-do.md` §1. Setting adaptation: renting a flat, a residence
 permit, a job or a study place, a dispute with a delivery or a landlord.
 
-- Grammar (18): `ba-construction`, `bei-passive`, `complex-directional-complements`, `potential-complements`, `degree-complements`, `lian-dou-even`, `question-words-indefinite`, `yue-yue`, `chule-yiwai`, `conditions-zhiyao-zhiyou`, `not-only-but-also`, `rhetorical-questions`, `you-zai-hai-again`, `de-de-de-in-writing`, `separable-verbs`, `causative-rang-jiao-qing`, `verb-copying`, `aspect-in-narrative`.
-- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `hanzi-set-b1`, `chengyu-everyday`, `traditional-characters-recognition`.
+- Grammar (24): `ba-construction`, `bei-passive`, `complex-directional-complements`, `potential-complements`, `degree-complements`, `lian-dou-even`, `question-words-indefinite`, `yue-yue`, `chule-yiwai`, `conditions-zhiyao-zhiyou`, `not-only-but-also`, `rhetorical-questions`, `you-zai-hai-again`, `de-de-de-in-writing`, `separable-verbs`, `causative-rang-jiao-qing`, `verb-copying`, `aspect-in-narrative`, `existential-sentences`, `negation-scope`, `purpose-weile`, `complement-clauses-and-reported-speech`, `percent-fractions-multiples`, `bare-nouns-and-definiteness`.
+- Vocabulary (9): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `hanzi-set-b1`, `chengyu-everyday`, `traditional-characters-recognition`, `kinship-system`.
 - Pronunciation (2): `connected-speech-reductions`, `taiwan-and-southern-accent-recognition`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
-- Register (2): `formal-register`, `face-and-indirect-refusal`.
+- Register (3): `formal-register`, `face-and-indirect-refusal`, `taboo-and-superstition-awareness`.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `ba-construction` | grammar | Object moved before the verb with 把 when something is done to it with a result, direction or new place; the verb never stands alone | 把书放在桌上, 把作业做完了 [I] | `ba-in-requests` | HSK3 G-L3 and G-L4 把字句 [V] |
-| `bei-passive` | grammar | 被 and spoken 让 or 叫 for something done to the subject, often unwelcome; most passives in speech have no marker at all | 手机被偷了, 饭做好了 [I] | `ba-construction` | HSK3 G-L3 被动句1, G-L5 意念被动句 [V] |
+| `ba-construction` | grammar | Object moved before the verb with 把 when something is done to it with a result, direction or new place; the verb never stands alone | S + 把 + O + V + 在/到 + place; 把 + O + V + 完/好 [I] | `ba-in-requests` | HSK3 G-L3 and G-L4 把字句 [V] |
+| `bei-passive` | grammar | 被 and spoken 让 or 叫 for something done to the subject, often unwelcome; most passives in speech have no marker at all | O + 被/让/叫 + (agent) + V + complement; O + V 好 + 了 (no marker) [I] | `ba-construction` | HSK3 G-L3 被动句1, G-L5 意念被动句 [V] |
 | `complex-directional-complements` | grammar | 出来, 进去, 起来, 下去 and the rest, and their figurative uses for starting, continuing, remembering and seeming | 想起来, 看起来, 说下去, 停下来 [I] | `directional-complements-simple` | HSK3 G-L3 to G-L6 趋向补语 [V] |
 | `potential-complements` | grammar | 得 and 不 between a verb and its complement, productively, and 了 liǎo for whether something is possible at all | 做得完, 吃不了 [I] | `potential-complements-chunks` | HSK3 G-L3 可能补语1 [V] |
 | `degree-complements` | grammar | 极了, 死了, 得很, 得不得了 and spoken 得要命 after an adjective or a feeling | 累死了, 好极了 [I] | `de-complement-manner` | HSK3 G-L3, G-L5 and G-L7 程度补语 [V] |
-| `lian-dou-even` | grammar | 连 plus a noun plus 都 or 也 for even, and one plus a measure word plus 也不 or 也没 for not a single one | 连他都知道, 一个也没有 [I] | `he-gen-ye-dou` | HSK3 G-L3 and G-L4 [V] |
-| `question-words-indefinite` | grammar | Question words with 都 or 也 for anything, anyone and anywhere, and doubled for whatever | 什么都吃, 谁也不知道, 想吃什么就吃什么 [I] | `question-words-in-place`, `he-gen-ye-dou` | HSK3 G-L3 疑问代词非疑问用法 [V] |
-| `yue-yue` | grammar | 越来越 and 越…越 | 越来越好, 越说越快 [I] | `adjective-predicates-hen` | HSK3 G-L2 越来越, G-L3 越…越 [V] |
-| `chule-yiwai` | grammar | 除了…以外 with 还 or 也 for besides, with 都 for except | 除了他, 我们都去了 [I] | `he-gen-ye-dou` | HSK3 G-L3 [V] |
-| `conditions-zhiyao-zhiyou` | grammar | 只要…就 and 只有…才 | 只要你来, 就行 [I] | `if-then-dehua` | HSK3 G-L2 只要, G-L3 只有 [V] |
-| `not-only-but-also` | grammar | 不但 or 不仅…而且 or 还 | 不但便宜, 而且好吃 [I] | `because-although` | HSK3 G-L2 and G-L3 递进复句 [V] |
-| `rhetorical-questions` | grammar | 难道, 不是…吗 and 怎么能 to make a point | 这不是你的吗？难道你不知道？ [I] | `a-not-a-questions` | HSK3 G-L3 难道, G-L4 反问句 [V] |
-| `you-zai-hai-again` | grammar | 又 for again in the past, 再 for again in the future, 还 for still and also | 又迟到了, 明天再说, 还没 [I] | `jiu-and-cai-time` | HSK3 G-L1 再, G-L2 又, 还 [V] |
-| `de-de-de-in-writing` | grammar | The three particles all said de, told apart in careful writing; natives mix them online, so 的 for the others is accepted in informal tasks | 认真地学习, 学得认真 [I] | `de-complement-manner`, `de-relative-clauses` | HSK3 G-L1 的 地, G-L2 得 [V] |
-| `separable-verbs` | grammar | Verb-object words that split for aspect, counts and objects; the other person is never put after them | 睡了一个好觉, 跟他见面, 帮我的忙 [I] | `le-completed-action`, `duration-and-frequency` | HSK3 G-L3 离合词 [V] |
-| `causative-rang-jiao-qing` | grammar | Subject, 让 or 叫 or 请, a person and what they do: make, let or ask | 让我想想, 请他进来 [I] | `serial-verbs-basic` | HSK3 G-L3 兼语句1 [V] |
-| `verb-copying` | grammar | When a verb has both an object and a complement, the verb is said twice | 等你等了半天, 说中文说得很好 [I] | `de-complement-manner`, `duration-and-frequency` | HSK3 G-L3 重动句 [V] |
+| `lian-dou-even` | grammar | 连 plus a noun plus 都 or 也 for even, and one plus a measure word plus 也不 or 也没 for not a single one | 连 + N + 都/也 + V; 一 + MW + 也不/也没 [I] | `he-gen-ye-dou` | HSK3 G-L3 and G-L4 [V] |
+| `question-words-indefinite` | grammar | Question words with 都 or 也 for anything, anyone and anywhere, and doubled for whatever | 什么都 + V; 谁也不 + V; QW … 就 QW [I] | `question-words-in-place`, `he-gen-ye-dou` | HSK3 G-L3 疑问代词非疑问用法 [V] |
+| `yue-yue` | grammar | 越来越 and 越…越 | 越来越 + Adj; 越 V 越 Adj [I] | `adjective-predicates-hen` | HSK3 G-L2 越来越, G-L3 越…越 [V] |
+| `chule-yiwai` | grammar | 除了…以外 with 还 or 也 for besides, with 都 for except | 除了 N (以外), 还/也…; 除了 N (以外), 都… [I] | `he-gen-ye-dou` | HSK3 G-L3 [V] |
+| `conditions-zhiyao-zhiyou` | grammar | 只要…就 and 只有…才 | 只要…, 就…; 只有…, 才… [I] | `if-then-dehua` | HSK3 G-L2 只要, G-L3 只有 [V] |
+| `not-only-but-also` | grammar | 不但 or 不仅…而且 or 还 | 不但/不仅…, 而且/还… [I] | `because-although` | HSK3 G-L2 and G-L3 递进复句 [V] |
+| `rhetorical-questions` | grammar | 难道, 不是…吗 and 怎么能 to make a point | 不是…吗; 难道…吗; 怎么能… [I] | `a-not-a-questions` | HSK3 G-L3 难道, G-L4 反问句 [V] |
+| `you-zai-hai-again` | grammar | 又 for again in the past, 再 for again in the future, 还 for still and also | 又 + V + 了; 再 + V; 还 + V; 还没 [I] | `jiu-and-cai-time` | HSK3 G-L1 再, G-L2 又, 还 [V] |
+| `de-de-de-in-writing` | grammar | The three particles all said de, told apart in careful writing; natives mix them online, so 的 for the others is accepted in informal tasks | Adv + 地 + V; V + 得 + Adj; N 的 N [I] | `de-complement-manner`, `de-relative-clauses` | HSK3 G-L1 的 地, G-L2 得 [V] |
+| `separable-verbs` | grammar | Verb-object words that split for aspect, counts and objects; the other person is never put after them | 睡觉 → 睡 + 了 + duration/MW + 觉; 跟 + person + 见面; 帮 + person + 的忙 [I] | `le-completed-action`, `duration-and-frequency` | HSK3 G-L3 离合词 [V] |
+| `causative-rang-jiao-qing` | grammar | Subject, 让 or 叫 or 请, a person and what they do: make, let or ask | 让/叫/请 + person + V [I] | `serial-verbs-basic` | HSK3 G-L3 兼语句1 [V] |
+| `verb-copying` | grammar | When a verb has both an object and a complement, the verb is said twice | V + O + V + 了 + duration; V + O + V 得 + Adj [I] | `de-complement-manner`, `duration-and-frequency` | HSK3 G-L3 重动句 [V] |
 | `aspect-in-narrative` | grammar | Choosing 了, 过, 着, 在 or nothing while telling a story; habits in the past take no 了 | — | `le-change-of-state`, `guo-experience`, `zhe-durative` | Li & Thompson 1981 [I] (judgement) |
+| `existential-sentences` | grammar | Place + V着 + (number and measure word) + N for what is placed or hangs somewhere; place + 是 + N for what fills a place; place + V了 + N for appearing and leaving (recognised) | place + V 着 + Num MW N; place + 是 + N; place + 来了/走了 + N [I] | `zhe-durative`, `localizers-shang-li`, `you-have-and-there-is` | HSK3 G-L2 存现句1, G-L4 存现句2 [V] |
+| `negation-scope` | grammar | 不都 (not all) against 都不 (none), 不太 for not very, 不一定 for not necessarily, 一点儿也不 and 并不 for emphasis; 不 before or after a coverb or adverb changes what is denied | 不都 vs 都不; 不太 + Adj; 不一定; 并不 [I] | `he-gen-ye-dou`, `negation-bu-mei`, `youdian-vs-yidian` | HSK3 G-L3 语气副词 并 [V]; Li & Thompson 1981 [I] |
+| `purpose-weile` | grammar | 为了 + purpose at the start of a sentence, 是为了 to explain why, 好 + V for so that in speech, and 以免 and 免得 for so as not to (recognised) | 为了…, …; …是为了…; …, 好 + V; 以免/免得 [I] | `because-although` | HSK3 G-L3 目的复句 为了; G-L7-9 以免, 免得 [V] |
+| `complement-clauses-and-reported-speech` | grammar | Verbs that take a whole clause with no that-word (觉得, 知道, 说, 听说, 告诉, 希望, 发现); reported speech with no tense shift; embedded questions with A-not-A or a question word and never 吗; written 是否 recognised | 觉得 + clause; 听说 + clause; 不知道 + QW clause; 问 + A-not-A clause; 是否 [I] | `a-not-a-questions`, `question-words-extended` | HSK3 G-L3 主谓短语作宾语 [V] |
+| `percent-fractions-multiples` | grammar | 百分之 + number for per cent, 几分之几 for fractions, 点 in decimals, 倍 for times as much, 半 and 一半, and ordinals with 第 | 百分之 + Num; Num 分之 Num; Num 点 Num; Num + 倍; 一半 [I] | `big-numbers-wan-yi` | HSK3 G-L4 小数、分数、百分数、倍数的表示法 [V] |
+| `bare-nouns-and-definiteness` | grammar | No articles: a bare noun before the verb reads as known and after the verb as new or generic; 一个 for a new thing, 这 and 那 for pointing back; new people and things enter with 有 rather than as a subject; 们 never with numbers | bare N (known) before V; V + 一 MW N (new); 有 + N + V…; 这/那 + MW [I] | `you-have-and-there-is`, `demonstratives-zhe-na`, `measure-words-basic` | Li & Thompson 1981 [I]; checklist G2 (judgement) |
 | `work-and-study-vocab` | vocabulary | Jobs, offices, overtime, exams and university life | — | — | CEFR (shared id) |
 | `technology-internet-vocab` | vocabulary | Phones, apps, mini-programs, live streams, QR codes and online platforms | — | — | CEFR (shared id) |
 | `housing-vocab` | vocabulary | Renting, deposits, agents, landlords and neighbourhoods | — | — | CEFR (shared id) |
 | `everyday-admin-vocab` | vocabulary | Banks, visas, residence permits, IDs and forms | — | — | CEFR (shared id) |
 | `false-friends` | vocabulary | Keyed by native language: loanwords and calques whose meaning shifted, and for Japanese and Korean speakers, shared characters with different meanings | — | — | CEFR (shared id) |
+| `kinship-system` | vocabulary | Grandparents and uncles and aunts named by father's or mother's side and by seniority, cousins with 堂 and 表, in-laws, and kinship words used as terms of address; northern and southern variants for grandparents | 爷爷/外公 (姥爷), 叔叔/伯伯/舅舅, 姑姑/阿姨, 堂-, 表- [I] | `family-vocab`, `kinship-terms-for-strangers` | HSK3 W-L1 爷爷, W-L4 叔叔, W-L6 姑姑, W-L7-9 舅舅, 外公, 姥姥 [V] |
 | `hanzi-set-b1` | vocabulary | Characters 701 to 1,200 by spoken frequency; the first 1,200 cover about 96% of subtitle tokens | — | `hanzi-set-a2` | SUBTLEX-CH, measured today [M]; HSK3 C-L3/L4 [V] |
 | `chengyu-everyday` | vocabulary | The few dozen set four-character expressions natives use in ordinary conversation, chosen from the pool captions, never from lists | 马马虎虎, 乱七八糟, 一路平安 [I] | `hanzi-set-b1` | Pool caption attestation (judgement) |
 | `traditional-characters-recognition` | vocabulary | Recognising the traditional forms of known characters through the regular simplification patterns, for Taiwan and Hong Kong captions; recognition only | 说/說, 门/門, 买/買, 对/對 [I] | `hanzi-set-b1` | OpenCC conversion tables [I] |
@@ -386,18 +427,22 @@ permit, a job or a study place, a dispute with a delivery or a landlord.
 | `informal-go-between` | phrasing | Relaying between two people in everyday situations | — | `relaying-the-main-point` | CEFR (shared id) |
 | `formal-register` | register | 您 throughout, 请问, 贵 for your in fixed phrases, and the polite formulas of service and official talk | 请问, 贵姓 [I] | `polite-requests` | CEFR (shared id) |
 | `face-and-indirect-refusal` | register | Refusing and disagreeing without a bare no: 改天吧, 再说吧, 我考虑一下, 不太方便; reading these as refusals; offering and refusing several times as courtesy | 改天吧, 不太方便 [I] | `invitations-and-arrangements` | Pragmatics of face (judgement) [I] |
+| `taboo-and-superstition-awareness` | register | Number and gift taboos (四 sounding like 死, clocks, umbrellas, splitting a pear), lucky 八 and 六, words avoided at weddings, funerals and New Year, and the personal questions (age, salary, marriage) that are ordinary small talk in China and how to answer or deflect them; awareness, not rules for natives | 四/死, 送钟/送终, 八, 六 [I] | `festivals-and-zodiac-vocab`, `face-and-indirect-refusal` | Everyday usage (judgement) [I]; checklist R4 |
 
 **Placement.** B1 is mostly HSK 3.0 levels 3–4 [V]: the full 把 and 被, compound complements,
 连…都, the indefinite question words and verb copying. Traditional characters and the
 Taiwan/southern accents start here for recognition because the feed is full of them
 *(judgement)*. `face-and-indirect-refusal` is B1 because learners who miss it misread polite
-refusals as yes [I].
+refusals as yes [I]. The session 8 additions (existential sentences, negation scope, purpose,
+complement clauses and reported speech, percentages, definiteness without articles, the full
+kinship system, taboos) are HSK 3.0 levels 2–4 or checklist gaps (G1, G2, G9, G14, G18, G20,
+V4, R4) *(judgement)*.
 
 ### B2: Vantage
 
 **Can do:** `cando.b2.*` in `can-do.md` §1.
 
-- Grammar (9): `written-function-words`, `concessive-and-unconditional`, `advanced-ba-bei`, `causative-shi-ling`, `four-character-patterns`, `topic-chains-and-ellipsis`, `emphatic-patterns`, `complex-modifier-order`, `news-and-formal-constructions`.
+- Grammar (11): `written-function-words`, `concessive-and-unconditional`, `advanced-ba-bei`, `causative-shi-ling`, `four-character-patterns`, `topic-chains-and-ellipsis`, `emphatic-patterns`, `complex-modifier-order`, `news-and-formal-constructions`, `counterfactual-conditionals`, `attitude-adverbs`.
 - Vocabulary (8): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `hanzi-set-b2`, `chengyu-common`.
 - Pronunciation (1): `prosody-and-stress-zh`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -406,14 +451,16 @@ refusals as yes [I].
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
 | `written-function-words` | grammar | The classical-flavoured function words of news and formal writing, each with its everyday spoken equivalent | 之, 其, 于, 以, 而, 则, 与, 及 [I] | `hanzi-set-b1` | HSK3 G-L4 to G-L9 [V] |
-| `concessive-and-unconditional` | grammar | 即使…也, 哪怕, 尽管, 就算 and 不管 or 无论…都 | 不管多忙, 都要… [I] | `because-although`, `conditions-zhiyao-zhiyou` | HSK3 G-L4 and G-L5 [V] |
-| `advanced-ba-bei` | grammar | 把 and 被 with complex complements, 给 inside passives, and causative 把 | 被他给弄坏了, 把我急死了 [I] | `ba-construction`, `bei-passive` | HSK3 G-L5 and G-L6 把字句, 被动句 [V] |
+| `concessive-and-unconditional` | grammar | 即使…也, 哪怕, 尽管, 就算 and 不管 or 无论…都 | 不管/无论…, 都…; 即使/就算…, 也… [I] | `because-although`, `conditions-zhiyao-zhiyou` | HSK3 G-L4 and G-L5 [V] |
+| `advanced-ba-bei` | grammar | 把 and 被 with complex complements, 给 inside passives, and causative 把 | 被 + agent + 给 + V + complement; 把 + person + Adj + 死了 [I] | `ba-construction`, `bei-passive` | HSK3 G-L5 and G-L6 把字句, 被动句 [V] |
 | `causative-shi-ling` | grammar | 使 and 令 for cause someone to feel or do, in writing and speeches | 令人感动 [I] | `causative-rang-jiao-qing` | HSK3 G-L5 兼语句3 [V] |
 | `four-character-patterns` | grammar | Patterns natives fill freely, and doubled adjectives for vividness | 不A不B, 一A一B, A来A去, 干干净净 [I] | `chengyu-everyday` | HSK3 G-L2 to G-L6 四字格 [V] |
 | `topic-chains-and-ellipsis` | grammar | One topic carried across several clauses with no repeated subject, and when a pronoun must come back | — | `topic-comment-fronting` | HSK3 G-L5 省略, 复指 [V]; Li & Thompson 1981 [I] |
 | `emphatic-patterns` | grammar | Double negatives, 非…不可, 再也不, 可 for emphasis, and the spoken frames natives use to insist | 不得不, 非去不可, 再也不 [I] | `rhetorical-questions`, `lian-dou-even` | HSK3 G-L4 to G-L6 强调 [V] |
 | `complex-modifier-order` | grammar | The order of several modifiers and adverbials, and when to drop a 的 | — | `de-relative-clauses` | HSK3 G-L4 多项定语, G-L5 多项状语 [V] |
 | `news-and-formal-constructions` | grammar | 据…报道, 对…进行…, 为…而…, 随着 and the long noun phrases of news language | 据报道, 进行调查 [I] | `written-function-words` | HSK3 G-L5 to G-L9 [V] |
+| `counterfactual-conditionals` | grammar | No special verb form: 要不是 for if it were not for, 早知道 … 就 for had I known, 如果 … 就好了 for wishes and regrets, and 假如 and 假使 recognised in writing | 要不是…, …; 早知道…, 就…; 如果…就好了; 假如 [I] | `if-then-dehua`, `conditions-zhiyao-zhiyou` | HSK3 G-L4 假如; G-L7-9 要不是 [V]; placed at B2 for frequency in speech (judgement) |
+| `attitude-adverbs` | grammar | Adverbs that carry the speaker's stance: 居然 and 竟然 (surprise), 果然 (as expected), 难怪 (no wonder), 毕竟 (after all), 偏偏 (just contrary to wish), 反正 (anyway), 倒是 (concession), 到底 (in questions: after all, really) | 居然, 竟然, 果然, 难怪, 毕竟, 偏偏, 反正, 倒是, 到底 [I] | `jiu-and-cai-time`, `you-zai-hai-again` | HSK3 G-L3 反正, 果然, 到底; G-L4 竟然; G-L5 毕竟, 居然, 倒是; G-L7-9 难怪, 偏偏 [V] |
 | `news-and-media-vocab` | vocabulary | News, media, platforms and reporting words | — | — | CEFR (shared id) |
 | `society-politics-vocab` | vocabulary | Society, government, law and policy words, taught neutrally | — | — | CEFR (shared id) |
 | `business-and-economy-vocab` | vocabulary | Companies, markets, e-commerce, employment and finance | — | — | CEFR (shared id) |
@@ -439,7 +486,9 @@ refusals as yes [I].
 **Placement.** B2 is where written Chinese diverges from speech: function words with a classical
 flavour (之, 其, 于, 以, 而), news constructions and the spoken/written word pairs. HSK spreads
 these over levels 4–9 [V]; Okiri groups them at B2 because news and explainers, the B2 feed, are
-full of them *(judgement)*.
+full of them *(judgement)*. `counterfactual-conditionals` (要不是 is HSK 7–9 [V], but 早知道 is
+everyday speech) and `attitude-adverbs` (HSK levels 3–9 [V]) are grouped at B2 because dramas
+and talk shows, the B2 feed, use them constantly *(judgement)*.
 
 ### C1: Effective operational proficiency (Okiri's "fluent")
 
@@ -935,7 +984,7 @@ address-terms-zh | Addressing people | register | A1 | greetings-politeness | ca
 thanks-and-modest-replies | Replying to thanks and praise | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | 不客气 and 没事 after thanks; deflecting praise rather than accepting it (哪里 recognised as dated); close friends thank each other less
 ```
 
-### A2 (52 concepts)
+### A2 (61 concepts)
 
 ```concepts
 le-change-of-state | Sentence-final 了: a new situation | grammar | A2 | le-completed-action | cando.a2.grammar, cando.a2.speaking | 了 at the end of a sentence for a change or a new situation, both 了 in one sentence for up to now, and 不…了 for not any more
@@ -946,7 +995,7 @@ de-complement-manner | 得: how something is done | grammar | A2 | adjective-pre
 resultative-complements-basic | Result complements | grammar | A2 | le-completed-action | cando.a2.grammar | A verb plus a result: 完, 懂, 好, 到, 见, 错 and 清楚; negated with 没
 directional-complements-simple | Direction complements | grammar | A2 | serial-verbs-basic | cando.a2.grammar | 来 and 去 after a verb for movement towards or away from the speaker, and 上, 下, 进, 出, 回, 过 and 起
 potential-complements-chunks | Can and can't complements as chunks | grammar | A2 | resultative-complements-basic | cando.a2.grammar, cando.a2.listening | The most frequent can't forms learnt as chunks, because natives say them constantly; the productive pattern comes at B1
-bi-comparison | Comparing with 比 and 一样 | grammar | A2 | adjective-predicates-hen | cando.a2.grammar, cando.a2.speaking | A 比 B plus adjective (never with 很), 没有…那么 for not as, and 跟…一样 for the same
+bi-comparison | Comparing with 比 and 一样 | grammar | A2 | adjective-predicates-hen | cando.a2.grammar, cando.a2.speaking | A 比 B plus adjective (never with 很), with 更 or 还 for even more and 一点儿, 多了 or a number after the adjective for how much; 最 for the most; 没有…那么 for not as; 跟…一样 for the same
 shi-de-emphasis | 是…的: when, where, how it happened | grammar | A2 | le-completed-action | cando.a2.grammar, cando.a2.interaction | 是…的 to ask and tell the time, place, means or person of something already known to have happened; 是 is often dropped
 verb-reduplication | Doubling verbs to soften | grammar | A2 | common-verbs | cando.a2.grammar, cando.a2.interaction | A doubled verb, or verb 一 verb, for a quick try or a casual request
 duration-and-frequency | How long and how often | grammar | A2 | le-completed-action, measure-words-basic | cando.a2.grammar | Time spans and counts after the verb, with 次 and 遍
@@ -990,9 +1039,18 @@ group-task-language | Group task language | phrasing | A2 | ba-suggestions-and-g
 polite-requests | Polite requests | register | A2 | can-hui-neng-keyi | cando.a2.interaction | Softening with 请, 麻烦你, 能不能, 可以…吗 and 吧, and 一下 after the verb
 informal-messages | Informal messages | register | A2 | sentence-final-particles | cando.a2.online, cando.a2.writing | Chat style: 哈哈哈, 嗯嗯, 好的 and its playful variants, 收到, number slang such as 666 and 88, voice messages and stickers; a bare 嗯 can read as cold
 kinship-terms-for-strangers | Kinship words for strangers | register | A2 | address-terms-zh | cando.a2.interaction, cando.a2.listening | 阿姨, 叔叔, 大哥, 大姐, 小哥哥 and 小姐姐 for strangers by age, 老板 for shopkeepers and 美女 and 帅哥 from vendors; 小姐 avoided
+ziji-and-reciprocal-pronouns | 自己, 大家, 别人 and 互相 | grammar | A2 | pronouns-and-men | cando.a2.grammar, cando.a2.speaking | 自己 for oneself, alone or after a pronoun for emphasis; 大家 for everyone and 别人 for other people; 互相 before the verb for each other
+future-hui-and-jiang | Future and likelihood with 会, 要 and 将 | grammar | A2 | can-hui-neng-keyi, want-xiang-yao | cando.a2.grammar, cando.a2.speaking | No future tense: time words carry it; 会 for what will probably happen and 不会 for will not, 要 and 打算 for plans, 将 and 将要 recognised in news and formal writing
+frequency-adverbs | How often: 常常, 经常, 总是 and 从来不 | grammar | A2 | word-order-time-place-verb, negation-bu-mei | cando.a2.grammar, cando.a2.speaking | Frequency adverbs before the verb: 常常 and 经常, 总是 and spoken 老是, 有时候, 一直, 从来不 and 从来没 (+ 过) for never; habits take no 了
+localizers-shang-li | Place words with 上, 里 and other localizers | grammar | A2 | zai-location, directions-vocab | cando.a2.grammar, cando.a2.speaking | A common noun becomes a place with a localizer after it (上, 里, 下, 外, 旁边, 对面), short or with 边 or 面; country and city names and place nouns need none
+coverbs-cong-dao-li-wang | From, to, distance and direction: 从, 到, 离, 往 | grammar | A2 | zai-location, serial-verbs-basic | cando.a2.grammar, cando.a2.interaction | Prepositions (coverbs) before the main verb: 从…到 for from…to, 离 + place + 远 or 近 for distance, 往 and 向 for towards, 对 for to or towards a person
+time-clauses-de-shihou | When, before and after: …的时候, 以前, 以后, 一…就 | grammar | A2 | word-order-time-place-verb, sequence-xian-ranhou | cando.a2.grammar, cando.a2.speaking | Time clauses always come first: …的时候 for when, …以前 and …以后 for before and after, 一…就 for as soon as
+quantifiers-and-approximation | Some, every, all, and about | grammar | A2 | measure-words-basic | cando.a2.grammar, cando.a2.vocabulary | 一些 and 有的 for some, 每 + measure word with 都 for every, 所有 for all, 几 + measure word for a few, and approximate numbers with 多, 左右, 大概 and two adjacent numbers
+youdian-vs-yidian | 有点儿 against 一点儿 | grammar | A2 | adjective-predicates-hen, measure-words-basic | cando.a2.grammar, cando.a2.speaking | 有(一)点儿 before an adjective for a bit too (usually a complaint), 一点儿 after an adjective for a bit more (comparing or asking), and 一点儿也不 for not at all
+festivals-and-zodiac-vocab | Festivals, customs and the zodiac | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary, cando.a2.reading | The lunar calendar, the main festivals and their customs (red envelopes, reunion dinner, mooncakes, dragon boats), the twelve zodiac animals and birth-year talk
 ```
 
-### B1 (41 concepts)
+### B1 (49 concepts)
 
 ```concepts
 ba-construction | The 把 construction | grammar | B1 | ba-in-requests | cando.b1.grammar | Object moved before the verb with 把 when something is done to it with a result, direction or new place; the verb never stands alone
@@ -1036,9 +1094,17 @@ checking-understanding | Checking understanding | phrasing | B1 | question-words
 informal-go-between | Informal go-between | phrasing | B1 | relaying-the-main-point | cando.b1.mediation | Relaying between two people in everyday situations
 formal-register | Formal register | register | B1 | polite-requests | cando.b1.writing, cando.b1.interaction | 您 throughout, 请问, 贵 for your in fixed phrases, and the polite formulas of service and official talk
 face-and-indirect-refusal | Face and saying no indirectly | register | B1 | invitations-and-arrangements | cando.b1.interaction, cando.b1.listening | Refusing and disagreeing without a bare no: 改天吧, 再说吧, 我考虑一下, 不太方便; reading these as refusals; offering and refusing several times as courtesy
+existential-sentences | Place first: what is somewhere | grammar | B1 | zhe-durative, localizers-shang-li, you-have-and-there-is | cando.b1.grammar, cando.b1.speaking | Place + V着 + (number and measure word) + N for what is placed or hangs somewhere; place + 是 + N for what fills a place; place + V了 + N for appearing and leaving (recognised)
+negation-scope | Where 不 sits changes the meaning | grammar | B1 | he-gen-ye-dou, negation-bu-mei, youdian-vs-yidian | cando.b1.grammar, cando.b1.reading | 不都 (not all) against 都不 (none), 不太 for not very, 不一定 for not necessarily, 一点儿也不 and 并不 for emphasis; 不 before or after a coverb or adverb changes what is denied
+purpose-weile | Purpose: 为了, 好 and 以免 | grammar | B1 | because-although | cando.b1.grammar, cando.b1.writing | 为了 + purpose at the start of a sentence, 是为了 to explain why, 好 + V for so that in speech, and 以免 and 免得 for so as not to (recognised)
+complement-clauses-and-reported-speech | Saying, thinking and asking about whole clauses | grammar | B1 | a-not-a-questions, question-words-extended | cando.b1.grammar, cando.b1.mediation | Verbs that take a whole clause with no that-word (觉得, 知道, 说, 听说, 告诉, 希望, 发现); reported speech with no tense shift; embedded questions with A-not-A or a question word and never 吗; written 是否 recognised
+percent-fractions-multiples | Percentages, fractions, decimals and multiples | grammar | B1 | big-numbers-wan-yi | cando.b1.grammar, cando.b1.reading | 百分之 + number for per cent, 几分之几 for fractions, 点 in decimals, 倍 for times as much, 半 and 一半, and ordinals with 第
+bare-nouns-and-definiteness | Known and new without articles | grammar | B1 | you-have-and-there-is, demonstratives-zhe-na, measure-words-basic | cando.b1.grammar, cando.b1.writing | No articles: a bare noun before the verb reads as known and after the verb as new or generic; 一个 for a new thing, 这 and 那 for pointing back; new people and things enter with 有 rather than as a subject; 们 never with numbers
+kinship-system | The full kinship system | vocabulary | B1 | family-vocab, kinship-terms-for-strangers | cando.b1.vocabulary, cando.b1.speaking | Grandparents and uncles and aunts named by father's or mother's side and by seniority, cousins with 堂 and 表, in-laws, and kinship words used as terms of address; northern and southern variants for grandparents
+taboo-and-superstition-awareness | Taboos, lucky numbers and personal questions | register | B1 | festivals-and-zodiac-vocab, face-and-indirect-refusal | cando.b1.interaction, cando.b1.vocabulary | Number and gift taboos (四 sounding like 死, clocks, umbrellas, splitting a pear), lucky 八 and 六, words avoided at weddings, funerals and New Year, and the personal questions (age, salary, marriage) that are ordinary small talk in China and how to answer or deflect them; awareness, not rules for natives
 ```
 
-### B2 (30 concepts)
+### B2 (32 concepts)
 
 ```concepts
 written-function-words | Written function words | grammar | B2 | hanzi-set-b1 | cando.b2.grammar, cando.b2.reading | The classical-flavoured function words of news and formal writing, each with its everyday spoken equivalent
@@ -1071,6 +1137,8 @@ structuring-an-argument | Structuring an argument | phrasing | B2 | argument-con
 verb-noun-collocations | Verb-noun collocations | phrasing | B2 | common-verbs | cando.b2.vocabulary | The fixed verb-noun pairs of formal Chinese
 professional-writing-register | Professional writing | register | B2 | formal-register | cando.b2.writing, cando.b2.online | Work emails and messages: 您好, 收到, 辛苦了, 麻烦您, and the closing formulas of formal letters recognised
 spoken-vs-written-register | Spoken against written Chinese | register | B2 | written-function-words | cando.b2.writing, cando.b2.reading | Pairs of spoken and written words for the same thing, and choosing between them
+counterfactual-conditionals | If it had been otherwise: 要不是 and 早知道 | grammar | B2 | if-then-dehua, conditions-zhiyao-zhiyou | cando.b2.grammar, cando.b2.speaking | No special verb form: 要不是 for if it were not for, 早知道 … 就 for had I known, 如果 … 就好了 for wishes and regrets, and 假如 and 假使 recognised in writing
+attitude-adverbs | Stance adverbs: 居然, 果然, 难怪, 毕竟 | grammar | B2 | jiu-and-cai-time, you-zai-hai-again | cando.b2.grammar, cando.b2.listening | Adverbs that carry the speaker's stance: 居然 and 竟然 (surprise), 果然 (as expected), 难怪 (no wonder), 毕竟 (after all), 偏偏 (just contrary to wish), 反正 (anyway), 倒是 (concession), 到底 (in questions: after all, really)
 ```
 
 ### C1 (23 concepts)

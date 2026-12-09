@@ -11,6 +11,31 @@ participles rather than conjunctions. It is not a translation of the French, Hun
 Finnish map. Claude drafted it from reference grammars and general knowledge. No native speaker
 or Turkish linguist has reviewed it.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the languages-B checklist
+(`docs/curriculum/notes/README.md` §5: G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the per-item table
+and a teaching-notes block for every concept are in `docs/curriculum/notes/tr.md`. **Fifteen
+concepts added**, none renamed, deleted or re-levelled:
+- A1: `typing-turkish-letters` (S2).
+- A2: `olmak-as-be` (G1, the copula outside the present), `third-person-imperative-sin` (G11),
+  `duration-dir-and-dan-beri` (G16), `ordinals-distributives-tane` (G14), `double-consonants`
+  (P1, P2), `holidays-and-religious-expressions` (V4).
+- B1: `paired-conjunctions` (G17), `focus-particles-bile-de-ise` (G25, G27), `diminutives-cik`
+  (G26), `indirect-questions` (G20).
+- B2: `compound-verbs-iver-adur` (G8, G24), `suspended-affixation` (G28).
+- C1: `code-switching-recognition` (R3).
+- **Re-described (widened, same id and level):** `necessity-mali-lazim` (adds *-mak zorunda*),
+  `question-particle-with-tenses` (adds the tag *değil mi?*), `comparative-superlative` (adds
+  equality with *kadar* and *gibi*), `purpose-mak-icin` (adds *-ması için* for a different
+  subject), `noun-adjective-derivation` (adds the verbal noun *-(y)ış*),
+  `connected-speech-reductions` (names the assimilations).
+- **Prerequisites added:** `typing-turkish-letters` to `informal-messages`; `olmak-as-be` to
+  `hopes-plans-ambitions`; `indirect-questions` to `checking-understanding`;
+  `paired-conjunctions` to `argument-connectors`; `focus-particles-bile-de-ise` to
+  `fine-modification`.
+- Totals move from 224 to 238 concepts (215 counted for level-up). All Turkish forms added are
+  endings, particles, function words or two- and three-word chunks used as labels, all [I].
+  Still AI-drafted only; no native speaker has reviewed it, and none is promised.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label. Nothing in this map is labelled beta. Routing, sources
 and the build checklist are in `docs/languages/tr.md`.
@@ -119,13 +144,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 32 | 20 | 19 | 12 | 4 | 3 | 90 |
-| Vocabulary | 15 | 8 | 6 | 7 | 4 | 2 | 42 |
-| Pronunciation | 9 | 3 | 3 | 2 | 2 | 2 | 21 |
+| Grammar | 32 | 24 | 23 | 14 | 4 | 3 | 100 |
+| Vocabulary | 15 | 9 | 6 | 7 | 4 | 2 | 43 |
+| Pronunciation | 10 | 4 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 7 | 12 | 10 | 9 | 7 | 50 |
-| Register | 3 | 3 | 3 | 3 | 6 | 3 | 21 |
-| **All concepts** | 64 | 41 | 43 | 34 | 25 | 17 | 224 |
-| **Counted for level-up** (excluding pronunciation, D8) | 55 | 38 | 40 | 32 | 23 | 15 | 203 |
+| Register | 3 | 3 | 3 | 3 | 7 | 3 | 22 |
+| **All concepts** | 65 | 47 | 47 | 36 | 26 | 17 | 238 |
+| **Counted for level-up** (excluding pronunciation, D8) | 55 | 43 | 44 | 34 | 24 | 15 | 215 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -133,7 +158,7 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers, as French D5)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Turkish, very slow, strong visuals, both subtitles; children's series | Slow learner series, street interviews with subtitles, slow news podcasts | Vlogs, explainers and news at moderate speed | Normal-speed news, talk shows, podcasts, most TV series | Fast colloquial speech, stand-up, slang, regional speech | Anything, including literary readings and dense debate |
 
-**Total:** 224 concepts; 103 of the ids are the shared ids of `can-do.md` §2 (all of them)
+**Total:** 238 concepts (215 counted for level-up); 103 of the ids are the shared ids of `can-do.md` §2 (all of them)
 and the rest are Turkish-specific. Nothing is authored yet.
 
 **Why the shape differs.** Turkish front-loads morphology, as Hungarian and Finnish do, but the
@@ -168,10 +193,10 @@ implementation list has display names and can-do ids.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (64)**
+**Concepts (65)**
 - Grammar (32): `no-gender-and-o`, `no-definite-article-bir`, `personal-pronouns-and-drop`, `e-type-vowel-harmony`, `i-type-vowel-harmony`, `suffix-consonant-alternation`, `buffer-consonants`, `consonant-softening`, `personal-endings-copula`, `plural-lar-ler`, `var-and-yok`, `possessive-suffixes`, `genitive-possessive-construction`, `noun-compounds-si`, `having-benim-var`, `present-continuous-iyor`, `verb-negation-and-degil`, `question-particle-mi`, `question-words`, `sov-word-order`, `locative-da`, `dative-a`, `ablative-dan`, `accusative-specific-object`, `with-ile-la`, `demonstratives-bu-su-o`, `apostrophe-proper-nouns`, `want-istemek-infinitive`, `simple-past-di`, `imperative-and-in`, `coordinating-conjunctions`, `need-lazim-gerek`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (9): `eight-vowels`, `dotless-i`, `front-rounded-vowels`, `soft-g`, `c-c-s-letters`, `word-stress-and-exceptions`, `spoken-turkish-reductions`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Pronunciation (10): `eight-vowels`, `dotless-i`, `front-rounded-vowels`, `soft-g`, `c-c-s-letters`, `word-stress-and-exceptions`, `spoken-turkish-reductions`, `alphabet-and-spelling-aloud`, `question-intonation`, `typing-turkish-letters`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (3): `greetings-politeness`, `sen-vs-siz`, `hanim-bey-titles`.
 
@@ -241,6 +266,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `greetings-politeness` | register | merhaba, selam, günaydın, iyi akşamlar, hoş geldiniz and the reply hoş bulduk, teşekkürler, teşekkür ederim and sağ ol, rica ederim, görüşürüz, kolay gelsin and afiyet olsun as chunks | — | CEFR; [I] |
 | `sen-vs-siz` | register | sen with friends, family, children and online; siz for strangers, older people, service and writing, and for more than one person | `personal-pronouns-and-drop` | GK [I] |
 | `hanim-bey-titles` | register | Given name plus Hanım or Bey (Ayşe Hanım, Mehmet Bey) as the polite way to address and refer to adults; surnames alone are rare in speech | `greetings-politeness` | [I]; register id *(judgement)* |
+| `typing-turkish-letters` | pronunciation | Typing ç, ğ, ı, İ, ö, ş and ü on the iOS Turkish keyboard (long press, and the separate ı key) and the Turkish Q and F layouts, keeping I and İ apart when capitalising, and when chat without Turkish letters is accepted | `alphabet-and-spelling-aloud`, `dotless-i` | TDK [I]; `docs/languages/tr.md` §2.3 [V-doc] |
 
 **Placement.** Six choices are mine *(judgement)*:
 - **Both harmony types and the consonant changes at A1** (`e-type-vowel-harmony`,
@@ -266,10 +292,10 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (41)**
-- Grammar (20): `future-acak`, `aorist-ir-ar`, `ability-abil`, `necessity-mali-lazim`, `optative-alim`, `past-continuous-iyordu`, `copula-past-ydi`, `reported-past-mis`, `spatial-nouns-ust-alt`, `postpositions-case-governed`, `comparative-superlative`, `pronoun-case-forms`, `case-governing-verbs`, `personal-verbal-noun-ma`, `purpose-mak-icin`, `hic-and-negative-pronouns`, `adverbs-and-ca`, `productive-suffixes-ci-li-siz-lik`, `question-particle-with-tenses`, `light-verbs-etmek-olmak`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
-- Pronunciation (3): `circumflex-and-loan-vowel-length`, `stress-shifting-suffixes`, `focus-stress`.
+**Concepts (47)**
+- Grammar (24): `future-acak`, `aorist-ir-ar`, `ability-abil`, `necessity-mali-lazim`, `optative-alim`, `past-continuous-iyordu`, `copula-past-ydi`, `reported-past-mis`, `spatial-nouns-ust-alt`, `postpositions-case-governed`, `comparative-superlative`, `pronoun-case-forms`, `case-governing-verbs`, `personal-verbal-noun-ma`, `purpose-mak-icin`, `hic-and-negative-pronouns`, `adverbs-and-ca`, `productive-suffixes-ci-li-siz-lik`, `question-particle-with-tenses`, `light-verbs-etmek-olmak`, `olmak-as-be`, `third-person-imperative-sin`, `duration-dir-and-dan-beri`, `ordinals-distributives-tane`.
+- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-religious-expressions`.
+- Pronunciation (4): `circumflex-and-loan-vowel-length`, `stress-shifting-suffixes`, `focus-stress`, `double-consonants`.
 - Phrasing (7): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`, `situational-formulas`.
 - Register (3): `polite-requests`, `informal-messages`, `fictive-kin-address`.
 
@@ -278,22 +304,22 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `future-acak` | grammar | -(y)acak/-(y)ecek with softening before a vowel (geleceğim, gelecek); the spoken gelcem and yapcam recognised and accepted informally | `present-continuous-iyor`, `consonant-softening` | GK [I]; STC [I] |
 | `aorist-ir-ar` | grammar | Habits, general truths and offers (çay içer misin?); -ar/-er after most one-syllable stems, with thirteen exceptions taking -ır (gelir, alır, olur), -ır after longer stems; the negative -maz/-mez | `present-continuous-iyor`, `verb-negation-and-degil` | GK [I]; LG [I] |
 | `ability-abil` | grammar | -(y)abil/-(y)ebil for can (gelebilirim) and -(y)ama/-(y)eme for cannot (gelemem) | `aorist-ir-ar` | GK [I] |
-| `necessity-mali-lazim` | grammar | -malı/-meli for must, and gerek or lazım after a verbal noun with a person ending (gitmem lazım, gitmen gerek), the everyday spoken form | `need-lazim-gerek`, `personal-verbal-noun-ma` | GK [I]; frequency *(judgement)* |
+| `necessity-mali-lazim` | grammar | -malı/-meli for must, gerek or lazım after a verbal noun with a person ending (gitmem lazım, gitmen gerek), the everyday spoken form, and -mak zorunda for have to | `need-lazim-gerek`, `personal-verbal-noun-ma` | GK [I]; frequency *(judgement)* |
 | `optative-alim` | grammar | -(y)alım/-(y)elim for let's (gidelim) and -(y)ayım mı? for shall I (açayım mı?) | `imperative-and-in` | GK [I] |
 | `past-continuous-iyordu` | grammar | -iyordu for was doing and used to (geliyordum) | `simple-past-di` | GK [I] |
 | `copula-past-ydi` | grammar | -(y)dı on nouns, adjectives and places (evdeydim, yorgundum, öğrenciydi) | `personal-endings-copula`, `simple-past-di` | GK [I] |
 | `reported-past-mis` | grammar | -mış for what you did not witness or have just found out (gelmiş, yağmur yağmış), heard constantly, produced in simple cases | `simple-past-di` | GK [I] |
 | `spatial-nouns-ust-alt` | grammar | Noun with genitive plus üst, alt, ön, arka, yan, iç or ara with a possessive and a case (masanın üstünde, evin önüne) | `genitive-possessive-construction`, `locative-da` | GK [I] |
 | `postpositions-case-governed` | grammar | için, gibi, kadar and ile, and the case each takes; -dan sonra, -dan önce, -a göre, -a kadar | `ablative-dan`, `dative-a` | GK [I] |
-| `comparative-superlative` | grammar | daha for more, en for most, and -dan for than (Ankara'dan daha büyük, en iyi) | `ablative-dan` | GK [I] |
+| `comparative-superlative` | grammar | daha for more, en for most, -dan for than (Ankara'dan daha büyük, en iyi), and kadar and gibi for as ... as and like | `ablative-dan` | GK [I] |
 | `pronoun-case-forms` | grammar | Pronouns with case endings, with the irregular bana and sana (beni, seni, onu, ona, benden, bende) | `dative-a`, `accusative-specific-object`, `ablative-dan` | GK [I] |
 | `case-governing-verbs` | grammar | Verbs that take the dative or ablative where English has an object: binmek and inanmak with -a, korkmak and hoşlanmak with -dan | `dative-a`, `ablative-dan` | GK [I] |
 | `personal-verbal-noun-ma` | grammar | -ma/-me with a possessive ending, the form behind gitmem lazım, and nouns made from verbs (dondurma) | `possessive-suffixes` | GK [I] |
-| `purpose-mak-icin` | grammar | -mak/-mek için for in order to, and the dative infinitive -maya/-meye after başlamak and çalışmak | `want-istemek-infinitive`, `postpositions-case-governed` | GK [I] |
+| `purpose-mak-icin` | grammar | -mak/-mek için for in order to, -ması için when the subject differs, and the dative infinitive -maya/-meye after başlamak and çalışmak | `want-istemek-infinitive`, `postpositions-case-governed` | GK [I] |
 | `hic-and-negative-pronouns` | grammar | hiç, kimse, hiçbir şey, hiçbir yer with a negative verb (kimse gelmedi, hiç bilmiyorum) | `verb-negation-and-degil` | GK [I] |
 | `adverbs-and-ca` | grammar | -ca/-ce for language names and manner (Türkçe, yavaşça), and adjectives used as adverbs (iyi, güzel) | `suffix-consonant-alternation` | GK [I] |
 | `productive-suffixes-ci-li-siz-lik` | grammar | -cı for a person who does or sells (çaycı), -lı with (şekerli), -sız without (şekersiz), -lık for things and abstracts (gözlük, güzellik): the first words learners can build themselves | `i-type-vowel-harmony`, `suffix-consonant-alternation` | GK [I] |
-| `question-particle-with-tenses` | grammar | Where the person ending goes with mi in each tense (geliyor musun, gelecek misin, geldin mi, gelir misin) | `question-particle-mi`, `future-acak`, `aorist-ir-ar` | GK [I] |
+| `question-particle-with-tenses` | grammar | Where the person ending goes with mi in each tense (geliyor musun, gelecek misin, geldin mi, gelir misin), and the tag değil mi? for checking | `question-particle-mi`, `future-acak`, `aorist-ir-ar` | GK [I] |
 | `light-verbs-etmek-olmak` | grammar | Very frequent noun-plus-verb pairs (teşekkür etmek, yardım etmek, memnun olmak) and the case each one takes | `case-governing-verbs` | GK [I]; frequency *(judgement)* |
 | `shopping-money-vocab` | vocabulary | Shops, markets, quantities, prices, discounts and paying by card | `everyday-transactions` | CEFR |
 | `travel-transport-vocab` | vocabulary | Tickets, the city transport card, buses, dolmuş, ferries and long-distance coaches, delays and announcements | `case-governing-verbs` | CEFR; [I] |
@@ -314,8 +340,14 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `telling-what-you-did` | phrasing | A short series of past events about the weekend, a trip or work, with simple time words | `simple-past-di`, `everyday-connectors` | CEFR |
 | `situational-formulas` | phrasing | The fixed wishes Turkish uses constantly, with their replies: kolay gelsin, geçmiş olsun, afiyet olsun, elinize sağlık, hayırlı olsun, başınız sağ olsun | `greetings-politeness` | [I]; frequency *(judgement)* |
 | `polite-requests` | register | Requests with -abilir misiniz?, the aorist question (verir misiniz?), rica etsem and lütfen | `imperative-and-in`, `ability-abil`, `aorist-ir-ar` | CEFR; [I] |
-| `informal-messages` | register | Short chats in written colloquial Turkish: spoken forms, abbreviations (slm, tmm, nbr) and typing without ç, ğ, ı, ö, ş, ü | `spoken-turkish-reductions`, `simple-online-posts` | CEFR; [I] |
+| `informal-messages` | register | Short chats in written colloquial Turkish: spoken forms, abbreviations (slm, tmm, nbr) and typing without ç, ğ, ı, ö, ş, ü | `spoken-turkish-reductions`, `simple-online-posts`, `typing-turkish-letters` | CEFR; [I] |
 | `fictive-kin-address` | register | abi, abla, amca, teyze, kardeşim and hocam used to address people who are not relatives, and when each fits | `hanim-bey-titles`, `family-vocab` | [I]; register id *(judgement)* |
+| `olmak-as-be` | grammar | olmak supplies be where the person endings cannot: the future (evde olacağım), the infinitive (doktor olmak), the aorist, the imperative (sakin ol) and necessity; it also means become, and var and yok take olacak and olmuş the same way | `personal-endings-copula`, `future-acak`, `want-istemek-infinitive` | GK [I]; LG [I] |
+| `third-person-imperative-sin` | grammar | -sın/-sınlar for let him or let them (gelsin, olsun), the form inside kolay gelsin and geçmiş olsun; negative commands with -ma (gelme, gelmeyin); and -(y)ınız in written instructions (bekleyiniz) | `imperative-and-in` | GK [I] |
+| `duration-dir-and-dan-beri` | grammar | -dır/-dir after a time span for how long so far (iki yıldır), -dan beri for since, önce for ago and sonra for later (üç gün önce), and frequency words (her gün, bazen, hep) | `ablative-dan`, `numbers-time` | GK [I] |
+| `ordinals-distributives-tane` | grammar | -(ı)ncı for ordinals (birinci, ikinci), -(ş)ar for each or apiece (birer, ikişer), tane as the everyday counter, yarım beside buçuk, and yüzde for per cent | `numbers-time`, `plural-lar-ler` | GK [I] |
+| `holidays-and-religious-expressions` | vocabulary | Bayram, Ramazan and kandil, the national days (23 Nisan, 29 Ekim), the greeting for each, and formulas of religious origin used by religious and secular speakers alike (inşallah, maşallah, Allah rahmet eylesin), with when each fits | `situational-formulas`, `days-months-seasons` | [I]; culture id *(judgement)* |
+| `double-consonants` | pronunciation | A doubled letter is a held consonant (anne, elli, dikkat): said longer, never simplified, and spelt as heard | `eight-vowels`, `alphabet-and-spelling-aloud` | ZO [I]; GK [I] |
 
 **Placement.** A2 is the tense and mood band: the future, the aorist (which every offer and
 habit needs, and whose *-ar/-ır* choice for one-syllable stems is learnt with the thirteen
@@ -329,8 +361,8 @@ share of everyday verbs are noun-plus-*etmek* pairs whose noun governs a case [I
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (43)**
-- Grammar (19): `conditional-sa`, `unreal-conditional`, `subject-relative-an`, `object-relative-dik`, `nominal-complements-dik-ma`, `converbs-ip-arak`, `temporal-clauses`, `reason-clauses`, `passive-il-in`, `causative`, `reflexive-reciprocal`, `evidential-imis`, `ki-adjective-suffix`, `ki-conjunction-and-diye`, `future-in-past-acakti`, `possibility-abilir-and-dir`, `post-verbal-elements`, `reduplication`, `indefinite-pronouns`.
+**Concepts (47)**
+- Grammar (23): `conditional-sa`, `unreal-conditional`, `subject-relative-an`, `object-relative-dik`, `nominal-complements-dik-ma`, `converbs-ip-arak`, `temporal-clauses`, `reason-clauses`, `passive-il-in`, `causative`, `reflexive-reciprocal`, `evidential-imis`, `ki-adjective-suffix`, `ki-conjunction-and-diye`, `future-in-past-acakti`, `possibility-abilir-and-dir`, `post-verbal-elements`, `reduplication`, `indefinite-pronouns`, `paired-conjunctions`, `focus-particles-bile-de-ise`, `diminutives-cik`, `indirect-questions`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`.
 - Pronunciation (3): `connected-speech-reductions`, `intonation-patterns`, `loanword-pronunciation`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -363,7 +395,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `everyday-admin-vocab` | vocabulary | Offices, forms, identity documents, residence permits and the government portal as word fields | `polite-requests` | CEFR; [I] |
 | `false-friends` | vocabulary | Words that mislead, keyed by native language (contrast notes) | `everyday-vocab` | CEFR |
 | `everyday-slang-and-loans` | vocabulary | aynen, valla, harbiden, cidden, kanka, efsane: the colloquial words in every vlog | `informal-messages` | STC [I]; frequency *(judgement)* |
-| `connected-speech-reductions` | pronunciation | Dropped and merged sounds of fast speech, recognised and never required | `spoken-turkish-reductions`, `soft-g` | ZO [I]; STC [I] |
+| `connected-speech-reductions` | pronunciation | Dropped and merged sounds of fast speech (r dropped at the end of a syllable, ğ vowels merged, n becoming m before b, the vowel of a short ending lost), recognised and never required | `spoken-turkish-reductions`, `soft-g` | ZO [I]; STC [I] |
 | `intonation-patterns` | pronunciation | Falling statements, the mi question, lists, and the melody of surprise and politeness | `question-intonation`, `focus-stress` | GK [I] |
 | `loanword-pronunciation` | pronunciation | French and English loans said and spelt the Turkish way (otobüs, şoför, kuaför), and foreign names | `c-c-s-letters` | TDK [I] |
 | `discourse-particles` | phrasing | yani, işte, hani, ya, şey, zaten, artık, bari, sanki and acaba as they shape everyday talk | `everyday-connectors` | STC [I]; GK [I] |
@@ -373,14 +405,18 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `expressing-opinion` | phrasing | bence, bana göre, -dığını düşünüyorum, and asking sence? | `nominal-complements-dik-ma` | CEFR |
 | `cause-and-consequence` | phrasing | Giving reasons and results with çünkü, bu yüzden, -dığı için and -dan dolayı | `reason-clauses` | CEFR |
 | `complaints-and-problems` | phrasing | Explaining a problem and complaining politely in a shop, office or flat | `polite-requests` | CEFR |
-| `hopes-plans-ambitions` | phrasing | Talking about plans and hopes with -mak istiyorum, umarım and the conditional | `future-acak`, `conditional-sa` | CEFR |
+| `hopes-plans-ambitions` | phrasing | Talking about plans and hopes with -mak istiyorum, umarım and the conditional | `future-acak`, `conditional-sa`, `olmak-as-be` | CEFR |
 | `online-comments-and-replies` | phrasing | Commenting and replying on social media and forums | `informal-messages` | CEFR |
 | `summarising-a-short-text` | phrasing | Passing on the main information of a clear text | `relaying-the-main-point` | CEFR |
-| `checking-understanding` | phrasing | Repeating back, asking doğru mu anladım? and confirming with değil mi? | `ki-conjunction-and-diye`, `question-particle-with-tenses` | CEFR |
+| `checking-understanding` | phrasing | Repeating back, asking doğru mu anladım? and confirming with değil mi? | `ki-conjunction-and-diye`, `question-particle-with-tenses`, `indirect-questions` | CEFR |
 | `informal-go-between` | phrasing | Relaying the main sense of what is said between people informally | `checking-understanding` | CEFR |
 | `formal-register` | register | Formal letters and emails with siz, Sayın and Saygılarımla | `sen-vs-siz`, `polite-requests` | CEFR |
 | `spoken-vs-written-turkish` | register | What changes between speech and writing (-iyo forms, gelcem, bi, words after the verb), which forms writing avoids and why, without mocking speakers | `spoken-turkish-reductions`, `post-verbal-elements` | STC [I]; TDK [I] |
 | `indirect-politeness` | register | Softening with acaba, rica etsem, mümkünse and -sa iyi olur | `conditional-sa`, `polite-requests` | [I] |
+| `paired-conjunctions` | grammar | hem ... hem for both, ne ... ne for neither with a positive verb, ya ... ya for either, and gerek ... gerek(se) in writing | `coordinating-conjunctions`, `verb-negation-and-degil` | GK [I] |
+| `focus-particles-bile-de-ise` | grammar | de/da for also and even, bile for even, sadece, yalnız and ancak for only, and ise or -sa for a contrasting topic (ben ise); where each sits and what it puts in focus | `coordinating-conjunctions`, `sov-word-order` | GK [I]; Kornfilt [I] |
+| `diminutives-cik` | grammar | -cık/-cik and -cağız for small, dear or pitiable (kedicik, küçücük), -cığım in address (annecim), and the stem k dropped before them | `productive-suffixes-ci-li-siz-lik`, `consonant-softening` | GK [I] |
+| `indirect-questions` | grammar | Questions inside a sentence as nominal clauses: a question word with -dığını or -acağını (ne zaman geleceğini), and -ıp -madığını for whether (gelip gelmediğini) | `nominal-complements-dik-ma`, `question-words` | GK [I] |
 
 **Placement.** B1 is the participle band: Turkish builds relative clauses
 (`subject-relative-an`, `object-relative-dik`), *that*-clauses (`nominal-complements-dik-ma`)
@@ -395,8 +431,8 @@ actually report speech, which differs from the nominal reporting of news (B2).
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (34)**
-- Grammar (12): `complex-participles`, `nominal-style-news`, `formal-continuous-makta`, `verb-derivation`, `noun-adjective-derivation`, `advanced-converbs`, `concessive-clauses`, `reported-speech-in-news`, `stacked-voice`, `epistemic-modality`, `marked-word-order`, `participle-case-chains`.
+**Concepts (36)**
+- Grammar (14): `complex-participles`, `nominal-style-news`, `formal-continuous-makta`, `verb-derivation`, `noun-adjective-derivation`, `advanced-converbs`, `concessive-clauses`, `reported-speech-in-news`, `stacked-voice`, `epistemic-modality`, `marked-word-order`, `participle-case-chains`, `compound-verbs-iver-adur`, `suspended-affixation`.
 - Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `loanword-doublets`.
 - Pronunciation (2): `regional-pronunciation-recognition`, `reading-aloud-fluency`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -408,7 +444,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `nominal-style-news` | grammar | Nominalised clauses stacked into noun phrases (yapılmasının ardından, artırılması kararı), and how to unpack them | `nominal-complements-dik-ma`, `passive-il-in` | GK [I] |
 | `formal-continuous-makta` | grammar | The continuous of news, science and official texts (devam etmektedir), read and written, rarely said | `present-continuous-iyor`, `possibility-abilir-and-dir` | GK [I] |
 | `verb-derivation` | grammar | -la, -laş, -lan, -al and -sa build verbs from nouns and adjectives (temizlemek, güzelleşmek, sinirlenmek, azalmak, susamak) | `productive-suffixes-ci-li-siz-lik`, `passive-il-in`, `reflexive-reciprocal` | GK [I] |
-| `noun-adjective-derivation` | grammar | -sal/-sel, -ım, -gı, -ıntı and -msı (toplumsal, seçim, sevgi, kırıntı, yeşilimsi) | `productive-suffixes-ci-li-siz-lik` | GK [I] |
+| `noun-adjective-derivation` | grammar | -sal/-sel, -ım, -gı, -ıntı, -msı and the verbal noun -(y)ış (toplumsal, seçim, sevgi, kırıntı, yeşilimsi, gidiş) | `productive-suffixes-ci-li-siz-lik` | GK [I] |
 | `advanced-converbs` | grammar | -dıkça for the more, -casına for as if, -maksızın for without, -dığı halde, -mak üzere | `temporal-clauses` | GK [I] |
 | `concessive-clauses` | grammar | -sa da, -masına rağmen, her ne kadar ... -sa da, and -dığı halde | `conditional-sa`, `nominal-complements-dik-ma` | GK [I] |
 | `reported-speech-in-news` | grammar | -dığını söyledi, -dığı belirtildi, iddia edildi, and -mış to keep distance from a claim | `ki-conjunction-and-diye`, `evidential-imis` | GK [I] |
@@ -425,7 +461,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `loanword-doublets` | vocabulary | Arabic- and Persian-origin words beside newer Turkish ones (cevap and yanıt, sebep and neden, hatıra and anı, imkân and olanak), and what choosing one signals | `everyday-vocab`, `formal-register` | [I]; LR [I] |
 | `regional-pronunciation-recognition` | pronunciation | Regionally coloured speech on national media and in series (Black Sea, Eastern, Aegean), recognised and never marked wrong | `intonation-patterns` | ZO [I]; [I] |
 | `reading-aloud-fluency` | pronunciation | Fluent rhythm and stress across long suffix chains when reading aloud | `word-stress-and-exceptions`, `stress-shifting-suffixes` | ZO [I] |
-| `argument-connectors` | phrasing | bir yandan, öte yandan, ayrıca, üstelik, buna rağmen, sonuç olarak | `cause-and-consequence` | CEFR |
+| `argument-connectors` | phrasing | bir yandan, öte yandan, ayrıca, üstelik, buna rağmen, sonuç olarak | `cause-and-consequence`, `paired-conjunctions` | CEFR |
 | `concession-and-opposition` | phrasing | Conceding a point and opposing it | `concessive-clauses` | CEFR |
 | `facilitating-a-discussion` | phrasing | Inviting reactions, developing others' ideas and keeping a discussion moving | `checking-understanding` | CEFR |
 | `hedging-and-nuance` | phrasing | galiba, sanırım, herhalde, belki and bir ölçüde to soften claims | `indirect-politeness`, `epistemic-modality` | CEFR |
@@ -438,6 +474,8 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `professional-writing-register` | register | Reports, applications and professional emails | `formal-register` | CEFR |
 | `everyday-colloquial-turkish` | register | Fast colloquial speech of vlogs, podcasts and talk shows, followed and answered in kind | `spoken-vs-written-turkish`, `everyday-slang-and-loans` | STC [I] |
 | `media-register` | register | The styles of the public broadcaster, commercial channels, online outlets and tabloids, and how each signals its stance | `news-and-media-vocab` | [I] |
+| `compound-verbs-iver-adur` | grammar | A verb plus a helper for manner and aspect: -(y)ıver for quick or casual action (bakıver), -(y)adur and -ıp dur for keep on, -(y)akal for stuck, -(y)ayaz for nearly, -(y)agel for has long been; -ıver is used in everyday requests, the rest mostly read | `converbs-ip-arak`, `ability-abil` | GK [I]; LG [I] |
+| `suspended-affixation` | grammar | An ending shared by coordinated words is written once, on the last (anne ve babamız), common in writing and careful speech, and which endings can and cannot be shared this way | `coordinating-conjunctions`, `possessive-suffixes`, `copula-past-ydi` | Kornfilt [I]; GK [I] |
 
 **Placement.** B2 is the written-Turkish band: nominal style, *-makta* and long participial
 phrases, which news and official texts use heavily and speech rarely does [I]. Derivation is
@@ -451,12 +489,12 @@ carries register and sometimes stance [I] (`social-meaning-of-variation`, C2).
 
 Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 
-**Concepts (25)**
+**Concepts (26)**
 - Grammar (4): `colloquial-grammar-recognition`, `complex-sentence-architecture`, `aspectual-and-modal-nuance`, `legal-and-official-style`.
 - Vocabulary (4): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `colloquial-lexicon`.
 - Pronunciation (2): `expressive-intonation`, `dialect-pronunciation`.
 - Phrasing (9): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`.
-- Register (6): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `dialect-awareness`, `official-turkish`.
+- Register (7): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `dialect-awareness`, `official-turkish`, `code-switching-recognition`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
@@ -485,6 +523,7 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `literary-and-journalistic-register` | register | The conventions of literary prose, columns and quality journalism | `complex-participles`, `media-register` | CEFR |
 | `dialect-awareness` | register | The main dialect groups of Türkiye and the Turkish of Cyprus, the Balkans and the diaspora, recognised as full varieties; Azerbaijani and other Turkic languages as related languages, not dialects | `dialect-pronunciation` | [I] |
 | `official-turkish` | register | Reading letters and decisions from authorities and explaining them in plain Turkish | `everyday-admin-vocab`, `legal-and-official-style` | [I] |
+| `code-switching-recognition` | register | English in office and tech talk (plaza dili), German-Turkish mixing in the diaspora, and Turkish in contact with Kurdish, Arabic and the other languages of Türkiye, recognised without judging speakers: what the mix signals and when to avoid it | `dialect-awareness`, `register-switching` | [I]; register id *(judgement)* |
 
 **Placement.** C1 adds four Turkish grammar ids to the shared ones (colloquial grammar for
 recognition, complex written sentences, aspect and mood nuance, legal style), plus
@@ -515,7 +554,7 @@ Can-dos: `cando.c2.*` (`can-do.md` §1, C2).
 | `allusion-and-wordplay` | phrasing | Understanding and making allusions and sophisticated wordplay | `wordplay-and-humour`, `proverbs-and-references` | CEFR |
 | `building-consensus` | phrasing | Guiding discussion of complex topics towards agreement | `steering-a-discussion` | CEFR |
 | `explaining-how-a-text-works` | phrasing | Explaining how a text presents facts and arguments, including slant and irony | `synthesis-of-sources`, `irony-and-understatement` | CEFR |
-| `fine-modification` | phrasing | Conveying finer shades of meaning with particles, modifiers and degree words | `hedging-and-nuance`, `discourse-particles` | CEFR |
+| `fine-modification` | phrasing | Conveying finer shades of meaning with particles, modifiers and degree words | `hedging-and-nuance`, `discourse-particles`, `focus-particles-bile-de-ise` | CEFR |
 | `genre-conventions` | phrasing | The structure and style of reports, reviews, essays and complex letters | `written-cohesion`, `professional-writing-register` | CEFR |
 | `managing-online-friction` | phrasing | Anticipating and defusing misunderstandings and emotional reactions online | `online-tone-and-register` | CEFR |
 | `self-repair-and-restructuring` | phrasing | Restructuring around a difficulty so smoothly that listeners hardly notice | `reformulating` | CEFR |
@@ -720,6 +759,11 @@ In rough order of impact:
     statement that Azerbaijani is a related language, not a dialect.
 11. **Frequency-list licences:** TNC (research access), STC (non-commercial research),
     OpenSubtitles (rights unclear).
+12. **Session 8 additions (9 December 2026)**: the levels of `olmak-as-be`,
+    `duration-dir-and-dan-beri` and `third-person-imperative-sin` at A2 (some courses teach
+    *-dır* duration and *olsun* at A1 as chunks), `compound-verbs-iver-adur` at B2 with only
+    *-ıver* produced, and the framing of `code-switching-recognition` (Kurdish contact named
+    neutrally, never as a deficit). Teaching notes per concept: `docs/curriculum/notes/tr.md`.
 
 ---
 
@@ -766,7 +810,7 @@ level, prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/tr.md`. The bundle is loaded by language
 code (`lingala-pilot.md` §2.1); it is not appended to the French `ConceptTaxonomy.swift`.
 
-### A1 (64 concepts)
+### A1 (65 concepts)
 
 ```concepts
 no-gender-and-o | No gender; o for he, she and it | grammar | A1 | - | cando.a1.grammar | Turkish has no grammatical gender; o covers he, she and it, onlar they; nouns and adjectives never change for gender
@@ -833,30 +877,31 @@ relaying-simple-information | Relaying simple information | phrasing | A1 | numb
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction | merhaba, selam, günaydın, iyi akşamlar, hoş geldiniz and the reply hoş bulduk, teşekkürler, teşekkür ederim and sağ ol, rica ederim, görüşürüz, kolay gelsin and afiyet olsun as chunks
 sen-vs-siz | sen and siz | register | A1 | personal-pronouns-and-drop | cando.a1.interaction, cando.a1.grammar | sen with friends, family, children and online; siz for strangers, older people, service and writing, and for more than one person
 hanim-bey-titles | Hanım and Bey | register | A1 | greetings-politeness | cando.a1.interaction | Given name plus Hanım or Bey (Ayşe Hanım, Mehmet Bey) as the polite way to address and refer to adults; surnames alone are rare in speech
+typing-turkish-letters | Typing Turkish letters | pronunciation | A1 | alphabet-and-spelling-aloud, dotless-i | cando.a1.writing, cando.a1.online | Typing ç, ğ, ı, İ, ö, ş and ü on the iOS Turkish keyboard (long press, and the separate ı key) and the Turkish Q and F layouts, keeping I and İ apart when capitalising, and when chat without Turkish letters is accepted
 ```
 
-### A2 (41 concepts)
+### A2 (47 concepts)
 
 ```concepts
 future-acak | Future -acak/-ecek | grammar | A2 | present-continuous-iyor, consonant-softening | cando.a2.grammar | -(y)acak/-(y)ecek with softening before a vowel (geleceğim, gelecek); the spoken gelcem and yapcam recognised and accepted informally
 aorist-ir-ar | The broad present (aorist) | grammar | A2 | present-continuous-iyor, verb-negation-and-degil | cando.a2.grammar | Habits, general truths and offers (çay içer misin?); -ar/-er after most one-syllable stems, with thirteen exceptions taking -ır (gelir, alır, olur), -ır after longer stems; the negative -maz/-mez
 ability-abil | Can and cannot: -abil, -ama | grammar | A2 | aorist-ir-ar | cando.a2.grammar | -(y)abil/-(y)ebil for can (gelebilirim) and -(y)ama/-(y)eme for cannot (gelemem)
-necessity-mali-lazim | Must: -malı, gerek, lazım | grammar | A2 | need-lazim-gerek, personal-verbal-noun-ma | cando.a2.grammar | -malı/-meli for must, and gerek or lazım after a verbal noun with a person ending (gitmem lazım, gitmen gerek), the everyday spoken form
+necessity-mali-lazim | Must: -malı, gerek, lazım | grammar | A2 | need-lazim-gerek, personal-verbal-noun-ma | cando.a2.grammar | -malı/-meli for must, gerek or lazım after a verbal noun with a person ending (gitmem lazım, gitmen gerek), the everyday spoken form, and -mak zorunda for have to
 optative-alim | Let's and shall I: -alım, -ayım mı | grammar | A2 | imperative-and-in | cando.a2.grammar, cando.a2.interaction | -(y)alım/-(y)elim for let's (gidelim) and -(y)ayım mı? for shall I (açayım mı?)
 past-continuous-iyordu | Was doing: -iyordu | grammar | A2 | simple-past-di | cando.a2.grammar, cando.a2.speaking | -iyordu for was doing and used to (geliyordum)
 copula-past-ydi | Was: -(y)dı on nouns | grammar | A2 | personal-endings-copula, simple-past-di | cando.a2.grammar | -(y)dı on nouns, adjectives and places (evdeydim, yorgundum, öğrenciydi)
 reported-past-mis | Past -mış: heard or found out | grammar | A2 | simple-past-di | cando.a2.grammar, cando.a2.listening | -mış for what you did not witness or have just found out (gelmiş, yağmur yağmış), heard constantly, produced in simple cases
 spatial-nouns-ust-alt | Location nouns: üst, alt, ön, yan | grammar | A2 | genitive-possessive-construction, locative-da | cando.a2.grammar | Noun with genitive plus üst, alt, ön, arka, yan, iç or ara with a possessive and a case (masanın üstünde, evin önüne)
 postpositions-case-governed | için, gibi, kadar, göre, sonra, önce | grammar | A2 | ablative-dan, dative-a | cando.a2.grammar | için, gibi, kadar and ile, and the case each takes; -dan sonra, -dan önce, -a göre, -a kadar
-comparative-superlative | daha, en and -dan | grammar | A2 | ablative-dan | cando.a2.grammar | daha for more, en for most, and -dan for than (Ankara'dan daha büyük, en iyi)
+comparative-superlative | daha, en and -dan | grammar | A2 | ablative-dan | cando.a2.grammar | daha for more, en for most, -dan for than (Ankara'dan daha büyük, en iyi), and kadar and gibi for as ... as and like
 pronoun-case-forms | bana, sana, beni, benden | grammar | A2 | dative-a, accusative-specific-object, ablative-dan | cando.a2.grammar | Pronouns with case endings, with the irregular bana and sana (beni, seni, onu, ona, benden, bende)
 case-governing-verbs | Verbs that take -a or -dan | grammar | A2 | dative-a, ablative-dan | cando.a2.grammar | Verbs that take the dative or ablative where English has an object: binmek and inanmak with -a, korkmak and hoşlanmak with -dan
 personal-verbal-noun-ma | Verbal noun -ma/-me | grammar | A2 | possessive-suffixes | cando.a2.grammar | -ma/-me with a possessive ending, the form behind gitmem lazım, and nouns made from verbs (dondurma)
-purpose-mak-icin | -mak için and -maya | grammar | A2 | want-istemek-infinitive, postpositions-case-governed | cando.a2.grammar | -mak/-mek için for in order to, and the dative infinitive -maya/-meye after başlamak and çalışmak
+purpose-mak-icin | -mak için and -maya | grammar | A2 | want-istemek-infinitive, postpositions-case-governed | cando.a2.grammar | -mak/-mek için for in order to, -ması için when the subject differs, and the dative infinitive -maya/-meye after başlamak and çalışmak
 hic-and-negative-pronouns | hiç, kimse, hiçbir şey | grammar | A2 | verb-negation-and-degil | cando.a2.grammar | hiç, kimse, hiçbir şey, hiçbir yer with a negative verb (kimse gelmedi, hiç bilmiyorum)
 adverbs-and-ca | -ca/-ce: Türkçe, yavaşça | grammar | A2 | suffix-consonant-alternation | cando.a2.grammar | -ca/-ce for language names and manner (Türkçe, yavaşça), and adjectives used as adverbs (iyi, güzel)
 productive-suffixes-ci-li-siz-lik | -cı, -lı, -sız, -lık | grammar | A2 | i-type-vowel-harmony, suffix-consonant-alternation | cando.a2.grammar, cando.a2.vocabulary | -cı for a person who does or sells (çaycı), -lı with (şekerli), -sız without (şekersiz), -lık for things and abstracts (gözlük, güzellik): the first words learners can build themselves
-question-particle-with-tenses | mi with every tense | grammar | A2 | question-particle-mi, future-acak, aorist-ir-ar | cando.a2.grammar, cando.a2.interaction | Where the person ending goes with mi in each tense (geliyor musun, gelecek misin, geldin mi, gelir misin)
+question-particle-with-tenses | mi with every tense | grammar | A2 | question-particle-mi, future-acak, aorist-ir-ar | cando.a2.grammar, cando.a2.interaction | Where the person ending goes with mi in each tense (geliyor musun, gelecek misin, geldin mi, gelir misin), and the tag değil mi? for checking
 light-verbs-etmek-olmak | Noun plus etmek, olmak, yapmak | grammar | A2 | case-governing-verbs | cando.a2.grammar, cando.a2.vocabulary | Very frequent noun-plus-verb pairs (teşekkür etmek, yardım etmek, memnun olmak) and the case each one takes
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary | Shops, markets, quantities, prices, discounts and paying by card
 travel-transport-vocab | Travel and transport | vocabulary | A2 | case-governing-verbs | cando.a2.vocabulary, cando.a2.listening | Tickets, the city transport card, buses, dolmuş, ferries and long-distance coaches, delays and announcements
@@ -877,11 +922,17 @@ group-task-language | Group task language | phrasing | A2 | optative-alim, abili
 telling-what-you-did | Telling what you did | phrasing | A2 | simple-past-di, everyday-connectors | cando.a2.speaking, cando.a2.writing | A short series of past events about the weekend, a trip or work, with simple time words
 situational-formulas | Formulas for the moment | phrasing | A2 | greetings-politeness | cando.a2.interaction, cando.a2.online | The fixed wishes Turkish uses constantly, with their replies: kolay gelsin, geçmiş olsun, afiyet olsun, elinize sağlık, hayırlı olsun, başınız sağ olsun
 polite-requests | Polite requests | register | A2 | imperative-and-in, ability-abil, aorist-ir-ar | cando.a2.interaction | Requests with -abilir misiniz?, the aorist question (verir misiniz?), rica etsem and lütfen
-informal-messages | Informal messages | register | A2 | spoken-turkish-reductions, simple-online-posts | cando.a2.writing, cando.a2.online | Short chats in written colloquial Turkish: spoken forms, abbreviations (slm, tmm, nbr) and typing without ç, ğ, ı, ö, ş, ü
+informal-messages | Informal messages | register | A2 | spoken-turkish-reductions, simple-online-posts, typing-turkish-letters | cando.a2.writing, cando.a2.online | Short chats in written colloquial Turkish: spoken forms, abbreviations (slm, tmm, nbr) and typing without ç, ğ, ı, ö, ş, ü
 fictive-kin-address | abi, abla, hocam | register | A2 | hanim-bey-titles, family-vocab | cando.a2.interaction | abi, abla, amca, teyze, kardeşim and hocam used to address people who are not relatives, and when each fits
+olmak-as-be | olmak: be outside the present, and become | grammar | A2 | personal-endings-copula, future-acak, want-istemek-infinitive | cando.a2.grammar, cando.a2.speaking | olmak supplies be where the person endings cannot: the future (evde olacağım), the infinitive (doktor olmak), the aorist, the imperative (sakin ol) and necessity; it also means become, and var and yok take olacak and olmuş the same way
+third-person-imperative-sin | Let him, may it: -sın; negative commands | grammar | A2 | imperative-and-in | cando.a2.grammar, cando.a2.interaction | -sın/-sınlar for let him or let them (gelsin, olsun), the form inside kolay gelsin and geçmiş olsun; negative commands with -ma (gelme, gelmeyin); and -(y)ınız in written instructions (bekleyiniz)
+duration-dir-and-dan-beri | For and since: -dır, -dan beri, önce | grammar | A2 | ablative-dan, numbers-time | cando.a2.grammar, cando.a2.speaking | -dır/-dir after a time span for how long so far (iki yıldır), -dan beri for since, önce for ago and sonra for later (üç gün önce), and frequency words (her gün, bazen, hep)
+ordinals-distributives-tane | Ordinals, each, and counting with tane | grammar | A2 | numbers-time, plural-lar-ler | cando.a2.grammar, cando.a2.vocabulary | -(ı)ncı for ordinals (birinci, ikinci), -(ş)ar for each or apiece (birer, ikişer), tane as the everyday counter, yarım beside buçuk, and yüzde for per cent
+holidays-and-religious-expressions | Holidays and everyday religious formulas | vocabulary | A2 | situational-formulas, days-months-seasons | cando.a2.vocabulary, cando.a2.interaction | Bayram, Ramazan and kandil, the national days (23 Nisan, 29 Ekim), the greeting for each, and formulas of religious origin used by religious and secular speakers alike (inşallah, maşallah, Allah rahmet eylesin), with when each fits
+double-consonants | Double consonants | pronunciation | A2 | eight-vowels, alphabet-and-spelling-aloud | cando.a2.phonology, cando.a2.reading | A doubled letter is a held consonant (anne, elli, dikkat): said longer, never simplified, and spelt as heard
 ```
 
-### B1 (43 concepts)
+### B1 (47 concepts)
 
 ```concepts
 conditional-sa | If: -sa/-se and ise | grammar | B1 | aorist-ir-ar, copula-past-ydi | cando.b1.grammar | -sa/-se for real conditions (gelirsen, istersen) and ise or -ysa after nouns (evdeysen)
@@ -909,7 +960,7 @@ housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | R
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | polite-requests | cando.b1.vocabulary, cando.b1.reading | Offices, forms, identity documents, residence permits and the government portal as word fields
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that mislead, keyed by native language (contrast notes)
 everyday-slang-and-loans | Everyday slang | vocabulary | B1 | informal-messages | cando.b1.vocabulary, cando.b1.listening | aynen, valla, harbiden, cidden, kanka, efsane: the colloquial words in every vlog
-connected-speech-reductions | Fast-speech reductions | pronunciation | B1 | spoken-turkish-reductions, soft-g | cando.b1.phonology, cando.b1.listening | Dropped and merged sounds of fast speech, recognised and never required
+connected-speech-reductions | Fast-speech reductions | pronunciation | B1 | spoken-turkish-reductions, soft-g | cando.b1.phonology, cando.b1.listening | Dropped and merged sounds of fast speech (r dropped at the end of a syllable, ğ vowels merged, n becoming m before b, the vowel of a short ending lost), recognised and never required
 intonation-patterns | Intonation patterns | pronunciation | B1 | question-intonation, focus-stress | cando.b1.phonology | Falling statements, the mi question, lists, and the melody of surprise and politeness
 loanword-pronunciation | Loanwords | pronunciation | B1 | c-c-s-letters | cando.b1.phonology | French and English loans said and spelt the Turkish way (otobüs, şoför, kuaför), and foreign names
 discourse-particles | Discourse particles | phrasing | B1 | everyday-connectors | cando.b1.interaction, cando.b1.listening | yani, işte, hani, ya, şey, zaten, artık, bari, sanki and acaba as they shape everyday talk
@@ -919,24 +970,28 @@ sequencing-a-story | Sequencing a story | phrasing | B1 | telling-what-you-did, 
 expressing-opinion | Expressing an opinion | phrasing | B1 | nominal-complements-dik-ma | cando.b1.speaking, cando.b1.online | bence, bana göre, -dığını düşünüyorum, and asking sence?
 cause-and-consequence | Cause and consequence | phrasing | B1 | reason-clauses | cando.b1.speaking, cando.b1.writing | Giving reasons and results with çünkü, bu yüzden, -dığı için and -dan dolayı
 complaints-and-problems | Complaints and problems | phrasing | B1 | polite-requests | cando.b1.interaction | Explaining a problem and complaining politely in a shop, office or flat
-hopes-plans-ambitions | Hopes, plans, ambitions | phrasing | B1 | future-acak, conditional-sa | cando.b1.speaking | Talking about plans and hopes with -mak istiyorum, umarım and the conditional
+hopes-plans-ambitions | Hopes, plans, ambitions | phrasing | B1 | future-acak, conditional-sa, olmak-as-be | cando.b1.speaking | Talking about plans and hopes with -mak istiyorum, umarım and the conditional
 online-comments-and-replies | Online comments and replies | phrasing | B1 | informal-messages | cando.b1.online | Commenting and replying on social media and forums
 summarising-a-short-text | Summarising a short text | phrasing | B1 | relaying-the-main-point | cando.b1.mediation, cando.b1.reading | Passing on the main information of a clear text
-checking-understanding | Checking understanding | phrasing | B1 | ki-conjunction-and-diye, question-particle-with-tenses | cando.b1.interaction, cando.b1.mediation | Repeating back, asking doğru mu anladım? and confirming with değil mi?
+checking-understanding | Checking understanding | phrasing | B1 | ki-conjunction-and-diye, question-particle-with-tenses, indirect-questions | cando.b1.interaction, cando.b1.mediation | Repeating back, asking doğru mu anladım? and confirming with değil mi?
 informal-go-between | Informal go-between | phrasing | B1 | checking-understanding | cando.b1.mediation | Relaying the main sense of what is said between people informally
 formal-register | Formal register | register | B1 | sen-vs-siz, polite-requests | cando.b1.writing, cando.b1.interaction | Formal letters and emails with siz, Sayın and Saygılarımla
 spoken-vs-written-turkish | Spoken and written Turkish | register | B1 | spoken-turkish-reductions, post-verbal-elements | cando.b1.speaking, cando.b1.writing | What changes between speech and writing (-iyo forms, gelcem, bi, words after the verb), which forms writing avoids and why, without mocking speakers
 indirect-politeness | Indirect politeness | register | B1 | conditional-sa, polite-requests | cando.b1.interaction | Softening with acaba, rica etsem, mümkünse and -sa iyi olur
+paired-conjunctions | hem … hem, ne … ne, ya … ya | grammar | B1 | coordinating-conjunctions, verb-negation-and-degil | cando.b1.grammar, cando.b1.writing | hem ... hem for both, ne ... ne for neither with a positive verb, ya ... ya for either, and gerek ... gerek(se) in writing
+focus-particles-bile-de-ise | Focus words: de, bile, sadece, ise | grammar | B1 | coordinating-conjunctions, sov-word-order | cando.b1.grammar, cando.b1.listening | de/da for also and even, bile for even, sadece, yalnız and ancak for only, and ise or -sa for a contrasting topic (ben ise); where each sits and what it puts in focus
+diminutives-cik | Diminutives and endearments: -cık, -cağız | grammar | B1 | productive-suffixes-ci-li-siz-lik, consonant-softening | cando.b1.grammar, cando.b1.vocabulary | -cık/-cik and -cağız for small, dear or pitiable (kedicik, küçücük), -cığım in address (annecim), and the stem k dropped before them
+indirect-questions | Indirect questions: whether, who, when | grammar | B1 | nominal-complements-dik-ma, question-words | cando.b1.grammar, cando.b1.mediation | Questions inside a sentence as nominal clauses: a question word with -dığını or -acağını (ne zaman geleceğini), and -ıp -madığını for whether (gelip gelmediğini)
 ```
 
-### B2 (34 concepts)
+### B2 (36 concepts)
 
 ```concepts
 complex-participles | Complex participles and headless relatives | grammar | B2 | object-relative-dik | cando.b2.grammar, cando.b2.reading | -mış olan and -acak olan, and participles used as nouns (gelenler, söylediklerim)
 nominal-style-news | Nominal style of news and official writing | grammar | B2 | nominal-complements-dik-ma, passive-il-in | cando.b2.grammar, cando.b2.reading | Nominalised clauses stacked into noun phrases (yapılmasının ardından, artırılması kararı), and how to unpack them
 formal-continuous-makta | -makta and -maktadır | grammar | B2 | present-continuous-iyor, possibility-abilir-and-dir | cando.b2.grammar, cando.b2.reading | The continuous of news, science and official texts (devam etmektedir), read and written, rarely said
 verb-derivation | Making verbs: -la, -laş, -lan, -al | grammar | B2 | productive-suffixes-ci-li-siz-lik, passive-il-in, reflexive-reciprocal | cando.b2.grammar, cando.b2.vocabulary | -la, -laş, -lan, -al and -sa build verbs from nouns and adjectives (temizlemek, güzelleşmek, sinirlenmek, azalmak, susamak)
-noun-adjective-derivation | Making nouns and adjectives | grammar | B2 | productive-suffixes-ci-li-siz-lik | cando.b2.grammar, cando.b2.vocabulary | -sal/-sel, -ım, -gı, -ıntı and -msı (toplumsal, seçim, sevgi, kırıntı, yeşilimsi)
+noun-adjective-derivation | Making nouns and adjectives | grammar | B2 | productive-suffixes-ci-li-siz-lik | cando.b2.grammar, cando.b2.vocabulary | -sal/-sel, -ım, -gı, -ıntı, -msı and the verbal noun -(y)ış (toplumsal, seçim, sevgi, kırıntı, yeşilimsi, gidiş)
 advanced-converbs | -dıkça, -casına, -maksızın | grammar | B2 | temporal-clauses | cando.b2.grammar | -dıkça for the more, -casına for as if, -maksızın for without, -dığı halde, -mak üzere
 concessive-clauses | Although: -sa da, -masına rağmen | grammar | B2 | conditional-sa, nominal-complements-dik-ma | cando.b2.grammar | -sa da, -masına rağmen, her ne kadar ... -sa da, and -dığı halde
 reported-speech-in-news | Reporting in news style | grammar | B2 | ki-conjunction-and-diye, evidential-imis | cando.b2.grammar, cando.b2.mediation | -dığını söyledi, -dığı belirtildi, iddia edildi, and -mış to keep distance from a claim
@@ -953,7 +1008,7 @@ word-building | Word building | vocabulary | B2 | noun-adjective-derivation, ver
 loanword-doublets | Older loans and newer Turkish words | vocabulary | B2 | everyday-vocab, formal-register | cando.b2.vocabulary | Arabic- and Persian-origin words beside newer Turkish ones (cevap and yanıt, sebep and neden, hatıra and anı, imkân and olanak), and what choosing one signals
 regional-pronunciation-recognition | Regional pronunciation | pronunciation | B2 | intonation-patterns | cando.b2.listening, cando.b2.phonology | Regionally coloured speech on national media and in series (Black Sea, Eastern, Aegean), recognised and never marked wrong
 reading-aloud-fluency | Reading aloud | pronunciation | B2 | word-stress-and-exceptions, stress-shifting-suffixes | cando.b2.phonology, cando.b2.speaking | Fluent rhythm and stress across long suffix chains when reading aloud
-argument-connectors | Argument connectors | phrasing | B2 | cause-and-consequence | cando.b2.writing, cando.b2.speaking | bir yandan, öte yandan, ayrıca, üstelik, buna rağmen, sonuç olarak
+argument-connectors | Argument connectors | phrasing | B2 | cause-and-consequence, paired-conjunctions | cando.b2.writing, cando.b2.speaking | bir yandan, öte yandan, ayrıca, üstelik, buna rağmen, sonuç olarak
 concession-and-opposition | Concession and opposition | phrasing | B2 | concessive-clauses | cando.b2.writing, cando.b2.interaction | Conceding a point and opposing it
 facilitating-a-discussion | Facilitating a discussion | phrasing | B2 | checking-understanding | cando.b2.mediation, cando.b2.interaction | Inviting reactions, developing others' ideas and keeping a discussion moving
 hedging-and-nuance | Hedging and nuance | phrasing | B2 | indirect-politeness, epistemic-modality | cando.b2.speaking, cando.b2.interaction | galiba, sanırım, herhalde, belki and bir ölçüde to soften claims
@@ -966,9 +1021,11 @@ verb-noun-collocations | Verb-noun collocations | phrasing | B2 | light-verbs-et
 professional-writing-register | Professional writing | register | B2 | formal-register | cando.b2.writing | Reports, applications and professional emails
 everyday-colloquial-turkish | Colloquial Turkish | register | B2 | spoken-vs-written-turkish, everyday-slang-and-loans | cando.b2.listening, cando.b2.interaction | Fast colloquial speech of vlogs, podcasts and talk shows, followed and answered in kind
 media-register | Media register | register | B2 | news-and-media-vocab | cando.b2.reading, cando.b2.listening | The styles of the public broadcaster, commercial channels, online outlets and tabloids, and how each signals its stance
+compound-verbs-iver-adur | Helper verbs: -ıver, -adur, -akal, -ayaz | grammar | B2 | converbs-ip-arak, ability-abil | cando.b2.grammar, cando.b2.listening | A verb plus a helper for manner and aspect: -(y)ıver for quick or casual action (bakıver), -(y)adur and -ıp dur for keep on, -(y)akal for stuck, -(y)ayaz for nearly, -(y)agel for has long been; -ıver is used in everyday requests, the rest mostly read
+suspended-affixation | One ending for several words | grammar | B2 | coordinating-conjunctions, possessive-suffixes, copula-past-ydi | cando.b2.grammar, cando.b2.writing | An ending shared by coordinated words is written once, on the last (anne ve babamız), common in writing and careful speech, and which endings can and cannot be shared this way
 ```
 
-### C1 (25 concepts)
+### C1 (26 concepts)
 
 ```concepts
 colloquial-grammar-recognition | Colloquial grammar | grammar | C1 | spoken-vs-written-turkish, epistemic-modality | cando.c1.listening, cando.c1.grammar | The full range of fast and casual forms (contracted futures such as gelcez, -iyo with every person, dropped question particles and endings), recognised with their social meaning, never mocked; recognition only
@@ -996,6 +1053,7 @@ strong-language-awareness | Strong language awareness | register | C1 | colloqui
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | complex-participles, media-register | cando.c1.reading | The conventions of literary prose, columns and quality journalism
 dialect-awareness | Dialect awareness | register | C1 | dialect-pronunciation | cando.c1.listening, cando.c1.mediation | The main dialect groups of Türkiye and the Turkish of Cyprus, the Balkans and the diaspora, recognised as full varieties; Azerbaijani and other Turkic languages as related languages, not dialects
 official-turkish | Official Turkish | register | C1 | everyday-admin-vocab, legal-and-official-style | cando.c1.reading, cando.c1.mediation | Reading letters and decisions from authorities and explaining them in plain Turkish
+code-switching-recognition | Code-switching and contact Turkish | register | C1 | dialect-awareness, register-switching | cando.c1.listening, cando.c1.online | English in office and tech talk (plaza dili), German-Turkish mixing in the diaspora, and Turkish in contact with Kurdish, Arabic and the other languages of Türkiye, recognised without judging speakers: what the mix signals and when to avoid it
 ```
 
 ### C2 (17 concepts)
@@ -1011,7 +1069,7 @@ regional-accents | Regional accents | pronunciation | C2 | dialect-pronunciation
 allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour, proverbs-and-references | cando.c2.reading, cando.c2.interaction | Understanding and making allusions and sophisticated wordplay
 building-consensus | Building consensus | phrasing | C2 | steering-a-discussion | cando.c2.mediation | Guiding discussion of complex topics towards agreement
 explaining-how-a-text-works | Explaining how a text works | phrasing | C2 | synthesis-of-sources, irony-and-understatement | cando.c2.mediation | Explaining how a text presents facts and arguments, including slant and irony
-fine-modification | Fine modification | phrasing | C2 | hedging-and-nuance, discourse-particles | cando.c2.interaction, cando.c2.speaking | Conveying finer shades of meaning with particles, modifiers and degree words
+fine-modification | Fine modification | phrasing | C2 | hedging-and-nuance, discourse-particles, focus-particles-bile-de-ise | cando.c2.interaction, cando.c2.speaking | Conveying finer shades of meaning with particles, modifiers and degree words
 genre-conventions | Genre conventions | phrasing | C2 | written-cohesion, professional-writing-register | cando.c2.writing | The structure and style of reports, reviews, essays and complex letters
 managing-online-friction | Managing online friction | phrasing | C2 | online-tone-and-register | cando.c2.online | Anticipating and defusing misunderstandings and emotional reactions online
 self-repair-and-restructuring | Self-repair and restructuring | phrasing | C2 | reformulating | cando.c2.interaction, cando.c2.speaking | Restructuring around a difficulty so smoothly that listeners hardly notice

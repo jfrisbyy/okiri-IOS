@@ -11,6 +11,28 @@ the French map. Claude drafted it from reference grammars, a frequency count of 
 web text made for this map, and general knowledge. **No native speaker or Amharic linguist has
 reviewed it.**
 
+**Revision (9 Dec 2026, session 8).** Completeness check against the languages-B checklist
+(`docs/curriculum/notes/README.md` §5; findings in `docs/curriculum/notes/am.md` §1). AI only:
+no native speaker or Amharic linguist has reviewed this revision either.
+- **Added (9):** A1 `yes-no-questions-and-tags-am` (G10: the particle ወይ and the tag አይደል); A2
+  `indefinite-and-negative-pronouns-am` (G9 negative pronouns, G14 quantifiers),
+  `time-duration-frequency-am` (G16 duration, since, every, always), `verb-types-and-irregular-verbs-am`
+  (verb types A, B, C and the frequent irregulars), `labialised-consonants-am` (P1),
+  `occasion-formulas-am` (V4 and R1: holiday, congratulation and condolence wishes); B1
+  `aspectual-auxiliaries-am` (G8 and G24: converb plus ቆየ, ኖረ; start and finish; not yet),
+  `topic-and-discourse-clitics-am` (G25 and G27, and G23: the reportative አሉ),
+  `derivational-suffixes-am` (G26: -ነት, -ኛ/-ተኛ, -ዊ).
+- **Re-described (4):** `past-copula-neber` (adds the past perfect, converb plus ነበር; new
+  prerequisite `converb-chains`), `obligation-allebet` (adds need, ያስፈልጋል), `comparison-am` (adds
+  equality, እንደ and እኩል), `complement-clauses-ende` (adds indirect questions).
+- **Re-levelled:** none. No id renamed or removed.
+- Counts: 209 → 218 concepts; level-up count 176 → 184; grammar 61 → 68, pronunciation
+  33 → 34, register 22 → 23.
+- **[V computed: FineWeb-2 sample, 9 Dec 2026]** in the new rows means the written form occurs
+  in the spam-filtered FineWeb-2 `amh_Ethi` test split (3,754 of 3,973 documents kept, 1,518,621
+  Ethiopic word tokens), counted on 9 December 2026 (method in `notes/am.md` §4). The glosses
+  and analyses are still [I].
+
 **Launch level.** Amharic is "under measured review" and not yet on the launch list
 (`redesign-pass3-notes.md`, "Launch list correction and additions", 8 December 2026). This map is
 written to the full-launch standard so the owner can decide on real material. The readiness
@@ -127,13 +149,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`); the script ga
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 23 | 18 | 12 | 6 | 1 | 1 | 61 |
+| Grammar | 24 | 21 | 15 | 6 | 1 | 1 | 68 |
 | Vocabulary | 16 | 10 | 6 | 7 | 4 | 2 | 45 |
-| Pronunciation | 22 | 5 | 2 | 1 | 1 | 2 | 33 |
+| Pronunciation | 22 | 6 | 2 | 1 | 1 | 2 | 34 |
 | Phrasing | 5 | 5 | 11 | 10 | 10 | 7 | 48 |
-| Register | 4 | 4 | 2 | 3 | 5 | 4 | 22 |
-| **All concepts** | 70 | 42 | 33 | 27 | 21 | 16 | 209 |
-| **Counted for level-up** (excluding pronunciation, D8) | 48 | 37 | 31 | 26 | 20 | 14 | 176 |
+| Register | 4 | 5 | 2 | 3 | 5 | 4 | 23 |
+| **All concepts** | 71 | 47 | 36 | 27 | 21 | 16 | 218 |
+| **Counted for level-up** (excluding pronunciation, D8) | 49 | 41 | 34 | 26 | 20 | 14 | 184 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -141,9 +163,9 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`); the script ga
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,500+ | ~10,000+ |
 | **Feed media the learner can follow** | Children's songs and fairy tales (Ye Ethiopia Lijoch, Amharic Fairy Tales), learner channels, cooking with strong visuals, all with fidel captions | Slow vlogs, kids' cartoons, simple interviews, music videos with the two-line limit | Podcasts and talk shows (Seifu on EBS, MERI, Alive), DW and VOA Amharic read clearly | EBC and Fana news, films and dramas, comedy sketches | Fast comedy, songs with wax and gold, street slang | Anything: parliament, qene poetry, regional radio, church recitation |
 
-**Total:** 209 concepts. A1 (70) is the largest level because it carries the script track: 17
-`script-` concepts plus `alphabet-and-spelling-aloud` (two more `script-` concepts sit at A2).
-Without the script track A1 has 52 concepts.
+**Total:** 218 concepts (209 before the 9 December 2026 revision). A1 (71) is the largest level
+because it carries the script track: 17 `script-` concepts plus `alphabet-and-spelling-aloud`
+(two more `script-` concepts sit at A2). Without the script track A1 has 53 concepts.
 
 **Shared ids moved, kept or left out.** All 103 shared ids are used at their default levels.
 `question-intonation` is kept at A1 because Amharic yes/no questions are commonly marked by
@@ -173,7 +195,7 @@ an elder differently.
 **The script track** is the first part of A1: seventeen `script-` concepts plus
 `alphabet-and-spelling-aloud`, described under § Script track. Sound first, real words only.
 
-- Grammar (23): `sov-word-order-am`, `personal-pronouns-am`, `copula-new`, `existential-alle`, `possession-alle`, `noun-gender-am`, `definite-article-suffix`, `plural-och`, `object-marker-n`, `possessive-suffixes`, `genitive-ye`, `prepositions-and-postpositions-am`, `demonstratives-am`, `adjectives-before-noun`, `present-future-imperfective`, `simple-past-perfective`, `gender-in-verbs-and-address`, `negation-al-m`, `imperatives-am`, `question-words-am`, `infinitive-me`, `want-and-can`, `and-ena-na`.
+- Grammar (24): `sov-word-order-am`, `personal-pronouns-am`, `copula-new`, `existential-alle`, `possession-alle`, `noun-gender-am`, `definite-article-suffix`, `plural-och`, `object-marker-n`, `possessive-suffixes`, `genitive-ye`, `prepositions-and-postpositions-am`, `demonstratives-am`, `adjectives-before-noun`, `present-future-imperfective`, `simple-past-perfective`, `gender-in-verbs-and-address`, `negation-al-m`, `imperatives-am`, `question-words-am`, `infinitive-me`, `want-and-can`, `and-ena-na`, `yes-no-questions-and-tags-am`.
 - Vocabulary (16): `everyday-vocab`, `numbers-time`, `ethiopian-time-and-calendar`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (22): `script-fidel-basics`, `script-core-rows-set1`, `script-vowel-orders`, `script-sixth-order`, `script-core-rows-set2`, `script-derived-rows`, `script-remaining-rows`, `script-irregular-forms`, `script-homophone-letters`, `script-labialised-forms`, `script-ejective-letters`, `script-gemination-unwritten`, `script-confusable-letters`, `script-punctuation`, `script-handwriting-strokes`, `script-keyboard-input`, `script-reading-fluency`, `alphabet-and-spelling-aloud`, `seven-vowels-am`, `ejective-consonants`, `gemination-contrast`, `question-intonation`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -204,6 +226,7 @@ an elder differently.
 | `infinitive-me` | grammar | The infinitive (to go, going) used after want, can and must, and as a noun | መሄድ [M-att] | `present-future-imperfective` | Leslau 2000 [I] |
 | `want-and-can` | grammar | The infinitive with ፈለገ (want) and ቻለ (can) | መሄድ እፈልጋለሁ, እችላለሁ [M-att] | `infinitive-me` | Leslau 2000 [I] |
 | `and-ena-na` | grammar | Joining words and phrases with እና or the suffix -ና, and also with -ም | እና [M-att] | `sov-word-order-am` | Leslau 2000 [I] |
+| `yes-no-questions-and-tags-am` | grammar | Yes/no questions in statement order marked by melody, by the sentence-final particle ወይ, or by the tag አይደል (isn't it); the answers yes and no, and answering a negative question | ወይ, አይደል, አይደለም [V computed: FineWeb-2 sample, 9 Dec 2026]; አዎ [I] | `copula-new`, `question-intonation` | Leslau 2000 [I] |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, things and daily life, from the spoken frequency list | ሰው, ነገር, ቤት, ጊዜ [M-att] | — | Frequency list [M] |
 | `numbers-time` | vocabulary | Numbers to a million, prices in birr and santim, and telling the time in the everyday Ethiopian clock | አንድ, ሁለት, ሦስት/ሶስት, መቶ, ሺህ [M-att] | — | Leslau 2000 [I] |
 | `ethiopian-time-and-calendar` | vocabulary | Hours counted from about six in the morning, the thirteen months, the year about seven or eight years behind the Gregorian one, and converting both ways | የቀን 7 ሰዓት; ኅዳር 29/2019 ዓ.ም [V-att: EBC titles] | `numbers-time` | EBC YouTube titles, 8 Dec 2026 [V] |
@@ -264,7 +287,7 @@ an elder differently.
   learner needs [I].
 - **The Ethiopian clock and calendar at A1**: `cando.a1.listening` and `cando.a1.mediation` name
   times and dates, and both are Ethiopian in daily use [V-att: EBC titles].
-- **Twenty-three grammar concepts** is high for A1; most are small affixes met in every
+- **Twenty-four grammar concepts** is high for A1; most are small affixes met in every
   sentence. If learners stall, move `want-and-can`, `and-ena-na` and `demonstratives-am` to the
   start of A2 (judgement call 2).
 
@@ -273,32 +296,35 @@ an elder differently.
 **Can do:** `cando.a2.*` in `can-do.md` §1. **Setting:** family visits, the coffee ceremony,
 minibus routes, phone money, appointments in Ethiopian time.
 
-- Grammar (18): `present-perfect-al`, `converb-chains`, `present-progressive-eye`, `past-copula-neber`, `object-suffixes-on-verbs`, `prepositional-suffixes-l-b`, `relative-clauses-ye-yemi`, `when-clauses-si-s`, `conditional-ke`, `purpose-endi`, `obligation-allebet`, `intention-li-new`, `jussive-lets`, `comparison-am`, `experiencer-verbs`, `compound-verbs-ale`, `reflexive-ras`, `because-sile`.
+- Grammar (21): `present-perfect-al`, `converb-chains`, `present-progressive-eye`, `past-copula-neber`, `object-suffixes-on-verbs`, `prepositional-suffixes-l-b`, `relative-clauses-ye-yemi`, `when-clauses-si-s`, `conditional-ke`, `purpose-endi`, `obligation-allebet`, `intention-li-new`, `jussive-lets`, `comparison-am`, `experiencer-verbs`, `compound-verbs-ale`, `reflexive-ras`, `because-sile`, `indefinite-and-negative-pronouns-am`, `time-duration-frequency-am`, `verb-types-and-irregular-verbs-am`.
 - Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `ordinal-numbers-am`, `loanword-layers-am`.
-- Pronunciation (5): `script-ethiopic-numerals`, `script-rare-letters`, `palatalisation-alternations`, `word-stress-and-rhythm-am`, `connected-speech-am`.
+- Pronunciation (6): `script-ethiopic-numerals`, `script-rare-letters`, `palatalisation-alternations`, `word-stress-and-rhythm-am`, `connected-speech-am`, `labialised-consonants-am`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
-- Register (4): `polite-requests`, `informal-messages`, `honorific-third-person`, `amharic-english-mixing`.
+- Register (5): `polite-requests`, `informal-messages`, `honorific-third-person`, `amharic-english-mixing`, `occasion-formulas-am`.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
 | `present-perfect-al` | grammar | The converb plus -al for what has happened and still matters; very frequent in news | ሄዷል [M-att] | `simple-past-perfective` | Leslau 2000 [I] |
 | `converb-chains` | grammar | The converb (gerund) for and then, so that a chain of actions ends in one finite verb | ሄዶ [M-att] | `simple-past-perfective` | Leslau 1995 [I] |
 | `present-progressive-eye` | grammar | እየ- with the imperfective and ነው for what is happening now | እየሄደ ነው [M-att] | `present-future-imperfective`, `copula-new` | Leslau 2000 [I] |
-| `past-copula-neber` | grammar | ነበር as the past of ነው and after the imperfective for past habits and past progressive | ነበር, ነበረ [M-att] | `copula-new`, `present-future-imperfective` | Leslau 2000 [I] |
+| `past-copula-neber` | grammar | ነበር as the past of ነው and after the imperfective for past habits and past progressive; after the converb for the past perfect (had gone) | ነበር, ነበረ [M-att] | `copula-new`, `present-future-imperfective`, `converb-chains` | Leslau 2000 [I] |
 | `object-suffixes-on-verbs` | grammar | Object pronouns attached to the verb, gender-marked for you, him and her | — | `object-marker-n`, `simple-past-perfective` | Leslau 2000 [I] |
 | `prepositional-suffixes-l-b` | grammar | Verb suffixes with -l- (for, to someone's benefit) and -b- (against, to someone's loss), common in requests and complaints | — | `object-suffixes-on-verbs` | Leslau 1995 [I] |
 | `relative-clauses-ye-yemi` | grammar | የ- with the past and የሚ- with the present-future make relative clauses placed before the noun, often with the definite suffix | የሄደ, የሚሄድ [M-att] | `simple-past-perfective`, `present-future-imperfective`, `genitive-ye` | Leslau 2000 [I] |
 | `when-clauses-si-s` | grammar | Temporal clauses with ሲ-/ስ- on the imperfective (when he goes, when I go) | ሲሄድ, ስሄድ [M-att] | `present-future-imperfective` | Leslau 2000 [I] |
 | `conditional-ke` | grammar | Real conditions with ከ- on the past form (if he goes) | ከሄደ [M-att] | `simple-past-perfective` | Leslau 2000 [I] |
 | `purpose-endi` | grammar | እንዲ- on the imperfective for purpose and for wanting someone else to do something | እንዲሄድ [M-att] | `present-future-imperfective` | Leslau 2000 [I] |
-| `obligation-allebet` | grammar | Obligation as the infinitive plus አለ with a -b- suffix (I must go) | አለብኝ [M-att] | `possession-alle`, `infinitive-me` | Leslau 2000 [I] |
+| `obligation-allebet` | grammar | Obligation as the infinitive plus አለ with a -b- suffix (I must go); need with ያስፈልጋል and an object suffix (I need) | አለብኝ [M-att]; ያስፈልጋል [V computed: FineWeb-2 sample, 9 Dec 2026] | `possession-alle`, `infinitive-me` | Leslau 2000 [I] |
 | `intention-li-new` | grammar | ሊ- with ነው for an action about to happen or intended | ሊሆን [M-att] | `present-future-imperfective`, `copula-new` | Leslau 2000 [I] |
 | `jussive-lets` | grammar | The jussive for suggestions and permission (let me go, let's go, may he go) | እንሂድ [M-att]; ልሂድ [I] | `imperatives-am` | Leslau 2000 [I] |
-| `comparison-am` | grammar | ከ- than with the adjective or with the verb to exceed, and the superlative from all | ይበልጣል [M-att] | `adjectives-before-noun`, `prepositions-and-postpositions-am` | Leslau 2000 [I] |
+| `comparison-am` | grammar | ከ- than with the adjective or with the verb to exceed, and the superlative from all; equality with እንደ (as, like) and እኩል (equal) | ይበልጣል [M-att]; እኩል, እንደ [V computed: FineWeb-2 sample, 9 Dec 2026] | `adjectives-before-noun`, `prepositions-and-postpositions-am` | Leslau 2000 [I] |
 | `experiencer-verbs` | grammar | States such as hunger, thirst and tiredness expressed as the state has taken me, with an object suffix | ርቦኛል, ደክሞኛል [I] (verify) | `object-suffixes-on-verbs`, `present-perfect-al` | Leslau 1995 [I] |
 | `compound-verbs-ale` | grammar | A fixed word plus አለ (said) or አደረገ (did) as one verb (to be quiet, to go slowly); very frequent in speech | ዝም አለ [I] | `simple-past-perfective` | Leslau 1995 [I] |
 | `reflexive-ras` | grammar | ራስ (head) with possessive suffixes for the reflexive and for by myself | ራሴ [M-att] | `possessive-suffixes` | Leslau 2000 [I] |
 | `because-sile` | grammar | ስለ- on a verb for because, and ስለዚህ for so | ስለዚህ [M-att] | `simple-past-perfective`, `prepositions-and-postpositions-am` | Leslau 2000 [I] |
+| `indefinite-and-negative-pronouns-am` | grammar | Question words with -ም and a negative verb for nobody, nothing, nowhere, never; ሁሉ and ሁሉም for all and everyone, አንዳንድ for some, ሌላ for other, and somebody or something with አንድ | ማንም, ምንም, ሁሉም, አንዳንድ, ሌላ [V computed: FineWeb-2 sample, 9 Dec 2026] | `negation-al-m`, `question-words-am` | Leslau 2000 [I] |
+| `time-duration-frequency-am` | grammar | How long and how often: duration with ለ- and ያህል, since with ከ- … ጀምሮ, ago with ከ- … በፊት, the distributive በየ- (every day, every year), always and sometimes | ጀምሮ, ያህል, በየቀኑ, ሁልጊዜ [V computed: FineWeb-2 sample, 9 Dec 2026] | `numbers-time`, `prepositions-and-postpositions-am` | Leslau 2000 [I] |
+| `verb-types-and-irregular-verbs-am` | grammar | Verbs learnt by type: three-consonant verbs of types A, B (middle consonant doubled in every form) and C (long a), verbs with weak or guttural consonants that change shape, four-consonant verbs, and the frequent verbs with irregular forms (say and there is, come, go, give) | መጣ, ሰጠ, ሄደ [M-att] | `simple-past-perfective`, `present-future-imperfective` | Leslau 1995 [I] (verify type labels) |
 | `shopping-money-vocab` | vocabulary | Birr, change, discounts, mobile money and cards | ብር, ዋጋ, ቅናሽ, ካርድ [M-att] | `numbers-time` | CEFR (shared id) |
 | `travel-transport-vocab` | vocabulary | Minibus, bus, three-wheeler taxi, ride-hailing, the airport and long-distance buses | አውቶቡስ, ታክሲ, ባጃጅ [M-att] | `directions-vocab` | CEFR (shared id) |
 | `health-vocab` | vocabulary | Illness, the clinic, medicine and saying how you feel | ጤና, ሐኪም [M-att] | `body-vocab` | CEFR (shared id) |
@@ -314,6 +340,7 @@ minibus routes, phone money, appointments in Ethiopian time.
 | `palatalisation-alternations` | pronunciation | Dental and alveolar consonants turning palatal in feminine and other forms (sit down to a man and to a woman), heard and spelt | ሂድ/ሂጂ [M-att] | `gender-in-verbs-and-address`, `seven-vowels-am` | Leslau 1995 [I] |
 | `word-stress-and-rhythm-am` | pronunciation | Weak word stress, the rhythm that gemination gives, and the phrase-final melody | — | `gemination-contrast` | Leslau 1995 [I] (verify) |
 | `connected-speech-am` | pronunciation | Dropped central vowels, merged suffixes and the reduced forms of frequent words in normal-speed speech | — | `seven-vowels-am`, `gemination-contrast` | [I] |
+| `labialised-consonants-am` | pronunciation | Saying and hearing the rounded consonants kʷ, gʷ, k'ʷ and hʷ and the consonant-plus-wa forms in frequent words (language, friend, ball, after), against the plain consonant followed by o or u | ቋንቋ, ጓደኛ, ኳስ, ኋላ [V computed: FineWeb-2 sample, 9 Dec 2026] | `script-labialised-forms`, `seven-vowels-am` | WP [V, secondary]; [I] |
 | `everyday-connectors` | phrasing | And, but, or, so, then, also | ግን, ወይም, ደግሞ [M-att] | `and-ena-na` | CEFR (shared id) |
 | `invitations-and-arrangements` | phrasing | Inviting, accepting, declining politely, fixing a time (in Ethiopian or international time, said which) | — | `jussive-lets`, `ethiopian-time-and-calendar` | CEFR (shared id) |
 | `online-transactions` | phrasing | Ordering, paying by phone, and messaging a seller | — | `shopping-money-vocab` | CEFR (shared id) |
@@ -323,6 +350,7 @@ minibus routes, phone money, appointments in Ethiopian time.
 | `informal-messages` | register | Short chat messages in fidel or romanised Amharic, with the casual punctuation and spellings people use | — | `simple-online-posts` | [I] |
 | `honorific-third-person` | register | እሳቸው and plural verb agreement for a respected person, heard constantly in news about officials | እሳቸው, ተናግረዋል [M-att] | `polite-you-ersso` | Leslau 2000 [I] |
 | `amharic-english-mixing` | register | Urban and diaspora speech mixing English words into Amharic grammar; accepted in speaking, never required | ኦኬ [M-att] | `loanword-layers-am` | [I] |
+| `occasion-formulas-am` | register | The fixed wishes for holidays and new year, congratulations, get well, and condolence, with the gender and number endings for the person addressed; said in person, on the phone and in posts | እንኳን, አደረሳችሁ, ደስ [V computed: FineWeb-2 sample, 9 Dec 2026]; condolence formulas [I] (verify) | `greetings-politeness`, `gender-in-verbs-and-address` | [I] |
 
 **Placement.**
 - **The present perfect at A2** (`present-perfect-al`): it is the default past of news and of
@@ -339,7 +367,7 @@ minibus routes, phone money, appointments in Ethiopian time.
 **Can do:** `cando.b1.*` in `can-do.md` §1. **Setting:** work and study, offices, holidays,
 talk shows, Telegram channels.
 
-- Grammar (12): `hypothetical-conditional-bi`, `concessive-bihonim`, `passive-te`, `causative-a-as`, `reported-speech-ale`, `verbal-nouns-am`, `relative-as-noun-and-cleft`, `temporal-clauses-after-before`, `without-sa-m`, `complement-clauses-ende`, `reciprocal-stems`, `possibility-yichalal`.
+- Grammar (15): `hypothetical-conditional-bi`, `concessive-bihonim`, `passive-te`, `causative-a-as`, `reported-speech-ale`, `verbal-nouns-am`, `relative-as-noun-and-cleft`, `temporal-clauses-after-before`, `without-sa-m`, `complement-clauses-ende`, `reciprocal-stems`, `possibility-yichalal`, `aspectual-auxiliaries-am`, `topic-and-discourse-clitics-am`, `derivational-suffixes-am`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `holidays-and-religious-life-vocab`.
 - Pronunciation (2): `focus-and-sentence-stress-am`, `ejectives-in-connected-speech`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -356,9 +384,12 @@ talk shows, Telegram channels.
 | `relative-as-noun-and-cleft` | grammar | A relative clause with the definite suffix as a noun (the one who went) and cleft sentences that put the focus on one part | — | `relative-clauses-ye-yemi` | Leslau 1995 [I] |
 | `temporal-clauses-after-before` | grammar | ከ- ... በኋላ, ከ- ... በፊት and እስከ- ... ድረስ round a verb | በኋላ, በፊት, ድረስ [M-att] | `when-clauses-si-s`, `conditional-ke` | Leslau 2000 [I] |
 | `without-sa-m` | grammar | ሳ- with the negative -ም for without doing and before doing | ሳይሄድ [I] (verify) | `negation-al-m` | Leslau 1995 [I] |
-| `complement-clauses-ende` | grammar | እንደ- on a verb for that after know, hear, say and think, and for how | እንደሆነ [M-att] | `relative-clauses-ye-yemi` | Leslau 1995 [I] |
+| `complement-clauses-ende` | grammar | እንደ- on a verb for that after know, hear, say and think, and for how; indirect questions with a question word and እንደ- (where he went, whether it is so) | እንደሆነ [M-att] | `relative-clauses-ye-yemi` | Leslau 1995 [I] |
 | `reciprocal-stems` | grammar | The reciprocal stem with ተ- and a long a for doing to each other | — | `passive-te` | Leslau 1995 [I] |
 | `possibility-yichalal` | grammar | ሊሆን ይችላል and ይሆናል for possibility, and ይመስለኛል for I think | ሊሆን ይችላል, ይሆናል, ይመስለኛል [M-att] | `want-and-can`, `intention-li-new` | Leslau 1995 [I] |
+| `aspectual-auxiliaries-am` | grammar | Aspect built with a second verb: the converb with ቆየ (has been doing for a while) and ኖረ (has ever done), the infinitive with ጀመረ and ጨረሰ (start, finish), and ገና with a negative verb for not yet | ቆይቷል, ኖሯል, ጀመረ, ገና [V computed: FineWeb-2 sample, 9 Dec 2026] | `converb-chains`, `present-perfect-al`, `infinitive-me` | Leslau 1995 [I] (verify) |
+| `topic-and-discourse-clitics-am` | grammar | The small attached words that set topic and emphasis without changing word order: -ም (also, even; not the negative -ም), -ስ (as for, what about), -ማ (contrast, emphasis), እኮ (but really), እንጂ (not X but Y), and the reportative አሉ (so they say) | እንጂ, አሉ, እኮ [V computed: FineWeb-2 sample, 9 Dec 2026]; -ስ, -ማ [I] | `and-ena-na`, `question-words-am` | Leslau 1995 [I] |
+| `derivational-suffixes-am` | grammar | The frequent productive suffixes: -ነት for abstract nouns, -ኛ and -ተኛ for people, jobs and languages, -ዊ and -ዊት for adjectives of kind and origin; recognised first, then produced on known stems | ነፃነት, ሰራተኛ, ባህላዊ, ኢትዮጵያዊ/ኢትዮጵያዊት [V computed: FineWeb-2 sample, 9 Dec 2026] | `common-adjectives`, `verbal-nouns-am` | Leslau 1995 [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, school, university, exams, salary | ሥራ/ስራ, ትምህርት [M-att] | `jobs-vocab` | CEFR (shared id) |
 | `technology-internet-vocab` | vocabulary | Phones, apps, Telegram and TikTok, mostly English loans | ስልክ, ቴሌግራም, ፌስቡክ [M-att] | `loanword-layers-am` | CEFR (shared id) |
 | `housing-vocab` | vocabulary | Renting, the condominium, neighbours, utilities | — | `home-vocab` | CEFR (shared id) |
@@ -756,7 +787,7 @@ Notes on concepts, keyed by id. All are [I].
 1. **The script gate** (pronunciation category plus an engine gate, as hi and ko), and its
    timing: fidel has many more units than Hangul or Devanagari, so the per-character fade needs
    tuning on real learners.
-2. **A1 size (70, 18 in the script track, 23 grammar).** If learners stall, move `want-and-can`,
+2. **A1 size (71, 18 in the script track, 24 grammar).** If learners stall, move `want-and-can`,
    `and-ena-na` and `demonstratives-am` to the start of A2.
 3. **The learner romanisation scheme** (e, ē, ə, apostrophe ejectives, doubled geminates)
    against a scholarly scheme as the default; whether to show ə at all.
@@ -831,7 +862,7 @@ One fenced `concepts` block per level, in the seven-field format of `can-do.md` 
 are the Amharic bundle loaded by language code (`am`); they are not appended to the French
 `ConceptTaxonomy.swift`.
 
-### A1 (70 concepts)
+### A1 (71 concepts)
 
 ```concepts
 sov-word-order-am | Verb at the end | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | Subject, object, verb, with modifiers before the noun and the verb or copula last; the subject is often dropped
@@ -857,6 +888,7 @@ question-words-am | Question words | grammar | A1 | copula-new | cando.a1.gramma
 infinitive-me | The infinitive with መ- | grammar | A1 | present-future-imperfective | cando.a1.grammar | The infinitive (to go, going) used after want, can and must, and as a noun
 want-and-can | Want to and can | grammar | A1 | infinitive-me | cando.a1.grammar, cando.a1.speaking | The infinitive with ፈለገ (want) and ቻለ (can)
 and-ena-na | And: እና and -ና | grammar | A1 | sov-word-order-am | cando.a1.grammar | Joining words and phrases with እና or the suffix -ና, and also with -ም
+yes-no-questions-and-tags-am | Yes/no questions, ወይ and አይደል | grammar | A1 | copula-new, question-intonation | cando.a1.grammar, cando.a1.interaction | Yes/no questions in statement order marked by melody, by the sentence-final particle ወይ, or by the tag አይደል (isn't it); the answers yes and no, and answering a negative question
 everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary | Core high-frequency words for people, things and daily life, from the spoken frequency list
 numbers-time | Numbers, prices and the clock | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Numbers to a million, prices in birr and santim, and telling the time in the everyday Ethiopian clock
 ethiopian-time-and-calendar | Ethiopian time and calendar | vocabulary | A1 | numbers-time | cando.a1.vocabulary, cando.a1.mediation | Hours counted from about six in the morning, the thirteen months, the year about seven or eight years behind the Gregorian one, and converting both ways
@@ -906,27 +938,30 @@ titles-and-address-terms | Titles and terms of address | register | A1 | polite-
 religious-everyday-formulas | Everyday religious formulas | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | The thanks-to-God answers in greetings used by Christians and Muslims, recognised and used naturally, never required
 ```
 
-### A2 (42 concepts)
+### A2 (47 concepts)
 
 ```concepts
 present-perfect-al | The present perfect (ሄዷል) | grammar | A2 | simple-past-perfective | cando.a2.grammar, cando.a2.speaking | The converb plus -al for what has happened and still matters; very frequent in news
 converb-chains | Linking actions with the converb | grammar | A2 | simple-past-perfective | cando.a2.grammar, cando.a2.speaking | The converb (gerund) for and then, so that a chain of actions ends in one finite verb
 present-progressive-eye | Happening now: እየ- ... ነው | grammar | A2 | present-future-imperfective, copula-new | cando.a2.grammar | እየ- with the imperfective and ነው for what is happening now
-past-copula-neber | Was, and used to | grammar | A2 | copula-new, present-future-imperfective | cando.a2.grammar, cando.a2.speaking | ነበር as the past of ነው and after the imperfective for past habits and past progressive
+past-copula-neber | Was, and used to | grammar | A2 | copula-new, present-future-imperfective, converb-chains | cando.a2.grammar, cando.a2.speaking | ነበር as the past of ነው and after the imperfective for past habits and past progressive; after the converb for the past perfect (had gone)
 object-suffixes-on-verbs | Me, you, him as verb suffixes | grammar | A2 | object-marker-n, simple-past-perfective | cando.a2.grammar | Object pronouns attached to the verb, gender-marked for you, him and her
 prepositional-suffixes-l-b | For me and against me: -ልኝ, -ብኝ | grammar | A2 | object-suffixes-on-verbs | cando.a2.grammar | Verb suffixes with -l- (for, to someone's benefit) and -b- (against, to someone's loss), common in requests and complaints
 relative-clauses-ye-yemi | Relative clauses: የሄደ, የሚሄድ | grammar | A2 | simple-past-perfective, present-future-imperfective, genitive-ye | cando.a2.grammar, cando.a2.reading | የ- with the past and የሚ- with the present-future make relative clauses placed before the noun, often with the definite suffix
 when-clauses-si-s | When: ሲ- and ስ- | grammar | A2 | present-future-imperfective | cando.a2.grammar | Temporal clauses with ሲ-/ስ- on the imperfective (when he goes, when I go)
 conditional-ke | If with ከ- | grammar | A2 | simple-past-perfective | cando.a2.grammar | Real conditions with ከ- on the past form (if he goes)
 purpose-endi | So that: እንዲ- | grammar | A2 | present-future-imperfective | cando.a2.grammar | እንዲ- on the imperfective for purpose and for wanting someone else to do something
-obligation-allebet | Must: አለብኝ | grammar | A2 | possession-alle, infinitive-me | cando.a2.grammar, cando.a2.interaction | Obligation as the infinitive plus አለ with a -b- suffix (I must go)
+obligation-allebet | Must: አለብኝ | grammar | A2 | possession-alle, infinitive-me | cando.a2.grammar, cando.a2.interaction | Obligation as the infinitive plus አለ with a -b- suffix (I must go); need with ያስፈልጋል and an object suffix (I need)
 intention-li-new | About to and going to: ሊ- ... ነው | grammar | A2 | present-future-imperfective, copula-new | cando.a2.grammar | ሊ- with ነው for an action about to happen or intended
 jussive-lets | Let me, let's, let him | grammar | A2 | imperatives-am | cando.a2.grammar, cando.a2.interaction | The jussive for suggestions and permission (let me go, let's go, may he go)
-comparison-am | Comparing | grammar | A2 | adjectives-before-noun, prepositions-and-postpositions-am | cando.a2.grammar | ከ- than with the adjective or with the verb to exceed, and the superlative from all
+comparison-am | Comparing | grammar | A2 | adjectives-before-noun, prepositions-and-postpositions-am | cando.a2.grammar | ከ- than with the adjective or with the verb to exceed, and the superlative from all; equality with እንደ (as, like) and እኩል (equal)
 experiencer-verbs | I am hungry, I am tired | grammar | A2 | object-suffixes-on-verbs, present-perfect-al | cando.a2.grammar, cando.a2.speaking | States such as hunger, thirst and tiredness expressed as the state has taken me, with an object suffix
 compound-verbs-ale | Compound verbs with አለ | grammar | A2 | simple-past-perfective | cando.a2.grammar, cando.a2.vocabulary | A fixed word plus አለ (said) or አደረገ (did) as one verb (to be quiet, to go slowly); very frequent in speech
 reflexive-ras | Myself, yourself | grammar | A2 | possessive-suffixes | cando.a2.grammar | ራስ (head) with possessive suffixes for the reflexive and for by myself
 because-sile | Because: ስለ- | grammar | A2 | simple-past-perfective, prepositions-and-postpositions-am | cando.a2.grammar | ስለ- on a verb for because, and ስለዚህ for so
+indefinite-and-negative-pronouns-am | Nobody, nothing, all, some | grammar | A2 | negation-al-m, question-words-am | cando.a2.grammar, cando.a2.speaking | Question words with -ም and a negative verb for nobody, nothing, nowhere, never; ሁሉ and ሁሉም for all and everyone, አንዳንድ for some, ሌላ for other, and somebody or something with አንድ
+time-duration-frequency-am | How long and how often | grammar | A2 | numbers-time, prepositions-and-postpositions-am | cando.a2.grammar, cando.a2.speaking | Duration with ለ- and ያህል, since with ከ- … ጀምሮ, ago with ከ- … በፊት, the distributive በየ- (every day, every year), always and sometimes
+verb-types-and-irregular-verbs-am | Verb types and irregular verbs | grammar | A2 | simple-past-perfective, present-future-imperfective | cando.a2.grammar | Verbs learnt by type: three-consonant verbs of types A, B (middle consonant doubled) and C (long a), verbs with weak or guttural consonants, four-consonant verbs, and the frequent verbs with irregular forms (say and there is, come, go, give)
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary | Birr, change, discounts, mobile money and cards
 travel-transport-vocab | Travel and transport | vocabulary | A2 | directions-vocab | cando.a2.vocabulary | Minibus, bus, three-wheeler taxi, ride-hailing, the airport and long-distance buses
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Illness, the clinic, medicine and saying how you feel
@@ -942,6 +977,7 @@ script-rare-letters | Rare letters | pronunciation | A2 | script-reading-fluency
 palatalisation-alternations | Sound changes before -i | pronunciation | A2 | gender-in-verbs-and-address, seven-vowels-am | cando.a2.phonology, cando.a2.grammar | Dental and alveolar consonants turning palatal in feminine and other forms (sit down to a man and to a woman), heard and spelt
 word-stress-and-rhythm-am | Rhythm and stress | pronunciation | A2 | gemination-contrast | cando.a2.phonology | Weak word stress, the rhythm that gemination gives, and the phrase-final melody
 connected-speech-am | Connected speech | pronunciation | A2 | seven-vowels-am, gemination-contrast | cando.a2.listening, cando.a2.phonology | Dropped central vowels, merged suffixes and the reduced forms of frequent words in normal-speed speech
+labialised-consonants-am | Rounded consonants (kʷ, gʷ, k'ʷ) | pronunciation | A2 | script-labialised-forms, seven-vowels-am | cando.a2.phonology | Saying and hearing the rounded consonants kʷ, gʷ, k'ʷ and hʷ and the consonant-plus-wa forms in frequent words, against the plain consonant followed by o or u
 everyday-connectors | Everyday connectors | phrasing | A2 | and-ena-na | cando.a2.writing, cando.a2.speaking | And, but, or, so, then, also
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | jussive-lets, ethiopian-time-and-calendar | cando.a2.interaction | Inviting, accepting, declining politely, fixing a time (in Ethiopian or international time, said which)
 online-transactions | Online transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Ordering, paying by phone, and messaging a seller
@@ -951,9 +987,10 @@ polite-requests | Polite requests | register | A2 | polite-you-ersso, prepositio
 informal-messages | Informal messages | register | A2 | simple-online-posts | cando.a2.writing, cando.a2.online | Short chat messages in fidel or romanised Amharic, with the casual punctuation and spellings people use
 honorific-third-person | Talking politely about someone | register | A2 | polite-you-ersso | cando.a2.interaction, cando.a2.listening | እሳቸው and plural verb agreement for a respected person, heard constantly in news about officials
 amharic-english-mixing | Amharic with English words | register | A2 | loanword-layers-am | cando.a2.speaking, cando.a2.listening | Urban and diaspora speech mixing English words into Amharic grammar; accepted in speaking, never required
+occasion-formulas-am | Holiday, congratulation and condolence wishes | register | A2 | greetings-politeness, gender-in-verbs-and-address | cando.a2.interaction, cando.a2.online | The fixed wishes for holidays and new year, congratulations, get well, and condolence, with the gender and number endings for the person addressed; said in person, on the phone and in posts
 ```
 
-### B1 (33 concepts)
+### B1 (36 concepts)
 
 ```concepts
 hypothetical-conditional-bi | If (unreal): ብ- | grammar | B1 | conditional-ke, past-copula-neber | cando.b1.grammar, cando.b1.speaking | ብ- on the imperfective for hypothetical if, and with ነበር for if it had been
@@ -965,9 +1002,12 @@ verbal-nouns-am | Verbal and agent nouns | grammar | B1 | infinitive-me | cando.
 relative-as-noun-and-cleft | Relatives as nouns and cleft sentences | grammar | B1 | relative-clauses-ye-yemi | cando.b1.grammar, cando.b1.speaking | A relative clause with the definite suffix as a noun (the one who went) and cleft sentences that put the focus on one part
 temporal-clauses-after-before | After, before, until | grammar | B1 | when-clauses-si-s, conditional-ke | cando.b1.grammar, cando.b1.speaking | ከ- ... በኋላ, ከ- ... በፊት and እስከ- ... ድረስ round a verb
 without-sa-m | Without doing: ሳ- ... -ም | grammar | B1 | negation-al-m | cando.b1.grammar | ሳ- with the negative -ም for without doing and before doing
-complement-clauses-ende | That-clauses with እንደ- | grammar | B1 | relative-clauses-ye-yemi | cando.b1.grammar, cando.b1.listening | እንደ- on a verb for that after know, hear, say and think, and for how
+complement-clauses-ende | That-clauses with እንደ- | grammar | B1 | relative-clauses-ye-yemi | cando.b1.grammar, cando.b1.listening | እንደ- on a verb for that after know, hear, say and think, and for how; indirect questions with a question word and እንደ- (where he went, whether it is so)
 reciprocal-stems | Each other | grammar | B1 | passive-te | cando.b1.grammar | The reciprocal stem with ተ- and a long a for doing to each other
 possibility-yichalal | May and might | grammar | B1 | want-and-can, intention-li-new | cando.b1.grammar | ሊሆን ይችላል and ይሆናል for possibility, and ይመስለኛል for I think
+aspectual-auxiliaries-am | Aspect with a second verb | grammar | B1 | converb-chains, present-perfect-al, infinitive-me | cando.b1.grammar, cando.b1.speaking | The converb with ቆየ (has been doing for a while) and ኖረ (has ever done), the infinitive with ጀመረ and ጨረሰ (start, finish), and ገና with a negative verb for not yet
+topic-and-discourse-clitics-am | Topic and emphasis clitics | grammar | B1 | and-ena-na, question-words-am | cando.b1.grammar, cando.b1.listening | The small attached words that set topic and emphasis without changing word order: -ም (also, even), -ስ (as for, what about), -ማ (contrast), እኮ (but really), እንጂ (not X but Y), and the reportative አሉ (so they say)
+derivational-suffixes-am | Nouns and adjectives from suffixes | grammar | B1 | common-adjectives, verbal-nouns-am | cando.b1.grammar, cando.b1.vocabulary | The frequent productive suffixes: -ነት for abstract nouns, -ኛ and -ተኛ for people, jobs and languages, -ዊ and -ዊት for adjectives of kind and origin; recognised first, then produced on known stems
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Jobs, school, university, exams, salary
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | loanword-layers-am | cando.b1.vocabulary, cando.b1.online | Phones, apps, Telegram and TikTok, mostly English loans
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, the condominium, neighbours, utilities

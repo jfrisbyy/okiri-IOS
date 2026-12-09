@@ -1221,7 +1221,7 @@ claims are [I] unless tagged.
 
 #### `casual-speech-production` · B1 · register
 - **Form:** plain forms, dropped particles, casual particles.
-- **Meaning and use:** once invited (ため口でいいよ-type invitation recognised).
+- **Meaning and use:** used once the relationship invites it (an explicit offer to drop です/ます, タメ口, is recognised); switching back to です/ます signals distance or respect.
 - **Typical errors:** switching too early; anime styles.
 - **Teach and test:** casual role-plays with set relationships. Mastery: casual chat with friends appropriate.
 
@@ -1378,7 +1378,7 @@ claims are [I] unless tagged.
 - **Teach and test:** writing tasks. Mastery: two concessive forms used.
 
 #### `facilitating-a-discussion` · B2 · phrasing
-- **Form:** いかがでしょうか, 〜さんはどう思われますか, では次に.
+- **Form:** いかがでしょうか, どう思われますか (frame with a name + さん), では次に.
 - **Meaning and use:** meetings with indirectness.
 - **Typical errors:** direct calling-out.
 - **Teach and test:** meeting simulations. Mastery: invites views politely.
@@ -1464,10 +1464,10 @@ claims are [I] unless tagged.
 - **Teach and test:** reading items. Mastery: reads academic abstracts.
 
 #### `proverbs-and-references` · C1 · vocabulary
-- **Form:** ことわざ (cited forms only, e.g. 猿も木から落ちる as a citation).
-- **Meaning and use:** everyday proverbs.
-- **Typical errors:** literal reading.
-- **Teach and test:** meaning-match. Mastery: 30 proverbs recognised.
+- **Form:** ことわざ as cited forms (e.g. 猿も木から落ちる as a citation, not a model sentence) and set expressions.
+- **Meaning and use:** everyday proverbs in speech, columns and speeches; often clipped to their first half.
+- **Typical errors:** literal reading; using rare proverbs in casual talk.
+- **Teach and test:** meaning-match and situation items from captions and cited dictionaries; recognition of clipped first halves. Mastery: 30 proverbs recognised, 5 used appropriately.
 
 #### `synonym-precision` · C1 · vocabulary
 - **Form:** triplets native/Sino/loan (決める/決定する, 宿/旅館/ホテル).
@@ -1482,10 +1482,10 @@ claims are [I] unless tagged.
 - **Teach and test:** recognition. Mastery: 40 recognised.
 
 #### `net-slang-recognition` · C1 · vocabulary
-- **Form:** attested net slang (草).
-- **Meaning and use:** recognition only.
-- **Typical errors:** using it.
-- **Teach and test:** recognition. Mastery: understands attested terms.
+- **Form:** attested net slang only (草, ワロタ, 乙, 〜み used as a noun-former), each with its caption or cited source [V-doc: map grading note 6].
+- **Meaning and use:** comments, streams and boards; recognition only; dates quickly.
+- **Typical errors:** using it in neutral tasks; 草 read literally.
+- **Teach and test:** recognition in real comment screenshots; never produced. Mastery: understands 20 attested terms.
 
 #### `kanji-set-c1` · C1 · vocabulary
 - **Form:** ~600 more (to ~1,600).
@@ -1548,10 +1548,10 @@ claims are [I] unless tagged.
 - **Teach and test:** synthesis writing. Mastery: combines two sources.
 
 #### `wordplay-and-humour` · C1 · phrasing
-- **Form:** dajare, ボケ/ツッコミ.
-- **Meaning and use:** manzai and variety humour.
-- **Typical errors:** missing homophone puns.
-- **Teach and test:** recognition on clips. Mastery: explains a pun.
+- **Form:** dajare (homophone puns), ボケ and ツッコミ roles, なんでやねん-type tsukkomi lines recognised as fixed forms, telop jokes.
+- **Meaning and use:** manzai and variety humour depend on homophones, pitch and timing.
+- **Typical errors:** missing homophone puns because the kanji differ; zh-Hans: reading the kanji and missing the sound pun.
+- **Teach and test:** clip-based explanation items (what is the pun?); recognition first, a dajare of one's own as an optional task. Mastery: explains two puns and the ボケ/ツッコミ roles in a clip.
 
 #### `written-cohesion` · C1 · phrasing
 - **Form:** reference, ellipsis, connectors in long texts.
@@ -1560,10 +1560,10 @@ claims are [I] unless tagged.
 - **Teach and test:** long essays. Mastery: cohesive 800-character text.
 
 #### `register-switching` · C1 · register
-- **Form:** plain, polite, keigo within one conversation.
-- **Meaning and use:** switching for effect.
-- **Typical errors:** unintended switches.
-- **Teach and test:** analysis of clip switches. Mastery: explains and performs a switch.
+- **Form:** plain, です/ます and keigo inside one conversation; labels for switch points (aside, emphasis, closing).
+- **Meaning and use:** natives drop into plain style for asides and feelings and back to です/ます for the main line; teachers and bosses switch to signal warmth or distance.
+- **Typical errors:** unintended switches (all groups); learners who learnt casual speech first (heritage, anime) switch down too often.
+- **Teach and test:** analyse switches in real clips (why here?), then role-plays with a switch point scored by the grader's politeness tags. Mastery: explains three switches and performs one appropriately.
 
 #### `online-tone-and-register` · C1 · register
 - **Form:** forum and anonymous-board styles.
@@ -1572,10 +1572,10 @@ claims are [I] unless tagged.
 - **Teach and test:** recognition. Mastery: identifies style.
 
 #### `strong-language-awareness` · C1 · register
-- **Form:** お前, てめえ, くそ, ばか (labels).
-- **Meaning and use:** rudeness by register; recognition only.
-- **Typical errors:** production.
-- **Teach and test:** recognition of tone in clips. Mastery: rates offensiveness.
+- **Form:** labels お前, てめえ, くそ, ばか, あほ (Kansai), 死ね (recognised as the strongest), and rude verb forms (-やがる).
+- **Meaning and use:** Japanese rudeness lives mostly in register, pronouns and verb forms rather than swear words; ばか and あほ differ in force between Tokyo and Kansai [I]. Recognition only.
+- **Typical errors:** en and es speakers look for a swear-word list and miss that plain お前 to a stranger is the insult; anime viewers reuse rough forms.
+- **Teach and test:** clip-based tone rating (how rude, to whom), never produced in tasks; content filter blocks production in free tasks. Mastery: ranks offensiveness of heard lines in agreement with the key.
 
 #### `literary-and-journalistic-register` · C1 · register
 - **Form:** editorial and fiction styles.
@@ -1584,18 +1584,18 @@ claims are [I] unless tagged.
 - **Teach and test:** reading. Mastery: reads a column.
 
 #### `regional-dialect-recognition` · C1 · register
-- **Form:** Hakata, Hiroshima, Tōhoku, Okinawan Japanese markers.
-- **Meaning and use:** recognition only.
-- **Typical errors:** stereotyping.
-- **Teach and test:** clip listening. Mastery: identifies regions.
+- **Form:** labels for markers: Hakata (-ばい, -たい, -と?), Hiroshima (-じゃけえ), Tōhoku (-べ, voicing of mid-word consonants), Okinawan Japanese (ウチナーヤマトグチ markers) [I].
+- **Meaning and use:** film, drama and documentary speech; recognition only, framed as varieties with their own norms, never jokes.
+- **Typical errors:** stereotyping speakers; confusing Okinawan Japanese with the Ryukyuan languages.
+- **Teach and test:** clip listening with region identification and gist items. Mastery: identifies region and gist for four varieties.
 
 ### C2
 
 #### `classical-japanese-recognition` · C2 · grammar
-- **Form:** なり, けり, べし, ず, む (labels).
-- **Meaning and use:** proverbs, poetry, lyrics, ceremonies; recognition only.
-- **Typical errors:** modern reading of classical forms.
-- **Teach and test:** recognition items on cited classical texts. Mastery: glosses classical endings.
+- **Form:** labels なり, けり, べし, ず, む, ぬ, たり, the attributive and conclusive forms, historical kana in cited texts.
+- **Meaning and use:** proverbs, haiku and tanka, song lyrics, school songs, ceremonies and set phrases; recognition only (exemption needed, map grading note 1).
+- **Typical errors:** reading classical forms as modern ones (ぬ as negative vs perfective); zh-Hans: reading kanbun-style lines as Chinese.
+- **Teach and test:** gloss-matching on cited public-domain texts (Aozora Bunko, classical anthologies) with a modern paraphrase given; never produced. Mastery: glosses the five commonest endings in cited lines.
 
 #### `connotation-and-nuance` · C2 · vocabulary
 - **Form:** synonym sets with connotation.
@@ -1634,10 +1634,10 @@ claims are [I] unless tagged.
 - **Teach and test:** explanation tasks. Mastery: explains an allusion.
 
 #### `building-consensus` · C2 · phrasing
-- **Form:** nemawashi frames.
-- **Meaning and use:** consensus building.
-- **Typical errors:** direct pushing.
-- **Teach and test:** simulations. Mastery: builds consensus.
+- **Form:** frames by label: preliminary sounding-out (根回し), ご相談なのですが, ご意見を伺う, deferred decisions (持ち帰る, 検討します).
+- **Meaning and use:** agreement prepared before the meeting so that no one loses face; the meeting confirms.
+- **Typical errors:** en, es, fr, pt-BR: pushing for a vote in the meeting; reading 持ち帰る as a refusal or a delay rather than procedure.
+- **Teach and test:** multi-step simulation (one-to-one sounding, then meeting) graded for sequence and face-saving. Mastery: completes the sequence without a direct confrontation.
 
 #### `explaining-how-a-text-works` · C2 · phrasing
 - **Form:** slant and framing analysis terms.
@@ -1652,10 +1652,10 @@ claims are [I] unless tagged.
 - **Teach and test:** rewrite tasks. Mastery: fine shading.
 
 #### `genre-conventions` · C2 · phrasing
-- **Form:** seasonal openings, condolence formulas.
-- **Meaning and use:** genre writing.
-- **Typical errors:** missing formulas.
-- **Teach and test:** template tasks. Mastery: correct genre text.
+- **Form:** seasonal openings (時候の挨拶), 拝啓 and 敬具, condolence taboo words (重ね言葉 avoided), speech openings and closings, column structure.
+- **Meaning and use:** fixed genre rules that natives notice when broken.
+- **Typical errors:** repeated words in condolences; wrong season greeting; 拝啓 without 敬具.
+- **Teach and test:** template completion and error spotting; production in letter tasks. Mastery: a letter with correct seasonal opening and closing pair.
 
 #### `managing-online-friction` · C2 · phrasing
 - **Form:** de-escalation frames.
@@ -1682,10 +1682,10 @@ claims are [I] unless tagged.
 - **Teach and test:** reading and drafting with templates. Mastery: drafts formal statement.
 
 #### `cross-cultural-mediation` · C2 · register
-- **Form:** mediation frames.
-- **Meaning and use:** across cultures on hierarchy and silence.
-- **Typical errors:** one-sided framing.
-- **Teach and test:** mediation tasks. Mastery: mediates.
+- **Form:** mediation frames: explaining hierarchy, indirectness, silence and apology norms to each side.
+- **Meaning and use:** between Japanese and other cultures in work and travel; e.g. why すみません is not an admission of fault, why silence is not refusal.
+- **Typical errors:** one-sided framing; essentialising "Japanese culture".
+- **Teach and test:** three-party mediation tasks with a cultural misunderstanding to resolve. Mastery: both parties' views stated fairly and the misunderstanding resolved.
 
 ---
 

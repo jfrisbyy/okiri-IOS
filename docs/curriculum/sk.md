@@ -7,6 +7,28 @@ code. It follows the structure in `can-do.md` §3 and is the Slovak bundle that
 `docs/languages/sk.md`. Claude drafted this map from reference grammars and general knowledge; no
 native speaker or Slovak linguist has reviewed it yet.
 
+**Revision (9 Dec 2026, session 8).** A completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the item-by-item table
+and the teaching notes for every concept are in `docs/curriculum/notes/sk.md`. AI-only review; no
+native speaker has checked it and none is assumed. No id renamed, removed or re-levelled.
+Twenty-three concepts added (204 to 227; 182 to 204 counted for level-up):
+- A1 pronunciation: `typing-slovak-diacritics` (S2, typing and input).
+- A2 grammar: `noun-declension-patterns` (G2, the model nouns), `stem-alternations-and-mobile-vowels`
+  (G2, G26), `names-and-surnames` (G2, V4), `reflexive-pronoun-seba-and-reciprocals` (G3, G22
+  reciprocal), `tag-questions` (G10), `should-mal-by-and-treba` (G12), `adverbs-from-adjectives`
+  (G13), `quantifiers-and-genitive` (G14), `location-vs-direction` (G15), `focus-particles` (G25,
+  G27), `capitals-and-commas` (S1).
+- A2 vocabulary: `diminutives` (G26, V3), `holidays-and-customs-vocab` (V4).
+- B1 grammar: `secondary-imperfectives` (G8), `determinate-motion-verbs` (G8, G15),
+  `nech-and-wishes` (G11, G23 optative), `epistemic-modality-and-vraj` (G12, G23 reportive),
+  `time-clauses` (G18), `correlatives-ten-kto-to-co` (G19), `causative-dat-nechat` (G22),
+  `spelling-s-z-and-voicing` (S1).
+- B2 phrasing: `attitude-particles` (G27).
+- Re-described: `comparative-superlative` now names equality (G13); `time-expressions` now names
+  duration and frequency (G16).
+- A2 grows from 39 to 52 concepts, mostly grammar the old A2 rows assumed without naming (the model
+  nouns, stem changes, two-way prepositions); the notes file gives the teaching order *(judgement)*.
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Slovak (*spisovná slovenčina*), the language of
   national TV and radio, schools and the press, built on central Slovak dialects [I], in its real
@@ -62,7 +84,7 @@ needs native verification.
 (three genders with masculine animacy, six cases, aspect pairs, short words in second place, the
 l-participle past, vowel length and the rhythmic law, the soft consonants), then the order of
 Slovak-as-a-foreign-language courses as I know them, then the difficulties per native language as
-contrast notes. The map has 204 concepts: grammar 72, vocabulary 43, pronunciation 22, phrasing 48, register 19; 182 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are
+contrast notes. The map has 227 concepts after the 9 December revision (204 before): grammar 91, vocabulary 45, pronunciation 23, phrasing 49, register 19; 204 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are
 Slovak-specific. The Czech map (`cs.md`) was written in the same round; the two share the Slavic
 skeleton, but Slovak has no everyday vocative, no Common Czech layer and its own sound system, so no
 concept is copied across.
@@ -73,13 +95,13 @@ concept is copied across.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 25 | 19 | 15 | 7 | 3 | 3 | 72 |
-| Vocabulary | 16 | 8 | 6 | 7 | 4 | 2 | 43 |
-| Pronunciation | 10 | 3 | 3 | 2 | 2 | 2 | 22 |
-| Phrasing | 5 | 6 | 11 | 10 | 9 | 7 | 48 |
+| Grammar | 25 | 30 | 23 | 7 | 3 | 3 | 91 |
+| Vocabulary | 16 | 10 | 6 | 7 | 4 | 2 | 45 |
+| Pronunciation | 11 | 3 | 3 | 2 | 2 | 2 | 23 |
+| Phrasing | 5 | 6 | 11 | 11 | 9 | 7 | 49 |
 | Register | 2 | 3 | 3 | 2 | 6 | 3 | 19 |
-| **All concepts** | 58 | 39 | 38 | 28 | 24 | 17 | 204 |
-| **Counted for level-up** (pronunciation excluded, D8) | 48 | 36 | 35 | 26 | 22 | 15 | 182 |
+| **All concepts** | 59 | 52 | 46 | 29 | 24 | 17 | 227 |
+| **Counted for level-up** (pronunciation excluded, D8) | 48 | 49 | 43 | 27 | 22 | 15 | 204 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -112,10 +134,10 @@ themselves are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (58)**
+**Concepts (59)**
 - Grammar (25): `noun-gender-and-animacy`, `no-articles`, `personal-pronouns-and-drop`, `byt-present`, `present-conjugation-types`, `mat-and-nemat`, `negation-ne`, `yes-no-questions`, `question-words`, `clitic-second-position`, `accusative-singular`, `locative-place`, `motion-to-places`, `genitive-in-chunks`, `instrumental-with`, `adjective-agreement`, `possessives`, `demonstratives`, `modals-and-infinitive`, `liking-mat-rad-pacit-sa`, `reflexive-sa-si`, `past-tense-l-participle`, `future-and-perfective`, `imperative-basic`, `conjunctions-a-ale-alebo`.
 - Vocabulary (16): `everyday-vocab`, `numbers-time`, `numbers-and-noun-forms`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (10): `letters-and-diacritics`, `vowel-length`, `rhythmic-law`, `soft-consonants`, `diphthongs-and-a-umlaut`, `syllabic-r-l`, `first-syllable-stress`, `high-frequency-spoken-forms`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Pronunciation (11): `letters-and-diacritics`, `vowel-length`, `rhythmic-law`, `soft-consonants`, `diphthongs-and-a-umlaut`, `syllabic-r-l`, `first-syllable-stress`, `high-frequency-spoken-forms`, `alphabet-and-spelling-aloud`, `question-intonation`, `typing-slovak-diacritics`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (2): `greetings-politeness`, `tykanie-and-vykanie`.
 
@@ -172,6 +194,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `high-frequency-spoken-forms` | pronunciation | The forms natives use all the time: hej and no for yes, jj in chat, čau and ahoj, vďaka, dobre, the swallowed sounds of fast speech, recognised from day one | `byt-present`, `yes-no-questions` | spoken-usage note [I]; spoken corpus check (§3) *(judgement)* |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names including the letters with diacritics, and the symbols needed for an email address | `letters-and-diacritics` | PSP [I]; CEFR |
 | `question-intonation` | pronunciation | Intonation alone turns a statement into a yes/no question | `yes-no-questions` | Kráľ (prosody) [I] |
+| `typing-slovak-diacritics` | pronunciation | Typing á, ä, č, ď, é, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý and ž on phone and computer keyboards (long-press, the Slovak layout, dead keys for the acute and the háček), and why text without diacritics is read but never written | `letters-and-diacritics` | PSP [I]; input note *(judgement)* |
 | `introducing-yourself` | phrasing | Name (with the fixed chunk for my name is), where you are from, where you live, age, job and languages, and asking the same of others | `byt-present`, `reflexive-sa-si`, `greetings-politeness` | CEFR (shared id); Slovake.eu A1 [I] |
 | `likes-and-dislikes` | phrasing | Saying what you like, love or dislike, and agreeing with aj ja and ani ja | `liking-mat-rad-pacit-sa` | CEFR (shared id) |
 | `everyday-transactions` | phrasing | Ordering, asking prices and paying, with the formulas natives use (prosím si, nech sa páči, zaplatím) | `numbers-and-noun-forms`, `modals-and-infinitive`, `tykanie-and-vykanie` | CEFR (shared id); spoken-usage note [I] |
@@ -196,9 +219,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (39)**
-- Grammar (19): `past-tense-full`, `verbal-aspect-pairs`, `aspect-in-tenses`, `genitive-case`, `dative-case`, `dative-experiencer`, `locative-instrumental-full`, `pronoun-case-forms`, `plural-and-virile-forms`, `adjective-declension`, `comparative-superlative`, `numerals-and-case`, `conditional-polite`, `relative-ktory-co`, `subordinators`, `reflexive-svoj`, `imperative-full`, `time-expressions`, `prefixed-motion-verbs`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
+**Concepts (52)**
+- Grammar (30): `past-tense-full`, `verbal-aspect-pairs`, `aspect-in-tenses`, `genitive-case`, `dative-case`, `dative-experiencer`, `locative-instrumental-full`, `pronoun-case-forms`, `plural-and-virile-forms`, `adjective-declension`, `comparative-superlative`, `numerals-and-case`, `conditional-polite`, `relative-ktory-co`, `subordinators`, `reflexive-svoj`, `imperative-full`, `time-expressions`, `prefixed-motion-verbs`, `noun-declension-patterns`, `stem-alternations-and-mobile-vowels`, `names-and-surnames`, `reflexive-pronoun-seba-and-reciprocals`, `tag-questions`, `should-mal-by-and-treba`, `adverbs-from-adjectives`, `quantifiers-and-genitive`, `location-vs-direction`, `focus-particles`, `capitals-and-commas`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `diminutives`, `holidays-and-customs-vocab`.
 - Pronunciation (3): `vowel-length-contrasts`, `consonant-clusters-and-voicing`, `dz-dz-and-ch`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `everyday-particles`.
 - Register (3): `polite-requests`, `informal-messages`, `titles-and-address`.
@@ -215,15 +238,26 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `pronoun-case-forms` | grammar | Long and short forms (mňa and ma, mne and mi, jeho, ho and neho), when each is used, and the n- forms after prepositions | `dative-case`, `genitive-case` | MSJ [I] |
 | `plural-and-virile-forms` | grammar | Nominative plurals, and the separate plural for groups of men or mixed groups (dobrí chlapi) against all other nouns (dobré ženy, dobré mestá) | `noun-gender-and-animacy`, `adjective-agreement` | MSJ [I] |
 | `adjective-declension` | grammar | Adjective endings in all cases, hard and soft, and the possessive adjectives in -ov and -in (otcov, mamin) | `adjective-agreement`, `genitive-case`, `dative-case` | MSJ [I] |
-| `comparative-superlative` | grammar | Comparatives in -ší and -ejší, the irregulars (lepší, horší, väčší, menší), naj- for the superlative and ako or než for than | `adjective-agreement` | MSJ [I] |
+| `comparative-superlative` | grammar | Comparatives in -ší and -ejší, the irregulars (lepší, horší, väčší, menší), naj- for the superlative, ako or než for than, and equality with taký ... ako, rovnako ... ako and rovnaký ako | `adjective-agreement` | MSJ [I] |
 | `numerals-and-case` | grammar | The full rule behind the price chunks, dvaja, traja and štyria for men, and the verb agreement after numbers | `numbers-and-noun-forms`, `genitive-case` | MSJ [I] |
 | `conditional-polite` | grammar | I would like, could you: the l-participle with by and the person forms (by som, by si), placed second | `past-tense-full`, `clitic-second-position` | MSJ [I] |
 | `relative-ktory-co` | grammar | ktorý agreeing with the noun it refers to, and invariable čo, frequent in speech | `adjective-agreement` | MSJ [I]; spoken-usage note [I] |
 | `subordinators` | grammar | Linking clauses with that, because (lebo and pretože), when, if and while, with a comma before each | `conjunctions-a-ale-alebo` | MSJ [I]; PSP (comma) [I] |
 | `reflexive-svoj` | grammar | svoj for possession by the subject of the clause in any person | `possessives` | MSJ [I] |
 | `imperative-full` | grammar | First person plural commands (let's go), and negative commands, usually with the imperfective verb | `imperative-basic`, `verbal-aspect-pairs` | MSJ [I] |
-| `time-expressions` | grammar | pred with the instrumental for ago, o with the accusative for in (time), za for within, od ... do, cez and počas | `genitive-case` | MSJ [I] |
+| `time-expressions` | grammar | pred with the instrumental for ago, o with the accusative for in (time), za for within, od ... do, cez and počas, duration in the accusative (celý deň), and frequency words (často, vždy, nikdy, každý deň, raz za týždeň) | `genitive-case` | MSJ [I] |
 | `prefixed-motion-verbs` | grammar | ísť and chodiť, and the prefixed family (prísť, odísť, vojsť, vyjsť, prejsť) with their present forms | `verbal-aspect-pairs`, `motion-to-places` | MSJ [I] |
+| `noun-declension-patterns` | grammar | The declension patterns taught through model nouns (chlap, hrdina, dub, stroj; žena, ulica, dlaň, kosť; mesto, srdce, vysvedčenie, dievča), and how to choose a noun's pattern from its gender, animacy and ending | `genitive-case`, `dative-case`, `locative-instrumental-full` | MSJ [I]; PSP [I] |
+| `stem-alternations-and-mobile-vowels` | grammar | Vowels that drop or appear in declension (pes and psa, deň and dňa), the lengthened genitive plural (žien, miest, matiek), and consonant changes before endings (k to c, h to z, ch to s in the plural for men; k to č in verb stems) | `noun-declension-patterns` | MSJ [I]; PSP [I] |
+| `names-and-surnames` | grammar | First names and surnames in every case, women's surnames in -ová and adjectival surnames in -ský and -ská, and family names in the plural (Novákovci) | `noun-declension-patterns` | MSJ [I]; PSP [I] |
+| `reflexive-pronoun-seba-and-reciprocals` | grammar | The full reflexive pronoun (seba, sebe, sebou) after prepositions and for emphasis, beside the short sa and si; reciprocal meaning with sa and navzájom or jeden druhého | `reflexive-sa-si`, `pronoun-case-forms` | MSJ [I] |
+| `tag-questions` | grammar | Checking and seeking agreement with však?, nie?, že? and či nie? at the end of a statement, and recognising či at the start of a direct question in speech | `yes-no-questions` | MSJ [I]; spoken-usage note [I] |
+| `should-mal-by-and-treba` | grammar | mal by (should) agreeing with the subject, treba and netreba with an infinitive, potrebovať, and dá sa for it can be done | `conditional-polite`, `modals-and-infinitive` | MSJ [I]; spoken-usage note [I] |
+| `adverbs-from-adjectives` | grammar | Adverbs in -o, -e and -y (rýchlo, dobre, slovensky), po slovensky for in Slovak, and the comparative and superlative of adverbs (lepšie, viac, menej, najviac) | `adjective-agreement`, `comparative-superlative` | MSJ [I] |
+| `quantifiers-and-genitive` | grammar | veľa, málo, trochu, pár, niekoľko, koľko and dosť with the genitive, and the neuter singular verb after them in the past | `genitive-case` | MSJ [I] |
+| `location-vs-direction` | grammar | na, pod, nad, pred, za and medzi with the accusative for direction and with the locative or instrumental for position, paired with kam and kde | `locative-instrumental-full`, `motion-to-places` | MSJ [I] |
+| `focus-particles` | grammar | Focus words and their scope: aj and ani (also, not even), len and iba (only), až (not until, as many as), už and ešte (already, still, not yet), práve and hlavne | `negation-ne` | MSJ [I] |
+| `capitals-and-commas` | grammar | Capitals for names and for nationality nouns but not for adjectives or languages (Slovák against slovenský, slovenčina), the comma before every subordinate clause and before ale, and no comma before a, alebo and aj in simple joining | `subordinators`, `days-months-seasons` | PSP [I] |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, sizes, prices, payment, receipts and returns | `numbers-and-noun-forms` | CEFR (shared id) |
 | `travel-transport-vocab` | vocabulary | Trains, buses, trams, tickets, stations, accommodation and the mountains | `places-town-vocab` | CEFR (shared id) |
 | `health-vocab` | vocabulary | Symptoms (my head hurts), the doctor and the pharmacy | `body-vocab`, `dative-experiencer` | CEFR (shared id) |
@@ -232,6 +266,8 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `describing-people` | vocabulary | Appearance and character | `common-adjectives` | CEFR (shared id) |
 | `feelings-vocab` | vocabulary | Emotions with adjectives and the dative pattern | `dative-experiencer` | CEFR (shared id) |
 | `nature-and-animals-vocab` | vocabulary | Mountains (the Tatras), forests, rivers, caves and animals | `weather-vocab` | CEFR (shared id) |
+| `diminutives` | vocabulary | Diminutive suffixes (-ík, -ček, -ka, -ko, -čko and the doubled forms), the tenderness or irony they add, and short and pet forms of first names, heard constantly in speech | `noun-gender-and-animacy`, `family-vocab` | MSJ [I]; spoken-usage note [I] |
+| `holidays-and-customs-vocab` | vocabulary | Christmas Eve and Christmas, Easter and its Monday customs, name days (meniny), All Saints' Day, the state holidays, and the greeting that goes with each | `days-months-seasons` | cultural note [I] |
 | `vowel-length-contrasts` | pronunciation | Telling long from short vowels in endings, where length can be the only clue to case or number | `vowel-length` | Kráľ [I] |
 | `consonant-clusters-and-voicing` | pronunciation | Consonant clusters, final devoicing, voicing assimilation (written v said like a short u in some positions) and the voiced pronunciation across words in Slovak speech | `syllabic-r-l`, `soft-consonants` | Kráľ [I] |
 | `dz-dz-and-ch` | pronunciation | The single sounds written with two letters, and ch as one letter in alphabetical order | `letters-and-diacritics` | PSP [I] |
@@ -257,8 +293,8 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (38)**
-- Grammar (15): `conditional-full`, `aby-clauses`, `passive-participles`, `reflexive-passive`, `indirect-speech-and-ci`, `indefinite-negative-pronouns`, `aspect-in-narrative`, `prefixed-verbs-meaning`, `verbal-nouns`, `relative-ktory-cases`, `word-order-and-emphasis`, `verb-government`, `ordinals-and-dates`, `i-y-spelling`, `numeral-groups`.
+**Concepts (46)**
+- Grammar (23): `conditional-full`, `aby-clauses`, `passive-participles`, `reflexive-passive`, `indirect-speech-and-ci`, `indefinite-negative-pronouns`, `aspect-in-narrative`, `prefixed-verbs-meaning`, `verbal-nouns`, `relative-ktory-cases`, `word-order-and-emphasis`, `verb-government`, `ordinals-and-dates`, `i-y-spelling`, `numeral-groups`, `secondary-imperfectives`, `determinate-motion-verbs`, `nech-and-wishes`, `epistemic-modality-and-vraj`, `time-clauses`, `correlatives-ten-kto-to-co`, `causative-dat-nechat`, `spelling-s-z-and-voicing`.
 - Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`.
 - Pronunciation (3): `intonation-patterns`, `connected-speech-reductions`, `assimilation-across-words`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -281,6 +317,14 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `ordinals-and-dates` | grammar | Ordinal numbers, dates in the genitive (the first of January), and the full stop after an ordinal written in figures | `numerals-and-case`, `days-months-seasons` | PSP [I] |
 | `i-y-spelling` | grammar | Spelling i or y after b, m, p, r, s, v, z and l, which sound the same: the listed words and their families, and the endings that depend on gender | `letters-and-diacritics`, `plural-and-virile-forms` | PSP [I] |
 | `numeral-groups` | grammar | The forms for groups of men (dvaja, piati), the genitive after five men (piati or päť mužov), and the collective dvoje and troje for children and pairs | `numerals-and-case` | MSJ [I] |
+| `secondary-imperfectives` | grammar | Turning a prefixed perfective back into an imperfective with -ovať, -ávať, -ievať or -ať (prepísať and prepisovať), and the aspect triplets this creates | `prefixed-verbs-meaning` | MSJ [I] |
+| `determinate-motion-verbs` | grammar | The pairs for one trip in one direction against repeated or round trips (niesť and nosiť, viesť and vodiť, viezť and voziť, letieť and lietať, bežať and behať), and their prefixed forms | `prefixed-motion-verbs` | MSJ [I] |
+| `nech-and-wishes` | grammar | nech with the present for third-person commands and permission (let him, let it), set wishes with nech, and kiež and kiežby for wishes | `imperative-full`, `conditional-polite` | MSJ [I] |
+| `epistemic-modality-and-vraj` | grammar | musieť and môcť for conclusions (it must be, it may be), asi, možno, určite and isto for certainty, and vraj and údajne for passing on what others say | `should-mal-by-and-treba` | MSJ [I] |
+| `time-clauses` | grammar | Time clauses with kým and kým nie (while, until), až, odkedy, predtým ako, potom ako, len čo and keď, and the aspect chosen inside them | `subordinators` | MSJ [I] |
+| `correlatives-ten-kto-to-co` | grammar | Relative clauses with kto and čo after ten and to (the one who, what), relative kde, kam, kedy and aký, and the paired frames tak ... ako and taký ... že | `relative-ktory-co`, `indefinite-negative-pronouns` | MSJ [I] |
+| `causative-dat-nechat` | grammar | dať and nechať with an infinitive for having something done or letting it happen (dať si opraviť, nechať čakať) | `modals-and-infinitive`, `reflexive-sa-si` | MSJ [I] |
+| `spelling-s-z-and-voicing` | grammar | Writing by word family, not by sound: devoiced and assimilated consonants (written d, said t), the prepositions s and so with the instrumental against z and zo with the genitive, often said alike, and the prefixes s-, z- and vz- | `consonant-clusters-and-voicing`, `locative-instrumental-full` | PSP [I] |
 | `work-and-study-vocab` | vocabulary | Workplaces, contracts, applications and the education system | `jobs-vocab` | CEFR (shared id) |
 | `technology-internet-vocab` | vocabulary | Devices, apps and online life, with the Slovak terms and the English loans used beside them | `everyday-vocab` | CEFR (shared id) |
 | `housing-vocab` | vocabulary | Renting, neighbours, repairs and utilities | `home-vocab` | CEFR (shared id) |
@@ -316,11 +360,11 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (28)**
+**Concepts (29)**
 - Grammar (7): `adverbial-participles`, `adjectival-participles`, `past-conditional`, `concessive-clauses`, `nominal-style-and-passive`, `clitic-cluster-order`, `iterative-verbs`.
 - Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `regional-lexical-variation`.
 - Pronunciation (2): `emphatic-stress-and-focus`, `reading-aloud-standard`.
-- Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
+- Phrasing (11): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`, `attitude-particles`.
 - Register (2): `professional-writing-register`, `media-register`.
 
 | Id | Category | What it covers | Prerequisites | Source |
@@ -351,6 +395,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `relaying-detailed-arguments` | phrasing | Passing on the arguments of a complex text in your own field | `summarising-a-short-text`, `indirect-speech-and-ci` | CEFR (shared id) |
 | `structuring-an-argument` | phrasing | Introducing, developing and concluding an argument for or against | `argument-connectors` | CEFR (shared id) |
 | `verb-noun-collocations` | phrasing | Which verb goes with which noun (make a decision, pay attention) where Slovak differs from the learner's language | `common-verbs` | CEFR (shared id) |
+| `attitude-particles` | phrasing | predsa, hádam, azda, vari, snáď, sotva and the emphatic -že (poďže, dajže): the attitude each adds, its register and its region | `everyday-particles`, `spoken-fillers` | spoken-usage note [I] |
 | `professional-writing-register` | register | Emails, reports and formal letters: openings, closings, titles and impersonal phrasing | `formal-register` | CEFR (shared id) |
 | `media-register` | register | The standard of news anchors against the looser speech of talk shows, sport and portals | `news-and-media-vocab` | spoken-usage note [I] |
 
@@ -593,7 +638,7 @@ prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/sk.md`. The bundle is loaded by language code
 (`lingala-pilot.md` §2.1).
 
-### A1 (58 concepts)
+### A1 (59 concepts)
 
 ```concepts
 noun-gender-and-animacy | Three genders and animacy | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Masculine (mostly a consonant), feminine (mostly -a) and neuter (-o, -e, -ie, -a); masculine nouns are animate or inanimate, which changes the object form and the plural
@@ -647,6 +692,7 @@ first-syllable-stress | Stress on the first syllable | pronunciation | A1 | - | 
 high-frequency-spoken-forms | How the commonest words are said | pronunciation | A1 | byt-present, yes-no-questions | cando.a1.listening, cando.a1.phonology | The forms natives use all the time: hej and no for yes, jj in chat, čau and ahoj, vďaka, dobre, the swallowed sounds of fast speech, recognised from day one
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | letters-and-diacritics | cando.a1.writing, cando.a1.phonology | Letter names including the letters with diacritics, and the symbols needed for an email address
 question-intonation | Question intonation | pronunciation | A1 | yes-no-questions | cando.a1.phonology, cando.a1.interaction | Intonation alone turns a statement into a yes/no question
+typing-slovak-diacritics | Typing Slovak letters | pronunciation | A1 | letters-and-diacritics | cando.a1.writing, cando.a1.online | Typing á, ä, č, ď, é, í, ĺ, ľ, ň, ó, ô, ŕ, š, ť, ú, ý and ž on phone and computer keyboards (long-press, the Slovak layout, dead keys for the acute and the háček), and why text without diacritics is read but never written
 introducing-yourself | Introducing yourself | phrasing | A1 | byt-present, reflexive-sa-si, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name (with the fixed chunk for my name is), where you are from, where you live, age, job and languages, and asking the same of others
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | liking-mat-rad-pacit-sa | cando.a1.speaking, cando.a1.online | Saying what you like, love or dislike, and agreeing with aj ja and ani ja
 everyday-transactions | Shops, cafés and markets | phrasing | A1 | numbers-and-noun-forms, modals-and-infinitive, tykanie-and-vykanie | cando.a1.interaction, cando.a1.listening | Ordering, asking prices and paying, with the formulas natives use (prosím si, nech sa páči, zaplatím)
@@ -656,7 +702,7 @@ greetings-politeness | Greetings and leave-takings | register | A1 | - | cando.a
 tykanie-and-vykanie | ty and vy | register | A1 | personal-pronouns-and-drop, greetings-politeness | cando.a1.interaction, cando.a1.writing | ty for friends, family, children and peers; vy for strangers, older people and service, with a capital V in letters and messages to one person
 ```
 
-### A2 (39 concepts)
+### A2 (52 concepts)
 
 ```concepts
 past-tense-full | The past tense in full | grammar | A2 | past-tense-l-participle | cando.a2.grammar, cando.a2.speaking | l-participles of all verb types, the plural agreement, and word order of som and sa in questions and negatives
@@ -669,15 +715,26 @@ locative-instrumental-full | Locative and instrumental in full | grammar | A2 | 
 pronoun-case-forms | Pronouns in every case | grammar | A2 | dative-case, genitive-case | cando.a2.grammar, cando.a2.speaking | Long and short forms (mňa and ma, mne and mi, jeho, ho and neho), when each is used, and the n- forms after prepositions
 plural-and-virile-forms | Plurals and the plural for men | grammar | A2 | noun-gender-and-animacy, adjective-agreement | cando.a2.grammar | Nominative plurals, and the separate plural for groups of men or mixed groups (dobrí chlapi) against all other nouns (dobré ženy, dobré mestá)
 adjective-declension | Adjectives in every case | grammar | A2 | adjective-agreement, genitive-case, dative-case | cando.a2.grammar, cando.a2.writing | Adjective endings in all cases, hard and soft, and the possessive adjectives in -ov and -in (otcov, mamin)
-comparative-superlative | Comparing | grammar | A2 | adjective-agreement | cando.a2.grammar, cando.a2.speaking | Comparatives in -ší and -ejší, the irregulars (lepší, horší, väčší, menší), naj- for the superlative and ako or než for than
+comparative-superlative | Comparing | grammar | A2 | adjective-agreement | cando.a2.grammar, cando.a2.speaking | Comparatives in -ší and -ejší, the irregulars (lepší, horší, väčší, menší), naj- for the superlative, ako or než for than, and equality with taký ... ako, rovnako ... ako and rovnaký ako
 numerals-and-case | Numbers and case | grammar | A2 | numbers-and-noun-forms, genitive-case | cando.a2.grammar, cando.a2.listening | The full rule behind the price chunks, dvaja, traja and štyria for men, and the verb agreement after numbers
 conditional-polite | Polite wishes with by | grammar | A2 | past-tense-full, clitic-second-position | cando.a2.interaction, cando.a2.grammar | I would like, could you: the l-participle with by and the person forms (by som, by si), placed second
 relative-ktory-co | ktorý and čo in relative clauses | grammar | A2 | adjective-agreement | cando.a2.grammar, cando.a2.writing | ktorý agreeing with the noun it refers to, and invariable čo, frequent in speech
 subordinators | že, lebo, keď, ak, kým | grammar | A2 | conjunctions-a-ale-alebo | cando.a2.writing, cando.a2.grammar | Linking clauses with that, because (lebo and pretože), when, if and while, with a comma before each
 reflexive-svoj | svoj | grammar | A2 | possessives | cando.a2.grammar | svoj for possession by the subject of the clause in any person
 imperative-full | Commands in full | grammar | A2 | imperative-basic, verbal-aspect-pairs | cando.a2.interaction, cando.a2.grammar | First person plural commands (let's go), and negative commands, usually with the imperfective verb
-time-expressions | Time expressions | grammar | A2 | genitive-case | cando.a2.grammar, cando.a2.speaking | pred with the instrumental for ago, o with the accusative for in (time), za for within, od ... do, cez and počas
+time-expressions | Time expressions | grammar | A2 | genitive-case | cando.a2.grammar, cando.a2.speaking | pred with the instrumental for ago, o with the accusative for in (time), za for within, od ... do, cez and počas, duration in the accusative (celý deň), and frequency words (často, vždy, nikdy, každý deň, raz za týždeň)
 prefixed-motion-verbs | Coming, going in and going out | grammar | A2 | verbal-aspect-pairs, motion-to-places | cando.a2.grammar, cando.a2.vocabulary | ísť and chodiť, and the prefixed family (prísť, odísť, vojsť, vyjsť, prejsť) with their present forms
+noun-declension-patterns | The model nouns | grammar | A2 | genitive-case, dative-case, locative-instrumental-full | cando.a2.grammar, cando.a2.writing | The declension patterns taught through model nouns (chlap, hrdina, dub, stroj; žena, ulica, dlaň, kosť; mesto, srdce, vysvedčenie, dievča), and how to choose a noun's pattern from its gender, animacy and ending
+stem-alternations-and-mobile-vowels | Changing stems | grammar | A2 | noun-declension-patterns | cando.a2.grammar, cando.a2.vocabulary | Vowels that drop or appear in declension (pes and psa, deň and dňa), the lengthened genitive plural (žien, miest, matiek), and consonant changes before endings (k to c, h to z, ch to s in the plural for men; k to č in verb stems)
+names-and-surnames | Names and surnames | grammar | A2 | noun-declension-patterns | cando.a2.grammar, cando.a2.interaction | First names and surnames in every case, women's surnames in -ová and adjectival surnames in -ský and -ská, and family names in the plural (Novákovci)
+reflexive-pronoun-seba-and-reciprocals | seba, sebe, sebou; each other | grammar | A2 | reflexive-sa-si, pronoun-case-forms | cando.a2.grammar | The full reflexive pronoun (seba, sebe, sebou) after prepositions and for emphasis, beside the short sa and si; reciprocal meaning with sa and navzájom or jeden druhého
+tag-questions | Tag questions | grammar | A2 | yes-no-questions | cando.a2.interaction, cando.a2.listening | Checking and seeking agreement with však?, nie?, že? and či nie? at the end of a statement, and recognising či at the start of a direct question in speech
+should-mal-by-and-treba | Should and need | grammar | A2 | conditional-polite, modals-and-infinitive | cando.a2.grammar, cando.a2.speaking | mal by (should) agreeing with the subject, treba and netreba with an infinitive, potrebovať, and dá sa for it can be done
+adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | adjective-agreement, comparative-superlative | cando.a2.grammar, cando.a2.speaking | Adverbs in -o, -e and -y (rýchlo, dobre, slovensky), po slovensky for in Slovak, and the comparative and superlative of adverbs (lepšie, viac, menej, najviac)
+quantifiers-and-genitive | Much, many, a few | grammar | A2 | genitive-case | cando.a2.grammar, cando.a2.speaking | veľa, málo, trochu, pár, niekoľko, koľko and dosť with the genitive, and the neuter singular verb after them in the past
+location-vs-direction | Where and where to: two-way prepositions | grammar | A2 | locative-instrumental-full, motion-to-places | cando.a2.grammar, cando.a2.listening | na, pod, nad, pred, za and medzi with the accusative for direction and with the locative or instrumental for position, paired with kam and kde
+focus-particles | aj, len, až, už, ešte | grammar | A2 | negation-ne | cando.a2.grammar, cando.a2.listening | Focus words and their scope: aj and ani (also, not even), len and iba (only), až (not until, as many as), už and ešte (already, still, not yet), práve and hlavne
+capitals-and-commas | Capitals and commas | grammar | A2 | subordinators, days-months-seasons | cando.a2.writing | Capitals for names and for nationality nouns but not for adjectives or languages (Slovák against slovenský, slovenčina), the comma before every subordinate clause and before ale, and no comma before a, alebo and aj in simple joining
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-and-noun-forms | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, sizes, prices, payment, receipts and returns
 travel-transport-vocab | Travel and transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary, cando.a2.interaction | Trains, buses, trams, tickets, stations, accommodation and the mountains
 health-vocab | Health | vocabulary | A2 | body-vocab, dative-experiencer | cando.a2.vocabulary | Symptoms (my head hurts), the doctor and the pharmacy
@@ -686,6 +743,8 @@ leisure-sports-vocab | Free time and sport | vocabulary | A2 | likes-and-dislike
 describing-people | Describing people | vocabulary | A2 | common-adjectives | cando.a2.vocabulary, cando.a2.speaking | Appearance and character
 feelings-vocab | Feelings | vocabulary | A2 | dative-experiencer | cando.a2.vocabulary | Emotions with adjectives and the dative pattern
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | weather-vocab | cando.a2.vocabulary | Mountains (the Tatras), forests, rivers, caves and animals
+diminutives | Diminutives and pet names | vocabulary | A2 | noun-gender-and-animacy, family-vocab | cando.a2.vocabulary, cando.a2.listening | Diminutive suffixes (-ík, -ček, -ka, -ko, -čko and the doubled forms), the tenderness or irony they add, and short and pet forms of first names, heard constantly in speech
+holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary, cando.a2.reading | Christmas Eve and Christmas, Easter and its Monday customs, name days (meniny), All Saints' Day, the state holidays, and the greeting that goes with each
 vowel-length-contrasts | Hearing length | pronunciation | A2 | vowel-length | cando.a2.listening, cando.a2.phonology | Telling long from short vowels in endings, where length can be the only clue to case or number
 consonant-clusters-and-voicing | Clusters and voicing | pronunciation | A2 | syllabic-r-l, soft-consonants | cando.a2.phonology | Consonant clusters, final devoicing, voicing assimilation (written v said like a short u in some positions) and the voiced pronunciation across words in Slovak speech
 dz-dz-and-ch | dz, dž and ch | pronunciation | A2 | letters-and-diacritics | cando.a2.phonology, cando.a2.reading | The single sounds written with two letters, and ch as one letter in alphabetical order
@@ -700,7 +759,7 @@ informal-messages | Informal messages | register | A2 | greetings-politeness, ty
 titles-and-address | Titles and address | register | A2 | tykanie-and-vykanie | cando.a2.interaction, cando.a2.writing | pán and pani with a surname or a title (pán doktor, pani učiteľka), academic titles on letters and doors, and first names with vy at work
 ```
 
-### B1 (38 concepts)
+### B1 (46 concepts)
 
 ```concepts
 conditional-full | Conditions, real and unreal | grammar | B1 | conditional-polite | cando.b1.grammar, cando.b1.speaking | ak for real conditions, keby for unreal ones (if I had time), with by in the main clause
@@ -718,6 +777,14 @@ verb-government | Which case a verb takes | grammar | B1 | dative-case, genitive
 ordinals-and-dates | Ordinals and dates | grammar | B1 | numerals-and-case, days-months-seasons | cando.b1.reading, cando.b1.writing | Ordinal numbers, dates in the genitive (the first of January), and the full stop after an ordinal written in figures
 i-y-spelling | i or y: the vybrané slová | grammar | B1 | letters-and-diacritics, plural-and-virile-forms | cando.b1.writing | Spelling i or y after b, m, p, r, s, v, z and l, which sound the same: the listed words and their families, and the endings that depend on gender
 numeral-groups | Numbers for people and pairs | grammar | B1 | numerals-and-case | cando.b1.grammar, cando.b1.listening | The forms for groups of men (dvaja, piati), the genitive after five men (piati or päť mužov), and the collective dvoje and troje for children and pairs
+secondary-imperfectives | Prefixed verbs made imperfective | grammar | B1 | prefixed-verbs-meaning | cando.b1.grammar, cando.b1.vocabulary | Turning a prefixed perfective back into an imperfective with -ovať, -ávať, -ievať or -ať (prepísať and prepisovať), and the aspect triplets this creates
+determinate-motion-verbs | Carrying, driving, flying, running | grammar | B1 | prefixed-motion-verbs | cando.b1.grammar, cando.b1.speaking | The pairs for one trip in one direction against repeated or round trips (niesť and nosiť, viesť and vodiť, viezť and voziť, letieť and lietať, bežať and behať), and their prefixed forms
+nech-and-wishes | nech, kiež and wishes | grammar | B1 | imperative-full, conditional-polite | cando.b1.grammar, cando.b1.speaking | nech with the present for third-person commands and permission (let him, let it), set wishes with nech, and kiež and kiežby for wishes
+epistemic-modality-and-vraj | Must be, might be, reportedly | grammar | B1 | should-mal-by-and-treba | cando.b1.grammar, cando.b1.listening | musieť and môcť for conclusions (it must be, it may be), asi, možno, určite and isto for certainty, and vraj and údajne for passing on what others say
+time-clauses | Before, after, until, since | grammar | B1 | subordinators | cando.b1.grammar, cando.b1.writing | Time clauses with kým and kým nie (while, until), až, odkedy, predtým ako, potom ako, len čo and keď, and the aspect chosen inside them
+correlatives-ten-kto-to-co | The one who, what, where | grammar | B1 | relative-ktory-co, indefinite-negative-pronouns | cando.b1.grammar, cando.b1.writing | Relative clauses with kto and čo after ten and to (the one who, what), relative kde, kam, kedy and aký, and the paired frames tak ... ako and taký ... že
+causative-dat-nechat | Having something done | grammar | B1 | modals-and-infinitive, reflexive-sa-si | cando.b1.grammar, cando.b1.interaction | dať and nechať with an infinitive for having something done or letting it happen (dať si opraviť, nechať čakať)
+spelling-s-z-and-voicing | Spelling against sound: s, z and voicing | grammar | B1 | consonant-clusters-and-voicing, locative-instrumental-full | cando.b1.writing, cando.b1.grammar | Writing by word family, not by sound: devoiced and assimilated consonants (written d, said t), the prepositions s and so with the instrumental against z and zo with the genitive, often said alike, and the prefixes s-, z- and vz-
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Workplaces, contracts, applications and the education system
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps and online life, with the Slovak terms and the English loans used beside them
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, neighbours, repairs and utilities
@@ -743,7 +810,7 @@ spoken-vs-standard | Standard Slovak and everyday speech | register | B1 | high-
 czech-in-slovak-life | Czech in Slovak life | register | B1 | everyday-slang-and-loans | cando.b1.listening, cando.b1.mediation | Most Slovaks understand Czech and hear it daily in film, TV, music and online; recognising common Czech words and forms, and knowing that Czech-influenced words (bohemisms) are frequent in speech but avoided in standard writing
 ```
 
-### B2 (28 concepts)
+### B2 (29 concepts)
 
 ```concepts
 adverbial-participles | Adverbial participles | grammar | B2 | present-conjugation-types, past-tense-full | cando.b2.reading, cando.b2.writing | The present form in -úc, -iac and the past form in -vši, mainly in writing and news
@@ -772,6 +839,7 @@ reformulating | Reformulating | phrasing | B2 | checking-understanding | cando.b
 relaying-detailed-arguments | Relaying detailed arguments | phrasing | B2 | summarising-a-short-text, indirect-speech-and-ci | cando.b2.mediation | Passing on the arguments of a complex text in your own field
 structuring-an-argument | Structuring an argument | phrasing | B2 | argument-connectors | cando.b2.writing | Introducing, developing and concluding an argument for or against
 verb-noun-collocations | Verb and noun collocations | phrasing | B2 | common-verbs | cando.b2.vocabulary, cando.b2.writing | Which verb goes with which noun (make a decision, pay attention) where Slovak differs from the learner's language
+attitude-particles | Attitude particles | phrasing | B2 | everyday-particles, spoken-fillers | cando.b2.interaction, cando.b2.listening | predsa, hádam, azda, vari, snáď, sotva and the emphatic -že (poďže, dajže): the attitude each adds, its register and its region
 professional-writing-register | Professional writing | register | B2 | formal-register | cando.b2.writing | Emails, reports and formal letters: openings, closings, titles and impersonal phrasing
 media-register | The register of the media | register | B2 | news-and-media-vocab | cando.b2.listening, cando.b2.reading | The standard of news anchors against the looser speech of talk shows, sport and portals
 ```

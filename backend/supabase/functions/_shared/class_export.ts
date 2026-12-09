@@ -79,7 +79,7 @@ function sameScope(left: ClassExportScope, right: ClassExportScope): boolean {
 function sameAuthority(left: ClassExportAuthority, right: ClassExportAuthority): boolean {
   return left.accountId === right.accountId && left.schoolId === right.schoolId && left.classId === right.classId &&
     left.targetLanguage === right.targetLanguage && left.mode === right.mode && sameScope(left.scope, right.scope) &&
-    left.grantId === right.grantId && left.mediaGrantId === right.mediaGrantId;
+    left.grantId === right.grantId && left.mediaGrantId === right.mediaGrantId && left.scopeRevision === right.scopeRevision;
 }
 
 function sameBinding(left: ClassExportBinding, right: ClassExportBinding): boolean {
@@ -259,7 +259,7 @@ export class ClassExportService {
     return (await this.transition(job, { state: "ready" })).state;
   }
 
-  private async ownedJob(session: ClassExportSession, jobId: string, action: "download" | "delete"): Promise<ClassExportJob> {
+  private async ownedJob(session: ClassExportSession, jobId: string, action: ClassExportAccess): Promise<ClassExportJob> {
     const job = await this.ports.jobs.get(jobId);
     if (!job) throw new ClassExportError("forbidden");
     if (job.binding.accountId !== session.accountId || job.binding.classId !== session.classId) {
@@ -267,6 +267,23 @@ export class ClassExportService {
       throw new ClassExportError("forbidden");
     }
     return job;
+  }
+
+  async status(session: ClassExportSession, jobId: string): Promise<{ id: string; state: ClassExportJob["state"]; expiresAt: string }> {
+    const job = await this.ownedJob(session, jobId, "status");
+    await this.authorizeJob(job, "status", session);
+    return { id: job.id, state: this.isExpired(job) && job.state === "ready" ? "expired" : job.state, expiresAt: job.expiresAt };
+  }
+
+  // The authenticated worker call makes the original actor's live session available to the audited dataset.
+  async runFor(session: ClassExportSession, jobId: string): Promise<ClassExportJob["state"] | null> {
+    const job = await this.ownedJob(session, jobId, "generate");
+    if (!await this.ports.reauthenticate(session)) {
+      await this.audit(job.binding, "generate", session.accountId, job.id, false);
+      throw new ClassExportError("forbidden");
+    }
+    if (job.state !== "queued") await this.authorizeJob(job, "generate", session);
+    return await this.run(job.id);
   }
 
   async download(session: ClassExportSession, jobId: string): Promise<Response> {

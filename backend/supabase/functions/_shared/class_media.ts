@@ -11,6 +11,7 @@ const formats = {
   photo: { contentType: "image/png", maxBytes: 4 * 1_024 * 1_024 },
   video: { contentType: "video/mp4", maxBytes: 12 * 1_024 * 1_024 },
 } as const;
+export const CLASS_MEDIA_MAX_UPLOAD_BYTES = formats.video.maxBytes;
 const maxVideoMs = 30_000;
 const expiresInMs = 60 * 60 * 1_000;
 const variants = ["display", "playback", "preview", "captions"] as const;
@@ -42,6 +43,7 @@ type PrivateAsset = {
 export interface ClassMediaReservation extends ClassMediaScope {
   mediaId: string;
   accountId: string;
+  grantId: string;
   orgId: string;
   language: string;
   kind: ClassMediaKind;
@@ -52,6 +54,7 @@ export interface ClassMediaReservation extends ClassMediaScope {
   state: ClassMediaState;
   sourceSha256?: string;
   originalRemoved?: boolean;
+  revokedAt?: number;
   publication?: {
     scanId: string;
     durationMs?: number;
@@ -63,6 +66,7 @@ export interface ClassMediaTransaction {
   readonly row: ClassMediaReservation | null;
   save(row: ClassMediaReservation): Promise<void>;
   remove(): Promise<void>;
+  retainObjects?(): Promise<boolean>;
 }
 
 export interface ClassMediaRepository {
@@ -74,7 +78,7 @@ export interface ClassMediaRepository {
 }
 
 type ScopedMedia = ClassMediaScope & { mediaId: string; accountId: string; kind: ClassMediaKind };
-type BoundMedia = ScopedMedia & { orgId: string; language: string };
+type BoundMedia = ScopedMedia & { orgId: string; language: string; grantId: string };
 
 export type ClassMediaOrigin = {
   mayContribute: boolean;
@@ -83,11 +87,12 @@ export type ClassMediaOrigin = {
   approved: boolean;
   orgId: string;
   language: string;
+  grantId: string;
 };
 
 export interface ClassMediaAuthorization {
   origin(media: ScopedMedia, tx?: ClassMediaTransaction): Promise<ClassMediaOrigin | null>;
-  mayView(viewerId: string, media: BoundMedia): Promise<boolean>;
+  mayView(viewerId: string, media: BoundMedia, tx?: ClassMediaTransaction): Promise<boolean>;
 }
 
 export interface ClassMediaStorage {
@@ -147,7 +152,7 @@ export async function classMediaSha256(bytes: Uint8Array): Promise<string> {
 }
 
 function hasScope(row: ClassMediaReservation | null, scope: ClassMediaScope): row is ClassMediaReservation {
-  return !!row && row.classId === scope.classId && row.threadId === scope.threadId;
+  return !!row && row.revokedAt === undefined && row.classId === scope.classId && row.threadId === scope.threadId;
 }
 
 function plainText(value: string, limit: number): boolean {
@@ -187,7 +192,7 @@ function mediaScope({ classId, threadId, mediaId, accountId, kind }: ScopedMedia
 }
 
 function mediaOrigin(row: ClassMediaReservation): BoundMedia {
-  return { ...mediaScope(row), orgId: row.orgId, language: row.language };
+  return { ...mediaScope(row), orgId: row.orgId, language: row.language, grantId: row.grantId };
 }
 
 function reference(row: ClassMediaReservation): ClassMediaAttachment {
@@ -218,17 +223,17 @@ export class ClassMediaService {
     if (!gate || gate.mayContribute !== true || gate.typeEnabled !== true || (gate.mode !== "direct" && gate.mode !== "approval")) {
       return null;
     }
-    return plainText(gate.orgId, 128) && plainText(gate.language, 128) ? gate : null;
+    return plainText(gate.orgId, 128) && plainText(gate.language, 128) && plainText(gate.grantId, 128) ? gate : null;
   }
 
   private async boundOrigin(row: ClassMediaReservation, tx?: ClassMediaTransaction) {
     const gate = await this.origin(row, tx);
-    return gate && gate.orgId === row.orgId && gate.language === row.language ? gate : null;
+    return gate && gate.orgId === row.orgId && gate.language === row.language && gate.grantId === row.grantId ? gate : null;
   }
 
-  private async mayView(viewerId: string, row: ClassMediaReservation): Promise<boolean> {
-    if (!viewerId || !await this.boundOrigin(row)) return false;
-    return await this.deps.authorization?.mayView(viewerId, mediaOrigin(row)).catch(() => false) === true;
+  private async mayView(viewerId: string, row: ClassMediaReservation, tx: ClassMediaTransaction): Promise<boolean> {
+    if (!viewerId || !await this.boundOrigin(row, tx)) return false;
+    return await this.deps.authorization?.mayView(viewerId, mediaOrigin(row), tx).catch(() => false) === true;
   }
 
   private async scan(row: ClassMediaReservation, scanId: string): Promise<ScanOutcome> {
@@ -261,6 +266,7 @@ export class ClassMediaService {
       ...origin,
       orgId: gate.orgId,
       language: gate.language,
+      grantId: gate.grantId,
       byteLength: input.byteLength,
       description: input.description.trim(),
       captions: captions.map(({ endMs, startMs, text }) => ({ endMs, startMs, text: text.trim() })),
@@ -271,12 +277,19 @@ export class ClassMediaService {
     return { status: "reserved", mediaId: row.mediaId, expiresAt: row.expiresAt };
   }
 
-  async upload(accountId: string, scope: ClassMediaScope, mediaId: string, bytes: Uint8Array): Promise<Uploaded | Failure> {
+  async upload(
+    accountId: string,
+    scope: ClassMediaScope,
+    mediaId: string,
+    bytes: Uint8Array,
+    contentType?: string,
+  ): Promise<Uploaded | Failure> {
     if (!accountId || !validId(mediaId)) return denied();
     return await this.deps.repository.transact(mediaId, async (tx) => {
       const row = tx.row;
       if (!hasScope(row, scope) || row.accountId !== accountId || !await this.boundOrigin(row, tx)) return denied();
       if (row.state !== "reserved" || this.now() >= row.expiresAt) return { status: "conflict" };
+      if (contentType !== undefined && contentType !== formats[row.kind].contentType) return { status: "unsupported" };
       if (bytes.length !== row.byteLength || sourceDuration(row, bytes) === null) return { status: "invalid" };
       const sha256 = await classMediaSha256(bytes);
       if (row.sourceSha256) return row.sourceSha256 === sha256 ? { status: "uploaded", sha256 } : { status: "conflict" };
@@ -384,22 +397,24 @@ export class ClassMediaService {
 
   async attachment(viewerId: string, scope: ClassMediaScope, mediaId: string): Promise<Ready | Failure> {
     if (!viewerId || !validId(mediaId)) return denied();
-    return await this.deps.repository.transact(mediaId, async ({ row }) => {
-      if (!hasScope(row, scope) || row.state !== "ready" || !row.publication || !await this.mayView(viewerId, row)) return denied();
-      if (await this.scan(row, row.publication.scanId) !== "clear" || !await this.mayView(viewerId, row)) return denied();
+    return await this.deps.repository.transact(mediaId, async (tx) => {
+      const { row } = tx;
+      if (!hasScope(row, scope) || row.state !== "ready" || !row.publication || !await this.mayView(viewerId, row, tx)) return denied();
+      if (await this.scan(row, row.publication.scanId) !== "clear" || !await this.mayView(viewerId, row, tx)) return denied();
       return { status: "ready", attachment: reference(row) };
     });
   }
 
   async deliver(viewerId: string, scope: ClassMediaScope, mediaId: string, variant: ClassMediaVariant): Promise<Delivered | Failure> {
     if (!viewerId || !validId(mediaId) || !variants.includes(variant)) return denied();
-    return await this.deps.repository.transact(mediaId, async ({ row }) => {
-      if (!hasScope(row, scope) || row.state !== "ready" || !row.publication || !await this.mayView(viewerId, row)) return denied();
+    return await this.deps.repository.transact(mediaId, async (tx) => {
+      const { row } = tx;
+      if (!hasScope(row, scope) || row.state !== "ready" || !row.publication || !await this.mayView(viewerId, row, tx)) return denied();
       const asset = row.publication.assets[variant];
-      if (!asset || await this.scan(row, row.publication.scanId) !== "clear" || !await this.mayView(viewerId, row)) return denied();
+      if (!asset || await this.scan(row, row.publication.scanId) !== "clear" || !await this.mayView(viewerId, row, tx)) return denied();
       const bytes = await this.deps.storage.get(key(mediaId, variant), asset.byteLength);
       if (!bytes || bytes.length !== asset.byteLength || await classMediaSha256(bytes) !== asset.sha256) return denied();
-      if (!await this.mayView(viewerId, row)) return denied();
+      if (await this.scan(row, row.publication.scanId) !== "clear" || !await this.mayView(viewerId, row, tx)) return denied();
       return { status: "delivered", bytes, contentType: asset.contentType };
     });
   }
@@ -408,6 +423,7 @@ export class ClassMediaService {
     await this.deps.repository.transact(mediaId, async (tx) => {
       const row = tx.row;
       if (!row || row.state === "reserved" || row.originalRemoved) return;
+      if (await tx.retainObjects?.()) return;
       const privateKeys = [key(mediaId, "source")];
       if (row.state === "rejected") privateKeys.push(...variants.map((variant) => key(mediaId, variant)));
       await this.deps.storage.remove(privateKeys);
@@ -425,7 +441,8 @@ export class ClassMediaService {
       try {
         const cleared = await this.deps.repository.transact(mediaId, async (tx) => {
           const row = tx.row;
-          if (!row || row.state === "ready" || row.expiresAt > this.now()) return false;
+          if (!row || (row.revokedAt === undefined && (row.state === "ready" || row.expiresAt > this.now()))) return false;
+          if (await tx.retainObjects?.()) return false;
           await this.deps.storage.remove([key(mediaId, "source"), ...variants.map((variant) => key(mediaId, variant))]);
           await tx.remove();
           return true;

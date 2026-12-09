@@ -5,6 +5,7 @@ import {
   type DiscussionPolicy,
   type DiscussionPost,
 } from "../_shared/class_discussion.ts";
+import type { ClassMediaSchoolProcessor } from "../_shared/class_media.ts";
 import {
   type ClassModerationCheck,
   type ClassModerationReport,
@@ -14,6 +15,8 @@ import {
   requiredClassModerationChecks,
 } from "../_shared/class_moderation.ts";
 import { adminClient, callerUserId, requireSecret } from "../_shared/runtime.ts";
+import { readyClassMediaForDiscussion } from "../class-media/authorization.ts";
+import { revokeClassMediaForPost } from "../class-media/repository.ts";
 import { createClassModerationHandler, moderationUuid } from "./handler.ts";
 
 type Transaction = postgres.TransactionSql;
@@ -47,20 +50,12 @@ interface PostRow {
   hold: ClassModerationRow["hold"];
 }
 
-export interface ModerationMediaScope {
-  classId: string;
-  orgId: string;
-  postId: string;
-  mediaId: string;
-}
-
 export interface ClassModerationRuntime {
   databaseUrl?: string;
   scanner?: FirstPartyClassScanner;
   allowDirect?: boolean;
-  /** Prefer the authenticated private-media repository. Missing readiness or cleanup fails closed. */
-  mediaAvailable?(tx: Transaction, scope: ModerationMediaScope): Promise<boolean>;
-  scheduleMediaCleanup?(tx: Transaction, scope: ModerationMediaScope): Promise<void>;
+  /** Media stays unavailable unless an approved school-side checker verifies the stored receipt. */
+  mediaSchool?: Pick<ClassMediaSchoolProcessor, "check">;
 }
 
 function hasVerifiedAssurance(req: Request, verifiedId: string): boolean {
@@ -191,7 +186,6 @@ function moderatorTx(
   const controls = { ...DEFAULT_DISCUSSION_POLICY, ...scope.policy };
   const canRead = !!grant &&
     (!controls.closed || controls.closedRead === "members" || (controls.closedRead === "teachers" && role !== "student"));
-  const postMediaScope = (postId: string, mediaId: string) => ({ classId, orgId, postId, mediaId });
   return {
     grant: { accountId, classId, memberId: accountId, role, canRead, canExport: false, canRetain: !grant },
     policy: {
@@ -224,10 +218,10 @@ function moderatorTx(
         }
         parent = root.payload;
       }
-      if (post.media && await options.mediaAvailable?.(tx, postMediaScope(post.id, post.media.id)) !== true) return false;
+      if (post.media && !await readyClassMediaForDiscussion(tx, post, options.mediaSchool)) return false;
       if (post.itemId) return false; // No server-owned item resolver is wired to this runtime.
       const limits = {
-        allowedMedia: { text: true, photo: !!options.mediaAvailable, video: !!options.mediaAvailable },
+        allowedMedia: { text: true, photo: !!options.mediaSchool, video: !!options.mediaSchool },
         studentPosting: options.allowDirect === true ? "direct" as const : "approval" as const,
       };
       const error = discussionContributionError(
@@ -240,7 +234,9 @@ function moderatorTx(
       return error === null;
     },
     async mediaAvailable(row) {
-      return row.media !== null && await options.mediaAvailable?.(tx, postMediaScope(row.id, row.media.id)) === true;
+      if (!row.media || !options.mediaSchool) return false;
+      const [stored] = await posts(tx, scope, row.id);
+      return !!stored && await readyClassMediaForDiscussion(tx, stored.payload, options.mediaSchool);
     },
     async isStudent(memberId) {
       if (!moderationUuid(memberId)) return false;
@@ -272,8 +268,9 @@ function moderatorTx(
     },
     async deleteDerivatives(postId, media) {
       if (!media) return;
-      if (!options.scheduleMediaCleanup) throw new Error("Private media cleanup is unavailable");
-      await options.scheduleMediaCleanup(tx, postMediaScope(postId, media.id));
+      if (!await revokeClassMediaForPost(tx, { classId, orgId, postId, mediaId: media.id })) {
+        throw new Error("Private media cleanup scope changed");
+      }
     },
   };
 }

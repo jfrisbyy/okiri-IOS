@@ -117,6 +117,7 @@ const classA = crypto.randomUUID();
 const classB = crypto.randomUUID();
 const prompt = "Synthetic classroom prompt";
 const reply = "Synthetic classroom reply";
+const classAItemId = "synthetic-class-a-item";
 
 try {
   const teacher = await createActor("teacher", true);
@@ -144,9 +145,16 @@ try {
       values (${classId}, ${actorId}, ${role}, ${age})`;
   }
 
-  // Only the two exact synthetic strings are cleared by this fixture. The deployed entry has no scanner bound.
+  // Only the exact synthetic strings and class A item are cleared by this fixture.
+  let itemApproved = true;
   const endpoint = createDiscussionEndpoint({
     allowDirect: true,
+    approvedItem: (_tx, post) =>
+      Promise.resolve(
+        itemApproved && post.itemId === classAItemId &&
+          post.classId === classA &&
+          post.orgId === org && post.authorId === aStudent.id,
+      ),
     scanner: {
       checkText: (_classId, text) =>
         Promise.resolve(
@@ -252,6 +260,35 @@ try {
       rows: 1,
     });
 
+    const reaction = { postId: replyId, reaction: "thanks" };
+    equal(
+      (await withoutScanner(aStudent.token, classB, "react", reaction)).status,
+      404,
+    );
+    equal(
+      (await withoutScanner(bStudent.token, classA, "react", reaction)).status,
+      404,
+    );
+    const reacted = await withoutScanner(
+      aStudent.token,
+      classA,
+      "react",
+      reaction,
+    );
+    equal(reacted.status, 200);
+    deepStrictEqual(
+      await withoutScanner(aStudent.token, classA, "react", reaction),
+      reacted,
+    );
+    const reactions =
+      await sql`select class_id, author_id, post_id, reaction from school.discussion_reactions where post_id = ${replyId}`;
+    deepStrictEqual(reactions.map((entry) => ({ ...entry })), [{
+      class_id: classA,
+      author_id: aStudent.id,
+      post_id: replyId,
+      reaction: "thanks",
+    }]);
+
     const pending = await withoutScanner(aStudent.token, classA, "compose", {
       kind: "reply",
       text: reply,
@@ -266,6 +303,15 @@ try {
       withoutScanner(teacher.token, classA, "controls", { policy });
     equal((await controls({ studentPosting: "off" })).status, 200);
     equal((await submitPending()).body.error, "student_posting_off");
+    equal(
+      (await withoutScanner(aStudent.token, classA, "react", reaction)).body
+        .error,
+      "student_posting_off",
+    );
+    equal(
+      (await withoutScanner(aStudent.token, classA, "list")).body.posts.length,
+      2,
+    );
     equal((await controls({ studentPosting: "direct" })).status, 200);
     equal(
       (await withoutScanner(teacher.token, classA, "lock", {
@@ -334,6 +380,44 @@ try {
       undefined,
     );
 
+    equal(
+      (await controls({
+        studentsMayStart: true,
+        allowedMedia: { video: true },
+      })).status,
+      200,
+    );
+    equal(
+      (await withoutScanner(aStudent.token, classA, "compose", {
+        kind: "post",
+        reserveMedia: "video",
+      })).body.error,
+      "media_disabled",
+    );
+    equal(
+      (await withoutScanner(aStudent.token, classA, "compose", {
+        kind: "share",
+        itemId: "synthetic-item",
+      })).body.error,
+      "item_unavailable",
+    );
+    equal(
+      (await controls({ closed: true, closedRead: "teachers" })).status,
+      200,
+    );
+    equal((await withoutScanner(aStudent.token, classA, "list")).status, 403);
+    equal(
+      (await withoutScanner(teacher.token, classA, "list")).body.posts.length,
+      3,
+    );
+    equal((await controls({ closedRead: "none" })).status, 200);
+    equal((await withoutScanner(teacher.token, classA, "list")).status, 403);
+    equal((await controls({ closed: false })).status, 200);
+    equal(
+      (await withoutScanner(aStudent.token, classA, "list")).body.posts.length,
+      3,
+    );
+
     await rejects(async () => {
       await sql`update public.classrooms set target_language = 'xx' where id = ${classA}`;
     }, { code: "23514", message: "Classroom identity is immutable" });
@@ -351,6 +435,50 @@ try {
       })).body.post.language,
       "fr",
     );
+
+    const share = { kind: "share", itemId: classAItemId };
+    await sql`insert into school.discussion_settings(class_id, policy)
+      values (${classB}, ${sql.json({ studentsMayStart: true })})`;
+    equal(
+      (await request(aStudent.token, classB, "compose", share)).body.error,
+      "item_unavailable",
+    );
+    equal(
+      (await request(aStudent.token, classA, "compose", {
+        ...share,
+        recipientId: bStudent.id,
+      })).status,
+      400,
+    );
+    const shareDraft = await request(aStudent.token, classA, "compose", share);
+    equal(shareDraft.status, 201);
+    const shareId = shareDraft.body.post.id;
+    equal(
+      (await request(aStudent.token, classB, "submit", { draftId: shareId }))
+        .status,
+      404,
+    );
+    const shared = await request(aStudent.token, classA, "submit", {
+      draftId: shareId,
+    });
+    equal(shared.status, 200);
+    equal(shared.body.post.itemId, classAItemId);
+    deepStrictEqual(
+      (await request(bStudent.token, classB, "list")).body.posts,
+      [],
+    );
+    equal((await request(bStudent.token, classA, "list")).status, 404);
+    const [storedShare] =
+      await sql`select class_id, author_id, payload->>'itemId' as item_id from school.discussion_posts where id = ${shareId}`;
+    deepStrictEqual({ ...storedShare }, {
+      class_id: classA,
+      author_id: aStudent.id,
+      item_id: classAItemId,
+    });
+    itemApproved = false;
+    const withdrawn = (await request(teacher.token, classA, "list")).body.posts
+      .find((post: { id: string }) => post.id === shareId);
+    equal(withdrawn.itemId, null);
 
     await sql`update school.class_memberships set revoked_at = now() where class_id = ${classA} and actor_id = ${aStudent.id}`;
     equal((await request(aStudent.token, classA, "list")).status, 404);
@@ -375,11 +503,11 @@ try {
     equal(deleted.error, null);
     ids.splice(ids.indexOf(aStudent.id), 1);
     const [remaining] =
-      await sql`select count(*)::int as count from school.discussion_posts where id = ${replyId}`;
+      await sql`select count(*)::int as count from school.discussion_posts where id in (${replyId}, ${shareId})`;
     equal(remaining.count, 0);
 
     console.log(
-      "Class discussion journey passed: MFA, Class A prompt/reply/list, cross-class refusal, off and lock refusals, persisted no-scanner hold, teacher review cannot clear a missing scan, synthetic scanner review clears the same reply, distinct immutable class languages, revocation and reissue, private table, account cleanup.",
+      "Class discussion journey passed: MFA, Class A prompt/reply/list/reaction/share, cross-class refusal, off and lock refusals, persisted no-scanner hold, teacher review cannot clear a missing scan, synthetic scanner clears the same reply, unavailable media/share refusal, scoped share revocation, feed closure and reopening, distinct immutable class languages, revocation and reissue, private table, account cleanup.",
     );
   } finally {
     await Promise.all([server.shutdown(), defaultServer?.shutdown()]);

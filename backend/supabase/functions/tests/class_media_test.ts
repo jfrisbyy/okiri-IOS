@@ -134,6 +134,7 @@ async function harness(persisted: ClassMediaStorage = memoryStorage().storage) {
           approved: state.approved,
           orgId: classId === A.classId ? state.aOrg : "org-b",
           language: classId === A.classId ? state.aLanguage : "en",
+          grantId: `${accountId}/${classId}`,
         }),
       mayView: (viewerId, { classId, threadId }) => Promise.resolve(isMember(viewerId, classId, threadId)),
     },

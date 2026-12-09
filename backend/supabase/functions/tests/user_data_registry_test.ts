@@ -127,12 +127,17 @@ const SCHOOL_DISCUSSION_CASCADES = new Set([
   "school.discussion_reports.reporter_id",
   "school.discussion_blocks.blocker_id",
   "school.discussion_blocks.blocked_id",
+  "school.class_export_extra_grants.account_id",
 ]);
 
 function covered(c: Column): boolean {
   const schoolColumn = `${c.table}.${c.column}`;
   if (SCHOOL_DISCUSSION_CASCADES.has(schoolColumn)) return c.authDeleteCascade === true;
   if (schoolColumn === "school.discussion_moderation_audit.actor_id") return c.authDeleteSetNull === true;
+  // The school cleanup worker needs the origin until it removes private objects and the reservation.
+  if (schoolColumn === "school.class_media_reservations.account_id") return c.type === "uuid";
+  // Expiry removes the artifacts before account-deleted export tombstones can be purged.
+  if (schoolColumn === "school.class_export_jobs.account_id") return c.type === "uuid";
   if (EXPLICIT.includes(`${c.table}.${c.column}`)) return true;
   return c.column === "user_id" && c.type === "uuid";
 }

@@ -35,6 +35,7 @@ export interface ClassExportAuthority {
   // Stable for the life of a grant. A revoked and reissued grant gets a new ID.
   grantId: string;
   mediaGrantId: string | null;
+  scopeRevision?: string;
 }
 
 export interface ClassExportBinding extends ClassExportAuthority {
@@ -100,6 +101,8 @@ export interface ClassExportAttachment {
   status: "available" | "revoked";
   caption?: string;
   description?: string;
+  // Private snapshot marker for revalidating the checked derivative.
+  sourceRevision?: string;
 }
 
 export interface ClassExportDiscussionRow extends ClassExportClassRecord {
@@ -114,7 +117,7 @@ export interface ClassExportDiscussionRow extends ClassExportClassRecord {
   attachments: readonly ClassExportAttachment[];
 }
 
-export type ClassExportAccess = "request" | "enqueue" | "snapshot" | "generate" | "publish" | "download" | "expire" | "delete";
+export type ClassExportAccess = "request" | "enqueue" | "status" | "snapshot" | "generate" | "publish" | "download" | "expire" | "delete";
 
 export interface ClassExportAudit {
   action: ClassExportAccess;

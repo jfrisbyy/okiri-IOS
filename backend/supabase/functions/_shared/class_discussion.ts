@@ -35,6 +35,7 @@ interface DiscussionContent {
   media: { kind: DiscussionMediaKind; id: string } | null;
   itemId: string | null;
   parentId: string | null;
+  reservedMediaKind?: DiscussionMediaKind;
 }
 
 export interface DiscussionPost extends DiscussionContent {
@@ -87,6 +88,8 @@ export interface DiscussionTransaction {
   savePolicy(policy: DiscussionPolicy): Promise<void>;
   /** Check the current media grant inside the same verified class transaction as the post. */
   mediaAllowed?(post: Readonly<DiscussionPost>): Promise<boolean>;
+  /** Confirm the item can be displayed to the class audience, including its applicable content limits. */
+  itemAllowed?(post: Readonly<DiscussionPost>): Promise<boolean>;
   /** Upsert by (class, post, author); null removes an existing reaction. */
   saveReaction?(reaction: DiscussionReaction): Promise<void>;
 }
@@ -111,7 +114,7 @@ export interface ClassDiscussionDeps {
 
 type Action =
   | ({ action: "compose" } & DiscussionContent)
-  | { action: "submit"; draftId: string }
+  | { action: "submit"; draftId: string; mediaId?: string }
   | { action: "publish"; postId: string }
   | { action: "list" | "queue" }
   | { action: "controls"; policy: DiscussionLimits }
@@ -203,18 +206,25 @@ function content(body: Record<string, unknown>): DiscussionContent | null {
   if (body.media != null && (!media || !only(media, ["kind", "id"]) || !choice(media.kind, ["photo", "video"]) || !id(media.id))) {
     return null;
   }
+  const reservedMediaKind = body.reserveMedia;
+  if (
+    reservedMediaKind !== undefined && (!choice(reservedMediaKind, ["photo", "video"]) || media || (kind !== "post" && kind !== "prompt"))
+  ) {
+    return null;
+  }
   const parentId = body.parentId ?? null;
   const itemId = body.itemId ?? null;
   if (kind === "reply" ? !id(parentId) : parentId !== null) return null;
   if (kind === "share" ? !id(itemId) || media !== null : itemId !== null) return null;
   if (kind === "announcement" && (!text || media)) return null;
-  if (!text && !media && !itemId) return null;
+  if (!text && !media && !itemId && !reservedMediaKind) return null;
   return {
     kind,
     text: text || null,
     media: media as DiscussionContent["media"],
     parentId: parentId as string | null,
     itemId: itemId as string | null,
+    reservedMediaKind,
   };
 }
 
@@ -225,11 +235,13 @@ function parse(value: unknown): DiscussionRequest | null {
   const keys = (...fields: string[]) => only(b, ["v", "classId", "action", ...fields]);
   switch (b.action) {
     case "compose": {
-      const input = keys("kind", "text", "media", "parentId", "itemId") ? content(b) : null;
+      const input = keys("kind", "text", "media", "parentId", "itemId", "reserveMedia") ? content(b) : null;
       return input && { ...common, ...input, action: b.action };
     }
     case "submit":
-      return keys("draftId") && id(b.draftId) ? { ...common, action: b.action, draftId: b.draftId } : null;
+      return keys("draftId", "mediaId") && id(b.draftId) && (b.mediaId === undefined || id(b.mediaId))
+        ? { ...common, action: b.action, draftId: b.draftId, mediaId: b.mediaId }
+        : null;
     case "publish":
       return keys("postId") && id(b.postId) ? { ...common, action: b.action, postId: b.postId } : null;
     case "list":
@@ -344,7 +356,8 @@ export function discussionContributionError(
   if (parent && (!tx.policy.comments || tx.limits?.comments === false)) return fail("comments_off", 403);
   const allows = (kind: keyof DiscussionPolicy["allowedMedia"]) =>
     tx.policy.allowedMedia[kind] && tx.limits?.allowedMedia?.[kind] !== false;
-  if ((post.text && !allows("text")) || (post.media && !allows(post.media.kind))) {
+  const mediaKind = post.media?.kind ?? post.reservedMediaKind;
+  if ((post.text && !allows("text")) || (mediaKind && !allows(mediaKind))) {
     return fail("media_disabled", 403);
   }
   return null;
@@ -354,9 +367,13 @@ function mediaAllowed(tx: DiscussionTransaction, deps: ClassDiscussionDeps, post
   return tx.mediaAllowed ? tx.mediaAllowed(post) : deps.mediaAllowed?.(post);
 }
 
+function itemAllowed(tx: DiscussionTransaction, deps: ClassDiscussionDeps, post: DiscussionPost): Promise<boolean> | undefined {
+  return tx.itemAllowed ? tx.itemAllowed(post) : deps.itemAllowed?.(post);
+}
+
 async function referencesError(tx: DiscussionTransaction, deps: ClassDiscussionDeps, post: DiscussionPost): Promise<Response | null> {
   if (post.media && await mediaAllowed(tx, deps, post) !== true) return fail("media_unavailable", 403);
-  if (post.itemId && await deps.itemAllowed?.(post) !== true) return fail("item_unavailable", 403);
+  if (post.itemId && await itemAllowed(tx, deps, post) !== true) return fail("item_unavailable", 403);
   return null;
 }
 
@@ -368,7 +385,7 @@ async function visiblePost(
 ): Promise<Omit<DiscussionPost, "grantId">> {
   // Keep school records intact when an upload or item grant is subsequently withdrawn.
   const media = post.media && await mediaAllowed(tx, deps, post) === true ? post.media : null;
-  const itemId = post.itemId && await deps.itemAllowed?.(post) === true ? post.itemId : null;
+  const itemId = post.itemId && await itemAllowed(tx, deps, post) === true ? post.itemId : null;
   const { grantId: _grantId, moderationReason, missingChecks, ...visible } = post;
   return { ...visible, media, itemId, ...(reviewing ? { moderationReason, missingChecks } : {}) };
 }
@@ -378,7 +395,7 @@ async function compose(
   request: Extract<Action, { action: "compose" }>,
   deps: ClassDiscussionDeps,
 ): Promise<Response> {
-  const { kind, text, media, itemId, parentId } = request;
+  const { kind, text, media, itemId, parentId, reservedMediaKind } = request;
   const parent = await parentOf(tx, request);
   const now = deps.now();
   const error = discussionContributionError(tx, request, tx.role, now, parent);
@@ -404,6 +421,7 @@ async function compose(
     publishedAt: null,
     moderationReason: null,
     missingChecks: [],
+    ...(reservedMediaKind ? { reservedMediaKind } : {}),
   };
   const referenceError = await referencesError(tx, deps, post);
   if (referenceError) return referenceError;
@@ -421,8 +439,15 @@ async function advance(
   const review = request.action === "publish";
   if (review && tx.role !== "teacher") return fail("teacher_required", 403);
   if (!canRead(tx)) return fail("class_closed", 403);
-  const post = await getPost(tx, review ? request.postId : request.draftId);
-  if (!post || (!review && (post.authorId !== tx.accountId || post.grantId !== tx.grantId))) return fail("post_not_found", 404);
+  const stored = await getPost(tx, review ? request.postId : request.draftId);
+  if (!stored || (!review && (stored.authorId !== tx.accountId || stored.grantId !== tx.grantId))) return fail("post_not_found", 404);
+  const mediaId = request.action === "submit" ? request.mediaId : undefined;
+  if (mediaId && (!stored.reservedMediaKind || (stored.media && stored.media.id !== mediaId))) {
+    return fail("media_origin_changed", 409);
+  }
+  const post = mediaId && stored.reservedMediaKind && !stored.media
+    ? { ...stored, media: { kind: stored.reservedMediaKind, id: mediaId } }
+    : stored;
   if (review && post.moderationReason === "reported") return fail("moderation_review_required", 409);
   if (post.state === "rejected") return fail("moderation_blocked", 422);
   if (post.state === "published" || (!review && post.state === "held")) {
@@ -433,6 +458,7 @@ async function advance(
   }
   if (post.language !== tx.language) return fail("stale_class_language", 409);
   if (review && post.state !== "held") return fail("post_not_held", 409);
+  if (post.reservedMediaKind && !post.media) return fail("media_required", 409);
 
   const currentAuthorRole = review ? await tx.memberRole(post.authorId, post.grantId) : tx.role;
   if (!currentAuthorRole) return fail("author_not_member", 403);

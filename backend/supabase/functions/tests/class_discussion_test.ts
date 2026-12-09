@@ -27,8 +27,9 @@ function fixture() {
   const reactions = new Map<string, DiscussionReaction>();
   const limits = new Map<string, DiscussionLimits>();
   const blocks = new Map<string, Set<string>>();
-  const media = new Map([
+  const media = new Map<string, { classId: string; authorId: string; kind: string; revoked: boolean; threadId?: string }>([
     ["clip", { classId: "A", authorId: "student-ab", kind: "video", revoked: false }],
+    ["reply-clip", { classId: "A", authorId: "student-ab", kind: "video", revoked: false }],
     ["picture", { classId: "A", authorId: "student-ab", kind: "photo", revoked: false }],
   ]);
   const accountIds = new Set([...classes.values()].flatMap((entry) => [...entry.roles.keys()]));
@@ -85,8 +86,12 @@ function fixture() {
         : Promise.resolve({ outcome: verdict, missingChecks: [] }),
     mediaAllowed: (post) => {
       const ref = post.media && media.get(post.media.id);
+      const reuse = [...posts.values()].some((existing) =>
+        existing.id !== post.id && existing.classId === post.classId && existing.media?.id === post.media?.id
+      );
       return Promise.resolve(
-        !!ref && ref.classId === post.classId && ref.authorId === post.authorId && ref.kind === post.media?.kind && !ref.revoked,
+        !!ref && ref.classId === post.classId && ref.authorId === post.authorId && ref.kind === post.media?.kind && !ref.revoked &&
+          !reuse && (ref.threadId === undefined || ref.threadId === post.threadId),
       );
     },
     itemAllowed: (post) => Promise.resolve(post.classId === "A" && post.itemId === "class-a-item"),
@@ -262,6 +267,7 @@ Deno.test("class discussion independently gates text, photo and video, withholds
   const f = fixture();
   const prompt = await f.prompt();
   const video = { kind: "video", id: "clip" };
+  const replyVideo = { kind: "video", id: "reply-clip" };
   const picture = { kind: "photo", id: "picture" };
   const compose = (data: Record<string, unknown>) => f.call("student-ab", "A", "compose", data);
   assertEquals((await compose({ kind: "post", media: video })).body.error, "media_disabled");
@@ -269,10 +275,12 @@ Deno.test("class discussion independently gates text, photo and video, withholds
   assertEquals((await compose({ kind: "post", media: picture })).body.error, "media_disabled");
   assertEquals((await compose({ kind: "post", text: "Bonjour", media: video })).body.error, "media_disabled");
   const root = await compose({ kind: "post", media: video });
-  const reply = await compose({ kind: "reply", media: video, parentId: prompt.id });
+  const reply = await compose({ kind: "reply", media: replyVideo, parentId: prompt.id });
+  assertEquals((await compose({ kind: "reply", media: replyVideo, parentId: prompt.id })).body.error, "media_unavailable");
   assertEquals([root.body.post?.threadId, reply.body.post?.threadId], [root.body.post?.id, prompt.id]);
   assertEquals((await f.call("student-ab", "A", "submit", { draftId: root.body.post!.id })).status, 200);
   f.media.get("clip")!.revoked = true;
+  f.media.get("reply-clip")!.revoked = true;
   assertEquals((await f.call("student-ab", "A", "submit", { draftId: reply.body.post!.id })).body.error, "media_unavailable");
   const published = (await f.call("student-a", "A", "list")).body.posts?.find((post) => post.id === root.body.post!.id);
   assertEquals(published?.media, null);
@@ -346,4 +354,55 @@ Deno.test("class discussion hides blocked and held threads and leaves reported r
   assertEquals((await f.call("teacher-a", "A", "queue")).body.posts?.[0].moderationReason, "reported");
   assertEquals((await f.call("teacher-a", "A", "publish", { postId: prompt.id })).body.error, "moderation_review_required");
   assertEquals(f.posts.get(prompt.id)?.state, "held");
+});
+
+Deno.test("class discussion reserves a root video thread and attaches exactly one scoped media record on submit", async () => {
+  const f = fixture();
+  const compose = () => f.call("student-ab", "A", "compose", { kind: "post", reserveMedia: "video" });
+  await f.call("teacher-a", "A", "controls", { policy: { studentPosting: "approval", studentsMayStart: true } });
+  assertEquals((await compose()).body.error, "media_disabled");
+  await f.call("teacher-a", "A", "controls", { policy: { allowedMedia: { video: true } } });
+  const draft = await compose();
+  assertEquals(draft.status, 201);
+  const draftId = draft.body.post!.id;
+  const row = f.posts.get(draftId)!;
+  assertEquals([row.id, row.threadId, row.parentId, row.classId, row.grantId, row.authorId, row.reservedMediaKind, row.media, row.state], [
+    draftId,
+    draftId,
+    null,
+    "A",
+    "student-ab",
+    "student-ab",
+    "video",
+    null,
+    "draft",
+  ]);
+  assertEquals((await f.call("student-ab", "A", "submit", { draftId })).body.error, "media_required");
+  assertEquals((await f.call("student-ab", "B", "submit", { draftId, mediaId: "clip" })).status, 404);
+  assertEquals((await f.call("student-a", "A", "submit", { draftId, mediaId: "clip" })).status, 404);
+  f.media.get("clip")!.threadId = "wrong-thread";
+  const submit = (mediaId = "clip") => f.call("student-ab", "A", "submit", { draftId, mediaId });
+  assertEquals((await submit()).body.error, "media_unavailable");
+  f.media.get("clip")!.threadId = draftId;
+  await f.call("teacher-a", "A", "controls", { policy: { allowedMedia: { video: false } } });
+  assertEquals((await submit()).body.error, "media_disabled");
+  await f.call("teacher-a", "A", "controls", { policy: { allowedMedia: { video: true } } });
+  const held = await submit();
+  assertEquals([held.status, held.body.post?.id, held.body.post?.state], [202, draftId, "held"]);
+  assertEquals((await f.call("student-a", "A", "list")).body.posts, []);
+  assertEquals(await submit(), held);
+  assertEquals((await submit("other-clip")).body.error, "media_origin_changed");
+
+  const published = await f.call("teacher-a", "A", "publish", { postId: draftId });
+  assertEquals([published.status, published.body.post?.id, published.body.post?.threadId, published.body.post?.authorId], [
+    200,
+    draftId,
+    draftId,
+    "student-ab",
+  ]);
+  assertEquals((await submit()).body.post, published.body.post);
+  assertEquals(f.posts.get(draftId)?.media, { id: "clip", kind: "video" });
+
+  const reply = await f.call("student-a", "A", "compose", { kind: "reply", parentId: draftId, text: "Merci pour la vidéo." });
+  assertEquals([reply.status, reply.body.post?.threadId], [201, draftId]);
 });

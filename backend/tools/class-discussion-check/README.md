@@ -37,6 +37,24 @@ Send JSON with `Content-Type: application/json` and `Authorization: Bearer <call
 
 A submission retry uses the original draft ID. The client should clear protected state whenever the active account or class changes and apply a response only when its originating account and class still match the active view. The server selects the account from the verified session and resolves current grants, class language and policy in the database. A replacement enrollment permits a fresh route and refuses replay of a draft bound to the revoked grant. The candidate ships with conservative text limits and holds submissions until an approved first-party scanner is supplied. Media, production rollout and cross-service export authorization have separate validation requirements.
 
+## Authenticated media sequence
+
+Use the same class session and origin thread throughout. For a new root, compose with
+`{"v":1,"classId":"<A>","action":"compose","kind":"post","reserveMedia":"video"}`
+and retain the returned draft as the thread ID. For a reply, use the existing published root's thread ID.
+At `POST /functions/v1/class-media`, reserve with the class and thread IDs and
+`input` containing `kind`, `contentType`, `byteLength`, and a short `description`.
+Send the bytes with the matching type to `PUT /functions/v1/class-media?classId=<A>&threadId=<thread>&mediaId=<media>`.
+In approval mode, the authorized teacher approves that upload in the same class.
+Use `action:"finalize"` with the original IDs. A held response leaves the attachment unavailable.
+
+For a cleared root, submit its original discussion draft with the media ID.
+For a cleared reply, compose the reply with its media reference and submit the resulting draft.
+After publication, the authorized viewer can use
+`GET /functions/v1/class-media?classId=<A>&threadId=<thread>&mediaId=<media>&variant=playback`
+with the signed-in session and optional `Range` header. The viewer receives bytes through the authenticated endpoint.
+Keep all pending state bound to the original workspace and account when switching classes.
+
 ## Media, moderation and export checks
 
 Run the focused service tests from `backend/supabase/functions`.
@@ -49,4 +67,4 @@ deno test --frozen --allow-read \
 
 Provide `CLASS_MEDIA_LOCAL_STORAGE` for the optional local Storage case and grant Deno access to that environment variable, the loopback service and the synthetic files. For filesystem-backed export bytes, set `OKIRI_EXPORT_TEST_STORE` to a private disposable directory and grant Deno read and write access to it. The test uses synthetic role, scanner and export-job ports. The Storage case verifies a private playable derivative and authenticated denial of direct object access and signed-URL creation.
 
-The progress CSV consumes S10's `readClassProgressDataset` row shape. A worker should call it with the stored job's actor, exact class, optional student and window. Persist only the snapshot returned after the provider's scoped confirmation and audit, with its original school and window. Keep discussion export metadata-only unless a separate school-record media grant is verified. The export implementation reauthorizes after enqueue and before delivery through the supplied grant and audit ports. The production worker, school moderation queue, byte delivery and export job store still require their runtime adapters.
+The progress CSV consumes S10's `readClassProgressDataset` row shape. A worker should call it with the stored job's actor, exact class, optional student and window. Persist only the snapshot returned after the provider's scoped confirmation and audit, with its original school and window. Keep discussion export metadata-only unless a separate school-record media grant is verified. The export implementation reauthorizes after enqueue and before delivery through the supplied grant and audit ports. The signed-in moderation queue uses the persisted discussion records and role grants. Production scanner and processor configuration is supplied by the school safety owner.

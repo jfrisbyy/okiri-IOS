@@ -30,6 +30,8 @@ interface DiscussionOptions {
     school: ClassMediaApproval;
     approvedReference(tx: Transaction, post: Readonly<DiscussionPost>, school: ClassMediaApproval): Promise<boolean>;
   };
+  /** Resolve the current catalogue decision for the entire class audience. */
+  approvedItem?(tx: Transaction, post: Readonly<DiscussionPost>): Promise<boolean>;
 }
 
 function uuid(s: string): boolean {
@@ -85,12 +87,16 @@ function savePost(tx: Transaction, post: DiscussionPost) {
       set payload = school.discussion_posts.payload ||
         jsonb_build_object('state', excluded.payload->'state', 'locked', excluded.payload->'locked',
                            'publishedAt', excluded.payload->'publishedAt',
-                           'moderationReason', excluded.payload->'moderationReason', 'missingChecks', excluded.payload->'missingChecks')
+                           'moderationReason', excluded.payload->'moderationReason', 'missingChecks', excluded.payload->'missingChecks',
+                           'media', excluded.payload->'media')
       where school.discussion_posts.class_id = excluded.class_id
         and school.discussion_posts.org_id = excluded.org_id
         and school.discussion_posts.author_id = excluded.author_id
         and school.discussion_posts.thread_id = excluded.thread_id
         and school.discussion_posts.parent_id is not distinct from excluded.parent_id
+        and (school.discussion_posts.payload->'media' is not distinct from excluded.payload->'media'
+          or (school.discussion_posts.payload->>'state' = 'draft' and school.discussion_posts.payload->>'media' is null
+            and school.discussion_posts.payload->>'reservedMediaKind' = excluded.payload->'media'->>'kind'))
     returning id
   `;
 }
@@ -112,7 +118,15 @@ function discussionTx(
       allowedMedia: { text: true, photo: !!(media && scanner?.checkPhoto), video: !!(media && scanner?.checkVideo && scanner.checkSpeech) },
       studentPosting: options.allowDirect ? "direct" : "approval",
     },
-    mediaAllowed: (post) => media ? media.approvedReference(tx, post, media.school) : Promise.resolve(false),
+    async mediaAllowed(post) {
+      if (!media || !post.media) return false;
+      const [otherPost] = await tx`
+        select id from school.discussion_posts where class_id = ${classId} and org_id = ${orgId}
+          and payload->'media'->>'id' = ${post.media.id} and id <> ${post.id} limit 1
+      `;
+      return !otherPost && await media.approvedReference(tx, post, media.school);
+    },
+    itemAllowed: (post) => options.approvedItem?.(tx, post) ?? Promise.resolve(false),
     async memberRole(memberId, grantId) {
       if (memberId === accountId) return grantId === scope.grantId ? scope.role : null;
       if (!uuid(memberId)) return null;

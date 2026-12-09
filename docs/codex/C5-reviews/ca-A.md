@@ -27,3 +27,12 @@
 - possessives-with-article.p3: la seua mare can refer to a plural possessor or formal addressee in context as well. The displayed “his or her mother” is possible. Avoid teaching it as the only meaning; an explicit singular referent makes the choice exact.
 - jobs-vocab.p2: “una dona que treballa de metge” uses a masculine description to elicit metgessa. “La Maria és una dona que practica la medicina. És ___.” is clearer.
 - numbers-time.6: “Avui és tres de maig” is understandable. The ordinary learner model “Avui és el tres de maig” or “Avui som a tres de maig” makes the intended calendar construction clearer.
+# Catalan A1 independent language review, skills 41–55
+
+[I] 3094ff0f, 15 skills and 45 probes. Reviewed the spelling, vowel-reduction, consonant, address and interaction exercises against their explicit Central or regional scopes. Written sound items use recognition and preserve the difference between orthography and actual listening; gràcies, the contact address and the calendar cases have sensible local forms.
+
+- letter-sound-correspondences: For ix in peix and regional variation, mark the specific reference variety when discussing whether a preceding glide is pronounced. The distinct letters tx, ix and ny are a suitable visible target without promising a single pronunciation across varieties.
+- alphabet-and-spelling-aloud: “La primera lletra és una ce” models the right letter name. Distinguish ce trencada (ç) from an extra letter in the alphabet if presenting this as alphabet inventory. “La o porta un accent agut” is a valid letter-name context; display the actual resulting accented ó if the item is meant to test the mark.
+- simple-online-posts.p3 “Correu electrònic” can mean email, an email message or an email address in a form. Add a visible form context, e.g. “En un formulari de contacte: Correu electrònic: ____”. The answer “email address” then follows.
+- everyday-transactions.9 “És per emportar” is heard; model a full natural form in the exchange, e.g. “M’ho emporto, si us plau” (I'm taking it away) or “És per emportar-se”, and align feedback. Keep other regional solutions available in free-response tasks when appropriate.
+- question-intonation.p1: “Ja hi som?” may ask for information (“Are we there yet?”), rather than implying the speaker expects a confirmation. Accept a neutral yes/no reading in the explanation.

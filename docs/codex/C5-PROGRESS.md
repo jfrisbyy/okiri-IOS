@@ -19,10 +19,11 @@ The package-specific progress path and base take precedence over the repeated ge
 
 ## Next step
 
-Build the 46 Catalan A2 skill blocks, starting with the compound perfect, narrative past and pronoun placement; continue independent A/B and vocabulary review.
+Author Catalan A2 skills 66–75 and resolve independent A1/A2 findings.
 
 ## Commit log
 
+- 0df189a0 Complete the Catalan A1 mapped teaching inventory
 - 79673902 Add Catalan pronunciation distinctions and transactional dialogue
 - 4c068d47 Teach Catalan everyday scenes and adjudicate first lexical groups
 - 81299b06 Author Catalan possessives, prepositions and everyday vocabulary

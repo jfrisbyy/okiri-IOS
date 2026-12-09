@@ -9,3 +9,7 @@ Skills 11–20, linguistic A at ec8f9e14. The work destination uses la feina. Ne
 Skills 11–20, pedagogy B at ec8f9e14. The location contrast under haver-hi, the plural location under irregular-present-core, and the actual-trip example in talking-about-plans are study-only. The quina bossa question replaced an exclamation. The remaining plan examples retain a forward time expression or the intention construction.
 
 Accuracy 21–40 at bdbeb30b: elided forms now join the following word directly; the rule distinguishes strong possessives from mon, the name Biel survives in feedback, a third-person owner may be singular or plural, the job prompt describes practising medicine, and the date model includes el.
+
+### Linguistic review of A1 skills 41–55
+
+[I] Marked the local glide variation in peix; distinguished ç from a separate alphabet letter and displayed ó with the acute mark. The form prompt now contextualizes an email address, Ja hi som? admits a neutral question about arrival, and the takeaway transaction uses M’ho emporto, si us plau.

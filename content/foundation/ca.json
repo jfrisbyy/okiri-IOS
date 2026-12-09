@@ -7424,7 +7424,7 @@
       "category": "pronunciation",
       "level": "A1",
       "teaching": {
-        "rule": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns.",
+        "rule": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe differs from ix in peix; a glide before the final consonant in peix varies by variety.",
         "commonMistake": "A middle dot between two l letters distinguishes l·l from ll. A printed pattern is preparation for listening and dictation.",
         "examples": [
           {
@@ -7489,7 +7489,7 @@
           "blank": "cotxe",
           "alts": [],
           "testable": false,
-          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe differs from ix in peix; a glide before the final consonant in peix varies by variety."
         },
         {
           "id": "letter-sound-correspondences.5",
@@ -7500,7 +7500,7 @@
           "blank": "peix",
           "alts": [],
           "testable": false,
-          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe differs from ix in peix; a glide before the final consonant in peix varies by variety."
         },
         {
           "id": "letter-sound-correspondences.6",
@@ -7511,7 +7511,7 @@
           "blank": "Vaig",
           "alts": [],
           "testable": false,
-          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe differs from ix in peix; a glide before the final consonant in peix varies by variety."
         },
         {
           "id": "letter-sound-correspondences.7",
@@ -7522,7 +7522,7 @@
           "blank": "Qui",
           "alts": [],
           "testable": false,
-          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe differs from ix in peix; a glide before the final consonant in peix varies by variety."
         },
         {
           "id": "letter-sound-correspondences.8",
@@ -7533,7 +7533,7 @@
           "blank": "guitarra",
           "alts": [],
           "testable": false,
-          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe differs from ix in peix; a glide before the final consonant in peix varies by variety."
         },
         {
           "id": "letter-sound-correspondences.9",
@@ -7544,7 +7544,7 @@
           "blank": "plaça",
           "alts": [],
           "testable": false,
-          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe differs from ix in peix; a glide before the final consonant in peix varies by variety."
         },
         {
           "id": "letter-sound-correspondences.10",
@@ -7555,7 +7555,7 @@
           "blank": "joc",
           "alts": [],
           "testable": false,
-          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe differs from ix in peix; a glide before the final consonant in peix varies by variety."
         }
       ],
       "probes": [
@@ -8174,7 +8174,7 @@
           {
             "fr": "Escriu una ce trencada.",
             "en": "Write a c-cedilla.",
-            "note": "The mark below c distinguishes ç."
+            "note": "The cedilla modifies the letter c. It does not add a separate alphabet letter."
           }
         ]
       },
@@ -8210,7 +8210,7 @@
           "blank": "ce trencada",
           "alts": [],
           "testable": false,
-          "note": "The mark below c distinguishes ç."
+          "note": "The cedilla modifies the letter c. It does not add a separate alphabet letter."
         },
         {
           "id": "alphabet-and-spelling-aloud.4",
@@ -8280,10 +8280,10 @@
         },
         {
           "id": "alphabet-and-spelling-aloud.10",
-          "fr": "La o porta un accent agut.",
-          "en": "The O has an acute accent.",
-          "ex": "La o porta un accent agut.",
-          "exEn": "The O has an acute accent.",
+          "fr": "La ó porta un accent agut.",
+          "en": "The letter ó has an acute accent.",
+          "ex": "La ó porta un accent agut.",
+          "exEn": "The letter ó has an acute accent.",
           "blank": "accent agut",
           "alts": [],
           "testable": false,
@@ -8478,7 +8478,7 @@
         {
           "id": "question-intonation.p1",
           "fr": "Ja hi som?",
-          "en": "a question asking for confirmation",
+          "en": "a yes/no question about arrival",
           "options": [
             "an order to leave",
             "a statement of certainty",
@@ -9004,11 +9004,11 @@
         },
         {
           "id": "everyday-transactions.9",
-          "fr": "És per emportar.",
-          "en": "It's to take away.",
-          "ex": "És per emportar.",
-          "exEn": "It's to take away.",
-          "blank": "emportar",
+          "fr": "M’ho emporto, si us plau.",
+          "en": "I’ll take it away, please.",
+          "ex": "M’ho emporto, si us plau.",
+          "exEn": "I’ll take it away, please.",
+          "blank": "emporto",
           "alts": [],
           "testable": true,
           "note": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill."
@@ -9232,7 +9232,7 @@
         },
         {
           "id": "simple-online-posts.p3",
-          "fr": "Correu electrònic",
+          "fr": "Formulari de contacte: correu electrònic",
           "en": "email address",
           "options": [
             "year of birth",
@@ -9241,7 +9241,7 @@
           ],
           "ex": "Escriu el correu electrònic al formulari.",
           "exEn": "Write the email address on the form.",
-          "ask": "Which information belongs in a field marked «Correu electrònic»?"
+          "ask": "What belongs in the field «correu electrònic» on a contact form?"
         }
       ]
     },
@@ -9964,6 +9964,1788 @@
           "ex": "Tu i jo parlem sovint.",
           "exEn": "You and I talk often.",
           "ask": "How is the listener addressed in «Tu i jo som amics»?"
+        }
+      ]
+    },
+    {
+      "id": "perfet-compost",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "For an event in a period still in progress, the Central reference often uses the present of haver and a participle: he parlat, hem fet. Only the auxiliary changes with the subject here.",
+        "commonMistake": "After hem, keep the participle: hem vist, not hem veure. The auxiliary is haver, even with movement verbs.",
+        "examples": [
+          {
+            "fr": "Avui he parlat amb la mare.",
+            "en": "I've spoken to Mum today.",
+            "note": "He marks the speaker; parlat names the completed action."
+          },
+          {
+            "fr": "Aquest matí hem fet pa.",
+            "en": "We've made bread this morning.",
+            "note": "Fet is the irregular participle of fer."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ja heu vist la foto?",
+            "en": "Have you already seen the photo?",
+            "note": "Heu addresses several people and vist stays the same."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "perfet-compost.1",
+          "fr": "Avui he parlat amb la mare.",
+          "en": "I've spoken to Mum today.",
+          "ex": "Avui he parlat amb la mare.",
+          "exEn": "I've spoken to Mum today.",
+          "blank": "he parlat",
+          "alts": [],
+          "testable": true,
+          "note": "He marks the speaker; parlat names the completed action."
+        },
+        {
+          "id": "perfet-compost.2",
+          "fr": "Aquest matí hem fet pa.",
+          "en": "We've made bread this morning.",
+          "ex": "Aquest matí hem fet pa.",
+          "exEn": "We've made bread this morning.",
+          "blank": "hem fet",
+          "alts": [],
+          "testable": true,
+          "note": "Fet is the irregular participle of fer."
+        },
+        {
+          "id": "perfet-compost.3",
+          "fr": "Ja heu vist la foto?",
+          "en": "Have you already seen the photo?",
+          "ex": "Ja heu vist la foto?",
+          "exEn": "Have you already seen the photo?",
+          "blank": "heu vist",
+          "alts": [],
+          "testable": true,
+          "note": "Heu addresses several people and vist stays the same."
+        },
+        {
+          "id": "perfet-compost.4",
+          "fr": "Avui has escrit molt.",
+          "en": "You've written a lot today.",
+          "ex": "Avui has escrit molt.",
+          "exEn": "You've written a lot today.",
+          "blank": "has escrit",
+          "alts": [],
+          "testable": true,
+          "note": "For an event in a period still in progress, the Central reference often uses the present of haver and a participle: he parlat, hem fet. Only the auxiliary changes with the subject here."
+        },
+        {
+          "id": "perfet-compost.5",
+          "fr": "La Maria ja ha arribat.",
+          "en": "Maria has already arrived.",
+          "ex": "La Maria ja ha arribat.",
+          "exEn": "Maria has already arrived.",
+          "blank": "ha arribat",
+          "alts": [],
+          "testable": true,
+          "note": "For an event in a period still in progress, the Central reference often uses the present of haver and a participle: he parlat, hem fet. Only the auxiliary changes with the subject here."
+        },
+        {
+          "id": "perfet-compost.6",
+          "fr": "Aquesta setmana han pogut descansar.",
+          "en": "They've been able to rest this week.",
+          "ex": "Aquesta setmana han pogut descansar.",
+          "exEn": "They've been able to rest this week.",
+          "blank": "han pogut",
+          "alts": [],
+          "testable": true,
+          "note": "For an event in a period still in progress, the Central reference often uses the present of haver and a participle: he parlat, hem fet. Only the auxiliary changes with the subject here."
+        },
+        {
+          "id": "perfet-compost.7",
+          "fr": "Encara no he dit res.",
+          "en": "I haven't said anything yet.",
+          "ex": "Encara no he dit res.",
+          "exEn": "I haven't said anything yet.",
+          "blank": "he dit",
+          "alts": [],
+          "testable": true,
+          "note": "For an event in a period still in progress, the Central reference often uses the present of haver and a participle: he parlat, hem fet. Only the auxiliary changes with the subject here."
+        },
+        {
+          "id": "perfet-compost.8",
+          "fr": "Hem obert la finestra.",
+          "en": "We've opened the window.",
+          "ex": "Hem obert la finestra.",
+          "exEn": "We've opened the window.",
+          "blank": "Hem obert",
+          "alts": [],
+          "testable": true,
+          "note": "For an event in a period still in progress, the Central reference often uses the present of haver and a participle: he parlat, hem fet. Only the auxiliary changes with the subject here."
+        },
+        {
+          "id": "perfet-compost.9",
+          "fr": "Els avis han tornat avui.",
+          "en": "The grandparents have returned today.",
+          "ex": "Els avis han tornat avui.",
+          "exEn": "The grandparents have returned today.",
+          "blank": "han tornat",
+          "alts": [],
+          "testable": true,
+          "note": "For an event in a period still in progress, the Central reference often uses the present of haver and a participle: he parlat, hem fet. Only the auxiliary changes with the subject here."
+        },
+        {
+          "id": "perfet-compost.10",
+          "fr": "Has rebut el missatge?",
+          "en": "Have you received the message?",
+          "ex": "Has rebut el missatge?",
+          "exEn": "Have you received the message?",
+          "blank": "Has rebut",
+          "alts": [],
+          "testable": true,
+          "note": "For an event in a period still in progress, the Central reference often uses the present of haver and a participle: he parlat, hem fet. Only the auxiliary changes with the subject here."
+        }
+      ],
+      "probes": [
+        {
+          "id": "perfet-compost.p1",
+          "fr": "Nosaltres ja ___ els deures. (fer, present perfect)",
+          "en": "hem fet",
+          "options": [
+            "han fet",
+            "hem fer",
+            "vam fer"
+          ],
+          "ex": "Avui ja hem fet els deures de català.",
+          "exEn": "We've already done our Catalan homework today."
+        },
+        {
+          "id": "perfet-compost.p2",
+          "fr": "Aquest mes he ___ dues cartes. (escriure)",
+          "en": "escrit",
+          "options": [
+            "escric",
+            "escrivia",
+            "escriure"
+          ],
+          "ex": "Aquest mes he escrit dues cartes a la meva germana.",
+          "exEn": "I've written two letters to my sister this month."
+        },
+        {
+          "id": "perfet-compost.p3",
+          "fr": "La Júlia ha vist el mar.",
+          "en": "Júlia has seen the sea.",
+          "options": [
+            "Júlia wants to see the sea.",
+            "Júlia used to see the sea.",
+            "Júlia can see the sea."
+          ],
+          "ex": "La Júlia ja ha vist el mar des de casa.",
+          "exEn": "Júlia has already seen the sea from home."
+        }
+      ]
+    },
+    {
+      "id": "periphrastic-past",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "For a completed event in a finished time period, use vaig, vas, va, vam, vau or van followed directly by an infinitive. Ahir vaig sortir means I went out yesterday.",
+        "commonMistake": "Distinguish vam sortir, we went out, from anem a sortir, we are going out. The past construction has no a.",
+        "examples": [
+          {
+            "fr": "Ahir vaig comprar pa.",
+            "en": "I bought bread yesterday.",
+            "note": "Vaig immediately precedes the infinitive comprar."
+          },
+          {
+            "fr": "Dissabte vam veure un partit.",
+            "en": "We saw a match on Saturday.",
+            "note": "Vam is the first-person plural past auxiliary."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vau obrir les cartes?",
+            "en": "Did you all open the letters?",
+            "note": "Vau corresponds to vosaltres; it differs from present aneu."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "periphrastic-past.1",
+          "fr": "Ahir vaig comprar pa.",
+          "en": "I bought bread yesterday.",
+          "ex": "Ahir vaig comprar pa.",
+          "exEn": "I bought bread yesterday.",
+          "blank": "vaig comprar",
+          "alts": [],
+          "testable": true,
+          "note": "Vaig immediately precedes the infinitive comprar."
+        },
+        {
+          "id": "periphrastic-past.2",
+          "fr": "Dissabte vam veure un partit.",
+          "en": "We saw a match on Saturday.",
+          "ex": "Dissabte vam veure un partit.",
+          "exEn": "We saw a match on Saturday.",
+          "blank": "vam veure",
+          "alts": [],
+          "testable": true,
+          "note": "Vam is the first-person plural past auxiliary."
+        },
+        {
+          "id": "periphrastic-past.3",
+          "fr": "Vau obrir les cartes?",
+          "en": "Did you all open the letters?",
+          "ex": "Vau obrir les cartes?",
+          "exEn": "Did you all open the letters?",
+          "blank": "Vau obrir",
+          "alts": [],
+          "testable": true,
+          "note": "Vau corresponds to vosaltres; it differs from present aneu."
+        },
+        {
+          "id": "periphrastic-past.4",
+          "fr": "L’any passat van viure aquí.",
+          "en": "They lived here last year.",
+          "ex": "L’any passat van viure aquí.",
+          "exEn": "They lived here last year.",
+          "blank": "van viure",
+          "alts": [],
+          "testable": true,
+          "note": "For a completed event in a finished time period, use vaig, vas, va, vam, vau or van followed directly by an infinitive. Ahir vaig sortir means I went out yesterday."
+        },
+        {
+          "id": "periphrastic-past.5",
+          "fr": "Vas tancar la porta ahir?",
+          "en": "Did you close the door yesterday?",
+          "ex": "Vas tancar la porta ahir?",
+          "exEn": "Did you close the door yesterday?",
+          "blank": "Vas tancar",
+          "alts": [],
+          "testable": true,
+          "note": "For a completed event in a finished time period, use vaig, vas, va, vam, vau or van followed directly by an infinitive. Ahir vaig sortir means I went out yesterday."
+        },
+        {
+          "id": "periphrastic-past.6",
+          "fr": "El pare va trucar dilluns.",
+          "en": "Dad called on Monday.",
+          "ex": "El pare va trucar dilluns.",
+          "exEn": "Dad called on Monday.",
+          "blank": "va trucar",
+          "alts": [],
+          "testable": true,
+          "note": "For a completed event in a finished time period, use vaig, vas, va, vam, vau or van followed directly by an infinitive. Ahir vaig sortir means I went out yesterday."
+        },
+        {
+          "id": "periphrastic-past.7",
+          "fr": "Ahir vam fer sopa.",
+          "en": "We made soup yesterday.",
+          "ex": "Ahir vam fer sopa.",
+          "exEn": "We made soup yesterday.",
+          "blank": "vam fer",
+          "alts": [],
+          "testable": true,
+          "note": "For a completed event in a finished time period, use vaig, vas, va, vam, vau or van followed directly by an infinitive. Ahir vaig sortir means I went out yesterday."
+        },
+        {
+          "id": "periphrastic-past.8",
+          "fr": "Fa dos dies vaig perdre la clau.",
+          "en": "I lost the key two days ago.",
+          "ex": "Fa dos dies vaig perdre la clau.",
+          "exEn": "I lost the key two days ago.",
+          "blank": "vaig perdre",
+          "alts": [],
+          "testable": true,
+          "note": "For a completed event in a finished time period, use vaig, vas, va, vam, vau or van followed directly by an infinitive. Ahir vaig sortir means I went out yesterday."
+        },
+        {
+          "id": "periphrastic-past.9",
+          "fr": "Quan vau tornar del poble?",
+          "en": "When did you all return from the village?",
+          "ex": "Quan vau tornar del poble?",
+          "exEn": "When did you all return from the village?",
+          "blank": "vau tornar",
+          "alts": [],
+          "testable": true,
+          "note": "For a completed event in a finished time period, use vaig, vas, va, vam, vau or van followed directly by an infinitive. Ahir vaig sortir means I went out yesterday."
+        },
+        {
+          "id": "periphrastic-past.10",
+          "fr": "Les nenes van cantar juntes.",
+          "en": "The girls sang together.",
+          "ex": "Les nenes van cantar juntes.",
+          "exEn": "The girls sang together.",
+          "blank": "van cantar",
+          "alts": [],
+          "testable": true,
+          "note": "For a completed event in a finished time period, use vaig, vas, va, vam, vau or van followed directly by an infinitive. Ahir vaig sortir means I went out yesterday."
+        }
+      ],
+      "probes": [
+        {
+          "id": "periphrastic-past.p1",
+          "fr": "Ahir vosaltres ___ una carta. (escriure, periphrastic past)",
+          "en": "vau escriure",
+          "options": [
+            "vam escriure",
+            "van escriure",
+            "vau escrit"
+          ],
+          "ex": "Ahir vau escriure una carta per a l’àvia.",
+          "exEn": "Yesterday you all wrote a letter for Grandma."
+        },
+        {
+          "id": "periphrastic-past.p2",
+          "fr": "Vaig preparar el dinar.",
+          "en": "I prepared lunch.",
+          "options": [
+            "I am going to prepare lunch.",
+            "I was preparing lunch.",
+            "I prepare lunch every day."
+          ],
+          "ex": "Diumenge vaig preparar el dinar.",
+          "exEn": "I prepared lunch on Sunday."
+        },
+        {
+          "id": "periphrastic-past.p3",
+          "fr": "Ells ___ aviat ahir. (sortir)",
+          "en": "van sortir",
+          "options": [
+            "va sortir",
+            "van a sortir",
+            "han sortir"
+          ],
+          "ex": "Ahir van sortir aviat de la feina.",
+          "exEn": "Yesterday they left work early."
+        }
+      ]
+    },
+    {
+      "id": "past-tense-choice",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "In the Central reference, a finished event in the current period often takes he parlat, while a completed event in a closed period takes vaig parlar. The speaker's framing and regional usage can change which past is preferred.",
+        "commonMistake": "Relate the event to the period the speaker means. Recognize other accepted regional ways of narrating the past.",
+        "examples": [
+          {
+            "fr": "Avui he trobat les claus.",
+            "en": "I've found the keys today.",
+            "note": "Avui belongs to the current day in this Central example."
+          },
+          {
+            "fr": "Ahir vaig trobar la cartera.",
+            "en": "I found my wallet yesterday.",
+            "note": "Ahir sets a finished period."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Aquesta setmana hem parlat amb en Pau.",
+            "en": "We've spoken with Pau this week.",
+            "note": "The speaker treats this week as still in progress."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "past-tense-choice.1",
+          "fr": "Avui he trobat les claus.",
+          "en": "I've found the keys today.",
+          "ex": "Avui he trobat les claus.",
+          "exEn": "I've found the keys today.",
+          "blank": "he trobat",
+          "alts": [],
+          "testable": true,
+          "note": "Avui belongs to the current day in this Central example."
+        },
+        {
+          "id": "past-tense-choice.2",
+          "fr": "Ahir vaig trobar la cartera.",
+          "en": "I found my wallet yesterday.",
+          "ex": "Ahir vaig trobar la cartera.",
+          "exEn": "I found my wallet yesterday.",
+          "blank": "vaig trobar",
+          "alts": [],
+          "testable": true,
+          "note": "Ahir sets a finished period."
+        },
+        {
+          "id": "past-tense-choice.3",
+          "fr": "Aquesta setmana hem parlat amb en Pau.",
+          "en": "We've spoken with Pau this week.",
+          "ex": "Aquesta setmana hem parlat amb en Pau.",
+          "exEn": "We've spoken with Pau this week.",
+          "blank": "hem parlat",
+          "alts": [],
+          "testable": true,
+          "note": "The speaker treats this week as still in progress."
+        },
+        {
+          "id": "past-tense-choice.4",
+          "fr": "La setmana passada vam parlar amb la Júlia.",
+          "en": "We spoke with Júlia last week.",
+          "ex": "La setmana passada vam parlar amb la Júlia.",
+          "exEn": "We spoke with Júlia last week.",
+          "blank": "vam parlar",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central reference, a finished event in the current period often takes he parlat, while a completed event in a closed period takes vaig parlar. The speaker's framing and regional usage can change which past is preferred."
+        },
+        {
+          "id": "past-tense-choice.5",
+          "fr": "Aquest mes has rebut dues cartes.",
+          "en": "You've received two letters this month.",
+          "ex": "Aquest mes has rebut dues cartes.",
+          "exEn": "You've received two letters this month.",
+          "blank": "has rebut",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central reference, a finished event in the current period often takes he parlat, while a completed event in a closed period takes vaig parlar. The speaker's framing and regional usage can change which past is preferred."
+        },
+        {
+          "id": "past-tense-choice.6",
+          "fr": "El mes passat vas rebre una carta.",
+          "en": "You received a letter last month.",
+          "ex": "El mes passat vas rebre una carta.",
+          "exEn": "You received a letter last month.",
+          "blank": "vas rebre",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central reference, a finished event in the current period often takes he parlat, while a completed event in a closed period takes vaig parlar. The speaker's framing and regional usage can change which past is preferred."
+        },
+        {
+          "id": "past-tense-choice.7",
+          "fr": "Avui han tancat la botiga aviat.",
+          "en": "They've closed the shop early today.",
+          "ex": "Avui han tancat la botiga aviat.",
+          "exEn": "They've closed the shop early today.",
+          "blank": "han tancat",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central reference, a finished event in the current period often takes he parlat, while a completed event in a closed period takes vaig parlar. The speaker's framing and regional usage can change which past is preferred."
+        },
+        {
+          "id": "past-tense-choice.8",
+          "fr": "Ahir van tancar a les cinc.",
+          "en": "Yesterday they closed at five.",
+          "ex": "Ahir van tancar a les cinc.",
+          "exEn": "Yesterday they closed at five.",
+          "blank": "van tancar",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central reference, a finished event in the current period often takes he parlat, while a completed event in a closed period takes vaig parlar. The speaker's framing and regional usage can change which past is preferred."
+        },
+        {
+          "id": "past-tense-choice.9",
+          "fr": "Aquest any hem visitat Girona.",
+          "en": "We've visited Girona this year.",
+          "ex": "Aquest any hem visitat Girona.",
+          "exEn": "We've visited Girona this year.",
+          "blank": "hem visitat",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central reference, a finished event in the current period often takes he parlat, while a completed event in a closed period takes vaig parlar. The speaker's framing and regional usage can change which past is preferred."
+        },
+        {
+          "id": "past-tense-choice.10",
+          "fr": "L’any passat vam visitar Reus.",
+          "en": "We visited Reus last year.",
+          "ex": "L’any passat vam visitar Reus.",
+          "exEn": "We visited Reus last year.",
+          "blank": "vam visitar",
+          "alts": [],
+          "testable": true,
+          "note": "In the Central reference, a finished event in the current period often takes he parlat, while a completed event in a closed period takes vaig parlar. The speaker's framing and regional usage can change which past is preferred."
+        }
+      ],
+      "probes": [
+        {
+          "id": "past-tense-choice.p1",
+          "fr": "Ahir ___ la ràdio. (escoltar, jo)",
+          "en": "vaig escoltar",
+          "options": [
+            "he escoltar",
+            "vam escoltar",
+            "escoltaré"
+          ],
+          "ex": "Ahir vaig escoltar la ràdio a casa.",
+          "exEn": "Yesterday I listened to the radio at home.",
+          "ask": "In the Central example, complete the finished event: «Ahir ___ la ràdio» (jo, escoltar)."
+        },
+        {
+          "id": "past-tense-choice.p2",
+          "fr": "Avui ___ a casa. (jo, arribar)",
+          "en": "he arribat",
+          "options": [
+            "vaig arribar",
+            "vaig arribat",
+            "hem arribat"
+          ],
+          "ex": "Avui he arribat a casa a les dues.",
+          "exEn": "I've arrived home at two today.",
+          "ask": "Which present perfect fits this Central speaker's current-day account: «Avui ___ a casa» (jo, arribar)?"
+        },
+        {
+          "id": "past-tense-choice.p3",
+          "fr": "El mes passat van vendre el pis.",
+          "en": "A sale completed last month.",
+          "options": [
+            "A sale planned next month.",
+            "A sale in progress right now.",
+            "A sale that happens every month."
+          ],
+          "ex": "El mes passat van vendre el pis de la mare.",
+          "exEn": "They sold Mum's flat last month."
+        }
+      ]
+    },
+    {
+      "id": "imperfet",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use the imperfect for an ongoing past scene, a state or a repeated habit. Regular -ar verbs have forms like parlava; other common verbs have forms like vivia. Era and feia are frequent irregular forms.",
+        "commonMistake": "A habitual past action sets a pattern; a single completed event can interrupt it. Compare llegia with va trucar.",
+        "examples": [
+          {
+            "fr": "De petit jugava al carrer.",
+            "en": "As a child I used to play in the street.",
+            "note": "De petit introduces a repeated childhood activity."
+          },
+          {
+            "fr": "Abans vivíem prop del riu.",
+            "en": "We used to live near the river.",
+            "note": "The living arrangement lasted for a period."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Llegia quan va trucar la mare.",
+            "en": "I was reading when Mum called.",
+            "note": "The reading was already in progress at the call."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "imperfet.1",
+          "fr": "De petit jugava al carrer.",
+          "en": "As a child I used to play in the street.",
+          "ex": "De petit jugava al carrer.",
+          "exEn": "As a child I used to play in the street.",
+          "blank": "jugava",
+          "alts": [],
+          "testable": true,
+          "note": "De petit introduces a repeated childhood activity."
+        },
+        {
+          "id": "imperfet.2",
+          "fr": "Abans vivíem prop del riu.",
+          "en": "We used to live near the river.",
+          "ex": "Abans vivíem prop del riu.",
+          "exEn": "We used to live near the river.",
+          "blank": "vivíem",
+          "alts": [],
+          "testable": true,
+          "note": "The living arrangement lasted for a period."
+        },
+        {
+          "id": "imperfet.3",
+          "fr": "Llegia quan va trucar la mare.",
+          "en": "I was reading when Mum called.",
+          "ex": "Llegia quan va trucar la mare.",
+          "exEn": "I was reading when Mum called.",
+          "blank": "Llegia",
+          "alts": [],
+          "testable": true,
+          "note": "The reading was already in progress at the call."
+        },
+        {
+          "id": "imperfet.4",
+          "fr": "La casa era petita.",
+          "en": "The house was small.",
+          "ex": "La casa era petita.",
+          "exEn": "The house was small.",
+          "blank": "era",
+          "alts": [],
+          "testable": true,
+          "note": "Use the imperfect for an ongoing past scene, a state or a repeated habit. Regular -ar verbs have forms like parlava; other common verbs have forms like vivia. Era and feia are frequent irregular forms."
+        },
+        {
+          "id": "imperfet.5",
+          "fr": "Sempre anaven a peu a escola.",
+          "en": "They always used to walk to school.",
+          "ex": "Sempre anaven a peu a escola.",
+          "exEn": "They always used to walk to school.",
+          "blank": "anaven",
+          "alts": [],
+          "testable": true,
+          "note": "Use the imperfect for an ongoing past scene, a state or a repeated habit. Regular -ar verbs have forms like parlava; other common verbs have forms like vivia. Era and feia are frequent irregular forms."
+        },
+        {
+          "id": "imperfet.6",
+          "fr": "Cada tarda fèiem una volta.",
+          "en": "Every afternoon we used to go for a walk.",
+          "ex": "Cada tarda fèiem una volta.",
+          "exEn": "Every afternoon we used to go for a walk.",
+          "blank": "fèiem",
+          "alts": [],
+          "testable": true,
+          "note": "Use the imperfect for an ongoing past scene, a state or a repeated habit. Regular -ar verbs have forms like parlava; other common verbs have forms like vivia. Era and feia are frequent irregular forms."
+        },
+        {
+          "id": "imperfet.7",
+          "fr": "Aleshores tenia deu anys.",
+          "en": "At the time I was ten.",
+          "ex": "Aleshores tenia deu anys.",
+          "exEn": "At the time I was ten.",
+          "blank": "tenia",
+          "alts": [],
+          "testable": true,
+          "note": "Use the imperfect for an ongoing past scene, a state or a repeated habit. Regular -ar verbs have forms like parlava; other common verbs have forms like vivia. Era and feia are frequent irregular forms."
+        },
+        {
+          "id": "imperfet.8",
+          "fr": "Què feies quan vaig entrar?",
+          "en": "What were you doing when I came in?",
+          "ex": "Què feies quan vaig entrar?",
+          "exEn": "What were you doing when I came in?",
+          "blank": "feies",
+          "alts": [],
+          "testable": true,
+          "note": "Use the imperfect for an ongoing past scene, a state or a repeated habit. Regular -ar verbs have forms like parlava; other common verbs have forms like vivia. Era and feia are frequent irregular forms."
+        },
+        {
+          "id": "imperfet.9",
+          "fr": "De nit els carrers estaven buits.",
+          "en": "At night the streets used to be empty.",
+          "ex": "De nit els carrers estaven buits.",
+          "exEn": "At night the streets used to be empty.",
+          "blank": "estaven",
+          "alts": [],
+          "testable": true,
+          "note": "Use the imperfect for an ongoing past scene, a state or a repeated habit. Regular -ar verbs have forms like parlava; other common verbs have forms like vivia. Era and feia are frequent irregular forms."
+        },
+        {
+          "id": "imperfet.10",
+          "fr": "Els dissabtes veníeu a casa.",
+          "en": "You all used to come over on Saturdays.",
+          "ex": "Els dissabtes veníeu a casa.",
+          "exEn": "You all used to come over on Saturdays.",
+          "blank": "veníeu",
+          "alts": [],
+          "testable": true,
+          "note": "Use the imperfect for an ongoing past scene, a state or a repeated habit. Regular -ar verbs have forms like parlava; other common verbs have forms like vivia. Era and feia are frequent irregular forms."
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperfet.p1",
+          "fr": "De petita, cada estiu jo ___ al mar. (nedar, habit)",
+          "en": "nedava",
+          "options": [
+            "nedaré",
+            "nedo",
+            "nedar"
+          ],
+          "ex": "De petita nedava al mar cada estiu amb el meu germà.",
+          "exEn": "As a child I used to swim in the sea every summer with my brother."
+        },
+        {
+          "id": "imperfet.p2",
+          "fr": "Quan va sonar el telèfon, nosaltres ___. (sopar, ongoing)",
+          "en": "sopàvem",
+          "options": [
+            "sopàveu",
+            "soparem",
+            "sopar"
+          ],
+          "ex": "Sopàvem junts quan va sonar el telèfon.",
+          "exEn": "We were having dinner together when the phone rang."
+        },
+        {
+          "id": "imperfet.p3",
+          "fr": "Abans hi havia una escola aquí.",
+          "en": "There used to be a school here.",
+          "options": [
+            "They'll open a school here tomorrow.",
+            "A school has just opened here.",
+            "We visit the school every day."
+          ],
+          "ex": "Abans hi havia una escola al costat de casa.",
+          "exEn": "There used to be a school next to our home."
+        }
+      ]
+    },
+    {
+      "id": "direct-object-pronouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Replace a known direct object with el, la, els or les according to its gender and number. Usually put the pronoun before a finite verb. It can attach to an infinitive and follows a positive imperative.",
+        "commonMistake": "A pronoun for the receiver answers to whom. El, la, els and les in this lesson represent the thing or person acted on directly.",
+        "examples": [
+          {
+            "fr": "El diari, el llegeixo al matí.",
+            "en": "I read the newspaper in the morning.",
+            "note": "El represents masculine singular el diari."
+          },
+          {
+            "fr": "La porta, la tanco a la nit.",
+            "en": "I close the door at night.",
+            "note": "La represents feminine singular la porta."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Els gots, els guardo aquí.",
+            "en": "I keep the glasses here.",
+            "note": "The plural remains audible and visible before guardo."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "direct-object-pronouns.1",
+          "fr": "El diari, el llegeixo al matí.",
+          "en": "I read the newspaper in the morning.",
+          "ex": "El diari, el llegeixo al matí.",
+          "exEn": "I read the newspaper in the morning.",
+          "blank": "el llegeixo",
+          "alts": [],
+          "testable": true,
+          "note": "El represents masculine singular el diari."
+        },
+        {
+          "id": "direct-object-pronouns.2",
+          "fr": "La porta, la tanco a la nit.",
+          "en": "I close the door at night.",
+          "ex": "La porta, la tanco a la nit.",
+          "exEn": "I close the door at night.",
+          "blank": "la tanco",
+          "alts": [],
+          "testable": true,
+          "note": "La represents feminine singular la porta."
+        },
+        {
+          "id": "direct-object-pronouns.3",
+          "fr": "Els gots, els guardo aquí.",
+          "en": "I keep the glasses here.",
+          "ex": "Els gots, els guardo aquí.",
+          "exEn": "I keep the glasses here.",
+          "blank": "els guardo",
+          "alts": [],
+          "testable": true,
+          "note": "The plural remains audible and visible before guardo."
+        },
+        {
+          "id": "direct-object-pronouns.4",
+          "fr": "Les claus, les tinc jo.",
+          "en": "I'm the one who has the keys.",
+          "ex": "Les claus, les tinc jo.",
+          "exEn": "I'm the one who has the keys.",
+          "blank": "les tinc",
+          "alts": [],
+          "testable": true,
+          "note": "Replace a known direct object with el, la, els or les according to its gender and number. Usually put the pronoun before a finite verb. It can attach to an infinitive and follows a positive imperative."
+        },
+        {
+          "id": "direct-object-pronouns.5",
+          "fr": "El menjar, l’he comprat avui.",
+          "en": "I bought the food today.",
+          "ex": "El menjar, l’he comprat avui.",
+          "exEn": "I bought the food today.",
+          "blank": "l’he comprat",
+          "alts": [],
+          "testable": true,
+          "note": "Replace a known direct object with el, la, els or les according to its gender and number. Usually put the pronoun before a finite verb. It can attach to an infinitive and follows a positive imperative."
+        },
+        {
+          "id": "direct-object-pronouns.6",
+          "fr": "La bossa, l’obro ara.",
+          "en": "I'm opening the bag now.",
+          "ex": "La bossa, l’obro ara.",
+          "exEn": "I'm opening the bag now.",
+          "blank": "l’obro",
+          "alts": [],
+          "testable": true,
+          "note": "Replace a known direct object with el, la, els or les according to its gender and number. Usually put the pronoun before a finite verb. It can attach to an infinitive and follows a positive imperative."
+        },
+        {
+          "id": "direct-object-pronouns.7",
+          "fr": "Les cartes? Vull llegir-les.",
+          "en": "The letters? I want to read them.",
+          "ex": "Les cartes? Vull llegir-les.",
+          "exEn": "The letters? I want to read them.",
+          "blank": "llegir-les",
+          "alts": [],
+          "testable": true,
+          "note": "Replace a known direct object with el, la, els or les according to its gender and number. Usually put the pronoun before a finite verb. It can attach to an infinitive and follows a positive imperative."
+        },
+        {
+          "id": "direct-object-pronouns.8",
+          "fr": "El pa? Talla’l aquí.",
+          "en": "The bread? Cut it here.",
+          "ex": "El pa? Talla’l aquí.",
+          "exEn": "The bread? Cut it here.",
+          "blank": "Talla’l",
+          "alts": [],
+          "testable": true,
+          "note": "Replace a known direct object with el, la, els or les according to its gender and number. Usually put the pronoun before a finite verb. It can attach to an infinitive and follows a positive imperative."
+        },
+        {
+          "id": "direct-object-pronouns.9",
+          "fr": "La llibreta? Porta-la demà.",
+          "en": "The notebook? Bring it tomorrow.",
+          "ex": "La llibreta? Porta-la demà.",
+          "exEn": "The notebook? Bring it tomorrow.",
+          "blank": "Porta-la",
+          "alts": [],
+          "testable": true,
+          "note": "Replace a known direct object with el, la, els or les according to its gender and number. Usually put the pronoun before a finite verb. It can attach to an infinitive and follows a positive imperative."
+        },
+        {
+          "id": "direct-object-pronouns.10",
+          "fr": "Els plats? Acabo de rentar-los.",
+          "en": "The plates? I've just washed them.",
+          "ex": "Els plats? Acabo de rentar-los.",
+          "exEn": "The plates? I've just washed them.",
+          "blank": "rentar-los",
+          "alts": [],
+          "testable": true,
+          "note": "Replace a known direct object with el, la, els or les according to its gender and number. Usually put the pronoun before a finite verb. It can attach to an infinitive and follows a positive imperative."
+        }
+      ],
+      "probes": [
+        {
+          "id": "direct-object-pronouns.p1",
+          "fr": "Les sabates? ___ porto a casa.",
+          "en": "Les",
+          "options": [
+            "Els",
+            "La",
+            "El"
+          ],
+          "ex": "Les sabates són noves i les porto a casa.",
+          "exEn": "The shoes are new and I'm taking them home."
+        },
+        {
+          "id": "direct-object-pronouns.p2",
+          "fr": "El paquet? Obre___.",
+          "en": "’l",
+          "options": [
+            "-la",
+            "-les",
+            "-li"
+          ],
+          "ex": "El paquet és aquí. Obre’l ara.",
+          "exEn": "The parcel is here. Open it now."
+        },
+        {
+          "id": "direct-object-pronouns.p3",
+          "fr": "Els llibres, ___ agafo jo.",
+          "en": "els",
+          "options": [
+            "les",
+            "li",
+            "la"
+          ],
+          "ex": "Deixa els llibres aquí i els agafo jo.",
+          "exEn": "Leave the books here and I'll pick them up."
+        }
+      ]
+    },
+    {
+      "id": "indirect-object-pronouns",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Li refers to a single recipient of any gender. Els can refer to more than one recipient. In everyday speech the pronoun can appear together with a named recipient, as in Li dono el llibre a la Marta.",
+        "commonMistake": "Choose a recipient pronoun by the number of people receiving something. A plural object does not make the recipient plural.",
+        "examples": [
+          {
+            "fr": "Li dono les entrades a la Marta.",
+            "en": "I give the tickets to Marta.",
+            "note": "The recipient is one person, even with several tickets."
+          },
+          {
+            "fr": "Els porto un llibre als avis.",
+            "en": "I bring the grandparents a book.",
+            "note": "Several recipients share one book."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A la mestra, li faig una pregunta.",
+            "en": "I ask the teacher a question.",
+            "note": "La mestra receives the question."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "indirect-object-pronouns.1",
+          "fr": "Li dono les entrades a la Marta.",
+          "en": "I give the tickets to Marta.",
+          "ex": "Li dono les entrades a la Marta.",
+          "exEn": "I give the tickets to Marta.",
+          "blank": "Li",
+          "alts": [],
+          "testable": true,
+          "note": "The recipient is one person, even with several tickets."
+        },
+        {
+          "id": "indirect-object-pronouns.2",
+          "fr": "Els porto un llibre als avis.",
+          "en": "I bring the grandparents a book.",
+          "ex": "Els porto un llibre als avis.",
+          "exEn": "I bring the grandparents a book.",
+          "blank": "Els",
+          "alts": [],
+          "testable": true,
+          "note": "Several recipients share one book."
+        },
+        {
+          "id": "indirect-object-pronouns.3",
+          "fr": "A la mestra, li faig una pregunta.",
+          "en": "I ask the teacher a question.",
+          "ex": "A la mestra, li faig una pregunta.",
+          "exEn": "I ask the teacher a question.",
+          "blank": "li",
+          "alts": [],
+          "testable": true,
+          "note": "La mestra receives the question."
+        },
+        {
+          "id": "indirect-object-pronouns.4",
+          "fr": "Al pare, li explico el problema.",
+          "en": "I explain the problem to Dad.",
+          "ex": "Al pare, li explico el problema.",
+          "exEn": "I explain the problem to Dad.",
+          "blank": "li",
+          "alts": [],
+          "testable": true,
+          "note": "Li refers to a single recipient of any gender. Els can refer to more than one recipient. In everyday speech the pronoun can appear together with a named recipient, as in Li dono el llibre a la Marta."
+        },
+        {
+          "id": "indirect-object-pronouns.5",
+          "fr": "Als nens, els llegeixen un conte.",
+          "en": "They read the children a story.",
+          "ex": "Als nens, els llegeixen un conte.",
+          "exEn": "They read the children a story.",
+          "blank": "els",
+          "alts": [],
+          "testable": true,
+          "note": "Li refers to a single recipient of any gender. Els can refer to more than one recipient. In everyday speech the pronoun can appear together with a named recipient, as in Li dono el llibre a la Marta."
+        },
+        {
+          "id": "indirect-object-pronouns.6",
+          "fr": "A l’Anna, li envio una foto.",
+          "en": "I send Anna a photo.",
+          "ex": "A l’Anna, li envio una foto.",
+          "exEn": "I send Anna a photo.",
+          "blank": "li",
+          "alts": [],
+          "testable": true,
+          "note": "Li refers to a single recipient of any gender. Els can refer to more than one recipient. In everyday speech the pronoun can appear together with a named recipient, as in Li dono el llibre a la Marta."
+        },
+        {
+          "id": "indirect-object-pronouns.7",
+          "fr": "A les veïnes, els deixo la clau.",
+          "en": "I leave the neighbours the key.",
+          "ex": "A les veïnes, els deixo la clau.",
+          "exEn": "I leave the neighbours the key.",
+          "blank": "els",
+          "alts": [],
+          "testable": true,
+          "note": "Li refers to a single recipient of any gender. Els can refer to more than one recipient. In everyday speech the pronoun can appear together with a named recipient, as in Li dono el llibre a la Marta."
+        },
+        {
+          "id": "indirect-object-pronouns.8",
+          "fr": "Vols escriure-li a en Joan?",
+          "en": "Do you want to write to Joan?",
+          "ex": "Vols escriure-li a en Joan?",
+          "exEn": "Do you want to write to Joan?",
+          "blank": "escriure-li",
+          "alts": [],
+          "testable": true,
+          "note": "Li refers to a single recipient of any gender. Els can refer to more than one recipient. In everyday speech the pronoun can appear together with a named recipient, as in Li dono el llibre a la Marta."
+        },
+        {
+          "id": "indirect-object-pronouns.9",
+          "fr": "Dona’ls les gràcies als amics.",
+          "en": "Thank your friends.",
+          "ex": "Dona’ls les gràcies als amics.",
+          "exEn": "Thank your friends.",
+          "blank": "Dona’ls",
+          "alts": [],
+          "testable": true,
+          "note": "Li refers to a single recipient of any gender. Els can refer to more than one recipient. In everyday speech the pronoun can appear together with a named recipient, as in Li dono el llibre a la Marta."
+        },
+        {
+          "id": "indirect-object-pronouns.10",
+          "fr": "Al meu germà, li agrada el cafè.",
+          "en": "My brother likes coffee.",
+          "ex": "Al meu germà, li agrada el cafè.",
+          "exEn": "My brother likes coffee.",
+          "blank": "li",
+          "alts": [],
+          "testable": true,
+          "note": "Li refers to a single recipient of any gender. Els can refer to more than one recipient. In everyday speech the pronoun can appear together with a named recipient, as in Li dono el llibre a la Marta."
+        }
+      ],
+      "probes": [
+        {
+          "id": "indirect-object-pronouns.p1",
+          "fr": "Als pares, ___ diem la veritat.",
+          "en": "els",
+          "options": [
+            "li",
+            "la",
+            "les"
+          ],
+          "ex": "Als pares, els diem sempre la veritat.",
+          "exEn": "We always tell our parents the truth."
+        },
+        {
+          "id": "indirect-object-pronouns.p2",
+          "fr": "A la senyora, ___ porto els paquets.",
+          "en": "li",
+          "options": [
+            "els",
+            "les",
+            "la"
+          ],
+          "ex": "A la senyora de la botiga, li porto els paquets.",
+          "exEn": "I bring the parcels to the woman in the shop."
+        },
+        {
+          "id": "indirect-object-pronouns.p3",
+          "fr": "Li han donat dues claus.",
+          "en": "One person received two keys.",
+          "options": [
+            "Two people each gave one key.",
+            "Two people received one key each.",
+            "The keys were taken from several people."
+          ],
+          "ex": "A la Júlia, li han donat dues claus.",
+          "exEn": "Júlia has been given two keys."
+        }
+      ]
+    },
+    {
+      "id": "pronoun-forms-and-placement",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "The weak pronoun changes its shape around the verb. Compare em mira, m’ajuda, mirar-me and ajuda’m. Before finite verbs it is usually separate or elided. After infinitives, gerunds or positive commands it joins with an apostrophe or hyphen.",
+        "commonMistake": "Do not move the pronoun after a negative imperative as if it were a positive command. Compare mira’m and no em miris.",
+        "examples": [
+          {
+            "fr": "Em crida des del balcó.",
+            "en": "She calls me from the balcony.",
+            "note": "Before consonant-initial crida use em."
+          },
+          {
+            "fr": "M’ajuda amb el dinar.",
+            "en": "He helps me with lunch.",
+            "note": "Before ajuda, em becomes m’."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vol escoltar-me.",
+            "en": "She wants to listen to me.",
+            "note": "The infinitive ends in r; use a hyphen before me."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "pronoun-forms-and-placement.1",
+          "fr": "Em crida des del balcó.",
+          "en": "She calls me from the balcony.",
+          "ex": "Em crida des del balcó.",
+          "exEn": "She calls me from the balcony.",
+          "blank": "Em",
+          "alts": [],
+          "testable": true,
+          "note": "Before consonant-initial crida use em."
+        },
+        {
+          "id": "pronoun-forms-and-placement.2",
+          "fr": "M’ajuda amb el dinar.",
+          "en": "He helps me with lunch.",
+          "ex": "M’ajuda amb el dinar.",
+          "exEn": "He helps me with lunch.",
+          "blank": "M’ajuda",
+          "alts": [],
+          "testable": true,
+          "note": "Before ajuda, em becomes m’."
+        },
+        {
+          "id": "pronoun-forms-and-placement.3",
+          "fr": "Vol escoltar-me.",
+          "en": "She wants to listen to me.",
+          "ex": "Vol escoltar-me.",
+          "exEn": "She wants to listen to me.",
+          "blank": "escoltar-me",
+          "alts": [],
+          "testable": true,
+          "note": "The infinitive ends in r; use a hyphen before me."
+        },
+        {
+          "id": "pronoun-forms-and-placement.4",
+          "fr": "Escolta’m un moment.",
+          "en": "Listen to me for a moment.",
+          "ex": "Escolta’m un moment.",
+          "exEn": "Listen to me for a moment.",
+          "blank": "Escolta’m",
+          "alts": [],
+          "testable": true,
+          "note": "The weak pronoun changes its shape around the verb. Compare em mira, m’ajuda, mirar-me and ajuda’m. Before finite verbs it is usually separate or elided. After infinitives, gerunds or positive commands it joins with an apostrophe or hyphen."
+        },
+        {
+          "id": "pronoun-forms-and-placement.5",
+          "fr": "Ens veuen des d’aquí.",
+          "en": "They see us from here.",
+          "ex": "Ens veuen des d’aquí.",
+          "exEn": "They see us from here.",
+          "blank": "Ens",
+          "alts": [],
+          "testable": true,
+          "note": "The weak pronoun changes its shape around the verb. Compare em mira, m’ajuda, mirar-me and ajuda’m. Before finite verbs it is usually separate or elided. After infinitives, gerunds or positive commands it joins with an apostrophe or hyphen."
+        },
+        {
+          "id": "pronoun-forms-and-placement.6",
+          "fr": "Us espero a la plaça.",
+          "en": "I'm waiting for you all in the square.",
+          "ex": "Us espero a la plaça.",
+          "exEn": "I'm waiting for you all in the square.",
+          "blank": "Us",
+          "alts": [],
+          "testable": true,
+          "note": "The weak pronoun changes its shape around the verb. Compare em mira, m’ajuda, mirar-me and ajuda’m. Before finite verbs it is usually separate or elided. After infinitives, gerunds or positive commands it joins with an apostrophe or hyphen."
+        },
+        {
+          "id": "pronoun-forms-and-placement.7",
+          "fr": "No em truquis ara.",
+          "en": "Don't call me now.",
+          "ex": "No em truquis ara.",
+          "exEn": "Don't call me now.",
+          "blank": "em truquis",
+          "alts": [],
+          "testable": true,
+          "note": "The weak pronoun changes its shape around the verb. Compare em mira, m’ajuda, mirar-me and ajuda’m. Before finite verbs it is usually separate or elided. After infinitives, gerunds or positive commands it joins with an apostrophe or hyphen."
+        },
+        {
+          "id": "pronoun-forms-and-placement.8",
+          "fr": "Mireu-me quan parlo.",
+          "en": "Look at me when I speak.",
+          "ex": "Mireu-me quan parlo.",
+          "exEn": "Look at me when I speak.",
+          "blank": "Mireu-me",
+          "alts": [],
+          "testable": true,
+          "note": "The weak pronoun changes its shape around the verb. Compare em mira, m’ajuda, mirar-me and ajuda’m. Before finite verbs it is usually separate or elided. After infinitives, gerunds or positive commands it joins with an apostrophe or hyphen."
+        },
+        {
+          "id": "pronoun-forms-and-placement.9",
+          "fr": "La nena continua mirant-me.",
+          "en": "The girl keeps looking at me.",
+          "ex": "La nena continua mirant-me.",
+          "exEn": "The girl keeps looking at me.",
+          "blank": "mirant-me",
+          "alts": [],
+          "testable": true,
+          "note": "The weak pronoun changes its shape around the verb. Compare em mira, m’ajuda, mirar-me and ajuda’m. Before finite verbs it is usually separate or elided. After infinitives, gerunds or positive commands it joins with an apostrophe or hyphen."
+        },
+        {
+          "id": "pronoun-forms-and-placement.10",
+          "fr": "T’agafo la mà.",
+          "en": "I take your hand.",
+          "ex": "T’agafo la mà.",
+          "exEn": "I take your hand.",
+          "blank": "T’agafo",
+          "alts": [],
+          "testable": true,
+          "note": "The weak pronoun changes its shape around the verb. Compare em mira, m’ajuda, mirar-me and ajuda’m. Before finite verbs it is usually separate or elided. After infinitives, gerunds or positive commands it joins with an apostrophe or hyphen."
+        }
+      ],
+      "probes": [
+        {
+          "id": "pronoun-forms-and-placement.p1",
+          "fr": "Joan, ajuda___ a portar això. (me)",
+          "en": "’m",
+          "options": [
+            "-me",
+            "em",
+            "m’"
+          ],
+          "ex": "Joan, ajuda’m a portar aquesta bossa.",
+          "exEn": "Joan, help me carry this bag."
+        },
+        {
+          "id": "pronoun-forms-and-placement.p2",
+          "fr": "No ___ miris així. (me)",
+          "en": "em",
+          "options": [
+            "-me",
+            "’m",
+            "m’"
+          ],
+          "ex": "No em miris així quan parlo.",
+          "exEn": "Don't look at me like that when I speak."
+        },
+        {
+          "id": "pronoun-forms-and-placement.p3",
+          "fr": "M’agrada veure’t.",
+          "en": "I like seeing you.",
+          "options": [
+            "You like seeing me.",
+            "They like seeing us.",
+            "We like seeing them."
+          ],
+          "ex": "M’agrada veure’t a la plaça.",
+          "exEn": "I like seeing you in the square."
+        }
+      ]
+    },
+    {
+      "id": "pronoun-en-partitive",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "When the noun for what is being counted or taken is already known, en can stand in for it. Keep the amount in the sentence: Tinc pomes. En vols dues? It can shorten to n’ before a vowel.",
+        "commonMistake": "The number does not replace the pronoun. Answering how many you have can require both en and the number.",
+        "examples": [
+          {
+            "fr": "Tinc pomes. En vols una?",
+            "en": "I have apples. Would you like one?",
+            "note": "Una states the number and en supplies the understood apples."
+          },
+          {
+            "fr": "De pa, en vull una mica.",
+            "en": "I'd like a little bread.",
+            "note": "Una mica is the quantity."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quantes fotos tens? N’he fet tres.",
+            "en": "How many photos have you got? I've taken three.",
+            "note": "En elides before he."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "pronoun-en-partitive.1",
+          "fr": "Tinc pomes. En vols una?",
+          "en": "I have apples. Would you like one?",
+          "ex": "Tinc pomes. En vols una?",
+          "exEn": "I have apples. Would you like one?",
+          "blank": "En",
+          "alts": [],
+          "testable": true,
+          "note": "Una states the number and en supplies the understood apples."
+        },
+        {
+          "id": "pronoun-en-partitive.2",
+          "fr": "De pa, en vull una mica.",
+          "en": "I'd like a little bread.",
+          "ex": "De pa, en vull una mica.",
+          "exEn": "I'd like a little bread.",
+          "blank": "en",
+          "alts": [],
+          "testable": true,
+          "note": "Una mica is the quantity."
+        },
+        {
+          "id": "pronoun-en-partitive.3",
+          "fr": "Quantes fotos tens? N’he fet tres.",
+          "en": "How many photos have you got? I've taken three.",
+          "ex": "Quantes fotos tens? N’he fet tres.",
+          "exEn": "How many photos have you got? I've taken three.",
+          "blank": "N’he",
+          "alts": [],
+          "testable": true,
+          "note": "En elides before he."
+        },
+        {
+          "id": "pronoun-en-partitive.4",
+          "fr": "D’ous, en queden dos.",
+          "en": "There are two eggs left.",
+          "ex": "D’ous, en queden dos.",
+          "exEn": "There are two eggs left.",
+          "blank": "en",
+          "alts": [],
+          "testable": true,
+          "note": "When the noun for what is being counted or taken is already known, en can stand in for it. Keep the amount in the sentence: Tinc pomes. En vols dues? It can shorten to n’ before a vowel."
+        },
+        {
+          "id": "pronoun-en-partitive.5",
+          "fr": "De cafè, en bec poc.",
+          "en": "I drink little coffee.",
+          "ex": "De cafè, en bec poc.",
+          "exEn": "I drink little coffee.",
+          "blank": "en",
+          "alts": [],
+          "testable": true,
+          "note": "When the noun for what is being counted or taken is already known, en can stand in for it. Keep the amount in the sentence: Tinc pomes. En vols dues? It can shorten to n’ before a vowel."
+        },
+        {
+          "id": "pronoun-en-partitive.6",
+          "fr": "Hi ha cadires? Sí, n’hi ha quatre.",
+          "en": "Are there any chairs? Yes, there are four.",
+          "ex": "Hi ha cadires? Sí, n’hi ha quatre.",
+          "exEn": "Are there any chairs? Yes, there are four.",
+          "blank": "n’hi ha",
+          "alts": [],
+          "testable": true,
+          "note": "When the noun for what is being counted or taken is already known, en can stand in for it. Keep the amount in the sentence: Tinc pomes. En vols dues? It can shorten to n’ before a vowel."
+        },
+        {
+          "id": "pronoun-en-partitive.7",
+          "fr": "Tens diners? No en tinc.",
+          "en": "Do you have money? I don't have any.",
+          "ex": "Tens diners? No en tinc.",
+          "exEn": "Do you have money? I don't have any.",
+          "blank": "en",
+          "alts": [],
+          "testable": true,
+          "note": "When the noun for what is being counted or taken is already known, en can stand in for it. Keep the amount in the sentence: Tinc pomes. En vols dues? It can shorten to n’ before a vowel."
+        },
+        {
+          "id": "pronoun-en-partitive.8",
+          "fr": "De cartes, en rebem moltes.",
+          "en": "We receive a lot of letters.",
+          "ex": "De cartes, en rebem moltes.",
+          "exEn": "We receive a lot of letters.",
+          "blank": "en",
+          "alts": [],
+          "testable": true,
+          "note": "When the noun for what is being counted or taken is already known, en can stand in for it. Keep the amount in the sentence: Tinc pomes. En vols dues? It can shorten to n’ before a vowel."
+        },
+        {
+          "id": "pronoun-en-partitive.9",
+          "fr": "Vols arròs? Posa’n una mica.",
+          "en": "Would you like rice? Put a little on.",
+          "ex": "Vols arròs? Posa’n una mica.",
+          "exEn": "Would you like rice? Put a little on.",
+          "blank": "Posa’n",
+          "alts": [],
+          "testable": true,
+          "note": "When the noun for what is being counted or taken is already known, en can stand in for it. Keep the amount in the sentence: Tinc pomes. En vols dues? It can shorten to n’ before a vowel."
+        },
+        {
+          "id": "pronoun-en-partitive.10",
+          "fr": "Quants llibres vols? En vull dos.",
+          "en": "How many books do you want? I want two.",
+          "ex": "Quants llibres vols? En vull dos.",
+          "exEn": "How many books do you want? I want two.",
+          "blank": "En",
+          "alts": [],
+          "testable": true,
+          "note": "When the noun for what is being counted or taken is already known, en can stand in for it. Keep the amount in the sentence: Tinc pomes. En vols dues? It can shorten to n’ before a vowel."
+        }
+      ],
+      "probes": [
+        {
+          "id": "pronoun-en-partitive.p1",
+          "fr": "De taronges, ___ compro sis.",
+          "en": "en",
+          "options": [
+            "hi",
+            "la",
+            "li"
+          ],
+          "ex": "De taronges, en compro sis per a casa.",
+          "exEn": "I'm buying six oranges for home."
+        },
+        {
+          "id": "pronoun-en-partitive.p2",
+          "fr": "Tens llet? ___ queda poca.",
+          "en": "En",
+          "options": [
+            "Hi",
+            "La",
+            "Les"
+          ],
+          "ex": "Tens llet a casa? En queda poca.",
+          "exEn": "Do you have any milk at home? There's little left."
+        },
+        {
+          "id": "pronoun-en-partitive.p3",
+          "fr": "N’he menjat dues.",
+          "en": "I've eaten two of them.",
+          "options": [
+            "I've given both to her.",
+            "Two of them have arrived.",
+            "I haven't eaten any."
+          ],
+          "ex": "Eren pomes petites i n’he menjat dues.",
+          "exEn": "They were small apples and I've eaten two of them."
+        }
+      ]
+    },
+    {
+      "id": "pronoun-hi-locative",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use hi to refer back to a place already identified. It comes before a finite verb in Hi vaig sovint. It can attach to an infinitive as in tornar-hi. The expression hi ha also includes hi.",
+        "commonMistake": "Distinguish destination or location hi from an amount en. Tornar-hi means going back there; tornar-ne can mean returning from there.",
+        "examples": [
+          {
+            "fr": "Coneixes Vic? Hi vaig sovint.",
+            "en": "Do you know Vic? I go there often.",
+            "note": "The town is the destination."
+          },
+          {
+            "fr": "La sala és gran. Hi cabem tots.",
+            "en": "The room is large. We all fit in it.",
+            "note": "The room is an understood location."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La plaça és lluny. Vull tornar-hi.",
+            "en": "The square is far away. I want to go back there.",
+            "note": "After the infinitive, hi is attached by a hyphen."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "pronoun-hi-locative.1",
+          "fr": "Coneixes Vic? Hi vaig sovint.",
+          "en": "Do you know Vic? I go there often.",
+          "ex": "Coneixes Vic? Hi vaig sovint.",
+          "exEn": "Do you know Vic? I go there often.",
+          "blank": "Hi",
+          "alts": [],
+          "testable": true,
+          "note": "The town is the destination."
+        },
+        {
+          "id": "pronoun-hi-locative.2",
+          "fr": "La sala és gran. Hi cabem tots.",
+          "en": "The room is large. We all fit in it.",
+          "ex": "La sala és gran. Hi cabem tots.",
+          "exEn": "The room is large. We all fit in it.",
+          "blank": "Hi",
+          "alts": [],
+          "testable": true,
+          "note": "The room is an understood location."
+        },
+        {
+          "id": "pronoun-hi-locative.3",
+          "fr": "La plaça és lluny. Vull tornar-hi.",
+          "en": "The square is far away. I want to go back there.",
+          "ex": "La plaça és lluny. Vull tornar-hi.",
+          "exEn": "The square is far away. I want to go back there.",
+          "blank": "tornar-hi",
+          "alts": [],
+          "testable": true,
+          "note": "After the infinitive, hi is attached by a hyphen."
+        },
+        {
+          "id": "pronoun-hi-locative.4",
+          "fr": "A la cuina, hi tenim una taula.",
+          "en": "We have a table in the kitchen.",
+          "ex": "A la cuina, hi tenim una taula.",
+          "exEn": "We have a table in the kitchen.",
+          "blank": "hi",
+          "alts": [],
+          "testable": true,
+          "note": "Use hi to refer back to a place already identified. It comes before a finite verb in Hi vaig sovint. It can attach to an infinitive as in tornar-hi. The expression hi ha also includes hi."
+        },
+        {
+          "id": "pronoun-hi-locative.5",
+          "fr": "Els teus avis viuen a Reus? Sí, hi viuen.",
+          "en": "Do your grandparents live in Reus? Yes, they live there.",
+          "ex": "Els teus avis viuen a Reus? Sí, hi viuen.",
+          "exEn": "Do your grandparents live in Reus? Yes, they live there.",
+          "blank": "hi",
+          "alts": [],
+          "testable": true,
+          "note": "Use hi to refer back to a place already identified. It comes before a finite verb in Hi vaig sovint. It can attach to an infinitive as in tornar-hi. The expression hi ha also includes hi."
+        },
+        {
+          "id": "pronoun-hi-locative.6",
+          "fr": "Vols anar al mercat? Anem-hi junts.",
+          "en": "Do you want to go to the market? Let's go there together.",
+          "ex": "Vols anar al mercat? Anem-hi junts.",
+          "exEn": "Do you want to go to the market? Let's go there together.",
+          "blank": "Anem-hi",
+          "alts": [],
+          "testable": true,
+          "note": "Use hi to refer back to a place already identified. It comes before a finite verb in Hi vaig sovint. It can attach to an infinitive as in tornar-hi. The expression hi ha also includes hi."
+        },
+        {
+          "id": "pronoun-hi-locative.7",
+          "fr": "Vaig al parc i hi llegeixo.",
+          "en": "I go to the park and read there.",
+          "ex": "Vaig al parc i hi llegeixo.",
+          "exEn": "I go to the park and read there.",
+          "blank": "hi",
+          "alts": [],
+          "testable": true,
+          "note": "Use hi to refer back to a place already identified. It comes before a finite verb in Hi vaig sovint. It can attach to an infinitive as in tornar-hi. The expression hi ha also includes hi."
+        },
+        {
+          "id": "pronoun-hi-locative.8",
+          "fr": "A l’escola, hi ha un pati.",
+          "en": "There's a playground at the school.",
+          "ex": "A l’escola, hi ha un pati.",
+          "exEn": "There's a playground at the school.",
+          "blank": "hi ha",
+          "alts": [],
+          "testable": true,
+          "note": "Use hi to refer back to a place already identified. It comes before a finite verb in Hi vaig sovint. It can attach to an infinitive as in tornar-hi. The expression hi ha also includes hi."
+        },
+        {
+          "id": "pronoun-hi-locative.9",
+          "fr": "T’agrada el barri? Hi voldries viure?",
+          "en": "Do you like the neighbourhood? Would you like to live there?",
+          "ex": "T’agrada el barri? Hi voldries viure?",
+          "exEn": "Do you like the neighbourhood? Would you like to live there?",
+          "blank": "Hi",
+          "alts": [],
+          "testable": true,
+          "note": "Use hi to refer back to a place already identified. It comes before a finite verb in Hi vaig sovint. It can attach to an infinitive as in tornar-hi. The expression hi ha also includes hi."
+        },
+        {
+          "id": "pronoun-hi-locative.10",
+          "fr": "El banc obre a les nou. Hi puc passar abans de dinar.",
+          "en": "The bank opens at nine. I can stop by there before lunch.",
+          "ex": "El banc obre a les nou. Hi puc passar abans de dinar.",
+          "exEn": "The bank opens at nine. I can stop by there before lunch.",
+          "blank": "Hi",
+          "alts": [],
+          "testable": true,
+          "note": "Use hi to refer back to a place already identified. It comes before a finite verb in Hi vaig sovint. It can attach to an infinitive as in tornar-hi. The expression hi ha also includes hi."
+        }
+      ],
+      "probes": [
+        {
+          "id": "pronoun-hi-locative.p1",
+          "fr": "Tornes demà al poble? Sí, ___ torno demà.",
+          "en": "hi",
+          "options": [
+            "en",
+            "el",
+            "li"
+          ],
+          "ex": "M’agrada el poble i hi torno demà.",
+          "exEn": "I like the village and I'm going back there tomorrow."
+        },
+        {
+          "id": "pronoun-hi-locative.p2",
+          "fr": "La biblioteca és a prop. Vull entrar___.",
+          "en": "-hi",
+          "options": [
+            "-ne",
+            "-la",
+            "-li"
+          ],
+          "ex": "La biblioteca és oberta i vull entrar-hi.",
+          "exEn": "The library is open and I want to go inside."
+        },
+        {
+          "id": "pronoun-hi-locative.p3",
+          "fr": "Hi treballo des de fa dos anys.",
+          "en": "I have worked there for two years.",
+          "options": [
+            "I have given it to them for two years.",
+            "I worked on it twice.",
+            "I left there two years ago."
+          ],
+          "ex": "Aquella escola? Hi treballo des de fa dos anys.",
+          "exEn": "That school? I've worked there for two years."
+        }
+      ]
+    },
+    {
+      "id": "reflexive-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Routine verbs can put the same person in both roles: em rento, et rentes, es renta. Other verbs change meaning with a pronoun, as in quedar, to arrange to meet, and quedar-se, to stay.",
+        "commonMistake": "Match the pronoun to the person. With body parts use the ordinary article in expressions such as em rento les mans.",
+        "examples": [
+          {
+            "fr": "Em rento les mans abans de dinar.",
+            "en": "I wash my hands before lunch.",
+            "note": "Em and the ending -o both refer to the speaker."
+          },
+          {
+            "fr": "Et lleves d’hora avui?",
+            "en": "Are you getting up early today?",
+            "note": "Et goes with the second-person verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "En Pau es queda a casa.",
+            "en": "Pau is staying at home.",
+            "note": "Quedar-se expresses staying in a place."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "reflexive-verbs.1",
+          "fr": "Em rento les mans abans de dinar.",
+          "en": "I wash my hands before lunch.",
+          "ex": "Em rento les mans abans de dinar.",
+          "exEn": "I wash my hands before lunch.",
+          "blank": "Em rento",
+          "alts": [],
+          "testable": true,
+          "note": "Em and the ending -o both refer to the speaker."
+        },
+        {
+          "id": "reflexive-verbs.2",
+          "fr": "Et lleves d’hora avui?",
+          "en": "Are you getting up early today?",
+          "ex": "Et lleves d’hora avui?",
+          "exEn": "Are you getting up early today?",
+          "blank": "Et lleves",
+          "alts": [],
+          "testable": true,
+          "note": "Et goes with the second-person verb."
+        },
+        {
+          "id": "reflexive-verbs.3",
+          "fr": "En Pau es queda a casa.",
+          "en": "Pau is staying at home.",
+          "ex": "En Pau es queda a casa.",
+          "exEn": "Pau is staying at home.",
+          "blank": "es queda",
+          "alts": [],
+          "testable": true,
+          "note": "Quedar-se expresses staying in a place."
+        },
+        {
+          "id": "reflexive-verbs.4",
+          "fr": "Ens vestim abans d’esmorzar.",
+          "en": "We get dressed before breakfast.",
+          "ex": "Ens vestim abans d’esmorzar.",
+          "exEn": "We get dressed before breakfast.",
+          "blank": "Ens vestim",
+          "alts": [],
+          "testable": true,
+          "note": "Routine verbs can put the same person in both roles: em rento, et rentes, es renta. Other verbs change meaning with a pronoun, as in quedar, to arrange to meet, and quedar-se, to stay."
+        },
+        {
+          "id": "reflexive-verbs.5",
+          "fr": "Les nenes es pentinen soles.",
+          "en": "The girls comb their own hair.",
+          "ex": "Les nenes es pentinen soles.",
+          "exEn": "The girls comb their own hair.",
+          "blank": "es pentinen",
+          "alts": [],
+          "testable": true,
+          "note": "Routine verbs can put the same person in both roles: em rento, et rentes, es renta. Other verbs change meaning with a pronoun, as in quedar, to arrange to meet, and quedar-se, to stay."
+        },
+        {
+          "id": "reflexive-verbs.6",
+          "fr": "Us asseieu aquí?",
+          "en": "Are you all sitting down here?",
+          "ex": "Us asseieu aquí?",
+          "exEn": "Are you all sitting down here?",
+          "blank": "Us asseieu",
+          "alts": [],
+          "testable": true,
+          "note": "Routine verbs can put the same person in both roles: em rento, et rentes, es renta. Other verbs change meaning with a pronoun, as in quedar, to arrange to meet, and quedar-se, to stay."
+        },
+        {
+          "id": "reflexive-verbs.7",
+          "fr": "No em poso mai aquesta jaqueta.",
+          "en": "I never put this jacket on.",
+          "ex": "No em poso mai aquesta jaqueta.",
+          "exEn": "I never put this jacket on.",
+          "blank": "em poso",
+          "alts": [],
+          "testable": true,
+          "note": "Routine verbs can put the same person in both roles: em rento, et rentes, es renta. Other verbs change meaning with a pronoun, as in quedar, to arrange to meet, and quedar-se, to stay."
+        },
+        {
+          "id": "reflexive-verbs.8",
+          "fr": "La mare vol llevar-se a les sis.",
+          "en": "Mum wants to get up at six.",
+          "ex": "La mare vol llevar-se a les sis.",
+          "exEn": "Mum wants to get up at six.",
+          "blank": "llevar-se",
+          "alts": [],
+          "testable": true,
+          "note": "Routine verbs can put the same person in both roles: em rento, et rentes, es renta. Other verbs change meaning with a pronoun, as in quedar, to arrange to meet, and quedar-se, to stay."
+        },
+        {
+          "id": "reflexive-verbs.9",
+          "fr": "Renta’t la cara, Pau.",
+          "en": "Wash your face, Pau.",
+          "ex": "Renta’t la cara, Pau.",
+          "exEn": "Wash your face, Pau.",
+          "blank": "Renta’t",
+          "alts": [],
+          "testable": true,
+          "note": "Routine verbs can put the same person in both roles: em rento, et rentes, es renta. Other verbs change meaning with a pronoun, as in quedar, to arrange to meet, and quedar-se, to stay."
+        },
+        {
+          "id": "reflexive-verbs.10",
+          "fr": "Cada diumenge ens quedem al poble.",
+          "en": "We stay in the village every Sunday.",
+          "ex": "Cada diumenge ens quedem al poble.",
+          "exEn": "We stay in the village every Sunday.",
+          "blank": "ens quedem",
+          "alts": [],
+          "testable": true,
+          "note": "Routine verbs can put the same person in both roles: em rento, et rentes, es renta. Other verbs change meaning with a pronoun, as in quedar, to arrange to meet, and quedar-se, to stay."
+        }
+      ],
+      "probes": [
+        {
+          "id": "reflexive-verbs.p1",
+          "fr": "Vosaltres ___ les dents al vespre. (your own teeth)",
+          "en": "us renteu",
+          "options": [
+            "ens rentem",
+            "es renten",
+            "em rento"
+          ],
+          "ex": "Vosaltres us renteu les dents després de sopar.",
+          "exEn": "You all brush your teeth after dinner."
+        },
+        {
+          "id": "reflexive-verbs.p2",
+          "fr": "Demà em quedo a casa.",
+          "en": "I will stay home tomorrow.",
+          "options": [
+            "I will arrange to meet at your home tomorrow.",
+            "I will leave home tomorrow.",
+            "You will stay at my home tomorrow."
+          ],
+          "ex": "Demà em quedo a casa tot el matí.",
+          "exEn": "I'm staying at home all morning tomorrow."
+        },
+        {
+          "id": "reflexive-verbs.p3",
+          "fr": "Ara la Júlia ___ vesteix tota sola. (gets herself dressed)",
+          "en": "es",
+          "options": [
+            "em",
+            "us",
+            "ens"
+          ],
+          "ex": "Ara la Júlia ja es vesteix tota sola.",
+          "exEn": "Júlia now gets herself dressed."
         }
       ]
     }

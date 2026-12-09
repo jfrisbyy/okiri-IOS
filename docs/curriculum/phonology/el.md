@@ -23,7 +23,7 @@ writers' knowledge (Arvaniti 1999, 2007 and HMP as they know them, not opened).
 **Vowels.** Five vowels /i e a o u/; no phonemic length, no reduction, no nasal vowels. /e o/ are
 true-mid [e̞ o̞] and /a/ is near-open central [ɐ]; stressed vowels are somewhat longer and more
 peripheral; in casual speech unstressed /i/ and /u/ next to voiceless consonants may be devoiced
-or elided [V, secondary: Wikipedia, "Modern Greek phonology", https://en.wikipedia.org/wiki/Modern_Greek_phonology, read 2026-12-09; its tables are adapted from Arvaniti 2007, pp. 7 and 28]. Unstressed /i/ (and /e/ in some words) before a vowel becomes a glide or
+or elided [V, secondary: Wikipedia, "Modern Greek phonology", https://en.wikipedia.org/wiki/Modern_Greek_phonology, read 2026-12-09; vowel qualities from Arvaniti 2007, pp. 25 and 28; the devoicing point cites Arvaniti 1999]. Unstressed /i/ (and /e/ in some words) before a vowel becomes a glide or
 palatalises the consonant before it [I].
 
 | | Front | Central | Back |

@@ -29,8 +29,13 @@
   languages. Because it is not in the set, the migration demoted FineWeb-2 to a cross-check for
   ceb (now FLEURS, CC BY 4.0, tiny) and sw (now Wikipedia, CC BY-SA 4.0), and the same will happen
   for jam and kea. If you add it, session 8 restores FineWeb-2 as primary for those languages.
+  Same request for `KOGL-1` (Korea Open Government Licence type 1: commercial use with
+  attribution): the NIKL Korean learner list moved from primary to companion for ko only because
+  the set lacks it.
 - 9 Dec ~19:20: **curriculum gate C1–C6 passes for 24 of 28**: id, ms, vi, tl, ceb, sw, ln, ht,
   ru, pl, cs, sk, hr, el, tr, hi, kea, ha, am, zu, jam, pcm, so, tw. ja, ko, zh, ar still migrating.
   Running: a third independent AI check (reviewer C) of the material the migration added that the
   two reviewers never saw (new concepts, new Pitfalls/Use text, IPA tables, changed frequency
   primaries), logged in each `reviews/<code>.md`.
+- 9 Dec ~19:30: **curriculum gate C1–C6 passes for all 28 languages B** (acceptance suite,
+  per-language rows). Reviewer C (post-migration check) running for all 28.

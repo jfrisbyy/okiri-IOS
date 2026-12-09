@@ -8,7 +8,7 @@ The intended primary references are Unicode UAX [#29](https://www.unicode.org/re
 
 ## Linux checks
 
-The requested `HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh --filter LanguagePlumbingLayoutTests --jobs 2` failed during compilation with `No space left on device`; no tests ran. The fixture cases below are intended checks, pending a successful run.
+Three layout XCTest cases passed in the combined Swift 6.2 Linux harness. The earlier isolated run exhausted Docker storage during concurrent builds. The successful run used one container and `--scratch-path /tmp/okiri-swift-build`.
 
 `LanguagePlumbingLayoutTests` checks a logical UTF-16 substring in `مرحبا 123 ABC عالم` at [14,18), a Hindi matra and conjunct, an Ethiopic combining mark, and Japanese/Chinese string and locale identifiers. These are logical string and locale checks; they do not check glyph shaping, language-tagged rendering, visual ordering or gesture hit testing. The shared fixture uses exact source `e\u0301😀 한글`, target/source `ko`, item `synthetic-item`, cue `cue-1`, revision `synthetic-r1`, UTF-16 [5,9), yielding `한글`. The original units remain intact even though NFC would change them. Graphemes are not dictionary words.
 

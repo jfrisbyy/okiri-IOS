@@ -32,3 +32,45 @@ The Speak column comes from the existing route resolver and is independent of en
 ## Remaining registration
 
 The native language catalogue and names/flags for legacy coming-soon rows remain enum-backed. The release registry still explicitly selects shipped profiles. French still has bundled placement, Foundation content and starter files keyed to its own authored-content code. A real non-Latin activation depends on importing its approved starter/probes and exposing them to the corresponding consumers. A neutral tokenizer ID only preserves generic fallback. Optional analyser, tracing and reading implementations still need their own registered and verified assets. Device rendering, actual marked IME and the signed-in placement journey require the iOS runner and the reviewed target.
+
+## S06 compatibility and the capture handoff
+
+S05's source selection accepts the exact display cue and a half-open UTF-16 range in logical
+order. A consumer should take text from a permitted cue projection, preserve its exact UTF-16 code units,
+and bind the revision to the producer's item revision, edition ID and cue revision. The
+replay encoded those three fields as a JSON tuple within the opaque text revision. A new
+edition or revision invalidates the old range, even when its numbers still fit.
+
+In a disposable worktree, S05 `663e3c7acf0e7883b041f62eccb32bdefaebd96f` and S06
+`0177a0d3aa077dd5a495e9d4e1705a06136d688e` passed
+`bash backend/tools/target-pack/verify.sh` and 664 tests in the backend Node CI runner.
+A native Deno replay passed the shared synthetic Korean cue through S06's
+`projectPackMedia` and S05's `sourceSpanText`, recovered the original UTF-16 substring,
+rejected a changed revision and refused a withdrawn cue. The importer used synthetic French
+and Esperanto fixtures. The checked-in active pack export had zero targets.
+
+S07 can pass the resulting `SourceTextSpan` and `SourceTextCue` to
+`CaptureDraft(selection:in:gloss:sourceTab:sourceLevel:note:)` and save through
+`AppStore.capture`. This draft expects target-language display text, since saving
+other-language source requires an approved target-language headword. It preserves the exact
+cue and selection on the card. The existing learner record owns the save, and a stale
+target or a modified selection is rejected before writing. The normal reader's selection
+and save UI still needs the S07 adapter and a published reviewed cue. S07
+`5cba2d1a568f452f2b3c83ded79f7f1f6c302f09` adds Library review-set scheduling. S01 supplies durable learner
+evidence and target restoration, and S00 supplies the selected release scope.
+
+## S05 verification
+
+The Swift 6.2 Linux harness passed 328 Swift Testing cases in 15 suites and 3 layout
+XCTest cases. The capture replay saves the exact original Korean fixture and its revision,
+accepts committed `한글`, and rejects `헌글` and stale captures. The IME gate, reading-aid
+lifecycle, optional tracing, generic picker model, and FE-19 switch decisions have
+synthetic regression coverage. View parsing passed for the five changed SwiftUI files.
+Actual marked-text composition, rendering, drag hit testing, placement and the signed-in
+entry flow still require a reviewed target and an iPhone or simulator.
+
+```sh
+HARNESS_IMAGE=docker.io/library/swift:6.2-noble ios/tools/linuxbuild/run.sh \
+  --scratch-path /tmp/okiri-swift-build --jobs 4 \
+  --filter 'AnswerGraderTests|LanguagePlumbing|ReadCaptureTests|StrokeTracingTests|TargetAdmissionTests|MultiLanguageTests|Pass2RulesTests|PlacementFlowTests|NightDecisionsTests|LessonSessionTests|EntitlementResolverTests|FirstOpenTests|NotificationPlannerTests|ProfileAndProfilingTests'
+```

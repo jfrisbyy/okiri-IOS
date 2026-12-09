@@ -59,12 +59,14 @@ struct AnswerGraderTests {
 
         #expect(session.submitTyped(conjoiningJamo, hasMarkedText: true, target: ko) == nil)
         #expect(session.summary.answered == 0)
-        let committed = try #require(session.submitTyped(conjoiningJamo, hasMarkedText: false, target: ko))
+        let submission = session.submitTyped(conjoiningJamo, hasMarkedText: false, target: ko)
+        let committed = try #require(submission)
         #expect(committed.correct && committed.evidence.count == 1)
         #expect(session.submitTyped("간", hasMarkedText: false, target: ko) == nil)
         for wrong in ["건", "갈"] {
             var retry = typedSession(question)
-            let outcome = try #require(retry.submitTyped(wrong, hasMarkedText: false, target: ko))
+            let submission = retry.submitTyped(wrong, hasMarkedText: false, target: ko)
+            let outcome = try #require(submission)
             #expect(!outcome.correct)
             #expect(outcome.evidence.first?.loggedAnswer == wrong)
         }
@@ -151,7 +153,8 @@ struct AnswerGraderTests {
         var question = LessonQuestion(gap: koreanCard, kind: .translation, prompt: "Type it", correctAnswer: "간")
         question.scriptExercise = LessonScriptExercise(targetCode: ko.code, transliterations: [raw])
         var koreanLesson = typedSession(question)
-        let outcome = try #require(koreanLesson.submitTyped(raw, hasMarkedText: false, target: store.currentTargetLanguage))
+        let submission = koreanLesson.submitTyped(raw, hasMarkedText: false, target: store.currentTargetLanguage)
+        let outcome = try #require(submission)
         let review = try #require(outcome.evidence.first)
         let grade = try #require(review.grade)
         store.recordGradedAnswer(gapId: review.gapId, grade: grade, format: review.format, now: EngineFixtures.now)

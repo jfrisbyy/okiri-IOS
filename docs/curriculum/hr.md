@@ -7,6 +7,23 @@ code. It follows the structure in `can-do.md` §3 and is the Croatian bundle tha
 `docs/languages/hr.md`. Claude drafted this map from reference grammars and general knowledge; no
 native speaker or Croatian linguist has reviewed it yet.
 
+**Revision (9 Dec 2026, session 8).** A completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the item-by-item table
+and the teaching notes for every concept are in `docs/curriculum/notes/hr.md`. AI-only review; no
+native speaker has checked it. No id renamed, removed or re-levelled. Fifteen concepts added
+(211 to 226; 189 to 202 counted for level-up):
+- A1 pronunciation: `typing-croatian-letters` (S2, typing and input).
+- A2 grammar: `reflexive-pronoun-sebe` (G3, G22 reciprocal), `zar-and-tag-questions` (G10),
+  `quantifiers-and-genitive` (G14), `spatial-prepositions` (G15), `possessive-adjectives-ov-in` (G26),
+  `names-and-their-cases` (G2), `sound-changes-in-endings` (G2, G26: sibilarisation, palatalisation,
+  jotation, mobile a, l to o), `capitals-and-punctuation` (S1).
+- A2 vocabulary: `holidays-and-customs-vocab` (V4).
+- B1 grammar: `secondary-imperfectives` (G8), `neka-and-wishes` (G11, G23 optative chunks),
+  `trebati-and-epistemic-modals` (G12).
+- B1 vocabulary: `kinship-terms` (V4, R1).
+- B1 pronunciation: `proclitic-stress-shift` (P2, P3).
+- Re-described: `comparative-superlative` now names equality (G13).
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Croatian (*hrvatski standardni jezik*), the language
   of national TV, radio, schools and the press, in its real spoken form *(judgement)*. Croatia's
@@ -79,7 +96,7 @@ and needs native verification.
 (seven cases with a vocative used every day, aspect pairs, clitics fixed in second place, the
 perfect and the *ću* future, ijekavian spelling), then the order of typical Croatian-as-a-foreign-
 language courses as I know them, then the difficulties per native language as contrast notes. The
-map has 211 concepts: grammar 77, vocabulary 45, pronunciation 22, phrasing 48, register 19; 189 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Croatian-specific.
+map has 226 concepts: grammar 88, vocabulary 47, pronunciation 24, phrasing 48, register 19; 202 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Croatian-specific.
 
 ---
 
@@ -87,13 +104,13 @@ map has 211 concepts: grammar 77, vocabulary 45, pronunciation 22, phrasing 48, 
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 26 | 20 | 16 | 8 | 4 | 3 | 77 |
-| Vocabulary | 16 | 9 | 6 | 7 | 5 | 2 | 45 |
-| Pronunciation | 10 | 3 | 3 | 2 | 2 | 2 | 22 |
+| Grammar | 26 | 28 | 19 | 8 | 4 | 3 | 88 |
+| Vocabulary | 16 | 10 | 7 | 7 | 5 | 2 | 47 |
+| Pronunciation | 11 | 3 | 4 | 2 | 2 | 2 | 24 |
 | Phrasing | 5 | 6 | 11 | 10 | 9 | 7 | 48 |
 | Register | 2 | 3 | 3 | 2 | 6 | 3 | 19 |
-| **All concepts** | 59 | 41 | 39 | 29 | 26 | 17 | 211 |
-| **Counted for level-up** (pronunciation excluded, D8) | 49 | 38 | 36 | 27 | 24 | 15 | 189 |
+| **All concepts** | 60 | 50 | 44 | 29 | 26 | 17 | 226 |
+| **Counted for level-up** (pronunciation excluded, D8) | 49 | 47 | 40 | 27 | 24 | 15 | 202 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -126,10 +143,10 @@ can-dos themselves are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (59)**
+**Concepts (60)**
 - Grammar (26): `noun-gender-endings`, `no-articles`, `personal-pronouns-and-drop`, `biti-present`, `present-tense-classes`, `imati-and-nema`, `negation-ne`, `yes-no-questions`, `question-words`, `clitic-second-position`, `accusative-singular`, `locative-place`, `motion-to-places`, `genitive-in-chunks`, `instrumental-with`, `vocative-everyday`, `adjective-agreement`, `possessives`, `demonstratives`, `modals-and-infinitive`, `liking-and-drago-mi-je`, `reflexive-se`, `perfekt-frequent`, `future-cu`, `imperative-basic`, `conjunctions-i-a-ali`.
 - Vocabulary (16): `everyday-vocab`, `numbers-time`, `numbers-and-noun-forms`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (10): `letters-and-diacritics`, `one-letter-one-sound`, `c-and-c-pairs`, `syllabic-r`, `vowels-and-length`, `ije-je-spelling`, `stress-placement`, `high-frequency-spoken-forms`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Pronunciation (11): `letters-and-diacritics`, `one-letter-one-sound`, `c-and-c-pairs`, `syllabic-r`, `vowels-and-length`, `ije-je-spelling`, `stress-placement`, `high-frequency-spoken-forms`, `alphabet-and-spelling-aloud`, `question-intonation`, `typing-croatian-letters`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (2): `greetings-politeness`, `ti-and-vi`.
 
@@ -187,6 +204,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `high-frequency-spoken-forms` | pronunciation | The short forms natives use all the time: jel, oćeš and oću, di for gdje, ko for tko, fala for hvala, ajde, the dropped h, recognised from day one and accepted in speech | `biti-present`, `yes-no-questions` | spoken-usage note [I]; spoken corpus check (§3) *(judgement)* |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names including the diacritic letters, and the symbols needed for an email address | `letters-and-diacritics` | Pravopis [I]; CEFR |
 | `question-intonation` | pronunciation | A rising melody turns a statement into a yes/no question when no li or je li is used | `yes-no-questions` | HG (prosody) [I] |
+| `typing-croatian-letters` | pronunciation | Typing č, ć, đ, š and ž on phone and computer keyboards (long-press, the Croatian layout), why graded answers need them, and that dž, lj and nj are typed as two letters | `letters-and-diacritics` | Pravopis [I]; input note [I] |
 | `introducing-yourself` | phrasing | Name (with the fixed chunk for my name is), where you are from, where you live, age, job and languages, and asking the same of others | `biti-present`, `reflexive-se`, `greetings-politeness` | CEFR (shared id); Croaticum A1 [I] |
 | `likes-and-dislikes` | phrasing | Saying what you like, love or dislike, and agreeing with i ja and ni ja | `liking-and-drago-mi-je` | CEFR (shared id) |
 | `everyday-transactions` | phrasing | Ordering, asking prices and paying, with the café formulas natives use (molim vas, može, izvolite, račun) | `numbers-and-noun-forms`, `modals-and-infinitive`, `ti-and-vi` | CEFR (shared id); spoken-usage note [I] |
@@ -214,9 +232,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (41)**
-- Grammar (20): `perfekt-full`, `verbal-aspect-pairs`, `aspect-in-tenses`, `genitive-case`, `dative-case`, `dative-experiencer`, `locative-instrumental-full`, `pronoun-case-forms`, `plurals-and-cases`, `adjective-declension`, `comparative-superlative`, `numerals-and-case`, `future-ii-in-clauses`, `conditional-polite`, `relative-koji`, `subordinators`, `reflexive-svoj`, `imperative-full`, `time-expressions`, `prefixed-motion-verbs`.
-- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `croatian-standard-lexicon`.
+**Concepts (50)**
+- Grammar (28): `perfekt-full`, `verbal-aspect-pairs`, `aspect-in-tenses`, `genitive-case`, `dative-case`, `dative-experiencer`, `locative-instrumental-full`, `pronoun-case-forms`, `plurals-and-cases`, `adjective-declension`, `comparative-superlative`, `numerals-and-case`, `future-ii-in-clauses`, `conditional-polite`, `relative-koji`, `subordinators`, `reflexive-svoj`, `imperative-full`, `time-expressions`, `prefixed-motion-verbs`, `reflexive-pronoun-sebe`, `zar-and-tag-questions`, `quantifiers-and-genitive`, `spatial-prepositions`, `possessive-adjectives-ov-in`, `names-and-their-cases`, `sound-changes-in-endings`, `capitals-and-punctuation`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `croatian-standard-lexicon`, `holidays-and-customs-vocab`.
 - Pronunciation (3): `voicing-assimilation`, `consonant-clusters`, `long-and-short-vowels-listening`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `everyday-particles`.
 - Register (3): `polite-requests`, `informal-messages`, `titles-and-address`.
@@ -231,10 +249,13 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `dative-experiencer` | grammar | Feelings and needs with a dative clitic (I am cold, I am sorry, I am bored, I need) | `dative-case`, `clitic-second-position` | HG [I]; spoken-usage note [I] |
 | `locative-instrumental-full` | grammar | Singular and plural forms; o plus locative for about, prema and između, and the shared plural ending of dative, locative and instrumental | `locative-place`, `instrumental-with` | HG [I] |
 | `pronoun-case-forms` | grammar | Full and clitic forms (mene and me, meni and mi, njega and ga, nju and je or ju), when each is used, and the full form after prepositions | `dative-case`, `genitive-case` | HG [I]; Pravopis [I] |
+| `reflexive-pronoun-sebe` | grammar | The full reflexive pronoun sebe, sebi, sobom (no nominative) after prepositions and for emphasis, beside the clitic se, and the reciprocal jedan drugoga for each other | `reflexive-se`, `pronoun-case-forms` | HG [I] |
+| `zar-and-tag-questions` | grammar | zar for questions that expect no or show surprise, tags such as zar ne, je li tako and a final ne for checking, and negative questions with nije li | `yes-no-questions`, `negation-ne` | HG [I]; spoken-usage note [I] |
 | `plurals-and-cases` | grammar | Nominative and accusative plural, the -ovi and -evi plural of short masculine nouns, and irregular plurals (ljudi, djeca, braća) | `accusative-singular` | HG [I] |
 | `adjective-declension` | grammar | Adjective endings in all cases and the shorter and longer variants of the same ending (dobrog and dobroga) | `adjective-agreement`, `genitive-case`, `dative-case` | HG [I]; Pravopis [I] |
-| `comparative-superlative` | grammar | Comparatives in -iji, -ji and -ši with the sound changes they bring, the irregulars (bolji, gori, veći, manji), naj- for the superlative, and od or nego for than | `adjective-agreement` | HG [I] |
+| `comparative-superlative` | grammar | Comparatives in -iji, -ji and -ši with the sound changes they bring, the irregulars (bolji, gori, veći, manji), naj- for the superlative, od or nego for than, and equality with kao, isto kao, jednako and toliko ... koliko | `adjective-agreement` | HG [I] |
 | `numerals-and-case` | grammar | The full rule behind the price chunks: jedan agrees, two to four take a special form with agreeing adjectives, five and above take the genitive plural, and the verb agreement that follows | `numbers-and-noun-forms`, `genitive-case` | HG [I] |
+| `quantifiers-and-genitive` | grammar | puno, mnogo, malo, nekoliko, dosta and previše with the genitive (plural for countable nouns, singular for mass nouns), svaki, sav and cijeli, and the neuter singular verb after a quantifier | `genitive-case` | HG [I] |
 | `future-ii-in-clauses` | grammar | The future in if and when clauses about the future (if I have time, when I arrive), with budem plus the l-participle, or a perfective present | `future-cu`, `perfekt-full` | HG [I]; spoken-usage note [I] |
 | `conditional-polite` | grammar | I would like, could you, would you: bih, bi, bismo, biste, bi with the l-participle, the clitic placed second | `perfekt-full`, `clitic-second-position` | HG [I] |
 | `relative-koji` | grammar | koji agreeing with the noun it refers to, and invariable što, frequent in speech | `adjective-agreement` | HG [I] |
@@ -243,6 +264,11 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `imperative-full` | grammar | First person plural commands (let's go), and the negative with nemoj plus infinitive, the everyday form | `imperative-basic` | HG [I]; spoken-usage note [I] |
 | `time-expressions` | grammar | prije, nakon, za, od ... do, u with days, kroz, and how long ago against how long for | `genitive-case` | HG [I] |
 | `prefixed-motion-verbs` | grammar | The motion family of ići (doći, otići, ući, izaći, prijeći, proći) with their present forms, and the regional variants ić and doć heard in speech | `verbal-aspect-pairs`, `motion-to-places` | HG [I]; spoken-usage note [I] |
+| `spatial-prepositions` | grammar | Prepositions of place with the genitive (ispred, iza, pored, blizu, iznad, ispod, oko), and za, pred, nad, pod and među, which take the instrumental for where and the accusative for where to | `locative-instrumental-full`, `genitive-case`, `motion-to-places` | HG [I] |
+| `possessive-adjectives-ov-in` | grammar | Possessive adjectives from names and nouns for people: -ov or -ev for male owners and masculine nouns, -in for female owners and nouns in -a (the types mamin and tatin), declined like adjectives; od plus the genitive as the everyday alternative | `adjective-agreement`, `possessives` | HG [I] |
+| `names-and-their-cases` | grammar | First names, surnames and place names in the cases: men's surnames decline, women's surnames ending in a consonant do not, foreign names take Croatian endings, and the genitive and locative of town and island names | `vocative-everyday`, `genitive-case` | HG [I]; Pravopis [I] |
+| `sound-changes-in-endings` | grammar | The regular changes the spelling shows: k, g, h become c, z, s before -i (sibilarisation), č, ž, š in the vocative (palatalisation), jotation in comparatives, the mobile a that comes and goes, and l turning into o at the end of a syllable | `plurals-and-cases`, `dative-case` | HG [I]; Pravopis [I] |
+| `capitals-and-punctuation` | grammar | The Pravopis conventions a learner meets first: lower-case days, months and nationality adjectives, a capital only on the first word of many multi-word names, the full stop after ordinal numbers in figures, and commas between clauses | `letters-and-diacritics`, `days-months-seasons` | Pravopis [I] |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, sizes, prices, payment, receipts and returns | `numbers-and-noun-forms` | CEFR (shared id) |
 | `travel-transport-vocab` | vocabulary | Trains, buses, ferries and catamarans, tickets, stations, accommodation and the coast in summer | `places-town-vocab` | CEFR (shared id); cultural note [I] |
 | `health-vocab` | vocabulary | Symptoms with the dative (my head hurts), the doctor and the pharmacy | `body-vocab`, `dative-experiencer` | CEFR (shared id) |
@@ -252,6 +278,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `feelings-vocab` | vocabulary | Emotions with adjectives and the dative pattern | `dative-experiencer` | CEFR (shared id) |
 | `nature-and-animals-vocab` | vocabulary | Sea, islands, mountains, lakes, national parks and animals | `weather-vocab` | CEFR (shared id) |
 | `croatian-standard-lexicon` | vocabulary | Frequent words where Croatian differs from Serbian, Bosnian and Montenegrin usage (bread, thousand, train, coffee, week, university), produced in their Croatian form and recognised in the others | `everyday-vocab` | HJP [I]; ZHJ [V]; *(judgement)* |
+| `holidays-and-customs-vocab` | vocabulary | Christmas and Easter customs, name days (imendan), Advent, Sveti Nikola, carnival, and the feast days of towns and islands, with the greeting used at each | `days-months-seasons`, `food-drink-vocab` | cultural note [I] |
 | `voicing-assimilation` | pronunciation | Consonants agree in voicing and the spelling shows it (sladak and slatka), with the exceptions the spelling keeps | `one-letter-one-sound` | Pravopis [I] |
 | `consonant-clusters` | pronunciation | Clusters at the start of words and the inserted a that breaks some of them in certain forms | `syllabic-r` | HG (phonology) [I] |
 | `long-and-short-vowels-listening` | pronunciation | Telling long from short vowels in endings, where length can be the only clue to the case | `vowels-and-length` | HG (phonology) [I] |
@@ -273,15 +300,21 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 - **`croatian-standard-lexicon`** is A2 vocabulary: learners meet the neighbouring forms online
   early, and should know which one Croatian uses before they have to guess *(judgement)*.
 - **`everyday-particles`** is phrasing at A2 because the particles carry tone more than meaning.
+- **Added 9 Dec 2026 (session 8).** `sound-changes-in-endings` is A2 because the full case system
+  brings sibilarisation and the vocative palatalisation into every paradigm; `names-and-their-cases`
+  and `possessive-adjectives-ov-in` are A2 because declined names are on every sign, news item and
+  message; `spatial-prepositions`, `quantifiers-and-genitive`, `reflexive-pronoun-sebe`,
+  `zar-and-tag-questions` and `capitals-and-punctuation` complete A2 grammar and writing;
+  `holidays-and-customs-vocab` is A2 culture vocabulary *(judgement)*.
 
 ### B1: Threshold
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (39)**
-- Grammar (16): `conditional-full`, `purpose-da-bi`, `passive-participle`, `se-passive-impersonal`, `indirect-speech`, `indefinite-negative-pronouns`, `aspect-in-narrative`, `prefixed-verbs-meaning`, `verbal-nouns`, `relative-koji-cases`, `word-order-and-emphasis`, `verb-government`, `collective-numerals`, `ordinals-and-dates`, `aorist-recognition`, `pluperfect-recognition`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`.
-- Pronunciation (3): `pitch-accent-recognition`, `intonation-patterns`, `connected-speech-reductions`.
+**Concepts (44)**
+- Grammar (19): `conditional-full`, `purpose-da-bi`, `passive-participle`, `se-passive-impersonal`, `indirect-speech`, `indefinite-negative-pronouns`, `aspect-in-narrative`, `prefixed-verbs-meaning`, `verbal-nouns`, `relative-koji-cases`, `word-order-and-emphasis`, `verb-government`, `collective-numerals`, `ordinals-and-dates`, `aorist-recognition`, `pluperfect-recognition`, `secondary-imperfectives`, `neka-and-wishes`, `trebati-and-epistemic-modals`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`, `kinship-terms`.
+- Pronunciation (4): `pitch-accent-recognition`, `intonation-patterns`, `connected-speech-reductions`, `proclitic-stress-shift`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (3): `formal-register`, `spoken-vs-standard`, `diminutives-and-endearments`.
 
@@ -303,15 +336,20 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `ordinals-and-dates` | grammar | Ordinal numbers, dates in the genitive (the first of January), and the full stop that marks an ordinal written in figures | `numerals-and-case`, `days-months-seasons` | Pravopis [I]; HG [I] |
 | `aorist-recognition` | grammar | Recognising the aorist in narrative writing and in a few lively spoken forms (I'm off, I said); produced by natives only in these chunks | `perfekt-full` | HG [I]; spoken-usage note [I] |
 | `pluperfect-recognition` | grammar | Recognising bio sam rekao and similar forms for the past before the past; speech usually uses the perfect with a time word instead | `perfekt-full` | HG [I]; frequency-first *(judgement)* |
+| `secondary-imperfectives` | grammar | Imperfective partners made from prefixed perfectives with -ava-, -iva- and -a- (the types prepisati and prepisivati, dati and davati), so that every prefixed verb has an imperfective; recognising the pattern opens hundreds of verbs | `prefixed-verbs-meaning` | HG [I] |
+| `neka-and-wishes` | grammar | neka with the present for let him, let them and may it be (indirect commands and permission), and the fixed wishes built on the l-participle (živio, živjeli as the toast), used as chunks | `imperative-full`, `present-tense-classes` | HG [I]; spoken-usage note [I] |
+| `trebati-and-epistemic-modals` | grammar | The uses of trebati (personal trebam plus infinitive, impersonal treba plus infinitive, treba mi plus a noun) and which the Croatian norm prefers, and degrees of certainty with mora da, sigurno, vjerojatno, valjda and možda | `modals-and-infinitive`, `dative-experiencer` | HG [I]; Pravopis [I]; *(judgement)* |
 | `work-and-study-vocab` | vocabulary | Workplaces, contracts, applications and the education system | `jobs-vocab` | CEFR (shared id) |
 | `technology-internet-vocab` | vocabulary | Devices, apps and online life, with the Croatian terms and the English loans used beside them | `everyday-vocab` | CEFR (shared id) |
 | `housing-vocab` | vocabulary | Renting, neighbours, repairs, utilities and the building's shared costs | `home-vocab` | CEFR (shared id) |
 | `everyday-admin-vocab` | vocabulary | Banks, forms, the OIB number, appointments, health insurance and official letters | `numbers-time` | CEFR (shared id) |
 | `false-friends` | vocabulary | Words that look like the learner's own but mean something else, keyed by native language (§5) | `everyday-vocab` | CEFR (shared id) |
 | `everyday-slang-and-loans` | vocabulary | German loans of the continent and Italian loans of the coast in everyday speech, English loans, and the mild slang of young speakers, all for recognition | `everyday-vocab` | spoken-usage note [I] |
+| `kinship-terms` | vocabulary | The finer kinship terms: father's brother against mother's brother (stric and ujak) and their wives (strina, ujna), in-laws (svekar, svekrva, punac, punica, šogor, šogorica), kum and kuma as godparent and wedding witness, and their use in address | `family-vocab`, `possessive-adjectives-ov-in` | HG [I]; cultural note [I] |
 | `pitch-accent-recognition` | pronunciation | The four accents of the standard (short and long, falling and rising) heard in broadcasting, and the many speakers, including in Zagreb, who use stress without tone; never scored | `stress-placement`, `long-and-short-vowels-listening` | HG (phonology) [I]; *(judgement)* |
 | `intonation-patterns` | pronunciation | Statements, questions with and without li, lists and contrast | `question-intonation` | HG (prosody) [I] |
 | `connected-speech-reductions` | pronunciation | Dropped vowels, merged clitics and the fast forms of conversation (jel, nemre in Zagreb speech) | `high-frequency-spoken-forms` | spoken-usage note [I] |
+| `proclitic-stress-shift` | pronunciation | In careful standard speech the stress can move onto a preposition or ne before a word, so the two are said as one stressed unit (the types u grad, na more, ne znam); many speakers keep the stress on the word; recognised, never scored | `stress-placement`, `pitch-accent-recognition` | HG (phonology) [I] |
 | `spoken-fillers` | phrasing | znači, kao, ono, mislim, ovaj and others for gaining time, and which are regional | `everyday-particles` | CEFR (shared id); spoken-usage note [I] |
 | `idioms` | phrasing | Frequent idioms of everyday speech | `everyday-vocab` | CEFR (shared id) |
 | `sequencing-a-story` | phrasing | Opening, ordering and ending a story with sequencing words | `aspect-in-narrative` | CEFR (shared id) |
@@ -337,6 +375,11 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 - **`collective-numerals`** is B1 because *dvoje* and *dvojica* are frequent in news and talk [I].
 - **`spoken-vs-standard`** gathers what A1 and A2 taught as accepted spoken forms into a register
   concept.
+- **Added 9 Dec 2026 (session 8).** `secondary-imperfectives` follows `prefixed-verbs-meaning`
+  because the two together make the aspect system productive; `neka-and-wishes` and
+  `trebati-and-epistemic-modals` fill the hortative and modality rows; `kinship-terms` is B1
+  because the side-specific terms (stric and ujak) are culture-bound; `proclitic-stress-shift` is
+  listening only *(judgement)*.
 
 ### B2: Vantage
 
@@ -643,7 +686,7 @@ prerequisites, can-do ids, description). Validated with
 `python3 docs/curriculum/validate.py docs/curriculum/hr.md`. The bundle is loaded by language code
 (`lingala-pilot.md` §2.1).
 
-### A1 (59 concepts)
+### A1 (60 concepts)
 
 ```concepts
 noun-gender-endings | Noun gender from the ending | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Masculine nouns mostly end in a consonant, feminine in -a, neuter in -o or -e; the exceptions (a few masculines in -a, feminines in a consonant such as stvar and noć) are learnt with each noun
@@ -698,6 +741,7 @@ stress-placement | Where the stress falls | pronunciation | A1 | vowels-and-leng
 high-frequency-spoken-forms | How the commonest words are said | pronunciation | A1 | biti-present, yes-no-questions | cando.a1.listening, cando.a1.phonology | The short forms natives use all the time: jel, oćeš and oću, di for gdje, ko for tko, fala for hvala, ajde, the dropped h, recognised from day one and accepted in speech
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | letters-and-diacritics | cando.a1.writing, cando.a1.phonology | Letter names including the diacritic letters, and the symbols needed for an email address
 question-intonation | Question intonation | pronunciation | A1 | yes-no-questions | cando.a1.phonology, cando.a1.interaction | A rising melody turns a statement into a yes/no question when no li or je li is used
+typing-croatian-letters | Typing č, ć, đ, š and ž | pronunciation | A1 | letters-and-diacritics | cando.a1.writing, cando.a1.online | Typing č, ć, đ, š and ž on phone and computer keyboards (long-press, the Croatian layout), why graded answers need them, and that dž, lj and nj are typed as two letters
 introducing-yourself | Introducing yourself | phrasing | A1 | biti-present, reflexive-se, greetings-politeness | cando.a1.speaking, cando.a1.interaction | Name (with the fixed chunk for my name is), where you are from, where you live, age, job and languages, and asking the same of others
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | liking-and-drago-mi-je | cando.a1.speaking, cando.a1.online | Saying what you like, love or dislike, and agreeing with i ja and ni ja
 everyday-transactions | Shops, cafés and the market | phrasing | A1 | numbers-and-noun-forms, modals-and-infinitive, ti-and-vi | cando.a1.interaction, cando.a1.listening | Ordering, asking prices and paying, with the café formulas natives use (molim vas, može, izvolite, račun)
@@ -707,7 +751,7 @@ greetings-politeness | Greetings and leave-takings | register | A1 | - | cando.a
 ti-and-vi | ti and Vi | register | A1 | personal-pronouns-and-drop, greetings-politeness | cando.a1.interaction, cando.a1.writing | ti for friends, family, children and peers; Vi with second person plural verbs for strangers, older people and service, written with a capital V when addressing one person in writing
 ```
 
-### A2 (41 concepts)
+### A2 (50 concepts)
 
 ```concepts
 perfekt-full | The past tense | grammar | A2 | perfekt-frequent | cando.a2.grammar, cando.a2.speaking | l-participles of all verb types, agreement with the subject, and clitic order in questions and negatives (nisam bio, jesi li bila)
@@ -720,7 +764,7 @@ locative-instrumental-full | Locative and instrumental in full | grammar | A2 | 
 pronoun-case-forms | Pronouns in every case | grammar | A2 | dative-case, genitive-case | cando.a2.grammar, cando.a2.speaking | Full and clitic forms (mene and me, meni and mi, njega and ga, nju and je or ju), when each is used, and the full form after prepositions
 plurals-and-cases | Plurals | grammar | A2 | accusative-singular | cando.a2.grammar | Nominative and accusative plural, the -ovi and -evi plural of short masculine nouns, and irregular plurals (ljudi, djeca, braća)
 adjective-declension | Adjectives in every case | grammar | A2 | adjective-agreement, genitive-case, dative-case | cando.a2.grammar, cando.a2.writing | Adjective endings in all cases and the shorter and longer variants of the same ending (dobrog and dobroga)
-comparative-superlative | Comparing | grammar | A2 | adjective-agreement | cando.a2.grammar, cando.a2.speaking | Comparatives in -iji, -ji and -ši with the sound changes they bring, the irregulars (bolji, gori, veći, manji), naj- for the superlative, and od or nego for than
+comparative-superlative | Comparing | grammar | A2 | adjective-agreement | cando.a2.grammar, cando.a2.speaking | Comparatives in -iji, -ji and -ši with the sound changes they bring, the irregulars (bolji, gori, veći, manji), naj- for the superlative, od or nego for than, and equality with kao, isto kao, jednako and toliko ... koliko
 numerals-and-case | Numbers and case | grammar | A2 | numbers-and-noun-forms, genitive-case | cando.a2.grammar, cando.a2.listening | The full rule behind the price chunks: jedan agrees, two to four take a special form with agreeing adjectives, five and above take the genitive plural, and the verb agreement that follows
 future-ii-in-clauses | ako budem and kad budem | grammar | A2 | future-cu, perfekt-full | cando.a2.grammar, cando.a2.speaking | The future in if and when clauses about the future (if I have time, when I arrive), with budem plus the l-participle, or a perfective present
 conditional-polite | Polite wishes with bih | grammar | A2 | perfekt-full, clitic-second-position | cando.a2.interaction, cando.a2.grammar | I would like, could you, would you: bih, bi, bismo, biste, bi with the l-participle, the clitic placed second
@@ -730,6 +774,14 @@ reflexive-svoj | svoj | grammar | A2 | possessives | cando.a2.grammar | svoj for
 imperative-full | Commands in full, and nemoj | grammar | A2 | imperative-basic | cando.a2.interaction, cando.a2.grammar | First person plural commands (let's go), and the negative with nemoj plus infinitive, the everyday form
 time-expressions | Time expressions | grammar | A2 | genitive-case | cando.a2.grammar, cando.a2.speaking | prije, nakon, za, od ... do, u with days, kroz, and how long ago against how long for
 prefixed-motion-verbs | Coming, going in and going out | grammar | A2 | verbal-aspect-pairs, motion-to-places | cando.a2.grammar, cando.a2.vocabulary | The motion family of ići (doći, otići, ući, izaći, prijeći, proći) with their present forms, and the regional variants ić and doć heard in speech
+reflexive-pronoun-sebe | The full reflexive pronoun | grammar | A2 | reflexive-se, pronoun-case-forms | cando.a2.grammar, cando.a2.speaking | The full reflexive pronoun sebe, sebi, sobom (no nominative) after prepositions and for emphasis, beside the clitic se, and the reciprocal jedan drugoga for each other
+zar-and-tag-questions | zar, and checking with a tag | grammar | A2 | yes-no-questions, negation-ne | cando.a2.interaction, cando.a2.grammar | zar for questions that expect no or show surprise, tags such as zar ne, je li tako and a final ne for checking, and negative questions with nije li
+quantifiers-and-genitive | Quantities: puno, malo, nekoliko | grammar | A2 | genitive-case | cando.a2.grammar, cando.a2.vocabulary | puno, mnogo, malo, nekoliko, dosta and previše with the genitive (plural for countable nouns, singular for mass nouns), svaki, sav and cijeli, and the neuter singular verb after a quantifier
+spatial-prepositions | Prepositions of place and direction | grammar | A2 | locative-instrumental-full, genitive-case, motion-to-places | cando.a2.grammar, cando.a2.listening | Prepositions of place with the genitive (ispred, iza, pored, blizu, iznad, ispod, oko), and za, pred, nad, pod and među, which take the instrumental for where and the accusative for where to
+possessive-adjectives-ov-in | Possessive adjectives: -ov and -in | grammar | A2 | adjective-agreement, possessives | cando.a2.grammar, cando.a2.speaking | Possessive adjectives from names and nouns for people: -ov or -ev for male owners and masculine nouns, -in for female owners and nouns in -a (the types mamin and tatin), declined like adjectives; od plus the genitive as the everyday alternative
+names-and-their-cases | Names in the cases | grammar | A2 | vocative-everyday, genitive-case | cando.a2.reading, cando.a2.grammar | First names, surnames and place names in the cases: men's surnames decline, women's surnames ending in a consonant do not, foreign names take Croatian endings, and the genitive and locative of town and island names
+sound-changes-in-endings | Sound changes inside endings | grammar | A2 | plurals-and-cases, dative-case | cando.a2.grammar, cando.a2.writing | The regular changes the spelling shows: k, g, h become c, z, s before -i (sibilarisation), č, ž, š in the vocative (palatalisation), jotation in comparatives, the mobile a that comes and goes, and l turning into o at the end of a syllable
+capitals-and-punctuation | Capitals and punctuation | grammar | A2 | letters-and-diacritics, days-months-seasons | cando.a2.writing, cando.a2.online | The Pravopis conventions a learner meets first: lower-case days, months and nationality adjectives, a capital only on the first word of many multi-word names, the full stop after ordinal numbers in figures, and commas between clauses
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-and-noun-forms | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, sizes, prices, payment, receipts and returns
 travel-transport-vocab | Travel and transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary, cando.a2.interaction | Trains, buses, ferries and catamarans, tickets, stations, accommodation and the coast in summer
 health-vocab | Health | vocabulary | A2 | body-vocab, dative-experiencer | cando.a2.vocabulary | Symptoms with the dative (my head hurts), the doctor and the pharmacy
@@ -739,6 +791,7 @@ describing-people | Describing people | vocabulary | A2 | common-adjectives | ca
 feelings-vocab | Feelings | vocabulary | A2 | dative-experiencer | cando.a2.vocabulary | Emotions with adjectives and the dative pattern
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | weather-vocab | cando.a2.vocabulary | Sea, islands, mountains, lakes, national parks and animals
 croatian-standard-lexicon | Croatian everyday words and their neighbours | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary, cando.a2.reading | Frequent words where Croatian differs from Serbian, Bosnian and Montenegrin usage (bread, thousand, train, coffee, week, university), produced in their Croatian form and recognised in the others
+holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons, food-drink-vocab | cando.a2.vocabulary, cando.a2.reading | Christmas and Easter customs, name days (imendan), Advent, Sveti Nikola, carnival, and the feast days of towns and islands, with the greeting used at each
 voicing-assimilation | Voicing assimilation, written | pronunciation | A2 | one-letter-one-sound | cando.a2.phonology, cando.a2.reading | Consonants agree in voicing and the spelling shows it (sladak and slatka), with the exceptions the spelling keeps
 consonant-clusters | Consonant clusters | pronunciation | A2 | syllabic-r | cando.a2.phonology | Clusters at the start of words and the inserted a that breaks some of them in certain forms
 long-and-short-vowels-listening | Hearing vowel length | pronunciation | A2 | vowels-and-length | cando.a2.listening, cando.a2.phonology | Telling long from short vowels in endings, where length can be the only clue to the case
@@ -753,7 +806,7 @@ informal-messages | Informal messages | register | A2 | greetings-politeness, ti
 titles-and-address | Titles and address | register | A2 | vocative-everyday, ti-and-vi | cando.a2.interaction, cando.a2.writing | gospodine, gospođo, profesore and doktore in the vocative, first names with Vi among colleagues, and how forms of address change with age and place
 ```
 
-### B1 (39 concepts)
+### B1 (44 concepts)
 
 ```concepts
 conditional-full | Conditions, real and unreal | grammar | B1 | conditional-polite, future-ii-in-clauses | cando.b1.grammar, cando.b1.speaking | ako for real conditions, kad bi and da plus present for unreal ones (if I had time), with bih in the main clause
@@ -772,15 +825,20 @@ collective-numerals | dvoje and dvojica | grammar | B1 | numerals-and-case | can
 ordinals-and-dates | Ordinals and dates | grammar | B1 | numerals-and-case, days-months-seasons | cando.b1.reading, cando.b1.writing | Ordinal numbers, dates in the genitive (the first of January), and the full stop that marks an ordinal written in figures
 aorist-recognition | The aorist (recognition) | grammar | B1 | perfekt-full | cando.b1.reading, cando.b1.listening | Recognising the aorist in narrative writing and in a few lively spoken forms (I'm off, I said); produced by natives only in these chunks
 pluperfect-recognition | The pluperfect (recognition) | grammar | B1 | perfekt-full | cando.b1.reading | Recognising bio sam rekao and similar forms for the past before the past; speech usually uses the perfect with a time word instead
+secondary-imperfectives | Making imperfectives: -ava- and -iva- | grammar | B1 | prefixed-verbs-meaning | cando.b1.grammar, cando.b1.vocabulary | Imperfective partners made from prefixed perfectives with -ava-, -iva- and -a- (the types prepisati and prepisivati, dati and davati), so that every prefixed verb has an imperfective; recognising the pattern opens hundreds of verbs
+neka-and-wishes | neka, and fixed wishes | grammar | B1 | imperative-full, present-tense-classes | cando.b1.grammar, cando.b1.interaction | neka with the present for let him, let them and may it be (indirect commands and permission), and the fixed wishes built on the l-participle (živio, živjeli as the toast), used as chunks
+trebati-and-epistemic-modals | trebati, and how sure you are | grammar | B1 | modals-and-infinitive, dative-experiencer | cando.b1.grammar, cando.b1.speaking | The uses of trebati (personal trebam plus infinitive, impersonal treba plus infinitive, treba mi plus a noun) and which the Croatian norm prefers, and degrees of certainty with mora da, sigurno, vjerojatno, valjda and možda
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Workplaces, contracts, applications and the education system
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps and online life, with the Croatian terms and the English loans used beside them
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, neighbours, repairs, utilities and the building's shared costs
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | numbers-time | cando.b1.vocabulary, cando.b1.reading | Banks, forms, the OIB number, appointments, health insurance and official letters
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like the learner's own but mean something else, keyed by native language (§5)
 everyday-slang-and-loans | Loanwords and everyday slang | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | German loans of the continent and Italian loans of the coast in everyday speech, English loans, and the mild slang of young speakers, all for recognition
+kinship-terms | Kinship terms | vocabulary | B1 | family-vocab, possessive-adjectives-ov-in | cando.b1.vocabulary, cando.b1.speaking | The finer kinship terms: father's brother against mother's brother (stric and ujak) and their wives (strina, ujna), in-laws (svekar, svekrva, punac, punica, šogor, šogorica), kum and kuma as godparent and wedding witness, and their use in address
 pitch-accent-recognition | Pitch accents (listening) | pronunciation | B1 | stress-placement, long-and-short-vowels-listening | cando.b1.listening, cando.b1.phonology | The four accents of the standard (short and long, falling and rising) heard in broadcasting, and the many speakers, including in Zagreb, who use stress without tone; never scored
 intonation-patterns | Intonation patterns | pronunciation | B1 | question-intonation | cando.b1.phonology | Statements, questions with and without li, lists and contrast
 connected-speech-reductions | Connected speech | pronunciation | B1 | high-frequency-spoken-forms | cando.b1.listening | Dropped vowels, merged clitics and the fast forms of conversation (jel, nemre in Zagreb speech)
+proclitic-stress-shift | Stress moving onto u, na and ne | pronunciation | B1 | stress-placement, pitch-accent-recognition | cando.b1.phonology, cando.b1.listening | In careful standard speech the stress can move onto a preposition or ne before a word, so the two are said as one stressed unit (the types u grad, na more, ne znam); many speakers keep the stress on the word; recognised, never scored
 spoken-fillers | Fillers | phrasing | B1 | everyday-particles | cando.b1.speaking, cando.b1.interaction | znači, kao, ono, mislim, ovaj and others for gaining time, and which are regional
 idioms | Common idioms | phrasing | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | Frequent idioms of everyday speech
 sequencing-a-story | Telling a story in order | phrasing | B1 | aspect-in-narrative | cando.b1.speaking | Opening, ordering and ending a story with sequencing words

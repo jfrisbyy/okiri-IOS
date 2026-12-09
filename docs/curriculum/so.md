@@ -16,6 +16,24 @@ is labelled beta. Speech routes differently from Spanish (captions and live reco
 weak leg; see `docs/languages/so.md` §4), and the owner has accepted that speaking and
 pronunciation feedback may be less exact.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (notes in `docs/curriculum/notes/so.md` §1). **13 concepts
+added, none renamed, deleted or re-levelled; 206 → 219.**
+- A1 pronunciation: `diphthongs-so`.
+- A2 grammar: `vocative-ow-ey-so` (G2, R1), `indefinite-and-negative-pronouns-so` (G3, G9),
+  `quantifiers-so` (G14), `directional-soo-sii` (G15), `equality-and-similarity-so` (G13),
+  `time-frequency-duration-so` (G16), `adjective-plural-reduplication-so` (G26),
+  `need-and-permission-so` (G12).
+- B1 grammar: `already-still-yet-so` (G8), `indirect-questions-so` (G20),
+  `discourse-particles-so` (G27), `standard-spelling-and-word-division-so` (S1).
+- **Re-described (example column only, no id or level change):** 13 example cells in the A1
+  and A2 tables held short sentences or phrases tagged [I]; they are replaced by the morpheme or
+  marker labels they illustrated, to meet the no-invented-sentences rule (`can-do.md` §3).
+- All added forms are labels tagged [I], except *ka soo* and *sida* (attested in
+  the FLEURS `so_so` transcripts, counted 9 December 2026) and *waaweyn* (BBC Somali,
+  8 December), and are marked (verify) where the inventory is uncertain. AI only: no native
+  speaker has reviewed them.
+
 **Evidence tags.**
 - **[V]** checked today (8 December 2026) against a source named in Sources; "[V, secondary]"
   means checked through a secondary summary (Wikipedia's Somali language and Somali alphabet
@@ -131,13 +149,13 @@ The ordering rests on:
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 24 | 21 | 14 | 8 | 3 | 3 | 73 |
+| Grammar | 24 | 29 | 18 | 8 | 3 | 3 | 85 |
 | Vocabulary | 14 | 10 | 7 | 7 | 5 | 2 | 45 |
-| Pronunciation | 7 | 3 | 2 | 2 | 2 | 2 | 18 |
+| Pronunciation | 8 | 3 | 2 | 2 | 2 | 2 | 19 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 4 | 4 | 3 | 4 | 5 | 3 | 23 |
-| **All concepts** | 54 | 43 | 37 | 31 | 24 | 17 | 206 |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 40 | 35 | 29 | 22 | 15 | 188 |
+| **All concepts** | 55 | 51 | 41 | 31 | 24 | 17 | 219 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 48 | 39 | 29 | 22 | 15 | 200 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -145,7 +163,7 @@ The ordering rests on:
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,000+ | ~10,000+ |
 | **Feed media the learner can follow** | Learner-directed Somali, children's songs, slow family and cooking vlogs with strong visuals | Vlogs, cooking, simple interviews, adverts, slow songs with lyrics | Talk shows, radio magazine shows, BBC and VOA Somali read clearly, simple drama | TV news (SNTV, Universal, Horn Cable), dramas, podcasts, diaspora talk shows | Fast comedy and sketches, poetry recitals, song lyrics, satire | Anything: classical *gabay*, parliament, regional radio, wordplay-heavy comedy |
 
-**Total:** 206 concepts. Grammar is front-loaded:
+**Total:** 219 concepts (206 before the 9 December 2026 revision). Grammar is front-loaded:
 - **A1–B1** carry gender and articles, the sentence markers and focus, clitics, the preverbal
   prepositions, the tenses, relatives and subordinate verb forms.
 - **B2 and up** lean on register, regional variation and phrasing, as in the Swahili, Haitian
@@ -178,10 +196,10 @@ The ordering rests on:
 - people: addressing strangers as *walaal*, older people as *adeer* and *eedo*;
 - for diaspora learners: a family visit, a wedding, a family group chat.
 
-**Concepts (54)**
+**Concepts (55)**
 - Grammar (24): `noun-gender-so`, `definite-article-ka-ta`, `independent-pronouns-so`, `inclusive-exclusive-we-so`, `waa-declarative`, `subject-clitics-so`, `copula-ahay-present`, `verb-agreement-so`, `present-general-aa`, `present-progressive-ayaa`, `past-simple-ay`, `negation-ma-so`, `yes-no-questions-ma`, `focus-baa-ayaa-intro`, `question-words-so`, `possessive-suffixes-so`, `demonstratives-so`, `adjective-after-noun`, `numbers-with-nouns`, `have-leeyahay`, `location-joog-and-yaal`, `iyo-and-la-with`, `imperative-so`, `existential-waxaa-jira`
 - Vocabulary (14): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`
-- Pronunciation (7): `five-vowels-and-length`, `pharyngeals-c-x`, `uvular-q-and-kh`, `retroflex-dh`, `glottal-stop-apostrophe`, `geminate-consonants`, `alphabet-and-spelling-aloud`
+- Pronunciation (8): `five-vowels-and-length`, `pharyngeals-c-x`, `uvular-q-and-kh`, `retroflex-dh`, `glottal-stop-apostrophe`, `geminate-consonants`, `alphabet-and-spelling-aloud`, `diphthongs-so`
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`
 - Register (4): `greetings-politeness`, `islamic-everyday-formulas`, `kin-and-address-terms`, `northern-standard-awareness`
 
@@ -191,24 +209,24 @@ The ordering rests on:
 | `definite-article-ka-ta` | grammar | The definite suffix -ka (masculine) and -ta (feminine) and their sound-conditioned variants (-ga, -ha, -a; -da, -sha, -dha); there is no separate word for a or the | *ninka*, *naagta* [I]; *magaalada* [V-att: BBC Somali] | `noun-gender-so` | Sae99 [I]; Sae93 [I] |
 | `independent-pronouns-so` | grammar | aniga, adiga, isaga, iyada, annaga, innaga, idinka, iyaga: used alone, for emphasis, after iyo and in one-word answers; he and she are distinct | *aniga*, *adiga* [I] | — | Sae99 [I]; Orw95 [I] |
 | `inclusive-exclusive-we-so` | grammar | Two words for we: annaga leaves the listener out and innaga includes them, with matching subject clitics; check how consistently Southern and diaspora speakers keep the contrast (verify) | *annaga*, *innaga* [I] | `independent-pronouns-so` | Sae99 [I] |
-| `waa-declarative` | grammar | A main-clause statement carries a sentence marker; waa marks a plain statement with no focused phrase and fuses with the subject clitics (waan, waad, wuu, way) | *Waan fiicanahay.* 'I'm fine' [I] | — | Sae99 [I]; Orw95 [I] |
+| `waa-declarative` | grammar | A main-clause statement carries a sentence marker; waa marks a plain statement with no focused phrase and fuses with the subject clitics (waan, waad, wuu, way) | *waan* (waa + aan), *wuu*, *way* [I] | — | Sae99 [I]; Orw95 [I] |
 | `subject-clitics-so` | grammar | The short subject pronouns aan, aad, uu, ay, aannu, aynu, aydin, ay that attach to waa, baa, ma, in and conjunctions; the independent pronoun is optional, the clitic normally is not | *wuu*, *way* [I] | `waa-declarative`, `independent-pronouns-so` | Sae99 [I] |
-| `copula-ahay-present` | grammar | The present of be (ahay, tahay, yahay, nahay, tihiin, yihiin) after a noun or adjective; with waa and a third-person noun predicate the copula is usually left out | *Waa macallin.* [I] | `subject-clitics-so` | Sae99 [I]; Orw95 [I] |
+| `copula-ahay-present` | grammar | The present of be (ahay, tahay, yahay, nahay, tihiin, yihiin) after a noun or adjective; with waa and a third-person noun predicate the copula is usually left out | *waa* + noun with no copula [I] | `subject-clitics-so` | Sae99 [I]; Orw95 [I] |
 | `verb-agreement-so` | grammar | The verb agrees with its subject in person, number and gender: t-forms for you (singular) and she, n-forms for we, -aan or -een for they; you and she share one form | *keentaa* 'you/she bring(s)' [I] | `subject-clitics-so` | Sae99 [I] |
-| `present-general-aa` | grammar | Habits, facts and timeless statements with root + -aa and the person endings | *Waan cunaa.* [I] | `verb-agreement-so` | Sae99 [I]; Orw95 [I] |
-| `present-progressive-ayaa` | grammar | Actions happening now and arranged plans with root + -ayaa and the person endings; very frequent in speech and news | *Waan imanayaa.* 'I'm coming' [I] | `verb-agreement-so` | Sae99 [I]; Orw95 [I] |
-| `past-simple-ay` | grammar | Completed past events with root + -ay and the person endings: what you did, in a post or a message | *Waan tagay.* [I] | `verb-agreement-so` | Sae99 [I]; Orw95 [I] |
-| `negation-ma-so` | grammar | Main-clause negation with ma and the negative verb forms (present in -o, past in -in), the negative copula, and maya for no | *Ma aqaan.* 'I don't know' [I]; *maya* [I] | `present-general-aa`, `past-simple-ay` | Sae99 [I]; Orw95 [I] |
-| `yes-no-questions-ma` | grammar | Questions with the marker ma fused with the clitics (miyaad, muu), the tag miyaa, and the answers haa and maya | *Ma fahantay?* [I] | `subject-clitics-so` | Sae99 [I]; Orw95 [I] |
-| `focus-baa-ayaa-intro` | grammar | baa and ayaa follow the phrase that is new or asked about, instead of waa; met first as chunks in question-word questions and their answers; full use at A2 | *Cali baa yimid.* [I] | `subject-clitics-so` | Sae99 [I] |
+| `present-general-aa` | grammar | Habits, facts and timeless statements with root + -aa and the person endings | root + *-aa* [I] | `verb-agreement-so` | Sae99 [I]; Orw95 [I] |
+| `present-progressive-ayaa` | grammar | Actions happening now and arranged plans with root + -ayaa and the person endings; very frequent in speech and news | root + *-ayaa* [I] | `verb-agreement-so` | Sae99 [I]; Orw95 [I] |
+| `past-simple-ay` | grammar | Completed past events with root + -ay and the person endings: what you did, in a post or a message | root + *-ay* [I] | `verb-agreement-so` | Sae99 [I]; Orw95 [I] |
+| `negation-ma-so` | grammar | Main-clause negation with ma and the negative verb forms (present in -o, past in -in), the negative copula, and maya for no | *ma* with *-o* and *-in* [I]; *maya* [I] | `present-general-aa`, `past-simple-ay` | Sae99 [I]; Orw95 [I] |
+| `yes-no-questions-ma` | grammar | Questions with the marker ma fused with the clitics (miyaad, muu), the tag miyaa, and the answers haa and maya | *miyaad*, *muu*, *miyaa* [I] | `subject-clitics-so` | Sae99 [I]; Orw95 [I] |
+| `focus-baa-ayaa-intro` | grammar | baa and ayaa follow the phrase that is new or asked about, instead of waa; met first as chunks in question-word questions and their answers; full use at A2 | *baa*, *ayaa* [I] | `subject-clitics-so` | Sae99 [I] |
 | `question-words-so` | grammar | maxaa (what), yaa (who), xagee or halkee (where), goorma (when), immisa or meeqa (how many, how much), sidee (how), kee or tee (which); they take the focus position and fuse with clitics | *Yaa* [V-att: BBC Somali]; *Immisa?* [I] | `focus-baa-ayaa-intro` | Sae99 [I]; Orw95 [I] |
 | `possessive-suffixes-so` | grammar | my, your, his, her, our (two forms), your (plural) and their as suffixes on the noun, in k- and t- forms by the noun's gender, with the short forms used on kin terms | *magacayga* 'my name' [I]; *hooyaday* [I] | `definite-article-ka-ta` | Sae99 [I]; Orw95 [I] |
 | `demonstratives-so` | grammar | Demonstrative suffixes -kan/-tan (this) and -kaas/-taas (that) and the free forms kan, tan, kaas, taas; the noun's gender chooses k or t | *buuggan* [I] | `definite-article-ka-ta` | Sae99 [I] |
 | `adjective-after-noun` | grammar | Adjectives follow the noun and do not take the article themselves; a second adjective is joined with oo | *nin dheer* [I] | `noun-gender-so` | Sae99 [I]; Orw95 [I] |
-| `numbers-with-nouns` | grammar | The number comes first and the counted noun follows in its counting form (singular for many nouns, a genitive form for some feminines); numbers are themselves nouns and can take articles (verify the feminine rule) | *laba nin* [I] | `noun-gender-so` | Sae99 [I] |
-| `have-leeyahay` | grammar | Have with the irregular leeyahay paradigm and its negative, and leh (having, with) after a noun | *Waxaan leeyahay laba walaal.* [I] | `subject-clitics-so` | Sae99 [I]; Orw95 [I] |
+| `numbers-with-nouns` | grammar | The number comes first and the counted noun follows in its counting form (singular for many nouns, a genitive form for some feminines); numbers are themselves nouns and can take articles (verify the feminine rule) | *laba* + noun [I] | `noun-gender-so` | Sae99 [I] |
+| `have-leeyahay` | grammar | Have with the irregular leeyahay paradigm and its negative, and leh (having, with) after a noun | *leeyahay*, *leh* [I] | `subject-clitics-so` | Sae99 [I]; Orw95 [I] |
 | `location-joog-and-yaal` | grammar | Being somewhere: joog (be at, stay) for people, yaal (be placed) for things, ku nool (live in) for where you live, and xagee in questions | *ku nool* [V-att: Radio Ergo] | `subject-clitics-so` | Orw95 [I] |
-| `iyo-and-la-with` | grammar | iyo joins nouns (and); la before the verb means with someone; joining clauses uses -na and oo (A2) | *aniga iyo adiga* [I] | — | Sae99 [I] |
+| `iyo-and-la-with` | grammar | iyo joins nouns (and); la before the verb means with someone; joining clauses uses -na and oo (A2) | *iyo*, *la* [I] | — | Sae99 [I] |
 | `imperative-so` | grammar | Commands with the bare root (one person) and -a or -ina (several), the negative with ha + -in, and the irregular kaalay (come) | *Ha wiiqin* [V-att: Hadhwanaag]; *Kaalay!* [I] | `verb-agreement-so` | Sae99 [I]; Orw95 [I] |
 | `existential-waxaa-jira` | grammar | There is and there are with jir (exist), most often as the chunks waxaa jira and baa jira | *waxaa jira* [I] | `waa-declarative` | Sae99 [I] |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, each noun learnt with its gender | — | — | CEFR; frequency list |
@@ -231,6 +249,7 @@ The ordering rests on:
 | `retroflex-dh` | pronunciation | dh is a retroflex d (tongue tip curled back); between vowels many speakers, especially in the South, say r instead (A2 `dh-r-variation`) | *dhul* [I] | `five-vowels-and-length` | Sae99 [I] |
 | `glottal-stop-apostrophe` | pronunciation | The apostrophe marks a glottal stop inside or at the end of a word, never at the start; often left out in chat | *lo'* [I] | `five-vowels-and-length` | Somali alphabet [V] |
 | `geminate-consonants` | pronunciation | Double consonants (bb, dd, gg, ll, mm, nn, rr) are held longer than single ones and are written double | — | `five-vowels-and-length` | Sae99 [I] |
+| `diphthongs-so` | pronunciation | The diphthongs written ay, aw, ey, ow and oy, said as one syllable and kept apart from the long vowels (ay against ee, aw against oo), because endings such as the past -ay depend on them | — | `five-vowels-and-length` | Sae99 [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | The 1972 Latin alphabet with no p, v or z in native words, the digraphs dh, kh and sh, c and x for the pharyngeals, doubled vowels, and spelling a name aloud | — | `five-vowels-and-length` | Somali alphabet [V] |
 | `introducing-yourself` | phrasing | Name, where you are from and live, your work and the languages you speak, with waxaan ahay and the address terms | *magacaygu waa ...* [I] | `copula-ahay-present`, `location-joog-and-yaal`, `greetings-politeness` | CEFR |
 | `likes-and-dislikes` | phrasing | Saying what you like, love, want or do not like, with jecel and rab and a noun or infinitive | — | `present-general-aa`, `negation-ma-so` | CEFR |
@@ -262,8 +281,8 @@ The ordering rests on:
 **Can do:** `cando.a2.*` in `can-do.md` §1. **Setting:** mobile money and money transfer, buses
 and flights, the clinic and pharmacy, Eid and family occasions.
 
-**Concepts (43)**
-- Grammar (21): `subject-case-ku-tu`, `remote-article-kii-tii`, `noun-plurals-so`, `plural-gender-polarity`, `genitive-possession-so`, `preverbal-prepositions`, `object-clitics-so`, `preposition-fusion`, `impersonal-la`, `reflexive-is`, `past-progressive-ayay`, `past-habitual-jiray`, `future-doon`, `optative-ha-and-lets`, `irregular-verbs-so`, `focus-baa-ayaa`, `waxaa-cleft`, `clause-linking-na-oo`, `adjectival-verbs-yahay`, `comparatives-ka-ugu`, `can-want-modals`
+**Concepts (51)**
+- Grammar (29): `subject-case-ku-tu`, `remote-article-kii-tii`, `noun-plurals-so`, `plural-gender-polarity`, `genitive-possession-so`, `preverbal-prepositions`, `object-clitics-so`, `preposition-fusion`, `impersonal-la`, `reflexive-is`, `past-progressive-ayay`, `past-habitual-jiray`, `future-doon`, `optative-ha-and-lets`, `irregular-verbs-so`, `focus-baa-ayaa`, `waxaa-cleft`, `clause-linking-na-oo`, `adjectival-verbs-yahay`, `comparatives-ka-ugu`, `can-want-modals`, `vocative-ow-ey-so`, `indefinite-and-negative-pronouns-so`, `quantifiers-so`, `directional-soo-sii`, `equality-and-similarity-so`, `time-frequency-duration-so`, `adjective-plural-reduplication-so`, `need-and-permission-so`
 - Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `clothing-vocab`, `loanword-layers`
 - Pronunciation (3): `pitch-accent-so`, `vowel-harmony-so`, `dh-r-variation`
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`
@@ -277,14 +296,14 @@ and flights, the clinic and pharmacy, Eid and family occasions.
 | `plural-gender-polarity` | grammar | Many plurals take the opposite gender's article to their singular, and verbs take plural agreement | — | `noun-plurals-so` | Sae99 [I]; Somali language [V, secondary] |
 | `genitive-possession-so` | grammar | The possessed noun with its article comes first and the possessor follows; some feminine possessors take a genitive ending; names of institutions and places are built this way | *Codka Mareykanka* [V-att: VOA Somali]; *Isha Dadweynaha* [V-att: Goobjoog] | `definite-article-ka-ta` | Sae99 [I] |
 | `preverbal-prepositions` | grammar | Four prepositions stand before the verb, not the noun: u (to, for), ku (in, on, with), ka (from, about, than), la (with); each verb has its usual ones | *ka imid* [I] | `waa-declarative` | Sae99 [I]; Orw95 [I] |
-| `object-clitics-so` | grammar | i (me), ku (you), na or ina (us, two forms), idin (you plural) before the verb; no pronoun for him, her or them | *I caawi.* [I] | `subject-clitics-so` | Sae99 [I] |
+| `object-clitics-so` | grammar | i (me), ku (you), na or ina (us, two forms), idin (you plural) before the verb; no pronoun for him, her or them | *i*, *ku*, *na*, *ina*, *idin* [I] | `subject-clitics-so` | Sae99 [I] |
 | `preposition-fusion` | grammar | Prepositions fuse with object pronouns and with each other (ii, kuu, noo, idiin, ugu, uga, ula, kaga, kula, kala); learnt as chunks from frequent requests | *ii sheeg* 'tell me' [I] | `preverbal-prepositions`, `object-clitics-so` | Sae99 [I] |
 | `impersonal-la` | grammar | The impersonal subject la (someone, one), which is how Somali says it was done; frequent on signs and in news, and fused with prepositions (loo, lagu, laga) | *loo hadlayo* [V-att: FLEURS] | `subject-clitics-so` | Sae99 [I] |
 | `reflexive-is` | grammar | is for oneself and each other, and isku for together or alike | — | `object-clitics-so` | Sae99 [I] |
 | `past-progressive-ayay` | grammar | The -ayay forms for background actions in the past (was doing) | — | `present-progressive-ayaa`, `past-simple-ay` | Sae99 [I] |
 | `past-habitual-jiray` | grammar | Infinitive + jiray for past habits, the usual tense for childhood and how things were | — | `past-simple-ay` | Sae99 [I]; Orw95 [I] |
 | `future-doon` | grammar | Infinitive + doonaa for the future, alongside the progressive for arranged plans | *keeni doonaa* [I] | `present-general-aa` | Sae99 [I] |
-| `optative-ha-and-lets` | grammar | ha + the -o forms for wishes and indirect commands, and aan + -no for let's | *Aan tagno.* [I] | `imperative-so` | Sae99 [I] |
+| `optative-ha-and-lets` | grammar | ha + the -o forms for wishes and indirect commands, and aan + -no for let's | *aan* + *-no* [I] | `imperative-so` | Sae99 [I] |
 | `irregular-verbs-so` | grammar | The verbs that change at the front: be, say (yidhi or yiri), come (yimid), be placed (yiil) and know (yiqiin); among the most frequent verbs in speech | *yimid*, *yidhi* [I] | `verb-agreement-so` | Sae99 [I] |
 | `focus-baa-ayaa` | grammar | Choosing the focused phrase, the fused forms (baan, baad, buu, bay), and the style difference: baa is more common in speech, ayaa in news and writing (verify) | *ayaa* [V-att: news headlines] | `focus-baa-ayaa-intro` | Sae99 [I]; Somali language [V, secondary] |
 | `waxaa-cleft` | grammar | waxa(a) with the clitics (waxaan, waxaad, wuxuu, waxay) puts the focus after the verb; the normal way to say I want, my name is, I am a | *Waxaan rabaa* [I]; *wuxuu* [V-att: FLEURS] | `focus-baa-ayaa` | Sae99 [I] |
@@ -292,6 +311,14 @@ and flights, the clinic and pharmacy, Eid and family occasions.
 | `adjectival-verbs-yahay` | grammar | Adjectives used as predicates combine with the copula into one verb-like word, with their own negative forms | — | `copula-ahay-present`, `adjective-after-noun` | Sae99 [I] |
 | `comparatives-ka-ugu` | grammar | ka + adjective for comparison (bigger than) and ugu + adjective for the superlative | *ugu waaweyn* [V-att: BBC Somali] | `adjectival-verbs-yahay`, `preverbal-prepositions` | Sae99 [I] |
 | `can-want-modals` | grammar | kar (can) after the infinitive, rab and doon (want), and jecel (like, love) | *ka soo bixi kara* [V-att: FLEURS] | `present-general-aa` | Sae99 [I]; Orw95 [I] |
+| `vocative-ow-ey-so` | grammar | Vocative endings for calling or addressing someone: masculine -ow and feminine -ey or -ay on names and address terms (verify the variants); the blunt calling words waryaa (to a man) and naa (to a woman) are recognised, not taught for use | *-ow*, *-ey* [I] | `noun-gender-so`, `kin-and-address-terms` | Sae99 [I] |
+| `indefinite-and-negative-pronouns-so` | grammar | General nouns used as indefinites (qof someone, wax something, meel somewhere, mar some time, cid anyone) and their negative use with -na or -ba under ma for nobody, nothing, nowhere and never; there are no separate negative pronouns (verify the -na and -ba split) | *qof*, *wax*, *waxba* [I] | `negation-ma-so`, `question-words-so` | Sae99 [I] |
+| `quantifiers-so` | grammar | Quantity words and their place: dhammaan and oo dhan (all), kasta and walba (every, each), qaar (some), badan (many, much), yar (few, little), and kuwa (the ones) as the plural pronoun head | *kasta*, *qaar* [I] | `numbers-with-nouns`, `adjective-after-noun` | Sae99 [I]; Orw95 [I] |
+| `directional-soo-sii` | grammar | The directional particles before the verb: soo (towards the speaker or the point of reference) and sii (away, onwards), alone and with the prepositions (ka soo, u soo, ku soo); coming back, bringing, sending and going on depend on them | *ka soo* [V-att: FLEURS] | `preverbal-prepositions` | Sae99 [I] |
+| `equality-and-similarity-so` | grammar | Equality and similarity: sida (like, as), la mid (the same as), isku mid (alike) and le'eg (equal in size or amount; verify), the partners of ka for comparison | *sida* [V-att: FLEURS] | `comparatives-ka-ugu` | Sae99 [I] |
+| `time-frequency-duration-so` | grammar | Frequency and duration: mar (time, occasion) with numbers, kasta for every (every day, every time), muddo (a period), ka hor after a time phrase for ago, and ilaa for until and since (verify the since use) | *ka hor* [I] | `numbers-time`, `days-months-seasons` | Orw95 [I]; [I] |
+| `adjective-plural-reduplication-so` | grammar | Many short adjectives describing a plural noun repeat their first syllable (weyn, waaweyn); not every adjective does, so the plural is learnt with the adjective | *waaweyn* [V-att: BBC Somali] | `adjective-after-noun`, `noun-plurals-so` | Sae99 [I] |
+| `need-and-permission-so` | grammar | Need with u baahan (with a noun or a verbal noun), asking permission as a ma question with kar (may I), and allowed and forbidden on signs and in rules with oggol, bannaan and mamnuuc (verify which are most common) | *u baahan* [I] | `can-want-modals` | Orw95 [I]; [I] |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, change, mobile money and money transfer (xawaalad), the normal ways to pay and send money | *xawaalad* [I] | `numbers-time` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Buses, taxis, bajaaj, flights, tickets and fares | — | `directions-vocab` | CEFR |
 | `health-vocab` | vocabulary | Illness, pain, the pharmacy and the clinic | — | `body-vocab` | CEFR |
@@ -334,8 +361,8 @@ and flights, the clinic and pharmacy, Eid and family occasions.
 news (BBC Somali, VOA Somali, Radio Ergo), relaying between an elder and an English-speaking
 relative.
 
-**Concepts (37)**
-- Grammar (14): `relative-clauses-so`, `reduced-verb-paradigm`, `in-complement-clauses`, `subordinate-verb-forms`, `conditional-haddii`, `conditional-lahaa`, `time-clauses-markii`, `reported-speech-yidhi`, `obligation-waa-in`, `purpose-si-u`, `verb-derivation-classes`, `verbal-nouns-so`, `negative-paradigms-full`, `information-structure-choice`
+**Concepts (41)**
+- Grammar (18): `relative-clauses-so`, `reduced-verb-paradigm`, `in-complement-clauses`, `subordinate-verb-forms`, `conditional-haddii`, `conditional-lahaa`, `time-clauses-markii`, `reported-speech-yidhi`, `obligation-waa-in`, `purpose-si-u`, `verb-derivation-classes`, `verbal-nouns-so`, `negative-paradigms-full`, `information-structure-choice`, `already-still-yet-so`, `indirect-questions-so`, `discourse-particles-so`, `standard-spelling-and-word-division-so`
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `camel-and-pastoral-vocab`, `large-numbers-and-ordinals`
 - Pronunciation (2): `connected-speech-so`, `north-south-accent-recognition`
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`
@@ -357,6 +384,10 @@ relative.
 | `verbal-nouns-so` | grammar | The infinitive and the common verbal-noun endings used as subjects and objects and in news style | — | `future-doon` | Sae99 [I] |
 | `negative-paradigms-full` | grammar | Negatives of the progressive, habitual, future and conditional, and aan in subordinate negatives | — | `negation-ma-so`, `past-progressive-ayay`, `future-doon` | Sae99 [I] |
 | `information-structure-choice` | grammar | Choosing waa (no focus), baa or ayaa (focus before the verb) or waxaa (focus after) by what is new; the wrong choice sounds foreign even when it is understood | — | `focus-baa-ayaa`, `waxaa-cleft` | Sae99 [I] |
+| `already-still-yet-so` | grammar | Somali has no perfect tense; already, still, not yet and recently are said with adverbs around the simple and progressive forms (weli still or yet, hore or horay before or already, dhowaan recently, hadda now; verify the inventory) | *weli* [I] | `past-simple-ay`, `negative-paradigms-full` | Sae99 [I] |
+| `indirect-questions-so` | grammar | Questions inside a sentence (I don't know where, ask whether): the question word becomes a head noun with a relative clause (meesha, waxa, qofka, goorta), and whether is haddii or in with a yes-or-no frame (verify) | *meesha* [I] | `relative-clauses-so`, `in-complement-clauses` | Sae99 [I] |
+| `discourse-particles-so` | grammar | The small spoken particles that soften, urge or seek agreement: bal (just, let's see), dee (come on, then), saw (isn't it so?, at the front), and haye and haa for agreement and back-channelling; inventory and force from attested captions only (verify) | *bal*, *dee*, *saw* [I] | `yes-no-questions-ma`, `imperative-so` | [I] |
+| `standard-spelling-and-word-division-so` | grammar | Writing to the standard: long vowels doubled, fused markers and clitics written as one word (waan, buu, loo, ugu), the hyphen in compounds such as Af-Soomaali, the apostrophe kept; the target in formal items from B1, while chat spellings stay accepted in chat items | *Af-Soomaali* [I] | `alphabet-and-spelling-aloud`, `informal-messages` | Somali alphabet [V, secondary]; [I] |
 | `work-and-study-vocab` | vocabulary | Workplace, school, university and exam words | — | `jobs-vocab` | CEFR |
 | `technology-internet-vocab` | vocabulary | Phones, apps and the internet: Somali coinages next to the English loans most people use | — | `loanword-layers` | CEFR; [I] |
 | `housing-vocab` | vocabulary | Renting, rooms, rent, utilities, repairs and neighbours | — | `home-vocab` | CEFR |
@@ -787,7 +818,7 @@ One fenced `concepts` block per level, in the seven-field format of `can-do.md` 
 are the Somali bundle loaded by language code (`so`); they are not appended to the French
 `ConceptTaxonomy.swift`.
 
-### A1 (54 concepts)
+### A1 (55 concepts)
 
 ```concepts
 noun-gender-so | Masculine and feminine nouns | grammar | A1 | - | cando.a1.grammar, cando.a1.vocabulary | Every noun is masculine or feminine; the bare noun rarely shows which, so gender is learnt with each noun through its article (-ka or -ta) and the verb agreement it triggers
@@ -844,9 +875,10 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 islamic-everyday-formulas | Religious formulas in daily speech | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | The salaam greeting and its reply, God willing, praise be to God and similar formulas woven into ordinary speech; learners understand them and may use them, and they are never required
 kin-and-address-terms | walaal, adeer and eedo as address | register | A1 | family-vocab, greetings-politeness | cando.a1.interaction, cando.a1.speaking | There is no polite you; respect comes from address terms: walaal (sibling) for peers and strangers, adeer and eedo for older men and women, hooyo and aabbe for elders
 northern-standard-awareness | Standard Somali and its varieties | register | A1 | - | cando.a1.listening, cando.a1.reading | Okiri teaches Standard (Northern-based) Somali; Benaadir (Mogadishu) forms and the dh/r spellings are accepted in grading and labelled in content; Maay is a separate language
+diphthongs-so | Diphthongs ay, aw, ey, ow, oy | pronunciation | A1 | five-vowels-and-length | cando.a1.phonology | The diphthongs written ay, aw, ey, ow and oy, said as one syllable and kept apart from the long vowels (ay against ee, aw against oo), because endings such as the past -ay depend on them
 ```
 
-### A2 (43 concepts)
+### A2 (51 concepts)
 
 ```concepts
 subject-case-ku-tu | Subject marking on nouns | grammar | A2 | definite-article-ka-ta, waa-declarative | cando.a2.grammar | A definite subject before the verb that is not focused takes the subject form of the article (-ku, -tu), and many nouns change pitch; a subject focused with baa or ayaa does not
@@ -892,9 +924,17 @@ polite-requests | Polite requests | register | A2 | preposition-fusion, imperati
 informal-messages | Informal messages and chat | register | A2 | greetings-politeness | cando.a2.writing, cando.a2.online | Chat and voice-note style: shortened greetings, single letters for long vowels, dropped apostrophes and English words; recognised, and accepted in chat-style answers
 occasion-and-condolence-formulas | Occasion and condolence formulas | register | A2 | islamic-everyday-formulas | cando.a2.interaction, cando.a2.online | Condolence after a death, wishes for Eid and Ramadan, congratulations on a wedding or a birth, and the replies each expects
 diaspora-english-mixing | English in diaspora Somali | register | A2 | loanword-layers | cando.a2.speaking, cando.a2.online | Diaspora speakers in the UK, US and elsewhere mix English words into Somali sentences; Okiri accepts the English words natives use and never requires them
+vocative-ow-ey-so | Calling someone: -ow and -ey | grammar | A2 | noun-gender-so, kin-and-address-terms | cando.a2.interaction, cando.a2.grammar | Vocative endings for calling or addressing someone: masculine -ow and feminine -ey or -ay on names and address terms (verify the variants); the blunt calling words waryaa (to a man) and naa (to a woman) are recognised, not taught for use
+indefinite-and-negative-pronouns-so | Someone, something, nobody, nothing | grammar | A2 | negation-ma-so, question-words-so | cando.a2.grammar | General nouns used as indefinites (qof someone, wax something, meel somewhere, mar some time, cid anyone) and their negative use with -na or -ba under ma for nobody, nothing, nowhere and never; there are no separate negative pronouns (verify the -na and -ba split)
+quantifiers-so | All, every, some, many, few | grammar | A2 | numbers-with-nouns, adjective-after-noun | cando.a2.grammar, cando.a2.vocabulary | Quantity words and their place: dhammaan and oo dhan (all), kasta and walba (every, each), qaar (some), badan (many, much), yar (few, little), and kuwa (the ones) as the plural pronoun head
+directional-soo-sii | Towards and away: soo and sii | grammar | A2 | preverbal-prepositions | cando.a2.grammar, cando.a2.speaking | The directional particles before the verb: soo (towards the speaker or the point of reference) and sii (away, onwards), alone and with the prepositions (ka soo, u soo, ku soo); coming back, bringing, sending and going on depend on them
+equality-and-similarity-so | As, like and the same as | grammar | A2 | comparatives-ka-ugu | cando.a2.grammar | Equality and similarity: sida (like, as), la mid (the same as), isku mid (alike) and le'eg (equal in size or amount; verify), the partners of ka for comparison
+time-frequency-duration-so | How often and how long | grammar | A2 | numbers-time, days-months-seasons | cando.a2.grammar, cando.a2.speaking | Frequency and duration: mar (time, occasion) with numbers, kasta for every (every day, every time), muddo (a period), ka hor after a time phrase for ago, and ilaa for until and since (verify the since use)
+adjective-plural-reduplication-so | Plural adjectives by reduplication | grammar | A2 | adjective-after-noun, noun-plurals-so | cando.a2.grammar | Many short adjectives describing a plural noun repeat their first syllable (weyn, waaweyn); not every adjective does, so the plural is learnt with the adjective
+need-and-permission-so | Need, may and allowed | grammar | A2 | can-want-modals | cando.a2.grammar, cando.a2.interaction | Need with u baahan (with a noun or a verbal noun), asking permission as a ma question with kar (may I), and allowed and forbidden on signs and in rules with oggol, bannaan and mamnuuc (verify which are most common)
 ```
 
-### B1 (37 concepts)
+### B1 (41 concepts)
 
 ```concepts
 relative-clauses-so | Relative clauses | grammar | B1 | remote-article-kii-tii, focus-baa-ayaa | cando.b1.grammar, cando.b1.reading | No relative pronoun: the clause follows the noun, the verb takes its relative form, and the article sits on the noun
@@ -934,6 +974,10 @@ informal-go-between | Informal go-between | phrasing | B1 | reported-speech-yidh
 formal-register | Formal register | register | B1 | kin-and-address-terms | cando.b1.writing, cando.b1.reading | The register of news, offices and public speech: Mudane and Marwo as titles, Arabic-origin formal words, full forms and ayaa
 indirectness-and-face-so | Indirectness and face | register | B1 | polite-requests | cando.b1.interaction | Softening refusals and bad news, not saying no bluntly, and reading indirect answers
 formal-letter-conventions | Formal letters and emails | register | B1 | formal-register | cando.b1.writing | Opening and closing formulas of formal letters and emails (applications, requests, complaints)
+already-still-yet-so | Already, still, yet and recently | grammar | B1 | past-simple-ay, negative-paradigms-full | cando.b1.grammar | Somali has no perfect tense; already, still, not yet and recently are said with adverbs around the simple and progressive forms (weli still or yet, hore or horay before or already, dhowaan recently, hadda now; verify the inventory)
+indirect-questions-so | Indirect questions | grammar | B1 | relative-clauses-so, in-complement-clauses | cando.b1.grammar, cando.b1.interaction | Questions inside a sentence (I don't know where, ask whether): the question word becomes a head noun with a relative clause (meesha, waxa, qofka, goorta), and whether is haddii or in with a yes-or-no frame (verify)
+discourse-particles-so | Discourse particles: bal, dee, saw | grammar | B1 | yes-no-questions-ma, imperative-so | cando.b1.grammar, cando.b1.interaction | The small spoken particles that soften, urge or seek agreement: bal (just, let's see), dee (come on, then), saw (isn't it so?, at the front), and haye and haa for agreement and back-channelling; inventory and force from attested captions only (verify)
+standard-spelling-and-word-division-so | Standard spelling and word division | grammar | B1 | alphabet-and-spelling-aloud, informal-messages | cando.b1.writing, cando.b1.grammar | Writing to the standard: long vowels doubled, fused markers and clitics written as one word (waan, buu, loo, ugu), the hyphen in compounds such as Af-Soomaali, the apostrophe kept; the target in formal items from B1, while chat spellings stay accepted in chat items
 ```
 
 ### B2 (31 concepts)

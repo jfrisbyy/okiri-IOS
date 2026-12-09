@@ -8,6 +8,17 @@ Spanish. Where live speaking or pronunciation feedback has to be routed differen
 less exact, that is accepted (`docs/languages/kea.md` §4). It supersedes "Cape Verdean
 Creole joins later" in `language-opportunity-research.md` §5.
 
+**Revision (9 Dec 2026, session 8).** Completeness check against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); teaching notes for
+every concept are in `docs/curriculum/notes/kea.md`. **Added (11):** A1 `yes-no-answers-and-tags-kea`
+(G10), `typing-alupec-accents` (S2); A2 `future-time-reference-kea` (G7), `hortative-nu-kea` (G11),
+`superlative-and-equality-kea` (G13), `duration-and-ago-kea` (G16); B1
+`necessity-and-possibility-kea` (G12), `causatives-and-labile-verbs-kea` (G22),
+`festivals-and-religion-vocab-kea` (V4); B2 `reference-and-ellipsis-kea` (G28); C2
+`literary-and-older-grammar-kea` (G30, recognition only). **Re-levelled:** none. No id renamed or
+removed. Every form in the new rows is [I] and marked "to verify": no Kriolu-speaking reviewer was
+available, and the APiCS examples were not re-read in this session. Totals: 179 → 190.
+
 It is drafted by Claude from reference descriptions, two small corpora counted today and
 general knowledge. **It has not been reviewed by a Cape Verdean speaker or linguist**, and I
 do not speak Kriolu. Every Kriolu-specific claim is tied to a source in its row or marked
@@ -138,17 +149,17 @@ placement or design decision of mine.
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Greets (politely to elders), introduces self, buys at the market and takes an aluguer with help; reads ALUPEC captions | Talks about the past, habits and plans with *-ba*, *ta ...ba*, *dja*; handles routine exchanges | Independent on familiar topics; follows comedy sketches, interviews and radio talk; recognises São Vicente and Portuguese-leaning speech | Follows fast talk and most lyrics; argues, wishes and imagines with *ál* and counterfactuals | Practical fluency: proverbs, folk tales, batuku and finason, register switching | Understands every island and the diaspora; mediates between the islands, emigrants and outsiders |
-| **Concepts** | 49 | 33 | 34 | 26 | 22 | 15 |
-| Grammar | 18 | 15 | 11 | 6 | 2 | 1 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 |
-| Pronunciation | 8 | 2 | 2 | 1 | 1 | 2 |
+| **Concepts** | 51 | 37 | 37 | 27 | 22 | 16 |
+| Grammar | 19 | 19 | 13 | 7 | 2 | 2 |
+| Vocabulary | 15 | 8 | 7 | 6 | 4 | 2 |
+| Pronunciation | 9 | 2 | 2 | 1 | 1 | 2 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 |
 | Register | 3 | 3 | 4 | 3 | 6 | 3 |
-| **Counted for level-up** (pronunciation excluded, D8) | 41 | 31 | 32 | 25 | 21 | 13 |
+| **Counted for level-up** (pronunciation excluded, D8) | 42 | 35 | 35 | 26 | 21 | 14 |
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~4,500 | ~6,500+ | ~9,000+ |
 | **Feed media** | Learner channels, kids' songs, music videos with captions, slow vlogs | Family and diaspora vlogs, simple interviews, comedy with captions | Comedy sketches, radio talk, interviews, podcasts | Funaná and kizomba lyrics, debates, news talk | Morna lyrics, batuku and finason, stand-up, satire | Anything: rural Santiago and other islands, dense lyrics, overlapping argument |
 
-**Total:** 179 concepts. Morphology is light, so grammar shrinks fast above B1 and phrasing and
+**Total:** 190 concepts (179 before the 9 December revision). Morphology is light, so grammar shrinks fast above B1 and phrasing and
 register carry the upper levels, as in the Haitian Creole, Lingala, Patwa and Naija maps
 *(judgement)*.
 
@@ -161,7 +172,9 @@ planning numbers: written Kriolu borrows Portuguese vocabulary on demand above e
 *(judgement)*. They will be replaced by rank bands from the clip-pool list.
 
 **Recognition-only concepts.** `portuguese-style-spelling`, `sao-vicente-sounds`,
-`sao-vicente-variety`, `song-lyric-lexicon` and `batuku-and-finason-register`. Following the
+`sao-vicente-variety`, `song-lyric-lexicon`, `batuku-and-finason-register` and (added 9 December)
+`literary-and-older-grammar-kea`, the map's only recognition-only grammar concept, which needs the
+FE-21 exemption that `ln.md` asks for. Following the
 Lingala, Swahili, Patwa and Naija convention, each ends its description with "Recognition only."
 so the mastery rule and the proving-card planner can read the flag (`ln.md` §12). They are
 heard, explained and quizzed, never required in production.
@@ -177,9 +190,9 @@ in Praia, a shop, an *aluguer* or *hiace* minibus between towns, the family yard
 video call between Santiago and Boston or Lisbon; prices in escudos [I for transport words and
 settings].
 
-- Grammar (18): `no-inflection-kea`, `pronouns-kea`, `object-clitics-kea`, `bare-verb-reading-kea`, `imperfective-ta`, `progressive-sa-ta`, `copula-e`, `copula-sta`, `negation-ka`, `ten-have-and-there-is`, `questions-kea`, `no-definite-article`, `plural-marking-kea`, `possessive-adjectives-kea`, `possessor-di`, `prepositions-kea`, `imperative-and-prohibitive`, `modals-kre-pode-sabe`.
+- Grammar (19): `no-inflection-kea`, `pronouns-kea`, `object-clitics-kea`, `bare-verb-reading-kea`, `imperfective-ta`, `progressive-sa-ta`, `copula-e`, `copula-sta`, `negation-ka`, `ten-have-and-there-is`, `questions-kea`, `yes-no-answers-and-tags-kea`, `no-definite-article`, `plural-marking-kea`, `possessive-adjectives-kea`, `possessor-di`, `prepositions-kea`, `imperative-and-prohibitive`, `modals-kre-pode-sabe`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (8): `vowels-kea`, `nasal-vowels-kea`, `tx-dj-x-j-sounds`, `syllabic-n-and-prenasals`, `alupec-spelling`, `portuguese-style-spelling`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Pronunciation (9): `vowels-kea`, `nasal-vowels-kea`, `tx-dj-x-j-sounds`, `syllabic-n-and-prenasals`, `alupec-spelling`, `portuguese-style-spelling`, `alphabet-and-spelling-aloud`, `question-intonation`, `typing-alupec-accents`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (3): `greetings-politeness`, `kriolu-and-portuguese`, `polite-address-nhu-nha`.
 
@@ -196,6 +209,7 @@ settings].
 | `negation-ka` | grammar | ka before the verb and before every marker (N ka sabe; e ka sa ta lenbra), except after ê | *ka* [V AP30 ex 30-108, 30-121; M FL 279] | `pronouns-kea` | AP30 F100, F101 [V] |
 | `ten-have-and-there-is` | grammar | ten for lasting possession and, with no subject, for what exists; tene for having something with you right now | *ten, tene* [V AP30 ex 30-167, 30-168]; *Li ka ten lumi* [V AP30 ex 30-170] | `pronouns-kea`, `negation-ka` | AP30 F77, F78 [V] |
 | `questions-kea` | grammar | Yes/no questions by intonation alone; question words come first, often followed by ki: kenha or ken (who), undi (where), modi (how), ki ténpu or ki óra (when), pamodi (why), kantu (how much) | *kenha, undi, modi, ki ténpu, pamodi* [V AP30 ex 30-41, 30-43, 30-44, 30-42, 30-161]; *kantu* [I] | `no-inflection-kea` | AP30 F12, F19, F103 [V] |
+| `yes-no-answers-and-tags-kea` | grammar | Answering yes and no, short answers that repeat the verb or marker, and confirmation tags at the end of a statement (added 9 Dec 2026) | *sin, nau* [I; verify] | `questions-kea`, `negation-ka` | [I] (verify with L12 and reviewers) |
 | `no-definite-article` | grammar | There is no true definite article: a bare noun can be definite or generic; kel (plural kes) before the noun gives 'that, the'; un (plural uns) is 'a, one' | *kel, kes, un* [V AP30 ex 30-11, 30-19, 30-20] | `no-inflection-kea` | AP30 F9, F28, F29 [V] |
 | `plural-marking-kea` | grammar | -s after a vowel and -is after a consonant, used only when plurality is not clear from context, and normally once per phrase | *amigus* [V AP30 ex 30-49] | `no-definite-article` | AP30 F22, F23 [V] |
 | `possessive-adjectives-kea` | grammar | Possessives before the noun: nha (my), bu (your), si (his, her), nos (our), nhos (your, plural), ses (their); bu is also the 'you' subject form | *nha, bu, si, nos, nhos, ses* [V AP30 F37 comment] | `pronouns-kea` | AP30 F37 [V] |
@@ -226,6 +240,7 @@ settings].
 | `portuguese-style-spelling` | pronunciation | Reading the Portuguese-style and chat spellings common in lyrics, social media and older texts (que, tem, um, tch, ch); accepted in answers, never required. Recognition only. | *que, tem, um* beside *ki, ten, un* [M FW2] | `alupec-spelling` | FW2 [M]; W [V, secondary] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names and the ALUPEC digraphs needed to spell a name, a street or a number aloud | — | `alupec-spelling` | CEFR; [I] |
 | `question-intonation` | pronunciation | The final rise that alone turns a statement into a yes/no question | — | `questions-kea` | AP30 F103 [V] |
+| `typing-alupec-accents` | pronunciation | Typing Kriolu on a phone or keyboard: the accented vowels by long-press or a Portuguese layout, hyphenated clitics, and the grader's acceptance of unaccented and Portuguese-style input (added 9 Dec 2026) | *é, ê, ó, ô, á, í, ú* [V-doc decision 2 above] | `alupec-spelling` | *(judgement)* |
 | `introducing-yourself` | phrasing | Name, age, island and town of origin, where you live, what you do and which languages you speak | — | `copula-e`, `pronouns-kea`, `greetings-politeness` | CEFR (as French D3) |
 | `likes-and-dislikes` | phrasing | Saying what you like or dislike with gosta di, and what is nice (sábi) | *gosta di* [V AP30 ex 30-142] | `negation-ka`, `prepositions-kea` | CEFR; AP30 F67 [V] |
 | `everyday-transactions` | phrasing | Buying at a market or shop, asking a price and taking a minibus (aluguer or hiace) or a taxi | — | `numbers-time`, `questions-kea`, `modals-kre-pode-sabe` | CEFR; transport terms [I] |
@@ -242,13 +257,15 @@ second most frequent word in both FLEURS and FineWeb-2 [M], and `object-clitics-
 written on the verb and learners must parse them in the first captions. Two copulas (*ê* and
 *sta*) are taught together, as for Spanish *ser* and *estar*. `polite-address-nhu-nha` is A1
 register: addressing an older stranger with *bu* is a first-day mistake [I; verify with
-reviewers]. Pronunciation is 8 of 49 and stays outside level-up (D8).
+reviewers]. Pronunciation is 9 of 51 and stays outside level-up (D8). `yes-no-answers-and-tags-kea`
+and `typing-alupec-accents` were added on 9 December 2026: answering a yes/no question and typing
+the accented vowels are first-day needs.
 
 ### A2: Waystage
 
 Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 
-- Grammar (15): `anterior-ba`, `tam-combinations-kea`, `completive-dja`, `past-copula-forms`, `negative-concord-kea`, `double-object-verbs`, `adjective-position-kea`, `comparatives-kea`, `demonstratives-es-kel`, `independent-possessives`, `motion-to-and-from`, `time-clauses-kea`, `quantifiers-kea`, `y-versus-ku`, `reflexive-kabesa`.
+- Grammar (19): `anterior-ba`, `tam-combinations-kea`, `completive-dja`, `past-copula-forms`, `negative-concord-kea`, `double-object-verbs`, `adjective-position-kea`, `comparatives-kea`, `demonstratives-es-kel`, `independent-possessives`, `motion-to-and-from`, `time-clauses-kea`, `quantifiers-kea`, `y-versus-ku`, `reflexive-kabesa`, `future-time-reference-kea`, `hortative-nu-kea`, `superlative-and-equality-kea`, `duration-and-ago-kea`.
 - Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
 - Pronunciation (2): `stress-kea`, `connected-speech-kea`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
@@ -271,6 +288,10 @@ Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 | `quantifiers-kea` | grammar | txeu (much, many; after the noun or the verb), tudu (all), algun (some), kada (each), poku (little) | *txeu, tudu, kada, poku* [M FL 175, 141, 27, 37; V AP30 ex 30-48, 30-106] | `everyday-vocab` | FL [M]; AP30 [V] |
 | `y-versus-ku` | grammar | y joins clauses while ku (with) joins nouns and pronouns | *mi ku Djonsinhu* [V AP30 ex 30-45]; *y* [V AP30 ex 30-156] | `prepositions-kea` | AP30 F71, F72 [V] |
 | `reflexive-kabesa` | grammar | Reflexive with a possessive plus kabésa (head), and reciprocal with kunpanheru (companion) | *si kabésa, bu kabésa* [V AP30 ex 30-187, 30-186] | `possessive-adjectives-kea` | AP30 F87, F89 [V] |
+| `future-time-reference-kea` | grammar | Talking about the future: ta with a time word, sa ta for something already arranged, and kre or bai with a verb for intention (added 9 Dec 2026) | *ta, sa ta* [V-doc rows above]; *bai* + verb reading [I; verify] | `imperfective-ta`, `progressive-sa-ta`, `days-months-seasons` | AP30 F48 [V-doc]; other readings [I] |
+| `hortative-nu-kea` | grammar | Let's: nu (we) with the bare verb for suggestions, and polite suggestions with pode (added 9 Dec 2026) | *nu* + verb [I; verify, judgement call 6] | `imperative-and-prohibitive`, `modals-kre-pode-sabe` | [I] |
+| `superlative-and-equality-kea` | grammar | The most (kel más, más ... di tudu) and as ... as or like (sima, tantu ... sima) (added 9 Dec 2026) | *sima* [V-doc map vocabulary notes]; superlative frame [I; verify] | `comparatives-kea` | [I] (verify with L12) |
+| `duration-and-ago-kea` | grammar | How long and how long ago: desdi (since), dja with ten for duration so far, and the ago construction (added 9 Dec 2026) | *desdi* [I; verify]; *dja* [V-doc row above] | `numbers-time`, `completive-dja` | [I] (verify with L12) |
 | `shopping-money-vocab` | vocabulary | Shops, markets, prices, escudos and euros, and sending and receiving money | *karu* [M FL 46] | `numbers-time` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Boats and planes between islands, minibuses, and travel to Lisbon, Boston and Paris | *bárku, avion* [V AP30 ex 30-118] | `directions-vocab` | CEFR; AP30 [V] |
 | `health-vocab` | vocabulary | Illness, pain, the health centre and medicine | *dór di kabésa, fébri, duénsa, ramédi* [V AP30 ex 30-138, 30-96, 30-120] | `body-vocab` | CEFR; AP30 [V] |
@@ -294,14 +315,16 @@ Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 because the bare verb already gives the past of actions; *-ba* is needed for "had", "wanted",
 "was" and for past habits (`tam-combinations-kea`). `past-copula-forms` joins them because
 *éra* and *stába* are frequent [M FW2 unfiltered: *éra* 1,139, *staba* 1,460]. `reflexive-kabesa` is A2 because
-the construction is short and frequent in advice and complaints [V AP30 ex 30-186].
+the construction is short and frequent in advice and complaints [V AP30 ex 30-186]. The four grammar concepts added on
+9 December 2026 (future, let's, superlative and equality, duration) close checklist items G7, G11,
+G13 and G16; their forms are [I] until checked against L12.
 
 ### B1: Threshold
 
 Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`).
 
-- Grammar (11): `relative-clauses-ki`, `complement-ma`, `purpose-clauses-pa`, `si-clauses-kea`, `passive-du`, `focus-cleft-kea`, `reported-speech-kea`, `verb-chains-kea`, `indefinites-kea`, `experiencer-expressions`, `frequency-and-adverbs`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `diaspora-and-emigration-vocab`.
+- Grammar (13): `relative-clauses-ki`, `complement-ma`, `purpose-clauses-pa`, `si-clauses-kea`, `passive-du`, `focus-cleft-kea`, `reported-speech-kea`, `verb-chains-kea`, `indefinites-kea`, `experiencer-expressions`, `frequency-and-adverbs`, `necessity-and-possibility-kea`, `causatives-and-labile-verbs-kea`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `diaspora-and-emigration-vocab`, `festivals-and-religion-vocab-kea`.
 - Pronunciation (2): `final-vowels-and-rhythm`, `sao-vicente-sounds`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (4): `formal-register`, `sao-vicente-variety`, `portuguese-continuum`, `diaspora-code-switching`.
@@ -319,12 +342,15 @@ Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`).
 | `indefinites-kea` | grammar | algen (someone, a person, one), algun kusa (something), tudu algen (everyone), ningen and nada with ka | *algen, algun kusa, tudu algen* [V AP30 ex 30-46, 30-47, 30-201] | `quantifiers-kea` | AP30 F21 [V] |
 | `experiencer-expressions` | grammar | Having fear (ten médu, sta ku médu), a headache (ten dór di kabésa) and liking (gosta di); the body part can be the subject | *ten médu; sta ku médu* [V AP30 ex 30-143]; *dór di kabésa* [V AP30 ex 30-138] | `ten-have-and-there-is` | AP30 F66, F67, F68 [V] |
 | `frequency-and-adverbs` | grammar | txeu bes (often), sénpri (always), inda (still, yet) and their positions at the start, end or around the verb | *txeu bes, sénpri* [V AP30 F11 comment, ex 30-5]; *inda* [M FL 39] | `quantifiers-kea` | AP30 F11 [V] |
+| `necessity-and-possibility-kea` | grammar | Need, must, should and maybe: meste (need), ten ki (have to), debe (should, Portuguese-leaning) and talvês (maybe), each with the bare verb (added 9 Dec 2026) | *meste, debe, talvês* [I; verify]; *ten ki* [V-doc A1 row] | `modals-kre-pode-sabe` | [I] |
+| `causatives-and-labile-verbs-kea` | grammar | Making and letting someone do something with faze and dexa plus a verb, and verbs used both with and without an object where English changes the form (added 9 Dec 2026) | *faze, dexa* [I; verify] | `verb-chains-kea`, `double-object-verbs` | [I] (verify with L12, AP30 valency features) |
 | `work-and-study-vocab` | vocabulary | Jobs, school, university, exams and working abroad | *trabádju* [V AP30 ex 30-101] | `jobs-vocab` | CEFR |
 | `technology-internet-vocab` | vocabulary | Phones, apps, posts and calls abroad; mostly Portuguese and English loans | — | — | CEFR; [I] |
 | `housing-vocab` | vocabulary | Renting, building a house over years with money from abroad, and rooms | — | `home-vocab` | CEFR; [I] |
 | `everyday-admin-vocab` | vocabulary | Documents, offices, appointments and forms, which are in Portuguese | — | — | CEFR |
 | `false-friends` | vocabulary | Words that look Portuguese, French or English but mean something else (kása is also 'marry'), keyed to the learner's native language | *bu kása* 'your house' or 'you married' [V AP30 F37 comment] | `everyday-vocab` | AP30 [V]; others [I] |
 | `diaspora-and-emigration-vocab` | vocabulary | Emigration, return, remittances, packages from abroad and the places of the diaspora (Merka for the United States, Lisbon, Rotterdam, Paris) | *Mérka* [M FW2 forcv.com sample] | `travel-transport-vocab` | FW2 [M]; [I] |
+| `festivals-and-religion-vocab-kea` | vocabulary | Religion and festivals: Catholic practice, saints' days and the June festivals, tabanka, baptism, weddings, wakes and mourning customs (added 9 Dec 2026) | *tabanka* [V-doc B2 row]; *nojo* [I; verify] | `days-months-seasons` | [I] |
 | `final-vowels-and-rhythm` | pronunciation | Santiago speech keeps unstressed final vowels and has its own rhythm, against the vowel-dropping northern varieties | — | `stress-kea` | AP30, AP32 [V]; rhythm [I] |
 | `sao-vicente-sounds` | pronunciation | Unstressed vowels dropped, complex final consonant clusters and no prenasalised onsets in São Vicente speech. Recognition only. | *Kond es tá ta txgá* [V AP32 ex 32-65] | `final-vowels-and-rhythm` | AP32 F119, F129 [V] |
 | `spoken-fillers` | phrasing | Fillers, hesitation words and back-channel responses | *bon, nton* [V AP30 ex 30-114, 30-31] | — | CEFR |
@@ -353,7 +379,7 @@ productive use expected from B2.
 
 Can-do statements: `can-do.md` §1, B2 (`cando.b2.*`).
 
-- Grammar (6): `modal-al`, `counterfactual-kea`, `topic-marking-a`, `concessive-clauses-kea`, `advanced-relatives-kea`, `ser-and-serba`.
+- Grammar (7): `modal-al`, `counterfactual-kea`, `topic-marking-a`, `concessive-clauses-kea`, `advanced-relatives-kea`, `ser-and-serba`, `reference-and-ellipsis-kea`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (1): `focus-and-emphasis-prosody`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -367,6 +393,7 @@ Can-do statements: `can-do.md` §1, B2 (`cando.b2.*`).
 | `concessive-clauses-kea` | grammar | Even if, although and despite in speech and writing | — | `si-clauses-kea` | [I] (verify forms with L12) |
 | `advanced-relatives-kea` | grammar | Relatives on indirect objects and instruments, which keep a pronoun inside the clause because prepositions cannot be stranded | *Kárta ki N skrebe-l el* [V AP30 F93 comment] | `relative-clauses-ki` | AP30 F93, F94 [V] |
 | `ser-and-serba` | grammar | The forms of ê after markers, verbs and prepositions (ser) and their past (sérba) | *Ta ser si ábitu. Ta sérba si ábitu.* [V AP30 ex 30-115] | `past-copula-forms` | AP30 F54 [V] |
+| `reference-and-ellipsis-kea` | grammar | Keeping track of people and things across sentences: short pronouns and clitics, kel for what was just mentioned, dropped objects in short answers, and repeated pronouns (added 9 Dec 2026) | *kel* [V-doc A1 row]; object dropping [I; verify] | `advanced-relatives-kea`, `topic-marking-a` | [I] |
 | `news-and-media-vocab` | vocabulary | Radio, television and online news vocabulary, much of it shared with Portuguese | — | — | CEFR |
 | `society-politics-vocab` | vocabulary | Government, elections, migration, independence history and the language question | — | — | CEFR; [I] |
 | `business-and-economy-vocab` | vocabulary | Tourism, trade, remittances, prices and small business | — | — | CEFR; [I] |
@@ -436,7 +463,7 @@ words.
 
 Can-do statements: `can-do.md` §1, C2 (`cando.c2.*`).
 
-- Grammar (1): `stylistic-syntax-kea`.
+- Grammar (2): `stylistic-syntax-kea`, `literary-and-older-grammar-kea`.
 - Vocabulary (2): `connotation-and-nuance`, `rare-and-literary-lexicon`.
 - Pronunciation (2): `prosody-for-precision`, `regional-accents`.
 - Phrasing (7): `allusion-and-wordplay`, `building-consensus`, `explaining-how-a-text-works`, `fine-modification`, `genre-conventions`, `managing-online-friction`, `self-repair-and-restructuring`.
@@ -445,6 +472,7 @@ Can-do statements: `can-do.md` §1, C2 (`cando.c2.*`).
 | Id | Category | What it covers | Forms | Prerequisites | Source |
 |---|---|---|---|---|---|
 | `stylistic-syntax-kea` | grammar | Fronting, clefts and topic pronouns used for rhetorical effect in speeches, sermons and literature | — | `topic-marking-a`, `focus-cleft-kea` | [I] |
+| `literary-and-older-grammar-kea` | grammar | Grammar of older and literary Kriolu: forms in classic mornas, poetry and early prose, Brava and Fogo forms, and Portuguese-leaning literary syntax. Recognition only. (added 9 Dec 2026) | — | `stylistic-syntax-kea`, `sao-vicente-variety` | AP31 exists [V-doc]; [I] |
 | `connotation-and-nuance` | vocabulary | The connotations of near synonyms, and of Portuguese-like against older words | — | `synonym-precision` | [I] |
 | `rare-and-literary-lexicon` | vocabulary | Literary vocabulary of writers such as Eugénio Tavares, Sérgio Frusoni and Kaká Barboza, and rural and archaic words | — | `academic-lexicon` | W [V, secondary] for writers; [I] |
 | `prosody-for-precision` | pronunciation | Full prosodic control for fine shades of meaning | — | `expressive-intonation` | CEFR |
@@ -674,7 +702,7 @@ pronunciation ids are Kriolu-specific. This map is a per-language bundle loaded 
 `kea`, not part of the French `ConceptTaxonomy.swift`. Recognition-only concepts end their
 description with "Recognition only."
 
-### A1 (49 concepts)
+### A1 (51 concepts)
 
 ```concepts
 no-inflection-kea | Words that do not change form | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | Verbs take no person endings and nouns no case; time and aspect are mostly separate words before the verb, and plural and feminine endings are optional
@@ -688,6 +716,7 @@ copula-sta | sta: where something is and how it is now | grammar | A1 | copula-e
 negation-ka | Negation with ka | grammar | A1 | pronouns-kea | cando.a1.grammar, cando.a1.speaking, cando.a1.interaction | ka before the verb and before every marker (N ka sabe; e ka sa ta lenbra), except after ê
 ten-have-and-there-is | ten: have, and there is | grammar | A1 | pronouns-kea, negation-ka | cando.a1.grammar, cando.a1.speaking | ten for lasting possession and, with no subject, for what exists; tene for having something with you right now
 questions-kea | Questions and question words | grammar | A1 | no-inflection-kea | cando.a1.grammar, cando.a1.interaction | Yes/no questions by intonation alone; question words come first, often followed by ki: kenha or ken (who), undi (where), modi (how), ki ténpu or ki óra (when), pamodi (why), kantu (how much)
+yes-no-answers-and-tags-kea | Yes, no and tags | grammar | A1 | questions-kea, negation-ka | cando.a1.interaction, cando.a1.grammar | Answering yes and no, short answers that repeat the verb or marker, and confirmation tags at the end of a statement; forms to verify
 no-definite-article | Bare nouns, kel and un | grammar | A1 | no-inflection-kea | cando.a1.grammar, cando.a1.reading | There is no true definite article: a bare noun can be definite or generic; kel (plural kes) before the noun gives 'that, the'; un (plural uns) is 'a, one'
 plural-marking-kea | Plural -s, only when needed | grammar | A1 | no-definite-article | cando.a1.grammar, cando.a1.reading | -s after a vowel and -is after a consonant, used only when plurality is not clear from context, and normally once per phrase
 possessive-adjectives-kea | My, your, his: nha, bu, si | grammar | A1 | pronouns-kea | cando.a1.grammar, cando.a1.speaking, cando.a1.writing | Possessives before the noun: nha (my), bu (your), si (his, her), nos (our), nhos (your, plural), ses (their); bu is also the 'you' subject form
@@ -718,6 +747,7 @@ alupec-spelling | ALUPEC spelling | pronunciation | A1 | vowels-kea, nasal-vowel
 portuguese-style-spelling | Portuguese-style spellings | pronunciation | A1 | alupec-spelling | cando.a1.reading | Reading the Portuguese-style and chat spellings common in lyrics, social media and older texts (que, tem, um, tch, ch); accepted in answers, never required. Recognition only.
 alphabet-and-spelling-aloud | Spelling aloud | pronunciation | A1 | alupec-spelling | cando.a1.phonology, cando.a1.writing | Letter names and the ALUPEC digraphs needed to spell a name, a street or a number aloud
 question-intonation | Question intonation | pronunciation | A1 | questions-kea | cando.a1.phonology, cando.a1.interaction | The final rise that alone turns a statement into a yes/no question
+typing-alupec-accents | Typing Kriolu | pronunciation | A1 | alupec-spelling | cando.a1.writing, cando.a1.online | Typing the accented vowels by long-press or a Portuguese layout and hyphenated clitics; the grader accepts unaccented and Portuguese-style input
 introducing-yourself | Introducing yourself | phrasing | A1 | copula-e, pronouns-kea, greetings-politeness | cando.a1.speaking, cando.a1.interaction, cando.a1.writing | Name, age, island and town of origin, where you live, what you do and which languages you speak
 likes-and-dislikes | Likes and dislikes | phrasing | A1 | negation-ka, prepositions-kea | cando.a1.speaking, cando.a1.online | Saying what you like or dislike with gosta di, and what is nice (sábi)
 everyday-transactions | Everyday transactions | phrasing | A1 | numbers-time, questions-kea, modals-kre-pode-sabe | cando.a1.interaction, cando.a1.listening | Buying at a market or shop, asking a price and taking a minibus (aluguer or hiace) or a taxi
@@ -728,7 +758,7 @@ kriolu-and-portuguese | Kriolu, Portuguese and who uses which | register | A1 | 
 polite-address-nhu-nha | Polite you: nhu and nha | register | A1 | pronouns-kea | cando.a1.interaction, cando.a1.speaking | Polite singular you that marks the addressee's sex: nhu (tonic nho) to a man, nha to a woman; bu among peers and to children; nhos for any group; São Vicente uses bosê
 ```
 
-### A2 (33 concepts)
+### A2 (37 concepts)
 
 ```concepts
 anterior-ba | -ba: the earlier past | grammar | A2 | bare-verb-reading-kea | cando.a2.grammar, cando.a2.speaking | -ba attached to the verb for the past of states (had, wanted, knew) and for a past before another past with actions
@@ -746,6 +776,10 @@ time-clauses-kea | When, while, after | grammar | A2 | anterior-ba | cando.a2.gr
 quantifiers-kea | Much, all, some, each | grammar | A2 | everyday-vocab | cando.a2.grammar, cando.a2.vocabulary | txeu (much, many; after the noun or the verb), tudu (all), algun (some), kada (each), poku (little)
 y-versus-ku | And: y for clauses, ku for nouns | grammar | A2 | prepositions-kea | cando.a2.grammar, cando.a2.writing | y joins clauses while ku (with) joins nouns and pronouns
 reflexive-kabesa | Myself, each other | grammar | A2 | possessive-adjectives-kea | cando.a2.grammar, cando.a2.speaking | Reflexive with a possessive plus kabésa (head), and reciprocal with kunpanheru (companion)
+future-time-reference-kea | Talking about the future | grammar | A2 | imperfective-ta, progressive-sa-ta, days-months-seasons | cando.a2.grammar, cando.a2.speaking | ta with a time word for the future, sa ta for something already arranged, and kre or bai with a verb for intention; readings to verify
+hortative-nu-kea | Let's | grammar | A2 | imperative-and-prohibitive, modals-kre-pode-sabe | cando.a2.interaction, cando.a2.grammar | nu (we) with the bare verb for suggestions, and polite suggestions with pode; form to verify
+superlative-and-equality-kea | The most, as ... as | grammar | A2 | comparatives-kea | cando.a2.grammar, cando.a2.speaking | The most with kel más or más ... di tudu, and as ... as or like with sima and tantu ... sima; forms to verify
+duration-and-ago-kea | How long and how long ago | grammar | A2 | numbers-time, completive-dja | cando.a2.grammar, cando.a2.speaking | desdi (since), dja with ten for duration so far, and the ago construction; forms to verify
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.interaction | Shops, markets, prices, escudos and euros, and sending and receiving money
 travel-transport-vocab | Travel and transport | vocabulary | A2 | directions-vocab | cando.a2.vocabulary, cando.a2.listening | Boats and planes between islands, minibuses, and travel to Lisbon, Boston and Paris
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary, cando.a2.interaction | Illness, pain, the health centre and medicine
@@ -766,7 +800,7 @@ informal-messages | Informal messages | register | A2 | simple-online-posts | ca
 titles-and-kin-address | Titles and kin terms in address | register | A2 | polite-address-nhu-nha, family-vocab | cando.a2.interaction, cando.a2.listening | nhu and nha as titles before names and roles, tia and tiu for elders, and the older nhára heard in the interior
 ```
 
-### B1 (34 concepts)
+### B1 (37 concepts)
 
 ```concepts
 relative-clauses-ki | Relative clauses with ki | grammar | B1 | no-definite-article | cando.b1.grammar, cando.b1.writing | ki after the noun, with a gap for subjects and usually for objects; a pronoun can repeat the noun inside the clause
@@ -780,12 +814,15 @@ verb-chains-kea | Verb sequences | grammar | B1 | imperfective-ta | cando.b1.gra
 indefinites-kea | Someone, something, everyone | grammar | B1 | quantifiers-kea | cando.b1.grammar, cando.b1.speaking | algen (someone, a person, one), algun kusa (something), tudu algen (everyone), ningen and nada with ka
 experiencer-expressions | Fear, pain and liking | grammar | B1 | ten-have-and-there-is | cando.b1.grammar, cando.b1.speaking | Having fear (ten médu, sta ku médu), a headache (ten dór di kabésa) and liking (gosta di); the body part can be the subject
 frequency-and-adverbs | Often, always, still | grammar | B1 | quantifiers-kea | cando.b1.grammar, cando.b1.writing | txeu bes (often), sénpri (always), inda (still, yet) and their positions at the start, end or around the verb
+necessity-and-possibility-kea | Need, must, should, maybe | grammar | B1 | modals-kre-pode-sabe | cando.b1.grammar, cando.b1.speaking | meste (need), ten ki (have to), debe (should, Portuguese-leaning) and talvês (maybe), each with the bare verb; forms to verify
+causatives-and-labile-verbs-kea | Make, let, and verbs with or without an object | grammar | B1 | verb-chains-kea, double-object-verbs | cando.b1.grammar, cando.b1.speaking | Making and letting someone do something with faze and dexa plus a verb, and verbs used both with and without an object where English changes the form; forms to verify
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Jobs, school, university, exams and working abroad
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.online | Phones, apps, posts and calls abroad; mostly Portuguese and English loans
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.reading | Renting, building a house over years with money from abroad, and rooms
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | - | cando.b1.vocabulary, cando.b1.reading | Documents, offices, appointments and forms, which are in Portuguese
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Words that look Portuguese, French or English but mean something else (kása is also 'marry'), keyed to the learner's native language
 diaspora-and-emigration-vocab | Emigration and the diaspora | vocabulary | B1 | travel-transport-vocab | cando.b1.vocabulary, cando.b1.listening | Emigration, return, remittances, packages from abroad and the places of the diaspora (Merka for the United States, Lisbon, Rotterdam, Paris)
+festivals-and-religion-vocab-kea | Religion and festivals | vocabulary | B1 | days-months-seasons | cando.b1.vocabulary, cando.b1.listening | Catholic practice, saints' days and the June festivals, tabanka, baptism, weddings, wakes and mourning customs
 final-vowels-and-rhythm | Santiago rhythm and final vowels | pronunciation | B1 | stress-kea | cando.b1.phonology, cando.b1.listening | Santiago speech keeps unstressed final vowels and has its own rhythm, against the vowel-dropping northern varieties
 sao-vicente-sounds | How São Vicente sounds | pronunciation | B1 | final-vowels-and-rhythm | cando.b1.listening, cando.b1.phonology | Unstressed vowels dropped, complex final consonant clusters and no prenasalised onsets in São Vicente speech. Recognition only.
 spoken-fillers | Spoken fillers | phrasing | B1 | - | cando.b1.interaction, cando.b1.listening | Fillers, hesitation words and back-channel responses
@@ -805,7 +842,7 @@ portuguese-continuum | Portuguese-leaning Kriolu | register | B1 | kriolu-and-po
 diaspora-code-switching | English and French inside Kriolu | register | B1 | kriolu-and-portuguese | cando.b1.listening, cando.b1.reading | English insertions in American diaspora speech and French ones in France and Luxembourg, as natural usage
 ```
 
-### B2 (26 concepts)
+### B2 (27 concepts)
 
 ```concepts
 modal-al | ál: wishes and strong guesses | grammar | B2 | imperfective-ta | cando.b2.grammar, cando.b2.reading | ál before the verb for wishes and blessings and for strong inference (must have, surely), also with ka for shouldn't
@@ -814,6 +851,7 @@ topic-marking-a | Topic pronouns and dislocation | grammar | B2 | pronouns-kea, 
 concessive-clauses-kea | Even if, although | grammar | B2 | si-clauses-kea | cando.b2.grammar, cando.b2.writing | Even if, although and despite in speech and writing
 advanced-relatives-kea | Relatives with repeated pronouns | grammar | B2 | relative-clauses-ki | cando.b2.grammar, cando.b2.reading | Relatives on indirect objects and instruments, which keep a pronoun inside the clause because prepositions cannot be stranded
 ser-and-serba | ser and sérba | grammar | B2 | past-copula-forms | cando.b2.grammar, cando.b2.speaking | The forms of ê after markers, verbs and prepositions (ser) and their past (sérba)
+reference-and-ellipsis-kea | Reference and ellipsis across sentences | grammar | B2 | advanced-relatives-kea, topic-marking-a | cando.b2.grammar, cando.b2.writing | Keeping track of people and things across sentences: short pronouns and clitics, kel for what was just mentioned, dropped objects in short answers, and repeated pronouns
 news-and-media-vocab | News and media | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.listening | Radio, television and online news vocabulary, much of it shared with Portuguese
 society-politics-vocab | Society and politics | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.reading | Government, elections, migration, independence history and the language question
 business-and-economy-vocab | Business and economy | vocabulary | B2 | - | cando.b2.vocabulary | Tourism, trade, remittances, prices and small business
@@ -863,10 +901,11 @@ batuku-and-finason-register | Batuku and finason | register | C1 | song-lyric-le
 diglossia-in-practice-kea | Kriolu and Portuguese in practice | register | C1 | portuguese-continuum, register-switching | cando.c1.mediation, cando.c1.interaction | When Kriolu, Portuguese or English is expected or marked, and what a switch signals about distance, status and belonging
 ```
 
-### C2 (15 concepts)
+### C2 (16 concepts)
 
 ```concepts
 stylistic-syntax-kea | Stylistic syntax | grammar | C2 | topic-marking-a, focus-cleft-kea | cando.c2.grammar, cando.c2.writing | Fronting, clefts and topic pronouns used for rhetorical effect in speeches, sermons and literature
+literary-and-older-grammar-kea | Older and literary grammar | grammar | C2 | stylistic-syntax-kea, sao-vicente-variety | cando.c2.reading, cando.c2.grammar | Grammar of older and literary Kriolu: forms in classic mornas, poetry and early prose, Brava and Fogo forms, and Portuguese-leaning literary syntax. Recognition only.
 connotation-and-nuance | Connotation and nuance | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | The connotations of near synonyms, and of Portuguese-like against older words
 rare-and-literary-lexicon | Rare and literary vocabulary | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Literary vocabulary of writers such as Eugénio Tavares, Sérgio Frusoni and Kaká Barboza, and rural and archaic words
 prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Full prosodic control for fine shades of meaning

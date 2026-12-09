@@ -8,6 +8,21 @@ concord, the verb's slots, tense/aspect markers, object markers, relatives, verb
 locatives, conditionals, Swahili time, the greeting and respect system, and the Arabic and
 English loan layers). It refines the first-pass A1 list in `launch-languages.md` §3.4.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (teaching notes in `docs/curriculum/notes/sw.md`). Nine
+concepts added, no id renamed, deleted or re-levelled:
+- A2 grammar: `negative-indefinites-and-wala` (G9: nobody, nothing, never, neither/nor),
+  `yes-no-answers-and-tags` (G10: tag questions and answering negative questions),
+  `ability-permission-possibility` (G12: -*weza*, maybe), `nasal-concord-class-9-10` (G2:
+  the homorganic nasal in class 9/10 agreement), `word-division-and-spelling` (S1, S2: one
+  written word per verb complex, the ng' apostrophe, standard spelling).
+- A2 pronunciation: `palatal-and-velar-nasals` (P1: ny, ng' and ng).
+- B1 grammar: `discourse-particles` (G27). B1 register: `everyday-euphemisms-and-taboo` (R4
+  before C1).
+- B2 grammar: `diminutive-augmentative-class-shift` (G26: size and attitude by class change).
+Counts below are updated: 220 concepts, 202 counted for level-up. The HCS 2.0 row in §3 is
+corrected (no internal use without the ELRA commercial licence).
+
 **Variety.**
 - **Taught:** standard Swahili (*Kiswahili sanifu*), the Tanzanian-based standard codified by
   TUKI and BAKITA, as in `launch-languages.md` §6 decision 3.
@@ -78,19 +93,19 @@ expect to find the point", not "I checked it there".
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Greets properly, introduces self and family, buys at the market and takes a matatu or daladala, tells the time in both clocks, when the other person helps | Handles routine tasks; talks about the past, habits and plans; uses object markers, the subjunctive and *amba-* relatives | Independent on familiar topics; tells stories with -*ka*-, uses conditionals and the main verb extensions; follows the news register | Follows news, debates and films; argues and hedges; recognises Sheng and code-switching | Fluent: proverbs, irony, slang, literary and journalistic registers | Understands virtually everything, including verse and dialect; mediates between communities |
-| **Concepts** | 51 | 40 | 39 | 36 | 28 | 17 |
-| Grammar | 21 | 19 | 16 | 13 | 7 | 3 |
+| **Concepts** | 51 | 46 | 41 | 37 | 28 | 17 |
+| Grammar | 21 | 24 | 17 | 14 | 7 | 3 |
 | Vocabulary | 15 | 10 | 7 | 7 | 5 | 2 |
-| Pronunciation | 6 | 3 | 2 | 2 | 2 | 2 |
+| Pronunciation | 6 | 4 | 2 | 2 | 2 | 2 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 |
-| Register | 4 | 3 | 3 | 4 | 5 | 3 |
-| **Counted for level-up** (pronunciation excluded, D8) | 45 | 37 | 37 | 34 | 26 | 15 |
+| Register | 4 | 3 | 4 | 4 | 5 | 3 |
+| **Counted for level-up** (pronunciation excluded, D8) | 45 | 42 | 39 | 35 | 26 | 15 |
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, §3) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Swahili, children's programmes and songs, slow vlogs with strong visuals, Swahili and native-language subtitles | Cooking and travel vlogs, simple interviews, adverts, slow and clear speech | Interviews, radio magazine shows, BBC Swahili and DW Kiswahili news read clearly, simple drama | Normal-speed news, talk shows, most films and series in the standard; Kenyan media with Sheng flagged | Fast talk shows, comedy, bongo flava and Kenyan music lyrics, Sheng-heavy youth content | Anything: parliamentary debate, taarab and verse, literary readings, regional broadcasts |
 
-**Total:** 211 concepts (grammar 79, vocabulary 46,
-pronunciation 17, phrasing 47, register 22);
-194 count for level-up. Shared communicative ids from `can-do.md` §2 are reused
+**Total:** 220 concepts (grammar 86, vocabulary 46,
+pronunciation 18, phrasing 47, register 23);
+202 count for level-up (211 and 194 before the 9 December revision). Shared communicative ids from `can-do.md` §2 are reused
 wherever the target is the same; one is moved (`clothing-vocab` to A2, see the A1
 placement note) and none is left out. `question-intonation` is kept because Swahili marks
 yes/no questions with intonation when *je* is absent.
@@ -195,10 +210,10 @@ online (A2).
 Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`). Setting: mobile-money payments,
 bus and ferry tickets, the clinic and pharmacy.
 
-**Concepts (40)**
-- Grammar (19): `perfect-me`, `negative-past-and-perfect`, `animate-noun-concord`, `noun-class-u-abstract`, `noun-class-15-infinitive`, `locative-classes-16-18`, `object-markers`, `reflexive-ji`, `applicative-extension`, `subjunctive`, `negative-subjunctive`, `habitual-hu`, `relative-amba`, `comparatives-kuliko`, `adverbs-and-ki-vi-manner`, `quantifier-concord`, `kwa-preposition`, `ili-purpose`, `kuwa-in-other-tenses`
+**Concepts (46)**
+- Grammar (24): `perfect-me`, `negative-past-and-perfect`, `animate-noun-concord`, `noun-class-u-abstract`, `noun-class-15-infinitive`, `locative-classes-16-18`, `object-markers`, `reflexive-ji`, `applicative-extension`, `subjunctive`, `negative-subjunctive`, `habitual-hu`, `relative-amba`, `comparatives-kuliko`, `adverbs-and-ki-vi-manner`, `quantifier-concord`, `kwa-preposition`, `ili-purpose`, `kuwa-in-other-tenses`, `negative-indefinites-and-wala`, `yes-no-answers-and-tags`, `ability-permission-possibility`, `nasal-concord-class-9-10`, `word-division-and-spelling`
 - Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `clothing-vocab`, `english-loan-adaptation`
-- Pronunciation (3): `loan-consonants-dh-th-gh-kh`, `r-l-distinction`, `vowel-sequences-and-glides`
+- Pronunciation (4): `loan-consonants-dh-th-gh-kh`, `r-l-distinction`, `vowel-sequences-and-glides`, `palatal-and-velar-nasals`
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`
 - Register (3): `polite-requests`, `informal-messages`, `sympathy-and-occasion-formulas`
 
@@ -223,6 +238,11 @@ bus and ferry tickets, the clinic and pharmacy.
 | `kwa-preposition` | grammar | kwa for instrument, means, reason and to/at someone's home; the complex prepositions built with ya or za (in front of, on top of, under, next to) and kwa ajili ya | `connective-a`, `na-and-with` | Moh01 |
 | `ili-purpose` | grammar | Purpose clauses with ili + subjunctive, and ku- infinitive when the subject is the same | `subjunctive` | Moh01; T&S01 |
 | `kuwa-in-other-tenses` | grammar | The copula, have and is-at outside the present: kuwa with -li-, -ta-, -me-, with na and with the locatives, and their negatives | `copula-ni-si`, `kuwa-na-to-have`, `past-li`, `future-ta` | Moh01; T&S01 |
+| `negative-indefinites-and-wala` | grammar | Nobody, nothing, nowhere and never: a negative verb with -o -ote or with a noun (no person, no thing), existential hakuna, sentence-initial si, and wala for neither/nor and not even; negation scope over the whole verb complex | `negative-present-and-future`, `quantifier-concord` | Moh01; T&S01 |
+| `yes-no-answers-and-tags` | grammar | Tag questions (sivyo, au siyo, the rising eeh) and answering yes/no questions: ndiyo and hapana answer whether the question's proposition is right, so ndiyo to a negative question confirms the negative | `questions-and-question-words`, `negative-present-and-future` | Moh01; [I] |
+| `ability-permission-possibility` | grammar | -weza + infinitive for can and may (ability and permission), its negative, inawezekana and haiwezekani for it is (not) possible, and labda, huenda and pengine for maybe; wanting and liking stay with -taka and -penda; obligation is B1 | `infinitive-ku`, `negative-present-and-future` | Moh01; T&S01 |
+| `nasal-concord-class-9-10` | grammar | Class 9/10 agreement on adjectives with the homorganic nasal: m before b and v, n before d, g, j and z, ny before vowels, none before voiceless consonants, and r or l to nd; the same changes in class 10 plurals of class 11 nouns | `adjective-concord`, `noun-class-u-abstract` | Moh01; Ash44 |
+| `word-division-and-spelling` | grammar | How Swahili is written: the whole verb complex as one word, na fused with pronoun forms, the connective and ni written apart, -ni and -je attached; the ng' apostrophe (typed straight or curly), capitals and standard punctuation, and common non-standard spellings in chat | `verb-slot-template`, `alphabet-and-spelling-aloud` | TUKI04; KICD; [I] |
 | `shopping-money-vocab` | vocabulary | Shops, sizes, quantities, change, and mobile money (agents, sending, withdrawing) | `numbers-time` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Buses, matatu and daladala, ferries, tickets, stages, timetables and fares | `directions-vocab` | CEFR; [I] |
 | `health-vocab` | vocabulary | Illness, pain, the pharmacy and the clinic | `body-vocab` | CEFR |
@@ -236,6 +256,7 @@ bus and ferry tickets, the clinic and pharmacy.
 | `loan-consonants-dh-th-gh-kh` | pronunciation | The voiced and voiceless dental fricatives (dh, th), the velar fricatives (gh, kh) of Arabic loans, and their common simplifications (to z, s, g, h) heard in many speakers | `alphabet-and-spelling-aloud` | Moh01; Ash44 |
 | `r-l-distinction` | pronunciation | A tapped or trilled r kept distinct from l; some speakers (and some first languages of Kenya and Tanzania) merge them, which learners should recognise but not copy | `five-vowels` | Moh01; [I] |
 | `vowel-sequences-and-glides` | pronunciation | Adjacent vowels each forming a syllable (and counting for stress), w and y glides, and the coalescence of prefix vowels with stem vowels | `five-vowels`, `penultimate-stress` | Moh01; Ash44 |
+| `palatal-and-velar-nasals` | pronunciation | The palatal nasal ny and the velar nasal ng' as single consonants, including word-initially, kept apart from n and from the prenasalised stop ng; how each is written | `prenasalised-consonants`, `alphabet-and-spelling-aloud` | Moh01; Ash44 |
 | `everyday-connectors` | phrasing | and, but, then, after that, because and so, to join simple sentences | `na-and-with` | CEFR |
 | `invitations-and-arrangements` | phrasing | Inviting, suggesting, accepting and declining, and fixing a time and place, checking which clock is meant | `subjunctive`, `swahili-time` | CEFR |
 | `online-transactions` | phrasing | Paying and confirming with mobile money, booking a ticket, and following the confirmation message | `shopping-money-vocab` | CEFR; [I] |
@@ -257,18 +278,22 @@ bus and ferry tickets, the clinic and pharmacy.
   return at C1 (`a-tense-and-literary-tam`).
 - `english-loan-adaptation` is A2 because transport, technology and shopping vocabulary at
   this level is largely English-origin.
+- **Added 9 December 2026** *(judgement)*: negative indefinites, tags and answers to negative
+  questions, -*weza* modality and the class 9/10 nasal are A2 because the A2 interaction
+  and description can-dos use them constantly and A1 has no room; word division and spelling
+  are A2 because A2 writing (`cando.a2.writing`) is the first sustained writing.
 
 ### B1: Threshold
 
 Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`). Setting: renting, offices and forms,
 radio and TV news.
 
-**Concepts (39)**
-- Grammar (16): `infixed-relatives`, `relatives-of-time-place-manner`, `conditional-ki`, `conditional-nge`, `narrative-ka`, `compound-tenses-kuwa`, `passive-extension`, `causative-extension`, `stative-extension`, `reciprocal-extension`, `reported-speech-kwamba`, `possessive-contractions`, `obligation-and-necessity`, `ndi-emphatic-copula`, `enye-enyewe-ingine`, `time-clauses`
+**Concepts (41)**
+- Grammar (17): `infixed-relatives`, `relatives-of-time-place-manner`, `conditional-ki`, `conditional-nge`, `narrative-ka`, `compound-tenses-kuwa`, `passive-extension`, `causative-extension`, `stative-extension`, `reciprocal-extension`, `reported-speech-kwamba`, `possessive-contractions`, `obligation-and-necessity`, `ndi-emphatic-copula`, `enye-enyewe-ingine`, `time-clauses`, `discourse-particles`
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `arabic-loanwords`, `large-numbers-and-fractions`
 - Pronunciation (2): `kenyan-pronunciation-features`, `connected-speech`
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`
-- Register (3): `formal-register`, `indirectness-and-face`, `formal-letter-conventions`
+- Register (4): `formal-register`, `indirectness-and-face`, `formal-letter-conventions`, `everyday-euphemisms-and-taboo`
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
@@ -288,6 +313,7 @@ radio and TV news.
 | `ndi-emphatic-copula` | grammar | ndi- + the referential suffix of the class for it is X who/that, and its everyday use as a confirmation | `copula-ni-si`, `relative-amba` | Moh01 |
 | `enye-enyewe-ingine` | grammar | -enye (having, with), -enyewe (itself, oneself, emphatic) and -ingine (other, some), each with its concord | `adjective-concord` | Moh01; T&S01 |
 | `time-clauses` | grammar | before, after and until (kabla ya, baada ya, mpaka or hadi) with an infinitive or a tensed clause, and -po- for when | `noun-class-15-infinitive`, `relatives-of-time-place-manner` | Moh01 |
+| `discourse-particles` | grammar | The particles that frame a sentence's stance: kumbe (so it turns out), eti and ati (reportedly, so-called, doubt), basi (well then, enough), tu (just, only), hata (even), sasa (now then), na (also) and bwana as an exclamation; recognition first, then use | `spoken-fillers`, `reported-speech-kwamba` | Moh01; [I] |
 | `work-and-study-vocab` | vocabulary | Workplace, school, university and exam words, many class 1/2 agent nouns and Arabic loans | `jobs-vocab` | CEFR |
 | `technology-internet-vocab` | vocabulary | Phones, apps and the internet: standard coinages alongside the English loans most people use | `english-loan-adaptation` | CEFR; [I] |
 | `housing-vocab` | vocabulary | Renting, rooms, rent, utilities, repairs and neighbours | `home-vocab` | CEFR |
@@ -311,6 +337,7 @@ radio and TV news.
 | `formal-register` | register | The register of news, offices and public notices: Arabic-origin vocabulary, full forms, passives, titles and ceremonial greetings | `kinship-titles-as-address` | Moh01; [I] |
 | `indirectness-and-face` | register | Softening refusals and bad news, not saying no bluntly, and reading indirect answers | `polite-requests` | [I] |
 | `formal-letter-conventions` | register | The layout, opening and closing formulas of formal letters and emails (applications, complaints, requests) | `formal-register` | KICD; TIE; [I] |
+| `everyday-euphemisms-and-taboo` | register | The polite euphemisms everyday life expects (for the toilet, death, pregnancy, sex and bodily functions), the respectful verb for a death, and the frequent words a learner must not use carelessly; strong language itself is C1 | `indirectness-and-face` | [I] |
 
 **Placement.**
 - **Four extensions at once (passive, causative, stative, reciprocal)** *(judgement)*: they
@@ -326,8 +353,8 @@ radio and TV news.
 Can-do statements: `can-do.md` §1, B2 (`cando.b2.*`). Setting: KCSE- and NECTA-style essays,
 talk shows, parliamentary news.
 
-**Concepts (36)**
-- Grammar (13): `general-relative`, `conditional-ngali`, `negative-conditional-sipo`, `concessive-japo`, `reversive-extension`, `extension-stacking`, `positional-and-contactive-extensions`, `concord-with-conjoined-nouns`, `focus-and-topic-fronting`, `headline-and-nominal-style`, `reduplication`, `itive-ka-subjunctive`, `subjunctive-complement-clauses`
+**Concepts (37)**
+- Grammar (14): `general-relative`, `conditional-ngali`, `negative-conditional-sipo`, `concessive-japo`, `reversive-extension`, `extension-stacking`, `positional-and-contactive-extensions`, `concord-with-conjoined-nouns`, `focus-and-topic-fronting`, `headline-and-nominal-style`, `reduplication`, `itive-ka-subjunctive`, `subjunctive-complement-clauses`, `diminutive-augmentative-class-shift`
 - Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `standard-coinages-vs-loans`
 - Pronunciation (2): `focus-intonation`, `enclitic-stress-shift`
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`
@@ -348,6 +375,7 @@ talk shows, parliamentary news.
 | `reduplication` | grammar | Reduplicated verbs, adjectives and adverbs for intensity, repetition or attenuation | `adverbs-and-ki-vi-manner` | Moh01 |
 | `itive-ka-subjunctive` | grammar | -ka- in subjunctive and imperative forms meaning go and do, frequent in speech | `subjunctive`, `narrative-ka` | Moh01 |
 | `subjunctive-complement-clauses` | grammar | The subjunctive after verbs of wanting, asking, ordering, allowing and preferring with a new subject, and in impersonal frames | `subjunctive`, `reported-speech-kwamba` | Moh01; T&S01 |
+| `diminutive-augmentative-class-shift` | grammar | Moving a noun into another class for size and attitude: ki-/vi- for small or slight, ji-/ma- for big, coarse or derogatory, and the agreement that follows the new class; frequent in jokes, stories and insults | `noun-class-pairs`, `animate-noun-concord` | Moh01; CM94 |
 | `news-and-media-vocab` | vocabulary | Broadcast and newspaper vocabulary | — | CEFR |
 | `society-politics-vocab` | vocabulary | Government, parliament, elections, law and rights, with the Kenyan and Tanzanian institutional terms | — | CEFR; [I] |
 | `business-and-economy-vocab` | vocabulary | Trade, prices, budgets, banking and employment | `shopping-money-vocab` | CEFR |
@@ -501,7 +529,7 @@ then checked by hand for the top 2,000.
 
 | Resource | What it gives | Licence and caveats |
 |---|---|---|
-| **Helsinki Corpus of Swahili 2.0 (HCS 2.0)** (Language Bank of Finland, Kielipankki) | The main research corpus of standard Swahili, mostly news and books, available annotated (lemma, part of speech) and not annotated; size about 25M words (verify) | Licence differs by version [V]: the annotated version is CLARIN ACA+NC (academic, non-commercial); catalogue records conflict on whether the not-annotated version is CC BY; ELRA distributes it for commercial use (ELRA-W0119). Use for internal checking until a licence is settled |
+| **Helsinki Corpus of Swahili 2.0 (HCS 2.0)** (Language Bank of Finland, Kielipankki) | The main research corpus of standard Swahili, mostly news and books, available annotated (lemma, part of speech) and not annotated; size about 25M words (verify) | Licence differs by version [V]: the annotated version is CLARIN ACA+NC (academic, non-commercial); catalogue records conflict on whether the not-annotated version is CC BY; ELRA distributes it for commercial use (ELRA-W0119). Not used, even internally, without the ELRA commercial licence: NonCommercial restricts use, not only sharing (corrected 9 Dec 2026, `notes/sw.md` §4.2) |
 | **Swahili Wikipedia** | About 140,000 articles (`launch-languages.md` §4.1) [V there] | CC BY-SA; skewed towards short, stub-like articles and some machine-written ones; low weight |
 | **CC-100 `sw`** and **OSCAR** | Large web-crawled text (CC-100 332 MB compressed [V in launch-languages.md]) | Common Crawl terms; OSCAR's annotations CC0 but the text keeps its original rights [I]. Needs filtering for religious and machine-translated text |
 | **FineWeb-2 `swh_Latn`** | 569.5M words [V in launch-languages.md] | ODC-By 1.0; the base for the shipped frequency list |
@@ -685,6 +713,9 @@ Notes on concepts, not new concepts, keyed by id.
     against Mohamed 2001 and Contini-Morava).
 11. **Days of the week** (`days-months-seasons`): the counting from Saturday; check how
     learner materials present it.
+12. **The 9 December additions** (header): check that `yes-no-answers-and-tags` states the
+    answer-polarity rule as the grammars do, and that `everyday-euphemisms-and-taboo` lists no
+    item a reviewer would judge too strong for B1.
 
 ---
 
@@ -788,7 +819,7 @@ kinship-titles-as-address | Kinship titles as address | register | A1 | family-v
 kenyan-tanzanian-variety-awareness | Kenyan and Tanzanian variety awareness | register | A1 | - | cando.a1.listening, cando.a1.reading | Standard (Tanzanian-based) Swahili is taught; Kenyan forms are accepted in grading and marked as Kenyan in content: some everyday words, some greeting habits, and a more English-influenced urban speech
 ```
 
-### A2 (40)
+### A2 (46)
 
 ```concepts
 perfect-me | Perfect -me- | grammar | A2 | verb-slot-template, past-li | cando.a2.grammar, cando.a2.speaking | -me- for completed actions whose result holds now, and the present state of stative verbs (tired, full, arrived, understood, married); contrast with -li-
@@ -810,6 +841,11 @@ quantifier-concord | Quantifiers and their concord | grammar | A2 | adjective-co
 kwa-preposition | kwa and the complex prepositions | grammar | A2 | connective-a, na-and-with | cando.a2.grammar, cando.a2.listening | kwa for instrument, means, reason and to/at someone's home; the complex prepositions built with ya or za (in front of, on top of, under, next to) and kwa ajili ya
 ili-purpose | Purpose with ili | grammar | A2 | subjunctive | cando.a2.grammar, cando.a2.writing | Purpose clauses with ili + subjunctive, and ku- infinitive when the subject is the same
 kuwa-in-other-tenses | kuwa (be) outside the present | grammar | A2 | copula-ni-si, kuwa-na-to-have, past-li, future-ta | cando.a2.grammar, cando.a2.speaking | The copula, have and is-at outside the present: kuwa with -li-, -ta-, -me-, with na and with the locatives, and their negatives
+negative-indefinites-and-wala | Nobody, nothing, never; wala | grammar | A2 | negative-present-and-future, quantifier-concord | cando.a2.grammar, cando.a2.interaction | Nobody, nothing, nowhere and never: a negative verb with -o -ote or with a noun (no person, no thing), existential hakuna, sentence-initial si, and wala for neither/nor and not even; negation scope over the whole verb complex
+yes-no-answers-and-tags | Tag questions and yes/no answers | grammar | A2 | questions-and-question-words, negative-present-and-future | cando.a2.grammar, cando.a2.interaction | Tag questions (sivyo, au siyo, the rising eeh) and answering yes/no questions: ndiyo and hapana answer whether the question's proposition is right, so ndiyo to a negative question confirms the negative
+ability-permission-possibility | Can, may and maybe (-weza) | grammar | A2 | infinitive-ku, negative-present-and-future | cando.a2.grammar, cando.a2.interaction | -weza + infinitive for can and may (ability and permission), its negative, inawezekana and haiwezekani for it is (not) possible, and labda, huenda and pengine for maybe; wanting and liking stay with -taka and -penda; obligation is B1
+nasal-concord-class-9-10 | Class 9/10 nasal agreement | grammar | A2 | adjective-concord, noun-class-u-abstract | cando.a2.grammar, cando.a2.writing | Class 9/10 agreement on adjectives with the homorganic nasal: m before b and v, n before d, g, j and z, ny before vowels, none before voiceless consonants, and r or l to nd; the same changes in class 10 plurals of class 11 nouns
+word-division-and-spelling | Word division and spelling | grammar | A2 | verb-slot-template, alphabet-and-spelling-aloud | cando.a2.writing, cando.a2.online | How Swahili is written: the whole verb complex as one word, na fused with pronoun forms, the connective and ni written apart, -ni and -je attached; the ng' apostrophe (typed straight or curly), capitals and standard punctuation, and common non-standard spellings in chat
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary, cando.a2.interaction | Shops, sizes, quantities, change, and mobile money (agents, sending, withdrawing)
 travel-transport-vocab | Travel and transport | vocabulary | A2 | directions-vocab | cando.a2.vocabulary, cando.a2.reading | Buses, matatu and daladala, ferries, tickets, stages, timetables and fares
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary, cando.a2.interaction | Illness, pain, the pharmacy and the clinic
@@ -823,6 +859,7 @@ english-loan-adaptation | English loans and their classes | vocabulary | A2 | no
 loan-consonants-dh-th-gh-kh | Arabic-loan consonants dh, th, gh, kh | pronunciation | A2 | alphabet-and-spelling-aloud | cando.a2.phonology, cando.a2.listening | The voiced and voiceless dental fricatives (dh, th), the velar fricatives (gh, kh) of Arabic loans, and their common simplifications (to z, s, g, h) heard in many speakers
 r-l-distinction | r and l | pronunciation | A2 | five-vowels | cando.a2.phonology | A tapped or trilled r kept distinct from l; some speakers (and some first languages of Kenya and Tanzania) merge them, which learners should recognise but not copy
 vowel-sequences-and-glides | Vowel sequences and glides | pronunciation | A2 | five-vowels, penultimate-stress | cando.a2.phonology | Adjacent vowels each forming a syllable (and counting for stress), w and y glides, and the coalescence of prefix vowels with stem vowels
+palatal-and-velar-nasals | ny, ng' and ng | pronunciation | A2 | prenasalised-consonants, alphabet-and-spelling-aloud | cando.a2.phonology | The palatal nasal ny and the velar nasal ng' as single consonants, including word-initially, kept apart from n and from the prenasalised stop ng; how each is written
 everyday-connectors | Everyday connectors | phrasing | A2 | na-and-with | cando.a2.writing, cando.a2.speaking | and, but, then, after that, because and so, to join simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | subjunctive, swahili-time | cando.a2.interaction, cando.a2.online | Inviting, suggesting, accepting and declining, and fixing a time and place, checking which clock is meant
 online-transactions | Online and mobile transactions | phrasing | A2 | shopping-money-vocab | cando.a2.online | Paying and confirming with mobile money, booking a ticket, and following the confirmation message
@@ -833,7 +870,7 @@ informal-messages | Informal messages | register | A2 | greetings-politeness | c
 sympathy-and-occasion-formulas | Sympathy and occasion formulas | register | A2 | greetings-politeness | cando.a2.interaction, cando.a2.speaking | The expression of sympathy used for misfortune, illness and even tiredness or hard work, congratulations, welcome, and the replies each expects
 ```
 
-### B1 (39)
+### B1 (41)
 
 ```concepts
 infixed-relatives | Infixed relatives | grammar | B1 | relative-amba | cando.b1.grammar, cando.b1.reading | The relative particle inside the verb after -na-, -li- and -taka- (the relative future), and with -si- in negative relatives; frequent in speech, news and formal writing
@@ -852,6 +889,7 @@ obligation-and-necessity | Obligation and necessity | grammar | B1 | subjunctive
 ndi-emphatic-copula | Emphatic copula ndi- | grammar | B1 | copula-ni-si, relative-amba | cando.b1.grammar, cando.b1.speaking | ndi- + the referential suffix of the class for it is X who/that, and its everyday use as a confirmation
 enye-enyewe-ingine | -enye, -enyewe and -ingine | grammar | B1 | adjective-concord | cando.b1.grammar, cando.b1.writing | -enye (having, with), -enyewe (itself, oneself, emphatic) and -ingine (other, some), each with its concord
 time-clauses | Time clauses | grammar | B1 | noun-class-15-infinitive, relatives-of-time-place-manner | cando.b1.grammar, cando.b1.writing | before, after and until (kabla ya, baada ya, mpaka or hadi) with an infinitive or a tensed clause, and -po- for when
+discourse-particles | Discourse particles | grammar | B1 | spoken-fillers, reported-speech-kwamba | cando.b1.grammar, cando.b1.listening, cando.b1.interaction | The particles that frame a sentence's stance: kumbe (so it turns out), eti and ati (reportedly, so-called, doubt), basi (well then, enough), tu (just, only), hata (even), sasa (now then), na (also) and bwana as an exclamation; recognition first, then use
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Workplace, school, university and exam words, many class 1/2 agent nouns and Arabic loans
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | english-loan-adaptation | cando.b1.vocabulary, cando.b1.online | Phones, apps and the internet: standard coinages alongside the English loans most people use
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.interaction | Renting, rooms, rent, utilities, repairs and neighbours
@@ -875,9 +913,10 @@ informal-go-between | Informal go-between | phrasing | B1 | reported-speech-kwam
 formal-register | Formal register | register | B1 | kinship-titles-as-address | cando.b1.reading, cando.b1.writing | The register of news, offices and public notices: Arabic-origin vocabulary, full forms, passives, titles and ceremonial greetings
 indirectness-and-face | Indirectness and face | register | B1 | polite-requests | cando.b1.interaction | Softening refusals and bad news, not saying no bluntly, and reading indirect answers
 formal-letter-conventions | Formal letter conventions | register | B1 | formal-register | cando.b1.writing | The layout, opening and closing formulas of formal letters and emails (applications, complaints, requests)
+everyday-euphemisms-and-taboo | Everyday euphemisms and taboo | register | B1 | indirectness-and-face | cando.b1.interaction, cando.b1.vocabulary | The polite euphemisms everyday life expects (for the toilet, death, pregnancy, sex and bodily functions), the respectful verb for a death, and the frequent words a learner must not use carelessly; strong language itself is C1
 ```
 
-### B2 (36)
+### B2 (37)
 
 ```concepts
 general-relative | General (tenseless) relative | grammar | B2 | infixed-relatives | cando.b2.grammar, cando.b2.reading | Subject prefix + root + relative suffix for timeless, general statements; frequent in proverbs, sayings and formal writing; recognition first
@@ -893,6 +932,7 @@ headline-and-nominal-style | Headline and notice style | grammar | B2 | passive-
 reduplication | Reduplication | grammar | B2 | adverbs-and-ki-vi-manner | cando.b2.grammar, cando.b2.vocabulary | Reduplicated verbs, adjectives and adverbs for intensity, repetition or attenuation
 itive-ka-subjunctive | Go-and-do -ka- | grammar | B2 | subjunctive, narrative-ka | cando.b2.grammar, cando.b2.interaction | -ka- in subjunctive and imperative forms meaning go and do, frequent in speech
 subjunctive-complement-clauses | Subjunctive complements | grammar | B2 | subjunctive, reported-speech-kwamba | cando.b2.grammar, cando.b2.mediation | The subjunctive after verbs of wanting, asking, ordering, allowing and preferring with a new subject, and in impersonal frames
+diminutive-augmentative-class-shift | Diminutive and augmentative class shift | grammar | B2 | noun-class-pairs, animate-noun-concord | cando.b2.grammar, cando.b2.vocabulary | Moving a noun into another class for size and attitude: ki-/vi- for small or slight, ji-/ma- for big, coarse or derogatory, and the agreement that follows the new class; frequent in jokes, stories and insults
 news-and-media-vocab | News and media | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.listening | Broadcast and newspaper vocabulary
 society-politics-vocab | Society and politics | vocabulary | B2 | - | cando.b2.vocabulary, cando.b2.reading | Government, parliament, elections, law and rights, with the Kenyan and Tanzanian institutional terms
 business-and-economy-vocab | Business and economy | vocabulary | B2 | shopping-money-vocab | cando.b2.vocabulary, cando.b2.reading | Trade, prices, budgets, banking and employment

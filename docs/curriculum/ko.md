@@ -8,6 +8,27 @@ spelling and speech. It is not a translation of the French map. Claude drafted i
 reference grammars, the National Institute of the Korean Language (NIKL) materials named
 below and general knowledge. No native speaker or Korean-language teacher has reviewed it.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P, V, R, S) and Korean's own grammar; the full
+check and per-concept notes are in `docs/curriculum/notes/ko.md`. AI only: no native speaker
+reviewed this. No id was renamed or removed. **31 concepts added** (219 → 250):
+- A1 grammar: `personal-pronouns-ko`, `polite-yo-on-fragments`.
+- A2 grammar: `conjecture-and-intent-gess`, `indefinites-and-negative-polarity`,
+  `equality-mankeum-cheoreom`, `counters-ordinals-and-quantifiers`,
+  `directional-compound-verbs`, `duration-dongan-eunji`, `alternatives-geona-ina`,
+  `know-how-eul-jul-alda`, `adverbs-ge-and-hi`, `preference-eullaeyo`, `plural-deul`.
+- A2 vocabulary: `holidays-and-customs-vocab`.
+- B1 grammar: `resultative-a-itda`, `reflexive-jagi-jasin`, `completive-a-beorida`,
+  `past-perfect-asseot`, `preparatory-a-nota-duda`, `purpose-dorok-and-ge`, `transfer-daga`,
+  `embedded-question-neunji`, `belief-neun-jul-alda`, `soft-questions-nayo-eunga`,
+  `humble-object-honorifics`.
+- B1 vocabulary: `mimetic-words`.
+- B2 grammar: `counterfactual-and-hypothetical`, `worry-eulkka-bwa`,
+  `aspectual-auxiliaries-b2`, `scrambling-afterthought-and-clefts`,
+  `ellipsis-and-zero-reference`.
+- **Re-described:** `permission-and-prohibition` now also covers not having to
+  (안 -아/어도 되다). **Re-levelled:** none. All new rows are [I] and *(judgement)* for level.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label; Korean is in the first non-Latin group, with Russian
 (`redesign-pass3-notes.md`, "Non-Latin languages added"). The speech stack and the engine
@@ -105,13 +126,13 @@ is separate (see the A1 section).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 25 | 24 | 15 | 10 | 2 | 1 | 77 |
-| Vocabulary | 16 | 9 | 6 | 6 | 6 | 2 | 45 |
+| Grammar | 27 | 35 | 26 | 15 | 2 | 1 | 106 |
+| Vocabulary | 16 | 10 | 7 | 6 | 6 | 2 | 47 |
 | Pronunciation | 17 | 5 | 2 | 1 | 1 | 2 | 28 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 4 | 3 | 3 | 3 | 5 | 4 | 22 |
-| **All concepts** | 67 | 46 | 37 | 30 | 23 | 16 | 219 |
-| **Counted for level-up** (excluding pronunciation, D8) | 50 | 41 | 35 | 29 | 22 | 14 | 191 |
+| **All concepts** | 69 | 58 | 49 | 35 | 23 | 16 | 250 |
+| **Counted for level-up** (excluding pronunciation, D8) | 52 | 53 | 47 | 34 | 22 | 14 | 222 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -119,9 +140,11 @@ is separate (see the A1 section).
 | **Receptive vocabulary target, cumulative words (planning numbers)** | ~1,000 | ~2,000 | ~3,500 | ~6,000 | ~9,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Kids' songs and cartoons (Pinkfong, Pororo), learner channels, food and travel clips with strong visuals, all with Hangul captions | Slow vlogs, cooking, simple interviews, K-pop lyrics with the two-line limit | Variety shows with captions, easy news, dramas with Korean subtitles, podcasts for learners | TV news, dramas, talk shows, most YouTube creators | Fast comedy sketches, live streams, rap, regional film dialogue | Anything: debates, historical dramas, literature readings, wordplay-heavy comedy |
 
-**Total:** 219 concepts. A1 (67) is the largest level because it carries the
-script track: 12 `script-` concepts plus `alphabet-and-spelling-aloud`. Without the script
-track A1 has 54 concepts, in line with es (55) and de (55).
+**Total:** 250 concepts (219 before the session 8 revision). A1 (69) is the largest level
+because it carries the script track: 12 `script-` concepts plus `alphabet-and-spelling-aloud`.
+Without the script track A1 has 56 concepts, in line with es (55) and de (55). A2 (58) is
+the largest level without a script track: ISC level 2 carries most of the core endings and
+particles *(judgement; see judgement call 2)*.
 
 **Why the vocabulary targets differ from French above A2.** Korean counts below are of
 dictionary words (stems), and a large share of B2+ vocabulary is Sino-Korean that is learnt
@@ -149,7 +172,7 @@ people with kinship terms.
 every letter is heard before it is seen, and every word in the track is a real high-frequency
 word.
 
-- Grammar (25): `sov-verb-final`, `copula-ieyo-yeyo`, `topic-particle-eun-neun`, `subject-particle-i-ga`, `object-particle-eul-reul`, `particle-dropping-in-speech`, `predicate-stem-and-dictionary-form`, `polite-haeyo-present`, `past-tense-ass-eoss`, `future-eul-geoyeyo`, `negation-an-mot`, `existence-itda-eopda`, `location-particle-e`, `action-place-eseo`, `particles-do-man`, `particles-hago-rang-wa`, `possessive-ui-and-je`, `demonstratives-i-geu-jeo`, `question-words-ko`, `want-to-go-sipda`, `can-eul-su-itda`, `please-juseyo-and-seyo`, `connective-go-and`, `counters-and-native-numbers`, `adjectives-before-nouns`.
+- Grammar (27): `sov-verb-final`, `copula-ieyo-yeyo`, `topic-particle-eun-neun`, `subject-particle-i-ga`, `object-particle-eul-reul`, `particle-dropping-in-speech`, `predicate-stem-and-dictionary-form`, `polite-haeyo-present`, `past-tense-ass-eoss`, `future-eul-geoyeyo`, `negation-an-mot`, `existence-itda-eopda`, `location-particle-e`, `action-place-eseo`, `particles-do-man`, `particles-hago-rang-wa`, `possessive-ui-and-je`, `demonstratives-i-geu-jeo`, `question-words-ko`, `want-to-go-sipda`, `can-eul-su-itda`, `please-juseyo-and-seyo`, `connective-go-and`, `counters-and-native-numbers`, `adjectives-before-nouns`, `personal-pronouns-ko`, `polite-yo-on-fragments`.
 - Vocabulary (16): `everyday-vocab`, `two-number-systems`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (17): `script-hangul-blocks`, `script-basic-vowels`, `script-basic-consonants`, `script-tense-consonants`, `script-compound-vowels`, `script-batchim-basics`, `script-linking-resyllabification`, `script-confusable-letters`, `script-sound-change-preview`, `script-handwriting-strokes`, `script-keyboard-input`, `script-reading-fluency`, `alphabet-and-spelling-aloud`, `three-way-stop-contrast`, `korean-vowel-contrasts`, `liquid-l-and-flap`, `question-intonation`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -182,6 +205,8 @@ word.
 | `connective-go-and` | grammar | Joining two clauses with -고 for and or and then | 밥 먹고 가요 [I] | `polite-haeyo-present` | ISC level 1 [I] |
 | `counters-and-native-numbers` | grammar | Native numbers with counters for things, people, age, hours and cups (개, 명, 살, 시, 잔, 병), with the shortened forms 한, 두, 세, 네, 스무 | 커피 두 잔, 세 명 [I] | `two-number-systems` | ISC level 1 [I] |
 | `adjectives-before-nouns` | grammar | An adjective before a noun takes -(으)ㄴ (있다 and 없다 words take -는); full relative clauses with verbs wait for A2 | 좋은 사람, 맛있는 음식 [I] | `predicate-stem-and-dictionary-form` | ISC level 1-2 [I] |
+| `personal-pronouns-ko` | grammar | The humble 저 and 저희 against plain 나 and 우리, the forms 제가 and 내가 before 가, 우리 for my with family, home and country, and why you and he or she are mostly replaced by names and titles | 저, 나, 우리, 저희 [I] | `sov-verb-final` | ISC level 1 [I]; Sohn 1999 [I] |
+| `polite-yo-on-fragments` | grammar | The polite particle 요 added to a noun, adverb or particle phrase in short answers and follow-up questions, which keeps a fragment polite | -요 [I] | `polite-haeyo-present` | Yeon & Brown [I]; spoken frequency (judgement) |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, from the spoken frequency list | — | — | CEFR; frequency list (§ Vocabulary targets) |
 | `two-number-systems` | vocabulary | Native Korean numbers (to 99) for counting things, age and hours; Sino-Korean numbers for money, dates, minutes, phone numbers and floors | 하나, 둘 / 일, 이 [I] | — | ISC level 1 [I] |
 | `numbers-time` | vocabulary | Prices in won with 만 as the ten-thousand unit, dates, and telling the time with native hours and Sino-Korean minutes | 만 원, 세 시 삼십 분 [I] | `two-number-systems` | ISC level 1 [I] |
@@ -245,8 +270,8 @@ word.
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (24): `honorific-si`, `honorific-vocabulary`, `hapnida-style`, `long-negation-ji-anta`, `irregular-b-and-d`, `irregular-eu-reu-and-l`, `progressive-go-itda`, `reason-sequence-aseo`, `but-jiman`, `if-eumyeon`, `purpose-eureo`, `try-and-experience-a-boda`, `doing-for-a-juda`, `obligation-aya-hada`, `permission-and-prohibition`, `suggestions-eulkkayo-eupsida`, `sentence-endings-neyo-jiyo`, `promise-eulgeyo`, `relative-clauses-neun-eun-eul`, `nominalisers-gi-geot`, `comparison-boda-deo`, `time-clauses-ttae-jeon-hu`, `particles-buteo-kkaji-ege-euro`, `experience-eun-jeogi-itda`.
-- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `loanwords-and-konglish`.
+- Grammar (35): `honorific-si`, `honorific-vocabulary`, `hapnida-style`, `long-negation-ji-anta`, `irregular-b-and-d`, `irregular-eu-reu-and-l`, `progressive-go-itda`, `reason-sequence-aseo`, `but-jiman`, `if-eumyeon`, `purpose-eureo`, `try-and-experience-a-boda`, `doing-for-a-juda`, `obligation-aya-hada`, `permission-and-prohibition`, `suggestions-eulkkayo-eupsida`, `sentence-endings-neyo-jiyo`, `promise-eulgeyo`, `relative-clauses-neun-eun-eul`, `nominalisers-gi-geot`, `comparison-boda-deo`, `time-clauses-ttae-jeon-hu`, `particles-buteo-kkaji-ege-euro`, `experience-eun-jeogi-itda`, `conjecture-and-intent-gess`, `indefinites-and-negative-polarity`, `equality-mankeum-cheoreom`, `counters-ordinals-and-quantifiers`, `directional-compound-verbs`, `duration-dongan-eunji`, `alternatives-geona-ina`, `know-how-eul-jul-alda`, `adverbs-ge-and-hi`, `preference-eullaeyo`, `plural-deul`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `loanwords-and-konglish`, `holidays-and-customs-vocab`.
 - Pronunciation (5): `script-double-batchim`, `nasalisation-assimilation`, `tensification`, `h-aspiration-and-weakening`, `phrase-intonation-ko`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (3): `polite-requests`, `informal-messages`, `banmal-recognition`.
@@ -267,7 +292,7 @@ word.
 | `try-and-experience-a-boda` | grammar | Trying something, and the past form for having tried | 먹어 보세요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
 | `doing-for-a-juda` | grammar | Doing a favour, and the polite request -아/어 주세요 | 도와주세요 [I] | `please-juseyo-and-seyo` | ISC level 2 [I] |
 | `obligation-aya-hada` | grammar | Obligation, with 되다 the more common spoken form | 가야 돼요 [I] | `polite-haeyo-present` | ISC level 2 [I] |
-| `permission-and-prohibition` | grammar | Permission -아/어도 되다 and prohibition -(으)면 안 되다 | 앉아도 돼요? [I] | `if-eumyeon` | ISC level 2 [I] |
+| `permission-and-prohibition` | grammar | Permission -아/어도 되다, prohibition -(으)면 안 되다, and not having to with 안 -아/어도 되다 | 앉아도 돼요? [I] | `if-eumyeon` | ISC level 2 [I] |
 | `suggestions-eulkkayo-eupsida` | grammar | -(으)ㄹ까요 for shall we or shall I, -아/어요 as let's, and -(으)ㅂ시다 recognised as formal and blunt to elders | 갈까요? 가요! [I] | `polite-haeyo-present` | ISC level 2 [I] |
 | `sentence-endings-neyo-jiyo` | grammar | Two of the most frequent spoken endings: -네요 for noticing or reacting, -죠 for seeking agreement or confirming | 맛있네요, 그렇죠? [I] | `polite-haeyo-present` | ISC level 2 [I]; spoken frequency (judgement) |
 | `promise-eulgeyo` | grammar | Promising or announcing what you will do for the listener, against the plain future | 제가 할게요 [I] | `future-eul-geoyeyo` | ISC level 2 [I] |
@@ -277,6 +302,17 @@ word.
 | `time-clauses-ttae-jeon-hu` | grammar | -(으)ㄹ 때, -기 전에, -(으)ㄴ 후에 or 다음에 for ordering events | 밥 먹기 전에 [I] | `relative-clauses-neun-eun-eul` | ISC level 2 [I] |
 | `particles-buteo-kkaji-ege-euro` | grammar | 부터 and 까지, 에게 and spoken 한테, and (으)로 for means, direction and choice | 친구한테, 버스로 [I] | `location-particle-e` | ISC level 2 [I] |
 | `experience-eun-jeogi-itda` | grammar | Past experience | 가 본 적 있어요? [I] | `relative-clauses-neun-eun-eul`, `existence-itda-eopda` | ISC level 2 [I] |
+| `conjecture-and-intent-gess` | grammar | The pre-final ending -겠- for the speaker's intention, for a guess from what is seen or heard, and in the fixed polite phrases of service talk and the formal style | -겠- [I] | `future-eul-geoyeyo` | ISC level 2 [I]; Sohn 1999 [I] |
+| `indefinites-and-negative-polarity` | grammar | Question words used as indefinites (something, someone, somewhere), 아무도 and 아무것도 with a negative, 밖에 with a negative for only, and the negative-only adverbs 전혀, 별로 and 절대 | 아무도, 밖에, 전혀 [I] | `negation-an-mot`, `question-words-ko` | ISC level 2 [I] |
+| `equality-mankeum-cheoreom` | grammar | Equality and likeness with the particles 만큼, 처럼 and 같이, and the predicates 같다 and 비슷하다 | 만큼, 처럼 [I] | `comparison-boda-deo` | ISC level 2 [I] |
+| `counters-ordinals-and-quantifiers` | grammar | The next counters (마리, 권, 장, 대, 번, 층, 벌, 켤레), Sino-Korean counters for money, minutes and floors, ordinals with 째 and 번째, and the quantifiers 다, 모두, 여러, 몇 with their positions | 마리, 권, 번째 [I] | `counters-and-native-numbers` | ISC level 2 [I] |
+| `directional-compound-verbs` | grammar | Motion verbs built on 가다 and 오다 (in, out, up, down, back) and the choice of 가다 or 오다 by where the speaker is | 들어가다, 나오다, 돌아오다 [I] | `particles-buteo-kkaji-ege-euro` | ISC level 2 [I] |
+| `duration-dongan-eunji` | grammar | Duration with 동안 and -는 동안, time since with -(으)ㄴ 지 plus 되다, 만에 for after a gap, and frequency with 번 and 마다 | 동안, -(으)ㄴ 지, 마다 [I] | `time-clauses-ttae-jeon-hu` | ISC level 2 [I] |
+| `alternatives-geona-ina` | grammar | Alternatives between clauses with -거나 and between nouns with (이)나 and 아니면, and (이)나 for about or as many as | -거나, (이)나 [I] | `connective-go-and` | ISC level 2 [I] |
+| `know-how-eul-jul-alda` | grammar | Learned skills such as cooking, driving or a language, against -(으)ㄹ 수 있다 for possibility | -(으)ㄹ 줄 알다 [I] | `can-eul-su-itda` | ISC level 2 [I] |
+| `adverbs-ge-and-hi` | grammar | Adverbs from descriptive verbs with -게, the lexical adverbs in -이 and -히, and frequent irregular adverbs learnt as words | -게, -히 [I] | `adjectives-before-nouns` | ISC level 2 [I] |
+| `preference-eullaeyo` | grammar | Asking and saying what someone feels like doing, offers and choices among equals, and why it sounds too direct to a senior | -(으)ㄹ래요 [I] | `future-eul-geoyeyo` | ISC level 2 [I]; spoken frequency (judgement) |
+| `plural-deul` | grammar | Nouns are number-neutral; -들 marks plurality mainly for people and when it matters, and attaches to other words in speech; overusing it sounds foreign | -들 [I] | `sov-verb-final` | Sohn 1999 [I] |
 | `shopping-money-vocab` | vocabulary | Prices, discounts, card and transfer payment, sizes and refunds | — | — | CEFR (shared id); ISC level 2 [I] |
 | `travel-transport-vocab` | vocabulary | Subway lines and transfers, buses, taxis, the transit card and directions by exit number | — | — | CEFR (shared id); ISC level 2 [I] |
 | `health-vocab` | vocabulary | Symptoms, the pharmacy and the clinic; where it hurts with 아프다 | — | — | CEFR (shared id); ISC level 2 [I] |
@@ -286,6 +322,7 @@ word.
 | `feelings-vocab` | vocabulary | Emotion adjectives and the -아/어하다 form for other people's feelings | — | — | CEFR (shared id); ISC level 2 [I] |
 | `nature-and-animals-vocab` | vocabulary | Mountains, sea, seasons and common animals | — | — | CEFR (shared id); ISC level 2 [I] |
 | `loanwords-and-konglish` | vocabulary | English loanwords respelled in Hangul and Korean-made English words, with how their sounds change | 아이스 아메리카노, 핸드폰 [I] | `script-reading-fluency` | Loanword orthography (외래어 표기법) [I] |
+| `holidays-and-customs-vocab` | vocabulary | The lunar holidays 설날 and 추석 with their foods and rituals, birthdays and the first birthday 돌, and the words for lunar and solar dates | 설날, 추석, 세배, 돌 [I] | `days-months-seasons` | ISC level 2 [I] |
 | `script-double-batchim` | pronunciation | Two-letter finals in frequent words: which letter is said before a consonant, and both before a vowel | 없어요, 읽다, 많다, 앉다 [I] | `script-batchim-basics`, `script-linking-resyllabification` | Standard pronunciation rules ch. 4 [I] |
 | `nasalisation-assimilation` | pronunciation | A stop before a nasal becomes a nasal: the rule behind the formal ending and many common words | 합니다 [함니다], 국물 [궁물] [I] | `script-sound-change-preview` | Standard pronunciation rules ch. 5 [I] |
 | `tensification` | pronunciation | A plain consonant becomes tense after a stop final and after the ㄹ of the future and relative endings | 학교 [학꾜], 갈 거예요 [갈 꺼예요] [I] | `script-tense-consonants`, `script-batchim-basics` | Standard pronunciation rules ch. 6 [I] |
@@ -304,14 +341,17 @@ word.
 irregular stems are ISC level 2 material [I]. Banmal is recognised at A2 rather than later
 because the feed is full of it (dramas, songs, variety shows) *(judgement)*. The sound changes
 (`nasalisation-assimilation`, `tensification`, `h-aspiration-and-weakening`) come at A2 once the
-learner reads fluently; they explain why captions and audio differ.
+learner reads fluently; they explain why captions and audio differ. The session 8 additions
+(-겠-, -(으)ㄹ래요, 아무 and 밖에, 만큼 and 처럼, counters and ordinals, motion compounds, 동안 and
+-(으)ㄴ 지, -거나, -(으)ㄹ 줄 알다, -게 adverbs, -들) are ISC level 2 material [I] that A2 can-dos
+need (plans, offers, how long, how often, comparing) *(judgement)*.
 
 ### B1: Threshold
 
 **Can do:** `cando.b1.*` in `can-do.md` §1. Setting adaptation: housing with key money (전세) and monthly rent (월세), the foreign residence card, job hunting.
 
-- Grammar (15): `topic-vs-subject-contrast`, `reported-speech`, `background-neunde`, `reason-eunikka`, `conjecture-geot-gatda`, `intention-euryeogo`, `while-eumyeonseo`, `even-if-ado`, `decide-and-become-ge-doeda`, `change-of-state-ajida`, `spoken-endings-geodeun-janayo`, `ending-gunyo-and-ne`, `passive-verbs-common`, `irregular-s-and-h`, `retrospective-deon-recognition`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `sino-korean-roots`.
+- Grammar (26): `topic-vs-subject-contrast`, `reported-speech`, `background-neunde`, `reason-eunikka`, `conjecture-geot-gatda`, `intention-euryeogo`, `while-eumyeonseo`, `even-if-ado`, `decide-and-become-ge-doeda`, `change-of-state-ajida`, `spoken-endings-geodeun-janayo`, `ending-gunyo-and-ne`, `passive-verbs-common`, `irregular-s-and-h`, `retrospective-deon-recognition`, `resultative-a-itda`, `reflexive-jagi-jasin`, `completive-a-beorida`, `past-perfect-asseot`, `preparatory-a-nota-duda`, `purpose-dorok-and-ge`, `transfer-daga`, `embedded-question-neunji`, `belief-neun-jul-alda`, `soft-questions-nayo-eunga`, `humble-object-honorifics`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `sino-korean-roots`, `mimetic-words`.
 - Pronunciation (2): `palatalisation-and-n-insertion`, `liquidisation-and-rare-changes`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (3): `formal-register`, `banmal-production`, `plain-written-style`.
@@ -333,12 +373,24 @@ learner reads fluently; they explain why captions and audio differ.
 | `passive-verbs-common` | grammar | The frequent lexical passives learnt as words: seen, heard, opened, closed, sold | 보이다, 들리다, 열리다 [I] | `polite-haeyo-present` | ISC level 3 [I] |
 | `irregular-s-and-h` | grammar | ㅅ dropping before a vowel, and the colour and demonstrative ㅎ adjectives | 나아요, 그래요, 빨개요 [I] | `irregular-b-and-d` | ISC level 3 [I] |
 | `retrospective-deon-recognition` | grammar | Recognising -더라고요 (I noticed that) and -던 (that used to); produced at B2 | 맛있더라고요 [I] | `relative-clauses-neun-eun-eul` | ISC level 3-4 [I] |
+| `resultative-a-itda` | grammar | A state left by a completed change with intransitive and passive verbs (sitting, open, written on), against the ongoing -고 있다 | -아/어 있다 [I] | `progressive-go-itda` | ISC level 2-3 [I] |
+| `reflexive-jagi-jasin` | grammar | Reflexive 자기 and 자신, 스스로 for by oneself, 서로 for each other, and 자기 as a term of address between couples | 자기, 자신, 서로 [I] | `personal-pronouns-ko` | Sohn 1999 [I] |
+| `completive-a-beorida` | grammar | Completion with relief or regret, and the spoken contractions heard in dramas | -아/어 버리다, -고 말다 [I] | `past-tense-ass-eoss` | ISC level 3 [I] |
+| `past-perfect-asseot` | grammar | The double past for a state that held before and no longer does, or an event felt as long past | -았/었었- [I] | `past-tense-ass-eoss` | ISC level 3 [I] |
+| `preparatory-a-nota-duda` | grammar | Doing something and leaving it done for later, and the spoken contraction of 놓다 | -아/어 놓다, -아/어 두다 [I] | `doing-for-a-juda` | ISC level 3 [I] |
+| `purpose-dorok-and-ge` | grammar | Purpose and result with -도록 and -게, -도록 하다 in instructions and notices, and the contrast with -(으)러 and -(으)려고 | -도록, -게 [I] | `purpose-eureo`, `adverbs-ge-and-hi` | ISC level 3 [I] |
+| `transfer-daga` | grammar | One action interrupted by or turning into another, -았/었다가 for doing and then undoing, and mishaps that happened while doing something | -다가, -았/었다가 [I] | `connective-go-and` | ISC level 3 [I] |
+| `embedded-question-neunji` | grammar | Indirect questions with -(으)ㄴ지, -는지 and -(으)ㄹ지 before 알다, 모르다 and 궁금하다, and the polite question frame with 알다 | -는지, -(으)ㄹ지 [I] | `question-words-ko`, `relative-clauses-neun-eun-eul` | ISC level 3 [I] |
+| `belief-neun-jul-alda` | grammar | -(으)ㄴ/는/(으)ㄹ 줄 알았다 for a belief that turned out wrong and 줄 몰랐다 for surprise, kept apart from the skill sense learnt at A2 | -는 줄 알다 [I] | `know-how-eul-jul-alda`, `relative-clauses-neun-eun-eul` | ISC level 3 [I] |
+| `soft-questions-nayo-eunga` | grammar | Gentler question endings used in service, broadcasting and to strangers, and -(으)ㄹ까 (하다) for wondering aloud and tentative plans | -나요, -(으)ㄴ가요 [I] | `sentence-endings-neyo-jiyo` | ISC level 3 [I] |
+| `humble-object-honorifics` | grammar | Lowering the speaker toward a respected person who receives the action: giving, asking, meeting and accompanying, with 께 and the humble 저희 | 드리다, 뵙다, 모시다 [I] | `honorific-vocabulary` | ISC level 3 [I]; Sohn 1999 ch. 9 [I] |
 | `work-and-study-vocab` | vocabulary | Company ranks, school stages, the exam calendar and job hunting | — | — | CEFR (shared id); ISC level 3 [I] |
 | `technology-internet-vocab` | vocabulary | Apps, messengers, streaming and online services | — | — | CEFR (shared id); ISC level 3 [I] |
 | `housing-vocab` | vocabulary | The key-money and monthly-rent systems, studio flats and apartment complexes | — | — | CEFR (shared id); ISC level 3 [I] |
 | `everyday-admin-vocab` | vocabulary | Banks, the foreign residence card, phone contracts and the health insurance office | — | — | CEFR (shared id); ISC level 3 [I] |
 | `false-friends` | vocabulary | Loanwords whose meaning shifted, keyed by native language (for English speakers, words such as 원룸, 아르바이트, 파이팅) | 원룸, 아르바이트 [I] | `loanwords-and-konglish` | CEFR (shared id) |
 | `sino-korean-roots` | vocabulary | About half the dictionary is Sino-Korean; recognising frequent roots (학, 생, 국, 인, 대) speeds vocabulary growth; no Chinese characters required | 학생, 학교, 대학 [I] | `everyday-vocab` | Sohn 1999 ch. 5 [I] |
+| `mimetic-words` | vocabulary | Onomatopoeia and mimetic words, mostly reduplicated, with vowel contrasts for size and feel, used with 하다 and 거리다 in captions, comics and children's media | 의성어, 의태어 [I] | `everyday-vocab` | Sohn 1999 ch. 5 [I] |
 | `palatalisation-and-n-insertion` | pronunciation | ㄷ and ㅌ before 이 become ㅈ and ㅊ; an n sound is inserted in some compounds | 같이 [가치], 꽃잎 [꼰닙] [I] | `nasalisation-assimilation` | Standard pronunciation rules ch. 5, 7 [I] |
 | `liquidisation-and-rare-changes` | pronunciation | ㄴ next to ㄹ becomes ㄹ, and the rarer changes of Sino-Korean words | 신라 [실라], 설날 [설랄] [I] | `nasalisation-assimilation`, `liquid-l-and-flap` | Standard pronunciation rules ch. 5 [I] |
 | `spoken-fillers` | phrasing | 어, 그, 저기, 뭐랄까, 약간 and 막: the fillers and hedges of real speech | — | `background-neunde` | CEFR (shared id) |
@@ -359,13 +411,17 @@ learner reads fluently; they explain why captions and audio differ.
 **Placement.** B1 is the spoken-Korean level: -는데, -거든요, -잖아요, -대요/-래요 and
 -것 같다 are the backbone of real conversation and are placed here rather than later
 *(judgement)*. Banmal production waits until B1 because using it wrongly causes offence;
-learners who are invited to use banmal earlier can be given the concept early.
+learners who are invited to use banmal earlier can be given the concept early. The session 8
+additions (-아/어 있다, -아/어 버리다, -았/었었-, -아/어 놓다, -도록, -다가, -는지, -는 줄 알다,
+-나요, humble verbs, reflexives, mimetic words) are ISC level 3 staples of conversation and
+narrative [I]; `resultative-a-itda` sits at B1 rather than A2 to keep A2's size down
+*(judgement)*.
 
 ### B2: Vantage
 
 **Can do:** `cando.b2.*` in `can-do.md` §1.
 
-- Grammar (10): `passive-suffixes`, `causative-suffixes`, `retrospective-deon-production`, `concession-deorado-eundedo`, `degree-and-extent`, `seems-na-boda-na-yo`, `regret-eul-geol`, `as-soon-as-jamaja`, `written-connectives`, `nominal-ending-eum`.
+- Grammar (15): `passive-suffixes`, `causative-suffixes`, `retrospective-deon-production`, `concession-deorado-eundedo`, `degree-and-extent`, `seems-na-boda-na-yo`, `regret-eul-geol`, `as-soon-as-jamaja`, `written-connectives`, `nominal-ending-eum`, `counterfactual-and-hypothetical`, `worry-eulkka-bwa`, `aspectual-auxiliaries-b2`, `scrambling-afterthought-and-clefts`, `ellipsis-and-zero-reference`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (1): `seoul-colloquial-sound-shifts`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -383,6 +439,11 @@ learners who are invited to use banmal earlier can be given the concept early.
 | `as-soon-as-jamaja` | grammar | Immediate sequence | — | `time-clauses-ttae-jeon-hu` | ISC level 4 [I] |
 | `written-connectives` | grammar | -(으)며, -(으)나, -고자, -(으)므로 and -(으)ㄴ바 recognised and used in written argument | — | `plain-written-style` | ISC level 4 [I] |
 | `nominal-ending-eum` | grammar | The -음 nominaliser in notices, minutes, memos and casual summaries online | — | `nominalisers-gi-geot` | ISC level 4 [I] |
+| `counterfactual-and-hypothetical` | grammar | -았/었으면 and -았/었더라면 for unreal conditions, -(으)ㄹ 텐데 for expectation and regret, and -거든 as a condition before a command, recognised | -았/었더라면, -(으)ㄹ 텐데 [I] | `if-eumyeon`, `regret-eul-geol` | ISC level 4 [I] |
+| `worry-eulkka-bwa` | grammar | Acting out of worry that something might happen, and the frame with 걱정이다 | -(으)ㄹ까 봐 [I] | `soft-questions-nayo-eunga` | ISC level 4 [I] |
+| `aspectual-auxiliaries-b2` | grammar | Gradual change going on or continuing up to now with -아/어 가다 and -아/어 오다, the habitual past with -곤 하다, and -아/어 대다 for doing repeatedly, recognised | -아/어 오다, -곤 하다 [I] | `directional-compound-verbs`, `progressive-go-itda` | ISC level 4 [I] |
+| `scrambling-afterthought-and-clefts` | grammar | Moving phrases forward for emphasis, afterthought phrases after the verb in speech, and the -는 것은 … 이다 cleft for focus in writing | -는 것은 [I] | `topic-vs-subject-contrast` | Sohn 1999 [I] |
+| `ellipsis-and-zero-reference` | grammar | Tracking dropped subjects and objects across a text or conversation, using honorific and speech-level clues to recover who is meant, and knowing when a name or title must come back | — | `particle-dropping-in-speech`, `scrambling-afterthought-and-clefts` | Sohn 1999 [I]; discourse (judgement) |
 | `news-and-media-vocab` | vocabulary | News vocabulary, much of it Sino-Korean | — | `sino-korean-roots` | CEFR (shared id); ISC level 4 [I] |
 | `society-politics-vocab` | vocabulary | Parties, elections, the National Assembly, social issues | — | `sino-korean-roots` | CEFR (shared id); ISC level 4 [I] |
 | `business-and-economy-vocab` | vocabulary | Companies, the economy, prices, real estate | — | `sino-korean-roots` | CEFR (shared id); ISC level 4 [I] |
@@ -406,6 +467,9 @@ learners who are invited to use banmal earlier can be given the concept early.
 
 **Placement.** Passives and causatives as systems, written connectives and the news style
 are ISC level 4 material [I]. The written plain style is read at B1 and produced here.
+Session 8 added unreal conditions, -(으)ㄹ까 봐, the aspect auxiliaries, word order for focus and
+zero reference across sentences; the -거든 conditional and -아/어 대다 parts are recognition
+only *(judgement)*.
 
 ### C1: Effective operational proficiency (Okiri's "fluent")
 
@@ -717,8 +781,9 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
 1. **The script gate.** Script concepts are filed as pronunciation (outside level-up, D8), with
    an engine rule that A1 cannot complete before `script-reading-fluency`. The alternative is a
    new `script` category in `GapCategory`, which would change the validator and the app.
-2. **A1 size (67, 13 in the script track).** If learners stall, move `can-eul-su-itda`,
-   `adjectives-before-nouns` and `counters-and-native-numbers` to A2.
+2. **A1 size (69, 13 in the script track) and A2 size (58).** If learners stall, move `can-eul-su-itda`,
+   `adjectives-before-nouns` and `counters-and-native-numbers` to A2. If A2 stalls, move
+`alternatives-geona-ina`, `plural-deul` and `directional-compound-verbs` to B1.
 3. **ISC placements** tagged [I], starting with: the past and future at A1; banmal
    recognition at A2 and production at B1; -는데 and -거든요 at B1; passives at B1/B2.
 4. **The ISC-to-CEFR mapping** (level 1 = A1 … 5–6 = C1–C2) is mine; TOPIK and the ISC do
@@ -768,7 +833,7 @@ One fenced `concepts` block per level, in the seven-field format of `can-do.md` 
 are the Korean bundle loaded by language code; they are not appended to the French
 `ConceptTaxonomy.swift`.
 
-### A1 (67 concepts)
+### A1 (69 concepts)
 
 ```concepts
 script-hangul-blocks | How Hangul works: letters in syllable blocks | pronunciation | A1 | - | cando.a1.reading, cando.a1.writing, cando.a1.phonology | Hangul is an alphabet of 24 basic letters written in syllable blocks: an initial consonant, a vowel and sometimes a final; a block reads left to right, then top to bottom; a silent ieung fills an empty initial slot
@@ -838,9 +903,11 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 speech-levels-overview | Speech levels: the map | register | A1 | polite-haeyo-present | cando.a1.interaction, cando.a1.listening | Korean grammar changes with the listener: haeyo for most adults, hapnida for formal and public speech, banmal for close friends and children; the learner speaks haeyo by default and hears all three
 hapnida-set-phrases | Fixed formal phrases | register | A1 | greetings-politeness | cando.a1.speaking, cando.a1.listening | The formal hapnida phrases everyone uses as chunks before the style is learnt: thanks, apologies, welcome and the shop greeting
 address-terms-and-titles | Names, titles and avoiding you | register | A1 | greetings-politeness | cando.a1.interaction | Addressing people by name plus 씨, by title (선생님, 사장님) or by kinship term (언니, 오빠, 이모); 너 and 당신 avoided with adults
+personal-pronouns-ko | Personal pronouns: 저, 나, 우리, 저희 | grammar | A1 | sov-verb-final | cando.a1.grammar, cando.a1.speaking | The humble 저 and 저희 against plain 나 and 우리, the forms 제가 and 내가 before 가, 우리 for my with family, home and country, and why you and he or she are mostly replaced by names and titles
+polite-yo-on-fragments | Polite 요 on short answers | grammar | A1 | polite-haeyo-present | cando.a1.grammar, cando.a1.interaction | The polite particle 요 added to a noun, adverb or particle phrase in short answers and follow-up questions, which keeps a fragment polite
 ```
 
-### A2 (46 concepts)
+### A2 (58 concepts)
 
 ```concepts
 script-double-batchim | Two-letter finals | pronunciation | A2 | script-batchim-basics, script-linking-resyllabification | cando.a2.reading, cando.a2.phonology | Two-letter finals in frequent words: which letter is said before a consonant, and both before a vowel
@@ -862,7 +929,7 @@ purpose-eureo | Going to do: -(으)러 | grammar | A2 | polite-haeyo-present | c
 try-and-experience-a-boda | Trying: -아/어 보다 | grammar | A2 | polite-haeyo-present | cando.a2.grammar | Trying something, and the past form for having tried
 doing-for-a-juda | Doing for someone: -아/어 주다 | grammar | A2 | please-juseyo-and-seyo | cando.a2.grammar, cando.a2.interaction | Doing a favour, and the polite request -아/어 주세요
 obligation-aya-hada | Must: -아/어야 하다/되다 | grammar | A2 | polite-haeyo-present | cando.a2.grammar | Obligation, with 되다 the more common spoken form
-permission-and-prohibition | Allowed and not allowed | grammar | A2 | if-eumyeon | cando.a2.grammar, cando.a2.interaction | Permission -아/어도 되다 and prohibition -(으)면 안 되다
+permission-and-prohibition | Allowed and not allowed | grammar | A2 | if-eumyeon | cando.a2.grammar, cando.a2.interaction | Permission -아/어도 되다, prohibition -(으)면 안 되다, and not having to with 안 -아/어도 되다
 suggestions-eulkkayo-eupsida | Shall we and let's | grammar | A2 | polite-haeyo-present | cando.a2.grammar, cando.a2.interaction | -(으)ㄹ까요 for shall we or shall I, -아/어요 as let's, and -(으)ㅂ시다 recognised as formal and blunt to elders
 sentence-endings-neyo-jiyo | Spoken endings -네요 and -지요/죠 | grammar | A2 | polite-haeyo-present | cando.a2.grammar, cando.a2.listening | Two of the most frequent spoken endings: -네요 for noticing or reacting, -죠 for seeking agreement or confirming
 promise-eulgeyo | I'll do it: -(으)ㄹ게요 | grammar | A2 | future-eul-geoyeyo | cando.a2.grammar, cando.a2.interaction | Promising or announcing what you will do for the listener, against the plain future
@@ -889,9 +956,21 @@ group-task-language | Language for group tasks | phrasing | A2 | suggestions-eul
 polite-requests | Polite requests | register | A2 | doing-for-a-juda, honorific-si | cando.a2.interaction | Softening requests with -아/어 주시겠어요, 혹시 and 좀
 informal-messages | Informal messages | register | A2 | polite-haeyo-present | cando.a2.online, cando.a2.writing | Messenger style: ㅋㅋ and ㅎㅎ, consonant-only abbreviations, 넹 and 네넹, and polite haeyo even in quick texts to non-friends
 banmal-recognition | Recognising banmal | register | A2 | speech-levels-overview | cando.a2.listening | The casual style heard in dramas, variety shows and songs: -아/어, -야 after nouns, -니? and -자, and 너, 나, 내가; understood, not yet produced
+conjecture-and-intent-gess | -겠-: intention, guess and set phrases | grammar | A2 | future-eul-geoyeyo | cando.a2.grammar, cando.a2.listening | The pre-final ending -겠- for the speaker's intention, for a guess from what is seen or heard, and in the fixed polite phrases of service talk and the formal style
+indefinites-and-negative-polarity | Nobody, nothing, only: 아무, 밖에, 전혀 | grammar | A2 | negation-an-mot, question-words-ko | cando.a2.grammar | Question words used as indefinites (something, someone, somewhere), 아무도 and 아무것도 with a negative, 밖에 with a negative for only, and the negative-only adverbs 전혀, 별로 and 절대
+equality-mankeum-cheoreom | As much as, like: 만큼, 처럼, 같이 | grammar | A2 | comparison-boda-deo | cando.a2.grammar | Equality and likeness with the particles 만큼, 처럼 and 같이, and the predicates 같다 and 비슷하다
+counters-ordinals-and-quantifiers | More counters, ordinals and quantifiers | grammar | A2 | counters-and-native-numbers | cando.a2.grammar, cando.a2.vocabulary | The next counters (마리, 권, 장, 대, 번, 층, 벌, 켤레), Sino-Korean counters for money, minutes and floors, ordinals with 째 and 번째, and the quantifiers 다, 모두, 여러, 몇 with their positions
+directional-compound-verbs | Coming and going: compound motion verbs | grammar | A2 | particles-buteo-kkaji-ege-euro | cando.a2.grammar, cando.a2.speaking | Motion verbs built on 가다 and 오다 (in, out, up, down, back) and the choice of 가다 or 오다 by where the speaker is
+duration-dongan-eunji | How long and how often | grammar | A2 | time-clauses-ttae-jeon-hu | cando.a2.grammar, cando.a2.speaking | Duration with 동안 and -는 동안, time since with -(으)ㄴ 지 plus 되다, 만에 for after a gap, and frequency with 번 and 마다
+alternatives-geona-ina | Or: -거나 and (이)나 | grammar | A2 | connective-go-and | cando.a2.grammar | Alternatives between clauses with -거나 and between nouns with (이)나 and 아니면, and (이)나 for about or as many as
+know-how-eul-jul-alda | Knowing how: -(으)ㄹ 줄 알다/모르다 | grammar | A2 | can-eul-su-itda | cando.a2.grammar, cando.a2.speaking | Learned skills such as cooking, driving or a language, against -(으)ㄹ 수 있다 for possibility
+adverbs-ge-and-hi | Making adverbs: -게, -이, -히 | grammar | A2 | adjectives-before-nouns | cando.a2.grammar, cando.a2.writing | Adverbs from descriptive verbs with -게, the lexical adverbs in -이 and -히, and frequent irregular adverbs learnt as words
+preference-eullaeyo | Feel like, would you: -(으)ㄹ래요 | grammar | A2 | future-eul-geoyeyo | cando.a2.grammar, cando.a2.interaction | Asking and saying what someone feels like doing, offers and choices among equals, and why it sounds too direct to a senior
+plural-deul | The optional plural -들 | grammar | A2 | sov-verb-final | cando.a2.grammar | Nouns are number-neutral; -들 marks plurality mainly for people and when it matters, and attaches to other words in speech; overusing it sounds foreign
+holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary, cando.a2.reading | The lunar holidays 설날 and 추석 with their foods and rituals, birthdays and the first birthday 돌, and the words for lunar and solar dates
 ```
 
-### B1 (37 concepts)
+### B1 (49 concepts)
 
 ```concepts
 palatalisation-and-n-insertion | Palatalisation and n-insertion | pronunciation | B1 | nasalisation-assimilation | cando.b1.phonology, cando.b1.listening | ㄷ and ㅌ before 이 become ㅈ and ㅊ; an n sound is inserted in some compounds
@@ -931,9 +1010,21 @@ informal-go-between | Informal go-between | phrasing | B1 | reported-speech | ca
 formal-register | Formal register | register | B1 | hapnida-style, honorific-vocabulary | cando.b1.speaking, cando.b1.writing | When to use hapnida and honorifics: interviews, presentations, emails to a professor or a company
 banmal-production | Speaking banmal | register | B1 | banmal-recognition | cando.b1.interaction, cando.b1.speaking | Producing the casual style with friends and younger people, after being invited to drop formality; the risk of using it uninvited
 plain-written-style | The plain written style -ㄴ다 | register | B1 | hapnida-style | cando.b1.reading, cando.b1.writing | The plain style of diaries, books, essays and headlines (-ㄴ다, -는다, -다), read at B1 and written at B2
+resultative-a-itda | Resulting states: -아/어 있다 | grammar | B1 | progressive-go-itda | cando.b1.grammar, cando.b1.reading | A state left by a completed change with intransitive and passive verbs (sitting, open, written on), against the ongoing -고 있다
+reflexive-jagi-jasin | Self and each other: 자기, 자신, 서로 | grammar | B1 | personal-pronouns-ko | cando.b1.grammar, cando.b1.reading | Reflexive 자기 and 자신, 스스로 for by oneself, 서로 for each other, and 자기 as a term of address between couples
+completive-a-beorida | Finishing off: -아/어 버리다, -고 말다 | grammar | B1 | past-tense-ass-eoss | cando.b1.grammar, cando.b1.speaking | Completion with relief or regret, and the spoken contractions heard in dramas
+past-perfect-asseot | Past cut off from now: -았/었었- | grammar | B1 | past-tense-ass-eoss | cando.b1.grammar | The double past for a state that held before and no longer does, or an event felt as long past
+preparatory-a-nota-duda | Doing in advance: -아/어 놓다, -아/어 두다 | grammar | B1 | doing-for-a-juda | cando.b1.grammar, cando.b1.speaking | Doing something and leaving it done for later, and the spoken contraction of 놓다
+purpose-dorok-and-ge | So that: -도록, -게 | grammar | B1 | purpose-eureo, adverbs-ge-and-hi | cando.b1.grammar, cando.b1.writing | Purpose and result with -도록 and -게, -도록 하다 in instructions and notices, and the contrast with -(으)러 and -(으)려고
+transfer-daga | Switching midway: -다가 | grammar | B1 | connective-go-and | cando.b1.grammar, cando.b1.speaking | One action interrupted by or turning into another, -았/었다가 for doing and then undoing, and mishaps that happened while doing something
+embedded-question-neunji | Whether and indirect questions: -는지 | grammar | B1 | question-words-ko, relative-clauses-neun-eun-eul | cando.b1.grammar, cando.b1.mediation | Indirect questions with -(으)ㄴ지, -는지 and -(으)ㄹ지 before 알다, 모르다 and 궁금하다, and the polite question frame with 알다
+belief-neun-jul-alda | Thought that, didn't know that: -는 줄 알다 | grammar | B1 | know-how-eul-jul-alda, relative-clauses-neun-eun-eul | cando.b1.grammar, cando.b1.listening | -(으)ㄴ/는/(으)ㄹ 줄 알았다 for a belief that turned out wrong and 줄 몰랐다 for surprise, kept apart from the skill sense learnt at A2
+soft-questions-nayo-eunga | Soft questions: -나요, -(으)ㄴ가요, -(으)ㄹ까 | grammar | B1 | sentence-endings-neyo-jiyo | cando.b1.grammar, cando.b1.interaction | Gentler question endings used in service, broadcasting and to strangers, and -(으)ㄹ까 (하다) for wondering aloud and tentative plans
+humble-object-honorifics | Humble verbs: 드리다, 여쭙다, 뵙다, 모시다 | grammar | B1 | honorific-vocabulary | cando.b1.grammar, cando.b1.interaction | Lowering the speaker toward a respected person who receives the action: giving, asking, meeting and accompanying, with 께 and the humble 저희
+mimetic-words | Sound and shape words (의성어, 의태어) | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | Onomatopoeia and mimetic words, mostly reduplicated, with vowel contrasts for size and feel, used with 하다 and 거리다 in captions, comics and children's media
 ```
 
-### B2 (30 concepts)
+### B2 (35 concepts)
 
 ```concepts
 seoul-colloquial-sound-shifts | Colloquial Seoul sound shifts | pronunciation | B2 | phrase-intonation-ko | cando.b2.phonology, cando.b2.listening | 오 becoming 우 in endings, shortened forms and fast-speech reductions in Seoul speech
@@ -966,6 +1057,11 @@ verb-noun-collocations | Verb-noun collocations | phrasing | B2 | word-building 
 professional-writing-register | Professional writing | register | B2 | formal-register, written-connectives | cando.b2.writing | Work emails, reports and the business honorific conventions
 news-broadcast-style | News style | register | B2 | hapnida-style, news-and-media-vocab | cando.b2.listening, cando.b2.reading | The hapnida style and written syntax of TV news, and the clipped style of headlines
 workplace-honorifics | Workplace honorifics | register | B2 | honorific-vocabulary | cando.b2.interaction | Titles with 님, speaking about a superior to a superior, and the softer modern office norms
+counterfactual-and-hypothetical | If only and had I known: unreal conditions | grammar | B2 | if-eumyeon, regret-eul-geol | cando.b2.grammar, cando.b2.speaking | -았/었으면 and -았/었더라면 for unreal conditions, -(으)ㄹ 텐데 for expectation and regret, and -거든 as a condition before a command, recognised
+worry-eulkka-bwa | In case: -(으)ㄹ까 봐 | grammar | B2 | soft-questions-nayo-eunga | cando.b2.grammar, cando.b2.listening | Acting out of worry that something might happen, and the frame with 걱정이다
+aspectual-auxiliaries-b2 | Aspect auxiliaries: -아/어 가다/오다, -곤 하다 | grammar | B2 | directional-compound-verbs, progressive-go-itda | cando.b2.grammar, cando.b2.writing | Gradual change going on or continuing up to now with -아/어 가다 and -아/어 오다, the habitual past with -곤 하다, and -아/어 대다 for doing repeatedly, recognised
+scrambling-afterthought-and-clefts | Word order for focus | grammar | B2 | topic-vs-subject-contrast | cando.b2.grammar, cando.b2.listening | Moving phrases forward for emphasis, afterthought phrases after the verb in speech, and the -는 것은 … 이다 cleft for focus in writing
+ellipsis-and-zero-reference | Leaving things out across sentences | grammar | B2 | particle-dropping-in-speech, scrambling-afterthought-and-clefts | cando.b2.grammar, cando.b2.reading | Tracking dropped subjects and objects across a text or conversation, using honorific and speech-level clues to recover who is meant, and knowing when a name or title must come back
 ```
 
 ### C1 (23 concepts)

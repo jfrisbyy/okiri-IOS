@@ -8,6 +8,18 @@ Spanish. Where live speaking or pronunciation feedback has to be routed differen
 less exact, that is accepted (`docs/languages/jam.md` §4). It supersedes the "labelled beta"
 verdict in `language-opportunity-research.md` §2.7 for this language.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the teaching notes
+are in `docs/curriculum/notes/jam.md`. AI-only review: no Jamaican speaker has checked this
+revision. **Added (6):** `associative-plural-dem`, `indefinite-pronouns-jam`, `tag-questions-jam`
+(A2 grammar); `reciprocals-jam` (B1 grammar); `faith-and-folk-belief-vocab` (B1 vocabulary);
+`historical-dialect-texts-recognition` (C1 register, recognition only). **Re-described (2):**
+`comparatives-dan` now names equality as well; `palatal-ky-gy` now names the matching w-glide
+after *b*. **Re-levelled:** none. **Renamed or removed:** none. Evidence for the additions:
+APiCS language 8 features 24, 89, 106 and 107 and examples 8-36, 8-138, 8-159, 8-160, read today
+through the CLDF export [V]; attestation counts in FineWeb-2 `jam_Latn` with bible.is removed,
+computed today [V computed]. Totals: 182 → 188.
+
 It is drafted by Claude from reference descriptions and general knowledge. **It has not been
 reviewed by a Jamaican speaker or linguist**, and I am not a Patwa speaker. Every
 Patwa-specific claim is tied to a source in its row or marked *(judgement)*; every example
@@ -40,7 +52,8 @@ plural, sometimes with *dem* [V AP8].
   never marks a form as wrong because it is deeper or more English-like than the taught form.
 - **Recognition only** (heard, explained and quizzed, never required): `anterior-en-wehn`,
   `progressive-de`, `deep-patwa-recognition`, `diaspora-patwa-recognition`,
-  `dancehall-and-music-lexicon`, `rastafari-iyaric`, `youth-and-street-slang`. Following the
+  `dancehall-and-music-lexicon`, `rastafari-iyaric`, `youth-and-street-slang`,
+  `historical-dialect-texts-recognition`. Following the
   Lingala and Swahili convention, each of these ends its description with "Recognition only."
   so the mastery rule and the proving-card planner can read the flag (`ln.md` §12).
 
@@ -122,17 +135,17 @@ before content is written on it; *(judgement)* a placement or design decision of
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
 | **In one line** | Greets, introduces self, buys at a shop and takes a route taxi with help; reads everyday-spelled captions | Talks about the past, habits and plans with *did*, *don*, *neva* and *a go*; handles routine exchanges | Independent on familiar topics; follows call-ins and comedy at moderate speed; moves along the continuum | Follows fast talk, interviews and most lyrics; argues and focuses with verb doubling | Practical fluency: proverbs, humour, quarrel and gossip genres, sung Patwa | Understands everything, including deep rural speech; mediates between Jamaica, the diaspora and outsiders |
-| **Concepts** | 48 | 33 | 36 | 26 | 23 | 16 |
-| Grammar | 17 | 15 | 12 | 5 | 2 | 1 |
-| Vocabulary | 15 | 8 | 6 | 7 | 4 | 2 |
+| **Concepts** | 48 | 36 | 38 | 26 | 24 | 16 |
+| Grammar | 17 | 18 | 13 | 5 | 2 | 1 |
+| Vocabulary | 15 | 8 | 7 | 7 | 4 | 2 |
 | Pronunciation | 9 | 2 | 2 | 1 | 2 | 2 |
 | Phrasing | 5 | 5 | 12 | 10 | 10 | 7 |
-| Register | 2 | 3 | 4 | 3 | 5 | 4 |
-| **Counted for level-up** (pronunciation excluded, D8) | 39 | 31 | 34 | 25 | 21 | 14 |
+| Register | 2 | 3 | 4 | 3 | 6 | 4 |
+| **Counted for level-up** (pronunciation excluded, D8) | 39 | 34 | 36 | 25 | 22 | 14 |
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~4,500 | ~6,500+ | ~9,000+ |
 | **Feed media** | Learner channels, slow vlogs, children's stories, song hooks with captions | Cooking and family vlogs, simple interviews, comedy skits with captions | Talk-radio call-ins, vox pops, comedy, podcasts, reggae lyrics | Interviews, fast comedy, dancehall lyrics, political speech | Deejaying, verbal quarrels on camera, satire, dub poetry | Anything: rural storytelling, dense lyric wordplay, overlapping argument |
 
-**Total:** 182 concepts. Morphology is light, so grammar shrinks fast above B1 and phrasing
+**Total:** 188 concepts (182 before the 9 December revision). Morphology is light, so grammar shrinks fast above B1 and phrasing
 and register carry the upper levels, as in the Haitian Creole and Lingala maps *(judgement)*.
 
 **Shared ids.** All of `can-do.md` §2's shared ids are used at their default levels.
@@ -197,7 +210,7 @@ diaspora; prices in Jamaican dollars.
 | `common-verbs` | vocabulary | The most frequent verbs, each with one invariable form (eat, take, give, know, make, come, go, say, tell) | *nyam, tek, gi, know, mek, come* / *nyam, tek, gi, nuo, mek, kom* [M FW2 counts] | `no-inflection-jam` | CEFR; FW2 [M] |
 | `vowel-system-jam` | pronunciation | Five short vowels, three long vowels and the gliding vowels heard in words like cake and boat; vowel length changes meaning, and there is no English schwa | JLU *i e a o u, ii aa uu, ie uo ai ou* [V WO] | — | WO [V]; AP8 F121, F123 [V] |
 | `th-stopping` | pronunciation | No th sounds: English th corresponds to t and d (thing, that, the); the English th is a marker of English, not of Patwa | *ting, dat, di* [I] | `vowel-system-jam` | AP8 F127 [V] |
-| `palatal-ky-gy` | pronunciation | k and g followed by a y-glide before some a vowels (can't, girl, cart); a defining sound of the language | *cyaan, gyal* / *kyaahn, gyal* [V W palatalisation, WO kyaahn] | `vowel-system-jam` | W [V] |
+| `palatal-ky-gy` | pronunciation | k and g followed by a y-glide before some a vowels (can't, girl, cart), and the matching w-glide after b in words like boy; a defining sound of the language | *cyaan, gyal, bwoy* / *kyaahn, gyal, bwai* [V W palatalisation, WO kyaahn; bwoy 95×, bwai 37× in FW2 [V computed]] | `vowel-system-jam` | W [V]; w-glide [I] |
 | `h-variation` | pronunciation | h is unstable: absent in central speech and kept in the west, and sometimes added; a missing or extra h is never marked as an error | — | `vowel-system-jam` | WO [V]; AP8 F130 [V] |
 | `final-consonants-jam` | pronunciation | Final consonant clusters are often simplified in everyday speech (just, hand, best) though complex codas exist; the grader accepts both | *jus, han* [I] | `vowel-system-jam` | AP8 F118, F119 [V]; simplification [I] (verify) |
 | `informal-spelling-conventions` | pronunciation | The English-based spelling most Jamaicans write in lyrics, captions and chat (the Miss Lou tradition): Okiri's display default; spellings vary and every common variant is accepted | *wah gwaan, nuh, cyaan, deh, pickney* [I] | `vowel-system-jam` | AP8 language description [V]; W [V] |
@@ -226,7 +239,7 @@ clip. Pronunciation is 9 of 48 and stays outside level-up (D8).
 
 Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 
-- Grammar (15): `anterior-did`, `marker-combinations`, `completive-don`, `habitual-yuusta`, `negation-with-markers`, `negative-concord-jam`, `fi-possessive`, `demonstratives-dis-dat`, `reflexive-self`, `comparatives-dan`, `serial-verbs-jam`, `haffi-obligation`, `fi-purpose`, `time-clauses-wen`, `quantifiers-nuff`.
+- Grammar (18): `anterior-did`, `marker-combinations`, `completive-don`, `habitual-yuusta`, `negation-with-markers`, `negative-concord-jam`, `fi-possessive`, `demonstratives-dis-dat`, `reflexive-self`, `comparatives-dan`, `serial-verbs-jam`, `haffi-obligation`, `fi-purpose`, `time-clauses-wen`, `quantifiers-nuff`, `associative-plural-dem`, `indefinite-pronouns-jam`, `tag-questions-jam`.
 - Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
 - Pronunciation (2): `nasal-vowels-jam`, `stress-and-rhythm-jam`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
@@ -243,12 +256,15 @@ Can-do statements: `can-do.md` §1, A2 (`cando.a2.*`).
 | `fi-possessive` | grammar | fi plus a pronoun before the noun for contrastive possession ("my own, not yours"), and alone for "mine, yours" | *fi mi* / *fi-mi* [V W, AP8 ex 8-59] | `possessive-pronoun-before-noun` | AP8 F37, F39 [V]; W [V] |
 | `demonstratives-dis-dat` | grammar | dis and dat before the noun, often with ya (here) or de (there) added; a demonstrative replaces di | *dis ya, dat deh* / *dis-ya, dat-de* [V AP8 F5 comment, ex 8-49] | `determiners-di-wan` | AP8 F5, F31, F32, F33 [V] |
 | `reflexive-self` | grammar | Pronoun plus self (miself, imself, unuself), also used for emphasis | *miself, unuself* [V AP8 ex 8-44, 8-136] | `pronouns-jam` | AP8 F87, F88 [V] |
-| `comparatives-dan` | grammar | The -a ending on short adjectives with dan ("than"), more for longer ones, and the superlative | *bigga dan* / *biga dan* [V AP8 ex 8-65] | `common-adjectives` | AP8 F41, F42, ex 8-64, 8-65 [V]; superlative [I] |
+| `comparatives-dan` | grammar | The -a ending on short adjectives with dan ("than"), more for longer ones, the superlative, and equality (as, same like) | *bigga dan* / *biga dan* [V AP8 ex 8-65] | `common-adjectives` | AP8 F41, F42, ex 8-64, 8-65 [V]; superlative [I]; *same like* attested 16× in FW2 without bible.is [V computed] |
 | `serial-verbs-jam` | grammar | Two verbs in a row with one subject: go and come for direction, carry plus come for "bring", and give in second position for the receiver | *kya come* / *kya kom* [I] | `no-inflection-jam` | AP8 F84, F86 [V] |
 | `haffi-obligation` | grammar | haffi (have to) before the bare verb; fi for "should" comes at B1 | *haffi* / *afi* [V W] | `modals-waan-kyan` | W [V] |
 | `fi-purpose` | grammar | fi before a verb for "to, in order to", and after want and similar verbs | *fi* / *fi* [V W, AP8 ex 8-5] | `prepositions-ina-pan-wid` | W [V]; AP8 ex 8-5 [V] |
 | `time-clauses-wen` | grammar | wen (when), afta, before, till and from (since) to join clauses about time | *wen, afta* [I] | `anterior-did` | [I] |
 | `quantifiers-nuff` | grammar | nuff (a lot, many), likkle (a little), some, every, none and any; which go before the noun | *nuff* / *nof* [V AP8 ex 8-35] | `plural-dem` | AP8 ex 8-35 [V]; others [I] |
+| `associative-plural-dem` | grammar | dem after a person's name for "that person and the people with them", the same marker as the plural; an dem after a noun or name for "and the rest" | *-dem* / *-dem* [V AP8 ex 8-36]; *an dem* [I] | `plural-dem` | AP8 F24 (associative = additive plural marker), F25 [V] |
+| `indefinite-pronouns-jam` | grammar | Somebody, something, everybody and anything as single words; with no they give the negative forms of `negative-concord-jam` | *smaddy, sinting* / *smadi, sinting* [V AP8 ex 8-159 smadi; FW2 smadi 142×, smaddy 85×, sinting 78× [V computed]] | `pronouns-jam`, `negation-no` | AP8 ex 8-159 [V]; FW2 [V computed]; others [I] |
+| `tag-questions-jam` | grammar | Tags that ask for agreement at the end of a statement, and nuh after a command or request to soften or urge it | *iihn* [V WO; FW2 47× [V computed]]; tag *no true*, softening *nuh* [I] | `questions-jam`, `negation-no` | WO [V-doc map]; FW2 [V computed]; [I] |
 | `shopping-money-vocab` | vocabulary | Shops, markets, prices in Jamaican dollars, change, phone credit and bank apps | — | `numbers-time` | CEFR; [I] |
 | `travel-transport-vocab` | vocabulary | Route taxis, buses, roads, parishes and travelling between town and country | — | `directions-vocab` | CEFR; [I] |
 | `health-vocab` | vocabulary | Symptoms, the clinic and the pharmacy, and home remedies; the body part as the subject of "hurt" | — | `body-vocab` | CEFR; AP8 F66 [V] |
@@ -275,6 +291,9 @@ is placed here and framed as grammar, because English-speaking learners have bee
 see double negatives as errors. `fi-possessive`, `fi-purpose` and `haffi-obligation` start the
 many uses of *fi* (W lists four) [V]; *fi* for "should" waits for B1. `respect-and-address-terms`
 is a register concept because Patwa pronouns carry no politeness distinction (AP8 F18) [V].
+The 9 December additions fill checklist gaps found in the completeness pass: the associative
+plural (AP8 F24) [V], indefinite pronouns, and tags with the softening *nuh* (G10 tags, G27 at
+A2) *(judgement)*.
 
 ### B1: Threshold
 
@@ -282,8 +301,8 @@ Can-do statements: `can-do.md` §1, B1 (`cando.b1.*`). **Setting adaptation:** a
 call-in, a comment thread under a dancehall video, a family gathering with relatives from the
 country and from abroad.
 
-- Grammar (12): `anterior-en-wehn`, `progressive-de`, `conditional-wuda`, `if-clauses`, `relative-clauses-weh`, `focus-a-cleft`, `causative-mek`, `complement-se`, `reported-speech-jam`, `passive-and-impersonal`, `reduplication-jam`, `fi-should-and-modal-nuance`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `word-origins-jam`.
+- Grammar (13): `anterior-en-wehn`, `progressive-de`, `conditional-wuda`, `if-clauses`, `relative-clauses-weh`, `focus-a-cleft`, `causative-mek`, `complement-se`, `reported-speech-jam`, `passive-and-impersonal`, `reduplication-jam`, `fi-should-and-modal-nuance`, `reciprocals-jam`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `word-origins-jam`, `faith-and-folk-belief-vocab`.
 - Pronunciation (2): `connected-speech-jam`, `continuum-pronunciation`.
 - Phrasing (12): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`, `kiss-teeth-and-interjections`.
 - Register (4): `formal-register`, `continuum-shifting`, `regional-variety-recognition`, `diaspora-patwa-recognition`.
@@ -302,12 +321,14 @@ country and from abroad.
 | `passive-and-impersonal` | grammar | The patient as subject with a plain verb, get-passives, and impersonal dem for "people, they" | — | `pronouns-jam` | AP8 F90, ex 8-140 [V]; get-passive [I] |
 | `reduplication-jam` | grammar | Repeating a word to soften it or change its word class, and repeating short numerals for "one by one" | *wan-wan* [V AP8 F34 comment] | `common-adjectives` | AP8 F26, F34 [V] |
 | `fi-should-and-modal-nuance` | grammar | fi after the subject for obligation or expectation, must for likelihood, and kuda for possibility | *fi* / *fi* [V W] | `haffi-obligation`, `conditional-wuda` | W [V]; others [I] |
+| `reciprocals-jam` | grammar | wan aneda (one another) after the verb for "each other", optionally with dem before it; the self forms are reflexive, not reciprocal | *wan anedda* / *wan aneda* [V AP8 ex 8-138; FW2 23× [V computed]] | `reflexive-self` | AP8 F89 (special reciprocal based on "other") [V] |
 | `work-and-study-vocab` | vocabulary | Work, school, exams (CSEC), hustling and the vocabulary of a job search | — | `jobs-vocab` | CEFR; [I] |
 | `technology-internet-vocab` | vocabulary | Phones, data, apps, posting and going viral | — | — | CEFR |
 | `housing-vocab` | vocabulary | Renting, the yard, family land and building a house | — | `home-vocab` | CEFR; [I] |
 | `everyday-admin-vocab` | vocabulary | Offices, IDs and forms, all in English; talking about them in Patwa | — | — | CEFR |
 | `false-friends` | vocabulary | English-looking words with Jamaican meanings or ranges (hand and foot, vex, tea, bad as praise in slang) | — | `everyday-vocab` | CEFR; AP8 F112 [V]; others [I] (verify) |
 | `word-origins-jam` | vocabulary | Words from African languages (Akan, Kikongo, Gbe, a Senegambian source for eat), from Spanish and from older English, and what they say about history | *nyam* [V AP8 F128] | `everyday-vocab` | AP8 contributing languages, F109, F110, F128 [V] |
+| `faith-and-folk-belief-vocab` | vocabulary | Church life and denominations, Revival and Kumina as Afro-Jamaican religions, customs around death, and folk-belief words such as duppy; obeah explained as legally and socially sensitive, never played for laughs | *duppy* / *dopi* [FW2 duppy 40×, dopi 14×, kumina 9× [V computed]] | `everyday-vocab` | FW2 [V computed]; senses and customs [I] (verify) |
 | `connected-speech-jam` | pronunciation | How pronouns, markers and negators shorten and fuse at normal speed (the subject forms ihn and dehn, ago, nah), and how everyday spelling writes them | — | `stress-and-rhythm-jam`, `nasal-vowels-jam` | AP8 F17 [V]; [I] |
 | `continuum-pronunciation` | pronunciation | The same word said in a deep, a middle and an English-like way (vowels, th, h); hearing all three and choosing the middle one | — | `vowel-system-jam`, `h-variation` | W continuum [V]; [I] |
 | `spoken-fillers` | phrasing | Fillers and tags of everyday talk (you know, so, then, isn't it) | — | — | CEFR; WO iihn [V] |
@@ -334,7 +355,9 @@ is normal and that western forms (*de*, *wehn*) are correct Patwa. The deeper pa
 western *de* are **recognition only**: learners hear them in songs and rural speech but are not
 asked to produce them; the grader accepts them if produced. `diaspora-patwa-recognition` is
 recognition only. `kiss-teeth-and-interjections` is here because it is everywhere in clips and
-carries strong meaning (AP8 F108) [V].
+carries strong meaning (AP8 F108) [V]. `reciprocals-jam` (added 9 December; AP8 F89) [V] completes
+G22 next to the passive and causative, and `faith-and-folk-belief-vocab` (added the same day) is
+the V4 culture-bound concept for religion and folk belief *(judgement)*.
 
 ### B2: Vantage
 
@@ -390,7 +413,7 @@ Can-do statements: `can-do.md` §1, C1 (`cando.c1.*`).
 - Vocabulary (4): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `rastafari-iyaric`.
 - Pronunciation (2): `expressive-intonation`, `sung-and-chanted-patwa`.
 - Phrasing (10): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`, `labrish-and-tracing`.
-- Register (5): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `youth-and-street-slang`.
+- Register (6): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `youth-and-street-slang`, `historical-dialect-texts-recognition`.
 
 | Id | Category | What it covers | Forms (everyday / JLU) | Prerequisites | Source |
 |---|---|---|---|---|---|
@@ -417,12 +440,17 @@ Can-do statements: `can-do.md` §1, C1 (`cando.c1.*`).
 | `strong-language-awareness` | register | The strength and social weight of Jamaican swear words and slackness in lyrics; recognised, never taught for use | — | — | CEFR; [I] |
 | `literary-and-journalistic-register` | register | Patwa in poetry, fiction, columns and the Bible translation | — | — | CEFR; JNT [V] |
 | `youth-and-street-slang` | register | Fast-changing youth slang from dancehall and social media; attested forms only. Recognition only. | — | `dancehall-and-music-lexicon` | [I] |
+| `historical-dialect-texts-recognition` | register | Patwa as printed in older public-domain collections and poems (Jekyll 1907, McKay 1912): their English-based spellings with apostrophes, older words and forms, read for Rhymes & tales items. Recognition only. | — | `literary-and-journalistic-register` | [V-doc `content-sources/by-language/african-creole.md` §4]; spellings [I] |
 
 **Placement.** *(judgement)* C1 is carried by phrasing and register: proverbs, humour,
 verbal-quarrel and gossip genres, sung Patwa, and switching up and down the continuum.
 `rastafari-iyaric` and `youth-and-street-slang` are recognition only and generated items may use
 attested forms only (judgement call 8). `strong-language-awareness` is recognition only in
 practice: Okiri explains strength and offence but never drills swear words.
+`historical-dialect-texts-recognition` (added 9 December) covers G30 for Patwa: the
+public-domain sources Okiri's Rhymes & tales items draw on (Jekyll 1907, McKay 1912) are printed
+in older English-based spellings that a learner of today's everyday spelling must be taught to
+read *(judgement)*. Recognition only.
 
 ### C2: Mastery
 
@@ -685,7 +713,7 @@ common-adjectives | Common adjectives | vocabulary | A1 | zero-copula-adjectives
 common-verbs | Common verbs | vocabulary | A1 | no-inflection-jam | cando.a1.vocabulary, cando.a1.speaking | The most frequent verbs, each with one invariable form (eat, take, give, know, make, come, go, say, tell)
 vowel-system-jam | Vowels: short, long and gliding | pronunciation | A1 | - | cando.a1.phonology | Five short vowels, three long vowels and the gliding vowels heard in words like cake and boat; vowel length changes meaning, and there is no English schwa
 th-stopping | th as t and d | pronunciation | A1 | vowel-system-jam | cando.a1.phonology | No th sounds: English th corresponds to t and d (thing, that, the); the English th is a marker of English, not of Patwa
-palatal-ky-gy | ky and gy | pronunciation | A1 | vowel-system-jam | cando.a1.phonology | k and g followed by a y-glide before some a vowels (can't, girl, cart); a defining sound of the language
+palatal-ky-gy | ky and gy | pronunciation | A1 | vowel-system-jam | cando.a1.phonology | k and g followed by a y-glide before some a vowels (can't, girl, cart), and the matching w-glide after b in words like boy; a defining sound of the language
 h-variation | Dropping and adding h | pronunciation | A1 | vowel-system-jam | cando.a1.phonology, cando.a1.listening | h is unstable: absent in central speech and kept in the west, and sometimes added; a missing or extra h is never marked as an error
 final-consonants-jam | Final consonants in fast speech | pronunciation | A1 | vowel-system-jam | cando.a1.phonology | Final consonant clusters are often simplified in everyday speech (just, hand, best) though complex codas exist; the grader accepts both
 informal-spelling-conventions | Everyday spelling | pronunciation | A1 | vowel-system-jam | cando.a1.reading, cando.a1.writing, cando.a1.phonology | The English-based spelling most Jamaicans write in lyrics, captions and chat (the Miss Lou tradition): Okiri's display default; spellings vary and every common variant is accepted
@@ -701,7 +729,7 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 patwa-and-english | Patwa, English and who uses which | register | A1 | - | cando.a1.mediation, cando.a1.reading | Patwa is a full language and the everyday language of most Jamaicans; English is the official language of writing, school and the state; speakers move along a continuum between them
 ```
 
-### A2 (33 concepts)
+### A2 (36 concepts)
 
 ```concepts
 anterior-did | Past with did | grammar | A2 | bare-verb-reading-jam | cando.a2.grammar, cando.a2.speaking | did before a state verb or adjective for the past, and before an action verb for a past before the past or a completed past; the everyday town form
@@ -713,12 +741,15 @@ negative-concord-jam | Double negatives | grammar | A2 | negation-with-markers |
 fi-possessive | fi for "my own" and "mine" | grammar | A2 | possessive-pronoun-before-noun | cando.a2.grammar, cando.a2.speaking | fi plus a pronoun before the noun for contrastive possession ("my own, not yours"), and alone for "mine, yours"
 demonstratives-dis-dat | This and that | grammar | A2 | determiners-di-wan | cando.a2.grammar | dis and dat before the noun, often with ya (here) or de (there) added; a demonstrative replaces di
 reflexive-self | Reflexives with self | grammar | A2 | pronouns-jam | cando.a2.grammar | Pronoun plus self (miself, imself, unuself), also used for emphasis
-comparatives-dan | Comparisons | grammar | A2 | common-adjectives | cando.a2.grammar, cando.a2.speaking | The -a ending on short adjectives with dan ("than"), more for longer ones, and the superlative
+comparatives-dan | Comparisons | grammar | A2 | common-adjectives | cando.a2.grammar, cando.a2.speaking | The -a ending on short adjectives with dan ("than"), more for longer ones, the superlative, and equality (as, same like)
 serial-verbs-jam | Verb chains: come, go, carry, give | grammar | A2 | no-inflection-jam | cando.a2.grammar | Two verbs in a row with one subject: go and come for direction, carry plus come for "bring", and give in second position for the receiver
 haffi-obligation | haffi for "have to" | grammar | A2 | modals-waan-kyan | cando.a2.grammar, cando.a2.interaction | haffi (have to) before the bare verb; fi for "should" comes at B1
 fi-purpose | fi plus a verb for purpose | grammar | A2 | prepositions-ina-pan-wid | cando.a2.grammar | fi before a verb for "to, in order to", and after want and similar verbs
 time-clauses-wen | Time clauses | grammar | A2 | anterior-did | cando.a2.grammar | wen (when), afta, before, till and from (since) to join clauses about time
 quantifiers-nuff | Quantity words | grammar | A2 | plural-dem | cando.a2.grammar, cando.a2.vocabulary | nuff (a lot, many), likkle (a little), some, every, none and any; which go before the noun
+associative-plural-dem | Name plus dem: "X and company" | grammar | A2 | plural-dem | cando.a2.grammar, cando.a2.listening | dem after a person's name for "that person and the people with them", the same marker as the plural; an dem after a noun or name for "and the rest"
+indefinite-pronouns-jam | Somebody, something, everybody | grammar | A2 | pronouns-jam, negation-no | cando.a2.grammar, cando.a2.speaking | Somebody, something, everybody and anything as single words (smaddy, sinting); with no they give the negative forms of negative concord
+tag-questions-jam | Tags and the softening nuh | grammar | A2 | questions-jam, negation-no | cando.a2.grammar, cando.a2.interaction | Tags that ask for agreement at the end of a statement (iihn, no true), and nuh after a command or request to soften or urge it
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time | cando.a2.vocabulary | Shops, markets, prices in Jamaican dollars, change, phone credit and bank apps
 travel-transport-vocab | Travel and transport | vocabulary | A2 | directions-vocab | cando.a2.vocabulary | Route taxis, buses, roads, parishes and travelling between town and country
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Symptoms, the clinic and the pharmacy, and home remedies; the body part as the subject of "hurt"
@@ -739,7 +770,7 @@ informal-messages | Informal messages | register | A2 | everyday-connectors, inf
 respect-and-address-terms | Respect and address terms | register | A2 | greetings-politeness, family-vocab | cando.a2.interaction, cando.a2.speaking | Titles and kin words for adults and elders (Miss plus first name, Mister, aunty, uncle), and friendly address among peers, since pronouns carry no politeness distinction
 ```
 
-### B1 (36 concepts)
+### B1 (38 concepts)
 
 ```concepts
 anterior-en-wehn | Deeper past markers en, ben and wehn | grammar | B1 | anterior-did | cando.b1.listening, cando.b1.grammar | The anterior markers of rural and deeper speech (en and ben, wehn in the west) heard in songs, stories and rural talk. Recognition only.
@@ -754,12 +785,14 @@ reported-speech-jam | Reported speech | grammar | B1 | complement-se | cando.b1.
 passive-and-impersonal | Passive meaning without a passive | grammar | B1 | pronouns-jam | cando.b1.grammar | The patient as subject with a plain verb, get-passives, and impersonal dem for "people, they"
 reduplication-jam | Repetition for meaning | grammar | B1 | common-adjectives | cando.b1.grammar | Repeating a word to soften it or change its word class, and repeating short numerals for "one by one"
 fi-should-and-modal-nuance | fi for "should", and likelihood | grammar | B1 | haffi-obligation, conditional-wuda | cando.b1.grammar | fi after the subject for obligation or expectation, must for likelihood, and kuda for possibility
+reciprocals-jam | Each other: wan aneda | grammar | B1 | reflexive-self | cando.b1.grammar | wan aneda (one another) after the verb for "each other", optionally with dem before it; the self forms are reflexive, not reciprocal
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Work, school, exams (CSEC), hustling and the vocabulary of a job search
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | - | cando.b1.vocabulary | Phones, data, apps, posting and going viral
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, the yard, family land and building a house
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | - | cando.b1.vocabulary | Offices, IDs and forms, all in English; talking about them in Patwa
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | English-looking words with Jamaican meanings or ranges (hand and foot, vex, tea, bad as praise in slang)
 word-origins-jam | Where words come from | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words from African languages (Akan, Kikongo, Gbe, a Senegambian source for eat), from Spanish and from older English, and what they say about history
+faith-and-folk-belief-vocab | Church, faith and folk belief | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | Church life and denominations, Revival and Kumina as Afro-Jamaican religions, customs around death, and folk-belief words such as duppy; obeah explained as legally and socially sensitive, never played for laughs
 connected-speech-jam | Connected speech | pronunciation | B1 | stress-and-rhythm-jam, nasal-vowels-jam | cando.b1.phonology, cando.b1.listening | How pronouns, markers and negators shorten and fuse at normal speed (the subject forms ihn and dehn, ago, nah), and how everyday spelling writes them
 continuum-pronunciation | Pronunciation along the continuum | pronunciation | B1 | vowel-system-jam, h-variation | cando.b1.phonology, cando.b1.listening | The same word said in a deep, a middle and an English-like way (vowels, th, h); hearing all three and choosing the middle one
 spoken-fillers | Spoken fillers | phrasing | B1 | - | cando.b1.interaction, cando.b1.speaking | Fillers and tags of everyday talk (you know, so, then, isn't it)
@@ -811,7 +844,7 @@ patwa-in-media-and-politics | Patwa in media and politics | register | B2 | cont
 code-switching-for-effect | Switching for effect | register | B2 | continuum-shifting | cando.b2.speaking, cando.b2.interaction | Switching to Patwa or to English for emphasis, humour, authority or closeness
 ```
 
-### C1 (23 concepts)
+### C1 (24 concepts)
 
 ```concepts
 aspect-nuance-jam | Aspect nuance | grammar | C1 | full-marker-system | cando.c1.grammar | Inchoative readings of the progressive, habitual and future uses of a, and completive nuance
@@ -837,6 +870,7 @@ online-tone-and-register | Online tone and register | register | C1 | online-col
 strong-language-awareness | Strong language awareness | register | C1 | - | cando.c1.listening | The strength and social weight of Jamaican swear words and slackness in lyrics; recognised, never taught for use
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | - | cando.c1.reading | Patwa in poetry, fiction, columns and the Bible translation
 youth-and-street-slang | Youth and street slang | register | C1 | dancehall-and-music-lexicon | cando.c1.listening, cando.c1.vocabulary | Fast-changing youth slang from dancehall and social media; attested forms only. Recognition only.
+historical-dialect-texts-recognition | Older written Patwa | register | C1 | literary-and-journalistic-register | cando.c1.reading | Patwa as printed in older public-domain collections and poems (Jekyll 1907, McKay 1912): English-based spellings with apostrophes, older words and forms, read for Rhymes & tales items. Recognition only.
 ```
 
 ### C2 (16 concepts)

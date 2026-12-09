@@ -11,6 +11,20 @@ politeness, and every such concept has its own id here. Claude drafted it from r
 grammars, the 2022 KWF orthography guide and general knowledge. No native speaker or
 Cebuano linguist has reviewed it, and it says so concept by concept.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the full check is in
+`docs/curriculum/notes/ceb.md` §1. AI only: no native speaker has reviewed this revision either.
+- **Added (8):** `spatial-nouns-motion-ceb` (A1 grammar, G15); `reflexive-kaugalingon-ceb`
+  (A2 grammar, G3); `quantifiers-ceb` (A2 grammar, G14); `epistemic-basin-tingali-ceb` (A2
+  grammar, G12); `mao-identification-ceb` (A2 grammar, G25); `religion-and-fiesta-vocab-ceb`
+  (A2 vocabulary, V4); `negative-indefinites-ceb` (B1 grammar, G9); `ellipsis-and-reference-ceb`
+  (B2 grammar, G28).
+- **Re-levelled:** none. **Renamed or removed:** none.
+- **Example forms:** fourteen short example *sentences* tagged [I] in the level tables were
+  replaced by labels (markers, particles, affixes, citation forms), to meet `can-do.md` §3.
+  Forms printed in the KWF 2022 guide [V] were kept.
+- Totals: 200 → 208 concepts.
+
 **Launch level.** The owner decided on 8 December 2026 that Cebuano launches at full launch
 level, with no beta label and content as immersive as French or Spanish. Nothing in this map
 is labelled beta. Where the speech stack routes differently, see `docs/languages/ceb.md`. The
@@ -154,13 +168,13 @@ for learners who already know Tagalog, whatever their native language.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 23 | 21 | 17 | 8 | 3 | 2 | 74 |
-| Vocabulary | 14 | 11 | 7 | 6 | 5 | 2 | 45 |
+| Grammar | 24 | 25 | 18 | 9 | 3 | 2 | 81 |
+| Vocabulary | 14 | 12 | 7 | 6 | 5 | 2 | 46 |
 | Pronunciation | 7 | 3 | 2 | 1 | 1 | 2 | 16 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 4 | 2 | 3 | 2 | 4 | 3 | 18 |
-| **All concepts** | 53 | 42 | 40 | 27 | 22 | 16 | 200 |
-| **Counted for level-up** (excluding pronunciation, D8) | 46 | 39 | 38 | 26 | 21 | 14 | 184 |
+| **All concepts** | 54 | 47 | 41 | 28 | 22 | 16 | 208 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 44 | 39 | 27 | 21 | 14 | 192 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -168,7 +182,7 @@ for learners who already know Tagalog, whatever their native language.
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,000+ | ~10,000+ |
 | **Feed media the learner can follow** | Cebuano nursery rhymes and kids' songs, learner channels, slow cooking and family vlogs with strong visuals | Vlogs, short Bisaya vines with clear visuals, simple interviews, ballads and Bisaya-version covers with lyrics | *Kuan On One*-style interviews, radio call-ins, slower news, horror and love-story narration | *Balitang Bisdak*, radio commentary, podcasts, Bisrock and rap lyrics | Fast vines, live comedy duos, parody songs, gay-lingo podcasts (recognition) | Anything: provincial radio, Boholano and Leyte speech, *balak*, radio drama, wordplay-heavy comedy |
 
-**Total:** 200 concepts. Grammar is front-loaded:
+**Total:** 208 concepts (200 before the 9 December 2026 revision). Grammar is front-loaded:
 - **A1–B1** carry markers, voice, the done/not-yet-done split, short pronouns and particles.
 - **B2 and up** lean on register, Bislish control and phrasing, as in the Tagalog,
   Haitian Creole and Swahili maps *(judgement)*.
@@ -199,7 +213,7 @@ for learners who already know Tagalog, whatever their native language.
 - money: prices in pesos;
 - people: addressing strangers as *Nong*, *Nang*, *Te* or *Day*.
 
-- Grammar (23): `predicate-initial-ceb`, `ang-nominative-ceb`, `sa-marker-ceb`, `og-indefinite-marker`, `personal-markers-si-ni-kang`, `nominative-pronouns-ceb`, `inclusive-exclusive-we-ceb`, `genitive-pronouns-ceb`, `linker-nga`, `preposed-possessives-ceb`, `adjectives-ceb`, `ka-exclamatives`, `demonstratives-ceb`, `existential-naa-wala`, `negation-dili-wala-ayaw`, `enclitic-position-ceb`, `actor-voice-mo-ni-nag`, `pseudo-verbs-ganahan`, `yes-no-questions-ceb`, `question-words-ceb`, `basic-particles-ceb`, `imperatives-ceb`, `numeral-ka-counting`.
+- Grammar (24): `predicate-initial-ceb`, `ang-nominative-ceb`, `sa-marker-ceb`, `og-indefinite-marker`, `personal-markers-si-ni-kang`, `nominative-pronouns-ceb`, `inclusive-exclusive-we-ceb`, `genitive-pronouns-ceb`, `linker-nga`, `preposed-possessives-ceb`, `adjectives-ceb`, `ka-exclamatives`, `demonstratives-ceb`, `existential-naa-wala`, `negation-dili-wala-ayaw`, `enclitic-position-ceb`, `actor-voice-mo-ni-nag`, `pseudo-verbs-ganahan`, `yes-no-questions-ceb`, `question-words-ceb`, `basic-particles-ceb`, `imperatives-ceb`, `numeral-ka-counting`, `spatial-nouns-motion-ceb`.
 - Vocabulary (14): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`, `three-number-systems-ceb`.
 - Pronunciation (7): `vowels-ceb`, `glottal-stop-ceb`, `ng-velar-nasal-ceb`, `stress-ceb`, `tapped-r-plain-stops-ceb`, `alphabet-and-spelling-aloud`, `question-intonation`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
@@ -207,29 +221,30 @@ for learners who already know Tagalog, whatever their native language.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `predicate-initial-ceb` | grammar | The predicate (a noun, adjective or verb) comes first and the ang-phrase it is about follows; there is no verb to be | *Maestra ko.* 'I'm a teacher' [I] | — | T09 [I]; B&Y71 [I] | |
+| `predicate-initial-ceb` | grammar | The predicate (a noun, adjective or verb) comes first and the ang-phrase it is about follows; there is no verb to be | noun predicate, then *ko* (label) [I] | — | T09 [I]; B&Y71 [I] | |
 | `ang-nominative-ceb` | grammar | Ang marks the noun the sentence is about, usually definite; mga before a noun marks plural; in speech ang often shrinks to 'y after a vowel | *ang balay* [I]; *mga babaye* [V: KWF 2022 §13.1] | `predicate-initial-ceb` | KWF 2022 [V]; T09 [I] | |
 | `sa-marker-ceb` | grammar | Sa marks a definite possessor, a definite non-topic actor, and place, direction and recipient: one marker where Tagalog splits ng and sa | *balay sa akong amigo* [I] | `ang-nominative-ceb` | T09 [I]; W72 [I] | |
 | `og-indefinite-marker` | grammar | Og (often written ug, and shortened to 'g in speech) marks an indefinite or non-specific object after an actor-voice verb or a word like ganahan | *Dili ko ganahan og isda.* [V: KWF 2022 §14.1] | `sa-marker-ceb` | KWF 2022 §14 [V]; T09 [I] | |
 | `personal-markers-si-ni-kang` | grammar | The markers used with personal names: si (topic), ni (possessor or actor), kang (sa-type), and plural forms with sila si | *si Ana*, *kang Ana* [I] | `ang-nominative-ceb`, `sa-marker-ceb` | B&Y71 [I] | |
 | `nominative-pronouns-ceb` | grammar | Ako (ko), ikaw (ka), siya, kami (mi), kita (ta), kamo (mo), sila: full forms start a sentence and short forms follow the first word; siya for he and she alike | — | `predicate-initial-ceb` | B&Y71 [I]; T09 [I] | |
-| `inclusive-exclusive-we-ceb` | grammar | Two words for we: kita (ta) includes the listener and kami (mi) excludes them, with the matching nato and namo; ta also makes let's | *Kaon ta.* [I] | `nominative-pronouns-ceb` | B&Y71 [I] | |
+| `inclusive-exclusive-we-ceb` | grammar | Two words for we: kita (ta) includes the listener and kami (mi) excludes them, with the matching nato and namo; ta also makes let's | *kita*/*ta*, *kami*/*mi*, *nato*, *namo* [I] | `nominative-pronouns-ceb` | B&Y71 [I] | |
 | `genitive-pronouns-ceb` | grammar | Nako (ko), nimo (mo), niya, namo, nato, ninyo, nila: possessors after the noun and non-topic actors after the verb | — | `nominative-pronouns-ceb`, `sa-marker-ceb` | B&Y71 [I] | |
 | `linker-nga` | grammar | Nga joins a modifier and a noun in either order and introduces relative clauses; after a vowel it often shortens to -ng | *gamay nga balay* [I] | `predicate-initial-ceb` | KWF 2022 §13.2 [V]; T09 [I] | |
 | `preposed-possessives-ceb` | grammar | Akong, imong, iyang, among, atong, inyong, ilang before the noun: the everyday way to say my, your, his or her | *akong mama* [I] | `genitive-pronouns-ceb`, `linker-nga` | B&Y71 [I]; frequency (judgement) | |
 | `adjectives-ceb` | grammar | Bare-root and ma- adjectives used as predicates or with nga before or after the noun, with mga for plural | *nindot*, *dako*, *maayo* [I] | `linker-nga` | B&Y71 [I] | |
 | `ka-exclamatives` | grammar | Ka- plus an adjective root for how nice, how hot, how tasty: the most frequent evaluative frame in vlogs and comments | *Kanindot!*, *Kalami!* [I] | `adjectives-ceb` | W72 [I]; frequency (judgement) | |
 | `demonstratives-ceb` | grammar | Kini, kana, kadto in a three-way distance system, the place words dinhi, dinha, didto, and the spoken short forms ni, na, to | *kini*, *didto* [I] | `ang-nominative-ceb` | B&Y71 [I] | |
-| `existential-naa-wala` | grammar | Naa or aduna (with -y before a noun) for there is and have, wala(y) for there is not; naa also says where something is | *Naay tubig?* *Wala.* [I] | `og-indefinite-marker` | B&Y71 [I] | |
-| `negation-dili-wala-ayaw` | grammar | Dili negates a predicate or a future action, wala negates existence and past actions (the verb then drops its past marking), ayaw negates a command | *Dili ko.*, *Ayaw!* [I] | `predicate-initial-ceb` | B&Y71 [I]; T09 [I] | |
-| `enclitic-position-ceb` | grammar | Short pronouns sit right after the first word of the clause, so they come before the verb after dili, wala, a question word and similar words | *Wala ko kabalo.* [I] | `nominative-pronouns-ceb`, `genitive-pronouns-ceb`, `negation-dili-wala-ayaw` | T09 [I] | |
+| `existential-naa-wala` | grammar | Naa or aduna (with -y before a noun) for there is and have, wala(y) for there is not; naa also says where something is | *naa*, *naay*, *aduna*, *wala*, *walay* [I] | `og-indefinite-marker` | B&Y71 [I] | |
+| `negation-dili-wala-ayaw` | grammar | Dili negates a predicate or a future action, wala negates existence and past actions (the verb then drops its past marking), ayaw negates a command | *dili*, *wala*, *ayaw* [I] | `predicate-initial-ceb` | B&Y71 [I]; T09 [I] | |
+| `enclitic-position-ceb` | grammar | Short pronouns sit right after the first word of the clause, so they come before the verb after dili, wala, a question word and similar words | negator + short pronoun + verb (order label) [I] | `nominative-pronouns-ceb`, `genitive-pronouns-ceb`, `negation-dili-wala-ayaw` | T09 [I] | |
 | `actor-voice-mo-ni-nag` | grammar | Actor-voice verbs mark done against not yet done: mo- for future and intended actions, ni- or mi- for a completed action, nag- for one done or under way | *mokaon*, *nikaon*, *nagkaon* [I] | `predicate-initial-ceb`, `nominative-pronouns-ceb` | T09 [I]; BC66 [I] | |
-| `pseudo-verbs-ganahan` | grammar | Like, want, need, can and know how: ganahan, gusto, kinahanglan, pwede or mahimo, and kabalo, with a verb or an og-object | *Gusto ko og kape.* [I] | `genitive-pronouns-ceb`, `actor-voice-mo-ni-nag` | B&Y71 [I] | |
-| `yes-no-questions-ceb` | grammar | Yes/no questions by rising intonation, with or without ba; answers oo, dili and wala depending on what is negated | *Gutom ka?* [I] | `enclitic-position-ceb` | B&Y71 [I] | |
+| `pseudo-verbs-ganahan` | grammar | Like, want, need, can and know how: ganahan, gusto, kinahanglan, pwede or mahimo, and kabalo, with a verb or an og-object | *ganahan*, *gusto*, *kinahanglan*, *kabalo* [I] | `genitive-pronouns-ceb`, `actor-voice-mo-ni-nag` | B&Y71 [I] | |
+| `yes-no-questions-ceb` | grammar | Yes/no questions by rising intonation, with or without ba; answers oo, dili and wala depending on what is negated | *ba*; answers *oo*, *dili*, *wala* [I] | `enclitic-position-ceb` | B&Y71 [I] | |
 | `question-words-ceb` | grammar | Unsa, kinsa, kanus-a, ngano, pila, tagpila, giunsa and kumusta, and three words for where: asa (going to), diin (done or came from), hain (where something is now) | *Diin ka man gikan?* [V: KWF 2022 §12.2] | `predicate-initial-ceb` | KWF 2022 §12 [V]; B&Y71 [I] | |
-| `basic-particles-ceb` | grammar | The first particles: na (already, now), pa (still, yet, more), lang or ra (only, just) and pud, sad or usab (also) | *Tara na.* [I] | `enclitic-position-ceb` | B&Y71 [I]; frequency (judgement) | |
-| `imperatives-ceb` | grammar | Commands with the bare root and ka or mo, let's with ta, dali for come on, and palihug for please | *Kaon ta.*, *Palihug.* [I] | `actor-voice-mo-ni-nag`, `inclusive-exclusive-we-ceb` | B&Y71 [I] | |
+| `basic-particles-ceb` | grammar | The first particles: na (already, now), pa (still, yet, more), lang or ra (only, just) and pud, sad or usab (also) | *na*, *pa*, *lang*, *ra*, *pud* [I] | `enclitic-position-ceb` | B&Y71 [I]; frequency (judgement) | |
+| `imperatives-ceb` | grammar | Commands with the bare root and ka or mo, let's with ta, dali for come on, and palihug for please | *ta* (let's), *dali*, *palihug* [I] | `actor-voice-mo-ni-nag`, `inclusive-exclusive-we-ceb` | B&Y71 [I] | |
 | `numeral-ka-counting` | grammar | A native number joins a counted noun with ka (two people, three days); prices and clock times often use other number systems | *duha ka tawo* [I] | `numbers-time` | B&Y71 [I] | |
+| `spatial-nouns-motion-ceb` | grammar | Position words used as nouns after sa and joined with sa or nga (on top of, under, inside, outside, in front of, behind, beside), and the motion words of going, coming and coming from (adto, anhi, gikan, ngadto, padulong) | *ibabaw*, *ilalom*, *sulod*, *gawas*, *atubangan*, *luyo*, *tupad*; *gikan*, *ngadto* [I] | `sa-marker-ceb`, `demonstratives-ceb` | B&Y71 [I]; W72 [I] | |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, including the English words natives use for them | — | — | CEFR (shared id); frequency list | |
 | `numbers-time` | vocabulary | Native Cebuano numbers, how to say a price and a date, and telling the time | — | — | CEFR (shared id); [I] | |
 | `family-vocab` | vocabulary | Family members and kin terms, with the words for older and younger sibling and the in-law terms | — | — | CEFR (shared id); [I] | |
@@ -258,7 +273,7 @@ for learners who already know Tagalog, whatever their native language.
 | `relaying-simple-information` | phrasing | Passing on a name, time, price or place from a sign, a notice or another person | — | `three-number-systems-ceb`, `sa-marker-ceb` | CEFR (shared id); [I] | |
 | `greetings-politeness` | register | Maayong buntag, udto, hapon and gabii, kumusta, salamat, walay sapayan, pasayloa ko, amping, and mano to elders | *Salamat.* [I] | — | [I] | |
 | `respect-without-po` | register | Cebuano has no po: respect comes from titles (Ma'am, Sir, Nong, Nang), a softer tone, palihug and indirect requests; learners who know Tagalog must not carry po over | — | `greetings-politeness`, `nominative-pronouns-ceb` | [I] | |
-| `kinship-address-terms-ceb` | register | Kin terms used as titles for family and strangers: Nong and Nang for older people, Day and Dong for younger ones, Te and Kuya, Tiya, Tiyo, Lola and Lolo | *Nong, lugar lang.* [I] | `family-vocab`, `respect-without-po` | [I] | |
+| `kinship-address-terms-ceb` | register | Kin terms used as titles for family and strangers: Nong and Nang for older people, Day and Dong for younger ones, Te and Kuya, Tiya, Tiyo, Lola and Lolo | *Nong*, *Nang*, *Day*, *Dong* [I] | `family-vocab`, `respect-without-po` | [I] | |
 | `bislish-everyday-register` | register | Everyday speech mixes English words (and, especially in Mindanao, some Tagalog words) into Cebuano sentences; the learner may use the English nouns natives use, and pure Cebuano is never wrong | — | `predicate-initial-ceb` | Wikipedia [V, secondary]; [I] | |
 
 **Placement.**
@@ -282,8 +297,8 @@ for learners who already know Tagalog, whatever their native language.
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (21): `object-voice-on-gi`, `locative-voice-an`, `conveyance-voice-i`, `voice-choice-basic`, `non-actor-imperatives`, `potentive-maka-ma`, `oblique-pronouns-kanako`, `past-time-reference-ceb`, `future-plans-ceb`, `ongoing-habitual-ga`, `ang-clefts-ceb`, `relative-clauses-nga`, `comparatives-mas-ceb`, `intensifiers-ceb`, `enclitic-order-ceb`, `na-pa-nuances-ceb`, `kon-if-when`, `para-aron-purpose`, `tag-questions-ceb`, `bislish-verbs`, `ordinal-distributive-ceb`.
-- Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `weather-vocab`, `clothing-vocab`, `spanish-loan-layer-ceb`.
+- Grammar (25): `object-voice-on-gi`, `locative-voice-an`, `conveyance-voice-i`, `voice-choice-basic`, `non-actor-imperatives`, `potentive-maka-ma`, `oblique-pronouns-kanako`, `past-time-reference-ceb`, `future-plans-ceb`, `ongoing-habitual-ga`, `ang-clefts-ceb`, `relative-clauses-nga`, `comparatives-mas-ceb`, `intensifiers-ceb`, `enclitic-order-ceb`, `na-pa-nuances-ceb`, `kon-if-when`, `para-aron-purpose`, `tag-questions-ceb`, `bislish-verbs`, `ordinal-distributive-ceb`, `reflexive-kaugalingon-ceb`, `quantifiers-ceb`, `epistemic-basin-tingali-ceb`, `mao-identification-ceb`.
+- Vocabulary (12): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `weather-vocab`, `clothing-vocab`, `spanish-loan-layer-ceb`, `religion-and-fiesta-vocab-ceb`.
 - Pronunciation (3): `colloquial-contractions-ceb`, `affix-sound-changes-ceb`, `o-u-spelling-rule`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
 - Register (2): `polite-requests`, `informal-messages`.
@@ -294,13 +309,13 @@ for learners who already know Tagalog, whatever their native language.
 | `locative-voice-an` | grammar | -an verbs where the topic is the place, the person affected or the surface; gi- … -an once it is done | *gitabangan* [I] | `object-voice-on-gi`, `sa-marker-ceb` | T09 [I] | |
 | `conveyance-voice-i` | grammar | I- verbs where the topic is the thing given, moved, put or cooked; gi- once it is done | *ihatag*, *gihatag* [I] | `object-voice-on-gi` | T09 [I] | |
 | `voice-choice-basic` | grammar | The A2 rule of thumb: a definite object becomes the topic with an object-voice verb; an indefinite one stays as an og-object after an actor-voice verb | — | `object-voice-on-gi`, `og-indefinite-marker` | T09 [I] | |
-| `non-actor-imperatives` | grammar | The command forms of the object, location and conveyance voices: -a and -i on the root, very frequent in everyday requests | *Hatagi ko.* [I] | `object-voice-on-gi`, `locative-voice-an`, `imperatives-ceb` | B&Y71 [I]; frequency (judgement) | |
+| `non-actor-imperatives` | grammar | The command forms of the object, location and conveyance voices: -a and -i on the root, very frequent in everyday requests | *-a*, *-i* on the root [I] | `object-voice-on-gi`, `locative-voice-an`, `imperatives-ceb` | B&Y71 [I]; frequency (judgement) | |
 | `potentive-maka-ma` | grammar | Naka- and maka- for the actor, na- and ma- for the object: seeing, hearing, understanding and managing to do, much more frequent in speech than the plain forms of these roots | *nakita nako*, *nakasabot ko* [I] | `object-voice-on-gi` | T09 [I]; frequency (judgement) | |
 | `oblique-pronouns-kanako` | grammar | Kanako, kanimo, kaniya, kanamo, kanato, kaninyo, kanila: pronouns after para, in sa-type uses and for emphasis | *para kanimo* [I] | `genitive-pronouns-ceb`, `sa-marker-ceb` | B&Y71 [I] | |
 | `past-time-reference-ceb` | grammar | Completed forms with gahapon, ganiha, niadtong and last week, and ga- forms with kaniadto for past habits | — | `actor-voice-mo-ni-nag` | T09 [I] | |
 | `future-plans-ceb` | grammar | Mo- forms with ugma, unya and sunod semana for plans, and plano and buot for intentions | — | `actor-voice-mo-ni-nag` | T09 [I] | |
 | `ongoing-habitual-ga` | grammar | Ga-, naga- and gina- for what is happening now and what happens regularly, with permi and kanunay | *gakaon* [I] | `actor-voice-mo-ni-nag` | T09 [I] | |
-| `ang-clefts-ceb` | grammar | Putting a noun or pronoun first and the verb after ang (often 'y) to answer who or which | *Kinsa'y nagluto?* [I] | `ang-nominative-ceb`, `actor-voice-mo-ni-nag` | T09 [I] | |
+| `ang-clefts-ceb` | grammar | Putting a noun or pronoun first and the verb after ang (often 'y) to answer who or which | question word + *'y* + verb (order label) [I] | `ang-nominative-ceb`, `actor-voice-mo-ni-nag` | T09 [I] | |
 | `relative-clauses-nga` | grammar | Nga as relative marker (the person who …), and why the verb's voice must match the noun being described | — | `linker-nga`, `actor-voice-mo-ni-nag` | KWF 2022 §13.2 [V]; T09 [I] | |
 | `comparatives-mas-ceb` | grammar | Comparison with mas and kaysa or sa, the superlatives labing and pinaka-, and parehas and ingon ka for equal | *mas barato* [I] | `adjectives-ceb` | B&Y71 [I] | |
 | `intensifiers-ceb` | grammar | Degree with kaayo after the adjective, grabe or sobra before it, the English super and very, and reduplication | *nindot kaayo* [I] | `ka-exclamatives` | B&Y71 [I]; frequency (judgement) | |
@@ -311,6 +326,10 @@ for learners who already know Tagalog, whatever their native language.
 | `tag-questions-ceb` | grammar | Sentence-final tags and softeners: di ba (right?), no, ha, and sa (first, for now) | — | `yes-no-questions-ceb` | [I]; frequency (judgement) | |
 | `bislish-verbs` | grammar | How natives turn English roots into Cebuano verbs with affixes and attach English adjectives with nga | *nag-text*, *i-send* [I] | `actor-voice-mo-ni-nag`, `object-voice-on-gi`, `bislish-everyday-register` | [I] | |
 | `ordinal-distributive-ceb` | grammar | Ika- ordinals and una, tag- for each (tagpila, tag-usa), and tinagsa for one by one | *ikaduha* [I] | `numeral-ka-counting` | B&Y71 [I] | |
+| `reflexive-kaugalingon-ceb` | grammar | Kaugalingon (self, own) with a genitive or preposed possessive for reflexive and emphatic self and for one's own; reciprocal meaning is a separate verb form (`reciprocal-mag-ceb`) | *kaugalingon*, *akong kaugalingon* [I] | `preposed-possessives-ceb` | B&Y71 [I]; W72 [I] | |
+| `quantifiers-ceb` | grammar | Tanan (all), daghan (many, much), pipila (a few), gamay (a little), matag and kada (each, every), uban (others), and how they join the noun with nga or -ng | *tanan*, *daghan*, *pipila*, *matag*, *kada* [I] | `numeral-ka-counting`, `linker-nga` | B&Y71 [I] | |
+| `epistemic-basin-tingali-ceb` | grammar | Possibility and likelihood: basin (might, in case), tingali (perhaps), siguro (probably), morag (it seems), and sigurado (sure); the core of hedging before the B2 phrasing work | *basin*, *tingali*, *siguro*, *morag* [I] | `basic-particles-ceb`, `pseudo-verbs-ganahan` | W72 [I] | |
+| `mao-identification-ceb` | grammar | Mao for identification and agreement (that's it, that's the one, so that's why): mao ni, mao na, mao to, dili mao, mao ba, and mao nga as a connector | *mao*, *mao nga* [I] | `ang-nominative-ceb`, `demonstratives-ceb` | T09 [I]; FineWeb-2 rank [V computed] | |
 | `shopping-money-vocab` | vocabulary | Prices, change, discounts, sizes, the peso, haggling at the market and paying by e-wallet | — | `numbers-time`, `three-number-systems-ceb` | CEFR (shared id); [I] | |
 | `travel-transport-vocab` | vocabulary | Jeepney, multicab, habal-habal, tricycle, bus, V-hire, ferries between islands, traffic, the fare and getting off | — | `places-town-vocab` | CEFR (shared id); [I] | |
 | `health-vocab` | vocabulary | Symptoms, the doctor, the pharmacy and the health centre, and saying what hurts | — | `body-vocab` | CEFR (shared id); [I] | |
@@ -322,6 +341,7 @@ for learners who already know Tagalog, whatever their native language.
 | `weather-vocab` | vocabulary | Heat, rain, typhoons, floods and typhoon signals | — | `days-months-seasons` | CEFR (shared id); [I] | |
 | `clothing-vocab` | vocabulary | Clothes and accessories, mostly English and Spanish loans | — | — | CEFR (shared id); [I] | |
 | `spanish-loan-layer-ceb` | vocabulary | Spanish-derived everyday words (household, food, time, religion), their respelling, and their shifted meanings | *pilosopo* [V: KWF 2022 §7.1] | `everyday-vocab` | KWF 2022 §7.1 [V]; W72 [I] | |
+| `religion-and-fiesta-vocab-ceb` | vocabulary | Church and fiesta life: the mass, prayers and novenas, the Santo Niño and patron saints, the barrio fiesta, Sinulog, baptisms and weddings, and the godparent ties (ninong, ninang, kumpare, kumare) that extend kinship | *misa*, *fiesta*, *ninong*, *ninang*, *kumpare* [I] | `family-vocab`, `days-months-seasons` | [I] | |
 | `colloquial-contractions-ceb` | pronunciation | The shortened forms of speech and chat: wa, di, naa, unsay, kinsay, and a pronoun joined to og (kog, mog) | — | `demonstratives-ceb`, `negation-dili-wala-ayaw` | [I]; frequency (judgement) | |
 | `affix-sound-changes-ceb` | pronunciation | What happens when a suffix is added: an unstressed vowel drops, stress moves, and a glottal stop or h appears | *kaon* → *kan-on* [I] | `object-voice-on-gi` | T09 [I] | |
 | `o-u-spelling-rule` | pronunciation | In native words u is written in the first and middle syllables and o in the last; loans keep their vowels; chat spelling varies | *tulón*, *gún-ob* [V: KWF 2022 §7.1] | `vowels-ceb` | KWF 2022 §7.1 [V] | |
@@ -352,7 +372,7 @@ for learners who already know Tagalog, whatever their native language.
 
 **Can do:** `cando.b1.*` in `can-do.md` §1.
 
-- Grammar (17): `voice-selection-ceb`, `accidental-na`, `causative-pa-ceb`, `distributive-mang`, `reciprocal-mag-ceb`, `pag-nominalisation-ceb`, `time-clauses-pag-inig`, `conditionals-kon`, `unta-optative`, `reported-speech-kuno`, `indefinites-bisan`, `reduplication-ceb`, `narrative-forms-ceb`, `mo-mag-contrast`, `discourse-particles-ceb`, `manner-adverbs-ceb`, `ug-og-kon-kun-spelling`.
+- Grammar (18): `voice-selection-ceb`, `accidental-na`, `causative-pa-ceb`, `distributive-mang`, `reciprocal-mag-ceb`, `pag-nominalisation-ceb`, `time-clauses-pag-inig`, `conditionals-kon`, `unta-optative`, `reported-speech-kuno`, `indefinites-bisan`, `reduplication-ceb`, `narrative-forms-ceb`, `mo-mag-contrast`, `discourse-particles-ceb`, `manner-adverbs-ceb`, `ug-og-kon-kun-spelling`, `negative-indefinites-ceb`.
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `cultural-values-vocab-ceb`, `tagalog-cebuano-false-friends`.
 - Pronunciation (2): `nasal-assimilation-ceb`, `intonation-and-particles-ceb`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -363,7 +383,7 @@ for learners who already know Tagalog, whatever their native language.
 | `voice-selection-ceb` | grammar | Choosing among actor, object, location and conveyance voice in connected speech by what is definite and what the talk is about | — | `voice-choice-basic`, `conveyance-voice-i`, `locative-voice-an` | T09 [I] | |
 | `accidental-na` | grammar | Na- and ka- forms for things that happen by accident or without intention: dropped, broken, fell asleep | *nahulog*, *naguba* [I] | `potentive-maka-ma` | T09 [I] | |
 | `causative-pa-ceb` | grammar | Having or letting someone do something: magpa- (get it done), pa- … -on and ipa- | — | `actor-voice-mo-ni-nag`, `object-voice-on-gi` | T09 [I] | |
-| `distributive-mang` | grammar | Mang- and nang- for actions done by several people or repeatedly, including the everyday let's eat | *Mangaon na ta.* [I] | `actor-voice-mo-ni-nag` | W72 [I] | |
+| `distributive-mang` | grammar | Mang- and nang- for actions done by several people or repeatedly, including the everyday let's eat | *mang-* + *kaon* → *mangaon* [I] | `actor-voice-mo-ni-nag` | W72 [I] | |
 | `reciprocal-mag-ceb` | grammar | Mag- and nag- for doing something to each other (fight, talk, meet), and magka- for mutual relations | — | `actor-voice-mo-ni-nag` | T09 [I] | |
 | `pag-nominalisation-ceb` | grammar | Pag- nominalisations used as topics and objects (the cooking, the leaving) | — | `actor-voice-mo-ni-nag` | T09 [I] | |
 | `time-clauses-pag-inig` | grammar | Pag- for when something happened, inig- for when it will happen, with human (after), samtang (while) and sukad (since) | *inig abot nimo* [I] | `kon-if-when`, `pag-nominalisation-ceb` | T09 [I] | |
@@ -374,9 +394,10 @@ for learners who already know Tagalog, whatever their native language.
 | `reduplication-ceb` | grammar | Reduplicated roots for doing something casually or a little (strolling, snacking), for repetition and for diminutives | *lakaw-lakaw* [I] | `actor-voice-mo-ni-nag` | W72 [I] | |
 | `narrative-forms-ceb` | grammar | Combining ni-, nag-, naka- and gi- forms with unya, dayon, kalit and pagkahuman to tell a story | — | `past-time-reference-ceb`, `potentive-maka-ma` | T09 [I] | |
 | `mo-mag-contrast` | grammar | Roots that take both mo- and mag- with a change of meaning or duration, and roots that take only one | — | `actor-voice-mo-ni-nag`, `ongoing-habitual-ga` | T09 [I]; W72 [I] | |
-| `discourse-particles-ceb` | grammar | Particles that soften, insist, wonder, mark surprise and agree: man, diay, gyud (jud), kaha, baya, bitaw, lagi, gani | *Ikaw diay!* [I] | `basic-particles-ceb`, `enclitic-order-ceb` | B&Y71 [I]; frequency (judgement) | |
+| `discourse-particles-ceb` | grammar | Particles that soften, insist, wonder, mark surprise and agree: man, diay, gyud (jud), kaha, baya, bitaw, lagi, gani | *man*, *diay*, *gyud*, *kaha* [I] | `basic-particles-ceb`, `enclitic-order-ceb` | B&Y71 [I]; frequency (judgement) | |
 | `manner-adverbs-ceb` | grammar | Manner with an adjective plus nga before the verb, and reduplicated forms such as slowly and quickly | *hinay-hinay* [I] | `adjectives-ceb` | B&Y71 [I] | |
 | `ug-og-kon-kun-spelling` | grammar | The standard spelling separates og (the marker) from ug (and), and kon (if) from kun (or); everyday writing mixes them | *Kapin kun kulang* 'more or less' [V: KWF 2022 §15] | `og-indefinite-marker`, `kon-if-when` | KWF 2022 §14–15 [V] | |
+| `negative-indefinites-ceb` | grammar | Nobody, nothing, nowhere and never: walay (bisan) kinsa, walay (bisan) unsa, dili gyud and wala gyud, and how the scope of dili and wala changes with na, pa and gyud | *walay bisan kinsa*, *wala gyud* [I] | `indefinites-bisan`, `na-pa-nuances-ceb` | B&Y71 [I] | |
 | `work-and-study-vocab` | vocabulary | Office, BPO and IT Park work, school levels, exams and enrolment, largely in Bislish | — | `jobs-vocab` | CEFR (shared id); [I] | |
 | `technology-internet-vocab` | vocabulary | Phones, load, data, apps, social media and the Bislish verbs built on them | — | `bislish-verbs` | CEFR (shared id); [I] | |
 | `housing-vocab` | vocabulary | Renting, the boarding house and condo, utilities, the barangay and neighbours | — | `home-vocab` | CEFR (shared id); [I] | |
@@ -417,7 +438,7 @@ for learners who already know Tagalog, whatever their native language.
 
 **Can do:** `cando.b2.*` in `can-do.md` §1.
 
-- Grammar (8): `benefactive-voice-ceb`, `instrumental-ipang-ceb`, `stacked-affixes-ceb`, `counterfactuals-ceb`, `formal-connectors-ceb`, `nominalised-predicates-ceb`, `agentless-object-voice-ceb`, `tense-mood-nuance-ceb`.
+- Grammar (9): `benefactive-voice-ceb`, `instrumental-ipang-ceb`, `stacked-affixes-ceb`, `counterfactuals-ceb`, `formal-connectors-ceb`, `nominalised-predicates-ceb`, `agentless-object-voice-ceb`, `tense-mood-nuance-ceb`, `ellipsis-and-reference-ceb`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (1): `connected-speech-reductions`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -433,6 +454,7 @@ for learners who already know Tagalog, whatever their native language.
 | `nominalised-predicates-ceb` | grammar | Clefts and nominalised verbs for focus and contrast in argument (what he did was …) | — | `pag-nominalisation-ceb`, `ang-clefts-ceb` | T09 [I] | |
 | `agentless-object-voice-ceb` | grammar | Gi- verbs with no actor as Cebuano's equivalent of the passive in news reports and notices | *gipadakop* [V: Superbalita Cebu headline, 8 Dec 2026] | `voice-selection-ceb` | T09 [I] | |
 | `tense-mood-nuance-ceb` | grammar | Mo- forms for the hypothetical and habitual, hapit for nearly, and the not-yet-real forms in polite requests | — | `narrative-forms-ceb` | T09 [I] | |
+| `ellipsis-and-reference-ceb` | grammar | Following and building reference across sentences: dropping a known topic or actor, kini, kana and kadto pointing back, siya for he and she alike and how speakers disambiguate, and mao for resuming what was said | *kini*, *kana*, *kadto*, *siya*, *mao* [I] | `enclitic-order-ceb`, `mao-identification-ceb`, `voice-selection-ceb` | T09 [I] | |
 | `news-and-media-vocab` | vocabulary | Broadcast and tabloid news vocabulary: balita, arrests, injuries, deaths and investigations | — | `formal-register` | CEFR (shared id); [I] | |
 | `society-politics-vocab` | vocabulary | Government, elections, the barangay, the province and the Capitol, courts, and social issues | — | `news-and-media-vocab` | CEFR (shared id); [I] | |
 | `business-and-economy-vocab` | vocabulary | Prices, inflation, jobs, tourism, overseas work and remittances, mostly in Bislish | — | `shopping-money-vocab` | CEFR (shared id); [I] | |
@@ -823,6 +845,12 @@ adding a second Philippine language, and Tagalog speakers moving to Cebu or Dava
   https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support.
 - **FLEURS `ceb_ph`** transcripts (Hugging Face `google/fleurs`), counted today.
 
+**Checked 9 December 2026 (session 8 revision):**
+- **FineWeb-2 `ceb_Latn` test split** (`HuggingFaceFW/fineweb-2`, file
+  `data/ceb_Latn/test/000_00000.parquet`, 2,891,938 bytes): 2,017 documents, 1,135,183 word
+  tokens; *mao* ranks in the top 20 word forms [V computed]. Details and the licence check are
+  in `docs/curriculum/notes/ceb.md` §4.
+
 **From knowledge, not checked in this session [I]:**
 - Wolff, J. U. (1972). *A Dictionary of Cebuano Visayan.* Ithaca: Cornell University
   Southeast Asia Program; Manila: Linguistic Society of the Philippines.
@@ -853,7 +881,7 @@ One fenced `concepts` block per level, in the seven-field format of `can-do.md` 
 are the Cebuano bundle loaded by language code (`ceb`); they are not appended to the French
 `ConceptTaxonomy.swift`.
 
-### A1 (53 concepts)
+### A1 (54 concepts)
 
 ```concepts
 predicate-initial-ceb | Predicate-first sentences | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | The predicate (a noun, adjective or verb) comes first and the ang-phrase it is about follows; there is no verb to be
@@ -879,6 +907,7 @@ question-words-ceb | Question words and the three wheres | grammar | A1 | predic
 basic-particles-ceb | Na, pa, lang, pud | grammar | A1 | enclitic-position-ceb | cando.a1.grammar, cando.a1.listening | The first particles: na (already, now), pa (still, yet, more), lang or ra (only, just) and pud, sad or usab (also)
 imperatives-ceb | Commands, let's and palihug | grammar | A1 | actor-voice-mo-ni-nag, inclusive-exclusive-we-ceb | cando.a1.grammar, cando.a1.interaction | Commands with the bare root and ka or mo, let's with ta, dali for come on, and palihug for please
 numeral-ka-counting | Counting with ka | grammar | A1 | numbers-time | cando.a1.grammar, cando.a1.mediation | A native number joins a counted noun with ka (two people, three days); prices and clock times often use other number systems
+spatial-nouns-motion-ceb | Position and motion words | grammar | A1 | sa-marker-ceb, demonstratives-ceb | cando.a1.grammar, cando.a1.speaking | Position words used as nouns after sa (on top of, under, inside, outside, in front of, behind, beside) and the motion words adto, anhi, gikan, ngadto and padulong
 everyday-vocab | Everyday words | vocabulary | A1 | - | cando.a1.vocabulary | Core high-frequency words for people, objects and daily life, including the English words natives use for them
 numbers-time | Numbers and time | vocabulary | A1 | - | cando.a1.vocabulary, cando.a1.listening | Native Cebuano numbers, how to say a price and a date, and telling the time
 family-vocab | Family | vocabulary | A1 | - | cando.a1.vocabulary | Family members and kin terms, with the words for older and younger sibling and the in-law terms
@@ -911,7 +940,7 @@ kinship-address-terms-ceb | Nong, Nang, Day, Dong | register | A1 | family-vocab
 bislish-everyday-register | Bislish is normal | register | A1 | predicate-initial-ceb | cando.a1.listening, cando.a1.vocabulary | Everyday speech mixes English words (and, especially in Mindanao, some Tagalog words) into Cebuano sentences; the learner may use the English nouns natives use, and pure Cebuano is never wrong
 ```
 
-### A2 (42 concepts)
+### A2 (47 concepts)
 
 ```concepts
 object-voice-on-gi | Object voice: -on and gi- | grammar | A2 | actor-voice-mo-ni-nag, genitive-pronouns-ceb | cando.a2.grammar, cando.a2.speaking | The object as topic: -on for an action not yet done, gi- for one done, gina- for one under way, with the actor in the genitive
@@ -935,6 +964,10 @@ para-aron-purpose | Para and aron | grammar | A2 | sa-marker-ceb | cando.a2.gram
 tag-questions-ceb | Di ba, no, sa | grammar | A2 | yes-no-questions-ceb | cando.a2.grammar, cando.a2.interaction | Sentence-final tags and softeners: di ba (right?), no, ha, and sa (first, for now)
 bislish-verbs | English words in Cebuano grammar | grammar | A2 | actor-voice-mo-ni-nag, object-voice-on-gi, bislish-everyday-register | cando.a2.grammar, cando.a2.online | How natives turn English roots into Cebuano verbs with affixes and attach English adjectives with nga
 ordinal-distributive-ceb | Ordinals and distributives | grammar | A2 | numeral-ka-counting | cando.a2.grammar | Ika- ordinals and una, tag- for each (tagpila, tag-usa), and tinagsa for one by one
+reflexive-kaugalingon-ceb | Kaugalingon (self, own) | grammar | A2 | preposed-possessives-ceb | cando.a2.grammar | Kaugalingon with a genitive or preposed possessive for reflexive and emphatic self and for one's own; reciprocal meaning is a verb form (reciprocal-mag-ceb)
+quantifiers-ceb | Quantifiers | grammar | A2 | numeral-ka-counting, linker-nga | cando.a2.grammar, cando.a2.vocabulary | Tanan, daghan, pipila, gamay, matag, kada and uban, and how they join the noun with nga or -ng
+epistemic-basin-tingali-ceb | Basin, tingali, siguro | grammar | A2 | basic-particles-ceb, pseudo-verbs-ganahan | cando.a2.grammar, cando.a2.speaking | Possibility and likelihood with basin, tingali, siguro, morag and sigurado; the core of hedging before the B2 phrasing work
+mao-identification-ceb | Mao (that's it, the one) | grammar | A2 | ang-nominative-ceb, demonstratives-ceb | cando.a2.grammar, cando.a2.interaction | Mao for identification and agreement (mao ni, mao na, mao to, dili mao, mao ba) and mao nga as a connector
 shopping-money-vocab | Shopping and money | vocabulary | A2 | numbers-time, three-number-systems-ceb | cando.a2.vocabulary | Prices, change, discounts, sizes, the peso, haggling at the market and paying by e-wallet
 travel-transport-vocab | Travel and transport | vocabulary | A2 | places-town-vocab | cando.a2.vocabulary | Jeepney, multicab, habal-habal, tricycle, bus, V-hire, ferries between islands, traffic, the fare and getting off
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary | Symptoms, the doctor, the pharmacy and the health centre, and saying what hurts
@@ -946,6 +979,7 @@ nature-and-animals-vocab | Nature and animals | vocabulary | A2 | weather-vocab 
 weather-vocab | Weather | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary | Heat, rain, typhoons, floods and typhoon signals
 clothing-vocab | Clothing | vocabulary | A2 | - | cando.a2.vocabulary | Clothes and accessories, mostly English and Spanish loans
 spanish-loan-layer-ceb | The Spanish loan layer | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary, cando.a2.reading | Spanish-derived everyday words (household, food, time, religion), their respelling, and their shifted meanings
+religion-and-fiesta-vocab-ceb | Church, fiesta and godparents | vocabulary | A2 | family-vocab, days-months-seasons | cando.a2.vocabulary, cando.a2.reading | Mass, prayers and novenas, the Santo Niño and patron saints, the barrio fiesta and Sinulog, baptisms and weddings, and the godparent ties (ninong, ninang, kumpare, kumare)
 colloquial-contractions-ceb | Spoken short forms | pronunciation | A2 | demonstratives-ceb, negation-dili-wala-ayaw | cando.a2.phonology, cando.a2.listening | The shortened forms of speech and chat: wa, di, naa, unsay, kinsay, and a pronoun joined to og (kog, mog)
 affix-sound-changes-ceb | Sound changes with suffixes | pronunciation | A2 | object-voice-on-gi | cando.a2.phonology | What happens when a suffix is added: an unstressed vowel drops, stress moves, and a glottal stop or h appears
 o-u-spelling-rule | Writing o and u | pronunciation | A2 | vowels-ceb | cando.a2.phonology, cando.a2.writing | In native words u is written in the first and middle syllables and o in the last; loans keep their vowels; chat spelling varies
@@ -958,7 +992,7 @@ polite-requests | Polite requests | register | A2 | imperatives-ceb, respect-wit
 informal-messages | Informal messages and chat | register | A2 | greetings-politeness, colloquial-contractions-ceb | cando.a2.writing, cando.a2.online | How chats open and close, Bislish texting, and the spellings natives use online (jud, kaau, sad)
 ```
 
-### B1 (40 concepts)
+### B1 (41 concepts)
 
 ```concepts
 voice-selection-ceb | Choosing the verb's voice | grammar | B1 | voice-choice-basic, conveyance-voice-i, locative-voice-an | cando.b1.grammar, cando.b1.speaking | Choosing among actor, object, location and conveyance voice in connected speech by what is definite and what the talk is about
@@ -978,6 +1012,7 @@ mo-mag-contrast | Mo- vs mag- | grammar | B1 | actor-voice-mo-ni-nag, ongoing-ha
 discourse-particles-ceb | Man, diay, gyud, kaha, baya, bitaw | grammar | B1 | basic-particles-ceb, enclitic-order-ceb | cando.b1.grammar, cando.b1.listening | Particles that soften, insist, wonder, mark surprise and agree: man, diay, gyud (jud), kaha, baya, bitaw, lagi, gani
 manner-adverbs-ceb | Manner | grammar | B1 | adjectives-ceb | cando.b1.grammar | Manner with an adjective plus nga before the verb, and reduplicated forms such as slowly and quickly
 ug-og-kon-kun-spelling | Ug vs og, kon vs kun | grammar | B1 | og-indefinite-marker, kon-if-when | cando.b1.grammar, cando.b1.writing | The standard spelling separates og (the marker) from ug (and), and kon (if) from kun (or); everyday writing mixes them
+negative-indefinites-ceb | Nobody, nothing, never | grammar | B1 | indefinites-bisan, na-pa-nuances-ceb | cando.b1.grammar | Walay (bisan) kinsa, walay (bisan) unsa, dili gyud and wala gyud, and how the scope of dili and wala changes with na, pa and gyud
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary | Office, BPO and IT Park work, school levels, exams and enrolment, largely in Bislish
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | bislish-verbs | cando.b1.vocabulary | Phones, load, data, apps, social media and the Bislish verbs built on them
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | Renting, the boarding house and condo, utilities, the barangay and neighbours
@@ -1003,7 +1038,7 @@ indirect-refusals-ceb | Indirect refusals and ulaw | register | B1 | polite-requ
 bislish-register-choice | When to mix and when not to | register | B1 | bislish-everyday-register, formal-register | cando.b1.speaking, cando.b1.writing | Where heavy Bislish fits (friends, vlogs, offices, Cebu City malls) and where fuller Cebuano is expected (radio, church, elders in the province, formal writing)
 ```
 
-### B2 (27 concepts)
+### B2 (28 concepts)
 
 ```concepts
 benefactive-voice-ceb | Benefactive voice | grammar | B2 | voice-selection-ceb | cando.b2.grammar | The person something is done for as topic with i- and gi- (cook for, buy for)
@@ -1014,6 +1049,7 @@ formal-connectors-ceb | Formal connectors | grammar | B2 | cause-and-consequence
 nominalised-predicates-ceb | Nominalised predicates and contrast | grammar | B2 | pag-nominalisation-ceb, ang-clefts-ceb | cando.b2.grammar, cando.b2.speaking | Clefts and nominalised verbs for focus and contrast in argument (what he did was …)
 agentless-object-voice-ceb | Leaving the actor out | grammar | B2 | voice-selection-ceb | cando.b2.grammar, cando.b2.reading | Gi- verbs with no actor as Cebuano's equivalent of the passive in news reports and notices
 tense-mood-nuance-ceb | Mood beyond time | grammar | B2 | narrative-forms-ceb | cando.b2.grammar | Mo- forms for the hypothetical and habitual, hapit for nearly, and the not-yet-real forms in polite requests
+ellipsis-and-reference-ceb | Ellipsis and reference | grammar | B2 | enclitic-order-ceb, mao-identification-ceb, voice-selection-ceb | cando.b2.grammar, cando.b2.listening | Dropping a known topic or actor, kini, kana and kadto pointing back, siya for he and she alike and how speakers disambiguate, and mao for resuming what was said
 news-and-media-vocab | News and media | vocabulary | B2 | formal-register | cando.b2.vocabulary, cando.b2.reading | Broadcast and tabloid news vocabulary: balita, arrests, injuries, deaths and investigations
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary | Government, elections, the barangay, the province and the Capitol, courts, and social issues
 business-and-economy-vocab | Business and economy | vocabulary | B2 | shopping-money-vocab | cando.b2.vocabulary | Prices, inflation, jobs, tourism, overseas work and remittances, mostly in Bislish

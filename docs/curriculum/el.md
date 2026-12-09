@@ -6,6 +6,23 @@ code. It follows the structure in `can-do.md` §3 and is the Greek bundle that
 label** (owner, 8 December 2026; `redesign-pass3-notes.md`, "Non-Latin languages added"). The
 readiness brief is `docs/languages/el.md`.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the per-concept teaching notes are in
+`notes/el.md`. **Added 20 concepts** (no id renamed or removed, no concept re-levelled):
+- A1: `vocative-case` (G2), `place-adverbs-and-motion` (G15).
+- A2: `strong-pronoun-forms` (G3), `impersonal-verbs` (G12), `tag-questions-and-echoes` (G10),
+  `large-numbers-and-fractions` (G14), `irregular-aorists` (G6), `s-voicing-and-double-letters`
+  (P3), `festivals-and-orthodox-calendar-vocab` (V4).
+- B1: `reflexive-eaftos` (G3), `paired-conjunctions` (G17), `mipos-and-fear-clauses` (G10, G23),
+  `modal-past-and-conditional` (G12), `equality-and-absolute-superlative` (G13),
+  `result-clauses-oste` (G18), `word-order-and-focus` (G25), `expressive-suffixes-and-repetition`
+  (G26), `swearing-recognition-basics` (R4, recognition only).
+- B2: `complementiser-choice` (G20), `causative-and-reciprocal` (G22).
+- **Prerequisites added:** `vocative-case` to `address-and-name-days`; `swearing-recognition-basics`
+  to `strong-language-awareness`. **Re-described:** `time-expressions` (adds frequency adverbs),
+  `perfect-tenses` (adds the future perfect, recognition). Counts updated: 240 concepts, 220
+  counted for level-up. All Greek forms added are morpheme or function-word labels [I].
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Modern Greek (*Κοινή Νεοελληνική*) as spoken and
   written in Greece today, with Athenian standard pronunciation [I].
@@ -63,13 +80,13 @@ Concepts per level and category, as counted by `validate.py`.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 36 | 18 | 15 | 11 | 3 | 3 | 86 |
-| Vocabulary | 16 | 9 | 6 | 6 | 5 | 2 | 44 |
-| Pronunciation | 8 | 3 | 2 | 2 | 2 | 2 | 19 |
+| Grammar | 38 | 23 | 22 | 13 | 3 | 3 | 102 |
+| Vocabulary | 16 | 10 | 7 | 6 | 5 | 2 | 46 |
+| Pronunciation | 8 | 4 | 2 | 2 | 2 | 2 | 20 |
 | Phrasing | 6 | 6 | 12 | 10 | 9 | 7 | 50 |
-| Register | 3 | 3 | 3 | 3 | 6 | 3 | 21 |
-| **All concepts** | 69 | 39 | 38 | 32 | 25 | 17 | 220 |
-| **Counted for level-up** (pronunciation excluded, D8) | 61 | 36 | 36 | 30 | 23 | 15 | 201 |
+| Register | 3 | 3 | 4 | 3 | 6 | 3 | 22 |
+| **All concepts** | 71 | 46 | 47 | 34 | 25 | 17 | 240 |
+| **Counted for level-up** (pronunciation excluded, D8) | 63 | 42 | 45 | 32 | 23 | 15 | 220 |
 | of which **script track** (`script-…`) | 14 | 0 | 0 | 0 | 0 | 0 | 14 |
 | **Okiri receptive target, cumulative lemmas** (as French D5) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ | |
 
@@ -78,7 +95,7 @@ Concepts per level and category, as counted by `validate.py`.
 | **In one line** | Reads Greek aloud; gets through predictable exchanges with the present, να-clauses and past chunks | Handles routine tasks; tells what happened, choosing the stem for aspect; the genitive and clitic pairs | Independent on familiar topics: passive past and future, conditionals, reported speech | Reads the news: learned forms, participles and prepositions | Follows fast colloquial speech, slang and regional colour; writes in the formal styles | Controls style and connotation; reads older and learned texts |
 | **Feed media the learner can follow** | Learner-directed Greek, slow, with accent-marked captions and native-language subtitles | Slow, clear learner series, street interviews with subtitles, children's programmes | Standard speech at moderate speed: explainers, vlogs, cooking and travel | Normal-speed news, talk shows, most films and series | Fast colloquial speech, comedy, rap, regional and Cypriot speech with subtitles | Anything, including older films and literary readings |
 
-**Total:** 220 concepts: grammar 86, vocabulary 44, pronunciation 19, phrasing 50, register 21; 201 count for level-up. Nothing is authored yet.
+**Total:** 240 concepts: grammar 102, vocabulary 46, pronunciation 20, phrasing 50, register 22; 220 count for level-up. Nothing is authored yet.
 
 **Why the shape differs from French.** A1 is the largest band because it carries the script
 track (14 concepts) and because Greek needs aspect-free chunks for the past and the future in
@@ -104,9 +121,9 @@ call); the can-dos are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (69):** 14 in the script track (next subsection) and 55 here.
+**Concepts (71):** 14 in the script track (next subsection) and 57 here.
 
-- Grammar (23): `articles-and-gender`, `noun-endings-nominative`, `nominative-accusative`, `plural-forms`, `personal-pronouns-and-pro-drop`, `present-tense-conjugations`, `eimai-and-echo`, `middle-verbs-frequent`, `negation-den`, `questions-and-question-words`, `na-clauses-no-infinitive`, `future-tha-basic`, `adjective-agreement`, `weak-possessive-pronouns`, `weak-object-pronouns`, `prepositions-basic`, `past-chunks`, `there-is-and-there-are`, `conjunctions-basic`, `numbers-gender-agreement`, `imperative-chunks`, `demonstratives`, `m-aresei-construction`.
+- Grammar (25): `articles-and-gender`, `noun-endings-nominative`, `nominative-accusative`, `plural-forms`, `personal-pronouns-and-pro-drop`, `present-tense-conjugations`, `eimai-and-echo`, `middle-verbs-frequent`, `negation-den`, `questions-and-question-words`, `na-clauses-no-infinitive`, `future-tha-basic`, `adjective-agreement`, `weak-possessive-pronouns`, `weak-object-pronouns`, `prepositions-basic`, `past-chunks`, `there-is-and-there-are`, `conjunctions-basic`, `numbers-gender-agreement`, `imperative-chunks`, `demonstratives`, `m-aresei-construction`, `vocative-case`, `place-adverbs-and-motion`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
 - Pronunciation (8): `five-vowels`, `stress-and-accent`, `fricatives`, `voiced-stops-from-digraphs`, `palatals-and-consonantal-i`, `tapped-r`, `alphabet-and-spelling-aloud`, `question-intonation`.
 - Phrasing (6): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`, `short-reactions`.
@@ -137,6 +154,8 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `imperative-chunks` | grammar | The most frequent commands and requests (come, tell me, wait, give me, look) in the singular and plural forms, as fixed units | `present-tense-conjugations` | CGL A1 [I]; chunk-first *(judgement)* |
 | `demonstratives` | grammar | αυτός and εκείνος, used with the article before the noun | `adjective-agreement` | HMP [I] |
 | `m-aresei-construction` | grammar | Liking with the person in the short genitive pronoun and the thing liked as subject; singular versus plural thing | `weak-possessive-pronouns` | HMP [I] |
+| `vocative-case` | grammar | Calling or addressing someone by name or title: masculine nouns drop the final -ς (-ας to -α, -ης to -η) and -ος becomes -ε, or -ο in many first names; other nouns keep the nominative; no article | `noun-endings-nominative` | HMP [I]; TRI [I] |
+| `place-adverbs-and-motion` | grammar | Place adverbs joined to σε or από (inside, on, under, behind, next to, in front of, near, opposite) and the motion verbs for go, come, leave and get back, with σε for to and από for from | `prepositions-basic`, `present-tense-conjugations` | HMP [I]; CGL A1 [I] |
 | `everyday-vocab` | vocabulary | Core words for people, things and daily life, each noun with its article and each word with its accent | `articles-and-gender` | CGL A1 [I]; FW [V list exists] |
 | `numbers-time` | vocabulary | Numbers, prices in euros, phone numbers, the clock and the 24-hour time of timetables | `numbers-gender-agreement` | CGL A1 [I] |
 | `family-vocab` | vocabulary | Family members, including the grandparents and godparents who matter in everyday life | `articles-and-gender` | CEFR; [I] |
@@ -251,10 +270,10 @@ maps should use one convention (see judgement call 11).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (39)**
-- Grammar (18): `two-stems-aspect`, `aorist-past`, `imperfect-past`, `perfective-future-and-na`, `mi-negation`, `genitive-case`, `indirect-object-pronouns`, `imperative-full`, `comparatives`, `adverbs-from-adjectives`, `relative-pou`, `basic-subordination`, `middle-passive-present`, `possessive-dikos`, `time-expressions`, `dates-and-ordinals`, `quantifiers`, `final-n-rule`.
-- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `everyday-diminutives`.
-- Pronunciation (3): `nasal-sandhi-and-linking`, `consonant-clusters`, `intonation-patterns`.
+**Concepts (46)**
+- Grammar (23): `two-stems-aspect`, `aorist-past`, `imperfect-past`, `perfective-future-and-na`, `mi-negation`, `genitive-case`, `indirect-object-pronouns`, `imperative-full`, `comparatives`, `adverbs-from-adjectives`, `relative-pou`, `basic-subordination`, `middle-passive-present`, `possessive-dikos`, `time-expressions`, `dates-and-ordinals`, `quantifiers`, `final-n-rule`, `strong-pronoun-forms`, `impersonal-verbs`, `tag-questions-and-echoes`, `large-numbers-and-fractions`, `irregular-aorists`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `everyday-diminutives`, `festivals-and-orthodox-calendar-vocab`.
+- Pronunciation (4): `nasal-sandhi-and-linking`, `consonant-clusters`, `intonation-patterns`, `s-voicing-and-double-letters`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (3): `polite-requests`, `informal-messages`, `address-and-name-days`.
 
@@ -274,10 +293,15 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `basic-subordination` | grammar | Clauses with ότι or πως (that), αν (if), όταν (when) and επειδή (because) | `conjunctions-basic` | HMP [I] |
 | `middle-passive-present` | grammar | -ομαι and -άμαι verbs in the present: passive, reflexive, reciprocal and verbs with only this form | `middle-verbs-frequent` | HMP [I] |
 | `possessive-dikos` | grammar | Emphatic and stand-alone possession, "mine" and "my own" | `weak-possessive-pronouns`, `adjective-agreement` | HMP [I] |
-| `time-expressions` | grammar | Before and after, in two days, for and since with εδώ και, clock times with σε and the article, parts of the day | `prepositions-basic`, `genitive-case` | CGL A2 [I] |
+| `time-expressions` | grammar | Before and after, in two days, for and since with εδώ και, clock times with σε and the article, parts of the day, and how often with the frequency adverbs (always, usually, often, sometimes, never) | `prepositions-basic`, `genitive-case` | CGL A2 [I] |
 | `dates-and-ordinals` | grammar | Ordinal numbers, dates with the article and the month in the genitive, years | `numbers-gender-agreement`, `adjective-agreement` | CGL A2 [I] |
 | `quantifiers` | grammar | κάθε, όλος, κάποιος, κανένας, πολύς and λίγος with their agreement | `adjective-agreement` | HMP [I] |
 | `final-n-rule` | grammar | When the final -ν of the article and of δεν and μην is kept (before vowels and certain consonants) and when it drops | `nominative-accusative`, `script-consonant-digraphs` | TRI [I] |
+| `strong-pronoun-forms` | grammar | The full pronoun forms (εμένα, εσένα, αυτόν and the rest) after prepositions, for emphasis and contrast, alone as one-word answers, and doubled with the short form | `personal-pronouns-and-pro-drop`, `weak-object-pronouns`, `prepositions-basic` | HMP [I] |
+| `impersonal-verbs` | grammar | πρέπει, χρειάζεται, αξίζει, γίνεται, φαίνεται and πειράζει stay in the third person singular and take a να-clause whose verb carries the person | `na-clauses-no-infinitive` | HMP [I] |
+| `tag-questions-and-echoes` | grammar | Turning a statement into a check with a short tag (έτσι, ε, ναι, δεν, σωστά as labels) and a rise, and echo questions that repeat part of what was said | `questions-and-question-words`, `negation-den` | HMP [I]; *(judgement)* |
+| `large-numbers-and-fractions` | grammar | The hundreds from 200 to 900 and χίλιοι agree in gender; χιλιάδες is a feminine noun; μισός, fractions, per cent with τοις εκατό, and prices, years and populations read aloud | `numbers-gender-agreement`, `plural-forms` | TRI [I] |
+| `irregular-aorists` | grammar | The high-frequency verbs whose perfective stem cannot be predicted (said, came, saw, found, went, ate, drank, went in, went out, went up), learnt as stem pairs with their θα and να forms | `aorist-past` | HMP [I]; FW [I: these forms are frequent in subtitles] |
 | `shopping-money-vocab` | vocabulary | Shops, open-air markets, quantities, prices and card payment | `everyday-transactions` | CEFR |
 | `travel-transport-vocab` | vocabulary | Buses, the metro, ferries and islands, tickets, timetables and announcements | `prepositions-basic` | CEFR |
 | `health-vocab` | vocabulary | Illness, symptoms, the doctor and the pharmacy | `body-vocab` | CEFR |
@@ -287,9 +311,11 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `feelings-vocab` | vocabulary | Feelings and moods, many with middle-voice verbs | `middle-passive-present` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Sea, mountains, islands, plants and animals | `plural-forms` | CEFR |
 | `everyday-diminutives` | vocabulary | The small and friendly forms in -άκι, -ούλα and others, heard all day for coffee, a little, children and friends, and that most are neuter | `articles-and-gender` | HMP [I]; frequency-first *(judgement)* |
+| `festivals-and-orthodox-calendar-vocab` | vocabulary | Easter and Holy Week, Lent and fasting food, Christmas and New Year customs, village festivals, saints' days and the wish said at each, and the wedding and baptism roles of koumbaros and godparent | `family-vocab`, `greetings-politeness` | [I]; culture-bound vocabulary *(judgement)* |
 | `nasal-sandhi-and-linking` | pronunciation | The final -ν of an article joining the next word (voicing p, t, k after it), and vowel elision between words | `voiced-stops-from-digraphs`, `final-n-rule` | ARV [I] |
 | `consonant-clusters` | pronunciation | Clusters at the start of words said without inserted vowels | `fricatives` | ARV [I] |
 | `intonation-patterns` | pronunciation | Statement fall, the question rise-fall, continuation in lists, and echo questions | `question-intonation` | ARV [I] |
+| `s-voicing-and-double-letters` | pronunciation | σ said as z before voiced consonants (σμ, σβ, σγ, σδ as labels), double consonant letters said as one in standard speech (long in Cypriot), and the -ν linking kept apart from it | `fricatives`, `consonant-clusters` | ARV [I] |
 | `everyday-connectors` | phrasing | και, αλλά, γιατί, επειδή, μετά, μετά από and λοιπόν to join simple sentences | `basic-subordination` | CEFR |
 | `invitations-and-arrangements` | phrasing | Inviting, accepting, declining with a reason, suggesting a time and place | `perfective-future-and-na`, `time-expressions` | CEFR |
 | `online-transactions` | phrasing | Booking, ordering delivery and ferries online, and reading the confirmation messages | `simple-online-posts`, `everyday-transactions` | CEFR |
@@ -298,7 +324,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `telling-what-you-did` | phrasing | A short series of past events about a weekend, a trip or work, choosing the simple or continuous past for each | `aorist-past`, `imperfect-past`, `everyday-connectors` | CEFR; CGL A2 [I] |
 | `polite-requests` | register | Requests softened with θα ήθελα, μπορείτε να and παρακαλώ, and the polite plural throughout | `imperative-full`, `esy-vs-eseis` | CEFR |
 | `informal-messages` | register | Chats with friends: εσύ, short forms, common abbreviations and emoji conventions | `esy-vs-eseis`, `simple-online-posts` | CEFR |
-| `address-and-name-days` | register | κύριε and κυρία with the first name, nicknames and short forms of names, and the name-day wishes that matter as much as birthdays | `esy-vs-eseis`, `greetings-politeness` | [I] |
+| `address-and-name-days` | register | κύριε and κυρία with the first name, nicknames and short forms of names, and the name-day wishes that matter as much as birthdays | `esy-vs-eseis`, `greetings-politeness`, `vocative-case` | [I] |
 
 **Placement.** A2 is the aspect band: two stems per verb, the simple and continuous past, the
 perfective future and να, and μην. The genitive is A2 (CGL places it around A2 as I understand
@@ -310,18 +336,18 @@ part of everyday politeness.
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (38)**
-- Grammar (15): `passive-aorist-and-future`, `verb-stem-classes`, `perfect-tenses`, `conditionals`, `na-clauses-extended`, `reported-speech`, `relative-o-opoios`, `gerund-ontas`, `participle-menos`, `indefinite-negative-pronouns`, `irregular-nouns`, `irregular-adjectives`, `clitic-doubling-and-topics`, `connectors-with-na`, `time-and-concession-clauses`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `learned-word-families`.
+**Concepts (47)**
+- Grammar (22): `passive-aorist-and-future`, `verb-stem-classes`, `perfect-tenses`, `conditionals`, `na-clauses-extended`, `reported-speech`, `relative-o-opoios`, `gerund-ontas`, `participle-menos`, `indefinite-negative-pronouns`, `irregular-nouns`, `irregular-adjectives`, `clitic-doubling-and-topics`, `connectors-with-na`, `time-and-concession-clauses`, `reflexive-eaftos`, `paired-conjunctions`, `mipos-and-fear-clauses`, `modal-past-and-conditional`, `equality-and-absolute-superlative`, `result-clauses-oste`, `word-order-and-focus`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `learned-word-families`, `expressive-suffixes-and-repetition`.
 - Pronunciation (2): `fast-speech-elision`, `rhythm-and-sentence-stress`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
-- Register (3): `formal-register`, `spoken-vs-written-greek`, `greeklish-recognition`.
+- Register (4): `formal-register`, `spoken-vs-written-greek`, `greeklish-recognition`, `swearing-recognition-basics`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
 | `passive-aorist-and-future` | grammar | The -θηκα past and the θα plus -θώ future of middle and passive verbs | `middle-passive-present`, `aorist-past` | HMP [I]; CGL B1 [I] |
 | `verb-stem-classes` | grammar | The regular patterns linking present and perfective stems (-ώνω, -ίζω, -εύω, -άζω and others), to predict new verbs' past and future | `aorist-past` | TRI [I] |
-| `perfect-tenses` | grammar | έχω and είχα with the invariable perfective form; less used than in English, the simple past usually does the job | `aorist-past` | HMP [I] |
+| `perfect-tenses` | grammar | έχω and είχα with the invariable perfective form; less used than in English, the simple past usually does the job; the future perfect with θα έχω for recognition | `aorist-past` | HMP [I] |
 | `conditionals` | grammar | Real conditions with αν; unreal present and past with θα plus the continuous past or past perfect | `perfective-future-and-na`, `imperfect-past` | HMP [I] |
 | `na-clauses-extended` | grammar | Purpose with για να, wishes and blessings with να, indirect commands, and ας for "let's" and "let him" | `mi-negation` | HMP [I] |
 | `reported-speech` | grammar | ότι and πως for statements, αν for yes/no questions, να for requests; tenses kept | `basic-subordination`, `na-clauses-extended` | CGL B1 [I] |
@@ -334,12 +360,20 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `clitic-doubling-and-topics` | grammar | A fronted object repeated by a pronoun, frequent in speech, and other topic-first orders | `indirect-object-pronouns` | HMP [I] |
 | `connectors-with-na` | grammar | πριν να, χωρίς να, μέχρι να, αντί να and the aspect each takes | `na-clauses-extended` | HMP [I] |
 | `time-and-concession-clauses` | grammar | μόλις, ενώ, αφού, καθώς, αν και and παρόλο που | `basic-subordination` | HMP [I] |
+| `reflexive-eaftos` | grammar | ο εαυτός plus a short possessive for myself, yourself and so on, its masculine form for every speaker, and the middle voice as the usual way to say an action done to oneself | `weak-possessive-pronouns`, `middle-passive-present` | HMP [I] |
+| `paired-conjunctions` | grammar | και…και, ούτε…ούτε (with δεν), είτε…είτε, ή…ή, όχι μόνο…αλλά και, and ούτε καν for not even | `conjunctions-basic`, `negation-den` | HMP [I] |
+| `mipos-and-fear-clauses` | grammar | μήπως to make a question or offer tentative (by any chance) and to voice a worry, and fear clauses with μήπως or μην after verbs of fearing | `mi-negation`, `questions-and-question-words` | HMP [I] |
+| `modal-past-and-conditional` | grammar | έπρεπε να, θα έπρεπε να, θα μπορούσε να and θα ήθελα να for advice, regret, polite wishes and missed chances, with the aspect and tense each takes | `conditionals`, `impersonal-verbs` | HMP [I] |
+| `equality-and-absolute-superlative` | grammar | Comparing as equals with τόσο…όσο, σαν, όπως and ίδιος με; the absolute superlative in -ότατος and -έστατος and with πάρα πολύ; κατά πολύ with comparatives | `comparatives` | HMP [I]; TRI [I] |
+| `result-clauses-oste` | grammar | ώστε and ώστε να for result and intended result, τόσο…που for so…that, and έτσι ώστε | `basic-subordination`, `na-clauses-extended` | HMP [I] |
+| `word-order-and-focus` | grammar | Neutral subject-verb-object order and verb-first order (verb before a new subject, especially with verbs of arriving and happening), a stressed word moved to the front for focus, and pseudo-clefts with αυτό που | `clitic-doubling-and-topics`, `rhythm-and-sentence-stress` | HMP [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, workplaces, applications, schools, universities and the national exams | `jobs-vocab` | CEFR |
 | `technology-internet-vocab` | vocabulary | Devices, apps and online services, with the English loans and their gender | `everyday-vocab` | CEFR |
 | `housing-vocab` | vocabulary | Renting, flats, apartment buildings, utilities and neighbours | `home-vocab` | CEFR |
 | `everyday-admin-vocab` | vocabulary | Tax numbers, documents, banks, forms and official letters | `everyday-vocab` | CEFR |
 | `false-friends` | vocabulary | Words that look like international words of Greek origin but mean something else in Modern Greek, keyed by native language | `everyday-vocab` | CEFR; contrast notes |
 | `learned-word-families` | vocabulary | Recurring roots, prefixes and suffixes, many shared with international vocabulary, used to guess new words | `everyday-vocab` | TRI [I] |
+| `expressive-suffixes-and-repetition` | vocabulary | Augmentative and pejorative suffixes (-άρα, -αρος and others) and the attitude they carry, and repeated adverbs for gradualness or intensity (the σιγά σιγά type) | `everyday-diminutives`, `adverbs-from-adjectives` | HMP [I] |
 | `fast-speech-elision` | pronunciation | Dropped vowels and contractions of fast speech (pronoun plus verb, θα plus verb), recognised and, in casual speech, used | `nasal-sandhi-and-linking` | ARV [I] |
 | `rhythm-and-sentence-stress` | pronunciation | Phrase rhythm, the main accent on new information, and unstressed pronouns leaning on the verb | `stress-and-accent`, `intonation-patterns` | ARV [I] |
 | `discourse-particles` | phrasing | λοιπόν, δηλαδή, άντε, μωρέ, ρε, βρε, ε and καλά: the attitude each adds and who may use it with whom | `short-reactions`, `everyday-spoken-forms` | HMP [I] |
@@ -357,6 +391,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `formal-register` | register | Formal emails and letters: opening and closing formulas and the polite plural | `esy-vs-eseis`, `polite-requests` | CEFR; CGL B1 [I] |
 | `spoken-vs-written-greek` | register | What changes between speech and writing: contractions, particles and topic-first order in speech; learned words and longer sentences in writing | `everyday-spoken-forms`, `clitic-doubling-and-topics` | HMP [I] |
 | `greeklish-recognition` | register | Reading Greek typed in Latin letters in comments and chats, its main conventions, and why Okiri answers are typed in Greek | `script-typing-greek` | [I] |
+| `swearing-recognition-basics` | register | The few swear words and insults heard constantly in films and among friends, which ones work as friendly fillers and which ones insult, and why learners are not asked to use them; recognition only | `everyday-spoken-forms`, `discourse-particles` | FW [I: frequent in subtitle counts]; *(judgement)* |
 
 **Placement.** B1 adds the passive past and future, conditionals, reported speech, the formal
 relative and the -οντας and -μένος forms. `discourse-particles` is its own phrasing concept, as
@@ -367,8 +402,8 @@ comments and chats once they follow online discussion *(judgement)*.
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (32)**
-- Grammar (11): `learned-forms-in-news`, `learned-participles`, `nominalisation`, `concessive-clauses`, `conditionals-mixed`, `epistemic-modality`, `learned-prepositions`, `correlatives`, `aspect-nuances`, `verbal-adjectives`, `passive-in-news`.
+**Concepts (34)**
+- Grammar (13): `learned-forms-in-news`, `learned-participles`, `nominalisation`, `concessive-clauses`, `conditionals-mixed`, `epistemic-modality`, `learned-prepositions`, `correlatives`, `aspect-nuances`, `verbal-adjectives`, `passive-in-news`, `complementiser-choice`, `causative-and-reciprocal`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `contrastive-focus`, `stress-shift-in-inflection`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -387,6 +422,8 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `aspect-nuances` | grammar | Aspect in negative commands and wishes, in polite requests, and with modal verbs | `two-stems-aspect`, `mi-negation` | HMP [I] |
 | `verbal-adjectives` | grammar | Verbal adjectives of possibility and obligation, mostly in learned and fixed use | `learned-participles` | TRI [I] |
 | `passive-in-news` | grammar | Agentless passives and impersonal reporting in news text | `passive-aorist-and-future`, `learned-participles` | HMP [I] |
+| `complementiser-choice` | grammar | Choosing the clause after a verb: ότι or πως for facts and beliefs, να for wishes, ability and actions perceived, που for facts that cause an emotion and with perception verbs, μήπως for fears and doubts | `reported-speech`, `mipos-and-fear-clauses` | HMP [I] |
+| `causative-and-reciprocal` | grammar | Making or letting someone do something with βάζω, κάνω or αφήνω plus να, causative verbs in -ίζω and -ώνω, and reciprocals with the middle voice, ο ένας τον άλλο and the αλληλο- prefix | `na-clauses-extended`, `middle-passive-present`, `reflexive-eaftos` | HMP [I] |
 | `news-and-media-vocab` | vocabulary | Broadcast, press and online media vocabulary | `everyday-vocab` | CEFR |
 | `society-politics-vocab` | vocabulary | Institutions, elections, law and social questions, in neutral wording | `news-and-media-vocab` | CEFR |
 | `business-and-economy-vocab` | vocabulary | Companies, the labour market, tourism, shipping and finance | `work-and-study-vocab` | CEFR |
@@ -449,7 +486,7 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `written-cohesion` | phrasing | Linking a long text with reference words and connectors | `argument-connectors`, `learned-syntax-in-writing` | CEFR |
 | `register-switching` | register | Moving smoothly between formal, neutral and colloquial Greek | `formal-register`, `everyday-colloquial-greek` | CEFR |
 | `online-tone-and-register` | register | Adapting tone to platform, audience and εσύ or εσείς norms online | `informal-messages`, `formal-register` | CEFR |
-| `strong-language-awareness` | register | Recognising swearing and insults, how strong each is and where a word that is a filler among friends is an insult elsewhere | `slang-and-youth-lexicon` | CEFR |
+| `strong-language-awareness` | register | Recognising swearing and insults, how strong each is and where a word that is a filler among friends is an insult elsewhere | `slang-and-youth-lexicon`, `swearing-recognition-basics` | CEFR |
 | `literary-and-journalistic-register` | register | The conventions of literary prose and of quality journalism | `learned-syntax-in-writing` | CEFR |
 | `official-style` | register | Reading official letters, contracts and notices and explaining them in plain Greek | `professional-writing-register`, `learned-syntax-in-writing` | HMP [I] |
 | `cypriot-greek-awareness` | register | Recognising the Cypriot variety's sounds, words and forms in media, as a variety in its own right; never produced or marked as wrong | `regional-pronunciation-recognition` | [I] |
@@ -691,7 +728,7 @@ level, prerequisites, can-do ids, description). Script-track concepts are the A1
 start with `script-`. Validated with `python3 docs/curriculum/validate.py docs/curriculum/el.md`.
 The bundle is loaded by language code (`lingala-pilot.md` §2.1).
 
-### A1 (69 concepts)
+### A1 (71 concepts)
 
 ```concepts
 script-greek-overview | How the Greek alphabet works | grammar | A1 | - | cando.a1.reading | 24 letters in upper and lower case, read left to right; reading aloud is regular, spelling is historical (several letters and pairs share one sound); sound first, then shape; which letters are traced
@@ -731,6 +768,8 @@ numbers-gender-agreement | Numbers that agree | grammar | A1 | articles-and-gend
 imperative-chunks | Imperative chunks | grammar | A1 | present-tense-conjugations | cando.a1.listening, cando.a1.interaction | The most frequent commands and requests (come, tell me, wait, give me, look) in the singular and plural forms, as fixed units
 demonstratives | Demonstratives | grammar | A1 | adjective-agreement | cando.a1.grammar | αυτός and εκείνος, used with the article before the noun
 m-aresei-construction | μου αρέσει | grammar | A1 | weak-possessive-pronouns | cando.a1.speaking | Liking with the person in the short genitive pronoun and the thing liked as subject; singular versus plural thing
+vocative-case | The vocative for calling and addressing | grammar | A1 | noun-endings-nominative | cando.a1.interaction, cando.a1.grammar | Calling or addressing someone by name or title: masculine nouns drop the final -ς (-ας to -α, -ης to -η) and -ος becomes -ε, or -ο in many first names; other nouns keep the nominative; no article
+place-adverbs-and-motion | Place words, coming and going | grammar | A1 | prepositions-basic, present-tense-conjugations | cando.a1.speaking, cando.a1.listening | Place adverbs joined to σε or από (inside, on, under, behind, next to, in front of, near, opposite) and the motion verbs for go, come, leave and get back, with σε for to and από for from
 everyday-vocab | Everyday words | vocabulary | A1 | articles-and-gender | cando.a1.vocabulary, cando.a1.listening | Core words for people, things and daily life, each noun with its article and each word with its accent
 numbers-time | Numbers, prices and time | vocabulary | A1 | numbers-gender-agreement | cando.a1.listening, cando.a1.mediation | Numbers, prices in euros, phone numbers, the clock and the 24-hour time of timetables
 family-vocab | Family | vocabulary | A1 | articles-and-gender | cando.a1.speaking, cando.a1.vocabulary | Family members, including the grandparents and godparents who matter in everyday life
@@ -765,7 +804,7 @@ esy-vs-eseis | εσύ versus εσείς | register | A1 | personal-pronouns-and-
 everyday-spoken-forms | Everyday spoken forms (recognition) | register | A1 | greetings-politeness | cando.a1.listening | The friendly address words and fillers heard from the first clip (ρε and βρε among friends, έλα on the phone), recognised at A1 and with their social limits shown
 ```
 
-### A2 (39 concepts)
+### A2 (46 concepts)
 
 ```concepts
 two-stems-aspect | Aspect: two stems for every verb | grammar | A2 | present-tense-conjugations, past-chunks | cando.a2.grammar, cando.a2.speaking | Imperfective (present stem) for process and repetition, perfective (aorist stem) for one complete event; verbs learnt with both stems from now on
@@ -782,10 +821,15 @@ relative-pou | Relative clauses with που | grammar | A2 | basic-subordination
 basic-subordination | ότι, αν, όταν, επειδή | grammar | A2 | conjunctions-basic | cando.a2.writing, cando.a2.speaking | Clauses with ότι or πως (that), αν (if), όταν (when) and επειδή (because)
 middle-passive-present | Middle and passive verbs | grammar | A2 | middle-verbs-frequent | cando.a2.grammar | -ομαι and -άμαι verbs in the present: passive, reflexive, reciprocal and verbs with only this form
 possessive-dikos | δικός μου | grammar | A2 | weak-possessive-pronouns, adjective-agreement | cando.a2.speaking | Emphatic and stand-alone possession, "mine" and "my own"
-time-expressions | Time expressions | grammar | A2 | prepositions-basic, genitive-case | cando.a2.grammar, cando.a2.listening | Before and after, in two days, for and since with εδώ και, clock times with σε and the article, parts of the day
+time-expressions | Time expressions | grammar | A2 | prepositions-basic, genitive-case | cando.a2.grammar, cando.a2.listening | Before and after, in two days, for and since with εδώ και, clock times with σε and the article, parts of the day, and how often with the frequency adverbs (always, usually, often, sometimes, never)
 dates-and-ordinals | Dates and ordinals | grammar | A2 | numbers-gender-agreement, adjective-agreement | cando.a2.writing | Ordinal numbers, dates with the article and the month in the genitive, years
 quantifiers | Quantifiers | grammar | A2 | adjective-agreement | cando.a2.grammar | κάθε, όλος, κάποιος, κανένας, πολύς and λίγος with their agreement
 final-n-rule | The final -ν rule | grammar | A2 | nominative-accusative, script-consonant-digraphs | cando.a2.writing | When the final -ν of the article and of δεν and μην is kept (before vowels and certain consonants) and when it drops
+strong-pronoun-forms | Strong (emphatic) pronouns | grammar | A2 | personal-pronouns-and-pro-drop, weak-object-pronouns, prepositions-basic | cando.a2.grammar, cando.a2.speaking | The full pronoun forms (εμένα, εσένα, αυτόν and the rest) after prepositions, for emphasis and contrast, alone as one-word answers, and doubled with the short form
+impersonal-verbs | Impersonal verbs with να | grammar | A2 | na-clauses-no-infinitive | cando.a2.grammar, cando.a2.speaking | πρέπει, χρειάζεται, αξίζει, γίνεται, φαίνεται and πειράζει stay in the third person singular and take a να-clause whose verb carries the person
+tag-questions-and-echoes | Tag questions and checking questions | grammar | A2 | questions-and-question-words, negation-den | cando.a2.interaction, cando.a2.listening | Turning a statement into a check with a short tag (έτσι, ε, ναι, δεν, σωστά as labels) and a rise, and echo questions that repeat part of what was said
+large-numbers-and-fractions | Hundreds, thousands, fractions and per cent | grammar | A2 | numbers-gender-agreement, plural-forms | cando.a2.reading, cando.a2.listening | The hundreds from 200 to 900 and χίλιοι agree in gender; χιλιάδες is a feminine noun; μισός, fractions, per cent with τοις εκατό, and prices, years and populations read aloud
+irregular-aorists | Frequent irregular simple pasts | grammar | A2 | aorist-past | cando.a2.speaking, cando.a2.grammar | The high-frequency verbs whose perfective stem cannot be predicted (said, came, saw, found, went, ate, drank, went in, went out, went up), learnt as stem pairs with their θα and να forms
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions | cando.a2.vocabulary, cando.a2.reading | Shops, open-air markets, quantities, prices and card payment
 travel-transport-vocab | Travel and transport | vocabulary | A2 | prepositions-basic | cando.a2.vocabulary, cando.a2.listening | Buses, the metro, ferries and islands, tickets, timetables and announcements
 health-vocab | Health | vocabulary | A2 | body-vocab | cando.a2.vocabulary, cando.a2.speaking | Illness, symptoms, the doctor and the pharmacy
@@ -795,9 +839,11 @@ describing-people | Describing people | vocabulary | A2 | adjective-agreement | 
 feelings-vocab | Feelings | vocabulary | A2 | middle-passive-present | cando.a2.vocabulary, cando.a2.online | Feelings and moods, many with middle-voice verbs
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | plural-forms | cando.a2.vocabulary | Sea, mountains, islands, plants and animals
 everyday-diminutives | Everyday diminutives | vocabulary | A2 | articles-and-gender | cando.a2.vocabulary, cando.a2.listening | The small and friendly forms in -άκι, -ούλα and others, heard all day for coffee, a little, children and friends, and that most are neuter
+festivals-and-orthodox-calendar-vocab | Festivals, name days and the church year | vocabulary | A2 | family-vocab, greetings-politeness | cando.a2.vocabulary, cando.a2.interaction | Easter and Holy Week, Lent and fasting food, Christmas and New Year customs, village festivals, saints' days and the wish said at each, and the wedding and baptism roles of koumbaros and godparent
 nasal-sandhi-and-linking | Linking across words | pronunciation | A2 | voiced-stops-from-digraphs, final-n-rule | cando.a2.phonology, cando.a2.listening | The final -ν of an article joining the next word (voicing p, t, k after it), and vowel elision between words
 consonant-clusters | Consonant clusters | pronunciation | A2 | fricatives | cando.a2.phonology | Clusters at the start of words said without inserted vowels
 intonation-patterns | Basic intonation patterns | pronunciation | A2 | question-intonation | cando.a2.phonology, cando.a2.listening | Statement fall, the question rise-fall, continuation in lists, and echo questions
+s-voicing-and-double-letters | σ before voiced consonants; double letters | pronunciation | A2 | fricatives, consonant-clusters | cando.a2.phonology | σ said as z before voiced consonants (σμ, σβ, σγ, σδ as labels), double consonant letters said as one in standard speech (long in Cypriot), and the -ν linking kept apart from it
 everyday-connectors | Everyday connectors | phrasing | A2 | basic-subordination | cando.a2.writing, cando.a2.speaking | και, αλλά, γιατί, επειδή, μετά, μετά από and λοιπόν to join simple sentences
 invitations-and-arrangements | Invitations and arrangements | phrasing | A2 | perfective-future-and-na, time-expressions | cando.a2.interaction, cando.a2.online | Inviting, accepting, declining with a reason, suggesting a time and place
 online-transactions | Online transactions | phrasing | A2 | simple-online-posts, everyday-transactions | cando.a2.online | Booking, ordering delivery and ferries online, and reading the confirmation messages
@@ -806,15 +852,15 @@ group-task-language | Working together on a task | phrasing | A2 | perfective-fu
 telling-what-you-did | Telling what you did | phrasing | A2 | aorist-past, imperfect-past, everyday-connectors | cando.a2.speaking, cando.a2.writing | A short series of past events about a weekend, a trip or work, choosing the simple or continuous past for each
 polite-requests | Polite requests | register | A2 | imperative-full, esy-vs-eseis | cando.a2.interaction | Requests softened with θα ήθελα, μπορείτε να and παρακαλώ, and the polite plural throughout
 informal-messages | Informal messages | register | A2 | esy-vs-eseis, simple-online-posts | cando.a2.writing, cando.a2.online | Chats with friends: εσύ, short forms, common abbreviations and emoji conventions
-address-and-name-days | Forms of address and name days | register | A2 | esy-vs-eseis, greetings-politeness | cando.a2.interaction, cando.a2.listening | κύριε and κυρία with the first name, nicknames and short forms of names, and the name-day wishes that matter as much as birthdays
+address-and-name-days | Forms of address and name days | register | A2 | esy-vs-eseis, greetings-politeness, vocative-case | cando.a2.interaction, cando.a2.listening | κύριε and κυρία with the first name, nicknames and short forms of names, and the name-day wishes that matter as much as birthdays
 ```
 
-### B1 (38 concepts)
+### B1 (47 concepts)
 
 ```concepts
 passive-aorist-and-future | Passive past and future | grammar | B1 | middle-passive-present, aorist-past | cando.b1.grammar | The -θηκα past and the θα plus -θώ future of middle and passive verbs
 verb-stem-classes | Verb stem classes | grammar | B1 | aorist-past | cando.b1.grammar | The regular patterns linking present and perfective stems (-ώνω, -ίζω, -εύω, -άζω and others), to predict new verbs' past and future
-perfect-tenses | The perfect tenses | grammar | B1 | aorist-past | cando.b1.grammar | έχω and είχα with the invariable perfective form; less used than in English, the simple past usually does the job
+perfect-tenses | The perfect tenses | grammar | B1 | aorist-past | cando.b1.grammar | έχω and είχα with the invariable perfective form; less used than in English, the simple past usually does the job; the future perfect with θα έχω for recognition
 conditionals | Conditionals | grammar | B1 | perfective-future-and-na, imperfect-past | cando.b1.grammar, cando.b1.speaking | Real conditions with αν; unreal present and past with θα plus the continuous past or past perfect
 na-clauses-extended | More να-clauses | grammar | B1 | mi-negation | cando.b1.grammar | Purpose with για να, wishes and blessings with να, indirect commands, and ας for "let's" and "let him"
 reported-speech | Reported speech | grammar | B1 | basic-subordination, na-clauses-extended | cando.b1.mediation, cando.b1.grammar | ότι and πως for statements, αν for yes/no questions, να for requests; tenses kept
@@ -827,12 +873,20 @@ irregular-adjectives | Irregular adjectives | grammar | B1 | adjective-agreement
 clitic-doubling-and-topics | Clitic doubling and topics | grammar | B1 | indirect-object-pronouns | cando.b1.grammar, cando.b1.listening | A fronted object repeated by a pronoun, frequent in speech, and other topic-first orders
 connectors-with-na | Connectors with να | grammar | B1 | na-clauses-extended | cando.b1.writing | πριν να, χωρίς να, μέχρι να, αντί να and the aspect each takes
 time-and-concession-clauses | Time and concession clauses | grammar | B1 | basic-subordination | cando.b1.writing | μόλις, ενώ, αφού, καθώς, αν και and παρόλο που
+reflexive-eaftos | The reflexive ο εαυτός μου | grammar | B1 | weak-possessive-pronouns, middle-passive-present | cando.b1.grammar | ο εαυτός plus a short possessive for myself, yourself and so on, its masculine form for every speaker, and the middle voice as the usual way to say an action done to oneself
+paired-conjunctions | Paired conjunctions | grammar | B1 | conjunctions-basic, negation-den | cando.b1.grammar, cando.b1.writing | και…και, ούτε…ούτε (with δεν), είτε…είτε, ή…ή, όχι μόνο…αλλά και, and ούτε καν for not even
+mipos-and-fear-clauses | μήπως: tentative questions and fears | grammar | B1 | mi-negation, questions-and-question-words | cando.b1.interaction, cando.b1.grammar | μήπως to make a question or offer tentative (by any chance) and to voice a worry, and fear clauses with μήπως or μην after verbs of fearing
+modal-past-and-conditional | Should have, could have, would like | grammar | B1 | conditionals, impersonal-verbs | cando.b1.speaking, cando.b1.grammar | έπρεπε να, θα έπρεπε να, θα μπορούσε να and θα ήθελα να for advice, regret, polite wishes and missed chances, with the aspect and tense each takes
+equality-and-absolute-superlative | Equality and absolute superlatives | grammar | B1 | comparatives | cando.b1.grammar, cando.b1.writing | Comparing as equals with τόσο…όσο, σαν, όπως and ίδιος με; the absolute superlative in -ότατος and -έστατος and with πάρα πολύ; κατά πολύ with comparatives
+result-clauses-oste | Result clauses | grammar | B1 | basic-subordination, na-clauses-extended | cando.b1.grammar, cando.b1.writing | ώστε and ώστε να for result and intended result, τόσο…που for so…that, and έτσι ώστε
+word-order-and-focus | Word order and focus | grammar | B1 | clitic-doubling-and-topics, rhythm-and-sentence-stress | cando.b1.grammar, cando.b1.listening | Neutral subject-verb-object order and verb-first order (verb before a new subject, especially with verbs of arriving and happening), a stressed word moved to the front for focus, and pseudo-clefts with αυτό που
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Jobs, workplaces, applications, schools, universities and the national exams
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps and online services, with the English loans and their gender
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.reading | Renting, flats, apartment buildings, utilities and neighbours
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Tax numbers, documents, banks, forms and official letters
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like international words of Greek origin but mean something else in Modern Greek, keyed by native language
 learned-word-families | Word families and Greek roots | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Recurring roots, prefixes and suffixes, many shared with international vocabulary, used to guess new words
+expressive-suffixes-and-repetition | Augmentatives and repeated words | vocabulary | B1 | everyday-diminutives, adverbs-from-adjectives | cando.b1.vocabulary, cando.b1.listening | Augmentative and pejorative suffixes (-άρα, -αρος and others) and the attitude they carry, and repeated adverbs for gradualness or intensity (the σιγά σιγά type)
 fast-speech-elision | Elision and contraction in speech | pronunciation | B1 | nasal-sandhi-and-linking | cando.b1.listening | Dropped vowels and contractions of fast speech (pronoun plus verb, θα plus verb), recognised and, in casual speech, used
 rhythm-and-sentence-stress | Rhythm and sentence stress | pronunciation | B1 | stress-and-accent, intonation-patterns | cando.b1.phonology, cando.b1.listening | Phrase rhythm, the main accent on new information, and unstressed pronouns leaning on the verb
 discourse-particles | Spoken particles | phrasing | B1 | short-reactions, everyday-spoken-forms | cando.b1.interaction, cando.b1.speaking | λοιπόν, δηλαδή, άντε, μωρέ, ρε, βρε, ε and καλά: the attitude each adds and who may use it with whom
@@ -850,9 +904,10 @@ informal-go-between | Informal go-between | phrasing | B1 | relaying-the-main-po
 formal-register | Formal register | register | B1 | esy-vs-eseis, polite-requests | cando.b1.writing, cando.b1.interaction | Formal emails and letters: opening and closing formulas and the polite plural
 spoken-vs-written-greek | Spoken versus written Greek | register | B1 | everyday-spoken-forms, clitic-doubling-and-topics | cando.b1.listening, cando.b1.reading | What changes between speech and writing: contractions, particles and topic-first order in speech; learned words and longer sentences in writing
 greeklish-recognition | Reading Greeklish | register | B1 | script-typing-greek | cando.b1.reading, cando.b1.online | Reading Greek typed in Latin letters in comments and chats, its main conventions, and why Okiri answers are typed in Greek
+swearing-recognition-basics | Swear words heard early (recognition) | register | B1 | everyday-spoken-forms, discourse-particles | cando.b1.listening, cando.b1.vocabulary | The few swear words and insults heard constantly in films and among friends, which ones work as friendly fillers and which ones insult, and why learners are not asked to use them; recognition only
 ```
 
-### B2 (32 concepts)
+### B2 (34 concepts)
 
 ```concepts
 learned-forms-in-news | Learned forms in the news | grammar | B2 | irregular-nouns, irregular-adjectives | cando.b2.reading, cando.b2.grammar | Learned noun and adjective endings, adverbs in -ως and fixed old case forms that news and official Greek keep
@@ -866,6 +921,8 @@ correlatives | όποιος, ό,τι, όσος | grammar | B2 | relative-o-opoio
 aspect-nuances | Aspect nuances | grammar | B2 | two-stems-aspect, mi-negation | cando.b2.grammar | Aspect in negative commands and wishes, in polite requests, and with modal verbs
 verbal-adjectives | Adjectives in -τός and -τέος | grammar | B2 | learned-participles | cando.b2.reading | Verbal adjectives of possibility and obligation, mostly in learned and fixed use
 passive-in-news | The passive in the news | grammar | B2 | passive-aorist-and-future, learned-participles | cando.b2.reading, cando.b2.listening | Agentless passives and impersonal reporting in news text
+complementiser-choice | ότι, να, που or μήπως after a verb | grammar | B2 | reported-speech, mipos-and-fear-clauses | cando.b2.grammar, cando.b2.writing | Choosing the clause after a verb: ότι or πως for facts and beliefs, να for wishes, ability and actions perceived, που for facts that cause an emotion and with perception verbs, μήπως for fears and doubts
+causative-and-reciprocal | Causatives and reciprocals | grammar | B2 | na-clauses-extended, middle-passive-present, reflexive-eaftos | cando.b2.grammar | Making or letting someone do something with βάζω, κάνω or αφήνω plus να, causative verbs in -ίζω and -ώνω, and reciprocals with the middle voice, ο ένας τον άλλο and the αλληλο- prefix
 news-and-media-vocab | News and media | vocabulary | B2 | everyday-vocab | cando.b2.vocabulary, cando.b2.listening | Broadcast, press and online media vocabulary
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary, cando.b2.reading | Institutions, elections, law and social questions, in neutral wording
 business-and-economy-vocab | Business and economy | vocabulary | B2 | work-and-study-vocab | cando.b2.vocabulary | Companies, the labour market, tourism, shipping and finance
@@ -913,7 +970,7 @@ wordplay-and-humour | Wordplay and humour | phrasing | C1 | idioms, word-buildin
 written-cohesion | Written cohesion | phrasing | C1 | argument-connectors, learned-syntax-in-writing | cando.c1.writing | Linking a long text with reference words and connectors
 register-switching | Register switching | register | C1 | formal-register, everyday-colloquial-greek | cando.c1.speaking, cando.c1.interaction | Moving smoothly between formal, neutral and colloquial Greek
 online-tone-and-register | Online tone and register | register | C1 | informal-messages, formal-register | cando.c1.online | Adapting tone to platform, audience and εσύ or εσείς norms online
-strong-language-awareness | Strong language | register | C1 | slang-and-youth-lexicon | cando.c1.vocabulary, cando.c1.listening | Recognising swearing and insults, how strong each is and where a word that is a filler among friends is an insult elsewhere
+strong-language-awareness | Strong language | register | C1 | slang-and-youth-lexicon, swearing-recognition-basics | cando.c1.vocabulary, cando.c1.listening | Recognising swearing and insults, how strong each is and where a word that is a filler among friends is an insult elsewhere
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | learned-syntax-in-writing | cando.c1.reading | The conventions of literary prose and of quality journalism
 official-style | Official and administrative style | register | C1 | professional-writing-register, learned-syntax-in-writing | cando.c1.reading, cando.c1.mediation | Reading official letters, contracts and notices and explaining them in plain Greek
 cypriot-greek-awareness | Cypriot Greek (recognition) | register | C1 | regional-pronunciation-recognition | cando.c1.listening, cando.c1.mediation | Recognising the Cypriot variety's sounds, words and forms in media, as a variety in its own right; never produced or marked as wrong

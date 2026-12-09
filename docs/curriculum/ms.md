@@ -6,6 +6,26 @@ code. It follows the structure in `can-do.md` §3 and is the Malay bundle that
 8 December 2026, `redesign-pass3-notes.md`, "Nine more launch languages"). The readiness brief is
 `docs/languages/ms.md`.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5; the teaching notes are `docs/curriculum/notes/ms.md`.
+AI only: no native-speaker review is assumed. No id was renamed or deleted.
+- **Added (19):** A1 grammar `place-and-manner-demonstratives` (G3, G15), `location-nouns` (G15);
+  A1 pronunciation `unaspirated-stops`, `h-sound` (P1); A2 grammar
+  `classifiers-and-measure-words` (G2, G14), `frequency-and-duration-words` (G8, G16),
+  `indefinites-and-negative-scope` (G9), `ordinals-and-fractions` (G14),
+  `prepositions-pada-kepada-daripada` (G15, S1); A2 vocabulary `festivals-and-religion-vocab`
+  (V4); A2 pronunciation `vowel-sequences` (P1, P3), `old-spellings-and-names` (P5, S1); A2
+  phrasing `interjections-and-reactions` (G27, R2); B1 grammar `indirect-questions-sama-ada`
+  (G20), `yang-clefts-and-fronting` (G25), `compound-words` (G26, S1); B1 vocabulary
+  `birth-order-kin-titles` (V4, R1); B2 grammar `hypothetical-and-counterfactual` (G21),
+  `loan-affixes` (G26).
+- **Re-levelled (1):** `verb-chains` B2 to A2: two verbs in a row (go and buy) are everyday
+  speech from the first weeks and need no other grammar *(judgement)*; its can-do ids moved to
+  A2.
+- Counts: 199 to 218 concepts (180 to 195 counted for level-up). `docs/curriculum/id.md` now
+  exists (see `docs/curriculum/README.md`); the header text below that says it does not is
+  from 8 December and is kept as history.
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Malaysian Malay (*Bahasa Melayu*, officially also
   called *Bahasa Malaysia*), the national language of Malaysia [I], in the form educated
@@ -86,9 +106,9 @@ unless marked.
 it (no inflection, head-first noun phrases, time words instead of tense, the affix system,
 the passive and object-focus constructions, particles, address terms and the spoken–written
 gap), then a teaching order from the grammars, then the difficulties per native language as
-contrast notes. The map has 199 concepts: grammar 68, vocabulary
-41, pronunciation 19, phrasing 49,
-register 22; 180 count for level-up. All 103 shared ids of `can-do.md` §2
+contrast notes. The map has 218 concepts: grammar 80, vocabulary
+43, pronunciation 23, phrasing 50,
+register 22; 195 count for level-up. All 103 shared ids of `can-do.md` §2
 are used; the rest are Malay-specific.
 
 ---
@@ -97,13 +117,13 @@ are used; the rest are Malay-specific.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 22 | 17 | 15 | 9 | 3 | 2 | 68 |
-| Vocabulary | 15 | 8 | 6 | 6 | 4 | 2 | 41 |
-| Pronunciation | 8 | 3 | 2 | 2 | 2 | 2 | 19 |
-| Phrasing | 5 | 6 | 12 | 10 | 9 | 7 | 49 |
+| Grammar | 24 | 23 | 18 | 10 | 3 | 2 | 80 |
+| Vocabulary | 15 | 9 | 7 | 6 | 4 | 2 | 43 |
+| Pronunciation | 10 | 5 | 2 | 2 | 2 | 2 | 23 |
+| Phrasing | 5 | 7 | 12 | 10 | 9 | 7 | 50 |
 | Register | 3 | 4 | 3 | 3 | 6 | 3 | 22 |
-| **All concepts** | 53 | 38 | 38 | 30 | 24 | 16 | 199 |
-| **Counted for level-up** (pronunciation excluded, D8) | 45 | 35 | 36 | 28 | 22 | 14 | 180 |
+| **All concepts** | 57 | 48 | 42 | 31 | 24 | 16 | 218 |
+| **Counted for level-up** (pronunciation excluded, D8) | 47 | 43 | 40 | 29 | 22 | 14 | 195 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -138,10 +158,10 @@ houses, the LRT); the can-dos themselves are unchanged.
 
 Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
-**Concepts (53)**
-- Grammar (22): `no-verb-inflection`, `svo-word-order`, `head-first-noun-phrase`, `personal-pronouns`, `kami-vs-kita`, `zero-copula`, `ada-existential`, `negation-tak-and-bukan`, `time-words-not-tense`, `yes-no-questions`, `question-words`, `no-plural-and-doubling`, `numeral-classifiers`, `demonstratives-ini-itu`, `possession-and-nya`, `modal-words-nak-boleh-kena`, `imperatives-and-jom`, `basic-prepositions-di-ke-dari`, `particle-lah-basics`, `verbs-as-whole-words`, `adjective-predicates`, `yang-the-one`.
+**Concepts (57)**
+- Grammar (24): `no-verb-inflection`, `svo-word-order`, `head-first-noun-phrase`, `personal-pronouns`, `kami-vs-kita`, `zero-copula`, `ada-existential`, `negation-tak-and-bukan`, `time-words-not-tense`, `yes-no-questions`, `question-words`, `no-plural-and-doubling`, `numeral-classifiers`, `demonstratives-ini-itu`, `possession-and-nya`, `modal-words-nak-boleh-kena`, `imperatives-and-jom`, `basic-prepositions-di-ke-dari`, `particle-lah-basics`, `verbs-as-whole-words`, `adjective-predicates`, `yang-the-one`, `place-and-manner-demonstratives`, `location-nouns`.
 - Vocabulary (15): `everyday-vocab`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`.
-- Pronunciation (8): `six-vowels`, `final-a-as-schwa`, `final-k-glottal-stop`, `digraphs-ng-ny-sy`, `r-sound`, `even-stress`, `alphabet-and-spelling-aloud`, `question-intonation`.
+- Pronunciation (10): `six-vowels`, `final-a-as-schwa`, `final-k-glottal-stop`, `digraphs-ng-ny-sy`, `r-sound`, `even-stress`, `alphabet-and-spelling-aloud`, `question-intonation`, `unaspirated-stops`, `h-sound`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (3): `greetings-politeness`, `address-terms`, `spoken-and-written-pairs`.
 
@@ -169,6 +189,8 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `verbs-as-whole-words` | grammar | The commonest verbs learnt as units, with and without their prefix; in speech meN- is often dropped (beli for membeli), which is accepted | `no-verb-inflection` | TD [I]; spoken list (verify) |
 | `adjective-predicates` | grammar | Adjectives straight after the subject, with sangat, betul, sikit and tak berapa | `zero-copula` | TD [I] |
 | `yang-the-one` | grammar | yang plus an adjective to pick something out (the red one, the big one) in shops and menus, before full relative clauses at A2 | `head-first-noun-phrase` | TD [I]; placement *(judgement)* |
+| `place-and-manner-demonstratives` | grammar | sini, situ and sana for here, there and over there, after di, ke and dari; begini and begitu (spoken camni and camtu) for like this and like that | `demonstratives-ini-itu` | TD [I]; usage [I] |
+| `location-nouns` | grammar | atas, bawah, dalam, luar, depan, belakang, sebelah, tepi, tengah and antara after di, ke and dari, for where things are and where they go | `basic-prepositions-di-ke-dari` | TD [I] |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, things and daily life, in the order of the spoken frequency list | — | Frequency list (brief §2) |
 | `numbers-time` | vocabulary | se- for one, belas, puluh, ratus and ribu; ringgit and sen prices; clock times with pukul, setengah and suku; dates | `numeral-classifiers` | TD [I]; CEFR |
 | `family-vocab` | vocabulary | Family members, with sibling words that carry relative age (abang, kakak, adik) | `personal-pronouns` | CEFR |
@@ -192,6 +214,8 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `even-stress` | pronunciation | Light word stress, usually on the next-to-last syllable unless it holds a schwa; the end of the phrase carries the prominence | — | AHO [I] |
 | `alphabet-and-spelling-aloud` | pronunciation | Letter names close to the English ones in Malaysia (Indonesian uses different names), for names, emails and car plates | `digraphs-ng-ny-sy` | [I] (verify) |
 | `question-intonation` | pronunciation | A final rise marks yes/no questions that look like statements; questions with a question word end level or falling | `yes-no-questions` | AHO [I] |
+| `unaspirated-stops` | pronunciation | p, t and k are unaspirated; t and d are dental to alveolar, never retroflex; scored for intelligibility only | — | AHO [I] |
+| `h-sound` | pronunciation | h is said at the end of a word and between unlike vowels; in fast speech h between vowels often drops, which is accepted | — | AHO [I]; usage [I] |
 | `introducing-yourself` | phrasing | Name, where you are from, where you live, job and languages, and asking others the same | `personal-pronouns`, `zero-copula`, `question-words`, `greetings-politeness`, `address-terms` | CEFR (as French D3) |
 | `likes-and-dislikes` | phrasing | suka, tak suka and minat, and the spoken best for great | `adjective-predicates`, `negation-tak-and-bukan` | CEFR (as French D3) |
 | `everyday-transactions` | phrasing | Ordering, asking prices, choosing, paying, and asking for takeaway with bungkus | `numbers-time`, `modal-words-nak-boleh-kena`, `yang-the-one` | CEFR; setting |
@@ -217,11 +241,11 @@ paradigm. Four choices are mine *(judgement)*:
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (38)**
-- Grammar (17): `men-prefix`, `ber-prefix`, `di-passive`, `di-joined-or-apart`, `suffix-kan`, `ter-prefix`, `belum-pernah-masih`, `yang-relative-clauses`, `comparatives`, `conjunctions-and-sequence`, `kalau-and-bila`, `nya-functions`, `doubling-for-meaning`, `juga-and-pun`, `sendiri-and-diri`, `purpose-untuk-and-nak`, `pe-and-an-nouns`.
-- Vocabulary (8): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`.
-- Pronunciation (3): `two-e-sounds`, `final-diphthongs-in-speech`, `loanword-sounds`.
-- Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
+**Concepts (48)**
+- Grammar (23): `men-prefix`, `ber-prefix`, `di-passive`, `di-joined-or-apart`, `suffix-kan`, `ter-prefix`, `belum-pernah-masih`, `yang-relative-clauses`, `comparatives`, `conjunctions-and-sequence`, `kalau-and-bila`, `nya-functions`, `doubling-for-meaning`, `juga-and-pun`, `sendiri-and-diri`, `purpose-untuk-and-nak`, `pe-and-an-nouns`, `classifiers-and-measure-words`, `frequency-and-duration-words`, `indefinites-and-negative-scope`, `ordinals-and-fractions`, `prepositions-pada-kepada-daripada`, `verb-chains`.
+- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `festivals-and-religion-vocab`.
+- Pronunciation (5): `two-e-sounds`, `final-diphthongs-in-speech`, `loanword-sounds`, `vowel-sequences`, `old-spellings-and-names`.
+- Phrasing (7): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`, `interjections-and-reactions`.
 - Register (4): `polite-requests`, `informal-messages`, `everyday-religious-formulas`, `malaysia-indonesia-differences`.
 
 | Id | Category | What it covers | Prerequisites | Source |
@@ -243,6 +267,12 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `sendiri-and-diri` | grammar | sendiri for own and by oneself, and diri sendiri for the self | `personal-pronouns` | TD [I] |
 | `purpose-untuk-and-nak` | grammar | untuk and nak for in order to, and untuk for for someone | `modal-words-nak-boleh-kena` | TD [I] |
 | `pe-and-an-nouns` | grammar | pe- for doers and tools, -an for results and things; read as word families from one root | `men-prefix` | TD [I]; MAL [V, secondary] |
+| `classifiers-and-measure-words` | grammar | The wider classifier set (helai, batang, biji, keping, pucuk, butir) and measure words for containers and portions (cawan, gelas, pinggan, bungkus, kilo) | `numeral-classifiers` | TD [I] |
+| `frequency-and-duration-words` | grammar | selalu, biasanya, kadang-kadang, jarang and tak pernah; berapa lama and berapa kali; selama, sejak and dah ... lama for duration | `time-words-not-tense`, `numbers-time` | TD [I] |
+| `indefinites-and-negative-scope` | grammar | sesiapa, apa-apa, mana-mana and bila-bila for anyone, anything, anywhere and any time, with tak or tiada for nobody and nothing; bukan ... tetapi for not X but Y | `negation-tak-and-bukan`, `question-words` | TD [I] |
+| `ordinals-and-fractions` | grammar | ke- for ordinals with pertama for first, kedua-dua for both, setengah, separuh, suku and per- for fractions, as on floors, dates, queues and recipes | `numbers-time` | TD [I]; DBP [I] |
+| `prepositions-pada-kepada-daripada` | grammar | kepada for to a person, pada for at with times, people and abstract things, daripada for from a person and in comparisons, dari for places and times, tentang and mengenai for about; the written rule and what speech does | `basic-prepositions-di-ke-dari` | TD [I]; DBP [I] |
+| `verb-chains` | grammar | Two verbs in a row without a joining word (go and buy, come and fetch), frequent in everyday speech; re-levelled from B2 (9 Dec 2026) | `verbs-as-whole-words` | TD [I]; placement *(judgement)* |
 | `shopping-money-vocab` | vocabulary | Prices, discounts, cash, cards and e-wallets, quantities and receipts | `everyday-transactions` | CEFR |
 | `travel-transport-vocab` | vocabulary | Train, bus and ride-hailing, tickets, stations and announcements | `directions-vocab` | CEFR; setting |
 | `health-vocab` | vocabulary | Feeling ill, the clinic and pharmacy, sakit with body parts | `body-vocab` | CEFR |
@@ -251,15 +281,19 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `describing-people` | vocabulary | Appearance and character | `comparatives` | CEFR |
 | `feelings-vocab` | vocabulary | Feelings and moods, including ter- states and the spoken rasa | `ter-prefix` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Forest, sea, plants and animals, with the doubled names | `doubling-for-meaning` | CEFR |
+| `festivals-and-religion-vocab` | vocabulary | Words of the festivals and religious life of all Malaysia's communities: Hari Raya, puasa, buka puasa, Tahun Baru Cina, Deepavali, Krismas, Gawai, Kaamatan, kenduri, rumah terbuka, duit raya, angpau | `greetings-politeness`, `everyday-religious-formulas` | Usage [I]; setting *(judgement)* |
 | `two-e-sounds` | pronunciation | Words that differ only in schwa or é, and the most frequent words of each kind | `six-vowels` | AHO [I] |
 | `final-diphthongs-in-speech` | pronunciation | In everyday Malaysian speech final -ai and -au often sound close to e and o; full and reduced forms both accepted | `six-vowels` | AHO [I]; usage (verify) |
 | `loanword-sounds` | pronunciation | Clusters in English loans said the Malay way, and f, v, z, sy and kh in loans | `digraphs-ng-ny-sy` | DBP [I] |
+| `vowel-sequences` | pronunciation | A glottal break between like vowels (maaf, saat) and a light glide between unlike ones (dia, buah); two syllables, not a diphthong | `six-vowels`, `final-k-glottal-stop` | AHO [I] |
+| `old-spellings-and-names` | pronunciation | Place and personal names that keep pre-1972 or non-Malay spellings (ch, sh, oo; Chinese and Indian names) on signs, maps and stations, read as locals say them | `digraphs-ng-ny-sy`, `alphabet-and-spelling-aloud` | DBP [I]; usage [I] |
 | `everyday-connectors` | phrasing | Joining simple sentences with dan, tapi, sebab, jadi and lepas tu | `conjunctions-and-sequence` | CEFR |
 | `invitations-and-arrangements` | phrasing | jom, inviting, accepting, and declining politely with a reason or a soft "tengoklah dulu" | `modal-words-nak-boleh-kena`, `belum-pernah-masih` | CEFR; usage [I] |
 | `online-transactions` | phrasing | Booking, ordering and paying online, and the confirmation messages | `simple-online-posts`, `shopping-money-vocab` | CEFR (as French D9) |
 | `relaying-the-main-point` | phrasing | Passing on the main point of a short notice, message or announcement | `relaying-simple-information`, `yang-relative-clauses` | CEFR (as French D9) |
 | `group-task-language` | phrasing | Asking what others think, suggesting, agreeing and dividing up a simple task | `invitations-and-arrangements` | CEFR (as French D9) |
 | `telling-what-you-did` | phrasing | A short series of past events with dah, tadi, semalam and lepas tu | `belum-pernah-masih`, `conjunctions-and-sequence` | CEFR |
+| `interjections-and-reactions` | phrasing | Everyday reaction words (alamak, aduh, wah, eh, aiyo, fuh) for surprise, sympathy, pain and agreement, and which ones suit which listener | `particle-lah-basics` | Usage [I] |
 | `polite-requests` | register | tolong, boleh tak, minta and sila, requests with -kan, and softening with sikit and boleh ke | `suffix-kan`, `address-terms` | CEFR; usage [I] |
 | `informal-messages` | register | Chat spelling (x for tak, nk, dh, sy, je), emoji, and English words mixed in | `spoken-and-written-pairs` | Usage [I] |
 | `everyday-religious-formulas` | register | Recognising Insya-Allah, Alhamdulillah, Assalamualaikum and their replies, used daily by Muslim speakers; when a learner may use them; never in jokes | `greetings-politeness` | Usage [I]; respect *(judgement)* |
@@ -273,14 +307,18 @@ learners will hear these phrases in nearly every conversation with Muslim speake
 recognise and answer them respectfully [I]. `malaysia-indonesia-differences` is A2 because
 learners meet Indonesian material online from the start and need to know which words to produce.
 `telling-what-you-did` is a Malay-specific phrasing id for `cando.a2.speaking`.
+**Revision 9 Dec 2026:** `verb-chains` moved here from B2, because two verbs in a row are
+everyday speech and need no affix *(judgement)*; the classifier set, frequency and duration
+words, indefinites, ordinals and the *pada/kepada/daripada* rule were added here because A2
+shopping, routines and messages need them.
 
 ### B1: Threshold
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (38)**
-- Grammar (15): `suffix-i`, `memper-verbs`, `ke-an-nouns`, `pe-an-and-per-an-nouns`, `object-focus`, `kena-passive`, `reporting-kata-and-bahawa`, `time-clauses`, `concession-and-condition`, `reciprocal-and-rhyming-doubles`, `quantifiers`, `se-prefix-uses`, `nya-exclamations-and-topics`, `guessing-and-advice-words`, `pronoun-clitics-ku-mu`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `root-word-families`.
+**Concepts (42)**
+- Grammar (18): `suffix-i`, `memper-verbs`, `ke-an-nouns`, `pe-an-and-per-an-nouns`, `object-focus`, `kena-passive`, `reporting-kata-and-bahawa`, `time-clauses`, `concession-and-condition`, `reciprocal-and-rhyming-doubles`, `quantifiers`, `se-prefix-uses`, `nya-exclamations-and-topics`, `guessing-and-advice-words`, `pronoun-clitics-ku-mu`, `indirect-questions-sama-ada`, `yang-clefts-and-fronting`, `compound-words`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `root-word-families`, `birth-order-kin-titles`.
 - Pronunciation (2): `connected-speech-reductions`, `particle-intonation`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (3): `formal-register`, `code-switching-with-english`, `honorifics-in-the-news`.
@@ -302,12 +340,16 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `nya-exclamations-and-topics` | grammar | Adjective plus -nya for exclamations, and -nya to point at a topic (masalahnya, sebenarnya) | `nya-functions` | TD [I]; usage [I] |
 | `guessing-and-advice-words` | grammar | Guessing and advising with mungkin, agaknya, kot, patut, mesti (must be) and boleh jadi | `modal-words-nak-boleh-kena` | TD [I] |
 | `pronoun-clitics-ku-mu` | grammar | The short forms of aku, kamu and engkau attached to words, frequent in songs, dramas and literature; recognition only | `personal-pronouns` | TD [I]; recognition *(judgement)* |
+| `indirect-questions-sama-ada` | grammar | sama ada ... atau tidak for whether, and question words inside a longer sentence with no change of order | `reporting-kata-and-bahawa`, `question-words` | TD [I] |
+| `yang-clefts-and-fronting` | grammar | Focus by fronting: a noun or pronoun plus yang for it is X who, -lah on a fronted word, and the predicate-first order of writing and speeches | `yang-relative-clauses`, `particle-lah-basics` | TD [I]; MM [I] |
+| `compound-words` | grammar | Two-word compounds written apart, the fixed set written as one word, affixes that join both parts, and doubling only the first part for plural | `head-first-noun-phrase`, `doubling-for-meaning` | TD [I]; DBP [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, offices, applications, schools and universities | `jobs-vocab` | CEFR |
 | `technology-internet-vocab` | vocabulary | Devices, apps and online services, with the English loans and their Malay spelling | `everyday-vocab` | CEFR |
 | `housing-vocab` | vocabulary | Renting, rooms for rent, deposits, utilities and neighbours | `home-vocab` | CEFR |
 | `everyday-admin-vocab` | vocabulary | Identity cards, permits, banks, forms and official letters | `everyday-vocab` | CEFR |
 | `false-friends` | vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language | `everyday-vocab` | CEFR; contrast notes |
 | `root-word-families` | vocabulary | One root and its family (to learn, to teach, student, lesson), to guess unknown words from affixes | `men-prefix`, `ber-prefix`, `pe-and-an-nouns` | TD [I]; MAL [V, secondary] |
+| `birth-order-kin-titles` | vocabulary | sulung, tengah and bongsu, the birth-order titles of Malay families (along, angah, alang, uda, usu and regional variants), and in-law and extended kin (mentua, ipar, menantu, besan, sepupu) | `family-vocab`, `address-terms` | AHO [I]; usage [I] |
 | `connected-speech-reductions` | pronunciation | Recognising the contracted forms of fast speech (camtu, takpe, pastu, je, pe for apa); production of full or contracted forms accepted | `spoken-and-written-pairs`, `final-a-as-schwa` | Usage [I]; placement *(judgement)* |
 | `particle-intonation` | pronunciation | The pitch that goes with lah, kan, eh and question tags, which changes their meaning | `question-intonation`, `particle-lah-basics` | AHO [I] |
 | `discourse-particles` | phrasing | kan, pun, je, kot, eh, tau, la and ke: what each adds about the speaker's attitude and the listener | `particle-lah-basics`, `yes-no-questions` | Usage [I]; AHO [I] |
@@ -340,8 +382,8 @@ the learner must follow it without treating it as an error [I].
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (30)**
-- Grammar (9): `stacked-affixes`, `formal-copulas`, `nominal-style`, `formal-clause-linking`, `written-focus-particles`, `choosing-the-voice`, `verb-chains`, `large-numbers-and-figures`, `hedging-adverbs`.
+**Concepts (31)**
+- Grammar (10): `stacked-affixes`, `formal-copulas`, `nominal-style`, `formal-clause-linking`, `written-focus-particles`, `choosing-the-voice`, `large-numbers-and-figures`, `hedging-adverbs`, `hypothetical-and-counterfactual`, `loan-affixes`.
 - Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
 - Pronunciation (2): `contrastive-emphasis`, `broadcast-pronunciation`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
@@ -355,9 +397,10 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `formal-clause-linking` | grammar | sedangkan, manakala, sementara, sekalipun, meskipun, seolah-olah, agar and supaya | `time-clauses`, `concession-and-condition` | TD [I] |
 | `written-focus-particles` | grammar | The written uses of the focus particles, and pun joined in conjunctions and written apart elsewhere | `particle-lah-basics`, `juga-and-pun` | TD [I]; DBP [I] |
 | `choosing-the-voice` | grammar | How news and reports choose the voice to keep the topic first, and what kena adds in speech | `object-focus`, `kena-passive`, `ter-prefix` | TD [I] |
-| `verb-chains` | grammar | Two verbs in a row without a joining word (go and buy, come and fetch) | `verbs-as-whole-words` | TD [I] |
 | `large-numbers-and-figures` | grammar | ribu, juta, bilion, peratus and perpuluhan, and how figures are read aloud in the news | `numbers-time` | DBP [I] |
 | `hedging-adverbs` | grammar | barangkali, kemungkinan besar, seakan-akan and kononnya (so they say) | `guessing-and-advice-words` | TD [I] |
+| `hypothetical-and-counterfactual` | grammar | Unreal and past unreal conditions with seandainya, andai kata, kalaulah and kalau tidak kerana, and tentu, mesti and dah (sudah) to show what would have happened; the verb never changes | `concession-and-condition`, `belum-pernah-masih` | TD [I] |
+| `loan-affixes` | grammar | Affixes from Sanskrit, Arabic and English (-wan, -wati, -man, maha-, pra-, pasca-, anti-, -isme, -is, -iah, -wi), joined to the base in writing, in news and academic words | `root-word-families`, `pe-and-an-nouns` | TD [I]; DBP [I] |
 | `news-and-media-vocab` | vocabulary | Broadcast and press vocabulary and the wording of news reports | `everyday-vocab` | CEFR |
 | `society-politics-vocab` | vocabulary | Federal and state institutions, parties, elections and social questions | `news-and-media-vocab` | CEFR |
 | `business-and-economy-vocab` | vocabulary | Companies, jobs market, prices, finance and trade | `work-and-study-vocab` | CEFR |
@@ -519,6 +562,10 @@ second, web and news text third, never the ranking source.
   French speakers find hard [I].
 - **r** (`r-sound`): tapped or trilled; weak or dropped final *r* accepted.
 - **Loan sounds** (`loanword-sounds`): *f*, *v*, *z*, *sy*, *kh*, *gh* and clusters in loans.
+- **Stops and h** (`unaspirated-stops`, `h-sound`, added 9 Dec 2026): unaspirated *p*, *t*, *k*;
+  *h* said at the end of a word, often dropped between vowels in fast speech (accepted).
+- **Vowel sequences** (`vowel-sequences`): a glottal break between like vowels and a glide
+  between unlike ones; names with older spellings (`old-spellings-and-names`) read as locals do.
 
 **Prosody.**
 - **Stress** (`even-stress`): light; the end of the phrase carries prominence. Malay is not a
@@ -672,7 +719,7 @@ level, prerequisites, can-do ids, description). Validated with
 code (`lingala-pilot.md` §2.1); it is not appended to the French `ConceptTaxonomy.swift`.
 
 
-### A1 (53 concepts)
+### A1 (57 concepts)
 
 ```concepts
 no-verb-inflection | Verbs without endings | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | A verb has one form for every person, number and time; who and when come from pronouns, names and time words
@@ -728,9 +775,13 @@ relaying-simple-information | Passing on simple information | phrasing | A1 | nu
 greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.interaction, cando.a1.listening | Selamat pagi and the other greetings, Assalamualaikum and its reply recognised, hai and apa khabar; terima kasih, sama-sama, maaf and minta maaf
 address-terms | Names and titles instead of "you" | register | A1 | personal-pronouns | cando.a1.interaction, cando.a1.writing | Names, kinship titles (abang, kakak, adik, pak cik, mak cik) and encik, puan and cik where English says you; awak and anda sparingly; aku and kau only between close friends
 spoken-and-written-pairs | Spoken and written pairs | register | A1 | negation-tak-and-bukan, time-words-not-tense | cando.a1.listening, cando.a1.reading | The pairs met from the first day: tak and tidak, nak and hendak, dah and sudah, kat and di, je and sahaja, macam mana and bagaimana; say the first, read both
+place-and-manner-demonstratives | sini, situ, sana and begini | grammar | A1 | demonstratives-ini-itu | cando.a1.grammar, cando.a1.interaction | sini, situ and sana for here, there and over there, after di, ke and dari; begini and begitu (spoken camni and camtu) for like this and like that
+location-nouns | Where things are: atas, bawah, dalam | grammar | A1 | basic-prepositions-di-ke-dari | cando.a1.grammar, cando.a1.listening | atas, bawah, dalam, luar, depan, belakang, sebelah, tepi, tengah and antara after di, ke and dari, for where things are and where they go
+unaspirated-stops | p, t, k without a puff of air | pronunciation | A1 | - | cando.a1.phonology | p, t and k are unaspirated; t and d are dental to alveolar, never retroflex; scored for intelligibility only
+h-sound | The sound h | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | h is said at the end of a word and between unlike vowels; in fast speech h between vowels often drops, which is accepted
 ```
 
-### A2 (38 concepts)
+### A2 (48 concepts)
 
 ```concepts
 men-prefix | meN- verbs | grammar | A2 | verbs-as-whole-words | cando.a2.grammar, cando.a2.reading | The active prefix meN- and its shapes (me-, mem-, men-, meng-, meny-, menge-), with p, t, k and s dropping; finding the root for the dictionary
@@ -771,9 +822,19 @@ polite-requests | Polite requests | register | A2 | suffix-kan, address-terms | 
 informal-messages | Informal messages | register | A2 | spoken-and-written-pairs | cando.a2.online, cando.a2.writing | Chat spelling (x for tak, nk, dh, sy, je), emoji, and English words mixed in
 everyday-religious-formulas | Everyday formulas of faith | register | A2 | greetings-politeness | cando.a2.listening, cando.a2.interaction | Recognising Insya-Allah, Alhamdulillah, Assalamualaikum and their replies, used daily by Muslim speakers; when a learner may use them; never in jokes
 malaysia-indonesia-differences | Malaysian and Indonesian words | register | A2 | spoken-and-written-pairs | cando.a2.reading, cando.a2.listening | The frequent words that differ (car, free, office) and the false friends; Indonesian forms recognised, Malaysian forms produced
+classifiers-and-measure-words | More counting words and measures | grammar | A2 | numeral-classifiers | cando.a2.grammar, cando.a2.interaction | The wider classifier set (helai, batang, biji, keping, pucuk, butir) and measure words for containers and portions (cawan, gelas, pinggan, bungkus, kilo)
+frequency-and-duration-words | How often and how long | grammar | A2 | time-words-not-tense, numbers-time | cando.a2.grammar, cando.a2.speaking | selalu, biasanya, kadang-kadang, jarang and tak pernah; berapa lama and berapa kali; selama, sejak and dah ... lama for duration
+indefinites-and-negative-scope | Anyone, anything, nobody, nothing | grammar | A2 | negation-tak-and-bukan, question-words | cando.a2.grammar, cando.a2.reading | sesiapa, apa-apa, mana-mana and bila-bila for anyone, anything, anywhere and any time, with tak or tiada for nobody and nothing; bukan ... tetapi for not X but Y
+ordinals-and-fractions | Ordinals and fractions | grammar | A2 | numbers-time | cando.a2.grammar, cando.a2.reading | ke- for ordinals with pertama for first, kedua-dua for both, setengah, separuh, suku and per- for fractions, as on floors, dates, queues and recipes
+prepositions-pada-kepada-daripada | pada, kepada, daripada and dari | grammar | A2 | basic-prepositions-di-ke-dari | cando.a2.grammar, cando.a2.writing | kepada for to a person, pada for at with times, people and abstract things, daripada for from a person and in comparisons, dari for places and times, tentang and mengenai for about; the written rule and what speech does
+festivals-and-religion-vocab | Festivals and religious life | vocabulary | A2 | greetings-politeness, everyday-religious-formulas | cando.a2.vocabulary, cando.a2.reading | Words of the festivals and religious life of all Malaysia's communities: Hari Raya, puasa, buka puasa, Tahun Baru Cina, Deepavali, Krismas, Gawai, Kaamatan, kenduri, rumah terbuka, duit raya, angpau
+vowel-sequences | Two vowels in a row | pronunciation | A2 | six-vowels, final-k-glottal-stop | cando.a2.phonology | A glottal break between like vowels (maaf, saat) and a light glide between unlike ones (dia, buah); two syllables, not a diphthong
+old-spellings-and-names | Names with older spellings | pronunciation | A2 | digraphs-ng-ny-sy, alphabet-and-spelling-aloud | cando.a2.phonology, cando.a2.reading | Place and personal names that keep pre-1972 or non-Malay spellings (ch, sh, oo; Chinese and Indian names) on signs, maps and stations, read as locals say them
+interjections-and-reactions | Reaction words | phrasing | A2 | particle-lah-basics | cando.a2.interaction, cando.a2.listening | Everyday reaction words (alamak, aduh, wah, eh, aiyo, fuh) for surprise, sympathy, pain and agreement, and which ones suit which listener
+verb-chains | Verb chains | grammar | A2 | verbs-as-whole-words | cando.a2.speaking, cando.a2.grammar | Two verbs in a row without a joining word (go and buy, come and fetch), frequent in everyday speech; re-levelled from B2 (9 Dec 2026)
 ```
 
-### B1 (38 concepts)
+### B1 (42 concepts)
 
 ```concepts
 suffix-i | The suffix -i | grammar | B1 | suffix-kan | cando.b1.grammar, cando.b1.reading | -i for acting on a place or person or acting repeatedly, and how it differs from -kan
@@ -814,9 +875,13 @@ informal-go-between | Informal go-between | phrasing | B1 | relaying-the-main-po
 formal-register | Formal register | register | B1 | address-terms, polite-requests | cando.b1.writing, cando.b1.interaction | Formal emails and letters: anda, tuan and puan, written -kah and -lah, the layout of an official letter
 code-switching-with-english | Mixing with English | register | B1 | informal-messages | cando.b1.listening, cando.b1.online | When Malaysians mix English into Malay and when they do not; recognising mixed speech without treating it as wrong
 honorifics-in-the-news | Titles in the news | register | B1 | address-terms | cando.b1.listening, cando.b1.reading | The federal and royal titles that fill news reports (Datuk, Dato' Seri, Tan Sri, Tun, Yang Berhormat, Tuanku); recognition
+indirect-questions-sama-ada | Whether and indirect questions | grammar | B1 | reporting-kata-and-bahawa, question-words | cando.b1.grammar, cando.b1.mediation | sama ada ... atau tidak for whether, and question words inside a longer sentence with no change of order
+yang-clefts-and-fronting | Focus with yang and fronting | grammar | B1 | yang-relative-clauses, particle-lah-basics | cando.b1.grammar, cando.b1.listening | Focus by fronting: a noun or pronoun plus yang for it is X who, -lah on a fronted word, and the predicate-first order of writing and speeches
+compound-words | Compound words (kata majmuk) | grammar | B1 | head-first-noun-phrase, doubling-for-meaning | cando.b1.writing, cando.b1.vocabulary | Two-word compounds written apart, the fixed set written as one word, affixes that join both parts, and doubling only the first part for plural
+birth-order-kin-titles | Birth order and extended family | vocabulary | B1 | family-vocab, address-terms | cando.b1.vocabulary, cando.b1.interaction | sulung, tengah and bongsu, the birth-order titles of Malay families (along, angah, alang, uda, usu and regional variants), and in-law and extended kin (mentua, ipar, menantu, besan, sepupu)
 ```
 
-### B2 (30 concepts)
+### B2 (31 concepts)
 
 ```concepts
 stacked-affixes | Stacked affixes | grammar | B2 | memper-verbs, ke-an-nouns | cando.b2.reading, cando.b2.grammar | Reading long derived words back to the root (negated abstract nouns, double-affixed passives)
@@ -825,7 +890,6 @@ nominal-style | Nominal style | grammar | B2 | pe-an-and-per-an-nouns, ke-an-nou
 formal-clause-linking | Formal clause linking | grammar | B2 | time-clauses, concession-and-condition | cando.b2.writing, cando.b2.grammar | sedangkan, manakala, sementara, sekalipun, meskipun, seolah-olah, agar and supaya
 written-focus-particles | -lah, -kah, -tah and pun in writing | grammar | B2 | particle-lah-basics, juga-and-pun | cando.b2.reading, cando.b2.grammar | The written uses of the focus particles, and pun joined in conjunctions and written apart elsewhere
 choosing-the-voice | Choosing active, passive or object focus | grammar | B2 | object-focus, kena-passive, ter-prefix | cando.b2.grammar, cando.b2.writing | How news and reports choose the voice to keep the topic first, and what kena adds in speech
-verb-chains | Verb chains | grammar | B2 | verbs-as-whole-words | cando.b2.speaking, cando.b2.grammar | Two verbs in a row without a joining word (go and buy, come and fetch)
 large-numbers-and-figures | Large numbers and figures | grammar | B2 | numbers-time | cando.b2.listening, cando.b2.reading | ribu, juta, bilion, peratus and perpuluhan, and how figures are read aloud in the news
 hedging-adverbs | Hedging adverbs | grammar | B2 | guessing-and-advice-words | cando.b2.speaking, cando.b2.grammar | barangkali, kemungkinan besar, seakan-akan and kononnya (so they say)
 news-and-media-vocab | News and media | vocabulary | B2 | everyday-vocab | cando.b2.vocabulary, cando.b2.listening | Broadcast and press vocabulary and the wording of news reports
@@ -849,6 +913,8 @@ verb-noun-collocations | Verb–noun collocations | phrasing | B2 | nominal-styl
 professional-writing-register | Professional writing | register | B2 | formal-register, formal-copulas | cando.b2.writing | Reports, minutes and work emails in formal Malay
 colloquial-malaysian-malay | Colloquial Malaysian Malay | register | B2 | spoken-and-written-pairs, discourse-particles | cando.b2.listening, cando.b2.interaction | Youth and street words (best, lepak, member, terer, gempak, sembang) and when they fit
 singapore-and-brunei-malay | Singapore and Brunei Malay | register | B2 | malaysia-indonesia-differences | cando.b2.listening, cando.b2.reading | Recognising Singapore's school pronunciation and Brunei vocabulary and titles
+hypothetical-and-counterfactual | Unreal conditions | grammar | B2 | concession-and-condition, belum-pernah-masih | cando.b2.grammar, cando.b2.speaking | Unreal and past unreal conditions with seandainya, andai kata, kalaulah and kalau tidak kerana, and tentu, mesti and dah (sudah) to show what would have happened; the verb never changes
+loan-affixes | Borrowed affixes | grammar | B2 | root-word-families, pe-and-an-nouns | cando.b2.vocabulary, cando.b2.reading | Affixes from Sanskrit, Arabic and English (-wan, -wati, -man, maha-, pra-, pasca-, anti-, -isme, -is, -iah, -wi), joined to the base in writing, in news and academic words
 ```
 
 ### C1 (24 concepts)

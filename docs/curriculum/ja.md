@@ -8,6 +8,27 @@ translation of the French map. Claude drafted it from reference grammars, the Ja
 and NINJAL materials named below, frequencies computed today and general knowledge. No native
 speaker or Japanese-language teacher has reviewed it.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the item-by-item
+check and a teaching-notes block for every concept are in `docs/curriculum/notes/ja.md`.
+AI only: no native speaker reviewed this revision. No id was renamed or removed and nothing
+was re-levelled. 239 to 259 concepts.
+- **Added (20):** A1 `tsu-fu-and-palatal-consonants` (P1); A2 `te-miru-try` (G8),
+  `indefinites-ka-mo` (G9 negative pronouns), `dake-shika-bakari` (G9 scope, G14),
+  `hou-ga-ii-advice` (G12), `noun-lists-ya-ka-toka` (G17), `plural-suffixes-tachi` (G2
+  number), `o-go-beautifying-prefix` (G29), `annual-events-and-religion-vocab` (V4); B1
+  `te-iku-te-kuru` (G8, G15), `compound-verbs` (G8, G22 reciprocal, G26),
+  `jibun-reflexive` (G3), `imperative-and-prohibitive-forms` (G11),
+  `te-hoshii-and-tagaru` (G12, G4), `counterfactual-and-regret` (G21),
+  `wa-ga-contrast-and-focus` (G25; the "returns at B1" promised by `subject-particle-ga`);
+  B2 `renyou-chuushi-written-linking` (G24, G30), `ko-so-a-in-discourse` (G28),
+  `mimetics-extended` (G26, ideophones); C1 `script-historical-orthography` (S1, G30).
+- **Re-described:** `comparison-yori-hou` (adds equality and not as … as, G13);
+  `word-building` (adds -さ, -み, -っぽい, -らしい, G26); `te-mo-even-if` (an invented
+  clause in the description replaced by a label).
+- **Example forms:** about 30 example cells in the level tables that were invented clauses
+  or sentences are replaced by labels (endings, particles and patterns), per `can-do.md` §3.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label. Japanese is in the third non-Latin group, with Chinese
 (`redesign-pass3-notes.md`, "Non-Latin languages added"). The speech stack and the engine
@@ -130,13 +151,13 @@ is separate (see the A1 section).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 24 | 26 | 18 | 10 | 2 | 1 | 81 |
-| Vocabulary | 17 | 11 | 7 | 7 | 6 | 3 | 51 |
-| Pronunciation | 25 | 5 | 2 | 1 | 1 | 2 | 36 |
+| Grammar | 24 | 33 | 25 | 12 | 2 | 1 | 97 |
+| Vocabulary | 17 | 12 | 7 | 8 | 6 | 3 | 53 |
+| Pronunciation | 26 | 5 | 2 | 1 | 2 | 2 | 38 |
 | Phrasing | 5 | 6 | 11 | 10 | 9 | 7 | 48 |
 | Register | 4 | 4 | 4 | 3 | 5 | 3 | 23 |
-| **All concepts** | 75 | 52 | 42 | 31 | 23 | 16 | 239 |
-| **Counted for level-up** (excluding pronunciation, D8) | 50 | 47 | 40 | 30 | 22 | 14 | 203 |
+| **All concepts** | 76 | 60 | 49 | 34 | 24 | 16 | 259 |
+| **Counted for level-up** (excluding pronunciation, D8) | 50 | 55 | 47 | 33 | 22 | 14 | 221 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -145,9 +166,9 @@ is separate (see the A1 section).
 | **Receptive vocabulary target, cumulative words (planning numbers)** | ~1,000 | ~2,000 | ~3,500 | ~6,000 | ~10,000 | ~15,000+ |
 | **Feed media the learner can follow** | Children's songs and shows, learner channels, food and travel clips with strong visuals, all with Japanese captions and furigana | Slow vlogs, cooking, easy interviews, NHK's easy-Japanese news, song lyrics within the two-line limit | Variety shows with captions, YouTube creators, dramas and anime with Japanese subtitles, learner podcasts | TV news, dramas, talk shows, most creators | Fast comedy (manzai), live streams, rap, regional film dialogue | Anything: debates, period dramas, literature readings, wordplay-heavy comedy |
 
-**Total:** 239 concepts. A1 (75) is the largest level because it carries the
-script track: 16 `script-` concepts plus `alphabet-and-spelling-aloud`. Without the
-script track A1 has 58 concepts, close to es (55) and de (55).
+**Total:** 259 concepts (239 before the session-8 revision). A1 (76) is the largest level
+because it carries the script track: 16 `script-` concepts plus `alphabet-and-spelling-aloud`.
+Without the script track A1 has 59 concepts, close to es (55) and de (55).
 
 **Why the vocabulary targets are higher than French above B1.** Japanese has three lexical
 layers (native, Sino-Japanese and loanwords) with frequent synonyms across them, and much B2+
@@ -177,14 +198,14 @@ high-frequency word.
 
 - Grammar (24): `sov-predicate-final`, `copula-desu`, `topic-particle-wa`, `subject-particle-ga`, `object-particle-o`, `particles-ni-e`, `particle-de`, `particle-no`, `particles-to-mo`, `particles-kara-made`, `question-particle-ka`, `question-words-ja`, `ko-so-a-do`, `masu-form-present`, `masu-past-and-negative`, `i-adjectives`, `na-adjectives`, `adjectives-before-nouns-ja`, `existence-aru-iru`, `tai-want-to`, `kudasai-requests`, `counters-and-numbers`, `sentence-final-ne-yo`, `omission-and-particle-dropping`.
 - Vocabulary (17): `everyday-vocab`, `native-and-sino-numbers`, `numbers-time`, `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab`, `days-months-seasons`, `common-adjectives`, `common-verbs`, `kanji-set-a1`.
-- Pronunciation (25): `script-writing-system`, `script-hiragana-group-1`, `script-hiragana-group-2`, `script-dakuten-handakuten`, `script-small-kana-yoon`, `script-sokuon-and-long-vowels`, `script-particle-spellings`, `script-hiragana-confusables`, `script-katakana-core`, `script-katakana-rest-and-extended`, `script-katakana-confusables`, `script-kanji-basics`, `script-stroke-order-basics`, `script-furigana-reading`, `script-japanese-input`, `script-kana-reading-fluency`, `alphabet-and-spelling-aloud`, `japanese-five-vowels`, `mora-timing`, `vowel-length-contrast`, `geminate-consonants`, `japanese-r-flap`, `vowel-devoicing`, `pitch-accent-awareness`, `question-intonation`.
+- Pronunciation (26): `script-writing-system`, `script-hiragana-group-1`, `script-hiragana-group-2`, `script-dakuten-handakuten`, `script-small-kana-yoon`, `script-sokuon-and-long-vowels`, `script-particle-spellings`, `script-hiragana-confusables`, `script-katakana-core`, `script-katakana-rest-and-extended`, `script-katakana-confusables`, `script-kanji-basics`, `script-stroke-order-basics`, `script-furigana-reading`, `script-japanese-input`, `script-kana-reading-fluency`, `alphabet-and-spelling-aloud`, `japanese-five-vowels`, `mora-timing`, `vowel-length-contrast`, `geminate-consonants`, `japanese-r-flap`, `vowel-devoicing`, `pitch-accent-awareness`, `question-intonation`, `tsu-fu-and-palatal-consonants`.
 - Phrasing (5): `introducing-yourself`, `likes-and-dislikes`, `everyday-transactions`, `simple-online-posts`, `relaying-simple-information`.
 - Register (4): `greetings-politeness`, `politeness-levels-overview`, `names-and-san`, `set-phrases-aisatsu`.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `sov-predicate-final` | grammar | The verb, adjective or noun plus copula comes last; the phrases before it are marked by particles and can move; subjects and objects the listener already knows are left out | 私はコーヒーを飲みます [I] | — | JFS A1 [I]; Martin 1975 [I] |
-| `copula-desu` | grammar | Noun plus です for is; じゃないです and じゃありません in speech, ではありません in formal writing, for is not; でした for was; the copula disappears in casual speech | 学生です, 学生じゃないです [I] | `sov-predicate-final` | JFS A1 [I]; DBJG Basic [I] |
+| `sov-predicate-final` | grammar | The verb, adjective or noun plus copula comes last; the phrases before it are marked by particles and can move; subjects and objects the listener already knows are left out | N は N を V-ます (particle and predicate order, as labels) [I] | — | JFS A1 [I]; Martin 1975 [I] |
+| `copula-desu` | grammar | Noun plus です for is; じゃないです and じゃありません in speech, ではありません in formal writing, for is not; でした for was; the copula disappears in casual speech | N です, N じゃないです, N でした [I] | `sov-predicate-final` | JFS A1 [I]; DBJG Basic [I] |
 | `topic-particle-wa` | grammar | Marks what the sentence is about, introduces yourself and changes or contrasts the topic; written は and said wa | 私は [I] | `sov-predicate-final` | JFS A1 [I]; DBJG Basic [I] |
 | `subject-particle-ga` | grammar | Marks the subject for new information, question words as subjects and the subject of ある, いる, 好き and 分かる; the wa and ga choice starts here and returns at B1 | 誰が, 猫が [I] | `topic-particle-wa` | JFS A1 [I]; DBJG Basic [I] |
 | `object-particle-o` | grammar | Marks the direct object; written を and said o; often dropped in casual speech | コーヒーを [I] | `sov-predicate-final` | JFS A1 [I] |
@@ -193,20 +214,20 @@ high-frequency word.
 | `particle-no` | grammar | の between nouns for possession, origin and description, and の standing in for a noun already known | 私の本, 日本の車 [I] | `sov-predicate-final` | JFS A1 [I] |
 | `particles-to-mo` | grammar | と joins a complete list of nouns and means with; も replaces は, が or を for also and too | 友達と, 私も [I] | `topic-particle-wa` | JFS A1 [I] |
 | `particles-kara-made` | grammar | From and until for times and places, as in opening hours and journeys | 九時から五時まで [I] | `particles-ni-e` | JFS A1 [I] |
-| `question-particle-ka` | grammar | か at the end of a polite sentence makes a question, with no change of word order; in casual speech a rise alone does it | 学生ですか [I] | `copula-desu` | JFS A1 [I] |
-| `question-words-ja` | grammar | 何 (なに and なん), 誰, どこ, いつ, どう, どうして and the spoken なんで, いくら and いくつ, placed where the answer would go | 何ですか, いくらですか [I] | `question-particle-ka` | JFS A1 [I] |
+| `question-particle-ka` | grammar | か at the end of a polite sentence makes a question, with no change of word order; in casual speech a rise alone does it | 〜ですか, 〜ますか [I] | `copula-desu` | JFS A1 [I] |
+| `question-words-ja` | grammar | 何 (なに and なん), 誰, どこ, いつ, どう, どうして and the spoken なんで, いくら and いくつ, placed where the answer would go | 何, いくら, どこ [I] | `question-particle-ka` | JFS A1 [I] |
 | `ko-so-a-do` | grammar | The three-way demonstrative series (near me, near you, away from both) for things, places and directions, with the question form | これ, ここ, あそこ [I] | `sov-predicate-final` | JFS A1 [I]; DBJG Basic [I] |
 | `masu-form-present` | grammar | The polite non-past -ます for habits, plans and the future, learnt per verb before the verb groups are taught at A2 | 行きます, 食べます [I] | `sov-predicate-final` | JFS A1 [I] |
 | `masu-past-and-negative` | grammar | -ました, -ません and -ませんでした; enough to say and post what you did | 行きました, 行きません [I] | `masu-form-present` | JFS A1 [I] |
-| `i-adjectives` | grammar | Adjectives ending in -い conjugate themselves: -くない for not and -かった for past, with です added for politeness; いい becomes よくない | 高いです, 高くなかったです [I] | `copula-desu` | JFS A1 [I]; DBJG Basic [I] |
-| `na-adjectives` | grammar | Adjectives that take な before a noun and conjugate through the copula; 好き and 嫌い are among them | 静かです, 好きです [I] | `copula-desu` | JFS A1 [I] |
+| `i-adjectives` | grammar | Adjectives ending in -い conjugate themselves: -くない for not and -かった for past, with です added for politeness; いい becomes よくない | 高い, 高くない, 高かった [I] | `copula-desu` | JFS A1 [I]; DBJG Basic [I] |
+| `na-adjectives` | grammar | Adjectives that take な before a noun and conjugate through the copula; 好き and 嫌い are among them | 静か, 好き (+ です, + な) [I] | `copula-desu` | JFS A1 [I] |
 | `adjectives-before-nouns-ja` | grammar | An i-adjective goes straight before the noun, a na-adjective takes な and a noun takes の | 高い本, 静かな部屋 [I] | `i-adjectives`, ` na-adjectives` | JFS A1 [I] |
-| `existence-aru-iru` | grammar | ある for things and いる for people and animals, with location marked by に; possession with ある | 猫がいます, 時間があります [I] | `subject-particle-ga`, ` masu-form-present` | JFS A1 [I] |
-| `tai-want-to` | grammar | The masu stem plus -たい for what you want to do, -たいです in polite speech; ほしい for wanting a thing | 行きたいです [I] | `masu-form-present` | JFS A1 [I] |
-| `kudasai-requests` | grammar | Noun plus をください to ask for something, and a few fixed -てください chunks (wait a moment, please say it again) before the te-form is taught | 水をください, ちょっと待ってください [I] | `object-particle-o` | JFS A1 [I] |
+| `existence-aru-iru` | grammar | ある for things and いる for people and animals, with location marked by に; possession with ある | N がいます, N があります [I] | `subject-particle-ga`, ` masu-form-present` | JFS A1 [I] |
+| `tai-want-to` | grammar | The masu stem plus -たい for what you want to do, -たいです in polite speech; ほしい for wanting a thing | -たい, -たいです, ほしい [I] | `masu-form-present` | JFS A1 [I] |
+| `kudasai-requests` | grammar | Noun plus をください to ask for something, and a few fixed -てください chunks (wait a moment, please say it again) before the te-form is taught | N をください; ちょっと待ってください (set chunk) [I] | `object-particle-o` | JFS A1 [I] |
 | `counters-and-numbers` | grammar | Counters for things, people, flat things, long things, cups, floors and age, with the sound changes of the most frequent ones; the number goes after the noun and particle | 一つ, 一人, 二人, 一本 [I] | `native-and-sino-numbers` | JFS A1 [I] |
-| `sentence-final-ne-yo` | grammar | ね asks for or assumes agreement, よ gives information the listener lacks; heard in almost every spoken sentence | いいですね, 美味しいですよ [I] | `copula-desu` | JFS A1 [I]; spoken-corpus frequency (judgement) |
-| `omission-and-particle-dropping` | grammar | Natives leave out known subjects and objects, and drop は, が and を in casual speech; learners hear it from day one and the grader accepts it in casual tasks | これ、好き? [I] | `topic-particle-wa`, ` object-particle-o` | Spoken-corpus frequency (judgement) [I] |
+| `sentence-final-ne-yo` | grammar | ね asks for or assumes agreement, よ gives information the listener lacks; heard in almost every spoken sentence | 〜ね, 〜よ, 〜よね [I] | `copula-desu` | JFS A1 [I]; spoken-corpus frequency (judgement) |
+| `omission-and-particle-dropping` | grammar | Natives leave out known subjects and objects, and drop は, が and を in casual speech; learners hear it from day one and the grader accepts it in casual tasks | dropped は, が, を; dropped subject (labels) [I] | `topic-particle-wa`, ` object-particle-o` | Spoken-corpus frequency (judgement) [I] |
 | `everyday-vocab` | vocabulary | Core high-frequency words for people, objects and daily life, from the spoken frequency list | — | — | CEFR; frequency list (§ Vocabulary targets) |
 | `native-and-sino-numbers` | vocabulary | Sino-Japanese numbers (いち, に, さん) for money, time, dates and most counters; native numbers (ひとつ, ふたつ) to ten for things; four and seven have two readings each | いち/ひとつ, よん/し [I] | — | JFS A1 [I] |
 | `numbers-time` | vocabulary | Prices in yen with 万 as the ten-thousand unit, telling the time (分 read ふん or ぷん), and the year, month and day order | 千円, 一万円, 三時半 [I] | `native-and-sino-numbers` | JFS A1 [I] |
@@ -224,7 +245,7 @@ high-frequency word.
 | `common-adjectives` | vocabulary | Frequent describing words and their opposites | 大きい, 小さい [I] | `i-adjectives` | CEFR; frequency list |
 | `common-verbs` | vocabulary | The most frequent verbs, including the する family that turns nouns into verbs | 行く, する, 勉強する [I] | `masu-form-present` | CEFR; frequency list |
 | `kanji-set-a1` | vocabulary | About 100 kanji chosen by frequency in speech and news plus the numbers and weekdays, recognised in their A1 words with furigana fading per word; about 80 of them traced | 日, 人, 行, 見 [V computed: each in the top 50 of both rankings] | `script-kanji-basics` | § Kanji frequency plan [V computed] |
-| `script-writing-system` | pronunciation | Three scripts in one sentence: hiragana for grammar and native words, katakana for loanwords and emphasis, kanji for most content words; no spaces between words; horizontal left to right on screens, vertical right to left in books and manga | 私はコーヒーを飲みます [I] | — | Writing-system descriptions [I] |
+| `script-writing-system` | pronunciation | Three scripts in one sentence: hiragana for grammar and native words, katakana for loanwords and emphasis, kanji for most content words; no spaces between words; horizontal left to right on screens, vertical right to left in books and manga | hiragana は, を; katakana コーヒー; kanji 私 (labels) [I] | — | Writing-system descriptions [I] |
 | `script-hiragana-group-1` | pronunciation | い は の た に な て し を る か と す ま こ う れ ん ら く: the most frequent letters in running text, which spell the particles and the です and ます endings; taught sound first, one mora per letter | です, ます, の [I] | `script-writing-system` | Kana frequency [V computed, Tatoeba] |
 | `script-hiragana-group-2` | pronunciation | も よ あ り そ き さ け ち つ お え せ わ め ろ や み ね ほ へ む ひ ふ ゆ ぬ, completing the 46 basic letters; the kana table is shown as a map once every letter is known | あめ, さかな [I] | `script-hiragana-group-1` | Kana frequency [V computed, Tatoeba] |
 | `script-dakuten-handakuten` | pronunciation | Two dots voice a consonant (か to が, さ to ざ, た to だ, は to ば) and the small circle turns the は row into ぱ; じ and ぢ, ず and づ sound alike | が, だ, ぱ [I] | `script-hiragana-group-1` | Gendai kanazukai (1986) [I] |
@@ -258,6 +279,7 @@ high-frequency word.
 | `politeness-levels-overview` | register | Verb endings change with the listener: the polite です and ます style for strangers, staff, teachers and anyone older (the learner's default), the plain style with friends and family, and respectful or humble keigo from staff and announcements; the learner produces です and ます and hears all three | 行きます / 行く / いらっしゃいます [I] | `masu-form-present`, ` copula-desu` | DBJG Basic [I]; Martin 1975 [I] |
 | `names-and-san` | register | Family name plus さん for most adults, 先生 for teachers and doctors, くん and ちゃん recognised; あなた avoided with people you know, because the name or title replaces you | 田中さん, 先生 [I] | `greetings-politeness` | JFS A1 [I] |
 | `set-phrases-aisatsu` | register | Fixed phrases used as chunks: よろしくお願いします, お疲れ様です, いただきます, ごちそうさまでした, いってきます and ただいま, and the shop greeting いらっしゃいませ (heard, not answered) | いただきます, お疲れ様です [I] | `greetings-politeness` | JFS A1 [I] |
+| `tsu-fu-and-palatal-consonants` | pronunciation | つ is ts before u, ふ is blown with both lips and no teeth, し and ち are palatal, and ひ is palatal before i; the syllables learners most often replace with sounds from their own language | つ, ふ, し, ち, ひ [I] | `japanese-five-vowels`, `script-hiragana-group-1` | Vance 2008 [I] |
 
 **Placement.**
 - **Script track first, then the rest of A1 interleaved** *(judgement)*. Kana can be read
@@ -283,8 +305,8 @@ high-frequency word.
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (26): `verb-groups-dictionary-form`, `te-form`, `te-requests-permission`, `te-iru`, `plain-forms`, `spoken-contractions`, `potential-form`, `obligation-nakereba`, `kara-node-reason`, `kedo-ga-but`, `conditionals-tara-to`, `volitional-and-invitations`, `giving-receiving-objects`, `noun-modifying-clauses`, `nominaliser-no-koto`, `experience-ta-koto-ga-aru`, `comparison-yori-hou`, `time-clauses-toki-mae-ato`, `n-desu-explanatory`, `to-omou-thinking`, `quotation-to-iu-tte`, `tari-tari-lists`, `sugiru-yasui-nikui`, `deshou-probability`, `purpose-ni-iku`, `adverbs-and-naru`.
-- Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `loanwords-and-wasei-eigo`, `onomatopoeia-everyday`, `kanji-set-a2`.
+- Grammar (33): `verb-groups-dictionary-form`, `te-form`, `te-requests-permission`, `te-iru`, `plain-forms`, `spoken-contractions`, `potential-form`, `obligation-nakereba`, `kara-node-reason`, `kedo-ga-but`, `conditionals-tara-to`, `volitional-and-invitations`, `giving-receiving-objects`, `noun-modifying-clauses`, `nominaliser-no-koto`, `experience-ta-koto-ga-aru`, `comparison-yori-hou`, `time-clauses-toki-mae-ato`, `n-desu-explanatory`, `to-omou-thinking`, `quotation-to-iu-tte`, `tari-tari-lists`, `sugiru-yasui-nikui`, `deshou-probability`, `purpose-ni-iku`, `adverbs-and-naru`, `te-miru-try`, `indefinites-ka-mo`, `dake-shika-bakari`, `hou-ga-ii-advice`, `noun-lists-ya-ka-toka`, `plural-suffixes-tachi`, `o-go-beautifying-prefix`.
+- Vocabulary (12): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `loanwords-and-wasei-eigo`, `onomatopoeia-everyday`, `kanji-set-a2`, `annual-events-and-religion-vocab`.
 - Pronunciation (5): `pitch-accent-tokyo`, `moraic-n`, `phrase-intonation-ja`, `compound-sound-changes`, `script-vertical-text`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `aizuchi-backchannel`.
 - Register (4): `polite-requests`, `informal-messages`, `plain-style-recognition`, `uchi-soto`.
@@ -293,7 +315,7 @@ high-frequency word.
 |---|---|---|---|---|---|
 | `verb-groups-dictionary-form` | grammar | Ichidan (-る) verbs, godan (-う) verbs and the irregular する and 来る; deriving the dictionary form from the masu form; the group decides every later form | 食べる, 飲む, する [I] | `masu-form-present` | JFS A2 [I]; DBJG Basic [I] |
 | `te-form` | grammar | Formation by group with the godan sound changes (って, んで, いて, いで, して) and 行って as the exception; joining actions in sequence | 食べて, 飲んで, 行って [I] | `verb-groups-dictionary-form` | JFS A2 [I]; DBJG Basic [I] |
-| `te-requests-permission` | grammar | -てください, -てもいいですか, -てはいけません (spoken -ちゃだめ recognised) and -ないでください | 見てもいいですか [I] | `te-form` | JFS A2 [I] |
+| `te-requests-permission` | grammar | -てください, -てもいいですか, -てはいけません (spoken -ちゃだめ recognised) and -ないでください | -てもいいですか, -てはいけません, -ないでください [I] | `te-form` | JFS A2 [I] |
 | `te-iru` | grammar | An action in progress, a habit, and a resulting state (結婚している, 知っている); said -てる in almost all speech | 食べてる, 知ってる [I] | `te-form` | JFS A2 [I]; DBJG Basic [I] |
 | `plain-forms` | grammar | The plain non-past, negative, past and past negative of verbs, adjectives and the copula だ; needed inside sentences and for casual speech | 行かない, 行った, 行かなかった [I] | `verb-groups-dictionary-form`, ` te-form` | JFS A2 [I]; DBJG Basic [I] |
 | `spoken-contractions` | grammar | The contractions natives use constantly: -てる, -ちゃう and -じゃう, -なきゃ and -なくちゃ, じゃ for では, って for と and for は; taught for listening and produced in casual tasks | 食べちゃった, 行かなきゃ [I] | `te-iru`, ` plain-forms` | Spoken-corpus frequency (judgement) [I] |
@@ -301,20 +323,20 @@ high-frequency word.
 | `obligation-nakereba` | grammar | -なければなりません in writing and formal speech, -なきゃ and -ないと in speech, and -なくてもいい for need not | 行かなきゃ, 行かないと [I] | `plain-forms` | JFS A2 [I] |
 | `kara-node-reason` | grammar | から for reasons in speech, ので as the softer and more polite choice, and the sentence-final から | 暑いから, 暑いので [I] | `plain-forms` | JFS A2 [I] |
 | `kedo-ga-but` | grammar | けど in speech, が in polite and written style, and the trailing けど that softens a request or a refusal | 高いけど [I] | `plain-forms` | JFS A2 [I] |
-| `conditionals-tara-to` | grammar | -たら for if and when (the most frequent conditional in speech) and と for automatic results and directions | 雨が降ったら, 右に曲がると [I] | `plain-forms` | JFS A2 [I]; DBJG Basic [I] |
+| `conditionals-tara-to` | grammar | -たら for if and when (the most frequent conditional in speech) and と for automatic results and directions | -たら, -と [I] | `plain-forms` | JFS A2 [I]; DBJG Basic [I] |
 | `volitional-and-invitations` | grammar | -ませんか to invite, -ましょう to suggest or agree, and the plain volitional (行こう) with friends | 行きませんか, 行こう [I] | `masu-form-present`, ` plain-forms` | JFS A2 [I] |
 | `giving-receiving-objects` | grammar | Three verbs chosen by direction: あげる away from the speaker, くれる toward the speaker's side, もらう for receiving; who counts as the speaker's side decides | くれました, もらいました [I] | `particles-ni-e`, ` masu-form-present` | JFS A2 [I]; DBJG Basic [I] |
 | `noun-modifying-clauses` | grammar | A plain-form clause goes before the noun it describes, with no relative pronoun; が may become の inside it | 昨日買った本 [I] | `plain-forms`, ` adjectives-before-nouns-ja` | JFS A2 [I] |
 | `nominaliser-no-koto` | grammar | の and こと turn a clause into a noun: likes and skills (〜のが好き), hobbies (〜ことです) | 読むのが好き [I] | `plain-forms` | JFS A2 [I] |
-| `experience-ta-koto-ga-aru` | grammar | Talking about past experiences | 行ったことがあります [I] | `nominaliser-no-koto` | JFS A2 [I] |
-| `comparison-yori-hou` | grammar | A は B より, B のほうが, どちら and 一番 for comparisons of two and of many | 犬より猫のほうが [I] | `i-adjectives` | JFS A2 [I] |
+| `experience-ta-koto-ga-aru` | grammar | Talking about past experiences | -たことがある [I] | `nominaliser-no-koto` | JFS A2 [I] |
+| `comparison-yori-hou` | grammar | A は B より, B のほうが, どちら and 一番 for comparisons of two and of many; 同じ, 同じぐらい and ほど with a negative for equality and not as … as | A は B より, B のほうが, 一番 [I] | `i-adjectives` | JFS A2 [I] |
 | `time-clauses-toki-mae-ato` | grammar | とき, 前に and 後で with the verb forms each one takes | 寝る前に, 食べた後で [I] | `plain-forms` | JFS A2 [I] |
-| `n-desu-explanatory` | grammar | The explanatory んです and the spoken の? for asking for and giving reasons and background; very frequent in speech and easy to overuse | どうしたんですか [I] | `plain-forms` | JFS A2 [I]; DBJG Basic [I] |
-| `to-omou-thinking` | grammar | Opinions and plans with と思います and と思っています; softening a statement | いいと思います [I] | `plain-forms` | JFS A2 [I] |
-| `quotation-to-iu-tte` | grammar | Direct and indirect quotation with と言う, the spoken って, and という for called | 何て言いましたか [I] | `plain-forms` | JFS A2 [I] |
+| `n-desu-explanatory` | grammar | The explanatory んです and the spoken の? for asking for and giving reasons and background; very frequent in speech and easy to overuse | 〜んです, 〜の? [I] | `plain-forms` | JFS A2 [I]; DBJG Basic [I] |
+| `to-omou-thinking` | grammar | Opinions and plans with と思います and と思っています; softening a statement | 〜と思います, 〜と思っています [I] | `plain-forms` | JFS A2 [I] |
+| `quotation-to-iu-tte` | grammar | Direct and indirect quotation with と言う, the spoken って, and という for called | 〜と言う, 〜って, 〜という [I] | `plain-forms` | JFS A2 [I] |
 | `tari-tari-lists` | grammar | Listing example actions, as in what you do at weekends | 見たり読んだり [I] | `plain-forms` | JFS A2 [I] |
 | `sugiru-yasui-nikui` | grammar | The masu stem plus すぎる, やすい and にくい | 食べすぎた, 読みやすい [I] | `masu-form-present`, ` i-adjectives` | JFS A2 [I] |
-| `deshou-probability` | grammar | Probability and seeking agreement with でしょう, the spoken でしょ and the plain だろう | 雨でしょう [I] | `plain-forms` | JFS A2 [I] |
+| `deshou-probability` | grammar | Probability and seeking agreement with でしょう, the spoken でしょ and the plain だろう | 〜でしょう, 〜でしょ, 〜だろう [I] | `plain-forms` | JFS A2 [I] |
 | `purpose-ni-iku` | grammar | The masu stem plus に行く or に来る for going somewhere to do something | 買いに行く [I] | `particles-ni-e`, ` masu-form-present` | JFS A2 [I] |
 | `adverbs-and-naru` | grammar | Adverbs from adjectives (-く and -に) and なる for becoming | 早く, 静かに, 寒くなった [I] | `i-adjectives`, ` na-adjectives` | JFS A2 [I] |
 | `shopping-money-vocab` | vocabulary | Prices, sizes, payment by card, IC card and QR code, tax-included prices and receipts | 税込, お会計 [I] | `numbers-time` | CEFR (shared id) |
@@ -343,6 +365,14 @@ high-frequency word.
 | `informal-messages` | register | LINE-style messages: stickers, 笑 and w, emoji and kaomoji, and keeping です and ます in quick messages to people who are not friends | 笑, w [I] | `plain-forms` | CEFR (shared id) |
 | `plain-style-recognition` | register | The plain style of dramas, anime, variety shows and friends' chat: dropped particles and copula, a rising question, うん and ううん; understood at A2 and used with friends once invited | 行く?, うん [I] | `politeness-levels-overview`, ` plain-forms` | DBJG Basic [I] |
 | `uchi-soto` | register | Speech changes with whether someone is inside your group (family, company) or outside it: humbler words for your side and more respectful ones for theirs | 母/お母さん, うちの会社 [I] | `family-vocab`, ` giving-receiving-objects` | Sociolinguistic descriptions [I] |
+| `te-miru-try` | grammar | -てみる for doing something to see what it is like, and -てみたい for wanting to try it | -てみる, -てみたい [I] | `te-form` | JFS A2 [I]; DBJG Basic [I] |
+| `indefinites-ka-mo` | grammar | A question word plus か for some (何か, 誰か, どこか), plus も with a negative verb for none (何も, 誰も, どこにも), and plus でも for any (何でも, いつでも) | 何か, 誰も, いつでも [I] | `question-words-ja`, `particles-to-mo` | JFS A2 [I]; DBJG Basic [I] |
+| `dake-shika-bakari` | grammar | だけ for a neutral only, しか with a negative verb for only with a sense of not enough, and ばかり for nothing but; しか never takes a positive verb | だけ, しか〜ない, ばかり [I] | `particles-to-mo`, `plain-forms` | JFS A2 [I]; DBJG Basic [I] |
+| `hou-ga-ii-advice` | grammar | -たほうがいい for you had better and -ないほうがいい for better not; the past form before ほう is the usual advice | -たほうがいい, -ないほうがいい [I] | `plain-forms`, `comparison-yori-hou` | JFS A2 [I]; DBJG Basic [I] |
+| `noun-lists-ya-ka-toka` | grammar | や and など for an open list of examples (と lists everything), か for or between nouns, and the spoken とか for examples and hedging | や〜など, か, とか [I] | `particles-to-mo` | JFS A2 [I] |
+| `plural-suffixes-tachi` | grammar | Nouns do not mark plural; -たち for groups of people, the blunter -ら, the respectful -方, and repetition with the mark 々 in a few words (人々, 日々) | -たち, -ら, -方, 々 [I] | `everyday-vocab`, `names-and-san` | DBJG Basic [I]; Martin 1975 [I] |
+| `o-go-beautifying-prefix` | grammar | お before most native words and ご before most Sino-Japanese words (お茶, ご飯, お名前, ご住所), words rarely said without it, words that never take it, and its place as the base of keigo | お茶, ご住所 [I] | `politeness-levels-overview` | Agency for Cultural Affairs keigo guidelines 2007 (美化語) [I] |
+| `annual-events-and-religion-vocab` | vocabulary | New Year, Obon, cherry-blossom viewing, Golden Week, Shichi-Go-San and Japan's own Christmas and Valentine's customs, and shrine and temple words (神社, お寺, お参り, お守り) | 正月, お盆, 神社 [I] | `days-months-seasons` | JFS A2 topics [I] (judgement) |
 
 **Placement.** The te-form, plain forms and the main connectives (から, けど, たら) are
 JF Standard A2 material [I], and the plain forms come here because Japanese needs them inside
@@ -356,7 +386,7 @@ produced at B1. Pitch accent is practised from A2 but only ever scored as feedba
 **Can do:** `cando.b1.*` in `can-do.md` §1. Setting adaptation: renting with deposits and
 key money, the ward office, residence registration and the personal seal, part-time work.
 
-- Grammar (18): `conditionals-ba-nara`, `passive-form`, `causative-form`, `te-giving-receiving`, `te-shimau`, `transitive-intransitive-pairs`, `te-oku-te-aru`, `you-ni-naru-suru`, `evidentials-sou-rashii-mitai`, `hazu-tsumori-beki`, `noni-despite`, `nagara-while`, `shi-listing-reasons`, `te-mo-even-if`, `tame-ni-purpose-cause`, `embedded-questions`, `casual-sentence-particles`, `keigo-forms`.
+- Grammar (25): `conditionals-ba-nara`, `passive-form`, `causative-form`, `te-giving-receiving`, `te-shimau`, `transitive-intransitive-pairs`, `te-oku-te-aru`, `you-ni-naru-suru`, `evidentials-sou-rashii-mitai`, `hazu-tsumori-beki`, `noni-despite`, `nagara-while`, `shi-listing-reasons`, `te-mo-even-if`, `tame-ni-purpose-cause`, `embedded-questions`, `casual-sentence-particles`, `keigo-forms`, `te-iku-te-kuru`, `compound-verbs`, `jibun-reflexive`, `imperative-and-prohibitive-forms`, `te-hoshii-and-tagaru`, `counterfactual-and-regret`, `wa-ga-contrast-and-focus`.
 - Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `kango-compounds`, `kanji-set-b1`.
 - Pronunciation (2): `fast-speech-reductions`, `pitch-in-compounds-and-phrases`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
@@ -365,21 +395,21 @@ key money, the ward office, residence registration and the personal seal, part-t
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
 | `conditionals-ba-nara` | grammar | -ば for general conditions and advice (〜ばいい) and なら for given that and topic-based suggestions | 行けば, 行くなら [I] | `conditionals-tara-to` | JFS B1 [I]; DBJG Basic [I] |
-| `passive-form` | grammar | The direct passive and the adversative passive (something happened to you, unwanted), common in speech and news | 雨に降られた [I] | `verb-groups-dictionary-form` | JFS B1 [I]; DBJG Basic [I] |
+| `passive-form` | grammar | The direct passive and the adversative passive (something happened to you, unwanted), common in speech and news | -(ら)れる; adversative N に V-(ら)れる [I] | `verb-groups-dictionary-form` | JFS B1 [I]; DBJG Basic [I] |
 | `causative-form` | grammar | -させる for making or letting someone do something, and -させてください for please let me | 休ませてください [I] | `verb-groups-dictionary-form` | JFS B1 [I] |
-| `te-giving-receiving` | grammar | Favours done by and for others; the direction carries gratitude, and leaving it out can sound cold | 手伝ってくれた [I] | `giving-receiving-objects`, ` te-form` | JFS B1 [I]; DBJG Basic [I] |
+| `te-giving-receiving` | grammar | Favours done by and for others; the direction carries gratitude, and leaving it out can sound cold | -てくれる, -てあげる, -てもらう [I] | `giving-receiving-objects`, ` te-form` | JFS B1 [I]; DBJG Basic [I] |
 | `te-shimau` | grammar | Doing something completely, and doing something regrettable; nearly always ちゃう or じゃう in speech | 忘れちゃった [I] | `te-form`, ` spoken-contractions` | JFS B1 [I] |
-| `transitive-intransitive-pairs` | grammar | Pairs like 開ける and 開く, 始める and 始まる: someone did it against it happened; Japanese prefers the intransitive for events | ドアが開いた [I] | `object-particle-o`, ` subject-particle-ga` | JFS B1 [I] |
+| `transitive-intransitive-pairs` | grammar | Pairs like 開ける and 開く, 始める and 始まる: someone did it against it happened; Japanese prefers the intransitive for events | 開く/開ける, 始まる/始める [I] | `object-particle-o`, ` subject-particle-ga` | JFS B1 [I] |
 | `te-oku-te-aru` | grammar | -ておく for doing in advance (spoken -とく) and -てある for a state someone left on purpose | 予約しておく, 書いてある [I] | `te-form`, ` transitive-intransitive-pairs` | JFS B1 [I] |
-| `you-ni-naru-suru` | grammar | Coming to be able to, making a point of doing, and so that | 話せるようになった [I] | `potential-form`, ` adverbs-and-naru` | JFS B1 [I] |
+| `you-ni-naru-suru` | grammar | Coming to be able to, making a point of doing, and so that | -ようになる, -ようにする [I] | `potential-form`, ` adverbs-and-naru` | JFS B1 [I] |
 | `evidentials-sou-rashii-mitai` | grammar | そう for how something looks and, with a different form, for hearsay; らしい; the spoken みたい and the written ようだ | 美味しそう, 雨らしい [I] | `plain-forms` | JFS B1 [I] |
 | `hazu-tsumori-beki` | grammar | つもり for intentions, はず for expectations and べき for a strong should | 行くつもり, 来るはず [I] | `plain-forms` | JFS B1 [I] |
-| `noni-despite` | grammar | のに for an unexpected outcome with feeling, and the sentence-final のに of regret or complaint | 練習したのに [I] | `kedo-ga-but` | JFS B1 [I] |
+| `noni-despite` | grammar | のに for an unexpected outcome with feeling, and the sentence-final のに of regret or complaint | 〜のに [I] | `kedo-ga-but` | JFS B1 [I] |
 | `nagara-while` | grammar | Two actions at once by one person | 歩きながら [I] | `masu-form-present` | JFS B1 [I] |
 | `shi-listing-reasons` | grammar | し for giving several reasons, often leaving the conclusion unsaid | 安いし近いし [I] | `plain-forms` | JFS B1 [I] |
-| `te-mo-even-if` | grammar | -ても for even if and no matter, with question words (何を言っても) | 雨が降っても [I] | `te-form` | JFS B1 [I] |
+| `te-mo-even-if` | grammar | -ても for even if and no matter, and with a question word for whatever, whoever and wherever | -ても, question word + -ても [I] | `te-form` | JFS B1 [I] |
 | `tame-ni-purpose-cause` | grammar | ために for purpose with a controllable verb and for cause in writing and news | 健康のために [I] | `plain-forms` | JFS B1 [I] |
-| `embedded-questions` | grammar | A question inside a sentence with か and かどうか | 行くかどうか分からない [I] | `question-particle-ka`, ` plain-forms` | JFS B1 [I] |
+| `embedded-questions` | grammar | A question inside a sentence with か and かどうか | 〜か, 〜かどうか [I] | `question-particle-ka`, ` plain-forms` | JFS B1 [I] |
 | `casual-sentence-particles` | grammar | よね, かな, っけ, じゃん, the spoken の? and the わ heard in real speech, and how each shades certainty and feeling | 行くかな, そうだっけ [I] | `sentence-final-ne-yo`, ` plain-style-recognition` | Spoken-corpus frequency (judgement) [I] |
 | `keigo-forms` | grammar | Respectful forms (お〜になる, いらっしゃる, 召し上がる) and humble forms (お〜する, 参る, いただく), and ございます: recognised in shops, announcements and work, produced in fixed service phrases; full production at B2 | 少々お待ちください [I] | `politeness-levels-overview`, ` uchi-soto` | JFS B1 [I]; Agency for Cultural Affairs keigo guidelines (2007) [I] |
 | `work-and-study-vocab` | vocabulary | School, university and the workplace, part-time jobs and job hunting | 就職, アルバイト [I] | `jobs-vocab` | CEFR (shared id) |
@@ -406,6 +436,13 @@ key money, the ward office, residence registration and the personal seal, part-t
 | `casual-speech-production` | register | Using the plain style with friends and peers once the relationship invites it, and switching back to です and ます to show respect or distance | — | `plain-style-recognition`, ` casual-sentence-particles` | Sociolinguistic descriptions [I] |
 | `first-person-and-speech-styles` | register | First-person words and sentence endings signal formality, age and gender style: 私 for everyone in polite speech, 僕, 俺 and あたし in casual speech, chosen by the learner; the exaggerated styles of anime and fiction are recognised, not modelled | 私, 僕, 俺 [I] | `plain-style-recognition` | Sociolinguistic descriptions [I] |
 | `indirectness-and-refusals` | register | Refusing and disagreeing without a direct no (ちょっと…, a trailing けど, 考えておきます) and reading what is left unsaid | ちょっと… [I] | `invitations-and-arrangements` | Pragmatics descriptions [I] |
+| `te-iku-te-kuru` | grammar | -ていく and -てくる for movement away from or toward the speaker, for going to do something and coming back, and for change that will go on or has built up until now | -ていく, -てくる [I] | `te-form`, `purpose-ni-iku` | JFS B1 [I]; DBJG Basic [I] |
+| `compound-verbs` | grammar | The masu stem plus a second verb: 始める, 終わる, 続ける and 出す for the stage of an action, 合う for each other, 込む for into, 切る for completely and 直す for doing again | -始める, -合う, -直す [I] | `masu-form-present`, `te-iru` | DBJG Intermediate [I] |
+| `jibun-reflexive` | grammar | 自分 for oneself and one's own, referring back to the subject even across a clause, and 自分で for by oneself; its use for I or you in some regions and groups is recognised | 自分, 自分で [I] | `particle-no`, `noun-modifying-clauses` | DBJG Basic [I]; Martin 1975 [I] |
+| `imperative-and-prohibitive-forms` | grammar | The plain imperative (-え, -ろ) and the prohibitive な of sports, signs, songs, anime and quoted speech, and -なさい from parents, teachers and exam instructions; understood and quoted, while learners' own requests use -て and -てください | -ろ, -な, -なさい [I] | `plain-forms`, `te-requests-permission` | JFS B1 [I]; DBJG Basic [I] |
+| `te-hoshii-and-tagaru` | grammar | -てほしい and -てもらいたい for wanting someone else to do something, and -たがる and ほしがる for a third person's wishes, because -たい reports only your own | -てほしい, -たがる [I] | `tai-want-to`, `te-giving-receiving` | JFS B1 [I]; DBJG Basic [I] |
+| `counterfactual-and-regret` | grammar | -ばよかった and -たらよかった for should have, -なければよかった for wish I had not, and the counterfactual -たら or -ば with a final のに for what would have happened | -ばよかった, -たら〜のに [I] | `conditionals-ba-nara`, `noni-despite` | DBJG Basic and Intermediate [I] |
+| `wa-ga-contrast-and-focus` | grammar | Contrastive は (including は inside a negative), exhaustive が for it is X that, the の-は-X-だ cleft, が rather than は inside subordinate clauses, and spoken afterthoughts placed after the predicate | 〜のは〜だ, は (contrast), が (exhaustive) [I] | `subject-particle-ga`, `nominaliser-no-koto` | DBJG Basic [I]; Martin 1975 [I] |
 
 **Placement.** The passive, causative and the favour verbs are standard intermediate
 material [I]. `keigo-forms` sits at B1 for recognition because learners meet it in every shop
@@ -417,8 +454,8 @@ never as rules a learner must follow by sex *(judgement)*.
 
 **Can do:** `cando.b2.*` in `can-do.md` §1.
 
-- Grammar (10): `causative-passive`, `explanatory-wake-mono`, `written-plain-style-dearu`, `compound-particles`, `ba-hodo-and-degree`, `koto-ni-naru-suru`, `aspect-tokoro`, `zu-ni-and-written-negatives`, `uchi-ni-while`, `headline-grammar-recognition`.
-- Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `kanji-set-b2`.
+- Grammar (12): `causative-passive`, `explanatory-wake-mono`, `written-plain-style-dearu`, `compound-particles`, `ba-hodo-and-degree`, `koto-ni-naru-suru`, `aspect-tokoro`, `zu-ni-and-written-negatives`, `uchi-ni-while`, `headline-grammar-recognition`, `renyou-chuushi-written-linking`, `ko-so-a-in-discourse`.
+- Vocabulary (8): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `kanji-set-b2`, `mimetics-extended`.
 - Pronunciation (1): `reading-aloud-rhythm`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
 - Register (3): `professional-writing-register`, `business-keigo`, `kansai-ben-recognition`.
@@ -430,17 +467,17 @@ never as rules a learner must follow by sex *(judgement)*.
 | `written-plain-style-dearu` | grammar | The である style of essays, reports and articles, and the plain だ style in writing | 〜である [I] | `plain-forms`, ` formal-register` | DBJG Intermediate [I] |
 | `compound-particles` | grammar | について, に対して, によって, として, にとって and による: the connectors of news, reports and discussion | 環境について [I] | `particles-ni-e`, ` quotation-to-iu-tte` | DBJG Intermediate [I] |
 | `ba-hodo-and-degree` | grammar | ば〜ほど for proportional change, and ほど for degree | 読めば読むほど [I] | `conditionals-ba-nara` | DBJG Intermediate [I] |
-| `koto-ni-naru-suru` | grammar | ことにする for one's own decision and ことになる for an outcome decided by others or circumstances | 行くことになった [I] | `nominaliser-no-koto` | DBJG Intermediate [I] |
+| `koto-ni-naru-suru` | grammar | ことにする for one's own decision and ことになる for an outcome decided by others or circumstances | 〜ことにする, 〜ことになる [I] | `nominaliser-no-koto` | DBJG Intermediate [I] |
 | `aspect-tokoro` | grammar | ところ with three verb forms for the stage of an action | 出るところ, 食べたところ [I] | `te-iru`, ` plain-forms` | DBJG Intermediate [I] |
-| `zu-ni-and-written-negatives` | grammar | ずに and ないで for without doing, and the written negative ず and ぬ in set phrases | 何も言わずに [I] | `plain-forms` | DBJG Intermediate [I] |
+| `zu-ni-and-written-negatives` | grammar | ずに and ないで for without doing, and the written negative ず and ぬ in set phrases | -ずに, -ないで, -ず [I] | `plain-forms` | DBJG Intermediate [I] |
 | `uchi-ni-while` | grammar | うちに for while a state lasts and before it changes | 若いうちに [I] | `noun-modifying-clauses` | DBJG Intermediate [I] |
-| `headline-grammar-recognition` | grammar | News headlines and on-screen captions drop particles and verbs and end on nouns or a bare verb stem; recognition only | 首相、訪米へ [I] | `compound-particles` | News-style descriptions [I] |
+| `headline-grammar-recognition` | grammar | News headlines and on-screen captions drop particles and verbs and end on nouns or a bare verb stem; recognition only | sentence-final 〜へ, noun-final headline, 、 for は (labels) [I] | `compound-particles` | News-style descriptions [I] |
 | `news-and-media-vocab` | vocabulary | News vocabulary, mostly Sino-Japanese compounds | 報道, 首相 [I] | `kanji-set-b1` | CEFR (shared id) |
 | `society-politics-vocab` | vocabulary | Government, elections, the ageing society and social issues | 選挙, 少子化 [I] | `kanji-set-b1` | CEFR (shared id) |
 | `business-and-economy-vocab` | vocabulary | Companies, prices, the yen and work culture | 円安, 景気 [I] | `kanji-set-b1` | CEFR (shared id) |
 | `science-environment-vocab` | vocabulary | Science, technology, climate and disaster preparedness (earthquakes, typhoons) | 地震, 温暖化 [I] | `kanji-set-b1` | CEFR (shared id) |
 | `arts-culture-vocab` | vocabulary | Film, music, anime and manga industry words, literature and traditional arts | 作品, 監督 [I] | `kanji-set-b1` | CEFR (shared id) |
-| `word-building` | vocabulary | Prefixes and suffixes on Sino-Japanese words (不, 無, 未, 非, 化, 的, 性, 感) | 不可能, 国際化 [I] | `kango-compounds` | CEFR (shared id) |
+| `word-building` | vocabulary | Prefixes and suffixes on Sino-Japanese words (不, 無, 未, 非, 化, 的, 性, 感), the noun-forming -さ and -み on adjectives, and the suffixes -っぽい and -らしい | 不可能, 国際化 [I] | `kango-compounds` | CEFR (shared id) |
 | `kanji-set-b2` | vocabulary | About 350 more kanji, to about 1,000, from the news and B2 frequency bands; recognised and typed, with furigana only for words above the learner's level | 響, 影 [I] | `kanji-set-b1` | § Kanji frequency plan [V computed] |
 | `reading-aloud-rhythm` | pronunciation | Reading a text aloud with natural phrasing, pitch and pauses, as in a presentation | — | `pitch-in-compounds-and-phrases`, ` phrase-intonation-ja` | Vance 2008 [I] |
 | `argument-connectors` | phrasing | しかし, 一方, つまり, さらに and そのため for building an argument | — | `compound-particles` | CEFR (shared id) |
@@ -456,6 +493,9 @@ never as rules a learner must follow by sex *(judgement)*.
 | `professional-writing-register` | register | Reports and formal emails, with their opening and closing formulas | — | `formal-register` | CEFR (shared id) |
 | `business-keigo` | register | Producing respectful and humble forms at work, on the phone and in business email (お世話になっております), and avoiding doubled keigo | お世話になっております [I] | `keigo-forms`, ` formal-register` | Agency for Cultural Affairs keigo guidelines (2007) [I] |
 | `kansai-ben-recognition` | register | The Osaka and Kyoto speech of comedy and variety shows (へん, や, ほんま, おおきに) and its different pitch; recognition only, and never presented as a funny accent | あかん, ほんま [I] | `casual-speech-production` | Dialect descriptions [I] |
+| `renyou-chuushi-written-linking` | grammar | In writing and formal speech the masu stem, であり and ず join clauses where speech uses the te-form; read in news, reports and speeches and used in the learner's own essays | 連用中止形: -stem、, であり、 [I] | `written-plain-style-dearu`, `te-form` | DBJG Intermediate [I] |
+| `ko-so-a-in-discourse` | grammar | そ points back to something just said or known to one side, あ to something both speakers share from memory, こ to what the speaker is about to say or holds close; the あの against その choice for a shared topic | その, あの, この (in text) [I] | `ko-so-a-do` | DBJG Basic and Intermediate [I] (文脈指示) |
+| `mimetics-extended` | vocabulary | The wider system of sound, manner and feeling words in manga, food, weather, pain and emotion; the shapes ABAB, AっBり and ABり; which ones take する, と or に | ABAB, AっBり (shape labels) [I] | `onomatopoeia-everyday` | Martin 1975 [I] (judgement) |
 
 **Placement.** `headline-grammar-recognition` and `kansai-ben-recognition` are recognition
 only. `headline-grammar-recognition` is grammar and needs the recognition-only exemption
@@ -467,13 +507,13 @@ only. `headline-grammar-recognition` is grammar and needs the recognition-only e
 
 - Grammar (2): `advanced-formal-patterns`, `ellipsis-and-implicature`.
 - Vocabulary (6): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `yojijukugo`, `net-slang-recognition`, `kanji-set-c1`.
-- Pronunciation (1): `expressive-intonation`.
+- Pronunciation (2): `expressive-intonation`, `script-historical-orthography`.
 - Phrasing (9): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`.
 - Register (5): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `regional-dialect-recognition`.
 
 | Id | Category | What it covers | Example forms | Prerequisites | Source |
 |---|---|---|---|---|---|
-| `advanced-formal-patterns` | grammar | The written patterns of argument and commentary (ざるを得ない, にほかならない, ものの, とはいえ) | 言わざるを得ない [I] | `written-plain-style-dearu` | DBJG Advanced [I] |
+| `advanced-formal-patterns` | grammar | The written patterns of argument and commentary (ざるを得ない, にほかならない, ものの, とはいえ) | 〜ざるを得ない, 〜にほかならない [I] | `written-plain-style-dearu` | DBJG Advanced [I] |
 | `ellipsis-and-implicature` | grammar | Sentences left unfinished on purpose (〜ので…, 〜けど…, 〜し…) and how listeners fill in the rest | — | `indirectness-and-refusals`, ` explanatory-wake-mono` | Pragmatics descriptions [I] |
 | `academic-lexicon` | vocabulary | Academic Sino-Japanese vocabulary | — | `word-building` | CEFR (shared id) |
 | `proverbs-and-references` | vocabulary | Proverbs (ことわざ) and set expressions in everyday use | 猿も木から落ちる [I] | `idioms` | CEFR (shared id) |
@@ -496,6 +536,7 @@ only. `headline-grammar-recognition` is grammar and needs the recognition-only e
 | `strong-language-awareness` | register | Japanese rudeness lives mostly in register and pronouns (お前, てめえ) more than swear words; recognition only, never produced in tasks | — | `casual-speech-production` | CEFR (shared id) |
 | `literary-and-journalistic-register` | register | Editorials, columns and modern fiction | — | `written-plain-style-dearu` | CEFR (shared id) |
 | `regional-dialect-recognition` | register | Recognising Hakata, Hiroshima, Tōhoku and Okinawan Japanese speech in film and television; recognition only | — | `kansai-ben-recognition` | Dialect descriptions [I] |
+| `script-historical-orthography` | pronunciation | Recognising historical kana usage (ゐ, ゑ, and spellings such as けふ for きょう) and old character forms (國 for 国) in pre-1946 texts on Aozora Bunko, shop signs, brand names and ceremonies; recognition only | ゐ, ゑ, 國 [I] | `script-vertical-text`, `kanji-set-b2` | Modern kana usage notice 1986 [I] |
 
 **Placement.** Dialect recognition, comment culture and net slang belong here because the
 feed's fastest media use them. `net-slang-recognition`, `strong-language-awareness` and
@@ -821,6 +862,7 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
    spoken production:
    - `headline-grammar-recognition`, `kansai-ben-recognition`, `net-slang-recognition`,
      `strong-language-awareness`, `regional-dialect-recognition`, `regional-accents`,
+     `script-historical-orthography` (added 9 Dec 2026),
      `classical-japanese-recognition`.
 
    Two of them are grammar (`headline-grammar-recognition`, `classical-japanese-recognition`)
@@ -856,7 +898,7 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
    with an engine rule that A1 cannot complete before `script-kana-reading-fluency`. The
    alternative is a new `script` category in `GapCategory`, which would change the validator
    and the app.
-2. **A1 size (75, 17 in the script track).** If learners stall, move
+2. **A1 size (76, 17 in the script track).** If learners stall, move
    `counters-and-numbers`, `adjectives-before-nouns-ja` and `kanji-set-a1` (in part) to A2.
 3. **Kanji per level** (~100, 300, 650, 1,000, 1,600, 2,136) and the share traced. The
    coverage figures are computed, the level sizes are planning numbers.
@@ -925,7 +967,7 @@ One fenced `concepts` block per level, in the seven-field format of `can-do.md` 
 are the Japanese bundle loaded by language code; they are not appended to the French
 `ConceptTaxonomy.swift`.
 
-### A1 (75 concepts)
+### A1 (76 concepts)
 
 ```concepts
 sov-predicate-final | Word order: the predicate comes last | grammar | A1 | - | cando.a1.grammar, cando.a1.speaking | The verb, adjective or noun plus copula comes last; the phrases before it are marked by particles and can move; subjects and objects the listener already knows are left out
@@ -1003,9 +1045,10 @@ greetings-politeness | Greetings and politeness | register | A1 | - | cando.a1.i
 politeness-levels-overview | Politeness levels: the map | register | A1 | masu-form-present,  copula-desu | cando.a1.interaction, cando.a1.grammar | Verb endings change with the listener: the polite です and ます style for strangers, staff, teachers and anyone older (the learner's default), the plain style with friends and family, and respectful or humble keigo from staff and announcements; the learner produces です and ます and hears all three
 names-and-san | Names, -san and avoiding you | register | A1 | greetings-politeness | cando.a1.interaction | Family name plus さん for most adults, 先生 for teachers and doctors, くん and ちゃん recognised; あなた avoided with people you know, because the name or title replaces you
 set-phrases-aisatsu | Set phrases of daily life | register | A1 | greetings-politeness | cando.a1.interaction, cando.a1.listening | Fixed phrases used as chunks: よろしくお願いします, お疲れ様です, いただきます, ごちそうさまでした, いってきます and ただいま, and the shop greeting いらっしゃいませ (heard, not answered)
+tsu-fu-and-palatal-consonants | The consonants of tsu, fu, shi, chi and hi | pronunciation | A1 | japanese-five-vowels, script-hiragana-group-1 | cando.a1.phonology | つ is ts before u, ふ is blown with both lips and no teeth, し and ち are palatal, and ひ is palatal before i; the syllables learners most often replace with sounds from their own language
 ```
 
-### A2 (52 concepts)
+### A2 (60 concepts)
 
 ```concepts
 verb-groups-dictionary-form | Verb groups and the dictionary form | grammar | A2 | masu-form-present | cando.a2.grammar | Ichidan (-る) verbs, godan (-う) verbs and the irregular する and 来る; deriving the dictionary form from the masu form; the group decides every later form
@@ -1024,7 +1067,7 @@ giving-receiving-objects | Giving and receiving: ageru, kureru, morau | grammar 
 noun-modifying-clauses | Relative clauses | grammar | A2 | plain-forms,  adjectives-before-nouns-ja | cando.a2.grammar | A plain-form clause goes before the noun it describes, with no relative pronoun; が may become の inside it
 nominaliser-no-koto | Turning clauses into nouns: no and koto | grammar | A2 | plain-forms | cando.a2.grammar | の and こと turn a clause into a noun: likes and skills (〜のが好き), hobbies (〜ことです)
 experience-ta-koto-ga-aru | Have you ever: -ta koto ga aru | grammar | A2 | nominaliser-no-koto | cando.a2.grammar, cando.a2.speaking | Talking about past experiences
-comparison-yori-hou | Comparing: yori, hou ga and ichiban | grammar | A2 | i-adjectives | cando.a2.grammar | A は B より, B のほうが, どちら and 一番 for comparisons of two and of many
+comparison-yori-hou | Comparing: yori, hou ga and ichiban | grammar | A2 | i-adjectives | cando.a2.grammar | A は B より, B のほうが, どちら and 一番 for comparisons of two and of many; 同じ, 同じぐらい and ほど with a negative for equality and not as … as
 time-clauses-toki-mae-ato | When, before and after | grammar | A2 | plain-forms | cando.a2.grammar | とき, 前に and 後で with the verb forms each one takes
 n-desu-explanatory | Explaining with n desu | grammar | A2 | plain-forms | cando.a2.grammar, cando.a2.interaction | The explanatory んです and the spoken の? for asking for and giving reasons and background; very frequent in speech and easy to overuse
 to-omou-thinking | I think: to omou | grammar | A2 | plain-forms | cando.a2.grammar, cando.a2.speaking | Opinions and plans with と思います and と思っています; softening a statement
@@ -1060,9 +1103,17 @@ polite-requests | Polite requests | register | A2 | te-requests-permission | can
 informal-messages | Informal messages | register | A2 | plain-forms | cando.a2.online, cando.a2.writing | LINE-style messages: stickers, 笑 and w, emoji and kaomoji, and keeping です and ます in quick messages to people who are not friends
 plain-style-recognition | Casual speech, heard | register | A2 | politeness-levels-overview,  plain-forms | cando.a2.listening | The plain style of dramas, anime, variety shows and friends' chat: dropped particles and copula, a rising question, うん and ううん; understood at A2 and used with friends once invited
 uchi-soto | In-group and out-group | register | A2 | family-vocab,  giving-receiving-objects | cando.a2.interaction | Speech changes with whether someone is inside your group (family, company) or outside it: humbler words for your side and more respectful ones for theirs
+te-miru-try | Trying something: -te miru | grammar | A2 | te-form | cando.a2.grammar, cando.a2.speaking | -てみる for doing something to see what it is like, and -てみたい for wanting to try it
+indefinites-ka-mo | Someone, no one, anyone: question word plus ka, mo or demo | grammar | A2 | question-words-ja, particles-to-mo | cando.a2.grammar, cando.a2.interaction | A question word plus か for some (何か, 誰か, どこか), plus も with a negative verb for none (何も, 誰も, どこにも), and plus でも for any (何でも, いつでも)
+dake-shika-bakari | Only and nothing but: dake, shika and bakari | grammar | A2 | particles-to-mo, plain-forms | cando.a2.grammar | だけ for a neutral only, しか with a negative verb for only with a sense of not enough, and ばかり for nothing but; しか never takes a positive verb
+hou-ga-ii-advice | Advice: hou ga ii | grammar | A2 | plain-forms, comparison-yori-hou | cando.a2.grammar, cando.a2.speaking | -たほうがいい for you had better and -ないほうがいい for better not; the past form before ほう is the usual advice
+noun-lists-ya-ka-toka | Open lists and alternatives: ya, ka and toka | grammar | A2 | particles-to-mo | cando.a2.grammar | や and など for an open list of examples (と lists everything), か for or between nouns, and the spoken とか for examples and hedging
+plural-suffixes-tachi | Plural and group markers | grammar | A2 | everyday-vocab, names-and-san | cando.a2.grammar | Nouns do not mark plural; -たち for groups of people, the blunter -ら, the respectful -方, and repetition with the mark 々 in a few words (人々, 日々)
+o-go-beautifying-prefix | The polite prefixes o- and go- | grammar | A2 | politeness-levels-overview | cando.a2.grammar, cando.a2.interaction | お before most native words and ご before most Sino-Japanese words (お茶, ご飯, お名前, ご住所), words rarely said without it, words that never take it, and its place as the base of keigo
+annual-events-and-religion-vocab | Annual events, shrines and temples | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary, cando.a2.reading | New Year, Obon, cherry-blossom viewing, Golden Week, Shichi-Go-San and Japan's own Christmas and Valentine's customs, and shrine and temple words (神社, お寺, お参り, お守り)
 ```
 
-### B1 (42 concepts)
+### B1 (49 concepts)
 
 ```concepts
 conditionals-ba-nara | If: -ba and nara | grammar | B1 | conditionals-tara-to | cando.b1.grammar | -ば for general conditions and advice (〜ばいい) and なら for given that and topic-based suggestions
@@ -1078,7 +1129,7 @@ hazu-tsumori-beki | Intend, expect, should | grammar | B1 | plain-forms | cando.
 noni-despite | Even though: noni | grammar | B1 | kedo-ga-but | cando.b1.grammar | のに for an unexpected outcome with feeling, and the sentence-final のに of regret or complaint
 nagara-while | While: nagara | grammar | B1 | masu-form-present | cando.b1.grammar | Two actions at once by one person
 shi-listing-reasons | Listing reasons: shi | grammar | B1 | plain-forms | cando.b1.grammar | し for giving several reasons, often leaving the conclusion unsaid
-te-mo-even-if | Even if: te-mo | grammar | B1 | te-form | cando.b1.grammar | -ても for even if and no matter, with question words (何を言っても)
+te-mo-even-if | Even if: te-mo | grammar | B1 | te-form | cando.b1.grammar | -ても for even if and no matter, and with a question word for whatever, whoever and wherever
 tame-ni-purpose-cause | For and because of: tame ni | grammar | B1 | plain-forms | cando.b1.grammar | ために for purpose with a controllable verb and for cause in writing and news
 embedded-questions | Embedded questions | grammar | B1 | question-particle-ka,  plain-forms | cando.b1.grammar | A question inside a sentence with か and かどうか
 casual-sentence-particles | Casual sentence endings | grammar | B1 | sentence-final-ne-yo,  plain-style-recognition | cando.b1.grammar, cando.b1.listening | よね, かな, っけ, じゃん, the spoken の? and the わ heard in real speech, and how each shades certainty and feeling
@@ -1107,9 +1158,16 @@ formal-register | Formal register | register | B1 | politeness-levels-overview |
 casual-speech-production | Speaking casually with friends | register | B1 | plain-style-recognition,  casual-sentence-particles | cando.b1.interaction | Using the plain style with friends and peers once the relationship invites it, and switching back to です and ます to show respect or distance
 first-person-and-speech-styles | I: watashi, boku, ore, atashi | register | B1 | plain-style-recognition | cando.b1.speaking, cando.b1.listening | First-person words and sentence endings signal formality, age and gender style: 私 for everyone in polite speech, 僕, 俺 and あたし in casual speech, chosen by the learner; the exaggerated styles of anime and fiction are recognised, not modelled
 indirectness-and-refusals | Saying no indirectly | register | B1 | invitations-and-arrangements | cando.b1.interaction | Refusing and disagreeing without a direct no (ちょっと…, a trailing けど, 考えておきます) and reading what is left unsaid
+te-iku-te-kuru | Direction and change over time: -te iku and -te kuru | grammar | B1 | te-form, purpose-ni-iku | cando.b1.grammar, cando.b1.speaking | -ていく and -てくる for movement away from or toward the speaker, for going to do something and coming back, and for change that will go on or has built up until now
+compound-verbs | Compound verbs | grammar | B1 | masu-form-present, te-iru | cando.b1.grammar, cando.b1.vocabulary | The masu stem plus a second verb: 始める, 終わる, 続ける and 出す for the stage of an action, 合う for each other, 込む for into, 切る for completely and 直す for doing again
+jibun-reflexive | Oneself: jibun | grammar | B1 | particle-no, noun-modifying-clauses | cando.b1.grammar | 自分 for oneself and one's own, referring back to the subject even across a clause, and 自分で for by oneself; its use for I or you in some regions and groups is recognised
+imperative-and-prohibitive-forms | Commands and prohibitions | grammar | B1 | plain-forms, te-requests-permission | cando.b1.grammar, cando.b1.listening | The plain imperative (-え, -ろ) and the prohibitive な of sports, signs, songs, anime and quoted speech, and -なさい from parents, teachers and exam instructions; understood and quoted, while learners' own requests use -て and -てください
+te-hoshii-and-tagaru | Wanting others to act, and others' wishes | grammar | B1 | tai-want-to, te-giving-receiving | cando.b1.grammar | -てほしい and -てもらいたい for wanting someone else to do something, and -たがる and ほしがる for a third person's wishes, because -たい reports only your own
+counterfactual-and-regret | Counterfactuals and regret | grammar | B1 | conditionals-ba-nara, noni-despite | cando.b1.grammar, cando.b1.speaking | -ばよかった and -たらよかった for should have, -なければよかった for wish I had not, and the counterfactual -たら or -ば with a final のに for what would have happened
+wa-ga-contrast-and-focus | Wa and ga in depth; focus and clefts | grammar | B1 | subject-particle-ga, nominaliser-no-koto | cando.b1.grammar, cando.b1.writing | Contrastive は (including は inside a negative), exhaustive が for it is X that, the の-は-X-だ cleft, が rather than は inside subordinate clauses, and spoken afterthoughts placed after the predicate
 ```
 
-### B2 (31 concepts)
+### B2 (34 concepts)
 
 ```concepts
 causative-passive | Made to do: the causative passive | grammar | B2 | causative-form,  passive-form | cando.b2.grammar | Being made to do something, with the short spoken form for godan verbs (待たされた)
@@ -1127,7 +1185,7 @@ society-politics-vocab | Society and politics | vocabulary | B2 | kanji-set-b1 |
 business-and-economy-vocab | Business and the economy | vocabulary | B2 | kanji-set-b1 | cando.b2.vocabulary | Companies, prices, the yen and work culture
 science-environment-vocab | Science and environment | vocabulary | B2 | kanji-set-b1 | cando.b2.vocabulary | Science, technology, climate and disaster preparedness (earthquakes, typhoons)
 arts-culture-vocab | Arts and culture | vocabulary | B2 | kanji-set-b1 | cando.b2.vocabulary | Film, music, anime and manga industry words, literature and traditional arts
-word-building | Word building | vocabulary | B2 | kango-compounds | cando.b2.vocabulary | Prefixes and suffixes on Sino-Japanese words (不, 無, 未, 非, 化, 的, 性, 感)
+word-building | Word building | vocabulary | B2 | kango-compounds | cando.b2.vocabulary | Prefixes and suffixes on Sino-Japanese words (不, 無, 未, 非, 化, 的, 性, 感), the noun-forming -さ and -み on adjectives, and the suffixes -っぽい and -らしい
 kanji-set-b2 | Kanji to about 1,000 | vocabulary | B2 | kanji-set-b1 | cando.b2.reading, cando.b2.vocabulary | About 350 more kanji, to about 1,000, from the news and B2 frequency bands; recognised and typed, with furigana only for words above the learner's level
 reading-aloud-rhythm | Reading aloud: rhythm, pitch and pauses | pronunciation | B2 | pitch-in-compounds-and-phrases,  phrase-intonation-ja | cando.b2.phonology | Reading a text aloud with natural phrasing, pitch and pauses, as in a presentation
 argument-connectors | Argument connectors | phrasing | B2 | compound-particles | cando.b2.speaking, cando.b2.writing | しかし, 一方, つまり, さらに and そのため for building an argument
@@ -1143,9 +1201,12 @@ verb-noun-collocations | Verb-noun collocations | phrasing | B2 | kango-compound
 professional-writing-register | Professional writing register | register | B2 | formal-register | cando.b2.writing | Reports and formal emails, with their opening and closing formulas
 business-keigo | Keigo at work | register | B2 | keigo-forms,  formal-register | cando.b2.speaking, cando.b2.writing | Producing respectful and humble forms at work, on the phone and in business email (お世話になっております), and avoiding doubled keigo
 kansai-ben-recognition | Kansai speech | register | B2 | casual-speech-production | cando.b2.listening | The Osaka and Kyoto speech of comedy and variety shows (へん, や, ほんま, おおきに) and its different pitch; recognition only, and never presented as a funny accent
+renyou-chuushi-written-linking | Written clause linking with the bare stem | grammar | B2 | written-plain-style-dearu, te-form | cando.b2.grammar, cando.b2.reading | In writing and formal speech the masu stem, であり and ず join clauses where speech uses the te-form; read in news, reports and speeches and used in the learner's own essays
+ko-so-a-in-discourse | Ko, so and a in discourse | grammar | B2 | ko-so-a-do | cando.b2.grammar, cando.b2.reading | そ points back to something just said or known to one side, あ to something both speakers share from memory, こ to what the speaker is about to say or holds close; the あの against その choice for a shared topic
+mimetics-extended | Mimetic words beyond the everyday | vocabulary | B2 | onomatopoeia-everyday | cando.b2.vocabulary, cando.b2.listening | The wider system of sound, manner and feeling words in manga, food, weather, pain and emotion; the shapes ABAB, AっBり and ABり; which ones take する, と or に
 ```
 
-### C1 (23 concepts)
+### C1 (24 concepts)
 
 ```concepts
 advanced-formal-patterns | Advanced formal patterns | grammar | C1 | written-plain-style-dearu | cando.c1.grammar, cando.c1.reading | The written patterns of argument and commentary (ざるを得ない, にほかならない, ものの, とはいえ)
@@ -1171,6 +1232,7 @@ online-tone-and-register | Online tone and register | register | C1 | informal-m
 strong-language-awareness | Strong language awareness | register | C1 | casual-speech-production | cando.c1.listening | Japanese rudeness lives mostly in register and pronouns (お前, てめえ) more than swear words; recognition only, never produced in tasks
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | written-plain-style-dearu | cando.c1.reading | Editorials, columns and modern fiction
 regional-dialect-recognition | Regional dialects | register | C1 | kansai-ben-recognition | cando.c1.listening | Recognising Hakata, Hiroshima, Tōhoku and Okinawan Japanese speech in film and television; recognition only
+script-historical-orthography | Historical kana and old kanji forms | pronunciation | C1 | script-vertical-text, kanji-set-b2 | cando.c1.reading | Recognising historical kana usage (ゐ, ゑ, and spellings such as けふ for きょう) and old character forms (國 for 国) in pre-1946 texts on Aozora Bunko, shop signs, brand names and ceremonies; recognition only
 ```
 
 ### C2 (16 concepts)

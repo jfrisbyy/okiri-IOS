@@ -6,6 +6,23 @@ code. It follows the structure in `can-do.md` §3 and is the Russian bundle that
 label** (owner, 8 December 2026; `redesign-pass3-notes.md`, "Non-Latin languages added"). The
 readiness brief is `docs/languages/ru.md`.
 
+**Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
+`notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the full check and a teaching-notes
+block for every id are in `notes/ru.md`. **17 concepts added, none renamed, removed or
+re-levelled** (228 → 245):
+- A2 grammar: `indeclinable-and-plural-only-nouns` (G2), `sebya-sam-drug-druga` (G3, G22
+  reciprocal), `quantifiers-ves-kazhdyy` (G14), `location-direction-source` (G15, the где/куда/
+  откуда system), `spatial-prepositions` (G15), `duration-and-frequency` (G16).
+- A2 vocabulary: `confusable-verb-sets` (V3). A2 register: `addressing-strangers` (R1, V4).
+- B1 grammar: `pust-and-optative` (G11, G23), `modal-words-certainty` (G12), `superlative-and-equality`
+  (G13), `correlative-conjunctions` (G17). B1 vocabulary: `culture-bound-realia` (V4).
+  B1 pronunciation: `prepositions-and-clitics-in-speech` (P3).
+- B2 grammar: `verbal-nouns-nominalisation` (G24, G26). B2 vocabulary:
+  `acronyms-and-stump-compounds` (G26).
+- C1 register: `mixed-speech-and-code-switching` (R3).
+Also corrected: the FrequencyWords licence (content CC BY-SA 4.0, code MIT, per its README read
+today), in §3 and §7.
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Russian (the literary norm, *литературная норма*)
   in its real spoken use, with the standard Moscow-based pronunciation of the orthoepic
@@ -68,13 +85,13 @@ Concepts per level and category, as counted by `validate.py`.
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 33 | 23 | 18 | 13 | 6 | 3 | 96 |
-| Vocabulary | 16 | 9 | 6 | 6 | 4 | 2 | 43 |
-| Pronunciation | 9 | 3 | 2 | 2 | 2 | 2 | 20 |
+| Grammar | 33 | 29 | 22 | 14 | 6 | 3 | 107 |
+| Vocabulary | 16 | 10 | 7 | 7 | 4 | 2 | 46 |
+| Pronunciation | 9 | 3 | 3 | 2 | 2 | 2 | 21 |
 | Phrasing | 6 | 6 | 12 | 10 | 9 | 7 | 50 |
-| Register | 3 | 3 | 2 | 3 | 5 | 3 | 19 |
-| **All concepts** | 67 | 44 | 40 | 34 | 26 | 17 | 228 |
-| **Counted for level-up** (pronunciation excluded, D8) | 58 | 41 | 38 | 32 | 24 | 15 | 208 |
+| Register | 3 | 4 | 2 | 3 | 6 | 3 | 21 |
+| **All concepts** | 67 | 52 | 46 | 36 | 27 | 17 | 245 |
+| **Counted for level-up** (pronunciation excluded, D8) | 58 | 49 | 43 | 34 | 25 | 15 | 224 |
 | of which **script track** (`script-…`) | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
 | **TRKI lexical minimum** (units) | ≤ 780 [V, secondary] | ≤ 1,300 [V, secondary] | ≤ 2,300 [V, secondary] | ~5,100 [V, one source] | ~9,000–11,000 [V, sources disagree] | not checked | |
 | **Okiri receptive target, cumulative lemmas** (as French D5) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ | |
@@ -84,7 +101,7 @@ Concepts per level and category, as counted by `validate.py`.
 | **In one line** | Reads Cyrillic aloud; gets through predictable exchanges with the present, the past and case chunks | Handles routine tasks; tells what happened, choosing aspect; most cases in use | Independent on familiar topics: full declension, motion verbs with prefixes, бы and чтобы | Reads the news: participles, verbal adverbs, the three passives | Follows fast colloquial speech, slang and irony; writes in the formal styles | Controls style and connotation; mediates between communities |
 | **Feed media the learner can follow** | Learner-directed Russian, slow, with stress-marked captions and native-language subtitles | Slow, clear learner series, street interviews with subtitles, children's animation | Standard speech at moderate speed: explainers, vlogs, popular science | Normal-speed news, interviews, most films and series | Fast colloquial speech, stand-up, rap, regional speech | Anything: dense debate, literary readings, wordplay |
 
-**Total:** 228 concepts: grammar 96, vocabulary 43, pronunciation 20, phrasing 50, register 19; 208 count for level-up. Nothing is authored yet.
+**Total:** 245 concepts: grammar 107, vocabulary 46, pronunciation 21, phrasing 50, register 21; 224 count for level-up. Nothing is authored yet. Teaching notes for every id: `notes/ru.md`.
 
 **Why the shape differs from French.** A1 is the largest band because it carries the script
 track (12 concepts) and because Russian puts cases into the first sentences: location, "I
@@ -254,12 +271,12 @@ maps should use one convention (see judgement call 11).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (44)**
-- Grammar (23): `aspect-pairs-intro`, `perfective-future`, `genitive-uses`, `genitive-plural`, `dative-case`, `instrumental-case`, `accusative-animate`, `prepositional-full`, `pronouns-all-cases`, `adjective-endings-common-cases`, `reflexive-sya-verbs`, `motion-verbs-uni-multi`, `po-motion-verbs`, `full-imperative`, `consonant-alternations`, `comparatives`, `short-adjective-chunks`, `time-expressions`, `dates-and-ordinals`, `svoy-reflexive-possessive`, `basic-subordination`, `impersonal-states`, `cursive-handwriting-recognition`.
-- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `everyday-diminutives`.
+**Concepts (52)**
+- Grammar (29): `aspect-pairs-intro`, `perfective-future`, `genitive-uses`, `genitive-plural`, `dative-case`, `instrumental-case`, `accusative-animate`, `prepositional-full`, `pronouns-all-cases`, `adjective-endings-common-cases`, `reflexive-sya-verbs`, `motion-verbs-uni-multi`, `po-motion-verbs`, `full-imperative`, `consonant-alternations`, `comparatives`, `short-adjective-chunks`, `time-expressions`, `dates-and-ordinals`, `svoy-reflexive-possessive`, `basic-subordination`, `impersonal-states`, `cursive-handwriting-recognition`, `indeclinable-and-plural-only-nouns`, `sebya-sam-drug-druga`, `quantifiers-ves-kazhdyy`, `location-direction-source`, `spatial-prepositions`, `duration-and-frequency`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `everyday-diminutives`, `confusable-verb-sets`.
 - Pronunciation (3): `consonant-clusters`, `spelling-pronunciation-exceptions`, `intonation-constructions`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
-- Register (3): `polite-requests`, `informal-messages`, `names-and-patronymics`.
+- Register (4): `polite-requests`, `informal-messages`, `names-and-patronymics`, `addressing-strangers`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
@@ -286,6 +303,12 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `basic-subordination` | grammar | Clauses with что, потому что, если, когда, где, and the comma before them | `conjunctions-i-a-no` | Lopatin [I] |
 | `impersonal-states` | grammar | The dative with adverbs in -о for feelings and conditions (cold, bored, fun), можно and нельзя | `dative-case` | RG80 [I] |
 | `cursive-handwriting-recognition` | grammar | Reading handwritten notes, cards and signs in Russian cursive, where several letters change shape and joins hide letter boundaries; recognition only | `script-italic-and-handwritten-forms` | *(judgement)* |
+| `indeclinable-and-plural-only-nouns` | grammar | Loans in -о, -е, -и, -у that never change (coffee, metro, taxi) and their gender (кофе masculine, most things neuter, people and animals by sense); nouns that exist only in the plural (money, clock, trousers, glasses) and how they are counted | `noun-gender-by-ending`, `nominative-plural` | RG80 [I]; ZAL [I] |
+| `sebya-sam-drug-druga` | grammar | The reflexive pronoun себя (no nominative; points back to the subject), emphatic сам for "oneself, by oneself", and reciprocal друг друга with the preposition placed inside it; which -ся verbs already carry these meanings | `pronouns-all-cases`, `reflexive-sya-verbs` | RG80 [I] |
+| `quantifiers-ves-kazhdyy` | grammar | весь, вся, всё, все agreeing for "all, the whole"; всё and все as pronouns (ё tells them apart); каждый, любой, другой; несколько, много and мало with the genitive | `adjective-endings-common-cases`, `genitive-plural` | RG80 [I]; TRKI A2 [I] |
+| `location-direction-source` | grammar | The three-way system где, куда, откуда: в with the prepositional, accusative and из with the genitive; на, на and с; у, к and от for people; здесь, сюда, отсюда, там, туда, оттуда, дома and домой | `prepositional-location`, `accusative-objects`, `genitive-uses`, `dative-case` | TRKI A2 [I]; RG80 [I] |
+| `spatial-prepositions` | grammar | над, под, перед, за, между and рядом с with the instrumental for position; под and за with the accusative for motion; около, напротив, вокруг and мимо with the genitive | `instrumental-case`, `location-direction-source` | RG80 [I] |
+| `duration-and-frequency` | grammar | The bare accusative for how long (imperfective), за with the accusative for time taken to finish (perfective), на with the accusative for intended duration, каждый and раз в for frequency, по with the dative plural for regular days, уже and ещё with and without negation | `time-expressions`, `aspect-pairs-intro` | RG80 [I]; TRKI A2 [I] |
 | `shopping-money-vocab` | vocabulary | Shops, quantities, packaging, prices, card payment and receipts | `everyday-transactions`, `genitive-plural` | CEFR |
 | `travel-transport-vocab` | vocabulary | Tickets, metro, trains, buses and taxis, stops and transfers, and announcements | `motion-verbs-uni-multi`, `instrumental-case` | CEFR |
 | `health-vocab` | vocabulary | Illness, symptoms with у меня болит, doctors, the pharmacy | `body-vocab`, `impersonal-states` | CEFR |
@@ -295,6 +318,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `feelings-vocab` | vocabulary | Feelings and moods, many said with the dative and an adverb | `impersonal-states` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Landscape, plants, animals and the seasons' weather | `nominative-plural` | CEFR |
 | `everyday-diminutives` | vocabulary | The small and friendly forms heard all day in shops and families (a minute, tea, a bag), what they signal, and that they are not baby talk | `noun-gender-by-ending` | RG80 word formation [I]; frequency-first *(judgement)* |
+| `confusable-verb-sets` | vocabulary | Sets learners confuse, each with its government: учить, учиться, изучать, заниматься (study); знать, уметь, мочь (know, can); говорить, сказать, разговаривать (say, talk); спрашивать and просить (ask) | `common-verbs`, `reflexive-sya-verbs` | TRKI A2 [I]; contrast notes |
 | `consonant-clusters` | pronunciation | Long initial and final clusters said without inserted vowels; silent letters in a few frequent clusters | `devoicing-and-assimilation` | Avanesov [I] |
 | `spelling-pronunciation-exceptions` | pronunciation | г said as в in -ого/-его, что and конечно with ш, сегодня; other frequent words not said as spelt | `vowel-reduction` | Avanesov [I] |
 | `intonation-constructions` | pronunciation | Statement fall (IK-1), question-word fall (IK-2), yes/no rise (IK-3) and the "and what about…?" rise (IK-4) | `question-intonation` | Bryzgunova [I] |
@@ -307,6 +331,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `polite-requests` | register | Requests softened with можно, не могли бы вы and пожалуйста; imperative plus пожалуйста as normal politeness | `full-imperative`, `ty-vs-vy` | CEFR |
 | `informal-messages` | register | Chats with friends: ты, short forms, emoji conventions, common abbreviations and the spoken forms now used in writing | `ty-vs-vy`, `simple-online-posts` | CEFR |
 | `names-and-patronymics` | register | Full first names, everyday short forms and affectionate forms; first name plus patronymic as the respectful address with вы; surnames that change for women | `ty-vs-vy`, `everyday-diminutives` | RG80 [I]; [I] |
+| `addressing-strangers` | register | Getting attention with извините or будьте добры; the everyday address words for strangers (young woman, young man, man, woman) and how polite each sounds by age and region; dated or marked titles for recognition; the clipped colloquial vocative of first names | `ty-vs-vy`, `greetings-politeness` | [I]; *(judgement)* |
 
 **Placement.** A2 is the aspect and case band: aspect pairs and both futures, the genitive
 plural, the dative, the instrumental, the animate accusative and the unidirectional and
@@ -320,10 +345,10 @@ A2 because forms of address change with every relationship and are heard constan
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (40)**
-- Grammar (18): `aspect-in-context`, `prefixed-motion-verbs`, `full-noun-declension`, `adjective-declension-full`, `relative-kotoryy`, `conditional-by`, `chtoby-clauses`, `reported-speech`, `short-form-adjectives`, `numerals-in-cases`, `indefinite-pronouns`, `negative-pronouns`, `verb-government`, `sya-passive`, `time-and-concession-clauses`, `genitive-of-negation-and-partitive`, `placing-and-position-verbs`, `word-order-information`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `prefix-verb-families`.
-- Pronunciation (2): `rhythm-and-reduction`, `fast-speech-forms`.
+**Concepts (46)**
+- Grammar (22): `aspect-in-context`, `prefixed-motion-verbs`, `full-noun-declension`, `adjective-declension-full`, `relative-kotoryy`, `conditional-by`, `chtoby-clauses`, `reported-speech`, `short-form-adjectives`, `numerals-in-cases`, `indefinite-pronouns`, `negative-pronouns`, `verb-government`, `sya-passive`, `time-and-concession-clauses`, `genitive-of-negation-and-partitive`, `placing-and-position-verbs`, `word-order-information`, `pust-and-optative`, `modal-words-certainty`, `superlative-and-equality`, `correlative-conjunctions`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `prefix-verb-families`, `culture-bound-realia`.
+- Pronunciation (3): `rhythm-and-reduction`, `fast-speech-forms`, `prepositions-and-clitics-in-speech`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (2): `formal-register`, `spoken-vs-written-russian`.
 
@@ -347,14 +372,20 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `genitive-of-negation-and-partitive` | grammar | Genitive after negated verbs (fading in speech), the partitive for "some" with food and drink | `genitive-uses` | RG80 [I] |
 | `placing-and-position-verbs` | grammar | класть/положить, ставить/поставить, вешать/повесить versus лежать, стоять, висеть, with accusative versus prepositional | `aspect-pairs-intro`, `prepositional-full` | TRKI B1 [I] |
 | `word-order-information` | grammar | Free word order: what is new goes last, the topic first; neutral order and its spoken variants | `basic-subordination` | RG80 [I] |
+| `pust-and-optative` | grammar | Third-person commands and permission with пусть or пускай plus a present or perfective-future form; wishes with хоть бы, если бы and только бы; set toasts and greetings built on пусть, for recognition | `full-imperative`, `conditional-by` | RG80 [I] |
+| `modal-words-certainty` | grammar | конечно, наверное, кажется, может быть, должно быть, вряд ли, видимо, по-моему: how sure the speaker is or whose view it is, and the commas that set them off | `want-can-need`, `basic-subordination` | RG80 [I]; Lopatin [I] |
+| `superlative-and-equality` | grammar | такой же… как and так же… как for equality; the comparative with a genitive instead of чем; на with the accusative for the difference; всё and как можно with a comparative; the bookish superlative in -ейший/-айший and наи- for recognition | `comparatives`, `adjective-declension-full` | RG80 [I] |
+| `correlative-conjunctions` | grammar | или… или, либо… либо, ни… ни (with не on the verb), не только… но и, как… так и, то… то, and зато for "but on the other hand" | `everyday-connectors`, `negative-pronouns` | RG80 [I] |
 | `work-and-study-vocab` | vocabulary | Jobs, workplaces, applications, schools and universities, exams and grades | `jobs-vocab` | CEFR |
 | `technology-internet-vocab` | vocabulary | Devices, apps, messengers and online services, with the English loans and their Russian gender | `everyday-vocab` | CEFR |
 | `housing-vocab` | vocabulary | Renting, flats, buildings, utilities and neighbours | `home-vocab` | CEFR |
 | `everyday-admin-vocab` | vocabulary | Documents, registration, banks, forms and official letters | `everyday-vocab` | CEFR |
 | `false-friends` | vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language | `everyday-vocab` | CEFR; contrast notes |
 | `prefix-verb-families` | vocabulary | The recurring meanings of verb prefixes across families, to guess new verbs and their aspect partners | `aspect-pairs-intro`, `prefixed-motion-verbs` | RG80 word formation [I] |
+| `culture-bound-realia` | vocabulary | The separate word for each in-law (the husband's and the wife's parents and siblings), holidays and their customs, dacha and banya life, everyday realia of the Soviet and post-Soviet period, and religious calendar words, across the Russian-speaking world | `family-vocab`, `food-drink-vocab` | RG80 [I]; *(judgement)* |
 | `rhythm-and-reduction` | pronunciation | Stress-timed rhythm, clitics leaning on the next word, strong reduction far from the stress | `vowel-reduction`, `intonation-constructions` | Avanesov [I] |
 | `fast-speech-forms` | pronunciation | Recognising the heavily reduced forms of fast speech (says, now, hello, the shortened patronymics); recognition only | `rhythm-and-reduction`, `everyday-spoken-forms` | Avanesov [I]; *(judgement)* |
+| `prepositions-and-clitics-in-speech` | pronunciation | Prepositions and не are said as one word with what follows: voicing assimilation across the join (в, с, к), the extra -о (во, со, ко) before some clusters, and stress moving onto a preposition or не in set pairs | `rhythm-and-reduction`, `devoicing-and-assimilation` | Avanesov [I]; ZAL [I] |
 | `discourse-particles` | phrasing | же, ведь, вот, ну, -то, ли, разве: where they sit and the attitude each adds | `short-reactions`, `word-order-information` | RG80 [I] |
 | `spoken-fillers` | phrasing | Hesitation sounds and fillers that buy time and soften (short for "like", "so to say", "in short") | `short-reactions` | CEFR |
 | `idioms` | phrasing | High-frequency idioms from everyday conversation, taught as units with their register | `everyday-vocab` | CEFR |
@@ -380,9 +411,9 @@ modal particles are in `de.md`, because these particles carry attitude in most s
 
 Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 
-**Concepts (34)**
-- Grammar (13): `active-participles`, `passive-participles`, `verbal-adverbs`, `three-passives`, `aspect-nuances`, `impersonal-infinitive-sentences`, `complex-conjunctions`, `numerals-full`, `verbal-prefix-meanings`, `formal-prepositions`, `emphatic-word-order`, `reporting-in-the-news`, `participle-or-kotoryy`.
-- Vocabulary (6): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`.
+**Concepts (36)**
+- Grammar (14): `active-participles`, `passive-participles`, `verbal-adverbs`, `three-passives`, `aspect-nuances`, `impersonal-infinitive-sentences`, `complex-conjunctions`, `numerals-full`, `verbal-prefix-meanings`, `formal-prepositions`, `emphatic-word-order`, `reporting-in-the-news`, `participle-or-kotoryy`, `verbal-nouns-nominalisation`.
+- Vocabulary (7): `news-and-media-vocab`, `society-politics-vocab`, `business-and-economy-vocab`, `science-environment-vocab`, `arts-culture-vocab`, `word-building`, `acronyms-and-stump-compounds`.
 - Pronunciation (2): `stress-patterns-in-paradigms`, `contrastive-stress-intonation`.
 - Phrasing (10): `argument-connectors`, `concession-and-opposition`, `facilitating-a-discussion`, `hedging-and-nuance`, `online-collaboration`, `polite-disagreement`, `reformulating`, `relaying-detailed-arguments`, `structuring-an-argument`, `verb-noun-collocations`.
 - Register (3): `professional-writing-register`, `everyday-colloquial-russian`, `imperative-politeness-by-aspect`.
@@ -402,12 +433,14 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `emphatic-word-order` | grammar | Moving words for contrast and emphasis, working with intonation | `word-order-information` | RG80 [I] |
 | `reporting-in-the-news` | grammar | по словам, как сообщает, якобы and other ways the press marks a claim as someone else's | `reported-speech` | TRKI B2 [I] |
 | `participle-or-kotoryy` | grammar | Choosing a participle phrase or a который clause by register and sentence length | `active-participles` | *(judgement)* |
+| `verbal-nouns-nominalisation` | grammar | Nouns from verbs in -ние, -тие, -ка and with no suffix; the verb's subject and object turned into genitives (the noun chains of news and official text); unpacking a chain into a clause | `full-noun-declension`, `verb-government` | RG80 [I] |
 | `news-and-media-vocab` | vocabulary | Broadcast, press and online media vocabulary | `everyday-vocab` | CEFR |
 | `society-politics-vocab` | vocabulary | Institutions, elections, law and social questions, in neutral wording | `news-and-media-vocab` | CEFR |
 | `business-and-economy-vocab` | vocabulary | Companies, the labour market, finance and trade | `work-and-study-vocab` | CEFR |
 | `science-environment-vocab` | vocabulary | Climate, energy, health research and technology in the news | `news-and-media-vocab` | CEFR |
 | `arts-culture-vocab` | vocabulary | Literature, film, music, theatre and ballet, and reviews | `leisure-sports-vocab` | CEFR |
 | `word-building` | vocabulary | Roots, prefixes and suffixes for understanding and forming new words | `prefix-verb-families` | CEFR; RG80 [I] |
+| `acronyms-and-stump-compounds` | vocabulary | Initialisms read as letters or as words, their gender and whether they decline, and compounds built from clipped word beginnings, as used in news, institutions and the workplace | `news-and-media-vocab` | RG80 word formation [I] |
 | `stress-patterns-in-paradigms` | pronunciation | The main mobile stress patterns in nouns, verbs and short adjectives, so new forms are stressed right | `mobile-word-stress`, `full-noun-declension` | ZAL [I] |
 | `contrastive-stress-intonation` | pronunciation | Moving the main stress and pitch for contrast and correction | `intonation-constructions` | Bryzgunova [I] |
 | `argument-connectors` | phrasing | Connectors for adding, contrasting, conceding and concluding | `complex-conjunctions` | CEFR |
@@ -434,12 +467,12 @@ how polite they sound.
 
 Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 
-**Concepts (26)**
+**Concepts (27)**
 - Grammar (6): `participial-phrases-in-writing`, `colloquial-syntax`, `punctuation-complex-sentences`, `agreement-edge-cases`, `rare-government-and-doublets`, `aspect-stylistics`.
 - Vocabulary (4): `academic-lexicon`, `proverbs-and-references`, `synonym-precision`, `slang-and-youth-lexicon`.
 - Pronunciation (2): `expressive-intonation`, `regional-pronunciation-recognition`.
 - Phrasing (9): `debate-and-persuasion`, `explaining-cultural-references`, `idiomatic-fluency`, `irony-and-understatement`, `steering-a-discussion`, `storytelling-and-anecdote`, `synthesis-of-sources`, `wordplay-and-humour`, `written-cohesion`.
-- Register (5): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `bureaucratic-style`.
+- Register (6): `register-switching`, `online-tone-and-register`, `strong-language-awareness`, `literary-and-journalistic-register`, `bureaucratic-style`, `mixed-speech-and-code-switching`.
 
 | Id | Category | What it covers | Prerequisites | Source |
 |---|---|---|---|---|
@@ -469,6 +502,7 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `strong-language-awareness` | register | Recognising mat and other strong language, how strong each word is and where it is never acceptable; recognition only | `slang-and-youth-lexicon` | CEFR; [I] |
 | `literary-and-journalistic-register` | register | The conventions of literary prose and of quality journalism | `participial-phrases-in-writing` | CEFR |
 | `bureaucratic-style` | register | Reading official letters, contracts and notices with their noun chains and set phrases, and explaining them in plain Russian | `professional-writing-register`, `participial-phrases-in-writing` | RG80 [I] |
+| `mixed-speech-and-code-switching` | register | Recognising Russian mixed with Ukrainian or Belarusian (surzhyk, trasianka), the English-heavy jargon of IT and marketing, and heritage speakers' Russian, described neutrally and never as errors to mock; recognition only | `slang-and-youth-lexicon`, `regional-pronunciation-recognition` | [I]; *(judgement)* |
 
 **Placement.** C1 adds the written styles (participial phrases with their punctuation, the
 bureaucratic style) and their spoken opposite (`colloquial-syntax`, slang, strong language for
@@ -540,8 +574,8 @@ first, not the target. **These targets are planning numbers, not research findin
 
 **Frequency resources** (licences and the build order are in `docs/languages/ru.md` §2):
 the Russian National Corpus and its spoken subcorpus [V site responds; terms not read];
-OpenSubtitles-based lists such as FrequencyWords (MIT code; subtitle text rights unclear) [V
-list read]; the Sharoff, Umanskaya and Wilson *Frequency Dictionary of Russian* (Routledge,
+OpenSubtitles-based lists such as FrequencyWords (MIT code, content CC BY-SA 4.0 per its README
+[V 9 Dec 2026]; the primary ranking source in `notes/ru.md` §4) [V list read]; the Sharoff, Umanskaya and Wilson *Frequency Dictionary of Russian* (Routledge,
 2013; copyrighted, checking only) [V exists]; Lyashevskaya and Sharoff's frequency dictionary
 from the RNC (2009) [V exists].
 
@@ -700,8 +734,8 @@ In rough order of impact:
   minimum PDF hosted at plus.ac.at]; contents not read.
 - Bryzgunova, E. A. *Звуки и интонация русской речи* (several editions). [I]
 - Council of Europe (2020). *CEFR Companion volume*. (Via `can-do.md`.)
-- FrequencyWords (Hermit Dave), `content/2018/ru/ru_50k.txt`, MIT licence for the repository;
-  counts from OpenSubtitles. https://github.com/hermitdave/FrequencyWords [V, read and counted
+- FrequencyWords (Hermit Dave), `content/2018/ru/ru_50k.txt`; README: "MIT License for code.
+  CC-by-sa-4.0 for content" [V 9 Dec 2026]; counts from OpenSubtitles. https://github.com/hermitdave/FrequencyWords [V, read and counted
   today]
 - Lopatin, V. V. (ed.) (2006). *Правила русской орфографии и пунктуации. Полный академический
   справочник*. Moscow. [I]
@@ -802,7 +836,7 @@ ty-vs-vy | ты versus вы | register | A1 | personal-pronouns | cando.a1.inter
 everyday-spoken-forms | Everyday spoken forms (recognition) | register | A1 | greetings-politeness | cando.a1.listening | Reduced spoken forms heard from the first clip (now, hello, what, thousand, at all): recognised at A1, used in chat from A2; the written form is always shown beside them
 ```
 
-### A2 (44 concepts)
+### A2 (52 concepts)
 
 ```concepts
 aspect-pairs-intro | Aspect: imperfective and perfective | grammar | A2 | past-tense-by-gender, common-verbs | cando.a2.grammar, cando.a2.speaking | Process, repetition and "did you ever" with the imperfective; one completed result with the perfective; verbs learnt in pairs from now on
@@ -828,6 +862,12 @@ svoy-reflexive-possessive | свой | grammar | A2 | possessives-moy-tvoy | can
 basic-subordination | что, потому что, если, когда | grammar | A2 | conjunctions-i-a-no | cando.a2.writing, cando.a2.speaking | Clauses with что, потому что, если, когда, где, and the comma before them
 impersonal-states | Impersonal states | grammar | A2 | dative-case | cando.a2.speaking | The dative with adverbs in -о for feelings and conditions (cold, bored, fun), можно and нельзя
 cursive-handwriting-recognition | Reading handwriting | grammar | A2 | script-italic-and-handwritten-forms | cando.a2.reading | Reading handwritten notes, cards and signs in Russian cursive, where several letters change shape and joins hide letter boundaries; recognition only
+indeclinable-and-plural-only-nouns | Indeclinable and plural-only nouns | grammar | A2 | noun-gender-by-ending, nominative-plural | cando.a2.grammar, cando.a2.vocabulary | Loans in -о, -е, -и, -у that never change (coffee, metro, taxi) and their gender (кофе masculine, most things neuter, people and animals by sense); nouns that exist only in the plural (money, clock, trousers, glasses) and how they are counted
+sebya-sam-drug-druga | себя, сам and друг друга | grammar | A2 | pronouns-all-cases, reflexive-sya-verbs | cando.a2.grammar | The reflexive pronoun себя (no nominative; points back to the subject), emphatic сам for "oneself, by oneself", and reciprocal друг друга with the preposition placed inside it; which -ся verbs already carry these meanings
+quantifiers-ves-kazhdyy | весь, каждый, любой, другой | grammar | A2 | adjective-endings-common-cases, genitive-plural | cando.a2.grammar, cando.a2.speaking | весь, вся, всё, все agreeing for "all, the whole"; всё and все as pronouns (ё tells them apart); каждый, любой, другой; несколько, много and мало with the genitive
+location-direction-source | Where, where to, where from | grammar | A2 | prepositional-location, accusative-objects, genitive-uses, dative-case | cando.a2.grammar, cando.a2.speaking | The three-way system где, куда, откуда: в with the prepositional, accusative and из with the genitive; на, на and с; у, к and от for people; здесь, сюда, отсюда, там, туда, оттуда, дома and домой
+spatial-prepositions | Spatial prepositions | grammar | A2 | instrumental-case, location-direction-source | cando.a2.grammar, cando.a2.listening | над, под, перед, за, между and рядом с with the instrumental for position; под and за with the accusative for motion; около, напротив, вокруг and мимо with the genitive
+duration-and-frequency | Duration, frequency and time taken | grammar | A2 | time-expressions, aspect-pairs-intro | cando.a2.grammar, cando.a2.speaking | The bare accusative for how long (imperfective), за with the accusative for time taken to finish (perfective), на with the accusative for intended duration, каждый and раз в for frequency, по with the dative plural for regular days, уже and ещё with and without negation
 shopping-money-vocab | Shopping and money | vocabulary | A2 | everyday-transactions, genitive-plural | cando.a2.vocabulary, cando.a2.reading | Shops, quantities, packaging, prices, card payment and receipts
 travel-transport-vocab | Travel and transport | vocabulary | A2 | motion-verbs-uni-multi, instrumental-case | cando.a2.vocabulary, cando.a2.listening | Tickets, metro, trains, buses and taxis, stops and transfers, and announcements
 health-vocab | Health | vocabulary | A2 | body-vocab, impersonal-states | cando.a2.vocabulary, cando.a2.speaking | Illness, symptoms with у меня болит, doctors, the pharmacy
@@ -837,6 +877,7 @@ describing-people | Describing people | vocabulary | A2 | adjective-endings-comm
 feelings-vocab | Feelings | vocabulary | A2 | impersonal-states | cando.a2.vocabulary, cando.a2.online | Feelings and moods, many said with the dative and an adverb
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | nominative-plural | cando.a2.vocabulary | Landscape, plants, animals and the seasons' weather
 everyday-diminutives | Everyday diminutives | vocabulary | A2 | noun-gender-by-ending | cando.a2.vocabulary, cando.a2.listening | The small and friendly forms heard all day in shops and families (a minute, tea, a bag), what they signal, and that they are not baby talk
+confusable-verb-sets | Verbs that split one English verb | vocabulary | A2 | common-verbs, reflexive-sya-verbs | cando.a2.vocabulary, cando.a2.speaking | Sets learners confuse, each with its government: учить, учиться, изучать, заниматься (study); знать, уметь, мочь (know, can); говорить, сказать, разговаривать (say, talk); спрашивать and просить (ask)
 consonant-clusters | Consonant clusters | pronunciation | A2 | devoicing-and-assimilation | cando.a2.phonology | Long initial and final clusters said without inserted vowels; silent letters in a few frequent clusters
 spelling-pronunciation-exceptions | Spelling exceptions in frequent words | pronunciation | A2 | vowel-reduction | cando.a2.phonology, cando.a2.reading | г said as в in -ого/-его, что and конечно with ш, сегодня; other frequent words not said as spelt
 intonation-constructions | The basic intonation patterns | pronunciation | A2 | question-intonation | cando.a2.phonology, cando.a2.listening | Statement fall (IK-1), question-word fall (IK-2), yes/no rise (IK-3) and the "and what about…?" rise (IK-4)
@@ -849,9 +890,10 @@ telling-what-you-did | Telling what you did | phrasing | A2 | aspect-pairs-intro
 polite-requests | Polite requests | register | A2 | full-imperative, ty-vs-vy | cando.a2.interaction | Requests softened with можно, не могли бы вы and пожалуйста; imperative plus пожалуйста as normal politeness
 informal-messages | Informal messages | register | A2 | ty-vs-vy, simple-online-posts | cando.a2.writing, cando.a2.online | Chats with friends: ты, short forms, emoji conventions, common abbreviations and the spoken forms now used in writing
 names-and-patronymics | Names, nicknames and patronymics | register | A2 | ty-vs-vy, everyday-diminutives | cando.a2.interaction, cando.a2.listening | Full first names, everyday short forms and affectionate forms; first name plus patronymic as the respectful address with вы; surnames that change for women
+addressing-strangers | Addressing strangers | register | A2 | ty-vs-vy, greetings-politeness | cando.a2.interaction, cando.a2.listening | Getting attention with извините or будьте добры; the everyday address words for strangers (young woman, young man, man, woman) and how polite each sounds by age and region; dated or marked titles for recognition; the clipped colloquial vocative of first names
 ```
 
-### B1 (40 concepts)
+### B1 (46 concepts)
 
 ```concepts
 aspect-in-context | Aspect choice in context | grammar | B1 | aspect-pairs-intro, full-imperative | cando.b1.grammar | Aspect in infinitives after начать, кончить, надо and нельзя; imperfective for repeated actions and in negative advice
@@ -872,14 +914,20 @@ time-and-concession-clauses | Time and concession clauses | grammar | B1 | basic
 genitive-of-negation-and-partitive | Genitive of negation and the partitive | grammar | B1 | genitive-uses | cando.b1.grammar | Genitive after negated verbs (fading in speech), the partitive for "some" with food and drink
 placing-and-position-verbs | Placing and position verbs | grammar | B1 | aspect-pairs-intro, prepositional-full | cando.b1.speaking | класть/положить, ставить/поставить, вешать/повесить versus лежать, стоять, висеть, with accusative versus prepositional
 word-order-information | Word order and new information | grammar | B1 | basic-subordination | cando.b1.grammar, cando.b1.listening | Free word order: what is new goes last, the topic first; neutral order and its spoken variants
+pust-and-optative | пусть, пускай and wishes | grammar | B1 | full-imperative, conditional-by | cando.b1.grammar, cando.b1.speaking | Third-person commands and permission with пусть or пускай plus a present or perfective-future form; wishes with хоть бы, если бы and только бы; set toasts and greetings built on пусть, for recognition
+modal-words-certainty | Parenthetical words of certainty | grammar | B1 | want-can-need, basic-subordination | cando.b1.grammar, cando.b1.writing | конечно, наверное, кажется, может быть, должно быть, вряд ли, видимо, по-моему: how sure the speaker is or whose view it is, and the commas that set them off
+superlative-and-equality | Superlatives, equality and degree | grammar | B1 | comparatives, adjective-declension-full | cando.b1.grammar | такой же… как and так же… как for equality; the comparative with a genitive instead of чем; на with the accusative for the difference; всё and как можно with a comparative; the bookish superlative in -ейший/-айший and наи- for recognition
+correlative-conjunctions | Paired conjunctions | grammar | B1 | everyday-connectors, negative-pronouns | cando.b1.writing, cando.b1.speaking | или… или, либо… либо, ни… ни (with не on the verb), не только… но и, как… так и, то… то, and зато for "but on the other hand"
 work-and-study-vocab | Work and study | vocabulary | B1 | jobs-vocab | cando.b1.vocabulary, cando.b1.speaking | Jobs, workplaces, applications, schools and universities, exams and grades
 technology-internet-vocab | Technology and the internet | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.online | Devices, apps, messengers and online services, with the English loans and their Russian gender
 housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary, cando.b1.reading | Renting, flats, buildings, utilities and neighbours
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | Documents, registration, banks, forms and official letters
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language
 prefix-verb-families | Verb families built with prefixes | vocabulary | B1 | aspect-pairs-intro, prefixed-motion-verbs | cando.b1.vocabulary | The recurring meanings of verb prefixes across families, to guess new verbs and their aspect partners
+culture-bound-realia | Culture-bound words and in-law terms | vocabulary | B1 | family-vocab, food-drink-vocab | cando.b1.vocabulary, cando.b1.mediation | The separate word for each in-law (the husband's and the wife's parents and siblings), holidays and their customs, dacha and banya life, everyday realia of the Soviet and post-Soviet period, and religious calendar words, across the Russian-speaking world
 rhythm-and-reduction | Rhythm and reduction in connected speech | pronunciation | B1 | vowel-reduction, intonation-constructions | cando.b1.phonology, cando.b1.listening | Stress-timed rhythm, clitics leaning on the next word, strong reduction far from the stress
 fast-speech-forms | Fast-speech forms (recognition) | pronunciation | B1 | rhythm-and-reduction, everyday-spoken-forms | cando.b1.listening | Recognising the heavily reduced forms of fast speech (says, now, hello, the shortened patronymics); recognition only
+prepositions-and-clitics-in-speech | Prepositions and не in one breath | pronunciation | B1 | rhythm-and-reduction, devoicing-and-assimilation | cando.b1.phonology, cando.b1.listening | Prepositions and не are said as one word with what follows: voicing assimilation across the join (в, с, к), the extra -о (во, со, ко) before some clusters, and stress moving onto a preposition or не in set pairs
 discourse-particles | Spoken particles | phrasing | B1 | short-reactions, word-order-information | cando.b1.interaction, cando.b1.speaking | же, ведь, вот, ну, -то, ли, разве: where they sit and the attitude each adds
 spoken-fillers | Spoken fillers | phrasing | B1 | short-reactions | cando.b1.interaction | Hesitation sounds and fillers that buy time and soften (short for "like", "so to say", "in short")
 idioms | Common idioms | phrasing | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | High-frequency idioms from everyday conversation, taught as units with their register
@@ -896,7 +944,7 @@ formal-register | Formal register | register | B1 | ty-vs-vy, names-and-patronym
 spoken-vs-written-russian | Spoken versus written Russian | register | B1 | everyday-spoken-forms, word-order-information | cando.b1.listening, cando.b1.reading | What changes between speech and writing: reduced forms, ellipsis, particles and word order in speech; participles and long sentences in writing
 ```
 
-### B2 (34 concepts)
+### B2 (36 concepts)
 
 ```concepts
 active-participles | Active participles | grammar | B2 | relative-kotoryy, aspect-in-context | cando.b2.reading, cando.b2.grammar | -ущий/-ющий and -вший forms as compact relative clauses in news and writing; recognised first, then used
@@ -912,12 +960,14 @@ formal-prepositions | Formal prepositions | grammar | B2 | verb-government | can
 emphatic-word-order | Word order for emphasis | grammar | B2 | word-order-information | cando.b2.speaking | Moving words for contrast and emphasis, working with intonation
 reporting-in-the-news | Reporting in the news | grammar | B2 | reported-speech | cando.b2.mediation, cando.b2.listening | по словам, как сообщает, якобы and other ways the press marks a claim as someone else's
 participle-or-kotoryy | Participle or который | grammar | B2 | active-participles | cando.b2.writing | Choosing a participle phrase or a который clause by register and sentence length
+verbal-nouns-nominalisation | Verbal nouns and noun chains | grammar | B2 | full-noun-declension, verb-government | cando.b2.reading, cando.b2.grammar | Nouns from verbs in -ние, -тие, -ка and with no suffix; the verb's subject and object turned into genitives (the noun chains of news and official text); unpacking a chain into a clause
 news-and-media-vocab | News and media | vocabulary | B2 | everyday-vocab | cando.b2.vocabulary, cando.b2.listening | Broadcast, press and online media vocabulary
 society-politics-vocab | Society and politics | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary, cando.b2.reading | Institutions, elections, law and social questions, in neutral wording
 business-and-economy-vocab | Business and economy | vocabulary | B2 | work-and-study-vocab | cando.b2.vocabulary | Companies, the labour market, finance and trade
 science-environment-vocab | Science and the environment | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary, cando.b2.reading | Climate, energy, health research and technology in the news
 arts-culture-vocab | Arts and culture | vocabulary | B2 | leisure-sports-vocab | cando.b2.vocabulary, cando.b2.reading | Literature, film, music, theatre and ballet, and reviews
 word-building | Word building | vocabulary | B2 | prefix-verb-families | cando.b2.vocabulary, cando.b2.reading | Roots, prefixes and suffixes for understanding and forming new words
+acronyms-and-stump-compounds | Acronyms and clipped compounds | vocabulary | B2 | news-and-media-vocab | cando.b2.vocabulary, cando.b2.reading | Initialisms read as letters or as words, their gender and whether they decline, and compounds built from clipped word beginnings, as used in news, institutions and the workplace
 stress-patterns-in-paradigms | Stress patterns across forms | pronunciation | B2 | mobile-word-stress, full-noun-declension | cando.b2.phonology | The main mobile stress patterns in nouns, verbs and short adjectives, so new forms are stressed right
 contrastive-stress-intonation | Contrastive stress and intonation | pronunciation | B2 | intonation-constructions | cando.b2.phonology | Moving the main stress and pitch for contrast and correction
 argument-connectors | Argument connectors | phrasing | B2 | complex-conjunctions | cando.b2.writing, cando.b2.speaking | Connectors for adding, contrasting, conceding and concluding
@@ -935,7 +985,7 @@ everyday-colloquial-russian | Everyday colloquial Russian | register | B2 | spok
 imperative-politeness-by-aspect | Politeness and aspect in commands | register | B2 | full-imperative, aspect-nuances | cando.b2.interaction | Why an imperfective imperative can be an invitation or rude depending on context, and the perfective a polite request or a sharp order
 ```
 
-### C1 (26 concepts)
+### C1 (27 concepts)
 
 ```concepts
 participial-phrases-in-writing | Participial and adverbial phrases in writing | grammar | C1 | passive-participles, verbal-adverbs | cando.c1.writing, cando.c1.reading | Long participle and verbal-adverb phrases in academic and journalistic prose, read and written with correct punctuation
@@ -964,6 +1014,7 @@ online-tone-and-register | Online tone and register | register | C1 | informal-m
 strong-language-awareness | Strong language | register | C1 | slang-and-youth-lexicon | cando.c1.vocabulary, cando.c1.listening | Recognising mat and other strong language, how strong each word is and where it is never acceptable; recognition only
 literary-and-journalistic-register | Literary and journalistic register | register | C1 | participial-phrases-in-writing | cando.c1.reading | The conventions of literary prose and of quality journalism
 bureaucratic-style | Official and bureaucratic style | register | C1 | professional-writing-register, participial-phrases-in-writing | cando.c1.reading, cando.c1.mediation | Reading official letters, contracts and notices with their noun chains and set phrases, and explaining them in plain Russian
+mixed-speech-and-code-switching | Mixed speech and code-switching (recognition) | register | C1 | slang-and-youth-lexicon, regional-pronunciation-recognition | cando.c1.listening, cando.c1.mediation | Recognising Russian mixed with Ukrainian or Belarusian (surzhyk, trasianka), the English-heavy jargon of IT and marketing, and heritage speakers' Russian, described neutrally and never as errors to mock; recognition only
 ```
 
 ### C2 (17 concepts)

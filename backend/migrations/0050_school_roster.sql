@@ -41,17 +41,25 @@ begin
   if to_regclass('public.classrooms') is not null then
     create or replace view school.roster_class_lifecycle as
     select c.id as class_id, c.organization_id as org_id, c.target_language,
-           case when c.lifecycle_state = 'archiving' then 'reconciling' else c.lifecycle_state end as status,
-           c.term_starts_at as term_start, c.term_ends_at as term_end, c.policy_revision::text as policy_revision
+           case when c.lifecycle_state in ('active', 'archived') then c.lifecycle_state else 'reconciling' end as status,
+           case when c.lifecycle_state = 'active' then greatest(c.term_starts_at, c.lifecycle_effective_at)
+                else c.term_starts_at end as term_start,
+           c.term_ends_at as term_end, c.policy_revision::text as policy_revision
     from public.classrooms c
     join school.orgs o on o.id = c.organization_id and o.kind = 'school'
     where c.grade in ('higher_ed', 'adult_programme')
       and c.lifecycle_effective_at <= statement_timestamp();
 
-    alter table school.class_memberships
-      add constraint school_class_memberships_class_fk foreign key (class_id) references public.classrooms (id);
-    alter table school.support_class_grants
-      add constraint school_support_class_grants_class_fk foreign key (class_id) references public.classrooms (id);
+    if not exists (select 1 from pg_constraint where conrelid = 'school.class_memberships'::regclass
+                   and conname = 'school_class_memberships_class_fk') then
+      alter table school.class_memberships
+        add constraint school_class_memberships_class_fk foreign key (class_id) references public.classrooms (id);
+    end if;
+    if not exists (select 1 from pg_constraint where conrelid = 'school.support_class_grants'::regclass
+                   and conname = 'school_support_class_grants_class_fk') then
+      alter table school.support_class_grants
+        add constraint school_support_class_grants_class_fk foreign key (class_id) references public.classrooms (id);
+    end if;
   end if;
 end;
 $$;
@@ -231,5 +239,255 @@ create or replace function public.school_class_grant(
 $$;
 revoke all on function public.school_class_grant(uuid, uuid, text, text, text) from public, anon, authenticated;
 grant execute on function public.school_class_grant(uuid, uuid, text, text, text) to authenticated;
+
+-- The empty adapters fail closed until the owning surfaces supply trusted data.
+do $$
+begin
+  if to_regclass('school.personal_age_scope') is null then
+    create view school.personal_age_scope as
+    select null::uuid as actor_id, null::text as age_tier, null::text as revision where false;
+  end if;
+  if to_regclass('school.class_record_rollups') is null then
+    create view school.class_record_rollups as
+    select null::uuid as origin_class_id, null::uuid as subject_id,
+           null::text as target_language, null::jsonb as summary where false;
+  end if;
+  if to_regprocedure('school.class_record_rollups_ready()') is null then
+    create function school.class_record_rollups_ready() returns boolean
+    language sql stable set search_path = '' as 'select false';
+  end if;
+end;
+$$;
+revoke all on function school.class_record_rollups_ready() from public, anon, authenticated, service_role;
+
+create table if not exists school.data_access_log (
+  id uuid primary key default gen_random_uuid(),
+  actor_id uuid not null,
+  subject_id uuid not null,
+  school_id uuid,
+  class_id uuid not null,
+  target_language text not null check (target_language ~ '^[a-z]{2,3}$'),
+  action text not null,
+  reason text not null,
+  accessed_at timestamptz not null default clock_timestamp(),
+  check (
+    (action = 'read' and reason in ('self_progress', 'instruction', 'educational_review', 'support_case'))
+    or (action = 'export' and reason = 'gradebook')
+  )
+);
+create index if not exists data_access_log_scope_time_idx on school.data_access_log (school_id, class_id, accessed_at);
+
+alter table school.data_access_log enable row level security;
+revoke all on school.personal_age_scope, school.class_record_rollups, school.data_access_log
+  from public, anon, authenticated, service_role;
+
+create or replace function school.prevent_access_log_change() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  raise exception 'school access log is append-only';
+end;
+$$;
+revoke all on function school.prevent_access_log_change() from public, anon, authenticated, service_role;
+drop trigger if exists prevent_access_log_change on school.data_access_log;
+create trigger prevent_access_log_change before update or delete or truncate on school.data_access_log
+for each statement execute function school.prevent_access_log_change();
+
+-- PostgREST supplies signed JWT claims. A refresh does not update the AMR timestamp.
+-- Only a fresh TOTP step at AAL2 qualifies for this export implementation.
+create or replace function school.has_recent_record_reauthentication(p_claims jsonb, p_now timestamptz)
+returns boolean language sql stable set search_path = '' as $$
+  select p_claims->>'aal' = 'aal2' and exists (
+    select 1 from jsonb_array_elements(case when jsonb_typeof(p_claims->'amr') = 'array'
+      then p_claims->'amr' else '[]'::jsonb end) step
+    where step->>'method' = 'totp'
+      and case when jsonb_typeof(step->'timestamp') = 'number' then
+        (step->>'timestamp')::numeric between extract(epoch from p_now - interval '5 minutes') and extract(epoch from p_now)
+        else false end
+  )
+$$;
+revoke all on function school.has_recent_record_reauthentication(jsonb, timestamptz) from public, anon, authenticated, service_role;
+
+create or replace function public.school_resolve_scope(p_workspace uuid, p_target_language text, p_require_adult boolean default false)
+returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare
+  v_actor uuid := auth.uid();
+  v_claims jsonb := auth.jwt();
+  v_now timestamptz := statement_timestamp();
+  v_age text;
+  v_policy text;
+  v_grant record;
+  v_revision text;
+begin
+  if v_actor is null or v_claims->>'is_anonymous' = 'true' then
+    raise exception using errcode = 'OK401', message = 'authentication_required';
+  end if;
+  if p_target_language is null or p_target_language !~ '^[a-z]{2,3}$' or p_require_adult is null then
+    raise exception using errcode = 'OK400', message = 'invalid_request';
+  end if;
+
+  if p_workspace is null then
+    -- A trusted provider must return one versioned age decision. Conflicting or
+    -- missing profile data cannot grant an adult route.
+    select min(a.age_tier), min(a.revision) into v_age, v_policy
+    from school.personal_age_scope a where a.actor_id = v_actor
+    having count(*) = 1;
+    if v_policy is null or btrim(v_policy) = '' or v_age not in ('under_13', '13_17', '18_plus') then
+      v_age := null;
+    end if;
+    if p_require_adult and v_age is distinct from '18_plus' then
+      raise exception using errcode = 'OK463', message = 'adult_required';
+    end if;
+    v_revision := encode(sha256(convert_to(jsonb_build_array('personal', v_actor, p_target_language, v_age, v_policy)::text, 'UTF8')), 'hex');
+    return jsonb_build_object('v', 1, 'actorId', v_actor, 'workspaceId', 'personal', 'targetLanguage', p_target_language,
+      'schoolId', null, 'classId', null, 'grantId', null, 'effectiveRole', 'learner', 'ageTier', coalesce(v_age, 'unknown'),
+      'validFrom', null, 'validUntil', null, 'revision', v_revision);
+  end if;
+
+  select g.* into v_grant
+  from school.roster_grants(v_actor, v_claims->>'aal' = 'aal2', v_now) g
+  where g.class_id = p_workspace and g.target_language = p_target_language and g.access = 'current'
+    and nullif(btrim(g.policy_revision), '') is not null
+  -- A dual-role account keeps its learner policy where it has a learner seat.
+  -- Read/export independently evaluates the exact resource and action.
+  order by case g.role when 'student' then 0 when 'teacher' then 1 when 'co_teacher' then 2 else 3 end, g.grant_id
+  limit 1;
+  if not found then
+    raise exception using errcode = 'OK403', message = 'scope_denied';
+  end if;
+  if p_require_adult and v_grant.age_band is distinct from '18_plus' then
+    raise exception using errcode = 'OK463', message = 'adult_required';
+  end if;
+  v_revision := encode(sha256(convert_to(jsonb_build_array(
+    v_grant.grant_id, v_grant.class_id, v_grant.org_id, v_grant.target_language, v_grant.role, v_grant.age_band,
+    extract(epoch from v_grant.valid_from), extract(epoch from v_grant.valid_until), v_grant.policy_revision
+  )::text, 'UTF8')), 'hex');
+  return jsonb_build_object('v', 1, 'actorId', v_actor, 'workspaceId', v_grant.class_id, 'targetLanguage', v_grant.target_language,
+    'schoolId', v_grant.org_id, 'classId', v_grant.class_id, 'grantId', v_grant.grant_id, 'effectiveRole', v_grant.role,
+    'ageTier', coalesce(v_grant.age_band, 'unknown'), 'validFrom', v_grant.valid_from, 'validUntil', v_grant.valid_until,
+    'revision', v_revision);
+end;
+$$;
+revoke all on function public.school_resolve_scope(uuid, text, boolean) from public, anon, authenticated, service_role;
+grant execute on function public.school_resolve_scope(uuid, text, boolean) to authenticated;
+
+-- One call checks authority, writes the audit and reads one class-tagged record.
+-- Retained enrollment establishes the subject independently of an active staff grant.
+create or replace function public.school_student_record(p_class uuid, p_target_language text, p_subject uuid, p_action text, p_reason text)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v_actor uuid := auth.uid();
+  v_claims jsonb := auth.jwt();
+  v_mfa boolean := v_claims->>'aal' = 'aal2';
+  v_now timestamptz := statement_timestamp();
+  v_class school.roster_class_lifecycle%rowtype;
+  v_grant uuid;
+  v_role text;
+  v_summaries jsonb;
+  v_preferences text := nullif(current_setting('request.headers', true), '')::jsonb->>'prefer';
+begin
+  if v_actor is null or v_claims->>'is_anonymous' = 'true' then
+    raise exception using errcode = 'OK401', message = 'authentication_required';
+  end if;
+  -- The authenticated RPC is also reachable through PostgREST. Refuse a
+  -- caller-controlled rollback preference before an audit or a record read.
+  if v_preferences ~* '(^|,)\s*tx\s*=\s*rollback\s*(,|$)' then
+    raise exception using errcode = 'OK400', message = 'invalid_request';
+  end if;
+  if p_class is null or p_subject is null or p_target_language is null or p_target_language !~ '^[a-z]{2,3}$'
+    or not coalesce(
+      (p_action = 'read' and p_reason in ('self_progress', 'instruction', 'educational_review', 'support_case'))
+      or (p_action = 'export' and p_reason = 'gradebook'), false) then
+    raise exception using errcode = 'OK400', message = 'invalid_request';
+  end if;
+  -- Serialize class transitions with disclosure when the classroom table is
+  -- installed. Then read lifecycle again under that lock.
+  if to_regclass('public.classrooms') is not null then
+    perform 1 from public.classrooms c where c.id = p_class for share;
+    if not found then
+      raise exception using errcode = 'OK403', message = 'scope_denied';
+    end if;
+  end if;
+  select c.* into v_class from school.roster_record_classes(v_now) c
+  where c.class_id = p_class and c.target_language = p_target_language and nullif(btrim(c.policy_revision), '') is not null;
+  if not found then
+    raise exception using errcode = 'OK403', message = 'scope_denied';
+  end if;
+
+  if p_reason = 'self_progress' then
+    select g.grant_id, g.role into v_grant, v_role from school.roster_grants(v_actor, v_mfa, v_now) g
+    where p_subject = v_actor and g.class_id = p_class and g.role = 'student' and g.access = 'current'
+    order by g.grant_id limit 1;
+  elsif p_reason in ('instruction', 'gradebook') then
+    v_role := 'teacher';
+    v_grant := school.roster_record_grant(v_actor, v_mfa, v_now, v_role, p_class, v_class.org_id);
+    if v_grant is null then
+      v_role := 'co_teacher';
+      v_grant := school.roster_record_grant(v_actor, v_mfa, v_now, v_role, p_class, v_class.org_id);
+    end if;
+  else
+    v_role := case p_reason when 'educational_review' then 'school_admin' when 'support_case' then 'support' end;
+    v_grant := school.roster_record_grant(v_actor, v_mfa, v_now, v_role, p_class, v_class.org_id);
+  end if;
+  if v_grant is null then
+    raise exception using errcode = 'OK403', message = 'scope_denied';
+  end if;
+  if p_action = 'export' and school.has_recent_record_reauthentication(v_claims, v_now) is distinct from true then
+    raise exception using errcode = 'OK428', message = 'reauthentication_required';
+  end if;
+
+  -- Serialize membership revocation with an in-flight access. The locked row
+  -- must still be valid after any concurrent update while waiting for the lock.
+  if v_role = 'school_admin' then
+    perform 1 from school.org_memberships m where m.id = v_grant and m.actor_id = v_actor and m.role = v_role
+      and m.org_id = v_class.org_id and m.revoked_at is null and m.valid_from <= v_now
+      and (m.valid_until is null or v_now < m.valid_until) for share;
+  elsif v_role = 'support' then
+    perform 1 from school.support_class_grants g where g.id = v_grant and g.actor_id = v_actor
+      and g.class_id = p_class and g.org_id = v_class.org_id and g.revoked_at is null
+      and g.valid_from <= v_now and v_now < g.valid_until for share;
+  else
+    perform 1 from school.class_memberships m where m.id = v_grant and m.actor_id = v_actor and m.role = v_role
+      and m.class_id = p_class and m.revoked_at is null and m.valid_from <= v_now
+      and (m.valid_until is null or v_now < m.valid_until)
+      and (m.role <> 'student' or m.age_band in ('13_17', '18_plus')) for share;
+  end if;
+  if not found then
+    raise exception using errcode = 'OK403', message = 'scope_denied';
+  end if;
+  if not exists (
+    select 1 from school.class_memberships m
+    where m.class_id = p_class and m.actor_id = p_subject and m.role = 'student'
+      and m.valid_from <= v_now and m.valid_from < v_class.term_end
+      and (m.valid_until is null or m.valid_until > v_class.term_start)
+      and (m.revoked_at is null or m.revoked_at > greatest(v_class.term_start, m.valid_from))
+  ) then
+    raise exception using errcode = 'OK403', message = 'scope_denied';
+  end if;
+
+  begin
+    insert into school.data_access_log(actor_id, subject_id, school_id, class_id, target_language, action, reason)
+    values (v_actor, p_subject, v_class.org_id, p_class, p_target_language, p_action, p_reason);
+    if not found then
+      raise exception 'access audit did not insert a row';
+    end if;
+  exception when others then
+    raise exception using errcode = 'OK550', message = 'audit_unavailable';
+  end;
+
+  -- Default is unavailable. The owning migration installs a reader and sets
+  -- readiness together. Keeping the check here rolls back an audit on failure.
+  if school.class_record_rollups_ready() is distinct from true then
+    raise exception using errcode = 'OK551', message = 'records_unavailable';
+  end if;
+  select coalesce(jsonb_agg(r.summary order by r.summary), '[]'::jsonb) into v_summaries
+  from school.class_record_rollups r
+  where r.origin_class_id = p_class and r.target_language = p_target_language and r.subject_id = p_subject;
+  return jsonb_build_object('v', 1, 'action', p_action, 'workspaceId', p_class, 'classId', p_class,
+    'schoolId', v_class.org_id, 'targetLanguage', p_target_language, 'subjectId', p_subject,
+    'effectiveRole', v_role, 'summaries', v_summaries);
+end;
+$$;
+revoke all on function public.school_student_record(uuid, text, uuid, text, text) from public, anon, authenticated, service_role;
+grant execute on function public.school_student_record(uuid, text, uuid, text, text) to authenticated;
 
 commit;

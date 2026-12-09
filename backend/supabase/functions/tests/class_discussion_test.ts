@@ -300,7 +300,7 @@ Deno.test("class discussion keeps reactions and whole-class item shares inside t
   const draft = await f.call("student-ab", "A", "compose", share);
   const published = await f.call("student-ab", "A", "submit", { draftId: draft.body.post!.id });
   assertEquals(published.body.post?.itemId, "class-a-item");
-  assertEquals((await f.call("student-a", "A", "list")).body.posts?.map((post) => post.id), [prompt.id, published.body.post!.id]);
+  assertEquals((await f.call("student-a", "A", "list")).body.posts?.map((post) => post.id), [published.body.post!.id, prompt.id]);
   assertEquals((await f.call("student-b", "B", "list")).body.posts, []);
   assertEquals((await f.call("student-ab", "B", "react", { postId: prompt.id, reaction: "like" })).body.error, "post_not_found");
   assertEquals((await f.call("student-ab", "A", "react", { postId: prompt.id, reaction: "like" })).status, 200);
@@ -346,7 +346,7 @@ Deno.test("class discussion hides blocked and held threads and leaves reported r
   f.blocks.set("A/student-a", new Set(["teacher-a"]));
   assertEquals((await f.call("student-a", "A", "list")).body.posts, []);
   assertEquals((await f.call("student-a", "A", "react", { postId: replyId, reaction: "like" })).status, 404);
-  assertEquals((await f.call("student-ab", "A", "list")).body.posts?.map((post) => post.id), [prompt.id, replyId]);
+  assertEquals((await f.call("student-ab", "A", "list")).body.posts?.map((post) => post.id), [replyId, prompt.id]);
 
   f.posts.set(prompt.id, { ...prompt, state: "held", moderationReason: "reported" });
   assertEquals((await f.call("student-ab", "A", "list")).body.posts, []);
@@ -405,4 +405,26 @@ Deno.test("class discussion reserves a root video thread and attaches exactly on
 
   const reply = await f.call("student-a", "A", "compose", { kind: "reply", parentId: draftId, text: "Merci pour la vidéo." });
   assertEquals([reply.status, reply.body.post?.threadId], [201, draftId]);
+});
+
+Deno.test("a single prompt can require a published response without changing visibility of the next prompt", async () => {
+  const f = fixture();
+  const hidden = await f.call("teacher-a", "A", "compose", { kind: "prompt", text: "Écrivez une phrase.", hideRepliesUntilResponse: true });
+  const prompt = hidden.body.post!.id;
+  await f.call("teacher-a", "A", "submit", { draftId: prompt });
+  const open = await f.prompt();
+  const reply = async (account: string, parentId: string) => {
+    const draft = await f.call(account, "A", "compose", { kind: "reply", parentId, text: "  Ma réponse.  " });
+    const post = await f.call(account, "A", "submit", { draftId: draft.body.post!.id });
+    assertEquals(post.body.post?.text, "  Ma réponse.  ");
+    return draft.body.post!.id;
+  };
+  const hiddenReply = await reply("student-ab", prompt);
+  const publicReply = await reply("student-ab", open.id);
+  const list = async () => (await f.call("student-a", "A", "list")).body.posts!.map((p) => p.id);
+  assertEquals((await list()).includes(hiddenReply), false);
+  assertEquals((await list()).includes(publicReply), true);
+  assertEquals((await f.call("student-a", "A", "react", { postId: hiddenReply, reaction: "like" })).status, 404);
+  await reply("student-a", prompt);
+  assertEquals((await list()).includes(hiddenReply), true);
 });

@@ -48,3 +48,21 @@ request is `POST /functions/v1/class-media` with `x-okiri-cron-secret`,
 `Content-Type: application/json`, and body
 `{"v":1,"action":"cleanup","limit":50}`. The handler caps each batch at 50 and
 makes subsequent batches safe to retry.
+
+An authenticated author can supply `input.draftId` and `input.operationId` when
+reserving. An exact retry returns the original reservation. A changed manifest
+with the same operation ID returns conflict. To recover after leaving the app,
+POST `{v:1,action:"mine",classId}` to class-media. It returns only the current
+grant's unsubmitted records, including their draft, thread and state. A
+reservation whose bytes were interrupted still needs an upload. Retry finalize
+on a processed or approved reservation, then submit its original draft. Cancel
+with `{v:1,action:"cancel",classId,threadId,mediaId}` while it is unsubmitted.
+
+Class teachers and co-teachers with current MFA can POST
+`{v:1,action:"queue",classId}` to the same endpoint. Each returned item includes
+the kind, description, media ID, draft ID (nullable for older clients), thread
+ID and `awaiting_approval` state. Both lists return a nullable `nextCursor`,
+which the next request supplies as `cursor`. Approval rechecks the live school
+receipt for the immutable source. The student's normal submit then enters the
+discussion review policy. Queue responses and playback use private,
+non-cacheable authenticated requests.

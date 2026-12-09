@@ -19,12 +19,25 @@ export class PgClassMediaRepository implements ClassMediaRepository {
     return sql;
   }
 
-  async insert(row: ClassMediaReservation): Promise<void> {
-    await this.sql`
-      insert into school.class_media_reservations (id, class_id, org_id, thread_id, account_id, grant_id, expires_at, payload)
-      values (${row.mediaId}::uuid, ${row.classId}::uuid, ${row.orgId}::uuid, ${row.threadId}::uuid, ${row.accountId}::uuid,
-              ${row.grantId}::uuid, ${new Date(row.expiresAt)}, ${this.sql.json({ ...row })})
-    `;
+  async insert(row: ClassMediaReservation): Promise<void | ClassMediaReservation> {
+    return await this.sql.begin(async (sql) => {
+      const inserted = await sql`
+        insert into school.class_media_reservations (id, class_id, org_id, thread_id, account_id, grant_id, expires_at, payload)
+        values (${row.mediaId}::uuid, ${row.classId}::uuid, ${row.orgId}::uuid, ${row.threadId}::uuid, ${row.accountId}::uuid,
+                ${row.grantId}::uuid, ${new Date(row.expiresAt)}, ${sql.json({ ...row })})
+        on conflict do nothing returning id
+      `;
+      if (inserted.length) return;
+      if (row.operationId) {
+        const [original] = await sql<{ payload: ClassMediaReservation; revoked_at: Date | null }[]>`
+          select payload, revoked_at from school.class_media_reservations
+          where class_id=${row.classId} and account_id=${row.accountId} and grant_id=${row.grantId}
+            and payload->>'operationId'=${row.operationId} for share
+        `;
+        if (original) return { ...original.payload, revokedAt: original.revoked_at?.getTime() };
+      }
+      throw new Error("Media reservation identity conflict");
+    });
   }
 
   async transact<T>(mediaId: string, action: (tx: ClassMediaTransaction) => Promise<T>): Promise<T> {

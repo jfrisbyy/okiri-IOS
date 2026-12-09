@@ -41,6 +41,8 @@ const SCHOOL_SCOPE = {
 const SCHOOL_RECORDS = new Set([
   "public.classroom_activity_ledger.student_id",
   "public.classroom_assignments.target_id",
+  // Education-record audit identities follow the term and hold cleanup in 0062.
+  "school.social_audit.actor_id",
 ]);
 
 const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email|actor_id|subject_id|child_ref)$|user_id$|install_id$|learner_id$/;
@@ -135,6 +137,9 @@ export function learnerColumns(file: string, sql: string): Column[] {
 // Account deletion drops these school links through the declared auth foreign keys.
 const SCHOOL_DISCUSSION_CASCADES = new Set([
   "school.discussion_posts.author_id",
+  "school.discussion_identities.actor_id",
+  "school.social_parent_links.parent_id",
+  "school.social_ballots.learner_id",
   "school.discussion_reactions.author_id",
   "school.discussion_reports.reporter_id",
   "school.discussion_blocks.blocker_id",

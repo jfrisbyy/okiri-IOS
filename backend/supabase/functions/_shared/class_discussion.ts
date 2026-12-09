@@ -8,6 +8,10 @@ export type DiscussionPostKind = "announcement" | "prompt" | "post" | "reply" | 
 export interface DiscussionPolicy {
   studentPosting: "off" | "approval" | "direct";
   allowedMedia: { text: boolean; photo: boolean; video: boolean };
+  slowModeSeconds?: number;
+  hideRepliesUntilResponse?: boolean;
+  showStudentReactionCounts?: boolean;
+  reactionsEnabled?: boolean;
   comments: boolean;
   studentsMayStart: boolean;
   closed: boolean;
@@ -22,6 +26,10 @@ export type DiscussionLimits = Partial<Omit<DiscussionPolicy, "allowedMedia">> &
 export const DEFAULT_DISCUSSION_POLICY: Readonly<DiscussionPolicy> = {
   studentPosting: "approval",
   allowedMedia: { text: true, photo: false, video: false },
+  slowModeSeconds: 0,
+  hideRepliesUntilResponse: false,
+  showStudentReactionCounts: false,
+  reactionsEnabled: true,
   comments: true,
   studentsMayStart: false,
   closed: false,
@@ -30,10 +38,13 @@ export const DEFAULT_DISCUSSION_POLICY: Readonly<DiscussionPolicy> = {
 };
 
 interface DiscussionContent {
+  hideRepliesUntilResponse?: boolean;
   kind: DiscussionPostKind;
   text: string | null;
   media: { kind: DiscussionMediaKind; id: string } | null;
   itemId: string | null;
+  itemRevision?: string;
+  description?: string;
   parentId: string | null;
   reservedMediaKind?: DiscussionMediaKind;
 }
@@ -49,6 +60,9 @@ export interface DiscussionPost extends DiscussionContent {
   threadId: string;
   state: "draft" | "held" | "published" | "rejected";
   locked: boolean;
+  pinned?: boolean;
+  submittedAt?: string;
+  operationId?: string;
   createdAt: string;
   publishedAt: string | null;
   moderationReason?:
@@ -75,6 +89,7 @@ export interface DiscussionTransaction {
   orgId: string;
   classId: string;
   role: DiscussionRole;
+  className?: string;
   grantId: string;
   language: string;
   policy: DiscussionPolicy;
@@ -84,6 +99,20 @@ export interface DiscussionTransaction {
   memberRole(accountId: string, grantId: string): Promise<DiscussionRole | null>;
   getPost(postId: string): Promise<DiscussionPost | null>;
   listPosts(): Promise<DiscussionPost[]>;
+  listPage?(limit: number, cursor: DiscussionCursor | null): Promise<DiscussionPost[]>;
+  ownPosts?(): Promise<DiscussionPost[]>;
+  findOperation?(operationId: string): Promise<DiscussionPost | null>;
+  authorLimits?(grantId: string): Promise<DiscussionLimits>;
+  muted?(grantId: string): Promise<boolean>;
+  setMute?(memberId: string, duration: "day" | "term" | "off"): Promise<boolean>;
+  lastSubmission?(grantId: string): Promise<string | null>;
+  maySeeReplies?(threadId: string): Promise<boolean>;
+  presentation?(
+    post: DiscussionPost,
+    counts: boolean,
+  ): Promise<{ authorDisplayName: string; myReaction: string | null; reactionCounts: Record<string, number> | null }>;
+  itemTitle?(post: Readonly<DiscussionPost>): Promise<string | null>;
+  listItems?(): Promise<Array<{ itemId: string; revision: string; title: string }>>;
   savePost(post: DiscussionPost): Promise<void>;
   savePolicy(policy: DiscussionPolicy): Promise<void>;
   /** Check the current media grant inside the same verified class transaction as the post. */
@@ -112,22 +141,32 @@ export interface ClassDiscussionDeps {
   itemAllowed?(post: Readonly<DiscussionPost>): Promise<boolean>;
 }
 
+export interface DiscussionCursor {
+  pinned: boolean;
+  createdAt: string;
+  id: string;
+}
+
 type Action =
-  | ({ action: "compose" } & DiscussionContent)
+  | ({ action: "compose"; operationId?: string } & DiscussionContent)
   | { action: "submit"; draftId: string; mediaId?: string }
   | { action: "publish"; postId: string }
-  | { action: "list" | "queue" }
+  | { action: "list" | "queue"; cursor?: DiscussionCursor; limit?: number }
+  | { action: "items" | "settings" }
+  | { action: "pin"; postId: string; pinned: boolean }
+  | { action: "mute"; memberId: string; duration: "day" | "term" | "off" }
   | { action: "controls"; policy: DiscussionLimits }
   | { action: "lock"; postId: string; locked: boolean }
   | { action: "react"; postId: string; reaction: string | null };
 
-type DiscussionRequest = Action & { classId: string };
+type DiscussionRequest = Action & { classId: string; expectedGrantId?: string };
 
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
   "access-control-allow-methods": "POST, OPTIONS",
 };
+const PAGE_SIZE = 30;
 const MAX_BODY_BYTES = 8192;
 const POST_KINDS = ["announcement", "prompt", "post", "reply", "share"] as const;
 const REACTIONS = ["like", "celebrate", "thanks"] as const;
@@ -175,7 +214,22 @@ function validWindow(value: unknown): value is DiscussionPolicy["postingWindow"]
 
 function policyPatch(value: unknown): Extract<Action, { action: "controls" }>["policy"] | null {
   const patch = object(value);
-  if (!patch || !only(patch, ["studentPosting", "allowedMedia", "comments", "studentsMayStart", "closed", "closedRead", "postingWindow"])) {
+  if (
+    !patch ||
+    !only(patch, [
+      "studentPosting",
+      "allowedMedia",
+      "comments",
+      "studentsMayStart",
+      "closed",
+      "closedRead",
+      "postingWindow",
+      "slowModeSeconds",
+      "hideRepliesUntilResponse",
+      "showStudentReactionCounts",
+      "reactionsEnabled",
+    ])
+  ) {
     return null;
   }
   if ("studentPosting" in patch && !choice(patch.studentPosting, POSTING_MODES)) return null;
@@ -184,6 +238,15 @@ function policyPatch(value: unknown): Extract<Action, { action: "controls" }>["p
   if ("comments" in patch && typeof patch.comments !== "boolean") return null;
   if ("studentsMayStart" in patch && typeof patch.studentsMayStart !== "boolean") return null;
   if ("closed" in patch && typeof patch.closed !== "boolean") return null;
+  if (
+    ["hideRepliesUntilResponse", "showStudentReactionCounts", "reactionsEnabled"].some((key) =>
+      key in patch && typeof patch[key] !== "boolean"
+    )
+  ) return null;
+  if (
+    "slowModeSeconds" in patch && (typeof patch.slowModeSeconds !== "number" || !Number.isInteger(patch.slowModeSeconds) ||
+      patch.slowModeSeconds < 0 || patch.slowModeSeconds > 86400)
+  ) return null;
   if ("allowedMedia" in patch) {
     const media = object(patch.allowedMedia);
     if (!media || !only(media, ["text", "photo", "video"]) || Object.values(media).some((enabled) => typeof enabled !== "boolean")) {
@@ -193,14 +256,21 @@ function policyPatch(value: unknown): Extract<Action, { action: "controls" }>["p
   return patch;
 }
 
+export function validDiscussionLimits(value: unknown): value is DiscussionLimits {
+  return policyPatch(value) !== null;
+}
+
 function validPolicy(policy: DiscussionPolicy): boolean {
-  return !!policyPatch(policy) && Object.keys(policy).length === 7 && Object.keys(policy.allowedMedia).length === 3;
+  return !!policyPatch(policy) &&
+    ["studentPosting", "allowedMedia", "comments", "studentsMayStart", "closed", "closedRead", "postingWindow"].every((key) =>
+      key in policy
+    ) && Object.keys(policy.allowedMedia).length === 3;
 }
 
 function content(body: Record<string, unknown>): DiscussionContent | null {
   if (!choice(body.kind, POST_KINDS)) return null;
   const { kind } = body;
-  const text = typeof body.text === "string" ? body.text.trim() : null;
+  const text = typeof body.text === "string" && body.text.trim() ? body.text : null;
   if (body.text != null && (text === null || text.length > 4000)) return null;
   const media = object(body.media);
   if (body.media != null && (!media || !only(media, ["kind", "id"]) || !choice(media.kind, ["photo", "video"]) || !id(media.id))) {
@@ -208,7 +278,8 @@ function content(body: Record<string, unknown>): DiscussionContent | null {
   }
   const reservedMediaKind = body.reserveMedia;
   if (
-    reservedMediaKind !== undefined && (!choice(reservedMediaKind, ["photo", "video"]) || media || (kind !== "post" && kind !== "prompt"))
+    reservedMediaKind !== undefined &&
+    (!choice(reservedMediaKind, ["photo", "video"]) || media || !(["post", "prompt", "reply"].includes(kind)))
   ) {
     return null;
   }
@@ -216,6 +287,12 @@ function content(body: Record<string, unknown>): DiscussionContent | null {
   const itemId = body.itemId ?? null;
   if (kind === "reply" ? !id(parentId) : parentId !== null) return null;
   if (kind === "share" ? !id(itemId) || media !== null : itemId !== null) return null;
+  if (body.hideRepliesUntilResponse !== undefined && (kind !== "prompt" || typeof body.hideRepliesUntilResponse !== "boolean")) return null;
+  if (body.itemRevision !== undefined && (kind !== "share" || !id(body.itemRevision))) return null;
+  if (
+    body.description !== undefined && (!(media || reservedMediaKind) || typeof body.description !== "string" ||
+      !body.description.trim() || body.description.length > 500)
+  ) return null;
   if (kind === "announcement" && (!text || media)) return null;
   if (!text && !media && !itemId && !reservedMediaKind) return null;
   return {
@@ -224,6 +301,9 @@ function content(body: Record<string, unknown>): DiscussionContent | null {
     media: media as DiscussionContent["media"],
     parentId: parentId as string | null,
     itemId: itemId as string | null,
+    ...(body.hideRepliesUntilResponse === true ? { hideRepliesUntilResponse: true } : {}),
+    ...(body.itemRevision ? { itemRevision: body.itemRevision as string } : {}),
+    ...(body.description ? { description: body.description as string } : {}),
     reservedMediaKind,
   };
 }
@@ -231,12 +311,28 @@ function content(body: Record<string, unknown>): DiscussionContent | null {
 function parse(value: unknown): DiscussionRequest | null {
   const b = object(value);
   if (!b || b.v !== 1 || !id(b.classId)) return null;
-  const common = { classId: b.classId };
-  const keys = (...fields: string[]) => only(b, ["v", "classId", "action", ...fields]);
+  if (b.expectedGrantId !== undefined && !id(b.expectedGrantId)) return null;
+  if (b.grantId !== undefined && (!id(b.grantId) || (b.expectedGrantId !== undefined && b.expectedGrantId !== b.grantId))) return null;
+  const common = { classId: b.classId, expectedGrantId: b.expectedGrantId ?? b.grantId as string | undefined };
+  const keys = (...fields: string[]) => only(b, ["v", "classId", "action", "grantId", "expectedGrantId", ...fields]);
   switch (b.action) {
     case "compose": {
-      const input = keys("kind", "text", "media", "parentId", "itemId", "reserveMedia") ? content(b) : null;
-      return input && { ...common, ...input, action: b.action };
+      if (b.operationId !== undefined && !id(b.operationId)) return null;
+      const input = keys(
+          "kind",
+          "text",
+          "media",
+          "parentId",
+          "itemId",
+          "itemRevision",
+          "reserveMedia",
+          "description",
+          "operationId",
+          "hideRepliesUntilResponse",
+        )
+        ? content(b)
+        : null;
+      return input && { ...common, ...input, operationId: b.operationId, action: b.action };
     }
     case "submit":
       return keys("draftId", "mediaId") && id(b.draftId) && (b.mediaId === undefined || id(b.mediaId))
@@ -244,7 +340,33 @@ function parse(value: unknown): DiscussionRequest | null {
         : null;
     case "publish":
       return keys("postId") && id(b.postId) ? { ...common, action: b.action, postId: b.postId } : null;
-    case "list":
+    case "list": {
+      if (
+        !keys("cursor", "limit") ||
+        (b.limit !== undefined && (typeof b.limit !== "number" || !Number.isInteger(b.limit) || b.limit < 1 || b.limit > 50))
+      ) return null;
+      let cursor: DiscussionCursor | undefined;
+      if (b.cursor != null) {
+        if (typeof b.cursor !== "string" || b.cursor.length > 512) return null;
+        const key = object(JSON.parse(atob(b.cursor)));
+        if (
+          !key || !id(key.id) || typeof key.pinned !== "boolean" || typeof key.createdAt !== "string" ||
+          !Number.isFinite(Date.parse(key.createdAt)) || new Date(key.createdAt).toISOString() !== key.createdAt
+        ) return null;
+        cursor = { id: key.id, pinned: key.pinned, createdAt: key.createdAt };
+      }
+      return { ...common, action: b.action, limit: b.limit, cursor };
+    }
+    case "mute":
+      return keys("memberId", "duration") && id(b.memberId) && choice(b.duration, ["day", "term", "off"] as const)
+        ? { ...common, action: b.action, memberId: b.memberId, duration: b.duration }
+        : null;
+    case "pin":
+      return keys("postId", "pinned") && id(b.postId) && typeof b.pinned === "boolean"
+        ? { ...common, action: b.action, postId: b.postId, pinned: b.pinned }
+        : null;
+    case "settings":
+    case "items":
     case "queue":
       return keys() ? { ...common, action: b.action } : null;
     case "controls": {
@@ -299,6 +421,34 @@ function studentPosting(tx: DiscussionControls): DiscussionPolicy["studentPostin
   return POSTING_MODES[
     Math.min(POSTING_MODES.indexOf(tx.policy.studentPosting), POSTING_MODES.indexOf(tx.limits?.studentPosting ?? "direct"))
   ];
+}
+
+export function effectiveDiscussionPolicy(policy: DiscussionPolicy, limits: DiscussionLimits = {}): DiscussionPolicy {
+  const windows = [policy.postingWindow, limits.postingWindow].filter((w) => w != null);
+  const opensAt = windows.length ? Math.max(...windows.map((w) => Date.parse(w.opensAt))) : null;
+  const closesAt = windows.length ? Math.min(...windows.map((w) => Date.parse(w.closesAt))) : null;
+  const windowClosed = opensAt !== null && closesAt !== null && opensAt >= closesAt;
+  const rank = Math.min(CLOSED_READ_MODES.indexOf(policy.closedRead), CLOSED_READ_MODES.indexOf(limits.closedRead ?? "members"));
+  return {
+    ...policy,
+    studentPosting: studentPosting({ policy, limits }),
+    allowedMedia: {
+      text: policy.allowedMedia.text && limits.allowedMedia?.text !== false,
+      photo: policy.allowedMedia.photo && limits.allowedMedia?.photo !== false,
+      video: policy.allowedMedia.video && limits.allowedMedia?.video !== false,
+    },
+    comments: policy.comments && limits.comments !== false,
+    studentsMayStart: policy.studentsMayStart && limits.studentsMayStart !== false,
+    closed: closed({ policy, limits }) || windowClosed,
+    closedRead: CLOSED_READ_MODES[rank],
+    postingWindow: !windowClosed && opensAt !== null && closesAt !== null
+      ? { opensAt: new Date(opensAt).toISOString(), closesAt: new Date(closesAt).toISOString() }
+      : null,
+    slowModeSeconds: Math.max(policy.slowModeSeconds ?? 0, limits.slowModeSeconds ?? 0),
+    hideRepliesUntilResponse: policy.hideRepliesUntilResponse === true || limits.hideRepliesUntilResponse === true,
+    reactionsEnabled: policy.reactionsEnabled !== false && limits.reactionsEnabled !== false,
+    showStudentReactionCounts: policy.showStudentReactionCounts === true && limits.showStudentReactionCounts !== false,
+  };
 }
 
 function canRead(tx: DiscussionTransaction): boolean {
@@ -386,8 +536,39 @@ async function visiblePost(
   // Keep school records intact when an upload or item grant is subsequently withdrawn.
   const media = post.media && await mediaAllowed(tx, deps, post) === true ? post.media : null;
   const itemId = post.itemId && await itemAllowed(tx, deps, post) === true ? post.itemId : null;
-  const { grantId: _grantId, moderationReason, missingChecks, ...visible } = post;
-  return { ...visible, media, itemId, ...(reviewing ? { moderationReason, missingChecks } : {}) };
+  const itemTitle = itemId && post.state !== "rejected" ? await tx.itemTitle?.(post) : null;
+  const { itemRevision, description, moderationReason, missingChecks } = post;
+  const removed = post.state === "rejected";
+  const effective = effectiveDiscussionPolicy(tx.policy, tx.limits);
+  const counts = effective.reactionsEnabled !== false &&
+    (tx.role === "teacher" || post.authorRole === "teacher" || effective.showStudentReactionCounts === true);
+  const presentation = await tx.presentation?.(post, counts);
+  return {
+    id: post.id,
+    classId: post.classId,
+    orgId: post.orgId,
+    authorId: post.authorId,
+    authorRole: post.authorRole,
+    threadId: post.threadId,
+    parentId: post.parentId,
+    kind: post.kind,
+    language: post.language,
+    state: post.state,
+    locked: post.locked,
+    createdAt: post.createdAt,
+    publishedAt: post.publishedAt,
+    text: removed ? null : post.text,
+    media: removed ? null : media,
+    itemId: removed ? null : itemId,
+    ...(post.hideRepliesUntilResponse ? { hideRepliesUntilResponse: true } : {}),
+    ...(post.state === "draft" && post.reservedMediaKind ? { reservedMediaKind: post.reservedMediaKind } : {}),
+    pinned: post.pinned === true,
+    ...presentation,
+    ...(itemTitle ? { itemTitle } : {}),
+    ...(!removed && itemId && itemRevision ? { itemRevision } : {}),
+    ...(!removed && (media || reviewing || post.state === "draft") && description ? { description } : {}),
+    ...(reviewing ? { moderationReason, missingChecks } : {}),
+  };
 }
 
 async function compose(
@@ -395,7 +576,31 @@ async function compose(
   request: Extract<Action, { action: "compose" }>,
   deps: ClassDiscussionDeps,
 ): Promise<Response> {
-  const { kind, text, media, itemId, parentId, reservedMediaKind } = request;
+  const { kind, text, media, itemId, parentId, reservedMediaKind, itemRevision, description, operationId, hideRepliesUntilResponse } =
+    request;
+  if (operationId) {
+    if (!tx.findOperation) return fail("discussion_unavailable", 503);
+    const previous = await tx.findOperation(operationId);
+    if (previous) {
+      if (!canRead(tx)) return fail("class_closed", 403);
+      const sameMedia = reservedMediaKind
+        ? previous.reservedMediaKind === reservedMediaKind
+        : (previous.media?.id === media?.id && previous.media?.kind === media?.kind);
+      if (
+        previous.authorId !== tx.accountId || previous.grantId !== tx.grantId || previous.kind !== kind || previous.parentId !== parentId ||
+        previous.text !== text || previous.itemId !== itemId || previous.itemRevision !== itemRevision ||
+        previous.description !== description ||
+        previous.reservedMediaKind !== reservedMediaKind || previous.hideRepliesUntilResponse !== hideRepliesUntilResponse || !sameMedia
+      ) return fail("operation_conflict", 409);
+      if (previous.parentId && !await parentOf(tx, previous)) return fail("thread_not_found", 404);
+      if (previous.state === "rejected") return fail("moderation_blocked", 422);
+      return respond(
+        { post: await visiblePost(tx, deps, previous) },
+        previous.state === "held" ? 202 : previous.state === "published" ? 200 : 201,
+      );
+    }
+  }
+  if (tx.role === "student" && await tx.muted?.(tx.grantId)) return fail("student_muted", 403);
   const parent = await parentOf(tx, request);
   const now = deps.now();
   const error = discussionContributionError(tx, request, tx.role, now, parent);
@@ -422,6 +627,10 @@ async function compose(
     moderationReason: null,
     missingChecks: [],
     ...(reservedMediaKind ? { reservedMediaKind } : {}),
+    ...(itemRevision ? { itemRevision } : {}),
+    ...(description ? { description } : {}),
+    ...(operationId ? { operationId } : {}),
+    ...(hideRepliesUntilResponse ? { hideRepliesUntilResponse } : {}),
   };
   const referenceError = await referencesError(tx, deps, post);
   if (referenceError) return referenceError;
@@ -451,7 +660,7 @@ async function advance(
   if (review && post.moderationReason === "reported") return fail("moderation_review_required", 409);
   if (post.state === "rejected") return fail("moderation_blocked", 422);
   if (post.state === "published" || (!review && post.state === "held")) {
-    if (post.state === "published" && (blocked(tx, post) || (post.parentId && !await parentOf(tx, post)))) {
+    if (blocked(tx, post) || (post.parentId && !await parentOf(tx, post))) {
       return fail("post_not_found", 404);
     }
     return respond({ post: await visiblePost(tx, deps, post, post.moderationReason !== "reported") }, post.state === "held" ? 202 : 200);
@@ -464,8 +673,17 @@ async function advance(
   if (!currentAuthorRole) return fail("author_not_member", 403);
   // A promotion does not lift student controls from a contribution drafted as a student.
   const authorRole = currentAuthorRole === "student" ? currentAuthorRole : post.authorRole;
+  if (authorRole === "student" && await tx.muted?.(post.grantId)) return fail("student_muted", 403);
+  const limits = review && tx.authorLimits ? await tx.authorLimits(post.grantId) : tx.limits;
+  const controls = { policy: tx.policy, limits };
+  const effective = effectiveDiscussionPolicy(tx.policy, limits);
+  if (!review && authorRole === "student" && effective.slowModeSeconds) {
+    if (!tx.lastSubmission) return fail("discussion_unavailable", 503);
+    const last = await tx.lastSubmission(post.grantId);
+    if (last && deps.now().getTime() < Date.parse(last) + effective.slowModeSeconds * 1000) return fail("slow_mode", 429);
+  }
   const parent = await parentOf(tx, post, review);
-  const error = discussionContributionError(tx, post, authorRole, deps.now(), parent);
+  const error = discussionContributionError(controls, post, authorRole, deps.now(), parent);
   if (error) return error;
   if (post.threadId !== (parent?.id ?? post.id)) return fail("thread_not_found", 404);
   const referenceError = await referencesError(tx, deps, post);
@@ -480,10 +698,10 @@ async function advance(
   const currentReferenceError = await referencesError(tx, deps, post);
   if (currentReferenceError) return currentReferenceError;
   const now = deps.now();
-  const updatedError = discussionContributionError(tx, post, authorRole, now, parent);
+  const updatedError = discussionContributionError(controls, post, authorRole, now, parent);
   if (updatedError) return updatedError;
 
-  const mode = review || authorRole === "teacher" || studentPosting(tx) === "direct" ? "direct" : "approval";
+  const mode = review || authorRole === "teacher" || effective.studentPosting === "direct" ? "direct" : "approval";
   const { state, reason: moderationReason, missingChecks } = classModerationDecision(mode, verdict);
   if (state === "removed") {
     await tx.savePost({ ...post, state: "rejected", moderationReason, missingChecks });
@@ -493,6 +711,7 @@ async function advance(
   const updated: DiscussionPost = {
     ...post,
     state: publish ? "published" : "held",
+    submittedAt: post.submittedAt ?? now.toISOString(),
     publishedAt: publish ? now.toISOString() : post.publishedAt,
     moderationReason,
     missingChecks,
@@ -501,7 +720,16 @@ async function advance(
   return respond({ post: await visiblePost(tx, deps, updated, true) }, publish ? 200 : 202);
 }
 
+function orderPosts(
+  a: Pick<DiscussionPost, "pinned" | "createdAt" | "id">,
+  b: Pick<DiscussionPost, "pinned" | "createdAt" | "id">,
+): number {
+  return Number(b.pinned === true) - Number(a.pinned === true) || b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id);
+}
+
 async function run(tx: DiscussionTransaction, request: DiscussionRequest, deps: ClassDiscussionDeps): Promise<Response> {
+  if (request.expectedGrantId && request.expectedGrantId !== tx.grantId) return fail("grant_replaced", 409);
+  const effective = effectiveDiscussionPolicy(tx.policy, tx.limits);
   switch (request.action) {
     case "compose":
       return await compose(tx, request, deps);
@@ -512,43 +740,102 @@ async function run(tx: DiscussionTransaction, request: DiscussionRequest, deps: 
       if (tx.role !== "teacher") return fail("teacher_required", 403);
       const policy = { ...tx.policy, ...request.policy, allowedMedia: { ...tx.policy.allowedMedia, ...request.policy.allowedMedia } };
       await tx.savePolicy(policy);
-      return respond({ policy });
+      return respond({ policy: effectiveDiscussionPolicy(policy, tx.limits) });
     }
-    case "list":
+    case "settings":
+      if (tx.role !== "teacher") return fail("teacher_required", 403);
+      return respond({ policy: effective, configuredPolicy: tx.policy, grantId: tx.grantId, role: tx.role, className: tx.className });
+    case "items":
+      if (!canRead(tx)) return fail("class_closed", 403);
+      return respond({ items: await tx.listItems?.() ?? [] });
+    case "mute":
+      if (tx.role !== "teacher") return fail("teacher_required", 403);
+      if (!tx.setMute) return fail("discussion_unavailable", 503);
+      return await tx.setMute(request.memberId, request.duration)
+        ? respond({ muted: request.duration !== "off" })
+        : fail("student_not_found", 404);
     case "queue": {
       if (!canRead(tx)) return fail("class_closed", 403);
-      if (request.action === "queue" && tx.role !== "teacher") return fail("teacher_required", 403);
-      const reviewing = request.action === "queue";
-      const state = reviewing ? "held" : "published";
-      const scoped = (await tx.listPosts()).filter((post) =>
-        post.orgId === tx.orgId && post.classId === tx.classId && post.state === state
-      );
-      const roots = new Set(
-        scoped.filter((post) => post.parentId === null && post.threadId === post.id && !blocked(tx, post)).map((post) => post.id),
-      );
-      const posts = reviewing
-        ? scoped
-        : scoped.filter((post) =>
-          !blocked(tx, post) && (post.parentId === null ? roots.has(post.id) : post.threadId === post.parentId && roots.has(post.parentId))
-        );
-      return respond({ language: tx.language, posts: await Promise.all(posts.map((post) => visiblePost(tx, deps, post, reviewing))) });
+      if (tx.role !== "teacher") return fail("teacher_required", 403);
+      const held = (await tx.listPosts()).filter((p) => p.orgId === tx.orgId && p.classId === tx.classId && p.state === "held");
+      return respond({ language: tx.language, posts: await Promise.all(held.map((p) => visiblePost(tx, deps, p, true))) });
     }
+    case "list": {
+      if (!canRead(tx)) return fail("class_closed", 403);
+      const limit = request.limit ?? PAGE_SIZE;
+      let page: DiscussionPost[];
+      if (tx.listPage) {
+        page = await tx.listPage(limit + 1, request.cursor ?? null);
+      } else {
+        const all = (await tx.listPosts()).filter((p) =>
+          p.orgId === tx.orgId && p.classId === tx.classId && p.state === "published" && !blocked(tx, p)
+        );
+        const roots = new Map(all.filter((p) => !p.parentId && p.threadId === p.id).map((p) => [p.id, p]));
+        const answered = new Set(all.filter((p) => p.authorId === tx.accountId && p.grantId === tx.grantId).map((p) => p.parentId));
+        page = all.filter((p) =>
+          !p.parentId ? roots.has(p.id) : p.threadId === p.parentId && roots.has(p.parentId) && (
+            tx.role !== "student" || !(effective.hideRepliesUntilResponse || roots.get(p.parentId)?.hideRepliesUntilResponse) ||
+            roots.get(p.parentId)?.kind !== "prompt" ||
+            answered.has(p.parentId)
+          )
+        ).sort(orderPosts);
+        if (request.cursor) page = page.filter((p) => orderPosts(p, request.cursor!) > 0);
+      }
+      const more = page.length > limit;
+      const posts = page.slice(0, limit);
+      const last = posts.at(-1);
+      const nextCursor = more && last
+        ? btoa(JSON.stringify({ id: last.id, createdAt: last.createdAt, pinned: last.pinned === true }))
+        : null;
+      const own = await tx.ownPosts?.() ?? [];
+      const muted = tx.role === "student" && await tx.muted?.(tx.grantId) === true;
+      return respond({
+        className: tx.className,
+        language: tx.language,
+        role: tx.role,
+        grantId: tx.grantId,
+        muted,
+        blockedMemberIds: [...(tx.blockedAuthorIds ?? [])],
+        policy: effective,
+        nextCursor,
+        posts: await Promise.all(posts.map((p) => visiblePost(tx, deps, p))),
+        ownPosts: await Promise.all(
+          own.filter((p) =>
+            p.classId === tx.classId && p.orgId === tx.orgId && p.grantId === tx.grantId && p.authorId === tx.accountId &&
+            (p.state === "held" || p.state === "rejected")
+          ).map((p) => visiblePost(tx, deps, p)),
+        ),
+      });
+    }
+    case "pin":
     case "lock": {
       if (!canRead(tx)) return fail("class_closed", 403);
       if (tx.role !== "teacher") return fail("teacher_required", 403);
       const post = await getPost(tx, request.postId);
       if (!post || post.state !== "published" || post.parentId || post.threadId !== post.id) return fail("thread_not_found", 404);
-      const updated = { ...post, locked: request.locked };
+      if (request.action === "pin" && (post.kind !== "announcement" || post.authorRole !== "teacher")) {
+        return fail("announcement_required", 409);
+      }
+      const updated = request.action === "pin" ? { ...post, pinned: request.pinned } : { ...post, locked: request.locked };
       await tx.savePost(updated);
       return respond({ post: await visiblePost(tx, deps, updated) });
     }
     case "react": {
+      if (!effective.reactionsEnabled) return fail("reactions_disabled", 403);
+      if (tx.role === "student" && await tx.muted?.(tx.grantId)) return fail("student_muted", 403);
       const error = writingError(tx, tx.role, deps.now());
       if (error) return error;
       const post = await getPost(tx, request.postId);
       if (!post || post.state !== "published" || blocked(tx, post)) return fail("post_not_found", 404);
       const parent = await parentOf(tx, post);
       if (post.parentId && !parent) return fail("thread_not_found", 404);
+      if (
+        parent?.kind === "prompt" && tx.role === "student" && (effective.hideRepliesUntilResponse || parent.hideRepliesUntilResponse) &&
+        !await tx.maySeeReplies?.(parent.id)
+      ) {
+        return fail("post_not_found", 404);
+      }
+      if (post.itemId && !await itemAllowed(tx, deps, post)) return fail("post_not_found", 404);
       if (post.locked || parent?.locked) return fail("thread_locked", 403);
       if (!tx.saveReaction) return fail("discussion_unavailable", 503);
       const reaction = { orgId: tx.orgId, classId: tx.classId, postId: post.id, authorId: tx.accountId, reaction: request.reaction };

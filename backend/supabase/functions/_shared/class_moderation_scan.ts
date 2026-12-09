@@ -5,6 +5,7 @@ export type ClassModerationCheck = "text" | "photo" | "video" | "speech";
 export interface ClassModerationInput {
   classId: string;
   text?: string | null;
+  description?: string | null;
   media?: ClassModerationMedia | null;
 }
 
@@ -22,16 +23,17 @@ export interface ClassModerationScan {
   missingChecks: ClassModerationCheck[];
 }
 
-function requiredChecks({ text, media }: ClassModerationInput): [ClassModerationCheck, string][] {
+function requiredChecks({ text, description, media }: ClassModerationInput): [ClassModerationCheck, string][] {
   const checks: [ClassModerationCheck, string][] = [];
   if (text?.trim()) checks.push(["text", text]);
+  if (description?.trim() && description !== text) checks.push(["text", description]);
   if (media?.kind === "photo" || media?.kind === "video") checks.push([media.kind, media.id]);
   if (media?.kind === "video" || media?.kind === "voice") checks.push(["speech", media.id]);
   return checks;
 }
 
 export function requiredClassModerationChecks(input: ClassModerationInput): ClassModerationCheck[] {
-  return requiredChecks(input).map(([check]) => check);
+  return [...new Set(requiredChecks(input).map(([check]) => check))];
 }
 
 export async function scanClassModeration(
@@ -60,7 +62,7 @@ export async function scanClassModeration(
   for (const { check, result } of results) {
     if (result === "blocked") outcome = "blocked";
     else if (result === "uncertain") outcome = outcome === "blocked" ? outcome : "uncertain";
-    else if (result !== "clear") missingChecks.push(check);
+    else if (result !== "clear" && !missingChecks.includes(check)) missingChecks.push(check);
   }
   if (outcome === "clear" && missingChecks.length) outcome = "uncertain";
   return { outcome, missingChecks };

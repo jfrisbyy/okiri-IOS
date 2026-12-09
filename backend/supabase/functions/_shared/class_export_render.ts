@@ -144,6 +144,13 @@ export function classExportDiscussion(
           status: row.status,
           body: row.status === "live" ? row.body : null,
           attachments,
+          ...(binding.scope.kind === "incident" && row.moderation ? {
+            moderation: {
+              onHold: row.moderation.onHold,
+              reports: row.moderation.reports.map(({ reason, total, reviewed }) => ({ reason, total, reviewed })),
+              actions: row.moderation.actions.map(({ action, at }) => ({ action, at })),
+            },
+          } : {}),
         }) + "\n",
       );
     }

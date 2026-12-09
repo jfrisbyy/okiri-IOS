@@ -14,36 +14,86 @@
 //    • AI answer: the web source's short answer, labelled AI, with its sources.
 //  A failed lookup says why (`TranslationFailure`), never shows a made-up meaning.
 //
+//  Native kit look: each answer is a dictionary-style block on paper (a mint wash for a word,
+//  a hairline-bordered cream block for the rest), the headword in the editorial serif, ink
+//  text, teal for the one accent and outlined ink capsules for the actions.
+//
 
 import Foundation
 import SwiftUI
 
 /// Drawing values for the cards (design tokens).
 enum SmartSearchCardLayout {
-    static let radius: CGFloat = 22
-    static let padding: CGFloat = 18
+    static let radius: CGFloat = 12
+    static let horizontalPadding: CGFloat = 16
+    static let verticalPadding: CGFloat = 14
+    static let kickerSpacing: CGFloat = 8
+    /// The headword (kit: 30 pt serif) and an alternative's line.
+    static let headword: CGFloat = 30
+    /// The outlined action capsule's height inside its 44 pt hit target.
+    static let actionHeight: CGFloat = 34
 }
 
 // MARK: - Card frame
 
+/// How an answer block sits on paper.
+enum SmartSearchCardSurface {
+    /// A word or phrase: the kit's mint "In French" wash.
+    case word
+    /// Everything else: cream with a hairline border.
+    case paper
+}
+
 struct SmartSearchCardFrame<Content: View>: View {
     let label: String
     let systemImage: String
-    var tint: Color = Theme.primaryText
+    var surface: SmartSearchCardSurface = .paper
     @ViewBuilder var content: () -> Content
 
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: SmartSearchCardLayout.radius, style: .continuous)
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.md) {
-            Label(label, systemImage: systemImage)
-                .scaledFont(12, weight: .heavy)
-                .textCase(.uppercase)
-                .foregroundStyle(tint)
+        VStack(alignment: .leading, spacing: SmartSearchCardLayout.kickerSpacing) {
+            // The kit's kicker is words only ("In French"); `systemImage` is kept so call sites stay as they are.
+            Text(label)
+                .kitSans(11, weight: .semibold)
+                .foregroundStyle(Theme.kitTeal)
                 .accessibilityAddTraits(.isHeader)
             content()
         }
-        .padding(SmartSearchCardLayout.padding)
+        .padding(.horizontal, SmartSearchCardLayout.horizontalPadding)
+        .padding(.vertical, SmartSearchCardLayout.verticalPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(in: RoundedRectangle(cornerRadius: SmartSearchCardLayout.radius, style: .continuous))
+        .background { fill }
+    }
+
+    @ViewBuilder
+    private var fill: some View {
+        switch surface {
+        case .word:
+            shape.fill(Theme.kitMint)
+        case .paper:
+            shape.fill(Theme.kitMenuPaper)
+                .overlay(shape.strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
+        }
+    }
+}
+
+/// An answer's action on paper: an outlined ink capsule with a 44 pt hit target.
+struct SmartSearchKitButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .kitSans(13, weight: .semibold)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Theme.kitInk)
+            .padding(.horizontal, Space.md)
+            .frame(minHeight: SmartSearchCardLayout.actionHeight)
+            .overlay(Capsule().strokeBorder(Theme.kitInk, lineWidth: KitMetrics.rule))
+            .frame(minHeight: Theme.minimumHitTarget)
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
 
@@ -55,15 +105,15 @@ struct SmartSearchLookupFailure: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text(failure.title)
-                .scaledFont(16, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
             Text(failure.message)
-                .scaledFont(14)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(14)
+                .foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
             if failure.isRetryable {
                 Button("Try again", action: retry)
-                    .buttonStyle(.okiriGlass)
+                    .buttonStyle(SmartSearchKitButtonStyle())
             }
         }
     }
@@ -82,10 +132,10 @@ struct SmartSearchTranslationCard: View {
     @State private var saveWord: SmartSearchSaveRequest? = nil
 
     var body: some View {
-        SmartSearchCardFrame(label: "Translation", systemImage: "character.bubble") {
+        SmartSearchCardFrame(label: "Translation", systemImage: "character.bubble", surface: .word) {
             Text(english)
-                .scaledFont(15)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(14)
+                .foregroundStyle(Theme.kitSoft)
             result
         }
         .task(id: "\(english)|\(attempt)") { await load() }
@@ -96,7 +146,7 @@ struct SmartSearchTranslationCard: View {
         }
         .sheet(item: $saveWord) { request in
             WordCaptureSheet(word: request.word, context: "", origin: .translatedFromEnglish,
-                             accent: Theme.primary, onSaved: { _ in })
+                             accent: Theme.kitTeal, onSaved: { _ in })
                 .environment(store)
                 .presentationDetents([.medium, .large])
         }
@@ -107,7 +157,7 @@ struct SmartSearchTranslationCard: View {
         switch outcome {
         case nil:
             ProgressView()
-                .tint(Theme.text)
+                .tint(Theme.kitTeal)
                 .accessibilityLabel("Translating")
         case .some(.unavailable(let failure)):
             SmartSearchLookupFailure(failure: failure) { attempt += 1 }
@@ -142,18 +192,18 @@ struct SmartSearchTranslationBody: View {
     let onSave: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.md) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
                 Text(target)
-                    .scaledFont(26, weight: .bold, design: .serif)
-                    .foregroundStyle(Theme.text)
+                    .kitDisplay(SmartSearchCardLayout.headword)
+                    .foregroundStyle(Theme.kitForest)
                     .textSelection(.enabled)
                 SmartSearchListenButton(text: target)
             }
             if let register = gloss?.register, !register.isEmpty {
                 Text("Register: \(register)")
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(13, weight: .medium)
+                    .foregroundStyle(Theme.kitSoft)
             }
             if let alternative = gloss?.similarPhrases.first, !alternative.isEmpty {
                 SmartSearchAlternativeLine(text: alternative)
@@ -170,11 +220,11 @@ struct SmartSearchAlternativeLine: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
             Text("Also said")
-                .scaledFont(13, weight: .semibold)
-                .foregroundStyle(Theme.textMuted)
+                .kitSans(13, weight: .medium)
+                .foregroundStyle(Theme.kitSoft)
             Text(text)
-                .scaledFont(17, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(19)
+                .foregroundStyle(Theme.kitInk)
             SmartSearchListenButton(text: text)
         }
         .accessibilityElement(children: .combine)
@@ -196,10 +246,10 @@ struct SmartSearchCardActions: View {
     @ViewBuilder
     private var buttons: some View {
         Button(action: onSayIt) { Label("Say it", systemImage: "mic.fill") }
-            .buttonStyle(.okiriGlass)
+            .buttonStyle(SmartSearchKitButtonStyle())
             .accessibilityHint("Practise saying it out loud")
         Button(action: onSave) { Label("Save to Library", systemImage: "bookmark") }
-            .buttonStyle(.okiriGlass)
+            .buttonStyle(SmartSearchKitButtonStyle())
     }
 }
 
@@ -215,8 +265,8 @@ struct SmartSearchListenButton: View {
                 FrenchSpeech.shared.speakAny(text, language: locale)
             } label: {
                 Image(systemName: "speaker.wave.2.fill")
-                    .scaledFont(15, weight: .semibold)
-                    .foregroundStyle(Theme.primaryText)
+                    .kitSans(15, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
                     .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
                     .contentShape(Rectangle())
             }
@@ -241,11 +291,11 @@ struct SmartSearchMeaningCard: View {
     @State private var saveWord: SmartSearchSaveRequest? = nil
 
     var body: some View {
-        SmartSearchCardFrame(label: "Meaning", systemImage: "text.book.closed") {
+        SmartSearchCardFrame(label: "Meaning", systemImage: "text.book.closed", surface: .word) {
             HStack(alignment: .firstTextBaseline, spacing: Space.sm) {
                 Text(term)
-                    .scaledFont(26, weight: .bold, design: .serif)
-                    .foregroundStyle(Theme.text)
+                    .kitDisplay(SmartSearchCardLayout.headword)
+                    .foregroundStyle(Theme.kitForest)
                 SmartSearchListenButton(text: term)
             }
             result
@@ -261,7 +311,7 @@ struct SmartSearchMeaningCard: View {
         }
         .sheet(item: $saveWord) { request in
             WordCaptureSheet(word: request.word, context: lookup?.gloss?.example ?? "", origin: .translatedFromEnglish,
-                             accent: Theme.primary, onSaved: { _ in })
+                             accent: Theme.kitTeal, onSaved: { _ in })
                 .environment(store)
                 .presentationDetents([.medium, .large])
         }
@@ -272,7 +322,7 @@ struct SmartSearchMeaningCard: View {
         switch lookup {
         case nil:
             ProgressView()
-                .tint(Theme.text)
+                .tint(Theme.kitTeal)
                 .accessibilityLabel("Looking it up")
         case .some(.unavailable(let failure)):
             SmartSearchLookupFailure(failure: failure) { attempt += 1 }
@@ -296,17 +346,17 @@ struct SmartSearchGlossBody: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text(gloss.translation)
-                .scaledFont(18, weight: .semibold)
-                .foregroundStyle(Theme.text)
+                .kitSans(15, weight: .medium)
+                .foregroundStyle(Theme.kitInk)
             if !gloss.register.isEmpty || !gloss.partOfSpeech.isEmpty {
                 Text(SmartSearchText.detail([gloss.partOfSpeech, gloss.register]))
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(12, weight: .medium)
+                    .foregroundStyle(Theme.kitSoft)
             }
             if !gloss.explanation.isEmpty {
                 Text(gloss.explanation)
-                    .scaledFont(14)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if !gloss.example.isEmpty {
@@ -324,15 +374,14 @@ struct SmartSearchExampleLine: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: Space.xs) {
                 Text(example)
-                    .scaledFont(16, design: .serif)
-                    .italic()
-                    .foregroundStyle(Theme.text)
+                    .kitDisplay(17, italic: true)
+                    .foregroundStyle(Theme.kitInk)
                 SmartSearchListenButton(text: example)
             }
             if !translation.isEmpty {
                 Text(translation)
-                    .scaledFont(13)
-                    .foregroundStyle(Theme.textMuted)
+                    .kitSans(13)
+                    .foregroundStyle(Theme.kitSoft)
             }
         }
         .accessibilityElement(children: .combine)
@@ -347,10 +396,13 @@ struct SmartSearchClipStrip: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text("Clips where it's used")
-                .scaledFont(13, weight: .semibold)
-                .foregroundStyle(Theme.textMuted)
-            ForEach(clips.prefix(3)) { clip in
-                SmartSearchRowView(row: clip, compact: true) { onOpen(clip) }
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
+                .padding(.top, Space.xs)
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(clips.prefix(3)) { clip in
+                    SmartSearchRowView(row: clip, compact: true) { onOpen(clip) }
+                }
             }
         }
     }
@@ -368,19 +420,19 @@ struct SmartSearchConceptCard: View {
     private var concept: LibraryConcept? { store.libraryConcepts.first { $0.id == conceptId } }
 
     var body: some View {
-        SmartSearchCardFrame(label: "Grammar", systemImage: "graduationcap.fill", tint: Theme.successText) {
+        SmartSearchCardFrame(label: "Grammar", systemImage: "graduationcap.fill") {
             if let concept {
                 SmartSearchConceptBody(concept: concept)
                 conceptActions(concept)
                 if let notice {
                     Text(notice)
-                        .scaledFont(14)
-                        .foregroundStyle(Theme.textSecondary)
+                        .kitSans(14)
+                        .foregroundStyle(Theme.kitSoft)
                 }
             } else {
                 Text("This lesson isn't available yet.")
-                    .scaledFont(15)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(15)
+                    .foregroundStyle(Theme.kitSoft)
             }
         }
         .fullScreenCover(item: $activeLesson) { lesson in
@@ -405,7 +457,7 @@ struct SmartSearchConceptCard: View {
             } label: {
                 Label("Micro lesson", systemImage: "bolt.fill")
             }
-            .buttonStyle(.okiriGlass)
+            .buttonStyle(SmartSearchKitButtonStyle())
             .accessibilityHint("A short practice on \(concept.name)")
         }
         Button {
@@ -413,7 +465,7 @@ struct SmartSearchConceptCard: View {
         } label: {
             Label("Full lesson", systemImage: "book.fill")
         }
-        .buttonStyle(.okiriGlass)
+        .buttonStyle(SmartSearchKitButtonStyle())
         .accessibilityHint("Your next full lesson on the path")
     }
 
@@ -433,25 +485,25 @@ struct SmartSearchConceptBody: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text(concept.name)
-                .scaledFont(22, weight: .bold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(26)
+                .foregroundStyle(Theme.kitInk)
             Text(concept.summary)
-                .scaledFont(15)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(15)
+                .foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: Space.sm) {
                 Text(concept.level.rawValue)
-                    .scaledFont(12, weight: .heavy)
-                    .foregroundStyle(Theme.text)
+                    .kitSans(12, weight: .semibold)
+                    .foregroundStyle(Theme.kitInk)
                     .padding(.horizontal, Space.sm)
                     .padding(.vertical, 3)
-                    .background(Capsule().fill(Theme.backgroundTertiary))
+                    .background(Capsule().fill(Theme.kitFill))
                 Text(concept.statusLine)
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(Theme.textSecondary)
+                    .kitSans(13, weight: .medium)
+                    .foregroundStyle(Theme.kitSoft)
             }
             ProgressView(value: min(1, max(0, concept.mastery)))
-                .tint(Theme.success)
+                .tint(Theme.kitTeal)
                 .accessibilityLabel("Mastery")
                 .accessibilityValue("\(Int((min(1, max(0, concept.mastery)) * 100).rounded())) percent")
         }
@@ -466,8 +518,10 @@ struct SmartSearchLibraryCard: View {
 
     var body: some View {
         SmartSearchCardFrame(label: "In your Library", systemImage: "books.vertical.fill") {
-            ForEach(rows.prefix(3)) { row in
-                SmartSearchRowView(row: row, compact: true) { onOpen(row) }
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(rows.prefix(3)) { row in
+                    SmartSearchRowView(row: row, compact: true) { onOpen(row) }
+                }
             }
         }
     }
@@ -480,15 +534,15 @@ struct SmartSearchAIAnswerCard: View {
     let onOpenSource: (SmartSearchSource) -> Void
 
     var body: some View {
-        SmartSearchCardFrame(label: "AI answer", systemImage: "sparkles", tint: Theme.accent) {
+        SmartSearchCardFrame(label: "AI answer", systemImage: "sparkles") {
             Text(answer.text)
-                .scaledFont(17, design: .serif)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(18)
+                .foregroundStyle(Theme.kitInk)
                 .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
             Text("Written by AI from these sources. Check them before relying on it.")
-                .scaledFont(12)
-                .foregroundStyle(Theme.textMuted)
+                .kitSans(12)
+                .foregroundStyle(Theme.kitSoft)
             ForEach(answer.sources) { source in
                 SmartSearchSourceLink(source: source) { onOpenSource(source) }
             }
@@ -505,17 +559,18 @@ struct SmartSearchSourceLink: View {
         Button(action: action) {
             HStack(spacing: Space.sm) {
                 Image(systemName: "link")
-                    .scaledFont(12, weight: .semibold)
-                    .foregroundStyle(Theme.accent)
+                    .kitSans(12, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(source.title)
-                        .scaledFont(14, weight: .semibold)
-                        .foregroundStyle(Theme.text)
+                        .kitSans(14, weight: .semibold)
+                        .foregroundStyle(Theme.kitInk)
+                        .multilineTextAlignment(.leading)
                         .lineLimit(2)
                     Text(source.site)
-                        .scaledFont(12)
-                        .foregroundStyle(Theme.textMuted)
+                        .kitSans(12)
+                        .foregroundStyle(Theme.kitSoft)
                 }
                 Spacer(minLength: 0)
             }

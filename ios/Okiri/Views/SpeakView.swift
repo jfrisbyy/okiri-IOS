@@ -1596,7 +1596,8 @@ extension SpeakView {
 
     private func tryAgain() {
         guard isActive else { return }
-        Haptics.tap()
+        // Settles the finished round (its journal entry is already written) so
+        // the new one starts clean; `toggleRecording` gives the haptic.
         clearRound()
         startEmbeddedRound()
     }
@@ -1654,13 +1655,14 @@ extension SpeakView {
             micNoticeCard
             Spacer(minLength: Space.lg)
             embeddedStartButton
-            Text("Kept in your private journal. The microphone starts only when you tap.")
+            // The same disclosure the full Speak screen shows before a recording: it must not be shortened.
+            Text("The microphone starts only when you tap. Audio may be sent for speech recognition. Your transcript may be sent for hints and a recap. Journals are saved on this device.")
                 .kitSans(11)
                 .foregroundStyle(Theme.kitSoft)
                 .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("speak-journal-disclosure")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

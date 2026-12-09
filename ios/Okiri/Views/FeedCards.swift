@@ -113,6 +113,9 @@ struct FeedCardPage: View {
     let insets: FeedChromeInsets
     let actions: FeedCardActions
     var canProgress = false
+    /// This post is the feed's settled page and the feed is in front, a drag in progress included: what
+    /// a call or a recording running inside the post lives by (`canProgress` drops as a drag starts).
+    var staysLive = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var burstCount = 0
@@ -190,7 +193,7 @@ struct FeedCardPage: View {
                               onReveal: { actions.revealSayIt(item) }, onSay: { actions.sayIt(item) })
             } else {
                 FeedSpeakPromptCard(item: item, targetName: context.targetName, insets: insets, onDoubleTap: doubleTap,
-                                    isActive: canProgress)
+                                    isActive: staysLive)
             }
         case .microLesson:
             FeedMicroLessonCard(item: item, model: model, insets: insets, onDoubleTap: doubleTap,
@@ -206,7 +209,7 @@ struct FeedCardPage: View {
         case .talkScene, .textScene:
             if let scene = item.scene, scene.mode == .talk {
                 FeedTalkSceneCard(item: item, scene: scene, insets: insets, onDoubleTap: doubleTap,
-                                  isActive: canProgress)
+                                  isActive: staysLive)
             } else if let scene = item.scene {
                 FeedTextSceneCard(item: item, scene: scene, scenes: model.scenes, language: model.language, insets: insets,
                                   onDoubleTap: doubleTap, canInteract: canProgress)

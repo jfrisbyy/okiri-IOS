@@ -589,7 +589,10 @@ private struct FeedScreen: View {
             savedKeys: savedKeys,
             insets: insets,
             actions: cardActions(for: item, controller: players.controller(for: item)),
-            canProgress: isCurrent && cardIsActive
+            canProgress: isCurrent && cardIsActive,
+            // A call or a recording in the post survives a drag that snaps back: it ends only when
+            // another post settles, the feed is covered, or the app leaves the foreground.
+            staysLive: item.id == currentId && screenActive && !isOverlayPresented
         )
     }
 

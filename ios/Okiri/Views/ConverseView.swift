@@ -962,19 +962,19 @@ private struct ConverseCallView: View {
 
     private var replyField: some View {
         TextField("Reply in French…", text: $draft, axis: .vertical)
-                .kitSans(17)
-                .lineLimit(1...4)
-                .foregroundStyle(Theme.kitInk)
-                .focused($inputFocused)
-                .submitLabel(.send)
-                .onSubmit(send)
-                .padding(.horizontal, Space.lg).padding(.vertical, 10)
-                .frame(minHeight: Theme.minimumHitTarget)
-                .background(Theme.kitMenuPaper,
-                            in: RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous)
-                    .strokeBorder(Theme.kitBorder, lineWidth: 1))
-                .accessibilityLabel("Your reply in French")
+            .kitSans(17)
+            .lineLimit(1...4)
+            .foregroundStyle(Theme.kitInk)
+            .focused($inputFocused)
+            .submitLabel(.send)
+            .onSubmit(send)
+            .padding(.horizontal, Space.lg).padding(.vertical, 10)
+            .frame(minHeight: Theme.minimumHitTarget)
+            .background(Theme.kitMenuPaper,
+                        in: RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Layout.fieldRadius, style: .continuous)
+                .strokeBorder(Theme.kitBorder, lineWidth: 1))
+            .accessibilityLabel("Your reply in French")
     }
 
     private func sendButton(fill: Color = Theme.kitForest, glyph: Color = Theme.kitCream) -> some View {
@@ -1264,6 +1264,291 @@ private struct ConverseCallView: View {
     private func scrollToEnd(_ proxy: ScrollViewProxy) {
         withAnimation(Theme.motion(.easeOut(duration: 0.25), reduceMotion: reduceMotion)) {
             proxy.scrollTo(Self.partnerAnchor, anchor: .bottom)
+        }
+    }
+
+    // MARK: Inline (in a feed post)
+
+    /// The call inside a feed post, on the post's call ground: only the newest exchange, and no
+    /// scroll view or anything else that takes vertical drags, so a swipe still pages the feed.
+    private func inlinePage(_ inline: ConverseInlineCall) -> some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            inlineHeader
+            Spacer(minLength: 0)
+            inlineExchange
+            Spacer(minLength: 0)
+            inlineNotices
+            if showsInlineField { inlineReplyRow }
+            inlineControls
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(.horizontal, Layout.gutter)
+        .padding(.top, inline.insets.top)
+        .padding(.bottom, inline.insets.bottom)
+        .tint(Theme.kitForest)
+        .environment(\.colorScheme, .light)
+    }
+
+    /// Kiri's mark and name, the scene and language, what Kiri is doing with the time, and End.
+    private var inlineHeader: some View {
+        HStack(spacing: Space.sm) {
+            FeedCreatorMark(monogram: Self.partnerMonogram, size: Layout.inlineMark, tone: .picture)
+            inlineTitle
+            Spacer(minLength: Space.xs)
+            inlineEndButton
+        }
+    }
+
+    private var inlineTitle: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(Self.partnerName)
+                .kitSans(17, weight: .semibold, tight: true)
+                .foregroundStyle(.white)
+            Text("\(scenario.titleFrench) · \(languageName)")
+                .kitSans(12)
+                .foregroundStyle(.white.opacity(0.8))
+            Text(statusLine)
+                .kitSans(12, weight: .semibold)
+                .monospacedDigit()
+                .foregroundStyle(Theme.kitLime)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("feed-talk-live")
+    }
+
+    /// Ends the call the way the chevron leaves it: corrections saved, unless nothing was said.
+    private var inlineEndButton: some View {
+        Button { Haptics.select(); leaveCall() } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "phone.down.fill")
+                    .font(.system(size: 13, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text("End")
+                    .kitSans(15, weight: .semibold)
+            }
+            .foregroundStyle(Theme.kitMenuPaper)
+            .padding(.horizontal, Space.md)
+            .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
+            .background(Theme.kitAmber, in: Capsule())
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("End call")
+        .accessibilityHint("Ends the call and saves the tutor's corrections")
+        .accessibilityIdentifier("feed-talk-end")
+    }
+
+    /// Kiri's newest line, then the learner's last reply with its correction.
+    private var inlineExchange: some View {
+        VStack(alignment: .leading, spacing: Space.md) {
+            if let turn = transcript.last(where: { $0.role == .tutor }) {
+                inlinePartnerCard(turn)
+            }
+            if let reply = transcript.last(where: { $0.role == .user }) {
+                inlineReply(reply)
+            }
+        }
+    }
+
+    private func inlinePartnerCard(_ turn: ChatTurn) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            HStack(spacing: Space.sm) {
+                Text("\(Self.partnerName) says")
+                    .kitSans(12)
+                    .foregroundStyle(Theme.kitSoft)
+                if tutorThinking { typingIndicator }
+            }
+            inlinePartnerText(turn)
+            if revealed.contains(turn.id), !turn.english.isEmpty {
+                Text(turn.english)
+                    .kitSans(14)
+                    .foregroundStyle(Theme.kitSoft)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.8)
+            }
+            lineActions(turn)
+        }
+        .padding(Layout.inlineCardPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.kitMenuPaper, in: inlineCardShape)
+        .contextMenu { reportMenu(turn) }
+    }
+
+    /// The line large when it fits, smaller and scaled when it does not (never a scroll view).
+    private func inlinePartnerText(_ turn: ChatTurn) -> some View {
+        ViewThatFits(in: .vertical) {
+            Text(turn.french)
+                .kitDisplay(Layout.inlineLineSize)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(turn.french)
+                .kitDisplay(Layout.inlineLineCompact)
+                .lineLimit(5)
+                .minimumScaleFactor(0.6)
+        }
+        .foregroundStyle(Theme.kitInk)
+    }
+
+    private var inlineCardShape: UnevenRoundedRectangle {
+        UnevenRoundedRectangle(topLeadingRadius: Layout.inlineCardNotch, bottomLeadingRadius: Layout.inlineCardRadius,
+                               bottomTrailingRadius: Layout.inlineCardRadius, topTrailingRadius: Layout.inlineCardRadius,
+                               style: .continuous)
+    }
+
+    private func inlineReply(_ turn: ChatTurn) -> some View {
+        VStack(alignment: .trailing, spacing: Space.xs) {
+            Text(turn.french)
+                .kitSans(15)
+                .foregroundStyle(.white)
+                .lineLimit(3)
+                .minimumScaleFactor(0.8)
+                .padding(.vertical, 10)
+                .padding(.horizontal, 14)
+                .background(Theme.kitMoss, in: RoundedRectangle(cornerRadius: Layout.replyRadius, style: .continuous))
+                .accessibilityLabel("Your last reply: \(turn.french)")
+            if let correction = inlineCorrection { inlineCorrectionLine(correction) }
+        }
+        .padding(.leading, Layout.threadInset)
+        .frame(maxWidth: .infinity, alignment: .trailing)
+    }
+
+    /// The call's correction line (`lastCorrection`), shown under the reply it answers.
+    private var inlineCorrection: ChatTurn? {
+        guard let turn = lastCorrection,
+              let at = transcript.lastIndex(where: { $0.id == turn.id }),
+              let reply = transcript.lastIndex(where: { $0.role == .user }), at > reply else { return nil }
+        return turn
+    }
+
+    private func inlineCorrectionLine(_ turn: ChatTurn) -> some View {
+        VStack(alignment: .trailing, spacing: 2) {
+            if let corrected = turn.correctedFrench {
+                HStack(spacing: Space.xs) {
+                    Image(systemName: "checkmark.bubble.fill")
+                        .font(.system(size: 12, weight: .semibold))
+                        .accessibilityHidden(true)
+                    Text(corrected)
+                        .kitSans(14, weight: .semibold)
+                        .lineLimit(2)
+                }
+                .foregroundStyle(Theme.kitLime)
+            }
+            if let note = turn.correction {
+                Text(note)
+                    .kitSans(12)
+                    .foregroundStyle(Theme.kitPeach)
+                    .lineLimit(2)
+            }
+        }
+        .multilineTextAlignment(.trailing)
+        .minimumScaleFactor(0.8)
+        .accessibilityElement(children: .combine)
+    }
+
+    /// The call's notices, each on the kit's sand block so it reads on the green ground.
+    private var inlineNotices: some View {
+        VStack(spacing: Space.xs) {
+            if let failure = turnFailure { turnFailureBanner(failure) }
+            if hintNotice != nil || hintSuggestion != nil {
+                hintRow.callNoticeSurface(radius: Layout.noticeRadius)
+            }
+            inlineLiveRoute
+            if let micNotice { noticeRow(icon: "mic.slash", text: micNotice, color: Theme.kitAmberText) }
+            if let interruptionNotice {
+                noticeRow(icon: "exclamationmark.bubble", text: interruptionNotice, color: Theme.kitAmberText)
+            }
+            if let dictationNotice { noticeRow(icon: "text.append", text: dictationNotice, color: Theme.kitForest) }
+            inlineMicStatus
+        }
+    }
+
+    @ViewBuilder
+    private var inlineLiveRoute: some View {
+        if liveRouteNeedsSurface {
+            liveRouteStatus.callNoticeSurface(radius: Layout.noticeRadius)
+        } else {
+            liveRouteStatus
+        }
+    }
+
+    /// Joining and the connected route's button are drawn bare on paper; the fallback is already a block.
+    private var liveRouteNeedsSurface: Bool {
+        switch live?.phase {
+        case .joining?, .connected?: return true
+        case .fallback?, .idle?, .ended?, nil: return false
+        }
+    }
+
+    @ViewBuilder
+    private var inlineMicStatus: some View {
+        if recorder.isRecording || recorder.isTranscribing {
+            micStatusRow.callNoticeSurface(radius: Layout.noticeRadius)
+        } else {
+            micStatusRow
+        }
+    }
+
+    /// The field shows when the learner asks for it, while it holds or is about to take a reply,
+    /// and whenever the microphone cannot be used.
+    private var showsInlineField: Bool {
+        inlineTyping || inputFocused || !draft.isEmpty || !micState.isReady
+    }
+
+    private var inlineReplyRow: some View {
+        HStack(alignment: .bottom, spacing: Space.sm) {
+            replyField
+                .onAppear {
+                    if inlineTyping { inputFocused = true }
+                }
+            sendButton(fill: Theme.kitLime, glyph: Theme.kitForest)
+        }
+    }
+
+    /// Type instead, the mic, and a hint.
+    private var inlineControls: some View {
+        VStack(spacing: Space.xs) {
+            HStack(alignment: .center, spacing: Space.xl) {
+                typeInsteadButton
+                inlineMicControl
+                hintButton
+            }
+            inlineMicCaption
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var typeInsteadButton: some View {
+        CallPaperCircleButton(systemImage: "keyboard",
+                              accessibilityLabel: inlineTyping ? "Hide the text field" : "Type instead",
+                              isOn: inlineTyping) {
+            Haptics.tap()
+            inlineTyping.toggle()
+            if !inlineTyping { inputFocused = false }
+        }
+    }
+
+    @ViewBuilder
+    private var inlineMicControl: some View {
+        if micState.isReady {
+            Button { toggleListening() } label: {
+                micFace(recording: recorder.isRecording, size: Layout.micSize * chromeScale,
+                        idleFill: Theme.kitLime, idleGlyph: Theme.kitForest)
+            }
+            .buttonStyle(.plain)
+            .disabled(micDisabled)
+            .opacity(micDisabled ? Layout.disabledOpacity : 1)
+            .accessibilityLabel(micLabel)
+        }
+    }
+
+    @ViewBuilder
+    private var inlineMicCaption: some View {
+        if micState.isReady {
+            Text(micLabel)
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(.white)
+                .accessibilityHidden(true)
         }
     }
 

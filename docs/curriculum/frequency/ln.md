@@ -10,7 +10,7 @@ licence_checked: 2026-12-09 [V] (dataset card re-read with curl in the migration
 commercial_use: yes
 share_alike: yes
 lemmatised: no
-lemmatiser: Okiri's own conservative stemmer in ios/tools/frequency/ln/build_ln_frequency.py and segmenter ios/tools/frequency/ln/lntext.py (okiri-own code, no third-party licence); no public Lingala lemmatiser or UD treebank is known [I]
+lemmatiser: Okiri's own conservative stemmer in ios/tools/frequency/ln/build_ln_frequency.py and segmenter ios/tools/frequency/ln/lntext.py (okiri-own code, no third-party licence); no public Lingala lemmatiser is known [I]; no Universal Dependencies treebank: [V Universal Dependencies treebank list, universaldependencies.org, read 2026-12-09: no Lingala entry on the front-page language list]
 version_pin: WaxalNLP card version 2.0.0 ("Last Updated: 03/2026"); Hugging Face dataset commit 5f4d8ca24f2b9d168b2ee545f1febaaff4b40580 (lastModified 2026-09-01, read from the HF API 2026-12-09 [V]); raw README.md MD5 2a8ef87ced035e42e7e2560abb5a84eb [V computed]; Okiri build outputs in ios/tools/frequency/ln/data/ (balanced_v2_top1000_forms.tsv)
 ```
 
@@ -40,10 +40,10 @@ consequences are in "Licence obligations". Not legal advice *(judgement)*.
 | **FineWeb-2** `lin_Latn` (`HuggingFaceFW/fineweb-2`) | Web text counts | Web: news, Wikipedia, lyrics; religion and French filtered | 4.36M words after filtering [V-doc `lingala-frequency.md` §5.2] | ODC-By 1.0, "also subject to CommonCrawl's Terms of Use"; ODC-By §3 "These rights explicitly include commercial use" (author pass) | [V] | **Companion** (weight 0.20); never ship or show its text |
 | **CSRC** Lingala radio (`BantuLanguagesInitiative/CSRC`) | Radio audio | Community radio | Sample transcribed by MMS | CC BY 4.0 (card, author pass) | [V] | **Cross-check internal** today (radio column of balanced v2); see MMS |
 | **MMS** `facebook/mms-1b-all` | The model that transcribed the radio | — | — | CC BY-NC 4.0 (model card, author pass) | [V] | **Rejected** for the shipped ranking: treated as blocking commercial use of its transcripts *(conservative judgement: whether a weights NC licence binds outputs is uncertain)*; `lingala-frequency.md` §8.2 calls them "for pre-commercial research use" [V-doc] |
-| **Omnilingual ASR** `facebook/omniASR-CTC-1B` | A commercially usable model to re-transcribe the radio | — | — | Apache-2.0 model and code; corpus CC BY 4.0 (model card, author pass); GitHub LICENSE not read (HTTP 429) | [V] | **Candidate companion**: would clear the radio column; Lingala WER not measured |
+| **Omnilingual ASR** `facebook/omniASR-CTC-1B` | A commercially usable model to re-transcribe the radio | — | — | Apache-2.0 model and code; corpus CC BY 4.0 (model card, author pass); GitHub LICENSE read 2026-12-09 (https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/main/LICENSE, HTTP 200: "Licensed under the Apache License, Version 2.0") [V] | [V] | **Candidate companion**: would clear the radio column; Lingala WER not measured |
 | **Lexique 4.15** | French lemma list | French | — | CC BY-SA 4.0 [V-doc `vocabulary-frequency-plan.md` §1.1] | [V-doc] | **Companion** only to tag French loans; already share-alike |
 | **FrequencyWords** | — | — | No Lingala list (`content/2018/ln/ln_50k.txt` → 404, author pass) | — | [V] | **Rejected**: does not exist for Lingala |
-| **Leipzig Corpora Collection** | Sentences and counts | — | — | Not checked (download page behind an anti-bot challenge [V-doc `docs/curriculum/frequency/sw.md`, Sources table]) | [I] | **Rejected until read at the source** |
+| **Leipzig Corpora Collection** | Sentences and counts | — | — | Not checked (download page behind an anti-bot challenge [V-doc `docs/curriculum/frequency/sw.md`, Sources table]; re-tried 2026-12-09, https://wortschatz.uni-leipzig.de/en/download/Lingala still returned the "Making sure you're not a bot" challenge page, so unreachable) | [I] | **Rejected until read at the source** |
 | **Okiri captions of feed clips** | Okiri's own counts | Feed clips | Grows with the pool | okiri-own; transcript storage terms open [V-doc `vocabulary-frequency-plan.md` §1.1] | [V-doc] | **Companion**, the long-term primary for conversation |
 
 **Why WAXAL is the primary.** It is the largest licence-clear spoken Lingala text available, its
@@ -84,7 +84,7 @@ licence allows commercial use, and Okiri's existing list is built on it [V-doc
 | FineWeb-2 `lin_Latn` (`HuggingFaceFW/fineweb-2`) | "released under the **Open Data Commons Attribution License (ODC-By) v1.0** … also subject to CommonCrawl's Terms of Use" [V, card]; ODC-By §3 "These rights explicitly include commercial use" [V, licence text] | Web comparison (4.36M words after filtering religion and French [V-doc `lingala-frequency.md` §5.2]); news, Wikipedia and lyric skew. Never ship or show its text |
 | CSRC Lingala radio audio (`BantuLanguagesInitiative/CSRC`) | "The original dataset is distributed under Creative Commons Attribution 4.0 International (CC BY 4.0). This repackaged release is also distributed under CC BY 4.0" [V, card] | Radio column of balanced v2 |
 | MMS `facebook/mms-1b-all` (the model that transcribed the radio) | `license: cc-by-nc-4.0`; "**License:** CC-BY-NC 4.0 license" [V, model card] | **Treated as blocking commercial use of today's radio transcripts** *(conservative judgement: whether a model-weights NC licence binds the model's outputs is uncertain)*. `lingala-frequency.md` §8.2 already says they are "for pre-commercial research use" [V-doc] |
-| Omnilingual ASR `facebook/omniASR-CTC-1B` | `license: apache-2.0`; "Apache-2.0 (for the model and code), CC-BY-4.0 for the `facebook/omnilingual-asr-corpus` dataset" [V, model card]. The GitHub LICENSE file was not read (HTTP 429) | **What would clear the radio column:** re-transcribe the CSRC sample with it. Lingala support and WER not checked today |
+| Omnilingual ASR `facebook/omniASR-CTC-1B` | `license: apache-2.0`; "Apache-2.0 (for the model and code), CC-BY-4.0 for the `facebook/omnilingual-asr-corpus` dataset" [V, model card]. The GitHub LICENSE file was read 2026-12-09 (https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/main/LICENSE, HTTP 200: "Licensed under the Apache License, Version 2.0") [V] | **What would clear the radio column:** re-transcribe the CSRC sample with it. Lingala support and WER not checked today |
 | Lexique 4.15 | CC BY-SA 4.0 [V-doc `vocabulary-frequency-plan.md` §1.1] | Only to tag French loans; already share-alike, so it adds no new obligation |
 | FrequencyWords | No Lingala list (`content/2018/ln/ln_50k.txt` 404) [V] | None |
 | Leipzig Corpora Collection | Not checked today (its download page is behind an anti-bot challenge for other sessions [V-doc `docs/curriculum/frequency/sw.md`, Sources table]) | None until read at the source |
@@ -154,8 +154,8 @@ Following `vocabulary-frequency-plan.md` §1.2 (cases A–D) [V-doc]. Not legal 
   extended verbs kept as their own stems [V-doc `lingala-frequency.md` §1.3]. Okiri-owned
   code. Measured quality: about 96% plausible on 150 checked pairs from the top 500, expected
   5–10% wrong in the tail [V-doc].
-- **No public Lingala lemmatiser or Universal Dependencies treebank** is known to me [I];
-  none was found by the earlier build [V-doc].
+- **No public Lingala lemmatiser** is known to me [I]; none was found by the earlier build [V-doc].
+  **No Universal Dependencies treebank:** [V Universal Dependencies treebank list, universaldependencies.org, read 2026-12-09: no Lingala entry on the front-page language list].
 
 **Normalisation** (old §4.4):
 

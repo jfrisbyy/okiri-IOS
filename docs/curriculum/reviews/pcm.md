@@ -12,6 +12,11 @@ applied: 29
 rejected: 0
 owner: 2
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 10
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 23
+evidence_claims_corrected: 0
 ```
 
 **Status.** `docs/languages/STANDARD.md` §2.6. The two reviews and the resolution were run on
@@ -263,3 +268,29 @@ F65–F68, F108, F115–F117 claims were checked [V]). Outcomes: 15 applied, 0 o
 the map's judgement calls; log row 17 and map judgement call 25 are resolved. After the edits:
 `acceptance.py --lang pcm -v` C1–C6 pass, curriculum gate pass; `validate.py` 187 concepts, OK
 [V computed].
+
+## Evidence pass (sources fetched)
+
+Tags upgraded: 23 (1 `[I]` to `[V-att]`; 22 `[V-doc]` or search-summary `[V]` tags re-verified from a page read today, each only for the claim the page states). No `[V computed]` tag was touched.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | APiCS Online 17 (page) | https://apics-online.info/contributions/17 | fetched 2026-12-09 (feature table not rendered; licence line only) | licence CC BY 4.0 | 1 | 0 |
+| 2 | APiCS CLDF export (values, parameters, codes, examples) | https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/ | fetched 2026-12-09 | F41, F42, F48, F74, F112, F113; examples 17-9, 17-62, 17-120, 17-121; 269 examples for language 17 | 1 | 0 |
+| 3 | SNO guide (IFRA-Nigeria page) | https://ifra-nigeria.org/research/former-projects/89-guide-to-standard-naija-orthography-an-nla-harmonized-writing-system-for-common-naija-publications | fetched 2026-12-09 | 23 letters + 5 digraphs (ch gb kp sh zh), e/o cover two qualities, high tone only marked, bába/baba, July 2009 conference, wok/woka, awa and mi | 12 | 0 |
+| 4 | Wikipedia, Nigerian Pidgin | https://en.wikipedia.org/wiki/Nigerian_Pidgin | fetched 2026-12-09 | seven vowels, two tones, pitch-accent view, no tone marking in most texts, dialect list, 4.65M L1 / 116M L2 | 5 | 0 |
+| 5 | UD_Naija-NSC README | https://raw.githubusercontent.com/UniversalDependencies/UD_Naija-NSC/master/README.md | fetched 2026-12-09 | licence, genre, lemmas, contributors (already `[V]`); README intro says 9,242 sentences and 140,729 tokens (punctuation included), unlike the computed 9,240 / 101,090 orthographic words; not changed, different counting basis | 0 | 0 |
+| 6 | FineWeb-2 metadata | https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2 | fetched 2026-12-09 (`license: odc-by`; `pcm_Latn` config not visible in the truncated list) | licence front matter | 1 | 0 |
+| 7 | Nigerian Pidgin ASR 1.0 metadata | https://huggingface.co/api/datasets/asr-nigerian-pidgin/nigerian-pidgin-1.0 | fetched 2026-12-09 | `license: cc-by-4.0` | 1 | 0 |
+| 8 | Common Voice statistics | https://commonvoice.mozilla.org/api/v1/stats/languages | fetched 2026-12-09 | pcm 13 h, 60 speakers, 987 sentences; CC0 licence not on this page, stays `[I]` | 1 | 0 |
+| 9 | Naija Wikipedia siteinfo | https://pcm.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json | fetched 2026-12-09 | 1,743 articles | 1 | 0 |
+| 10 | BBC News Pidgin home page | https://www.bbc.com/pidgin | WebFetch blocked; read with curl (HTTP 200); headlines contain kpai, afta, pipo, wetin, dey (existing `[V BBC]` tags confirmed); BBC terms not read | existing tags | 0 | 0 |
+| 11 | Leipzig Corpora Collection | https://wortschatz.uni-leipzig.de/en/download/ | unreachable: anti-bot challenge recorded 9 Dec; not retried | none | 0 | 0 |
+
+Not re-fetched: CC BY-SA 4.0 legal code and `LICENSE.txt` (`licence_checked` already `[V]` with both read on 9 Dec); Common Voice CC0 licence (Mozilla Data Collective, JavaScript page) stays `[I]`.
+
+### Corrections and downgrades
+
+No claim was contradicted by a fetched source.
+
+Note on source 5: the map's 9,240 sentences is a computed figure over the conllu files; the README's 9,242 is a different count and is left as a note for the next rebuild.

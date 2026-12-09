@@ -11,6 +11,11 @@ applied: 17
 rejected: 0
 owner: 3
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 15
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 12
+evidence_claims_corrected: 1
 ```
 
 **Status.** Two independent AI reviews of the Lingala map (`docs/curriculum/ln.md`) and the
@@ -222,3 +227,44 @@ speaker was involved.
 rejected. No concept id, level, category or prerequisite changed; no new owner item, so the
 map's "Judgement calls to verify" is unchanged. No owner row of the log asked for this check
 (the migration itself is L19, already resolved), so no row needed closing.
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 9 December 2026 (WebFetch and curl through the agent proxy). Only claims the
+fetched text states were tagged; APiCS claims already tagged [V-doc map] (read through the CLDF
+export) were left as they are. The APiCS value-set pages fetched were 60-17, 60-18, 60-43, 60-51,
+60-90, 60-103, 60-118, 60-120, 60-121, 60-122, 60-123, 60-315, 60-321, 60-327, 60-328 and 60-333.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | APiCS Online, Lingala contribution page | https://apics-online.info/contributions/60 | fetched 2026-12-09 | author, CC BY 4.0, variety, consonant and vowel chart (five vowels /i e a o u/ listed) | 0 | 0 |
+| 2 | APiCS example 60-173 | https://apics-online.info/sentences/60-173 | fetched 2026-12-09 | subjunctive high tone on na- against -í (existing [V]) | 0 | 0 |
+| 3 | APiCS example 60-135 | https://apics-online.info/sentences/60-135 | fetched 2026-12-09 | complementiser te (existing [V]) | 0 | 0 |
+| 4 | APiCS value sets (16 pages) | https://apics-online.info/valuesets/60-51 and the others listed above | fetched 2026-12-09 | F103, F118, F120-F123 (existing [V]); F51, F315, F327, F328, F333 (new tags); F17, F18, F43, F90, F321 read, no new tag | 7 | 1 |
+| 5 | WAXAL dataset card | https://huggingface.co/datasets/google/WaxalNLP/raw/main/README.md | fetched 2026-12-09 | licence metadata, Lingala provider row, version 2.0.0, "Last Updated: 03/2026" (existing [V], confirmed) | 0 | 0 |
+| 6 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | s3(b), s4, no NonCommercial element (existing [V], confirmed) | 0 | 0 |
+| 7 | FLEURS card | https://huggingface.co/datasets/google/fleurs/raw/main/README.md | fetched 2026-12-09 | `license: cc-by-4.0`, ln_cd label (existing [V], confirmed) | 0 | 0 |
+| 8 | FineWeb-2 card | https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/main/README.md | fetched 2026-12-09 | `license: odc-by`, ODC-By v1.0 plus CommonCrawl Terms of Use sentence, lin_Latn config (existing [V], confirmed) | 0 | 0 |
+| 9 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09 | s3.1 "explicitly include commercial use", s4.2, s4.3 (existing [V], confirmed) | 0 | 0 |
+| 10 | CSRC card | https://huggingface.co/datasets/BantuLanguagesInitiative/CSRC/raw/main/README.md | fetched 2026-12-09 | CC BY 4.0 original and repackaged (existing [V], confirmed) | 0 | 0 |
+| 11 | MMS model card | https://huggingface.co/facebook/mms-1b-all/raw/main/README.md | fetched 2026-12-09 | `cc-by-nc-4.0` (existing [V], confirmed) | 0 | 0 |
+| 12 | Omnilingual ASR model card | https://huggingface.co/facebook/omniASR-CTC-1B/raw/main/README.md | fetched 2026-12-09 | Apache-2.0 model and code, CC-BY-4.0 corpus (existing [V], confirmed); Lingala support not stated on the page | 0 | 0 |
+| 13 | omnilingual-asr GitHub LICENSE | https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/main/LICENSE | fetched 2026-12-09 (earlier HTTP 429 gone) | Apache License 2.0 text | 2 | 0 |
+| 14 | FrequencyWords Lingala list | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ln/ln_50k.txt | fetched 2026-12-09: HTTP 404 (file does not exist, confirms the file's claim) | no Lingala list | 0 | 0 |
+| 15 | Universal Dependencies front page | https://universaldependencies.org/ | fetched 2026-12-09 | no Lingala entry in the language list | 2 | 0 |
+| 16 | Leipzig Corpora Collection (Lingala download page) | https://wortschatz.uni-leipzig.de/en/download/Lingala | unreachable: anti-bot challenge page ("Making sure you're not a bot") | licence not checked, stays [I] | 0 | 0 |
+
+Upgrades (12 new `[V ...]` tags): `notes/ln.md` `present-perfect-i` Use (F51), `future-ko` Use
+(F328), `variety-pronunciation` Form (F327 and F333, 2 tags), `broadcast-and-church-register` Use
+(F315); `ln.md` §1 "The variety" paragraph (F327, F328 and F315, 2 tags, previously untagged);
+`frequency/ln.md` UD treebank claim (2 places) and omnilingual-asr GitHub LICENSE (2 places,
+previously "not read, HTTP 429"). The two LICENSE and two UD tags replace "not read" and [I] text.
+No tag was downgraded; the existing [V] re-reads of APiCS 60-103, 60-118, 60-120 to 60-123, 60-135
+and 60-173 and every [V] licence in the frequency file match the fetched text.
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | notes/ln.md | `future-ko` Use | "In formal Lingala -ko- also marks the present" | "In north-western Lingala -ko- also marks the present, under early-twentieth-century missionary prescriptions [V]"; reading that variety as the formal register of news, church and print stays [I] | APiCS F328, https://apics-online.info/valuesets/60-328 |
+
+Note on 60-120: the phonology file's quoted "comment" is the feature description on the page; the
+text is as quoted, so no tag changed.

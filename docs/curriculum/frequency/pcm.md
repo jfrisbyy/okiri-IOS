@@ -40,13 +40,13 @@ commercial use yes); it is kept.
 | Name | What it gives | Corpus | Size | Licence | Status | Use |
 |---|---|---|---|---|---|---|
 | UD_Naija-NSC (NaijaSynCor) | Spoken form frequencies with UPOS, deprel and automatic lemmas | Transcribed monologues and dialogues recorded in Nigerian cities | Full: 9,240 sentences, 101,090 orthographic words; train + dev: 8,268 sentences, 91,083 words, 4,391 form types, 3,816 lemma types [V computed] | CC BY-SA 4.0 [V today] | [V] | **primary** (ranks 1–2,000; spoken cross-check above) |
-| FineWeb-2 `pcm_Latn` | Written web frequencies (counts only) | Common Crawl web pages; 1,209 documents, 621,984 words, of which 166 documents (133,844 words) pidginbible.com and about 51 spam documents [V-doc map, measured 8 Dec 2026] | ~0.6 M words | ODC-By 1.0 (dataset card front matter `license: odc-by`, body "Open Data Commons Attribution License (ODC-By) v1.0 … also subject to CommonCrawl's Terms of Use") [V-doc interim notes, card fetched 9 Dec 2026] | [V] | **companion** (ranks above ~2,000, de-Bibled and de-spammed; written column) |
+| FineWeb-2 `pcm_Latn` | Written web frequencies (counts only) | Common Crawl web pages; 1,209 documents, 621,984 words, of which 166 documents (133,844 words) pidginbible.com and about 51 spam documents [V-doc map, measured 8 Dec 2026] | ~0.6 M words | ODC-By 1.0 (dataset card front matter `license: odc-by`, body "Open Data Commons Attribution License (ODC-By) v1.0 … also subject to CommonCrawl's Terms of Use"); front matter `license: odc-by` [V FineWeb-2 card metadata, huggingface.co/api/datasets/HuggingFaceFW/fineweb-2, read 2026-12-09]; body quote [V-doc interim notes, card fetched 9 Dec 2026] | [V] | **companion** (ranks above ~2,000, de-Bibled and de-spammed; written column) |
 | Okiri clip-pool corrected captions | Spoken feed frequencies | Okiri's own corrected captions | grows; primary once ~20 h exist | okiri-own | [V-doc `docs/languages/pcm.md` §2] | companion (later primary) |
-| Common Voice `pcm` | Read-speech transcripts | 987 sentences, 13 validated hours, 60 speakers [V-doc interim notes, API read 9 Dec 2026] | small | CC0 [I] (licence page not readable; Mozilla Data Collective) | [I] licence | cross-check internal until the licence is re-read |
-| Nigerian Pidgin ASR 1.0 | Read-speech transcripts | ASR dataset | — | CC BY 4.0 (`license: cc-by-4.0`) [V-doc interim notes, card fetched 9 Dec 2026] | [V] | cross-check internal (read speech, ASR) |
+| Common Voice `pcm` | Read-speech transcripts | 987 sentences, 13 validated hours, 60 speakers [V Common Voice stats API, commonvoice.mozilla.org/api/v1/stats/languages, read 2026-12-09] | small | CC0 [I] (licence page not readable; Mozilla Data Collective) | [I] licence | cross-check internal until the licence is re-read |
+| Nigerian Pidgin ASR 1.0 | Read-speech transcripts | ASR dataset | — | CC BY 4.0 (`license: cc-by-4.0`) [V Nigerian Pidgin ASR 1.0 card metadata, huggingface.co/api/datasets/asr-nigerian-pidgin/nigerian-pidgin-1.0, read 2026-12-09] | [V] | cross-check internal (read speech, ASR) |
 | BBC News Pidgin | Written news spelling and counts | bbc.com/pidgin | — | BBC terms (no licence to reuse text) [V-doc] | [V-doc] | cross-check internal (counts only, never text) |
-| Naija Wikipedia | SNO-like spellings for the normaliser | pcm.wikipedia.org, 1,743 articles [V-doc map] | small | CC BY-SA [V-doc] | [V-doc] | cross-check internal; normaliser lexicon |
-| APiCS 17 examples | Attested forms | 269 examples | tiny | CC BY 4.0 (CLDF export) [V-doc map] | [V-doc] | rejected for ranking (too small); forms only |
+| Naija Wikipedia | SNO-like spellings for the normaliser | pcm.wikipedia.org, 1,743 articles [V pcm.wikipedia.org siteinfo API, pcm.wikipedia.org/w/api.php, read 2026-12-09] | small | CC BY-SA [V-doc] | [V-doc] | cross-check internal; normaliser lexicon |
+| APiCS 17 examples | Attested forms | 269 examples | tiny | CC BY 4.0 (page licence statement) [V APiCS Online 17, apics-online.info/contributions/17, read 2026-12-09]; 269 examples for language 17 [V-att APiCS CLDF examples.csv, raw.githubusercontent.com/cldf-datasets/apics/master/cldf/, read 2026-12-09] | [V-doc] | rejected for ranking (too small); forms only |
 | FrequencyWords, wordfreq | — | — | no `pcm` list [I] | — | [I] | rejected (does not exist) |
 | FLEURS | — | — | no Naija [V-doc] | — | [V-doc] | rejected (does not exist) |
 | Leipzig Corpora Collection | unknown | — | — | — | page blocked by an anti-bot challenge on 9 Dec 2026 | rejected for now (cannot be checked) |
@@ -182,3 +182,11 @@ table.
   checked.
 - **Cross-checks to run when the list is built** *(judgement)*: the UD top 1,000 against the clip-pool
   captions and BBC News Pidgin counts; the Naija-only layer against the map's A1–A2 forms.
+
+## Sources fetched in the evidence pass (2026-12-09)
+
+- FineWeb-2 dataset metadata (`license: odc-by`): https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2
+- Nigerian Pidgin ASR 1.0 metadata (`license: cc-by-4.0`): https://huggingface.co/api/datasets/asr-nigerian-pidgin/nigerian-pidgin-1.0
+- Common Voice statistics: https://commonvoice.mozilla.org/api/v1/stats/languages
+- Naija Wikipedia site statistics: https://pcm.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json
+- APiCS Online 17: https://apics-online.info/contributions/17 ; CLDF export https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/

@@ -3,7 +3,7 @@
 ```gate
 language: pcm
 variety: everyday urban Naija of BBC News Pidgin, Wazobia FM, skits and Afrobeats interviews (map decision 1); every regional, deep and English-leaning realisation accepted
-inventory_source: Faraclas 2013, APiCS Online language 17, features 119–130 and segment features 131–291 (CLDF values.csv, parameters.csv and codes.csv read 9 December 2026; segment features re-read by reviewer C the same day) [V]; Ofulue and Esizimetor, Guide to Standard Naijá Orthography (letters and digraphs) [V-doc map]
+inventory_source: Faraclas 2013, APiCS Online language 17, features 119–130 and segment features 131–291 (CLDF values.csv, parameters.csv and codes.csv read 9 December 2026; segment features re-read by reviewer C the same day) [V]; Ofulue and Esizimetor, Guide to Standard Naijá Orthography (letters and digraphs) [V SNO guide, ifra-nigeria.org, read 2026-12-09]
 pronunciation_concepts: 17
 written_by: session 8 migration agent, 9 December 2026, from the interim notes (`notes/pcm.md` old §3 and the 17 pronunciation blocks, reviewed by two AI reviewers) and the map's pronunciation section
 ```
@@ -29,8 +29,7 @@ design decision.
 Source: APiCS 17 F121 "four vowel heights", F122 "nasal vowels present only as minor allophones",
 F123 "[ə] does not exist" [V, read today]; the seven oral vowels i, e, ɛ, a, u, o, ɔ are each "exists
 (as a major allophone)" in the APiCS segment features F252–F259, with [ɪ] and [ʊ] only minor
-allophones (F263, F273) [V, reviewer C re-read]; also Wikipedia, "Nigerian Pidgin" [V-doc map,
-secondary]; spelling from the SNO guide [V-doc map].
+allophones (F263, F273) [V, reviewer C re-read]; also Wikipedia, "Nigerian Pidgin" [V Wikipedia Nigerian Pidgin, en.wikipedia.org, read 2026-12-09]; spelling from the SNO guide [V SNO guide, ifra-nigeria.org, read 2026-12-09].
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -39,7 +38,7 @@ secondary]; spelling from the SNO guide [V-doc map].
 | Open-mid | ɛ | | ɔ |
 | Open | | a | |
 
-- Everyday spelling and SNO both write *e* for /e, ɛ/ and *o* for /o, ɔ/ [V-doc map, SNO guide].
+- Everyday spelling and SNO both write *e* for /e, ɛ/ and *o* for /o, ɔ/ [V SNO guide, ifra-nigeria.org, read 2026-12-09].
 - No schwa: unstressed syllables keep full vowels (F123 [V]).
 - Nasal vowels are minor allophones only (F122 [V]; [ɛ̃] only in loanwords, F287 [V]), unlike Patwa
   (APiCS 8 F122: present in a prominent way [V]).
@@ -51,7 +50,7 @@ Source: APiCS 17 F124 (both [f] and [v]), F125 (of the palato-alveolar sibilants
 ([z] a major allophone), F127 (neither [θ] nor [ð]), F128 ([ɲ] a major allophone), F129
 (prenasalised segments exist), F130 ([h] a major allophone) [V, read today]; every other cell from
 the APiCS segment features (F131–F221: "exists (as a major allophone)"), re-read by reviewer C on
-9 December 2026 [V]; [k͡p], [g͡b] also from the SNO digraphs *kp*, *gb* [V-doc map, SNO guide]. The
+9 December 2026 [V]; [k͡p], [g͡b] also from the SNO digraphs *kp*, *gb* [V SNO guide, ifra-nigeria.org, read 2026-12-09]. The
 rhotic is a flap [ɾ] (F184 exists; the trill [r], F183, does not) [V].
 
 | | Labial | Labio-dental | Alveolar | Palato-alveolar | Palatal | Velar | Labial-velar | Glottal |
@@ -74,7 +73,7 @@ rhotic is a flap [ɾ] (F184 exists; the trill [r], F183, does not) [V].
 ### Tone
 
 Source: APiCS 17 F120, value "simple tone system, for lexical and grammatical distinctions", and its
-comment [V, read today]; a pitch-accent analysis [V-doc map: Wikipedia, secondary].
+comment [V, read today]; a pitch-accent analysis [V Wikipedia Nigerian Pidgin, en.wikipedia.org, read 2026-12-09].
 
 | Tone | Notation in AP17 | What it does | Source |
 |---|---|---|---|
@@ -87,7 +86,7 @@ Most lexical items have a single underlying tone that interacts with phrasal str
 items are tone-specified on every syllable and do not shift (F120 comment [V]). Minimal pairs used in
 teaching: *sista* "sister" vs *sìsta* "nurse"; *de* "be" (locative) vs *dè* (incompletive marker) (AP17 ex 17-213,
 17-214 [V, reviewer C re-read]). Other linguists argue for a pitch-accent analysis [V-doc map, secondary]. Most
-writing marks no tone; SNO marks only contrastive high tones [V-doc map, SNO guide].
+writing marks no tone; SNO marks only contrastive high tones [V SNO guide, ifra-nigeria.org, read 2026-12-09].
 
 ## Sound and spelling
 
@@ -100,7 +99,7 @@ writing marks no tone; SNO marks only contrastive high tones [V-doc map, SNO gui
 - **Sound layer** (`sno-spelling-layer`): the NLA's Standard Naijá Orthography, 23 single letters plus
   the digraphs *ch, gb, kp, sh, zh*; *e* and *o* each cover two vowel qualities; low tone unmarked; an
   acute accent on high tone only where meaning needs it (*bába* "barber" vs *baba* "father")
-  [V-doc map, SNO guide]. SNO is near-phonemic except for those two vowel pairs and unmarked low tone.
+  [V SNO guide, ifra-nigeria.org, read 2026-12-09]. SNO is near-phonemic except for those two vowel pairs and unmarked low tone.
 - **Grapheme to phoneme a learner needs** *(judgement, from the two layers above)*: *kp* = [k͡p],
   *gb* = [g͡b], *ny* = [ɲ], *sh* = [ʃ], *ch* = [tʃ]; *e* and *o* each two qualities (the SNO line and
   audio decide); English *th* spellings in English-leaning text are read *t*/*d* in Naija; a written
@@ -140,7 +139,7 @@ writing marks no tone; SNO marks only contrastive high tones [V-doc map, SNO gui
 - **Taught:** everyday urban Naija (BBC News Pidgin, Wazobia FM, skits) *(judgement, map decision 1)*.
   APiCS's default lect is first-language Port Harcourt Naija, sometimes deeper [V-doc map].
 - **Accepted in production:** Warri and Sapele (deepest), Port Harcourt, Lagos (Yoruba-coloured),
-  Onitsha and the East (Igbo-coloured), Northern Naija [V-doc map: Wikipedia dialects, secondary];
+  Onitsha and the East (Igbo-coloured), Northern Naija [V Wikipedia Nigerian Pidgin, en.wikipedia.org, read 2026-12-09];
   English-leaning realisations (*th*, codas kept, English vowels) are shown, never scored as errors
   (`continuum-pronunciation-pcm`).
 - **Recognition only:** regional accents at full speed and Cameroonian and Ghanaian Pidgin
@@ -165,7 +164,7 @@ alignment, which does not exist yet.
 - **Common errors:** en reduce unstressed vowels to schwa; es lack the open/closed *e*, *o* contrast; pt-BR and fr transfer it; pt-BR reduce final vowels *(judgement)*.
 - **Minimal pairs:** families only: open vs closed *e*; open vs closed *o*; English schwa words said with full vowels. No attested Naija minimal pair is cited yet [I].
 - **Scoring:** transcript matching cannot see vowel quality; later alignment: gross vowel identity. Not scored today.
-- **Sources:** APiCS 17 F121–F123 [V]; SNO guide [V-doc map]; Wikipedia (seven vowels) [V-doc map, secondary]; interim notes block [V-doc].
+- **Sources:** APiCS 17 F121–F123 [V]; SNO guide [V SNO guide, ifra-nigeria.org, read 2026-12-09]; Wikipedia (seven vowels) [V Wikipedia Nigerian Pidgin, en.wikipedia.org, read 2026-12-09]; interim notes block [V-doc].
 
 ### `th-stopping-pcm`
 - **Target:** English *th* corresponds to *t* and *d* (*ting, dis, dat*); no [θ ð] (F127 [V]); *dat* 902, *dis* 844 in train + dev [V computed UD].
@@ -186,7 +185,7 @@ alignment, which does not exist yet.
 - **Common errors:** en, hi and zh-Hans have no labial-velars and say *k*/*p* or *g*/*b*; *ny* said as *n* + *y* *(judgement)*.
 - **Minimal pairs:** *kp* vs *k*; *gb* vs *b*, in loans and ideophones (families; no attested pair cited [I]). Frequent words: *kpai* [V-doc map, BBC], *gbege* (UD 5 [V-doc map]).
 - **Scoring:** none today; later alignment check of *kp/gb* vs *k/b*.
-- **Sources:** SNO guide digraphs [V-doc map]; APiCS 17 F128–F130, F151, F152 [V]; AP17 ex 17-260 *kpákpá*, 17-220 *kpàtàkpátá* [V, reviewer C re-read].
+- **Sources:** SNO guide digraphs [V SNO guide, ifra-nigeria.org, read 2026-12-09]; APiCS 17 F128–F130, F151, F152 [V]; AP17 ex 17-260 *kpákpá*, 17-220 *kpàtàkpátá* [V, reviewer C re-read].
 
 ### `everyday-spelling-pcm`
 - **Target:** reading and writing the BBC-style everyday spelling; every common variant accepted; *de* (subject "they") kept apart from *dey*.
@@ -198,7 +197,7 @@ alignment, which does not exist yet.
 ### `sno-spelling-layer`
 - **Target:** SNO letters and digraphs (*ch, gb, kp, sh, zh*), acute on contrastive high tone only.
 - **Common errors:** reading SNO letters with English values; taking unmarked syllables as toneless *(judgement)*.
-- **Minimal pairs:** *bába* "barber" vs *baba* "father" [V-doc map, SNO guide].
+- **Minimal pairs:** *bába* "barber" vs *baba* "father" [V SNO guide, ifra-nigeria.org, read 2026-12-09].
 - **Scoring:** accepted, never required; no scoring.
 - **Sources:** Ofulue and Esizimetor, SNO guide, IFRA-Nigeria page [V-doc map].
 
@@ -300,3 +299,9 @@ alignment, which does not exist yet.
 - **Pronunciation feedback** (planned, not built): forced alignment on the SNO form; vowel identity,
   *kp/gb*, *th* shown never scored, coda deletion never an error, F0 only on taught tone pairs and the
   question rise, scored against a set of accepted realisations [V-doc `docs/languages/pcm.md` §4].
+
+## Sources (evidence pass, read 2026-12-09)
+
+- Faraclas, N. 2013, APiCS Online language 17, CLDF export: https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/ ; page https://apics-online.info/contributions/17
+- Ofulue, C. I., and D. O. Esizimetor, *Guide to Standard Naijá Orthography*, IFRA-Nigeria: https://ifra-nigeria.org/research/former-projects/89-guide-to-standard-naija-orthography-an-nla-harmonized-writing-system-for-common-naija-publications
+- Wikipedia, "Nigerian Pidgin": https://en.wikipedia.org/wiki/Nigerian_Pidgin

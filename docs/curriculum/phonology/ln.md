@@ -25,6 +25,13 @@ speaker or phonetician has checked it. Evidence tags as in `docs/languages/STAND
 - 60-118 Syllable onsets: "Only simple onsets".
 - 60-103 Polar questions: "Only interrogative intonation".
 
+Evidence pass 2026-12-09: the six data points above were fetched again at
+https://apics-online.info/valuesets/60-103, /60-118, /60-120, /60-121, /60-122 and /60-123 and
+agree with the quotations; the comment quoted under 60-120 is the feature description shown on that
+page ("Compound tones also occur: …"), the value itself is "Simple tone system, for lexical and
+grammatical distinctions"; the contribution page https://apics-online.info/contributions/60
+lists the consonant chart and the five vowels /i e a o u/ of the taught variety.
+
 ## Inventory
 
 ### Vowels

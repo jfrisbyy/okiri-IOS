@@ -183,8 +183,8 @@ experimental, as `lingala-pilot.md` §5.3 requires.
 
 **The variety.** Kinshasa (south-western) Lingala, as covered by Meeuwis 2020 and the APiCS
 dataset. The north-western, missionary-influenced variety differs in having seven vowels,
-fuller class concord and *-ko-* for the present (APiCS F327, F328). Broadcast news "mostly"
-uses that other variety (APiCS F315). The grader accepts both forms wherever they differ
+fuller class concord and *-ko-* for the present (APiCS F327, F328 [V, apics-online.info/valuesets/60-327 and 328, read 2026-12-09]). Broadcast news "mostly"
+uses that other variety (APiCS F315 [V, apics-online.info/valuesets/60-315, read 2026-12-09]). The grader accepts both forms wherever they differ
 (`lingala-pilot.md` §8.1).
 
 **Ids.**
@@ -1053,6 +1053,10 @@ OK: ids unique and kebab-case; every prerequisite resolves; none above its depen
 ---
 
 ## 14. Sources
+
+**Evidence pass, read 2026-12-09 (web pages):** https://apics-online.info/contributions/60,
+https://apics-online.info/valuesets/60-315, https://apics-online.info/valuesets/60-327,
+https://apics-online.info/valuesets/60-328 (variety paragraph of §1); details in `reviews/ln.md`.
 
 **Read for this map**
 - Meeuwis, Michael. 2013. "Lingala structure dataset." In Michaelis, Maurer, Haspelmath &

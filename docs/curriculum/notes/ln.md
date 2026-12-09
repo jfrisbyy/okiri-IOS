@@ -164,7 +164,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 
 ### `present-perfect-i`
 - **Form:** high-tone -í ending after the subject prefix and root (Brisard & Meeuwis 2009, via APiCS F51 [V-doc map]). After a vowel-final root it surfaces as a high final -á: na-li-á, ex. 60-173 [V, re-read today], so with those roots it is spelt like the subjunctive and the unmarked form.
-- **Use:** on state verbs the present state ("know", "be afraid", "be tired"); on action verbs a past action whose result holds now. The central everyday form.
+- **Use:** on state verbs the present state ("know", "be afraid", "be tired"); on action verbs a past action whose result holds now [V APiCS F51 Meeuwis comment: on a stative verb a present state, on a dynamic verb perfect, the past action backgrounded and the present situation foregrounded, apics-online.info/valuesets/60-51, read 2026-12-09]. The central everyday form.
 - **Pitfalls:** en: reading it as "have done" only; fr: mapping it to the *passé composé*; es, pt-BR: using it for every past.
 - **Teach and prove:** state verbs first, as present-tense chunks; then action verbs with a visible result; contrast with -ákí at A2. Mastery: chooses -í for current states in free answers.
 - **Sources:** Map §6 row: B&M09 (as summarised in APiCS F51); APiCS F48, F51; ex. 60-67, 60-96; ex. 60-173 re-read 9 Dec 2026 [V] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]. APiCS examples 60-173 and 60-135 re-read at apics-online.info on 9 Dec 2026 [V]. Untagged grammar, usage and error claims above are [I] (header).
@@ -178,7 +178,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 
 ### `future-ko`
 - **Form:** -ko- between subject prefix and root, the only tense marker before the root in Kinshasa Lingala [V-doc map, APiCS F43]. The contracted progressive -zo- (an aspect form, from "be" + ko-) also sits in that slot.
-- **Use:** future plans and predictions. In formal Lingala -ko- also marks the present (B1 recognition, `formal-register`).
+- **Use:** future plans and predictions. In north-western Lingala -ko- also marks the present, under early-twentieth-century missionary prescriptions [V APiCS F328, apics-online.info/valuesets/60-328, read 2026-12-09]; the file's reading of that variety as the formal register of news, church and print is [I] (B1 recognition, `formal-register`).
 - **Pitfalls:** all: confusing -ko- with the infinitive ko-; all: mishearing -zo- and -ko- in fast speech (same slot, one consonant apart); fr, es: using "go + infinitive" calques.
 - **Teach and prove:** contrast -zo- (now) and -ko- (later) in listening; plans for tomorrow. Mastery: correct future in short plans; the two ko's told apart.
 - **Sources:** Map §6 row: APiCS F43, F328; ex. 60-59, 60-71 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]. Untagged grammar, usage and error claims above are [I] (header).
@@ -1189,7 +1189,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Sources:** Map §6 row: APiCS ex. 60-151 (comment: stress marks contrast); the interaction with tone (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `variety-pronunciation`
-- **Form:** Brazzaville, north-western and formal pronunciations: seven vowels, less o-raising, French-like phonology.
+- **Form:** Brazzaville, north-western and formal pronunciations: seven vowels, less o-raising [V APiCS F327 for north-western Lingala: 7 vowel phonemes, less upward shift of the mid-close back vowel than in Kinshasa, apics-online.info/valuesets/60-327, read 2026-12-09], French-like phonology [V APiCS F333 for social variation: the higher the social class, the more the phonology tends towards French, apics-online.info/valuesets/60-333, read 2026-12-09].
 - **Use:** Recognising Brazzaville, north-western and formal pronunciations in media [I].
 - **Pitfalls:** All: hearing seven vowels or less o-raising as errors; fr: preferring the French-like variety as 'correct' [I].
 - **Teach and prove:** "which variety?" listening. Mastery: recognition. Minimal-pair families: variety pairs of the same word. Scoring: recognition only. Full pronunciation entry: `docs/curriculum/phonology/ln.md`.
@@ -1309,7 +1309,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 
 ### `broadcast-and-church-register`
 - **Form:** Frame by label: full forms, concord, Bible-derived words.
-- **Use:** formal Lingala in news, sermons and announcements.
+- **Use:** formal Lingala in news, sermons and announcements; news broadcasts mostly use a variety other than the Kinshasa default [V APiCS F315, apics-online.info/valuesets/60-315, read 2026-12-09].
 - **Pitfalls:** Register limits and the slips they guard against: comprehension, not production.
 - **Teach and prove:** comprehension of sermons and bulletins. Mastery: follows a sermon excerpt.
 - **Sources:** Map §6 row: APiCS F315, F328; WAXAL sample [M] (full against short forms); lingala-pilot §5.1 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]. Untagged grammar, usage and error claims above are [I] (header).
@@ -1745,11 +1745,16 @@ old §4 = `frequency/ln.md` (4.2 = "Sources", 4.3 = "Build", 4.6 = "Targets and 
   `README.md`): Apache-2.0; and the corpus card
   https://huggingface.co/datasets/facebook/omnilingual-asr-corpus: CC-BY-4.0.
 - FrequencyWords: `https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/ln/ln_50k.txt`
-  → 404. GitHub LICENSE and README requests for FrequencyWords and omnilingual-asr → 429
-  (not read).
+  → 404. The GitHub LICENSE of omnilingual-asr was read in the evidence pass (below); the FrequencyWords
+  repository's own LICENSE was not read.
 
 - APiCS Online examples 60-173 and 60-135 (resolver pass):
   https://apics-online.info/sentences/60-173, https://apics-online.info/sentences/60-135.
+- Evidence pass, read 2026-12-09: APiCS value sets https://apics-online.info/valuesets/60-51 (F51),
+  https://apics-online.info/valuesets/60-315 (F315), https://apics-online.info/valuesets/60-327 (F327),
+  https://apics-online.info/valuesets/60-328 (F328), https://apics-online.info/valuesets/60-333 (F333);
+  omnilingual-asr LICENSE https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/main/LICENSE;
+  see `reviews/ln.md`, "Evidence pass (sources fetched)".
 
 **Computed today [V computed]:**
 - `python3 docs/curriculum/validate.py docs/curriculum/ln.md` → 218 concepts, OK.

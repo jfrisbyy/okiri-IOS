@@ -358,7 +358,7 @@ the map's full-treebank counts.
 
 ### `vowel-system-pcm`
 *A1 · pronunciation*
-- **Form:** seven oral vowels written with five letters; open vs closed *e* and *o*; full vowels, no schwa [V-doc W, SNO, AP17 F121, F123]. The consonant notes (palatal nasal *ny*, prenasalised sounds, *h*) now sit in `labial-velars-kp-gb`.
+- **Form:** seven oral vowels written with five letters; open vs closed *e* and *o*; full vowels, no schwa [V Wikipedia Nigerian Pidgin, en.wikipedia.org, read 2026-12-09; V SNO guide, ifra-nigeria.org, read 2026-12-09; V-doc AP17 F121, F123]. The consonant notes (palatal nasal *ny*, prenasalised sounds, *h*) now sit in `labial-velars-kp-gb`.
 - **Use:** Every word; full vowels in every syllable give Naija its sound and keep cognates intelligible.
 - **Pitfalls:** en reduce unstressed vowels to schwa (AP17 F123: no schwa [V]); the open/closed *e* and *o* contrast is new for es (positive transfer otherwise), easy for pt-BR and fr (map contrast notes [V-doc]); everyday spelling hides the contrast *(judgement)*.
 - **Teach and prove:** listen-and-repeat; recognition: pick the vowel heard; outside level-up (D8). Scoring today: transcript-only (no phonetic score); later alignment-based gross vowel identity (`phonology/pcm.md`). Pairs and families: open/closed *e*; open/closed *o*; English schwa words said with full vowels. Full entry in `phonology/pcm.md`.
@@ -382,7 +382,7 @@ the map's full-treebank counts.
 
 ### `labial-velars-kp-gb`
 *A1 · pronunciation*
-- **Form:** double-closure *kp* and *gb* vs plain *k, p, g, b* [V-doc SNO digraphs]; also the other consonants English lacks: palatal nasal *ny* [V-doc AP17 F128] and prenasalised sounds in African-origin words [V-doc AP17 F129]; *h* is present [V-doc AP17 F130] (map re-described 9 Dec 2026).
+- **Form:** double-closure *kp* and *gb* vs plain *k, p, g, b* [V SNO guide digraphs, ifra-nigeria.org, read 2026-12-09]; also the other consonants English lacks: palatal nasal *ny* [V-doc AP17 F128] and prenasalised sounds in African-origin words [V-doc AP17 F129]; *h* is present [V-doc AP17 F130] (map re-described 9 Dec 2026).
 - **Use:** Frequent words and ideophones of African origin (*kpai*, *gbege*).
 - **Pitfalls:** en, hi and zh-Hans have no labial-velars and say *k* or *p*, *g* or *b* *(judgement)*; *ny* is said as *n* + *y* *(judgement)*.
 - **Teach and prove:** articulation video; recognition in frequent words (*kpai*); hi and zh-Hans have no labial-velars, en neither. Scoring today: later alignment check of *kp/gb* vs *k/b* (`phonology/pcm.md`); none today. Pairs and families: *kp* vs *k*; *gb* vs *b*, in loans and ideophones. Full entry in `phonology/pcm.md`.
@@ -398,7 +398,7 @@ the map's full-treebank counts.
 
 ### `sno-spelling-layer`
 *A1 · pronunciation*
-- **Form:** SNO letters and digraphs (*ch, gb, kp, sh, zh*), acute accent on contrastive high tone only [V-doc SNO].
+- **Form:** SNO letters and digraphs (*ch, gb, kp, sh, zh*), acute accent on contrastive high tone only [V SNO guide, ifra-nigeria.org, read 2026-12-09].
 - **Use:** A sound guide under taught words and as a caption toggle.
 - **Pitfalls:** Learners read SNO letters with English values; the acute marks only contrastive high tone (SNO guide [V-doc]), so unmarked syllables are not "toneless" *(judgement)*.
 - **Teach and prove:** match SNO to everyday spelling; recognition only. Scoring today: accepted, never required. Full entry in `phonology/pcm.md`. Reading aid and fading (S3): SNO line shown under every taught word and as a caption toggle; default on for A1–A2 taught items, off by default from B1, learner can turn it back on *(judgement)*.
@@ -1148,7 +1148,7 @@ the map's full-treebank counts.
 
 ### `word-building`
 *B2 · vocabulary*
-- **Form:** Scope: compounds, reduplication, suffixes (*wok/woka*), high-tone indefinite compounds [V-doc SNO; AP17 F21, F26]. Size and band: ~40 patterns.
+- **Form:** Scope: compounds, reduplication, suffixes (*wok/woka*), high-tone indefinite compounds [V SNO guide (wok, woka), ifra-nigeria.org, read 2026-12-09; V-doc AP17 F21, F26]. Size and band: ~40 patterns.
 - **Use:** Understanding and forming agent nouns, compounds and indefinites.
 - **Pitfalls:** High-tone indefinite compounds (*so̱mbo̱di*, AP17 F21 [V-doc]) lose their tone in English-like reading; suffix *-a* in *woka* is not English *-er* spelling (SNO [V-doc]) *(judgement)*.
 - **Teach and prove:** derive agent nouns; recognise compounds. Each entry carries: pattern label and tone note.
@@ -1664,3 +1664,6 @@ disagreement log of `reviews/pcm.md` and a numbered item in the map's "Judgement
   `docs/vocabulary-frequency-plan.md` §1.
 - Faraclas, N. 2013. Nigerian Pidgin structure dataset. APiCS Online, language 17,
   https://apics-online.info/contributions/17 [V-doc, read for the map on 8 December 2026].
+- Evidence pass, 2026-12-09: Ofulue and Esizimetor, *Guide to Standard Naijá Orthography*,
+  https://ifra-nigeria.org/research/former-projects/89-guide-to-standard-naija-orthography-an-nla-harmonized-writing-system-for-common-naija-publications ;
+  Wikipedia, "Nigerian Pidgin", https://en.wikipedia.org/wiki/Nigerian_Pidgin [V].

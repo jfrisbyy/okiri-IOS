@@ -160,9 +160,15 @@ final class OkiriUITests: XCTestCase {
         XCTAssertTrue(more.isHittable, app.debugDescription)
         more.tap()
         let moment = app.buttons["discovery-source-moment-SRCFIX00001-49.0"].firstMatch
+        let moments = app.scrollViews["discovery-source-moments"].firstMatch
         for _ in 0..<8 {
-            if moment.isHittable { break }
+            if moments.isHittable { break }
             profile.swipeDown()
+        }
+        XCTAssertTrue(moments.isHittable, app.debugDescription)
+        for _ in 0..<3 {
+            if moment.isHittable { break }
+            moments.swipeLeft()
         }
         XCTAssertTrue(moment.isHittable, app.debugDescription)
         moment.tap()

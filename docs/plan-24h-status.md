@@ -173,3 +173,34 @@ Lands the four Codex packages C1–C4 (`docs/codex-handoff-2026-12-09.md`) and w
 - Note for anyone rebuilding a lexicon here: `build_lexicon.py` downloads with `urllib`, which this
   environment's proxy answers with 403. Fetch each manifest resource with `curl` into a directory named by
   SHA-256 and pass `--source-cache`; the builder still verifies every digest.
+- 9 Dec 22:10 · **Lexicons to production (for the deploy steward): `docs/codex/lexicon-load-commands.md`.** Exact
+  build, registration and load commands per language, following the French path. Nothing was loaded. Load order:
+  es, de, nl, sv, pl, tr, id (rebuilt here from the pinned sources; digests in the file). Held: `it` (C1 holds its
+  form tables pending a licensing decision) and `pt-BR` (the loader refuses the code; a one-line proposal is in
+  the file). Each load needs the owner's yes on that source's rights (C1 lists the open questions) and a
+  `public.languages` row with `band_edges` (statements given; the row is not enabled and not feed-ready).
+  After a load: `lexiconVersion: 1` in that language's `CONFIG.gatedLanguages` block (turns R3 green, serves nothing).
+- **C2 vocabulary-level checks for the 8 languages: done as a review, not closed as a gate.**
+  `docs/codex/C2-vocabulary-level-review.md`. 7,783 word-in-lesson pairs outside their band were each decided:
+  2,409 taught by the lesson, 681 names, 2,752 in band in context, **1,941 flagged and left open**
+  (de 274, it 250, pt-BR 204, nl 254, sv 349, pl 251, tr 165, id 194). Registers:
+  `content/foundation/reviews/<code>-context-review.tsv`. Sonnet reviewers also rewrote the flagged sentences;
+  I reverted every rewrite (they removed colour words from colour lessons, the practised sound from sound
+  lessons, and the C1 tables lack or misrank everyday words such as "müde", "treno", "fiets") and kept them as
+  unapplied drafts (`<code>-proposed-rewrites.jsonl`, with `apply_review_patches.py`). Pack text is Codex's.
+  Needs an owner or languages-lead decision on whether the band is a screen or a hard gate.
+- **Q3 corrections applied** (`claude/p24-codex-qa` @ `6fc80626`, `docs/codex/Q3-corrections.md`): every listed
+  lesson and rhyme correction except the one Q3 marks optional (`ro/snow-indoors`). Validators 18/18,
+  `content/rhymes/validate.py` 684. I re-check that branch about every 45 minutes.
+- **C4 in the product.**
+  - Marketing: `marketing/ideas/data/rhymes/` verified: 44 files, 708 items (684 new, 24 inherited, none
+    removed), every item has the fields the rhymes scout reads. **C4 broke one marketing test**
+    (`ideas/test/scouts.test.mjs`, "rhymes: verified public-domain items only"): its 15 new Haitian proverbs had
+    no `modern_spelling` block. Fixed: they carry `text: null` and a "native review required" status.
+    `node --test ideas/test/*.test.mjs` 50/50.
+  - Kids: the Kids pack is French-only and its build takes only rhymes with an empty `sensitivity` list.
+    Under that rule and the Kids English denylist, **41 of 684 pieces are eligible (en 13, ha 13, sw 15), none
+    French, so nothing enters the Kids app.** All 684 are staged in the Kids rhyme format with the reason each
+    is held: `ios/tools/kids/rhyme-candidates.json` (built and checked by `build_rhyme_candidates.py`; not bundled).
+    Most holds are style notes ("spoken delivery", "figurative language", "historical spelling"), which the Kids
+    rule treats like any other flag: loosening that is the Kids owner's call, not made here.

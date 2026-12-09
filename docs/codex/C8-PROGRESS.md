@@ -3,7 +3,7 @@
 ## Checklist
 
 [x] 1. Create the C8 tracker.
-[ ] 2. Document the reader schema and review process.
+[x] 2. Document the reader schema and review process.
 [ ] 3. Implement and test structural validation.
 [ ] 4. French — 8 A1, 8 A2, 8 B1.
 [ ] 5. Spanish — 8 A1, 8 A2, 8 B1.
@@ -24,7 +24,7 @@ The C8 path rule and checklist name this tracker C8-PROGRESS.md. Each recorded r
 
 ## Next step
 
-Read the Read specification and source branches, commit the schema and tested validator, and qualify the first group of story editions.
+Implement schema and boundary tests, then qualify sources and screen the first readers.
 
 ## Commit log
 

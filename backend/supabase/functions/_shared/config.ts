@@ -2177,3 +2177,46 @@ export const HQ_LOGS_CONFIG = {
   /** Milliseconds one Management API request may take. */
   upstreamTimeoutMs: 10_000,
 } as const;
+
+// MARK: - Okiri HQ v1.1 alerts (docs/okiri-hq-v11.md §4): the `hq-alerts` function (_shared/hq_alerts.ts) mails and
+// web-pushes the owner about open ops alerts and pending approvals. Edit only inside this block.
+
+export const HQ_ALERTS_CONFIG = {
+  /** The scheduler's secret (x-okiri-cron-secret), the one every scheduled function checks. */
+  cronSecret: "CLIP_POOL_CRON_SECRET",
+  /** Secrets read by name. Email needs the Resend key and the recipient; push needs both VAPID keys. */
+  secrets: {
+    resendKey: "RESEND_API_KEY",
+    emailTo: "HQ_ALERT_EMAIL_TO",
+    emailFrom: "HQ_ALERT_EMAIL_FROM",
+    vapidPublic: "HQ_VAPID_PUBLIC_KEY",
+    vapidPrivate: "HQ_VAPID_PRIVATE_KEY",
+    vapidSubject: "HQ_VAPID_SUBJECT",
+  },
+  /** Resend's send endpoint (one email per run). */
+  resendUrl: "https://api.resend.com/emails",
+  defaultFrom: "Okiri HQ <alerts@okiri.app>",
+  /** The subject's prefix, and the whole subject when there is nothing to count. */
+  subjectPrefix: "[Okiri]",
+  defaultSubject: "[Okiri] HQ alerts",
+  defaultVapidSubject: "mailto:alerts@okiri.app",
+  /** Seconds a push service keeps an undelivered tickle (the TTL header). */
+  pushTtlSeconds: 3_600,
+  /** Seconds a VAPID JWT is valid (its `exp` = now + this; push services accept at most 24 h). */
+  jwtLifetimeSeconds: 12 * 3_600,
+  /** The push services the function will call (re-checked here, not only in hq_push_subscribe: no SSRF). */
+  allowedPushHosts: ["fcm.googleapis.com", "updates.push.services.mozilla.com", "push.services.mozilla.com", "web.push.apple.com"] as readonly string[],
+  allowedPushHostSuffixes: [".notify.windows.com"] as readonly string[],
+  /** Items in one email (the outbox caps each list at 50 too), and subscriptions tickled per run. */
+  maxItems: 50,
+  maxSubscriptions: 20,
+  /** The HQ page: an item links to `${linkBase}#alerts` or `#approvals`. */
+  linkBase: "https://okiri.app/hq/",
+  /** Characters kept of an alert message, an approval title, and an error recorded in hq_notifications. */
+  messageChars: 300,
+  titleChars: 200,
+  errorChars: 200,
+  /** Milliseconds one Resend call, and one push call, may take. */
+  resendTimeoutMs: 10_000,
+  pushTimeoutMs: 5_000,
+} as const;

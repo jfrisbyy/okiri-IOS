@@ -3,7 +3,8 @@
 //
 // GET (or POST) /functions/v1/remote-config   (anyone: signed in or not, the public project key is enough)
 //   → 200 {"v": 1, "version", "switches": {kiri_chat, speech, smart_search, news, reverse_videos, captions_overlay},
-//          "storeMode", "playerIdentity": "honest"|"legacy_origin", "features": {name: bool}, "maxAgeSeconds"}
+//          "storeMode", "playerIdentity": "honest"|"legacy_origin", "features": {name: bool}, "maxAgeSeconds",
+//          "rollouts": {name: rule}}   (HQ v1.1, docs/okiri-hq-v11.md §1: only valid rules, at most 100; `v` stays 1)
 //   → 503 {"error"} when the rows cannot be read: the app keeps its cached answer, or its own defaults.
 //
 // The rows (`remote_config`, migration 0032) are read tolerantly: an unknown key is ignored, a value of the wrong type
@@ -15,6 +16,8 @@
 // `storeModeRefusal`).
 
 import { REMOTE_CONFIG } from "./config.ts";
+import { sanitizeRollouts } from "./rollouts.ts";
+import type { RolloutRule } from "./rollouts.ts";
 
 export interface RemoteConfigRow {
   key: string;
@@ -34,6 +37,8 @@ export interface RemoteConfigWire {
   playerIdentity: string;
   features: Record<string, boolean>;
   maxAgeSeconds: number;
+  /** HQ v1.1 rollouts: the `rollouts` row's rules that pass validation, rule by rule (rollouts.ts). */
+  rollouts: Record<string, RolloutRule>;
 }
 
 /** The configuration this file reads (tests pass variants of the same shape). */
@@ -73,7 +78,8 @@ export function buildRemoteConfig(snapshot: RemoteConfigSnapshot, cfg: RemoteCon
     }
   }
   const version = Number.isFinite(snapshot.version) && snapshot.version > 0 ? Math.floor(snapshot.version) : 0;
-  return { v: cfg.version, version, switches, storeMode, playerIdentity, features, maxAgeSeconds: cfg.maxAgeSeconds };
+  const rollouts = sanitizeRollouts(values.rollouts);
+  return { v: cfg.version, version, switches, storeMode, playerIdentity, features, maxAgeSeconds: cfg.maxAgeSeconds, rollouts };
 }
 
 /** Rows (`key`, `value`) as a snapshot (the store reads `remote_config_snapshot()`; tests pass rows). */

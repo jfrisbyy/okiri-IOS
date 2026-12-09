@@ -540,7 +540,8 @@ nonisolated struct FeedRanker {
         // FE-22: the follow share (`FollowShare`) picks which candidates a slot looks at
         // first; every rule above still decides among them.
         var followShare = follows
-        let declaredInterests = context.scriptRank?.isEmpty == false ? [] : context.declaredInterests
+        let scripted = context.scriptRank?.isEmpty == false
+        let declaredInterests = scripted ? [] : context.declaredInterests
         // FE-11: a recomposed tail follows the locked cards; when the last of them is a content
         // card, a learning card that is due may open the tail (else it would be pushed back on
         // every swipe and never reach the learner).
@@ -555,9 +556,8 @@ nonisolated struct FeedRanker {
                 guard let choice = FeedComposer.nextChoice(in: subset, state: state, wanted: wanted, context: composerContext,
                                               exploration: explore, lastResort: emptyFeed() || unseenCannotSpace,
                                               slotsLeft: limit - contentCount, zoneFirm: slotBias == .ease,
-                                              declaredInterests: declaredInterests,
-                                              exempt: { follows?.isFollowed($0) ?? false },
-                                              drawExploration: { Int.random(in: 0..<$0, using: &rng) }) else { return nil }
+                                              declaredInterests: declaredInterests, scripted: scripted,
+                                              exempt: { follows?.isFollowed($0) ?? false }) else { return nil }
                 selectedPropensity = choice.slotPropensity
                 return positions[choice.index]
             }

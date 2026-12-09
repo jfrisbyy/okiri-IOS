@@ -1220,12 +1220,8 @@ final class FeedModel {
         store.noteFeedActivity(now: now)   // wave 5: "Create an account to save your progress" after active scrolling
         let current = self.item(id: item.id) ?? item
         let dwell = max(0, now.timeIntervalSince(appeared))
-        if current.kind.isVideo && !FeedSignal.hasPlayback(watchedSeconds) {
-            lineReplays[current.id] = nil
-            recordExit(current, dwell: dwell, watchedSeconds: watchedSeconds, now: now)
-            return
-        }
-        let signal = FeedSignal.onExit(item: current, dwellSeconds: dwell, watchedSeconds: watchedSeconds)
+        let signal = FeedSignal.onExit(item: current, dwellSeconds: dwell, watchedSeconds: watchedSeconds,
+                                       usefulFrameConfirmed: current.kind.isVideo)
         if let signal {
             record(signal, for: current, now: now)
         } else if let read = FeedSignal.onNewsExit(item: current, dwellSeconds: dwell) {

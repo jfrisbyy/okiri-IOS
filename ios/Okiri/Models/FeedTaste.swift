@@ -138,13 +138,14 @@ nonisolated enum FeedSignal: Hashable, Sendable {
     /// What leaving a card says: a fast skip of any content card under
     /// `Tuning.feedFastSkipSeconds`, otherwise the fraction of a video card's
     /// window watched; nothing for practice cards or a news card read normally.
-    static func onExit(item: FeedItem, dwellSeconds: Double, watchedSeconds: Double?) -> FeedSignal? {
+    static func onExit(item: FeedItem, dwellSeconds: Double, watchedSeconds: Double?,
+                       usefulFrameConfirmed: Bool = false) -> FeedSignal? {
         guard item.kind.isContent else { return nil }
         // A video left without playback evidence cannot distinguish waiting for a
         // frame from disinterest.
-        if item.kind.isVideo && !hasPlayback(watchedSeconds) { return nil }
+        if item.kind.isVideo && !usefulFrameConfirmed && !hasPlayback(watchedSeconds) { return nil }
         if dwellSeconds < Tuning.feedFastSkipSeconds { return .skippedFast }
-        guard item.kind.isVideo, let watchedSeconds, item.playWindow != nil else { return nil }
+        guard item.kind.isVideo, hasPlayback(watchedSeconds), let watchedSeconds, item.playWindow != nil else { return nil }
         return .watched(fraction: item.watchedFraction(seconds: watchedSeconds))
     }
 

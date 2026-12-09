@@ -257,8 +257,7 @@ nonisolated enum FeedComposer {
                           context: FeedComposerContext, exploration: Bool = false, lastResort: Bool = false,
                           slotsLeft: Int = Int.max, zoneFirm: Bool = false,
                           declaredInterests: Set<FeedTopic> = [],
-                          exempt: (FeedItem) -> Bool = { _ in false },
-                          drawExploration: (Int) -> Int = { _ in 0 }) -> FeedComposerChoice? {
+                          scripted: Bool = false, exempt: (FeedItem) -> Bool = { _ in false }) -> FeedComposerChoice? {
         guard !candidates.isEmpty else { return nil }
         let othersCanFill = candidates.lazy.filter { !$0.facts.isNews }.count >= min(slotsLeft, candidates.count)
         let recentCreators = Set(state.recentCreators.suffix(max(0, Tuning.feedCreatorSpacing - 1)))
@@ -296,14 +295,15 @@ nonisolated enum FeedComposer {
                     && candidate.facts.coverageClass == baseline.facts.coverageClass
                     && candidate.facts.followed == baseline.facts.followed
                     && candidate.facts.sensitive == baseline.facts.sensitive
-                    && candidate.score.value?.total == baseline.score.value?.total
+                    && (candidate.score.value?.total ?? candidate.score.total)
+                        == (baseline.score.value?.total ?? baseline.score.total)
                     && eligible(candidate)
             }
             let afterFirst = candidates.indices.dropFirst(first + 1)
             if explorePass {
-                let alternatives = [first] + afterFirst.filter { equivalent(candidates[$0]) }
-                let pick = alternatives.count == 1 ? first : alternatives[drawExploration(alternatives.count)]
-                return FeedComposerChoice(index: pick, slotPropensity: 1 / Double(alternatives.count))
+                // The ranker has already shuffled equal scores with independent seeded jitter.
+                let tied = scripted ? 1 : 1 + afterFirst.count { equivalent(candidates[$0]) }
+                return FeedComposerChoice(index: first, slotPropensity: 1 / Double(tied))
             }
             guard !declaredInterests.isEmpty, !baseline.facts.sensitive,
                   baseline.facts.coverageClass != .ineligible,

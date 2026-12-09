@@ -700,16 +700,17 @@
         },
         {
           "id": "indefinite-article-forms.p2",
-          "fr": "Ho ___ idea.",
-          "en": "un’",
+          "fr": "Scegli la risposta.",
+          "en": "un’idea",
           "ex": "Ho un’idea.",
           "exEn": "I have an idea.",
           "options": [
-            "un",
-            "uno",
-            "una"
+            "unidea",
+            "un’ idea",
+            "uno idea"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Which is the standard elided spelling for “an idea”?"
         },
         {
           "id": "indefinite-article-forms.p3",
@@ -1233,7 +1234,7 @@
       "probes": [
         {
           "id": "present-are-ere-ire.p1",
-          "fr": "Voi ___ la porta. (aprire)",
+          "fr": "Voi ___ la porta.",
           "en": "aprite",
           "ex": "Voi aprite la porta.",
           "exEn": "You all open the door.",
@@ -1242,11 +1243,12 @@
             "apriamo",
             "aprono"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Voi ___ la porta. (aprire)"
         },
         {
           "id": "present-are-ere-ire.p2",
-          "fr": "Lia ___ una foto. (guardare)",
+          "fr": "Lia ___ una foto.",
           "en": "guarda",
           "ex": "Lia guarda una foto.",
           "exEn": "Lia looks at a photo.",
@@ -1255,11 +1257,12 @@
             "guardate",
             "guardano"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Lia ___ una foto. (guardare)"
         },
         {
           "id": "present-are-ere-ire.p3",
-          "fr": "Noi ___ a casa. (mangiare)",
+          "fr": "Noi ___ a casa.",
           "en": "mangiamo",
           "ex": "Noi mangiamo a casa.",
           "exEn": "We eat at home.",
@@ -1268,7 +1271,8 @@
             "mangia",
             "mangiate"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Noi ___ a casa. (mangiare)"
         }
       ]
     },
@@ -1414,7 +1418,7 @@
       "probes": [
         {
           "id": "present-isc-verbs.p1",
-          "fr": "Io ___ la lezione. (capire)",
+          "fr": "Io ___ la lezione.",
           "en": "capisco",
           "ex": "Io capisco la lezione.",
           "exEn": "I understand the lesson.",
@@ -1423,11 +1427,12 @@
             "capiamo",
             "capiscono"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Io ___ la lezione. (capire)"
         },
         {
           "id": "present-isc-verbs.p2",
-          "fr": "Voi ___ presto. (finire)",
+          "fr": "Voi ___ presto.",
           "en": "finite",
           "ex": "Voi finite presto.",
           "exEn": "You all finish early.",
@@ -1436,11 +1441,12 @@
             "finiscono",
             "finisci"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Voi ___ presto. (finire)"
         },
         {
           "id": "present-isc-verbs.p3",
-          "fr": "Loro ___ il caffè. (preferire)",
+          "fr": "Loro ___ il caffè.",
           "en": "preferiscono",
           "ex": "Loro preferiscono il caffè.",
           "exEn": "They prefer coffee.",
@@ -1449,7 +1455,8 @@
             "preferite",
             "preferisce"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Loro ___ il caffè. (preferire)"
         }
       ]
     },
@@ -1595,7 +1602,7 @@
       "probes": [
         {
           "id": "present-irregular-verbs.p1",
-          "fr": "Io ___ da te. (venire)",
+          "fr": "Io ___ da te.",
           "en": "vengo",
           "ex": "Io vengo da te.",
           "exEn": "I'm coming to your place.",
@@ -1604,11 +1611,12 @@
             "va",
             "andate"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Io ___ da te. (venire)"
         },
         {
           "id": "present-irregular-verbs.p2",
-          "fr": "Loro ___ a Roma. (andare)",
+          "fr": "Loro ___ a Roma.",
           "en": "vanno",
           "ex": "Loro vanno a Roma.",
           "exEn": "They go to Rome.",
@@ -1617,11 +1625,12 @@
             "vai",
             "andiamo"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Loro ___ a Roma. (andare)"
         },
         {
           "id": "present-irregular-verbs.p3",
-          "fr": "Tu ___ il caffè. (fare)",
+          "fr": "Tu ___ il caffè.",
           "en": "fai",
           "ex": "Tu fai il caffè.",
           "exEn": "You make the coffee.",
@@ -1630,7 +1639,8 @@
             "faccio",
             "fanno"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Tu ___ il caffè. (fare)"
         }
       ]
     },
@@ -1789,7 +1799,7 @@
         },
         {
           "id": "avere-expressions.p2",
-          "fr": "Tu hai ___. (You are thirsty.)",
+          "fr": "Tu hai ___.",
           "en": "sete",
           "ex": "Tu hai sete.",
           "exEn": "You are thirsty.",
@@ -1798,7 +1808,8 @@
             "sonno",
             "freddo"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Tu hai ___. (You are thirsty.)"
         },
         {
           "id": "avere-expressions.p3",
@@ -2139,7 +2150,7 @@
       "probes": [
         {
           "id": "c-e-ci-sono.p1",
-          "fr": "In classe ___ una sedia libera. (there is)",
+          "fr": "In classe ___ una sedia libera.",
           "en": "c’è",
           "ex": "In classe c’è una sedia libera.",
           "exEn": "There is a free chair in the classroom.",
@@ -2148,11 +2159,12 @@
             "sei",
             "hai"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. In classe ___ una sedia libera. (there is)"
         },
         {
           "id": "c-e-ci-sono.p2",
-          "fr": "Qui ___ tre finestre. (there are)",
+          "fr": "Qui ___ tre finestre.",
           "en": "ci sono",
           "ex": "Qui ci sono tre finestre.",
           "exEn": "There are three windows here.",
@@ -2161,7 +2173,8 @@
             "sta",
             "abbiamo"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Qui ___ tre finestre. (there are)"
         },
         {
           "id": "c-e-ci-sono.p3",
@@ -2684,7 +2697,7 @@
       "probes": [
         {
           "id": "adjective-agreement-position.p1",
-          "fr": "Le scarpe sono ___. (rosso)",
+          "fr": "Le scarpe sono ___.",
           "en": "rosse",
           "ex": "Le scarpe sono rosse.",
           "exEn": "The shoes are red.",
@@ -2693,11 +2706,12 @@
             "rossi",
             "rossa"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Le scarpe sono ___. (rosso)"
         },
         {
           "id": "adjective-agreement-position.p2",
-          "fr": "Un albero ___. (verde)",
+          "fr": "Un albero ___.",
           "en": "verde",
           "ex": "Vedo un albero verde.",
           "exEn": "I see a green tree.",
@@ -2706,11 +2720,12 @@
             "verda",
             "verdo"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Un albero ___. (verde)"
         },
         {
           "id": "adjective-agreement-position.p3",
-          "fr": "Due ragazzi ___. (alto)",
+          "fr": "Due ragazzi ___.",
           "en": "alti",
           "ex": "Due ragazzi alti entrano.",
           "exEn": "Two tall boys come in.",
@@ -2719,7 +2734,8 @@
             "alta",
             "alte"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Due ragazzi ___. (alto)"
         }
       ]
     },
@@ -2865,7 +2881,7 @@
       "probes": [
         {
           "id": "possessives-with-article.p1",
-          "fr": "___ fratello si chiama Paolo. (my brother)",
+          "fr": "___ fratello si chiama Paolo.",
           "en": "Mio",
           "ex": "Mio fratello si chiama Paolo.",
           "exEn": "My brother is called Paolo.",
@@ -2874,7 +2890,8 @@
             "I miei",
             "Mie"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. ___ fratello si chiama Paolo. (my brother)"
         },
         {
           "id": "possessives-with-article.p2",
@@ -2892,7 +2909,7 @@
         },
         {
           "id": "possessives-with-article.p3",
-          "fr": "___ chiavi sono qui. (your keys, one familiar listener)",
+          "fr": "___ chiavi sono qui.",
           "en": "Le tue",
           "ex": "Le tue chiavi sono qui.",
           "exEn": "Your keys are here.",
@@ -2901,7 +2918,8 @@
             "I tuoi",
             "La tua"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. ___ chiavi sono qui. (your keys, one familiar listener)"
         }
       ]
     },
@@ -3047,7 +3065,7 @@
       "probes": [
         {
           "id": "simple-prepositions.p1",
-          "fr": "Questo quaderno è ___ Lea. (belongs to her)",
+          "fr": "Questo quaderno è ___ Lea.",
           "en": "di",
           "ex": "Questo quaderno è di Lea.",
           "exEn": "This notebook belongs to Lea.",
@@ -3056,11 +3074,12 @@
             "in",
             "con"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Questo quaderno è ___ Lea. (belongs to her)"
         },
         {
           "id": "simple-prepositions.p2",
-          "fr": "Pranzo ___ mia sorella. (together)",
+          "fr": "Pranzo ___ mia sorella.",
           "en": "con",
           "ex": "Pranzo con mia sorella.",
           "exEn": "I have lunch with my sister.",
@@ -3069,11 +3088,12 @@
             "per",
             "su"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Pranzo ___ mia sorella. (together)"
         },
         {
           "id": "simple-prepositions.p3",
-          "fr": "Partiamo ___ Pisa. (destination)",
+          "fr": "Partiamo ___ Pisa.",
           "en": "per",
           "ex": "Partiamo per Pisa.",
           "exEn": "We're leaving for Pisa.",
@@ -3082,7 +3102,8 @@
             "con",
             "su"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Partiamo ___ Pisa. (destination)"
         }
       ]
     },
@@ -3254,7 +3275,7 @@
         },
         {
           "id": "articulated-prepositions.p3",
-          "fr": "Cerco il numero ___ sportello. (of the counter)",
+          "fr": "Cerco il numero ___ sportello.",
           "en": "dello",
           "ex": "Cerco il numero dello sportello.",
           "exEn": "I am looking for the number of the counter.",
@@ -3263,7 +3284,8 @@
             "della",
             "degli"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Cerco il numero ___ sportello. (of the counter)"
         }
       ]
     },
@@ -3435,7 +3457,7 @@
         },
         {
           "id": "city-country-prepositions.p3",
-          "fr": "Questo autobus viene ___ Pisa. (from)",
+          "fr": "Questo autobus viene ___ Pisa.",
           "en": "da",
           "ex": "Questo autobus viene da Pisa.",
           "exEn": "This bus comes from Pisa.",
@@ -3444,7 +3466,8 @@
             "in",
             "su"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Questo autobus viene ___ Pisa. (from)"
         }
       ]
     },
@@ -3772,7 +3795,7 @@
       "probes": [
         {
           "id": "modal-verbs.p1",
-          "fr": "Io ___ andare via. (I must leave.)",
+          "fr": "Io ___ andare via.",
           "en": "devo",
           "ex": "Io devo andare via.",
           "exEn": "I must leave.",
@@ -3781,11 +3804,12 @@
             "voglio",
             "devi"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Io ___ andare via. (I must leave.)"
         },
         {
           "id": "modal-verbs.p2",
-          "fr": "Noi ___ mangiare qui. (We want to eat here.)",
+          "fr": "Noi ___ mangiare qui.",
           "en": "vogliamo",
           "ex": "Noi vogliamo mangiare qui.",
           "exEn": "We want to eat here.",
@@ -3794,7 +3818,8 @@
             "volete",
             "vuole"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Noi ___ mangiare qui. (We want to eat here.)"
         },
         {
           "id": "modal-verbs.p3",
@@ -3979,7 +4004,7 @@
         },
         {
           "id": "passato-prossimo-intro.p3",
-          "fr": "Le ragazze sono ___. (entrare)",
+          "fr": "Le ragazze sono ___.",
           "en": "entrate",
           "ex": "Le ragazze sono entrate.",
           "exEn": "The girls went in.",
@@ -3988,7 +4013,8 @@
             "entrata",
             "entrato"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Le ragazze sono ___. (entrare)"
         }
       ]
     },
@@ -4436,8 +4462,8 @@
           "fr": "figlia",
           "en": "daughter",
           "note": "Figlia is the feminine singular form.",
-          "ex": "Sua figlia si chiama Ada.",
-          "exEn": "Their daughter's name is Ada.",
+          "ex": "Parliamo di Luca: sua figlia si chiama Ada.",
+          "exEn": "We're talking about Luca: his daughter's name is Ada.",
           "blank": "figlia",
           "alts": [],
           "testable": true
@@ -4893,7 +4919,7 @@
         },
         {
           "id": "home-vocab.p3",
-          "fr": "Which belongs in the phrase “fare la ___” for washing yourself under running water?",
+          "fr": "fare la ___",
           "en": "doccia",
           "ex": "Vado a fare la doccia.",
           "exEn": "I'm going to take a shower.",
@@ -4902,7 +4928,8 @@
             "finestra",
             "camera"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Which belongs in the phrase “fare la ___” for washing yourself under running water?"
         }
       ]
     },
@@ -5048,7 +5075,7 @@
       "probes": [
         {
           "id": "colors-vocab.p1",
-          "fr": "Due sedie ___. (blue)",
+          "fr": "Due sedie ___.",
           "en": "blu",
           "ex": "Ho due sedie blu.",
           "exEn": "I have two blue chairs.",
@@ -5057,7 +5084,8 @@
             "rosse",
             "bianche"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Due sedie ___. (blue)"
         },
         {
           "id": "colors-vocab.p2",
@@ -5423,7 +5451,7 @@
             "una cintura"
           ],
           "mode": "recognition",
-          "ask": "Fa freddo al collo. What might you put on?"
+          "ask": "Fa freddo. Che cosa puoi mettere intorno al collo?"
         },
         {
           "id": "clothing-vocab.p2",
@@ -5625,7 +5653,7 @@
         },
         {
           "id": "weather-vocab.p3",
-          "fr": "Non riesco a vedere la strada: c’è ___. (fog)",
+          "fr": "Non riesco a vedere la strada: c’è ___.",
           "en": "la nebbia",
           "ex": "C’è la nebbia.",
           "exEn": "It's foggy.",
@@ -5634,7 +5662,8 @@
             "la luna",
             "il caldo"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Complete the Italian sentence. Non riesco a vedere la strada: c’è ___. (fog)"
         }
       ]
     },
@@ -6515,7 +6544,7 @@
       "probes": [
         {
           "id": "common-adjectives.p1",
-          "fr": "Choose the adjective meaning “containing nothing”: Il bicchiere è ___.",
+          "fr": "Il bicchiere è ___.",
           "en": "vuoto",
           "ex": "Il bicchiere è vuoto.",
           "exEn": "The glass is empty.",
@@ -6524,7 +6553,8 @@
             "pesante",
             "dolce"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Choose the adjective meaning “containing nothing”: Il bicchiere è ___."
         },
         {
           "id": "common-adjectives.p2",
@@ -6726,7 +6756,7 @@
         },
         {
           "id": "common-verbs.p3",
-          "fr": "Which verb completes “Voglio ___ il giornale” meaning “I want to read the newspaper”?",
+          "fr": "Voglio ___ il giornale",
           "en": "leggere",
           "ex": "Voglio leggere il giornale.",
           "exEn": "I want to read the newspaper.",
@@ -6735,7 +6765,8 @@
             "aprire",
             "comprare"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "Which verb completes “Voglio ___ il giornale” meaning “I want to read the newspaper”?"
         }
       ]
     },
@@ -7679,8 +7710,8 @@
         ],
         "contrast": [
           {
-            "fr": "Ho si scrive con acca.",
-            "en": "The spelling of ho includes H.",
+            "fr": "La prima lettera di «ho» è acca.",
+            "en": "The first letter of ho is H.",
             "note": "H contributes to the spelling without a sound here."
           }
         ],
@@ -7714,8 +7745,8 @@
           "fr": "acca",
           "en": "the letter H",
           "note": "H contributes to the spelling without a sound here.",
-          "ex": "Ho si scrive con acca.",
-          "exEn": "The spelling of ho includes H.",
+          "ex": "La prima lettera di «ho» è acca.",
+          "exEn": "The first letter of ho is H.",
           "blank": "acca",
           "alts": [],
           "testable": true
@@ -9457,7 +9488,7 @@
       "probes": [
         {
           "id": "tu-vs-lei.p1",
-          "fr": "At reception you address one guest as Lei. Complete “___ una prenotazione, signora?”",
+          "fr": "___ una prenotazione, signora?",
           "en": "Ha",
           "ex": "Ha una prenotazione, signora?",
           "exEn": "Do you have a reservation, ma'am?",
@@ -9466,11 +9497,12 @@
             "Avete",
             "Ho"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "At reception you address one guest as Lei. Complete “___ una prenotazione, signora?”"
         },
         {
           "id": "tu-vs-lei.p2",
-          "fr": "With a close friend you say “Come ___?”",
+          "fr": "Come ___?",
           "en": "stai",
           "ex": "Come stai, Anna?",
           "exEn": "How are you, Anna?",
@@ -9479,7 +9511,8 @@
             "stanno",
             "state"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "With a close friend you say “Come ___?”"
         },
         {
           "id": "tu-vs-lei.p3",
@@ -9639,7 +9672,7 @@
       "probes": [
         {
           "id": "passato-prossimo-participles.p1",
-          "fr": "For “Did you tell the truth?” choose the missing Italian: Hai ___ la verità?",
+          "fr": "Hai ___ la verità?",
           "en": "detto",
           "ex": "Hai detto la verità?",
           "exEn": "Did you tell the truth?",
@@ -9648,11 +9681,12 @@
             "fatto",
             "letto"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “Did you tell the truth?” choose the missing Italian: Hai ___ la verità?"
         },
         {
           "id": "passato-prossimo-participles.p2",
-          "fr": "For “They wrote a letter.” choose the missing Italian: Hanno ___ una lettera.",
+          "fr": "Hanno ___ una lettera.",
           "en": "scritto",
           "ex": "Hanno scritto una lettera.",
           "exEn": "They wrote a letter.",
@@ -9661,11 +9695,12 @@
             "scrivono",
             "scrivendo"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “They wrote a letter.” choose the missing Italian: Hanno ___ una lettera."
         },
         {
           "id": "passato-prossimo-participles.p3",
-          "fr": "For “Did you choose the seat?” choose the missing Italian: Hai ___ il posto?",
+          "fr": "Hai ___ il posto?",
           "en": "scelto",
           "ex": "Hai scelto il posto?",
           "exEn": "Did you choose the seat?",
@@ -9674,7 +9709,8 @@
             "scegliere",
             "scegli"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “Did you choose the seat?” choose the missing Italian: Hai ___ il posto?"
         }
       ]
     },
@@ -9820,7 +9856,7 @@
       "probes": [
         {
           "id": "auxiliary-choice.p1",
-          "fr": "For “Marta arrived before me.” choose the missing Italian: Marta ___ prima di me.",
+          "fr": "Marta ___ prima di me.",
           "en": "è arrivata",
           "ex": "Marta è arrivata prima di me.",
           "exEn": "Marta arrived before me.",
@@ -9829,11 +9865,12 @@
             "è arrivati",
             "sono arrivate"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “Marta arrived before me.” choose the missing Italian: Marta ___ prima di me."
         },
         {
           "id": "auxiliary-choice.p2",
-          "fr": "For “Marta walked for two hours.” choose the missing Italian: Marta ___ per due ore.",
+          "fr": "Marta ___ per due ore.",
           "en": "ha camminato",
           "ex": "Marta ha camminato per due ore.",
           "exEn": "Marta walked for two hours.",
@@ -9842,11 +9879,12 @@
             "sono camminati",
             "ha camminare"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “Marta walked for two hours.” choose the missing Italian: Marta ___ per due ore."
         },
         {
           "id": "auxiliary-choice.p3",
-          "fr": "For “The cook finished the work.” choose the missing Italian: Il cuoco ___ il lavoro.",
+          "fr": "Il cuoco ___ il lavoro.",
           "en": "ha finito",
           "ex": "Il cuoco ha finito il lavoro.",
           "exEn": "The cook finished the work.",
@@ -9855,7 +9893,8 @@
             "sono finiti",
             "ha finire"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “The cook finished the work.” choose the missing Italian: Il cuoco ___ il lavoro."
         }
       ]
     },
@@ -10001,7 +10040,7 @@
       "probes": [
         {
           "id": "reflexive-verbs.p1",
-          "fr": "For “I wake up early on Sundays.” choose the missing Italian: Io ___ presto la domenica.",
+          "fr": "Io ___ presto la domenica.",
           "en": "mi sveglio",
           "ex": "Io mi sveglio presto la domenica.",
           "exEn": "I wake up early on Sundays.",
@@ -10010,11 +10049,12 @@
             "si sveglia",
             "vi svegliate"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “I wake up early on Sundays.” choose the missing Italian: Io ___ presto la domenica."
         },
         {
           "id": "reflexive-verbs.p2",
-          "fr": "For “Sara got up late today.” choose the missing Italian: Oggi Sara ___ tardi.",
+          "fr": "Oggi Sara ___ tardi.",
           "en": "si è alzata",
           "ex": "Oggi Sara si è alzata tardi.",
           "exEn": "Sara got up late today.",
@@ -10023,11 +10063,12 @@
             "si è alzato",
             "ti sei alzata"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “Sara got up late today.” choose the missing Italian: Oggi Sara ___ tardi."
         },
         {
           "id": "reflexive-verbs.p3",
-          "fr": "For “The children fell asleep on the sofa.” choose the missing Italian: I bambini ___ sul divano.",
+          "fr": "I bambini ___ sul divano.",
           "en": "si sono addormentati",
           "ex": "I bambini si sono addormentati sul divano.",
           "exEn": "The children fell asleep on the sofa.",
@@ -10036,7 +10077,8 @@
             "ci siamo addormentati",
             "si è addormentato"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “The children fell asleep on the sofa.” choose the missing Italian: I bambini ___ sul divano."
         }
       ]
     },
@@ -10182,7 +10224,7 @@
       "probes": [
         {
           "id": "imperfetto.p1",
-          "fr": "For “As a child I used to play in this courtyard.” choose the missing Italian: Da piccolo ___ in questo cortile.",
+          "fr": "Da piccolo ___ in questo cortile.",
           "en": "giocavo",
           "ex": "Da piccolo giocavo in questo cortile.",
           "exEn": "As a child I used to play in this courtyard.",
@@ -10191,24 +10233,26 @@
             "giocavano",
             "giocate"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “As a child I used to play in this courtyard.” choose the missing Italian: Da piccolo ___ in questo cortile."
         },
         {
           "id": "imperfetto.p2",
-          "fr": "For “Every summer we used to go to the seaside.” choose the missing Italian: Ogni estate noi ___ al mare.",
+          "fr": "Ogni estate noi ___ al mare.",
           "en": "andavamo",
           "ex": "Ogni estate noi andavamo al mare.",
           "exEn": "Every summer we used to go to the seaside.",
           "options": [
             "andavano",
             "andavate",
-            "andavamo ieri una volta soltanto"
+            "andavo"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “Every summer we used to go to the seaside.” choose the missing Italian: Ogni estate noi ___ al mare."
         },
         {
           "id": "imperfetto.p3",
-          "fr": "For “When I went out, it was raining.” choose the missing Italian: Quando sono uscita, ___.",
+          "fr": "Quando sono uscita, ___.",
           "en": "pioveva",
           "ex": "Quando sono uscita, pioveva.",
           "exEn": "When I went out, it was raining.",
@@ -10217,7 +10261,8 @@
             "piovendo",
             "piovevano"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “When I went out, it was raining.” choose the missing Italian: Quando sono uscita, ___."
         }
       ]
     },
@@ -10363,7 +10408,7 @@
       "probes": [
         {
           "id": "present-for-future.p1",
-          "fr": "For “I'm leaving for Turin tomorrow.” choose the missing Italian: Domani ___ per Torino.",
+          "fr": "Domani ___ per Torino.",
           "en": "parto",
           "ex": "Domani parto per Torino.",
           "exEn": "I'm leaving for Turin tomorrow.",
@@ -10372,11 +10417,12 @@
             "partite",
             "partono"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “I'm leaving for Turin tomorrow.” choose the missing Italian: Domani ___ per Torino."
         },
         {
           "id": "present-for-future.p2",
-          "fr": "For “We're starting the course in two days.” choose the missing Italian: Fra due giorni ___ il corso.",
+          "fr": "Fra due giorni ___ il corso.",
           "en": "cominciamo",
           "ex": "Fra due giorni cominciamo il corso.",
           "exEn": "We're starting the course in two days.",
@@ -10385,7 +10431,8 @@
             "cominciano",
             "comincio"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “We're starting the course in two days.” choose the missing Italian: Fra due giorni ___ il corso."
         },
         {
           "id": "present-for-future.p3",
@@ -10545,7 +10592,7 @@
       "probes": [
         {
           "id": "futuro-semplice.p1",
-          "fr": "For “One day I'll live near the sea.” choose the missing Italian: Un giorno ___ vicino al mare.",
+          "fr": "Un giorno ___ vicino al mare.",
           "en": "abiterò",
           "ex": "Un giorno abiterò vicino al mare.",
           "exEn": "One day I'll live near the sea.",
@@ -10554,11 +10601,12 @@
             "abiteranno",
             "abiteremo"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “One day I'll live near the sea.” choose the missing Italian: Un giorno ___ vicino al mare."
         },
         {
           "id": "futuro-semplice.p2",
-          "fr": "For “My sister will come by train.” choose the missing Italian: Mia sorella ___ in treno.",
+          "fr": "Mia sorella ___ in treno.",
           "en": "verrà",
           "ex": "Mia sorella verrà in treno.",
           "exEn": "My sister will come by train.",
@@ -10567,11 +10615,12 @@
             "verrete",
             "verrai"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “My sister will come by train.” choose the missing Italian: Mia sorella ___ in treno."
         },
         {
           "id": "futuro-semplice.p3",
-          "fr": "For “They will want to know the price.” choose the missing Italian: Loro ___ sapere il prezzo.",
+          "fr": "Loro ___ sapere il prezzo.",
           "en": "vorranno",
           "ex": "Loro vorranno sapere il prezzo.",
           "exEn": "They will want to know the price.",
@@ -10580,7 +10629,1664 @@
             "vorrete",
             "vorrò"
           ],
-          "mode": "recognition"
+          "mode": "recognition",
+          "ask": "For “They will want to know the price.” choose the missing Italian: Loro ___ sapere il prezzo."
+        }
+      ]
+    },
+    {
+      "id": "stare-gerund-progressive",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use a present form of stare with a gerund to focus on an action in progress. Verbs in -are form -ando. Most verbs in -ere and -ire form -endo. A simple present often works too.",
+        "examples": [
+          {
+            "fr": "Sto tagliando il pane.",
+            "en": "I'm cutting the bread.",
+            "note": "Tagliare forms tagliando."
+          },
+          {
+            "fr": "I ragazzi stanno correndo nel parco.",
+            "en": "The boys are running in the park.",
+            "note": "Correre forms correndo."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ogni sabato corro nel parco.",
+            "en": "I run in the park every Saturday.",
+            "note": "A weekly habit takes the simple present here."
+          }
+        ],
+        "commonMistake": "Use the simple present with a habit such as working here every Monday. Reserve the progressive for what is unfolding at the time in question."
+      },
+      "items": [
+        {
+          "id": "stare-gerund-progressive.1",
+          "fr": "Sto tagliando il pane.",
+          "en": "I'm cutting the bread.",
+          "note": "Tagliare forms tagliando.",
+          "ex": "Sto tagliando il pane.",
+          "exEn": "I'm cutting the bread.",
+          "blank": "tagliando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.2",
+          "fr": "I ragazzi stanno correndo nel parco.",
+          "en": "The boys are running in the park.",
+          "note": "Correre forms correndo.",
+          "ex": "I ragazzi stanno correndo nel parco.",
+          "exEn": "The boys are running in the park.",
+          "blank": "correndo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.3",
+          "fr": "Ogni sabato corro nel parco.",
+          "en": "I run in the park every Saturday.",
+          "note": "A weekly habit takes the simple present here.",
+          "ex": "Ogni sabato corro nel parco.",
+          "exEn": "I run in the park every Saturday.",
+          "blank": "corro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.4",
+          "fr": "Cosa stai facendo in cucina?",
+          "en": "What are you doing in the kitchen?",
+          "note": "Fare has the gerund facendo.",
+          "ex": "Cosa stai facendo in cucina?",
+          "exEn": "What are you doing in the kitchen?",
+          "blank": "facendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.5",
+          "fr": "Stiamo uscendo adesso.",
+          "en": "We're going out now.",
+          "note": "Use uscendo after stiamo.",
+          "ex": "Stiamo uscendo adesso.",
+          "exEn": "We're going out now.",
+          "blank": "uscendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.6",
+          "fr": "Il bambino sta dormendo ancora.",
+          "en": "The child is still sleeping.",
+          "note": "Dormire forms dormendo.",
+          "ex": "Il bambino sta dormendo ancora.",
+          "exEn": "The child is still sleeping.",
+          "blank": "dormendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.7",
+          "fr": "State aspettando il tram?",
+          "en": "Are you all waiting for the tram?",
+          "note": "State matches voi.",
+          "ex": "State aspettando il tram?",
+          "exEn": "Are you all waiting for the tram?",
+          "blank": "aspettando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.8",
+          "fr": "Che cosa stanno dicendo?",
+          "en": "What are they saying?",
+          "note": "Dire has the gerund dicendo.",
+          "ex": "Che cosa stanno dicendo?",
+          "exEn": "What are they saying?",
+          "blank": "dicendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.9",
+          "fr": "Sta bevendo un bicchiere d’acqua.",
+          "en": "She's drinking a glass of water.",
+          "note": "Bere has the gerund bevendo.",
+          "ex": "Sta bevendo un bicchiere d’acqua.",
+          "exEn": "She's drinking a glass of water.",
+          "blank": "bevendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-gerund-progressive.10",
+          "fr": "Adesso sto scrivendo il tuo indirizzo.",
+          "en": "I'm writing down your address now.",
+          "note": "Sto locates the action in progress.",
+          "ex": "Adesso sto scrivendo il tuo indirizzo.",
+          "exEn": "I'm writing down your address now.",
+          "blank": "sto scrivendo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "stare-gerund-progressive.p1",
+          "fr": "Sto ___ il pane.",
+          "en": "tagliando",
+          "ex": "Sto tagliando il pane.",
+          "exEn": "I'm cutting the bread.",
+          "options": [
+            "tagliare",
+            "tagliato",
+            "taglia"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'm cutting the bread.” choose the missing Italian: Sto ___ il pane."
+        },
+        {
+          "id": "stare-gerund-progressive.p2",
+          "fr": "Cosa stai ___ in cucina?",
+          "en": "facendo",
+          "ex": "Cosa stai facendo in cucina?",
+          "exEn": "What are you doing in the kitchen?",
+          "options": [
+            "fatto",
+            "fare",
+            "fai"
+          ],
+          "mode": "recognition",
+          "ask": "For “What are you doing in the kitchen?” choose the missing Italian: Cosa stai ___ in cucina?"
+        },
+        {
+          "id": "stare-gerund-progressive.p3",
+          "fr": "Che cosa stanno ___?",
+          "en": "dicendo",
+          "ex": "Che cosa stanno dicendo?",
+          "exEn": "What are they saying?",
+          "options": [
+            "detto",
+            "dicono",
+            "dire"
+          ],
+          "mode": "recognition",
+          "ask": "For “What are they saying?” choose the missing Italian: Che cosa stanno ___?"
+        }
+      ]
+    },
+    {
+      "id": "stare-per-and-appena",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use stare per plus an infinitive when something is about to happen. For an event that has just finished, put appena with the passato prossimo, usually between auxiliary and participle.",
+        "examples": [
+          {
+            "fr": "Il treno sta per partire.",
+            "en": "The train is about to leave.",
+            "note": "The departure is imminent."
+          },
+          {
+            "fr": "Il treno è appena partito.",
+            "en": "The train has just left.",
+            "note": "The departure is over."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ho appena finito la minestra.",
+            "en": "I've just finished my soup.",
+            "note": "Appena sits between ho and finito."
+          }
+        ],
+        "commonMistake": "Sta per partire means the departure is still ahead. È appena partito means the departure has already happened."
+      },
+      "items": [
+        {
+          "id": "stare-per-and-appena.1",
+          "fr": "Il treno sta per partire.",
+          "en": "The train is about to leave.",
+          "note": "The departure is imminent.",
+          "ex": "Il treno sta per partire.",
+          "exEn": "The train is about to leave.",
+          "blank": "sta per partire",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.2",
+          "fr": "Il treno è appena partito.",
+          "en": "The train has just left.",
+          "note": "The departure is over.",
+          "ex": "Il treno è appena partito.",
+          "exEn": "The train has just left.",
+          "blank": "è appena partito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.3",
+          "fr": "Ho appena finito la minestra.",
+          "en": "I've just finished my soup.",
+          "note": "Appena sits between ho and finito.",
+          "ex": "Ho appena finito la minestra.",
+          "exEn": "I've just finished my soup.",
+          "blank": "appena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.4",
+          "fr": "Stiamo per entrare in sala.",
+          "en": "We're about to go into the hall.",
+          "note": "Per introduces an infinitive.",
+          "ex": "Stiamo per entrare in sala.",
+          "exEn": "We're about to go into the hall.",
+          "blank": "per entrare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.5",
+          "fr": "Lia è appena uscita dalla banca.",
+          "en": "Lia has just come out of the bank.",
+          "note": "Uscire uses essere in the completed event.",
+          "ex": "Lia è appena uscita dalla banca.",
+          "exEn": "Lia has just come out of the bank.",
+          "blank": "è appena uscita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.6",
+          "fr": "State per chiudere il negozio?",
+          "en": "Are you about to close the shop?",
+          "note": "The shop is still open now.",
+          "ex": "State per chiudere il negozio?",
+          "exEn": "Are you about to close the shop?",
+          "blank": "per chiudere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.7",
+          "fr": "Ho appena ricevuto la tua foto.",
+          "en": "I've just received your photo.",
+          "note": "Ricevere takes avere.",
+          "ex": "Ho appena ricevuto la tua foto.",
+          "exEn": "I've just received your photo.",
+          "blank": "appena ricevuto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.8",
+          "fr": "Il film sta per cominciare.",
+          "en": "The film is about to start.",
+          "note": "The first scene has yet to begin.",
+          "ex": "Il film sta per cominciare.",
+          "exEn": "The film is about to start.",
+          "blank": "sta per cominciare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.9",
+          "fr": "Gli ospiti sono appena arrivati.",
+          "en": "The guests have just arrived.",
+          "note": "Arrivati agrees with gli ospiti.",
+          "ex": "Gli ospiti sono appena arrivati.",
+          "exEn": "The guests have just arrived.",
+          "blank": "sono appena arrivati",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stare-per-and-appena.10",
+          "fr": "Stavo per chiamarti quando sei entrata.",
+          "en": "I was about to call you when you came in.",
+          "note": "Stavo places the imminent call in past time.",
+          "ex": "Stavo per chiamarti quando sei entrata.",
+          "exEn": "I was about to call you when you came in.",
+          "blank": "per chiamarti",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "stare-per-and-appena.p1",
+          "fr": "Il treno ___.",
+          "en": "sta per partire",
+          "ex": "Il treno sta per partire.",
+          "exEn": "The train is about to leave.",
+          "options": [
+            "è appena partito",
+            "partiva ogni giorno",
+            "parte sempre"
+          ],
+          "mode": "recognition",
+          "ask": "For “The train is about to leave.” choose the missing Italian: Il treno ___."
+        },
+        {
+          "id": "stare-per-and-appena.p2",
+          "fr": "Il treno ___.",
+          "en": "è appena partito",
+          "ex": "Il treno è appena partito.",
+          "exEn": "The train has just left.",
+          "options": [
+            "sta per partire",
+            "partirà domani",
+            "deve ancora partire"
+          ],
+          "mode": "recognition",
+          "ask": "For “The train has just left.” choose the missing Italian: Il treno ___."
+        },
+        {
+          "id": "stare-per-and-appena.p3",
+          "fr": "Gli ospiti ___.",
+          "en": "sono appena arrivati",
+          "ex": "Gli ospiti sono appena arrivati.",
+          "exEn": "The guests have just arrived.",
+          "options": [
+            "stanno per arrivare",
+            "arriveranno domani",
+            "arrivano sempre tardi"
+          ],
+          "mode": "recognition",
+          "ask": "For “The guests have just arrived.” choose the missing Italian: Gli ospiti ___."
+        }
+      ]
+    },
+    {
+      "id": "direct-object-pronouns",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use lo, la, li or le for a direct object already mentioned. Put the pronoun before a finite verb or attach it to the infinitive, dropping its final -e. Lo can also stand for an entire idea.",
+        "examples": [
+          {
+            "fr": "Il pane? Lo prendo io.",
+            "en": "The bread? I'll get it.",
+            "note": "Lo stands for masculine singular pane."
+          },
+          {
+            "fr": "Hai le lettere? Le porto in ufficio.",
+            "en": "Do you have the letters? I'm taking them to the office.",
+            "note": "Le replaces feminine plural lettere."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dov’è la borsa? Non riesco a trovarla.",
+            "en": "Where's the bag? I can't find it.",
+            "note": "La attaches to trovare."
+          }
+        ],
+        "commonMistake": "Match the pronoun to the object. For i quaderni use li even when the person holding the notebooks is a woman."
+      },
+      "items": [
+        {
+          "id": "direct-object-pronouns.1",
+          "fr": "Il pane? Lo prendo io.",
+          "en": "The bread? I'll get it.",
+          "note": "Lo stands for masculine singular pane.",
+          "ex": "Il pane? Lo prendo io.",
+          "exEn": "The bread? I'll get it.",
+          "blank": "Lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.2",
+          "fr": "Hai le lettere? Le porto in ufficio.",
+          "en": "Do you have the letters? I'm taking them to the office.",
+          "note": "Le replaces feminine plural lettere.",
+          "ex": "Hai le lettere? Le porto in ufficio.",
+          "exEn": "Do you have the letters? I'm taking them to the office.",
+          "blank": "Le porto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.3",
+          "fr": "Dov’è la borsa? Non riesco a trovarla.",
+          "en": "Where's the bag? I can't find it.",
+          "note": "La attaches to trovare.",
+          "ex": "Dov’è la borsa? Non riesco a trovarla.",
+          "exEn": "Where's the bag? I can't find it.",
+          "blank": "trovarla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.4",
+          "fr": "Hai i guanti? Li metto subito.",
+          "en": "Do you have the gloves? I'll put them on immediately.",
+          "note": "Li refers to i guanti.",
+          "ex": "Hai i guanti? Li metto subito.",
+          "exEn": "Do you have the gloves? I'll put them on immediately.",
+          "blank": "Li",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.5",
+          "fr": "È vero? Non lo so.",
+          "en": "Is it true? I don't know.",
+          "note": "Lo replaces a whole piece of information.",
+          "ex": "È vero? Non lo so.",
+          "exEn": "Is it true? I don't know.",
+          "blank": "lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.6",
+          "fr": "Questa foto è bella. Posso vederla?",
+          "en": "This photo is lovely. May I see it?",
+          "note": "Vedere loses its final -e before la.",
+          "ex": "Questa foto è bella. Posso vederla?",
+          "exEn": "This photo is lovely. May I see it?",
+          "blank": "vederla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.7",
+          "fr": "Mamma, mi senti da lì?",
+          "en": "Mum, can you hear me from there?",
+          "note": "Mi is the direct object of senti.",
+          "ex": "Mamma, mi senti da lì?",
+          "exEn": "Mum, can you hear me from there?",
+          "blank": "mi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.8",
+          "fr": "Leo, ti vedo dalla finestra.",
+          "en": "Leo, I can see you from the window.",
+          "note": "Ti is a direct object here.",
+          "ex": "Leo, ti vedo dalla finestra.",
+          "exEn": "Leo, I can see you from the window.",
+          "blank": "ti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.9",
+          "fr": "I nostri amici ci aspettano fuori.",
+          "en": "Our friends are waiting for us outside.",
+          "note": "Aspettare takes a direct object.",
+          "ex": "I nostri amici ci aspettano fuori.",
+          "exEn": "Our friends are waiting for us outside.",
+          "blank": "ci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "direct-object-pronouns.10",
+          "fr": "Ho trovato i libri. Vuoi leggerli?",
+          "en": "I found the books. Do you want to read them?",
+          "note": "Li attaches to leggere.",
+          "ex": "Ho trovato i libri. Vuoi leggerli?",
+          "exEn": "I found the books. Do you want to read them?",
+          "blank": "leggerli",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "direct-object-pronouns.p1",
+          "fr": "Il pane? ___ prendo io.",
+          "en": "Lo",
+          "ex": "Il pane? Lo prendo io.",
+          "exEn": "The bread? I'll get it.",
+          "options": [
+            "La",
+            "Li",
+            "Le"
+          ],
+          "mode": "recognition",
+          "ask": "For “The bread? I'll get it.” choose the missing Italian: Il pane? ___ prendo io."
+        },
+        {
+          "id": "direct-object-pronouns.p2",
+          "fr": "Dov’è la borsa? Non riesco a ___.",
+          "en": "trovarla",
+          "ex": "Dov’è la borsa? Non riesco a trovarla.",
+          "exEn": "Where's the bag? I can't find it.",
+          "options": [
+            "trovarlo",
+            "trovarle",
+            "trovarli"
+          ],
+          "mode": "recognition",
+          "ask": "For “Where's the bag? I can't find it.” choose the missing Italian: Dov’è la borsa? Non riesco a ___."
+        },
+        {
+          "id": "direct-object-pronouns.p3",
+          "fr": "Ho trovato i libri. Vuoi ___?",
+          "en": "leggerli",
+          "ex": "Ho trovato i libri. Vuoi leggerli?",
+          "exEn": "I found the books. Do you want to read them?",
+          "options": [
+            "leggerla",
+            "leggerlo",
+            "leggerle"
+          ],
+          "mode": "recognition",
+          "ask": "For “I found the books. Do you want to read them?” choose the missing Italian: Ho trovato i libri. Vuoi ___?"
+        }
+      ]
+    },
+    {
+      "id": "indirect-object-pronouns",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use an indirect pronoun for the recipient of giving, writing or saying something. Gli means to him, le means to her, and formal Le means to you. After a preposition use a stressed form such as me or lei.",
+        "examples": [
+          {
+            "fr": "A Paolo gli piace cucinare.",
+            "en": "Paolo likes cooking.",
+            "note": "The repeated recipient is common in conversation."
+          },
+          {
+            "fr": "A Lia piace il libro. Le mando una copia.",
+            "en": "Lia likes the book. I'll send her a copy.",
+            "note": "Le means to her."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Signora, Le scrivo domani mattina.",
+            "en": "Madam, I'll write to you tomorrow morning.",
+            "note": "Formal Le addresses one person."
+          }
+        ],
+        "commonMistake": "A recipient differs from a direct object. Le scrivo means I write to her, while la vedo means I see her."
+      },
+      "items": [
+        {
+          "id": "indirect-object-pronouns.1",
+          "fr": "A Paolo gli piace cucinare.",
+          "en": "Paolo likes cooking.",
+          "note": "The repeated recipient is common in conversation.",
+          "ex": "A Paolo gli piace cucinare.",
+          "exEn": "Paolo likes cooking.",
+          "blank": "gli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.2",
+          "fr": "A Lia piace il libro. Le mando una copia.",
+          "en": "Lia likes the book. I'll send her a copy.",
+          "note": "Le means to her.",
+          "ex": "A Lia piace il libro. Le mando una copia.",
+          "exEn": "Lia likes the book. I'll send her a copy.",
+          "blank": "Le",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.3",
+          "fr": "Signora, Le scrivo domani mattina.",
+          "en": "Madam, I'll write to you tomorrow morning.",
+          "note": "Formal Le addresses one person.",
+          "ex": "Signora, Le scrivo domani mattina.",
+          "exEn": "Madam, I'll write to you tomorrow morning.",
+          "blank": "Le",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.4",
+          "fr": "Luca aspetta notizie. Gli scrivi tu?",
+          "en": "Luca is waiting for news. Will you write to him?",
+          "note": "Gli points back to Luca.",
+          "ex": "Luca aspetta notizie. Gli scrivi tu?",
+          "exEn": "Luca is waiting for news. Will you write to him?",
+          "blank": "Gli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.5",
+          "fr": "La vicina mi porta la spesa.",
+          "en": "The neighbour brings me the groceries.",
+          "note": "Mi is the recipient.",
+          "ex": "La vicina mi porta la spesa.",
+          "exEn": "The neighbour brings me the groceries.",
+          "blank": "mi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.6",
+          "fr": "Leo, ti devo due euro.",
+          "en": "Leo, I owe you two euros.",
+          "note": "Ti names the person owed the money.",
+          "ex": "Leo, ti devo due euro.",
+          "exEn": "Leo, I owe you two euros.",
+          "blank": "ti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.7",
+          "fr": "La guida ci mostra il ponte.",
+          "en": "The guide shows us the bridge.",
+          "note": "Ci is the recipient of the explanation.",
+          "ex": "La guida ci mostra il ponte.",
+          "exEn": "The guide shows us the bridge.",
+          "blank": "ci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.8",
+          "fr": "Ragazzi, vi racconto una storia.",
+          "en": "Everyone, I'll tell you a story.",
+          "note": "Vi addresses several listeners.",
+          "ex": "Ragazzi, vi racconto una storia.",
+          "exEn": "Everyone, I'll tell you a story.",
+          "blank": "vi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.9",
+          "fr": "Per lei ho un regalo.",
+          "en": "I have a present for her.",
+          "note": "After per use the stressed form.",
+          "ex": "Per lei ho un regalo.",
+          "exEn": "I have a present for her.",
+          "blank": "lei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indirect-object-pronouns.10",
+          "fr": "I nonni aspettano una risposta. Gli telefono stasera.",
+          "en": "The grandparents are waiting for an answer. I'll phone them tonight.",
+          "note": "Gli commonly means to them in everyday usage.",
+          "ex": "I nonni aspettano una risposta. Gli telefono stasera.",
+          "exEn": "The grandparents are waiting for an answer. I'll phone them tonight.",
+          "blank": "Gli",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "indirect-object-pronouns.p1",
+          "fr": "A Lia piace il libro. ___ mando una copia.",
+          "en": "Le",
+          "ex": "A Lia piace il libro. Le mando una copia.",
+          "exEn": "Lia likes the book. I'll send her a copy.",
+          "options": [
+            "Gli",
+            "Ci",
+            "Vi"
+          ],
+          "mode": "recognition",
+          "ask": "For “Lia likes the book. I'll send her a copy.” choose the missing Italian: A Lia piace il libro. ___ mando una copia."
+        },
+        {
+          "id": "indirect-object-pronouns.p2",
+          "fr": "Luca aspetta notizie. ___ scrivi tu?",
+          "en": "Gli",
+          "ex": "Luca aspetta notizie. Gli scrivi tu?",
+          "exEn": "Luca is waiting for news. Will you write to him?",
+          "options": [
+            "Le",
+            "Mi",
+            "Ci"
+          ],
+          "mode": "recognition",
+          "ask": "For “Luca is waiting for news. Will you write to him?” choose the missing Italian: Luca aspetta notizie. ___ scrivi tu?"
+        },
+        {
+          "id": "indirect-object-pronouns.p3",
+          "fr": "Per ___ ho un regalo.",
+          "en": "lei",
+          "ex": "Per lei ho un regalo.",
+          "exEn": "I have a present for her.",
+          "options": [
+            "le",
+            "gli",
+            "si"
+          ],
+          "mode": "recognition",
+          "ask": "For “I have a present for her.” choose the missing Italian: Per ___ ho un regalo."
+        }
+      ]
+    },
+    {
+      "id": "object-pronoun-agreement",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When a third-person direct object pronoun comes before avere and a past participle, make the participle match that object. The elided l’ can mean either lo or la. The ending of the participle helps identify which.",
+        "examples": [
+          {
+            "fr": "La camicia? L’ho lavata ieri.",
+            "en": "The shirt? I washed it yesterday.",
+            "note": "L’ means la and lavata ends in -a."
+          },
+          {
+            "fr": "I piatti? Li ho lavati tutti.",
+            "en": "The dishes? I washed them all.",
+            "note": "Li requires -i."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ho lavato le tazze a mano.",
+            "en": "I washed the cups by hand.",
+            "note": "With an object noun following, the basic participle stays lavato."
+          }
+        ],
+        "commonMistake": "Look back to the object, even with a different subject. In Carlo le ha comprate, comprate agrees with the feminine plural things bought."
+      },
+      "items": [
+        {
+          "id": "object-pronoun-agreement.1",
+          "fr": "La camicia? L’ho lavata ieri.",
+          "en": "The shirt? I washed it yesterday.",
+          "note": "L’ means la and lavata ends in -a.",
+          "ex": "La camicia? L’ho lavata ieri.",
+          "exEn": "The shirt? I washed it yesterday.",
+          "blank": "lavata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.2",
+          "fr": "I piatti? Li ho lavati tutti.",
+          "en": "The dishes? I washed them all.",
+          "note": "Li requires -i.",
+          "ex": "I piatti? Li ho lavati tutti.",
+          "exEn": "The dishes? I washed them all.",
+          "blank": "lavati",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.3",
+          "fr": "Ho lavato le tazze a mano.",
+          "en": "I washed the cups by hand.",
+          "note": "With an object noun following, the basic participle stays lavato.",
+          "ex": "Ho lavato le tazze a mano.",
+          "exEn": "I washed the cups by hand.",
+          "blank": "lavato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.4",
+          "fr": "Le mele? Le abbiamo comprate al mercato.",
+          "en": "The apples? We bought them at the market.",
+          "note": "Le requires feminine plural -e.",
+          "ex": "Le mele? Le abbiamo comprate al mercato.",
+          "exEn": "The apples? We bought them at the market.",
+          "blank": "comprate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.5",
+          "fr": "Il biglietto? L’hai preso tu?",
+          "en": "The ticket? Did you take it?",
+          "note": "L’ stands for il biglietto.",
+          "ex": "Il biglietto? L’hai preso tu?",
+          "exEn": "The ticket? Did you take it?",
+          "blank": "preso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.6",
+          "fr": "La porta? L’ha chiusa Anna.",
+          "en": "The door? Anna closed it.",
+          "note": "Porta determines the -a ending.",
+          "ex": "La porta? L’ha chiusa Anna.",
+          "exEn": "The door? Anna closed it.",
+          "blank": "chiusa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.7",
+          "fr": "I film? Li avete visti entrambi?",
+          "en": "The films? Have you seen both of them?",
+          "note": "Visti agrees with films.",
+          "ex": "I film? Li avete visti entrambi?",
+          "exEn": "The films? Have you seen both of them?",
+          "blank": "visti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.8",
+          "fr": "Le pagine? Le ho lette ieri sera.",
+          "en": "The pages? I read them last night.",
+          "note": "Lette is feminine plural.",
+          "ex": "Le pagine? Le ho lette ieri sera.",
+          "exEn": "The pages? I read them last night.",
+          "blank": "lette",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.9",
+          "fr": "Il pacco? L’hanno aperto in ufficio.",
+          "en": "The parcel? They opened it at the office.",
+          "note": "The object is masculine singular.",
+          "ex": "Il pacco? L’hanno aperto in ufficio.",
+          "exEn": "The parcel? They opened it at the office.",
+          "blank": "aperto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "object-pronoun-agreement.10",
+          "fr": "Le chiavi? Le hai messe qui?",
+          "en": "The keys? Did you put them here?",
+          "note": "Messe agrees with le chiavi.",
+          "ex": "Le chiavi? Le hai messe qui?",
+          "exEn": "The keys? Did you put them here?",
+          "blank": "messe",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "object-pronoun-agreement.p1",
+          "fr": "La camicia? L’ho ___ ieri.",
+          "en": "lavata",
+          "ex": "La camicia? L’ho lavata ieri.",
+          "exEn": "The shirt? I washed it yesterday.",
+          "options": [
+            "lavato",
+            "lavati",
+            "lavate"
+          ],
+          "mode": "recognition",
+          "ask": "For “The shirt? I washed it yesterday.” choose the missing Italian: La camicia? L’ho ___ ieri."
+        },
+        {
+          "id": "object-pronoun-agreement.p2",
+          "fr": "I piatti? Li ho ___ tutti.",
+          "en": "lavati",
+          "ex": "I piatti? Li ho lavati tutti.",
+          "exEn": "The dishes? I washed them all.",
+          "options": [
+            "lavato",
+            "lavata",
+            "lavate"
+          ],
+          "mode": "recognition",
+          "ask": "For “The dishes? I washed them all.” choose the missing Italian: I piatti? Li ho ___ tutti."
+        },
+        {
+          "id": "object-pronoun-agreement.p3",
+          "fr": "Le pagine? Le ho ___ ieri sera.",
+          "en": "lette",
+          "ex": "Le pagine? Le ho lette ieri sera.",
+          "exEn": "The pages? I read them last night.",
+          "options": [
+            "letto",
+            "letta",
+            "letti"
+          ],
+          "mode": "recognition",
+          "ask": "For “The pages? I read them last night.” choose the missing Italian: Le pagine? Le ho ___ ieri sera."
+        }
+      ]
+    },
+    {
+      "id": "negative-concord",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Put non before the verb when niente, nessuno, mai or più follows it in a negative statement. When nessuno or niente opens the sentence as its subject, leave out non.",
+        "examples": [
+          {
+            "fr": "Non ho trovato niente nel cassetto.",
+            "en": "I found nothing in the drawer.",
+            "note": "Non and niente work together."
+          },
+          {
+            "fr": "Nessuno ha risposto al telefono.",
+            "en": "Nobody answered the phone.",
+            "note": "A negative subject before the verb needs no non."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Non ho chiamato nessuno stamattina.",
+            "en": "I didn't call anyone this morning.",
+            "note": "Nessuno follows the verb."
+          }
+        ],
+        "commonMistake": "Two negative words can express a single negative meaning. Non ho visto nessuno means I saw nobody."
+      },
+      "items": [
+        {
+          "id": "negative-concord.1",
+          "fr": "Non ho trovato niente nel cassetto.",
+          "en": "I found nothing in the drawer.",
+          "note": "Non and niente work together.",
+          "ex": "Non ho trovato niente nel cassetto.",
+          "exEn": "I found nothing in the drawer.",
+          "blank": "niente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.2",
+          "fr": "Nessuno ha risposto al telefono.",
+          "en": "Nobody answered the phone.",
+          "note": "A negative subject before the verb needs no non.",
+          "ex": "Nessuno ha risposto al telefono.",
+          "exEn": "Nobody answered the phone.",
+          "blank": "Nessuno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.3",
+          "fr": "Non ho chiamato nessuno stamattina.",
+          "en": "I didn't call anyone this morning.",
+          "note": "Nessuno follows the verb.",
+          "ex": "Non ho chiamato nessuno stamattina.",
+          "exEn": "I didn't call anyone this morning.",
+          "blank": "nessuno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.4",
+          "fr": "Non bevo mai caffè la sera.",
+          "en": "I never drink coffee in the evening.",
+          "note": "Non ... mai means never.",
+          "ex": "Non bevo mai caffè la sera.",
+          "exEn": "I never drink coffee in the evening.",
+          "blank": "mai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.5",
+          "fr": "Non abitiamo più in centro.",
+          "en": "We no longer live in the centre.",
+          "note": "Non ... più marks a change.",
+          "ex": "Non abitiamo più in centro.",
+          "exEn": "We no longer live in the centre.",
+          "blank": "più",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.6",
+          "fr": "Non ho neanche una penna.",
+          "en": "I don't even have a pen.",
+          "note": "Neanche means not even here.",
+          "ex": "Non ho neanche una penna.",
+          "exEn": "I don't even have a pen.",
+          "blank": "neanche",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.7",
+          "fr": "Niente è cambiato in questa stanza.",
+          "en": "Nothing has changed in this room.",
+          "note": "Niente is the subject before è.",
+          "ex": "Niente è cambiato in questa stanza.",
+          "exEn": "Nothing has changed in this room.",
+          "blank": "Niente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.8",
+          "fr": "Non viene nessuna amica stasera.",
+          "en": "No female friend is coming tonight.",
+          "note": "Nessuna agrees with amica.",
+          "ex": "Non viene nessuna amica stasera.",
+          "exEn": "No female friend is coming tonight.",
+          "blank": "nessuna",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.9",
+          "fr": "Non sento nulla da qui.",
+          "en": "I can't hear anything from here.",
+          "note": "Nulla can replace niente.",
+          "ex": "Non sento nulla da qui.",
+          "exEn": "I can't hear anything from here.",
+          "blank": "nulla",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-concord.10",
+          "fr": "Non ci siamo mai incontrati prima.",
+          "en": "We have never met before.",
+          "note": "Mai falls between auxiliary and participle.",
+          "ex": "Non ci siamo mai incontrati prima.",
+          "exEn": "We have never met before.",
+          "blank": "mai",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "negative-concord.p1",
+          "fr": "___ ha risposto al telefono.",
+          "en": "Nessuno",
+          "ex": "Nessuno ha risposto al telefono.",
+          "exEn": "Nobody answered the phone.",
+          "options": [
+            "Qualcuno",
+            "Ognuno",
+            "Chiunque"
+          ],
+          "mode": "recognition",
+          "ask": "For “Nobody answered the phone.” choose the missing Italian: ___ ha risposto al telefono."
+        },
+        {
+          "id": "negative-concord.p2",
+          "fr": "Non bevo ___ caffè la sera.",
+          "en": "mai",
+          "ex": "Non bevo mai caffè la sera.",
+          "exEn": "I never drink coffee in the evening.",
+          "options": [
+            "ancora",
+            "sempre",
+            "subito"
+          ],
+          "mode": "recognition",
+          "ask": "For “I never drink coffee in the evening.” choose the missing Italian: Non bevo ___ caffè la sera."
+        },
+        {
+          "id": "negative-concord.p3",
+          "fr": "Non abitiamo ___ in centro.",
+          "en": "più",
+          "ex": "Non abitiamo più in centro.",
+          "exEn": "We no longer live in the centre.",
+          "options": [
+            "mai",
+            "oggi",
+            "spesso"
+          ],
+          "mode": "recognition",
+          "ask": "For “We no longer live in the centre.” choose the missing Italian: Non abitiamo ___ in centro."
+        }
+      ]
+    },
+    {
+      "id": "imperative-informal",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use the informal imperative to give directions or make suggestions to someone you call tu, to a group using voi, or to yourself and others using noi. With negative tu commands use non plus the infinitive.",
+        "examples": [
+          {
+            "fr": "Leo, apri la finestra!",
+            "en": "Leo, open the window!",
+            "note": "Apri is a tu command."
+          },
+          {
+            "fr": "Ragazzi, aprite i quaderni.",
+            "en": "Everyone, open your notebooks.",
+            "note": "Aprite addresses several people."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Anna, non aprire quella scatola.",
+            "en": "Anna, don't open that box.",
+            "note": "A negative tu command uses the infinitive."
+          }
+        ],
+        "commonMistake": "For a friend use ascolta, but say non ascoltare for a negative instruction. Familiar chunks such as dimmi have an attached pronoun."
+      },
+      "items": [
+        {
+          "id": "imperative-informal.1",
+          "fr": "Leo, apri la finestra!",
+          "en": "Leo, open the window!",
+          "note": "Apri is a tu command.",
+          "ex": "Leo, apri la finestra!",
+          "exEn": "Leo, open the window!",
+          "blank": "apri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.2",
+          "fr": "Ragazzi, aprite i quaderni.",
+          "en": "Everyone, open your notebooks.",
+          "note": "Aprite addresses several people.",
+          "ex": "Ragazzi, aprite i quaderni.",
+          "exEn": "Everyone, open your notebooks.",
+          "blank": "aprite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.3",
+          "fr": "Anna, non aprire quella scatola.",
+          "en": "Anna, don't open that box.",
+          "note": "A negative tu command uses the infinitive.",
+          "ex": "Anna, non aprire quella scatola.",
+          "exEn": "Anna, don't open that box.",
+          "blank": "aprire",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.4",
+          "fr": "Andiamo a piedi, dai!",
+          "en": "Let's go on foot, come on!",
+          "note": "Noi includes the speaker.",
+          "ex": "Andiamo a piedi, dai!",
+          "exEn": "Let's go on foot, come on!",
+          "blank": "Andiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.5",
+          "fr": "Dimmi il tuo nome, per favore.",
+          "en": "Tell me your name, please.",
+          "note": "Di’ with mi gives dimmi.",
+          "ex": "Dimmi il tuo nome, per favore.",
+          "exEn": "Tell me your name, please.",
+          "blank": "Dimmi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.6",
+          "fr": "Dammi un minuto e arrivo.",
+          "en": "Give me a minute and I'll be there.",
+          "note": "Da’ with mi gives dammi.",
+          "ex": "Dammi un minuto e arrivo.",
+          "exEn": "Give me a minute and I'll be there.",
+          "blank": "Dammi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.7",
+          "fr": "Fammi vedere la foto, Leo.",
+          "en": "Let me see the photo, Leo.",
+          "note": "Fa’ with mi gives fammi.",
+          "ex": "Fammi vedere la foto, Leo.",
+          "exEn": "Let me see the photo, Leo.",
+          "blank": "Fammi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.8",
+          "fr": "Scusami per il ritardo, Sara.",
+          "en": "Forgive me for being late, Sara.",
+          "note": "Mi attaches to scusa.",
+          "ex": "Scusami per il ritardo, Sara.",
+          "exEn": "Forgive me for being late, Sara.",
+          "blank": "Scusami",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.9",
+          "fr": "Luca, alzati dal divano.",
+          "en": "Luca, get up from the sofa.",
+          "note": "The reflexive pronoun follows the positive command.",
+          "ex": "Luca, alzati dal divano.",
+          "exEn": "Luca, get up from the sofa.",
+          "blank": "alzati",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-informal.10",
+          "fr": "Vieni con noi, Anna!",
+          "en": "Come with us, Anna!",
+          "note": "Vieni is the familiar singular invitation.",
+          "ex": "Vieni con noi, Anna!",
+          "exEn": "Come with us, Anna!",
+          "blank": "Vieni",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperative-informal.p1",
+          "fr": "Ragazzi, ___ i quaderni.",
+          "en": "aprite",
+          "ex": "Ragazzi, aprite i quaderni.",
+          "exEn": "Everyone, open your notebooks.",
+          "options": [
+            "apri",
+            "apra",
+            "apriamo"
+          ],
+          "mode": "recognition",
+          "ask": "For “Everyone, open your notebooks.” choose the missing Italian: Ragazzi, ___ i quaderni."
+        },
+        {
+          "id": "imperative-informal.p2",
+          "fr": "Anna, non ___ quella scatola.",
+          "en": "aprire",
+          "ex": "Anna, non aprire quella scatola.",
+          "exEn": "Anna, don't open that box.",
+          "options": [
+            "apri",
+            "aprite",
+            "apriamo"
+          ],
+          "mode": "recognition",
+          "ask": "For “Anna, don't open that box.” choose the missing Italian: Anna, non ___ quella scatola."
+        },
+        {
+          "id": "imperative-informal.p3",
+          "fr": "___ il tuo nome, per favore.",
+          "en": "Dimmi",
+          "ex": "Dimmi il tuo nome, per favore.",
+          "exEn": "Tell me your name, please.",
+          "options": [
+            "Dille",
+            "Digli",
+            "Diteci"
+          ],
+          "mode": "recognition",
+          "ask": "For “Tell me your name, please.” choose the missing Italian: ___ il tuo nome, per favore."
+        }
+      ]
+    },
+    {
+      "id": "imperative-formal-lei",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "With one person addressed as Lei, common directions use forms such as entri, prenda and venga. In a formal command, put any object pronoun before the verb, as in mi dica.",
+        "examples": [
+          {
+            "fr": "Entri pure, signora.",
+            "en": "Please come in, madam.",
+            "note": "Entri is the formal singular command."
+          },
+          {
+            "fr": "Prenda la prima strada a destra, signore.",
+            "en": "Take the first road on the right, sir.",
+            "note": "Prendere gives the formal prenda."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Luca, entra dalla porta piccola.",
+            "en": "Luca, come in through the little door.",
+            "note": "Entra addresses a familiar listener."
+          }
+        ],
+        "commonMistake": "A polite tone and a familiar imperative are different choices. Entra addresses tu. Entri addresses Lei."
+      },
+      "items": [
+        {
+          "id": "imperative-formal-lei.1",
+          "fr": "Entri pure, signora.",
+          "en": "Please come in, madam.",
+          "note": "Entri is the formal singular command.",
+          "ex": "Entri pure, signora.",
+          "exEn": "Please come in, madam.",
+          "blank": "Entri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.2",
+          "fr": "Prenda la prima strada a destra, signore.",
+          "en": "Take the first road on the right, sir.",
+          "note": "Prendere gives the formal prenda.",
+          "ex": "Prenda la prima strada a destra, signore.",
+          "exEn": "Take the first road on the right, sir.",
+          "blank": "Prenda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.3",
+          "fr": "Luca, entra dalla porta piccola.",
+          "en": "Luca, come in through the little door.",
+          "note": "Entra addresses a familiar listener.",
+          "ex": "Luca, entra dalla porta piccola.",
+          "exEn": "Luca, come in through the little door.",
+          "blank": "entra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.4",
+          "fr": "Si accomodi vicino alla finestra, signora.",
+          "en": "Please take a seat near the window, madam.",
+          "note": "Si comes before the formal command.",
+          "ex": "Si accomodi vicino alla finestra, signora.",
+          "exEn": "Please take a seat near the window, madam.",
+          "blank": "Si accomodi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.5",
+          "fr": "Mi dica il suo cognome, per favore.",
+          "en": "Please tell me your surname.",
+          "note": "Mi precedes formal dica.",
+          "ex": "Mi dica il suo cognome, per favore.",
+          "exEn": "Please tell me your surname.",
+          "blank": "Mi dica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.6",
+          "fr": "Aspetti qui un momento, signore.",
+          "en": "Wait here a moment, sir.",
+          "note": "Aspetti addresses one customer.",
+          "ex": "Aspetti qui un momento, signore.",
+          "exEn": "Wait here a moment, sir.",
+          "blank": "Aspetti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.7",
+          "fr": "Firmi in fondo al foglio, signora.",
+          "en": "Sign at the bottom of the sheet, madam.",
+          "note": "Firmi is a formal instruction.",
+          "ex": "Firmi in fondo al foglio, signora.",
+          "exEn": "Sign at the bottom of the sheet, madam.",
+          "blank": "Firmi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.8",
+          "fr": "Venga domani alle otto, signore.",
+          "en": "Come tomorrow at eight, sir.",
+          "note": "Venga is the formal form of venire.",
+          "ex": "Venga domani alle otto, signore.",
+          "exEn": "Come tomorrow at eight, sir.",
+          "blank": "Venga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.9",
+          "fr": "Non tocchi il vetro, signora.",
+          "en": "Don't touch the glass, madam.",
+          "note": "The formal negative keeps the formal verb form.",
+          "ex": "Non tocchi il vetro, signora.",
+          "exEn": "Don't touch the glass, madam.",
+          "blank": "Non tocchi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperative-formal-lei.10",
+          "fr": "Mi scusi, sa dov’è la banca?",
+          "en": "Excuse me, do you know where the bank is?",
+          "note": "Mi scusi is a polite opening.",
+          "ex": "Mi scusi, sa dov’è la banca?",
+          "exEn": "Excuse me, do you know where the bank is?",
+          "blank": "Mi scusi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperative-formal-lei.p1",
+          "fr": "___ pure, signora.",
+          "en": "Entri",
+          "ex": "Entri pure, signora.",
+          "exEn": "Please come in, madam.",
+          "options": [
+            "Entra",
+            "Entrate",
+            "Entriamo"
+          ],
+          "mode": "recognition",
+          "ask": "For “Please come in, madam.” choose the missing Italian: ___ pure, signora."
+        },
+        {
+          "id": "imperative-formal-lei.p2",
+          "fr": "___ la prima strada a destra, signore.",
+          "en": "Prenda",
+          "ex": "Prenda la prima strada a destra, signore.",
+          "exEn": "Take the first road on the right, sir.",
+          "options": [
+            "Prendi",
+            "Prendete",
+            "Prendiamo"
+          ],
+          "mode": "recognition",
+          "ask": "For “Take the first road on the right, sir.” choose the missing Italian: ___ la prima strada a destra, signore."
+        },
+        {
+          "id": "imperative-formal-lei.p3",
+          "fr": "___ il suo cognome, per favore.",
+          "en": "Mi dica",
+          "ex": "Mi dica il suo cognome, per favore.",
+          "exEn": "Please tell me your surname.",
+          "options": [
+            "Dimmi",
+            "Ditemi",
+            "Diciamoci"
+          ],
+          "mode": "recognition",
+          "ask": "For “Please tell me your surname.” choose the missing Italian: ___ il suo cognome, per favore."
+        }
+      ]
+    },
+    {
+      "id": "partitive-and-quantities",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use del, della, dei or delle for an unspecified amount or number. After a measure use di without an article, as in un chilo di mele. Qualche takes a singular noun even when the meaning is plural.",
+        "examples": [
+          {
+            "fr": "Vorrei del formaggio fresco.",
+            "en": "I'd like some fresh cheese.",
+            "note": "Del goes with masculine singular formaggio."
+          },
+          {
+            "fr": "Prendiamo delle pere mature.",
+            "en": "Let's get some ripe pears.",
+            "note": "Delle goes with feminine plural pere."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Prendo un chilo di pere.",
+            "en": "I'll take a kilo of pears.",
+            "note": "An explicit measure takes di."
+          }
+        ],
+        "commonMistake": "Do not put a plural noun after qualche. Compare qualche libro with alcuni libri."
+      },
+      "items": [
+        {
+          "id": "partitive-and-quantities.1",
+          "fr": "Vorrei del formaggio fresco.",
+          "en": "I'd like some fresh cheese.",
+          "note": "Del goes with masculine singular formaggio.",
+          "ex": "Vorrei del formaggio fresco.",
+          "exEn": "I'd like some fresh cheese.",
+          "blank": "del",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.2",
+          "fr": "Prendiamo delle pere mature.",
+          "en": "Let's get some ripe pears.",
+          "note": "Delle goes with feminine plural pere.",
+          "ex": "Prendiamo delle pere mature.",
+          "exEn": "Let's get some ripe pears.",
+          "blank": "delle",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.3",
+          "fr": "Prendo un chilo di pere.",
+          "en": "I'll take a kilo of pears.",
+          "note": "An explicit measure takes di.",
+          "ex": "Prendo un chilo di pere.",
+          "exEn": "I'll take a kilo of pears.",
+          "blank": "di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.4",
+          "fr": "Mi serve un po’ di farina.",
+          "en": "I need a little flour.",
+          "note": "Un po’ di expresses a small amount.",
+          "ex": "Mi serve un po’ di farina.",
+          "exEn": "I need a little flour.",
+          "blank": "un po’ di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.5",
+          "fr": "Ci sono alcuni bicchieri puliti.",
+          "en": "There are a few clean glasses.",
+          "note": "Alcuni agrees with masculine plural bicchieri.",
+          "ex": "Ci sono alcuni bicchieri puliti.",
+          "exEn": "There are a few clean glasses.",
+          "blank": "alcuni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.6",
+          "fr": "Posso fare qualche domanda?",
+          "en": "May I ask a few questions?",
+          "note": "Domanda stays singular after qualche.",
+          "ex": "Posso fare qualche domanda?",
+          "exEn": "May I ask a few questions?",
+          "blank": "qualche",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.7",
+          "fr": "Aggiungi della panna alla salsa.",
+          "en": "Add some cream to the sauce.",
+          "note": "Panna is feminine singular.",
+          "ex": "Aggiungi della panna alla salsa.",
+          "exEn": "Add some cream to the sauce.",
+          "blank": "della",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.8",
+          "fr": "Compriamo dei panini per il viaggio.",
+          "en": "Let's buy some bread rolls for the trip.",
+          "note": "Dei is masculine plural.",
+          "ex": "Compriamo dei panini per il viaggio.",
+          "exEn": "Let's buy some bread rolls for the trip.",
+          "blank": "dei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.9",
+          "fr": "Ho preso due bottiglie di acqua.",
+          "en": "I got two bottles of water.",
+          "note": "Di links bottle and contents.",
+          "ex": "Ho preso due bottiglie di acqua.",
+          "exEn": "I got two bottles of water.",
+          "blank": "di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "partitive-and-quantities.10",
+          "fr": "Vorrei un etto di prosciutto.",
+          "en": "I'd like a hundred grams of ham.",
+          "note": "An etto is a hundred grams.",
+          "ex": "Vorrei un etto di prosciutto.",
+          "exEn": "I'd like a hundred grams of ham.",
+          "blank": "un etto di",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "partitive-and-quantities.p1",
+          "fr": "Vorrei ___ formaggio fresco.",
+          "en": "del",
+          "ex": "Vorrei del formaggio fresco.",
+          "exEn": "I'd like some fresh cheese.",
+          "options": [
+            "della",
+            "delle",
+            "degli"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'd like some fresh cheese.” choose the missing Italian: Vorrei ___ formaggio fresco."
+        },
+        {
+          "id": "partitive-and-quantities.p2",
+          "fr": "Prendo un chilo ___ pere.",
+          "en": "di",
+          "ex": "Prendo un chilo di pere.",
+          "exEn": "I'll take a kilo of pears.",
+          "options": [
+            "delle",
+            "alla",
+            "dai"
+          ],
+          "mode": "recognition",
+          "ask": "For “I'll take a kilo of pears.” choose the missing Italian: Prendo un chilo ___ pere."
+        },
+        {
+          "id": "partitive-and-quantities.p3",
+          "fr": "Posso fare ___ domanda?",
+          "en": "qualche",
+          "ex": "Posso fare qualche domanda?",
+          "exEn": "May I ask a few questions?",
+          "options": [
+            "alcune",
+            "alcuni",
+            "dei"
+          ],
+          "mode": "recognition",
+          "ask": "For “May I ask a few questions?” choose the missing Italian: Posso fare ___ domanda?"
         }
       ]
     }

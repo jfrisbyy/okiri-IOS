@@ -5515,6 +5515,1846 @@
           "ask": "In this sentence, what does “blauw” mean?"
         }
       ]
+    },
+    {
+      "id": "body-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+        "examples": [
+          {
+            "fr": "Mijn hoofd doet pijn.",
+            "en": "My head hurts.",
+            "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn."
+          },
+          {
+            "fr": "Was je handen.",
+            "en": "Wash your hands.",
+            "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mijn voeten zijn koud.",
+            "en": "My feet are cold.",
+            "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn."
+          }
+        ],
+        "commonMistake": "Hand and arm describe different parts. Do not read handen as arms; it is the plural of hand."
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Mijn hoofd doet pijn.",
+          "en": "My head hurts.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Mijn hoofd doet pijn.",
+          "exEn": "My head hurts.",
+          "blank": "hoofd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Was je handen.",
+          "en": "Wash your hands.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Was je handen.",
+          "exEn": "Wash your hands.",
+          "blank": "handen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Mijn voeten zijn koud.",
+          "en": "My feet are cold.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Mijn voeten zijn koud.",
+          "exEn": "My feet are cold.",
+          "blank": "voeten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Ze sluit haar ogen.",
+          "en": "She closes her eyes.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Ze sluit haar ogen.",
+          "exEn": "She closes her eyes.",
+          "blank": "ogen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Open je mond.",
+          "en": "Open your mouth.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Open je mond.",
+          "exEn": "Open your mouth.",
+          "blank": "mond",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Hij wijst naar zijn neus.",
+          "en": "He points at his nose.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Hij wijst naar zijn neus.",
+          "exEn": "He points at his nose.",
+          "blank": "neus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Ik heb pijn in mijn rug.",
+          "en": "I have pain in my back.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Ik heb pijn in mijn rug.",
+          "exEn": "I have pain in my back.",
+          "blank": "rug",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Mijn knie is dik.",
+          "en": "My knee is swollen.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Mijn knie is dik.",
+          "exEn": "My knee is swollen.",
+          "blank": "knie",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "De tas hangt aan haar schouder.",
+          "en": "The bag hangs from her shoulder.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "De tas hangt aan haar schouder.",
+          "exEn": "The bag hangs from her shoulder.",
+          "blank": "schouder",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Leg je arm op tafel.",
+          "en": "Put your arm on the table.",
+          "note": "Name the part of the body that hurts or moves. Hoofd is a head, buik a belly and rug a back. Dutch can use a possessive with these words, as in mijn hoofd, or a compound such as hoofdpijn.",
+          "ex": "Leg je arm op tafel.",
+          "exEn": "Put your arm on the table.",
+          "blank": "arm",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "Ze sluit haar ogen.",
+          "en": "eyes",
+          "ex": "Ze sluit haar ogen.",
+          "exEn": "She closes her eyes.",
+          "options": [
+            "ears",
+            "hands",
+            "lips"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “ogen” mean?"
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "Mijn knie is dik.",
+          "en": "knee",
+          "ex": "Mijn knie is dik.",
+          "exEn": "My knee is swollen.",
+          "options": [
+            "ankle",
+            "wrist",
+            "shoulder"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “knie” mean?"
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "Ik heb pijn in mijn buik.",
+          "en": "belly",
+          "ex": "Ik heb pijn in mijn buik.",
+          "exEn": "I have pain in my belly.",
+          "options": [
+            "head",
+            "back",
+            "arm"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “buik” mean?"
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+        "examples": [
+          {
+            "fr": "Ik trek mijn jas aan.",
+            "en": "I put on my coat.",
+            "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers."
+          },
+          {
+            "fr": "De broek is te lang.",
+            "en": "The trousers are too long.",
+            "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Haar jurk is blauw.",
+            "en": "Her dress is blue.",
+            "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers."
+          }
+        ],
+        "commonMistake": "Do not translate rok as a dress. A rok is a skirt; a complete dress is a jurk."
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Ik trek mijn jas aan.",
+          "en": "I put on my coat.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "Ik trek mijn jas aan.",
+          "exEn": "I put on my coat.",
+          "blank": "jas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "De broek is te lang.",
+          "en": "The trousers are too long.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "De broek is te lang.",
+          "exEn": "The trousers are too long.",
+          "blank": "broek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "Haar jurk is blauw.",
+          "en": "Her dress is blue.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "Haar jurk is blauw.",
+          "exEn": "Her dress is blue.",
+          "blank": "jurk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "Mijn rok is zwart.",
+          "en": "My skirt is black.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "Mijn rok is zwart.",
+          "exEn": "My skirt is black.",
+          "blank": "rok",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "Deze trui is warm.",
+          "en": "This sweater is warm.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "Deze trui is warm.",
+          "exEn": "This sweater is warm.",
+          "blank": "trui",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "De schoenen passen goed.",
+          "en": "The shoes fit well.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "De schoenen passen goed.",
+          "exEn": "The shoes fit well.",
+          "blank": "schoenen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "Ik zoek schone sokken.",
+          "en": "I'm looking for clean socks.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "Ik zoek schone sokken.",
+          "exEn": "I'm looking for clean socks.",
+          "blank": "sokken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "Zijn overhemd is wit.",
+          "en": "His shirt is white.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "Zijn overhemd is wit.",
+          "exEn": "His shirt is white.",
+          "blank": "overhemd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Doe je sjaal om.",
+          "en": "Put on your scarf.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "Doe je sjaal om.",
+          "exEn": "Put on your scarf.",
+          "blank": "sjaal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "De muts is voor jou.",
+          "en": "The knit cap is for you.",
+          "note": "Use kleding for clothing in general, and specific names such as jas, broek, rok and trui for individual garments. In Dutch een broek is singular even when its English translation is a pair of trousers.",
+          "ex": "De muts is voor jou.",
+          "exEn": "The knit cap is for you.",
+          "blank": "muts",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Haar jurk is blauw.",
+          "en": "dress",
+          "ex": "Haar jurk is blauw.",
+          "exEn": "Her dress is blue.",
+          "options": [
+            "coat",
+            "skirt",
+            "shirt"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “jurk” mean?"
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "Ik zoek schone sokken.",
+          "en": "socks",
+          "ex": "Ik zoek schone sokken.",
+          "exEn": "I'm looking for clean socks.",
+          "options": [
+            "shoes",
+            "trousers",
+            "scarves"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “sokken” mean?"
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "Deze handschoenen zijn klein.",
+          "en": "gloves",
+          "ex": "Deze handschoenen zijn klein.",
+          "exEn": "These gloves are small.",
+          "options": [
+            "mittens with one finger opening",
+            "scarves",
+            "socks"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “handschoenen” mean?"
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+        "examples": [
+          {
+            "fr": "Het regent de hele dag.",
+            "en": "It is raining all day.",
+            "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation."
+          },
+          {
+            "fr": "Het sneeuwt in het noorden.",
+            "en": "It is snowing in the north.",
+            "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De zon schijnt weer.",
+            "en": "The sun is shining again.",
+            "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation."
+          }
+        ],
+        "commonMistake": "Het is koud describes the conditions. Ik heb het koud says that you personally feel cold."
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Het regent de hele dag.",
+          "en": "It is raining all day.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "Het regent de hele dag.",
+          "exEn": "It is raining all day.",
+          "blank": "regent",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "Het sneeuwt in het noorden.",
+          "en": "It is snowing in the north.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "Het sneeuwt in het noorden.",
+          "exEn": "It is snowing in the north.",
+          "blank": "sneeuwt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "De zon schijnt weer.",
+          "en": "The sun is shining again.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "De zon schijnt weer.",
+          "exEn": "The sun is shining again.",
+          "blank": "zon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "Buiten is het koud.",
+          "en": "It is cold outside.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "Buiten is het koud.",
+          "exEn": "It is cold outside.",
+          "blank": "koud",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "Binnen is het warm.",
+          "en": "It is warm inside.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "Binnen is het warm.",
+          "exEn": "It is warm inside.",
+          "blank": "warm",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Er staat veel wind.",
+          "en": "There is a lot of wind.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "Er staat veel wind.",
+          "exEn": "There is a lot of wind.",
+          "blank": "wind",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "De lucht is bewolkt.",
+          "en": "The sky is cloudy.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "De lucht is bewolkt.",
+          "exEn": "The sky is cloudy.",
+          "blank": "bewolkt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "Door de mist zie ik weinig.",
+          "en": "I can't see much because of the fog.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "Door de mist zie ik weinig.",
+          "exEn": "I can't see much because of the fog.",
+          "blank": "mist",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "Het vriest vannacht.",
+          "en": "It will freeze tonight.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "Het vriest vannacht.",
+          "exEn": "It will freeze tonight.",
+          "blank": "vriest",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "De regen stopt eindelijk.",
+          "en": "The rain is finally stopping.",
+          "note": "Describe many kinds of weather with het: het regent, het sneeuwt, het is koud. You can also name the sun, wind or cloud as a subject. A weather expression does not usually describe someone's personal sensation.",
+          "ex": "De regen stopt eindelijk.",
+          "exEn": "The rain is finally stopping.",
+          "blank": "regen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "Het regent de hele dag.",
+          "en": "is raining",
+          "ex": "Het regent de hele dag.",
+          "exEn": "It is raining all day.",
+          "options": [
+            "is snowing",
+            "is freezing",
+            "is clearing up"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “regent” mean?"
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "Door de mist zie ik weinig.",
+          "en": "fog",
+          "ex": "Door de mist zie ik weinig.",
+          "exEn": "I can't see much because of the fog.",
+          "options": [
+            "rain",
+            "snow",
+            "sun"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “mist” mean?"
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "Het wordt erg zonnig.",
+          "en": "sunny",
+          "ex": "Het wordt erg zonnig.",
+          "exEn": "It will be very sunny.",
+          "options": [
+            "cloudy",
+            "foggy",
+            "cold"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “zonnig” mean?"
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+        "examples": [
+          {
+            "fr": "We wachten bij de halte.",
+            "en": "We wait at the stop.",
+            "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place."
+          },
+          {
+            "fr": "Het station is vlakbij.",
+            "en": "The train station is nearby.",
+            "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bij de apotheek haal ik medicijnen.",
+            "en": "I get medicine at the pharmacy.",
+            "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place."
+          }
+        ],
+        "commonMistake": "De halte is a stop, often for a bus or tram. Het station usually identifies a train station in everyday travel directions."
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "We wachten bij de halte.",
+          "en": "We wait at the stop.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "We wachten bij de halte.",
+          "exEn": "We wait at the stop.",
+          "blank": "halte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "Het station is vlakbij.",
+          "en": "The train station is nearby.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "Het station is vlakbij.",
+          "exEn": "The train station is nearby.",
+          "blank": "station",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "Bij de apotheek haal ik medicijnen.",
+          "en": "I get medicine at the pharmacy.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "Bij de apotheek haal ik medicijnen.",
+          "exEn": "I get medicine at the pharmacy.",
+          "blank": "apotheek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "Ik leen een boek bij de bibliotheek.",
+          "en": "I borrow a book from the library.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "Ik leen een boek bij de bibliotheek.",
+          "exEn": "I borrow a book from the library.",
+          "blank": "bibliotheek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "De boekwinkel is gesloten.",
+          "en": "The bookshop is closed.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "De boekwinkel is gesloten.",
+          "exEn": "The bookshop is closed.",
+          "blank": "boekwinkel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "De markt begint vroeg.",
+          "en": "The market starts early.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "De markt begint vroeg.",
+          "exEn": "The market starts early.",
+          "blank": "markt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "Het stadhuis staat aan het plein.",
+          "en": "The town hall is on the square.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "Het stadhuis staat aan het plein.",
+          "exEn": "The town hall is on the square.",
+          "blank": "stadhuis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "Het ziekenhuis heeft een grote ingang.",
+          "en": "The hospital has a large entrance.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "Het ziekenhuis heeft een grote ingang.",
+          "exEn": "The hospital has a large entrance.",
+          "blank": "ziekenhuis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "De school is aan de overkant.",
+          "en": "The school is across the street.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "De school is aan de overkant.",
+          "exEn": "The school is across the street.",
+          "blank": "school",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "Het park is open.",
+          "en": "The park is open.",
+          "note": "When following a sign, decide which service it names. A bibliotheek lends books, a boekwinkel sells them and an apotheek supplies medicine. Keep the whole word when you remember the place.",
+          "ex": "Het park is open.",
+          "exEn": "The park is open.",
+          "blank": "park",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "Ik leen een boek bij de bibliotheek.",
+          "en": "library",
+          "ex": "Ik leen een boek bij de bibliotheek.",
+          "exEn": "I borrow a book from the library.",
+          "options": [
+            "bookshop",
+            "pharmacy",
+            "museum"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “bibliotheek” mean?"
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Het stadhuis staat aan het plein.",
+          "en": "town hall",
+          "ex": "Het stadhuis staat aan het plein.",
+          "exEn": "The town hall is on the square.",
+          "options": [
+            "library",
+            "station",
+            "hospital"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “stadhuis” mean?"
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "Bij de bakker kopen we brood.",
+          "en": "baker's shop",
+          "ex": "Bij de bakker kopen we brood.",
+          "exEn": "We buy bread at the baker's shop.",
+          "options": [
+            "pharmacy",
+            "town hall",
+            "school"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “bakker” mean?"
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+        "examples": [
+          {
+            "fr": "Ga hier links.",
+            "en": "Go left here.",
+            "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route."
+          },
+          {
+            "fr": "Bij de brug ga je rechts.",
+            "en": "At the bridge you go right.",
+            "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Loop rechtdoor.",
+            "en": "Go straight ahead.",
+            "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route."
+          }
+        ],
+        "commonMistake": "Do not confuse rechts and rechtdoor. The first sends you to the right; the second tells you to keep going straight."
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Ga hier links.",
+          "en": "Go left here.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "Ga hier links.",
+          "exEn": "Go left here.",
+          "blank": "links",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Bij de brug ga je rechts.",
+          "en": "At the bridge you go right.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "Bij de brug ga je rechts.",
+          "exEn": "At the bridge you go right.",
+          "blank": "rechts",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "Loop rechtdoor.",
+          "en": "Go straight ahead.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "Loop rechtdoor.",
+          "exEn": "Go straight ahead.",
+          "blank": "rechtdoor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "Steek de straat over.",
+          "en": "Cross the street.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "Steek de straat over.",
+          "exEn": "Cross the street.",
+          "blank": "over",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "Wacht bij het stoplicht.",
+          "en": "Wait at the traffic light.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "Wacht bij het stoplicht.",
+          "exEn": "Wait at the traffic light.",
+          "blank": "stoplicht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "Pas op voor het fietspad.",
+          "en": "Watch out for the cycle path.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "Pas op voor het fietspad.",
+          "exEn": "Watch out for the cycle path.",
+          "blank": "fietspad",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "De bank is naast het café.",
+          "en": "The bank is next to the café.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "De bank is naast het café.",
+          "exEn": "The bank is next to the café.",
+          "blank": "naast",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "De winkel is tegenover het hotel.",
+          "en": "The shop is opposite the hotel.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "De winkel is tegenover het hotel.",
+          "exEn": "The shop is opposite the hotel.",
+          "blank": "tegenover",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "Loop door tot de hoek.",
+          "en": "Keep walking as far as the corner.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "Loop door tot de hoek.",
+          "exEn": "Keep walking as far as the corner.",
+          "blank": "hoek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "We raken de weg kwijt.",
+          "en": "We lose our way.",
+          "note": "Listen for the direction and the landmark in each instruction. Links is left, rechts is right and rechtdoor means straight ahead. A fietspad is a cycle path that may cross the route.",
+          "ex": "We raken de weg kwijt.",
+          "exEn": "We lose our way.",
+          "blank": "weg",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "Loop rechtdoor.",
+          "en": "straight ahead",
+          "ex": "Loop rechtdoor.",
+          "exEn": "Go straight ahead.",
+          "options": [
+            "left",
+            "right",
+            "backward"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “rechtdoor” mean?"
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "De winkel is tegenover het hotel.",
+          "en": "opposite",
+          "ex": "De winkel is tegenover het hotel.",
+          "exEn": "The shop is opposite the hotel.",
+          "options": [
+            "behind",
+            "inside",
+            "beside"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “tegenover” mean?"
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "Ga linksaf na de school.",
+          "en": "left",
+          "ex": "Ga linksaf na de school.",
+          "exEn": "Turn left after the school.",
+          "options": [
+            "right",
+            "back",
+            "straight ahead"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “linksaf” mean?"
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+        "examples": [
+          {
+            "fr": "Mijn zus is arts.",
+            "en": "My sister is a doctor.",
+            "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders."
+          },
+          {
+            "fr": "Mijn vader is leraar.",
+            "en": "My father is a teacher.",
+            "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De bakker maakt het brood.",
+            "en": "The baker makes the bread.",
+            "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders."
+          }
+        ],
+        "commonMistake": "In Ik ben kok the bare noun is enough. Do not routinely insert een because English says a cook."
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "Mijn zus is arts.",
+          "en": "My sister is a doctor.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "Mijn zus is arts.",
+          "exEn": "My sister is a doctor.",
+          "blank": "arts",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "Mijn vader is leraar.",
+          "en": "My father is a teacher.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "Mijn vader is leraar.",
+          "exEn": "My father is a teacher.",
+          "blank": "leraar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "De bakker maakt het brood.",
+          "en": "The baker makes the bread.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "De bakker maakt het brood.",
+          "exEn": "The baker makes the bread.",
+          "blank": "bakker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "Onze buurvrouw is kok.",
+          "en": "Our neighbor is a cook.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "Onze buurvrouw is kok.",
+          "exEn": "Our neighbor is a cook.",
+          "blank": "kok",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "De chauffeur helpt ons.",
+          "en": "The driver helps us.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "De chauffeur helpt ons.",
+          "exEn": "The driver helps us.",
+          "blank": "chauffeur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "Mijn tante werkt als kapper.",
+          "en": "My aunt works as a hairdresser.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "Mijn tante werkt als kapper.",
+          "exEn": "My aunt works as a hairdresser.",
+          "blank": "kapper",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "De verpleegkundige werkt vannacht.",
+          "en": "The nurse works tonight.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "De verpleegkundige werkt vannacht.",
+          "exEn": "The nurse works tonight.",
+          "blank": "verpleegkundige",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "Hij is monteur.",
+          "en": "He is a mechanic.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "Hij is monteur.",
+          "exEn": "He is a mechanic.",
+          "blank": "monteur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "De verkoopster opent de winkel.",
+          "en": "The saleswoman opens the shop.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "De verkoopster opent de winkel.",
+          "exEn": "The saleswoman opens the shop.",
+          "blank": "verkoopster",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "De tandarts helpt het kind.",
+          "en": "The dentist helps the child.",
+          "note": "After zijn use a job title without an article for a simple statement of occupation. In a longer description you may have an article: ze is een goede arts. Titles such as arts and docent can refer to people of different genders.",
+          "ex": "De tandarts helpt het kind.",
+          "exEn": "The dentist helps the child.",
+          "blank": "tandarts",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "De bakker maakt het brood.",
+          "en": "baker",
+          "ex": "De bakker maakt het brood.",
+          "exEn": "The baker makes the bread.",
+          "options": [
+            "mechanic",
+            "doctor",
+            "driver"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “bakker” mean?"
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "De verpleegkundige werkt vannacht.",
+          "en": "nurse",
+          "ex": "De verpleegkundige werkt vannacht.",
+          "exEn": "The nurse works tonight.",
+          "options": [
+            "cook",
+            "salesperson",
+            "driver"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “verpleegkundige” mean?"
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "Zij is docent Nederlands.",
+          "en": "teacher",
+          "ex": "Zij is docent Nederlands.",
+          "exEn": "She is a Dutch teacher.",
+          "options": [
+            "dentist",
+            "cook",
+            "nurse"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “docent” mean?"
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+        "examples": [
+          {
+            "fr": "Ik kom op dinsdag.",
+            "en": "I am coming on Tuesday.",
+            "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant."
+          },
+          {
+            "fr": "De cursus begint in april.",
+            "en": "The course begins in April.",
+            "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Wij lezen 's avonds.",
+            "en": "We read in the evenings.",
+            "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant."
+          }
+        ],
+        "commonMistake": "Op dinsdag identifies a day. In april identifies a month. Do not copy English capitals into the middle of a Dutch sentence."
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "Ik kom op dinsdag.",
+          "en": "I am coming on Tuesday.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "Ik kom op dinsdag.",
+          "exEn": "I am coming on Tuesday.",
+          "blank": "dinsdag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "De cursus begint in april.",
+          "en": "The course begins in April.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "De cursus begint in april.",
+          "exEn": "The course begins in April.",
+          "blank": "april",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Wij lezen 's avonds.",
+          "en": "We read in the evenings.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "Wij lezen 's avonds.",
+          "exEn": "We read in the evenings.",
+          "blank": "'s avonds",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "Op maandag ben ik thuis.",
+          "en": "On Monday I'm at home.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "Op maandag ben ik thuis.",
+          "exEn": "On Monday I'm at home.",
+          "blank": "maandag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "In de zomer zwemmen we buiten.",
+          "en": "In summer we swim outside.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "In de zomer zwemmen we buiten.",
+          "exEn": "In summer we swim outside.",
+          "blank": "zomer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "In de winter zijn de dagen kort.",
+          "en": "In winter the days are short.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "In de winter zijn de dagen kort.",
+          "exEn": "In winter the days are short.",
+          "blank": "winter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "De bomen bloeien in de lente.",
+          "en": "The trees bloom in spring.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "De bomen bloeien in de lente.",
+          "exEn": "The trees bloom in spring.",
+          "blank": "lente",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "In de herfst valt veel regen.",
+          "en": "There is a lot of rain in autumn.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "In de herfst valt veel regen.",
+          "exEn": "There is a lot of rain in autumn.",
+          "blank": "herfst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "Ik werk 's ochtends.",
+          "en": "I work in the mornings.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "Ik werk 's ochtends.",
+          "exEn": "I work in the mornings.",
+          "blank": "'s ochtends",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "We zien elkaar 's middags.",
+          "en": "We see each other in the afternoons.",
+          "note": "Write ordinary weekday, month and season names with a lowercase letter in Dutch. Use op before a day and in before a month or season. Expressions such as 's avonds tell us which part of the day is meant.",
+          "ex": "We zien elkaar 's middags.",
+          "exEn": "We see each other in the afternoons.",
+          "blank": "'s middags",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "Wij lezen 's avonds.",
+          "en": "in the evenings",
+          "ex": "Wij lezen 's avonds.",
+          "exEn": "We read in the evenings.",
+          "options": [
+            "in the mornings",
+            "in the afternoons",
+            "at noon"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “'s avonds” mean?"
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "In de herfst valt veel regen.",
+          "en": "autumn",
+          "ex": "In de herfst valt veel regen.",
+          "exEn": "There is a lot of rain in autumn.",
+          "options": [
+            "spring",
+            "summer",
+            "winter"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “herfst” mean?"
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "De winkel is op donderdag dicht.",
+          "en": "Thursday",
+          "ex": "De winkel is op donderdag dicht.",
+          "exEn": "The shop is closed on Thursday.",
+          "options": [
+            "Tuesday",
+            "Friday",
+            "Sunday"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “donderdag” mean?"
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+        "examples": [
+          {
+            "fr": "De kamer is groot.",
+            "en": "The room is large.",
+            "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud."
+          },
+          {
+            "fr": "De weg is lang.",
+            "en": "The road is long.",
+            "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dit pad is kort.",
+            "en": "This path is short.",
+            "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud."
+          }
+        ],
+        "commonMistake": "Do not use a before-the-noun ending after is. Een grote kamer but De kamer is groot."
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "De kamer is groot.",
+          "en": "The room is large.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "De kamer is groot.",
+          "exEn": "The room is large.",
+          "blank": "groot",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "De weg is lang.",
+          "en": "The road is long.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "De weg is lang.",
+          "exEn": "The road is long.",
+          "blank": "lang",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "Dit pad is kort.",
+          "en": "This path is short.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "Dit pad is kort.",
+          "exEn": "This path is short.",
+          "blank": "kort",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "De tas is zwaar.",
+          "en": "The bag is heavy.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "De tas is zwaar.",
+          "exEn": "The bag is heavy.",
+          "blank": "zwaar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "Mijn jas is licht.",
+          "en": "My coat is light.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "Mijn jas is licht.",
+          "exEn": "My coat is light.",
+          "blank": "licht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "De soep is nog heet.",
+          "en": "The soup is still hot.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "De soep is nog heet.",
+          "exEn": "The soup is still hot.",
+          "blank": "heet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "Het shirt is droog.",
+          "en": "The shirt is dry.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "Het shirt is droog.",
+          "exEn": "The shirt is dry.",
+          "blank": "droog",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "De doos is leeg.",
+          "en": "The box is empty.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "De doos is leeg.",
+          "exEn": "The box is empty.",
+          "blank": "leeg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "Het verhaal is mooi.",
+          "en": "The story is beautiful.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "Het verhaal is mooi.",
+          "exEn": "The story is beautiful.",
+          "blank": "mooi",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "De toets is moeilijk.",
+          "en": "The test is difficult.",
+          "note": "After zijn, adjectives describing a property have no added -e. Use kort for short in duration or length and klein for small size. Contrast common pairs such as groot and klein, warm and koud.",
+          "ex": "De toets is moeilijk.",
+          "exEn": "The test is difficult.",
+          "blank": "moeilijk",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "De tas is zwaar.",
+          "en": "heavy",
+          "ex": "De tas is zwaar.",
+          "exEn": "The bag is heavy.",
+          "options": [
+            "light",
+            "wet",
+            "small"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “zwaar” mean?"
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "De doos is leeg.",
+          "en": "empty",
+          "ex": "De doos is leeg.",
+          "exEn": "The box is empty.",
+          "options": [
+            "full",
+            "wide",
+            "heavy"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “leeg” mean?"
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "Het brood is nog vers.",
+          "en": "fresh",
+          "ex": "Het brood is nog vers.",
+          "exEn": "The bread is still fresh.",
+          "options": [
+            "old",
+            "dry",
+            "warm"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “vers” mean?"
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+        "examples": [
+          {
+            "fr": "Ik haal brood.",
+            "en": "I go and get bread.",
+            "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen."
+          },
+          {
+            "fr": "Wij brengen de fles.",
+            "en": "We bring the bottle.",
+            "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ze kijkt naar de foto.",
+            "en": "She looks at the photo.",
+            "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen."
+          }
+        ],
+        "commonMistake": "Dutch kijken naar means look at. Zien describes seeing something and commonly takes the thing seen without naar."
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Ik haal brood.",
+          "en": "I go and get bread.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Ik haal brood.",
+          "exEn": "I go and get bread.",
+          "blank": "haal",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Wij brengen de fles.",
+          "en": "We bring the bottle.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Wij brengen de fles.",
+          "exEn": "We bring the bottle.",
+          "blank": "brengen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Ze kijkt naar de foto.",
+          "en": "She looks at the photo.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Ze kijkt naar de foto.",
+          "exEn": "She looks at the photo.",
+          "blank": "kijkt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Ik zoek een stoel.",
+          "en": "I look for a chair.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Ik zoek een stoel.",
+          "exEn": "I look for a chair.",
+          "blank": "zoek",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Hij vindt zijn bril.",
+          "en": "He finds his glasses.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Hij vindt zijn bril.",
+          "exEn": "He finds his glasses.",
+          "blank": "vindt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Wij lopen langs het water.",
+          "en": "We walk along the water.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Wij lopen langs het water.",
+          "exEn": "We walk along the water.",
+          "blank": "lopen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Tom schrijft zijn naam.",
+          "en": "Tom writes his name.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Tom schrijft zijn naam.",
+          "exEn": "Tom writes his name.",
+          "blank": "schrijft",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Ze leest de krant.",
+          "en": "She reads the newspaper.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Ze leest de krant.",
+          "exEn": "She reads the newspaper.",
+          "blank": "leest",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Bram opent het raam.",
+          "en": "Bram opens the window.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Bram opent het raam.",
+          "exEn": "Bram opens the window.",
+          "blank": "opent",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Ik sluit de deur.",
+          "en": "I close the door.",
+          "note": "Learn frequent actions as phrases in context. Halen means go and get something, while brengen means bring it to someone. Other everyday verbs include kijken, zoeken, vinden and doen.",
+          "ex": "Ik sluit de deur.",
+          "exEn": "I close the door.",
+          "blank": "sluit",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "Wij brengen de fles.",
+          "en": "bring",
+          "ex": "Wij brengen de fles.",
+          "exEn": "We bring the bottle.",
+          "options": [
+            "sell",
+            "lose",
+            "wash"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “brengen” mean?"
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Hij vindt zijn bril.",
+          "en": "finds",
+          "ex": "Hij vindt zijn bril.",
+          "exEn": "He finds his glasses.",
+          "options": [
+            "cleans",
+            "wears",
+            "loses"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “vindt” mean?"
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "Ella tekent een huis.",
+          "en": "draws",
+          "ex": "Ella tekent een huis.",
+          "exEn": "Ella draws a house.",
+          "options": [
+            "paints over",
+            "sells",
+            "rents"
+          ],
+          "mode": "recognition",
+          "ask": "In this sentence, what does “tekent” mean?"
+        }
+      ]
+    },
+    {
+      "id": "vowel-length-and-spelling",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Dutch spelling signals vowel contrasts: compare man and maan. In a closed stressed syllable a long vowel can be doubled; in an open syllable it is often written with one letter. The sound quality and duration can both matter.",
+        "examples": [
+          {
+            "fr": "De man lacht.",
+            "en": "The man laughs.",
+            "note": "Man has a short a."
+          },
+          {
+            "fr": "De maan schijnt.",
+            "en": "The moon shines.",
+            "note": "Maan has a long vowel."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De manen van het paard zijn wit.",
+            "en": "The horse's mane is white.",
+            "note": "The first syllable of manen is open."
+          }
+        ],
+        "commonMistake": "Do not conclude that every single written vowel is short. The long vowel of maan is still long in manen."
+      },
+      "items": [
+        {
+          "id": "vowel-length-and-spelling.1",
+          "fr": "De man lacht.",
+          "en": "The man laughs.",
+          "note": "Man has a short a.",
+          "ex": "De man lacht.",
+          "exEn": "The man laughs.",
+          "blank": "man",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.2",
+          "fr": "De maan schijnt.",
+          "en": "The moon shines.",
+          "note": "Maan has a long vowel.",
+          "ex": "De maan schijnt.",
+          "exEn": "The moon shines.",
+          "blank": "maan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.3",
+          "fr": "De manen van het paard zijn wit.",
+          "en": "The horse's mane is white.",
+          "note": "The first syllable of manen is open.",
+          "ex": "De manen van het paard zijn wit.",
+          "exEn": "The horse's mane is white.",
+          "blank": "manen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.4",
+          "fr": "Ik zit op een stoel.",
+          "en": "I sit on a chair.",
+          "note": "Dutch spelling signals vowel contrasts: compare man and maan. In a closed stressed syllable a long vowel can be doubled; in an open syllable it is often written with one letter. The sound quality and duration can both matter.",
+          "ex": "Ik zit op een stoel.",
+          "exEn": "I sit on a chair.",
+          "blank": "zit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.5",
+          "fr": "We zitten in de tuin.",
+          "en": "We are sitting in the garden.",
+          "note": "Dutch spelling signals vowel contrasts: compare man and maan. In a closed stressed syllable a long vowel can be doubled; in an open syllable it is often written with one letter. The sound quality and duration can both matter.",
+          "ex": "We zitten in de tuin.",
+          "exEn": "We are sitting in the garden.",
+          "blank": "zitten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.6",
+          "fr": "Het bot is klein.",
+          "en": "The bone is small.",
+          "note": "Dutch spelling signals vowel contrasts: compare man and maan. In a closed stressed syllable a long vowel can be doubled; in an open syllable it is often written with one letter. The sound quality and duration can both matter.",
+          "ex": "Het bot is klein.",
+          "exEn": "The bone is small.",
+          "blank": "bot",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.7",
+          "fr": "De boot vaart weg.",
+          "en": "The boat sails away.",
+          "note": "Dutch spelling signals vowel contrasts: compare man and maan. In a closed stressed syllable a long vowel can be doubled; in an open syllable it is often written with one letter. The sound quality and duration can both matter.",
+          "ex": "De boot vaart weg.",
+          "exEn": "The boat sails away.",
+          "blank": "boot",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.8",
+          "fr": "Ik lees elke dag.",
+          "en": "I read every day.",
+          "note": "Dutch spelling signals vowel contrasts: compare man and maan. In a closed stressed syllable a long vowel can be doubled; in an open syllable it is often written with one letter. The sound quality and duration can both matter.",
+          "ex": "Ik lees elke dag.",
+          "exEn": "I read every day.",
+          "blank": "lees",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.9",
+          "fr": "De ramen zijn vies.",
+          "en": "The windows are dirty.",
+          "note": "Dutch spelling signals vowel contrasts: compare man and maan. In a closed stressed syllable a long vowel can be doubled; in an open syllable it is often written with one letter. The sound quality and duration can both matter.",
+          "ex": "De ramen zijn vies.",
+          "exEn": "The windows are dirty.",
+          "blank": "ramen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vowel-length-and-spelling.10",
+          "fr": "Het raam is dicht.",
+          "en": "The window is closed.",
+          "note": "Dutch spelling signals vowel contrasts: compare man and maan. In a closed stressed syllable a long vowel can be doubled; in an open syllable it is often written with one letter. The sound quality and duration can both matter.",
+          "ex": "Het raam is dicht.",
+          "exEn": "The window is closed.",
+          "blank": "raam",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "vowel-length-and-spelling.p1",
+          "fr": "bot • boot",
+          "en": "boot",
+          "ex": "De boot vaart weg.",
+          "exEn": "The boat sails away.",
+          "options": [
+            "bot",
+            "both words",
+            "neither word"
+          ],
+          "mode": "recognition",
+          "ask": "Which word means boat and has the long vowel?"
+        },
+        {
+          "id": "vowel-length-and-spelling.p2",
+          "fr": "raam • ramen",
+          "en": "It stays long although only one a is written.",
+          "ex": "De ramen zijn vies.",
+          "exEn": "The windows are dirty.",
+          "options": [
+            "It becomes short and stressed.",
+            "It disappears.",
+            "It becomes a schwa."
+          ],
+          "mode": "recognition",
+          "ask": "What happens to the first vowel when raam becomes ramen?"
+        },
+        {
+          "id": "vowel-length-and-spelling.p3",
+          "fr": "boom • bomen",
+          "en": "It is long in an open syllable.",
+          "ex": "De bomen zijn hoog.",
+          "exEn": "The trees are tall.",
+          "options": [
+            "It is short because only one o is written.",
+            "It is an unstressed schwa.",
+            "It is a diphthong written ou."
+          ],
+          "mode": "recognition",
+          "ask": "Which statement describes the first vowel of bomen?"
+        }
+      ]
     }
   ]
 }

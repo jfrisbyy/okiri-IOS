@@ -22,3 +22,5 @@ Pedagogy reviewer B inspected the first ten skills at 810a41ca189c49c42ac8cf741d
 | food-drink-vocab.p3 | The uovo/uova choice has recognition mode. Runtime attribution of mastery requires separate checking by the app owner. |
 | pure-vowels.p2 | Now asks what happens to an unstressed final e when spoken. An audio recording is still necessary for a listening or pronunciation assessment. |
 | common-adjectives.p1 | Cued the precise “containing nothing” sense to exclude unrelated compatible properties of the same glass. |
+
+Accuracy A at b70a76e found five issues in the 52 A1 skills. Named Luca as the parent of Ada, rewrote the scarf scene in ordinary Italian, and made the spelling of «ho» a direct question about its first letter. The indefinite-article probe now requests the complete elided spelling un’idea. English instructions accompanied by Italian clozes are now supplied in ask, with just the masked Italian stimulus in fr. The same convention applies to the A2 authoring.

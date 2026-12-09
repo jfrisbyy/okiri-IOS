@@ -1,0 +1,1816 @@
+{
+  "version": 2,
+  "language": "pt-BR",
+  "skills": [
+    {
+      "id": "noun-gender-pt",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn each noun with its article. O is masculine and a is feminine. Endings such as -o and -a give clues, but exceptions include o problema, a mão and o dia.",
+        "examples": [
+          {
+            "fr": "O livro está aqui.",
+            "en": "The book is here.",
+            "note": "Livro is masculine."
+          },
+          {
+            "fr": "A chave caiu.",
+            "en": "The key fell.",
+            "note": "Chave is feminine."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O problema é pequeno.",
+            "en": "The problem is small.",
+            "note": "Problema is masculine despite its ending."
+          }
+        ],
+        "commonMistake": "Do not borrow the gender of a similar Spanish word. Say o leite for milk and a ponte for the bridge."
+      },
+      "items": [
+        {
+          "id": "noun-gender-pt.1",
+          "fr": "O livro está aqui.",
+          "en": "The book is here.",
+          "note": "Livro is masculine.",
+          "ex": "O livro está aqui.",
+          "exEn": "The book is here.",
+          "blank": "O livro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.2",
+          "fr": "A chave caiu.",
+          "en": "The key fell.",
+          "note": "Chave is feminine.",
+          "ex": "A chave caiu.",
+          "exEn": "The key fell.",
+          "blank": "A chave",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.3",
+          "fr": "O problema é pequeno.",
+          "en": "The problem is small.",
+          "note": "Problema is masculine despite its ending.",
+          "ex": "O problema é pequeno.",
+          "exEn": "The problem is small.",
+          "blank": "O problema",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.4",
+          "fr": "Levante a mão.",
+          "en": "Raise your hand.",
+          "note": "Learn each noun with its article. O is masculine and a is feminine. Endings such as -o and -a give clues, but exceptions include o problema, a mão and o dia.",
+          "ex": "Levante a mão.",
+          "exEn": "Raise your hand.",
+          "blank": "a mão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.5",
+          "fr": "O leite está frio.",
+          "en": "The milk is cold.",
+          "note": "Learn each noun with its article. O is masculine and a is feminine. Endings such as -o and -a give clues, but exceptions include o problema, a mão and o dia.",
+          "ex": "O leite está frio.",
+          "exEn": "The milk is cold.",
+          "blank": "O leite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.6",
+          "fr": "A ponte fica ali.",
+          "en": "The bridge is over there.",
+          "note": "Learn each noun with its article. O is masculine and a is feminine. Endings such as -o and -a give clues, but exceptions include o problema, a mão and o dia.",
+          "ex": "A ponte fica ali.",
+          "exEn": "The bridge is over there.",
+          "blank": "A ponte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.7",
+          "fr": "O dia passou rápido.",
+          "en": "The day went by quickly.",
+          "note": "Learn each noun with its article. O is masculine and a is feminine. Endings such as -o and -a give clues, but exceptions include o problema, a mão and o dia.",
+          "ex": "O dia passou rápido.",
+          "exEn": "The day went by quickly.",
+          "blank": "O dia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.8",
+          "fr": "A viagem foi curta.",
+          "en": "The trip was short.",
+          "note": "Learn each noun with its article. O is masculine and a is feminine. Endings such as -o and -a give clues, but exceptions include o problema, a mão and o dia.",
+          "ex": "A viagem foi curta.",
+          "exEn": "The trip was short.",
+          "blank": "A viagem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.9",
+          "fr": "O mapa está na mesa.",
+          "en": "The map is on the table.",
+          "note": "Learn each noun with its article. O is masculine and a is feminine. Endings such as -o and -a give clues, but exceptions include o problema, a mão and o dia.",
+          "ex": "O mapa está na mesa.",
+          "exEn": "The map is on the table.",
+          "blank": "O mapa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-pt.10",
+          "fr": "A cidade é grande.",
+          "en": "The city is big.",
+          "note": "Learn each noun with its article. O is masculine and a is feminine. Endings such as -o and -a give clues, but exceptions include o problema, a mão and o dia.",
+          "ex": "A cidade é grande.",
+          "exEn": "The city is big.",
+          "blank": "A cidade",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-gender-pt.p1",
+          "fr": "___ problema é novo.",
+          "ask": "Choose the article for problema.",
+          "en": "O",
+          "options": [
+            "A",
+            "As",
+            "Os"
+          ],
+          "ex": "O problema é novo.",
+          "exEn": "The problem is new."
+        },
+        {
+          "id": "noun-gender-pt.p2",
+          "fr": "A mão está ___.",
+          "ask": "Which adjective agrees with mão?",
+          "en": "fria",
+          "options": [
+            "frio",
+            "frias",
+            "frios"
+          ],
+          "ex": "A mão está fria.",
+          "exEn": "The hand is cold."
+        },
+        {
+          "id": "noun-gender-pt.p3",
+          "fr": "Quero ___ leite.",
+          "ask": "Choose the definite article for leite.",
+          "en": "o",
+          "options": [
+            "a",
+            "os",
+            "as"
+          ],
+          "ex": "Quero o leite.",
+          "exEn": "I want the milk."
+        }
+      ]
+    },
+    {
+      "id": "articles-definite-indefinite",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use o, a, os and as for a specific person or thing. Use um, uma, uns and umas to introduce one or some. Match both gender and number. A bare profession after ser commonly appears without an article.",
+        "examples": [
+          {
+            "fr": "Comprei um livro.",
+            "en": "I bought a book.",
+            "note": "Um introduces a book."
+          },
+          {
+            "fr": "Li o livro ontem.",
+            "en": "I read the book yesterday.",
+            "note": "O refers to a particular book."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ela é professora.",
+            "en": "She is a teacher.",
+            "note": "A bare job label after é commonly has no article."
+          }
+        ],
+        "commonMistake": "Um before a masculine noun does not change before a vowel. Learn um amigo and uma amiga."
+      },
+      "items": [
+        {
+          "id": "articles-definite-indefinite.1",
+          "fr": "Comprei um livro.",
+          "en": "I bought a book.",
+          "note": "Um introduces a book.",
+          "ex": "Comprei um livro.",
+          "exEn": "I bought a book.",
+          "blank": "um",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.2",
+          "fr": "Li o livro ontem.",
+          "en": "I read the book yesterday.",
+          "note": "O refers to a particular book.",
+          "ex": "Li o livro ontem.",
+          "exEn": "I read the book yesterday.",
+          "blank": "o",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.3",
+          "fr": "Ela é professora.",
+          "en": "She is a teacher.",
+          "note": "A bare job label after é commonly has no article.",
+          "ex": "Ela é professora.",
+          "exEn": "She is a teacher.",
+          "blank": "professora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.4",
+          "fr": "Vi uma casa.",
+          "en": "I saw a house.",
+          "note": "Use o, a, os and as for a specific person or thing. Use um, uma, uns and umas to introduce one or some. Match both gender and number. A bare profession after ser commonly appears without an article.",
+          "ex": "Vi uma casa.",
+          "exEn": "I saw a house.",
+          "blank": "uma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.5",
+          "fr": "Feche a janela.",
+          "en": "Close the window.",
+          "note": "Use o, a, os and as for a specific person or thing. Use um, uma, uns and umas to introduce one or some. Match both gender and number. A bare profession after ser commonly appears without an article.",
+          "ex": "Feche a janela.",
+          "exEn": "Close the window.",
+          "blank": "a",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.6",
+          "fr": "Trouxe uns papéis.",
+          "en": "I brought some papers.",
+          "note": "Use o, a, os and as for a specific person or thing. Use um, uma, uns and umas to introduce one or some. Match both gender and number. A bare profession after ser commonly appears without an article.",
+          "ex": "Trouxe uns papéis.",
+          "exEn": "I brought some papers.",
+          "blank": "uns",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.7",
+          "fr": "Tenho umas perguntas.",
+          "en": "I have some questions.",
+          "note": "Use o, a, os and as for a specific person or thing. Use um, uma, uns and umas to introduce one or some. Match both gender and number. A bare profession after ser commonly appears without an article.",
+          "ex": "Tenho umas perguntas.",
+          "exEn": "I have some questions.",
+          "blank": "umas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.8",
+          "fr": "As portas estão abertas.",
+          "en": "The doors are open.",
+          "note": "Use o, a, os and as for a specific person or thing. Use um, uma, uns and umas to introduce one or some. Match both gender and number. A bare profession after ser commonly appears without an article.",
+          "ex": "As portas estão abertas.",
+          "exEn": "The doors are open.",
+          "blank": "As",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.9",
+          "fr": "Os meninos chegaram.",
+          "en": "The boys arrived.",
+          "note": "Use o, a, os and as for a specific person or thing. Use um, uma, uns and umas to introduce one or some. Match both gender and number. A bare profession after ser commonly appears without an article.",
+          "ex": "Os meninos chegaram.",
+          "exEn": "The boys arrived.",
+          "blank": "Os",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "articles-definite-indefinite.10",
+          "fr": "Quero uma água, por favor.",
+          "en": "I'd like a water, please.",
+          "note": "Use o, a, os and as for a specific person or thing. Use um, uma, uns and umas to introduce one or some. Match both gender and number. A bare profession after ser commonly appears without an article.",
+          "ex": "Quero uma água, por favor.",
+          "exEn": "I'd like a water, please.",
+          "blank": "uma",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "articles-definite-indefinite.p1",
+          "fr": "Preciso de ___ cadeira.",
+          "ask": "Choose an indefinite article for cadeira.",
+          "en": "uma",
+          "options": [
+            "um",
+            "uns",
+            "umas"
+          ],
+          "ex": "Preciso de uma cadeira.",
+          "exEn": "I need a chair."
+        },
+        {
+          "id": "articles-definite-indefinite.p2",
+          "fr": "___ livros estão aqui.",
+          "ask": "Choose the definite plural article.",
+          "en": "Os",
+          "options": [
+            "As",
+            "A",
+            "O"
+          ],
+          "ex": "Os livros estão aqui.",
+          "exEn": "The books are here."
+        },
+        {
+          "id": "articles-definite-indefinite.p3",
+          "fr": "Tenho ___ ideias.",
+          "ask": "Which word means some in this phrase?",
+          "en": "umas",
+          "options": [
+            "um",
+            "uns",
+            "uma"
+          ],
+          "ex": "Tenho umas ideias.",
+          "exEn": "I have some ideas."
+        }
+      ]
+    },
+    {
+      "id": "noun-plurals-regular",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Add -s to many nouns ending in a vowel. A final -m becomes -ns and nouns ending in -r or -z normally gain -es. Change the article and any agreeing words as well.",
+        "examples": [
+          {
+            "fr": "Duas casas são azuis.",
+            "en": "Two houses are blue.",
+            "note": "Casa adds -s."
+          },
+          {
+            "fr": "Meus amigos vêm hoje.",
+            "en": "My friends are coming today.",
+            "note": "Amigo adds -s."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dois homens chegaram.",
+            "en": "Two men arrived.",
+            "note": "Final -m becomes -ns."
+          }
+        ],
+        "commonMistake": "Do not simply add s after final m. Um homem becomes dois homens."
+      },
+      "items": [
+        {
+          "id": "noun-plurals-regular.1",
+          "fr": "Duas casas são azuis.",
+          "en": "Two houses are blue.",
+          "note": "Casa adds -s.",
+          "ex": "Duas casas são azuis.",
+          "exEn": "Two houses are blue.",
+          "blank": "casas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.2",
+          "fr": "Meus amigos vêm hoje.",
+          "en": "My friends are coming today.",
+          "note": "Amigo adds -s.",
+          "ex": "Meus amigos vêm hoje.",
+          "exEn": "My friends are coming today.",
+          "blank": "amigos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.3",
+          "fr": "Dois homens chegaram.",
+          "en": "Two men arrived.",
+          "note": "Final -m becomes -ns.",
+          "ex": "Dois homens chegaram.",
+          "exEn": "Two men arrived.",
+          "blank": "homens",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.4",
+          "fr": "Vejo três flores.",
+          "en": "I see three flowers.",
+          "note": "Add -s to many nouns ending in a vowel. A final -m becomes -ns and nouns ending in -r or -z normally gain -es. Change the article and any agreeing words as well.",
+          "ex": "Vejo três flores.",
+          "exEn": "I see three flowers.",
+          "blank": "flores",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.5",
+          "fr": "Estas luzes são fortes.",
+          "en": "These lights are bright.",
+          "note": "Add -s to many nouns ending in a vowel. A final -m becomes -ns and nouns ending in -r or -z normally gain -es. Change the article and any agreeing words as well.",
+          "ex": "Estas luzes são fortes.",
+          "exEn": "These lights are bright.",
+          "blank": "luzes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.6",
+          "fr": "Eles usam colheres.",
+          "en": "They use spoons.",
+          "note": "Add -s to many nouns ending in a vowel. A final -m becomes -ns and nouns ending in -r or -z normally gain -es. Change the article and any agreeing words as well.",
+          "ex": "Eles usam colheres.",
+          "exEn": "They use spoons.",
+          "blank": "colheres",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.7",
+          "fr": "São boas viagens.",
+          "en": "They are good trips.",
+          "note": "Add -s to many nouns ending in a vowel. A final -m becomes -ns and nouns ending in -r or -z normally gain -es. Change the article and any agreeing words as well.",
+          "ex": "São boas viagens.",
+          "exEn": "They are good trips.",
+          "blank": "viagens",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.8",
+          "fr": "Tem duas mesas livres.",
+          "en": "There are two free tables.",
+          "note": "Add -s to many nouns ending in a vowel. A final -m becomes -ns and nouns ending in -r or -z normally gain -es. Change the article and any agreeing words as well.",
+          "ex": "Tem duas mesas livres.",
+          "exEn": "There are two free tables.",
+          "blank": "mesas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.9",
+          "fr": "Meus pais trabalham aqui.",
+          "en": "My parents work here.",
+          "note": "Add -s to many nouns ending in a vowel. A final -m becomes -ns and nouns ending in -r or -z normally gain -es. Change the article and any agreeing words as well.",
+          "ex": "Meus pais trabalham aqui.",
+          "exEn": "My parents work here.",
+          "blank": "pais",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plurals-regular.10",
+          "fr": "Guarde os papéis.",
+          "en": "Put the papers away.",
+          "note": "Papel has a different ending pattern; notice this frequently seen plural.",
+          "ex": "Guarde os papéis.",
+          "exEn": "Put the papers away.",
+          "blank": "papéis",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-plurals-regular.p1",
+          "fr": "um homem, dois ___",
+          "ask": "Complete the plural of homem.",
+          "en": "homens",
+          "options": [
+            "homems",
+            "homem",
+            "homenes"
+          ],
+          "ex": "Dois homens esperam.",
+          "exEn": "Two men are waiting."
+        },
+        {
+          "id": "noun-plurals-regular.p2",
+          "fr": "uma luz, três ___",
+          "ask": "Complete the plural of luz.",
+          "en": "luzes",
+          "options": [
+            "luzs",
+            "luz",
+            "luzez"
+          ],
+          "ex": "Acenda as luzes.",
+          "exEn": "Turn on the lights."
+        },
+        {
+          "id": "noun-plurals-regular.p3",
+          "fr": "uma flor, duas ___",
+          "ask": "Complete the plural of flor.",
+          "en": "flores",
+          "options": [
+            "flors",
+            "flor",
+            "floreses"
+          ],
+          "ex": "Comprei duas flores.",
+          "exEn": "I bought two flowers."
+        }
+      ]
+    },
+    {
+      "id": "subject-pronouns-br",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
+        "examples": [
+          {
+            "fr": "Eu moro aqui.",
+            "en": "I live here.",
+            "note": "Eu identifies the speaker."
+          },
+          {
+            "fr": "Você fala português?",
+            "en": "Do you speak Portuguese?",
+            "note": "Você addresses one person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A gente trabalha perto.",
+            "en": "We work nearby.",
+            "note": "A gente includes the speaker but uses singular trabalha."
+          }
+        ],
+        "commonMistake": "Você fala refers to the listener, even though fala is also the form used with ele or ela."
+      },
+      "items": [
+        {
+          "id": "subject-pronouns-br.1",
+          "fr": "Eu moro aqui.",
+          "en": "I live here.",
+          "note": "Eu identifies the speaker.",
+          "ex": "Eu moro aqui.",
+          "exEn": "I live here.",
+          "blank": "Eu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.2",
+          "fr": "Você fala português?",
+          "en": "Do you speak Portuguese?",
+          "note": "Você addresses one person.",
+          "ex": "Você fala português?",
+          "exEn": "Do you speak Portuguese?",
+          "blank": "Você",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.3",
+          "fr": "A gente trabalha perto.",
+          "en": "We work nearby.",
+          "note": "A gente includes the speaker but uses singular trabalha.",
+          "ex": "A gente trabalha perto.",
+          "exEn": "We work nearby.",
+          "blank": "A gente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.4",
+          "fr": "Ela mora longe.",
+          "en": "She lives far away.",
+          "note": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
+          "ex": "Ela mora longe.",
+          "exEn": "She lives far away.",
+          "blank": "Ela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.5",
+          "fr": "Ele saiu cedo.",
+          "en": "He left early.",
+          "note": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
+          "ex": "Ele saiu cedo.",
+          "exEn": "He left early.",
+          "blank": "Ele",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.6",
+          "fr": "Nós vamos de ônibus.",
+          "en": "We go by bus.",
+          "note": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
+          "ex": "Nós vamos de ônibus.",
+          "exEn": "We go by bus.",
+          "blank": "Nós",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.7",
+          "fr": "Vocês vêm amanhã?",
+          "en": "Are you all coming tomorrow?",
+          "note": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
+          "ex": "Vocês vêm amanhã?",
+          "exEn": "Are you all coming tomorrow?",
+          "blank": "Vocês",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.8",
+          "fr": "Elas estudam juntas.",
+          "en": "They study together. (female group)",
+          "note": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
+          "ex": "Elas estudam juntas.",
+          "exEn": "They study together. (female group)",
+          "blank": "Elas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.9",
+          "fr": "Eles chegaram ontem.",
+          "en": "They arrived yesterday. (male or mixed group)",
+          "note": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
+          "ex": "Eles chegaram ontem.",
+          "exEn": "They arrived yesterday. (male or mixed group)",
+          "blank": "Eles",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns-br.10",
+          "fr": "Quem vai sou eu.",
+          "en": "I'm the one who's going.",
+          "note": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
+          "ex": "Quem vai sou eu.",
+          "exEn": "I'm the one who's going.",
+          "blank": "eu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subject-pronouns-br.p1",
+          "fr": "___ falam português?",
+          "ask": "Which form addresses a group?",
+          "en": "Vocês",
+          "options": [
+            "Você",
+            "Eu",
+            "Ela"
+          ],
+          "ex": "Vocês falam português?",
+          "exEn": "Do you all speak Portuguese?"
+        },
+        {
+          "id": "subject-pronouns-br.p2",
+          "fr": "Você ___ aqui.",
+          "ask": "Which verb goes with você?",
+          "en": "mora",
+          "options": [
+            "moro",
+            "moramos",
+            "moram"
+          ],
+          "ex": "Você mora aqui.",
+          "exEn": "You live here."
+        },
+        {
+          "id": "subject-pronouns-br.p3",
+          "fr": "___ somos amigos.",
+          "ask": "Which pronoun means we?",
+          "en": "Nós",
+          "options": [
+            "Eles",
+            "Eu",
+            "Ela"
+          ],
+          "ex": "Nós somos amigos.",
+          "exEn": "We are friends."
+        }
+      ]
+    },
+    {
+      "id": "a-gente-for-nos",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A gente commonly means we in Brazilian conversation and takes a singular verb. Nós also means we and takes its own plural verb ending: a gente fala and nós falamos. Both include the speaker.",
+        "examples": [
+          {
+            "fr": "A gente vai hoje.",
+            "en": "We're going today.",
+            "note": "Vai is singular after a gente."
+          },
+          {
+            "fr": "Nós vamos amanhã.",
+            "en": "We're going tomorrow.",
+            "note": "Vamos matches nós."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A gente tem pouco tempo.",
+            "en": "We don't have much time.",
+            "note": "Tem is singular even though it includes several people."
+          }
+        ],
+        "commonMistake": "Do not attach a nós ending to a gente in the taught standard. Say a gente vai or nós vamos."
+      },
+      "items": [
+        {
+          "id": "a-gente-for-nos.1",
+          "fr": "A gente vai hoje.",
+          "en": "We're going today.",
+          "note": "Vai is singular after a gente.",
+          "ex": "A gente vai hoje.",
+          "exEn": "We're going today.",
+          "blank": "vai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.2",
+          "fr": "Nós vamos amanhã.",
+          "en": "We're going tomorrow.",
+          "note": "Vamos matches nós.",
+          "ex": "Nós vamos amanhã.",
+          "exEn": "We're going tomorrow.",
+          "blank": "vamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.3",
+          "fr": "A gente tem pouco tempo.",
+          "en": "We don't have much time.",
+          "note": "Tem is singular even though it includes several people.",
+          "ex": "A gente tem pouco tempo.",
+          "exEn": "We don't have much time.",
+          "blank": "tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.4",
+          "fr": "A gente mora aqui perto.",
+          "en": "We live near here.",
+          "note": "A gente commonly means we in Brazilian conversation and takes a singular verb. Nós also means we and takes its own plural verb ending: a gente fala and nós falamos. Both include the speaker.",
+          "ex": "A gente mora aqui perto.",
+          "exEn": "We live near here.",
+          "blank": "mora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.5",
+          "fr": "Nós moramos em Recife.",
+          "en": "We live in Recife.",
+          "note": "A gente commonly means we in Brazilian conversation and takes a singular verb. Nós also means we and takes its own plural verb ending: a gente fala and nós falamos. Both include the speaker.",
+          "ex": "Nós moramos em Recife.",
+          "exEn": "We live in Recife.",
+          "blank": "moramos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.6",
+          "fr": "A gente pode esperar.",
+          "en": "We can wait.",
+          "note": "A gente commonly means we in Brazilian conversation and takes a singular verb. Nós also means we and takes its own plural verb ending: a gente fala and nós falamos. Both include the speaker.",
+          "ex": "A gente pode esperar.",
+          "exEn": "We can wait.",
+          "blank": "pode",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.7",
+          "fr": "Nós podemos ajudar.",
+          "en": "We can help.",
+          "note": "A gente commonly means we in Brazilian conversation and takes a singular verb. Nós also means we and takes its own plural verb ending: a gente fala and nós falamos. Both include the speaker.",
+          "ex": "Nós podemos ajudar.",
+          "exEn": "We can help.",
+          "blank": "podemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.8",
+          "fr": "A gente quer comer.",
+          "en": "We want to eat.",
+          "note": "A gente commonly means we in Brazilian conversation and takes a singular verb. Nós also means we and takes its own plural verb ending: a gente fala and nós falamos. Both include the speaker.",
+          "ex": "A gente quer comer.",
+          "exEn": "We want to eat.",
+          "blank": "quer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.9",
+          "fr": "Nós queremos voltar.",
+          "en": "We want to go back.",
+          "note": "A gente commonly means we in Brazilian conversation and takes a singular verb. Nós also means we and takes its own plural verb ending: a gente fala and nós falamos. Both include the speaker.",
+          "ex": "Nós queremos voltar.",
+          "exEn": "We want to go back.",
+          "blank": "queremos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "a-gente-for-nos.10",
+          "fr": "Hoje a gente trabalha em casa.",
+          "en": "Today we're working at home.",
+          "note": "A gente commonly means we in Brazilian conversation and takes a singular verb. Nós also means we and takes its own plural verb ending: a gente fala and nós falamos. Both include the speaker.",
+          "ex": "Hoje a gente trabalha em casa.",
+          "exEn": "Today we're working at home.",
+          "blank": "trabalha",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "a-gente-for-nos.p1",
+          "fr": "A gente ___ às oito.",
+          "ask": "Complete this conversational sentence.",
+          "en": "chega",
+          "options": [
+            "chegamos",
+            "chego",
+            "chegam"
+          ],
+          "ex": "A gente chega às oito.",
+          "exEn": "We arrive at eight."
+        },
+        {
+          "id": "a-gente-for-nos.p2",
+          "fr": "Nós ___ às oito.",
+          "ask": "Now use nós.",
+          "en": "chegamos",
+          "options": [
+            "chega",
+            "chego",
+            "chegam"
+          ],
+          "ex": "Nós chegamos às oito.",
+          "exEn": "We arrive at eight."
+        },
+        {
+          "id": "a-gente-for-nos.p3",
+          "fr": "A gente gosta daqui.",
+          "ask": "Who is included?",
+          "en": "the speaker and others",
+          "options": [
+            "only the listener",
+            "only one man",
+            "nobody present"
+          ],
+          "ex": "A gente gosta daqui.",
+          "exEn": "We like it here."
+        }
+      ]
+    },
+    {
+      "id": "present-regular-ar-er-ir",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Keep the stem of a regular present verb and change its ending for the subject. Compare eu falo, você fala and vocês falam. For nós the forms include falamos, comemos and abrimos.",
+        "examples": [
+          {
+            "fr": "Eu falo devagar.",
+            "en": "I speak slowly.",
+            "note": "Falar has eu falo."
+          },
+          {
+            "fr": "Você come cedo.",
+            "en": "You eat early.",
+            "note": "Comer has você come."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nós abrimos a porta.",
+            "en": "We open the door.",
+            "note": "Abrir has nós abrimos."
+          }
+        ],
+        "commonMistake": "A gente takes the same verb ending as você, even when it corresponds to English we."
+      },
+      "items": [
+        {
+          "id": "present-regular-ar-er-ir.1",
+          "fr": "Eu falo devagar.",
+          "en": "I speak slowly.",
+          "note": "Falar has eu falo.",
+          "ex": "Eu falo devagar.",
+          "exEn": "I speak slowly.",
+          "blank": "falo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.2",
+          "fr": "Você come cedo.",
+          "en": "You eat early.",
+          "note": "Comer has você come.",
+          "ex": "Você come cedo.",
+          "exEn": "You eat early.",
+          "blank": "come",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.3",
+          "fr": "Nós abrimos a porta.",
+          "en": "We open the door.",
+          "note": "Abrir has nós abrimos.",
+          "ex": "Nós abrimos a porta.",
+          "exEn": "We open the door.",
+          "blank": "abrimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.4",
+          "fr": "Eles trabalham à noite.",
+          "en": "They work at night.",
+          "note": "Keep the stem of a regular present verb and change its ending for the subject. Compare eu falo, você fala and vocês falam. For nós the forms include falamos, comemos and abrimos.",
+          "ex": "Eles trabalham à noite.",
+          "exEn": "They work at night.",
+          "blank": "trabalham",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.5",
+          "fr": "A gente estuda aqui.",
+          "en": "We study here.",
+          "note": "Keep the stem of a regular present verb and change its ending for the subject. Compare eu falo, você fala and vocês falam. For nós the forms include falamos, comemos and abrimos.",
+          "ex": "A gente estuda aqui.",
+          "exEn": "We study here.",
+          "blank": "estuda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.6",
+          "fr": "Eu vendo frutas.",
+          "en": "I sell fruit.",
+          "note": "Keep the stem of a regular present verb and change its ending for the subject. Compare eu falo, você fala and vocês falam. For nós the forms include falamos, comemos and abrimos.",
+          "ex": "Eu vendo frutas.",
+          "exEn": "I sell fruit.",
+          "blank": "vendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.7",
+          "fr": "Nós bebemos água.",
+          "en": "We drink water.",
+          "note": "Keep the stem of a regular present verb and change its ending for the subject. Compare eu falo, você fala and vocês falam. For nós the forms include falamos, comemos and abrimos.",
+          "ex": "Nós bebemos água.",
+          "exEn": "We drink water.",
+          "blank": "bebemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.8",
+          "fr": "Elas dividem o almoço.",
+          "en": "They share lunch.",
+          "note": "Keep the stem of a regular present verb and change its ending for the subject. Compare eu falo, você fala and vocês falam. For nós the forms include falamos, comemos and abrimos.",
+          "ex": "Elas dividem o almoço.",
+          "exEn": "They share lunch.",
+          "blank": "dividem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.9",
+          "fr": "Você escreve cartas?",
+          "en": "Do you write letters?",
+          "note": "Keep the stem of a regular present verb and change its ending for the subject. Compare eu falo, você fala and vocês falam. For nós the forms include falamos, comemos and abrimos.",
+          "ex": "Você escreve cartas?",
+          "exEn": "Do you write letters?",
+          "blank": "escreve",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-regular-ar-er-ir.10",
+          "fr": "Eu abro a loja.",
+          "en": "I open the shop.",
+          "note": "Keep the stem of a regular present verb and change its ending for the subject. Compare eu falo, você fala and vocês falam. For nós the forms include falamos, comemos and abrimos.",
+          "ex": "Eu abro a loja.",
+          "exEn": "I open the shop.",
+          "blank": "abro",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-regular-ar-er-ir.p1",
+          "fr": "Nós ___ aqui.",
+          "ask": "Give the present of trabalhar.",
+          "en": "trabalhamos",
+          "options": [
+            "trabalha",
+            "trabalham",
+            "trabalho"
+          ],
+          "ex": "Nós trabalhamos aqui.",
+          "exEn": "We work here."
+        },
+        {
+          "id": "present-regular-ar-er-ir.p2",
+          "fr": "Eu ___ arroz.",
+          "ask": "Give the present of comer.",
+          "en": "como",
+          "options": [
+            "come",
+            "comemos",
+            "comem"
+          ],
+          "ex": "Eu como arroz.",
+          "exEn": "I eat rice."
+        },
+        {
+          "id": "present-regular-ar-er-ir.p3",
+          "fr": "Vocês ___ a caixa.",
+          "ask": "Give the present of abrir.",
+          "en": "abrem",
+          "options": [
+            "abre",
+            "abro",
+            "abrimos"
+          ],
+          "ex": "Vocês abrem a caixa.",
+          "exEn": "You all open the box."
+        }
+      ]
+    },
+    {
+      "id": "present-irregular-core",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Several frequent verbs have special present forms. Learn the forms you need in short phrases: eu faço, eu sei, eu posso, eu quero. The forms for você or a gente may differ from eu.",
+        "examples": [
+          {
+            "fr": "Eu faço café.",
+            "en": "I make coffee.",
+            "note": "Fazer has faço for eu."
+          },
+          {
+            "fr": "Você faz o almoço?",
+            "en": "Do you make lunch?",
+            "note": "Você takes faz."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eu sei o caminho.",
+            "en": "I know the way.",
+            "note": "Saber has sei for eu."
+          }
+        ],
+        "commonMistake": "Use eu sei for a fact I know. Eu sou means I am; the forms are not interchangeable."
+      },
+      "items": [
+        {
+          "id": "present-irregular-core.1",
+          "fr": "Eu faço café.",
+          "en": "I make coffee.",
+          "note": "Fazer has faço for eu.",
+          "ex": "Eu faço café.",
+          "exEn": "I make coffee.",
+          "blank": "faço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.2",
+          "fr": "Você faz o almoço?",
+          "en": "Do you make lunch?",
+          "note": "Você takes faz.",
+          "ex": "Você faz o almoço?",
+          "exEn": "Do you make lunch?",
+          "blank": "faz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.3",
+          "fr": "Eu sei o caminho.",
+          "en": "I know the way.",
+          "note": "Saber has sei for eu.",
+          "ex": "Eu sei o caminho.",
+          "exEn": "I know the way.",
+          "blank": "sei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.4",
+          "fr": "A gente pode entrar.",
+          "en": "We can go in.",
+          "note": "Several frequent verbs have special present forms. Learn the forms you need in short phrases: eu faço, eu sei, eu posso, eu quero. The forms for você or a gente may differ from eu.",
+          "ex": "A gente pode entrar.",
+          "exEn": "We can go in.",
+          "blank": "pode",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.5",
+          "fr": "Eu quero água.",
+          "en": "I want water.",
+          "note": "Several frequent verbs have special present forms. Learn the forms you need in short phrases: eu faço, eu sei, eu posso, eu quero. The forms for você or a gente may differ from eu.",
+          "ex": "Eu quero água.",
+          "exEn": "I want water.",
+          "blank": "quero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.6",
+          "fr": "Ela vem comigo.",
+          "en": "She is coming with me.",
+          "note": "Several frequent verbs have special present forms. Learn the forms you need in short phrases: eu faço, eu sei, eu posso, eu quero. The forms for você or a gente may differ from eu.",
+          "ex": "Ela vem comigo.",
+          "exEn": "She is coming with me.",
+          "blank": "vem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.7",
+          "fr": "Eles dão aula.",
+          "en": "They teach.",
+          "note": "Several frequent verbs have special present forms. Learn the forms you need in short phrases: eu faço, eu sei, eu posso, eu quero. The forms for você or a gente may differ from eu.",
+          "ex": "Eles dão aula.",
+          "exEn": "They teach.",
+          "blank": "dão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.8",
+          "fr": "Eu vejo o mar.",
+          "en": "I see the sea.",
+          "note": "Several frequent verbs have special present forms. Learn the forms you need in short phrases: eu faço, eu sei, eu posso, eu quero. The forms for você or a gente may differ from eu.",
+          "ex": "Eu vejo o mar.",
+          "exEn": "I see the sea.",
+          "blank": "vejo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.9",
+          "fr": "Eu digo a verdade.",
+          "en": "I tell the truth.",
+          "note": "Several frequent verbs have special present forms. Learn the forms you need in short phrases: eu faço, eu sei, eu posso, eu quero. The forms for você or a gente may differ from eu.",
+          "ex": "Eu digo a verdade.",
+          "exEn": "I tell the truth.",
+          "blank": "digo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-core.10",
+          "fr": "Nós temos tempo.",
+          "en": "We have time.",
+          "note": "Several frequent verbs have special present forms. Learn the forms you need in short phrases: eu faço, eu sei, eu posso, eu quero. The forms for você or a gente may differ from eu.",
+          "ex": "Nós temos tempo.",
+          "exEn": "We have time.",
+          "blank": "temos",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-irregular-core.p1",
+          "fr": "Eu ___ o jantar.",
+          "ask": "Complete with fazer.",
+          "en": "faço",
+          "options": [
+            "fazo",
+            "faz",
+            "fazem"
+          ],
+          "ex": "Eu faço o jantar.",
+          "exEn": "I make dinner."
+        },
+        {
+          "id": "present-irregular-core.p2",
+          "fr": "Eu não ___ a resposta.",
+          "ask": "Complete with saber.",
+          "en": "sei",
+          "options": [
+            "sabo",
+            "sabe",
+            "sabemos"
+          ],
+          "ex": "Eu não sei a resposta.",
+          "exEn": "I don't know the answer."
+        },
+        {
+          "id": "present-irregular-core.p3",
+          "fr": "Você ___ ajudar?",
+          "ask": "Complete with poder.",
+          "en": "pode",
+          "options": [
+            "posso",
+            "podemos",
+            "podem"
+          ],
+          "ex": "Você pode ajudar?",
+          "exEn": "Can you help?"
+        }
+      ]
+    },
+    {
+      "id": "ser-vs-estar",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Ser identifies people and things and gives origin, time and the location of events. Estar describes a state or a person's current location. In everyday Brazil, ficar is common for the location of a fixed place.",
+        "examples": [
+          {
+            "fr": "Eu sou do Brasil.",
+            "en": "I'm from Brazil.",
+            "note": "Sou de gives origin."
+          },
+          {
+            "fr": "Eu estou no Brasil.",
+            "en": "I'm in Brazil.",
+            "note": "Estou em gives location here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A reunião é na escola.",
+            "en": "The meeting is at the school.",
+            "note": "An event's location can take ser."
+          }
+        ],
+        "commonMistake": "Do not equate a long duration with ser. Estou em casa tells where I am, however long I stay."
+      },
+      "items": [
+        {
+          "id": "ser-vs-estar.1",
+          "fr": "Eu sou do Brasil.",
+          "en": "I'm from Brazil.",
+          "note": "Sou de gives origin.",
+          "ex": "Eu sou do Brasil.",
+          "exEn": "I'm from Brazil.",
+          "blank": "sou",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.2",
+          "fr": "Eu estou no Brasil.",
+          "en": "I'm in Brazil.",
+          "note": "Estou em gives location here.",
+          "ex": "Eu estou no Brasil.",
+          "exEn": "I'm in Brazil.",
+          "blank": "estou",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.3",
+          "fr": "A reunião é na escola.",
+          "en": "The meeting is at the school.",
+          "note": "An event's location can take ser.",
+          "ex": "A reunião é na escola.",
+          "exEn": "The meeting is at the school.",
+          "blank": "é",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.4",
+          "fr": "Ela é minha amiga.",
+          "en": "She is my friend.",
+          "note": "Ser identifies people and things and gives origin, time and the location of events. Estar describes a state or a person's current location. In everyday Brazil, ficar is common for the location of a fixed place.",
+          "ex": "Ela é minha amiga.",
+          "exEn": "She is my friend.",
+          "blank": "é",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.5",
+          "fr": "Ele está cansado.",
+          "en": "He is tired.",
+          "note": "Ser identifies people and things and gives origin, time and the location of events. Estar describes a state or a person's current location. In everyday Brazil, ficar is common for the location of a fixed place.",
+          "ex": "Ele está cansado.",
+          "exEn": "He is tired.",
+          "blank": "está",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.6",
+          "fr": "Nós somos estudantes.",
+          "en": "We are students.",
+          "note": "Ser identifies people and things and gives origin, time and the location of events. Estar describes a state or a person's current location. In everyday Brazil, ficar is common for the location of a fixed place.",
+          "ex": "Nós somos estudantes.",
+          "exEn": "We are students.",
+          "blank": "somos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.7",
+          "fr": "As crianças estão no parque.",
+          "en": "The children are at the park.",
+          "note": "Ser identifies people and things and gives origin, time and the location of events. Estar describes a state or a person's current location. In everyday Brazil, ficar is common for the location of a fixed place.",
+          "ex": "As crianças estão no parque.",
+          "exEn": "The children are at the park.",
+          "blank": "estão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.8",
+          "fr": "Hoje é sexta-feira.",
+          "en": "Today is Friday.",
+          "note": "Ser identifies people and things and gives origin, time and the location of events. Estar describes a state or a person's current location. In everyday Brazil, ficar is common for the location of a fixed place.",
+          "ex": "Hoje é sexta-feira.",
+          "exEn": "Today is Friday.",
+          "blank": "é",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.9",
+          "fr": "A porta está aberta.",
+          "en": "The door is open.",
+          "note": "Ser identifies people and things and gives origin, time and the location of events. Estar describes a state or a person's current location. In everyday Brazil, ficar is common for the location of a fixed place.",
+          "ex": "A porta está aberta.",
+          "exEn": "The door is open.",
+          "blank": "está",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.10",
+          "fr": "Minha irmã é médica.",
+          "en": "My sister is a doctor.",
+          "note": "Ser identifies people and things and gives origin, time and the location of events. Estar describes a state or a person's current location. In everyday Brazil, ficar is common for the location of a fixed place.",
+          "ex": "Minha irmã é médica.",
+          "exEn": "My sister is a doctor.",
+          "blank": "é",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ser-vs-estar.p1",
+          "fr": "Eu ___ de Salvador.",
+          "ask": "Choose the form giving origin.",
+          "en": "sou",
+          "options": [
+            "estou",
+            "está",
+            "estamos"
+          ],
+          "ex": "Eu sou de Salvador.",
+          "exEn": "I'm from Salvador."
+        },
+        {
+          "id": "ser-vs-estar.p2",
+          "fr": "Eu ___ na praia agora.",
+          "ask": "Choose the form giving the speaker's location.",
+          "en": "estou",
+          "options": [
+            "sou",
+            "são",
+            "é"
+          ],
+          "ex": "Eu estou na praia agora.",
+          "exEn": "I'm at the beach now."
+        },
+        {
+          "id": "ser-vs-estar.p3",
+          "fr": "A festa ___ na minha casa.",
+          "ask": "Choose the form identifying an event's scheduled location.",
+          "en": "é",
+          "options": [
+            "sou",
+            "estão",
+            "somos"
+          ],
+          "ex": "A festa é na minha casa.",
+          "exEn": "The party is at my house."
+        }
+      ]
+    },
+    {
+      "id": "ter-existential",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Brazilian conversation often uses tem for there is or there are. The form stays singular even when several things exist: tem duas cadeiras. Ter also means have when a subject possesses something. Há is an alternative often encountered in writing.",
+        "examples": [
+          {
+            "fr": "Tem pão aqui.",
+            "en": "There's bread here.",
+            "note": "There is no possessor; tem introduces what is present."
+          },
+          {
+            "fr": "Tem duas pessoas lá fora.",
+            "en": "There are two people outside.",
+            "note": "Existential tem stays singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "As meninas têm água.",
+            "en": "The girls have water.",
+            "note": "The subject meninas is plural, so possessive têm has the circumflex."
+          }
+        ],
+        "commonMistake": "Notice the difference between as crianças têm água, the children have water, and tem água aqui, there is water here."
+      },
+      "items": [
+        {
+          "id": "ter-existential.1",
+          "fr": "Tem pão aqui.",
+          "en": "There's bread here.",
+          "note": "There is no possessor; tem introduces what is present.",
+          "ex": "Tem pão aqui.",
+          "exEn": "There's bread here.",
+          "blank": "Tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.2",
+          "fr": "Tem duas pessoas lá fora.",
+          "en": "There are two people outside.",
+          "note": "Existential tem stays singular.",
+          "ex": "Tem duas pessoas lá fora.",
+          "exEn": "There are two people outside.",
+          "blank": "Tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.3",
+          "fr": "As meninas têm água.",
+          "en": "The girls have water.",
+          "note": "The subject meninas is plural, so possessive têm has the circumflex.",
+          "ex": "As meninas têm água.",
+          "exEn": "The girls have water.",
+          "blank": "têm",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.4",
+          "fr": "Hoje não tem aula.",
+          "en": "There's no class today.",
+          "note": "Brazilian conversation often uses tem for there is or there are. The form stays singular even when several things exist: tem duas cadeiras. Ter also means have when a subject possesses something. Há is an alternative often encountered in writing.",
+          "ex": "Hoje não tem aula.",
+          "exEn": "There's no class today.",
+          "blank": "tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.5",
+          "fr": "Na rua tem uma loja.",
+          "en": "There's a shop on the street.",
+          "note": "Brazilian conversation often uses tem for there is or there are. The form stays singular even when several things exist: tem duas cadeiras. Ter also means have when a subject possesses something. Há is an alternative often encountered in writing.",
+          "ex": "Na rua tem uma loja.",
+          "exEn": "There's a shop on the street.",
+          "blank": "tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.6",
+          "fr": "Minha irmã tem um carro.",
+          "en": "My sister has a car.",
+          "note": "Brazilian conversation often uses tem for there is or there are. The form stays singular even when several things exist: tem duas cadeiras. Ter also means have when a subject possesses something. Há is an alternative often encountered in writing.",
+          "ex": "Minha irmã tem um carro.",
+          "exEn": "My sister has a car.",
+          "blank": "tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.7",
+          "fr": "Há lugares livres.",
+          "en": "There are free seats.",
+          "note": "Brazilian conversation often uses tem for there is or there are. The form stays singular even when several things exist: tem duas cadeiras. Ter also means have when a subject possesses something. Há is an alternative often encountered in writing.",
+          "ex": "Há lugares livres.",
+          "exEn": "There are free seats.",
+          "blank": "Há",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.8",
+          "fr": "Tem leite na geladeira?",
+          "en": "Is there milk in the fridge?",
+          "note": "Brazilian conversation often uses tem for there is or there are. The form stays singular even when several things exist: tem duas cadeiras. Ter also means have when a subject possesses something. Há is an alternative often encountered in writing.",
+          "ex": "Tem leite na geladeira?",
+          "exEn": "Is there milk in the fridge?",
+          "blank": "Tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.9",
+          "fr": "Eu tenho uma ideia.",
+          "en": "I have an idea.",
+          "note": "Brazilian conversation often uses tem for there is or there are. The form stays singular even when several things exist: tem duas cadeiras. Ter also means have when a subject possesses something. Há is an alternative often encountered in writing.",
+          "ex": "Eu tenho uma ideia.",
+          "exEn": "I have an idea.",
+          "blank": "tenho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ter-existential.10",
+          "fr": "No ônibus tem muita gente.",
+          "en": "There are many people on the bus.",
+          "note": "Brazilian conversation often uses tem for there is or there are. The form stays singular even when several things exist: tem duas cadeiras. Ter also means have when a subject possesses something. Há is an alternative often encountered in writing.",
+          "ex": "No ônibus tem muita gente.",
+          "exEn": "There are many people on the bus.",
+          "blank": "tem",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ter-existential.p1",
+          "fr": "Na sala ___ duas cadeiras.",
+          "ask": "In conversational Brazilian Portuguese, say there are two chairs.",
+          "en": "tem",
+          "options": [
+            "têm",
+            "temos",
+            "tenho"
+          ],
+          "ex": "Na sala tem duas cadeiras.",
+          "exEn": "There are two chairs in the room."
+        },
+        {
+          "id": "ter-existential.p2",
+          "fr": "Meus irmãos ___ um carro.",
+          "ask": "Complete the plural possession sentence.",
+          "en": "têm",
+          "options": [
+            "tem",
+            "tenho",
+            "temos"
+          ],
+          "ex": "Meus irmãos têm um carro.",
+          "exEn": "My brothers have a car."
+        },
+        {
+          "id": "ter-existential.p3",
+          "fr": "___ uma saída à direita.",
+          "ask": "Which word can mean there is in a written notice?",
+          "en": "Há",
+          "options": [
+            "Sou",
+            "Temos",
+            "Estou"
+          ],
+          "ex": "Há uma saída à direita.",
+          "exEn": "There is an exit to the right."
+        }
+      ]
+    },
+    {
+      "id": "negation-nao",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Put não before the conjugated verb to negate a statement. If an object pronoun precedes that verb, não normally goes before the pronoun: não me lembro. You may hear a second não at the end in Brazilian conversation.",
+        "examples": [
+          {
+            "fr": "Eu não trabalho hoje.",
+            "en": "I'm not working today.",
+            "note": "Não precedes trabalho."
+          },
+          {
+            "fr": "Ela não me conhece.",
+            "en": "She doesn't know me.",
+            "note": "Não comes before me and conhece."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eu vou amanhã.",
+            "en": "I'm going tomorrow.",
+            "note": "Without não this is affirmative."
+          }
+        ],
+        "commonMistake": "Não vou says I am not going. Vou by itself has the opposite meaning. No extra verb like English do is needed."
+      },
+      "items": [
+        {
+          "id": "negation-nao.1",
+          "fr": "Eu não trabalho hoje.",
+          "en": "I'm not working today.",
+          "note": "Não precedes trabalho.",
+          "ex": "Eu não trabalho hoje.",
+          "exEn": "I'm not working today.",
+          "blank": "não",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.2",
+          "fr": "Ela não me conhece.",
+          "en": "She doesn't know me.",
+          "note": "Não comes before me and conhece.",
+          "ex": "Ela não me conhece.",
+          "exEn": "She doesn't know me.",
+          "blank": "não me",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.3",
+          "fr": "Eu vou amanhã.",
+          "en": "I'm going tomorrow.",
+          "note": "Without não this is affirmative.",
+          "ex": "Eu vou amanhã.",
+          "exEn": "I'm going tomorrow.",
+          "blank": "vou",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.4",
+          "fr": "A gente não mora aqui.",
+          "en": "We don't live here.",
+          "note": "Put não before the conjugated verb to negate a statement. If an object pronoun precedes that verb, não normally goes before the pronoun: não me lembro. You may hear a second não at the end in Brazilian conversation.",
+          "ex": "A gente não mora aqui.",
+          "exEn": "We don't live here.",
+          "blank": "não",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.5",
+          "fr": "Nós não temos carro.",
+          "en": "We don't have a car.",
+          "note": "Put não before the conjugated verb to negate a statement. If an object pronoun precedes that verb, não normally goes before the pronoun: não me lembro. You may hear a second não at the end in Brazilian conversation.",
+          "ex": "Nós não temos carro.",
+          "exEn": "We don't have a car.",
+          "blank": "não",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.6",
+          "fr": "Não quero açúcar.",
+          "en": "I don't want sugar.",
+          "note": "Put não before the conjugated verb to negate a statement. If an object pronoun precedes that verb, não normally goes before the pronoun: não me lembro. You may hear a second não at the end in Brazilian conversation.",
+          "ex": "Não quero açúcar.",
+          "exEn": "I don't want sugar.",
+          "blank": "Não",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.7",
+          "fr": "Ele não vem à noite.",
+          "en": "He isn't coming tonight.",
+          "note": "Put não before the conjugated verb to negate a statement. If an object pronoun precedes that verb, não normally goes before the pronoun: não me lembro. You may hear a second não at the end in Brazilian conversation.",
+          "ex": "Ele não vem à noite.",
+          "exEn": "He isn't coming tonight.",
+          "blank": "não",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.8",
+          "fr": "Não posso sair agora.",
+          "en": "I can't go out now.",
+          "note": "Put não before the conjugated verb to negate a statement. If an object pronoun precedes that verb, não normally goes before the pronoun: não me lembro. You may hear a second não at the end in Brazilian conversation.",
+          "ex": "Não posso sair agora.",
+          "exEn": "I can't go out now.",
+          "blank": "Não",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.9",
+          "fr": "Hoje não está frio.",
+          "en": "It isn't cold today.",
+          "note": "Put não before the conjugated verb to negate a statement. If an object pronoun precedes that verb, não normally goes before the pronoun: não me lembro. You may hear a second não at the end in Brazilian conversation.",
+          "ex": "Hoje não está frio.",
+          "exEn": "It isn't cold today.",
+          "blank": "não",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-nao.10",
+          "fr": "Eu não entendi.",
+          "en": "I didn't understand.",
+          "note": "Put não before the conjugated verb to negate a statement. If an object pronoun precedes that verb, não normally goes before the pronoun: não me lembro. You may hear a second não at the end in Brazilian conversation.",
+          "ex": "Eu não entendi.",
+          "exEn": "I didn't understand.",
+          "blank": "não",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "negation-nao.p1",
+          "fr": "Eu ___ falo alemão.",
+          "ask": "Negate the sentence.",
+          "en": "não",
+          "options": [
+            "já",
+            "também",
+            "sempre"
+          ],
+          "ex": "Eu não falo alemão.",
+          "exEn": "I don't speak German."
+        },
+        {
+          "id": "negation-nao.p2",
+          "fr": "Ela…",
+          "ask": "Which says She doesn't know me?",
+          "en": "não me conhece.",
+          "options": [
+            "me conhece.",
+            "me viu.",
+            "me chamou."
+          ],
+          "ex": "Ela não me conhece.",
+          "exEn": "She doesn't know me."
+        },
+        {
+          "id": "negation-nao.p3",
+          "fr": "Você vai?",
+          "ask": "Which person says they are not going?",
+          "en": "Eu não vou.",
+          "options": [
+            "Eu vou.",
+            "Eu já fui.",
+            "Eu quero ir."
+          ],
+          "ex": "Eu não vou hoje.",
+          "exEn": "I'm not going today."
+        }
+      ]
+    }
+  ]
+}

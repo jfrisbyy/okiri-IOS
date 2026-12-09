@@ -325,16 +325,16 @@
       "probes": [
         {
           "id": "no-articles.p1",
-          "ask": "A friend says Mam kota. Kot śpi. Which noun refers back to the animal just mentioned?",
-          "fr": "Mam kota. Kot śpi.",
-          "en": "kot",
+          "ask": "A visitor says: Mam kota i psa. Pies śpi. Which previously mentioned animal is sleeping?",
+          "fr": "Mam kota i psa. Pies śpi.",
+          "en": "the dog",
           "options": [
-            "mam",
-            "śpi",
-            "no word refers back"
+            "the cat",
+            "both animals",
+            "a new animal"
           ],
-          "ex": "Mam kota. Kot śpi.",
-          "exEn": "I have a cat. The cat is sleeping."
+          "ex": "Mam kota i psa. Pies śpi.",
+          "exEn": "I have a cat and a dog. The dog is sleeping."
         },
         {
           "id": "no-articles.p2",
@@ -1437,16 +1437,16 @@
         },
         {
           "id": "case-system-intro.p3",
-          "ask": "Which form names the person doing the reading?",
-          "fr": "Mama czyta.",
-          "en": "mama",
+          "ask": "Mama widzi tatę. Who is doing the seeing?",
+          "fr": "Mama widzi tatę.",
+          "en": "the mother",
           "options": [
-            "mamę",
-            "mamie",
-            "mamą"
+            "the father",
+            "both parents",
+            "a different person"
           ],
-          "ex": "Mama czyta.",
-          "exEn": "Mum is reading."
+          "ex": "Mama widzi tatę.",
+          "exEn": "Mum sees Dad."
         }
       ]
     },
@@ -2610,10 +2610,10 @@
         },
         {
           "id": "yes-no-questions-czy.5",
-          "fr": "Byłeś tam, prawda?",
-          "en": "You were there, right?",
-          "ex": "Byłeś tam, prawda?",
-          "exEn": "You were there, right?",
+          "fr": "Pracujesz tam, prawda?",
+          "en": "You work there, right?",
+          "ex": "Pracujesz tam, prawda?",
+          "exEn": "You work there, right?",
           "note": "Prawda follows a statement.",
           "blank": "prawda",
           "alts": [],
@@ -3596,13 +3596,13 @@
         },
         {
           "id": "instrumental-z.p2",
-          "ask": "A friend asks who should go. Say “with me.” Chodź ___.",
+          "ask": "A friend asks who to accompany. Say “Come with me.” Chodź ___.",
           "fr": "Chodź ___.",
           "en": "ze mną",
           "options": [
-            "z ja",
-            "z mnie",
-            "z mój"
+            "ze sobą",
+            "z tobą",
+            "z nim"
           ],
           "ex": "Chodź ze mną.",
           "exEn": "Come with me."
@@ -5429,6 +5429,1816 @@
           ],
           "ex": "Jest ósma rano.",
           "exEn": "It is eight in the morning."
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn family terms with the people they describe. Mama and tata are ordinary family words. To say whose relative you mean, add a possessive form such as moja or mój and let the noun take the form the sentence needs.",
+        "examples": [
+          {
+            "fr": "Moja mama już wraca.",
+            "en": "My mother is coming back now.",
+            "note": "Mama names your mother."
+          },
+          {
+            "fr": "Mój tata pracuje w domu.",
+            "en": "My father works at home.",
+            "note": "Tata names your father."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Moi rodzice czekają.",
+            "en": "My parents are waiting.",
+            "note": "Rodzice means parents."
+          }
+        ],
+        "commonMistake": "Tata ends in -a but takes the masculine possessive mój."
+      },
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "Moja mama już wraca.",
+          "en": "My mother is coming back now.",
+          "ex": "Moja mama już wraca.",
+          "exEn": "My mother is coming back now.",
+          "note": "Mama names your mother.",
+          "blank": "mama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "Mój tata pracuje w domu.",
+          "en": "My father works at home.",
+          "ex": "Mój tata pracuje w domu.",
+          "exEn": "My father works at home.",
+          "note": "Tata names your father.",
+          "blank": "tata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "Moi rodzice czekają.",
+          "en": "My parents are waiting.",
+          "ex": "Moi rodzice czekają.",
+          "exEn": "My parents are waiting.",
+          "note": "Rodzice means parents.",
+          "blank": "rodzice",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "Moja siostra lubi kino.",
+          "en": "My sister likes the cinema.",
+          "ex": "Moja siostra lubi kino.",
+          "exEn": "My sister likes the cinema.",
+          "note": "Siostra names a female sibling.",
+          "blank": "siostra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "Mój brat jest młodszy.",
+          "en": "My brother is younger.",
+          "ex": "Mój brat jest młodszy.",
+          "exEn": "My brother is younger.",
+          "note": "Brat names a male sibling.",
+          "blank": "brat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "Babcia mieszka blisko nas.",
+          "en": "Grandma lives near us.",
+          "ex": "Babcia mieszka blisko nas.",
+          "exEn": "Grandma lives near us.",
+          "note": "Babcia is a usual family word for grandmother.",
+          "blank": "Babcia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "Dziadek czyta gazetę.",
+          "en": "Granddad is reading the newspaper.",
+          "ex": "Dziadek czyta gazetę.",
+          "exEn": "Granddad is reading the newspaper.",
+          "note": "Dziadek is a usual family word for grandfather.",
+          "blank": "Dziadek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "Ich córka ma rok.",
+          "en": "Their daughter is one.",
+          "ex": "Ich córka ma rok.",
+          "exEn": "Their daughter is one.",
+          "note": "Córka names a daughter.",
+          "blank": "córka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "Nasz syn jest w parku.",
+          "en": "Our son is in the park.",
+          "ex": "Nasz syn jest w parku.",
+          "exEn": "Our son is in the park.",
+          "note": "Syn means son.",
+          "blank": "syn",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "Cała rodzina je razem.",
+          "en": "The whole family is eating together.",
+          "ex": "Cała rodzina je razem.",
+          "exEn": "The whole family is eating together.",
+          "note": "Rodzina is the family as a group.",
+          "blank": "rodzina",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "ask": "Which word names your mother's mother?",
+          "fr": "rodzina",
+          "en": "babcia",
+          "options": [
+            "siostra",
+            "tata",
+            "syn"
+          ],
+          "ex": "To moja babcia.",
+          "exEn": "This is my grandma."
+        },
+        {
+          "id": "family-vocab.p2",
+          "ask": "Which word names both your mother and father together?",
+          "fr": "rodzina",
+          "en": "rodzice",
+          "options": [
+            "dzieci",
+            "bracia",
+            "siostry"
+          ],
+          "ex": "Moi rodzice już są.",
+          "exEn": "My parents are already here."
+        },
+        {
+          "id": "family-vocab.p3",
+          "ask": "Who is someone's córka?",
+          "fr": "córka",
+          "en": "their daughter",
+          "options": [
+            "their sister",
+            "their mother",
+            "their son"
+          ],
+          "ex": "To córka Ewy.",
+          "exEn": "This is Ewa's daughter."
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Read a menu by separating meals, dishes and drinks. Breakfast is śniadanie and the main daytime meal is often called obiad. Poproszę can introduce a food or drink that you would like to order.",
+        "examples": [
+          {
+            "fr": "Na śniadanie jem chleb.",
+            "en": "I eat bread for breakfast.",
+            "note": "Śniadanie is breakfast."
+          },
+          {
+            "fr": "Co jest na obiad?",
+            "en": "What is there for the main meal?",
+            "note": "Obiad is the main daytime meal."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Na kolację jemy zupę.",
+            "en": "We have soup for supper.",
+            "note": "Kolacja is the evening meal."
+          }
+        ],
+        "commonMistake": "Obiad names a meal, not an individual dish. To order a particular dish, name it."
+      },
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "Na śniadanie jem chleb.",
+          "en": "I eat bread for breakfast.",
+          "ex": "Na śniadanie jem chleb.",
+          "exEn": "I eat bread for breakfast.",
+          "note": "Śniadanie is breakfast.",
+          "blank": "śniadanie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "Co jest na obiad?",
+          "en": "What is there for the main meal?",
+          "ex": "Co jest na obiad?",
+          "exEn": "What is there for the main meal?",
+          "note": "Obiad is the main daytime meal.",
+          "blank": "obiad",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "Na kolację jemy zupę.",
+          "en": "We have soup for supper.",
+          "ex": "Na kolację jemy zupę.",
+          "exEn": "We have soup for supper.",
+          "note": "Kolacja is the evening meal.",
+          "blank": "kolację",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "Poproszę herbatę bez cukru.",
+          "en": "I would like tea without sugar.",
+          "ex": "Poproszę herbatę bez cukru.",
+          "exEn": "I would like tea without sugar.",
+          "note": "Herbata takes herbatę here.",
+          "blank": "herbatę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "Kupuję mleko dla dzieci.",
+          "en": "I am buying milk for the children.",
+          "ex": "Kupuję mleko dla dzieci.",
+          "exEn": "I am buying milk for the children.",
+          "note": "Mleko means milk.",
+          "blank": "mleko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "Mam ser i chleb.",
+          "en": "I have cheese and bread.",
+          "ex": "Mam ser i chleb.",
+          "exEn": "I have cheese and bread.",
+          "note": "Ser means cheese.",
+          "blank": "ser",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "Daj mi jajko, proszę.",
+          "en": "Give me an egg, please.",
+          "ex": "Daj mi jajko, proszę.",
+          "exEn": "Give me an egg, please.",
+          "note": "Jajko is an egg.",
+          "blank": "jajko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "Czy masz ryż?",
+          "en": "Do you have rice?",
+          "ex": "Czy masz ryż?",
+          "exEn": "Do you have rice?",
+          "note": "Ryż means rice.",
+          "blank": "ryż",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "Zupa jest gorąca.",
+          "en": "The soup is hot.",
+          "ex": "Zupa jest gorąca.",
+          "exEn": "The soup is hot.",
+          "note": "Zupa is soup.",
+          "blank": "Zupa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "Biorę jabłko do pracy.",
+          "en": "I am taking an apple to work.",
+          "ex": "Biorę jabłko do pracy.",
+          "exEn": "I am taking an apple to work.",
+          "note": "Jabłko is an apple.",
+          "blank": "jabłko",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "ask": "Which of these is a drink?",
+          "fr": "menu",
+          "en": "herbata",
+          "options": [
+            "ryż",
+            "ser",
+            "jajko"
+          ],
+          "ex": "Herbata jest już gotowa.",
+          "exEn": "The tea is ready."
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "ask": "Which meal is usually first in the morning?",
+          "fr": "posiłek",
+          "en": "śniadanie",
+          "options": [
+            "kolacja",
+            "obiad",
+            "deser"
+          ],
+          "ex": "Czas na śniadanie.",
+          "exEn": "It is time for breakfast."
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "ask": "You want soup. What should you order?",
+          "fr": "menu",
+          "en": "Poproszę zupę.",
+          "options": [
+            "Poproszę wodę.",
+            "Poproszę ser.",
+            "Poproszę ryż."
+          ],
+          "ex": "Poproszę zupę.",
+          "exEn": "I would like soup."
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Name a room or a piece of furniture in context. A kitchen is kuchnia, while a table and a chair are stół and krzesło. Learn the names together with location phrases such as w kuchni or na stole.",
+        "examples": [
+          {
+            "fr": "Nasza kuchnia jest mała.",
+            "en": "Our kitchen is small.",
+            "note": "Kuchnia is a room for cooking."
+          },
+          {
+            "fr": "Ta łazienka jest wolna.",
+            "en": "This bathroom is free.",
+            "note": "Łazienka means bathroom."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "W pokoju stoi łóżko.",
+            "en": "There is a bed in the room.",
+            "note": "Łóżko is a bed."
+          }
+        ],
+        "commonMistake": "Krzesło is a chair. Do not confuse it with stół, the table you sit at."
+      },
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "Nasza kuchnia jest mała.",
+          "en": "Our kitchen is small.",
+          "ex": "Nasza kuchnia jest mała.",
+          "exEn": "Our kitchen is small.",
+          "note": "Kuchnia is a room for cooking.",
+          "blank": "kuchnia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "Ta łazienka jest wolna.",
+          "en": "This bathroom is free.",
+          "ex": "Ta łazienka jest wolna.",
+          "exEn": "This bathroom is free.",
+          "note": "Łazienka means bathroom.",
+          "blank": "łazienka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "W pokoju stoi łóżko.",
+          "en": "There is a bed in the room.",
+          "ex": "W pokoju stoi łóżko.",
+          "exEn": "There is a bed in the room.",
+          "note": "Łóżko is a bed.",
+          "blank": "łóżko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "Stół stoi przy oknie.",
+          "en": "The table stands by the window.",
+          "ex": "Stół stoi przy oknie.",
+          "exEn": "The table stands by the window.",
+          "note": "Stół means table.",
+          "blank": "Stół",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "Potrzebuję jednego krzesła.",
+          "en": "I need one chair.",
+          "ex": "Potrzebuję jednego krzesła.",
+          "exEn": "I need one chair.",
+          "note": "Krzesło appears here as krzesła.",
+          "blank": "krzesła",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "Moje buty są w szafie.",
+          "en": "My shoes are in the wardrobe.",
+          "ex": "Moje buty są w szafie.",
+          "exEn": "My shoes are in the wardrobe.",
+          "note": "Szafa is a wardrobe.",
+          "blank": "szafie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "Otwórz drzwi, proszę.",
+          "en": "Open the door, please.",
+          "ex": "Otwórz drzwi, proszę.",
+          "exEn": "Open the door, please.",
+          "note": "Drzwi is plural in Polish.",
+          "blank": "drzwi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "Zamykam okno.",
+          "en": "I am closing the window.",
+          "ex": "Zamykam okno.",
+          "exEn": "I am closing the window.",
+          "note": "Okno means window.",
+          "blank": "okno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "Zapalam lampę.",
+          "en": "I am turning on the lamp.",
+          "ex": "Zapalam lampę.",
+          "exEn": "I am turning on the lamp.",
+          "note": "Lampa takes the object form lampę.",
+          "blank": "lampę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "Mieszkamy w nowym mieszkaniu.",
+          "en": "We live in a new apartment.",
+          "ex": "Mieszkamy w nowym mieszkaniu.",
+          "exEn": "We live in a new apartment.",
+          "note": "Mieszkanie means apartment.",
+          "blank": "mieszkaniu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "ask": "Where would you normally cook a meal?",
+          "fr": "dom",
+          "en": "w kuchni",
+          "options": [
+            "w łazience",
+            "w szafie",
+            "na krześle"
+          ],
+          "ex": "Gotuję w kuchni.",
+          "exEn": "I am cooking in the kitchen."
+        },
+        {
+          "id": "home-vocab.p2",
+          "ask": "Which item is made for sleeping?",
+          "fr": "meble",
+          "en": "łóżko",
+          "options": [
+            "stół",
+            "szafa",
+            "okno"
+          ],
+          "ex": "W domu jest nowe łóżko.",
+          "exEn": "There is a new bed at home."
+        },
+        {
+          "id": "home-vocab.p3",
+          "ask": "What does Zamknij drzwi ask you to close?",
+          "fr": "Zamknij drzwi.",
+          "en": "the door",
+          "options": [
+            "the wardrobe",
+            "the book",
+            "the window"
+          ],
+          "ex": "Zamknij drzwi.",
+          "exEn": "Close the door."
+        }
+      ]
+    },
+    {
+      "id": "colors-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use a colour adjective that agrees with the thing you describe. Compare czerwony, czerwona and czerwone. When describing a feminine direct object, use -ą, as in zieloną torbę.",
+        "examples": [
+          {
+            "fr": "To jest czerwony rower.",
+            "en": "This is a red bike.",
+            "note": "Rower takes the masculine red adjective."
+          },
+          {
+            "fr": "Mam czerwoną torbę.",
+            "en": "I have a red bag.",
+            "note": "A feminine direct object takes czerwoną."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ta kartka jest biała.",
+            "en": "This sheet of paper is white.",
+            "note": "Kartka takes the feminine form."
+          }
+        ],
+        "commonMistake": "Do not reuse one colour ending for every noun. The colour stays the same, but the ending may change."
+      },
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "To jest czerwony rower.",
+          "en": "This is a red bike.",
+          "ex": "To jest czerwony rower.",
+          "exEn": "This is a red bike.",
+          "note": "Rower takes the masculine red adjective.",
+          "blank": "czerwony",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "Mam czerwoną torbę.",
+          "en": "I have a red bag.",
+          "ex": "Mam czerwoną torbę.",
+          "exEn": "I have a red bag.",
+          "note": "A feminine direct object takes czerwoną.",
+          "blank": "czerwoną",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "Ta kartka jest biała.",
+          "en": "This sheet of paper is white.",
+          "ex": "Ta kartka jest biała.",
+          "exEn": "This sheet of paper is white.",
+          "note": "Kartka takes the feminine form.",
+          "blank": "biała",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "Moje buty są czarne.",
+          "en": "My shoes are black.",
+          "ex": "Moje buty są czarne.",
+          "exEn": "My shoes are black.",
+          "note": "Buty takes the plural form.",
+          "blank": "czarne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "Kupuję zielone jabłko.",
+          "en": "I am buying a green apple.",
+          "ex": "Kupuję zielone jabłko.",
+          "exEn": "I am buying a green apple.",
+          "note": "Jabłko takes a neuter adjective.",
+          "blank": "zielone",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "Ten kubek jest niebieski.",
+          "en": "This mug is blue.",
+          "ex": "Ten kubek jest niebieski.",
+          "exEn": "This mug is blue.",
+          "note": "Kubek takes the masculine form.",
+          "blank": "niebieski",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "Mam żółtą koszulę.",
+          "en": "I have a yellow shirt.",
+          "ex": "Mam żółtą koszulę.",
+          "exEn": "I have a yellow shirt.",
+          "note": "Żółtą agrees with koszulę.",
+          "blank": "żółtą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "Jego oczy są brązowe.",
+          "en": "His eyes are brown.",
+          "ex": "Jego oczy są brązowe.",
+          "exEn": "His eyes are brown.",
+          "note": "Oczy takes the plural.",
+          "blank": "brązowe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "Te ściany są szare.",
+          "en": "These walls are grey.",
+          "ex": "Te ściany są szare.",
+          "exEn": "These walls are grey.",
+          "note": "Szare is a plural colour form.",
+          "blank": "szare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "Jej sukienka jest różowa.",
+          "en": "Her dress is pink.",
+          "ex": "Jej sukienka jest różowa.",
+          "exEn": "Her dress is pink.",
+          "note": "Różowa goes with sukienka.",
+          "blank": "różowa",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "ask": "How do you say a green bag in the basic form? ___ torba",
+          "fr": "___ torba",
+          "en": "zielona",
+          "options": [
+            "zielony",
+            "zielone",
+            "zieloną"
+          ],
+          "ex": "To zielona torba.",
+          "exEn": "It is a green bag."
+        },
+        {
+          "id": "colors-vocab.p2",
+          "ask": "Which colour is named by niebieski?",
+          "fr": "niebieski",
+          "en": "blue",
+          "options": [
+            "red",
+            "yellow",
+            "brown"
+          ],
+          "ex": "To niebieski kubek.",
+          "exEn": "It is a blue mug."
+        },
+        {
+          "id": "colors-vocab.p3",
+          "ask": "Choose “white” for the neuter noun tło (background). ___ tło",
+          "fr": "___ tło",
+          "en": "białe",
+          "options": [
+            "biały",
+            "biała",
+            "białą"
+          ],
+          "ex": "Tło jest białe.",
+          "exEn": "The background is white."
+        }
+      ]
+    },
+    {
+      "id": "body-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn body parts with their usual plural forms. Several common ones change noticeably: ręka becomes ręce, oko becomes oczy, and ucho becomes uszy. A pain expression can use boli with one part or bolą with several.",
+        "examples": [
+          {
+            "fr": "Boli mnie głowa.",
+            "en": "My head hurts.",
+            "note": "Głowa is the head."
+          },
+          {
+            "fr": "Moje oczy są niebieskie.",
+            "en": "My eyes are blue.",
+            "note": "The plural of oko here is oczy."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Myję ręce przed obiadem.",
+            "en": "I wash my hands before lunch.",
+            "note": "The plural of ręka is ręce."
+          }
+        ],
+        "commonMistake": "Do not form the human plural of oko by adding a regular ending. The usual human plural is oczy."
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Boli mnie głowa.",
+          "en": "My head hurts.",
+          "ex": "Boli mnie głowa.",
+          "exEn": "My head hurts.",
+          "note": "Głowa is the head.",
+          "blank": "głowa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Moje oczy są niebieskie.",
+          "en": "My eyes are blue.",
+          "ex": "Moje oczy są niebieskie.",
+          "exEn": "My eyes are blue.",
+          "note": "The plural of oko here is oczy.",
+          "blank": "oczy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Myję ręce przed obiadem.",
+          "en": "I wash my hands before lunch.",
+          "ex": "Myję ręce przed obiadem.",
+          "exEn": "I wash my hands before lunch.",
+          "note": "The plural of ręka is ręce.",
+          "blank": "ręce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Mam zimne uszy.",
+          "en": "My ears are cold.",
+          "ex": "Mam zimne uszy.",
+          "exEn": "My ears are cold.",
+          "note": "Uszy is the usual body-part plural of ucho.",
+          "blank": "uszy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Boli mnie noga.",
+          "en": "My leg hurts.",
+          "ex": "Boli mnie noga.",
+          "exEn": "My leg hurts.",
+          "note": "Noga is one leg.",
+          "blank": "noga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Bolą mnie stopy.",
+          "en": "My feet hurt.",
+          "ex": "Bolą mnie stopy.",
+          "exEn": "My feet hurt.",
+          "note": "Stopy are feet.",
+          "blank": "stopy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Dotykam nosa.",
+          "en": "I am touching my nose.",
+          "ex": "Dotykam nosa.",
+          "exEn": "I am touching my nose.",
+          "note": "Nos appears as nosa after dotykam.",
+          "blank": "nosa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Myję zęby.",
+          "en": "I am brushing my teeth.",
+          "ex": "Myję zęby.",
+          "exEn": "I am brushing my teeth.",
+          "note": "Zęby are teeth.",
+          "blank": "zęby",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "Otwórz usta.",
+          "en": "Open your mouth.",
+          "ex": "Otwórz usta.",
+          "exEn": "Open your mouth.",
+          "note": "Usta is a plural-form word in Polish.",
+          "blank": "usta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Boli mnie brzuch.",
+          "en": "My stomach hurts.",
+          "ex": "Boli mnie brzuch.",
+          "exEn": "My stomach hurts.",
+          "note": "Brzuch is the belly or abdomen.",
+          "blank": "brzuch",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "ask": "What is the usual plural of ucho when speaking about a person's ears?",
+          "fr": "ucho",
+          "en": "uszy",
+          "options": [
+            "oczy",
+            "ręce",
+            "usta"
+          ],
+          "ex": "Mam dwoje uszu.",
+          "exEn": "I have two ears."
+        },
+        {
+          "id": "body-vocab.p2",
+          "ask": "What hurts in Bolą mnie stopy?",
+          "fr": "Bolą mnie stopy.",
+          "en": "my feet",
+          "options": [
+            "my arms",
+            "my teeth",
+            "my eyes"
+          ],
+          "ex": "Bolą mnie stopy.",
+          "exEn": "My feet hurt."
+        },
+        {
+          "id": "body-vocab.p3",
+          "ask": "Choose the human plural of oko.",
+          "fr": "oko",
+          "en": "oczy",
+          "options": [
+            "oka",
+            "oki",
+            "okiem"
+          ],
+          "ex": "Otwórz oczy.",
+          "exEn": "Open your eyes."
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Learn the garment and the word for its size or colour. Buty and spodnie commonly appear in plural forms. A shopper can ask for a different size with większy or mniejszy rozmiar.",
+        "examples": [
+          {
+            "fr": "Te spodnie są za duże.",
+            "en": "These trousers are too large.",
+            "note": "Spodnie is normally plural."
+          },
+          {
+            "fr": "Gdzie są moje buty?",
+            "en": "Where are my shoes?",
+            "note": "Buty is the plural of but."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ta kurtka jest ciepła.",
+            "en": "This jacket is warm.",
+            "note": "Kurtka is a jacket."
+          }
+        ],
+        "commonMistake": "Even one pair of trousers is normally spodnie in Polish; its usual adjective is plural."
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Te spodnie są za duże.",
+          "en": "These trousers are too large.",
+          "ex": "Te spodnie są za duże.",
+          "exEn": "These trousers are too large.",
+          "note": "Spodnie is normally plural.",
+          "blank": "spodnie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "Gdzie są moje buty?",
+          "en": "Where are my shoes?",
+          "ex": "Gdzie są moje buty?",
+          "exEn": "Where are my shoes?",
+          "note": "Buty is the plural of but.",
+          "blank": "buty",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "Ta kurtka jest ciepła.",
+          "en": "This jacket is warm.",
+          "ex": "Ta kurtka jest ciepła.",
+          "exEn": "This jacket is warm.",
+          "note": "Kurtka is a jacket.",
+          "blank": "kurtka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "Mam białą koszulę.",
+          "en": "I have a white shirt.",
+          "ex": "Mam białą koszulę.",
+          "exEn": "I have a white shirt.",
+          "note": "Koszula is a shirt.",
+          "blank": "koszulę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "Noszę czarną sukienkę.",
+          "en": "I wear a black dress.",
+          "ex": "Noszę czarną sukienkę.",
+          "exEn": "I wear a black dress.",
+          "note": "Sukienka means dress.",
+          "blank": "sukienkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "Szukam swetra.",
+          "en": "I am looking for a sweater.",
+          "ex": "Szukam swetra.",
+          "exEn": "I am looking for a sweater.",
+          "note": "Sweter takes swetra after szukam.",
+          "blank": "swetra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "Zimą noszę czapkę.",
+          "en": "I wear a hat in winter.",
+          "ex": "Zimą noszę czapkę.",
+          "exEn": "I wear a hat in winter.",
+          "note": "Czapka means a cap or close-fitting hat.",
+          "blank": "czapkę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "Kupuję skarpetki.",
+          "en": "I am buying socks.",
+          "ex": "Kupuję skarpetki.",
+          "exEn": "I am buying socks.",
+          "note": "Skarpetki are socks.",
+          "blank": "skarpetki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Jaki to rozmiar?",
+          "en": "What size is this?",
+          "ex": "Jaki to rozmiar?",
+          "exEn": "What size is this?",
+          "note": "Rozmiar is a size.",
+          "blank": "rozmiar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "Czy ma pani mniejszy rozmiar?",
+          "en": "Do you have a smaller size, ma'am?",
+          "ex": "Czy ma pani mniejszy rozmiar?",
+          "exEn": "Do you have a smaller size, ma'am?",
+          "note": "Mniejszy asks for a smaller size.",
+          "blank": "mniejszy",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "ask": "Which is one pair of trousers?",
+          "fr": "ubranie",
+          "en": "spodnie",
+          "options": [
+            "buty",
+            "czapka",
+            "koszula"
+          ],
+          "ex": "Te spodnie są nowe.",
+          "exEn": "These trousers are new."
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "ask": "You need something for your feet inside your shoes. What do you ask for?",
+          "fr": "ubranie",
+          "en": "skarpetki",
+          "options": [
+            "sweter",
+            "kurtka",
+            "sukienka"
+          ],
+          "ex": "Poproszę skarpetki.",
+          "exEn": "I would like socks."
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "ask": "The jacket is too small. Which size do you request?",
+          "fr": "rozmiar",
+          "en": "większy",
+          "options": [
+            "mniejszy",
+            "ten sam",
+            "najmniejszy"
+          ],
+          "ex": "Poproszę większy rozmiar.",
+          "exEn": "I would like a larger size."
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Say what the weather is like with short expressions such as pada, jest zimno and jest ciepło. No Polish equivalent of English weather-subject it is required. To say that YOU feel cold, use jest mi zimno or zimno mi.",
+        "examples": [
+          {
+            "fr": "Dziś pada.",
+            "en": "It is raining today.",
+            "note": "Pada can stand alone when rain is understood."
+          },
+          {
+            "fr": "Na dworze jest zimno.",
+            "en": "It is cold outside.",
+            "note": "Zimno describes conditions."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zimno mi.",
+            "en": "I feel cold.",
+            "note": "Mi identifies the person feeling cold."
+          }
+        ],
+        "commonMistake": "Zimno means that conditions are cold. Mi in zimno mi identifies the person who feels cold."
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Dziś pada.",
+          "en": "It is raining today.",
+          "ex": "Dziś pada.",
+          "exEn": "It is raining today.",
+          "note": "Pada can stand alone when rain is understood.",
+          "blank": "pada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "Na dworze jest zimno.",
+          "en": "It is cold outside.",
+          "ex": "Na dworze jest zimno.",
+          "exEn": "It is cold outside.",
+          "note": "Zimno describes conditions.",
+          "blank": "zimno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "Zimno mi.",
+          "en": "I feel cold.",
+          "ex": "Zimno mi.",
+          "exEn": "I feel cold.",
+          "note": "Mi identifies the person feeling cold.",
+          "blank": "Zimno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "Jest ciepło jak na grudzień.",
+          "en": "It is warm for December.",
+          "ex": "Jest ciepło jak na grudzień.",
+          "exEn": "It is warm for December.",
+          "note": "Ciepło means warm.",
+          "blank": "ciepło",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "Pada śnieg.",
+          "en": "It is snowing.",
+          "ex": "Pada śnieg.",
+          "exEn": "It is snowing.",
+          "note": "Śnieg specifies snow.",
+          "blank": "śnieg",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Wieje wiatr.",
+          "en": "The wind is blowing.",
+          "ex": "Wieje wiatr.",
+          "exEn": "The wind is blowing.",
+          "note": "Wiatr is the wind.",
+          "blank": "wiatr",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "Świeci słońce.",
+          "en": "The sun is shining.",
+          "ex": "Świeci słońce.",
+          "exEn": "The sun is shining.",
+          "note": "Słońce is the sun.",
+          "blank": "słońce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "Dziś jest gorąco.",
+          "en": "It is hot today.",
+          "ex": "Dziś jest gorąco.",
+          "exEn": "It is hot today.",
+          "note": "Gorąco describes heat.",
+          "blank": "gorąco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "Rano była mgła.",
+          "en": "It was foggy in the morning.",
+          "ex": "Rano była mgła.",
+          "exEn": "It was foggy in the morning.",
+          "note": "Mgła is fog.",
+          "blank": "mgła",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "Jaka będzie pogoda?",
+          "en": "What will the weather be like?",
+          "ex": "Jaka będzie pogoda?",
+          "exEn": "What will the weather be like?",
+          "note": "Pogoda means weather.",
+          "blank": "pogoda",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "ask": "Which expression says that you personally feel cold?",
+          "fr": "pogoda",
+          "en": "Zimno mi.",
+          "options": [
+            "Jest mgła.",
+            "Pada śnieg.",
+            "Wieje wiatr."
+          ],
+          "ex": "Zimno mi.",
+          "exEn": "I feel cold."
+        },
+        {
+          "id": "weather-vocab.p2",
+          "ask": "Which reports snow?",
+          "fr": "pogoda",
+          "en": "Pada śnieg.",
+          "options": [
+            "Pada deszcz.",
+            "Świeci słońce.",
+            "Jest ciepło."
+          ],
+          "ex": "Pada śnieg.",
+          "exEn": "It is snowing."
+        },
+        {
+          "id": "weather-vocab.p3",
+          "ask": "Which Polish weather word means fog?",
+          "fr": "pogoda",
+          "en": "mgła",
+          "options": [
+            "wiatr",
+            "śnieg",
+            "deszcz"
+          ],
+          "ex": "Jest gęsta mgła.",
+          "exEn": "There is thick fog."
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Read everyday signs by connecting each place with what you can do there. A shop is sklep, a pharmacy apteka, and a station dworzec. Learn the usual location phrase with each place, such as w aptece or na dworcu.",
+        "examples": [
+          {
+            "fr": "Apteka jest po lewej.",
+            "en": "The pharmacy is on the left.",
+            "note": "A pharmacy supplies medicines."
+          },
+          {
+            "fr": "W bibliotece są książki.",
+            "en": "There are books at the library.",
+            "note": "Biblioteka is a library."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Obok jest księgarnia.",
+            "en": "There is a bookshop next door.",
+            "note": "A księgarnia sells books."
+          }
+        ],
+        "commonMistake": "Biblioteka lends books; a shop that sells books is a księgarnia."
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "Apteka jest po lewej.",
+          "en": "The pharmacy is on the left.",
+          "ex": "Apteka jest po lewej.",
+          "exEn": "The pharmacy is on the left.",
+          "note": "A pharmacy supplies medicines.",
+          "blank": "Apteka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "W bibliotece są książki.",
+          "en": "There are books at the library.",
+          "ex": "W bibliotece są książki.",
+          "exEn": "There are books at the library.",
+          "note": "Biblioteka is a library.",
+          "blank": "bibliotece",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "Obok jest księgarnia.",
+          "en": "There is a bookshop next door.",
+          "ex": "Obok jest księgarnia.",
+          "exEn": "There is a bookshop next door.",
+          "note": "A księgarnia sells books.",
+          "blank": "księgarnia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "Sklep zamykają o szóstej.",
+          "en": "They close the shop at six.",
+          "ex": "Sklep zamykają o szóstej.",
+          "exEn": "They close the shop at six.",
+          "note": "Sklep means shop.",
+          "blank": "Sklep",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "Bank jest jeszcze otwarty.",
+          "en": "The bank is still open.",
+          "ex": "Bank jest jeszcze otwarty.",
+          "exEn": "The bank is still open.",
+          "note": "Bank is a bank.",
+          "blank": "Bank",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "Jestem na dworcu.",
+          "en": "I am at the station.",
+          "ex": "Jestem na dworcu.",
+          "exEn": "I am at the station.",
+          "note": "Dworzec takes na in this phrase.",
+          "blank": "dworcu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "List nadaję na poczcie.",
+          "en": "I post the letter at the post office.",
+          "ex": "List nadaję na poczcie.",
+          "exEn": "I post the letter at the post office.",
+          "note": "Use na poczcie for its location.",
+          "blank": "poczcie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "Samochód stoi na parkingu.",
+          "en": "The car is in the car park.",
+          "ex": "Samochód stoi na parkingu.",
+          "exEn": "The car is in the car park.",
+          "note": "Parking names a parking area.",
+          "blank": "parkingu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "Czekam na przystanku.",
+          "en": "I am waiting at the stop.",
+          "ex": "Czekam na przystanku.",
+          "exEn": "I am waiting at the stop.",
+          "note": "Przystanek can mean a bus or tram stop.",
+          "blank": "przystanku",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "Kino jest przy tej ulicy.",
+          "en": "The cinema is on this street.",
+          "ex": "Kino jest przy tej ulicy.",
+          "exEn": "The cinema is on this street.",
+          "note": "Kino is a cinema.",
+          "blank": "Kino",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "ask": "Which sign identifies a place to buy medicine?",
+          "fr": "miasto",
+          "en": "Apteka",
+          "options": [
+            "Poczta",
+            "Kino",
+            "Księgarnia"
+          ],
+          "ex": "Apteka jest otwarta.",
+          "exEn": "The pharmacy is open."
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "ask": "Where can you normally borrow a library book?",
+          "fr": "miasto",
+          "en": "w bibliotece",
+          "options": [
+            "na parkingu",
+            "na poczcie",
+            "w banku"
+          ],
+          "ex": "Czytam w bibliotece.",
+          "exEn": "I am reading in the library."
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "ask": "What does Przystanek identify on a street?",
+          "fr": "Przystanek",
+          "en": "a public transport stop",
+          "options": [
+            "a cinema",
+            "a post office",
+            "a pharmacy"
+          ],
+          "ex": "To mój przystanek.",
+          "exEn": "This is my stop."
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "For directions, learn the action with its landmark: turn left is skręć w lewo, and go straight is idź prosto. Po lewej tells where something is, while w lewo tells which way to turn.",
+        "examples": [
+          {
+            "fr": "Skręć w lewo.",
+            "en": "Turn left.",
+            "note": "W lewo gives the direction of movement."
+          },
+          {
+            "fr": "Bank jest po lewej.",
+            "en": "The bank is on the left.",
+            "note": "Po lewej gives a fixed side."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Idź prosto do parku.",
+            "en": "Go straight to the park.",
+            "note": "Prosto means straight ahead."
+          }
+        ],
+        "commonMistake": "Do not confuse the instruction w prawo with the location po prawej. One turns you; the other tells you on which side to look."
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Skręć w lewo.",
+          "en": "Turn left.",
+          "ex": "Skręć w lewo.",
+          "exEn": "Turn left.",
+          "note": "W lewo gives the direction of movement.",
+          "blank": "lewo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Bank jest po lewej.",
+          "en": "The bank is on the left.",
+          "ex": "Bank jest po lewej.",
+          "exEn": "The bank is on the left.",
+          "note": "Po lewej gives a fixed side.",
+          "blank": "lewej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "Idź prosto do parku.",
+          "en": "Go straight to the park.",
+          "ex": "Idź prosto do parku.",
+          "exEn": "Go straight to the park.",
+          "note": "Prosto means straight ahead.",
+          "blank": "prosto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "Potem skręć w prawo.",
+          "en": "Then turn right.",
+          "ex": "Potem skręć w prawo.",
+          "exEn": "Then turn right.",
+          "note": "W prawo is a turn to the right.",
+          "blank": "prawo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "Sklep jest po prawej.",
+          "en": "The shop is on the right.",
+          "ex": "Sklep jest po prawej.",
+          "exEn": "The shop is on the right.",
+          "note": "Po prawej gives the side.",
+          "blank": "prawej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "Poczta jest obok banku.",
+          "en": "The post office is next to the bank.",
+          "ex": "Poczta jest obok banku.",
+          "exEn": "The post office is next to the bank.",
+          "note": "Obok means next to.",
+          "blank": "obok",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "Kino jest naprzeciwko szkoły.",
+          "en": "The cinema is opposite the school.",
+          "ex": "Kino jest naprzeciwko szkoły.",
+          "exEn": "The cinema is opposite the school.",
+          "note": "Naprzeciwko means opposite.",
+          "blank": "naprzeciwko",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "Idź aż do końca ulicy.",
+          "en": "Go all the way to the end of the street.",
+          "ex": "Idź aż do końca ulicy.",
+          "exEn": "Go all the way to the end of the street.",
+          "note": "Do końca ulicy gives an endpoint.",
+          "blank": "końca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "Zatrzymaj się przy moście.",
+          "en": "Stop by the bridge.",
+          "ex": "Zatrzymaj się przy moście.",
+          "exEn": "Stop by the bridge.",
+          "note": "Most is a bridge.",
+          "blank": "moście",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "Przejdź przez ulicę.",
+          "en": "Cross the street.",
+          "ex": "Przejdź przez ulicę.",
+          "exEn": "Cross the street.",
+          "note": "Przez ulicę gives the crossing.",
+          "blank": "ulicę",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "ask": "Which instruction asks for a right turn?",
+          "fr": "kierunek",
+          "en": "Skręć w prawo.",
+          "options": [
+            "Skręć w lewo.",
+            "Idź prosto.",
+            "Zatrzymaj się."
+          ],
+          "ex": "Skręć w prawo.",
+          "exEn": "Turn right."
+        },
+        {
+          "id": "directions-vocab.p2",
+          "ask": "Where is a shop described as naprzeciwko szkoły?",
+          "fr": "naprzeciwko szkoły",
+          "en": "opposite the school",
+          "options": [
+            "inside the school",
+            "at the end of the school day",
+            "behind the school"
+          ],
+          "ex": "Sklep jest naprzeciwko szkoły.",
+          "exEn": "The shop is opposite the school."
+        },
+        {
+          "id": "directions-vocab.p3",
+          "ask": "Which phrase gives a fixed location on the left?",
+          "fr": "strona ulicy",
+          "en": "po lewej",
+          "options": [
+            "w lewo",
+            "prosto",
+            "w prawo"
+          ],
+          "ex": "Dom jest po lewej.",
+          "exEn": "The house is on the left."
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Recognize common job titles and their established feminine forms, such as nauczyciel and nauczycielka. Use the ordinary dictionary form when introducing someone with to jest, and the instrumental when stating their profession with jestem.",
+        "examples": [
+          {
+            "fr": "Ta nauczycielka uczy dzieci.",
+            "en": "This female teacher teaches children.",
+            "note": "Nauczycielka is the feminine job title."
+          },
+          {
+            "fr": "Ten nauczyciel zna mój język.",
+            "en": "This male teacher knows my language.",
+            "note": "Nauczyciel is the masculine title."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lekarka pracuje dziś rano.",
+            "en": "The female doctor is working this morning.",
+            "note": "Lekarka means a female doctor."
+          }
+        ],
+        "commonMistake": "Do not infer a profession from gender. Both lekarz and lekarka can name a doctor."
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "Ta nauczycielka uczy dzieci.",
+          "en": "This female teacher teaches children.",
+          "ex": "Ta nauczycielka uczy dzieci.",
+          "exEn": "This female teacher teaches children.",
+          "note": "Nauczycielka is the feminine job title.",
+          "blank": "nauczycielka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "Ten nauczyciel zna mój język.",
+          "en": "This male teacher knows my language.",
+          "ex": "Ten nauczyciel zna mój język.",
+          "exEn": "This male teacher knows my language.",
+          "note": "Nauczyciel is the masculine title.",
+          "blank": "nauczyciel",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "Lekarka pracuje dziś rano.",
+          "en": "The female doctor is working this morning.",
+          "ex": "Lekarka pracuje dziś rano.",
+          "exEn": "The female doctor is working this morning.",
+          "note": "Lekarka means a female doctor.",
+          "blank": "Lekarka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "Lekarz już czeka.",
+          "en": "The male doctor is waiting already.",
+          "ex": "Lekarz już czeka.",
+          "exEn": "The male doctor is waiting already.",
+          "note": "Lekarz is a doctor.",
+          "blank": "Lekarz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "Kierowca zatrzymuje autobus.",
+          "en": "The driver stops the bus.",
+          "ex": "Kierowca zatrzymuje autobus.",
+          "exEn": "The driver stops the bus.",
+          "note": "Kierowca is a driver.",
+          "blank": "Kierowca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "Kucharz robi zupę.",
+          "en": "The cook is making soup.",
+          "ex": "Kucharz robi zupę.",
+          "exEn": "The cook is making soup.",
+          "note": "Kucharz is a male cook.",
+          "blank": "Kucharz",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "Kelnerka przynosi wodę.",
+          "en": "The waitress brings water.",
+          "ex": "Kelnerka przynosi wodę.",
+          "exEn": "The waitress brings water.",
+          "note": "Kelnerka works at the tables.",
+          "blank": "Kelnerka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "Sprzedawca pracuje w sklepie.",
+          "en": "The salesperson works in a shop.",
+          "ex": "Sprzedawca pracuje w sklepie.",
+          "exEn": "The salesperson works in a shop.",
+          "note": "Sprzedawca is a salesperson.",
+          "blank": "Sprzedawca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "Pielęgniarka pomaga pacjentowi.",
+          "en": "The nurse is helping the patient.",
+          "ex": "Pielęgniarka pomaga pacjentowi.",
+          "exEn": "The nurse is helping the patient.",
+          "note": "Pielęgniarka is a nurse.",
+          "blank": "Pielęgniarka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "Aktorka gra w filmie.",
+          "en": "The actress appears in a film.",
+          "ex": "Aktorka gra w filmie.",
+          "exEn": "The actress appears in a film.",
+          "note": "Aktorka is an actress.",
+          "blank": "Aktorka",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "ask": "Who normally drives a bus for work?",
+          "fr": "zawód",
+          "en": "kierowca",
+          "options": [
+            "kelner",
+            "aktor",
+            "kucharz"
+          ],
+          "ex": "On pracuje jako kierowca.",
+          "exEn": "He works as a driver."
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "ask": "Which is the usual feminine partner of nauczyciel?",
+          "fr": "nauczyciel",
+          "en": "nauczycielka",
+          "options": [
+            "lekarka",
+            "aktorka",
+            "kelnerka"
+          ],
+          "ex": "To nauczycielka języka polskiego.",
+          "exEn": "This is a Polish language teacher."
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "ask": "Which title names a woman who appears in films professionally?",
+          "fr": "zawód",
+          "en": "aktorka",
+          "options": [
+            "sprzedawczyni",
+            "lekarka",
+            "kucharka"
+          ],
+          "ex": "Aktorka czyta tekst.",
+          "exEn": "The actress reads the script."
         }
       ]
     }

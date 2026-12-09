@@ -22,7 +22,7 @@
 
 ## Next step
 
-Continue Spanish A2 from preterito-indefinido-regular. German and Italian writers own their separate drafts. Keep early drafts out of release admission pending independent review.
+Continue the remaining authoring, collect separate accuracy/pedagogy reports for each source version, and resolve learner-facing findings. German and Italian writers own their separate drafts. Keep early drafts out of release admission pending independent review.
 
 ## Commit log
 
@@ -35,3 +35,17 @@ Continue Spanish A2 from preterito-indefinido-regular. German and Italian writer
 - it: 10 structurally checked A1 skills at this draft checkpoint.
 
 - Spanish A1 reached 55/55 in the full structural validator; listening, independent editorial coverage and word-band review are tracked separately.
+
+## Current structural inventory
+
+| es | 55/55 | 48/48 | 1030 | 309 |
+| de | 55/55 | 47/47 | 1020 | 306 |
+| it | 52/52 | 15/45 | 670 | 201 |
+| pt-BR | 10/51 | 0/49 | 100 | 30 |
+| nl | 40/56 | 0/47 | 400 | 120 |
+| sv | 0/58 | 0/47 | 0 | 0 |
+| pl | 40/61 | 0/46 | 400 | 120 |
+| tr | 0/65 | 0/47 | 0 | 0 |
+| id | 0/55 | 0/46 | 0 | 0 |
+
+The report and individual review files identify the exact stage reached.

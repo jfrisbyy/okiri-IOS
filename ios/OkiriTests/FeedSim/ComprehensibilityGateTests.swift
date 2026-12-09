@@ -187,6 +187,67 @@ struct FeedSimComprehensibilityGateTests {
     /// The "xx" catalogue's language, granted a lexicon (its items carry profiles).
     static let xxWithLexicon = TargetLanguageConfig.synthetic(capabilities: [.lexicon])
 
+    @Test func identicalMediaDistinguishFrenchHistoriesAtTheSameLevel() {
+        let now = EngineFixtures.now
+        let target = TargetLanguageConfig.french
+        let common = 101
+        let frequent = 201
+        let rare = 801
+        func clip(_ id: String, level: CEFRLevel, ids: [Int], counts: [Int], bands: [Int]) -> FeedItem {
+            FeedItem(id: id, kind: .short, topic: .science, level: level, title: id,
+                     source: FeedSource(creator: "fixture", platform: .youtube, url: nil),
+                     lex: FeedLexProfile(lemmaIds: ids, counts: counts, bands: bands, forms: [:], wps: nil, sps: nil))
+        }
+        let easier = clip("supported-short", level: .A1, ids: [common, rare], counts: [98, 2], bands: [1, 8])
+        let stronger = clip("longer-next", level: .B1, ids: [common, frequent, rare], counts: [67, 27, 6], bands: [1, 2, 8])
+        let inventory = [easier, stronger]
+
+        func store(theta: Double, proofDaysAgo: Double? = nil) -> AppStore {
+            let store = EngineFixtures.store()
+            store.hasCompletedAssessment = true
+            store.abilityTheta = theta
+            if let proofDaysAgo {
+                let recognition = now.addingTimeInterval(-(proofDaysAgo + 1) * EngineFixtures.day)
+                let recall = now.addingTimeInterval(-proofDaysAgo * EngineFixtures.day)
+                for (id, band) in [(common, 1), (frequent, 2)] {
+                    store.recordVocabularyAnswer(lemmaId: id, band: band, correct: true, format: .multipleChoice, now: recognition)
+                    store.recordVocabularyAnswer(lemmaId: id, band: band, correct: true, format: .translation, now: recall)
+                }
+            }
+            return store
+        }
+
+        func assess(_ store: AppStore) -> [ItemComprehension] {
+            let inputs = FeedModel(store: store, language: target).scoringInputs(now: now)
+            let rank = FeedRankContext(level: store.learnerLevel, taste: store.feedTaste, now: now,
+                                       watchingUnlocked: true, language: target)
+            let scorer = FeedScorer(context: rank, inputs: inputs)
+            return inventory.map { scorer.assess($0) }
+        }
+
+        let trueBeginner = store(theta: -1)
+        let falseBeginner = store(theta: -1, proofDaysAgo: 0)
+        let advanced = store(theta: 2.2)
+        let returning = store(theta: -1, proofDaysAgo: 45)
+        let first = assess(trueBeginner)
+        let practiced = assess(falseBeginner)
+        let higher = assess(advanced)
+        let resumed = assess(returning)
+        #expect(trueBeginner.learnerLevel == .A1 && falseBeginner.learnerLevel == .A1)
+        #expect(first[0].fit > first[1].fit)
+        #expect(first[0].coverageClass == .comfort && first[1].coverageClass != .comfort,
+                "if the eligible pool supplies only the stronger clip, the beginner's comfort option is missing")
+        #expect(practiced[1].fit > practiced[0].fit && practiced[1].coverageClass == .comfort)
+        #expect(higher[1].fit > first[1].fit)
+        #expect(resumed[1].fit > resumed[0].fit)
+        let snapshot = trueBeginner.vocabularySnapshot(now: now)
+        let unassisted = Comprehensibility.context(config: target, level: .A1, support: .target)
+        let unsupported = Comprehensibility.assess(lex: stronger.lex, itemLevel: stronger.level, snapshot: snapshot, context: unassisted)
+        #expect(first[1].fit > unsupported.fit)
+        #expect(!snapshot.isProven(frequent) && falseBeginner.vocabularySnapshot(now: now).isProven(frequent))
+        print("Synthetic replay [supported-short, longer-next] fit: true \(first.map(\.fit)), false \(practiced.map(\.fit)), advanced \(higher.map(\.fit)), returning \(resumed.map(\.fit))")
+    }
+
     @Test func theEngineSelectsComprehensiblePagesForA1ToB1Learners() {
         let archetypes = SimArchetype.allCases.filter(\.isA1ToB1)
         var results: [SimComprehensibilityResult] = []

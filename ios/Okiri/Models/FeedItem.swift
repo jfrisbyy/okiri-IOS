@@ -246,6 +246,8 @@ nonisolated struct FeedVideo: Hashable, Sendable {
     /// service yields captions in the feed language (`FeedModel.prepareClip`).
     let requiresTargetTranscript: Bool
     var reviewedScriptLocator: ReviewedScriptMediaLocator? = nil
+    /// A choice for this presentation only. It has no saved-excerpt grant.
+    var hasPreparedWindow = false
 
     /// The chosen window, once both ends are known.
     var clipWindow: ClipWindow? {
@@ -304,6 +306,8 @@ nonisolated struct FeedTypedPrompt: Hashable, Sendable {
     /// Lenient forms accepted as close enough, with the exact `answer` shown alongside
     /// (a library item's checked `closeEnough` list; empty for authored content).
     var closeEnough: [String] = []
+    /// A staged contextual recall must still belong to an eligible need at grading time.
+    var practiceOrigin: SpeakEvidenceOrigin? = nil
 }
 
 // MARK: - Say it (a concept line, said from the English)

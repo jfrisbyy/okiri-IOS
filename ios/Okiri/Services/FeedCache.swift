@@ -9,8 +9,8 @@
 //  checks, micro lessons and progress cards are rebuilt from the store every
 //  launch, so nothing personal is cached. The page is a small Codable blob in
 //  the store's own `UserDefaults` domain, beside the feed taste
-//  (`AppStore.feedCache`), capped at `Tuning.feedCacheMaxCards`, ignored after
-//  `Tuning.feedCacheMaxAgeHours` or when it was written for another language,
+//  (`AppStore.feedCache`), capped at `Tuning.feedCacheMaxCards`, partitioned by
+//  learner and target, ignored after `Tuning.feedCacheMaxAgeHours`,
 //  and wiped with the rest of the local state at sign-out. Every field decodes
 //  optionally, so a blob from another build never blocks a launch.
 //
@@ -311,7 +311,7 @@ nonisolated enum FeedCacheRules {
 
 // MARK: - Store
 
-/// Reads and writes the cached page in one `UserDefaults` domain; a nil domain
+/// Reads and writes scoped pages in one `UserDefaults` domain; a nil domain
 /// (an in-memory store, previews, tests) caches nothing.
 struct FeedCache {
     /// The defaults key of the cached page.
@@ -319,22 +319,36 @@ struct FeedCache {
 
     let defaults: UserDefaults?
 
-    /// The cards to show at launch (empty when there is no usable cache).
-    func load(language: FeedLanguage, now: Date = Date()) -> [FeedItem] {
-        guard let defaults, let data = defaults.data(forKey: Self.defaultsKey),
-              let snapshot = try? JSONDecoder().decode(FeedCacheSnapshot.self, from: data) else { return [] }
+    private struct ScopedPages: Codable {
+        var byOwner: [String: [String: FeedCacheSnapshot]] = [:]
+    }
+
+    private func pages(in defaults: UserDefaults) -> ScopedPages {
+        guard let data = defaults.data(forKey: Self.defaultsKey),
+              let pages = try? JSONDecoder().decode(ScopedPages.self, from: data) else { return ScopedPages() }
+        return pages
+    }
+
+    /// The cards to show at launch (empty when there is no usable cache for this scope).
+    func load(language: FeedLanguage, ownerID: String? = nil, now: Date = Date()) -> [FeedItem] {
+        guard let defaults, let ownerID,
+              let snapshot = pages(in: defaults).byOwner[ownerID]?[language.code] else { return [] }
         return FeedCacheRules.items(from: snapshot, language: language, now: now)
     }
 
-    /// Keep the content cards from `index` onward; an empty page clears the cache.
-    func save(_ items: [FeedItem], from index: Int, language: FeedLanguage, now: Date = Date()) {
+    /// Keep the cards from `index` onward. An empty page removes only this scope's entry.
+    func save(_ items: [FeedItem], from index: Int, language: FeedLanguage, ownerID: String, now: Date = Date()) {
         guard let defaults else { return }
+        var pages = pages(in: defaults)
+        var ownerPages = pages.byOwner[ownerID] ?? [:]
         let snapshot = FeedCacheRules.snapshot(items: items, from: index, language: language, now: now)
-        guard !snapshot.cards.isEmpty, let data = try? JSONEncoder().encode(snapshot) else {
-            defaults.removeObject(forKey: Self.defaultsKey)
-            return
+        ownerPages[language.code] = snapshot.cards.isEmpty ? nil : snapshot
+        pages.byOwner[ownerID] = ownerPages.isEmpty ? nil : ownerPages
+        if pages.byOwner.isEmpty {
+            clear()
+        } else if let data = try? JSONEncoder().encode(pages) {
+            defaults.set(data, forKey: Self.defaultsKey)
         }
-        defaults.set(data, forKey: Self.defaultsKey)
     }
 
     func clear() {

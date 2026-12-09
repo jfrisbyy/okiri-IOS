@@ -242,8 +242,8 @@ nonisolated enum LearningSlotPlanner {
     }
 
     /// The best candidate's index, nil when there is none. A concept already shown
-    /// this session is skipped unless nothing else is left; ties go to the kind
-    /// (`LearningCardKind.tieRank`), then the id.
+    /// this session is skipped unless nothing else is left. Due recall competes
+    /// through the proof value. Ties go to the kind, then the id.
     static func pick(_ candidates: [LearningCardCandidate], targets: [String: ConceptTarget],
                      session: LearningPlannerSession, profile: LearningPlannerProfile) -> Int? {
         let eligible = candidates.indices.filter { isEligible(candidates[$0], targets: targets) }

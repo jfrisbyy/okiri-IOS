@@ -26,6 +26,12 @@ struct SimRunConfig: Sendable {
     var days: Int = 3
     var cardsPerSession: Int = 40
     var seed: UInt64 = 1
+    /// Put the store on `language` first, as the app does whenever its feed is on screen. Feed taste,
+    /// asks and follows are scoped to the active target, so a gate about learning from signals
+    /// (G11b) must select it. Off by default: the other gates were calibrated with the store on its
+    /// default target, and a selected synthetic target also receives core-word packs and checks
+    /// (G12, G14 move). Recalibrating them is engine work (see the feed-line handover).
+    var selectsTarget: Bool = false
 }
 
 // MARK: - Records
@@ -59,6 +65,8 @@ struct SimCardRecord: Sendable {
     var isComprehensionCheck: Bool = false
     /// FE-22: the card came from something the learner followed when it was shown.
     var followed: Bool = false
+    /// A scheduled typed recall card, including offered and skipped opportunities.
+    var isDiagnosticRecall = false
 
     var isContent: Bool { kind.isContent }
     /// Learning cards (FE-12 counts Talk and Text scenes, as the engine does).
@@ -82,6 +90,7 @@ struct SimSessionRecord: Sendable {
     /// FE-12: the flow controller's per-swipe adjustments and its success rate.
     var flowWindows: [FeedFlowWindow] = []
     var flowSuccess: Double? = nil
+    var flowOutcomes: (successes: Int, total: Int) = (0, 0)
     var easeTriggers: Int = 0
     /// FE-22: the learner followed something when the session began, and how many followed
     /// cards the engine could serve then (`FeedModel.followSupply`).
@@ -89,6 +98,7 @@ struct SimSessionRecord: Sendable {
     var followItemsAtStart = 0
     /// FE-11: wall time of each per-swipe recompose (`FeedModel.recomposeMillis`), ms.
     var recomposeMillis: [Double] = []
+    var difficulty: SimDifficultySession? = nil
 
     var content: [SimCardRecord] { cards.filter { $0.isContent } }
     /// Cards that count toward the shares: everything but Today.
@@ -123,10 +133,16 @@ final class FeedSimulation {
     private(set) var learnedWordsByDay: [Int] = []
     /// FE-23: `profileCompleteness` at the end of each day.
     private(set) var completenessByDay: [Double] = []
+    /// The paired evaluator can pin synthetic placement artifacts before the store applies them.
+    var preparePlacement: ((PlacementResult, Date) -> PlacementResult)? = nil
     /// Runs after the placement, before day 0 (gate set-ups).
     var prepare: ((AppStore, SyntheticViewer) -> Void)? = nil
     /// FE-10: runs on each session's `FeedModel` before it loads (tuning sweeps: e.g. a `RankerConfig`).
     var configureModel: ((FeedModel) -> Void)? = nil
+    /// Record diagnostic data without changing the candidate, scorer or viewer inputs.
+    var recordsDifficulty = false
+    /// Read an eligible card and learner evidence before the viewer reacts to it.
+    var inspectBeforeDisplay: ((FeedModel, FeedItem, Date) -> Void)? = nil
     /// FE-15: FE-13's core-words track over the catalogue's lemmas, wired into every session.
     private(set) var packs: SimCorePacks
     /// FE-15: pack cards, review cards and single pack-word checks shown.
@@ -140,7 +156,9 @@ final class FeedSimulation {
         dayZero = EngineFixtures.now
         viewer = SyntheticViewer(archetype: archetype, catalogue: catalogue, seed: config.seed)
         source = SimCandidateSource(catalogue: catalogue, mode: config.mode, dayZero: dayZero)
-        store = EngineFixtures.store()
+        store = config.selectsTarget
+            ? EngineFixtures.store(selecting: config.language, now: EngineFixtures.now)
+            : EngineFixtures.store()
         packs = SimCorePacks(store: store, language: config.language, catalogue: catalogue)
     }
 
@@ -162,7 +180,8 @@ final class FeedSimulation {
                 engine.record(q, correct: q.conceptId.map { viewer.probe($0) } ?? false)
             }
         }
-        store.applyPlacement(engine.result(), isFirstRun: true, now: dayZero)
+        let placement = engine.result()
+        store.applyPlacement(preparePlacement?(placement, dayZero) ?? placement, isFirstRun: true, now: dayZero)
         prepare?(store, viewer)
         provenAtStart = store.provenConceptIds
     }
@@ -228,17 +247,24 @@ final class FeedSimulation {
         // covers a lost race).
         model.firstCardBudgetMs = 0
         configureModel?(model)
+        source.beginSession(day * viewer.spec.sessionsPerDay + index)
         let fetchesBefore = source.fetchCount
         let level = store.learnerLevel
         var t = start
         var composeMillis: [Double] = []
         var cards: [SimCardRecord] = []
         let clock = ContinuousClock()
+        let retrieval = recordsDifficulty ? store.vocabularySnapshot(now: t) : nil
 
         source.setContext(context(at: t))
         let began = clock.now
         await model.load(now: t)
         composeMillis.append(Self.millis(clock.now - began))
+        let sessionIndex = day * viewer.spec.sessionsPerDay + index
+        var difficulty = retrieval.map {
+            SimDifficultySession(retrieval: $0, model: model, viewer: viewer, page: source.recordedSupply.pages
+                .first { $0.sessionIndex == sessionIndex && $0.request.page == 0 })
+        }
         // FE-22: the follows and the followed cards the engine could serve as the session began.
         let followsAtStart = !model.followList.isEmpty
         let followSupplyAtStart = model.followSupply()
@@ -247,12 +273,21 @@ final class FeedSimulation {
         while position < model.items.count && cards.count < config.cardsPerSession {
             await model.prepareAhead(currentIndex: position)
             let item = model.items[position]
+            inspectBeforeDisplay?(model, item, t)
             model.cardDidAppear(item, now: t)
+            let priorSuccesses = model.flowState.successes
+            let priorFailures = model.flowState.failures
+            let prediction = difficulty == nil ? nil : SimDifficultyPrediction(model: model, item: item)
             let record: SimCardRecord
             if item.kind.isContent {
                 record = content(item, model: model, day: day, session: index, position: position, at: &t)
             } else {
                 record = insert(item, model: model, day: day, session: index, position: position, at: &t)
+            }
+            if let prediction {
+                difficulty?.displays.append(SimDifficultyDisplay(id: item.id, prediction: prediction,
+                    record: record, successes: model.flowState.successes - priorSuccesses,
+                    failures: model.flowState.failures - priorFailures))
             }
             cards.append(record)
             position += 1
@@ -269,9 +304,11 @@ final class FeedSimulation {
                                        composeMillis: composeMillis, fetches: source.fetchCount - fetchesBefore,
                                        flowWindows: model.flowWindows, flowSuccess: model.flowState.sessionSuccessRate,
                                        easeTriggers: model.flowState.easeTriggers)
+        session.flowOutcomes = (model.flowState.successes, model.flowState.successes + model.flowState.failures)
         session.followsAtStart = followsAtStart
         session.followItemsAtStart = followSupplyAtStart
         session.recomposeMillis = model.recomposeMillis
+        session.difficulty = difficulty
         sessions.append(session)
     }
 
@@ -410,7 +447,9 @@ final class FeedSimulation {
                              node: nil, creator: nil, reaction: nil, playSeconds: 0, origin: nil,
                              proving: item.proving != nil, answered: answered, correct: correct,
                              evidence: evidence, why: item.why,
-                             isComprehensionCheck: item.id.hasPrefix(SimChecks.prefix))
+                             isComprehensionCheck: item.id.hasPrefix(SimChecks.prefix),
+                             isDiagnosticRecall: item.quickCheck?.isRecall == true
+                                || (PackReview.isReviewCard(item) && item.microLesson?.items.contains { $0.isTyped } == true))
     }
 
     /// What a learner types or says when they get it wrong: a token, not a word.
@@ -561,6 +600,7 @@ struct SimMetrics: Sendable {
     let checkRateComfort: Double?
     /// The flow controller's own session success rate, mean over sessions.
     let flowSuccessMean: Double?
+    let flowOutcomes: [(successes: Int, total: Int)]
     let easeTriggers: Int
     /// Content cards per zone (the stub estimate; most v1 videos have none).
     let zoneShares: [String: Double]
@@ -773,6 +813,7 @@ struct SimMetrics: Sendable {
         checkRateComfort = comfortSeen == 0 ? nil : Double(comfortChecked) / Double(comfortSeen)
         let successes = sessions.compactMap(\.flowSuccess)
         flowSuccessMean = successes.isEmpty ? nil : successes.reduce(0, +) / Double(successes.count)
+        flowOutcomes = sessions.map(\.flowOutcomes)
         easeTriggers = sessions.map(\.easeTriggers).reduce(0, +)
         var zoneCounts: [String: Int] = [:]
         for card in content { zoneCounts[card.zone?.rawValue ?? "unknown", default: 0] += 1 }

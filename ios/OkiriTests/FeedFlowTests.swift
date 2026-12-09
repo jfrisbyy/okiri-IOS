@@ -385,8 +385,8 @@ struct FeedFlowTests {
         )
     }
 
-    private func store() -> AppStore {
-        let s = EngineFixtures.store()
+    private func store(_ language: TargetLanguageConfig? = nil) -> AppStore {
+        let s = language.map { EngineFixtures.store(selecting: $0) } ?? EngineFixtures.store()
         s.foundationContent = EngineFixtures.syntheticContent(for: ["present-er-verbs", "everyday-vocab"], itemsEach: 8)
         s.gaps = s.foundationContent(now)
         return s
@@ -394,7 +394,7 @@ struct FeedFlowTests {
 
     @Test(arguments: TargetLanguageConfig.testRuns)
     func notInterestedKeepsTheMediaShare(_ language: TargetLanguageConfig) async throws {
-        let s = store()
+        let s = store(language)
         // Few outlets, so "not interested" in one removes several upcoming content cards.
         let model = FeedModel(store: s, language: language, sources: stubSources(prefix: "ni\(language.code)", creators: 6), seed: 5)
         await model.load(now: now)

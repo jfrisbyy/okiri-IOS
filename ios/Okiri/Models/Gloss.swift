@@ -139,6 +139,8 @@ nonisolated struct ReviewedCaptureGloss: Hashable, Sendable {
     let selection: ContextualCaptureSelection
     let gloss: WordGloss
     let sense: ReviewedSense
+    /// Concept supplied by the reviewed producer for this selection and sense.
+    var conceptID: String? = nil
 
     func attests(_ selected: ContextualCaptureSelection) -> Bool {
         selected.isValid && selected.exactlyMatches(selection) && gloss.isUsable

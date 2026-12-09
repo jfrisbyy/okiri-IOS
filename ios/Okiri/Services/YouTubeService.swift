@@ -315,6 +315,7 @@ nonisolated struct YTItem: Decodable {
     struct Snippet: Decodable {
         let title: String?
         let channelTitle: String?
+        let channelId: String?
         struct Thumb: Decodable { let url: String? }
         struct Thumbs: Decodable { let medium: Thumb?; let `default`: Thumb? }
         let thumbnails: Thumbs?
@@ -357,7 +358,8 @@ nonisolated struct YTItem: Decodable {
             defaultAudioLanguage: snippet.defaultAudioLanguage,
             defaultLanguage: snippet.defaultLanguage,
             publishedAt: YouTubeDate.parse(snippet.publishedAt),
-            isEmbeddable: status?.embeddable
+            isEmbeddable: status?.embeddable,
+            channelId: snippet.channelId
         )
     }
 }

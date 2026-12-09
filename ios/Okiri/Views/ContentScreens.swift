@@ -66,8 +66,10 @@ struct ArticleReaderView: View {
     var sourceItem: FeedItem? = nil
     var contextualSource: ContextualCaptureSource? = nil
     var contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil
+    var startsPrepared = false
 
     @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
     @State private var rewrites = NewsRewriteClient()
     /// The level version shown in place of the opened article (nil: the opened one).
     @State private var version: NewsArticle? = nil
@@ -75,6 +77,7 @@ struct ArticleReaderView: View {
     @State private var media: NewsArticle? = nil
     @State private var pendingLevel: CEFRLevel? = nil
     @State private var failedLevel: CEFRLevel? = nil
+    @State private var readingSince = Date()
 
     private var current: NewsArticle {
         let shown = version ?? article
@@ -97,6 +100,19 @@ struct ArticleReaderView: View {
     }
 
     var body: some View {
+        if startsPrepared, version == nil, feedModel?.preparedArticleIsCurrent(article) != true {
+            ContentUnavailableView("Article unavailable", systemImage: "doc.text")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Close") { dismiss() }
+                    }
+                }
+        } else {
+            reader
+        }
+    }
+
+    private var reader: some View {
         WordReader(
             title: current.title,
             level: current.level,
@@ -112,12 +128,17 @@ struct ArticleReaderView: View {
             itemID: current.id, scriptLocator: current.reviewedScriptLocator
         )
         .task { await loadMedia() }
+        .onAppear { readingSince = Date() }
+        .onChange(of: current.body) { readingSince = Date() }
+        .onDisappear {
+            if startsPrepared, version == nil { feedModel?.notePreparedArticleRead(current, since: readingSince) }
+        }
     }
 
     /// A card carries only its lead photo: ask for the story's level version once, for the
     /// photos inside the text and the sources. Silent on any failure.
     private func loadMedia() async {
-        guard Tuning.articleFetchMediaOnOpen, media == nil, !article.hasInlineImages,
+        guard !startsPrepared, Tuning.articleFetchMediaOnOpen, media == nil, !article.hasInlineImages,
               let feedModel, let item = sourceItem ?? feedModel.item(id: article.id) else { return }
         media = await rewrites.levelArticle(for: item, level: article.level, store: store,
                                             language: feedModel.language)
@@ -139,6 +160,7 @@ struct ArticleReaderView: View {
             let fetched = await rewrites.levelArticle(for: context.item, level: level, store: store,
                                                       language: context.model.language)
             pendingLevel = nil
+            guard !Task.isCancelled, context.model.isCurrentActivation else { return }
             if let fetched {
                 version = fetched
                 if media == nil, fetched.hasInlineImages { media = fetched }

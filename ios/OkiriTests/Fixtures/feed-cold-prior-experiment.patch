@@ -1,0 +1,36 @@
+--- a/ios/Okiri/Services/FeedModel.swift
++++ b/ios/Okiri/Services/FeedModel.swift
+@@ -723,6 +723,20 @@
+     private func comprehensionBasis(now: Date) -> ComprehensionBasis {
+         let scope = comprehensionScope
+         if isActiveComprehensionTarget {
++#if OKIRI_FEED_COLD_PRIOR_EXPERIMENT
++            let vocabulary = store.vocabularyModel
++            let coldStart = rankerConfig.conservativeFirstOpenPrior
++                && store.vocabularyPriorLevel == .A1
++                && store.isInFoundation
++                && FirstOpen.stage(seenContent: store.feedTaste.recentlySeen.count) != nil
++                && !store.concepts.contains(where: \.isProvisional)
++                && !vocabulary.lemmas.values.contains { $0.lastGradedCorrect != nil }
++            if coldStart {
++                return ComprehensionBasis(scope: scope,
++                    snapshot: vocabulary.snapshot(config: language, level: nil, day: store.vocabularyDay(now)),
++                    context: store.comprehensionContext(tolerance: store.feedTaste.difficultyTolerance))
++            }
++#endif
+             return ComprehensionBasis(scope: scope, snapshot: store.vocabularySnapshot(now: now),
+                                       context: store.comprehensionContext(tolerance: store.feedTaste.difficultyTolerance))
+         }
+--- a/ios/Okiri/Services/RankerConfig.swift
++++ b/ios/Okiri/Services/RankerConfig.swift
+@@ -46,6 +46,10 @@
+     /// The 85% rule's failure budget P̂hard is aimed at, and how fast session success moves it.
+     var loadBudget: Double
+     var loadBudgetGain: Double
++
++#if OKIRI_FEED_COLD_PRIOR_EXPERIMENT
++    var conservativeFirstOpenPrior = false
++#endif
+
+     /// The device default.
+     static let tuning = RankerConfig(

@@ -211,6 +211,70 @@ struct FeedProvingTests {
         #expect(s.concept(cid)?.proof.has(.recall) == true && s.concept(cid)?.proof.has(.productive) == true)
     }
 
+    @Test func staleRecallCannotGradeACollidingGapOrANewVisitToFrench() async throws {
+        let skill = "present-er-verbs"
+        let s = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        s.foundationContent = EngineFixtures.syntheticContent(for: [skill], itemsEach: 6)
+        s.gaps = s.foundationContent(now)
+        s.recordConceptAnswer(conceptId: skill, correct: true, evidence: [.recognition], now: now.addingTimeInterval(-day))
+        let model = FeedModel(store: s, sources: stubSources(prefix: "activation"), seed: 17)
+        await model.load(now: now)
+        let card = try #require(model.items.first { $0.quickCheck?.recall?.conceptId == skill })
+        let prompt = try #require(card.quickCheck?.recall)
+        let original = try #require(s.gaps.first { $0.id == prompt.gapId })
+
+        try #require(s.switchTargetLanguage(to: "es", now: now))
+        var collision = original
+        collision.language = "es"
+        s.gaps = [collision]
+        #expect(model.answerRecallCheck(card, typed: prompt.answer, now: now) == nil)
+        #expect(s.gaps == [collision])
+
+        try #require(s.switchTargetLanguage(to: "fr", now: now))
+        #expect(model.answerRecallCheck(card, typed: prompt.answer, now: now) == nil)
+        #expect(s.gaps.first { $0.id == prompt.gapId } == original)
+        #expect(s.concept(skill)?.proof.has(.recall) == false)
+    }
+
+    @Test func assistedRecognitionLeavesDayTwoRecallOwedAndIndependentRecallClearsIt() async throws {
+        let conceptID = "present-er-verbs"
+        let assisted = store([conceptID])
+        let independent = store([conceptID])
+        let dayTwo = now.addingTimeInterval(day)
+        for history in [assisted, independent] {
+            history.recordConceptCheck(conceptId: conceptID, format: .multipleChoice, correct: true, now: now)
+        }
+        var rng = LessonRandom(seed: 17)
+        let dayOne = assisted.feedProvingTargets(now: now)
+        #expect(assisted.feedRecallChecks(targets: dayOne, now: now, rng: &rng).isEmpty)
+        #expect(assisted.feedConceptTargets(now: dayTwo)[conceptID]?.servableEvidence.contains(.recall) == true)
+
+        let sources = stubSources(prefix: "same-catalogue")
+        let model = FeedModel(store: assisted, sources: sources, seed: 17)
+        await model.load(now: dayTwo)
+        let recall = try #require(model.items.first { $0.quickCheck?.recall?.conceptId == conceptID })
+        #expect(recall.proving?.requirement == .recall)
+
+        let independentAttempt = FeedModel(store: independent, sources: sources, seed: 17)
+        await independentAttempt.load(now: dayTwo)
+        let independentRecall = try #require(independentAttempt.items.first { $0.quickCheck?.recall?.conceptId == conceptID })
+        let prompt = try #require(independentRecall.quickCheck?.recall)
+        #expect(independentAttempt.answerRecallCheck(independentRecall, typed: prompt.answer, now: dayTwo) == .correct)
+        #expect(independent.feedConceptTargets(now: dayTwo)[conceptID]?.servableEvidence.contains(.recall) != true)
+        let answered = FeedModel(store: independent, sources: sources, seed: 17)
+        await answered.load(now: dayTwo)
+        #expect(!answered.items.contains { $0.proving?.requirement == .recall && $0.proving?.conceptId == conceptID })
+
+        let watchOnly = FeedModel(store: assisted, sources: sources, seed: 17)
+        for kind in [FeedKind.quickCheck, .microLesson, .talkScene, .textScene, .speakPrompt] {
+            watchOnly.setHidden(kind, true)
+        }
+        await watchOnly.load(now: dayTwo)
+        #expect(watchOnly.items.contains { $0.kind.isContent })
+        #expect(!watchOnly.items.contains(where: FeedFlow.isLearning))
+        #expect(assisted.feedConceptTargets(now: dayTwo)[conceptID]?.servableEvidence.contains(.recall) == true)
+    }
+
     // MARK: - Say it
 
     @Test func aSayItLineIsAnAuthoredSentenceWithItsTargetForms() throws {

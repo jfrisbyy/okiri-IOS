@@ -425,8 +425,10 @@ struct TelemetryTests {
         )
     }
 
-    private func teachingStore() -> AppStore {
-        let s = EngineFixtures.store()
+    private func teachingStore(language: TargetLanguageConfig) throws -> AppStore {
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        try #require(s.switchTargetLanguage(to: language.code, now: t0))
+        s.probeContent = EngineFixtures.syntheticProbes
         s.foundationContent = EngineFixtures.syntheticContent(for: ["present-er-verbs"], itemsEach: 6)
         s.gaps = s.foundationContent(t0)
         return s
@@ -435,7 +437,7 @@ struct TelemetryTests {
     @Test(arguments: TargetLanguageConfig.testRuns)
     func aScriptedFeedSessionReachesTheTransportAsContractBatches(_ language: TargetLanguageConfig) async throws {
         let contract = try FeedContractFixtures.eventsContract()
-        let store = teachingStore()
+        let store = try teachingStore(language: language)
         let transport = StubTelemetryTransport()
         let ids = TelemetryIds()
         store.telemetry.transport = { await transport.send($0) }

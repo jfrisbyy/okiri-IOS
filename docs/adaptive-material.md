@@ -1,0 +1,40 @@
+# Adaptive material within a source
+
+The entry points are the personal Feed model’s `prepareClip`, the Feed article opener, and the existing post-media `contentLeft` insertion. The provider accepts a current, prepared approval for the asset already admitted to the feed. The current production mount has no reviewed resolver or approved alternatives configured, so the existing authorized paths continue to handle live inventory.
+
+## Pinned input inventory
+
+| Input | Behavior used in this work |
+| --- | --- |
+| `afa50e60b05dcd5faec4ba48a87944b529af0527` | Base. The shared pool verifies target, region, visibility, embeddability and existing exclusions, and supplies concrete clip windows. The client retains those bounds. The owner-scoped Feed cache already has a TTL. Existing unwindowed personal clips use the target-caption response and `ClipFinder`; Store Mode videos use the YouTube captions plan. |
+| `0d19055578be35a8f4bad5be8c12d103cec221ca` | The reviewed-media service distinguishes embed, caption overlay, excerpt, annotation and return. Reopening rechecks asset, audience, region, rights, edition and revision. A general feed row or caption is insufficient evidence of a new use. |
+| `dd7c0c3d14d964b1d8ca7baa065537e68332122f` | Library return binds its original asset, scope, window and permission. This branch leaves those bounds under that authority. |
+| `500458ed33a74362ac493e7cdcace086b7cb72df` | The learner record distinguishes tested recognition from recall and production, and demonstrates capturing activation and checking revision before writing results. |
+| `c659ec5a824692a2c707baefde1f8332d1f0323c` | The inspected native host routes Feed articles through `ArticleReaderView`, and direct native clearance is separate from YouTube embed. Its comprehension source is still empty. Its diagnostic and simulator fixture fixes concern the integrated tree. |
+
+Shared news versions are keyed by original, target and CEFR. The existing reader can ask `/rewrite` for a shared version and the paid route can ask for a personal one. The personal cache is account-scoped and versioned by the supported tailoring signature. The current cache identity and readiness alone do not establish a new editorial or rights grant. A prepared rendition uses the exact admitted original's headline, outlet, URL and publication provenance, validates factual anchor presence in the original and candidate, and replaces the ready text locally. Anchor checks are a mechanical verification of selected facts. Editorial review remains responsible for all claims, naturalness and pedagogical quality.
+
+The existing lesson-library path can resolve a check from a clip locator or article original, and the server can hash its own source text. The guest reuse path and client shelf lack the rendition and current approval identity needed here. The prepared provider checks the exact edition, option, scope, time, approval and clip bounds or article rendition before using an editorial item. It rechecks that decision when resolving a check or recording an answer.
+
+## Paired synthetic observations
+
+`AdaptiveMaterialFixtures` uses French with English explanations, region FR, the same target, same CEFR and same source interest. The only change between learner A and learner B is the evidenced gap. The personal Feed reads existing concept targets with a qualifying proven-gap weight and ignores level-implied needs. The fixture supplies those qualified sets directly for a controlled comparison.
+
+| Source fixture | Learner A with `fixture.concept.a` | Learner B with `fixture.concept.b` | Control |
+| --- | --- | --- | --- |
+| `fixture-video`, edition `v1` | `clip-a` 0:10–0:40, quality 96. Opening hours and admission. | `clip-b` 1:20–1:50, quality 94. Planting trees. | Both use `clip-a` when no prepared option matches a proven need. |
+| `fixture-article`, edition `a1` | `article-a`, quality 96. Opening the garden comes first. | `article-b`, quality 94. Planting trees comes first. | Both use `article-a` without matching evidence. Both orderings retain the two exact facts. |
+
+The explanation exposes the matching concept IDs or the strongest eligible rendition. Scores only compare reviewed options within the same already eligible edition. The strongest option stays the default when needs do not distinguish the options. An alternate more than 10 editorial points below that default cannot win. The two CEFR control runs use the exact same authored candidates at A2 and B1. That isolates level classification from the effects of separate authored versions.
+
+The Feed tests exercise `ADPTCLIP001`, an exact 0:12–0:42 prepared window, and a fixture-reviewed micro-lesson. The media must be actually shown and sufficiently watched under the existing post-media flow. Store Mode, a preload, an insufficient watch, a rapid skip and an unresolved grant cannot qualify that check. The prepared article is acknowledged only from the visible reader and must still match the display text. A question offer records zero proof. The first valid word answer records recognition through the existing concept-check API and leaves the FSRS schedule intact. A gist or detail answer records learning activity without awarding vocabulary proof.
+
+## Latency, caching and replay
+
+- Existing native video and reader work stays on the same fetch paths. The optional resolver is a synchronous projection of ready approved inputs. An unavailable resolver exits before hashing captions or reading learner evidence. With a ready edition, added work is one digest, a comparison of that edition's small set of approved renditions, and local policy checks. It adds no provider, generation or subscription request. The prepared reader also skips the optional media-version fetch on open.
+- Prepared choices and check bindings live only in the current FeedModel activation. Personal video bounds from this decision are omitted from the persisted feed cache. The existing save format has no approval revision. Prepared-only video windows therefore have no new Save or return path, and previously saved cards retain their exact references. New scope, revision, audience, region or approval cannot reuse a previous decision. Fixed server windows, exact returns and the existing shared rewrite cache maintain their original lifecycles.
+- The Linux debug timing fixture ran 100 selections against a 246-line transcript of a synthetic long video and 100 against the short prepared article. An observed run took 0.353 s and 0.008 s respectively, about 3.5 ms and 0.08 ms per selection. This measures selection and binding only, with no provider network or device playback.
+- Run `ios/tools/linuxbuild/run.sh --filter 'AdaptiveMaterial|FeedFlowTests|PlaybackAvailabilityTests|StoreModeTests|PoolFeedTests|NewsRewrite|LessonLibraryTests'`. The native mount can be inspected at `FeedView` → `FeedScreen` → `FeedModel.prepareClip` or `readArticle` → `ArticleReaderView` → the existing post-media insertion. Synthetic authority comes from the fixture closures and the two content choices are never shipped as approved material.
+- On Swift 6.2.4 Linux, the broader focused suite exercised 104 tests and reported the existing `FeedFlowTests.notInterestedKeepsTheMediaShare` failure for the synthetic `xx` target. An isolated archive of exact base `afa50e60b05dcd5faec4ba48a87944b529af0527` reproduced that failure with `--filter notInterestedKeepsTheMediaShare`. The test constructs an `xx` model while the store still has a different active target. This work leaves the feed's pruning and active-target rules under their existing owner. The repository Node harness passed 653 backend tests on the unchanged backend.
+
+An approved resolver must supply current audience and region permission, edition and asset identity, reviewed alternative metadata, and an editorially approved check bound to its exact rendition. Class and Kids must continue through their own authorized catalogues. Native iOS execution, real media playback, editorial quality and learning improvement are distinct acceptance checks.

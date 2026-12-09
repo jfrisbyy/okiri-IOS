@@ -33,6 +33,7 @@ nonisolated struct YTVideo: Identifiable, Hashable, Sendable {
     /// Whether the video may be embedded (nil when the request did not ask).
     var isEmbeddable: Bool? = nil
     var reviewedScriptLocator: ReviewedScriptMediaLocator? = nil
+    var channelId: String? = nil
     var id: String { videoId }
 
     var durationLabel: String {

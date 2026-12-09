@@ -16,11 +16,42 @@
 
 import Foundation
 
+/// The player asset and prepared window of a catalogue item.
+nonisolated struct FeedReturnPlaybackTarget: Hashable, Sendable {
+    let assetID: String
+    let clipWindow: ClipWindow?
+
+    init(assetID: String, clipWindow: ClipWindow?) {
+        self.assetID = assetID
+        self.clipWindow = clipWindow
+    }
+
+    init?(item: FeedItem) {
+        guard item.kind.isVideo, let video = item.video,
+              item.kind != .clip || video.clipWindow != nil else { return nil }
+        self.init(assetID: video.videoId, clipWindow: video.clipWindow)
+    }
+}
+
 /// A producer can stage a return to a canonical catalogue item for this feed activation.
 nonisolated struct FeedScopedReturn: Hashable, Sendable {
     let id: UUID
     let scope: FeedTasteScope
     let itemID: String
+    var expectedPlayback: FeedReturnPlaybackTarget? = nil
+
+    func matches(_ item: FeedItem) -> Bool {
+        guard item.id == itemID, item.kind.isContent else { return false }
+        return expectedPlayback == nil || FeedReturnPlaybackTarget(item: item) == expectedPlayback
+    }
+}
+
+/// What qualified on screen. `playback` comes from the presented card, independently of the requested asset.
+nonisolated struct FeedQualifiedReturn: Hashable, Sendable {
+    let request: FeedScopedReturn
+    let itemID: String
+    let playback: FeedReturnPlaybackTarget?
+    let presentedAt: Date
 }
 
 /// One catalogue item that met the feed's visibility and dwell rules.

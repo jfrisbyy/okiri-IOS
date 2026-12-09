@@ -317,7 +317,10 @@ struct PlaybackAvailabilityTests {
         #expect(newItem.title == "new-fr")
         let request = FeedScopedReturn(id: UUID(), scope: fresh.followScope, itemID: newItem.id)
         var returns: [FeedScopedReturn] = []
-        fresh.onQualifiedReturn = { returns.append($0) }
+        fresh.onQualifiedReturn = {
+            returns.append($0.request)
+            return true
+        }
         #expect(fresh.stageReturn(request) == newItem.id)
         #expect(fresh.stageReturn(FeedScopedReturn(id: request.id, scope: old.followScope, itemID: newItem.id)) == nil)
         fresh.cardDidAppear(newItem, awaitingFrame: true, now: t0)
@@ -345,6 +348,50 @@ struct PlaybackAvailabilityTests {
         #expect(returns == [request])
         #expect(fresh.stageReturn(request) == nil)
         #expect(store.feedTaste.hasSeen(newItem.id))
+    }
+
+    @Test func exactReturnWaitsForThePreparedWindowAndAnAcceptedPresentation() async throws {
+        let store = EngineFixtures.store()
+        let item = FeedItem(id: "fixture-exact-clip", kind: .clip, topic: .music, level: .A1, title: "Fixture clip",
+                            source: FeedSource(creator: "Fixture", platform: .youtube, url: nil),
+                            video: FeedVideo(videoId: "fixturevid1", durationSeconds: 120, isShort: false,
+                                             thumbnailUrl: "", isTargetLanguageAudio: true,
+                                             requiresTargetTranscript: false))
+        let model = FeedModel(store: store, sources: sources([item]), seed: 4)
+        model.firstCardBudgetMs = 0
+        model.recomposesPerSwipe = false
+        await model.load(now: t0)
+        let expected = FeedReturnPlaybackTarget(assetID: "fixturevid1",
+                                                clipWindow: ClipFinder.fallbackWindow(durationSeconds: 120))
+        let exact = FeedScopedReturn(id: UUID(), scope: model.followScope, itemID: item.id, expectedPlayback: expected)
+        #expect(model.stageReturn(exact) == nil)
+        await model.prepareClip(for: item)
+        let prepared = try #require(model.item(id: item.id))
+        let wrongWindow = FeedReturnPlaybackTarget(assetID: expected.assetID, clipWindow: ClipWindow(start: 1, end: 2))
+        #expect(model.stageReturn(FeedScopedReturn(id: UUID(), scope: exact.scope, itemID: exact.itemID,
+                                                 expectedPlayback: wrongWindow)) == nil)
+        #expect(model.stageReturn(exact) == item.id)
+        var offered: [FeedQualifiedReturn] = []
+        model.onQualifiedReturn = {
+            offered.append($0)
+            return offered.count == 2
+        }
+        model.cardDidAppear(prepared, awaitingFrame: true, now: t0)
+        model.cardVisibilityChanged(prepared, visibleShare: 1, now: t0.addingTimeInterval(1))
+        #expect(offered.isEmpty)
+        let firstFrame = t0.addingTimeInterval(2)
+        model.cardPlaybackBecameUseful(prepared, now: firstFrame)
+        model.cardVisibilityChanged(prepared, visibleShare: 1, now: firstFrame.addingTimeInterval(1))
+        model.cardVisibilityChanged(prepared, visibleShare: 1, now: firstFrame.addingTimeInterval(2))
+        #expect(offered == [FeedQualifiedReturn(request: exact, itemID: item.id, playback: expected, presentedAt: firstFrame)])
+        #expect(model.stageReturn(exact) == item.id)
+        model.cardDidDisappear(prepared, now: firstFrame.addingTimeInterval(3))
+        let secondFrame = firstFrame.addingTimeInterval(4)
+        model.cardDidAppear(prepared, awaitingFrame: true, now: secondFrame)
+        model.cardPlaybackBecameUseful(prepared, now: secondFrame)
+        model.cardVisibilityChanged(prepared, visibleShare: 1, now: secondFrame.addingTimeInterval(1))
+        #expect(offered.count == 2 && offered.last?.presentedAt == secondFrame)
+        #expect(model.stageReturn(exact) == nil)
     }
 
     @Test func theFirstFrameReachesTelemetry() async throws {

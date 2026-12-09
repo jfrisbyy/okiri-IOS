@@ -73,8 +73,9 @@ final class FeedModel {
     @ObservationIgnored private var pendingReturn: FeedScopedReturn?
     @ObservationIgnored private var consumedReturnIDs: Set<UUID> = []
     @ObservationIgnored private var returnImpression = FeedImpressionTracker()
+    @ObservationIgnored private var returnFrame: (itemID: String, playback: FeedReturnPlaybackTarget, presentedAt: Date)?
     @ObservationIgnored var onQualifiedImpression: ((FeedQualifiedImpression) -> Void)?
-    @ObservationIgnored var onQualifiedReturn: ((FeedScopedReturn) -> Void)?
+    @ObservationIgnored var onQualifiedReturn: ((FeedQualifiedReturn) -> Bool)?
 
     var isCurrentActivation: Bool { store.feedActivationID == activationID }
 
@@ -282,7 +283,7 @@ final class FeedModel {
             pendingReturn = request
             returnImpression.reset()
         }
-        guard let candidate = item(id: request.itemID), candidate.kind.isContent, taste.allows(candidate),
+        guard let candidate = item(id: request.itemID), request.matches(candidate), taste.allows(candidate),
               preparation[candidate.id] != .unavailable else { return nil }
         return candidate.id
     }
@@ -406,6 +407,7 @@ final class FeedModel {
         impressions.reset()
         shownItemIDs = []
         returnImpression.reset()
+        returnFrame = nil
         exitedCards = []
         requestIds = [:]
         flowState = FeedFlowState()
@@ -630,7 +632,7 @@ final class FeedModel {
         var returned: FeedComposition?
         if maxContent > 0, readsActiveLearningTarget, let request = pendingReturn,
            request.scope == followScope,
-           let candidate = offered.first(where: { $0.id == request.itemID && $0.kind.isContent }) {
+           let candidate = offered.first(where: request.matches) {
             var attempt = ranker
             let trial = rankedPage(using: &attempt, candidates: [candidate], shown: items,
                                    cadence: cadence, limit: 1, afterContent: afterContent)
@@ -1114,6 +1116,7 @@ final class FeedModel {
             videoExposureNeedsImpression.remove(card.id)
             impressions.cancelVisibility(card.id)
             returnImpression.cancelVisibility(card.id)
+            if returnFrame?.itemID == card.id { returnFrame = nil }
             scenes.end(card.id)
         }
         removeCards(ofVideo: videoId)
@@ -1149,6 +1152,8 @@ final class FeedModel {
                        now: Date = Date()) {
         guard isCurrentActivation else { return }
         appearedAt[item.id] = now
+        returnFrame = nil
+        if pendingReturn?.itemID == item.id { returnImpression.reset() }
         if let index = items.firstIndex(where: { $0.id == item.id }) {
             currentIndex = index
             shownItemIDs.insert(item.id)
@@ -1163,8 +1168,13 @@ final class FeedModel {
     }
 
     func cardPlaybackBecameUseful(_ item: FeedItem, now: Date = Date()) {
-        guard isCurrentActivation, self.item(id: item.id)?.video?.videoId == item.video?.videoId,
+        guard isCurrentActivation, let current = self.item(id: item.id),
+              current.video?.videoId == item.video?.videoId,
+              FeedReturnPlaybackTarget(item: current) == FeedReturnPlaybackTarget(item: item),
               awaitingFirstFrame.remove(item.id) != nil else { return }
+        if let playback = FeedReturnPlaybackTarget(item: item) {
+            returnFrame = (item.id, playback, now)
+        }
         appearedAt[item.id] = now
         cardVisibilityChanged(item, visibleShare: 1, now: now)
     }
@@ -1172,6 +1182,7 @@ final class FeedModel {
     func cardPlaybackNeedsAnotherFrame(_ item: FeedItem, now: Date = Date()) {
         guard isCurrentActivation, appearedAt[item.id] != nil else { return }
         cardVisibilityChanged(item, visibleShare: 0, now: now)
+        if returnFrame?.itemID == item.id { returnFrame = nil }
         awaitingFirstFrame.insert(item.id)
     }
 
@@ -1192,15 +1203,21 @@ final class FeedModel {
         guard isCurrentActivation, !awaitingFirstFrame.contains(item.id) else { return }
         if impressions.visibility(item.id, share: visibleShare, now: now) { recordImpression(item, now: now) }
         if pendingReturn?.itemID == item.id,
-           returnImpression.visibility(item.id, share: visibleShare, now: now) { consumeReturn(for: item) }
+           returnImpression.visibility(item.id, share: visibleShare, now: now) {
+            offerQualifiedReturn(for: item, presentedAt: appearedAt[item.id])
+        }
     }
 
-    private func consumeReturn(for item: FeedItem) {
-        guard isCurrentActivation, let pendingReturn, pendingReturn.scope == followScope,
-              pendingReturn.itemID == item.id, self.item(id: item.id)?.kind.isContent == true else { return }
-        consumedReturnIDs.insert(pendingReturn.id)
-        self.pendingReturn = nil
-        onQualifiedReturn?(pendingReturn)
+    private func offerQualifiedReturn(for item: FeedItem, presentedAt: Date?) {
+        guard isCurrentActivation, let request = pendingReturn, request.scope == followScope,
+              let current = self.item(id: item.id), request.matches(current), let presentedAt else { return }
+        let frame = returnFrame.flatMap { $0.itemID == current.id ? $0 : nil }
+        if let expected = request.expectedPlayback, frame?.playback != expected { return }
+        let showing = FeedQualifiedReturn(request: request, itemID: current.id, playback: frame?.playback,
+                                         presentedAt: frame?.presentedAt ?? presentedAt)
+        guard onQualifiedReturn?(showing) == true else { return }
+        consumedReturnIDs.insert(request.id)
+        if pendingReturn == request { pendingReturn = nil }
     }
 
     func hasQualifiedImpression(_ item: FeedItem) -> Bool {
@@ -1214,7 +1231,10 @@ final class FeedModel {
         // Scrolling away ends a Talk or Text scene (pass 3).
         scenes.end(item.id)
         guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
-        defer { videoExposureNeedsImpression.remove(item.id) }
+        defer {
+            videoExposureNeedsImpression.remove(item.id)
+            if returnFrame?.itemID == item.id { returnFrame = nil }
+        }
         guard awaitingFirstFrame.remove(item.id) == nil else { return }
         if item.kind.isVideo { finishWatchCard(now: now) }
         store.noteFeedActivity(now: now)   // wave 5: "Create an account to save your progress" after active scrolling
@@ -1229,7 +1249,9 @@ final class FeedModel {
         }
         if current.kind.isContent { tasteCardLeft(current, signal: signal, watchedSeconds: watchedSeconds, now: now) }
         recordExit(current, dwell: dwell, watchedSeconds: watchedSeconds, now: now)
-        if pendingReturn?.itemID == item.id, returnImpression.left(item.id, now: now) { consumeReturn(for: item) }
+        if pendingReturn?.itemID == item.id, returnImpression.left(item.id, now: now) {
+            offerQualifiedReturn(for: item, presentedAt: appeared)
+        }
         guard isCurrentActivation else { return }
         // FE-12: the flow controller reads what just happened.
         if current.kind.isContent {

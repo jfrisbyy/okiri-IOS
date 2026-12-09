@@ -43,7 +43,7 @@ struct FeedHomeActions {
     var overlayChanged: (Bool) -> Void = { _ in }
     var scopedReturn: FeedScopedReturn? = nil
     var onQualifiedImpression: (FeedQualifiedImpression) -> Void = { _ in }
-    var onQualifiedReturn: (FeedScopedReturn) -> Void = { _ in }
+    var onQualifiedReturn: (FeedQualifiedReturn) -> Bool = { _ in false }
 }
 
 /// The For You feed. Reads the store from the environment. As the whole home
@@ -310,6 +310,7 @@ private struct FeedScreen: View {
         .onChange(of: model.items.map(\.id)) { _, _ in seekScopedReturn() }
         .onChange(of: model.preparation) { _, _ in
             preloadRetained()
+            seekScopedReturn()
             if let currentId, let item = model.item(id: currentId), model.preparationState(for: item) == .unavailable {
                 videoUnavailable(item: item, code: nil, preloaded: false)
             }
@@ -777,7 +778,7 @@ private struct FeedScreen: View {
 
     private func acceptsPlayback(_ item: FeedItem, controller: YouTubePlayerController?, generation: UUID) -> Bool {
         model.acceptsPlayback(generation) && currentId == item.id && controller != nil
-            && players.controller(for: item) === controller
+            && controller?.videoId == item.video?.videoId && players.controller(for: item) === controller
     }
 
     /// The card on screen started playing: how long the swipe waited for video.

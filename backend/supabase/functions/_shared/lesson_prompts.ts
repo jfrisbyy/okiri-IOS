@@ -48,7 +48,9 @@ const CATEGORY_TEXT: Record<string, string> = {
   grammar: "Test the form or rule itself: the right form in context, the contrast with the wrong form a learner would use.",
   vocabulary: "Test meaning and use of the words in context, never spelling trivia.",
   pronunciation:
-    "This is a sound or spelling-sound concept. Text questions can only test it through spelling, written forms or which words follow the pattern; never ask the learner to judge a sound they cannot hear.",
+    "This is a sound or spelling-sound concept. Text questions can only test it through spelling, written forms or which words follow the pattern; never ask the learner to judge a sound they cannot hear. " +
+    "Tap questions ask where the pattern does or does not apply. A typed question asks the learner to write a short everyday phrase in which the pattern occurs (a translate question whose answer shows it), and its explanation says how that phrase is pronounced; " +
+    "never use a different rule (another spelling rule, a grammar form) just because it can be typed.",
   phrasing: "Test which expression fits the situation and what it means, in short realistic exchanges.",
   register: "Test which form fits which situation or listener (formal, informal, written, spoken) and why.",
 };
@@ -234,7 +236,9 @@ export function lessonJudgePrompt(item: LibraryItem, sourceText: string | null):
       `You are a strict native-speaker reviewer of ${target} practice items for CEFR ${item.level} learners` +
       (native ? ` whose own language is ${native}` : "") + `. ${FENCE_RULES} ` +
       `Check: ${checks.join("; ")}. ` +
-      'Reply with JSON only: {"ok": boolean, "score": number (0-1, your confidence the item is publishable as is), ' +
+      'Reply with JSON only: {"ok": boolean, "score": number (0-1, your confidence the item is publishable as is: ' +
+      "0.9 or more = publishable, nothing to fix; 0.8–0.9 = publishable, only minor non-blocking notes; below 0.8 = not publishable. " +
+      'Give ok true only with a score of 0.8 or more, and a score of 0.8 or more only with ok true), ' +
       '"issues": [{"question": string|null, "code": "incorrect"|"unnatural"|"ambiguous"|"wrong_key"|"unsupported"|"not_gradable"|"level"|"off_concept"|"wrong_language"|"other"}], ' +
       '"alternatives": {"<question id>": string[]} (fully correct typed answers missing from "accepted"; never the answer itself)}. ' +
       "List every issue you find; an item with any blocking issue is not ok. If unsure, ok is false.",

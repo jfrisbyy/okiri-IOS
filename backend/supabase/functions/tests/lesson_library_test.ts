@@ -195,16 +195,25 @@ Deno.test("an item the learner has seen is not served again: a new variant is ge
 
 Deno.test("a reply that fails the rules is retried with the problems named, and the failure is kept as training data", async () => {
   for (const language of LANGS) {
+    // A question order the reader can repair is not a failure (tap first, typed last)...
+    const reordered = fixtureItem("micro_lesson");
+    reordered.questions = [...reordered.questions].reverse();
+    const r = harness({ piece: fixtureWriter((_r, n) => (n === 1 ? generationReply(reordered) : null)), judge: JUDGE_OK });
+    const fixed = await getItem(r.deps, req(need(language)), PAID);
+    assert(fixed.ok && !fixed.reused && r.store.rejections.length === 0, "the reader puts tap questions first");
+    // ...a multiple-choice question with too few options is.
     const broken = fixtureItem("micro_lesson");
-    broken.questions = [...broken.questions].reverse();
+    const mc = broken.questions.find((q) => q.kind === "mc")!;
+    mc.options = mc.options.slice(0, 2);
+    mc.correctIndex = 0;
     const h = harness({ piece: fixtureWriter((_r, n) => (n === 1 ? generationReply(broken) : null)), judge: JUDGE_OK });
     const got = await getItem(h.deps, req(need(language)), PAID);
     assert(got.ok && !got.reused);
     assertEquals(h.store.rejections.length, 1);
     assertEquals(h.store.rejections[0].stage, "rules");
-    assert(h.store.rejections[0].problems.includes("questions:must_end_on_typed_recall"));
+    assert(h.store.rejections[0].problems.some((p) => p.endsWith(":mc_option_count")));
     const second = h.stub.calls.filter((c) => c.task === "piece")[1];
-    assert(second.system.includes("questions:must_end_on_typed_recall"), "the retry names what failed");
+    assert(second.system.includes(":mc_option_count"), "the retry names what failed");
   }
 });
 

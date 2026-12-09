@@ -1126,8 +1126,8 @@ export const CONFIG = {
   lessonLibrary: {
     /** Version of the library wire shape (`v` in every request, response and item). */
     contractVersion: 1,
-    /** Version of the generation and judge prompts, stored with every item. */
-    promptVersion: 1,
+    /** Version of the generation and judge prompts, stored with every item (2: session 6, 9 Dec 2026, field-exact prompts and concept briefs). */
+    promptVersion: 2,
     /** Largest request body, bytes. */
     maxBodyBytes: 32_768,
     /** Most word or phrase targets one need may carry (a pack's words, a lesson's unknown words). */
@@ -1224,7 +1224,7 @@ export const CONFIG = {
       /** Smallest judge score (0–1) an item passes with. */
       minScore: 0.8,
       /** Issue codes that fail an item whatever its score. */
-      blockingIssues: ["incorrect", "unnatural", "ambiguous", "wrong_key", "unsupported", "not_gradable"] as string[],
+      blockingIssues: ["incorrect", "unnatural", "ambiguous", "wrong_key", "unsupported", "not_gradable", "off_concept", "wrong_language"] as string[],
       /** Characters of an item and its source stored with a rejection (training data for the generator and a smaller judge). */
       maxStoredChars: 12_000,
     },

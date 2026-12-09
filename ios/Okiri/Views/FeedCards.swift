@@ -515,7 +515,7 @@ struct FeedClipCard: View {
                 .modifier(FeedTapTargets(onDoubleTap: onDoubleTap, onSingleTap: onSingleTap))
             VStack(alignment: .leading, spacing: Space.lg) {
                 Text(item.title)
-                    .scaledFont(Layout.clipTitleSize, weight: .heavy)
+                    .scaledFont(Layout.clipTitleSize, weight: .semibold)
                     .tracking(-0.3)
                     .foregroundStyle(.white)
                     .lineLimit(3)
@@ -524,8 +524,11 @@ struct FeedClipCard: View {
                     .shadow(color: .black.opacity(0.5), radius: 6, y: 2)
                     .accessibilityAddTraits(.isHeader)
                 player
-                    // Wave 5: the player floats on its own poster's light.
-                    .shadow(color: Color(hex: FeedCardFamily.of(item).palette.glow).opacity(0.35), radius: 28, y: 8)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: Layout.embedRadius, style: .continuous)
+                            .strokeBorder(.white.opacity(0.16), lineWidth: 1).allowsHitTesting(false)
+                    }
+                    .shadow(color: .black.opacity(0.24), radius: 12, y: 5)
                 fullEpisodeButton
             }
             .padding(.horizontal, Space.lg)

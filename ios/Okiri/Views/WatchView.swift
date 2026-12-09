@@ -35,10 +35,18 @@ final class WatchModel {
     /// come back in `YouTubeService.categories` order. A load cancelled by the
     /// view going away (a video opened from search) stores nothing, so the feed
     /// loads again when Watch reappears (talkmedia-11-9).
-    func load() async {
+    func load(language: String = "fr", level: CEFRLevel = .A2) async {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
+        if await SupabaseManager.accessToken() == nil || language != "fr" {
+            let category = YTCategory(id: "okiri", name: "For you", emoji: "▶︎")
+            let result = await YouTubeService.catalogue(language: language, level: level)
+            guard !Task.isCancelled else { return }
+            sections = [Section(category: category, result: result)]
+            feedFailure = result.failure
+            return
+        }
         let categories = YouTubeService.categories
         guard let loaded = await TrendingFeed.load(categories: categories,
                                                    fetch: { await YouTubeService.trending(categoryId: $0) })
@@ -108,7 +116,7 @@ struct WatchView: View {
                     }
                 }
                 .scrollIndicators(.hidden)
-                .refreshable { await model.load() }
+                .refreshable { await model.load(language: store.activeLanguageCode, level: store.learnerLevel) }
             }
             .background { AuraBackground() }
             .navigationBarHidden(true)
@@ -119,7 +127,7 @@ struct WatchView: View {
         }
         .task {
             reachability.start()
-            if model.sections.isEmpty { await model.load() }
+            if model.sections.isEmpty { await model.load(language: store.activeLanguageCode, level: store.learnerLevel) }
         }
     }
 
@@ -190,7 +198,12 @@ struct WatchView: View {
         guard YouTubeService.hasKey else { search = .unavailable(.noKey); return }
         guard reachability.isReachable else { search = .unavailable(.offline); return }
         search = .loading
-        let answer = await YouTubeService.search(q)
+        let answer: VideoSearchResult
+        if await SupabaseManager.accessToken() == nil || store.activeLanguageCode != "fr" {
+            answer = await YouTubeService.catalogueSearch(q, language: store.activeLanguageCode, install: store.telemetry.installId)
+        } else {
+            answer = await YouTubeService.search(q)
+        }
         // A newer search started while this one was in flight: it owns the panel.
         guard token == searchToken else { return }
         switch answer {
@@ -209,7 +222,7 @@ struct WatchView: View {
     private func retryFeed() {
         Task {
             reachability.refresh()
-            await model.load()
+            await model.load(language: store.activeLanguageCode, level: store.learnerLevel)
         }
     }
 

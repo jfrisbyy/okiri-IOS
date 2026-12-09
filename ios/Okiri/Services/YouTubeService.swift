@@ -71,6 +71,50 @@ nonisolated enum YouTubeService {
         }
     }
 
+    /// Browsing the approved pool does not spend a guest's live-search allowance.
+    static func catalogue(language: String, level: CEFRLevel) async -> VideoFeedResult {
+        let query = [URLQueryItem(name: "language", value: language), URLQueryItem(name: "level", value: level.rawValue),
+                     URLQueryItem(name: "kinds", value: "short,clip"), URLQueryItem(name: "limit", value: "30")]
+        guard let request = SmartSearchRequests.get(function: "feed", query: query, anonKey: OkiriBackend.key,
+                                                     sessionToken: nil, installId: "", timeout: Tuning.videoFeedTimeout)
+        else { return .curated([], reason: .serviceError) }
+        switch await catalogueVideos(request) {
+        case .success(let videos): return .live(videos)
+        case .failure(let error): return .curated([], reason: error)
+        }
+    }
+
+    static func catalogueSearch(_ query: String, language: String, install: String) async -> VideoSearchResult {
+        let body = SmartSearchRequests.videoBody(query: query, languageCode: language, installId: install)
+        guard let request = SmartSearchRequests.post(function: "search", body: body, anonKey: OkiriBackend.key,
+                                                      sessionToken: await SupabaseManager.accessToken(), installId: install,
+                                                      timeout: Tuning.videoFeedTimeout) else { return .unavailable(.serviceError) }
+        switch await catalogueVideos(request) {
+        case .success(let videos): return .results(videos)
+        case .failure(let error): return .unavailable(error)
+        }
+    }
+
+    private static func catalogueVideos(_ request: URLRequest) async -> Result<[YTVideo], MediaServiceFailure> {
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            if let error = statusFailure(response) { return .failure(error) }
+            let wire = try JSONDecoder().decode(SmartSearchVideoWire.self, from: data)
+            let videos: [YTVideo] = wire.items.compactMap { item in
+                guard let video = item.video, YouTubeVideoID.isValid(video.videoId), video.requiresTargetTranscript != true,
+                      let title = item.title, !title.isEmpty else { return nil }
+                return YTVideo(videoId: video.videoId, title: title, channel: item.source?.creator ?? "",
+                               thumbnailUrl: video.thumbnailUrl ?? YouTubeVideoID.thumbnail(video.videoId),
+                               durationSeconds: video.durationSeconds ?? 0, views: 0)
+            }
+            if videos.isEmpty, let status = wire.live?.status,
+               ["no_key", "error", "daily_cap", "quota"].contains(status) { return .failure(.serviceError) }
+            return .success(videos)
+        } catch {
+            return .failure(MediaServiceFailure.classify(error))
+        }
+    }
+
     // MARK: - Safe content (pass 2)
 
     /// The `safeSearch` level every search asks for (`Tuning.feedSafeSearch`:

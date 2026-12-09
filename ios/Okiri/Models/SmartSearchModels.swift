@@ -259,6 +259,7 @@ nonisolated struct SmartSearchVideoWire: Decodable, Sendable {
         let durationSeconds: Int?
         let clipStart: Double?
         let isShort: Bool?
+        var requiresTargetTranscript: Bool? = nil
         let thumbnailUrl: String?
     }
     struct Item: Decodable, Sendable {

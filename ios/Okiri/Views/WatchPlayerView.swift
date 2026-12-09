@@ -240,7 +240,7 @@ struct WatchPlayerView: View {
     }
 
     private var transportControls: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 8) {
             PlayerScrubber(controller: controller, tint: Theme.primary)
             HStack {
                 Text(timeLabel(controller.currentTime)).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white.opacity(0.7))
@@ -253,9 +253,9 @@ struct WatchPlayerView: View {
                           playSize: PlayerLayout.portraitPlaySize)
                 .padding(.top, 2)
         }
-        .padding(.horizontal, 18).padding(.top, 14).padding(.bottom, 14)
-        .glassSurface(in: RoundedRectangle(cornerRadius: PlayerLayout.panelRadius, style: .continuous))
-        .padding(.horizontal, 10).padding(.top, 10)
+        .padding(.horizontal, 22).padding(.vertical, 12)
+        .background(Theme.background)
+        .padding(.top, 2)
     }
 
     // MARK: - Transcript
@@ -968,7 +968,7 @@ private struct PlayerButtons: View {
     private var stepLabel: String { "\(Int(step)) seconds" }
 
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: 4) {
             Button { Haptics.tap(); controller.seek(to: max(0, controller.currentTime - step)) } label: {
                 Image(systemName: "gobackward.\(Int(step))").font(.title2).foregroundStyle(.white)
                     .frame(maxWidth: .infinity).frame(minHeight: 44)
@@ -978,7 +978,8 @@ private struct PlayerButtons: View {
             Button { Haptics.select(); controller.togglePlay() } label: {
                 Image(systemName: controller.isPlaying ? "pause.fill" : "play.fill")
                     .scaledFont(playSize * 0.4).foregroundStyle(.white)
-                    .frame(width: scaledPlaySize, height: scaledPlaySize).background(tint).clipShape(.circle)
+                    .frame(width: scaledPlaySize, height: scaledPlaySize)
+                    .glassSurface(in: Circle(), tint: tint.opacity(0.45), interactive: true)
             }
             .buttonStyle(.plain)
             .frame(maxWidth: .infinity)
@@ -989,19 +990,18 @@ private struct PlayerButtons: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Forward \(stepLabel)")
-        }
-        .overlay(alignment: .trailing) {
             Button { cycleSpeed() } label: {
                 Text(speedLabel).font(.footnote.weight(.bold)).foregroundStyle(.white)
                     .minimumScaleFactor(0.7)
                     .frame(width: 50, height: 32)
-                    .glassSurface(in: Capsule(), interactive: true)
                     .frame(minWidth: 44, minHeight: 44)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Playback speed \(speedLabel)")
             .accessibilityHint("Cycles to the next speed")
         }
+        .padding(.horizontal, 10).padding(.vertical, 4)
+        .glassSurface(in: Capsule())
     }
 
     private func cycleSpeed() {

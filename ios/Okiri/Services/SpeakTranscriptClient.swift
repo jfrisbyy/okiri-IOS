@@ -166,7 +166,7 @@ nonisolated struct ProxySpeakRouteFetcher: SpeakRouteFetcher {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.timeoutInterval = Tuning.speakRouteTimeout
-        let anon = Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines)
+        let anon = OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines)
         if !anon.isEmpty { request.setValue(anon, forHTTPHeaderField: "apikey") }
         guard let (data, response) = try? await URLSession.shared.data(for: request),
               let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { return nil }

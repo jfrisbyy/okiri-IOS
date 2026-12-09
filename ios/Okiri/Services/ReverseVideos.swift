@@ -254,8 +254,8 @@ nonisolated enum ReverseSubtitles {
 
     /// The live fetch (no sign-in): empty when the build has no project, on any failure or none ready.
     static func fetch(videoId: String, lang: String, variant: String) async -> [TranscriptSegment] {
-        let raw = Config.EXPO_PUBLIC_SUPABASE_URL.trimmingCharacters(in: .whitespacesAndNewlines)
-        let key = Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines)
+        let raw = OkiriBackend.url.trimmingCharacters(in: .whitespacesAndNewlines)
+        let key = OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !raw.isEmpty, URL(string: raw)?.host != nil else { return [] }
         let base = "\(raw.hasSuffix("/") ? String(raw.dropLast()) : raw)/\(Tuning.proxyFunctionsPath)"
         guard let request = request(base: base, key: key, videoId: videoId, lang: lang, variant: variant) else { return [] }

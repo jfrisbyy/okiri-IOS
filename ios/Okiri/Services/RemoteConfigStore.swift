@@ -42,8 +42,8 @@ nonisolated enum RemoteConfigRequests {
 
 nonisolated struct LiveRemoteConfigTransport: RemoteConfigTransport {
     func fetch() async -> Data? {
-        guard let request = RemoteConfigRequests.request(base: Config.EXPO_PUBLIC_SUPABASE_URL,
-                                                         key: Config.EXPO_PUBLIC_SUPABASE_ANON_KEY) else { return nil }
+        guard let request = RemoteConfigRequests.request(base: OkiriBackend.url,
+                                                         key: OkiriBackend.key) else { return nil }
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
             guard let http = response as? HTTPURLResponse, http.statusCode == 200 else { return nil }

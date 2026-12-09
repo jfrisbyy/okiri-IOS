@@ -30,8 +30,8 @@ enum SupabaseManager {
 
     /// The one and only Supabase client for the app, or nil when unconfigured.
     static let client: SupabaseClient? = {
-        let rawURL = Config.EXPO_PUBLIC_SUPABASE_URL.trimmingCharacters(in: .whitespacesAndNewlines)
-        let key = Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines)
+        let rawURL = OkiriBackend.url.trimmingCharacters(in: .whitespacesAndNewlines)
+        let key = OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !rawURL.isEmpty, !key.isEmpty, let url = URL(string: rawURL), url.host != nil else {
             // Previews and unit tests legitimately run without injected keys;
             // so does a plain Debug checkout, which must show the misconfigured

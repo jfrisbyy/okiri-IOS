@@ -28,7 +28,6 @@ import type { NewsQualityConfig, QualityVerdict, StoryForVerdict } from "./news_
 import type { CapStore, JudgeLog } from "./originals_ports.ts";
 import type { OriginalImage } from "./originals_types.ts";
 import { judgePrompt } from "./prompts.ts";
-import { pickStockImage, stockQuery } from "./stock_images.ts";
 import type { StockImageProvider } from "./stock_images.ts";
 import { truncate, utcDayOf } from "./text_utils.ts";
 
@@ -192,13 +191,7 @@ async function imageStep(deps: NewsQualityDeps, cfg: NewsQualityConfig, stats: N
       stats.articleImages++;
     } else {
       stats.imageMisses[found.miss] = (stats.imageMisses[found.miss] ?? 0) + 1;
-      const stock = deps.stock.length > 0 ? await pickStockImage(deps.stock, stockQuery(t.topics), t.url).catch(() => null) : null;
-      if (stock) {
-        image = stock.image;
-        stats.stockImages++;
-      } else {
-        stats.noImage++;
-      }
+      stats.noImage++;
     }
     await deps.store.setImage(t.id, image, deps.now());
   });

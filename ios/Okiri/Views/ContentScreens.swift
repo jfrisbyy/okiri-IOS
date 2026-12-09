@@ -16,6 +16,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import Translation
 
 // MARK: - Library reader
 
@@ -1046,6 +1047,7 @@ struct GlossSheet: View {
     let alreadySaved: Bool
     var onSave: () -> Void
 
+    @State private var deviceTranslation: TranslationSession.Configuration?
     @State private var lookup: LookupState = .loading
     @State private var attempt = 0
     @State private var note = ""
@@ -1105,6 +1107,16 @@ struct GlossSheet: View {
         .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .bottom) { saveBar }
         .task(id: attempt) { await loadGloss() }
+        .translationTask(deviceTranslation) { session in
+            do {
+                let result = try await session.translate(term)
+                guard !Task.isCancelled, !result.targetText.isEmpty else { return }
+                lookup = .loaded(WordGloss(term: term, translation: result.targetText, explanation: "",
+                                           example: "", exampleTranslation: ""))
+            } catch {
+                if !Task.isCancelled { lookup = .failed(.serviceError) }
+            }
+        }
     }
 
     private var header: some View {
@@ -1202,7 +1214,24 @@ struct GlossSheet: View {
 
     private func loadGloss() async {
         lookup = .loading
-        let result = await TranslationService.lookup(term: term, context: context)
+        let source = store.activeLanguageCode
+        let target = store.currentLanguagePair.native.code
+        let result: GlossLookup
+        if source == "fr", target == "en" {
+            result = await TranslationService.lookup(term: term, context: context)
+        } else {
+            result = .unavailable(.notConfigured)
+        }
+        guard !Task.isCancelled else { return }
+        if case .unavailable = result, source != target {
+            if deviceTranslation == nil {
+                deviceTranslation = TranslationSession.Configuration(source: Locale.Language(identifier: source),
+                                                                     target: Locale.Language(identifier: target))
+            } else {
+                deviceTranslation?.invalidate()
+            }
+            return
+        }
         lookup = LookupState(result)
         // A successful lookup proves the service is reachable: fill in any
         // captures that were saved offline (E4).

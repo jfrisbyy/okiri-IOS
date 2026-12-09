@@ -269,12 +269,12 @@ nonisolated enum TranscriptService {
     }
 
     private static var publicKey: String {
-        Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines)
+        OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// `<project>/functions/v1`, or nil when the build has no project URL.
     private static var sharedCaptionsBase: String? {
-        let raw = Config.EXPO_PUBLIC_SUPABASE_URL.trimmingCharacters(in: .whitespacesAndNewlines)
+        let raw = OkiriBackend.url.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !raw.isEmpty, URL(string: raw)?.host != nil else { return nil }
         let trimmed = raw.hasSuffix("/") ? String(raw.dropLast()) : raw
         return "\(trimmed)/\(Tuning.proxyFunctionsPath)"

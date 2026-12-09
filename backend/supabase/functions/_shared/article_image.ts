@@ -23,7 +23,7 @@ import { CONFIG, NEWS_QUALITY_CONFIG } from "./config.ts";
 import type { NewsQualityConfig } from "./news_quality.ts";
 import type { OriginalImage } from "./originals_types.ts";
 import { isHttpsUrl } from "./originals_types.ts";
-import { decodeEntities } from "./text_utils.ts";
+import { canonicalUrl, decodeEntities } from "./text_utils.ts";
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -137,18 +137,33 @@ export function forbidsImages(html: string): boolean {
  * The page's preview image: `og:image` (or `og:image:secure_url`), else `twitter:image`, else
  * `<link rel="image_src">`, resolved against the page URL; with its declared size and alt text.
  */
+export function genericNewsImage(url: string): boolean {
+  try {
+    const path = new URL(url).pathname.toLowerCase();
+    return /(?:^|[\/_.-])(?:logo|favicon|placeholder|default|no[-_]?image|tech_software)(?:[\/_.-]|$)/.test(path);
+  } catch { return true; }
+}
+
 export function headImage(html: string, pageUrl: string): HeadImage | null {
   const metas = tags(html, "meta");
   const prop = (k: string) => metas.find((t) => (t.property ?? t.name ?? "").toLowerCase() === k)?.content ?? null;
-  const raw = prop("og:image:secure_url") ?? prop("og:image") ?? prop("og:image:url") ?? prop("twitter:image") ?? prop("twitter:image:src") ??
-    tags(html, "link").find((t) => (t.rel ?? "").toLowerCase() === "image_src")?.href ?? null;
-  if (!raw) return null;
-  let url: string;
-  try {
-    url = new URL(raw, pageUrl).toString();
-  } catch {
-    return null;
+  const declaredPage = prop("og:url") ?? tags(html, "link").find(t => t.rel?.toLowerCase() === "canonical")?.href;
+  if (declaredPage) {
+    try {
+      if (canonicalUrl(new URL(declaredPage, pageUrl).href) !== canonicalUrl(pageUrl)) return null;
+    } catch { return null; }
   }
+  const candidates = [prop("og:image:secure_url"), prop("og:image"), prop("og:image:url"), prop("twitter:image"),
+    prop("twitter:image:src"), tags(html, "link").find(t => t.rel?.toLowerCase() === "image_src")?.href];
+  let url: string | null = null;
+  for (const raw of candidates) {
+    if (!raw) continue;
+    try {
+      const candidate = new URL(raw, pageUrl);
+      if (candidate.protocol === "https:" && !genericNewsImage(candidate.href)) { url = candidate.href; break; }
+    } catch { continue; }
+  }
+  if (!url) return null;
   const num = (k: string) => {
     const v = Number(prop(k));
     return Number.isFinite(v) && v > 0 ? Math.round(v) : null;
@@ -243,6 +258,9 @@ export async function articleImage(
     const html = await readCapped(res, c.maxHtmlBytes);
     const head = html.split(/<\/head>/i)[0];
     if (forbidsImages(head)) return { ok: false, miss: "noimageindex" };
+    if (res.url && canonicalUrl(res.url) !== canonicalUrl(storyUrl)) return { ok: false, miss: "no_image_meta" };
+    // A digest has multiple unrelated stories, so its page-wide photo cannot identify this one.
+    if (/(?:international-news-briefs|daily-news-roundup|news-round-up)-/i.test(page.pathname)) return { ok: false, miss: "no_image_meta" };
     const img = headImage(head, res.url || storyUrl);
     if (!img) return { ok: false, miss: "no_image_meta" };
     if (!isHttpsUrl(img.url)) return { ok: false, miss: "image_not_https" };

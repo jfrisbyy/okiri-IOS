@@ -26,7 +26,7 @@ import { isSourceLanguage } from "./languages.ts";
 import { filterOutletDemand } from "./news_guard.ts";
 import { newsSearchPrompt } from "./prompts.ts";
 import type { NewsSearchDesk } from "./prompts.ts";
-import { pickStockImage, stockQuery } from "./stock_images.ts";
+import { genericNewsImage } from "./article_image.ts";
 import { pageProblem } from "./news_quality.ts";
 import type { StockImageProvider } from "./stock_images.ts";
 import { canonicalUrl, truncate, utcDayOf } from "./text_utils.ts";
@@ -218,11 +218,11 @@ export function parseNewsSearch(
 /** The search's own image for a story's page, credited to the outlet; null when none fits. */
 export function resultImage(images: NonNullable<LlmResponse["images"]>, storyUrl: string, outletName: string): OriginalImage | null {
   const page = canonicalUrl(storyUrl);
-  const host = hostOf(storyUrl);
+  if (!page) return null;
   for (const i of images) {
     if (!isHttpsUrl(i.imageUrl) || !i.originUrl) continue;
     const samePage = canonicalUrl(i.originUrl) === page;
-    if (!samePage && hostOf(i.originUrl) !== host) continue;
+    if (!samePage || genericNewsImage(i.imageUrl)) continue;
     if (i.width !== null && i.width < CONFIG.images.minLeadWidth) continue;
     return {
       url: i.imageUrl, lead: true, afterParagraph: null, credit: `Image: ${outletName}`, creditUrl: storyUrl, alt: null,
@@ -279,16 +279,8 @@ export async function runNewsIngest(deps: NewsIngestDeps): Promise<NewsIngestSta
         if (hit.image) {
           images.push(hit.image);
           stats.resultImages++;
-        } else if (deps.deferStock) {
+        } else {
           stats.noImage++;
-        } else if (!deps.dry) {
-          const stock = await pickStockImage(deps.stock, stockQuery(hit.topics), hit.canonical);
-          if (stock) {
-            images.push(stock.image);
-            stats.stockImages++;
-          } else {
-            stats.noImage++;
-          }
         }
         const row: Omit<OriginalRow, "id"> = {
           kind: "news",

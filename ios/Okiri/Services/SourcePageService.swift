@@ -65,7 +65,7 @@ nonisolated enum SourcePageAnswers {
 nonisolated struct LiveSourcePageSources: SourcePageSources {
     var session: URLSession = .shared
 
-    private var anonKey: String { Config.EXPO_PUBLIC_SUPABASE_ANON_KEY }
+    private var anonKey: String { OkiriBackend.key }
 
     func page(_ query: SourcePageQuery, installId: String) async -> SourcePageFetch {
         guard ProxyClient.isAvailable else { return .unavailable }

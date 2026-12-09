@@ -17,8 +17,8 @@ import Foundation
 nonisolated enum TranslationCache {
     // MARK: Configuration
 
-    private static var baseURL: String { Config.EXPO_PUBLIC_SUPABASE_URL }
-    private static var anonKey: String { Config.EXPO_PUBLIC_SUPABASE_ANON_KEY }
+    private static var baseURL: String { OkiriBackend.url }
+    private static var anonKey: String { OkiriBackend.key }
     private static var cloudEnabled: Bool { !baseURL.isEmpty && !anonKey.isEmpty }
 
     private static let table = "translation_cache"

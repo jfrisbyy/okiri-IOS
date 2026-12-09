@@ -138,7 +138,7 @@ actor ElevenLabsTTS {
     /// A stored shared line from the public bucket, or nil (a miss, offline, or no project).
     private static func readStored(path: String) async -> Data? {
         guard ProxyClient.isAvailable,
-              let url = SharedLineKey.publicURL(projectURL: Config.EXPO_PUBLIC_SUPABASE_URL, path: path) else { return nil }
+              let url = SharedLineKey.publicURL(projectURL: OkiriBackend.url, path: path) else { return nil }
         var request = URLRequest(url: url)
         request.timeoutInterval = Tuning.ttsSharedReadTimeout
         guard let (data, response) = try? await URLSession.shared.data(for: request),

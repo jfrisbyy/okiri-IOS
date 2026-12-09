@@ -114,14 +114,14 @@ Deno.test("duplicates by URL and by near-identical headline are skipped across s
   assertEquals(stats.duplicates, 2 + 3 * (CONFIG.newsSearch.intlSearchesPerRun - 1));
 });
 
-Deno.test("no result image: a licensed stock photo by topic; stale stories and the daily search cap", async () => {
+Deno.test("no exact article image: leave the photo open for publisher lookup; stale stories and the daily search cap", async () => {
   const s = setup(reply([story(1), story(2, { publishedAt: "2026-11-20T00:00:00Z" })]));
   const stats = await runNewsIngest(s.deps);
   assertEquals(stats.inserted, 1);
   assertEquals(stats.stale, CONFIG.newsSearch.intlSearchesPerRun);
   const row = [...s.store.rows.values()][0];
-  assertEquals(row.images[0].origin, "stock");
-  assertEquals(stats.stockImages, 1);
+  assertEquals(row.images, []);
+  assertEquals(stats.stockImages, 0);
 
   const capped = setup(reply([story(1)]));
   capped.caps.globals.set("news_search|2026-12-07", CONFIG.newsSearch.dailySearchCap);
@@ -188,4 +188,8 @@ Deno.test("wave 2: the story's own publication date is kept, and an undated stor
   assertEquals(rows[1].publishedAt, null);
   assertEquals(rows[2].publishedAt, null);
   for (const r of rows) assertEquals(r.fetchedAt, NOW.toISOString(), "the fetch time is kept apart");
+});
+
+Deno.test("another article on the same outlet cannot supply this story's photo", () => {
+  assertEquals(resultImage([{ imageUrl: "https://cdn.example.com/photo.jpg", originUrl: "https://publisher.test/other", width: 1200, height: 800 }], "https://publisher.test/story", "Publisher"), null);
 });

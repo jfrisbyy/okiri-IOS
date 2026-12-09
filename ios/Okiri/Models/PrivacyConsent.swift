@@ -215,7 +215,7 @@ nonisolated enum AIConsentSync {
         request.timeoutInterval = Tuning.aiConsentTimeout
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        request.setValue(Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: "apikey")
+        request.setValue(OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: "apikey")
         request.httpBody = data
         return request
     }

@@ -28,6 +28,16 @@ nonisolated final class TranscriptAskLog: @unchecked Sendable {
 
 @MainActor
 struct StoreModeTests {
+    @Test func omittedBuildSettingsUseOkiriAndNeverMixProjects() {
+        let fallback = OkiriBackend.resolve(url: "", key: "")
+        #expect(fallback.url == OkiriBackend.productionURL)
+        #expect(!fallback.key.isEmpty)
+        let staging = OkiriBackend.resolve(url: "https://staging.example", key: "")
+        #expect(staging.key.isEmpty)
+        let injected = OkiriBackend.resolve(url: "https://staging.example", key: "staging-public")
+        #expect(injected.key == "staging-public")
+    }
+
     private let now = EngineFixtures.now
     private let languages: [TargetLanguageConfig] = [.french, .synthetic()]
 

@@ -129,7 +129,9 @@ struct StoreModeVideoPage: View {
             captions
             actionRow
         }
-        .padding(.horizontal, Space.lg)
+        .padding(Space.md)
+        .glassSurface(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .padding(.horizontal, Space.md)
     }
 
     @ViewBuilder
@@ -290,7 +292,10 @@ struct StoreModeWatchView: View {
                 .foregroundStyle(.white.opacity(0.75))
             WatchOnYouTubeButton(videoId: video.videoId, isShort: false)
         }
-        .padding(.horizontal, Space.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Space.md)
+        .glassSurface(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .padding(.horizontal, Space.md)
     }
 
     private func next() {

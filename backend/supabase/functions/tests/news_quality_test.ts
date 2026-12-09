@@ -5,7 +5,7 @@
 
 import { assert, assertEquals } from "jsr:@std/assert@1.0.13";
 import { CONFIG, NEWS_QUALITY_CONFIG } from "../_shared/config.ts";
-import type { FetchLike } from "../_shared/article_image.ts";
+import { headImage, type FetchLike } from "../_shared/article_image.ts";
 import { MAX_NATIVE_HEADLINE_CHARS } from "../_shared/feed_v2_contract.ts";
 import { feedV2ResponseProblems } from "../_shared/feed_v2_contract.ts";
 import type { FeedV2Response } from "../_shared/feed_v2_contract.ts";
@@ -274,14 +274,14 @@ Deno.test("job: judges new stories; not-served ones expire at once; grim ones st
   assertEquals([again.judged, again.seeded, again.articleImages], [0, 0, 0]);
 });
 
-Deno.test("job: a hotlink-protected image falls back to stock, else none, and is not looked up again within the retry window", async () => {
+Deno.test("job: a hotlink-protected image leaves the editorial cover in place, and is not looked up again within the retry window", async () => {
   const stock = new StubStockProvider();
   const s = setup({ fetch: siteFetch(false), stock: [stock] });
   s.store.add(original(UUID(4)));
   const stats = await runNewsQuality(s.deps, () => 100_000);
-  assertEquals([stats.articleImages, stats.stockImages], [0, 1]);
+  assertEquals([stats.articleImages, stats.stockImages], [0, 0]);
   assertEquals(stats.imageMisses.image_unavailable, 1);
-  assertEquals(s.store.rows.get(UUID(4))!.images[0].origin, "stock");
+  assertEquals(s.store.rows.get(UUID(4))!.images, []);
   const none = setup({ fetch: siteFetch(false) });
   none.store.add(original(UUID(4)));
   assertEquals((await runNewsQuality(none.deps, () => 100_000)).noImage, 1);
@@ -344,4 +344,9 @@ Deno.test("job: blocked outlets (the owner's switch) are expired without a model
   assertEquals(stats.rejectedShape, 1);
   assertEquals(s.store.rows.get(UUID(4))!.verdict?.qualityReason, "page:blocked_outlet");
   assertEquals(s.stub.calls.filter((c) => c.task === "classify").length, 0);
+});
+
+Deno.test("a publisher logo and a canonical pointing to a different article cannot be news photos", () => {
+  assertEquals(headImage('<meta property="og:image" content="/logo-preview.png">', "https://publisher.test/story"), null);
+  assertEquals(headImage('<link rel="canonical" href="/other"><meta property="og:image" content="/press.jpg">', "https://publisher.test/story"), null);
 });

@@ -116,7 +116,7 @@ nonisolated struct LiveAccountDeletionTransport: AccountDeletionTransport {
         request.httpMethod = "POST"
         request.timeoutInterval = Tuning.deleteAccountTimeout
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue(Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: "apikey")
+        request.setValue(OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: "apikey")
         request.httpBody = body
         return await send(request)
     }

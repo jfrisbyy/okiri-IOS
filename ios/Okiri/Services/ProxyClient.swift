@@ -14,13 +14,32 @@
 
 import Foundation
 
+/// Project URL and public anonymous client key. Protected routes still require a user JWT.
+nonisolated enum OkiriBackend {
+    static let productionURL = "https://ubclvjqvddglcsvgxlaz.supabase.co"
+    static let productionKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InViY2x2anF2ZGRnbGNzdmd4bGF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMwODIwMjUsImV4cCI6MjA4ODY1ODAyNX0.cTrafAYEUjXNPo_xwRXZr1Kj0IudkIaLQE4et6VVVc4"
+
+    static func resolve(url: String, key: String) -> (url: String, key: String) {
+        let url = url.trimmingCharacters(in: .whitespacesAndNewlines)
+        let key = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        if url.isEmpty && key.isEmpty { return (productionURL, productionKey) }
+        if url == productionURL && key.isEmpty { return (url, productionKey) }
+        return (url, key)
+    }
+
+    private static let settings = resolve(url: Config.allValues["EXPO_PUBLIC_SUPABASE_URL"] ?? "",
+                                          key: Config.allValues["EXPO_PUBLIC_SUPABASE_ANON_KEY"] ?? "")
+    static var url: String { settings.url }
+    static var key: String { settings.key }
+}
+
 nonisolated enum ProxyClient {
     /// True when the build has a Supabase project to call. It replaces the old
     /// "is there an API key" check: a signed-out learner is `.noKey`-like too, but
     /// that is only known per request (`authorized`).
     static var isAvailable: Bool {
-        let url = Config.EXPO_PUBLIC_SUPABASE_URL.trimmingCharacters(in: .whitespacesAndNewlines)
-        let key = Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines)
+        let url = OkiriBackend.url.trimmingCharacters(in: .whitespacesAndNewlines)
+        let key = OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines)
         return !url.isEmpty && !key.isEmpty && URL(string: url)?.host != nil
     }
 
@@ -28,7 +47,7 @@ nonisolated enum ProxyClient {
     /// address is built on a placeholder host, so URL builders stay pure (and testable);
     /// nothing is ever sent there: every caller checks `isAvailable` and `authorized` needs a session.
     static func functionURL(_ name: String, query: [URLQueryItem] = []) -> URL? {
-        let raw = Config.EXPO_PUBLIC_SUPABASE_URL.trimmingCharacters(in: .whitespacesAndNewlines)
+        let raw = OkiriBackend.url.trimmingCharacters(in: .whitespacesAndNewlines)
         let base = raw.isEmpty ? Tuning.proxyUnconfiguredBase : raw
         let trimmed = base.hasSuffix("/") ? String(base.dropLast()) : base
         guard var components = URLComponents(string: "\(trimmed)/\(Tuning.proxyFunctionsPath)/\(name)") else { return nil }
@@ -44,7 +63,7 @@ nonisolated enum ProxyClient {
         guard await AIConsentGate.admit(request, token: token) else { return nil }
         var signed = request
         signed.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        signed.setValue(Config.EXPO_PUBLIC_SUPABASE_ANON_KEY.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: "apikey")
+        signed.setValue(OkiriBackend.key.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: "apikey")
         return signed
     }
 

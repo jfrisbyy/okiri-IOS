@@ -136,7 +136,7 @@ nonisolated enum SmartSearchTopicMatch {
 nonisolated struct LiveSmartSearchSources: SmartSearchSources {
     var session: URLSession = .shared
 
-    private var anonKey: String { Config.EXPO_PUBLIC_SUPABASE_ANON_KEY }
+    private var anonKey: String { OkiriBackend.key }
 
     func videos(query: String, languageCode: String, installId: String) async -> [SmartSearchResult] {
         guard ProxyClient.isAvailable else { return [] }

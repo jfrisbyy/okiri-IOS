@@ -233,6 +233,45 @@ The FE-1 simulator and the headless driver are strong. Some structural limits hi
 
 The EngineEval suites add these. Phase B should fold the remaining goldens from the detailed reports into them as each fix lands.
 
+## 6. Phase B: what was fixed (kept current; last update 9 Dec, batch 2)
+
+Status of every finding in §3. "Met" names the golden that is now asserted (no `withKnownIssue`). The measured scorecard after each batch is in §7.
+
+### Fixed
+
+| # | Finding | What changed | Where | Golden |
+|---|---|---|---|---|
+| 1 | Level ratchets up, never down (C4, C5) | New ability rule: what is expected of a learner depends on where θ sits against the item's band (75 % at the band centre); gain and loss are symmetric around it; a correct answer never carries θ past the centre of the item's own band; an answer counts by how independent it was of teaching (check-in or probe ×2, just taught ×0.5, same sitting ×0.25). | `Services/AbilityEstimate.swift` (new), `AppStore.recordReview` | `L-rule-*` met (see "Deferred" for the lesson-loop goldens) |
+| 2 | Unplaced learner reads A2; a declared beginner gets a stronger prior than a guest (C6, C7) | `Tuning.defaultAbilityTheta` −0.8 (A1). A beginner still in Foundation keeps the day-one vocabulary prior. | `Tuning.swift`, `AppStore.vocabularyPriorLevel` | unit tests |
+| 3 | Placement noisy, skips failed bands, B2 certified by B1 items (C1–C3) | The level and each category's band come from a belief over levels built from every answer with the item's own guess rate; at least two correct answers at or above a band; the stop is a confidence margin (0.9), not staircase stability; the next item aims at the most open band; a missed concept counts once and is never asked again; the three "band 4" hand items (B1 concepts) are band 3, so a text placement tops out at B1 until B2 probes exist. | `Services/AssessmentService.swift` | `P-*` met |
+| 4 | Mastery counts guesses; earned inside the first sitting; held at 61 % (B2, B3, B9) | Guess-corrected evidence (a correct pick counts `L/(L+(1−L)g)`, a miss `1/(1−g)`, unbiased at the earn line); the earn line needs 8 answered observations (the engine's belief still 4); "another day" is another sitting, at least 12 h after the last proof; held mastery also slips after 10 graded answers below the engine's own belief line. One or two misses still never take it away. | `Models/Concept.swift`, `Services/MasteryRule.swift`, `AppStore` (guess rate by format) | `M-*` met |
+| 5 | Same-sitting repeats compound the interval (B1) | Growth and the difficulty step scale with how much the item had faded (0 right after the last answer, 1 at the due date); a success is always scheduled later than a miss. On-schedule reviews are unchanged. | `Models/FSRS.swift` | `R-*` met |
+| 6 | Server feed truncates news/official/discover/search/vocab (D1) | Batch 1. | backend | backend eval 33/33 |
+| 7 | Taste depends on event order (A1) | Topic deltas are written raw; the learner's usual delta per kind (watched and read impressions only) is taken off when a node is read. A fast skip is written at its own weight, not centred. | `Models/FeedTaste.swift` | unit tests; `F-taste-lift` met |
+| 8 | Taste depends on video length; idle loops count as likes (A2) | Attention is seconds watched over min(window, 30 s); passive loops no longer produce rewatch signals. | `Models/FeedItem.swift`, `FeedTaste.onExit`, `FeedModel.tasteCardLeft` | unit tests |
+| 9 | Two taps mute a domain for ever; one tap blocks a news outlet (A3, A4) | A domain is muted only while three different sub-topics of it were turned down inside 30 days, and the mute lapses with them; a news tap no longer blocks the outlet. | `Models/FeedTaste.swift` | unit tests |
+| 10–15 | Backend tier 2 (D2–D8, D10) | Batch 1. | backend | backend eval |
+| 16 | Review order; unseen items read as "reviews due" (B6, B13) | Review order: practised and due, lowest recall first; then never-answered; then early. Scoped review puts practised items first. "Reviews due" and the reminder count only answered items; the reminder no longer drops items overdue by more than a day (B8). | `Services/ConceptSelector.swift`, `AppStore.dueNowCount`, `dueGaps` | unit tests |
+| 17 | Accent-only grammar answers book proof (B4); right-after-a-miss counts in full (B5) | An accent-only match on a grammar item books as assisted (lesson and feed). B5 was already fixed on the hub (assisted answers). | `Services/LessonSession.swift`, `FeedModel.recordTyped` | unit tests |
+| 18 | Exploration slots do not explore (A5) | A domain is an exploration target only while it is little seen and neither liked nor turned down; the slot goes to the least-seen such domain. | `Services/FeedComposer.swift`, `TasteSnapshot.swift`, `TasteContract.swift` | `F-hidden-interest` (see §7) |
+| 19 | Partial watches read negative; quick leaves invisible to the bandit (A6) | Raw neutral at 30 %; a watch under 15 % is one bandit failure. | `Models/FeedTaste.swift` | unit tests |
+| 20 | Negative tolerance ignored on the target tier (C9); elisions inflate the reading level (C14) | Fixed. | `Services/FeedScorer.swift`, `ReadingLevelEstimator.swift` | unit tests |
+| 21 | Search topics never reach the pool request (E1); typed answers ignored for recognition-only concepts (E3); two activation epochs (E5) | E1 and E3 fixed. E5 was already unified by the integrator (checked by reading: every listed event replaces the on-screen feed model). | `PoolFeedService.swift`, `Concept.swift`, `MasteryRule.swift` | unit tests |
+| — | Gap badge earned in one sitting (B11); vocabulary gate counts the whole straddling band (B16) | The streak's closing answer must be spaced; the straddling band is prorated. | `AppStore.recordReview`, `Services/LevelProgress.swift` | unit tests |
+
+### Deferred, with the reason
+
+| Finding | Why it is not fixed here | What it needs |
+|---|---|---|
+| **`L-over-down-by14`, `L-under-A2-by7`, `L-under-B1-by21` (lesson loop)** | Inside Foundation the lesson loop serves only A1 items, at about 92 % success, to everyone (traced: 15 answers a day, all A1, for the over-placed and the under-placed learner alike). There is no evidence there about any other band. `L-under-A2-by7` used to pass only because of the inflation this batch removes (A1 items pushing θ a band up). The new rule moves the level correctly as soon as it sees cold evidence at or above the level it reads (`L-rule-*`: down within 60 answers, up within 160, no inflation in 600). | A **level check**: a few un-taught items one band above (when a learner is acing their band) and at the placed band (when cold answers fail), in lessons or as an offered retake. It reverses the earlier decision not to probe above A1 inside Foundation (engine-10-1), so it is an owner decision. |
+| **B7** review slots starved by never-asked items | Halving the reservation was tried and stranded never-asked items again in the 60-day run (the engine-4-1 invariant). Two review slots a lesson cannot serve both queues. | More review capacity per lesson, or an owner choice between the two invariants. |
+| **`F-dislike-abs`** (one simulated beginner) | The old suppression came from the centring artefact (A1), which pushed down every domain the learner had not liked, hidden interests included. With it gone, a beginner's skips are mostly read as "too hard" by design, so a disliked domain falls to about a third of its catalogue share, not a tenth. | A signal that separates "too hard" from "not for me" for beginners. |
+| **`F-taste-rising`** | Two simulated viewers' top nodes are never or barely in the pool they are served in a week; not a ranking effect. | Pool supply by node (server side). |
+| A7 "Too hard" does not reach the flow controller; A8 news dwell counts background time | Not started (feed flow, `FeedModel`). | Next batch. |
+| C8 on-device coverage drops out-of-lexicon tokens | The wire `lex` carries no out-of-lexicon count; needs a wire field. | Backend + wire change. |
+| B10, B14, C13, tier 3 | Low or latent. | Backlog. |
+| Signals dropped after an involuntary sign-out (found while checking E5) | The feed model compares a nil account with the store's kept account id. Possibly intended caution. | Sessions 1/2 to decide. |
+
 ## 5. Phase B plan (after "R6 landed")
 
 Phase B runs on the integrated main, each fix with its golden turned from known-issue to asserted:

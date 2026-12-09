@@ -1,8 +1,9 @@
 -- Session 10 classroom assignments and origin-scoped credited activity.
 -- Apply after 0049 (classrooms) and 0050 (current grants).
+-- Reapplying this migration keeps existing assignments, grants, and activity.
 begin;
 
-create table public.classroom_assignments (
+create table if not exists public.classroom_assignments (
   id uuid primary key,
   class_id uuid not null references public.classrooms (id) on delete restrict,
   target_kind text not null check (target_kind in ('class', 'group', 'student')),
@@ -21,10 +22,10 @@ create table public.classroom_assignments (
   check (allow_late or expires_at = due_at)
 );
 
-create index classroom_assignments_schedule_idx
+create index if not exists classroom_assignments_schedule_idx
   on public.classroom_assignments (class_id, starts_at, due_at);
 
-create table public.classroom_activity_ledger (
+create table if not exists public.classroom_activity_ledger (
   activity_index bigint generated always as identity,
   class_id uuid not null references public.classrooms (id) on delete restrict,
   student_id uuid not null,
@@ -50,10 +51,10 @@ create table public.classroom_activity_ledger (
   check (occurred_at <= accepted_at)
 );
 
-create index classroom_activity_by_date_idx
+create index if not exists classroom_activity_by_date_idx
   on public.classroom_activity_ledger (class_id, occurred_at, student_id);
 
-create index classroom_activity_assignment_attempt_idx
+create index if not exists classroom_activity_assignment_attempt_idx
   on public.classroom_activity_ledger (class_id, student_id, assignment_id, activity_index)
   where attempted and assignment_id is not null;
 
@@ -65,7 +66,7 @@ grant select on public.classroom_activity_ledger to service_role;
 
 -- First accepted attempt (including an ungraded attempt) is stable across
 -- concurrent identical submissions and later retries or improved attempts.
-create view public.classroom_assignment_first_attempts
+create or replace view public.classroom_assignment_first_attempts
 with (security_invoker = true)
 as
 select distinct on (class_id, student_id, assignment_id)
@@ -78,7 +79,7 @@ revoke all on public.classroom_assignment_first_attempts from public, anon, auth
 grant select on public.classroom_assignment_first_attempts to service_role;
 
 -- Groups bind to the original roster grant so re-enrollment does not restore group access.
-create table public.classroom_assignment_group_members (
+create table if not exists public.classroom_assignment_group_members (
   class_id uuid not null references public.classrooms (id) on delete restrict,
   group_id uuid not null,
   roster_grant_id uuid not null references school.class_memberships (id) on delete cascade,
@@ -89,7 +90,7 @@ alter table public.classroom_assignment_group_members enable row level security;
 revoke all on public.classroom_assignment_group_members from public, anon, authenticated, service_role;
 grant select, insert, delete on public.classroom_assignment_group_members to service_role;
 
-create function public.guard_classroom_group_membership()
+create or replace function public.guard_classroom_group_membership()
 returns trigger
 language plpgsql
 security definer
@@ -109,13 +110,13 @@ end;
 $$;
 
 revoke all on function public.guard_classroom_group_membership() from public, anon, authenticated;
-create trigger classroom_assignment_group_members_guard
+create or replace trigger classroom_assignment_group_members_guard
   before insert on public.classroom_assignment_group_members
   for each row execute function public.guard_classroom_group_membership();
 
 -- Only service-role callers may supply verified actor and MFA claims.
 -- A protected preview returns the roster snapshot the caller used for eligibility checks.
-create function public.classroom_assignment_preview(
+create or replace function public.classroom_assignment_preview(
   p_actor_id uuid, p_staff_grant_id uuid, p_mfa boolean, p_class_id uuid,
   p_target_kind text, p_target_id uuid
 ) returns jsonb
@@ -164,7 +165,7 @@ grant execute on function public.classroom_assignment_preview(uuid, uuid, boolea
 
 -- A trusted adapter submits the exact preview after checking eligible content
 -- for each recipient. The database rechecks roster and class policy at write time.
-create function public.create_classroom_assignment(
+create or replace function public.create_classroom_assignment(
   p_actor_id uuid, p_staff_grant_id uuid, p_mfa boolean, p_assignment jsonb, p_preview jsonb
 ) returns boolean
 language plpgsql
@@ -230,7 +231,7 @@ revoke insert on public.classroom_assignments from service_role;
 -- Call after the actor, assignment target, eligibility and item evidence
 -- checks. The locked class and grant bind the resulting credit to the original
 -- enrollment and current policy even if a revoke races the request.
-create function public.persist_classroom_activity(
+create or replace function public.persist_classroom_activity(
   p_class_id uuid, p_student_id uuid, p_grant_id uuid, p_age_band text, p_operation_id uuid, p_evidence_id uuid,
   p_assignment_id uuid, p_target_language text, p_item_id text, p_activity_mode text,
   p_attempted boolean, p_completed boolean, p_accuracy numeric, p_mastered boolean,
@@ -336,7 +337,7 @@ grant execute on function public.persist_classroom_activity(
 
 -- One snapshot for dashboard and dataset. The service supplies a current
 -- authorized roster and group membership, then reauthorizes and audits.
-create function public.read_classroom_progress_snapshot(
+create or replace function public.read_classroom_progress_snapshot(
   p_class_id uuid, p_target_language text, p_student_ids uuid[],
   p_groups_by_student jsonb, p_from timestamptz, p_until timestamptz, p_viewed_at timestamptz
 ) returns jsonb
@@ -440,7 +441,7 @@ grant execute on function public.read_classroom_progress_snapshot(uuid, text, uu
 
 -- Resolve consumer authority through S08, including grant-bound assignment
 -- groups. Parents require a separate school-authorized authority adapter.
-create function public.resolve_classroom_progress_grant(
+create or replace function public.resolve_classroom_progress_grant(
   p_actor_id uuid, p_class_id uuid, p_student_id uuid, p_staff_mfa boolean,
   p_export_reauthenticated boolean, p_for_export boolean, p_now timestamptz
 ) returns jsonb
@@ -551,7 +552,7 @@ revoke all on function school.class_record_rollups_ready() from public, anon, au
 -- Confirm delivery of an already scoped, date-filtered snapshot. The actor and
 -- assurance come from the signed session. S08 owns each record audit; its
 -- full-term summaries stay inside this transaction.
-create function public.confirm_classroom_progress_read(
+create or replace function public.confirm_classroom_progress_read(
   p_class_id uuid, p_student_id uuid, p_target_language text, p_from timestamptz,
   p_until timestamptz, p_for_export boolean, p_revision text
 ) returns boolean

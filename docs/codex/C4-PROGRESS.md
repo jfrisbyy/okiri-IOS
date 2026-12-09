@@ -20,7 +20,7 @@
 [x] 16. en — 16 independently checked pieces.
 [ ] 17. nb — verify 15–30 eligible pieces.
 [x] 18. da — 15 independently checked pieces.
-[ ] 19. fi — verify 15–30 eligible pieces.
+[x] 19. fi — 15 independently checked pieces.
 [ ] 20. af — verify 15–30 eligible pieces.
 [ ] 21. hu — verify 15–30 eligible pieces.
 [ ] 22. cs — verify 15–30 eligible pieces.

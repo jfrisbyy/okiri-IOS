@@ -1,0 +1,90 @@
+{
+  "id": "id:A2:tamu-di-depan-pintu",
+  "language": "id",
+  "level": "A2",
+  "title": "Tamu yang tetap di luar",
+  "source": {
+    "work": "Kettu ja sairas jalopeura",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20SAIRAS%20JALOPEURA",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Suatu hari Singa ingin agar hewan-hewan hutan datang ke tempat tinggalnya. Ia berpura-pura sakit. Berita itu cepat menyebar. Banyak hewan datang untuk menanyakan keadaannya. Ada yang datang sendiri dan ada yang datang bersama teman. Dari tempatnya berbaring, Singa memperhatikan setiap tamu. Akhirnya ia sadar bahwa satu hewan belum juga datang. Hewan itu Rubah, teman lamanya.",
+    "Singa mengirim pesan kepada Rubah. Katanya ia sakit sekali dan kesepian. Ia akan senang sekali kalau teman lamanya itu mau datang menemaninya sebentar. Sesudah membaca pesan itu, Rubah berjalan mendekati tempat tinggal Singa. Ia tidak langsung masuk. Ia berhenti untuk melihat tanah di dekat pintu. Di sana ia menemukan banyak jejak kaki. Ada jejak besar dan ada jejak kecil. Semuanya datang dari arah hutan.",
+    "Rubah memeriksa tanah sedikit lebih jauh. Ia ingin menemukan satu saja jejak yang kembali ke hutan. Setelah mencari beberapa kali, ia tetap tidak menemukannya. Ia sekarang tahu jawaban yang akan ia kirimkan kepada Singa.",
+    "“Aku harap kamu segera sehat,” begitu isi pesannya. “Banyak teman sudah datang menjengukmu. Aku bisa melihatnya dari jejak mereka di depan pintu. Tapi aku ingin tahu sesuatu sebelum aku ikut masuk. Kalau mereka semua masuk lewat pintu ini, mengapa tidak ada satu pun jejak kaki mereka yang menuju ke luar?”"
+  ],
+  "glossary": [
+    {
+      "term": "singa",
+      "meaning_en": "lion"
+    },
+    {
+      "term": "rubah",
+      "meaning_en": "fox"
+    },
+    {
+      "term": "jejak",
+      "meaning_en": "footprint"
+    },
+    {
+      "term": "berpura-pura",
+      "meaning_en": "to pretend"
+    },
+    {
+      "term": "menjengukmu",
+      "meaning_en": "to visit you when you are sick"
+    },
+    {
+      "term": "kesepian",
+      "meaning_en": "lonely"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang dilakukan Singa supaya hewan-hewan datang?",
+      "options": [
+        "Ia membuka jalan baru.",
+        "Ia mengajak mereka makan.",
+        "Ia membawa teman keluar dari hutan.",
+        "Ia berpura-pura sakit."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Mengapa Singa mengirim pesan khusus kepada Rubah?",
+      "options": [
+        "Rubah belum datang.",
+        "Rubah membuat jejak paling besar.",
+        "Rubah tinggal di dalam rumahnya.",
+        "Rubah sudah menjawab pesannya."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Ke mana arah semua jejak yang dilihat Rubah?",
+      "options": [
+        "Kembali ke hutan",
+        "Ke pintu tempat tinggal Singa",
+        "Menjauhi rumah Singa",
+        "Ke tempat Rubah menulis pesan"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Apa yang membuat Rubah tetap di luar?",
+      "options": [
+        "Ia tidak dapat menemukan pintunya.",
+        "Ia tidak tahu cara menjawab pesan.",
+        "Ia tidak melihat tanda para tamu keluar lagi.",
+        "Ia mendengar Singa sudah sehat."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Apa yang pertama kali akan kamu periksa jika berada di tempat Rubah?"
+}

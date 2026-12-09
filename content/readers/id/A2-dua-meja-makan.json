@@ -1,0 +1,90 @@
+{
+  "id": "id:A2:dua-meja-makan",
+  "language": "id",
+  "level": "A2",
+  "title": "Makan malam di dua rumah",
+  "source": {
+    "work": "Maalaishiiri ja kaupunkilaishiiri",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=MAALAISHIIRI%20JA%20KAUPUNKILAISHIIRI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Tikus desa mengundang saudaranya dari kota untuk makan. Ia sudah mencari makanan di semua tempat yang ia kenal. Di atas meja kecil ada roti kering, sisa keju, dan sedikit daging. Tikus kota mencicipi semuanya. Ia tidak ingin membuat saudaranya sedih. Namun, sebelum pulang ia berkata, “Ikutlah denganku malam ini. Di kotaku, kamu bisa memilih makanan apa saja.”",
+    "Mereka berjalan sampai hampir tengah malam. Tikus kota menunjukkan tempat menyimpan makanan, lalu dapur dan ruang makan. Di sana ada sebuah meja besar. Orang-orang sudah selesai makan, tetapi masih banyak makanan di atasnya. “Kita duduk di sini saja,” kata tikus kota. Kedua saudara itu naik ke tempat duduk yang empuk. Tikus desa bahkan belum tahu makanan mana yang mau ia coba lebih dulu.",
+    "Tiba-tiba pintu terbuka. Beberapa orang masuk bersama anjing mereka. Tikus kota langsung tahu harus lari ke mana. Saudaranya melihat ke bawah meja, lalu ke arah pintu. Akhirnya ia menemukan tempat kecil di sudut ruangan. Di sana ia menunggu lama sekali sebelum berani keluar.",
+    "Sesudah semuanya sepi, tikus kota mengajaknya kembali ke meja. Tetapi tikus desa sudah mengambil keputusan. “Terima kasih untuk makanannya,” katanya. “Besok aku mau makan roti kering di rumah. Di sana aku bisa duduk sampai selesai tanpa harus melihat ke arah pintu setiap kali aku mendengar suara.”"
+  ],
+  "glossary": [
+    {
+      "term": "tikus",
+      "meaning_en": "mouse"
+    },
+    {
+      "term": "keju",
+      "meaning_en": "cheese"
+    },
+    {
+      "term": "empuk",
+      "meaning_en": "soft and comfortable"
+    },
+    {
+      "term": "sudut",
+      "meaning_en": "corner"
+    },
+    {
+      "term": "kering",
+      "meaning_en": "dry"
+    },
+    {
+      "term": "mencicipi",
+      "meaning_en": "to taste a little"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang dilakukan tikus kota saat makan di desa?",
+      "options": [
+        "Ia membawa semua sisa makanan pulang.",
+        "Ia mencoba makanan yang ada.",
+        "Ia langsung kembali ke kota.",
+        "Ia meminta anjing menjaga meja."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Kapan mereka sampai di kota?",
+      "options": [
+        "Pagi sebelum makan",
+        "Siang setelah memasak",
+        "Menjelang tengah malam",
+        "Sore sebelum berjalan"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Mengapa tikus desa lama bersembunyi?",
+      "options": [
+        "Ia ingin mencari keju lain.",
+        "Ia menunggu pintu dapur terbuka.",
+        "Ia ingin tidur di kursi yang empuk.",
+        "Ia takut pada orang-orang dan anjing."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang paling penting bagi tikus desa pada akhir cerita?",
+      "options": [
+        "Bisa makan dengan tenang",
+        "Bisa memilih banyak makanan",
+        "Bisa tinggal dekat saudaranya",
+        "Bisa duduk di kursi yang lembut"
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Apa yang membuat kamu merasa nyaman ketika makan di tempat baru?"
+}

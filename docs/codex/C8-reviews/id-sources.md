@@ -14,3 +14,18 @@
 | id:A1:singa-dan-tikus | [Jalopeura ja hiiri](https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=JALOPEURA%20JA%20HIIRI) | 1927 | [Edition/rights](https://www.gutenberg.org/ebooks/74326) |
 | id:A1:suara-dari-pohon | [Kettu ja korppi](https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20KORPPI) | 1927 | [Edition/rights](https://www.gutenberg.org/ebooks/74326) |
 | id:A1:teman-di-lubang | [Der Zwerghirsch im Loch, episode 17 in the mouse-deer cycle](https://archive.org/details/malaiischemarchen/page/n90/mode/1up) | 1922 | [Edition/rights](https://archive.org/metadata/malaiischemarchen) |
+
+## A2
+
+| Reader | Exact historical section | Print year | Rights |
+| --- | --- | --- | --- |
+| id:A2:dua-meja-makan | [Maalaishiiri ja kaupunkilaishiiri](https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=MAALAISHIIRI%20JA%20KAUPUNKILAISHIIRI) | 1927 | [Edition/rights](https://www.gutenberg.org/ebooks/74326) |
+| id:A2:ekor-yang-hilang | [Hännätön kettu](https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=H%C3%84NN%C3%84T%C3%96N%20KETTU) | 1927 | [Edition/rights](https://www.gutenberg.org/ebooks/74326) |
+| id:A2:jejak-di-pasir | [Der Zwerghirsch und das Krokodil (episode 16)](https://archive.org/details/malaiischemarchen/page/n89/mode/1up) | 1922 | [Edition/rights](https://archive.org/metadata/malaiischemarchen) |
+| id:A2:musik-di-tepi-air | [Pillinpuhaltaja ja kalat](https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=PILLINPUHALTAJA%20JA%20KALAT) | 1927 | [Edition/rights](https://www.gutenberg.org/ebooks/74326) |
+| id:A2:siapa-membawa-lonceng | [Hiirien kokous](https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=HIIRIEN%20KOKOUS) | 1927 | [Edition/rights](https://www.gutenberg.org/ebooks/74326) |
+| id:A2:suara-di-empat-sudut | [Der Zwerghirsch und der Einsiedlerkrebs (episode 18), first circuit](https://archive.org/details/malaiischemarchen/page/n92/mode/1up) | 1922 | [Edition/rights](https://archive.org/metadata/malaiischemarchen) |
+| id:A2:tamu-di-depan-pintu | [Kettu ja sairas jalopeura](https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20SAIRAS%20JALOPEURA) | 1927 | [Edition/rights](https://www.gutenberg.org/ebooks/74326) |
+| id:A2:tanda-di-leher | [Koira ja susi](https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KOIRA%20JA%20SUSI) | 1927 | [Edition/rights](https://www.gutenberg.org/ebooks/74326) |
+
+[V] Supplementary exact pages for the two sea stories: the crossing continues on [printed p. 59](https://archive.org/details/malaiischemarchen/page/n90/mode/1up); the four posts and collaborators are visible on [printed p. 62](https://archive.org/details/malaiischemarchen/page/n93/mode/1up). A2 retells only the first circuit.

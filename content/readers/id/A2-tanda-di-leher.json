@@ -1,0 +1,90 @@
+{
+  "id": "id:A2:tanda-di-leher",
+  "language": "id",
+  "level": "A2",
+  "title": "Tanda di leher Anjing",
+  "source": {
+    "work": "Koira ja susi",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KOIRA%20JA%20SUSI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Seekor serigala berjalan di jalan besar dengan perut kosong. Di sana ia bertemu seekor anjing. Anjing tampak sehat dan selalu cukup makan. Serigala ingin tahu bagaimana Anjing bisa mendapat makanan sebanyak itu. “Aku juga ingin hidup seperti kamu,” katanya sambil berjalan di samping Anjing.",
+    "“Tidak sulit,” jawab Anjing. “Aku menjaga rumah orang. Kalau ada pencuri, aku harus memberi tahu pemilik rumah. Sebagai gantinya, mereka memberiku daging yang enak dan tempat tidur yang baik. Kalau mau, kamu bisa ikut denganku dan melakukan pekerjaan yang sama.” Serigala langsung setuju. Membayangkan makan malam saja sudah membuatnya lupa betapa lelah kakinya.",
+    "Sambil berjalan, Serigala melihat sesuatu pada leher Anjing. Di satu bagian kecil tidak ada bulu. Bagian yang lain baik-baik saja. “Apa yang terjadi dengan lehermu?” tanyanya. “Itu bukan masalah besar. Biasanya ada rantai di leherku. Mungkin karena itu buluku hilang di sana,” kata Anjing.",
+    "Serigala berhenti. Ia menoleh lagi ke leher Anjing, lalu ke jalan di belakangnya. Baru sekarang ia tahu ada harga lain untuk makanan dan tempat tidur itu. “Kalau begitu, aku memilih jalan ini,” katanya. “Aku mungkin belum tahu di mana aku akan makan malam. Tapi kalau ingin pergi ke tempat lain, aku bisa pergi.” Anjing meneruskan perjalanan ke rumah pemiliknya, sementara Serigala memutar badan dan berjalan ke arah lain."
+  ],
+  "glossary": [
+    {
+      "term": "serigala",
+      "meaning_en": "wolf"
+    },
+    {
+      "term": "pencuri",
+      "meaning_en": "thief"
+    },
+    {
+      "term": "leher",
+      "meaning_en": "neck"
+    },
+    {
+      "term": "bulu",
+      "meaning_en": "fur"
+    },
+    {
+      "term": "rantai",
+      "meaning_en": "chain"
+    },
+    {
+      "term": "perut",
+      "meaning_en": "stomach"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang pertama membuat Serigala tertarik pada hidup Anjing?",
+      "options": [
+        "Anjing boleh tidur di hutan.",
+        "Anjing tahu jalan menuju sungai.",
+        "Anjing tidak punya pekerjaan.",
+        "Anjing tampak selalu cukup makan."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa pekerjaan Anjing?",
+      "options": [
+        "Menjaga rumah",
+        "Mencari daging di hutan",
+        "Mengantar makanan",
+        "Menjual tempat tidur"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Apa yang diperhatikan Serigala pada leher Anjing?",
+      "options": [
+        "Ada makanan yang belum habis.",
+        "Ada bagian kecil yang tidak berbulu.",
+        "Ada luka dari seorang pencuri.",
+        "Ada tanda dari jalan yang panjang."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Mengapa Serigala akhirnya berbalik?",
+      "options": [
+        "Ia takut tidak bisa menjaga rumah.",
+        "Ia lebih suka makanan yang dingin.",
+        "Ia ingin bebas memilih ke mana ia pergi.",
+        "Ia tidak ingin tinggal jauh dari sungai."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Apa yang akan kamu tanyakan sebelum menerima tawaran seperti tawaran Anjing?"
+}

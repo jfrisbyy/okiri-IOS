@@ -55,6 +55,15 @@ native speaker checked it. No id was renamed or removed. 259 to 267 concepts.
 - **Example cells:** about 20 remaining composed clauses replaced by labels; fixed service
   phrases and formulae kept and marked "cited whole".
 
+**Migration to the shared standard (9 Dec 2026, session 8).** The language now has the five
+files of `docs/languages/STANDARD.md` §2: this map (with the new `## Completeness checklist`
+before the implementation list), `notes/ja.md` (one entry per concept in the standard fields),
+`phonology/ja.md` (from the interim notes §3 and the pronunciation entries), `frequency/ja.md`
+(from the interim notes §4, licence re-read today) and `reviews/ja.md` (the standard tables). No
+id was renamed, removed or re-levelled, and no concept was added: every universal domain already
+had a concept or a true `n/a`. The former open items are judgement calls 13–24. AI only: no
+native speaker checked the migration.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label. Japanese is in the third non-Latin group, with Chinese
 (`redesign-pass3-notes.md`, "Non-Latin languages added"). The speech stack and the engine
@@ -764,7 +773,8 @@ These are pinned to A1 because the A1 words that use them are on price tags, men
 **Method** (as `curriculum-map.md` §9 and `vocabulary-frequency-plan.md`): the thematic
 concepts are the spine; vocabulary growth comes from a **spoken frequency list** fed through
 tap-to-learn, reviews and micro-drills, most frequent first, with ranks kept server-side. The
-corpora and licences are in `docs/languages/ja.md` §2.
+corpora and licences are in `docs/languages/ja.md` §2; the licence-checked plan, source and
+band edges are `docs/curriculum/frequency/ja.md`.
 
 | Level | Receptive target (cumulative words) | Main domains added |
 |---|---|---|
@@ -786,6 +796,10 @@ not vocabulary *(judgement)*. Numbers and counters are pinned as hand lists.
 ---
 
 ## Pronunciation inventory notes (for the pronunciation card)
+
+A short summary; the full notes (IPA inventory with its source, sound and spelling, prosody,
+connected speech, varieties, one entry per pronunciation concept, speech technology) are
+`docs/curriculum/phonology/ja.md`.
 
 **Vowels.** Five short vowels /a i u e o/, each with a long counterpart; う is unrounded
 [I]. Vowel length is phonemic (`vowel-length-contrast`).
@@ -974,6 +988,41 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
     expected answer and that comparison is in kana (`speaking-engine-design.md`).
 12. **Vocabulary targets** (~3,500 at B1, ~6,000 at B2, ~10,000 at C1) are planning numbers.
 
+13. **`script-historical-orthography` and the engine's `script-` prefix rule** (review B1,
+    log D2). The id is kept; the `docs/non-latin-foundation.md` owner limits the prefix rule to
+    A1–A2 ids or lists this id as an exception, or the owner allows a rename before content
+    exists. Until then the engine would give it script cards. The foundation's ja row should read
+    19 (18 `script-` ids plus `alphabet-and-spelling-aloud`).
+14. **Level of `additive-dake-de-naku`** (B1, not B2; log D3): settle with the JF Standard or
+    *Marugoto* B1 grammar inventory, which no pass opened.
+15. **Bespoke mastery thresholds per concept** (review B4, log D6): every notes entry is scorable
+    through its evidence profile; whether the owner wants a bespoke threshold for every concept
+    at authoring time.
+16. **wordfreq as the interim, server-side-only frequency bootstrap** (review B5, log D7),
+    against `vocabulary-frequency-plan.md` §1.3 item 6 ("Do not use wordfreq"); no
+    wordfreq-derived table ships in the app (`docs/curriculum/frequency/ja.md`).
+17. **JLPT and CEFR** (review A14, log D8): read the JLPT CEFR reference page once jlpt.jp is
+    back, then cite it [V] as a cross-check or remove the hedge.
+18. **A2 and B1 load** (log D9): A2 has 61 concepts and B1 56; settle with learner pacing data
+    (candidates to move in notes, Open questions item 2).
+19. **Feed cannot prove five long-writing concepts** (review B2, log D11): `written-cohesion`,
+    `structuring-an-argument`, `professional-writing-register`, `synthesis-of-sources`,
+    `genre-conventions`, and the email half of `business-keigo`; the owner accepts lesson-only
+    proof or a feed writing task is built.
+20. **Index counts** (log D12): `docs/curriculum/README.md` still says 239 concepts for ja; it
+    should read 267 (77/61/56/33/24/16), 228 counted for level-up. Outside this session's files.
+21. **Recognition-only exemption** for `headline-grammar-recognition` and
+    `classical-japanese-recognition` (grading note 1; log D13).
+22. **Sources not checked** (log D14): the Leipzig Japanese licence (blocked for automated
+    clients), BCCWJ commercial use (ask NINJAL), and pitch-accent data (UniDic and pyopenjtalk
+    predictions only).
+23. **No native review** (log D16): every Japanese form is [I]; the keigo classes, counter sound
+    changes, the four re-levelled placements and the eight resolver additions most need a
+    reference check before content is authored. The gendered-speech framing is call 10 (log D15).
+24. **Migration choices nobody reviewed** (log D18): the coverage block's domain choices (for
+    example `g-future-simple` n/a, `g-reflexive-middle` late, case realised by particles), the
+    phonology file's IPA tables and minimal pairs, and the frequency file's version pin were made
+    at the migration and seen by neither AI reviewer.
 ---
 
 ## Sources
@@ -1010,6 +1059,181 @@ guidance (1991); JLPT level descriptions and the pre-2010 test specifications; *
 `docs/launch-languages.md`, `docs/redesign-pass3-notes.md` (non-Latin decisions),
 `docs/curriculum/es.md` and `de.md` (format), `docs/curriculum/ko.md` (script-track format),
 `docs/languages/ja.md` (engine, speech and sources).
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, added at the migration to the shared
+standard (9 December 2026, session 8). One row per universal domain of STANDARD §3.3 (the
+concepts that realise it, or `n/a` with the reason; `late:` where the first concept sits above
+the domain's latest level), no `shared:` rows (all 103 shared ids of `can-do.md` §2 are in the
+map [V computed: acceptance suite, 9 Dec 2026]) and `specific` rows for the Japanese concepts
+that no domain or shared id covers, so every one of the 267 concepts is accounted for. The
+domain choices are the migration agent's *(judgement)*; the Japanese-language claims in the
+notes are [I]. Neither AI reviewer saw this block (`reviews/ja.md`, post-review changes;
+judgement call 24).
+
+```coverage
+g-nominal-classification | counters-and-numbers | No grammatical gender or noun class [I]; nouns are classified only by the counter (classifier) a numeral takes, taught from A1
+g-determiners-definiteness | topic-particle-wa, subject-particle-ga, ko-so-a-do | No articles [I]; known against new information is carried by は and が, and pointing by the ko-so-a-do series
+g-number | counters-and-numbers, plural-suffixes-tachi | Nouns are not marked for number [I]; numerals go through counters (A1); the optional -たち/-ら and 々 come at A2
+g-personal-reference | names-and-san, omission-and-particle-dropping, first-person-and-speech-styles, jibun-reflexive | Pronouns are avoided: name or title + さん for "you", known persons omitted (A1); the first-person set and 自分 later [I]
+g-present-nonpast | masu-form-present, verb-groups-dictionary-form, plain-forms | One non-past for present, habit and future; polite -ます at A1, the dictionary form and plain style at A2
+g-core-irregular-verbs | masu-form-present, common-verbs, existence-aru-iru, verb-groups-dictionary-form | Only する and 来る are irregular [I]; met as -ます chunks at A1 (with ある/いる), the verb groups at A2
+g-copula-existential | copula-desu, existence-aru-iru | です/だ for identity and description; ある/いる for existence and location
+g-possession | particle-no, existence-aru-iru | の for possession; "have" is N が ある/いる [I]
+g-negation-basic | masu-past-and-negative, copula-desu | Negation is a verb or copula ending (-ません, じゃないです); short answers in the same forms
+g-questions-basic | question-particle-ka, question-words-ja | か with no change of order; question words stay where the answer goes
+g-modification-basic | i-adjectives, na-adjectives, adjectives-before-nouns-ja | Two adjective classes; no agreement; attributive before the noun
+g-space-basic | particles-ni-e, particle-de, particles-kara-made | Postpositional particles; location nouns (上, 中, 前) in directions-vocab
+g-modality-basic | tai-want-to, potential-form, obligation-nakereba | -たい at A1; ability (potential) and must (-なければ) at A2
+g-future-near | masu-form-present, volitional-and-invitations, hazu-tsumori-beki | The non-past covers plans (A1); the volitional (A2) and つもり (B1) add intention
+g-past-core | masu-past-and-negative, plain-forms | -ました at A1, plain -た at A2
+g-past-aspect | te-iru, te-shimau, aspect-tokoro | No imperfective past tense [I]; -ていた (state or ongoing in the past) and completion through -てしまう and ところ
+g-future-simple | n/a | No future tense distinct from the non-past [I]; plans and intention are in g-future-near (masu-form-present, volitional-and-invitations, hazu-tsumori-beki)
+g-object-reference | object-particle-o, omission-and-particle-dropping | No object pronouns in normal use or object agreement [I]; objects are marked by を and omitted when known
+g-reflexive-middle | jibun-reflexive, transitive-intransitive-pairs | late: no reflexive verb form [I]; 自分 and the transitive/intransitive pairs (the Japanese middle) are N4-level material placed at B1 (DBJG Basic [I])
+g-imperative | kudasai-requests, te-requests-permission, imperative-and-prohibitive-forms | Requests by -てください first (A1–A2); the plain imperative and な prohibitive at B1
+g-comparison | comparison-yori-hou | より, のほうが, いちばん, 同じぐらい and ほど with a negative
+g-adverbs | adverbs-and-naru | -く and -に adverbs from the two adjective classes, with なる
+g-time-relations | time-clauses-toki-mae-ato, te-form, te-iru, aspect-tokoro | 前 and 後, -てから (A2); in progress with -ている; just did with -たところ (B1)
+g-deixis | ko-so-a-do | The three-way ko-so-a-do series
+g-quantity | counters-and-numbers, counters-extended, dake-shika-bakari | Counters and quantifier position; だけ, しか…ない, ばかり
+g-relative-basic | noun-modifying-clauses | Prenominal clauses with no relative pronoun
+g-necessity-obligation | obligation-nakereba, hou-ga-ii-advice, hazu-tsumori-beki | -なければならない, -たほうがいい, べき
+g-word-order-clauses | sov-predicate-final, noun-modifying-clauses, wa-ga-contrast-and-focus | Verb-final in every clause, modifiers before the head, topic-comment with は
+g-case-system | subject-particle-ga, object-particle-o, particles-ni-e, particle-de, particle-no, particles-kara-made | Case is marked by postposed particles, not by inflection [I]; all core particles are A1
+g-conditional-hypothesis | conditionals-tara-to, conditionals-ba-nara | -たら and と at A2; -ば and なら at B1
+g-mood-intro | volitional-and-invitations, deshou-probability, evidentials-sou-rashii-mitai | No subjunctive [I]; irrealis and attitude are marked by the volitional and by modal and evidential auxiliaries
+g-anteriority-past | time-clauses-toki-mae-ato, te-iru | No pluperfect [I]; relative tense in subordinate clauses (V-た + 後で, V-た とき) and -ていた do the work
+g-pronoun-system-extended | ko-so-a-do, question-words-ja, particle-no, indefinites-ka-mo | これ/それ/あれ as pronouns, question words, の as a pronoun, 何か/誰も indefinites
+g-relative-extended | noun-modifying-clauses, nominaliser-no-koto | One prenominal clause type for every role, no relative pronouns [I]; nominalised clauses with の and こと
+g-nonfinite-basic | te-form, nominaliser-no-koto, purpose-ni-iku, nagara-while | The te-form converb, nominalisation, V-stem に行く, -ながら
+g-reported-speech-basic | quotation-to-iu-tte, to-omou-thinking | と言う and って; と思う
+g-negation-extended | indefinites-ka-mo, dake-shika-bakari, zu-ni-and-written-negatives, partial-negation-towa-kagiranai | Negative polarity (誰も…ない, しか…ない), -ないで/-ずに, partial negation
+g-passive | passive-form, causative-passive | Direct and indirect (adversative) passive at B1, causative-passive at B2
+g-counterfactual-past | counterfactual-and-regret | -ばよかった and unreal past conditionals
+g-mood-full | evidentials-sou-rashii-mitai, explanatory-wake-mono, certainty-ni-chigainai, risk-kanenai-osore | No subjunctive [I]; the full set of modal and evidential auxiliaries
+g-reported-speech-full | embedded-questions, quotation-to-iu-tte, evidentials-sou-rashii-mitai | Embedded questions with か; no tense backshift [I]; hearsay そうだ
+g-future-anteriority | conditionals-tara-to, time-clauses-toki-mae-ato | No future perfect [I]; V-たら and V-た + 後 (relative past in a future frame) do the work
+g-causative | causative-form, causative-passive | -させる (B1), -させられる (B2)
+g-information-structure | wa-ga-contrast-and-focus, topic-particle-wa, ko-so-a-in-discourse | Contrastive は, exhaustive が, the のは…だ cleft, afterthought order
+g-nonfinite-advanced | renyou-chuushi-written-linking, compound-verbs, zu-ni-and-written-negatives | The suspended stem form, compound verbs, -ずに
+g-indefinites | indefinites-ka-mo | Question word + か/も/でも
+g-literary-forms | written-plain-style-dearu, renyou-chuushi-written-linking, classical-japanese-recognition, script-historical-orthography | である style (B2), written ず and ぬ (B2), classical forms and old spellings (C1–C2, recognition only)
+g-sequence-of-tenses | time-clauses-toki-mae-ato, quotation-to-iu-tte | No tense agreement [I]; subordinate tense is relative to the main clause, and quotations keep their own tense
+g-formal-syntax | advanced-formal-patterns, written-plain-style-dearu, compound-particles | Formal compound particles (に対して, によって) and the N1-type written patterns
+g-aspectual-periphrases | te-iru, te-miru-try, te-shimau, te-oku-te-aru, te-iku-te-kuru, compound-verbs | Aspect is carried by te-form auxiliaries and compound verbs from A2
+g-nominal-style | kango-compounds, headline-grammar-recognition, advanced-formal-patterns | Sino-Japanese nominal compounds and condensed headline style
+p-segmental-inventory | japanese-five-vowels, japanese-r-flap, tsu-fu-and-palatal-consonants, voicing-contrast-ja, geminate-consonants, vowel-devoicing, moraic-n | Five pure vowels, the flap, the allophones つ ふ し ち ひ, voicing, っ and ん
+p-sound-spelling | script-dakuten-handakuten, script-small-kana-yoon, script-sokuon-and-long-vowels, script-particle-spellings, script-furigana-reading, script-kana-reading-fluency | Kana to mora with the listed exceptions; kanji readings by word through furigana
+p-alphabet-script | script-writing-system, script-hiragana-group-1, script-hiragana-group-2, script-hiragana-confusables, script-katakana-core, script-katakana-rest-and-extended, script-katakana-confusables, script-kanji-basics, script-stroke-order-basics, script-japanese-input, alphabet-and-spelling-aloud, script-vertical-text | The script track; spelling aloud is done in kana (gojūon order)
+p-prosody-word | mora-timing, vowel-length-contrast, pitch-accent-awareness, pitch-accent-tokyo, pitch-in-compounds-and-phrases | Mora timing and length (A1); Tokyo pitch accent, not stress or tone
+p-intonation | question-intonation, phrase-intonation-ja, expressive-intonation, prosody-for-precision | Question rise, downstep, final-particle tunes, expressive contours
+p-connected-speech | compound-sound-changes, fast-speech-reductions, reading-aloud-rhythm | Rendaku and counter changes, reductions; the grammar-side contractions are spoken-contractions
+p-varieties | kansai-ben-recognition, regional-dialect-recognition, regional-accents | Kansai from B2, other dialects from C1, accents at C2 (recognition only)
+r-address-system | greetings-politeness, politeness-levels-overview, names-and-san, set-phrases-aisatsu | Politeness levels and name + さん from A1; keigo in r-register-levels
+r-spoken-vs-written | plain-style-recognition, informal-messages, written-plain-style-dearu, formal-register | Casual speech heard (A2), messages, である style
+r-register-levels | politeness-levels-overview, uchi-soto, casual-speech-production, keigo-forms, business-keigo, register-switching | The scale from casual through です/ます to keigo
+r-informal-and-youth | net-slang-recognition, strong-language-awareness, online-tone-and-register, casual-sentence-particles | Net slang and rudeness recognised; casual particles
+v-variety-and-borrowing | loanwords-and-wasei-eigo, regional-dialect-recognition | Loanwords and wasei-eigo from A2; regional words at C1
+v-confusable-verbs | giving-receiving-objects, transitive-intransitive-pairs, false-friends, synonym-precision | あげる/くれる/もらう, transitive/intransitive pairs, loanword false friends, synonyms across the three lexical layers
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, business-and-economy-vocab, institutional-and-diplomatic-register | Admin words (B1), news and business words (B2), institutional register (C2)
+specific | particles-to-mo, noun-lists-ya-ka-toka, tari-tari-lists, shi-listing-reasons, additive-dake-de-naku | Coordination and listing (interim G17): と and も, や/か/とか, -たり-たり, -し, だけでなく
+specific | kara-node-reason, kedo-ga-but, noni-despite, te-mo-even-if, tame-ni-purpose-cause, okage-sei-cause, uchi-ni-while, ba-hodo-and-degree, you-ni-naru-suru | Adverbial subordination (interim G18): reason, contrast, concession, purpose, evaluative cause, while, degree, change of state
+specific | sentence-final-ne-yo, n-desu-explanatory, aizuchi-backchannel, spoken-contractions, ellipsis-and-implicature | Listener talk (interim G27, G28): final ね and よ, explanatory のだ/んです, backchannel, spoken contractions, ellipsis
+specific | experience-ta-koto-ga-aru, sugiru-yasui-nikui, you-to-suru-attempt, koto-ni-naru-suru, te-hoshii-and-tagaru, te-giving-receiving | Verb patterns with no universal domain: experience, excess and ease, attempt, decisions, wanting others to act, benefactive giving and receiving
+specific | o-go-beautifying-prefix, indirectness-and-refusals | Politeness as grammar and indirect refusal (interim G29, R1)
+specific | native-and-sino-numbers, onomatopoeia-everyday, mimetics-extended, yojijukugo, annual-events-and-religion-vocab | Two number series, ideophones, four-character compounds, culture-bound vocabulary (interim V3, V4, G26)
+specific | kanji-set-a1, kanji-set-a2, kanji-set-b1, kanji-set-b2, kanji-set-c1, kanji-set-c2 | The kanji reading sets per level (§ Kanji frequency plan)
+```
+
+### Interim completeness check (moved from the notes)
+
+The item-by-item check against the interim checklist (`docs/curriculum/notes/README.md` §5), as
+the author wrote it and the resolver updated it on 9 December 2026, kept here unchanged except
+for section references.
+
+
+Checklist from the interim `notes/README.md` §5. "Added" means added to the map on 9 December 2026.
+
+**Grammar (G)**
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `copula-desu`, `existence-aru-iru`, `i-adjectives`, `na-adjectives`, `particles-ni-e` | Zero copula in casual speech is in `copula-desu` and `plain-style-recognition` |
+| G2 | Nominal marking | `topic-particle-wa`, `subject-particle-ga`, `object-particle-o`, `particles-ni-e`, `particle-de`, `particle-no`, `counters-and-numbers`; **added: `plural-suffixes-tachi`** | No gender, articles or case inflection; case is particles; number is optional (-たち); classifiers are counters |
+| G3 | Pronouns, pro-drop | `ko-so-a-do`, `particle-no` (possessive), `names-and-san` (avoiding あなた), `first-person-and-speech-styles`, `omission-and-particle-dropping`; **added: `jibun-reflexive`** | Personal pronouns are avoided more than in any launch language [I]; the name or title replaces "you" |
+| G4 | Verb agreement and person | N/A for agreement: verbs do not inflect for person or number [I]. Person is signalled by politeness, giving-receiving direction and the first-person-only -たい and feeling adjectives: `giving-receiving-objects`, `te-giving-receiving`, `feelings-vocab`; **added: `te-hoshii-and-tagaru`** | |
+| G5 | Present / non-past | `masu-form-present`, `plain-forms`, `verb-groups-dictionary-form` | |
+| G6 | Past / perfective | `masu-past-and-negative`, `plain-forms` | |
+| G7 | Future / intention | `masu-form-present` (non-past for future), `volitional-and-invitations`, `hazu-tsumori-beki`, `to-omou-thinking` | |
+| G8 | Aspect | `te-iru`, `te-shimau`, `te-oku-te-aru`, `aspect-tokoro`; **added: `te-miru-try`, `te-iku-te-kuru`, `compound-verbs`**; **resolver added: `you-to-suru-attempt`**; `aspect-tokoro` re-levelled to B1 | |
+| G9 | Negation, negative pronouns, scope | `masu-past-and-negative`, `plain-forms`, `zu-ni-and-written-negatives`; **added: `indefinites-ka-mo`, `dake-shika-bakari`**; contrastive は under negation in **added `wa-ga-contrast-and-focus`**; **resolver added: `partial-negation-towa-kagiranai`** (partial negation) | |
+| G10 | Questions | `question-particle-ka`, `question-words-ja`, `embedded-questions`, `question-intonation`; tag-like ね and でしょう in `sentence-final-ne-yo`, `deshou-probability` | |
+| G11 | Imperatives, requests, prohibitions, hortatives | `kudasai-requests`, `te-requests-permission`, `volitional-and-invitations`, `polite-requests`; **added: `imperative-and-prohibitive-forms`** | |
+| G12 | Modality | `potential-form`, `obligation-nakereba`, `te-requests-permission` (permission), `tai-want-to`, `hazu-tsumori-beki`, `deshou-probability`, `evidentials-sou-rashii-mitai`; **added: `hou-ga-ii-advice`, `te-hoshii-and-tagaru`**; **resolver added: `certainty-ni-chigainai`, `risk-kanenai-osore`** | かもしれない is in `expressing-opinion` and `hedging-and-nuance` |
+| G13 | Comparison, superlative, equality | `comparison-yori-hou` (**re-described**: adds 同じぐらい and ほど with a negative), `ba-hodo-and-degree` | |
+| G14 | Quantity | `native-and-sino-numbers`, `numbers-time`, `counters-and-numbers`, `compound-sound-changes`; **added: `dake-shika-bakari`**; **resolver added: `counters-extended`** (冊, 台, 匹/頭/羽, 着, 足, 件, 〜目/〜番目, 〜ずつ); ぐらい/くらい in `counters-and-numbers` | Quantifier position (number after the noun and particle) is in `counters-and-numbers` |
+| G15 | Space, motion, direction | `particles-ni-e`, `particle-de`, `particles-kara-made`, `directions-vocab`, `purpose-ni-iku`; **added: `te-iku-te-kuru`**; route and departure を in `object-particle-o` (re-described by the resolver) | |
+| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `time-clauses-toki-mae-ato`, `te-form` (sequence), `nagara-while`, `uchi-ni-while`, `counters-and-numbers` (〜回, 〜時間); -てから in `te-form`, 間/間に in `time-clauses-toki-mae-ato`, ごろ in `counters-and-numbers` (resolver); `uchi-ni-while` re-levelled to B1 | |
+| G17 | Coordination | `particles-to-mo`, `te-form`, `kedo-ga-but`, `everyday-connectors`, `shi-listing-reasons`, `tari-tari-lists`; **added: `noun-lists-ya-ka-toka`**; **resolver added: `additive-dake-de-naku`** | |
+| G18 | Adverbial subordination | `kara-node-reason`, `time-clauses-toki-mae-ato`, `tame-ni-purpose-cause`, `you-ni-naru-suru`, `noni-despite`, `te-mo-even-if`, `conditionals-tara-to`, `cause-and-consequence`; **resolver added: `okage-sei-cause`** (evaluative cause); わりに in `ba-hodo-and-degree` | |
+| G19 | Relative clauses | `noun-modifying-clauses` | No relative pronoun; prenominal clause |
+| G20 | Complement clauses, reported speech, indirect questions | `nominaliser-no-koto`, `quotation-to-iu-tte`, `to-omou-thinking`, `embedded-questions`, `koto-ni-naru-suru`; `koto-ni-naru-suru` re-levelled to B1 | |
+| G21 | Conditionals | `conditionals-tara-to`, `conditionals-ba-nara`, `ba-hodo-and-degree`; **added: `counterfactual-and-regret`** | |
+| G22 | Voice and valency | `passive-form`, `causative-form`, `causative-passive`, `transitive-intransitive-pairs`, `te-giving-receiving` (benefactive); reciprocal -合う in **added `compound-verbs`** | No applicative; the benefactive auxiliaries do that work [I] |
+| G23 | Mood, evidentials | `evidentials-sou-rashii-mitai`, `deshou-probability`, `explanatory-wake-mono`, `n-desu-explanatory` | No subjunctive; evidentiality is grammaticalised as auxiliaries [I] |
+| G24 | Non-finite forms | `te-form`, `masu-form-present` (stem), `nagara-while`, `zu-ni-and-written-negatives`, `nominaliser-no-koto`, `purpose-ni-iku`; **added: `renyou-chuushi-written-linking`**; `zu-ni-and-written-negatives` re-levelled to B1 (spoken -ないで/-ずに) | The te-form is the converb; serial verbs N/A, compound verbs cover verb-verb sequences |
+| G25 | Information structure | `sov-predicate-final`, `topic-particle-wa`, `subject-particle-ga`, `omission-and-particle-dropping`; **added: `wa-ga-contrast-and-focus`** | Clefts (〜のは〜だ) and afterthought order are in the added concept |
+| G26 | Word formation | `kango-compounds`, `word-building` (**re-described**), `compound-sound-changes`, `onomatopoeia-everyday`, `loanwords-and-wasei-eigo`, `yojijukugo`, `common-verbs` (する verbs); **added: `compound-verbs`, `mimetics-extended`** | Reduplication: 々 in `plural-suffixes-tachi`, mimetic doubling in `mimetics-extended` |
+| G27 | Discourse and sentence-final particles | `sentence-final-ne-yo`, `casual-sentence-particles`, `aizuchi-backchannel`, `spoken-fillers`, `first-person-and-speech-styles` (ぞ, ぜ, わ recognised) | |
+| G28 | Ellipsis, cohesion, reference | `omission-and-particle-dropping`, `ellipsis-and-implicature`, `written-cohesion`; **added: `ko-so-a-in-discourse`** | |
+| G29 | Honorific morphology | `politeness-levels-overview`, `keigo-forms`, `business-keigo`, `uchi-soto`, `names-and-san`, `formal-register`; **added: `o-go-beautifying-prefix`** | |
+| G30 | Literary, archaic, formal-written (recognition) | `written-plain-style-dearu`, `zu-ni-and-written-negatives`, `advanced-formal-patterns`, `headline-grammar-recognition`, `classical-japanese-recognition`; **added: `renyou-chuushi-written-linking`, `script-historical-orthography`**; written ず、 and ぬ now in `renyou-chuushi-written-linking`; N1-type inventory in `advanced-formal-patterns` (resolver) | |
+
+**Pronunciation (P), vocabulary (V), register (R), script (S)**
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| P1 | Segments and hard contrasts | `japanese-five-vowels`, `japanese-r-flap`, `geminate-consonants`, `moraic-n`, `vowel-devoicing`; **added: `tsu-fu-and-palatal-consonants`**; **resolver added: `voicing-contrast-ja`** (か/が, た/だ, ぱ/ば; affricated ざ and nasal が recognised) | Small against full-size kana (きゃ/きや) is in `script-small-kana-yoon` |
+| P2 | Length, pitch accent | `mora-timing`, `vowel-length-contrast`, `pitch-accent-awareness`, `pitch-accent-tokyo`, `pitch-in-compounds-and-phrases` | Pitch accent, not stress or tone |
+| P3 | Connected speech | `compound-sound-changes` (rendaku, counter changes), `fast-speech-reductions`, `spoken-contractions`, `vowel-devoicing` | |
+| P4 | Intonation | `question-intonation`, `phrase-intonation-ja`, `expressive-intonation`, `prosody-for-precision` | |
+| P5 | Script–sound mapping, reading aloud | the 16 A1 `script-` concepts, `script-vertical-text`, `reading-aloud-rhythm` | `script-historical-orthography` (C1) is reading material, not part of the A1 track, although its id has the `script-` prefix (judgement call 13) |
+| P6 | Regional accents (recognition) | `kansai-ben-recognition`, `regional-dialect-recognition`, `regional-accents` | |
+| V1 | Shared vocabulary ids of `can-do.md` §2 | All 39 shared vocabulary ids (and all 103 shared ids of every category) are present at their default levels [V computed: compared against the map today] | No shared id left out |
+| V2 | Cumulative lemma target per level | Map § Vocabulary targets: ~1,000 / 2,000 / 3,500 / 6,000 / 10,000 / 15,000+; rank bands in `docs/curriculum/frequency/ja.md` | Planning numbers |
+| V3 | Word formation and collocation | `kango-compounds`, `word-building`, `verb-noun-collocations`, `yojijukugo`, `compound-sound-changes`; added `compound-verbs`, `mimetics-extended` | |
+| V4 | Culture-bound vocabulary | `family-vocab` (two sets), `set-phrases-aisatsu`, `names-and-san`, `housing-vocab`, `everyday-admin-vocab`; **added: `annual-events-and-religion-vocab`** | |
+| R1 | Address and politeness | `greetings-politeness`, `politeness-levels-overview`, `names-and-san`, `uchi-soto`, `keigo-forms`, `business-keigo`, `polite-requests` | |
+| R2 | Spoken vs written, online | `informal-messages`, `online-comments-and-replies`, `online-tone-and-register`, `written-plain-style-dearu`, `headline-grammar-recognition`, `professional-writing-register` | |
+| R3 | Varieties, code-switching | `kansai-ben-recognition`, `regional-dialect-recognition`, `social-meaning-of-variation`, `loanwords-and-wasei-eigo`, `first-person-and-speech-styles` | English code-mixing is mostly through loanwords [I] |
+| R4 | Strong language and taboo | `strong-language-awareness`, `net-slang-recognition`; rudeness recognition from B1 in `first-person-and-speech-styles` (お前, てめえ) and `imperative-and-prohibitive-forms` (plain imperative addressed to the learner) (resolver) | Rudeness is mostly register and pronouns [I] |
+| S1 | Script track | 16 A1 `script-` concepts, `alphabet-and-spelling-aloud`, `script-vertical-text`, the `kanji-set-*` series; **added: `script-historical-orthography`** | Reading gate: `script-kana-reading-fluency`; `script-historical-orthography` is C1 recognition reading; the engine must not treat it as script-track material (judgement call 13) |
+| S2 | Typing and input | `script-japanese-input` | Romaji, flick and kanji conversion |
+| S3 | Reading aids and fading | `script-furigana-reading`; fade rules in the map's § Script track and `docs/non-latin-foundation.md` §4 [V-doc] | Romaji off after the gate; furigana per word |
+
+**Japanese-specific concepts beyond the checklist**
+
+- **Politeness as grammar:** `politeness-levels-overview`, `plain-forms`, `plain-style-recognition`,
+  `casual-speech-production`, `keigo-forms`, `business-keigo`, `o-go-beautifying-prefix`,
+  `uchi-soto`, `register-switching`.
+- **Giving and receiving:** `giving-receiving-objects`, `te-giving-receiving`, `te-hoshii-and-tagaru`.
+- **Topic and subject:** `topic-particle-wa`, `subject-particle-ga`, `wa-ga-contrast-and-focus`.
+- **Counters (classifiers):** `counters-and-numbers`, `native-and-sino-numbers`,
+  `compound-sound-changes`.
+- **Sound symbolism (ideophones):** `onomatopoeia-everyday`, `mimetics-extended`.
+- **Pitch accent and mora timing:** `mora-timing`, `pitch-accent-awareness`, `pitch-accent-tokyo`,
+  `pitch-in-compounds-and-phrases`.
+- **Transitivity pairs:** `transitive-intransitive-pairs`, `te-oku-te-aru`.
+- **Listener talk:** `aizuchi-backchannel`, `sentence-final-ne-yo`, `casual-sentence-particles`,
+  `ellipsis-and-implicature`, `indirectness-and-refusals`.
+- **Three lexical layers and kanji:** `kango-compounds`, `loanwords-and-wasei-eigo`,
+  `synonym-precision`, `yojijukugo`, `kanji-set-a1` to `kanji-set-c2`.
+- **Not applicable to Japanese:** noun classes, grammatical gender, tones, articles,
+  serial verbs, person agreement, subjunctive [I].
 
 ---
 

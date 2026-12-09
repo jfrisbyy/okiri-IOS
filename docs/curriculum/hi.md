@@ -55,6 +55,17 @@ still 226 concepts.
   tenses added; the CHD title corrected to *evam*; four free noun phrases in "Example forms"
   replaced by labels.
 
+**Migration to the shared standard (9 Dec 2026, session 8).** The map now follows
+`docs/languages/STANDARD.md` §2.1: the `## Completeness checklist` section below holds the
+coverage block (STANDARD §3.4), built from the old notes §1 completeness table and this map.
+The notes moved to the standard's five files: `notes/hi.md` (one entry per concept),
+`phonology/hi.md`, `frequency/hi.md` and `reviews/hi.md`. **Two concepts added** (226 → 228),
+because two universal domains had no concept: A2 grammar `manner-adverbs-hi`
+(`g-adverbs`) and B1 vocabulary `confusable-verbs-hi` (`v-confusable-verbs`). Both are [I],
+their levels *(judgement)*, and neither reviewer saw them (`reviews/hi.md`, "Post-review
+changes (migration)"). No id renamed, removed or re-levelled. The open items of the review are
+now owner rows, listed under "Judgement calls to verify" (items 11–21).
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label; Hindi is in the second non-Latin group, with Greek
 (`redesign-pass3-notes.md`, "Non-Latin languages added"). Hindi is also one of Okiri's six
@@ -183,13 +194,13 @@ is separate (see the A1 section).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 24 | 22 | 20 | 9 | 1 | 1 | 77 |
-| Vocabulary | 16 | 11 | 6 | 6 | 5 | 2 | 46 |
+| Grammar | 24 | 23 | 20 | 9 | 1 | 1 | 78 |
+| Vocabulary | 16 | 11 | 7 | 6 | 5 | 2 | 47 |
 | Pronunciation | 21 | 7 | 2 | 1 | 1 | 2 | 34 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 5 | 2 | 3 | 3 | 5 | 4 | 22 |
-| **All concepts** | 71 | 47 | 42 | 29 | 21 | 16 | 226 |
-| **Counted for level-up** (excluding pronunciation, D8) | 50 | 40 | 40 | 28 | 20 | 14 | 192 |
+| **All concepts** | 71 | 48 | 43 | 29 | 21 | 16 | 228 |
+| **Counted for level-up** (excluding pronunciation, D8) | 50 | 41 | 41 | 28 | 20 | 14 | 194 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -197,9 +208,9 @@ is separate (see the A1 section).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,500+ | ~10,000+ |
 | **Feed media the learner can follow** | Kids' rhymes and cartoons, learner channels, cooking with strong visuals, all with Devanagari captions | Slow vlogs, recipes, simple interviews, film songs with the two-line limit | Talk shows, explainers, easy news, web series with Hindi subtitles | TV news, films, podcasts, most creators | Fast stand-up and sketch comedy, rap, regional films | Anything: parliamentary debate, poetry recitals, literary readings, wordplay |
 
-**Total:** 226 concepts (201 before the session 8 revision). A1 (71) is the largest level
+**Total:** 228 concepts (201 before the session 8 revision, 226 after it; two added in the standard migration, 9 Dec 2026). A1 (71) is the largest level
 because it carries the script track: 14 `script-` concepts plus `alphabet-and-spelling-aloud`.
-Without the script track A1 has 56 concepts. A2 (47) and B1 (42) grew most in the revision:
+Without the script track A1 has 56 concepts. A2 (48) and B1 (43) grew most in the revision:
 the indefinites, को on objects, durations, reduplication and the B1 verb constructions
 (पाना, -ने देना, जब तक, the oblique relatives) are core course material that the map had
 left implicit *(judgement)*.
@@ -334,7 +345,7 @@ high-frequency words.
 
 **Can do:** `cando.a2.*` in `can-do.md` §1.
 
-- Grammar (22): `ergative-ne`, `past-habitual-and-progressive`, `perfect-tenses`, `compound-verbs-intro`, `conjunct-verbs-karna-hona`, `obligation-hai-padna-chahiye`, `subjunctive-basic`, `conjunctive-kar`, `compound-postpositions`, `comparison-se-zyada`, `relative-jo-vo-basic`, `reflexive-apna`, `lagna-constructions`, `emphatic-particles-hi-bhi-to`, `time-clauses-jab-tab`, `oblique-infinitive-purpose`, `differential-object-ko`, `indefinites-koi-kuch`, `inceptive-ne-lagna`, `duration-se-and-tak`, `reduplication-and-echo-words`, `tag-and-softener-na`.
+- Grammar (23): `ergative-ne`, `past-habitual-and-progressive`, `perfect-tenses`, `compound-verbs-intro`, `conjunct-verbs-karna-hona`, `obligation-hai-padna-chahiye`, `subjunctive-basic`, `conjunctive-kar`, `compound-postpositions`, `comparison-se-zyada`, `relative-jo-vo-basic`, `reflexive-apna`, `lagna-constructions`, `emphatic-particles-hi-bhi-to`, `time-clauses-jab-tab`, `oblique-infinitive-purpose`, `differential-object-ko`, `indefinites-koi-kuch`, `inceptive-ne-lagna`, `duration-se-and-tak`, `reduplication-and-echo-words`, `tag-and-softener-na`, `manner-adverbs-hi`.
 - Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `english-loans-in-hindi`, `large-numbers-lakh-crore`, `festivals-and-religion-vocab`.
 - Pronunciation (7): `script-rare-signs`, `script-devanagari-numerals`, `retroflex-flaps`, `schwa-deletion-in-speech`, `connected-speech-hi`, `phrase-stress-hi`, `h-coloured-vowels`.
 - Phrasing (5): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`.
@@ -364,6 +375,7 @@ high-frequency words.
 | `duration-se-and-tak` | grammar | Duration and time since with से and the present for a state still going on (where English uses have been), तक for until and by, and frequency with बार and हर | से, तक, बार, हर [I] | `core-postpositions-hi`, `present-progressive` | McGregor [I] |
 | `reduplication-and-echo-words` | grammar | Reduplication for distribution, repetition and intensity (धीरे-धीरे, अलग-अलग, कौन-कौन) and echo words with व- for and the like; very frequent in speech | धीरे-धीरे, अलग-अलग, कौन-कौन [I] | `common-adjectives`, `question-words-hi` | Abbi 1992 [I]; McGregor [I] |
 | `tag-and-softener-na` | grammar | ना or न at the end to seek agreement or after a command to coax, and है ना as a tag; tone decides between friendly and impatient | ना, न, है ना [I] | `negation-nahin-na-mat`, `imperatives-three-levels` | McGregor [I]; spoken frequency (judgement) |
+| `manner-adverbs-hi` | grammar | Manner adverbs: a noun or adjective + से (ध्यान से, आराम से, जल्दी से), तरह से, the -ए forms ऐसे, वैसे, कैसे and धीरे, and adverbs placed before the verb; -आ adjectives such as अच्छा also used as adverbs (added 9 Dec 2026, migration) | से, तरह से, ऐसे, धीरे [I] | `core-postpositions-hi`, `adjective-agreement-hi` | McGregor [I]; Snell & Weightman [I] |
 | `shopping-money-vocab` | vocabulary | Prices, bargaining, UPI payments, sizes and returns | — | — | CEFR (shared id) |
 | `travel-transport-vocab` | vocabulary | Trains, metro, autos and app cabs, platforms and tickets | — | — | CEFR (shared id) |
 | `health-vocab` | vocabulary | Symptoms, the chemist and the doctor; illnesses with को | — | — | CEFR (shared id) |
@@ -403,7 +415,7 @@ can-dos on routine, past experiences and shopping *(judgement)*.
 **Can do:** `cando.b1.*` in `can-do.md` §1. Setting adaptation: renting a flat, office life, coaching classes and college, bank and ID paperwork.
 
 - Grammar (20): `conditionals-agar-to`, `presumptive-hoga`, `passive-jana`, `participles-hua-te-hue`, `causatives`, `reported-speech-ki`, `compound-verb-choice`, `continuative-and-repetitive`, `ergative-edge-cases`, `indirect-questions-and-ki`, `ne-vaala-agent`, `vocative-case-hi`, `reflexive-khud-and-reciprocal`, `manage-to-paana`, `permissive-ne-dena`, `equality-jaisa-jitna`, `jab-tak-clauses`, `relative-jis-jin-forms`, `infinitive-agreement`, `approximative-sa`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `register-doublets`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `register-doublets`, `confusable-verbs-hi`.
 - Pronunciation (2): `loanword-sounds`, `vowel-reduction-fast-speech`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (3): `formal-register`, `hinglish-register-choice`, `respectful-plural-and-honorifics`.
@@ -436,6 +448,7 @@ can-dos on routine, past experiences and shopping *(judgement)*.
 | `everyday-admin-vocab` | vocabulary | Banks, ID documents, forms and offices | — | — | CEFR (shared id) |
 | `false-friends` | vocabulary | English words used with Indian meanings, and Hindi words that look like cognates, keyed by native language | — | `english-loans-in-hindi` | CEFR (shared id) |
 | `register-doublets` | vocabulary | The same meaning in an everyday word (often of Persian or Arabic origin, or English) and a formal Sanskrit-derived word | मदद/सहायता, कोशिश/प्रयास [I] | `everyday-vocab` | McGregor [I]; register (judgement) |
+| `confusable-verbs-hi` | vocabulary | Verb sets learners mix up: knowing (जानना, पहचानना, पता होना, and आना for a skill), bringing and taking (लाना, ले आना, ले जाना), leaving (छोड़ना, निकलना, चले जाना), and मिलना for meeting and for getting (added 9 Dec 2026, migration) | जानना, पहचानना, ले जाना, छोड़ना [I] | `common-verbs`, `compound-verbs-intro`, `skills-with-aana` | McGregor [I]; learner errors (judgement) |
 | `loanword-sounds` | pronunciation | ज़, फ़, ऑ and English clusters as different speakers say them; all common variants accepted | ज़रूर/जरूर, कॉलेज [I] | `script-nuqta-letters`, `english-loans-in-hindi` | McGregor [I] |
 | `vowel-reduction-fast-speech` | pronunciation | Shortened and centralised vowels and dropped syllables in fast speech and songs | — | `connected-speech-hi` | Spoken observation [I] |
 | `spoken-fillers` | phrasing | मतलब, यार, अच्छा, वैसे, actually and basically as natives use them | — | `emphatic-particles-hi-bhi-to` | CEFR (shared id) |
@@ -789,6 +802,36 @@ Notes on concepts, keyed by id. All are [I].
    to be confirmed; Urdu-script support is not planned.
 10. **What the transcript can score** assumes an unbiased recogniser.
 
+Owner items from the reviews (`reviews/hi.md` disagreement log, status `owner`; added in the
+migration, 9 Dec 2026):
+
+11. **Linguistic fixes resting on [I]** (O1): the schwa exception class, the invariant oblique
+    -आ class, the letter values ष, ज्ञ, क्ष, ऋ and ण, breathy sonorants, the regional status of
+    हम for I, 89 and 99 and the feminine -आ class, the nasal pairs other than हंस/हँस. Opening
+    McGregor, Ohala 1983 or Kachru 2006 settles each.
+12. **The ने groups** (O2): whether बोलना and भूलना take ने variably in speech; variable verbs are
+    accepted either way meanwhile.
+13. **Placements against a learner curriculum** (O3): the Kendriya Hindi Sansthan, Hindi-Urdu
+    Flagship and STARTALK curricula are unopened; every placement, including the A1 chunk calls,
+    `ne-vaala-agent` and `indefinites-koi-kuch`, is *(judgement)*.
+14. **Prerequisite edges kept with reasons** (O4): `everyday-connectors` ← `conjunctive-kar`
+    and `relaying-simple-information` ← `having-ke-paas`; the owner may drop either.
+15. **Mastery and feed defaults** (O5): the Mastery evidence and Feed lines from B1 to C2 are
+    category defaults; refining them per concept is content-authoring work.
+16. **Frequency sources** (O6): the IndicVoices gate terms and the Leipzig terms page are
+    unread; the Aksharantar licence shows only "cc"; the COMI-LINGUA dataset terms are unread.
+17. **Stanza Hindi model** (O7): tagged Apache-2.0 but trained on CC BY-NC-SA data; is
+    evaluation-only the right boundary?
+18. **Learner gender and casual agreement** (O8): an optional learner-gender setting for
+    agreement; accepting non-agreeing infinitives in casual speech (`infinitive-agreement`).
+19. **What the pronunciation card scores** (O9): h-coloured vowels and nukta sounds, accepted
+    either way today.
+20. **The A1 chunk route** (O10): मैंने + fixed perfectives and chunk-level A1 mastery for
+    `ability-sakna`, `skills-with-aana`, `infinitive-want-chahna` and `having-ke-paas`.
+21. **Migration additions not reviewed** (O11): `manner-adverbs-hi`, `confusable-verbs-hi`, the
+    coverage block and the Use and Pitfalls text written for the vocabulary and pronunciation
+    entries of `notes/hi.md`; a short third AI review pass should read them.
+
 ---
 
 ## Sources
@@ -812,6 +855,89 @@ Kidwai, A. (2000) *XP-Adjunction in Universal Grammar: Scrambling and Binding in
 `docs/launch-languages.md`, `docs/redesign-pass3-notes.md` (non-Latin decisions),
 `docs/curriculum/es.md`, `de.md` and `tl.md` (format and the Taglish model),
 `docs/native-language-plan.md` (Hindi as a native language), `docs/languages/hi.md`.
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, written in the migration (9 Dec 2026)
+from the old completeness table (`notes/hi.md` §1 in the interim format) and this map. One row
+per universal domain of STANDARD §3.3; all 103 shared ids of `can-do.md` §2 are in the map, so
+no `shared:` row is needed [V computed]; `specific` rows list the Hindi-specific concepts no
+domain row names. Notes are [I] unless tagged.
+
+```coverage
+g-nominal-classification | noun-gender-hi | Two grammatical genders, masculine and feminine; no noun classes or classifiers [I]
+g-determiners-definiteness | demonstratives-hi, differential-object-ko, indefinites-koi-kuch | No articles: definiteness and specificity come from context, the demonstratives, एक for a specific indefinite, and को on specific objects (A2) [I]
+g-number | plurals-direct, oblique-case, numbers-1-to-100 | Direct plural by gender class; plural -ओं in the oblique; nouns after numerals take the plural [I]
+g-personal-reference | pronouns-hi, discourse-reference-hi | Pronouns with fused oblique forms (मुझे, उसे); third person = demonstratives; subject drop when clear [I]
+g-present-nonpast | present-habitual, present-progressive | Participle + auxiliary; no synthetic present [I]
+g-core-irregular-verbs | copula-hona-present, copula-past-tha, common-verbs, past-intransitive | होना is the irregular core; irregular perfectives (गया, किया, दिया, लिया) carried by common-verbs and the past [I]
+g-copula-existential | copula-hona-present, copula-past-tha, having-ke-paas | होना for identity, description, location and existence; no separate existential verb [I]
+g-possession | possessive-ka-ke-ki, having-ke-paas, reflexive-apna | Possession by का/के/की agreeing with the possessed; have by के पास (objects) and को/का for kin and body [I]
+g-negation-basic | negation-nahin-na-mat | नहीं, मत, न
+g-questions-basic | yes-no-questions-kya, question-words-hi | क्या as optional yes/no marker; wh-words in place before the verb
+g-modification-basic | adjective-agreement-hi, common-adjectives | -आ adjectives agree in gender, number and case; invariable adjectives; prenominal
+g-space-basic | sov-and-postpositions, core-postpositions-hi, oblique-case, compound-postpositions | Postpositions after the oblique noun; compound postpositions from A2
+g-modality-basic | ability-sakna, infinitive-want-chahna, skills-with-aana | A1 at chunk level (resolver, reviewer B7)
+g-future-near | future-ga, ne-vaala-agent | No separate near-future form: the -गा future and the present for plans at A1; -ने वाला for about-to is recognised from A2 and taught at B1 [I]
+g-past-core | past-intransitive, ergative-ne, perfect-tenses | Perfective participle; split ergativity with ने from A2
+g-past-aspect | past-habitual-and-progressive | Past habitual -ता था and past progressive रहा था against the perfective
+g-future-simple | future-ga | The synthetic future -ऊँगा/-एगा/-ओगे/-एँगे with gender endings
+g-object-reference | differential-object-ko, pronouns-hi | Fused object pronouns (मुझे, उसे) and को on specific or animate objects; no object agreement except under ने
+g-reflexive-middle | reflexive-apna, reflexive-khud-and-reciprocal | अपना, ख़ुद, आपस में; no reflexive verb form [I]
+g-imperative | imperatives-three-levels | Three levels matching तू, तुम, आप, plus the infinitive as instruction
+g-comparison | comparison-se-zyada, equality-jaisa-jitna | से + adjective (+ ज़्यादा/कम), सबसे; equality with जैसा and जितना
+g-adverbs | manner-adverbs-hi, reduplication-and-echo-words, participles-hua-te-hue | Manner adverbs with से and तरह से, the -ए forms (ऐसे, धीरे), reduplicated adverbs, adverbial participles; manner-adverbs-hi added in the migration (9 Dec 2026)
+g-time-relations | duration-se-and-tak, present-progressive, perfect-tenses, time-clauses-jab-tab | Since and for with से + present; तक; in progress with रहा; recent past by the perfect
+g-deixis | demonstratives-hi | Near यह/ये and far वह/वो, oblique इस/उस/इन/उन, यहाँ/वहाँ
+g-quantity | indefinites-koi-kuch, approximative-sa, large-numbers-lakh-crore | कुछ, कोई, सब, बहुत; -सा; lakh and crore
+g-relative-basic | relative-jo-vo-basic | Correlative जो … वो
+g-necessity-obligation | obligation-hai-padna-chahiye | Dative subject + infinitive + है / पड़ना / चाहिए
+g-word-order-clauses | sov-and-postpositions, word-order-and-focus-hi, relative-jo-vo-basic | Verb-final in main and subordinate clauses; finite कि-clauses follow the verb; relatives are correlative
+g-case-system | oblique-case, core-postpositions-hi, ergative-ne, dative-subjects-mujhe, vocative-case-hi | Direct, oblique and vocative case on nouns, with postpositions carrying the relations; started at A1 because every postposition needs the oblique
+g-conditional-hypothesis | conditionals-agar-to | अगर … तो with the subjunctive, future or habitual
+g-mood-intro | subjunctive-basic, presumptive-hoga | Subjunctive (A2) and presumptive (B1)
+g-anteriority-past | perfect-tenses | Past perfect: perfective + था
+g-pronoun-system-extended | possessive-ka-ke-ki, demonstratives-hi, question-words-hi, indefinites-koi-kuch | Possessive pronouns are the possessive adjectives used alone; interrogative and indefinite pronouns with oblique forms (किस, किसी)
+g-relative-extended | relative-jis-jin-forms | Oblique relatives जिस, जिन, जिन्होंने with postpositions
+g-nonfinite-basic | infinitive-want-chahna, oblique-infinitive-purpose, conjunctive-kar, infinitive-agreement | Infinitive complements, oblique infinitive + को/के लिए, the -कर/-के conjunctive participle
+g-reported-speech-basic | reported-speech-ki | कहना कि with the original tense kept
+g-negation-extended | indefinites-koi-kuch, jab-tak-clauses, negation-nahin-na-mat | कोई नहीं, कुछ नहीं, कभी नहीं; न … न; the expletive नहीं in जब तक clauses
+g-passive | passive-jana, passive-agent-dwara | Perfective + जाना; agent with द्वारा or से; the passive of inability
+g-counterfactual-past | counterfactual-conditionals, presumptive-and-contingent-past | Past habitual participle in both clauses (अगर … होता तो)
+g-mood-full | subjunctive-and-mood-extended, presumptive-and-contingent-past | Subjunctive after ताकि, चाहे, शायद and wishes; presumptive and contingent pasts
+g-reported-speech-full | reported-speech-ki, indirect-questions-and-ki | Indirect questions with कि and the question word; no tense shift
+g-future-anteriority | presumptive-and-contingent-past, presumptive-hoga | The future perfect is the presumptive perfect (गया होगा), also used for guesses about the past [I]
+g-causative | causatives, double-causatives, permissive-ne-dena | Lengthened and -वा- causatives; -ने देना for letting
+g-information-structure | word-order-and-focus-hi, emphatic-particles-hi-bhi-to | Pre-verbal focus, fronted topics, ही/भी/तो
+g-nonfinite-advanced | participles-hua-te-hue, participial-written-syntax, ne-vaala-agent | Adjectival and adverbial participles, -ने वाला
+g-indefinites | indefinites-koi-kuch | कोई, कुछ, कहीं, कभी and their oblique forms
+g-literary-forms | formal-literary-syntax, literary-hindi-recognition | Literary constructions and older literary Hindi; the latter recognition only
+g-sequence-of-tenses | reported-speech-ki, subjunctive-and-mood-extended | No tense backshift: reported speech keeps the original tense; mood choice in subordinate clauses is the agreement to learn [I]
+g-formal-syntax | formal-literary-syntax, participial-written-syntax | Formal word order, long participial phrases
+g-aspectual-periphrases | compound-verbs-intro, compound-verb-choice, continuative-and-repetitive, inceptive-ne-lagna | Compound verbs (light verbs), रहना/जाना continuatives, -ने लगना inceptive
+g-nominal-style | participial-written-syntax, news-hindi-register, tatsama-word-formation | Nominal, Sanskrit-derived written style in news and official text (B2–C1)
+p-segmental-inventory | aspiration-and-voicing, dental-and-retroflex, vowel-length-and-quality, nasal-vowels, geminate-consonants, retroflex-flaps, h-coloured-vowels, loanword-sounds | Four-way stops, dental/retroflex, vowel quality and length, nasal vowels, gemination, flaps
+p-sound-spelling | script-matras, script-schwa-deletion, script-nasal-marks, script-common-conjuncts, script-r-forms, script-nuqta-letters, script-confusable-letters | Near-phonemic with schwa deletion, the nasal marks, conjuncts and nukta as the gaps
+p-alphabet-script | script-devanagari-basics, script-vowel-letters, script-consonants-core, script-varga-grid, script-handwriting-strokes, script-keyboard-input, script-reading-fluency, script-rare-signs, script-devanagari-numerals, alphabet-and-spelling-aloud | The Devanagari script track with the reading gate
+p-prosody-word | phrase-stress-hi, vowel-length-and-quality | No lexical tone; weak weight-based word stress; prominence is phrasal [I]
+p-intonation | question-intonation, expressive-intonation, prosody-for-precision | Rising yes/no questions without क्या; focus and attitude
+p-connected-speech | schwa-deletion-in-speech, connected-speech-hi, vowel-reduction-fast-speech | Schwa deletion, reduced है, fused negatives, nasal assimilation
+p-varieties | standard-and-regional-sounds, regional-accents | Recognition only
+r-address-system | tu-tum-aap, ji-and-respect-markers, kinship-address-terms, respectful-plural-and-honorifics | Three pronoun levels, जी, kin-term address, respectful plural
+r-spoken-vs-written | informal-messages, formal-register, hinglish-everyday-register | Spoken ये/वो, -के, पर against written यह/वह, -कर, लेकिन; romanised chat
+r-register-levels | formal-register, register-doublets, professional-writing-register, news-hindi-register | Everyday against Sanskrit-derived formal register; Hinglish as a register
+r-informal-and-youth | hinglish-social-varieties, strong-language-awareness, online-tone-and-register | Recognition-weighted; strong language recognition only
+v-variety-and-borrowing | english-loans-in-hindi, hinglish-register-choice, regional-hindi-recognition, urdu-poetic-register, hindi-urdu-continuum | English, Perso-Arabic and Sanskrit layers; regional Hindi and Urdu recognised
+v-confusable-verbs | confusable-verbs-hi, skills-with-aana | Know (जानना, पहचानना, पता होना, आना), bring and take, leave; confusable-verbs-hi added in the migration (9 Dec 2026)
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Offices, documents and government Hindi
+specific | ergative-edge-cases, ergative-in-complex-verbs, manage-to-paana | Split ergativity beyond the core past: verbs that never, optionally or variably take ने, ने with compound verbs, and पाना, which blocks ने (the core ने is in g-past-core and g-case-system)
+specific | lagna-constructions | Experiencer (dative-subject) constructions with लगना (the core मुझे frame is dative-subjects-mujhe, in g-case-system)
+specific | conjunct-verbs-karna-hona | Conjunct verbs: noun or adjective + करना/होना, the main way Hindi makes new verbs
+specific | tag-and-softener-na | The tag and softener ना/न in speech (discourse particle)
+specific | festivals-and-religion-vocab | Culture-bound vocabulary of festivals and the main religious communities, glossed under the brief's editorial policy
+```
 
 ---
 
@@ -897,7 +1023,7 @@ geminate-consonants | Double consonants | pronunciation | A1 | script-common-con
 kinship-address-terms | Kin terms for strangers | register | A1 | greetings-politeness, family-vocab | cando.a1.interaction, cando.a1.speaking | Addressing shopkeepers, drivers and strangers with kin terms (भैया, दीदी, अंकल, आंटी, बेटा for a child) or a title with जी; which fit by age and gender, and why a bare name sounds rude
 ```
 
-### A2 (47 concepts)
+### A2 (48 concepts)
 
 ```concepts
 script-rare-signs | Rare signs and conjuncts | pronunciation | A2 | script-r-forms | cando.a2.reading | The visarga, ऋ, ऑ for English loans, the less frequent conjuncts and stacked forms; recognition only
@@ -944,12 +1070,13 @@ inceptive-ne-lagna | Starting to: -ने लगना | grammar | A2 | oblique-
 duration-se-and-tak | For, since and until | grammar | A2 | core-postpositions-hi, present-progressive | cando.a2.grammar, cando.a2.speaking | Duration and time since with से and the present for a state still going on (where English uses have been), तक for until and by, and frequency with बार and हर
 reduplication-and-echo-words | Doubled words and echo words | grammar | A2 | common-adjectives, question-words-hi | cando.a2.grammar, cando.a2.listening | Reduplication for distribution, repetition and intensity (धीरे-धीरे, अलग-अलग, कौन-कौन) and echo words with व- for and the like; very frequent in speech
 tag-and-softener-na | Tags and softeners: ना | grammar | A2 | negation-nahin-na-mat, imperatives-three-levels | cando.a2.interaction, cando.a2.grammar | ना or न at the end to seek agreement or after a command to coax, and है ना as a tag; tone decides between friendly and impatient
+manner-adverbs-hi | Manner adverbs | grammar | A2 | core-postpositions-hi, adjective-agreement-hi | cando.a2.grammar | Manner adverbs: a noun or adjective + से (ध्यान से, आराम से, जल्दी से), तरह से, the -ए forms ऐसे, वैसे, कैसे and धीरे, and adverbs placed before the verb; -आ adjectives such as अच्छा also used as adverbs
 large-numbers-lakh-crore | Lakh, crore, ordinals and fractions | vocabulary | A2 | numbers-1-to-100 | cando.a2.vocabulary, cando.a2.reading | The Indian number system (हज़ार, लाख, करोड़) and its comma grouping in prices and news, the ordinals from पहला, and the fractions आधा, डेढ़, ढाई, सवा, पौना
 festivals-and-religion-vocab | Festivals, faith and rituals | vocabulary | A2 | days-months-seasons, greetings-politeness | cando.a2.vocabulary, cando.a2.interaction | The words for the main festivals of every community, places of worship, rituals, fasting and festival greetings, taught neutrally without ranking any faith
 h-coloured-vowels | Vowels next to h | pronunciation | A2 | vowel-length-and-quality | cando.a2.phonology, cando.a2.listening | In standard spoken Hindi a short a next to h is said as an open e or o (कहना, रहना, पहला, बहुत), and h itself is breathy and often faint; the spelling does not show it
 ```
 
-### B1 (42 concepts)
+### B1 (43 concepts)
 
 ```concepts
 loanword-sounds | Sounds in loanwords | pronunciation | B1 | script-nuqta-letters, english-loans-in-hindi | cando.b1.phonology | ज़, फ़, ऑ and English clusters as different speakers say them; all common variants accepted
@@ -971,6 +1098,7 @@ housing-vocab | Housing | vocabulary | B1 | - | cando.b1.vocabulary | Renting, l
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | - | cando.b1.vocabulary | Banks, ID documents, forms and offices
 false-friends | False friends | vocabulary | B1 | english-loans-in-hindi | cando.b1.vocabulary | English words used with Indian meanings, and Hindi words that look like cognates, keyed by native language
 register-doublets | Everyday and formal word pairs | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.reading | The same meaning in an everyday word (often of Persian or Arabic origin, or English) and a formal Sanskrit-derived word
+confusable-verbs-hi | Verbs learners confuse | vocabulary | B1 | common-verbs, compound-verbs-intro, skills-with-aana | cando.b1.vocabulary | Verb sets learners mix up: knowing (जानना, पहचानना, पता होना, and आना for a skill), bringing and taking (लाना, ले आना, ले जाना), leaving (छोड़ना, निकलना, चले जाना), and मिलना for meeting and for getting
 spoken-fillers | Spoken fillers | phrasing | B1 | emphatic-particles-hi-bhi-to | cando.b1.listening, cando.b1.speaking | मतलब, यार, अच्छा, वैसे, actually and basically as natives use them
 idioms | Everyday idioms | phrasing | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | Frequent muhavare, attested in Okiri captions
 sequencing-a-story | Telling a story in order | phrasing | B1 | conjunctive-kar, time-clauses-jab-tab | cando.b1.speaking, cando.b1.writing | पहले, फिर, उसके बाद, आख़िर में with past forms

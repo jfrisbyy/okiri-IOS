@@ -14,10 +14,10 @@
   languages, gaps G1–G20; top: vi tone marks graded as correct, Devanagari tokeniser cuts
   combining marks, ja/zh tap segmentation and Han language tagging, no RTL, Codex A1 cap on
   ko/ru) and a dormant `_shared/script_text.ts` with tests (Node shim 659/659; deno not run).
-- 9 Dec ~18:00: author → two AI reviewers → resolver finished for ru, pl, cs, sk, id, ms, vi,
+- 9 Dec ~17:50: author → two AI reviewers → resolver finished for ru, pl, cs, sk, id, ms, vi,
   tl, jam, pcm, so, tw (interim format, committed). Migration to STANDARD (five files, gate
   blocks, coverage block) running for those 12, with the acceptance suite as the judge.
   Still in author/review: hr, el, tr, hi, ja, ko, zh, ar, ceb, sw, ln, ht, kea, ha, am, zu.
-- 9 Dec ~19:00: the author → two reviewers → resolver pass is finished for all 28 languages
+- 9 Dec ~18:15: the author → two reviewers → resolver pass is finished for all 28 languages
   (interim format, committed). Migration to STANDARD running for all 28 in 7 batches; each
   language's agent loops on `acceptance.py --lang <code> -v` until C1–C6 pass.

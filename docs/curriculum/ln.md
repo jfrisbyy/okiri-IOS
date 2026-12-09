@@ -32,6 +32,14 @@ complementiser *te*, ex. 60-135), `independent-pronouns` (*yango*), `reference-t
 its fade), and four rows now marked recognition only (§12). Prerequisite added:
 `respectful-address` → `everyday-transactions`. Can-do ids added to five rows.
 
+**Migration (9 Dec 2026, session 8).** Moved to `docs/languages/STANDARD.md`: this map gains
+"Judgement calls to verify" (the owner rows of the review log) and "Completeness checklist" (the
+```` ```coverage ```` block, from the notes' old completeness table). The notes are now
+`docs/curriculum/notes/ln.md` (one entry per concept, five fields), with the pronunciation notes in
+`docs/curriculum/phonology/ln.md` and the frequency plan in `docs/curriculum/frequency/ln.md`. No
+concept was added, renamed, removed, re-levelled or re-described; the coverage notes and their
+tags are listed in the review file's "Post-review changes (migration)".
+
 **What this is.** For each CEFR level: what a learner can do (with Kinshasa settings), the
 concepts that level needs, and for each concept its id, category, description,
 prerequisites and source. Then the vocabulary targets, the pronunciation inventory for the
@@ -70,6 +78,7 @@ graph, and the Implementation list.
 | §12 | Proving content and grading notes specific to this map | 2 min |
 | §13 | Validation of the graph | 1 min |
 | §14 | Sources | reference |
+| Late | Judgement calls to verify; Completeness checklist (coverage block) | reference |
 | Last | Implementation list | reference |
 
 ---
@@ -1091,6 +1100,140 @@ teaching card)
 - `docs/redesign-pass3-notes.md`: the decisions of 8 December 2026;
 - `ios/Okiri/Models/ConceptTaxonomy.swift` and `Models.swift` (`GapCategory`,
   `CEFRLevel`).
+
+---
+
+## Judgement calls to verify
+
+Owner decisions and unverified points carried from the reviews (`docs/curriculum/reviews/ln.md`,
+disagreement log rows with status `owner`). Each needs the owner, engine work or a source not
+read so far; none blocks the curriculum gate.
+
+| Log | Judgement call | What would settle it |
+|---|---|---|
+| L6 | Tone chain: `two-level-tones` gates 40 concepts through `subjunctive-hortative` and `question-intonation`. Tone-audio items as a release gate for ln A2, or relax those edges | Owner decision |
+| L3 | Whether `subjunctive-hortative` becomes a prerequisite of `ability-and-obligation` | Follows L6 |
+| L7 | The shipped vocabulary order needs a true radio-free ranking | Rebuild from full per-source counts without the radio, or re-transcribe the CSRC radio with Omnilingual ASR after measuring its WER |
+| L9 | Whether `oral-storytelling-conventions` and `dual-grammar-control` stay counted for level-up before any native judgement exists | Owner decision |
+| L10 | *lobí*/*lelo* as the yesterday-tomorrow and today words; the ɛ/ɔ harmony variants of -el-, -is-, -ol- [I] | Meeuwis 2020 (about €150) or a dictionary read at the source |
+| L11 | *yango* "that is why" links and the *te*/*ete* split [I, APiCS where read] | Meeuwis 2020 |
+| L12 | Whether the MMS model's NonCommercial licence binds its transcripts | Legal view, only if the v2 radio ranks are wanted commercially |
+| L13 | The bundle's `recognitionOnlyIds` must carry the 15 ids of §12 item 1; FE-21 must exempt `past-distinctions`, `formal-morphology-recognition`, `unmarked-verb-form` | Engine and owner |
+| L14 | Audio-choice quick checks, the mediation format (g) and Talk/Text scene cards, without which the concepts listed in the notes are provable on the lesson path only | Engine work |
+| L15 | The yes words, the tag *té?* and answers to negative questions (`yes-no-answers-and-tags`) [I] | Attested exchanges (FSI dialogues, captions) |
+| L16 | The finer pasts (`past-distinctions`) and tone in connected speech | Meeuwis 1995 and Meeuwis 2020 ch. 2 |
+| L17 | Whether the ElevenLabs Lingala voice produces the subjunctive's high prefix | A TTS tone check; caption audio only until then |
+| L18 | `docs/curriculum/README.md` still says this map fails `validate.py` | The README's owner corrects it |
+| L20 | No native review; idiom, proverb, slang, collocation and false-friend items wait for the attestation gate (§12 item 2) | Engine work; owner policy on native review |
+| L21 | No corpus has conversation; market and kin vocabulary ranks are placeholders | Okiri captions |
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built at the migration (9 December
+2026) from the completeness table that was in the notes (checklist G1–G30, P1–P6, V1–V4,
+R1–R4, S1–S3) and this map. One row per universal domain of STANDARD §3.3; `shared:` rows for
+the shared ids of `can-do.md` §2 that this map realises under a Lingala-specific id or leaves
+out; `specific` rows for the Lingala concepts no domain or shared id covers. Notes that make a
+claim about Lingala carry a tag or *(judgement)*; untagged structural notes restate this map.
+
+```coverage
+g-nominal-classification | noun-classes-and-plurals, noun-derivation-and-class-shifts | Noun classes marked by singular/plural prefix pairs; no grammatical gender; concord light in Kinshasa, full in the formal register (APiCS F22, F23, F25 [V-doc])
+g-determiners-definiteness | no-articles-specific-reference | No articles; definiteness and specificity from context, demonstratives and word order
+g-number | noun-classes-and-plurals, supplementary-ba-plural, associative-plural-ba | Plural by prefix swap; supplementary ba- on loans and kin; associative ba- + name
+g-personal-reference | subject-markers, independent-pronouns | Pro-drop through the subject prefix, animate/inanimate split in the third person; free pronouns for emphasis; no polite pronoun
+g-present-nonpast | present-perfect-i, progressive-be-ko, habitual-aka, aspect-choice-present | No single present: the -í form (states), the progressive and habitual -aka share it
+g-core-irregular-verbs | copula-to-be, having-and-there-is, common-verbs | Verb morphology is regular [I]; the core verbs are "be" with its short forms, "have" as "be with", and the high-frequency verbs of common-verbs
+g-copula-existential | copula-to-be, having-and-there-is | One "be" for identity, description and location; existence with no dummy subject
+g-possession | connective-ya, possessive-na-pronoun, having-and-there-is | ya for nouns, na + pronoun for pronoun possessors, "have" = "be with"
+g-negation-basic | negation-te, yes-no-answers-and-tags | Clause-final té after the object; short answers and tags
+g-questions-basic | questions-lingala, yes-no-answers-and-tags | Yes/no by intonation alone (pronunciation side: question-intonation); question words in place or fronted
+g-modification-basic | adjectives-after-noun, quality-words, degree-words | Few true adjectives, after the noun; many qualities are verbs or ya phrases
+g-space-basic | preposition-na, locative-relational-nouns | One general preposition na; place by relational nouns + ya; direction in the motion verb
+g-modality-basic | likes-wants-needs, ability-and-obligation | "Want" at A1 in likes-wants-needs; "can", "must" and permission at A2
+g-future-near | future-ko, imminence-and-volition | -ko- future from A1; imminence ("about to") at B1
+g-past-core | past-aki, present-perfect-i, past-progressive | General past -ákí against the -í present result
+g-past-aspect | past-progressive, habitual-aka, past-distinctions, narrative-aspect-control | Past progressive and habitual contrasts; finer pasts B2 recognition
+g-future-simple | future-ko, unmarked-verb-form | One future marker -ko- (same as the near future); the unmarked form's future reading at B2
+g-object-reference | objects-after-the-verb, independent-pronouns | No object prefixes in Kinshasa (APiCS F17 [V-doc]); objects are free pronouns after the verb
+g-reflexive-middle | reflexive-mi, agentless-neuter | Reflexive mí-; middle/neuter extension at B1
+g-imperative | imperative-lingala, prohibitive, subjunctive-hortative | Bare imperative, infinitive + té prohibitive, subjunctive for "let's" and polite commands
+g-comparison | comparison-surpass, superlative-and-equality | Comparison with a "surpass" verb; superlative and equality patterns
+g-adverbs | degree-words, duration-frequency-and-since | No adverb-forming morphology [I]; adverbial meanings by separate words, degree words after the adjective or verb
+g-time-relations | duration-frequency-and-since, progressive-be-ko, present-perfect-i | Since, for, ago, frequency; in progress by the progressive; "just done" by the -í form
+g-deixis | demonstratives-lingala | Two-way demonstratives after the noun, before it for contrast
+g-quantity | quantifiers-and-distributives, numbers-time | All, many, few, other, each; numerals after the noun; distributives
+g-relative-basic | relative-clauses-lingala | Relatives after the noun, introduced by the demonstrative form or nothing
+g-necessity-obligation | ability-and-obligation | "Must" and necessity frames (judgement, owner item)
+g-word-order-clauses | adjectives-after-noun, negation-te, relative-clauses-lingala, focus-nde, topic-fronting | SVO in main and subordinate clauses, modifiers after the noun, negator clause-final; departures by focus and fronting
+g-case-system | n/a | No case morphology on nouns (no case, no gender: notes old §1 G2; APiCS [V-doc map]); relations by word order, na, ya and relational nouns; pronoun forms are in g-personal-reference
+g-conditional-hypothesis | if-clauses, counterfactual-conditions | sókí "if" attested [V-doc map, WAXAL count]; hypothetical forms open
+g-mood-intro | subjunctive-hortative | The subjunctive, marked by a high tone on the subject prefix (APiCS ex. 60-173 [V])
+g-anteriority-past | past-distinctions, narrating-with-tense-shifts | late: the past before the past is among the finer pasts of Meeuwis 1995 (not read), held at B2 as recognition (map §0 weakness 3); at B1 sequence is carried by -ákí with time words and sequencing-a-story
+g-pronoun-system-extended | possessive-na-pronoun, demonstratives-lingala, questions-lingala, reference-tracking-yango | Stand-alone "mine" with ya + pronoun, demonstrative pronouns, question pronouns, yango as the discourse pronoun
+g-relative-extended | relative-clauses-lingala, advanced-relative-clauses | The A2 relative already has the resumptive na + pronoun for instruments; place, time, headless and nested relatives at B2
+g-nonfinite-basic | infinitive-ko, aspectual-auxiliaries, infinitives-as-nouns | The infinitive after want, go and auxiliaries from A1; no gerund
+g-reported-speech-basic | that-clauses-and-reported-speech | Complementiser te/ete; no backshift
+g-negation-extended | indefinites-and-negation, prohibitive | Not yet (nanu … té), nobody, nothing; never and no longer are judgement (owner item)
+g-passive | passive-am, agentless-neuter, impersonal-they | Passive extension, neuter extension, impersonal "they"
+g-counterfactual-past | counterfactual-conditions | Unreal conditions (forms judgement)
+g-mood-full | subjunctive-hortative, time-and-purpose-clauses, modality-nuance | One irrealis mood, the subjunctive; its triggers ("so that", "want someone to") and nuance; no past subjunctive is claimed [I]
+g-reported-speech-full | reported-questions-and-commands | sókí for "whether"; commands with the subjunctive
+g-future-anteriority | time-and-purpose-clauses, present-perfect-i | No future-perfect form in the sources read [I]; anteriority in the future by "when/after" clauses and the -í form's completed reading [I]
+g-causative | causative-is | Causative extension -is-
+g-information-structure | focus-nde, additive-focus-pe, verb-doubling-focus, clefts-and-highlighters, topic-fronting, information-structure-control | ndé highlighter, additive pé, verb doubling, clefts and fronting
+g-nonfinite-advanced | infinitives-as-nouns, clause-chaining | No participles [I]; the infinitive as a noun and chained clauses
+g-indefinites | indefinites-and-negation, quantifiers-and-distributives | Indefinite pronouns and determiners with and without negation
+g-literary-forms | formal-morphology-recognition, archaic-and-religious-lexicon | No separate literary tenses [I]; the written formal register (full concord, -ko- present) and the older missionary print are what reading meets
+g-sequence-of-tenses | narrating-with-tense-shifts, narrative-aspect-control | No backshift (old notes §1 G20); tense and aspect choice across clauses in narrative
+g-formal-syntax | formal-register, formal-concord-production, headline-and-announcement-style | Formal and written Lingala: fuller concord, formal connectors, headline style
+g-aspectual-periphrases | progressive-be-ko, past-progressive, aspectual-auxiliaries | "Be" + infinitive and the aspectual auxiliaries (finish, start, still)
+g-nominal-style | noun-derivation-and-class-shifts, academic-and-administrative-lingala, headline-and-announcement-style | Nominalisation by class shift; administrative and headline style
+p-segmental-inventory | vowels-and-open-syllables, prenasalised-consonants, open-and-close-e-o, french-sounds-in-loanwords | Five vowels, no nasal vowels or schwa; prenasalised stops; seven vowels recognised
+p-sound-spelling | alphabet-and-spelling-aloud, spoken-vs-written-lingala | One letter one sound except digraphs; unmarked tone; spelling variants
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet; letter names commonly French [I]
+p-prosody-word | two-level-tones, lexical-tone-pairs, grammatical-tone | Two-level lexical and grammatical tone, no stress accent
+p-intonation | question-intonation, emphatic-prosody, expressive-intonation, prosody-for-precision | Yes/no questions by intonation alone (APiCS F103 [V])
+p-connected-speech | spoken-contractions, tone-in-connected-speech, spoken-reductions | Contracted copula, progressive and connectors dominate speech (WAXAL counts [V-doc map])
+p-varieties | variety-pronunciation, french-accented-lingala, social-meaning-of-variation | North-western, Brazzaville, formal and French-accented pronunciations
+r-address-system | greetings-politeness, respectful-address, vocatives-clicks-and-interjections | No T/V pronouns (APiCS F18 [V-doc]); respect by kin titles, greetings and vocatives
+r-spoken-vs-written | spoken-contractions, informal-messages, spoken-vs-written-lingala | Contracted forms in speech, fuller forms in print
+r-register-levels | formal-register, broadcast-and-church-register, kinshasa-street-register, register-switching | Formal (news, church, print) against Kinshasa street register
+r-informal-and-youth | kinshasa-street-register, kinshasa-slang-lexicon, youth-language-awareness, strong-language-awareness | Street register, slang, Indoubil and successors (recognition)
+v-variety-and-borrowing | french-in-lingala-awareness, french-nouns-in-lingala, french-verbs-in-lingala, lingala-varieties-lexicon | French insertion as normal Kinshasa speech; variety lexicon
+v-confusable-verbs | likes-wants-needs, experiencer-constructions, false-friends | One verb for like and want; experiencer "like/hurt" patterns; French false friends
+v-institutional-lexicon | housing-and-admin-vocab, academic-and-administrative-lingala, institutional-and-diplomatic-register | Offices and forms mostly in French in a Lingala frame
+shared:academic-lexicon | academic-and-administrative-lingala | Lingala-specific id with the same target
+shared:common-adjectives | quality-words | Few true adjectives; qualities as verbs and ya phrases
+shared:days-months-seasons | days-and-time-words | Days, parts of the day and time words; seasons in weather-nature-vocab
+shared:directions-vocab | travel-directions-vocab | Directions and travel in one concept
+shared:everyday-admin-vocab | housing-and-admin-vocab | Housing and admin in one concept
+shared:housing-vocab | housing-and-admin-vocab | Housing and admin in one concept
+shared:idiomatic-fluency | proverbs-in-use, wordplay-and-humour, respect-and-indirectness | Idiomatic fluency is carried by proverbs, humour and indirectness (judgement)
+shared:idioms | everyday-idioms | At B2, not B1: idioms need attestation (map §12)
+shared:irony-and-understatement | wordplay-and-humour, respect-and-indirectness, expressive-intonation | Irony and understatement through humour, indirectness and intonation (judgement)
+shared:leisure-sports-vocab | leisure-music-sport-vocab | Music and dance added to the leisure field
+shared:likes-and-dislikes | likes-wants-needs | One verb for like and want; love and need with it
+shared:literary-and-journalistic-register | broadcast-and-church-register, political-speech-register | The written and broadcast formal registers of Lingala
+shared:nature-and-animals-vocab | weather-nature-vocab | Weather and nature in one concept
+shared:online-transactions | mobile-money-and-online-transactions | Mobile money is the Kinshasa form of online transactions
+shared:places-town-vocab | places-transport-vocab | Town places with transport
+shared:professional-writing-register | n/a | Professional writing in Kinshasa is done in French; formal written Lingala is taught in formal-concord-production and institutional-and-diplomatic-register (judgement, old notes §1 V1)
+shared:proverbs-and-references | proverbs-recognition, proverbs-in-use | Proverbs as a graded category, attested only
+shared:rare-and-literary-lexicon | archaic-and-religious-lexicon | Older missionary and Bible vocabulary
+shared:regional-accents | variety-pronunciation | Brazzaville, north-western and formal pronunciations
+shared:shopping-money-vocab | market-money-vocab | The market is the setting
+shared:storytelling-and-anecdote | oral-storytelling-conventions | Oral narrative conventions
+shared:technology-internet-vocab | technology-phone-vocab | Phones are the main device
+shared:travel-transport-vocab | travel-directions-vocab | Directions and travel in one concept
+shared:weather-vocab | weather-nature-vocab | Weather and nature in one concept
+specific | applicative-el, reciprocal-an, reversive-ol, combined-extensions, extension-stacking, lexicalised-extensions | The verb-extension system (applicative, reciprocal, reversive, their combinations and lexicalised forms); causative and passive are in their domains
+specific | inclusory-conjunction, iconic-reduplication, ideophones-and-expressive-words, ordinals-and-dates | "We with Marie" for "Marie and I", reduplication, ideophones, ordinals with ya and French dates
+specific | bargaining, music-and-lyrics-vocab, church-and-religion-vocab, news-and-public-life-vocab, figurative-language-of-songs, public-speaking-and-ceremony, respect-and-indirectness | Kinshasa settings and genres: the market, rumba and gospel, church, public life, ceremony speech, indirectness
+specific | following-news-broadcasts, call-in-and-talk-show-talk, media-commentary, writing-for-broadcast | Media Lingala: news, call-ins, commentary, broadcast writing
+specific | code-switching-norms, code-switching-in-practice, code-switching-as-strategy, code-switching-native-control, french-to-lingala-mediation, mediating-between-varieties, dual-grammar-control | French in Lingala and the two grammars (street and formal): switching norms, mediation between French, varieties and registers
+```
 
 ---
 

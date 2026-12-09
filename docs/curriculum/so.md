@@ -614,6 +614,10 @@ on lemmas after suffix stripping and normalisation, then checked by hand for the
 
 ## Pronunciation inventory notes (for the pronunciation card)
 
+The full pronunciation and phoneme notes (IPA tables, sound and spelling, prosody, connected
+speech, varieties, one entry per pronunciation concept, speech technology) are in
+`docs/curriculum/phonology/so.md`; the frequency plan is `docs/curriculum/frequency/so.md`.
+
 - **Vowels:** five vowel qualities, each short or long; length is written double and is
   contrastive [I]. Each vowel also has a front and a back variant that harmonise across the
   word [V, secondary]; harmony is not written and is not scored (`vowel-harmony-so`).

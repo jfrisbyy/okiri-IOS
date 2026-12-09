@@ -55,6 +55,18 @@ native speaker checked any of it.
   `verb-noun-collocations`).
 - **Recognition-only list:** `rare-and-literary-lexicon` added (vocabulary; no exemption needed).
 
+**Migration to `docs/languages/STANDARD.md` (9 Dec 2026, session 8).** The interim notes were
+split into the standard's five files: this map gained the `## Completeness checklist` coverage
+block (before the implementation list), built from the interim notes' completeness table; the
+notes (`notes/zu.md`) now hold one five-field entry per concept; pronunciation moved to
+`phonology/zu.md` and the frequency plan to `frequency/zu.md`; the review file follows §2.6.
+- **Added:** `confusable-verbs-zu` (B1 vocabulary), because the checklist domain
+  `v-confusable-verbs` had no concept. Counts: B1 45 (vocabulary 8); 216 concepts, 198 counted
+  for level-up. No id renamed, deleted or re-levelled.
+- **Judgement calls 13–28** added below for the owner rows of `reviews/zu.md`.
+- The reviewers did not see these changes; they are listed in `reviews/zu.md`, "Post-review
+  changes (migration)". AI-only; no native speaker checked any of it.
+
 **Launch level.** Written for **full launch level** (no beta label, content as immersive as French
 or Spanish), the level the owner asked about on 8 December 2026. Whether isiZulu launches at that
 level is an owner decision; `docs/languages/zu.md` gives the evidence and the gaps.
@@ -169,12 +181,12 @@ The South African school curricula (CAPS FAL and SAL) are the nearest graded des
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 23 | 26 | 20 | 8 | 2 | 3 | 82 |
-| Vocabulary | 15 | 9 | 7 | 6 | 4 | 2 | 43 |
+| Vocabulary | 15 | 9 | 8 | 6 | 4 | 2 | 44 |
 | Pronunciation | 7 | 4 | 2 | 2 | 1 | 2 | 18 |
 | Phrasing | 5 | 5 | 11 | 10 | 9 | 7 | 47 |
 | Register | 3 | 4 | 4 | 4 | 7 | 3 | 25 |
-| **All concepts** | 53 | 48 | 44 | 30 | 23 | 17 | 215 |
-| **Counted for level-up** (excluding pronunciation, D8) | 46 | 44 | 42 | 28 | 22 | 15 | 197 |
+| **All concepts** | 53 | 48 | 45 | 30 | 23 | 17 | 216 |
+| **Counted for level-up** (excluding pronunciation, D8) | 46 | 44 | 43 | 28 | 22 | 15 | 198 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -182,7 +194,7 @@ The South African school curricula (CAPS FAL and SAL) are the nearest graded des
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,000+ | ~10,000+ |
 | **Feed media the learner can follow** | Learner-directed isiZulu (Zulu Lessons with Thando, Zamani Zulu), children's songs, slow family vlogs | Vlogs, cooking, simple interviews, gospel and slow songs with lyrics | Ukhozi FM TV talk, SABC Izindaba read clearly, simple drama | TV news, Mzansi Magic dramas, podcasts, sport talk | Sketch comedy (MDM Sketch Comedy), maskandi lyrics, talk radio | Anything: izibongo, rural speech, parliament, wordplay-heavy comedy |
 
-**Total:** 215 concepts (197 before the 9 December revision). Grammar is front-loaded, as in the Swahili and Somali maps:
+**Total:** 216 concepts (197 before the 9 December revision; 215 after the resolver; 216 after the STANDARD.md migration added `confusable-verbs-zu`). Grammar is front-loaded, as in the Swahili and Somali maps:
 - **A1–B1** carry the noun classes and agreement, the concords, the main tenses and moods, the
   extensions, possessives, locatives, relatives and the participial.
 - **B2 and up** lean on register, news style, culture and phrasing *(judgement)*.
@@ -358,9 +370,9 @@ are among the attested FLEURS forms [V-att: FLEURS]. The subjunctive is A2 throu
 
 **Can do:** `cando.b1.*` in `can-do.md` §1.
 
-**Concepts (44)**
+**Concepts (45)**
 - Grammar (20): `participial-mood-zu`, `relative-clauses-zu`, `past-continuous-be`, `conditional-uma-ngabe`, `causative-is`, `reciprocal-an`, `stative-ek`, `reported-speech-zu`, `aspect-sa-se`, `copulative-tenses-zu`, `purpose-and-result-zu`, `superlative-zu`, `negative-relative-and-participial`, `compound-tenses-intro-zu`, `auxiliary-deficient-verbs-zu`, `subject-inversion-and-topic-zu`, `reduplication-zu`, `diminutive-and-feminine-suffixes-zu`, `discourse-particles-zu`, `exclusive-ka-not-yet`
-- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `ideophones-zu`, `verb-extension-families`
+- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `ideophones-zu`, `verb-extension-families`, `confusable-verbs-zu`
 - Pronunciation (2): `tone-pairs-recognition`, `connected-speech-zu`
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`
 - Register (4): `formal-register`, `hlonipha-respect-basics`, `social-formulas-zu`, `euphemisms-and-taboo-topics-zu`
@@ -394,6 +406,7 @@ are among the attested FLEURS forms [V-att: FLEURS]. The subjunctive is A2 throu
 | `false-friends` | vocabulary | Pairs that mislead per native language (contents keyed by native language; English loans whose meaning shifted in isiZulu) | — | — | [I] |
 | `ideophones-zu` | vocabulary | Sound-symbolic words used with -thi (to go thi + ideophone) for vivid manner, silence, suddenness and colour; frequent in storytelling and radio | *cwaka* 'silent' [I] (verify) | `reported-speech-zu` | PM98 [I] |
 | `verb-extension-families` | vocabulary | Guessing related words from one stem through its extensions and noun derivations (-sebenza, -sebenzisa, umsebenzi, isisebenzi) | *ukusebenzisa* [V-att: FLEURS] | `causative-is`, `applicative-el`, `passive-w` | PM98 [I] |
+| `confusable-verbs-zu` | vocabulary | Verb pairs learners confuse: -azi (know) against -qonda (understand); -zwa (hear, feel, understand a language) against -lalela (listen); -bona (see) against -buka (look at, watch); -letha (bring) against -thatha (take) and -yisa (take to); -hamba, -suka and -shiya for leave; -funda (learn, read) against -fundisa (teach) | *-azi*, *-qonda*, *-zwa*, *-letha*, *-thatha* (stems, labels) [I] | `common-verbs`, `verb-extension-families` | [I] (added 9 Dec 2026 in the STANDARD.md migration) |
 | `tone-pairs-recognition` | pronunciation | Hearing the common minimal pairs that differ only in tone, and the tone of subject concords that separates you and he/she forms; high-tone shift and depressor consonants make the same word sound different in context | — | `tone-awareness-zu` | PM98 [I] (verify the pairs with audio) |
 | `connected-speech-zu` | pronunciation | Vowel elision and coalescence across morphemes and words, and the dropped -ya- and initial vowels of fast speech | — | `penultimate-stress-zu` | [I] |
 | `spoken-fillers` | phrasing | Fillers and discourse words of real speech (manje, nje, phela, angithi, so) from the caption corpus | *nje*, *manje* [V-att: FLEURS] | — | Caption corpus (planned) |
@@ -778,6 +791,90 @@ Notes on concepts, not new concepts, keyed by id.
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built on 9 December 2026 (migration)
+from the interim notes' completeness table (`notes/zu.md` §1 before the migration: G1–G30, P1–P6,
+V1–V4, R1–R4, S1–S3) and this map. Every domain of STANDARD §3.3 has a row; all 103 shared ids
+are in the map, so no `shared:` row is needed; the `specific` rows hold the isiZulu concepts that
+no domain and no shared id covers. One domain is `n/a` (`g-case-system`). No row needs `late:`.
+`v-confusable-verbs` had no concept, so `confusable-verbs-zu` was added (B1). Notes in the
+block are [I] unless tagged.
+
+```coverage
+g-nominal-classification | noun-classes-intro-zu, noun-classes-full-zu, class-agreement-zu | Noun classes (about fifteen, paired singular/plural) drive all agreement; no gender
+g-determiners-definiteness | augment-and-vocative-zu, demonstratives-zu, subject-inversion-and-topic-zu | No articles; the initial vowel (augment), demonstratives and object-concord doubling carry some definiteness and specificity [I]
+g-number | noun-classes-intro-zu, noun-classes-full-zu, numbers-with-nouns-zu | Number is the singular/plural class prefix pair; numerals agree with the noun
+g-personal-reference | personal-pronouns-zu, subject-concords-zu, class-pronouns-zu | Pro-drop through obligatory subject concords; absolute pronouns for emphasis
+g-present-nonpast | present-tense-ya-long-form | Long (disjoint, -ya-) and short (conjoint) present
+g-core-irregular-verbs | common-verbs, copulative-ngu-yi, having-na | No irregular conjugation classes; be and have are copulative and na- constructions; monosyllabic and vowel-initial roots (-dla, -za, -azi, -enza) are the irregular-behaving set inside common-verbs [I]
+g-copula-existential | copulative-ngu-yi, descriptive-copulative-zu, existential-kukhona-akukho, copulative-tenses-zu | Identifying ngu-/yi-, descriptive and se- locative copulatives, kukhona/akukho
+g-possession | possessive-pronouns-zu, possessive-concord-of, having-na | Possessive concords agree with the possessed noun; have = be-with (na-)
+g-negation-basic | negation-present-a-i | a- ... -i present negative
+g-questions-basic | yes-no-questions-zu, question-words-zu | Intonation and tags na, yini, angithi; enclitic -ni, -phi
+g-modification-basic | adjectives-concord-intro, relative-stems-zu, descriptive-copulative-zu | Adjective stems with the adjective concord, relative stems with the relative concord; both follow the noun
+g-space-basic | locative-e-ini, locative-ku-people, locative-adverbs-kwa-zu | Locatives e-...-ini, o-, ku-/kwa-; one locative for at, in, to and from
+g-modality-basic | infinitive-uku, potential-nga, obligation-kufanele | Want and like + uku- at A1; potential -nga- (can, may) at A2
+g-future-near | future-zo | -zo- general and near future
+g-past-core | recent-past-ile, remote-past-a | Recent past -ile/-e and remote past -a-
+g-past-aspect | past-continuous-be, aspect-sa-se, compound-tenses-intro-zu | Past continuous and past states with be-; persistive -sa-, exclusive se-
+g-future-simple | future-zo, remote-future-yo | No separate near future: -zo- is the general future; remote -yo- at B2
+g-object-reference | object-concord-chunks, object-concords-zu | Object concords before the verb stem, chunks at A1
+g-reflexive-middle | reflexive-zi, stative-ek | Reflexive -zi-; the neuter/stative extension -ek- carries the middle
+g-imperative | imperative-zu, prohibitions-musa-zu | Bare stem and -ni; musa and the negative subjunctive for don't
+g-comparison | comparison-kuno, similarity-njenga-zu, superlative-zu | kuna-/kune-/kuno-, -dlula; njenga- for equality
+g-adverbs | instrumental-nga-zu, duration-and-frequency-zu | Manner adverbs with ka- and ngoku-; frequency with njalo, ka- + numeral
+g-time-relations | duration-and-frequency-zu, time-clauses-uma-lapho, aspect-sa-se, exclusive-ka-not-yet | kusukela, kuze kube; still, already and not yet by verb aspect markers
+g-deixis | demonstratives-zu | Three positions of demonstratives agreeing by class
+g-quantity | quantifiers-onke-nye, numerals-above-five-and-ordinals-zu, numbers-with-nouns-zu | -onke, -nye, -phi; numerals above five are nouns
+g-relative-basic | relative-stems-zu, relative-clauses-zu | Relative concord met with relative stems at A2; verbal relative clauses at B1
+g-necessity-obligation | obligation-kufanele | kufanele, kumele, kumelwe + subjunctive or uku-
+g-word-order-clauses | present-tense-ya-long-form, subject-inversion-and-topic-zu | SVO with head-marking concords; conjoint/disjoint verb forms and subject inversion with ku- mark information structure; subordinate clauses keep SVO in the participial, subjunctive or relative form
+g-case-system | n/a | No case morphology on nouns: relations are marked by subject and object concords, locatives (e-...-ini, ku-) and the prefixes na- and nga-, covered in g-space-basic, g-possession and specific rows
+g-conditional-hypothesis | conditional-uma-ngabe | uma / uma ngabe + participial; ukube ... ngabe for the unreal
+g-mood-intro | subjunctive-zu, participial-mood-zu | Subjunctive -e at A2 (ukuze, masi-); participial named at B1
+g-anteriority-past | compound-tenses-intro-zu | Compound forms with be- + a perfect for had done
+g-pronoun-system-extended | class-pronouns-zu, possessive-pronouns-zu, demonstratives-zu, question-words-zu | Absolute class pronouns, possessive stems, second-position demonstratives for anaphora
+g-relative-extended | relative-clauses-zu, oblique-and-possessive-relatives-zu, negative-relative-and-participial | Object, locative and whose relatives with resumptive concords at B2
+g-nonfinite-basic | infinitive-uku, participial-mood-zu, auxiliary-deficient-verbs-zu | Infinitive class 15 nouns; deficient verbs + participial or subjunctive complements
+g-reported-speech-basic | reported-speech-zu | -thi as quotative, ukuthi as complementiser
+g-negation-extended | negative-indefinites-zu, negative-past-and-future, negative-relative-and-participial, negative-moods-full | Augmentless noun after a negative, lutho, neze; -zange, -kaze; negative moods
+g-passive | passive-w, passive-agent-ngu | Passive -w- at A2 (frequent in news); agent with ngu- at B2
+g-counterfactual-past | conditional-uma-ngabe, fine-mood-and-aspect-choice-zu | ukube ... ngabe + compound past already at B1; fine choice at C2
+g-mood-full | negative-moods-full, participial-mood-zu, fine-mood-and-aspect-choice-zu | Negative subjunctive, potential and infinitive; mood choice at C2
+g-reported-speech-full | reported-speech-zu, relaying-detailed-arguments | Reported questions with ukuthi and the quotative; no tense shift rule [I]
+g-future-anteriority | compound-tenses-intro-zu, remote-future-yo | Compound forms (will have done) recognised from B1; remote future at B2
+g-causative | causative-is | Causative extension -is-
+g-information-structure | subject-inversion-and-topic-zu, emphasis-and-clefts-zu, headline-syntax-zu | Inversion and object-concord doubling at B1; clefts with ngu-/yi- + relative at C1
+g-nonfinite-advanced | participial-mood-zu, auxiliary-deficient-verbs-zu, narrative-consecutive-zu | The participial does the work of participles; consecutive chains in narrative
+g-indefinites | negative-indefinites-zu, quantifiers-onke-nye | -nye (some, other), -onke; negative indefinites
+g-literary-forms | archaic-and-literary-forms-zu, izibongo-and-poetic-language, narrative-consecutive-zu | Older disjunctive spellings, Bible-era forms and praise-poetry forms, recognition only
+g-sequence-of-tenses | compound-tenses-intro-zu, narrative-consecutive-zu, fine-mood-and-aspect-choice-zu | No tense-agreement rule; relative time is carried by compound tenses, participial complements and the consecutive [I]
+g-formal-syntax | headline-syntax-zu, emphasis-and-clefts-zu, professional-writing-register | News and formal written syntax
+g-aspectual-periphrases | auxiliary-deficient-verbs-zu, aspect-sa-se, compound-tenses-intro-zu | Deficient verbs (-vame, -hlale, -phinde, -kaze) carry habitual and phase meanings
+g-nominal-style | word-building, headline-syntax-zu, academic-lexicon | Deverbative nouns and nominal headline style
+p-segmental-inventory | five-vowels-zu, clicks-c-q-x, lateral-fricatives-hl-dl, aspiration-p-ph-t-th-k-kh, implosive-b-vs-bh, click-variants-zu, syllabic-nasals-and-prenasalised-zu | Clicks, laterals, aspiration and the implosive/depressor contrast
+p-sound-spelling | alphabet-and-spelling-aloud, word-division-and-spelling-zu | Near-phonemic Latin spelling; conjunctive word division
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet; no script track
+p-prosody-word | penultimate-stress-zu, tone-awareness-zu, tone-pairs-recognition | Penultimate stress and length at A1; unwritten tone, listening only (D8)
+p-intonation | question-intonation, intonation-for-meaning-zu, expressive-intonation, prosody-for-precision | Question contour is a working hypothesis (map call 7)
+p-connected-speech | connected-speech-zu | Vowel coalescence and elision; written coalescence is also grammar
+p-varieties | kzn-and-gauteng-accent-recognition, regional-accents | KZN and Gauteng at B2; Northern Ndebele recognised as a related language at C2
+r-address-system | greetings-politeness, kin-and-respect-address-zu, respect-plural-address, hlonipha-respect-basics | No T/V pronoun; kin-term address and the plural of respect
+r-spoken-vs-written | standard-and-urban-zulu-awareness, informal-messages, formal-register | Standard written isiZulu against urban mixed speech and chat
+r-register-levels | english-code-switching-zu, formal-register, professional-writing-register, register-switching | Formal isiZulu, urban mixed speech and when each fits
+r-informal-and-youth | urban-zulu-iscamtho-recognition, youth-slang-recognition-zu, strong-language-awareness | Iscamtho and youth slang, recognition only
+v-variety-and-borrowing | loanword-adaptation-zu, english-code-switching-zu, code-switching-awareness-zu | English and Afrikaans loans take class prefixes; code-switching taught as usage
+v-confusable-verbs | confusable-verbs-zu, verb-extension-families | confusable-verbs-zu added in the STANDARD.md migration (9 Dec 2026)
+v-institutional-lexicon | everyday-admin-vocab, traditional-authority-register, institutional-and-diplomatic-register | Home Affairs and municipal language at B1; traditional authority at B2
+specific | applicative-el, reciprocal-an, extension-stacking, reversive-and-other-extensions-zu | Verb extensions with no checklist domain (the causative and passive have their own domains); interim checklist G22
+specific | conjunctions-na-futhi-kodwa, purpose-and-result-zu, concessive-clauses-zu, discourse-particles-zu | Coordination, adverbial clauses and discourse particles; interim checklist G17, G18, G27
+specific | reduplication-zu, diminutive-and-feminine-suffixes-zu, ideophones-zu | Word formation and sound symbolism; interim checklist G26
+specific | social-formulas-zu, euphemisms-and-taboo-topics-zu, hlonipha-avoidance-recognition, clan-names-izithakazelo, ceremony-and-custom-vocab-zu | Respect, taboo, praise names and custom; interim checklist R1, R4, V4
+```
+
+---
+
 ## Implementation list
 
 One fenced `concepts` block per level, in the seven-field format of `can-do.md` §4:
@@ -896,7 +993,7 @@ english-code-switching-zu | English inside isiZulu | register | A2 | standard-an
 respect-plural-address | The plural of respect | register | A2 | kin-and-respect-address-zu | cando.a2.interaction | Addressing an elder or stranger with plural forms (sanibonani, ninjani) and the third person; what it signals
 ```
 
-### B1 (44 concepts)
+### B1 (45 concepts)
 
 ```concepts
 participial-mood-zu | The participial (situative) mood | grammar | B1 | time-clauses-uma-lapho | cando.b1.grammar | Participial forms (subject concords e-, be-, si- and so on) after uma, lapho, njengoba and in while-clauses: I saw him walking
@@ -926,6 +1023,7 @@ everyday-admin-vocab | Everyday admin | vocabulary | B1 | - | cando.b1.vocabular
 false-friends | False friends | vocabulary | B1 | - | cando.b1.vocabulary | Pairs that mislead per native language (contents keyed by native language; English loans whose meaning shifted in isiZulu)
 ideophones-zu | Ideophones: izenzukuthi | vocabulary | B1 | reported-speech-zu | cando.b1.vocabulary, cando.b1.listening | Sound-symbolic words used with -thi (to go thi + ideophone) for vivid manner, silence, suddenness and colour; frequent in storytelling and radio
 verb-extension-families | Verb families from one stem | vocabulary | B1 | causative-is, applicative-el, passive-w | cando.b1.vocabulary | Guessing related words from one stem through its extensions and noun derivations (-sebenza, -sebenzisa, umsebenzi, isisebenzi)
+confusable-verbs-zu | Verbs learners confuse | vocabulary | B1 | common-verbs, verb-extension-families | cando.b1.vocabulary | Verb pairs learners confuse: -azi (know) against -qonda (understand); -zwa (hear, feel, understand a language) against -lalela (listen); -bona (see) against -buka (look at, watch); -letha (bring) against -thatha (take) and -yisa (take to); -hamba, -suka and -shiya for leave; -funda (learn, read) against -fundisa (teach)
 tone-pairs-recognition | Tone pairs by ear | pronunciation | B1 | tone-awareness-zu | cando.b1.phonology, cando.b1.listening | Hearing the common minimal pairs that differ only in tone, and the tone of subject concords that separates you and he/she forms; high-tone shift and depressor consonants make the same word sound different in context
 connected-speech-zu | Connected speech | pronunciation | B1 | penultimate-stress-zu | cando.b1.phonology | Vowel elision and coalescence across morphemes and words, and the dropped -ya- and initial vowels of fast speech
 spoken-fillers | Spoken fillers | phrasing | B1 | - | cando.b1.interaction, cando.b1.speaking | Fillers and discourse words of real speech (manje, nje, phela, angithi, so) from the caption corpus

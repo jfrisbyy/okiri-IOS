@@ -647,6 +647,38 @@ In rough order of impact:
 9. **SNK licence.** The corpus is free for research after registration [V]; ask JÚĽŠ for commercial
    terms before using its frequency lists in a product.
 
+Added at the migration to `docs/languages/STANDARD.md` (9 December 2026): every item the interim
+review left open is an `owner` row of the disagreement log in `docs/curriculum/reviews/sk.md`
+(rows 2–5 and 7–14), and is listed here.
+
+10. **`telling-the-time` at A1** (log row 2). Added on review; check against the Slovake.eu A1
+    contents or the Comenius University certificate requirements.
+11. **A2 load** (log row 3). A2 has 53 concepts (50 counted) after the review and the migration.
+    Candidates to move to B1 with a re-level note: `capitals-and-commas`, `names-and-surnames`
+    (oblique forms only), the production part of `stem-alternations-and-mobile-vowels`.
+12. **Per-block mastery specifications** (log row 4). One evidence convention covers every entry;
+    the named productive frame per block is written with the content items (session 6).
+13. **Frequency decisions** (log rows 5 and 8): FrequencyWords as interim primary against the brief's
+    pool-captions-first order; bundle a CC BY-SA rank table or keep ranks server-side; the lemma
+    counting rule for aspect pairs, iteratives, diminutives and feminine job titles; OpenSubtitles
+    provenance (`docs/curriculum/frequency/sk.md`).
+14. **Slovak facts stated [I] by reviewers and resolver** (log row 7): the softness exceptions, the
+    verb endings, the generic numerals, the clitic order and *prijať rozhodnutie*, to be checked in
+    Kráľ, MSJ or a current grammar and the KSSJ or JÚĽŠ *jazyková poradňa*. The inventory, the
+    voicing rules, initial stress, the rhythmic law and the regional features named in
+    Hanulíková and Hamann (2010) were read at the migration (`docs/curriculum/phonology/sk.md`).
+15. **Unread licences** (log row 9): SNK commercial terms (JÚĽŠ SAV), the Stanza Slovak model
+    weights, Leipzig.
+16. **Index** (log row 10): `docs/curriculum/README.md` lists sk at 204 concepts and "none"
+    recognition-only; it should read 229 (60/53/46/29/24/17) with the recognition-only list in this
+    header. Outside this session's files; left to the integrator.
+17. **Category of typing concepts** (log row 11): `typing-slovak-diacritics` is pronunciation here, as
+    pl and hr; `docs/languages/STANDARD.md` does not settle it.
+18. **`vediet-and-poznat` at A2** (log row 13): added at the migration by AI judgement, not seen by
+    the reviewers; check the placement with item 3.
+19. **Recognition-only flag** (log row 12): the `productive == false` list in this header must reach
+    the bundle loader, and the FE-21 exemption applies before these concepts count for level-up.
+
 ---
 
 ## 7. Sources
@@ -671,6 +703,122 @@ In rough order of impact:
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/es.md`, `de.md` (format); `ro.md`, `cs.md`
   (sibling maps of this round); `docs/launch-languages.md` §2–3; `docs/vocabulary-frequency-plan.md`
   §1; `docs/redesign-pass3-notes.md` (launch list, 8 December 2026).
+
+---
+
+## Completeness checklist
+
+The shared standard's checklist (`docs/languages/STANDARD.md` §3), built at the migration of
+9 December 2026 from the completeness table of the interim notes (G1–G30, P1–P6, V1–V4, R1–R4,
+S1–S3) and this map. One row per universal domain of STANDARD §3.3; all 103 shared ids of
+`can-do.md` §2 are in the map, so there are no `shared:` rows; the `specific` rows list the Slovak
+concepts that no domain names. No domain is `n/a`: where Slovak lacks the category the French
+reference shows (articles, a subjunctive, a pluperfect, a future perfect, a sequence of tenses,
+auxiliary periphrases), the row names the concepts that teach how Slovak does without it. No
+domain starts above its latest level, so no row needs `late:`. One concept was added for this
+checklist: `vediet-and-poznat` (A2), for `v-confusable-verbs`.
+
+```coverage
+g-nominal-classification | noun-gender-and-animacy, plural-and-virile-forms, noun-declension-patterns | Three genders, with masculine nouns split into animate and inanimate; the plural splits groups of men from all other nouns; the gender, animacy and ending choose the model noun
+g-determiners-definiteness | no-articles, demonstratives | No articles; definiteness from context and word order, with ten, tá, to doing some of the work and jeden for a certain
+g-number | numbers-and-noun-forms, plural-and-virile-forms, body-vocab | Plural with numerals in price chunks at A1; nominative plurals and the separate plural for men at A2; the irregular plurals oči and uši in body-vocab
+g-personal-reference | personal-pronouns-and-drop, pronoun-case-forms | Pro-drop with the verb ending carrying person; long and short pronoun forms and the n- forms after prepositions at A2
+g-present-nonpast | present-conjugation-types | Four present types learnt from the first person and the third plural; the perfective present is the future (g-future-simple)
+g-core-irregular-verbs | byt-present, mat-and-nemat, present-conjugation-types | byť and mať, and the irregular presents idem, jem, viem, chcem taught as chunks inside present-conjugation-types
+g-copula-existential | byt-present, mat-and-nemat | Identity, origin and location with byť; existence with je and sú, absence with nie je and nemáme; no zero copula in the standard
+g-possession | possessives, mat-and-nemat, reflexive-svoj, adjective-declension | Possessive adjectives at A1, svoj for the subject's own at A2, possessive adjectives in -ov and -in in adjective-declension; have is mať
+g-negation-basic | negation-ne | ne- written together with the verb, nie je and nie som apart, negative concord with nikto and nič
+g-questions-basic | yes-no-questions, question-words, tag-questions | Yes/no questions by intonation alone, question words including kde against kam, tags však, nie, že at A2
+g-modification-basic | adjective-agreement, common-adjectives, adjective-declension | Adjectives precede the noun and agree; hard and soft types chosen by the stem's last consonant; short endings after a long syllable
+g-space-basic | locative-place, motion-to-places, instrumental-with, location-vs-direction | v and na with the locative, do with the genitive, na with the accusative and k with the dative as A1 chunks; the two-way prepositions at A2
+g-modality-basic | modals-and-infinitive | chcieť, môcť, musieť, smieť and vedieť with an infinitive
+g-future-near | future-and-perfective | No separate near future: plans use budem with an imperfective infinitive or the present of a perfective verb, from A1
+g-past-core | past-tense-l-participle, past-tense-full | One past tense, the l-participle with the present of byť in the first and second persons (A1), in full at A2
+g-past-aspect | verbal-aspect-pairs, aspect-in-tenses, aspect-in-narrative, iterative-verbs | Aspect is lexical (pairs of verbs), not a separate past tense; background against completed events in aspect-in-narrative
+g-future-simple | future-and-perfective, aspect-in-tenses | budem with an imperfective infinitive, the perfective present for a future result; budem never with a perfective
+g-object-reference | accusative-singular, pronoun-case-forms, clitic-second-position | Object case on nouns at A1; short object pronouns in second place
+g-reflexive-middle | reflexive-sa-si, reflexive-pronoun-seba-and-reciprocals, reflexive-passive | sa and si verbs at A1; seba, sebe, sebou and reciprocals at A2; the sa passive at B1
+g-imperative | imperative-basic, imperative-full, nech-and-wishes | Frequent commands and nech sa páči at A1; first person plural and negative commands at A2; third-person nech at B1
+g-comparison | comparative-superlative, adverbs-from-adjectives | -ší and -ejší, the irregulars, naj-, ako or než, equality with taký ... ako; adverb comparatives
+g-adverbs | adverbs-from-adjectives, focus-particles | Adverbs in -o, -e and -y and po slovensky; focus words and their scope
+g-time-relations | time-expressions, telling-the-time, time-clauses | pred with the instrumental for ago, o with the accusative for in, za for within, duration and frequency; in progress is the imperfective (g-past-aspect); time clauses at B1
+g-deixis | demonstratives | ten, tá, to and the emphatic tento and tamten
+g-quantity | genitive-in-chunks, numbers-and-noun-forms, quantifiers-and-genitive, numerals-and-case, numeral-groups, ordinals-and-dates, numeral-declension | Quantities with the genitive as chunks at A1; veľa, málo, trochu at A2; the numeral rule at A2; numerals for men, generic numerals, ordinals and dates at B1; declined numerals at C1
+g-relative-basic | relative-ktory-co | ktorý agreeing with its noun, and invariable čo, frequent in speech
+g-necessity-obligation | modals-and-infinitive, should-mal-by-and-treba | musieť at A1; mal by, treba and netreba, potrebovať and dá sa at A2
+g-word-order-clauses | clitic-second-position, word-order-and-emphasis, clitic-cluster-order, stylistic-word-order | Free order driven by topic and new information, with the short words always in second place in main and subordinate clauses alike; the cluster order at B2
+g-case-system | accusative-singular, locative-place, genitive-in-chunks, instrumental-with, genitive-case, dative-case, locative-instrumental-full, noun-declension-patterns, stem-alternations-and-mobile-vowels, adjective-declension, names-and-surnames, verb-government | Six cases (no everyday vocative), started at A1 as chunks and taught as paradigms through model nouns at A2; verb government at B1
+g-conditional-hypothesis | conditional-polite, conditional-full | The l-participle with by, polite at A2; ak for real conditions and keby for unreal ones at B1
+g-mood-intro | aby-clauses, conditional-full, nech-and-wishes | No subjunctive: irrealis is the conditional with by, aby with the l-participle for purpose and wanting, and nech and kiežby for wishes
+g-anteriority-past | aspect-in-narrative, time-clauses | No living pluperfect: anteriority is marked by perfective aspect and time clauses (predtým ako, potom ako); the literary pluperfect is recognised in literary-and-archaic-forms
+g-pronoun-system-extended | question-words, reflexive-svoj, reflexive-pronoun-seba-and-reciprocals, indefinite-negative-pronouns, correlatives-ten-kto-to-co | Interrogative pronouns at A1; svoj and seba at A2; the indefinite series and ten, kto and to, čo at B1; possessive pronouns are the possessive adjectives used alone
+g-relative-extended | relative-ktory-cases, correlatives-ten-kto-to-co | ktorý after prepositions and in every case, čí, and kto and čo after ten and to
+g-nonfinite-basic | modals-and-infinitive, aby-clauses, verbal-nouns | The infinitive after modals and verbs; aby for purpose; verbal nouns in -nie and -tie
+g-reported-speech-basic | indirect-speech-and-ci | že for statements and či for yes/no questions, with no tense shift
+g-negation-extended | indefinite-negative-pronouns, focus-particles | nikto, nič, nikdy with the negated verb (concord); ani for not even
+g-passive | reflexive-passive, passive-participles, nominal-style-and-passive | The sa passive is the everyday passive; byť with a participle in -ný or -tý; the nominal style of official texts at B2
+g-counterfactual-past | past-conditional | Unreal past conditions with the past conditional, and the simple conditional used for the past in speech
+g-mood-full | aby-clauses, conditional-full, nech-and-wishes, past-conditional, concessive-clauses, epistemic-modality-and-vraj | No subjunctive mood: the conditional, aby and nech carry irrealis; concessive conjunctions take the indicative; the reportive vraj is lexical
+g-reported-speech-full | indirect-speech-and-ci, epistemic-modality-and-vraj, relaying-detailed-arguments | No backshift; reported questions with či; vraj and údajne for hearsay; reporting verbs at B2
+g-future-anteriority | future-and-perfective, aspect-in-tenses | No future perfect: the perfective present expresses completion before a future point
+g-causative | causative-dat-nechat | dať and nechať with an infinitive
+g-information-structure | word-order-and-emphasis, focus-particles, colloquial-syntax, stylistic-word-order | Given before new, sentence-final focus, focus particles, fronting in speech, word order as style at C2
+g-nonfinite-advanced | adverbial-participles, adjectival-participles, passive-participles | -úc and -iac adverbial participles in formal writing, -úci, -iaci, -ný and -tý used as adjectives; -vši recognition only
+g-indefinites | indefinite-negative-pronouns | niekto, niečo, hocikto, ktokoľvek, každý, všetko
+g-literary-forms | literary-and-archaic-forms, adverbial-participles | Older forms and word order of classic literature, folk texts and liturgy, and the -vši participle; recognition only
+g-sequence-of-tenses | indirect-speech-and-ci, complex-sentence-architecture | Slovak has no sequence of tenses: reported clauses keep the tense of the original, taught as a contrast with English and French (B1); agreement across long sentences at C1
+g-formal-syntax | complex-sentence-architecture, adverbial-participles, nominal-style-and-passive | Long written sentences with commas and agreement kept right, participle phrases and the nominal style of official Slovak
+g-aspectual-periphrases | iterative-verbs, secondary-imperfectives, prefixed-verbs-meaning | Phase and Aktionsart are marked by prefixes, secondary imperfectives and iterative verbs rather than auxiliaries; začať and prestať with an infinitive are taught with them
+g-nominal-style | nominal-style-and-passive, verbal-nouns, verb-noun-collocations | Nominalisations and verb-noun collocations of news, reports and official texts
+p-segmental-inventory | vowel-length, soft-consonants, diphthongs-and-a-umlaut, syllabic-r-l, dz-dz-and-ch, consonant-clusters-and-voicing | Long vowels, the soft ď ť ň ľ, the diphthongs and ä, syllabic r and l, dz and dž, ch, clusters
+p-sound-spelling | letters-and-diacritics, rhythmic-law, i-y-spelling, spelling-s-z-and-voicing, orthography-and-norm-points | Close to one-to-one from spelling to sound (A1); the reverse needs i or y and s or z (B1) and the norm points (C2)
+p-alphabet-script | letters-and-diacritics, alphabet-and-spelling-aloud, typing-slovak-diacritics | Latin alphabet with 46 letters and digraphs; spelling aloud and typing; no script track
+p-prosody-word | first-syllable-stress, vowel-length, rhythmic-law, vowel-length-contrasts | Fixed initial stress and phonemic length independent of it, limited by the rhythmic law; no tone or pitch accent
+p-intonation | question-intonation, intonation-patterns, emphatic-stress-and-focus, expressive-intonation, prosody-for-precision | Rise on yes/no questions with no change of word order (A1); falling statements, lists and contrast (B1); attitude contours (C1)
+p-connected-speech | high-frequency-spoken-forms, consonant-clusters-and-voicing, assimilation-across-words, connected-speech-reductions, reading-aloud-standard | Final devoicing and voicing assimilation, voicing carried across words, fast-speech reductions
+p-varieties | dialect-pronunciation, regional-accents | Eastern stress and length, western speech without ľ, ä, ô; recognition only
+r-address-system | greetings-politeness, tykanie-and-vykanie, titles-and-address | ty against vy with plural agreement, capital V in letters, pán and pani with a surname or title
+r-spoken-vs-written | high-frequency-spoken-forms, informal-messages, spoken-vs-standard | Spoken forms recognised from A1, chat conventions at A2, the contrast taught explicitly at B1
+r-register-levels | formal-register, media-register, professional-writing-register, register-switching | Formal letters at B1, the media scale at B2, switching between standard, colloquial and regional speech at C1
+r-informal-and-youth | everyday-slang-and-loans, colloquial-lexicon, strong-language-awareness, online-tone-and-register | Mild slang and loans for recognition from B1; colloquial words and the strength scale of swearing at C1, recognition only
+v-variety-and-borrowing | everyday-slang-and-loans, technology-internet-vocab, czech-in-slovak-life, regional-lexical-variation, language-contact | English, German and Hungarian loans and Czech words (B1), regional words (B2), minority-language contact (C1)
+v-confusable-verbs | modals-and-infinitive, vediet-and-poznat, prefixed-motion-verbs, determinate-motion-verbs | vedieť against môcť (A1), vedieť against poznať (A2, added in the migration), the prefixed motion verbs for leave and come (A2), carry, lead and bring by vehicle (B1)
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Banks, offices, forms and the birth number at B1; institutions at B2; the language of the law and diplomacy at C2
+specific | conjunctions-a-ale-alebo, subordinators, capitals-and-commas | Coordination, the first subordinators and the comma before every subordinate clause (interim checklist G17, G18, S1); no universal domain
+specific | liking-mat-rad-pacit-sa, dative-experiencer | Liking with mať rád, páčiť sa and chutiť, and feelings and states with a dative person; Slovak constructions with no domain
+specific | diminutives | Diminutive suffixes and pet names, heard constantly in speech (interim G26, V3)
+specific | everyday-particles, attitude-particles | Particles that shape talk: no, však, teda, veď at A2; predsa, hádam, vari, -že at B2 (interim G27)
+specific | holidays-and-customs-vocab | Culture-bound vocabulary (interim V4) that is not a shared id: name days, Christmas Eve, Easter Monday customs
+specific | dialect-awareness | Western, central and eastern Slovak in song, comedy and everyday life; recognition only
+```
+
+**Language-specific needs** (from the interim notes §1), with the concepts that carry them:
+
+| Need | Concept ids |
+|---|---|
+| Vowel length and the rhythmic law, which change endings | `vowel-length`, `rhythmic-law`, `vowel-length-contrasts`, `adjective-agreement`, `orthography-and-norm-points` |
+| Six cases taught as chunks first, paradigms later | `locative-place`, `motion-to-places`, `genitive-in-chunks`, `instrumental-with`, `noun-declension-patterns` |
+| Masculine animacy and the plural for men | `noun-gender-and-animacy`, `plural-and-virile-forms`, `numeral-groups`, `stem-alternations-and-mobile-vowels` |
+| Short words in second place | `clitic-second-position`, `clitic-cluster-order`, `reflexive-sa-si` |
+| Aspect pairs, prefixes and motion verbs | `verbal-aspect-pairs`, `prefixed-verbs-meaning`, `secondary-imperfectives`, `iterative-verbs`, `prefixed-motion-verbs`, `determinate-motion-verbs` |
+| Dative experiencer constructions | `dative-experiencer`, `liking-mat-rad-pacit-sa` |
+| Soft consonants and the *ä* and *ľ* variation | `soft-consonants`, `diphthongs-and-a-umlaut`, `reading-aloud-standard` |
+| *i* or *y* and spelling against sound | `i-y-spelling`, `spelling-s-z-and-voicing` |
+| Women's surnames in *-ová* | `names-and-surnames` |
+| Czech in Slovak life, and Czech drift in generated text | `czech-in-slovak-life`, `everyday-slang-and-loans` |
+| Eastern stress and regional speech | `dialect-pronunciation`, `dialect-awareness`, `regional-lexical-variation` |
+| Minority languages (Hungarian, Romani, Rusyn, Ukrainian) | `language-contact` |
+| Three verbs for know and can | `modals-and-infinitive`, `vediet-and-poznat` (added at the migration) |
+
+**Not a concept, by design.** Reading aids (interim S3): Slovak spelling is close to phonemic and
+stress is fixed, so the only aids are an optional length highlight on long vowels and a softness
+hint on *de, te, ne, le, di, ti, ni, li* in native words outside the exception list; both fade by
+B1 *(judgement)*. Slovak has no tone or pitch accent, no grammatical evidential (*vraj* is lexical,
+`epistemic-modality-and-vraj`), no perfect tense, no applicative, no serial verbs, no classifiers and
+no productive reduplication [I].
+
+**Quantity floors** (STANDARD §3.6): 60 concepts at A1 and 17 at C2; every level has every
+category, with pronunciation present at B2 and C1 as well.
 
 ---
 

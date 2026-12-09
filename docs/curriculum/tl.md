@@ -46,6 +46,18 @@ are in `docs/curriculum/reviews/tl.md`. AI only: no native speaker checked any o
 - **Order:** `weather-vocab` now comes before `nature-and-animals-vocab`, its dependent.
 - **Re-levelled, renamed or removed:** none. `validate.py` passes (217 concepts).
 
+**Migration to the shared standard (9 Dec 2026, session 8).** The language files were moved
+from the interim format (`docs/curriculum/notes/README.md`) to `docs/languages/STANDARD.md`:
+this map gained a `## Completeness checklist` coverage block (STANDARD §3.4), built from the
+interim notes' completeness table (old §1); the notes are now one entry per concept
+(`docs/curriculum/notes/tl.md`); the pronunciation notes are `docs/curriculum/phonology/tl.md`;
+the frequency plan is `docs/curriculum/frequency/tl.md`; and the review file follows STANDARD
+§2.6. **No concept was added, renamed, removed or re-levelled** (217 concepts). The frequency
+plan's primary source changed from filtered FineWeb-2 (ODC-By 1.0, outside the STANDARD licence
+set) to FLEURS `fil_ph`, which matches this map's "Vocabulary targets" section and the brief.
+Every former open item is now a judgement call below (calls 12–22). AI only: no native speaker
+checked any of it.
+
 **Launch level.** The owner decided on 8 December 2026 that Tagalog launches at full launch
 level, with no beta label and content as immersive as French or Spanish. Nothing in this map
 is labelled beta. Where the speech stack routes differently from Spanish, see
@@ -598,12 +610,14 @@ The list is built from real speech:
 It is built the way `lingala-frequency.md` built Lingala's, and checked against FineWeb-2
 `fil_Latn` web text.
 
-**Open (9 Dec 2026):** the teaching notes (`docs/curriculum/notes/tl.md` §4) propose filtered
-FineWeb-2 as the licence-clear interim base ranking until the captions reach ~2M words. That
-contradicts the line above and the brief (`docs/languages/tl.md` §2.1, "never the ranking
-source"), and ODC-By-1.0 is not among `docs/languages/STANDARD.md`'s allowed primary
-licences. The owner decides (notes §5 item 1; `docs/curriculum/reviews/tl.md`). Until then
-this section stands.
+**Settled in the migration (9 Dec 2026):** the interim notes had proposed filtered FineWeb-2
+(ODC-By 1.0) as the interim base ranking, against this section and the brief
+(`docs/languages/tl.md` §2.1, "never the ranking source"). ODC-By 1.0 is not in the licence set
+`docs/languages/STANDARD.md` §2.4 allows for a primary source, so the frequency plan
+(`docs/curriculum/frequency/tl.md`) now names FLEURS `fil_ph` as the primary (treated as
+CC BY-SA 4.0, the stricter of the FLEURS card's CC BY 4.0 and the CC BY-SA 4.0 of the FLORES
+sentences it reads), re-ranked by Okiri's own caption counts, with FineWeb-2 as an internal
+cross-check only. Whether ODC-By 1.0 should join the allowed set is judgement call 15.
 
 | Level | Receptive target (cumulative lemmas) | Main domains added |
 |---|---|---|
@@ -861,6 +875,42 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
 10. **Moved shared ids** (`weather-vocab` and `clothing-vocab` to A2).
 11. **Pronunciation scoring:** confirm that no vendor offers Filipino pronunciation
     assessment, and choose the own-model route (`docs/languages/tl.md` §4).
+12. **Implementation-list order across categories** (review log D3): the list is ordered by
+    level and then category, so `introducing-yourself` (phrasing) precedes its prerequisite
+    `greetings-politeness` (register). If the bundle loader ever uses row order as teaching
+    order, a topological sort in the loader settles it; the owner decides whether that is needed.
+13. **The label rule for target-language text** (review log D4): fixed formulae of up to three
+    words with no writer-built clause count as labels. The owner may want the stricter rule
+    (single words only), which would touch about 20 example cells.
+14. **Mastery evidence** (review log D5): the `MasteryRule` owner signs off the notes' default
+    mastery and evidence rule, the shared CEFR-band rubric for AI-judged items, and whether
+    per-concept feed items are needed in data. Spoken mastery waits for a tl learner recogniser.
+15. **Frequency primary and ODC-By** (review log D6): whether ODC-By 1.0 joins the STANDARD
+    allowed licence set so that filtered FineWeb-2 can rank again, and the lawyer questions on
+    Common Crawl's third-party-rights clause and on a server-side MIT model trained partly on
+    GPL-3.0 data (calamanCy / TLUnified-NER).
+16. **Clitic order** (review log D7): the inner order of the rarer second-position particles in
+    `enclitic-order` is unverified and not tested; reading Schachter & Otanes 1972 ch. 6 settles
+    it.
+17. **Forms checked only from memory** (review log D8): the *ni-* allomorph of *-in-*, the *nang*
+    function list, *magsi-*/*magsipag-* as literary, the range of stative *naka-*, the strength
+    order *baka*/*siguro*/*malamang*, *sinuman*/*anuman*/*kailanman*, which reduplication
+    patterns are productive, *galing* against *mula*, and the KWF hyphen rules. Reading
+    S&O72 ch. 5–6 and the KWF *Manwal* settles most; no content is written on them until then.
+18. **FE-21 exemption and a per-row recognition-only flag** (review log D9) for
+    `instrumental-ipang`, `deep-affixation-recognition`, `regional-tagalog-recognition` and
+    `archaic-literary-forms`; `ConceptTaxonomy.recognitionOnlyIds` holds only two French ids.
+19. **Leipzig and machine-translated web text** (review log D10): retry the Leipzig Tagalog
+    download page from a normal browser (anti-bot page today), and replace the word-list spam
+    filter and the `tl.`/`fil.` subdomain rule with a classifier before the FineWeb-2
+    cross-check is run on the 3.6 GB train file.
+20. **Index count** (review log D11): `docs/curriculum/README.md` still lists tl at 202
+    (55/43/39/27/22/16); it should read 217 (55/53/43/28/22/16). The index owner updates it.
+21. **`interjections-tl` category** (review log D12): filed as vocabulary (counts for level-up);
+    moving it to phrasing is a category change only, no rename.
+22. **Second concept for pseudo-verb + infinitive** (review log D1): the resolver kept one
+    concept with B's prerequisite edge; a separate pseudo-verb + infinitive concept would be a
+    new id, the owner's call.
 
 ---
 
@@ -907,6 +957,94 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
 - `docs/launch-languages.md` (§2.4 tiers, §2.5 span detection);
 - `docs/vocabulary-frequency-plan.md` and `docs/lingala-frequency.md`;
 - `docs/languages/tl.md` (the launch brief that goes with this map).
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built in the migration (9 Dec 2026)
+from the interim notes' completeness table (old §1, checklist rows G1–G30, P1–P6, V1–V4,
+R1–R4, S1–S3) and this map. Every domain of STANDARD §3.3 has a row; every shared id of
+`can-do.md` §2 is in the map, so no `shared:` row is needed [V computed: acceptance suite C2];
+the language-specific concepts that no domain row names are in the `specific` rows. Notes are
+[I] unless tagged. Old checklist rows with no domain here: S2 (typing and input) is covered by
+grader normalisation (curly and straight apostrophes, hyphen forms, *n* for *ñ*, accent marks
+never required) and S3 (reading aids) by the pronunciation card, as the interim table said.
+
+```coverage
+g-nominal-classification | personal-name-markers | No grammatical gender, noun class or classifiers [I]; the one nominal split the grammar marks is personal names (si, ni, kay) against common nouns (ang, ng, sa)
+g-determiners-definiteness | ang-topic-marker, ng-marker, sa-marker | No articles; definiteness and specificity come from ang against ng and from the verb's focus [I]
+g-number | ang-topic-marker, quantifiers-tl | Plural is the optional particle mga; numerals take the linker and no classifier [I]
+g-personal-reference | ang-pronouns, ng-pronouns, sa-pronouns, inclusive-exclusive-we, clitic-pronoun-position | Three pronoun sets matching the markers, short pronouns in second position, inclusive and exclusive we, kita as ko plus ka
+g-present-nonpast | um-verbs-aspect, mag-verbs-aspect | Aspect, not tense: the ongoing or habitual form covers the present
+g-core-irregular-verbs | predicate-first-order, existential-may-wala, pseudo-verbs-gusto | No irregular conjugation [I]; be has no verb (predicate first), have and there is are may, mayroon and wala, and the uninflected pseudo-verbs carry want, need and can
+g-copula-existential | predicate-first-order, existential-may-wala, sa-marker, demonstratives-tl, stative-naka | No copula; nasa locates, may and wala state existence, the nandito series says being here or there
+g-possession | ng-pronouns, sa-pronouns, ng-marker, existential-may-wala | Possessor after the noun with ng, before it with a sa-pronoun and the linker; have is may or mayroon
+g-negation-basic | negation-hindi-huwag | hindi, wala and huwag, with the short pronoun moving after hindi
+g-questions-basic | yes-no-questions-ba, question-words-tl | The particle ba or rising intonation; question words first
+g-modification-basic | ma-adjectives, linker-na-ng | Adjectives on either side of the noun with the linker; no agreement except optional plural
+g-space-basic | sa-marker, demonstratives-tl, directions-vocab, spatial-nouns-motion-tl | sa for place and direction; relational nouns at A2
+g-modality-basic | pseudo-verbs-gusto | gusto, ayaw, kailangan, puwede and dapat before an infinitive or a noun
+g-future-near | um-verbs-aspect, mag-verbs-aspect, future-plans | The contemplated aspect form, with time words, for plans
+g-past-core | um-verbs-aspect, mag-verbs-aspect, in-object-focus, past-time-reference | The completed aspect form for completed events; first met at A1 with the aspect forms
+g-past-aspect | past-time-reference, recent-perfective-ka, past-narrative-aspect, aspect-nuance | Aspect is the core of the verb: completed against ongoing in the past, and the recent perfective
+g-future-simple | future-plans | No separate future: the contemplated aspect serves both near and later future
+g-object-reference | in-object-focus, i-object-focus, an-locative-focus, focus-choice-basic, ng-pronouns | Objects are marked by the verb's focus and the markers, not by object pronoun forms
+g-reflexive-middle | reflexive-sarili, ma-intransitive-verbs, involuntary-na | sarili for reflexive and emphatic self; ma- intransitives and involuntary na- forms for middle-like meanings
+g-imperative | imperatives-tl, paki-requests | Infinitive with ka or kayo (mo or ninyo with object focus), tayo for let's, paki- and pa- requests
+g-comparison | comparatives-mas | mas, kaysa, pinaka-, kasing-
+g-adverbs | intensifiers-tl, time-frequency-tl, manner-adverbs | Degree and frequency words at A2; manner with the linker or nang at B1
+g-time-relations | recent-perfective-ka, pa-na-nuances, time-frequency-tl, past-time-reference | just (ka- plus reduplication), still and already (pa, na), frequency and duration
+g-deixis | demonstratives-tl, manner-demonstratives-tl | Three-way distance; the manner series ganito, ganyan, ganoon
+g-quantity | quantifiers-tl, ordinal-distributive-numbers, numbers-time | Quantifiers with the linker; ordinals and distributives
+g-relative-basic | relative-linker-clauses | The linker as relative marker, with the focus restriction on the head
+g-necessity-obligation | pseudo-verbs-gusto | kailangan and dapat (pseudo-verbs); no separate obligation construction at this level
+g-word-order-clauses | predicate-first-order, clitic-pronoun-position, enclitic-order, ay-inversion, complement-clauses-tl | Predicate-first, second-position clitics, the marked ay order, na and kung clauses after the main clause
+g-case-system | ang-topic-marker, ng-marker, sa-marker, personal-name-markers | No case inflection on nouns; the phrase markers ang, ng and sa (si, ni, kay with names) do the relational work of case
+g-conditional-hypothesis | kapag-when, kung-conditionals | kapag for whenever and real future conditions, kung for open conditions
+g-mood-intro | sana-optative, epistemic-baka-siguro | No subjunctive; wishes with sana and likelihood with baka and siguro
+g-anteriority-past | past-narrative-aspect, time-clauses-tl | No pluperfect; the past before the past is shown by time clauses (bago, pagkatapos) and narrative aspect
+g-pronoun-system-extended | sa-pronouns, demonstratives-tl, question-words-tl, indefinites-kahit | Possessive sa-pronouns, demonstrative pronouns, kanino, kahit plus a question word
+g-relative-extended | relative-linker-clauses, focus-selection | Only the topic relativises, so relativising other roles means choosing the verb's focus
+g-nonfinite-basic | pseudo-verbs-gusto, para-purpose, pag-gerund | The infinitive after pseudo-verbs and para; pag- and pagka- nominalisations
+g-reported-speech-basic | reported-speech-daw, complement-clauses-tl | The hearsay particle daw or raw; sabi and tanong with na and kung
+g-negation-extended | negative-indefinites-tl, pa-na-nuances | wala plus the linker, kailanman, hindi na and hindi pa
+g-passive | agentless-object-focus, in-object-focus, focus-selection | No passive: object focus with the actor left out is the equivalent
+g-counterfactual-past | counterfactuals | kung … sana with completed forms
+g-mood-full | counterfactuals, aspect-nuance, epistemic-baka-siguro | No mood category; irrealis is sana, kung … sana, baka and the contemplated form for the hypothetical
+g-reported-speech-full | reported-speech-daw, complement-clauses-tl, relaying-detailed-arguments | Reported questions with kung; no tense shift because Tagalog marks aspect, not tense
+g-future-anteriority | time-clauses-tl, kapag-when, aspect-nuance | No future perfect; anteriority in the future by kapag and pagkatapos clauses and the particle na
+g-causative | causative-pa | magpa-, pa- … -in, ipa-
+g-information-structure | ang-clefts, ay-inversion, nominalised-predicates, focus-selection | Clefts with ang, ay inversion, focus choice as topic selection
+g-nonfinite-advanced | pag-gerund, relative-linker-clauses, formal-syntax-control | Verb forms with the linker work as participle-like modifiers; pag- nominalisations; long formal clauses at C1
+g-indefinites | indefinites-kahit, negative-indefinites-tl | kahit plus a question word; sinuman and anuman (formal)
+g-literary-forms | deep-affixation-recognition, archaic-literary-forms | Recognition only
+g-sequence-of-tenses | past-narrative-aspect, time-clauses-tl | No tense, so no sequence of tenses; the question becomes aspect choice across clauses
+g-formal-syntax | formal-syntax-control, ay-inversion, formal-connectors | Long ay sentences, formal connectors, stacked relatives
+g-aspectual-periphrases | recent-perfective-ka, repetitive-actions, aspect-nuance | Phase and aspect by affix, reduplication and particles rather than auxiliaries
+g-nominal-style | nominalised-predicates, pag-gerund, formal-syntax-control | pag- and pagka- nominalisations and nominalised predicates
+p-segmental-inventory | five-vowels-tl, glottal-stop, ng-velar-nasal, tapped-r-and-plain-stops, d-r-alternation | See docs/curriculum/phonology/tl.md
+p-sound-spelling | spelling-ng-mga, stress-and-accent-marks, hyphen-and-loan-spelling, nang-vs-ng | KWF spelling; ng and mga, the hyphen, nang against ng
+p-alphabet-script | alphabet-and-spelling-aloud, spelling-ng-mga | Latin script, the 28-letter alphabet; English letter names for spelling aloud
+p-prosody-word | stress-and-accent-marks | Lexical stress and final glottal stop; no tone
+p-intonation | question-intonation, intonation-and-particles, expressive-intonation | Question rise; particle melodies; expressive contours at C1
+p-connected-speech | colloquial-contractions, affix-sound-changes, nasal-assimilation, connected-speech-reductions | Contractions, affix sound changes, nasal assimilation, fast-speech reductions
+p-varieties | regional-accents, regional-tagalog-recognition | Recognition only
+r-address-system | po-opo-respect, kinship-address-terms, greetings-politeness | po and opo, plural you for one person, kin titles
+r-spoken-vs-written | colloquial-contractions, informal-messages, formal-register, taglish-register-choice | Chat spellings and contractions against formal Filipino; Taglish where it fits
+r-register-levels | formal-register, taglish-register-choice, register-switching | Formal Filipino, everyday Taglish, English-heavy speech
+r-informal-and-youth | youth-slang-recognition, taglish-social-varieties, strong-language-awareness | Recognition only
+v-variety-and-borrowing | spanish-loan-layer, english-words-tagalog-grammar, taglish-everyday-register, deep-tagalog-lexicon | The Spanish loan layer, English inside Taglish, purist coinages for recognition
+v-confusable-verbs | um-mag-contrast, false-friends | Roots that change meaning with -um- or mag-; shifted loans
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Barangay and government offices, then institutional Filipino at C2
+specific | ang-exclamatives, nakaka-adjectives | Exclamative ang plus root and affective nakaka- adjectives
+specific | basic-particles, discourse-particles, tag-questions-diba, interjections-tl | Second-position and final particles, tags and reaction words
+specific | ma-perception-verbs, abilitative-maka, social-maki, reciprocal-mag-an, benefactive-ipag, instrumental-ipang, stacked-affixes, creative-affixation | Verb affixes beyond the core focuses: perception and abilitative ma-/maka-, social maki-, reciprocal, benefactive, instrumental, stacked and playful affixation
+specific | reduplication-tl | Reduplication beyond aspect
+specific | three-number-systems | Native, Spanish-derived and English numbers by context
+specific | religion-and-fiesta-vocab-tl, cultural-values-vocab, indirect-refusals-hiya | Culture-bound vocabulary and face
+specific | ellipsis-and-reference-tl | Zero topics and reference tracking across focus changes
+```
 
 ---
 

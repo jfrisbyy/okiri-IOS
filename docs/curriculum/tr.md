@@ -91,7 +91,7 @@ and the build checklist are in `docs/languages/tr.md`.
   named as labels (*kolay gelsin*, *hesap lütfen*). No invented clauses or example sentences.
   Where I was unsure of a form I left it out rather than guess. The work is AI only: forms are
   checked by a second AI reviewer against the named references, and what stays unresolved is
-  an open item in `docs/curriculum/notes/tr.md` §5. No native review is assumed or promised.
+  an owner row in `docs/curriculum/reviews/tr.md` (the interim notes §5 open items moved there in the migration). No native review is assumed or promised.
 
 ---
 
@@ -631,7 +631,7 @@ natives also look up *(judgement)*.
 | A1–C1 | Türkiye Maarif Vakfı *Yabancı Dil Olarak Türkçe Öğretimi Programı*; Yunus Emre Enstitüsü *Yedi İklim Türkçe* | course outcomes and topic lists; no ranked word list that I know of | [I, existence from search results; not opened] |
 | all | Turkish National Corpus (TNC), Mersin University | about 50 million words of written and a little transcribed spoken Turkish, 1990–2009 | [I]; site responds [V]; research access after registration [I] |
 | spoken | Spoken Turkish Corpus (STC), METU | spontaneous conversation, demo version | [I, terms from search results, not opened: non-commercial research, signed agreement]; size not checked |
-| all | OpenSubtitles Turkish (OPUS) and the HermitDave FrequencyWords `tr` list built from it | subtitle dialogue | [V 9 Dec 2026, README License section: code MIT, content (the word lists) CC BY-SA 4.0; share-alike consequence in `notes/tr.md` §4]; subtitle rights unclear [I] |
+| all | OpenSubtitles Turkish (OPUS) and the HermitDave FrequencyWords `tr` list built from it | subtitle dialogue | [V 9 Dec 2026, README License section: code MIT, content (the word lists) CC BY-SA 4.0; share-alike consequence in `frequency/tr.md`]; subtitle rights unclear [I] |
 
 There is no CEFR-graded Turkish lexicon comparable to the *Profile deutsch* lists that I know of
 [I]. Level tags come from Okiri's own frequency ranks plus the topic lists of the curricula
@@ -656,6 +656,9 @@ forms (*bi*, *-iyo*, *gelcem*) and ASCII chat spellings mapped to their standard
 ---
 
 ## Pronunciation inventory notes (for the pronunciation card)
+
+A short summary; the full pronunciation and phoneme notes, with IPA tables and one entry per
+pronunciation concept, are in `docs/curriculum/phonology/tr.md` (STANDARD §2.3).
 
 **Vowels.**
 - **Eight vowels** (`eight-vowels`): *a, e, ı, i, o, ö, u, ü*, in front-back and
@@ -792,7 +795,7 @@ In rough order of impact:
 1. **Every example form is [I].** Before content is authored, a second AI reviewer checks the
    forms named in descriptions against the named references (Göksel and Kerslake, the Maarif
    programme, *Yedi İklim*), and unresolved forms go to the open items in
-   `docs/curriculum/notes/tr.md` §5; first the spoken forms (*bi*, *-iyo*, *-iyom*, *-iyosun*, *napıyosun*,
+   `docs/curriculum/reviews/tr.md` (owner rows); first the spoken forms (*bi*, *-iyo*, *-iyom*, *-iyosun*, *napıyosun*,
    *gelcem*, *gelcez*), the chat abbreviations (*slm*, *tmm*, *nbr*) and the slang list
    (*aynen*, *valla*, *harbiden*, *kanka*, *efsane*).
 2. **Six cases, both harmony types, the specific-object ending and the *-dı* past at A1.**
@@ -803,7 +806,7 @@ In rough order of impact:
    [I, reviewer A]; `future-acak`, `conditional-sa`, `temporal-clauses` (*-ken*) and
    `subject-relative-an` are therefore candidates for moving down one level once those
    documents are read. The A1 band is already heavy (55 concepts counted for level-up); see
-   `docs/curriculum/notes/tr.md` §5 for the load note.
+   judgement call 16 and `docs/curriculum/reviews/tr.md` (owner row O4) for the load note.
 3. **The aorist at A2 after *-iyor*.** Some courses teach it at A1 for offers; check against the
    curricula.
 4. **The stress description** (`word-stress-and-exceptions`, `stress-shifting-suffixes`,
@@ -829,6 +832,49 @@ In rough order of impact:
     *-dır* duration and *olsun* at A1 as chunks), `compound-verbs-iver-adur` at B2 with only
     *-ıver* produced, and the framing of `code-switching-recognition` (Kurdish contact named
     neutrally, never as a deficit). Teaching notes per concept: `docs/curriculum/notes/tr.md`.
+13. **Recognition-only index entries** (review O1, owner row): the index owner adds
+    `strong-language-awareness` and `code-switching-recognition` to the tr recognition-only list
+    in `docs/curriculum/README.md`, beside `colloquial-grammar-recognition` and
+    `archaic-and-ottoman-forms-recognition`. Until then the engine would ask recall of them.
+14. **Feed formats and per-concept counts** (review O2, D6): concept-tagged recall quick checks,
+    Say-it lines and Talk/Text scene targets are engine work; until they exist only the lesson
+    path proves tr concepts. Owner: whether bespoke per-concept counts are wanted beyond the six
+    mastery profiles of `notes/tr.md`.
+15. **FrequencyWords licence wording in the brief** (review O3): `docs/languages/tr.md` §2.1 row 8
+    and S15 still say "code MIT" without "content (word lists) CC BY-SA 4.0".
+16. **A1 load and level placements** (review O4, D4, D12): read the Ortak Metin level
+    descriptors, the TYS specification, the Maarif programme and *Yedi İklim* A1–A2; decide on
+    the future, *-sa*, *-ken* and *-(y)an* moving down, and on the re-levelling candidates
+    `with-ile-la`, `apostrophe-proper-nouns`, `noun-compounds-si` and
+    `demonstratives-bu-su-o` (ids unchanged), with pilot completion times for A1.
+17. **Strong language before C1** (review O5, D7): confirm the feed rule (strong-tagged clips
+    filtered until `strong-language-awareness` is unlocked; mild-tagged clips from B2 with a
+    strength card; A1–B1 filter both), or ask for an earlier recognition-only concept.
+18. **README index row** (review O6): `docs/curriculum/README.md` still gives tr as 224 concepts
+    (64/41/43/34/25/17); the map now has 240 (65/47/49/36/26/17), 217 counted for level-up.
+19. **Frequency primary and share-alike** (review O7): confirm FrequencyWords `tr_full`
+    (processed, CC BY-SA 4.0 content) as the primary published source until the pool reaches
+    ≥2M words, and case A (server-only ranks) or case B (bundled rank file under CC BY-SA 4.0);
+    `frequency/tr.md`.
+20. **Spoken sources** (review O8): METU written commercial terms for the Spoken Turkish Corpus;
+    the Leipzig terms read in a browser; the UD Turkish-BOUN `.conllu` files for the lemma-split
+    table.
+21. **Unchecked [I] claims and no native review** (review O9, O12): suspended-affixation
+    constraints; the register notes on the apology and attention formulas; the closed lists of
+    vowel-dropping nouns, doubled-consonant loans and front-ending loans (to be taken from a
+    dictionary when word cards are built). No native review exists: every Turkish label is [I],
+    and none of the AI passes opened a reference grammar.
+22. **TTS acceptance list** (review O10): build and run the 50-item list (place-name stress, the
+    *mi* contour, *ğ*, the circumflex, geminates, compound stress, the [β]/[w] allophone of *v*)
+    against any commercial voice before launch (`phonology/tr.md`, Speech technology notes).
+23. **Formula labels** (review D5): the resolver kept *kolay gelsin*, *hesap lütfen*, *sen ne
+    dersin?*, *doğru mu anladım?*, *bence öyle değil*, *rica etsem* and *verir misiniz?* as
+    lexicalised formula labels. Owner (or the `can-do.md` owner): confirm that question formulas
+    count as labels, not sentences.
+24. **Migration additions, not seen by the reviewers** (review log M1–M3): `pluperfect-misti`
+    and `confusable-verbs` (added, B1) and *-mış olacak* in `epistemic-modality`; the generic
+    **Pitfalls** lines written in the migration for notes entries that had none. All [I]; check
+    against Göksel and Kerslake before content is authored.
 
 ---
 
@@ -866,11 +912,198 @@ In rough order of impact:
 - FrequencyWords (code MIT; content, the word lists, CC BY-SA 4.0):
   https://github.com/hermitdave/FrequencyWords [V 9 Dec 2026, README License section: "MIT
   License for code. CC-by-sa-4.0 for content."]; share-alike consequence in
-  `docs/curriculum/notes/tr.md` §4
+  `docs/curriculum/frequency/tr.md` (formerly notes §4)
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/hu.md` (structure, morphology and
   analyser approach); `docs/curriculum/es.md` and `docs/curriculum/de.md` (format);
   `docs/launch-languages.md` §1.2 and §3 (Turkish's first differing concepts);
   `docs/languages/tr.md`.
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, checked by the acceptance suite (C2).
+Built in the migration of 9 December 2026 from the old completeness table (`notes/tr.md` §1, as
+both AI reviewers saw it) and this map. Every universal domain of STANDARD §3.3 has a row; all 103
+shared ids of `can-do.md` §2 are in the map, so no `shared:` row is needed; the `specific` rows
+account for the Turkish concepts that no domain names. Two concepts were added for this checklist
+(`pluperfect-misti`, domain `g-anteriority-past`; `confusable-verbs`, domain
+`v-confusable-verbs`) and one re-described (`epistemic-modality`, domain
+`g-future-anteriority`); see the header and `reviews/tr.md`, "Post-review changes (migration)".
+Two domains start above their latest level and carry `late:` reasons (`g-reflexive-middle`,
+`g-relative-basic`).
+
+```coverage
+g-nominal-classification | no-gender-and-o | No grammatical gender and no noun classes; o is he, she and it [I]
+g-determiners-definiteness | no-definite-article-bir, accusative-specific-object | No definite article; bir is a and one; a specific object is marked by the accusative instead [I]
+g-number | plural-lar-ler, ordinals-distributives-tane | -lar/-ler; nouns stay singular after numerals, çok and birkaç; tane as a counter [I]
+g-personal-reference | personal-pronouns-and-drop, personal-endings-copula, pronoun-case-forms | Pro-drop: person is in the verb or copula ending; pronouns for contrast; case forms of the pronouns at A2 [I]
+g-present-nonpast | present-continuous-iyor, aorist-ir-ar, formal-continuous-makta | -iyor for now and these days (A1), the aorist for habits and offers (A2), -makta in formal writing (B2) [I]
+g-core-irregular-verbs | personal-endings-copula, having-benim-var, aorist-ir-ar, light-verbs-etmek-olmak | Turkish verbs are regular: be is the copula endings, have is var with a possessive, and the irregular part is the closed set of aorist -ir verbs (A2) [I]
+g-copula-existential | personal-endings-copula, var-and-yok, copula-past-ydi, olmak-as-be | Zero copula in the third person present; person endings as copula; var and yok for existence; olmak outside the present [I]
+g-possession | possessive-suffixes, genitive-possessive-construction, having-benim-var, ki-adjective-suffix | Possessive endings and the genitive-possessive pair; have is a possessed noun with var or yok [I]
+g-negation-basic | verb-negation-and-degil, var-and-yok | -ma/-me in the verb, değil after nouns and adjectives, yok for there is not [I]
+g-questions-basic | question-particle-mi, question-words, question-particle-with-tenses | The particle mi for yes/no questions; question words before the verb [I]
+g-modification-basic | common-adjectives, no-gender-and-o | Adjectives precede the noun and never agree; predicative adjectives take the copula endings [I]
+g-space-basic | locative-da, dative-a, ablative-dan, spatial-nouns-ust-alt, demonstratives-bu-su-o | Location and direction are case endings (at, to, from), then location nouns at A2 [I]
+g-modality-basic | want-istemek-infinitive, need-lazim-gerek, ability-abil, necessity-mali-lazim | istemek and lazım as chunks at A1; -abil (can) and -malı (must) at A2 [I]
+g-future-near | present-continuous-iyor, want-istemek-infinitive, future-acak | At A1 plans use istemek and -iyor, which also covers an arranged near future (notes, future-acak pitfalls); the -(y)acak future proper is A2 (judgement call 2) [I]
+g-past-core | simple-past-di, reported-past-mis | -dı at late A1 for what you did; -mış at A2 for what you heard or found out [I]
+g-past-aspect | past-continuous-iyordu, aorist-ir-ar, reported-past-mis, aspectual-and-modal-nuance | -iyordu for background and used to; the aorist past for habits; -dı against -mış is evidential, not aspectual [I]
+g-future-simple | future-acak, future-in-past-acakti | -(y)acak/-(y)ecek with softening; -acaktı for plans that did not happen [I]
+g-object-reference | accusative-specific-object, pronoun-case-forms | Object pronouns are ordinary pronouns in the accusative or dative; the object ending marks specific objects [I]
+g-reflexive-middle | reflexive-reciprocal | late: kendi and the -ın and -ış verbs come at B1 with the other voice suffixes (passive, causative); the frequent reflexive verbs are met earlier as vocabulary *(judgement)* [I]
+g-imperative | imperative-and-in, third-person-imperative-sin | Bare stem and -(y)ın with negative -ma at A1; third-person -sın, written -(y)ınız and urging -sana at A2 [I]
+g-comparison | comparative-superlative | daha with the ablative, en, and equality with kadar and gibi [I]
+g-adverbs | adverbs-and-ca | -ca/-çe and olarak; most adjectives work as adverbs unchanged [I]
+g-time-relations | duration-dir-and-dan-beri, postpositions-case-governed, present-continuous-iyor | -dır and -dan beri for for and since, önce for ago, -dan sonra; in progress is the -iyor present [I]
+g-deixis | demonstratives-bu-su-o | Three-way bu, şu, o with burada, şurada, orada [I]
+g-quantity | ordinals-distributives-tane, plural-lar-ler, indefinite-pronouns | Ordinals, distributives, tane, yarım and yüzde; çok, az, birkaç with a singular noun; bazı and her [I]
+g-relative-basic | subject-relative-an, object-relative-dik | late: Turkish relatives are prenominal participles built from possessive and case endings, so they start at B1 once those are secure (map B1 placement; judgement call 2 lists -(y)an as a candidate for A2) *(judgement)* [I]
+g-necessity-obligation | need-lazim-gerek, necessity-mali-lazim | lazım and gerek as chunks at A1; -malı, -mam lazım and -mak zorunda at A2 [I]
+g-word-order-clauses | sov-word-order, post-verbal-elements, marked-word-order, subject-relative-an, nominal-complements-dik-ma, stylistic-word-order | Verb-final in main and subordinate clauses; focus right before the verb; subordinate clauses are participles and verbal nouns placed before what they modify; words after the verb in speech [I]
+g-case-system | locative-da, dative-a, ablative-dan, accusative-specific-object, genitive-possessive-construction, with-ile-la, case-governing-verbs | Six cases (nominative, accusative, dative, locative, ablative, genitive) plus instrumental -(y)la, all at A1; verbs that govern a case at A2 [I]
+g-conditional-hypothesis | conditional-sa, unreal-conditional | Aorist + -sa for real conditions; bare -sa for hypotheses and wishes; -saydı for unreal ones [I]
+g-mood-intro | optative-alim, third-person-imperative-sin, conditional-sa, nominal-complements-dik-ma | No subjunctive inflection: the optative -(y)alım and -sın, the wish -sa, and -masını clauses after verbs of wanting and asking do its work [I]
+g-anteriority-past | pluperfect-misti | Added in the migration: -mıştı for the past before the past [I]
+g-pronoun-system-extended | pronoun-case-forms, ki-adjective-suffix, question-words, demonstratives-bu-su-o, reflexive-reciprocal, indefinite-pronouns | benimki-type possessive pronouns with -ki, case forms of demonstratives and question words, kendi [I]
+g-relative-extended | object-relative-dik, complex-participles, participle-case-chains | -dık plus possessive for every non-subject relative, -acağı for the future, participles with case endings [I]
+g-nonfinite-basic | want-istemek-infinitive, personal-verbal-noun-ma, purpose-mak-icin, converbs-ip-arak | -mak infinitive, -ma verbal noun, -mak için and the converbs -(y)ıp, -(y)arak, -madan [I]
+g-reported-speech-basic | ki-conjunction-and-diye, nominal-complements-dik-ma | diye and ki for quotes in speech; -dığını after verbs of saying [I]
+g-negation-extended | hic-and-negative-pronouns, paired-conjunctions | Negative concord with hiç, kimse, hiçbir and a negative verb; ne … ne with a positive verb [I]
+g-passive | passive-il-in, stacked-voice | -ıl, -ın after l, -n after vowels; stacked with the causative at B2 [I]
+g-counterfactual-past | unreal-conditional, epistemic-modality | -saydı with the aorist past -ırdı, and -mış olsaydı [I]
+g-mood-full | nominal-complements-dik-ma, epistemic-modality, evidential-imis, aspectual-and-modal-nuance | The fact (-dığını) versus wish (-masını) choice, evidential -mış and -mış olmalı type stacks [I]
+g-reported-speech-full | reported-speech-in-news, indirect-questions, ki-conjunction-and-diye | Reporting verbs and nominal reporting in news; embedded questions with -ıp -madığını; no tense shift [I]
+g-future-anteriority | epistemic-modality, temporal-clauses | -mış olacak for will have done (added to epistemic-modality in the migration); time clauses with -ınca and -dıktan sonra carry no future mark [I]
+g-causative | causative, stacked-voice | -dır, -t, -ır, -ar causatives and stacked voice [I]
+g-information-structure | sov-word-order, focus-stress, focus-particles-bile-de-ise, marked-word-order, post-verbal-elements | Preverbal focus, ise as contrastive topic, post-verbal background; pseudo-clefts with -an plus -dır under complex-participles [I]
+g-nonfinite-advanced | complex-participles, advanced-converbs, participle-case-chains | Participles with case endings and the full converb set [I]
+g-indefinites | indefinite-pronouns, hic-and-negative-pronouns | biri, bir şey, bazı, her, herkes, hiçbir [I]
+g-literary-forms | legal-and-official-style, literary-and-journalistic-register, archaic-and-ottoman-forms-recognition | Official and literary written forms at C1; late Ottoman and early Republican forms recognition only at C2 [I]
+g-sequence-of-tenses | nominal-complements-dik-ma, ki-conjunction-and-diye, complex-sentence-architecture | Turkish has no tense shift: nominalised clauses keep only non-future -dık against future -acak, and quotes keep the original tense [I]
+g-formal-syntax | nominal-style-news, legal-and-official-style, formal-continuous-makta | Nominalised clause stacks, -makta and the conditional formulas of laws [I]
+g-aspectual-periphrases | compound-verbs-iver-adur, aspectual-and-modal-nuance | Helper-verb compounds -ıver, -adur, -akal, -ayaz [I]
+g-nominal-style | nominal-style-news, legal-and-official-style, complex-sentence-architecture | Nominal style of news and law from B2 [I]
+p-segmental-inventory | eight-vowels, dotless-i, front-rounded-vowels, soft-g, double-consonants, loanword-pronunciation | Eight vowels including ı, ö, ü; ğ; geminates (phonology/tr.md) [I]
+p-sound-spelling | c-c-s-letters, soft-g, circumflex-and-loan-vowel-length, dotless-i | Near one letter, one sound; the reading traps c, ç, ş, ğ and the circumflex [I]
+p-alphabet-script | alphabet-and-spelling-aloud, typing-turkish-letters | Latin alphabet of 29 letters; no script track; typing ı and İ [I]
+p-prosody-word | word-stress-and-exceptions, stress-shifting-suffixes, circumflex-and-loan-vowel-length | Mostly final stress with exceptions and unstressable endings; no tone; length only in loans and after ğ [I]
+p-intonation | question-intonation, focus-stress, intonation-patterns, expressive-intonation, prosody-for-precision | The mi question with its peak before mi; falling statements; preverbal focus [I]
+p-connected-speech | spoken-turkish-reductions, connected-speech-reductions, reading-aloud-fluency | -iyo, bi, contracted futures and the assimilations [I]
+p-varieties | regional-pronunciation-recognition, dialect-pronunciation, regional-accents | Black Sea, Eastern, Aegean, Cypriot, Balkan and diaspora accents recognised, never marked wrong [I]
+r-address-system | sen-vs-siz, hanim-bey-titles, fictive-kin-address | sen and siz; given name plus Hanım or Bey; abi, abla, hocam [I]
+r-spoken-vs-written | spoken-vs-written-turkish, informal-messages, spoken-turkish-reductions | Spoken forms, ASCII chat and words after the verb against the written norm [I]
+r-register-levels | formal-register, indirect-politeness, professional-writing-register, media-register, register-switching | From casual chat to formal letters and media register [I]
+r-informal-and-youth | everyday-colloquial-turkish, everyday-slang-and-loans, colloquial-lexicon, strong-language-awareness | Slang and casual forms; strong language recognition only [I]
+v-variety-and-borrowing | loanword-doublets, everyday-slang-and-loans, dialect-awareness, code-switching-recognition, social-meaning-of-variation | Arabic- and Persian-origin doublets beside reform words, English loans, regional words, code-switching [I]
+v-confusable-verbs | confusable-verbs, false-friends | Added in the migration: confusable-verbs (bilmek and tanımak, getirmek and götürmek, ayrılmak and bırakmak) [I]
+v-institutional-lexicon | everyday-admin-vocab, official-turkish, legal-and-official-style | The e-government portal, forms, official letters and law [I]
+specific | e-type-vowel-harmony, i-type-vowel-harmony, suffix-consonant-alternation, buffer-consonants, consonant-softening | Vowel harmony and the consonant changes at morpheme boundaries that choose every ending, with the lexical stem changes carried on the word card (interim language-specific needs)
+specific | noun-compounds-si, productive-suffixes-ci-li-siz-lik, verb-derivation, noun-adjective-derivation, diminutives-cik, reduplication | Word formation: possessive compounds, productive derivation, diminutives and reduplication (interim G26, V3)
+specific | apostrophe-proper-nouns, orthography-and-norm-points | TDK spelling points: the apostrophe on names, digits and abbreviations; words written apart or joined (interim S1)
+specific | coordinating-conjunctions, reason-clauses, concessive-clauses, discourse-particles | Coordination, reason and concession clauses and discourse particles (interim G17, G18, G27); no universal domain names them
+specific | possibility-abilir-and-dir | Possibility with -abilir and probability with -dır (interim G12, G23)
+specific | suspended-affixation, colloquial-grammar-recognition | One ending for several conjuncts, and fast casual grammar for recognition (interim G28, R2)
+specific | telling-what-you-did, situational-formulas, holidays-and-religious-expressions | Narrating with the -dı past, the formulas of the moment with their replies, and the holiday and religious vocabulary of everyday life (interim V4)
+```
+
+### Interim completeness table (old `notes/tr.md` §1, as reviewed; kept for the record)
+
+The interim checklist of `notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3). It is superseded by the coverage block above and kept so that no content of the reviewed table is lost. "Added" marks a concept added to the map in this session
+(revision note in the map header). "Re-described" marks a description widened in this session.
+
+#### Grammar (G)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `personal-endings-copula`, `var-and-yok`, `having-benim-var`, `locative-da`, `copula-past-ydi`, `possibility-abilir-and-dir`, added: `olmak-as-be` | Zero copula in the present third person; the person endings are the copula; *olmak* supplies "be" in the future, infinitive, aorist, imperative and necessity and had no home before |
+| G2 | Nominal marking | `no-gender-and-o`, `no-definite-article-bir`, `plural-lar-ler`, `locative-da`, `dative-a`, `ablative-dan`, `accusative-specific-object`, `genitive-possessive-construction`, `with-ile-la`, `possessive-suffixes`, `noun-compounds-si`, `pronoun-case-forms` | No gender, no definite article; six cases (nominative, accusative, dative, locative, ablative, genitive) plus the instrumental/comitative *-(y)la*; definiteness of objects marked by the accusative; no classifiers (but *tane*, see G14) |
+| G3 | Pronouns, pro-drop | `personal-pronouns-and-drop`, `demonstratives-bu-su-o`, `pronoun-case-forms`, `possessive-suffixes`, `ki-adjective-suffix` (*benimki*), `reflexive-reciprocal`, `indefinite-pronouns`, `hic-and-negative-pronouns` | Pro-drop is the norm |
+| G4 | Verb agreement, person marking | `personal-endings-copula`, `present-continuous-iyor`, `simple-past-di`, `conditional-sa`, `imperative-and-in`, `optative-alim` | Four person-ending sets (copula type, *-dı*/*-sa* type, imperative, optative) are taught with the tense that carries them; optional third-plural *-lar* in the notes of `personal-endings-copula` |
+| G5 | Present | `present-continuous-iyor`, `aorist-ir-ar`, `formal-continuous-makta` | |
+| G6 | Past | `simple-past-di`, `reported-past-mis`, `past-continuous-iyordu`, `copula-past-ydi` | |
+| G7 | Future, intention | `future-acak`, `future-in-past-acakti`, `want-istemek-infinitive`, `optative-alim` | |
+| G8 | Aspect | `present-continuous-iyor`, `aorist-ir-ar`, `past-continuous-iyordu`, `reported-past-mis` (resultative), `formal-continuous-makta`, `aspectual-and-modal-nuance`, added: `compound-verbs-iver-adur` | The helper-verb compounds (*-ıver*, *-adur*, *-akal*, *-ayaz*) were missing |
+| G9 | Negation | `verb-negation-and-degil`, `var-and-yok`, `hic-and-negative-pronouns`, `ability-abil` (*-ama*), `aorist-ir-ar` (*-maz*) | Negative concord with *hiç*, *kimse*, *hiçbir* |
+| G10 | Questions | `question-particle-mi`, `question-words`, `question-particle-with-tenses` (re-described: tag *değil mi?*; resolver: alternative questions with two *mi*, *yoksa*), `question-intonation`, added: `indirect-questions` | |
+| G11 | Imperatives, requests, prohibitions, hortatives | `imperative-and-in` (resolver: negative *-ma/-me* for *sen* and *siz* at A1), `optative-alim`, `polite-requests` (resolver: apologies), added: `third-person-imperative-sin` | Third-person *-sın* (the source of *olsun*, *kolay gelsin*), the written *-(y)ınız* and the urging *-sana/-sene* were missing; prohibitions now sit in the A1 imperative |
+| G12 | Modality | `want-istemek-infinitive`, `need-lazim-gerek`, `ability-abil`, `necessity-mali-lazim` (re-described: *-mak zorunda*), `possibility-abilir-and-dir`, `epistemic-modality`, `indirect-politeness` | Permission through *-abilir miyim?* and *-sa olur mu?* in `polite-requests` and `indirect-politeness` |
+| G13 | Comparison | `comparative-superlative` (re-described: equality with *kadar* and *gibi*), `postpositions-case-governed` | |
+| G14 | Quantity | `numbers-time`, `plural-lar-ler`, `indefinite-pronouns` (*bazı*, *birkaç*), added: `ordinals-distributives-tane` | Ordinals, distributives, *tane*, *yarım* and *yüzde* were missing |
+| G15 | Space, motion, direction | `locative-da`, `dative-a`, `ablative-dan`, `spatial-nouns-ust-alt`, `case-governing-verbs`, `directions-vocab`, `demonstratives-bu-su-o` (*burada*, *buraya*, *buradan*) | Direction lives in the case endings |
+| G16 | Time | `numbers-time`, `days-months-seasons`, `locative-da` (clock time), `postpositions-case-governed` (*-dan sonra*, *-dan önce*), `temporal-clauses`, added: `duration-dir-and-dan-beri` | Duration *-dır*, *-dan beri*, *önce* (ago) and frequency words were missing |
+| G17 | Coordination | `coordinating-conjunctions`, `everyday-connectors`, `converbs-ip-arak`, added: `paired-conjunctions` | *hem … hem*, *ne … ne*, *ya … ya* were missing |
+| G18 | Adverbial subordination | `purpose-mak-icin` (re-described: *-ması için*), `converbs-ip-arak`, `temporal-clauses` (resolver: *-(y)ana kadar*, *-(y)ıncaya kadar* for until), `reason-clauses`, `concessive-clauses`, `advanced-converbs` (resolver: *-acağına*, *-mak yerine* for instead of), `participle-case-chains`, `ki-conjunction-and-diye` (*öyle ki* for result) | |
+| G19 | Relative clauses | `subject-relative-an`, `object-relative-dik`, `complex-participles`, `participle-case-chains` | No relative pronoun; prenominal participles |
+| G20 | Complement clauses, reported speech, indirect questions | `nominal-complements-dik-ma`, `ki-conjunction-and-diye`, `reported-speech-in-news`, added: `indirect-questions` | Embedded questions (*-ıp -madığını*, a question word plus *-dığını*) had no home |
+| G21 | Conditionals | `conditional-sa`, `unreal-conditional`, `epistemic-modality` (*-mış olsaydı*), `concessive-clauses` (*-sa da*) | |
+| G22 | Voice, valency | `passive-il-in`, `causative`, `reflexive-reciprocal`, `stacked-voice`, `verb-derivation` | No applicative (N/A) |
+| G23 | Mood, evidentiality | `optative-alim`, `third-person-imperative-sin`, `unreal-conditional` (*keşke*), `reported-past-mis`, `evidential-imis`, `reported-speech-in-news`, `possibility-abilir-and-dir` (*-dır*), `epistemic-modality` | Evidential *-mış* is grammatical in Turkish and taught at A2 and B1 |
+| G24 | Non-finite forms | `want-istemek-infinitive` (*-mak*), `personal-verbal-noun-ma`, `noun-adjective-derivation` (re-described: *-(y)ış*), `subject-relative-an`, `object-relative-dik`, `converbs-ip-arak`, `advanced-converbs`, `compound-verbs-iver-adur` | No serial verbs (N/A); converbs do that work |
+| G25 | Information structure | `sov-word-order`, `focus-stress`, `post-verbal-elements`, `marked-word-order`, `stylistic-word-order`, added: `focus-particles-bile-de-ise` | Preverbal focus; *ise* as contrastive topic; no clefts in the English sense (pseudo-clefts with *-an* plus *-dır* noted under `complex-participles`) |
+| G26 | Word formation | `noun-compounds-si`, `productive-suffixes-ci-li-siz-lik`, `adverbs-and-ca`, `reduplication`, `verb-derivation`, `noun-adjective-derivation`, `word-building`, added: `diminutives-cik` | Diminutive and endearment *-cık*, *-cağız*, *-cığım* were missing |
+| G27 | Discourse particles | `discourse-particles`, `spoken-fillers`, `focus-particles-bile-de-ise`, `fine-modification` | Sentence-final *ya*, *işte*, *be*, *ki* under `discourse-particles` (map description now names *be* and *ki* too) |
+| G28 | Ellipsis, cohesion | `personal-pronouns-and-drop`, `post-verbal-elements`, `written-cohesion`, `complex-sentence-architecture`, added: `suspended-affixation` | Suspended affixation (one ending for several conjuncts) is a Turkish cohesion device |
+| G29 | Honorifics, politeness morphology | `sen-vs-siz`, `imperative-and-in` (*-(y)ın*), `third-person-imperative-sin` (*-(y)ınız*), `polite-requests`, `hanim-bey-titles`, `fictive-kin-address`, `indirect-politeness` | Grammaticalised as second-person plural address and the plural imperative |
+| G30 | Literary, archaic, formal-written | `archaic-and-ottoman-forms-recognition`, `legal-and-official-style`, `formal-continuous-makta`, `literary-and-journalistic-register`, `rare-and-literary-lexicon` | Recognition only for the Ottoman-era forms |
+
+#### Pronunciation (P)
+
+| # | Area | Covered by |
+|---|---|---|
+| P1 | Inventory, hard contrasts | `eight-vowels`, `dotless-i`, `front-rounded-vowels`, `soft-g`, `c-c-s-letters`, `loanword-pronunciation`, added: `double-consonants` |
+| P2 | Stress, length, tone | `word-stress-and-exceptions`, `stress-shifting-suffixes`, `focus-stress`, `circumflex-and-loan-vowel-length`, `soft-g` (lengthening), `double-consonants`; no tone (N/A) |
+| P3 | Connected speech | `spoken-turkish-reductions`, `connected-speech-reductions` (re-described: names the assimilations) |
+| P4 | Intonation | `question-intonation`, `focus-stress`, `intonation-patterns`, `expressive-intonation`, `prosody-for-precision` |
+| P5 | Script–sound, reading aloud | `alphabet-and-spelling-aloud`, `c-c-s-letters`, `dotless-i`, `soft-g`, `reading-aloud-fluency` |
+| P6 | Regional accents | `regional-pronunciation-recognition`, `dialect-pronunciation`, `regional-accents` |
+
+#### Vocabulary (V)
+
+| # | Area | Covered by |
+|---|---|---|
+| V1 | Shared ids of `can-do.md` §2 | All 103 present [V computed: every shared id in `can-do.md` §2 found in the implementation list in this session] |
+| V2 | Cumulative lemma targets | Map, "Vocabulary targets per level" (~1,000 / 2,000 / 3,000 / 5,000 / 8,000+ / 12,000+); rank bands in `frequency/tr.md` |
+| V3 | Word formation, collocation | `productive-suffixes-ci-li-siz-lik`, `light-verbs-etmek-olmak`, `verb-derivation`, `noun-adjective-derivation`, `word-building`, `verb-noun-collocations`, `diminutives-cik`, `loanword-doublets` |
+| V4 | Culture-bound vocabulary | `family-vocab` (maternal and paternal kin terms), `fictive-kin-address`, `situational-formulas`, `food-drink-vocab`, added: `holidays-and-religious-expressions` |
+
+#### Register (R)
+
+| # | Area | Covered by |
+|---|---|---|
+| R1 | Address, politeness | `sen-vs-siz`, `hanim-bey-titles`, `fictive-kin-address`, `greetings-politeness` (resolver: *pardon*, *affedersiniz*, *efendim*), `polite-requests` (resolver: *özür dilerim*, *kusura bakma/bakmayın* and replies), `formal-register`, `indirect-politeness` |
+| R2 | Spoken vs written, online | `spoken-turkish-reductions`, `informal-messages`, `spoken-vs-written-turkish`, `everyday-colloquial-turkish`, `online-tone-and-register` |
+| R3 | Varieties, code-switching | `regional-pronunciation-recognition`, `dialect-awareness`, `social-meaning-of-variation`, `loanword-doublets`, added: `code-switching-recognition` |
+| R4 | Strong language, taboo | `strong-language-awareness` (C1, recognition only; re-described by the resolver to cover pejorative group labels and taboo reference). **Feed rule:** clips tagged strong are filtered until this concept is unlocked; A1–B1 feeds also filter clips tagged mild; from B2, clips tagged mild pass with a strength card. Whether an earlier recognition concept is wanted stays an owner question (`reviews/tr.md`, owner row O5) |
+
+#### Script and orthography (S)
+
+| # | Area | Covered by |
+|---|---|---|
+| S1 | Orthography | `alphabet-and-spelling-aloud`, `dotless-i`, `apostrophe-proper-nouns` (resolver: digits, abbreviations, no apostrophe before derivational suffixes), `coordinating-conjunctions` (*de/da* apart), `question-particle-mi` (*mi* apart), `circumflex-and-loan-vowel-length`, `orthography-and-norm-points`; Latin script, no script track |
+| S2 | Typing and input | added: `typing-turkish-letters`; ASCII chat in `informal-messages` |
+| S3 | Reading aids and fading | N/A as a concept: the spelling is close to phonemic. The aids are UI, not concepts *(judgement)*: (1) **suffix-boundary display** in tap-to-learn (stem and endings coloured) shown on every word at A1, on new or long chains only at A2–B1, on tap only from B2; (2) a stress mark on the exceptions of `word-stress-and-exceptions` (place names, loans, unstressable endings), faded by B1 (`phonology/tr.md`) |
+
+#### Language-specific needs beyond the checklist
+
+| Need | Concept ids |
+|---|---|
+| Vowel harmony (two-way and four-way) choosing every ending | `e-type-vowel-harmony`, `i-type-vowel-harmony` |
+| Consonant changes at morpheme boundaries, and lexical stem changes (dropped vowels, doubled consonants, loans with front endings) | `suffix-consonant-alternation`, `buffer-consonants`, `consonant-softening`, `e-type-vowel-harmony`, `i-type-vowel-harmony` |
+| Suffix chains in a fixed order, taught as chunks first | `present-continuous-iyor`, `question-particle-with-tenses`, `stacked-voice`, `suspended-affixation` |
+| Specific-object marking (differential object marking) | `accusative-specific-object` |
+| *have* without a verb | `var-and-yok`, `having-benim-var` |
+| Evidential *-mış* | `reported-past-mis`, `evidential-imis`, `reported-speech-in-news`, `epistemic-modality` |
+| Participle-based relatives and nominal clauses | `subject-relative-an`, `object-relative-dik`, `nominal-complements-dik-ma`, `participle-case-chains`, `indirect-questions` |
+| Converbs in place of conjunctions | `converbs-ip-arak`, `temporal-clauses`, `advanced-converbs` |
+| Helper-verb compounds | `compound-verbs-iver-adur` |
+| Reduplication, *m*-doubling, intensive prefixes | `reduplication` |
+| Words after the verb in speech | `post-verbal-elements` |
+| Dotted and dotless *i* in casing, grading and typing | `dotless-i`, `typing-turkish-letters`, `alphabet-and-spelling-aloud` |
+| Formulas of the moment and fictive kin address | `situational-formulas`, `fictive-kin-address`, `holidays-and-religious-expressions` |
+| Arabic- and Persian-origin doublets and the language reform | `loanword-doublets`, `academic-lexicon`, `archaic-and-ottoman-forms-recognition`, `social-meaning-of-variation` |
+| Nominal style of news and law | `nominal-style-news`, `formal-continuous-makta`, `legal-and-official-style` |
 
 ---
 

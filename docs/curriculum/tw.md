@@ -10,7 +10,7 @@ from reference grammars, general knowledge and three attested text samples read 
 native speaker or Akan linguist has reviewed it, and it says so concept by concept.
 
 **Revision (9 Dec 2026, session 8).** Completeness check against the languages-B checklist
-(`docs/curriculum/notes/README.md` §5; findings in `docs/curriculum/notes/tw.md` §1). AI only:
+(`docs/curriculum/notes/README.md` §5; findings formerly in `docs/curriculum/notes/tw.md` §1, now in the Completeness checklist below). AI only:
 no native speaker or Akan linguist has reviewed this revision either, and none is promised.
 - **Added (8):** A2 `posture-verbs-location` (G1, G15: *gyina*, *si*, *te*, *hyɛ* are among
   the 30 most frequent words of the WAXAL Akan test transcripts [V computed]),
@@ -38,8 +38,8 @@ no native speaker or Akan linguist has reviewed this revision either, and none i
   below replaced them with labels and morpheme splits.
 - **[V computed]** in the new rows means counted on 9 December 2026 from the
   `transcription` column of WAXAL `aka_asr` test (`data/ASR/aka/aka-test-00000.parquet`,
-  1,522 utterances, 33 speakers, 51,815 tokens after normalisation; method in `notes/tw.md`
-  §4). The glosses and analyses are still [I].
+  1,522 utterances, 33 speakers, 51,815 tokens after normalisation; method in
+  `docs/curriculum/frequency/tw.md`, Build). The glosses and analyses are still [I].
 
 **Resolver revision (9 Dec 2026, session 8).** Applies the findings of two independent AI
 reviewers (`docs/curriculum/reviews/tw.md`). AI only: no native speaker or Akan linguist
@@ -64,6 +64,21 @@ checked this either. All Twi analyses added here are [I].
 - **Example cells:** the remaining composed [I] strings became labels and morpheme splits.
 - No id renamed or removed. Counts: 203 → 205 concepts; level-up count 188 → 190; grammar
   66 → 68.
+
+**Migration to the shared standard (9 Dec 2026, session 8).** The map, notes and review files
+moved to `docs/languages/STANDARD.md`. The interim completeness table (formerly
+`notes/tw.md` §1) became the `## Completeness checklist` coverage block below, with the
+interim tables kept under it; the teaching notes were rewritten to the five-field entry format;
+the pronunciation notes moved to `docs/curriculum/phonology/tw.md` and the frequency plan to
+`docs/curriculum/frequency/tw.md`. AI only, as before; every Twi analysis added here is [I].
+- **Added (1):** B1 `confusable-verbs` (vocabulary), because the universal domain
+  `v-confusable-verbs` had no concept: *hunu* and *hwɛ*, *te* and *tie*, *ka*, *kasa* and
+  *kyerɛ*, *sua* and *kyerɛ*, and bring and take as the serials *de* … *ba* and *de* … *kɔ*
+  [I]. Logged in `reviews/tw.md`, "Post-review changes (migration)".
+- **Former open review items** are now owner rows in the review file and items 13–24 of
+  "Judgement calls to verify".
+- No id renamed or removed. Counts: 205 → 206 concepts; level-up count 190 → 191; vocabulary
+  46 → 47.
 
 **Launch level.** The owner decided on 8 December 2026 that Twi launches at full launch level,
 with no beta label and content as immersive as French or Spanish. Nothing in this map is
@@ -197,12 +212,12 @@ of [I]. The ordering rests on:
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 23 | 22 | 14 | 6 | 2 | 1 | 68 |
-| Vocabulary | 15 | 11 | 7 | 7 | 4 | 2 | 46 |
+| Vocabulary | 15 | 11 | 8 | 7 | 4 | 2 | 47 |
 | Pronunciation | 6 | 4 | 1 | 1 | 1 | 2 | 15 |
 | Phrasing | 5 | 5 | 12 | 12 | 10 | 7 | 51 |
 | Register | 4 | 4 | 4 | 3 | 6 | 4 | 25 |
-| **All concepts** | 53 | 46 | 38 | 29 | 23 | 16 | 205 |
-| **Counted for level-up** (excluding pronunciation, D8) | 47 | 42 | 37 | 28 | 22 | 14 | 190 |
+| **All concepts** | 53 | 46 | 39 | 29 | 23 | 16 | 206 |
+| **Counted for level-up** (excluding pronunciation, D8) | 47 | 42 | 38 | 28 | 22 | 14 | 191 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -210,7 +225,7 @@ of [I]. The ordering rests on:
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~900 | ~1,800 | ~2,800 | ~4,500 | ~6,500+ | ~9,000+ |
 | **Feed media the learner can follow** | Learner-directed Twi, children's songs (Akan Tree TV, Kasa Kasa TV), slow cooking videos with strong visuals | Cooking, simple interviews, highlife and gospel with lyrics, short comedy clips | Talk shows, slow radio, Kumawood scenes, interviews | Twi TV and radio news (Adom, UTV, Kessben), call-in shows, full films | Fast comedy skits, drill and hiplife lyrics, panel debates, sermons | Anything: Fante and Bono radio, ceremonies, proverb-dense oratory |
 
-**Total:** 205 concepts (195 before the 9 December 2026 revision, 203 after the author pass). Grammar is front-loaded: A1–B1 carry the prefixes, copulas,
+**Total:** 206 concepts (195 before the 9 December 2026 revision, 203 after the author pass, 205 after the resolver pass, 206 after the migration to the shared standard). Grammar is front-loaded: A1–B1 carry the prefixes, copulas,
 aspect, negation, serial verbs, focus and relatives; B2 and up lean on register, proverbs and
 phrasing, as in the Haitian Creole, Swahili and Tagalog maps *(judgement)*.
 
@@ -230,7 +245,7 @@ phrasing, as in the Haitian Creole, Swahili and Tagalog maps *(judgement)*.
   2026: `posture-verbs-location`, `indefinite-pronouns-tw`, `from-until-fi-kosi`,
   `frequency-and-duration-tw`, `causative-ma`, `purpose-clauses-tw`, `verbal-nouns-tw`,
   `sentence-final-particles-tw`; added by the resolver the same day: `noun-possession-associative`,
-  `past-state-na`.
+  `past-state-na`; added in the migration the same day: `confusable-verbs`.
 
 ---
 
@@ -404,7 +419,7 @@ elders by title.
 **Can do:** `cando.b1.*` in `can-do.md` §1.
 
 - Grammar (14): `relative-clauses-a-no`, `focus-na`, `topic-dee`, `conditionals-se-a`, `counterfactual-anka`, `reported-speech-se`, `consecutive-clauses`, `negation-in-serial-verbs`, `adverbial-clauses`, `optative-subjunctive`, `causative-ma`, `purpose-clauses-tw`, `verbal-nouns-tw`, `sentence-final-particles-tw`.
-- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `ideophones-and-intensifiers`, `abusua-and-kinship`, `life-events-vocab`.
+- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `ideophones-and-intensifiers`, `abusua-and-kinship`, `life-events-vocab`, `confusable-verbs`.
 - Pronunciation (1): `nasalised-vowels`.
 - Phrasing (12): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`, `market-bargaining`.
 - Register (4): `formal-register`, `code-switching-register`, `condolence-and-congratulation`, `religious-expressions-in-speech`.
@@ -432,6 +447,7 @@ elders by title.
 | `ideophones-and-intensifiers` | vocabulary | Paa, koraa, yie, dodo and sound-symbolic words that intensify one adjective or verb each | *koraa* [V-att WAX], *yie* [V-att WAX], *dennennen* [V-att WAX] | `common-adjectives` | DOL88 [I]; WAX |
 | `abusua-and-kinship` | vocabulary | Abusua (matrilineal clan), wofa (mother's brother), nua for siblings and cousins, and why my sister may be a cousin | *abusua* [V-att WAX] | `family-vocab` | AGY [I]; (judgement) |
 | `life-events-vocab` | vocabulary | Ayie (funeral), aware (marriage), abadinto (naming), and what is said at each | *ayie* [I] | `abusua-and-kinship` | AGY [I] |
+| `confusable-verbs` | vocabulary | Verb pairs learners confuse: hunu (see) and hwɛ (look), te (hear) and tie (listen), ka (say), kasa (speak) and kyerɛ (tell, show), sua (learn) and kyerɛ (teach), and bring and take as the serials de … ba and de … kɔ | *hunu*, *hwɛ*, *te*, *tie*, *kyerɛ* [I] | `common-verbs`, `instrumental-de`, `itive-ventive-prefixes` | CHR [I]; (judgement); added in the migration, 9 Dec 2026 |
 | `nasalised-vowels` | pronunciation | Vowels said through the nose, often not shown in spelling, which can change the word | — | `open-vowels-e-o` | DOL88 [I] |
 | `spoken-fillers` | phrasing | Fillers and backchannels heard in conversation and radio (ɛhɛ, saa?, na …, wate?) | *wate?* 'do you understand?' [I] | `conjunctions-tw` | frequency list; (judgement) |
 | `idioms` | phrasing | Everyday idioms built on ani, bo, tirim, ano and other body parts; only attested idioms are taught | *n'ani agye* [V-att WAX] | `feelings-vocab` | AGY [I] |
@@ -462,6 +478,9 @@ elders by title.
   change learners need after the impersonal passive), `purpose-clauses-tw` (G18),
   `verbal-nouns-tw` (G24: Twi has no infinitive) and `sentence-final-particles-tw` (G27; also
   the hearsay *wɔse*, the nearest thing to an evidential, G23) *(judgement)*.
+- **Added in the migration (9 December 2026):** `confusable-verbs`, because the universal
+  domain `v-confusable-verbs` (`docs/languages/STANDARD.md` §3.3, latest level B1) had no
+  concept. It is B1 because it builds on the A2 serial verbs *de* and *kɔ-*/*bɛ-* *(judgement)*.
 
 ### B2: Vantage
 
@@ -776,6 +795,46 @@ Contrast notes are notes on concepts, not new concepts. All [I].
 12. **Religious register:** how much of `religious-expressions-in-speech` to teach productively
     for learners who are not religious.
 
+**Owner items from the review (former open items, migration of 9 December 2026).** Each is an
+`owner` row in the disagreement log of `docs/curriculum/reviews/tw.md`.
+
+13. **The past at A1** (log 1): confirm with a US university Twi syllabus that the past belongs
+    at A2, with two or three copied past chunks at A1 for `cando.a1.online`.
+14. **Prerequisite edges** (log 5): whether `imperatives-tw` → `negation-nasal-prefix` and
+    `focus-na` → `relative-clauses-a-no` may be removed; `docs/languages/STANDARD.md` is silent
+    on removing an edge, so both stay and the teaching order is set in the notes.
+15. **Punctuated greeting and courtesy formulas** (log 6) in example cells (*Wo ho te sɛn?*,
+    *Maakye!*, *Agoo! Amee.*, *Ayekoo! Yaa yie.*, *Wate?*): kept as fixed citation formulas,
+    tagged [I]; the owner decides whether the standard's ground rule on target-language text
+    requires a cited source for them or the punctuation stripped.
+16. **Per-block mastery frames and vocabulary block detail** (log 9; findings B2, B10): the
+    shared D6 convention covers every notes entry; concrete per-concept frames are written with
+    the content.
+17. **Verification of the [I] analyses** (log 10): the consecutive *a-* rule, the negative past
+    and perfect, *re-N-* as negative progressive, past-time *na* (and, added in the migration,
+    *na* with the perfect as the past before the past), associative possession and its tone
+    change, the question melody, *saa*, *ɛno*, causative *ma* + optative, the sentence-final
+    particles and the glosses of `confusable-verbs`. To be checked when an AI reviewer can open
+    Osam 2004, Dolphyne 1988, Kügler and the FSI course.
+18. **Phonology can-dos B1–C2** (log 11): accept receptive evidence in tw, or commission a rated
+    tone test set ("Proving content" 7).
+19. **FE-21 exemption** for `akuapem-variant-recognition` and
+    `biblical-and-literary-forms-recognition`; `optative-subjunctive` and `causative-ma` join it
+    only if the tone-free productive route is rejected.
+20. **WAXAL licence metadata:** the card's top-level metadata lists CC BY-SA 4.0 and CC BY 4.0;
+    the provider tables put University of Ghana Akan under CC BY 4.0 (re-read 9 Dec 2026). Ask
+    for a one-line confirmation and add it to the lawyer list.
+21. **Other licences:** Mozilla Data Collective terms for Common Voice `tw` (not read); MasakhaPOS
+    Twi split (CC-BY-4.0-NC): internal evaluation only with owner acceptance, or a commercial
+    permission request.
+22. **Index counts:** `docs/curriculum/README.md` still lists tw as 52/39/36/29/23/16 (195); it
+    should read 53/46/39/29/23/16 (206). Outside this session's files.
+23. **Frequency build quality:** the Fante filter heuristic, the picture-task bias of the WAXAL
+    primary, and validation of the prefix analyser by an AI reviewer pair on 500 forms (no
+    native checker).
+24. **Pitch-line fading** on the pronunciation card at B1 or later, and confirmation that no A2
+    content assumes `quantifiers-tw` is still B1.
+
 ---
 
 ## Sources
@@ -827,6 +886,181 @@ Contrast notes are notes on concepts, not new concepts. All [I].
 - `docs/launch-languages.md` (§2.4 tiers, §2.5 span detection);
 - `docs/vocabulary-frequency-plan.md` and `docs/lingala-frequency.md`;
 - `docs/languages/tw.md` (the launch brief that goes with this map).
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built in the migration of 9 December
+2026 from the interim completeness table (formerly `notes/tw.md` §1, checklist G1–G30, P1–P6,
+V1–V4, R1–R4, S1–S3) and from this map. Every §3.3 domain has a row; one shared id is left out
+(`false-friends`, with its reason); every concept that no domain row names is in a `specific`
+row. Placement and n/a reasons are [I] *(judgement)*, as in the rest of the map. One domain,
+`v-confusable-verbs`, had no concept: `confusable-verbs` (B1) was added in the migration
+(logged in `reviews/tw.md`, "Post-review changes (migration)"). One row,
+`g-anteriority-past`, rests on a claim the reviewers did not see (clause-initial *na* with the
+perfect gives the past before the past [I]); it is judgement call 17.
+
+```coverage
+g-nominal-classification | noun-plural-prefixes | No grammatical gender, no case and no live noun-class agreement; the old Niger-Congo class prefixes survive only as singular/plural prefix pairs, taught in noun-plural-prefixes (interim G2) [I]
+g-determiners-definiteness | definite-no-indefinite-bi | No articles before the noun: no after the noun phrase for known referents, bi for a specific unknown or some; bare nouns are generic or new
+g-number | noun-plural-prefixes, counting-people-forms, adjective-plural-agreement | Plural by prefix change and -foɔ for people; plural optional after numerals; people counted with their own forms; reduplicated plural adjectives at B2
+g-personal-reference | subject-pronoun-prefixes, independent-pronouns, object-pronouns | Subject marked by an obligatory verb prefix (a full pronoun is emphatic); one third-person form for he and she, ɛ- and ɛno for things
+g-present-nonpast | habitual-present, progressive-re | The bare verb is habitual or stative, not "now"; re- for an action in progress
+g-core-irregular-verbs | copula-ye, copula-wo-location-having, common-verbs | Verbs are regular in shape; the high-frequency exceptions are the four-way split of be, the suppletive negative nni of wɔ, and the core verbs taught with their past and serial uses
+g-copula-existential | copula-ye, copula-wo-location-having, copula-de-names, equative-ne, posture-verbs-location, past-state-na | Be is split four ways (yɛ, wɔ, de, ne); existence is wɔ with hɔ; location often by a posture verb; the past of states by clause-initial na
+g-possession | possessive-pronouns, noun-possession-associative, copula-wo-location-having, possessive-dea | Possessive pronouns before the noun, possessor noun + possessed noun, have = wɔ, mine = me dea/deɛ
+g-negation-basic | negation-nasal-prefix, past-and-perfect-negation, future-negative | A homorganic nasal prefix negates the verb, combined with a- for the past and re- for the progressive and future
+g-questions-basic | question-words-tw, yes-no-questions | Question words (often + na); yes/no by statement order with a final low or falling lengthening, optionally anaa
+g-modification-basic | adjectives-after-noun, common-adjectives | Adjectives follow the noun, before number and determiner; many property concepts are verbs
+g-space-basic | locative-postpositions, copula-wo-location-having, directions-vocab | wɔ + noun + body-part place noun (so, mu, ase, akyi, anim, ho, nkyɛn)
+g-modality-basic | pe-want-se, modals-tumi-ese-se | Want with pɛ (sɛ) at A1; can, may and know how with tumi and nim at A2
+g-future-near | future-be, immediate-future-rebe | bɛ- for plans and the future; rebɛ- for about to
+g-past-core | past-completive, perfect-a, past-and-perfect-negation | Completive past (lengthened final vowel, Asante -ɛ), perfect a-, and their negatives
+g-past-aspect | past-state-na, consecutive-clauses, aspect-choice-in-narrative | Past progressive and past habitual with clause-initial na; aspect choice in narrative at B2
+g-future-simple | future-be, future-negative | The same bɛ- as the near future; negative re- + nasal
+g-object-reference | object-pronouns | Object pronouns after the verb; known inanimate objects are usually dropped
+g-reflexive-middle | reflexive-ho | ho with a possessive (me ho, ne ho) for reflexive and reciprocal; no middle voice
+g-imperative | imperatives-tw, optative-subjunctive | Bare verb for a command, nasal for a negative command, ma yɛn- for let's; the optative for third-person wishes
+g-comparison | comparative-sen | sen (surpass) as a serial verb for comparatives and superlatives; equality with te sɛ
+g-adverbs | frequency-and-duration-tw, ideophones-and-intensifiers | No adverb-forming morphology; frequency and duration expressions, and intensifiers and ideophones tied to one predicate
+g-time-relations | from-until-fi-kosi, frequency-and-duration-tw, perfect-a, progressive-re | Since and until with fi … kɔsi, duration and frequency, just with the perfect, in progress with re-
+g-deixis | demonstratives-yi-saa | yi/eyi after the noun, no for that when pointing, ɛno standing alone, ha and hɔ
+g-quantity | quantifiers-tw, numbers-time, counting-people-forms | nyinaa, pii, kakra; numbers after the noun; people-counting forms; no classifiers
+g-relative-basic | relative-clauses-a-no | late: the a … no relative is B1 in the FSI and US course order [I]; at A2 learners meet a and no as chunks only (interim placement, reviewed without objection)
+g-necessity-obligation | modals-tumi-ese-se | ɛsɛ sɛ and ɛnsɛ sɛ (must, must not), hia and ɛhia sɛ (need, it is necessary)
+g-word-order-clauses | svo-word-order, serial-verbs-basic, relative-clauses-a-no, adverbial-clauses, stylistic-order-and-ellipsis | SVO in main and subordinate clauses; modifiers after the noun; serial verbs in event order; relative and adverbial clauses keep SVO; marked orders for style at C2
+g-case-system | n/a | No case morphology on nouns or pronouns: relations are marked by word order, serial verbs (de, ma) and body-part place nouns; pronoun forms by position are in g-personal-reference
+g-conditional-hypothesis | conditionals-se-a, counterfactual-anka | sɛ … a for real conditions; anka for unreal ones
+g-mood-intro | optative-subjunctive | The optative (nasal form after a subject) for wishes, blessings and let him; told from the negative by tone
+g-anteriority-past | past-state-na, perfect-a | No separate pluperfect: clause-initial na with the perfect a- gives the past before the past [I] (stated in the past-state-na notes entry in the migration; judgement call 17)
+g-pronoun-system-extended | possessive-dea, independent-pronouns, demonstratives-yi-saa, question-words-tw, indefinite-pronouns-tw | Possessive pronouns with dea/deɛ, standalone ɛno, interrogative and indefinite pronouns
+g-relative-extended | relative-clauses-a-no | One relative strategy (a … no), with resumptive pronouns where English uses a preposition [I]; no separate extended system
+g-nonfinite-basic | verbal-nouns-tw, serial-verbs-basic, pe-want-se, purpose-clauses-tw | No infinitive or gerund: verb + verb is serialisation, pɛ sɛ and purpose clauses take a finite clause, verbal nouns do the rest
+g-reported-speech-basic | reported-speech-se, complementiser-se | ka sɛ + clause, with pronoun shift and no tense shift
+g-negation-extended | indefinite-pronouns-tw, negation-in-serial-verbs | Negative pronouns (obiara, hwee, da with a negated verb) and negation scope in serial verbs
+g-passive | impersonal-wo-passive | No passive morphology: impersonal wɔ- (they) is the alternative
+g-counterfactual-past | counterfactual-anka | anka covers would have as well as would
+g-mood-full | optative-subjunctive, counterfactual-anka | No further mood system: the optative and anka are the whole irrealis inventory [I]; mood choice after conjunctions does not arise
+g-reported-speech-full | reported-speech-se | Reported questions with bisa sɛ inside reported-speech-se; no tense shift
+g-future-anteriority | future-be, adverbial-clauses | No future perfect form [I]; anteriority in the future is expressed by ansa na and … akyi clauses with the future
+g-causative | causative-ma | ma + causee + optative verb
+g-information-structure | focus-na, topic-dee, emphasis-particles | Focus by fronting + na, topic by deɛ, emphasis particles
+g-nonfinite-advanced | verbal-nouns-tw, complex-serial-constructions, consecutive-clauses | No participles: verbal nouns, serial chains and consecutive clauses do the work of non-finite clauses
+g-indefinites | indefinite-pronouns-tw, definite-no-indefinite-bi | bi (some, a certain), obiara and biribiara, negative indefinites
+g-literary-forms | biblical-and-literary-forms-recognition | Bible and older literary Akuapem forms, recognition only
+g-sequence-of-tenses | consecutive-clauses, aspect-choice-in-narrative, narrative-consecutive-chains | No backshift; aspect agreement across serial and consecutive chains is the cross-clause rule
+g-formal-syntax | broadcast-twi-register, literary-and-journalistic-register, stylistic-order-and-ellipsis | Formal and written syntax in broadcast and journalistic Twi; marked order and ellipsis at C2
+g-aspectual-periphrases | immediate-future-rebe, itive-ventive-prefixes, posture-verbs-location, complex-serial-constructions | Phase and direction by prefixes (rebɛ-, kɔ-, bɛ-) and serial verbs; stative perfects of posture verbs
+g-nominal-style | verbal-nouns-tw, academic-lexicon, literary-and-journalistic-register | Nominalisation through verbal nouns in news and academic Twi
+p-segmental-inventory | open-vowels-e-o, digraph-consonants, syllabic-nasals, vowel-harmony-atr, palatalisation-and-labialisation, nasalised-vowels | See phonology/tw.md Inventory
+p-sound-spelling | open-vowels-e-o, alphabet-and-spelling-aloud, digraph-consonants | Spelling shows ɛ/ɔ, vowel length and digraphs; it hides tone, ATR and most nasality
+p-alphabet-script | alphabet-and-spelling-aloud | Latin script with ɛ and ɔ; no script track
+p-prosody-word | two-level-tones, grammatical-tone, downstep-and-sentence-melody | Two level tones with downstep, lexical and grammatical; never written
+p-intonation | question-intonation, expressive-intonation, downstep-and-sentence-melody, prosody-for-precision | Question melody (final low or falling lengthening), expressive lengthening, sentence melody
+p-connected-speech | contractions-in-fast-speech, syllabic-nasals | Contractions, elision and nasal assimilation
+p-varieties | regional-accents, fante-and-bono-recognition, akuapem-variant-recognition | Recognition only
+r-address-system | greetings-politeness, time-of-day-greetings, respect-titles-and-elders | No polite pronoun (no T/V): respect by titles, greeting order and the yaa answers
+r-spoken-vs-written | informal-messages, spoken-fillers, code-switching-register | Chat spellings, fillers and English mixing in speech against Okiri's written standard
+r-register-levels | formal-register, broadcast-twi-register, professional-writing-register | Formal, broadcast and professional registers
+r-informal-and-youth | informal-messages, youth-and-street-slang-recognition, strong-language-awareness | Slang and Ghanaian Pidgin for recognition only
+v-variety-and-borrowing | twi-english-everyday-mixing, technology-internet-vocab, akuapem-variant-recognition, fante-and-bono-recognition | English loans inside Twi grammar; Akuapem and Fante variants
+v-confusable-verbs | confusable-verbs | Added in the migration of 9 December 2026 (the domain had no concept): see, look; hear, listen; say, speak, tell; learn, teach; bring and take as serials
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, chieftaincy-and-tradition-vocab | Offices, forms and MoMo (mostly English), government, and the chieftaincy institutions
+shared:false-friends | n/a | Twi has no lexifier or cognate relationship with any of the six native languages served, so there are no false friends to teach; English loans inside Twi are in twi-english-everyday-mixing
+specific | benefactive-ma, instrumental-de, conjunctions-tw, verb-reduplication | Serial verbs instead of prepositions (ma for, de with), coordination with ne, na and nso, and verb reduplication: Twi structures with no universal domain
+specific | sentence-final-particles-tw | Sentence-final and discourse particles (anaa as a tag, hearsay wɔse), interim checklist G27
+specific | akan-day-names, big-numbers-and-years, abusua-and-kinship, life-events-vocab | Culture-bound vocabulary: day names, old-cedi and large numbers with ordinals, matrilineal kinship, funerals, marriage and naming
+specific | left-hand-etiquette, visiting-and-hospitality, condolence-and-congratulation, religious-expressions-in-speech, indirectness-and-face, verbal-taboos-and-euphemism, royal-and-ceremonial-oratory | Akan politeness, ceremony and taboo: register concepts with no universal domain
+specific | market-bargaining, following-radio-call-ins, proverbs-recognition, proverbs-in-use | Twi-specific phrasing: market haggling, radio call-in shows, and proverbs (recognition at B2, use at C1)
+```
+
+### Interim completeness table (moved from `notes/tw.md` §1, 9 December 2026)
+
+Checklist from `docs/curriculum/notes/README.md` §5, as the author filled it and the resolver corrected it. "Added" marks a concept added to the map in the 9 December revision or by the resolver; the migration's `confusable-verbs` is not in these tables (see the coverage block). Section references (§3.6, §4.4, §4.5, §5) are to the old notes file: §3 is now `phonology/tw.md`, §4 `frequency/tw.md`, and the §5 open questions are owner rows in `reviews/tw.md` and the judgement calls above.
+
+#### Grammar
+
+| # | Area | Covered by | Notes |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `copula-ye`, `copula-wo-location-having`, `copula-de-names`, `equative-ne`, `locative-postpositions`, added: `posture-verbs-location` | Twi splits "be" four ways (*yɛ*, *wɔ*, *de*, *ne*) and often locates with a posture verb [I]. *gyina*, *si*, *te* and *hyɛ* are top-30 word forms in the WAXAL Akan test transcripts [V computed]; senses are not disambiguated (*te* is also "hear" and the *te sɛ* of comparison) and the corpus is picture description, which inflates location talk. Existence is *wɔ* with *hɔ*, inside `copula-wo-location-having`. |
+| G2 | Nominal marking | `noun-plural-prefixes`, `definite-no-indefinite-bi`, `adjectives-after-noun`, `adjective-plural-agreement`, `counting-people-forms`, added (resolver): `noun-possession-associative` | No grammatical gender, no case, no live noun-class agreement; the old Niger-Congo class prefixes survive only as plural prefix pairs [I]. No classifiers; people have their own counting forms. Definiteness by *no*, specificity by *bi*. |
+| G3 | Pronouns, pro-drop | `subject-pronoun-prefixes`, `independent-pronouns`, `object-pronouns`, `possessive-pronouns`, `possessive-dea`, `demonstratives-yi-saa`, `reflexive-ho` (re-described: reciprocal), `indefinite-pronouns-tw` (added), `noun-possession-associative` (added by the resolver: possession between two nouns) | Subject is a verb prefix, so a full pronoun is emphatic; inanimate third-person objects are usually dropped, and *ɛno* (not *ɔno*) stands for a thing [I]. |
+| G4 | Verb agreement, person marking | `subject-pronoun-prefixes`, `vowel-harmony-atr` | One prefix per person; no number agreement beyond it. |
+| G5 | Present / non-past | `habitual-present`, `progressive-re` | The bare verb is habitual or stative, not "now". |
+| G6 | Past / perfective | `past-completive`, `perfect-a`, `past-and-perfect-negation`, added (resolver): `past-state-na` | The past of states and of the progressive is clause-initial *na* [I]. |
+| G7 | Future, intention | `future-be`, `future-negative`, `immediate-future-rebe` | |
+| G8 | Aspect | `progressive-re`, `perfect-a`, `habitual-present`, `aspect-choice-in-narrative`, `consecutive-clauses`, `posture-verbs-location` (added; stative perfects), `past-state-na` (added by the resolver; past progressive and past habitual) | Twi is aspect-prominent; the map treats it as the core of A1–B2. |
+| G9 | Negation | `negation-nasal-prefix`, `past-and-perfect-negation`, `future-negative`, `negation-in-serial-verbs`, added: `indefinite-pronouns-tw` | Negative pronouns (nobody, nothing, never: *obiara*, *hwee*, *da* with a negated verb) had no concept. |
+| G10 | Questions | `yes-no-questions`, `question-words-tw`, `question-intonation`, `focus-na` (question word plus *na*), `sentence-final-particles-tw` (added; *anaa* as a tag) | |
+| G11 | Imperatives, requests, hortatives | `imperatives-tw`, `optative-subjunctive`, `polite-requests`, `causative-ma` (added) | Let's is *ma yɛn-*; third-person wishes are the optative. |
+| G12 | Modality | `modals-tumi-ese-se`, `pe-want-se`, `optative-subjunctive`, `hedging-and-nuance` (*ebia*), `counterfactual-anka` | Permission is *tumi* or a *ma* construction; desire is *pɛ*; need and necessity *hia*, *ɛhia sɛ*; learned ability *nim* (resolver, added to `modals-tumi-ese-se`) [I]. |
+| G13 | Comparison | `comparative-sen` (re-described: equality with *te sɛ*) | Equality had no home. |
+| G14 | Quantity | `numbers-time`, `big-numbers-and-years` (re-described: ordinals), `counting-people-forms`, `quantifiers-tw` (re-levelled B1 → A2), `indefinite-pronouns-tw` (added) | |
+| G15 | Space, motion, direction | `locative-postpositions`, `directions-vocab`, `itive-ventive-prefixes`, `serial-verbs-basic`, added: `posture-verbs-location`, `from-until-fi-kosi` | Source and limit (*fi*/*firi* … *kɔsi*) had no concept. |
+| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `adverbial-clauses`, `everyday-connectors`, added: `frequency-and-duration-tw`, `from-until-fi-kosi` | Frequency and duration had no concept. |
+| G17 | Coordination | `conjunctions-tw` (re-described: *nso*), `everyday-connectors` | *nso* is the fifth most frequent word form in the WAXAL Akan test transcripts [V computed]. |
+| G18 | Adverbial subordination | `adverbial-clauses`, `conditionals-se-a`, `cause-and-consequence`, `concession-and-opposition`, added: `purpose-clauses-tw` | Purpose was missing. |
+| G19 | Relative clauses | `relative-clauses-a-no` | |
+| G20 | Complements, reported speech, indirect questions | `complementiser-se`, `reported-speech-se` (includes *bisa sɛ*), `pe-want-se` | Indirect questions are inside `reported-speech-se`; no separate concept needed *(judgement)*. |
+| G21 | Conditionals | `conditionals-se-a`, `counterfactual-anka` | |
+| G22 | Voice and valency | `impersonal-wo-passive`, `benefactive-ma`, `instrumental-de`, `reflexive-ho` (reciprocal), added: `causative-ma` | No passive morphology; serial verbs add participants. |
+| G23 | Mood, evidentials | `optative-subjunctive`, `counterfactual-anka`, `sentence-final-particles-tw` (added; hearsay *wɔse*) | No grammatical evidential system [I]; *wɔse* is a reportative formula. |
+| G24 | Non-finite forms, serial verbs | `serial-verbs-basic`, `complex-serial-constructions`, `negation-in-serial-verbs`, `consecutive-clauses`, added: `verbal-nouns-tw` | Twi has no infinitive or participle; verbal nouns and serialisation do their work. |
+| G25 | Information structure | `focus-na`, `topic-dee`, `emphasis-particles`, `stylistic-order-and-ellipsis` | Clefts are the *na* focus construction. |
+| G26 | Word formation | `word-building`, `verb-reduplication`, `adjective-plural-agreement`, `ideophones-and-intensifiers`, `verbal-nouns-tw` (added), `verb-noun-collocations` | |
+| G27 | Discourse and sentence-final particles | `spoken-fillers`, `emphasis-particles`, added: `sentence-final-particles-tw` | |
+| G28 | Ellipsis, cohesion, reference | `object-pronouns` (dropped inanimate objects), `written-cohesion`, `stylistic-order-and-ellipsis`, `narrative-consecutive-chains` | |
+| G29 | Honorific morphology | N/A as morphology: respect is lexical and pragmatic (`respect-titles-and-elders`, `time-of-day-greetings`, `formal-register`, `indirectness-and-face`, `royal-and-ceremonial-oratory`) | No polite pronoun and no honorific affixes [I]. |
+| G30 | Literary, archaic grammar | `biblical-and-literary-forms-recognition`, `akuapem-variant-recognition`, `royal-and-ceremonial-oratory` | Recognition only. |
+
+#### Pronunciation, vocabulary, register, script
+
+| # | Area | Covered by | Notes |
+|---|---|---|---|
+| P1 | Segments, hard contrasts | `open-vowels-e-o`, `digraph-consonants`, `syllabic-nasals`, `vowel-harmony-atr`, `palatalisation-and-labialisation`, `nasalised-vowels` | |
+| P2 | Tone | `two-level-tones`, `grammatical-tone`, `downstep-and-sentence-melody`, `prosody-for-precision` | Tone is never written; taught and tested by ear only. |
+| P3 | Connected speech | `contractions-in-fast-speech`, `syllabic-nasals` (nasal assimilation), `vowel-harmony-atr` | `vowel-harmony-atr` counts here only for prefix–root harmony across the morpheme boundary; it is not a between-word process. |
+| P4 | Intonation | `question-intonation`, `expressive-intonation`, `downstep-and-sentence-melody` | |
+| P5 | Script–sound mapping | `alphabet-and-spelling-aloud`, `open-vowels-e-o`, `digraph-consonants` | Spelling hides tone, ATR and some nasality. |
+| P6 | Regional accents | `regional-accents`, `fante-and-bono-recognition`, `akuapem-variant-recognition` | Recognition only. |
+| V1 | Shared vocabulary ids | All shared ids of `can-do.md` §2 except `false-friends` [V computed: ids compared with the map] | `false-friends` left out: Twi has no lexifier relationship with any of the six native languages (stated in the map). `weather-vocab` and `clothing-vocab` moved to A2 (stated in the map). |
+| V2 | Lemma targets | Map "Summary across levels": ~900 / 1,800 / 2,800 / 4,500 / 6,500+ / 9,000+ | Planning numbers; §4.5 gives rank bands and what the corpus can support. |
+| V3 | Word formation, collocation | `word-building`, `verb-noun-collocations`, `verbal-nouns-tw`, `verb-reduplication`, `ideophones-and-intensifiers` | Serial-verb combinations are counted as phrase entries (§4.4). |
+| V4 | Culture-bound vocabulary | `akan-day-names`, `counting-people-forms`, `abusua-and-kinship`, `life-events-vocab`, `chieftaincy-and-tradition-vocab`, `food-drink-vocab`, `arts-culture-vocab`, `religious-expressions-in-speech`, `proverbs-and-references` | |
+| R1 | Address and politeness | `greetings-politeness`, `time-of-day-greetings`, `respect-titles-and-elders`, `polite-requests`, `left-hand-etiquette`, `visiting-and-hospitality`, `formal-register`, `indirectness-and-face` | |
+| R2 | Spoken vs written, online | `informal-messages`, `simple-online-posts`, `online-comments-and-replies`, `online-tone-and-register`, `broadcast-twi-register`, `literary-and-journalistic-register`, `professional-writing-register` | |
+| R3 | Varieties, code-switching | `twi-english-everyday-mixing`, `code-switching-register`, `register-switching`, `akuapem-variant-recognition`, `fante-and-bono-recognition`, `youth-and-street-slang-recognition`, `social-meaning-of-variation` | |
+| R4 | Strong language, taboo | `strong-language-awareness`, `verbal-taboos-and-euphemism`, `left-hand-etiquette` | Recognition only for insults. |
+| S1 | Orthography | `alphabet-and-spelling-aloud`, `open-vowels-e-o`, the map's spelling policy (Asante -ɛ forms, Unicode normalisation) | Latin script; no `script-` track needed. |
+| S2 | Typing and input | `alphabet-and-spelling-aloud` (typing ɛ and ɔ), `informal-messages` (chat stand-ins *3*, plain e/o) | Typing is inside an existing concept; no separate id *(judgement)*. Grader normalises look-alikes (§3.6). |
+| S3 | Reading aids and fading | N/A as a concept: tone is never written; the pitch-line aid lives on the pronunciation card from A1 [V-doc: map, pronunciation inventory notes] | Fading of the pitch line is an owner decision (§5 item 6). |
+
+#### Twi-specific concepts beyond the checklist
+
+- **Split copula and location:** `copula-ye`, `copula-wo-location-having`, `copula-de-names`,
+  `equative-ne`, `posture-verbs-location`, `locative-postpositions` (body-part place nouns),
+  `past-state-na` (past of states).
+- **Noun + noun possession:** `noun-possession-associative`.
+- **Prefix-built verb word:** `subject-pronoun-prefixes`, `progressive-re`, `future-be`,
+  `perfect-a`, `immediate-future-rebe`, `itive-ventive-prefixes`, `negation-nasal-prefix`,
+  `optative-subjunctive`, `vowel-harmony-atr`.
+- **Serial verbs instead of prepositions:** `serial-verbs-basic`, `benefactive-ma`,
+  `instrumental-de`, `from-until-fi-kosi`, `causative-ma`, `complex-serial-constructions`,
+  `negation-in-serial-verbs`, `consecutive-clauses`, `narrative-consecutive-chains`.
+- **Focus and topic:** `focus-na`, `topic-dee`, `emphasis-particles`.
+- **Tone:** `two-level-tones`, `grammatical-tone`, `syllabic-nasals`,
+  `downstep-and-sentence-melody`.
+- **Reduplication and ideophones:** `verb-reduplication`, `adjective-plural-agreement`,
+  `ideophones-and-intensifiers`, `expressive-intonation`.
+- **Culture:** `akan-day-names`, `counting-people-forms`, `abusua-and-kinship`,
+  `life-events-vocab`, `time-of-day-greetings`, `respect-titles-and-elders`,
+  `left-hand-etiquette`, `visiting-and-hospitality`, `condolence-and-congratulation`,
+  `religious-expressions-in-speech`, `market-bargaining`, `chieftaincy-and-tradition-vocab`,
+  `proverbs-recognition`, `proverbs-in-use`, `royal-and-ceremonial-oratory`.
+- **Not in the map, judged not needed:** noun-class agreement, case, grammatical gender,
+  classifiers, honorific morphology, evidential morphology [I]. Talking-drum language is a
+  note inside `royal-and-ceremonial-oratory`, not a concept.
 
 ---
 
@@ -946,7 +1180,7 @@ left-hand-etiquette | The left hand | register | A2 | respect-titles-and-elders 
 visiting-and-hospitality | Visiting: agoo, akwaaba, water | register | A2 | greetings-politeness | cando.a2.interaction, cando.a2.listening | Calling agoo at the door (answer: amee), being welcomed, being offered water, stating your mission after greetings
 ```
 
-### B1 (38 concepts)
+### B1 (39 concepts)
 
 ```concepts
 relative-clauses-a-no | Relative clauses with a … no | grammar | B1 | conjunctions-tw, definite-no-indefinite-bi | cando.b1.grammar, cando.b1.reading | The relative marker a after the noun and no closing the clause, with a pronoun left in place where needed
@@ -970,6 +1204,7 @@ everyday-admin-vocab | Everyday admin | vocabulary | B1 | work-and-study-vocab |
 ideophones-and-intensifiers | Ideophones and intensifiers | vocabulary | B1 | common-adjectives | cando.b1.vocabulary, cando.b1.speaking | Paa, koraa, yie, dodo and sound-symbolic words that intensify one adjective or verb each
 abusua-and-kinship | Abusua: the matrilineal family | vocabulary | B1 | family-vocab | cando.b1.vocabulary, cando.b1.reading | Abusua (matrilineal clan), wofa (mother's brother), nua for siblings and cousins, and why my sister may be a cousin
 life-events-vocab | Funerals, weddings, naming | vocabulary | B1 | abusua-and-kinship | cando.b1.vocabulary, cando.b1.listening | Ayie (funeral), aware (marriage), abadinto (naming), and what is said at each
+confusable-verbs | Verb pairs learners confuse | vocabulary | B1 | common-verbs, instrumental-de, itive-ventive-prefixes | cando.b1.vocabulary, cando.b1.speaking | Hunu (see) and hwɛ (look), te (hear) and tie (listen), ka (say), kasa (speak) and kyerɛ (tell, show), sua (learn) and kyerɛ (teach), and bring and take as the serials de … ba and de … kɔ
 nasalised-vowels | Nasal vowels | pronunciation | B1 | open-vowels-e-o | cando.b1.phonology | Vowels said through the nose, often not shown in spelling, which can change the word
 spoken-fillers | Spoken fillers | phrasing | B1 | conjunctions-tw | cando.b1.interaction, cando.b1.listening | Fillers and backchannels heard in conversation and radio (ɛhɛ, saa?, na …, wate?)
 idioms | Body-part idioms | phrasing | B1 | feelings-vocab | cando.b1.vocabulary, cando.b1.listening | Everyday idioms built on ani, bo, tirim, ano and other body parts; only attested idioms are taught

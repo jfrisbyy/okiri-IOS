@@ -12,7 +12,7 @@ web text made for this map, and general knowledge. **No native speaker or Amhari
 reviewed it.**
 
 **Revision (9 Dec 2026, session 8).** Completeness check against the languages-B checklist
-(`docs/curriculum/notes/README.md` §5; findings in `docs/curriculum/notes/am.md` §1). AI only:
+(`docs/curriculum/notes/README.md` §5; findings in the interim `docs/curriculum/notes/am.md` §1, now this map's "Completeness checklist"). AI only:
 no native speaker or Amharic linguist has reviewed this revision either.
 - **Added (9):** A1 `yes-no-questions-and-tags-am` (G10: the particle ወይ and the tag አይደል); A2
   `indefinite-and-negative-pronouns-am` (G9 negative pronouns, G14 quantifiers),
@@ -30,7 +30,7 @@ no native speaker or Amharic linguist has reviewed this revision either.
   33 → 34, register 22 → 23.
 - **[V computed: FineWeb-2 sample, 9 Dec 2026]** in the new rows means the written form occurs
   in the spam-filtered FineWeb-2 `amh_Ethi` test split (3,754 of 3,973 documents kept, 1,518,621
-  Ethiopic word tokens), counted on 9 December 2026 (method in `notes/am.md` §4). The glosses
+  Ethiopic word tokens), counted on 9 December 2026 (method in `frequency/am.md`, "Build"). The glosses
   and analyses are still [I].
 
 **Revision (9 Dec 2026, session 8 resolver).** Two independent AI reviewers (A: linguistic
@@ -61,6 +61,21 @@ speaker or Amharic linguist checked the corrections, which are [I] unless tagged
 - **Recognition-only list:** 9 → 11 (`frequentative-stems`, `religious-everyday-formulas`).
 - **Vocabulary method:** spam-filtered FineWeb-2 is now the interim primary ranking source
   (owner to confirm), replacing "never the ranking source" (review B1).
+
+**Revision (9 Dec 2026, session 8, migration to `docs/languages/STANDARD.md`).** The interim
+notes were split into the standard's files: `notes/am.md` (one five-field entry per concept),
+`phonology/am.md`, `frequency/am.md`, and the completeness check became this map's
+`## Completeness checklist` (a ```` ```coverage ```` block for the 65 universal domains). AI only;
+the reviewers did not see these changes (listed in `reviews/am.md`, "Post-review changes").
+- **Added (1):** B1 `confusable-verbs-am` (vocabulary), because the universal domain
+  `v-confusable-verbs` (take/bring, know/get to know, go out/go in) had no concept. Its forms are
+  [I] except ሄደ [M-att], ወጣ and ገባ [V-att: FLEURS `am_et` transcripts, 9 Dec 2026].
+- Counts: 218 → 219 concepts; B1 35 → 36; vocabulary 45 → 46; level-up count 184 → 185 (B1
+  33 → 34). No id renamed, removed or re-levelled.
+- **Frequency primary:** FLEURS `am_et` transcripts (CC BY 4.0) replace FineWeb-2 (ODC-By 1.0,
+  not in the standard's allowed licence set) as the primary; FineWeb-2 stays as a companion
+  pending the owner (`frequency/am.md`; judgement call 13).
+- Judgement calls 13–26 added for the owner rows of `reviews/am.md`.
 
 **Launch level.** Amharic is "under measured review" and not yet on the launch list
 (`redesign-pass3-notes.md`, "Launch list correction and additions", 8 December 2026). This map is
@@ -182,12 +197,12 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`); the script ga
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 24 | 22 | 14 | 6 | 1 | 1 | 68 |
-| Vocabulary | 16 | 10 | 6 | 7 | 4 | 2 | 45 |
+| Vocabulary | 16 | 10 | 7 | 7 | 4 | 2 | 46 |
 | Pronunciation | 22 | 6 | 2 | 1 | 1 | 2 | 34 |
 | Phrasing | 5 | 5 | 11 | 10 | 10 | 7 | 48 |
 | Register | 4 | 5 | 2 | 3 | 5 | 4 | 23 |
-| **All concepts** | 71 | 48 | 35 | 27 | 21 | 16 | 218 |
-| **Counted for level-up** (excluding pronunciation, D8) | 49 | 42 | 33 | 26 | 20 | 14 | 184 |
+| **All concepts** | 71 | 48 | 36 | 27 | 21 | 16 | 219 |
+| **Counted for level-up** (excluding pronunciation, D8) | 49 | 42 | 34 | 26 | 20 | 14 | 185 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -195,8 +210,8 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`); the script ga
 | **Receptive vocabulary target, cumulative lemmas** (planning numbers, not measured) | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~7,500+ | ~10,000+ |
 | **Feed media the learner can follow** | Children's songs and fairy tales (Ye Ethiopia Lijoch, Amharic Fairy Tales), learner channels, cooking with strong visuals, all with fidel captions | Slow vlogs, kids' cartoons, simple interviews, music videos with the two-line limit | Podcasts and talk shows (Seifu on EBS, MERI, Alive), DW and VOA Amharic read clearly | EBC and Fana news, films and dramas, comedy sketches | Fast comedy, songs with wax and gold, street slang | Anything: parliament, qene poetry, regional radio, church recitation |
 
-**Total:** 218 concepts (209 before the 9 December 2026 revision; one re-levelled B1 → A2 by the
-resolver the same day). A1 (71) is the largest level
+**Total:** 219 concepts (209 before the 9 December 2026 revision; one re-levelled B1 → A2 by the
+resolver the same day; one added in the migration to the standard, `confusable-verbs-am`). A1 (71) is the largest level
 because it carries the script track: 17 `script-` concepts plus `alphabet-and-spelling-aloud`
 (two more `script-` concepts sit at A2). Without the script track A1 has 53 concepts.
 
@@ -406,7 +421,7 @@ minibus routes, phone money, appointments in Ethiopian time.
 talk shows, Telegram channels.
 
 - Grammar (14): `concessive-bihonim`, `passive-te`, `causative-a-as`, `reported-speech-ale`, `verbal-nouns-am`, `relative-as-noun-and-cleft`, `temporal-clauses-after-before`, `without-sa-m`, `complement-clauses-ende`, `reciprocal-stems`, `possibility-yichalal`, `aspectual-auxiliaries-am`, `topic-and-discourse-clitics-am`, `derivational-suffixes-am`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `holidays-and-religious-life-vocab`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `holidays-and-religious-life-vocab`, `confusable-verbs-am`.
 - Pronunciation (2): `focus-and-sentence-stress-am`, `ejectives-in-connected-speech`.
 - Phrasing (11): `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (2): `formal-register`, `written-vs-spoken-amharic`.
@@ -433,6 +448,7 @@ talk shows, Telegram channels.
 | `everyday-admin-vocab` | vocabulary | Forms, ID, banks, offices and appointments | — | `work-and-study-vocab` | CEFR (shared id) |
 | `false-friends` | vocabulary | Loans whose meaning shifted in Amharic, keyed by native language | — | `loanword-layers-am` | CEFR (shared id) |
 | `holidays-and-religious-life-vocab` | vocabulary | Meskel, Timket, Christmas, Easter, Eid, Ramadan, fasting seasons and the coffee ceremony, described evenly for every faith | መስቀል, ጥምቀት, ገና, ፋሲካ, ረመዳን [M-att] | `days-months-seasons` | [I] |
+| `confusable-verbs-am` | vocabulary | Verb pairs learners confuse: take and bring (ወሰደ, አመጣ), know and get to know (ዐወቀ, ተዋወቀ), go, go out and go in (ሄደ, ወጣ, ገባ), and verbs whose written forms differ only by unwritten gemination | ሄደ [M-att]; ወጣ, ገባ [V-att: FLEURS am_et]; ወሰደ, አመጣ, ዐወቀ, ተዋወቀ [I] (verify) | `common-verbs`, `verb-types-and-irregular-verbs-am` | Leslau 2000 [I]; added in the migration (9 Dec 2026) |
 | `focus-and-sentence-stress-am` | pronunciation | How emphasis, lists and unfinished sentences are said | — | `word-stress-and-rhythm-am` | [I] (verify) |
 | `ejectives-in-connected-speech` | pronunciation | Keeping ejectives and geminates distinct in normal-speed speech, and hearing them in songs and talk shows | — | `ejective-consonants`, `connected-speech-am` | [I] |
 | `spoken-fillers` | phrasing | The small words of talk: you know, I mean, well, really | እኮ, ታዲያ, ማለት, እንዴ, ኧረ [M-att] | `connected-speech-am` | CEFR (shared id); FineWeb-2 counts [M] |
@@ -668,18 +684,25 @@ with a commercial licence was found; Okiri authors its own medians over an OFL f
 
 ## Vocabulary targets per level
 
-**Method (revised 9 Dec 2026, owner to confirm):** thematic concepts are the spine; growth
-comes from a frequency list fed through tap-to-learn, reviews and micro-drills, most frequent
-first, ranks kept server-side. Until Okiri's own clip-pool captions reach about 2M words, the
-**interim primary ranking source is spam-filtered, lemmatised FineWeb-2 `amh_Ethi`** (ODC-By 1.0),
-with spoken check columns held server-side only; pool captions then become primary. Reason: the
-largest spoken set measured, WAXAL `amh`, turned out to be prompted description speech whose
-top-1,000 forms share only 436 with the filtered web list. This reverses `docs/languages/am.md`
-§2.1 ("never the ranking source") and is open for the owner (`notes/am.md` §4 and §5 item 1).
+**Method (revised 9 Dec 2026; primary changed in the migration, owner to confirm):** thematic
+concepts are the spine; growth comes from a frequency list fed through tap-to-learn, reviews and
+micro-drills, most frequent first, ranks kept server-side. The plan is `frequency/am.md`.
+- **Primary (licence-clear):** FLEURS `am_et` transcripts (CC BY 4.0, read today [V]); 1,922
+  read sentences, 31,914 Ethiopic word tokens [V computed, 9 Dec 2026], enough to rank the A1 core
+  (about the top 300 lemmas) and to act as the A1–A2 eligibility filter.
+- **Companion, pending the owner:** spam-filtered, lemmatised FineWeb-2 `amh_Ethi` (ODC-By 1.0,
+  commercial use allowed but not in `STANDARD.md` §2.4's allowed set) for ranks past the FLEURS
+  core. The resolver pass had made it the interim primary (review B1); the standard's licence rule
+  moved it to companion (judgement call 16).
+- **Long term:** Okiri's own clip-pool captions (about 2M words) become primary.
+- The largest spoken set measured, WAXAL `amh`, looks like prompted description speech (its
+  top-1,000 forms share only 436 with the filtered web list) and is CC BY-SA 4.0: a server-side
+  check column only. This departs from `docs/languages/am.md` §2.1 ("never the ranking source"
+  for web text) only in the companion role, which is the owner's decision.
 
 **Web text needs filtering.** In the FineWeb-2 sample, adult-site spam is among the most
 frequent content words (words for video and sex rank in the top ten) [M]. Web text is filtered
-before any counting (after the filter ቪዲዮ falls from 4th to 729th; `notes/am.md` §4), and the
+before any counting (after the filter ቪዲዮ falls from 4th to 729th; `frequency/am.md`), and the
 A1–A2 bands are checked against spoken and learner-text columns (CC BY speech corpora and CC BY
 storybooks) before content is written.
 
@@ -866,6 +889,38 @@ Notes on concepts, keyed by id. All are [I].
     brief proposes a paid professional linguist for a one-off review as an owner decision
     (`docs/languages/am.md` §7).
 
+13. **Sound before script** (`reviews/am.md` D3, finding B11): whether `seven-vowels-am`,
+    `ejective-consonants`, `gemination-contrast` and `labialised-consonants-am` keep their script
+    prerequisites, or the engine lets listening practice run ahead of them.
+14. **Calendar prerequisite** (D4, B9): whether to drop `ethiopian-time-and-calendar` as a
+    prerequisite of `days-months-seasons` (the A1 overload is already removed).
+15. **Count the CC BY check columns** (D5, B2): Leyu and BDU transcripts and the CC BY storybooks,
+    compared with FLEURS and filtered FineWeb-2 before the A1–A2 bands are frozen.
+16. **Frequency primary** (D7, M1): FLEURS `am_et` (CC BY 4.0) is the primary under the
+    standard; the owner decides whether FineWeb-2 (ODC-By 1.0) may rank past the FLEURS core
+    (add `odc-by-1.0` to the allowed set, accept it as a companion, or wait for the pool), and
+    updates `docs/languages/am.md` §2.1.
+17. **Grammar corrections rest on AI memory** (O1): ሳ- without -ም; converb + ኖረ against converb
+    + ዐወቀ; ቢ- as the general if and ቢ- … ኖሮ … ነበር; the 1sg negative አል-; polite 3pl
+    agreement with ነዎት and -ዎ; ሆነ as the suppletive copula; the multiplicative numerals; ጠ/ጨ
+    and the irregular-form list; condolence formulas, verb type labels, the clitics -ስ and -ማ.
+    Each needs a page reading of Leslau 1995 or 2000.
+18. **Level order** against a published learner sequence (O2, A15).
+19. **Amharic grader validation** for the B2–C2 rated criteria (O3).
+20. **WAXAL collection protocol** (O4, B14).
+21. **Counsel** (O5): ODC-By with CC BY-SA in one derived database; whether any rank table
+    ships; the HornMorpho GPL-3.0 server-only reading; Leyu provenance; the CC BY 4.0 credit for
+    FLEURS if a rank file ships.
+22. **FE-21 exemption** for `geez-and-archaic-forms-recognition` and `frequentative-stems` (O6).
+23. **Curriculum index** (O7): `docs/curriculum/README.md` should read am 219
+    (71/48/36/27/21/16); this session may not edit it.
+24. **Author's open questions** (O8): answering negative yes/no questions; intonation contours;
+    the timing of strong language; Leipzig (unverified); a paid linguist review.
+25. **Per-entry feed evidence** (O9, B6/D6): feed lines and Talk-scene markers for the phrasing
+    and register entries the resolver did not edit.
+26. **`confusable-verbs-am`** (M2, added in the migration, not seen by the reviewers): the pairs
+    and their forms ወሰደ, አመጣ, ዐወቀ, ተዋወቀ are [I].
+
 ---
 
 ## Sources
@@ -891,6 +946,15 @@ Notes on concepts, keyed by id. All are [I].
 - **Azure Speech language support** (pronunciation assessment locales, no `am-ET`):
   https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support.
 
+**Checked on 9 December 2026 (migration to the standard):**
+- **FLEURS** (https://huggingface.co/datasets/google/fleurs, commit
+  `70bb2e84b976b7e960aa89f1c648e09c59f894dd`, `license: cc-by-4.0`), the `am_et` train, dev and
+  test transcripts downloaded and counted: 1,922 sentences, 31,914 Ethiopic word tokens [V
+  computed]; used for the attestations marked [V-att: FLEURS am_et].
+- **Amharic** (Wikipedia), section "Phonology", re-read for the IPA tables in
+  `phonology/am.md` (citing Hayward and Hayward 1999, *Handbook of the IPA*, pp. 44–51)
+  [V, secondary].
+
 **From knowledge, not checked in this session [I]:**
 - Leslau, W. (1995). *Reference Grammar of Amharic.* Wiesbaden: Harrassowitz.
 - Leslau, W. (2000). *Introductory Grammar of Amharic.* Wiesbaden: Harrassowitz.
@@ -903,6 +967,178 @@ Notes on concepts, keyed by id. All are [I].
 `docs/languages/hi.md` and `so.md`; `docs/language-expansion.md` (Amharic row);
 `docs/redesign-pass3-notes.md` (round 4); `docs/languages/am.md` (the brief that goes with this
 map).
+
+---
+
+## Completeness checklist
+
+Built on 9 December 2026 (migration to `docs/languages/STANDARD.md` §3) from the interim
+completeness check (former `notes/am.md` §1, kept below) and this map. One row per universal
+domain of `STANDARD.md` §3.3 (65 rows), then `specific` rows for the Amharic-specific concepts
+that no domain or shared id covers. All 103 shared ids are in the map at their default levels, so
+no `shared:` row is needed. No domain is `n/a` and none starts late: `g-case-system` is realised
+by the accusative -ን and the genitive የ- only. One domain, `v-confusable-verbs`, had no concept;
+`confusable-verbs-am` was added for it. Notes on rows are [I] unless tagged.
+
+```coverage
+g-nominal-classification | noun-gender-am | Two genders, masculine and feminine, mostly by natural sex; shown in the article, demonstrative and verb, not on the noun [V, secondary: WP]
+g-determiners-definiteness | definite-article-suffix | Definite suffix (-u/-w, -wa/-itwa); no indefinite article, አንድ for a certain one [V, secondary: WP]
+g-number | plural-och | Plural suffix -očč; often left out after numerals [V, secondary: WP]
+g-personal-reference | personal-pronouns-am, gender-in-verbs-and-address | Pro-drop; person, number and gender on every finite verb; gendered you and he/she from A1 [I]
+g-present-nonpast | present-future-imperfective | One imperfective covers present and future [V, secondary: WP]
+g-core-irregular-verbs | copula-new, existential-alle, possession-alle, verb-types-and-irregular-verbs-am | Be (ነው), there is (አለ) and have (አለኝ) are suppletive and taught at A1; verb types and the irregular come, go, give, say at A2 [I]
+g-copula-existential | copula-new, existential-alle | Copula ነው (X is Y) against existential and locative አለ [I]
+g-possession | possessive-suffixes, genitive-ye, possession-alle | Possessive suffixes, possessor-first የ-, have as there is to me [I]
+g-negation-basic | negation-al-m | Circumfix አል-/አይ- … -ም; own negatives for the copula (አይደለም) and existential (የለም) [I]
+g-questions-basic | question-words-am, yes-no-questions-and-tags-am | Question words before the verb; yes/no by melody, ወይ or the tag አይደል [I]
+g-modification-basic | adjectives-before-noun | Adjective before the noun, definite suffix on the adjective [I]
+g-space-basic | prepositions-and-postpositions-am | Prefixed በ-, ለ-, ከ-, separate ወደ, frames such as በ … ላይ and ከ- … ጋር [I]
+g-modality-basic | want-and-can, infinitive-me, obligation-allebet | Want and can with the infinitive at A1; must (infinitive + አለበት) at A2 [I]
+g-future-near | present-future-imperfective, intention-li-new | No separate near future: the imperfective with a time word at A1; ሊ- + ነው (about to, intend) at A2 [I]
+g-past-core | simple-past-perfective, present-perfect-al | Perfective at A1; the converb + -al present perfect, the default past of news, at A2 [I]
+g-past-aspect | past-copula-neber, aspectual-auxiliaries-am | Past habit and past progressive by imperfective + ነበር (A2); durative and other aspects by auxiliaries (B1) [I]
+g-future-simple | present-future-imperfective, past-copula-neber | No distinct future tense; the imperfective covers it and ሆነ supplies the copula's future ይሆናል [I]
+g-object-reference | object-marker-n, object-suffixes-on-verbs | Accusative -ን on definite objects (A1); object suffixes on the verb (A2) [I]
+g-reflexive-middle | reflexive-ras, passive-te | Reflexive with ራስ + possessive (A2); middle and reflexive meanings of the ተ- stem (B1) [I]
+g-imperative | imperatives-am, jussive-lets | Imperative by gender, number and politeness (A1); jussive let me, let's, may he (A2) [I]
+g-comparison | comparison-am | ከ- than, the verb to exceed, superlative from all, equality with እንደ and እኩል [I]
+g-adverbs | compound-verbs-ale, time-duration-frequency-am, sov-word-order-am | No adverb-forming suffix: manner is a word + አለ or its converb (A2), frequency and duration words in time-duration-frequency-am, and adverbs stand before the verb [I]
+g-time-relations | time-duration-frequency-am, present-perfect-al, present-progressive-eye | Since (ከ- … ጀምሮ), ago (ከ- … በፊት), duration and every; just done by the present perfect; in progress by እየ- [I]
+g-deixis | demonstratives-am | This and that by gender and number, spoken ይሄ beside written ይህ [V-doc: map, attested]
+g-quantity | indefinite-and-negative-pronouns-am, numbers-time, plural-och | All, some, other, none (A2); numbers and the plural after numerals (A1); no classifiers [I]
+g-relative-basic | relative-clauses-ye-yemi | Prenominal relatives with የ- and የሚ- [I]
+g-necessity-obligation | obligation-allebet | Infinitive + አለ with -b- (must); need with ያስፈልጋል [I]
+g-word-order-clauses | sov-word-order-am, relative-clauses-ye-yemi, converb-chains | Verb-final in main and subordinate clauses; modifiers and relatives before the noun; subordinate clauses before the main verb [V, secondary: WP; I]
+g-case-system | object-marker-n, genitive-ye | Only an accusative -ን on definite objects and the genitive የ-; other relations are prefixed prepositions and frames, not case endings [I]
+g-conditional-hypothesis | hypothetical-conditional-bi, conditional-ke | ቢ- + imperfective as the general if (real and hypothetical); ከ- + perfective for if/once [I]
+g-mood-intro | jussive-lets, purpose-endi | Jussive (let, may) and the subjunctive-like እንዲ- + imperfective for purpose and wanting someone to act [I]
+g-anteriority-past | past-copula-neber | Converb + ነበር as the past perfect [I]
+g-pronoun-system-extended | possessive-suffixes, demonstratives-am, question-words-am, reflexive-ras, relative-as-noun-and-cleft | Emphatic possessive የእኔ, demonstrative and interrogative pronouns, the reflexive, and relatives used as nouns (the one who) [I]
+g-relative-extended | relative-as-noun-and-cleft, relatives-with-prepositions-am | Headless relatives and clefts (B1); relatives with a resumptive suffix for place, instrument, beneficiary (B2) [I]
+g-nonfinite-basic | infinitive-me, converb-chains, verbal-nouns-am | Infinitive መ- after want, can, must; converb chains; verbal nouns [I]
+g-reported-speech-basic | reported-speech-ale | Direct quotation + አለ (said) is the normal report [I]
+g-negation-extended | indefinite-and-negative-pronouns-am, without-sa-m | Nobody, nothing, never with -ም and a negative verb; without and before with ሳ- [I]
+g-passive | passive-te | The ተ- stem; impersonal 3pl as an alternative [I]
+g-counterfactual-past | counterfactual-past-am | ቢ- … ኖሮ in the if-clause, main verb + ነበር [I]
+g-mood-full | purpose-endi, complement-clauses-ende | Mood choice after the same verbs: እንዲ- + imperfective (wish, purpose) against እንደ- + finite verb (fact, that) [I]
+g-reported-speech-full | reported-speech-ale, complement-clauses-ende | Reported questions with a question word + እንደ- (B1); the quote keeps its own persons and tense [I]
+g-future-anteriority | conditional-ke, temporal-clauses-after-before | No future perfect: anteriority in the future is ከ- + perfective (once he has gone) or ከ- … በኋላ [I]
+g-causative | causative-a-as | አ- and አስ- stems [I]
+g-information-structure | relative-as-noun-and-cleft, topic-and-discourse-clitics-am, focus-and-sentence-stress-am | Clefts with a headless relative + ነው; topic and contrast clitics -ስ, -ማ, -ም; focus by stress [I]
+g-nonfinite-advanced | by-doing-be-me, nominalised-clauses-mehon, converb-chains | በ- + infinitive, መሆን + suffixes for the fact that, long converb clauses [I]
+g-indefinites | indefinite-and-negative-pronouns-am | Question words + -ም, ሁሉ/ሁሉም, አንዳንድ, ሌላ, someone with አንድ [V computed: FineWeb-2 sample, via map]
+g-literary-forms | literary-converb-style, geez-and-archaic-forms-recognition | Literary converb style (C1); Ge'ez and archaic forms, recognition only (C2) [I]
+g-sequence-of-tenses | converb-chains, reported-speech-ale | No sequence-of-tenses rule: converbs and subordinate imperfectives take their time from the main verb, and reported speech keeps the speaker's tense [I]
+g-formal-syntax | formal-register, headline-news-style-am, literary-converb-style | Formal pronouns and verbs (B1), news syntax with ሲሆን and መሆኑን (B2), long converb chains (C1) [I]
+g-aspectual-periphrases | aspectual-auxiliaries-am, present-progressive-eye | Converb + ዐወቀ, ኖረ, ጨረሰ, infinitive + ጀመረ, እየ- … ቆየ; progressive እየ- + ነው [I]
+g-nominal-style | verbal-nouns-am, nominalised-clauses-mehon, headline-news-style-am | Verbal nouns and nominalised clauses carry news and formal writing [I]
+p-segmental-inventory | seven-vowels-am, ejective-consonants, gemination-contrast, labialised-consonants-am, palatalisation-alternations | Central vowels ä and ɨ, ejectives, contrastive gemination, labialised velars, palatalisation [V, secondary: WP citing Hayward and Hayward 1999]
+p-sound-spelling | script-vowel-orders, script-sixth-order, script-homophone-letters, script-gemination-unwritten, script-irregular-forms | Row × order is regular; the sixth order, homophone rows and unwritten gemination are the traps [V, secondary: WP]
+p-alphabet-script | script-fidel-basics, script-core-rows-set1, script-core-rows-set2, script-derived-rows, script-remaining-rows, script-labialised-forms, script-ejective-letters, script-confusable-letters, script-punctuation, script-handwriting-strokes, script-keyboard-input, script-reading-fluency, alphabet-and-spelling-aloud, script-ethiopic-numerals, script-rare-letters | The fidel script track with its reading gate (non-latin-foundation.md §2.4) [V-doc]
+p-prosody-word | word-stress-and-rhythm-am, gemination-contrast | No lexical tone; weak stress; rhythm from geminates [V, secondary: WP; I]
+p-intonation | question-intonation, focus-and-sentence-stress-am, expressive-intonation | Question melody (A1), focus and lists (B1), emotion (C1); contours unverified [I]
+p-connected-speech | connected-speech-am, ejectives-in-connected-speech, fast-speech-am | Dropped central vowels, merged suffixes, reduced frequent words [I]
+p-varieties | regional-accents | Gojjam, Gondar, Wollo and rural northern Shewa speech, recognition only [V, secondary: WP dialect areas]
+r-address-system | polite-you-ersso, titles-and-address-terms, honorific-third-person | Polite እርስዎ and እሳቸው with 3rd-person-plural agreement; titles before the first name [I]
+r-spoken-vs-written | written-vs-spoken-amharic | ይሄ against ይህ and other spoken/written pairs; news against chat spelling [V-doc: map, attested]
+r-register-levels | formal-register, register-switching, literary-and-journalistic-register | Formal (B1), switching between formal, everyday, mixed and street (C1) [I]
+r-informal-and-youth | informal-messages, amharic-english-mixing, addis-street-slang | Chat writing and English mixing (A2), Addis street slang recognition only (C1) [I]
+v-variety-and-borrowing | loanword-layers-am, geez-loan-layer, regional-varieties-recognition-am | English and Italian loans (A2), the Ge'ez layer (B2), regional words (C2) [I]
+v-confusable-verbs | confusable-verbs-am | Take and bring, know and get to know, go out and go in; added in the migration [I]
+v-institutional-lexicon | everyday-admin-vocab, professional-writing-register, institutional-and-diplomatic-register | Forms and offices (B1), professional writing (B2), parliament and diplomacy (C2) [I]
+specific | and-ena-na, when-clauses-si-s, because-sile, concessive-bihonim | Coordination and adverbial clauses with no universal domain of their own (-ና/-ም, ሲ-/ስ-, ስለ-, ቢሆንም); interim checklist G17, G18
+specific | possibility-yichalal | Possibility and probability (ሊ- + ሆነ + ቻለ, ይሆናል), beyond the A1 modals; interim G12
+specific | prepositional-suffixes-l-b, experiencer-verbs, reciprocal-stems, frequentative-stems | Verb morphology specific to Amharic: benefactive and malefactive suffixes, experiencer verbs, reciprocal and frequentative stems; interim G22, G26
+specific | derivational-suffixes-am, ideophones-and-expressive-verbs | Word formation: -ነት, -ኛ/-ተኛ, -ዊ, and ideophones with አለ; interim G26
+specific | ethiopian-time-and-calendar, ordinal-numbers-am, holidays-and-religious-life-vocab | The Ethiopian clock and calendar, ordinals for dates and floors, the religious year; interim G16, V4
+specific | occasion-formulas-am, religious-everyday-formulas | Fixed wishes, condolences and thanks-to-God formulas; interim V4, R1
+specific | ethnic-and-language-sensitivity, code-switching-awareness-am, wax-and-gold | Culture and register: Amharic as one of Ethiopia's languages, where English mixing fits, the wax-and-gold tradition; interim R3
+```
+
+### Interim checklist (9 Dec 2026, reviewed by both AI reviewers, kept for its notes)
+
+Checklist codes are those of the interim `docs/curriculum/notes/README.md` §5. "Added" marks a concept
+added in the session 8 revision.
+
+#### Grammar
+
+| # | Area | Covered by | Notes |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `copula-new`, `existential-alle`, `possession-alle`, `adjectives-before-noun` | Amharic separates the copula ነው (X is Y) from አለ (there is, is located); both at A1. Location is አለ plus a place phrase, inside `existential-alle`. |
+| G2 | Nominal marking | `noun-gender-am`, `definite-article-suffix`, `plural-och`, `object-marker-n`, `genitive-ye`, `adjectives-before-noun` | Two genders, a definite suffix, no indefinite article (አንድ), plural -ኦች, the object suffix -ን for definite objects. No noun classes, no classifiers. Ge'ez-type plurals are met in `geez-loan-layer`. |
+| G3 | Pronouns | `personal-pronouns-am`, `possessive-suffixes`, `demonstratives-am`, `reflexive-ras`, `object-suffixes-on-verbs`, `polite-you-ersso`, `honorific-third-person` | Subject pronouns are usually dropped (pro-drop is taught in `personal-pronouns-am`); possessives and objects are suffixes. |
+| G4 | Verb agreement | `gender-in-verbs-and-address`, `present-future-imperfective`, `simple-past-perfective`, added: `verb-types-and-irregular-verbs-am` | Person, number and gender of the subject on every finite verb; gender of "you" from A1. |
+| G5 | Present / non-past | `present-future-imperfective`, `present-progressive-eye` | One imperfective form covers present and future. |
+| G6 | Past / perfective | `simple-past-perfective`, `present-perfect-al`, `past-copula-neber` (re-described: past perfect) | The present perfect is the default past of news. |
+| G7 | Future, intention | `present-future-imperfective`, `intention-li-new`, `past-copula-neber` (ሆነ: ይሆናል as the future of the copula, re-described by the resolver) | No separate future tense; ነው has no future, so "will be" is ይሆናል (also "probably" in `possibility-yichalal`) [I]. |
+| G8 | Aspect | `present-progressive-eye`, `present-perfect-al`, `past-copula-neber`, `frequentative-stems`, added: `aspectual-auxiliaries-am` | Durative (እየ- … ቆየ), experiential (converb + ዐወቀ), inceptive, completive and "not yet" meanings come from auxiliary verbs; they had no home [I]. |
+| G9 | Negation | `negation-al-m`, `copula-new` (አይደለም), `existential-alle` (የለም), `imperatives-am` (አት-), `without-sa-m`, added: `indefinite-and-negative-pronouns-am` | Negative pronouns (nobody, nothing) were missing. |
+| G10 | Questions | `question-words-am`, `question-intonation`, added: `yes-no-questions-and-tags-am` | The particle ወይ (209 in FW2) and the tag አይደል (44) [V computed: FW2] had no concept. |
+| G11 | Imperatives, hortatives | `imperatives-am`, `jussive-lets`, `polite-requests` | Gender, number and politeness in the imperative; the jussive for let me, let's, may he. |
+| G12 | Modality | `want-and-can`, `obligation-allebet` (re-described: need with ያስፈልጋል), `possibility-yichalal`, `jussive-lets` (permission), `hedging-and-nuance` | ያስፈልጋል 342 in FW2 [V computed]. |
+| G13 | Comparison | `comparison-am` (re-described: equality with እንደ and እኩል) | Equality had no concept. |
+| G14 | Quantity | `numbers-time`, `ordinal-numbers-am`, `script-ethiopic-numerals`, added: `indefinite-and-negative-pronouns-am` (all, some, other) | No measure words or classifiers; the plural is often left out after numbers (`plural-och`). |
+| G15 | Space, motion | `prepositions-and-postpositions-am`, `directions-vocab`, `travel-transport-vocab` | ወደ (towards), ከ- (from), frame prepositions with ላይ, ውስጥ. |
+| G16 | Time | `numbers-time`, `ethiopian-time-and-calendar`, `days-months-seasons`, `when-clauses-si-s`, `temporal-clauses-after-before`, added: `time-duration-frequency-am` | Duration, since, ago, every and always had no concept. |
+| G17 | Coordination | `and-ena-na`, `everyday-connectors`, `converb-chains` | The converb does much of the work English gives to "and then". |
+| G18 | Adverbial subordination | `when-clauses-si-s`, `because-sile`, `purpose-endi`, `conditional-ke`, `concessive-bihonim`, `temporal-clauses-after-before`, `without-sa-m`, `by-doing-be-me`, `cause-and-consequence` | |
+| G19 | Relative clauses | `relative-clauses-ye-yemi`, `relative-as-noun-and-cleft`, `relatives-with-prepositions-am` | Prenominal relatives from A2. |
+| G20 | Complements, reported speech, indirect questions | `complement-clauses-ende` (re-described: indirect questions), `reported-speech-ale`, `nominalised-clauses-mehon` | |
+| G21 | Conditionals | `hypothetical-conditional-bi` (A2 since the resolver pass: the general ቢ- if), `conditional-ke` (ከ- if/once), `counterfactual-past-am` (ቢ- … ኖሮ, main clause ነበር) | [I] (Leslau 1995/2000), verify. |
+| G22 | Voice and valency | `passive-te`, `causative-a-as`, `reciprocal-stems`, `prepositional-suffixes-l-b` (applicative-like -ል-/-ብ-) | Middle and reflexive meanings of ተ- are in `passive-te`. |
+| G23 | Mood, evidentials | `jussive-lets`, `purpose-endi` (subjunctive-like እንዲ-), added: `topic-and-discourse-clitics-am` (reportative አሉ), `aspectual-auxiliaries-am` (inferential converb + ኖረ) | No evidential morphology, but two evidential strategies: the inferential/mirative converb + ኖረ ("it turns out", in `aspectual-auxiliaries-am`) and the reportative particle አሉ (in `topic-and-discourse-clitics-am`) [I]. Optative blessings use the jussive (in `occasion-formulas-am`, `religious-everyday-formulas`). |
+| G24 | Non-finite forms | `infinitive-me`, `converb-chains`, `verbal-nouns-am`, `by-doing-be-me`, `relative-clauses-ye-yemi` (participle role), added: `aspectual-auxiliaries-am` | Serial-verb-like chains are converb chains; covered. |
+| G25 | Information structure | `sov-word-order-am`, `relative-as-noun-and-cleft`, `focus-and-sentence-stress-am`, added: `topic-and-discourse-clitics-am` | Topic and contrast clitics -ስ, -ማ, -ም had no concept. |
+| G26 | Word formation | `word-building`, `verbal-nouns-am`, `frequentative-stems` (reduplication), `compound-verbs-ale`, `ideophones-and-expressive-verbs`, added: `derivational-suffixes-am` | -ነት, -ኛ/-ተኛ, -ዊ are frequent (ባህላዊ 201 in FW2) [V computed]. |
+| G27 | Discourse particles | `spoken-fillers`, added: `topic-and-discourse-clitics-am` | |
+| G28 | Ellipsis, cohesion | `personal-pronouns-am` (dropping), `headline-news-style-am` (ሲሆን chains), `written-cohesion`, `literary-converb-style` | |
+| G29 | Honorific morphology | `polite-you-ersso`, `honorific-third-person`, `polite-requests`, `titles-and-address-terms` | Grammaticalised: polite እርስዎ takes 3rd-person-plural verb agreement, the copula ነዎት and the possessive -ዎ; polite እሳቸው takes 3rd-person-plural agreement [I]. |
+| G30 | Literary, archaic grammar | `geez-and-archaic-forms-recognition`, `literary-converb-style`, `literary-and-journalistic-register` | Recognition only for Ge'ez. |
+
+#### Pronunciation, vocabulary, register, script
+
+| # | Area | Covered by | Notes |
+|---|---|---|---|
+| P1 | Segments, hard contrasts | `seven-vowels-am`, `ejective-consonants`, `gemination-contrast`, `palatalisation-alternations`, added: `labialised-consonants-am` | Rounded consonants had a script concept but no sound concept. |
+| P2 | Stress, length, tone | `gemination-contrast`, `word-stress-and-rhythm-am` | No lexical tone; consonant length is the contrast that matters. |
+| P3 | Connected speech | `connected-speech-am`, `ejectives-in-connected-speech`, `fast-speech-am` | |
+| P4 | Intonation | `question-intonation`, `focus-and-sentence-stress-am`, `expressive-intonation`, `prosody-for-precision` | |
+| P5 | Script–sound mapping | the 19 `script-` concepts, `alphabet-and-spelling-aloud`, gate `script-reading-fluency` | Fidel hides gemination and the sixth-order vowel. |
+| P6 | Regional accents | `regional-accents`, `regional-varieties-recognition-am` | Recognition only. |
+| V1 | Shared vocabulary ids | All 103 shared ids of `can-do.md` §2 at default levels [V-doc: map] | |
+| V2 | Lemma targets | Map "Vocabulary targets per level": ~1,000 / 2,000 / 3,000 / 5,000 / 7,500+ / 10,000+ | Planning numbers; §4 gives rank bands. |
+| V3 | Word formation, collocation | `word-building`, `derivational-suffixes-am` (added), `compound-verbs-ale`, `verb-noun-collocations`, `geez-loan-layer` | |
+| V4 | Culture-bound vocabulary | `family-vocab`, `food-drink-vocab`, `ethiopian-time-and-calendar`, `holidays-and-religious-life-vocab`, `titles-and-address-terms`, `religious-everyday-formulas`, added: `occasion-formulas-am` | Holiday and condolence wishes are used constantly in person and online [I]; they had no concept. |
+| R1 | Address and politeness | `greetings-politeness`, `polite-you-ersso`, `titles-and-address-terms`, `honorific-third-person`, `polite-requests`, `occasion-formulas-am` | |
+| R2 | Spoken vs written, online | `written-vs-spoken-amharic`, `informal-messages`, `online-comments-and-replies`, `online-tone-and-register`, `formal-register` | |
+| R3 | Varieties, code-switching | `amharic-english-mixing`, `code-switching-awareness-am`, `addis-street-slang`, `regional-varieties-recognition-am`, `social-meaning-of-variation` | |
+| R4 | Strong language | `strong-language-awareness` | C1, recognition only. Learners meet insults earlier in comedy clips; see §5 question 7. |
+| S1 | Script | the `script-` track (19 concepts) with its gate | Non-Latin: script track and reading gate as `non-latin-foundation.md` §2 [V-doc]. |
+| S2 | Typing and input | `script-keyboard-input`, `simple-online-posts`, `informal-messages` | Phonetic fidel keyboards; romanised input in chat tasks. |
+| S3 | Reading aids and fading | Map policy "Reading aids and when they fade": learner romanisation per character, gemination hint per word, off by default after `script-reading-fluency` [V-doc: map] | The gemination hint never fully fades because the script never shows length. |
+
+#### Amharic-specific concepts beyond the checklist
+
+- **Script:** the 19 `script-` concepts, `alphabet-and-spelling-aloud`, `script-homophone-letters`,
+  `script-gemination-unwritten`, `script-sixth-order`.
+- **Sound:** `ejective-consonants`, `gemination-contrast`, `palatalisation-alternations`,
+  `labialised-consonants-am`, `ejectives-in-connected-speech`.
+- **Verb system:** `present-future-imperfective`, `simple-past-perfective`, `present-perfect-al`,
+  `converb-chains`, `jussive-lets`, `infinitive-me`, `verb-types-and-irregular-verbs-am`,
+  `aspectual-auxiliaries-am`, the derived stems (`passive-te`, `causative-a-as`,
+  `reciprocal-stems`, `frequentative-stems`), `compound-verbs-ale`, `experiencer-verbs`,
+  `prepositional-suffixes-l-b`.
+- **Gender and politeness:** `gender-in-verbs-and-address`, `polite-you-ersso`,
+  `honorific-third-person`.
+- **Existence and saying:** `existential-alle`, `possession-alle`, `obligation-allebet`,
+  `reported-speech-ale`, `compound-verbs-ale`: one verb አለ does five jobs.
+- **Culture:** `ethiopian-time-and-calendar`, `occasion-formulas-am`,
+  `religious-everyday-formulas`, `holidays-and-religious-life-vocab`, `wax-and-gold`,
+  `geez-loan-layer`, `ethnic-and-language-sensitivity`.
+- **Not in the map, judged not needed:** tone, noun classes, classifiers, a case system beyond
+  the object suffix, evidential morphology (the inferential and reportative strategies are covered, see G23), serial verbs as a separate system (converb chains do
+  this work) [I]. The negative relative (የማይ-, ያል-) is taught inside
+  `relative-clauses-ye-yemi` rather than as its own concept *(judgement)*.
 
 ---
 
@@ -1042,7 +1278,7 @@ amharic-english-mixing | Amharic with English words | register | A2 | loanword-l
 occasion-formulas-am | Holiday, congratulation and condolence wishes | register | A2 | greetings-politeness, gender-in-verbs-and-address | cando.a2.interaction, cando.a2.online | The fixed wishes for holidays and new year, congratulations, get well, and condolence, with the gender and number endings for the person addressed; said in person, on the phone and in posts
 ```
 
-### B1 (35 concepts)
+### B1 (36 concepts)
 
 ```concepts
 concessive-bihonim | Although: ቢሆንም, ምንም እንኳን | grammar | B1 | hypothetical-conditional-bi | cando.b1.grammar | Concession with ቢሆንም and with ምንም እንኳን plus ቢ- on the verb
@@ -1065,6 +1301,7 @@ housing-vocab | Housing | vocabulary | B1 | home-vocab | cando.b1.vocabulary | R
 everyday-admin-vocab | Everyday admin | vocabulary | B1 | work-and-study-vocab | cando.b1.vocabulary, cando.b1.reading | Forms, ID, banks, offices and appointments
 false-friends | False friends | vocabulary | B1 | loanword-layers-am | cando.b1.vocabulary | Loans whose meaning shifted in Amharic, keyed by native language
 holidays-and-religious-life-vocab | Holidays and religious life | vocabulary | B1 | days-months-seasons | cando.b1.vocabulary, cando.b1.listening | Meskel, Timket, Christmas, Easter, Eid, Ramadan, fasting seasons and the coffee ceremony, described evenly for every faith
+confusable-verbs-am | Confusable verbs | vocabulary | B1 | common-verbs, verb-types-and-irregular-verbs-am | cando.b1.vocabulary | Verb pairs learners confuse: take and bring (ወሰደ, አመጣ), know and get to know (ዐወቀ, ተዋወቀ), go, go out and go in (ሄደ, ወጣ, ገባ), and verbs whose written forms differ only by unwritten gemination
 focus-and-sentence-stress-am | Focus and sentence melody | pronunciation | B1 | word-stress-and-rhythm-am | cando.b1.phonology | How emphasis, lists and unfinished sentences are said
 ejectives-in-connected-speech | Ejectives at speed | pronunciation | B1 | ejective-consonants, connected-speech-am | cando.b1.phonology, cando.b1.listening | Keeping ejectives and geminates distinct in normal-speed speech, and hearing them in songs and talk shows
 spoken-fillers | Spoken fillers | phrasing | B1 | connected-speech-am | cando.b1.interaction, cando.b1.listening | The small words of talk: you know, I mean, well, really

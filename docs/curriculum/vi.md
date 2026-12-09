@@ -74,7 +74,8 @@ the pronunciation notes moved to `docs/curriculum/phonology/vi.md` and the frequ
   `vi_full.txt` list, re-downloaded today [V computed, 9 Dec 2026]: *biết* 28, *nói* 29, *đưa*
   151, *bảo* 154, *hiểu* 158, *lấy* 159, *mang* 327, *kể* 357, *đem* 689, *quen* 706; the
   meanings are [I].
-- **Judgement calls:** §6 items 14–20 are the owner rows of the review's disagreement log.
+- **Judgement calls:** §6 items 14–24 are the owner rows (log rows 10–20) of the review's
+  disagreement log.
 - Counts: 220 to 221 concepts (194 to 195 counted for level-up).
 
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at full
@@ -777,6 +778,39 @@ In rough order of impact:
     promised (AI only); the items above are settled by AI review, corpus evidence and owner
     decision (`docs/curriculum/reviews/vi.md`).
 
+**Owner rows of the review's disagreement log** (`docs/curriculum/reviews/vi.md`, rows 10–20;
+added in the STANDARD migration, 9 Dec 2026). Each needs an owner decision or a source read at
+the source; none blocks the curriculum gate:
+
+14. **Linguistic fixes resting on [I]** (log 10): the Northern kinship system and Southern
+    variants (`extended-kinship-and-in-laws`), the tone-register harmony rule
+    (`reduplication-patterns`), *cũng đều*, *nhỉ* after question words, Hanoi *hỏi* (Wikipedia
+    "Vietnamese phonology", read 9 Dec, agrees at a secondary level), the `question-intonation`
+    description, *tớ*/*cậu*, *tui*, *nhăm*, *xanh da trời*.
+15. **KNL descriptors** (log 11): read Circular 17/2015's descriptors and re-check every level
+    placement, including the `epistemic-hedges` re-level (same as item 2).
+16. **Author's forms to verify** (log 12): *thứ nhất* and *thứ tư* as the only special ordinals;
+    Southern birth-order names; *không phải* plus a verb for "no need"; the *bao giờ*/*khi nào*
+    position rule; number separators.
+17. **Tone in spoken answers** (log 13): confirm tone-insensitive matching for Say-it answers on
+    counted concepts, with tone feedback shown separately (notes preamble).
+18. **Frequency** (log 14): word-level ranks wait on segmented counts; pool captions wait on the
+    terms review (`backend-clip-pool.md` open question 4); Leipzig not cleared; pyvi and
+    underthesea model-data licences unknown; lawyer question on shipping counts from OPUS text.
+19. **House style** for tone-mark placement and *i*/*y* (log 15; same as item 3).
+20. **Files outside this language's set** (log 16): `docs/curriculum/README.md` still lists vi at
+    200 concepts and says vi leaves out `question-intonation`; `docs/languages/vi.md` §2.1 row 3
+    still gives the FrequencyWords licence as MIT. Their owners update them.
+21. **`typing-telex-and-vni` category** (log 17): pronunciation (no level-up weight) or another
+    category.
+22. **Tone scoring** (log 18): pitch and voice-quality scoring validated on learner audio before
+    it gives tone feedback (same as item 11).
+23. **Mastery defaults** (log 19): per-entry refinement of the 52 rubric lines and 150 feed lines
+    that are category or level defaults (content authoring).
+24. **Migration additions not reviewed** (log 20): `confusable-verbs`, the coverage block and the
+    IPA tables of `docs/curriculum/phonology/vi.md` were added after the two reviews; the next
+    review pass checks them.
+
 ---
 
 ## 7. Sources
@@ -904,6 +938,103 @@ specific | ordinals-and-fractions, large-numbers-and-figures | Ordinals with th�
 specific | tet-festivals-and-customs-vocab, extended-kinship-and-in-laws | Culture-bound vocabulary: Tết and ancestor customs, the kinship system (interim V4, R1)
 specific | telling-what-you-did | Vietnamese-specific phrasing id for cando.a2.speaking: a past sequence with đã, rồi, xong, sau đó
 ```
+
+### Interim completeness table (history)
+
+The completeness table formerly in `docs/curriculum/notes/vi.md` §1, against the interim
+checklist of `docs/curriculum/notes/README.md` §5, kept verbatim except for heading levels and
+cross-references. The coverage block above supersedes it for the gate; this table keeps the
+reasoning per area. It predates `confusable-verbs`.
+
+#### Grammar (G)
+
+| # | Area | Covered by | Notes |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `copula-la`, `adjective-predicates`, `co-have-and-there-is`, `location-o-and-motion-verbs`, added: `location-nouns` (A1) | *là* only before nouns; adjectives are predicates with no copula; *có* for existence and having |
+| G2 | Nominal marking | `plural-cac-nhung`, `classifiers-basic`, `classifiers-extended`, `demonstratives`, added: `measure-words-and-containers` (A2) | No gender, case or articles. Definiteness is carried by classifier plus noun, demonstratives and *cái*; noted in the classifier blocks |
+| G3 | Pronouns, pro-drop | `personal-reference-kinship`, `choosing-the-pronoun-pair` (*tớ*/*cậu*), `demonstratives`, `possession-cua`, `reciprocal-and-reflexive`, `ellipsis-in-speech`, added: `plural-and-third-person-pronouns` (A1), `con-as-for-topic-switch` (A1) | Clusivity (*chúng tôi* / *chúng ta*) was missing; now in the new concept |
+| G4 | Verb agreement | `no-inflection` | N/A as morphology: nothing agrees; the concept teaches the absence |
+| G5 | Present / non-past | `no-inflection`, `time-words-not-tense`, `aspect-da-dang-se` | |
+| G6 | Past / perfective | `time-words-not-tense`, `aspect-da-dang-se`, `just-vua-moi`, `completion-xong-het`, `telling-what-you-did` | |
+| G7 | Future / prospective / intention | `aspect-da-dang-se` (*sẽ*), `hopes-plans-ambitions` (*dự định*), added: `still-no-longer-about-to` (*sắp*, *định*, A2) | *định* added to the map row by the resolver |
+| G8 | Aspect | `aspect-da-dang-se`, `roi-and-chua`, `just-vua-moi`, `completion-xong-het`, `experience-and-frequency`, added: `still-no-longer-about-to` (*vẫn*, *còn*, *nữa*) | Progressive *đang*, habitual *thường*, experiential *từng*, completive *xong*/*rồi*, continuative *vẫn* |
+| G9 | Negation, negative pronouns, scope | `negation-khong`, `roi-and-chua` (*chưa*), `imperatives-and-invitations` (*đừng*), `negation-extended`, `indefinite-question-words` | |
+| G10 | Questions | `yes-no-questions` (re-described: tags *phải không*, *đúng không*; *có phải (là) ... không*), `question-words` (*bao giờ*, *vì sao* added), `or-questions-hay`, `question-particles-extended`, added: `indirect-questions` (B1) | |
+| G11 | Imperatives, requests, hortatives | `imperatives-and-invitations` (*nào*, *cấm* added to the row), `polite-requests`, `sentence-final-particles-basic` | Hortative *đi*, *nào*; prohibitive *đừng*, *cấm* on signs |
+| G12 | Modality | `modal-verbs` (*biết* plus a verb for learned skills), `epistemic-hedges` (B1), added: `advice-and-obligation-nen-phai` (A2) | Advice *nên* had no home before |
+| G13 | Comparison | `comparatives`, `cang-cang` | Equality *bằng*, *như*; superlative *nhất* |
+| G14 | Quantity | `numbers-time`, `classifiers-basic`, `quantifiers-moi-moi-tung`, `large-numbers-and-figures`, added: `ordinals-and-fractions`, `measure-words-and-containers`, `only-chi-thoi` (A2) | Restrictive *chỉ ... thôi* added by the resolver |
+| G15 | Space, motion, direction | `location-o-and-motion-verbs`, `serial-verbs-and-directionals`, `directions-vocab`, added: `location-nouns` (A1), `means-bang-and-about-ve` (A2) | Place nouns (*trên*, *dưới*, *trong*) were missing; means *bằng* and *về* "about" added by the resolver |
+| G16 | Time, sequence, duration, frequency | `time-words-not-tense`, `numbers-time`, `days-months-seasons`, `when-khi-luc`, `time-clauses`, `experience-and-frequency`, added: `duration-bao-lau` (A2) | |
+| G17 | Coordination | `connectors-basic`, `everyday-connectors` | |
+| G18 | Adverbial subordination | `because-vi-nen`, `if-neu-thi`, `when-khi-luc`, `purpose-de`, `concession-tuy-nhung`, `time-clauses`, `formal-clause-linking`, `cause-and-consequence` | |
+| G19 | Relative clauses | `relative-clauses-ma`, `long-noun-phrases` | |
+| G20 | Complements, reported speech, indirect questions | `reported-speech`, added: `indirect-questions` (B1) | |
+| G21 | Conditionals | `if-neu-thi`, `topic-thi`, added: `counterfactuals-gia-ma-le-ra` (B2) | No verb change; unreal meaning from *giá mà*, *đã*, *lẽ ra* |
+| G22 | Voice and valency | `passive-duoc-bi`, `passive-agent-do-boi`, `causatives`, `cho-uses` (benefactive), `reciprocal-and-reflexive`, `result-complements` | No middle or applicative morphology |
+| G23 | Mood, evidentials | `epistemic-hedges` (re-described: hearsay *nghe nói*; re-levelled to B1), `hopes-plans-ambitions` (*ước*), added: `wishes-and-congratulations` (optative *chúc*, A2), `counterfactuals-gia-ma-le-ra` | N/A as morphology: no subjunctive or evidential inflection |
+| G24 | Non-finite forms, serial verbs | `serial-verbs-and-directionals`, `result-complements`, `purpose-de`, `nominalisers` | No infinitives or participles; verbs chain directly |
+| G25 | Information structure | `con-as-for-topic-switch` (A1), `topic-thi`, `cleft-and-emphasis`, `emphasis-chinh-ngay-ca`, `stylistic-choice`, `contrastive-emphasis` | Topic fronting of objects is taught inside `topic-thi` |
+| G26 | Word formation | `reduplicatives-intro`, `sino-vietnamese-roots`, `nominalisers`, `word-building`, `four-syllable-idioms`, added: `reduplication-patterns` (B1) | Ideophonic doubled words (sound and shape) recognised inside `reduplication-patterns` |
+| G27 | Discourse and final particles | `sentence-final-particles-basic`, `question-particles-extended`, `discourse-particles`, `spoken-fillers`, added: `interjections-and-backchannels` (A2) | |
+| G28 | Ellipsis, cohesion | `ellipsis-in-speech`, `written-cohesion`, `formal-clause-linking`, `argument-connectors` | `long-noun-phrases` removed from this row by the resolver: it is phrase-internal reading, not cross-sentence cohesion |
+| G29 | Honorific and politeness forms | `personal-reference-kinship`, `choosing-the-pronoun-pair`, `respect-markers-a-da-vang`, `respect-vocabulary`, `pronoun-shifts` | Lexical, not morphological: pronoun choice and particles |
+| G30 | Literary, archaic, formal-written (recognition) | `literary-particles-recognition`, `headline-grammar`, `legal-and-administrative-formulas`, `classical-vietnamese-reading` | Hán and Nôm characters are named as cultural background inside `classical-vietnamese-reading`, not taught as a script |
+
+#### Pronunciation (P)
+
+| # | Covered by | Notes |
+|---|---|---|
+| P1 Segments, hard contrasts | `vowel-letters`, `short-vowels-a-breve-circumflex`, `centring-diphthongs`, `d-and-dd`, `initial-consonant-spellings`, `hanoi-initial-mergers`, `final-consonants` | |
+| P2 Stress, length, tone | `six-tones`, `tone-marks`, `hoi-vs-nga`, `syllable-timed-rhythm`, added: `tone-combinations` (A2) | Tone is lexical; no lexical stress contrast |
+| P3 Connected speech | `tones-in-fast-speech`, `connected-speech-reductions`, `tone-combinations` | Little tone sandhi; Southern fused forms recognition only. `ellipsis-in-speech` (grammar) removed from this row |
+| P4 Intonation | added: `question-intonation` (A2, resolver), `final-particle-intonation`, `contrastive-emphasis`, `expressive-intonation`, `prosody-for-precision` | Particle-less and echo questions: raised register and final lengthening over the tones [I] |
+| P5 Script–sound, reading aloud | `tone-marks`, `vowel-letters`, `syllable-structure`, `initial-consonant-spellings`, `alphabet-and-spelling-aloud`, `centring-diphthongs`, `broadcast-pronunciation` | |
+| P6 Regional accents | `southern-sounds-recognition`, `southern-speech-in-media`, `central-and-regional-accents`, `regional-accents` | |
+
+#### Vocabulary (V)
+
+| # | Covered by | Notes |
+|---|---|---|
+| V1 Shared ids | All 103 shared ids of `can-do.md` §2 | 102 of 103 before the resolver added `question-intonation` [V computed today against `can-do.md` §2 by Reviewer B and the resolver; `validate.py` checks can-do coverage, not shared-id use] |
+| V2 Lemma targets | Map §3: ~1,000 / 2,000 / 3,000 / 5,000 / 8,000+ / 12,000+ words after segmentation | Bands in `docs/curriculum/frequency/vi.md`, Targets and bands |
+| V3 Word formation, collocation | `sino-vietnamese-roots`, `word-building`, `verb-noun-collocations`, `reduplication-patterns`, `four-syllable-idioms` | |
+| V4 Culture-bound | `family-vocab`, `personal-reference-kinship`, `food-drink-vocab`, `respect-vocabulary`, `proverbs-and-references`, added: `tet-festivals-and-customs-vocab` (A2), `extended-kinship-and-in-laws` (B1) | |
+
+#### Register (R) and script (S)
+
+| # | Covered by | Notes |
+|---|---|---|
+| R1 Address, politeness | `choosing-the-pronoun-pair`, `greetings-politeness`, `respect-markers-a-da-vang`, `calling-people-oi`, `polite-requests`, `respect-vocabulary`, `formal-register`, `pronoun-shifts`, `extended-kinship-and-in-laws` | |
+| R2 Spoken vs written, online | `informal-messages`, `formal-register`, `professional-writing-register`, `online-tone-and-register`, `interjections-and-backchannels` | |
+| R3 Varieties, code-switching | `northern-southern-vocabulary`, `southern-sounds-recognition`, `southern-speech-in-media`, `code-switching-with-english`, `social-meaning-of-variation`, `cross-cultural-mediation` | |
+| R4 Strong language | `strong-language-awareness`, `choosing-the-pronoun-pair` (*tao*/*mày*) | Recognition only |
+| S1 Orthography | `tone-marks`, `vowel-letters`, `d-and-dd`, `initial-consonant-spellings`, `centring-diphthongs`, `syllable-structure` | Latin script; no script track (brief §2.3) |
+| S2 Typing and input | added: `typing-telex-and-vni` (A1); `informal-messages` (text without marks) | Typing stacked marks is a real learner skill, unlike Malay. A1 typed items on both paths offer a mark picker (notes preamble) |
+| S3 Reading aids and fading | `tone-marks` | **N/A for fading by owner decision:** marks are always shown and never faded. The only aid is audio on tap; a tone-contour icon is available on request on word cards and is not faded (the map has no fading aid) |
+
+#### Vietnamese-specific needs beyond the checklist
+
+Each has its own concept: lexical tone with voice quality (`six-tones`, `hoi-vs-nga`,
+`tone-combinations`, `tones-in-fast-speech`); stacked diacritics and two encodings
+(`tone-marks`, `vowel-letters`, `typing-telex-and-vni`); syllable spacing and segmentation
+(`syllable-structure`); isolating grammar (`no-inflection`, `time-words-not-tense`,
+`aspect-da-dang-se`); head-first noun phrases (`head-first-noun-phrase`, `long-noun-phrases`);
+classifiers and measures (`classifiers-basic`, `classifiers-extended`,
+`measure-words-and-containers`); kinship-based person reference and its social meaning
+(`personal-reference-kinship`, `plural-and-third-person-pronouns`, `choosing-the-pronoun-pair`,
+`pronoun-shifts`, `extended-kinship-and-in-laws`); sentence-final and attitude particles
+(`sentence-final-particles-basic`, `question-particles-extended`, `discourse-particles`,
+`interjections-and-backchannels`); serial verbs and result complements
+(`serial-verbs-and-directionals`, `result-complements`); the adversative and beneficial passives
+(`passive-duoc-bi`); topic–comment (`topic-thi`); reduplication and ideophones
+(`reduplicatives-intro`, `reduplication-patterns`, `four-syllable-idioms`); the Sino-Vietnamese
+layer (`sino-vietnamese-roots`, `word-building`, `synonym-precision`, `academic-lexicon`); the
+North–South split (`hanoi-initial-mergers`, `southern-sounds-recognition`,
+`northern-southern-vocabulary`, `southern-speech-in-media`); Tết and ancestor customs
+(`tet-festivals-and-customs-vocab`, `wishes-and-congratulations`).
+Not applicable: grammatical gender, noun classes, case, verb agreement, evidential morphology,
+honorific verb morphology, lexical stress.
 
 ---
 

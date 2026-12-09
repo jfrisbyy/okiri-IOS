@@ -1,9 +1,31 @@
-# Vietnamese (vi): reviews, resolution and verdict
+# Vietnamese (vi): reviews and disagreement log
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:**
-`docs/curriculum/vi.md` (the map) and `docs/curriculum/notes/vi.md` (the teaching notes), as the
-author left them: 216 concepts, 216 notes blocks, `validate.py` OK. Format:
-`docs/curriculum/notes/README.md` §4.
+```gate
+language: vi
+reviewer_a: workflow reviewA:vi 2026-12-09 (session 8, linguistic accuracy)
+reviewer_b: workflow reviewB:vi 2026-12-09 (session 8, learning design and evidence)
+independent: yes
+findings_a: 20
+findings_b: 13
+applied: 33
+rejected: 0
+owner: 0
+owner_log_rows: 11
+blockers: 0
+open: 0
+```
+
+**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/vi.md`
+(the map) and `docs/curriculum/notes/vi.md` (the teaching notes, which then also held the
+completeness table, the pronunciation notes and the frequency plan), as the author left them:
+216 concepts, 216 notes blocks, `validate.py` OK. Reviewed in the interim format
+(`docs/curriculum/notes/README.md` §4); **migrated to `docs/languages/STANDARD.md` §2.6** on
+9 December 2026 (this file). The migration kept every finding; outcomes now use the STANDARD
+values (`applied`, `rejected (see log)`, `owner`): all 33 findings were applied (31 accepted, 2
+accepted in part with the rest resolved by another route, log rows 2 and 3). No finding was
+rejected. No finding was a blocker, and the interim verdict was PASS, so no blocker had to be
+fixed in the migration. Every item the interim review left open is now an `owner` row of the
+log (rows 10–20) and an item of the map's "Judgement calls to verify".
 
 **AI only.** Both reviewers and the resolver are AI. **No native speaker checked any of this
 work, and none is promised.** Claims about Vietnamese that nobody opened at a source today are
@@ -33,67 +55,74 @@ correction below rests on [I] from Reviewer A and the resolver agreeing.
 notes have 220 blocks, one per id with no duplicates, in map order, with level and category
 matching the map. `python3 docs/curriculum/validate.py docs/curriculum/vi.md` reports OK. No id
 was renamed or deleted. Counts: grammar 78, vocabulary 44, pronunciation 26, phrasing 51,
-register 21; 194 count for level-up. All 103 shared ids are now used.
+register 21; 194 count for level-up. All 103 shared ids are now used. (Before the migration;
+after it the map has 221 concepts: see "Post-review changes (migration)".)
+
+The reviewer labels in the gate block name the two separate workflow agents of 9 December
+2026; as recorded above, each worked without seeing the other's findings (STANDARD §2.6
+"independent").
 
 ---
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reference basis as the reviewer recalled it [I]: Vietnamese-as-a-foreign-language syllabi
 (Hanoi National University "Tiếng Việt cơ sở"-type courses, Moore/Nguyen, Ngô Như Bình),
 Thompson, Kirby 2011. The KNL descriptors (Circular 17/2015) were not available. One check made
 today: `vi_50k.txt` ranks [V computed].
 
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| A1 | major | The order of *cũng* and *đều* is reversed: the notes say "*đều* then *cũng*"; the standard combined order is *cũng đều*. | `cung-and-deu` |
-| A2 | major | "*nhỉ* for information questions" is listed as an error, but Northern *nhỉ* after question words ("I wonder / remind me") is normal and frequent (rank 350). | `question-particles-extended` |
-| A3 | major | `question-intonation` is left out on the claim that there is no question rise. Particle-less and echo questions are marked by raised register and final lengthening over the tones (Đỗ, Trần and Boulakia 1998; Hạ 2012). | map header, notes §3, P4 |
-| A4 | major | *bao giờ*, the main Northern "when?", is missing from `question-words`; *vì sao* too. | `question-words` |
-| A5 | major | Contrastive *còn* ("and you? / as for") is missing at A1; *cũng* "me too" belongs to the same A1 exchange but sits at A2. | new concept, `cung-and-deu` |
-| A6 | major | Restrictive *chỉ ... thôi* is missing entirely. | new concept |
-| A7 | major | Instrumental and means *bằng* and *về* "about" are missing; means *bằng* is a classic confusion with equality *bằng*. | new concept, `comparatives` |
-| A8 | major | The kinship split in `extended-kinship-and-in-laws` is wrong for Hanoi (Northern *bác* is a parent's older sibling on either side; *cô*/*dì* are younger sisters); *thím*, *mợ*, *dượng* are missing. | `extended-kinship-and-in-laws` |
-| A9 | major | `epistemic-hedges` (*chắc*, *hình như*, *có lẽ*, *có vẻ*) at B2 is too late; *mỗi* and *tất cả* are A1–A2 items. | `epistemic-hedges`, `quantifiers-moi-moi-tung` |
-| A10 | minor | *biết* plus a verb (learned skill) is missing from `modal-verbs`. | `modal-verbs` |
-| A11 | minor | The *là* question frame *có phải (là) ... không* is missing, although the notes cite the error it prevents. | `yes-no-questions`, `copula-la` |
-| A12 | minor | "*ạ* without a kinship word sounds odd" is overstated. | `respect-markers-a-da-vang` |
-| A13 | minor | Hanoi *hỏi* is described as dipping; it is mainly low falling (Kirby 2011), so the scorer would be tuned to the wrong target. | map §4, notes §3, `hoi-vs-nga` |
-| A14 | minor | The diphthong spelling rule lacks *yê*/*ya* and the *qu*/*gi* onset rule, so mark placement would go wrong on common words. | `centring-diphthongs` |
-| A15 | minor | *xanh dương* is Southern-leaning; *tháng tư* (not *bốn*), *tháng giêng*, *tháng chạp* and Northern *nhăm* are missing. | `colors-vocab`, `days-months-seasons`, `numbers-time` |
-| A16 | minor | Northern peer pair *tớ*/*cậu* and Southern *tui* are missing. | `choosing-the-pronoun-pair`, `southern-speech-in-media` |
-| A17 | minor | *gần* is not a place noun and *bên*/*phía* compounds are missing; "Vietnamese does not" front *ở* phrases is too strong; the noun-phrase order in `head-first-noun-phrase` is imprecise. | `location-nouns`, `svo-word-order`, `head-first-noun-phrase` |
-| A18 | minor | `reduplication-patterns` names "tone matching" without the rule (register harmony). | `reduplication-patterns` |
-| A19 | minor | Notes §4.1 figures are ranks but unlabelled, and the map gives counts for the same words, so a reader can reverse the conclusion. | notes §4.1 |
-| A20 | minor | Map prose says A1 has "ten" pronunciation concepts; it has eleven. | map §1 |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | notes | `cung-and-deu` | major | The order of *cũng* and *đều* is reversed: the notes say "*đều* then *cũng*"; the standard combined order is *cũng đều*. | applied |
+| A2 | notes | `question-particles-extended` | major | "*nhỉ* for information questions" is listed as an error, but Northern *nhỉ* after question words ("I wonder / remind me") is normal and frequent (rank 350). | applied |
+| A3 | map, notes (§3 now phonology) | map header, notes §3, P4 | major | `question-intonation` is left out on the claim that there is no question rise. Particle-less and echo questions are marked by raised register and final lengthening over the tones (Đỗ, Trần and Boulakia 1998; Hạ 2012). | applied |
+| A4 | map, notes | `question-words` | major | *bao giờ*, the main Northern "when?", is missing from `question-words`; *vì sao* too. | applied |
+| A5 | map, notes | new concept, `cung-and-deu` | major | Contrastive *còn* ("and you? / as for") is missing at A1; *cũng* "me too" belongs to the same A1 exchange but sits at A2. (Partly accepted: chunk instead of re-level; log 3.) | applied |
+| A6 | map, notes | new concept | major | Restrictive *chỉ ... thôi* is missing entirely. | applied |
+| A7 | map, notes | new concept, `comparatives` | major | Instrumental and means *bằng* and *về* "about" are missing; means *bằng* is a classic confusion with equality *bằng*. | applied |
+| A8 | map, notes | `extended-kinship-and-in-laws` | major | The kinship split in `extended-kinship-and-in-laws` is wrong for Hanoi (Northern *bác* is a parent's older sibling on either side; *cô*/*dì* are younger sisters); *thím*, *mợ*, *dượng* are missing. | applied |
+| A9 | map, notes | `epistemic-hedges`, `quantifiers-moi-moi-tung` | major | `epistemic-hedges` (*chắc*, *hình như*, *có lẽ*, *có vẻ*) at B2 is too late; *mỗi* and *tất cả* are A1–A2 items. | applied |
+| A10 | map, notes | `modal-verbs` | minor | *biết* plus a verb (learned skill) is missing from `modal-verbs`. | applied |
+| A11 | map, notes | `yes-no-questions`, `copula-la` | minor | The *là* question frame *có phải (là) ... không* is missing, although the notes cite the error it prevents. | applied |
+| A12 | notes | `respect-markers-a-da-vang` | minor | "*ạ* without a kinship word sounds odd" is overstated. | applied |
+| A13 | map, notes (§3 now phonology) | map §4, notes §3, `hoi-vs-nga` | minor | Hanoi *hỏi* is described as dipping; it is mainly low falling (Kirby 2011), so the scorer would be tuned to the wrong target. | applied |
+| A14 | map, notes | `centring-diphthongs` | minor | The diphthong spelling rule lacks *yê*/*ya* and the *qu*/*gi* onset rule, so mark placement would go wrong on common words. | applied |
+| A15 | map, notes | `colors-vocab`, `days-months-seasons`, `numbers-time` | minor | *xanh dương* is Southern-leaning; *tháng tư* (not *bốn*), *tháng giêng*, *tháng chạp* and Northern *nhăm* are missing. | applied |
+| A16 | map, notes | `choosing-the-pronoun-pair`, `southern-speech-in-media` | minor | Northern peer pair *tớ*/*cậu* and Southern *tui* are missing. | applied |
+| A17 | map, notes | `location-nouns`, `svo-word-order`, `head-first-noun-phrase` | minor | *gần* is not a place noun and *bên*/*phía* compounds are missing; "Vietnamese does not" front *ở* phrases is too strong; the noun-phrase order in `head-first-noun-phrase` is imprecise. | applied |
+| A18 | map, notes | `reduplication-patterns` | minor | `reduplication-patterns` names "tone matching" without the rule (register harmony). | applied |
+| A19 | notes §4.1 (now frequency) | notes §4.1 | minor | Notes §4.1 figures are ranks but unlabelled, and the map gives counts for the same words, so a reader can reverse the conclusion. | applied |
+| A20 | map | map §1 | minor | Map prose says A1 has "ten" pronunciation concepts; it has eleven. | applied |
 
 **Reviewer A overall:** largely accurate for a Northern-taught course; no invented sentences.
 Two wrong rules (A1, A2), one false phonological justification (A3), one wrong kinship system
 (A8), four function-word gaps (A4–A7) and one late placement (A9). A1, A2 and A8 should be fixed
 before content is generated.
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-Reviewer B re-checked at the source today: the FrequencyWords README and LICENSE, the OPUS
+The interim brief called this lens "learning design and evidence"; it covered sequencing and
+prerequisites, mastery evidence, completeness and the frequency-source licence, as STANDARD §2.6
+asks of reviewer B. Reviewer B re-checked at the source today: the FrequencyWords README and LICENSE, the OPUS
 attribution request and citation, the wordfreq README, the segmenter and UD VTB licences, and
 reproduced the notes' counts from `vi_full.txt` exactly (94,644 entries, 26,485,901 tokens,
 1.35% non-NFC, the coverage figures) [V, V computed].
 
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| B1 | major | Mastery evidence covers the lesson path only; no feed-path route (Say-it, tagged quick checks, scene targets), against D6. | all |
-| B2 | major | 13 blocks have no mastery criterion (12 pronunciation, plus `spoken-fillers`). Because the app gates on prerequisite mastery, chains such as `six-tones` → `hoi-vs-nga` → `southern-sounds-recognition` → `northern-southern-vocabulary` can block counted concepts permanently. | pronunciation concepts, `spoken-fillers` and their dependents |
-| B3 | major | `numbers-time` depends on `classifiers-basic`, which needs numbers (the edge runs backwards); `no-inflection` mastery needs concepts taught after it. | `numbers-time`, `classifiers-basic`, `no-inflection` |
-| B4 | major | `introducing-yourself` needs 10 concepts mastered; `greetings-politeness` and `everyday-transactions` use kinship address without the prerequisite; `yes-no-questions` mastery uses *vâng*/*dạ* taught elsewhere. | `introducing-yourself`, `greetings-politeness`, `everyday-transactions`, `yes-no-questions` |
-| B5 | major | Typed A1 answers with tone marks are required before typing is taught; the typing block contradicts itself (A1 mastery vs free typing from A2). | `typing-telex-and-vni`, `everyday-vocab`, `numbers-time`, `simple-online-posts`, `tone-marks` |
-| B6 | major | No rule for tone errors in spoken answers on counted concepts: either pronunciation enters level-up (against D8) or ASR auto-correction gives false evidence. | §2 preamble, `six-tones`, §3 |
-| B7 | major | C1 and C2 grammar can-dos are served only by receptive or unmeasurable concepts; the three recognition-only grammar concepts do not cite the FE-21 exemption. | `legal-and-administrative-formulas`, `ellipsis-in-speech`, `stylistic-choice`, recognition-only set |
-| B8 | major | About 60 criteria from B1 to C2 are not measurable ("effect achieved", "coherent structure", "agreement reached"). | B1–C2 phrasing and register blocks, `stylistic-choice` |
-| B9 | major | 41 of 44 vocabulary blocks lack a size target and band; 37 lack an "Each entry carries" line; 87 blocks are under three lines. | vocabulary blocks |
-| B10 | major | The map still says FrequencyWords is "MIT" in its header and §7, tagged [V]; the content is CC BY-SA 4.0. The source hierarchy differs between map §3 and notes §4. | map header, §3, §7 |
-| B11 | minor | §4.6 omits the plan's medium-confidence database-right caveat; §4.2 omits the pool-caption terms review. | notes §4.2, §4.6 |
-| B12 | minor | Completeness rows cite forms that are not in the cited concepts (*định*, *nào*, *cấm*); P3 cites a grammar concept; G28 cites `long-noun-phrases`; S3 introduces contour-icon fading the map forbids. | notes §1 |
-| B13 | minor | V1 is tagged "[V computed: validator coverage OK]" but the validator does not check shared ids (the count 102/103 is right); §4.1 ranks unlabelled; "ten" pronunciation concepts. | notes §1, §4.1, map §1 |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes | all | major | Mastery evidence covers the lesson path only; no feed-path route (Say-it, tagged quick checks, scene targets), against D6. | applied |
+| B2 | map, notes | pronunciation concepts, `spoken-fillers` and their dependents | major | 13 blocks have no mastery criterion (12 pronunciation, plus `spoken-fillers`). Because the app gates on prerequisite mastery, chains such as `six-tones` → `hoi-vs-nga` → `southern-sounds-recognition` → `northern-southern-vocabulary` can block counted concepts permanently. | applied |
+| B3 | map, notes | `numbers-time`, `classifiers-basic`, `no-inflection` | major | `numbers-time` depends on `classifiers-basic`, which needs numbers (the edge runs backwards); `no-inflection` mastery needs concepts taught after it. | applied |
+| B4 | map, notes | `introducing-yourself`, `greetings-politeness`, `everyday-transactions`, `yes-no-questions` | major | `introducing-yourself` needs 10 concepts mastered; `greetings-politeness` and `everyday-transactions` use kinship address without the prerequisite; `yes-no-questions` mastery uses *vâng*/*dạ* taught elsewhere. | applied |
+| B5 | map, notes | `typing-telex-and-vni`, `everyday-vocab`, `numbers-time`, `simple-online-posts`, `tone-marks` | major | Typed A1 answers with tone marks are required before typing is taught; the typing block contradicts itself (A1 mastery vs free typing from A2). (Partly accepted: picker instead of a prerequisite edge; log 2.) | applied |
+| B6 | notes (§2 preamble, §3 now phonology) | §2 preamble, `six-tones`, §3 | major | No rule for tone errors in spoken answers on counted concepts: either pronunciation enters level-up (against D8) or ASR auto-correction gives false evidence. | applied |
+| B7 | map, notes | `legal-and-administrative-formulas`, `ellipsis-in-speech`, `stylistic-choice`, recognition-only set | major | C1 and C2 grammar can-dos are served only by receptive or unmeasurable concepts; the three recognition-only grammar concepts do not cite the FE-21 exemption. | applied |
+| B8 | notes | B1–C2 phrasing and register blocks, `stylistic-choice` | major | About 60 criteria from B1 to C2 are not measurable ("effect achieved", "coherent structure", "agreement reached"). | applied |
+| B9 | notes | vocabulary blocks | major | 41 of 44 vocabulary blocks lack a size target and band; 37 lack an "Each entry carries" line; 87 blocks are under three lines. | applied |
+| B10 | map | map header, §3, §7 | major | The map still says FrequencyWords is "MIT" in its header and §7, tagged [V]; the content is CC BY-SA 4.0. The source hierarchy differs between map §3 and notes §4. | applied |
+| B11 | notes §4.2, §4.6 (now frequency) | notes §4.2, §4.6 | minor | §4.6 omits the plan's medium-confidence database-right caveat; §4.2 omits the pool-caption terms review. | applied |
+| B12 | notes §1 (now the map checklist) | notes §1 | minor | Completeness rows cite forms that are not in the cited concepts (*định*, *nào*, *cấm*); P3 cites a grammar concept; G28 cites `long-noun-phrases`; S3 introduces contour-icon fading the map forbids. | applied |
+| B13 | notes §1, §4.1; map §1 | notes §1, §4.1, map §1 | minor | V1 is tagged "[V computed: validator coverage OK]" but the validator does not check shared ids (the count 102/103 is right); §4.1 ranks unlabelled; "ten" pronunciation concepts. | applied |
 
 **Reviewer B overall:** mechanics pass (validator OK, 216/216 blocks, no invented sentences,
 licence and counts reproduce). Design does not yet pass: no feed route (B1), unmasterable
@@ -103,7 +132,93 @@ are open.
 
 ---
 
-## 3. Resolution table
+## Disagreement log
+
+Every point where the reviewers disagreed with the author or each other, every finding applied
+only in part, and every item the interim review left open. Status is `resolved` or `owner`; no
+row is `open`. Rows 1–9 are the interim log D1–D9 (the interim table is kept below as history);
+rows 10–20 are the interim "Open" parts and the interim verdict's open items 1–10, now owner
+rows, each also an item of the map's "Judgement calls to verify" (§6, items 14–24).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | `question-intonation` (D1: A3 vs the author; B13) | Particle-less and echo questions have raised register and final lengthening; add the id at A2 or reword | Confirmed the 102/103 count; did not contest the omission | The id was added at A2, recognition and feedback only | The old justification was too strong; adding it costs nothing for level-up (D8). The exact phonetic description is owner row 10 | resolved |
+| 2 | Typing as a prerequisite (D2: B5 vs B2) | not raised | B5: make `typing-telex-and-vni` a prerequisite of `simple-online-posts`, `informal-messages`, `online-transactions`; B2: counted concepts must not depend on unreachable pronunciation mastery | Third route: a mark picker on every typed A1 item; no edge added; the typing concept has a reachable criterion | Satisfies both B5's aim and B2's constraint | resolved |
+| 3 | Where *cũng* "me too" sits (D3: A5) | Re-level `cung-and-deu` to A1, or add *cũng* as a chunk | not raised | *cũng* is an A1 chunk in `con-as-for-topic-switch`; `cung-and-deu` keeps position and order work at A2 | A's second option; keeps the A2 load | resolved |
+| 4 | Level of hedges (D4: A9 vs the author) | B1 by re-levelling, or A2 chunks | not raised | Re-levelled to B1 with a note; *mỗi* and *tất cả* as A2 chunks | Frequency-first rule; the KNL check is owner row 11 | resolved |
+| 5 | Ranks vs counts (D5: A19, B13) | Computed counts from `vi_50k` | Computed ranks from NFC-merged `vi_full` | Both kept, labelled; ranks re-computed in the migration (2026-12-09) and matched | No conflict: both right for their files | resolved |
+| 6 | Mastery criteria: bespoke or default (D6: B8) | not raised | Rewrite each criterion as observable evidence | Level defaults appended to 52 entries; hand-written for three | The defaults are countable; per-entry refinement is owner row 19 | resolved |
+| 7 | Hanoi *hỏi* (D7: A13 vs the author) | Mainly low falling in Hanoi (KB) | not raised | Resolved for A, the scorer accepting both shapes | Wikipedia "Vietnamese phonology" (read 2026-12-09, secondary) gives Northern *hỏi* as mid falling(-rising), 313/323/31, consistent with A; Kirby 2011 itself is owner row 10 | resolved |
+| 8 | Northern kinship (D8: A8 vs the author) | Northern *bác* for older siblings on either side; *cô*/*dì* younger sisters; *cậu* the mother's brother | not raised | Resolved for A; the resolver narrows Northern *cậu* to the mother's younger brother; marked (verify) | Both AI readers agree [I]; a kinship source read at the source is owner row 10 | resolved |
+| 9 | FrequencyWords wording (D9: B10 vs the author) | not raised | A [V] tag must not stand on a wrong claim | Corrected with a dated note; the history kept in the note; re-read again in the migration | B is right | resolved |
+| 10 | Linguistic fixes resting on [I] (interim open item 1; D1, D7, D8 open parts) | Raised the fixes (A1, A2, A3, A8, A13, A15, A16, A18) | not raised | Applied as [I]; owner to have them checked against a grammar, dictionary or phonetics source read at the source | No source was opened for them; AI agreement is not verification | owner |
+| 11 | KNL descriptors (interim open item 2; D4) | Placement rests on memory | not raised | Every placement stays [I] *(judgement)* | Circular 17/2015 descriptors were not read by anyone | owner |
+| 12 | Author's forms still to verify (interim open item 3) | not raised | not raised | Listed: *thứ nhất*/*thứ tư*, Southern birth-order names, *không phải* plus verb, *bao giờ*/*khi nào* position, number separators | Author's own [I] forms | owner |
+| 13 | Tone in spoken answers (interim open item 4; B6) | not raised | No rule for tone errors in spoken answers | Tone-insensitive matching on counted concepts, tone feedback separate (notes preamble) | Keeps D8; needs the owner's confirmation | owner |
+| 14 | Frequency sources and lawyer question (interim open item 5; B11) | not raised | Raised the caveats | Word-level ranks server-side; pool captions wait on the terms review; Leipzig not cleared; model-data licences unknown | Legal and terms questions are the owner's | owner |
+| 15 | House style for tone-mark placement and *i*/*y* (interim open item 6) | not raised | not raised | Both accepted in grading; one style displayed, to be chosen | Map judgement call 3 | owner |
+| 16 | Files outside this language's set (interim open item 7; A3, B10) | `docs/curriculum/README.md` says vi leaves out `question-intonation` | `docs/languages/vi.md` §2.1 row 3 says MIT | Not edited (out of scope for this session) | Their owners update them | owner |
+| 17 | `typing-telex-and-vni` category (interim open item 8) | not raised | not raised | Filed as pronunciation (no level-up weight) | No category fits typing; owner may prefer another | owner |
+| 18 | Tone scoring (interim open item 9; B6) | not raised | Raised the ASR auto-correction risk | Transcript-only today; pitch and voice-quality scoring to be validated | Needs learner audio | owner |
+| 19 | Mastery defaults (interim open item 10; D6) | not raised | B8 | Defaults kept; per-entry refinement is content authoring | Scheduling is the owner's | owner |
+| 20 | Migration additions not reviewed | not seen | not seen | `confusable-verbs`, the coverage block and the IPA tables were added after the reviews (Post-review changes below) | They passed the suite, not a review; the next review pass checks them | owner |
+
+### Interim disagreement log (history)
+
+| # | Topic | Positions | Outcome |
+|---|---|---|---|
+| D1 | `question-intonation` (A3 vs the author; B13) | **Author/map:** leave the shared id out; questions are marked by particles and tones constrain pitch. **A:** particle-less and echo questions have raised register and final lengthening; add the id at A2 or reword. **B:** confirmed the 102/103 count and did not contest the omission. | **Resolved for A:** the id was added at A2, recognition and feedback only. The phonetic description rests on [I] (Đỗ, Trần and Boulakia 1998; Hạ 2012 not opened). **Open (now an owner row):** reading those studies would settle the exact description. |
+| D2 | Typing as a prerequisite (B5 vs B2) | **B5:** make `typing-telex-and-vni` a prerequisite of `simple-online-posts`, `informal-messages` and `online-transactions`. **B2:** counted concepts must not depend on pronunciation concepts whose mastery may be unreachable. | **Resolved by a third route:** a mark picker on every typed A1 item, so no counted concept needs typing first; no edge added. `typing-telex-and-vni` now has a reachable criterion in case the owner wants the edge later. |
+| D3 | Where *cũng* "me too" sits (A5) | **A:** re-level `cung-and-deu` to A1, or add *cũng* as a chunk. **Resolver:** chunk. | **Resolved (partly accepted):** *cũng* is an A1 chunk in `con-as-for-topic-switch`; `cung-and-deu` keeps the position and order work at A2. |
+| D4 | Level of hedges (A9 vs the author) | **Author/map:** B2. **A:** B1 by re-levelling, or A2 chunks. | **Resolved:** re-levelled to B1 with a note; *mỗi* and *tất cả* as A2 chunks. **Open (now an owner row):** the KNL descriptors (unread) could move it again. |
+| D5 | Ranks vs counts (A19, B13) | Both reviewers found the unlabelled ranks; A computed counts from `vi_50k`, B ranks from NFC-merged `vi_full`. | **No conflict:** both readings are right for their files; the notes now label ranks and quote the counts. The resolver re-computed the `vi_50k` figures today. |
+| D6 | Mastery criteria (B8): bespoke or default | **B:** rewrite each criterion as observable evidence. **Resolver:** level defaults appended to 52 blocks, hand-written for three. | **Accepted with a method note:** the defaults are countable; per-block refinement is content authoring (open item 10). |
+| D7 | Hanoi *hỏi* (A13 vs the author) | **Author/map:** dipping [I; KB]. **A:** mainly low falling in Hanoi (KB). | **Resolved for A,** with the scorer accepting both shapes. **Open (now an owner row):** reading Kirby 2011 itself would settle the wording. |
+| D8 | Northern kinship (A8 vs the author) | **Author:** father's side *chú*, *bác*, *cô*; mother's side *cậu*, *dì*. **A:** Northern *bác* for older siblings on either side; *cô*/*dì* younger sisters; *cậu* the mother's brother. **Resolver:** agrees, and narrows Northern *cậu* to the mother's younger brother (older is *bác*). | **Resolved for A,** marked (verify) [I]. **Open (now an owner row):** a kinship reference or Northern teaching text read at the source would settle the *cậu* age detail. |
+| D9 | FrequencyWords wording (B10 vs the author) | **Author:** keep the map's "MIT" wording as history; the notes are right. **B:** a [V] tag must not stand on a wrong claim. | **Resolved for B:** corrected with a dated note; the history is kept in the note. |
+
+---
+
+## Post-review changes (migration)
+
+Substantive changes made in the STANDARD migration (9 December 2026, session 8 migration agent)
+that neither reviewer saw:
+1. **New concept `confusable-verbs`** (B1 vocabulary; prerequisites `common-verbs`,
+   `modal-verbs`; can-dos `cando.b1.vocabulary`, `cando.b1.speaking`): *biết*/*quen*/*hiểu*,
+   *mang*/*đem*/*đưa*/*lấy*, *nói*/*kể*/*bảo*, because the STANDARD domain `v-confusable-verbs`
+   had no concept. Map counts 220 → 221 (B1 42 → 43; vocabulary 44 → 45; level-up 194 → 195);
+   new notes entry; ranks computed today [V computed], meanings [I]. Log row 20.
+2. **Coverage block** (`## Completeness checklist` in the map): every STANDARD §3.3 domain
+   mapped or `n/a` (five `n/a` for an isolating language: irregular verbs, case, mood intro, mood
+   full, sequence of tenses), two `late:` rows (`g-reflexive-middle`, `g-relative-basic`), and
+   eight `specific` rows for the 22 concepts no domain covers. The interim completeness table
+   moved into the map with it, verbatim.
+3. **Notes reformatted** to the five STANDARD fields, content kept. Where a block had no error
+   line, Pitfalls now carries the map §5 contrast notes for the id, or states that none was
+   recorded and names the general trap [I]. Sources now carry the map row's source with
+   evidence tags; untagged "CEFR", "Frequency list", "setting" were tagged [V-doc] or
+   *(judgement)*.
+4. **`docs/curriculum/phonology/vi.md`** (new file, from notes §3, map §4 and the pronunciation
+   blocks): IPA consonant, vowel and tone tables and allophone notes from Wikipedia "Vietnamese
+   phonology", read today [V, secondary]; minimal pairs quoted from it (*ba*, *bà*, *bá*, *bạ*,
+   *bả*, *bã*; *da*, *gia*, *ra*; *đáp*, *mát*, *khác*; *đục*, *độc*, *đọc*); Common errors and
+   Minimal pairs written for the concepts whose blocks had none [I]; speech-technology risks
+   marked "not measured". The secondary source agrees with A13 (Hanoi *hỏi* falling).
+5. **`docs/curriculum/frequency/vi.md`** (new file, from notes §4): the licence re-read today at
+   `licence_url` with curl [V]; the CC BY-SA 4.0 legal code read; `vi_full.txt` re-downloaded and
+   its figures recomputed and matched; version pin (commit and sha256); band edges proposed (the
+   French edges) with `tokenizerId` `vi-pyvi-1` *(judgement)*.
+6. **Map:** a dated migration note in the header; judgement calls 14–24 (the owner rows).
+No id was renamed or deleted; no level or prerequisite of an existing concept changed.
+`python3 docs/curriculum/validate.py docs/curriculum/vi.md` reports OK, and the acceptance suite
+passes C1–C6 for vi.
+
+---
+
+## Resolution table (interim record)
+
+The resolver's table from the interim review, kept verbatim. "Accepted" and "partly" here are
+`applied` in the STANDARD tables above.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -145,23 +260,10 @@ are open.
 
 ---
 
-## 4. Disagreement log
+## Interim verdict (history)
 
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | `question-intonation` (A3 vs the author; B13) | **Author/map:** leave the shared id out; questions are marked by particles and tones constrain pitch. **A:** particle-less and echo questions have raised register and final lengthening; add the id at A2 or reword. **B:** confirmed the 102/103 count and did not contest the omission. | **Resolved for A:** the id was added at A2, recognition and feedback only. The phonetic description rests on [I] (Đỗ, Trần and Boulakia 1998; Hạ 2012 not opened). **Open:** reading those studies would settle the exact description. |
-| D2 | Typing as a prerequisite (B5 vs B2) | **B5:** make `typing-telex-and-vni` a prerequisite of `simple-online-posts`, `informal-messages` and `online-transactions`. **B2:** counted concepts must not depend on pronunciation concepts whose mastery may be unreachable. | **Resolved by a third route:** a mark picker on every typed A1 item, so no counted concept needs typing first; no edge added. `typing-telex-and-vni` now has a reachable criterion in case the owner wants the edge later. |
-| D3 | Where *cũng* "me too" sits (A5) | **A:** re-level `cung-and-deu` to A1, or add *cũng* as a chunk. **Resolver:** chunk. | **Resolved (partly accepted):** *cũng* is an A1 chunk in `con-as-for-topic-switch`; `cung-and-deu` keeps the position and order work at A2. |
-| D4 | Level of hedges (A9 vs the author) | **Author/map:** B2. **A:** B1 by re-levelling, or A2 chunks. | **Resolved:** re-levelled to B1 with a note; *mỗi* and *tất cả* as A2 chunks. **Open:** the KNL descriptors (unread) could move it again. |
-| D5 | Ranks vs counts (A19, B13) | Both reviewers found the unlabelled ranks; A computed counts from `vi_50k`, B ranks from NFC-merged `vi_full`. | **No conflict:** both readings are right for their files; the notes now label ranks and quote the counts. The resolver re-computed the `vi_50k` figures today. |
-| D6 | Mastery criteria (B8): bespoke or default | **B:** rewrite each criterion as observable evidence. **Resolver:** level defaults appended to 52 blocks, hand-written for three. | **Accepted with a method note:** the defaults are countable; per-block refinement is content authoring (open item 10). |
-| D7 | Hanoi *hỏi* (A13 vs the author) | **Author/map:** dipping [I; KB]. **A:** mainly low falling in Hanoi (KB). | **Resolved for A,** with the scorer accepting both shapes. **Open:** reading Kirby 2011 itself would settle the wording. |
-| D8 | Northern kinship (A8 vs the author) | **Author:** father's side *chú*, *bác*, *cô*; mother's side *cậu*, *dì*. **A:** Northern *bác* for older siblings on either side; *cô*/*dì* younger sisters; *cậu* the mother's brother. **Resolver:** agrees, and narrows Northern *cậu* to the mother's younger brother (older is *bác*). | **Resolved for A,** marked (verify) [I]. **Open:** a kinship reference or Northern teaching text read at the source would settle the *cậu* age detail. |
-| D9 | FrequencyWords wording (B10 vs the author) | **Author:** keep the map's "MIT" wording as history; the notes are right. **B:** a [V] tag must not stand on a wrong claim. | **Resolved for B:** corrected with a dated note; the history is kept in the note. |
-
----
-
-## 5. Verdict
+The interim verdict, kept verbatim. Its open items are now owner rows 10–20 of the disagreement
+log and items 14–24 of the map's "Judgement calls to verify".
 
 **PASS.** No blocker or major finding is open. All nineteen majors (A1–A9, B1–B10) are fixed in
 `docs/curriculum/vi.md` and `docs/curriculum/notes/vi.md`; the two partly accepted findings (A5,

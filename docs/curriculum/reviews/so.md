@@ -1,190 +1,187 @@
-# Somali (so): reviews, resolution and verdict
+# Somali (so): reviews and disagreement log
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:**
-`docs/curriculum/so.md` (the map) and `docs/curriculum/notes/so.md` (the teaching notes), as the
-author left them: 219 concepts, 219 notes blocks, `validate.py` OK. Format:
-`docs/curriculum/notes/README.md` §4 (the interim standard; migration to
-`docs/languages/STANDARD.md` is an open item).
+```gate
+language: so
+reviewer_a: workflow reviewA:so 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:so 2026-12-09 (learning design, completeness and evidence)
+resolver: workflow resolver:so 2026-12-09; migrated to STANDARD.md §2.6 by the session 8 migration agent 2026-12-09
+independent: yes
+findings_a: 14
+findings_b: 10
+applied: 23
+rejected: 0
+owner: 1
+open: 0
+```
 
-**AI only.** Both reviewers and the resolver are AI. **No native speaker checked any of this
-work, and none is promised.** Somali forms that nobody opened at a source or counted today stay
-[I], and the open items below say which ones matter.
+**Status.** `docs/languages/STANDARD.md` §2.6. The two reviews and the resolution were run on
+9 December 2026 in the interim format (`docs/curriculum/notes/README.md` §4) over the map
+(`docs/curriculum/so.md`, 219 concepts) and the interim notes (219 blocks, which then also held
+the pronunciation notes and the frequency plan now in `phonology/so.md` and `frequency/so.md`).
+This file keeps every original finding with its original wording, severity and concept ids; the
+migration on the same day re-laid them into the standard's tables, set each outcome to
+`applied`, `rejected (see log)` or `owner`, turned every open item of the interim verdict into an
+`owner` row of the disagreement log (each also added to the map's "Judgement calls to verify",
+items 13–26), and added "Post-review changes (migration)".
 
-Each reviewer worked without seeing the other's findings. Reviewer A checked linguistic
-accuracy. Reviewer B checked learning design, evidence and the frequency-source licence. The
-resolver checked each finding on its merits. What the resolver opened or computed today:
-- the FLoRes repository README (https://raw.githubusercontent.com/facebookresearch/flores/main/README.md),
-  which gives "FLORES-200: CC-BY-SA 4.0" [V];
-- the FLEURS card's statement that FLEURS uses the FLoRes dev and devtest sentences (from the
-  card copy the author downloaded today) [V];
-- a recount of the FineWeb-2 `som_Latn` test parquet with the regex `[a-z']+` (3,234,144
-  tokens) [V computed]:
-  - the fused focus forms: *ayaa* family 54,002, *baa* family 2,604;
-  - *u baahan* 1,139 and *baahan* 1,831;
-  - *xaggee* 27 and *xagee* 34;
-  - *hal* 1,770 and *kow* 72;
-  - *wada* 3,753 and *kala* 9,032;
-  - *ma aha* 444, *miyaa* 99, *kuma* 635, *tuma* 10;
-  - *waxa* 13,820 and *waxaa* 17,641;
-- a check of `docs/languages/so.md` §2.1–2.2 and `ConceptTaxonomy.swift` (the `productive`
-  flag is derived from `recognitionOnlyIds`).
+**Who reviewed.** Two independent AI reviewers worked in separate runs without seeing each
+other's findings: A on linguistic accuracy, B on learning design, evidence and the
+frequency-source licence. The resolver, also AI, checked each finding on its merits. **No native
+speaker of Somali and no Somali linguist checked any of this work, and none is promised.**
+Saeed (1999, 1993) and Orwin (1995) were cited from memory [I] by both reviewers and by the
+resolver; nobody opened a grammar of Somali.
 
-The resolver opened no grammar of Somali. Saeed (1999, 1993) and Orwin (1995) are cited from
-memory [I] by both reviewers and by the resolver.
+**Verdict carried over.** Interim verdict: **PASS**, no blocker found by either reviewer, all
+nine majors (A1–A3, B1–B6) applied. No blocker is outstanding, none ends as `owner`, and no
+concept of the map is pending. Outcomes: 23 applied, 0 rejected, 1 owner (B10, the index row
+outside session 8's files; its migration half is done by this migration). A12 is `applied` (the
+recount and rewording); its uncounted remainder is log row 2.
 
-**Result after resolution:** the map still has **219 concepts**. Nothing was added, renamed,
-deleted or re-levelled. 21 concepts were re-described in both the table row and the
-implementation list. The notes have 219 blocks, one per id, and every block has a Mastery
-line. `python3 docs/curriculum/validate.py docs/curriculum/so.md` reports OK, with counts
-55/51/41/31/24/17.
+**What was verified on 9 December 2026** [V unless marked]:
+- Reviewer B: the FineWeb-2 card, ODC-By 1.0 and the Common Crawl terms; the FLEURS card and the
+  FLoRes README; the `som_Latn` file sizes; the Leipzig API; FrequencyWords (404). B recounted
+  both corpora [V computed]: coverage reproduced exactly; the FineWeb-2 token count came out at
+  3,233,920 against 3,233,763 claimed.
+- Resolver: the FLoRes README ("FLORES-200: CC-BY-SA 4.0"); the FLEURS card's statement that
+  FLEURS uses the FLoRes dev and devtest sentences; a recount of the FineWeb-2 `som_Latn` test
+  parquet with the regex `[a-z']+` (3,234,144 tokens) [V computed]: the *ayaa* family 54,002 and
+  the *baa* family 2,604; *u baahan* 1,139 and *baahan* 1,831; *xaggee* 27 and *xagee* 34; *hal*
+  1,770 and *kow* 72; *wada* 3,753 and *kala* 9,032; *ma aha* 444, *miyaa* 99, *kuma* 635,
+  *tuma* 10; *waxa* 13,820 and *waxaa* 17,641; a check of `docs/languages/so.md` §2.1–2.2 and
+  `ConceptTaxonomy.swift` (the `productive` flag is derived from `recognitionOnlyIds`).
+- Migration: the CC BY-SA 4.0 legal code, the FLEURS card, the FLoRes README and the ODC-By 1.0
+  page re-read with curl; the FLEURS commit and `so_so` file hashes; Wikipedia "Somali language",
+  Phonology [V, secondary] (see Post-review changes).
 
----
-
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 There is no CEFR-style reference inventory for Somali. Reviewer A judged against Saeed (1999,
-1993) and the teaching order of Orwin (1995), all from memory [I], and opened no source today.
+1993) and the teaching order of Orwin (1995), all from memory [I], and opened no source.
+Reviewer A overall: no blockers; three majors (A1–A3) that would teach something wrong; most of
+the core system described correctly (articles, subject case, markers, clitics, prepositions,
+tense endings, gender polarity, the alphabet).
 
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| A1 | major | `reduced-verb-paradigm` is misdescribed. It claims 3f merges with masculine; in fact 3f keeps *t-*, final *-aa* shortens to *-a*, and 2nd-person and plural agreement are neutralised. It is also sequenced at B1, yet A1 *yaa* and A2 subject focus already need it, and no chunk note covers that. | `reduced-verb-paradigm`, `question-words-so`, `focus-baa-ayaa`, `focus-baa-ayaa-intro` |
-| A2 | major | The positive plural imperative is given as *-ina*, which is the negative plural. The positive plural is *-a*/*-ya*/*-ada* by verb class. | `imperative-so` |
-| A3 | major | The pitch notes leave out the pitch–gender rule: high pitch on the penultimate mora for masculine, on the final mora for feminine. They also leave out the mora inventory and phrasal accent loss. "The bare noun rarely shows gender" is misleading for speech. | `noun-gender-so`, `pitch-accent-so`, `pitch-in-connected-speech` |
-| A4 | minor | "The glottal stop is never word-initial" is true of spelling only. Vowel-initial words begin with an unwritten glottal onset, so the *c* contrast is really *c* against that glottal onset. | `glottal-stop-apostrophe`, `pharyngeals-c-x` |
-| A5 | minor | *miyaa* is not a tag: it is *ma* + focus. The tag-like devices are *ma aha?* and *saw*. | `yes-no-questions-ma`, `discourse-particles-so` |
-| A6 | minor | The negative present lists no person forms (*-tid*, *-taan*, *-aan*), and the negative progressive is never named. | `negation-ma-so`, `negative-paradigms-full` |
-| A7 | minor | Lenition of intervocalic *b, d, g* to fricatives is missing. | `connected-speech-so`, `alphabet-and-spelling-aloud` |
-| A8 | minor | The adverbials *wada* and *kala* are missing. The *kala* adverbial is conflated with the fusion *ka* + *la*, and the order of the verbal group is never described. | `directional-soo-sii`, `preposition-fusion`, `stacked-prepositions` |
-| A9 | minor | Question words are incomplete: 'why' and *kuma*/*tuma* are missing, and the standard spelling *xaggee* is not given. | `question-words-so`, `location-joog-and-yaal` |
-| A10 | minor | The counting 'one' *kow* is not distinguished from attributive *hal*, and the notes do not say that numerals from 2 up are feminine. | `numbers-with-nouns`, `numbers-time` |
-| A11 | minor | Four example cells still hold invented clauses or chunks: *si aan u barto*, *Waxaan rabaa*, *ii sheeg* and *nin dheer*. | `purpose-si-u`, `waxaa-cleft`, `preposition-fusion`, `adjective-after-noun` |
-| A12 | minor | The *ayaa* vs *baa* count compares free-standing forms only. | `focus-baa-ayaa` |
-| A13 | minor | *waxa* and *waxaa* are folded as spelling variants, but *waxa* is also a relative head. | `waxaa-cleft`, `indirect-questions-so` |
-| A14 | minor | The note says "seven" A1 pronunciation concepts where there are eight. *magacaygu* (subject case) is used at A1, but subject case is taught at A2. | `subject-case-ku-tu`, `introducing-yourself`, `diphthongs-so` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | so.md, notes | `reduced-verb-paradigm`, `question-words-so`, `focus-baa-ayaa`, `focus-baa-ayaa-intro` | major | `reduced-verb-paradigm` is misdescribed. It claims 3f merges with masculine; in fact 3f keeps *t-*, final *-aa* shortens to *-a*, and 2nd-person and plural agreement are neutralised. It is also sequenced at B1, yet A1 *yaa* and A2 subject focus already need it, and no chunk note covers that. | applied: re-described in map and notes (*-aa* → *-a*; 2nd-person *t-* and plural neutralised; 3f keeps *t-*; 1pl keeps *n-*; verify per tense); subject focus takes the reduced verb as *yaa* chunks at A1, produced for frequent persons at A2, full paradigm at B1 |
+| A2 | so.md, notes | `imperative-so` | major | The positive plural imperative is given as *-ina*, which is the negative plural. The positive plural is *-a*/*-ya*/*-ada* by verb class. | applied: positive plural *-a*/*-ya*/*-ada* by class; negative *ha* + *-in* (sg) / *-ina* (pl); *kaalay*/*kaalaya*; the *-ina* error added to Pitfalls |
+| A3 | so.md, notes | `noun-gender-so`, `pitch-accent-so`, `pitch-in-connected-speech` | major | The pitch notes leave out the pitch–gender rule: high pitch on the penultimate mora for masculine, on the final mora for feminine. They also leave out the mora inventory and phrasal accent loss. "The bare noun rarely shows gender" is misleading for speech. | applied: "written bare noun"; the mora rule, the gender pattern and phrasal shift or loss stated in the map, the notes and the pronunciation notes (verify) |
+| A4 | so.md, notes | `glottal-stop-apostrophe`, `pharyngeals-c-x` | minor | "The glottal stop is never word-initial" is true of spelling only. Vowel-initial words begin with an unwritten glottal onset, so the *c* contrast is really *c* against that glottal onset. | applied: never *written* word-initially; unwritten glottal onset; *c* contrasted with that onset |
+| A5 | so.md, notes | `yes-no-questions-ma`, `discourse-particles-so` | minor | *miyaa* is not a tag: it is *ma* + focus. The tag-like devices are *ma aha?* and *saw*. | applied: *miyaa* = *ma* + focus; tag-like *ma aha?* (444 bigrams [V computed]) and *saw*/*sow*; `question-intonation` stays out (log row 6) |
+| A6 | so.md, notes | `negation-ma-so`, `negative-paradigms-full` | minor | The negative present lists no person forms (*-tid*, *-taan*, *-aan*), and the negative progressive is never named. | applied: *-o, -tid, -o, -to, -no, -taan, -aan*; negative progressive named (chunks at A1, person row in `negative-paradigms-full`), both (verify) |
+| A7 | so.md, notes | `connected-speech-so`, `alphabet-and-spelling-aloud` | minor | Lenition of intervocalic *b, d, g* to fricatives is missing. | applied: lenition in `connected-speech-so`, the inventory notes and the en and es hard-contrast rows |
+| A8 | so.md, notes | `directional-soo-sii`, `preposition-fusion`, `stacked-prepositions` | minor | The adverbials *wada* and *kala* are missing. The *kala* adverbial is conflated with the fusion *ka* + *la*, and the order of the verbal group is never described. | applied: `directional-soo-sii` covers *wada* and *kala* (id kept); `preposition-fusion` separates *kala* = *ka* + *la*; `stacked-prepositions` states the verbal-group order (verify) |
+| A9 | so.md, notes | `question-words-so`, `location-joog-and-yaal` | minor | Question words are incomplete: 'why' and *kuma*/*tuma* are missing, and the standard spelling *xaggee* is not given. | applied: 'why' (*maxaa*/*maxay* … *u*), *kuma*/*tuma*; *xaggee* standard, *xagee* accepted (27 and 34 [V computed]) |
+| A10 | so.md, notes | `numbers-with-nouns`, `numbers-time` | minor | The counting 'one' *kow* is not distinguished from attributive *hal*, and the notes do not say that numerals from 2 up are feminine. | applied: *kow* vs *hal* with counts [V computed]; numerals from 2 up feminine; *-ood* (verify) |
+| A11 | so.md | `purpose-si-u`, `waxaa-cleft`, `preposition-fusion`, `adjective-after-noun` | minor | Four example cells still hold invented clauses or chunks: *si aan u barto*, *Waxaan rabaa*, *ii sheeg* and *nin dheer*. | applied: cells replaced by labels (noun + adjective; *ii* (*i* + *u*) + imperative; *waxaan* + verb; *si* + clitic + *u* + subordinate verb); notes and the A2 placement note matched |
+| A12 | notes | `focus-baa-ayaa` | minor | The *ayaa* vs *baa* count compares free-standing forms only. | applied: recounted with fused forms on both sides, 54,002 vs 2,604 (about 21:1) [V computed], wording reworded with caveats; the uncounted remainder is log row 2 (owner) |
+| A13 | notes | `waxaa-cleft`, `indirect-questions-so` | minor | *waxa* and *waxaa* are folded as spelling variants, but *waxa* is also a relative head. | applied: separate keys with a cleft-only equivalence tag (`frequency/so.md`, Build step 2) |
+| A14 | so.md, notes | `subject-case-ku-tu`, `introducing-yourself`, `diphthongs-so` | minor | The note says "seven" A1 pronunciation concepts where there are eight. *magacaygu* (subject case) is used at A1, but subject case is taught at A2. | applied: "eight"; *-gu* met as a chunk at A1; the name frame taught as one unanalysed chunk |
 
-**Reviewer A overall:** no blockers; three majors (A1–A3) that would teach something wrong.
-Most of the core system is described correctly: articles, subject case, markers, clitics,
-prepositions, tense endings, gender polarity and the alphabet.
+## Reviewer B (pedagogy and completeness)
 
-## 2. Reviewer B: learning design and evidence
+Reviewer B overall: structure, counts and [V] evidence reproduce, and the FineWeb-2 licence
+reasoning is right; six majors (B1–B6) to resolve before PASS.
 
-Reviewer B opened these today [V]:
-- the FineWeb-2 card, ODC-By 1.0 and the Common Crawl terms;
-- the FLEURS card and the FLoRes README;
-- the `som_Latn` file sizes;
-- the Leipzig API;
-- FrequencyWords (404).
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes §4 (now frequency) | `everyday-vocab` (§4) | major | The notes say "neither carries share-alike". But FLEURS text comes from FLoRes, which is CC BY-SA 4.0. | applied: FLEURS text treated as FLoRes-derived CC BY-SA 4.0; FLEURS counts server-side only (case A); a bundled FLEURS column would be released under BY-SA (`frequency/so.md`, Licence obligations) |
+| B2 | notes §4 (now frequency) | `everyday-vocab` | major | §4 makes FineWeb-2 the primary v0 ranking source, which reverses `docs/languages/so.md` §2.1 ("Never the ranking source") without saying so. That would put news words into the A1 lists. | applied: pool transcripts are the ranking source; v0 = FLEURS plus the first 300–500 pool videos; FineWeb-2 lexicon, variants and comparison only; news lemmas excluded from A1–A2; A1–A2 pinned by hand (log row 1) |
+| B3 | notes | `hopes-plans-ambitions`, `obligation-waa-in`, `potential-mood-show`, `question-words-so` and others | major | Mastery evidence is mostly generic: 189 of 219 blocks have no mastery wording, and 213 never mention the feed path. | applied: "Evidence on the two paths" in the notes preamble (lesson path recognition and production; feed path recognition only; passive exposure never evidence); countable category defaults; a mastery line in every block (log row 7) |
+| B4 | so.md, notes | `islamic-everyday-formulas`, `potential-mood-show`, `pitch-accent-so`, `pitch-in-connected-speech`, `expressive-intonation`, `vowel-harmony-so` | major | The notes and the map disagree on which concepts are recognition-only. `islamic-everyday-formulas` and `potential-mood-show` could never be mastered. `vowel-harmony-so` has no evidence path. | applied: three pronunciation ids added to the recognition-only list; `vowel-harmony-so` gets listen-and-choose; `islamic-everyday-formulas` scored on the salaam reply; `potential-mood-show` productive through *show*; 12 recognition-only ids listed (log row 5) |
+| B5 | so.md, notes | `focus-baa-ayaa-intro`, `introducing-yourself`, `question-words-so`, `subject-case-ku-tu`, `reduced-verb-paradigm`, `definite-article-ka-ta` | major | Some A1 concepts need A2 or B1 forms with no chunking. *focus-baa-ayaa-intro* cannot be mastered at A1. *magacaygu* needs subject case. *yaa* questions need the reduced verb. | applied with A1 and A14: A1 mastery for `focus-baa-ayaa-intro` (recognition plus listed chunks); *yaa* + reduced-verb chunks; A1 productive items avoid definite non-focused subjects and subject-focus verbs except as listed chunks (log row 3) |
+| B6 | so.md, notes | `potential-mood-show`, map judgement calls 1, 2, 4 | major | Leftover native-review gates in the map, and the notes' TTS line, contradict the AI-only rule. | applied: header evidence line, dialect dh/r line, judgement calls 1, 2 and 4 and the `potential-mood-show` row rewritten as gates AI review, caption attestation and learner reports can meet; TTS voices pass an AI listening check and clips are flagged for learner reports |
+| B7 | so.md, notes | `purpose-si-u`, `introducing-yourself`, `hopes-plans-ambitions` | minor | Invented clauses or frames remain: *si aan u barto*, *magacaygu waa …* and *waxaan rabaa in*. | applied: same edits as A11, plus the label chunk in `introducing-yourself` and *rab* + *in* by label in `hopes-plans-ambitions` (log row 4) |
+| B8 | notes | `need-and-permission-so`, `question-words-so` | minor | "*u baahan* 1,831" is the count for *baahan* alone (the bigram is 1,139). Readings the map made on 8 Dec are tagged [V] in the notes. | applied: "*baahan* 1,831; *u baahan* 1,139"; the 8 December readings retagged [V-doc: so.md …] |
+| B9 | so.md, notes | `standard-spelling-and-word-division-so`, `subject-clitics-so` | minor | Before B1, typed items have no word-division tolerance for fused clitics. | applied: map grading note 2: below B1 split clitics accepted and flagged, never failed; from B1 formal items score word division |
+| B10 | notes, README | (none) | minor | The notes follow the superseded interim standard, and the README index still says 206. | owner: the format half is done by this migration (log row 8, resolved); the `docs/curriculum/README.md` index row (55/51/41/31/24/17 = 219) is outside session 8's files (log row 9; map judgement call 21) |
 
-Reviewer B also recounted both corpora [V computed]. Coverage reproduced exactly. The
-FineWeb-2 token count came out at 3,233,920, against 3,233,763 claimed.
+## Disagreement log
 
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| B1 | major | The notes say "neither carries share-alike". But FLEURS text comes from FLoRes, which is CC BY-SA 4.0. | `everyday-vocab` (§4) |
-| B2 | major | §4 makes FineWeb-2 the primary v0 ranking source, which reverses `docs/languages/so.md` §2.1 ("Never the ranking source") without saying so. That would put news words into the A1 lists. | `everyday-vocab` |
-| B3 | major | Mastery evidence is mostly generic: 189 of 219 blocks have no mastery wording, and 213 never mention the feed path. | `hopes-plans-ambitions`, `obligation-waa-in`, `potential-mood-show`, `question-words-so` and others |
-| B4 | major | The notes and the map disagree on which concepts are recognition-only. `islamic-everyday-formulas` and `potential-mood-show` could never be mastered. `vowel-harmony-so` has no evidence path. | `islamic-everyday-formulas`, `potential-mood-show`, `pitch-accent-so`, `pitch-in-connected-speech`, `expressive-intonation`, `vowel-harmony-so` |
-| B5 | major | Some A1 concepts need A2 or B1 forms with no chunking. *focus-baa-ayaa-intro* cannot be mastered at A1. *magacaygu* needs subject case. *yaa* questions need the reduced verb. | `focus-baa-ayaa-intro`, `introducing-yourself`, `question-words-so`, `subject-case-ku-tu`, `reduced-verb-paradigm`, `definite-article-ka-ta` |
-| B6 | major | Leftover native-review gates in the map, and the notes' TTS line, contradict the AI-only rule. | `potential-mood-show`, map judgement calls 1, 2, 4 |
-| B7 | minor | Invented clauses or frames remain: *si aan u barto*, *magacaygu waa …* and *waxaan rabaa in*. | `purpose-si-u`, `introducing-yourself`, `hopes-plans-ambitions` |
-| B8 | minor | "*u baahan* 1,831" is the count for *baahan* alone (the bigram is 1,139). Readings the map made on 8 Dec are tagged [V] in the notes. | `need-and-permission-so`, `question-words-so` |
-| B9 | minor | Before B1, typed items have no word-division tolerance for fused clitics. | `standard-spelling-and-word-division-so`, `subject-clitics-so` |
-| B10 | minor | The notes follow the superseded interim standard, and the README index still says 206. | (none) |
+Every point where the reviewers or the author disagreed, every finding resolved only in part,
+and every item the interim verdict left open. There were no rejections. `owner` rows are also
+map "Judgement calls to verify" items 13–26 (the call number is given in each row).
 
-**Reviewer B overall:** structure, counts and [V] evidence reproduce, and the FineWeb-2
-licence reasoning is right. Six majors (B1–B6) should be resolved before PASS.
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | FLEURS role (B1 vs B2; author: FineWeb-2 primary, FLEURS companion, no share-alike) | not raised | B2: follow the brief, FLEURS plus pool for v0; B1: FLEURS text is BY-SA | FLEURS seeds the v0 order server-side only (case A, nothing to release); the author's FineWeb-2-primary decision reversed | Meets both B1 and B2; the brief is explicit and the news skew is visible in the head list | resolved |
+| 2 | *ayaa*/*baa* ratio (A12; author: "overwhelmingly" *ayaa*) | free-form count overstates the lean | not raised | Recount with fused forms, about 21:1; direction stands, strength reworded; cliticised *baa* and speech frequency still uncounted | Needs clip-pool counts; map judgement call 17 (see also call 3) | owner |
+| 3 | A1 forms that depend on later concepts (A1, A14, B5) | *yaa*, *magacaygu* need later forms | same issue, found independently | Resolved by chunking, not re-levelling; ids and levels unchanged | Agreement | resolved |
+| 4 | Invented text (A11, B7) and attested multi-word fragments | keep attested fragments only if the rule's owner accepts them | accepts attested [V-att] fragments | Every invented cell replaced by labels; attested fragments (*ka soo*, *wuxuu*, *Ha wiiqin*, *ka soo bixi kara*) kept per the map's policy | Whether attested multi-word fragments are allowed is for the `can-do.md` §3 owner; map judgement call 20 | owner |
+| 5 | Recognition-only reconciliation (B4) | not raised | add five ids to the list or give each a productive test | Split by type: three pronunciation ids recognition-only; `islamic-everyday-formulas` and `potential-mood-show` productive tests | No extra FE-21 grammar exemption needed | resolved |
+| 6 | `question-intonation` (A5 vs map judgement call 6) | the omission partly rests on the *miyaa* mislabel | not raised | Mislabel fixed; omission kept, because *ma*/*ma aha* marking does not depend on it; coverage row `shared:question-intonation \| n/a` | Settled only by counting intonation-only yes/no questions in clip-pool captions and audio; map judgement call 18 | owner |
+| 7 | Mastery criteria (B3): bespoke or default | not raised | one concrete criterion per block | Category defaults on 183 blocks, hand-written criteria where blocks were edited | Defaults are countable; per-block refinement is content-authoring work (interim open item 9); map judgement call 22 | owner |
+| 8 | Format migration (B10, first half) | not raised | queue the move to STANDARD.md | Done on 9 December 2026 by this migration (five files per §2) | No content dropped; see Post-review changes | resolved |
+| 9 | `docs/curriculum/README.md` index row (B10, second half; interim open item 8) | not raised | still 206 | Should read 55/51/41/31/24/17 = 219 | Outside session 8's files; map judgement call 21 | owner |
+| 10 | [I] forms added during resolution, and the forms of the 13 author-added concepts (interim open item 1; notes question 1) | — | — | Need caption attestation or a grammar read at the source before content is written on them: reduced paradigm per tense, plural imperative classes, pitch–gender rule and *-e*/*-o* tendencies, negative person forms, *-ood*, *kuma*/*tuma*, 'why' with *u*, *xaggee*, verbal-group order, *wada*/*kala* glosses | No source was opened for them; map judgement call 14 | owner |
+| 11 | Legal (interim open item 2; notes question 9) | — | B1 raised the BY-SA question | FLEURS text treated as BY-SA (server-side only); Common Crawl's counsel advice and the sufficiency of the ODC-By notice go to the lawyer list | Map judgement call 15 | owner |
+| 12 | Ranking source not yet available (interim open item 3) | — | B2 | A1–A2 hand-pinned until pool transcripts exist; FineWeb-2 lemma yield to be computed once the analyser exists | Map judgement call 16 | owner |
+| 13 | Code follow-up (interim open item 6; notes question 8) | — | B4 | `recognitionOnlyIds` must carry the 12 ids when Somali is coded; FE-21 owes the exemption for `alliteration-and-verse-forms` and `maay-and-benaadir-recognition` | Not in session 8's files; map judgement call 19 | owner |
+| 14 | Leipzig Somali corpus (interim open item 10; notes question 10) | — | B (API checked) | Try the download page by ordinary means as a CC BY cross-check; never bypass the bot check | Map judgement call 23 | owner |
+| 15 | Pitch mark on cards (notes question 5) | — | — | Acute on the high-pitched vowel on cards only, or audio only | Pitch descriptions vary; each mark would need a reviewed source; map judgement call 24 | owner |
+| 16 | Osmanya and Wadaad's writing (notes question 7) | — | — | Culture notes only (map decision), unless the owner wants a C2 recognition concept | Map judgement call 25 | owner |
+| 17 | Frequency primary in the gate (migration) | — | — | FLEURS `so_so` (text CC BY-SA 4.0) named as the gate's primary; okiri-own pool transcripts replace it at about 1.5–2M words | The reviewed plan's ranking source does not exist yet and has no licence text to read; FLEURS is what orders the v0 list; map judgement call 26 | owner |
+| 18 | Relative clauses after the domain's latest level (migration, coverage `g-relative-basic`) | — | — | `late:` with the map's B1 placement reason | The domain default is A2; the map's B1 placement (news and radio) was reviewed by both without objection; map judgement call 13 | owner |
 
----
+## Resolution detail (kept from the interim record)
 
-## 3. Resolution table
+**Counts in the interim record:** 24 findings: 22 accepted, 2 partly (A12, B10), 0 rejected.
+In this file A12 is `applied` with its remainder in log row 2, and B10 is `owner` (log rows 8
+and 9). After resolution the map still had 219 concepts, nothing added, renamed, deleted or
+re-levelled; 21 concepts were re-described in both the table row and the implementation list;
+the notes had 219 blocks, each with a Mastery line; `validate.py` OK with counts
+55/51/41/31/24/17.
 
-| Finding | Decision | What changed | Why |
-|---|---|---|---|
-| A1 | accepted | `reduced-verb-paradigm` re-described in the map and the notes: *-aa* → *-a*; 2nd-person *t-* and plural neutralised; 3f keeps *t-*; 1pl keeps *n-*; present-general person row given as labels; (verify per tense). `question-words-so`, `focus-baa-ayaa-intro` and `focus-baa-ayaa` now say subject focus takes the reduced verb: chunks with *yaa* at A1, produced for frequent persons at A2, full paradigm at B1. | Matches the resolver's knowledge of Saeed's reduced paradigm [I]. The author's "3f merges" claim was wrong. Re-levelling was not needed once the chunks were stated. |
-| A2 | accepted | `imperative-so` (map and notes): positive plural *-a*/*-ya*/*-ada* by class; negative *ha* + *-in* (sg) / *-ina* (pl); *kaalay*/*kaalaya*. Added a typical error: using *-ina* for a positive plural. | Correct [I]. *-ina* belongs to the negative only. |
-| A3 | accepted | `noun-gender-so` (map and notes): "written bare noun"; in speech, penultimate-mora high = masc., final = fem. (verify); *-e*/*-o* tendencies [I]. `pitch-accent-so` (map and notes), §3 Pitch and the map's inventory notes now state the mora rule, the gender pattern and phrasal shift or loss. | Correct as a generalisation [I]. It also gives the card a teachable rule. |
-| A4 | accepted | `glottal-stop-apostrophe` (map and notes), §3 inventory and the map's inventory notes now say: never *written* word-initially; vowel-initial words have an unwritten glottal onset. `pharyngeals-c-x` describes the contrast as *c* against the glottal onset. | The rule describes spelling, not sound. |
-| A5 | accepted | `yes-no-questions-ma` (map and notes), G10, the map's "Left out" note and §3 Intonation: *miyaa* = *ma* + focus; tag-like *ma aha?* (444 bigrams [V computed]) and *saw*/*sow*. `question-intonation` stays out (see D6). | Correct [I]. *ma aha* is frequent in text. |
-| A6 | accepted | `negation-ma-so` lists *-o, -tid, -o, -to, -no, -taan, -aan* and names the negative progressive (chunks at A1). `negative-paradigms-full` gives the progressive person row. Both (verify). | Prevents the error the reviewer predicted for 'you don't bring'. |
-| A7 | accepted | Lenition added to `connected-speech-so` (map and notes), §3 inventory and connected speech, the map's inventory notes, and the en and es rows of the hard-contrast table. | Correct [I]; matters for listening and ASR error analysis. |
-| A8 | accepted | `directional-soo-sii` re-described to cover *wada* and *kala* as adverbials (id kept), with counts [V computed]. `preposition-fusion` separates *kala* = *ka* + *la* from the adverbial. `stacked-prepositions` states the verbal-group order (verify). | A real gap. *kala* is a top-40 form. |
-| A9 | accepted | `question-words-so` adds 'why' (*maxaa*/*maxay* … *u*) and *kuma*/*tuma*. *xaggee* is given as the standard form and *xagee* as accepted (both attested: 27 and 34 [V computed]). `location-joog-and-yaal` follows. | Both spellings occur. The standard choice rests on the dictionary form [I]. |
-| A10 | accepted | `numbers-with-nouns` (map and notes): *kow* (counting) vs *hal* (+ noun), with counts [V computed]; numerals from 2 up are feminine; feminine genitive *-ood* (verify). | Correct [I]. |
-| A11 | accepted | Map cells replaced by labels: noun + adjective; *ii* (*i* + *u*) + imperative; *waxaan* + verb; *si* + clitic + *u* + subordinate verb. The notes blocks for `preposition-fusion` and `waxaa-cleft` and the map's A2 placement note were changed to match. | `can-do.md` §3: labels only (see D4). |
-| A12 | partly | Recounted with the fused forms on both sides: 54,002 vs 2,604 (about 21:1) [V computed]. The wording in `focus-baa-ayaa` and §4 now gives the recount and its caveats (cliticised *baa* not counted; *Ayaan* is a name). | The recount confirms that written text leans strongly to *ayaa*. Only "overwhelmingly" was overstated (see D2). |
-| A13 | accepted | Normaliser step 2 now keeps *waxa* and *waxaa* as separate keys, with a cleft-only equivalence tag. The `waxaa-cleft` error note and the §4 variant line were reworded. | Correct: *waxa* is also *wax* + *-a*. |
-| A14 | accepted | The map A1 note now says "eight". The `subject-case-ku-tu` row and notes say *-gu* is met as a chunk at A1. `introducing-yourself` teaches the name frame as one unanalysed chunk. | Internal consistency (see D3). |
-| B1 | accepted | §4 Decision, licence table (FLoRes row added, quoting the README), attribution section, verdict and §5 item 9: FLEURS text is treated as FLoRes-derived CC BY-SA 4.0. FLEURS counts are server-side only (case A); bundling one would mean releasing that file under BY-SA. | Verified today: FLORES-200 is CC BY-SA 4.0, and FLEURS reads FLoRes sentences [V]. |
-| B2 | accepted | §4 Decision and Ranking paragraph rewritten to follow `docs/languages/so.md` §2.1–2.2. The pool transcripts are primary. The v0 list is FLEURS plus the first 300–500 pool videos. FineWeb-2 is lexicon, variants and comparison only, never ranking. News-domain lemmas are excluded from A1–A2, and A1–A2 lists are pinned by hand. `everyday-vocab` updated. | The brief is explicit, and the news skew is visible in the head list (see D1). |
-| B3 | accepted | §2 preamble: "Evidence on the two paths". The lesson path gives recognition and production. The feed path gives recognition only, through tap-to-learn, caption-span comprehension and fused-form segmentation, and passive exposure is never evidence. Countable category defaults are defined. A Mastery line was added to the 183 blocks that lacked one (category default), and hand-written criteria to the blocks edited for other findings. | Countable and consistent. Refining each block by hand is content-authoring work (see D7). |
-| B4 | accepted | Reconciled. `pitch-accent-so`, `pitch-in-connected-speech` and `expressive-intonation` were added to the map's recognition-only list and marked "Recognition only" (pronunciation; no level-up effect). `vowel-harmony-so` gets a listen-and-choose evidence path. `islamic-everyday-formulas` stays productive, with the salaam reply as its scored item. `potential-mood-show` stays productive through *show*, with the potential paradigm recognised at B2, so no extra FE-21 exemption is needed. The §2 preamble lists the 12 recognition-only ids. | Each concept now has an evidence path that can be met (see D5). |
-| B5 | accepted | Applied with A1 and A14. Added an A1 mastery definition for `focus-baa-ayaa-intro` (recognition plus listed chunks), *yaa* + reduced-verb chunks in `question-words-so`, and an A1 rule in `definite-article-ka-ta` and `focus-baa-ayaa-intro`: productive items avoid definite non-focused subjects and subject-focus verbs except as listed chunks. | Same root cause as A1 and A14. |
-| B6 | accepted | Map: header evidence line, dialect dh/r line, judgement calls 1, 2 and 4, and the `potential-mood-show` row were rewritten as gates the AI reviewer passes, caption attestation and learner reports can meet. Notes §3: a TTS voice must pass the AI listening check, and every TTS clip is flagged for learner reports. | The AI-only rule. A grep finds no remaining promise of native review. |
-| B7 | accepted | Same edits as A11, plus `introducing-yourself` (label chunk) and `hopes-plans-ambitions` (*rab* + *in*, by label, in the notes and in the map row and implementation list). | `can-do.md` §3. |
-| B8 | accepted | Corrected to "*baahan* 1,831; *u baahan* 1,139" (resolver recount agrees). All "[V, secondary …]", "[V-att, per map]" and "[V-att: X, per map]" tags in the notes were retagged as [V-doc: so.md …]. | Verified today [V computed]. |
-| B9 | accepted | Map grading note 2: below B1, split clitics are accepted and flagged, never failed; from B1, formal items score word division. The `subject-clitics-so` notes block says the same. | Closes the gap at A1 and A2. |
-| B10 | partly | Logged as open items: the migration to `docs/languages/STANDARD.md`, and the README index row (55/51/41/31/24/17 = 219). | Both are outside the files this task may touch (see D8). |
+**Why, per finding (resolver):** A1 matches the resolver's knowledge of Saeed's reduced paradigm
+[I], the author's "3f merges" claim was wrong, and re-levelling was not needed once the chunks
+were stated. A2: *-ina* belongs to the negative only [I]. A3: correct as a generalisation [I]
+and gives the card a teachable rule. A4: the rule describes spelling, not sound. A5: correct
+[I]; *ma aha* is frequent in text. A6: prevents the error the reviewer predicted for 'you don't
+bring'. A7: correct [I]; matters for listening and ASR error analysis. A8: a real gap; *kala* is
+a top-40 form. A9: both spellings occur; the standard choice rests on the dictionary form [I].
+A10: correct [I]. A11 and B7: `can-do.md` §3, labels only. A12: the recount confirms that
+written text leans strongly to *ayaa*; only "overwhelmingly" was overstated. A13: *waxa* is also
+*wax* + *-a*. A14: internal consistency. B1: verified, FLORES-200 is CC BY-SA 4.0 and FLEURS
+reads FLoRes sentences [V]. B2: the brief is explicit and the news skew is visible. B3:
+countable and consistent. B4: each concept now has an evidence path that can be met. B5: same
+root cause as A1 and A14. B6: the AI-only rule; a grep found no remaining promise of native
+review. B8: verified [V computed]. B9: closes the gap at A1 and A2.
 
-**Counts:** 24 findings: **22 accepted, 2 partly (A12, B10), 0 rejected.**
+## Post-review changes (migration)
 
----
+Made on 9 December 2026 by the session 8 migration agent. The reviewers did not see these.
+No concept was added, renamed, deleted or re-levelled; the map still has 219 concepts and
+passes `validate.py`.
 
-## 4. Disagreement log
-
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | FLEURS role (B1 vs B2) | **B2:** follow the brief, so FLEURS plus pool for the v0 rank. **B1:** FLEURS text is BY-SA, so a bundled FLEURS column would carry share-alike. **Author:** FineWeb-2 primary, FLEURS companion, no share-alike. | **Resolved.** FLEURS seeds the v0 order **server-side only** (case A, nothing to release), so B1 and B2 are both met. The author's FineWeb-2-primary decision is reversed. Whether FLEURS text inherits BY-SA is on the lawyer list (open item 2). |
-| D2 | *ayaa*/*baa* ratio (A12) | **A:** the free-form count overstates the *ayaa* lean. **Author:** "overwhelmingly" *ayaa*. | **Partly.** The recount with fused forms gives about 21:1, so the direction stands and the strength is reworded. Cliticised *baa* (attached to the preceding word) is still uncounted. Open until the clip-pool counts exist. |
-| D3 | A1 forms that depend on later concepts (A1, A14, B5) | A and B independently found the same issue: *yaa*, *magacaygu*, subject focus. | **Agreement; resolved by chunking**, not re-levelling. Ids and levels are unchanged. |
-| D4 | Invented text (A11, B7) | A and B found overlapping cells. B accepts attested [V-att] fragments; A would keep those only if the rule's owner accepts attested phrases. | **Resolved:** every invented cell found was replaced by labels. Attested fragments (*ka soo*, *wuxuu*, *Ha wiiqin*, and *ka soo bixi kara* in the notes) were kept, following the map's existing policy. Whether attested multi-word fragments are allowed is for the `can-do.md` §3 owner (open item 7). |
-| D5 | Recognition-only reconciliation (B4) | **B:** either add the five ids to the recognition-only list or give each a productive test. **Resolver:** split by type. The three pronunciation ids become recognition-only (they do not count for level-up). `islamic-everyday-formulas` and `potential-mood-show` get productive tests. | **Resolved** without asking FE-21 for more grammar exemptions. When Somali enters `ConceptTaxonomy.swift`, `recognitionOnlyIds` must carry the 12 ids listed in the notes §2 preamble (open item 6). |
-| D6 | `question-intonation` (A5 vs the map's judgement call 6) | **A:** the omission partly rests on the *miyaa* mislabel. **Map/author:** questions are marked by *ma*, so intonation is not needed. | **Open.** The mislabel is fixed. The omission stays, because *ma*/*ma aha* marking does not depend on the *miyaa* label. It would be settled by counting intonation-only yes/no questions in clip-pool captions and audio. |
-| D7 | Mastery criteria (B3): bespoke or default | **B:** one concrete criterion per block. **Resolver:** category defaults on 183 blocks, plus hand-written criteria where blocks were edited. | **Accepted with a method note.** The defaults are countable. Per-block refinement is content work, not an open major. |
-| D8 | Format migration (B10) | **B:** queue the move to STANDARD.md and update the README. **Task scope:** only the three so files may be touched. | **Open.** Logged for the migration owner and the index owner. |
-
----
-
-## 5. Verdict
-
-**PASS.** No blocker or major finding is open. All nine majors (A1–A3, B1–B6) are fixed in
-`docs/curriculum/so.md` and `docs/curriculum/notes/so.md`. The map has 219 concepts and the
-notes 219 blocks, and `validate.py` reports OK. **Both reviewers were AI, and no native speaker
-checked this work. None is promised.**
-
-**Open items** (none is a major; they are logged so they are not hidden):
-1. **[I] forms added during resolution.** These need attestation in pool captions or checking
-   in a grammar read at the source before content is written on them:
-   - the reduced paradigm per tense;
-   - the plural imperative classes (*-ya*, *-ada*);
-   - the pitch–gender rule and the *-e*/*-o* tendencies;
-   - the negative present and progressive person forms;
-   - *-ood*;
-   - *kuma*/*tuma*, 'why' with *u*, *xaggee* as standard;
-   - the order of the verbal group;
-   - the glosses of *wada*/*kala*.
-
-   The 13 author-added concepts carry the same need (notes §5 item 1).
-2. **Legal:**
-   - whether the FLEURS text inherits FLoRes's CC BY-SA 4.0 (treated as yes, so FLEURS stays
-     server-side);
-   - Common Crawl's advice to take counsel before commercial use;
-   - whether the ODC-By notice is enough.
-3. **Ranking source not yet available.** Pool and radio transcripts do not exist in volume.
-   A1–A2 lists are hand-pinned until they do. The FineWeb-2 lemma yield is still to be computed
-   once the analyser exists.
-4. ***baa* in speech** and cliticised *baa* in writing are uncounted (D2).
-5. **`question-intonation`** stays out pending clip-pool evidence (D6).
-6. **Code follow-up (not in this task's files).** When Somali concepts are coded,
-   `ConceptTaxonomy.recognitionOnlyIds` must include the 12 ids listed in the notes §2
-   preamble. FE-21 still owes the exemption for the two recognition-only grammar concepts
-   (`alliteration-and-verse-forms`, `maay-and-benaadir-recognition`).
-7. **Attested multi-word fragments** in example cells: a ruling is needed from the
-   `can-do.md` §3 owner (D4).
-8. **Index and format (outside scope):**
-   - `docs/curriculum/README.md` still lists so as 206 concepts; it should read
-     55/51/41/31/24/17 = 219;
-   - these files need migrating to `docs/languages/STANDARD.md` (D8).
-9. **Mastery defaults (D7):** 183 blocks carry category-default criteria. Refining them per
-   block is content-authoring work.
-10. **Leipzig Somali corpus:** to be tried by ordinary means as a CC BY written cross-check.
-    Never bypass the bot check.
+1. **Map:** `## Completeness checklist` with the coverage block added before the implementation
+   list (65 domain rows, one per STANDARD §3.3 domain, `shared:question-intonation | n/a`, three `specific` rows covering the
+   15 Somali concepts named in no domain row). Two domains carry `late:`: `g-relative-basic`
+   (relatives at B1) and `p-intonation` (intonation of focus and emphasis at B2–C1, questions
+   marked by *ma*). Judgement calls 13–26 added (the owner rows above). A header revision note
+   added.
+2. **Notes:** re-laid into the five standard fields. Where an interim block had no text for a
+   field, the migration filled it: **Use** from the map row's description in 65 entries
+   (vocabulary and pronunciation blocks had no "Meaning and use"), **Form** from the map row in
+   32 phrasing and register entries with no "Frame by label", **Pitfalls** with a marked
+   category default in 127 entries (47 phrasing, 40 vocabulary, 20 register, 10 pronunciation,
+   10 grammar) that had no "Typical errors" and no map contrast note. The map's per-language
+   contrast notes were copied into Pitfalls for the ids they name, and the old hard-contrast
+   rows into Pitfalls for pronunciation ids. Two entries without mastery wording now name their
+   category default explicitly. Sources: the map row's source column plus the tags already in
+   the block, with a [V-doc] tag to the map row.
+3. **Phonology** (new file from old §3 and the pronunciation blocks): IPA consonant and vowel
+   tables added, checked against Wikipedia "Somali language", Phonology (citing Saeed 1999
+   pp. 7–10 and Orwin 1994), read today [V, secondary]. That reading added facts the reviewers
+   did not see: /ɖ/ is [ɽ] between vowels; /q/ is [χ] in coda; the geminable set is /b d ɖ ɡ ɢ
+   m n r l/ (not /t k/ or fricatives); the (C)V(C) syllable and glide/glottal insertion; the
+   tone vs pitch-accent debate (Andrzejewski 1954, Banti 1988). Minimal pairs added: *duul* /
+   *du̘u̘l* and *keen* / *ke̘e̘n* (Orwin's harmony pairs, quoted [V, secondary]); *ínan* / *inán*
+   (pitch–gender) and *dul* / *duul* (length) as [I, verify]. A "TTS risks" paragraph [I, not
+   measured] added to Speech technology notes.
+4. **Frequency** (new file from old §4): the gate names **FLEURS `so_so` (CC BY-SA 4.0)** as the
+   primary instead of the interim's okiri-own pool transcripts, which do not exist yet (log row
+   17); licence texts re-read with curl today; version pin = FLEURS commit and `so_so` file
+   hashes [V computed]; band edges `[1000, 2000, 3000, 5000, 7000, 10000]` proposed from the
+   map's targets *(judgement)*; "Lessons and feed" maps each vocabulary concept to a band.
+5. **Reviews:** this file re-laid into the standard's tables; all 24 findings kept with their
+   wording and severity; every interim open item and notes open question is an owner row.

@@ -52,7 +52,7 @@ STANDARD §3.3. One concept added, none renamed, deleted or re-levelled: A2 `ved
 the universal domain `v-confusable-verbs` names the know/know contrast and Czech had no concept for
 *vědět*, *znát* and *umět*. The reviewers did not see it; it is logged under "Post-review changes
 (migration)" in `docs/curriculum/reviews/cs.md`. Totals now 225 concepts (202 for level-up); per
-level 60/46/46/32/24/17. The former open items of the review are judgement calls 11–21 below.
+level 60/46/46/32/24/17. The former open items of the review are judgement calls 11–23 below.
 
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label (`redesign-pass3-notes.md`, "The full launch list").
@@ -761,6 +761,41 @@ In rough order of impact:
    therefore out unless the CNC grants a separate commercial licence (`notes/cs.md` §4).
 10. **Slovak clips** excluded from the Czech feed below C1.
 
+Added at the migration to `docs/languages/STANDARD.md` (9 December 2026): the review's former
+open items, each an `owner` row of the disagreement log in `docs/curriculum/reviews/cs.md`.
+11. **`two-way-prepositions` and `reflexive-svuj` at B1** (reviewer A proposed A2; log rows 1, 2):
+    settled by the RP-TP A2 and MŠMT B1 grammar lists.
+12. **Dates at A2** (`numerals-ordinal-and-dates` re-levelled from B1, with an A1 chunk in
+    `days-months-seasons`; log row 3): RP-TP would confirm.
+13. **Other AI-only placements** (log row 12): `consonant-and-vowel-alternations` and
+    `imperative-full-and-at` at A2, `vedet-znat-umet` at A2 (added at the migration), and the
+    cases-as-chunks plan (call 3), checked against RP-TP and the MŠMT descriptions.
+14. **Category of typing concepts** across languages (`typing-czech-diacritics` is pronunciation,
+    as `typing-polish-diacritics`; log row 6): STANDARD.md does not settle it.
+15. **Lexicalised formulae** (*je mi zima*, *prší*, *bolí mě*) kept as labels: whether they count as
+    sentences under `can-do.md` §3 is a cross-language ruling (log row 7).
+16. **Frequency primary:** SYN2015 as interim primary against the brief's pool-captions-first
+    order, swapping when pool captions reach 2 million words (log row 8;
+    `docs/curriculum/frequency/cs.md`).
+17. **The three-layer model** (*hovorová čeština* as a codified label; log row 10): checked against
+    the current descriptive literature (Cvrček et al.).
+18. **Norm status of forms** (*můžu*/*mohu*, *-uju*/*-uji*, 2sg *byls*/*ses*, short participle after
+    *být*, *hotovo*, Common Czech spellings used on purpose; log row 11): the ÚJČ *Internetová
+    jazyková příručka* entries, cited.
+19. **Licence and product decisions** (log row 13): a CC BY-SA rank table in the app or ranks
+    server-side only; the lemma counting rule (call 7); OpenSubtitles provenance; a commercial
+    ORTOFON/ORAL licence or dropping them; Simplemma data licences if shipped.
+20. **Bundle flags** (log row 14): `productive = false` for the recognition-only list in the
+    grading notes, and the FE-21-style exemption for `relative-jenz-recognition`,
+    `transgressives-recognition` and `literary-and-archaic-forms`.
+21. **Re-ranking pilot** on the top 3,000 lemmas before A1–A2 content is authored (log row 15).
+22. **Per-concept productive frames** for grammar concepts, written with the content (log row 16).
+23. **Files outside this session** (log rows 17, 18): the index `docs/curriculum/README.md` still
+    lists cs at 214; it should read 225 (60/46/46/32/24/17) with the recognition-only list
+    extended; `docs/languages/cs.md` §2.1 row 1 (commercial ORTOFON counts), its normaliser list
+    (3pl *-aj*/*-ej*, stem *ej*) and §2.2 item 2 ("native review of 400 forms", against the AI-only
+    rule) need their owner.
+
 ---
 
 ## Sources
@@ -796,6 +831,123 @@ In rough order of impact:
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/de.md` and `docs/curriculum/fi.md`
   (structure, chunk-first cases, two-register policy); `docs/launch-languages.md` §3;
   `docs/redesign-pass3-notes.md` (owner decisions of 8 December 2026); `docs/languages/cs.md`.
+
+---
+
+## Completeness checklist
+
+The shared standard's checklist (`docs/languages/STANDARD.md` §3), built at the migration of
+9 December 2026 from the completeness table of the interim notes (G1–G30, P1–P6, V1–V4, R1–R4,
+S1–S3) and this map. One row per universal domain of STANDARD §3.3; all 103 shared ids of
+`can-do.md` §2 are in the map, so there are no `shared:` rows; the `specific` rows list the Czech
+concepts that no domain row names. No domain is `n/a`: where Czech lacks the category the French
+reference shows (articles, a subjunctive, a pluperfect, a future perfect, a sequence of tenses,
+auxiliary periphrases), the row names the concepts that teach how Czech does without it. Claims
+about Czech in the notes column are [I] unless the notes or phonology file tags them otherwise.
+
+```coverage
+g-nominal-classification | noun-gender-and-animacy | Three genders, with masculine split into animate and inanimate; gender guessed from the ending, natural gender wins
+g-determiners-definiteness | no-articles, demonstratives-ten-ta-to | No articles; definiteness from context and word order, with ten, ta, to doing some of the work in speech
+g-number | nominative-plural, plural-cases-basic, plural-declension-full, irregular-and-mixed-nouns | Plural endings by gender at A1, plural cases as chunks at A2 and in full at B1, irregular and old dual forms at B2; number with numerals is in g-quantity
+g-personal-reference | personal-pronouns-and-drop, pronoun-case-forms | Pro-drop; short and long pronoun forms and the n- forms after prepositions
+g-present-nonpast | present-conjugation-types | Six present types learnt from the 1sg and 3pl; the perfective present is the future (g-future-simple)
+g-core-irregular-verbs | byt-present, motion-verbs-jit-jet, modal-verbs | být, jít and jet with their futures, and chtít, moct, muset; mít is taught inside present-conjugation-types
+g-copula-existential | byt-present, demonstratives-ten-ta-to | Identity, description, location and existence with být (je, jsou, není); to je for pointing
+g-possession | possessives-muj-tvuj, possessive-adjectives, reflexive-svuj | Possessive pronouns, possessive adjectives from names, then svůj for the subject's own; have is mít, a regular verb
+g-negation-basic | negation-ne-and-double | ne- written together with the verb, and negative concord
+g-questions-basic | yes-no-questions, question-words | Melody or verb-first order with tag questions; question words with the kde/kam/odkud split
+g-modification-basic | adjective-agreement-basic, adjective-declension-singular, common-adjectives | Hard and soft adjectives agree in gender, number, case and animacy and normally precede the noun
+g-space-basic | locative-basic, motion-to-places, instrumental-s, two-way-prepositions | Prepositions with cases as chunks at A1; the location and direction system at B1
+g-modality-basic | modal-verbs | chtít, moct, muset, mít for should and smět with the infinitive
+g-future-near | motion-verbs-jit-jet, future-tense | No separate near future: plans use the present or the perfective future; půjdu and pojedu are the first futures (A1), the future system follows at A2
+g-past-core | past-tense-l-participle, verbal-aspect-pairs | One past tense with gender endings and jsem/jsi (A1); aspect chooses completed or not (A2)
+g-past-aspect | verbal-aspect-pairs, aspect-in-narrative-and-commands, iterative-verbs-and-aspect-nuance | Aspect is lexical (pairs of verbs), not a separate past tense
+g-future-simple | future-tense | Compound future with budu and the perfective present as future
+g-object-reference | accusative-singular, pronoun-case-forms, clitic-second-position | Object case on nouns, and the clitic object pronouns in second position
+g-reflexive-middle | reflexive-se-si, reflexive-sebe-and-reciprocals, reflexive-passive-and-byt | se and si verbs at A1; sebe in all cases, reciprocals and the reflexive passive at B1
+g-imperative | imperative-basic, imperative-full-and-at, aspect-in-narrative-and-commands | Service imperatives as chunks at A1, formation, pojďme and ať at A2, aspect in commands at B1
+g-comparison | comparative-superlative, adverbs-from-adjectives, correlative-structures | -ejší, -ší, nej- and než; adverb comparatives; čím ... tím type correlatives at B2
+g-adverbs | adverbs-from-adjectives | Adverbs in -e/-ě and -o, their comparatives and the predicative use
+g-time-relations | time-expressions, time-clauses-nez-dokud | před for ago, za for in, od ... do for duration; in-progress is the imperfective (g-past-aspect)
+g-deixis | demonstratives-ten-ta-to | ten, ta, to, tenhle and tamten
+g-quantity | genitive-after-quantities, numbers-time, numerals-and-case, numerals-ordinal-and-dates, numeral-declension | Quantity words and numerals govern case: chunks at A1, the numeral rule and ordinals at A2, numerals in all cases at B2
+g-relative-basic | relative-ktery-and-co | který agreeing with its noun, its case from its own clause; spoken co recognised
+g-necessity-obligation | modal-verbs, impersonal-modal-predicates | muset and mít at A1; je třeba, je nutné, je potřeba, lze and dá se at B1
+g-word-order-clauses | clitic-second-position, word-order-and-emphasis, clitic-cluster-order, stylistic-word-order | Free order with given before new; clitics fixed in second position in main and subordinate clauses alike
+g-case-system | accusative-singular, locative-basic, motion-to-places, genitive-after-quantities, instrumental-s, vocative, genitive-case, dative-case, locative-case-full, instrumental-case-full, consonant-and-vowel-alternations, plural-cases-basic, plural-declension-full, verb-government | Seven cases, started at A1 as chunks (with the vocative in full use), singular paradigms at A2, plural at B1
+g-conditional-hypothesis | conditional-polite, conditional-full, if-clauses-kdyby-jestli | jestli and když for real conditions, kdyby for unreal ones; one conditional serves present and future
+g-mood-intro | conditional-full, aby-clauses, imperative-full-and-at | No subjunctive: irrealis is the conditional (bych) and aby with the -l form for wishes, purpose and requests; ať for third-person wishes
+g-anteriority-past | aspect-in-narrative-and-commands, time-clauses-nez-dokud | No pluperfect in current use: anteriority is marked by perfective aspect and time clauses; older forms are in literary-and-archaic-forms
+g-pronoun-system-extended | question-words, pronoun-case-forms, reflexive-svuj, indefinite-and-negative-pronouns, reflexive-sebe-and-reciprocals | Interrogatives at A1, pronoun case forms at A2; svůj, sebe and the indefinite series at B1; possessive pronouns are the possessives used alone
+g-relative-extended | relative-ktery-and-co, relative-jenz-recognition, correlative-structures | který takes any case and preposition from its own clause (A2); jenž recognised (B1); correlatives (to, co; ten, kdo) at B2
+g-nonfinite-basic | modal-verbs, aby-clauses, verbal-nouns-ni, causation-nechat-dat | Infinitive after modals and verbs; aby for purpose; verbal nouns in -ní and -tí; nechat and dát with the infinitive
+g-reported-speech-basic | indirect-speech-and-questions | že and jestli or zda; the original tense is kept
+g-negation-extended | indefinite-and-negative-pronouns, negation-ne-and-double | nikdo, nic, nikdy with ne- (concord), and the indefinite series
+g-passive | reflexive-passive-and-byt, passive-participles, passive-and-nominal-style | Reflexive passive preferred in speech; být with the passive participle; the written passive at B2
+g-counterfactual-past | past-conditional-and-concession, conditional-full | The past conditional (byl bych with the -l form) for regret and unreal past; recognised at B1, taught at B2
+g-mood-full | conditional-full, aby-clauses, past-conditional-and-concession, reported-speech-pry | No subjunctive mood: the conditional and aby carry irrealis; concessive conjunctions take the indicative; prý and údajně are lexical reportives
+g-reported-speech-full | indirect-speech-and-questions, reported-speech-pry | No backshift; reported questions with jestli and zda; prý and stance-marking reporting verbs at B2
+g-future-anteriority | future-tense, verbal-aspect-pairs, time-clauses-nez-dokud | No future perfect: the perfective future and až with the future express completion before a future point
+g-causative | causation-nechat-dat | nechat and dát with the infinitive for having something done or letting it happen
+g-information-structure | word-order-and-emphasis, stylistic-word-order, colloquial-syntax | Given-new order, sentence-final focus, topic-first and repeated-noun patterns of speech
+g-nonfinite-advanced | adjectival-participles, passive-participles, transgressives-recognition | -oucí and -ící participles, -n and -t participles; transgressives recognised (C1)
+g-indefinites | indefinite-and-negative-pronouns | někdo, něco, -koli(v), the bookish -si series recognised
+g-literary-forms | relative-jenz-recognition, transgressives-recognition, literary-and-archaic-forms | jenž recognised from B1; transgressives at C1 and archaic forms at C2, recognition only
+g-sequence-of-tenses | indirect-speech-and-questions, reported-speech-pry | Czech has no sequence of tenses: reported clauses keep the tense of the original, taught as a contrast with English
+g-formal-syntax | complex-sentence-architecture, passive-and-nominal-style, adjectival-participles | Long written sentences, participle phrases, impersonal and nominal style
+g-aspectual-periphrases | iterative-verbs-and-aspect-nuance, prefix-figurative-meanings | Phase and Aktionsart are marked by prefixes (na- ... se, vy- ... se) and iterative -va- verbs rather than auxiliaries; začít and přestat with the infinitive sit inside iterative-verbs-and-aspect-nuance
+g-nominal-style | passive-and-nominal-style, verbal-nouns-ni, verb-noun-collocations | Nominalisations and verb-noun collocations of news, reports and official Czech
+p-segmental-inventory | vowel-length, palatal-consonants, r-hacek, syllabic-r-and-l, vowel-length-contrasts, consonant-clusters | Vowel length, the palatals ď, ť, ň, ř, syllabic r and l, long clusters
+p-sound-spelling | letter-sound-correspondence, voicing-assimilation, i-y-spelling, orthography-and-norm-points | Close to one-to-one from spelling to sound; the reverse needs i/y (B1) and the norm points (C2)
+p-alphabet-script | alphabet-and-spelling-aloud, typing-czech-diacritics | Latin alphabet with háček, čárka and kroužek; spelling aloud and typing; no script track
+p-prosody-word | first-syllable-stress, vowel-length | Fixed initial stress; phonemic vowel length independent of stress; no tone or pitch accent
+p-intonation | question-intonation, intonation-patterns, expressive-intonation, prosody-for-precision | Rise on yes/no questions; falling statements; attitude contours
+p-connected-speech | assimilation-across-words, glottal-stop-and-linking, connected-speech-reductions, reading-aloud-standard | Voicing across word boundaries and prepositions, glottal stop or linking, fast-speech reductions (recognition only)
+p-varieties | common-czech-sound-changes, moravian-and-bohemian-speech, dialect-pronunciation, regional-accents | Common Czech sounds recognised from A1; Moravian standard speech from B2; dialects at C1–C2, recognition only
+r-address-system | tykani-vs-vykani, greetings-politeness, vocative, titles-and-address | ty against vy with plural verbs; the vocative and titles in address
+r-spoken-vs-written | spisovna-and-obecna-cestina, common-czech-endings, informal-messages, spoken-vs-written-czech | Written standard against Common Czech named at A1, endings at A2, the three layers explicit at B1
+r-register-levels | formal-register, indirect-politeness, everyday-colloquial-czech, professional-writing-register, register-switching | Formal letters at B1, colloquial Czech and professional writing at B2, switching at C1
+r-informal-and-youth | everyday-slang-and-loans, colloquial-lexicon, strong-language-awareness, online-tone-and-register | Slang from B1; strong language recognition only (C1)
+v-variety-and-borrowing | everyday-slang-and-loans, technology-internet-vocab, dialect-awareness, social-meaning-of-variation | English loans with Czech endings (B1); regional and dialect words (C1); what variation signals (C2)
+v-confusable-verbs | motion-verbs-jit-jet, mit-rad-and-libit-se, motion-verbs-determinate, vedet-znat-umet | jít against jet and mít rád against líbit se (A1); the motion pairs and vědět, znát and umět (A2, the last added in the migration)
+v-institutional-lexicon | everyday-admin-vocab, official-czech, society-politics-vocab | Offices, forms and the birth number at B1; politics at B2; letters from authorities at C1
+specific | conjunctions-a-ale-nebo, subordinators-basic, connector-adverbs | Coordination, first subordinators and connector adverbs (interim checklist G17, G18); no universal domain
+specific | dative-experiencer | Feelings and states with a dative person; Czech-specific construction (also in mit-rad-and-libit-se and impersonal-modal-predicates)
+specific | common-czech-endings | The Common Czech endings as a parallel set, recognised always and used in casual speech (also in r-spoken-vs-written)
+specific | diminutives, prefixed-verbs-meaning, word-formation | Word formation: diminutives, prefixes changing meaning as well as aspect, productive suffixes and prefixes (interim G26)
+specific | discourse-particles | Particles that shape talk (no, jako, prostě, přece, vždyť); interim G27
+specific | holidays-and-customs-vocab, telling-what-you-did, media-register | Vocabulary, phrasing and register concepts of the map that are not shared ids and not named in a domain row
+```
+
+**Language-specific needs** (from the interim notes §1), with the concepts that carry them:
+
+| Need | Concept ids |
+|---|---|
+| Seven cases taught as chunks first, paradigms at A2–B1 | `locative-basic`, `motion-to-places`, `genitive-after-quantities`, `instrumental-s`, then `genitive-case`, `dative-case`, `locative-case-full`, `instrumental-case-full`, `plural-declension-full` |
+| Vocative in daily address | `vocative`, `titles-and-address` |
+| Masculine animacy | `noun-gender-and-animacy`, `accusative-singular`, `nominative-plural` |
+| Aspect pairs and prefixes | `verbal-aspect-pairs`, `prefixed-verbs-meaning`, `prefix-figurative-meanings`, `iterative-verbs-and-aspect-nuance` |
+| Verbs of motion | `motion-verbs-jit-jet`, `motion-verbs-determinate`, `two-way-prepositions` |
+| Stem alternations | `consonant-and-vowel-alternations` |
+| Second-position clitics | `clitic-second-position`, `clitic-cluster-order`, `pronoun-case-forms` |
+| Dative experiencer constructions | `dative-experiencer`, `mit-rad-and-libit-se`, `impersonal-modal-predicates` |
+| The three layers of Czech (standard, colloquial standard, Common Czech) | `spisovna-and-obecna-cestina`, `common-czech-sound-changes`, `common-czech-endings`, `spoken-vs-written-czech`, `everyday-colloquial-czech`, `register-switching` |
+| Vowel length independent of stress | `vowel-length`, `vowel-length-contrasts`, `first-syllable-stress` |
+| *ř* and syllabic *r*, *l* | `r-hacek`, `syllabic-r-and-l` |
+| *i*/*y* spelling | `i-y-spelling`, `orthography-and-norm-points` |
+| Possessive adjectives from names | `possessive-adjectives` |
+| Diminutives in politeness and affection | `diminutives`, `indirect-politeness`, `wordplay-and-humour` |
+| Three verbs for know | `vedet-znat-umet` (added at the migration) |
+
+**Not a concept, by design.** Reading aids (interim S3) are attached to concepts, not concepts of
+their own: length colour (`vowel-length`), the soft-syllable hint (`palatal-consonants`) and the
+stress dot (`first-syllable-stress`); one fade schedule: the stress dot off after A2, the length
+colour and soft hint off after B1 *(judgement)*. Czech has no tone or pitch accent, no grammatical
+evidential (*prý* and *údajně* are lexical, `reported-speech-pry`), no applicative, no serial
+verbs and no productive reduplication [I].
+
+**Quantity floors** (STANDARD §3.6): 60 concepts at A1 and 17 at C2; every level has every
+category, with pronunciation present at B2 and C1 as well.
 
 ---
 

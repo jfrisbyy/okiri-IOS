@@ -20,7 +20,7 @@ format, not the substance: each interim block became the five standard fields, a
 - The frequency vocabulary plan (old §4) is now `docs/curriculum/frequency/tl.md`. Its primary
   source changed in the migration (FineWeb-2 is not in the STANDARD licence set); see that file.
 - The open questions (old §5) are owner rows in the review file's disagreement log and the map's
-  "Judgement calls to verify" (calls 12–22). The old sources list (§6) is split between the
+  "Judgement calls to verify" (calls 12–22). The old sources list (old §6) is split between the
   phonology and frequency files and the map's Sources.
 
 **Variety taught** (map header): Manila Tagalog-based Filipino as spoken, spelled to the KWF
@@ -244,7 +244,7 @@ unless the block says otherwise) *(judgement)*:
 - **Sources:** S&O72 ch. 5 [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `everyday-vocab`
-- **Form:** core people, objects and daily-life words not covered by a themed id, plus the English nouns natives actually use (counted as English spans, not Tagalog lemmas). Size and band: ~300 Tagalog lemmas from rank band 1–1,000 (§4).
+- **Form:** core people, objects and daily-life words not covered by a themed id, plus the English nouns natives actually use (counted as English spans, not Tagalog lemmas). Size and band: ~300 Tagalog lemmas from rank band 1–1,000 (`docs/curriculum/frequency/tl.md`).
 - **Use:** Core high-frequency words for people, objects and daily life, including the English words natives use for them.
 - **Pitfalls:** learning the English nouns natives use as Tagalog lemmas, or forcing a rare native word where natives say the English noun; ignoring stress and the final glottal stop on words that differ only by them (`stress-and-accent-marks`).
 - **Teach and prove:** Entry data: root, affix pattern if any, stress and final glottal stop, Spanish/English loan flag, register. tap-to-learn and spaced recall; picture naming; listening to identify. Mastery: recall in two directions after a week.
@@ -335,7 +335,7 @@ unless the block says otherwise) *(judgement)*:
 - **Sources:** CEFR (shared id); frequency list (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `three-number-systems`
-- **Form:** native numbers for counting small amounts; Spanish-derived for clock time and many prices; English for big amounts, years, phone numbers. Size and band: the three sets as function words; frequency claims [I], to be checked on captions (§4).
+- **Form:** native numbers for counting small amounts; Spanish-derived for clock time and many prices; English for big amounts, years, phone numbers. Size and band: the three sets as function words; frequency claims [I], to be checked on captions (`docs/curriculum/frequency/tl.md`).
 - **Use:** Native numbers for counting small amounts, Spanish-derived numbers for clock time and many prices, English numbers for big amounts, phone numbers and years.
 - **Pitfalls:** one system for everything; native numerals for years and phone numbers where natives use English; native numerals for clock time instead of the *alas-* forms.
 - **Teach and prove:** Entry data: system, contexts of use, linker forms. listening first: identify a price, time or year in each system. Production: the system natives use for the context. Mastery: 90% comprehension of mixed-system numbers.
@@ -345,7 +345,7 @@ unless the block says otherwise) *(judgement)*:
 - **Form:** five vowel letters over a historical three-vowel system (/i~e/, /u~o/ variants in native words); no schwa reduction.
 - **Use:** Five vowel letters; i and e, and u and o, were once one sound each in native words, so their spelling varies; vowels are never reduced to a schwa. Full notes: `docs/curriculum/phonology/tl.md`.
 - **Pitfalls:** en and pt-BR: reducing unstressed vowels; pt-BR palatalising *t/d* before *i*.
-- **Teach and prove:** listen-and-repeat with reference audio; minimal sets by label (full vowel vs reduced). Outside level-up (D8). Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (`docs/curriculum/phonology/tl.md`, Speech technology notes). Scoring: transcript-only today (vowel quality is not scorable); phoneme scoring later (§3).
+- **Teach and prove:** listen-and-repeat with reference audio; minimal sets by label (full vowel vs reduced). Outside level-up (D8). Mastery (outside level-up, D8): 8 of 10 listening discriminations by label; production is scored only once the forced-alignment route exists (`docs/curriculum/phonology/tl.md`, Speech technology notes). Scoring: transcript-only today (vowel quality is not scorable); phoneme scoring later (`docs/curriculum/phonology/tl.md`).
 - **Sources:** S&O72 ch. 1 [I]; H05 [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `glottal-stop`
@@ -773,7 +773,7 @@ unless the block says otherwise) *(judgement)*:
 - **Sources:** [I]; frequency (judgement) (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `affix-sound-changes`
-- **Form:** *o* → *u* before a suffix, stress shift, inserted *h* or *n* (*-hin*/*-han* only after vowel-final roots with no final glottal stop), vowel deletion (syncope) under suffixation; *-um-* and *-in-* become prefixes *um-*/*in-* on vowel-initial roots and *-in-* is often *ni-* before *l*/*y*/*w* [I]. The affix analyser (§4.3) uses the same conditions.
+- **Form:** *o* → *u* before a suffix, stress shift, inserted *h* or *n* (*-hin*/*-han* only after vowel-final roots with no final glottal stop), vowel deletion (syncope) under suffixation; *-um-* and *-in-* become prefixes *um-*/*in-* on vowel-initial roots and *-in-* is often *ni-* before *l*/*y*/*w* [I]. The affix analyser (`docs/curriculum/frequency/tl.md`, Build) uses the same conditions.
 - **Use:** What happens when a suffix is added: o becomes u, stress moves, an h or n is inserted, and some vowels drop. Full notes: `docs/curriculum/phonology/tl.md`.
 - **Pitfalls:** keeping the root unchanged; wrong stress.
 - **Teach and prove:** build suffixed forms from roots with the card showing stress. Mastery: ten correct suffixed spellings. Scoring: spelling in writing; stress later.
@@ -1032,7 +1032,7 @@ unless the block says otherwise) *(judgement)*:
 - **Form:** *mang-*, *pang-*, *sing-* nasal assimilates to the root's first consonant (*m* before labials, *n* before dentals), sometimes replacing it.
 - **Use:** The final nasal of mang-, pang- and sing- merges with the first consonant of the root. Full notes: `docs/curriculum/phonology/tl.md`.
 - **Pitfalls:** keeping *ng* + full root.
-- **Teach and prove:** form-building tasks. Mastery: ten correct forms. Scoring: spelling in writing; the analyser must undo it (§4).
+- **Teach and prove:** form-building tasks. Mastery: ten correct forms. Scoring: spelling in writing; the analyser must undo it (`docs/curriculum/frequency/tl.md`, Build).
 - **Sources:** S&O72 ch. 1 [I] (map source column). Map row and description: `docs/curriculum/tl.md` [V-doc]. Statements in this entry not tagged otherwise are [I].
 
 ### `intonation-and-particles`

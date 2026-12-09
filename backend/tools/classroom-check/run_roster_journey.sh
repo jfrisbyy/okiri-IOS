@@ -2,7 +2,7 @@
 # Verify the S10 lifecycle through the pinned S08 grant resolvers on disposable PostgreSQL.
 set -euo pipefail
 root="$(git rev-parse --show-toplevel)"
-producer="${1:-fc2d1a166a35bbfbbfdc666be75d33053341e58b}"
+producer="${1:-9da8c1013c56924472624c730baf1d53ef3f6421}"
 name="okiri-classroom-roster-$$"
 
 for producer_file in backend/tools/pg-check/supabase_stubs.sql \

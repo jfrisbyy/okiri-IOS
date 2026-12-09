@@ -34,10 +34,10 @@ From an S10 candidate containing migration 0049 and its classroom fixture:
 
 ```sh
 git fetch origin refs/heads/codex/okiri-20261208/s08
-bash backend/tools/classroom-check/run_roster_journey.sh fc2d1a166a35bbfbbfdc666be75d33053341e58b
+bash backend/tools/classroom-check/run_roster_journey.sh 9da8c1013c56924472624c730baf1d53ef3f6421
 ```
 
-The disposable database applies the base language schema, S08 organization identity (0048), S10 lifecycle (0049), and S08 grants (0050). It verifies a two-class adult student, a B-only student, the A teacher and co-teacher with MFA, an expired substitute, a parent without a school grant, and a teen in A. During and after A archive, the exact A route is refused by the roster resolver and B remains available.
+The disposable database applies the base language schema, S08 organization identity (0048), S10 lifecycle (0049), and S08 grants (0050). It verifies a two-class adult student, a B-only student, the A teacher and co-teacher with MFA, an expired substitute, a parent without a school grant, and a teen in A. The authenticated scope RPC checks adult Personal, A and B independently, observes a new A revision after a policy update, and refuses adult Personal for the teen. It also refuses a B-only direct A link and a restored A route or queued A grant after enrollment revocation. During and after A archive, the roster resolver refuses A while B remains available.
 
 ## Loopback service journey
 

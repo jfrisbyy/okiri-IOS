@@ -102,8 +102,8 @@ language picker *(judgement)*.
 or 2014 [V, secondary; the date varies by source]. What the rules mean for Okiri:
 - **Alphabet.** The 28-letter alphabet in use since 1987, with ñ and ng [V, secondary].
 - **Accent marks.** Optional, so Okiri writes without them. The pronunciation card shows
-  stress and the glottal stop separately (`stress-and-accent-marks`). The rules say the marks
-  are "not mandatory", and everyday writing omits them [V, secondary].
+  stress and the glottal stop separately (`stress-and-accent-marks`). The article says the marks
+  are optional, used mainly to show pronunciation or tell homophones apart, and everyday writing omits them [V Wikipedia Filipino orthography, en.wikipedia.org/wiki/Filipino_orthography, read 2026-12-09].
 - **ng and nang.** The marker *ng* and the word *nang* are spelled differently
   (`nang-vs-ng`) [V, secondary]. The grader accepts *ng* for *nang* in chat-style answers at
   A1–A2 and flags it from B1.
@@ -149,12 +149,12 @@ cultural notes).
 **Reference descriptions.** No CEFR reference description exists for Tagalog or Filipino that
 I know of: there is no *Plan curricular* or *Profile* [I]. The ordering rests on:
 - **S&O72:** Schachter, P. & Otanes, F. T., *Tagalog Reference Grammar*, University of
-  California Press, 1972. Bibliographic details checked [V]. Chapter numbers cited here are
+  California Press, 1972. Bibliographic details checked [V Glottolog, glottolog.org/resource/reference/id/117594, read 2026-12-09: University of California Press, Berkeley and Los Angeles, 1972, x+566 pp., reprint 1983]. Chapter numbers cited here are
   from memory [I].
 - **K93:** Kroeger, P., *Phrase Structure and Grammatical Relations in Tagalog* (CSLI, 1993),
   on focus, clitic placement and relativisation [I].
 - **H05:** Himmelmann, N., "Tagalog", in Adelaar & Himmelmann (eds.), *The Austronesian
-  Languages of Asia and Madagascar* (Routledge, 2005) [I].
+  Languages of Asia and Madagascar* (Routledge, 2005) [V Wikipedia Tagalog phonology reference list, en.wikipedia.org/wiki/Tagalog_phonology, read 2026-12-09: author, year, chapter and Routledge listed; pages not checked].
 - **Rubino:** Rubino, C., *Tagalog-English/English-Tagalog Dictionary* (Hippocrene) [I].
 - **Bau04:** Bautista, M. L. S. (2004), "Tagalog-English code switching as a mode of
   discourse", *Asia Pacific Education Review* 5(2) [I].
@@ -937,7 +937,7 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
   - optional accent marks;
   - the ng/nang distinction;
   - the loanword rules.
-- **Azure Speech language support** (pronunciation assessment locales; fil-PH absent):
+- **Azure Speech language support** (pronunciation assessment table of 33 locales read 2026-12-09, fil-PH absent; fil-PH present in speech to text, text to speech, language identification and video translation) [V Azure Speech language support, learn.microsoft.com, read 2026-12-09]:
   https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support.
 - **FLEURS `fil_ph`** transcripts (Hugging Face `google/fleurs`):
   https://huggingface.co/datasets/google/fleurs.

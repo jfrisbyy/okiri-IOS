@@ -34,8 +34,8 @@ vowels are not reduced to schwa, though unstressed /a/ is raised to [ɐ] and uns
 | Open | | /a/ (unstressed [ɐ]) | |
 
 Diphthongs and sequences: /aj/ and /aʔi/ tend to [eɪ] or [ɛː], /au/ and /aʔu/ to [oʊ] or [ɔː]
-[V, secondary]. Schwa [ə], spelled *ë*, is accepted by the KWF only in loans from other
-Philippine languages [V, secondary]; Okiri does not teach it.
+[V, secondary]. Schwa [ə], spelled *ë*, is accepted in some loans from other
+Philippine languages [V Wikipedia Tagalog phonology, en.wikipedia.org/wiki/Tagalog_phonology, read 2026-12-09]; Okiri does not teach it.
 
 **Consonants** (source: Wikipedia "Tagalog phonology", "Table of consonant phonemes of Tagalog"
 [V, secondary, 9 Dec 2026]; aspiration and the loan fricatives' status also from the map
@@ -53,14 +53,14 @@ Philippine languages [V, secondary]; Okiri does not teach it.
 Main allophones [V, secondary]: the stops are unreleased or nasally released phrase-finally;
 /t/ + /j/ may be [tʃ], /d/ + /j/ [dʒ] and /s/ + /j/ [ʃ], especially in urban speech (the
 article's own table lists /tʃ dʒ/ as marginal affricates); /ŋ/ assimilates to [m] before /p b/ and to [n]
-before /d t s l/; /ɾ/, traditionally an allophone of /d/, varies freely between [ɾ], [r] and
-[ɹ]. [f v z] occur in loans and are nativised by some speakers to [p b s] [V, secondary].
+before /d t s l/; /ɾ/, traditionally an allophone of /d/, varies freely between [ɾ], [r], [ɹ] and [ɽ] (the article marks [ɽ] "citation needed")
+[V Wikipedia Tagalog phonology, en.wikipedia.org/wiki/Tagalog_phonology, read 2026-12-09]. [f v z] occur in loans and are nativised by some speakers to [p b s] [V, secondary].
 
 **Length, stress, tone.** Stress is distinctive and falls on the final or penultimate
 syllable; vowel lengthening accompanies stress except word-finally [V, secondary]. Stress and
-the presence of a final glottal stop distinguish words: the dictionary classes *malumay*
-(penultimate, no final glottal stop, the unwritten default), *mabilis*, *malumi* and *maragsa*
-[V, secondary; map, KWF via Wikipedia, V-doc]. No tone and no pitch accent [I].
+the presence of a final glottal stop distinguish words: the default penultimate class *malumay*
+is unwritten except in dictionaries [V Wikipedia Tagalog phonology, en.wikipedia.org/wiki/Tagalog_phonology, read 2026-12-09]; that article names only *malumay*, so the other
+dictionary classes *mabilis*, *malumi* and *maragsa* are [I] (map [V-doc]). No tone and no pitch accent [I].
 
 ## Sound and spelling
 
@@ -71,14 +71,14 @@ the presence of a final glottal stop distinguish words: the dictionary classes *
   [V-doc: map, KWF via Wikipedia].
 - **Unwritten:** stress and the glottal stop. Ordinary spelling shows the glottal stop only as
   the hyphen after a consonant-final prefix before a vowel-initial root (`glottal-stop`,
-  `hyphen-and-loan-spelling`) [I].
+  `hyphen-and-loan-spelling`) [V Wikipedia Filipino orthography, en.wikipedia.org/wiki/Filipino_orthography, read 2026-12-09]; the same article says the glottal stop is not written at the start of a word or between vowels, and that accent marks are optional.
 - **Accent marks** (*tuldik*): optional; in formal or academic texts and dictionaries the acute
   marks final stress, the grave a final glottal stop on an unstressed final syllable and the
   circumflex a final glottal stop on a stressed one [V, secondary]. Okiri writes running text
   without them and shows stress and the glottal stop on the pronunciation card
   (`stress-and-accent-marks`).
 - **Variable vowels:** *o*/*u* and *e*/*i* vary in native words; suffixation turns final *o*
-  into *u* (`affix-sound-changes`) [I].
+  into *u* (`affix-sound-changes`) [V Wikipedia Filipino orthography, en.wikipedia.org/wiki/Filipino_orthography, read 2026-12-09] (e/i and o/u "often vary in pronunciation"; final *e* or *o* often becomes *i* or *u* before a suffix).
 - **d and r** alternate between vowels in some words and particles (`d-r-alternation`) [I].
 - **English inside Taglish** keeps English spelling and English (Philippine English)
   pronunciation; reading-aloud items must allow it [I].
@@ -156,7 +156,7 @@ are outside level-up (owner decision D8).
 - **Sources:** Wikipedia "Tagalog phonology", consonant table [V, secondary, 9 Dec 2026]; S&O72 ch. 1 [I].
 
 ### `stress-and-accent-marks`
-- **Target:** penultimate against final stress, with or without a final glottal stop: the four classes *malumay*, *mabilis*, *malumi*, *maragsa*; the optional accent marks that show them [V, secondary].
+- **Target:** penultimate against final stress, with or without a final glottal stop: the four classes *malumay*, *mabilis*, *malumi*, *maragsa* [I] (the Wikipedia article names only *malumay*); the optional accent marks that show them [V, secondary].
 - **Common errors:** fr: phrase-final stress; zh-Hans: pitch on every syllable; all: ignoring stress in pairs [I].
 - **Minimal pairs:** *baba* 'father', *babá* 'piggy back', *babà* 'chin', *babâ* 'descend'; *pito* 'whistle' against *pitó* 'seven'; *kaya* 'can' against *kayâ* 'so' (single words and glosses from Wikipedia's homograph table) [V, secondary]. The article's *sala* set is not used: its glosses ('fault' for unaccented *sala*) disagree with the dictionary senses known to the checker (*salà* 'fault, error'; unaccented *sala* 'living room') [I], so it waits for a dictionary check (post-migration check, reviews file).
 - **Scoring:** wrong stress is inferable only when it yields a different lexicon word; otherwise later. The marks themselves are recognition only. Mastery (outside level-up, D8): 8 of 10 listening discriminations by label.
@@ -298,8 +298,10 @@ English part keeps English (Philippine English) pronunciation.
 
 ## Sources
 
+- Wikipedia, "Filipino orthography", https://en.wikipedia.org/wiki/Filipino_orthography, read with
+  WebFetch on 9 December 2026 (first 100,000 of 141,957 characters) [V, secondary]: alphabet history (28 letters from 1987, ë added 2013), glottal stop and accent-mark rules, ng/nang, e/i and o/u.
 - Wikipedia, "Tagalog phonology", https://en.wikipedia.org/wiki/Tagalog_phonology, read with
-  curl on 9 December 2026 [V, secondary]: vowel and consonant tables, allophones, "Stress and
+  curl on 9 December 2026 and again with WebFetch on 2026-12-09 [V, secondary]: vowel and consonant tables, allophones, "Stress and
   final glottal stop" with its homograph table; its references include Schachter & Otanes 1972
   and Himmelmann 2005.
 - The map `docs/curriculum/tl.md`, "Pronunciation inventory notes" and the KWF readings of

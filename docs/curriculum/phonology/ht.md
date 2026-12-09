@@ -91,7 +91,7 @@ only inside *ch*, *ou*, *oun*, *ui*; there is no *q* or *x* (in loans and names 
 /ks/, /kz/ or /gz/) [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]. Rules a learner needs:
 
 - **Grave accent before *n*.** A vowel with a grave accent before *n* is oral, so *àn*, *èn* and
-  *òn* are oral vowel + /n/, against nasal *an*, *en* and *on* [V, secondary: the source lists all
+  *òn* are oral vowel + /n/, against nasal *an*, *en* and *on* [V Wikipedia "Haitian Creole" (Orthography), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09: the source lists all
   three pairs].
 - **Nasal digraph before a vowel.** When a vowel follows inside the word, *an*, *en*, *on* (and
   sometimes *oun*) are read as an oral vowel + /n/ [V Wikipedia "Haitian Creole", en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09].
@@ -149,8 +149,7 @@ attach to the preceding or following word; *te* + *ap* fuse to *t ap*; *pa* + *a
 determiner fuses with the noun in fast speech; verb short forms (`verb-short-and-long-forms`)
 appear before complements [I]. Nasality spreads from nasal consonants and vowels, including the
 progressive nasalisation of a final vowel after *m* or *n* (the *mi*, *mou*, *ni*, *nou* endings),
-which is why the determiner takes the shapes *an*, *nan*, *lan* [I; the determiner conditions V,
-secondary: the same source, "Articles" section, re-read 2026-12-09]. Items use recorded clip slices
+which is why the determiner takes the shapes *an*, *nan*, *lan* [I; the determiner conditions [V Wikipedia "Haitian Creole" (Articles), en.wikipedia.org/wiki/Haitian_Creole, read 2026-12-09]]. Items use recorded clip slices
 only.
 
 ## Varieties

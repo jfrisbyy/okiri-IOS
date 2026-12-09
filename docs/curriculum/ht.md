@@ -765,8 +765,7 @@ owner rows there too.
   university Haitian Creole programs. [I]
 - Constitution of the Republic of Haiti, 1987, article 5 (Kreyòl and French official
   languages). [I]
-- The 1979 IPN orthography and its legal recognition (1979–1980). [V that the IPN spelling
-  became official in 1979, from a secondary summary; instrument (verify)]
+- The 1979 IPN orthography and its legal recognition (1979–1980). [V AKA Second Resolution, akademikreyol.net, read 2026-12-09: Law of 18 September 1979 (four-year test of the official spelling) and Ministry circular of 31 January 1980; V Wikipedia "Haitian Creole", read 2026-12-09: standardised in 1979]
 - Akademi Kreyòl Ayisyen (AKA): founding in 2014 (Law of 7 April 2014), the First Resolution on orthography (June 2017) and the Second Resolution (Sept 2023).
   [V AKA Second Resolution, Introduction, read 2026-12-09; V Wikipedia "Akademi Kreyòl Ayisyen", en.wikipedia.org/wiki/Akademi_Kreyòl_Ayisyen, read 2026-12-09]
 - Council of Europe. *Common European Framework of Reference for Languages: Companion

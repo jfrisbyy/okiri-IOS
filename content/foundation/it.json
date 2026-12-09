@@ -482,11 +482,11 @@
         },
         {
           "id": "definite-article-forms.9",
-          "fr": "Gli alberi sono alti.",
-          "en": "The trees are tall.",
+          "fr": "Gli uomini sono alti.",
+          "en": "The men are tall.",
           "note": "A masculine plural starting with a vowel takes gli.",
-          "ex": "Gli alberi sono alti.",
-          "exEn": "The trees are tall.",
+          "ex": "Gli uomini sono alti.",
+          "exEn": "The men are tall.",
           "blank": "Gli",
           "alts": [],
           "testable": true

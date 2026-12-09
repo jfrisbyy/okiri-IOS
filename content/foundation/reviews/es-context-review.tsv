@@ -1,0 +1,942 @@
+skill	authored_example_surface	example_ids	machine_flag	disposition	reason
+noun-gender	está	noun-gender.1,noun-gender.5,noun-gender.p1,noun-gender.p3	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+noun-gender	mapa	noun-gender.5,noun-gender.p2	above	T	The masculine -a noun is the contrast.
+noun-gender	me	noun-gender.6,noun-gender.10	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+noun-gender	quiero	noun-gender.9	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+noun-gender	fría	noun-gender.10,noun-gender.p3	mixed	U	Intended reading [I]: frío (ADJ). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+noun-gender	limpia	noun-gender.p1	mixed	B	Contextual analysis [I]: limpio (ADJ). The C1 lemma/POS rank is within this level.
+plural-formation	hay	plural-formation.1,plural-formation.p1,plural-formation.p2	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+plural-formation	dos	plural-formation.1,plural-formation.3,plural-formation.4,plural-formation.6,plural-formation.7,plural-formation.p1,plural-formation.p3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+plural-formation	casas	plural-formation.1	mixed	B	Contextual analysis [I]: casa (NOUN). The C1 lemma/POS rank is within this level.
+plural-formation	relojes	plural-formation.2,plural-formation.p2	above	T	The singular/plural sets and unchanging -s form are the inflection examples being taught.
+plural-formation	mesas	plural-formation.4	mixed	B	Contextual analysis [I]: mesa (NOUN). The C1 lemma/POS rank is within this level.
+plural-formation	papeles	plural-formation.5	mixed	B	Contextual analysis [I]: papel (NOUN). The C1 lemma/POS rank is within this level.
+plural-formation	visitamos	plural-formation.6	above	A	Contextual analysis [I]: visitar (VERB). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+plural-formation	lápices	plural-formation.7	unmatched	T	The singular/plural sets and unchanging -s form are the inflection examples being taught.
+plural-formation	me	plural-formation.8	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+plural-formation	flores	plural-formation.8	above	T	The singular/plural sets and unchanging -s form are the inflection examples being taught.
+plural-formation	jóvenes	plural-formation.9	mixed	B	Contextual analysis [I]: joven (NOUN). The C1 lemma/POS rank is within this level.
+plural-formation	lunes	plural-formation.10,plural-formation.p3	above	T	The singular/plural sets and unchanging -s form are the inflection examples being taught.
+plural-formation	son	plural-formation.p3	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+plural-formation	seguidos	plural-formation.p3	above	A	Contextual analysis [I]: seguido (ADJ). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+definite-articles	vaso	definite-articles.1	above	A	The observed vaso reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+definite-articles	me	definite-articles.3,definite-articles.6,definite-articles.7,definite-articles.8,definite-articles.p2	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+definite-articles	manzanas	definite-articles.3	above	A	The observed manzana reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+definite-articles	dame	definite-articles.4,definite-articles.p1	unmatched	B	Contextual analysis [I]: dar (VERB). The C1 lemma/POS rank is within this level.
+definite-articles	leche	definite-articles.6	above	A	The observed leche reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+definite-articles	pan	definite-articles.7	above	A	The observed pan reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+definite-articles	doctora	definite-articles.9	above	T	Usage before a named weekday and before a title is the rule being illustrated.
+definite-articles	ruiz	definite-articles.9	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+definite-articles	está	definite-articles.9	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+definite-articles	martes	definite-articles.10	above	T	Usage before a named weekday and before a title is the rule being illustrated.
+indefinite-articles	quiero	indefinite-articles.1,indefinite-articles.7,indefinite-articles.p1	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+indefinite-articles	un	indefinite-articles.1,indefinite-articles.6,indefinite-articles.9	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+indefinite-articles	una	indefinite-articles.2,indefinite-articles.5,indefinite-articles.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+indefinite-articles	silla	indefinite-articles.2	above	A	The observed silla reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+indefinite-articles	me	indefinite-articles.3	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+indefinite-articles	quedo	indefinite-articles.3	unmatched	B	Contextual analysis [I]: quedar (VERB). The C1 lemma/POS rank is within this level.
+indefinite-articles	unos	indefinite-articles.3,indefinite-articles.8,indefinite-articles.p2	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+indefinite-articles	días	indefinite-articles.3	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+indefinite-articles	son	indefinite-articles.4	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+indefinite-articles	horas	indefinite-articles.4	mixed	B	Contextual analysis [I]: hora (NOUN). The C1 lemma/POS rank is within this level.
+indefinite-articles	mostrarte	indefinite-articles.7	unmatched	B	Contextual analysis [I]: mostrar (VERB). The C1 lemma/POS rank is within this level.
+indefinite-articles	traigo	indefinite-articles.8	unmatched	B	Contextual analysis [I]: traer (VERB). The C1 lemma/POS rank is within this level.
+indefinite-articles	enfermera	indefinite-articles.10	above	A	The observed enfermera reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+indefinite-articles	hay	indefinite-articles.p2	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+indefinite-articles	hojas	indefinite-articles.p3	above	A	The observed hoja reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+subject-pronouns	pago	subject-pronouns.1	above	B	Contextual analysis [I]: pagar (VERB). The C1 lemma/POS rank is within this level.
+subject-pronouns	vienes	subject-pronouns.2	unmatched	B	Contextual analysis [I]: venir (VERB). The C1 lemma/POS rank is within this level.
+subject-pronouns	doctora	subject-pronouns.3	above	A	The observed doctora reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+subject-pronouns	paga	subject-pronouns.4	mixed	B	Contextual analysis [I]: pagar (VERB). The C1 lemma/POS rank is within this level.
+subject-pronouns	habla	subject-pronouns.5	mixed	B	Contextual analysis [I]: hablar (VERB). The C1 lemma/POS rank is within this level.
+subject-pronouns	vamos	subject-pronouns.6	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+subject-pronouns	nosotras	subject-pronouns.7,subject-pronouns.p2	unmatched	T	The pronoun form is part of the teaching set.
+subject-pronouns	juntas	subject-pronouns.10	mixed	B	Contextual analysis [I]: junto (ADJ). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	español	present-ar-er-ir.1,present-ar-er-ir.4,present-ar-er-ir.10	above	U	Intended reading [I]: español (NOUN). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+present-ar-er-ir	comes	present-ar-er-ir.2	unmatched	B	Contextual analysis [I]: comer (VERB). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	padres	present-ar-er-ir.5	mixed	B	Contextual analysis [I]: padre (NOUN). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	dos	present-ar-er-ir.7	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	escribes	present-ar-er-ir.8	unmatched	B	Contextual analysis [I]: escribir (VERB). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	bebo	present-ar-er-ir.9	unmatched	B	Contextual analysis [I]: beber (VERB). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	hijos	present-ar-er-ir.10	mixed	B	Contextual analysis [I]: hijo (NOUN). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	aprenden	present-ar-er-ir.10	unmatched	B	Contextual analysis [I]: aprender (VERB). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	amigos	present-ar-er-ir.p2	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.
+present-ar-er-ir	comen	present-ar-er-ir.p2	unmatched	B	Contextual analysis [I]: comer (VERB). The C1 lemma/POS rank is within this level.
+subject-pronoun-dropping	vives	subject-pronoun-dropping.2	above	T	The conjugation ending identifies the omitted subject; the lesson calls for reading these particular verb forms.
+subject-pronoun-dropping	leo	subject-pronoun-dropping.3	above	T	The conjugation ending identifies the omitted subject; the lesson calls for reading these particular verb forms.
+subject-pronoun-dropping	escribes	subject-pronoun-dropping.3	unmatched	T	The conjugation ending identifies the omitted subject; the lesson calls for reading these particular verb forms.
+subject-pronoun-dropping	juntas	subject-pronoun-dropping.6	mixed	B	Contextual analysis [I]: junto (ADJ). The C1 lemma/POS rank is within this level.
+subject-pronoun-dropping	necesitas	subject-pronoun-dropping.7	unmatched	T	The conjugation ending identifies the omitted subject; the lesson calls for reading these particular verb forms.
+subject-pronoun-dropping	lima	subject-pronoun-dropping.10	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+subject-pronoun-dropping	comes	subject-pronoun-dropping.p3	unmatched	T	The conjugation ending identifies the omitted subject; the lesson calls for reading these particular verb forms.
+ser-vs-estar	lima	ser-vs-estar.1,ser-vs-estar.2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+ser-vs-estar	ana	ser-vs-estar.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+ser-vs-estar	está	ser-vs-estar.4,ser-vs-estar.8,ser-vs-estar.p2	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+ser-vs-estar	estudiantes	ser-vs-estar.5	above	A	Every available analysis exceeds the limit. Simplify the supporting context or document a different reading and its rank.
+ser-vs-estar	hijos	ser-vs-estar.6	mixed	B	Contextual analysis [I]: hijo (NOUN). The C1 lemma/POS rank is within this level.
+ser-vs-estar	luis	ser-vs-estar.7	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+ser-vs-estar	juan	ser-vs-estar.7	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+ser-vs-estar	son	ser-vs-estar.7,ser-vs-estar.9,ser-vs-estar.p3	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+ser-vs-estar	amigos	ser-vs-estar.7	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.
+ser-vs-estar	abierta	ser-vs-estar.8	mixed	B	Contextual analysis [I]: abierto (ADJ). The C1 lemma/POS rank is within this level.
+ser-vs-estar	contentos	ser-vs-estar.10	above	A	The observed contento reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+ser-vs-estar	hermanos	ser-vs-estar.p3	mixed	B	Contextual analysis [I]: hermano (NOUN). The C1 lemma/POS rank is within this level.
+hay-existential	hay	hay-existential.1,hay-existential.2,hay-existential.4,hay-existential.5,hay-existential.6,hay-existential.7,hay-existential.8,hay-existential.9,hay-existential.10,hay-existential.p1,hay-existential.p3	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+hay-existential	una	hay-existential.1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+hay-existential	dos	hay-existential.2,hay-existential.p1	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+hay-existential	está	hay-existential.3,hay-existential.p2	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+hay-existential	un	hay-existential.9	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+hay-existential	escuelas	hay-existential.p1	mixed	B	Contextual analysis [I]: escuela (NOUN). The C1 lemma/POS rank is within this level.
+tener-expressions	veinte	tener-expressions.3	above	T	The lesson introduces tener sed, tener calor and age expressed with tener.
+tener-expressions	años	tener-expressions.3,tener-expressions.p1	mixed	B	Contextual analysis [I]: año (NOUN). The C1 lemma/POS rank is within this level.
+tener-expressions	sed	tener-expressions.4,tener-expressions.p2	above	T	The lesson introduces tener sed, tener calor and age expressed with tener.
+tener-expressions	niños	tener-expressions.5	mixed	B	Contextual analysis [I]: niño (NOUN). The C1 lemma/POS rank is within this level.
+tener-expressions	calor	tener-expressions.6	above	T	The lesson introduces tener sed, tener calor and age expressed with tener.
+tener-expressions	nosotras	tener-expressions.p2	unmatched	U	Recover the contextual lemma and POS against the primary source or rewrite the supporting context. The raw lookup cannot qualify this use.
+stem-changing-verbs	quiero	stem-changing-verbs.1,stem-changing-verbs.p1	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+stem-changing-verbs	hijos	stem-changing-verbs.5	mixed	B	Contextual analysis [I]: hijo (NOUN). The C1 lemma/POS rank is within this level.
+stem-changing-verbs	duermen	stem-changing-verbs.5	unmatched	T	The two persons demonstrate stem change and its absence.
+stem-changing-verbs	cuesta	stem-changing-verbs.8	mixed	B	Contextual analysis [I]: costar (VERB). The C1 lemma/POS rank is within this level.
+stem-changing-verbs	dormimos	stem-changing-verbs.p2	unmatched	T	The two persons demonstrate stem change and its absence.
+irregular-yo-forms	pongo	irregular-yo-forms.2,irregular-yo-forms.p1	mixed	B	Contextual analysis [I]: poner (VERB). The C1 lemma/POS rank is within this level.
+irregular-yo-forms	pone	irregular-yo-forms.3	mixed	B	Contextual analysis [I]: poner (VERB). The C1 lemma/POS rank is within this level.
+irregular-yo-forms	salgo	irregular-yo-forms.4,irregular-yo-forms.p2	unmatched	T	First-person irregular forms are explicitly practiced.
+irregular-yo-forms	traigo	irregular-yo-forms.5	unmatched	T	First-person irregular forms are explicitly practiced.
+irregular-yo-forms	luis	irregular-yo-forms.8	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+irregular-yo-forms	sé	irregular-yo-forms.9,irregular-yo-forms.p3	mixed	B	Contextual analysis [I]: saber (VERB). The C1 lemma/POS rank is within this level.
+querer-poder-infinitive	quiero	querer-poder-infinitive.1,querer-poder-infinitive.p1	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+querer-poder-infinitive	sé	querer-poder-infinitive.3	mixed	B	Contextual analysis [I]: saber (VERB). The C1 lemma/POS rank is within this level.
+querer-poder-infinitive	ayudarme	querer-poder-infinitive.8	unmatched	B	Contextual analysis [I]: ayudar (VERB). The C1 lemma/POS rank is within this level.
+querer-poder-infinitive	puede	querer-poder-infinitive.10	mixed	B	Contextual analysis [I]: poder (AUX). The C1 lemma/POS rank is within this level.
+querer-poder-infinitive	necesitas	querer-poder-infinitive.p3	unmatched	B	Contextual analysis [I]: necesitar (VERB). The C1 lemma/POS rank is within this level.
+ir-a-future	voy	ir-a-future.1,ir-a-future.8,ir-a-future.p1	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+ir-a-future	vamos	ir-a-future.3,ir-a-future.7,ir-a-future.p3	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+ir-a-future	tarde	ir-a-future.4	mixed	U	Intended reading [I]: tarde (ADV). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+ir-a-future	va	ir-a-future.5,ir-a-future.6	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+ir-a-future	llover	ir-a-future.5	above	A	The observed llover reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+ir-a-future	hacer	ir-a-future.9	mixed	B	Contextual analysis [I]: hacer (VERB). The C1 lemma/POS rank is within this level.
+ir-a-future	padres	ir-a-future.p2	mixed	B	Contextual analysis [I]: padre (NOUN). The C1 lemma/POS rank is within this level.
+estar-gerund-progressive	español	estar-gerund-progressive.3	above	U	Intended reading [I]: español (NOUN). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+estar-gerund-progressive	está	estar-gerund-progressive.6,estar-gerund-progressive.9,estar-gerund-progressive.10,estar-gerund-progressive.p1	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+estar-gerund-progressive	niños	estar-gerund-progressive.7	mixed	B	Contextual analysis [I]: niño (NOUN). The C1 lemma/POS rank is within this level.
+estar-gerund-progressive	jugando	estar-gerund-progressive.7	mixed	B	Contextual analysis [I]: jugar (VERB). The C1 lemma/POS rank is within this level.
+estar-gerund-progressive	un	estar-gerund-progressive.9	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+estar-gerund-progressive	dos	estar-gerund-progressive.p3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+gustar-type-verbs	me	gustar-type-verbs.1,gustar-type-verbs.2,gustar-type-verbs.7,gustar-type-verbs.9,gustar-type-verbs.p1	mixed	T	The indirect object pronoun introduces the experiencer.
+gustar-type-verbs	té	gustar-type-verbs.1	unmatched	U	Recover the contextual lemma and POS against the primary source or rewrite the supporting context. The raw lookup cannot qualify this use.
+gustar-type-verbs	casas	gustar-type-verbs.2	mixed	B	Contextual analysis [I]: casa (NOUN). The C1 lemma/POS rank is within this level.
+gustar-type-verbs	luis	gustar-type-verbs.5	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+gustar-type-verbs	le	gustar-type-verbs.5,gustar-type-verbs.10,gustar-type-verbs.p3	mixed	T	The indirect object pronoun introduces the experiencer.
+gustar-type-verbs	juegos	gustar-type-verbs.6	mixed	B	Contextual analysis [I]: juego (NOUN). The C1 lemma/POS rank is within this level.
+gustar-type-verbs	mí	gustar-type-verbs.7	mixed	T	The indirect object pronoun introduces the experiencer.
+gustar-type-verbs	encantan	gustar-type-verbs.8	unmatched	T	The exercise contrasts singular/plural gustar-type verbs.
+gustar-type-verbs	ana	gustar-type-verbs.p3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+negation-no	me	negation-no.2,negation-no.p2	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+negation-no	todos	negation-no.3	mixed	B	Contextual analysis [I]: todo (DET). The C1 lemma/POS rank is within this level.
+negation-no	días	negation-no.3	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+negation-no	come	negation-no.4	mixed	B	Contextual analysis [I]: comer (VERB). The C1 lemma/POS rank is within this level.
+negation-no	ana	negation-no.8	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+negation-no	sé	negation-no.9	mixed	B	Contextual analysis [I]: saber (VERB). The C1 lemma/POS rank is within this level.
+negation-no	quiero	negation-no.10,negation-no.p3	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+question-words	vives	question-words.1	above	B	Contextual analysis [I]: vivir (VERB). The C1 lemma/POS rank is within this level.
+question-words	estudias	question-words.6	unmatched	B	Contextual analysis [I]: estudiar (VERB). The C1 lemma/POS rank is within this level.
+question-words	hay	question-words.7	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+question-words	cuesta	question-words.8,question-words.p3	mixed	B	Contextual analysis [I]: costar (VERB). The C1 lemma/POS rank is within this level.
+question-words	vamos	question-words.9	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+question-words	está	question-words.p1	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+adjective-agreement	roja	adjective-agreement.1	mixed	B	Contextual analysis [I]: rojo (ADJ). The C1 lemma/POS rank is within this level.
+adjective-agreement	son	adjective-agreement.2,adjective-agreement.4,adjective-agreement.5,adjective-agreement.9,adjective-agreement.10,adjective-agreement.p1,adjective-agreement.p2	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+adjective-agreement	cuartos	adjective-agreement.4	mixed	U	Intended reading [I]: cuarto (NOUN). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+adjective-agreement	grandes	adjective-agreement.4	mixed	B	Contextual analysis [I]: grande (ADJ). The C1 lemma/POS rank is within this level.
+adjective-agreement	casas	adjective-agreement.5	mixed	B	Contextual analysis [I]: casa (NOUN). The C1 lemma/POS rank is within this level.
+adjective-agreement	falda	adjective-agreement.7	unmatched	U	Recover the contextual lemma and POS against the primary source or rewrite the supporting context. The raw lookup cannot qualify this use.
+adjective-agreement	contentas	adjective-agreement.8	unmatched	T	The feminine plural ending is the taught contrast.
+adjective-agreement	negros	adjective-agreement.9	mixed	B	Contextual analysis [I]: negro (ADJ). The C1 lemma/POS rank is within this level.
+adjective-agreement	paredes	adjective-agreement.10	mixed	B	Contextual analysis [I]: pared (NOUN). The C1 lemma/POS rank is within this level.
+adjective-agreement	blancas	adjective-agreement.10	mixed	B	Contextual analysis [I]: blanco (ADJ). The C1 lemma/POS rank is within this level.
+adjective-agreement	rojas	adjective-agreement.p1	mixed	B	Contextual analysis [I]: rojo (ADJ). The C1 lemma/POS rank is within this level.
+adjective-agreement	pequeños	adjective-agreement.p2	mixed	B	Contextual analysis [I]: pequeño (ADJ). The C1 lemma/POS rank is within this level.
+possessive-adjectives	está	possessive-adjectives.4,possessive-adjectives.8	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+possessive-adjectives	sus	possessive-adjectives.7	mixed	B	Contextual analysis [I]: su (DET). The C1 lemma/POS rank is within this level.
+possessive-adjectives	hijos	possessive-adjectives.7	mixed	B	Contextual analysis [I]: hijo (NOUN). The C1 lemma/POS rank is within this level.
+possessive-adjectives	tías	possessive-adjectives.9	unmatched	B	Contextual analysis [I]: tía (NOUN). The C1 lemma/POS rank is within this level.
+possessive-adjectives	son	possessive-adjectives.p1	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+demonstratives	casas	demonstratives.4	mixed	B	Contextual analysis [I]: casa (NOUN). The C1 lemma/POS rank is within this level.
+demonstratives	son	demonstratives.4,demonstratives.5,demonstratives.p3	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+demonstratives	nuevas	demonstratives.4	mixed	B	Contextual analysis [I]: nuevo (ADJ). The C1 lemma/POS rank is within this level.
+demonstratives	mías	demonstratives.5	unmatched	B	Contextual analysis [I]: mío (DET). The C1 lemma/POS rank is within this level.
+demonstratives	me	demonstratives.8	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+demonstratives	parque	demonstratives.9	above	A	The observed parque reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+demonstratives	altos	demonstratives.p3	mixed	B	Contextual analysis [I]: alto (ADJ). The C1 lemma/POS rank is within this level.
+basic-prepositions	voy	basic-prepositions.1,basic-prepositions.6,basic-prepositions.p2	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+basic-prepositions	lima	basic-prepositions.1,basic-prepositions.2,basic-prepositions.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+basic-prepositions	salgo	basic-prepositions.4	unmatched	B	Contextual analysis [I]: salir (VERB). The C1 lemma/POS rank is within this level.
+basic-prepositions	está	basic-prepositions.5	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+basic-prepositions	viajo	basic-prepositions.8	unmatched	B	Contextual analysis [I]: viajar (VERB). The C1 lemma/POS rank is within this level.
+basic-prepositions	ana	basic-prepositions.9,basic-prepositions.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+basic-prepositions	leche	basic-prepositions.10	above	A	The observed leche reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+basic-prepositions	bogotá	basic-prepositions.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+basic-prepositions	méxico	basic-prepositions.p3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+contractions-al-del	voy	contractions-al-del.1,contractions-al-del.3,contractions-al-del.7,contractions-al-del.p1	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+contractions-al-del	parque	contractions-al-del.5	above	A	The observed parque reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+contractions-al-del	está	contractions-al-del.6	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+contractions-al-del	abierta	contractions-al-del.6	mixed	B	Contextual analysis [I]: abierto (ADJ). The C1 lemma/POS rank is within this level.
+contractions-al-del	un	contractions-al-del.9	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+contractions-al-del	vamos	contractions-al-del.10	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+contractions-al-del	cine	contractions-al-del.10	above	A	The observed cine reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+contractions-al-del	luis	contractions-al-del.p3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+everyday-vocab	una	everyday-vocab.1,everyday-vocab.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+everyday-vocab	bolso	everyday-vocab.2	above	T	The lesson presents these as named everyday objects.
+everyday-vocab	un	everyday-vocab.4	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+everyday-vocab	lápiz	everyday-vocab.4	above	T	The lesson presents these as named everyday objects.
+everyday-vocab	está	everyday-vocab.5,everyday-vocab.6,everyday-vocab.8	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+everyday-vocab	cerrada	everyday-vocab.8	above	A	Every available analysis exceeds the limit. Simplify the supporting context or document a different reading and its rank.
+everyday-vocab	vaso	everyday-vocab.10	above	T	The lesson presents these as named everyday objects.
+everyday-vocab	me	everyday-vocab.p2	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+numbers-time	hay	numbers-time.1,numbers-time.5,numbers-time.p3	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+numbers-time	una	numbers-time.1,numbers-time.3,numbers-time.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+numbers-time	veintiún	numbers-time.2	above	T	Prices and number agreement form part of the mapped number/clock/price lesson.
+numbers-time	pesos	numbers-time.2,numbers-time.6,numbers-time.p2	above	T	Prices and number agreement form part of the mapped number/clock/price lesson.
+numbers-time	son	numbers-time.4	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+numbers-time	doscientas	numbers-time.5,numbers-time.p3	above	T	Prices and number agreement form part of the mapped number/clock/price lesson.
+numbers-time	cuesta	numbers-time.6	mixed	B	Contextual analysis [I]: costar (VERB). The C1 lemma/POS rank is within this level.
+numbers-time	dos	numbers-time.6,numbers-time.p2	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+numbers-time	un	numbers-time.7	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+numbers-time	primer	numbers-time.8	mixed	B	Contextual analysis [I]: primero (ADJ). The C1 lemma/POS rank is within this level.
+numbers-time	tercer	numbers-time.9	mixed	B	Contextual analysis [I]: tercero (ADJ). The C1 lemma/POS rank is within this level.
+numbers-time	segunda	numbers-time.10	mixed	B	Contextual analysis [I]: segundo (ADJ). The C1 lemma/POS rank is within this level.
+numbers-time	tarde	numbers-time.p1	mixed	B	Contextual analysis [I]: tarde (NOUN). The C1 lemma/POS rank is within this level.
+family-vocab	médica	family-vocab.1	mixed	A	Contextual analysis [I]: médica (NOUN). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+family-vocab	padres	family-vocab.3,family-vocab.p3	mixed	B	Contextual analysis [I]: padre (NOUN). The C1 lemma/POS rank is within this level.
+family-vocab	una	family-vocab.4	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+family-vocab	luis	family-vocab.5	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+family-vocab	está	family-vocab.7	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+family-vocab	primo	family-vocab.9,family-vocab.p2	above	T	The family relationship is an explicitly taught target.
+family-vocab	chile	family-vocab.9	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+family-vocab	años	family-vocab.10	mixed	B	Contextual analysis [I]: año (NOUN). The C1 lemma/POS rank is within this level.
+family-vocab	leo	family-vocab.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+food-drink-vocab	arroz	food-drink-vocab.1	above	T	Each is a food, drink or meal introduced in the lesson.
+food-drink-vocab	hay	food-drink-vocab.2,food-drink-vocab.p3	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+food-drink-vocab	desayuno	food-drink-vocab.2,food-drink-vocab.p2	above	T	Each is a food, drink or meal introduced in the lesson.
+food-drink-vocab	quiero	food-drink-vocab.3	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+food-drink-vocab	una	food-drink-vocab.3	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+food-drink-vocab	papa	food-drink-vocab.3	above	T	Each is a food, drink or meal introduced in the lesson.
+food-drink-vocab	asada	food-drink-vocab.3	unmatched	U	Intended reading [I]: asado (ADJ). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+food-drink-vocab	pan	food-drink-vocab.5,food-drink-vocab.p1	above	T	Each is a food, drink or meal introduced in the lesson.
+food-drink-vocab	queso	food-drink-vocab.5,food-drink-vocab.p1	above	T	Each is a food, drink or meal introduced in the lesson.
+food-drink-vocab	bebo	food-drink-vocab.6	unmatched	B	Contextual analysis [I]: beber (VERB). The C1 lemma/POS rank is within this level.
+food-drink-vocab	todos	food-drink-vocab.6	mixed	B	Contextual analysis [I]: todo (DET). The C1 lemma/POS rank is within this level.
+food-drink-vocab	días	food-drink-vocab.6	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+food-drink-vocab	me	food-drink-vocab.7	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+food-drink-vocab	sopa	food-drink-vocab.7	above	T	Each is a food, drink or meal introduced in the lesson.
+food-drink-vocab	pescado	food-drink-vocab.8	above	T	Each is a food, drink or meal introduced in the lesson.
+food-drink-vocab	está	food-drink-vocab.8,food-drink-vocab.10	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+food-drink-vocab	jugo	food-drink-vocab.9,food-drink-vocab.p3	unmatched	T	Each is a food, drink or meal introduced in the lesson.
+food-drink-vocab	naranja	food-drink-vocab.9,food-drink-vocab.p3	above	T	Each is a food, drink or meal introduced in the lesson.
+home-vocab	dormimos	home-vocab.2	unmatched	B	Contextual analysis [I]: dormir (VERB). The C1 lemma/POS rank is within this level.
+home-vocab	dormitorio	home-vocab.2	above	T	These are room, furniture and furniture-part examples being taught.
+home-vocab	dos	home-vocab.3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+home-vocab	está	home-vocab.4,home-vocab.6,home-vocab.9,home-vocab.p3	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+home-vocab	derecha	home-vocab.4	mixed	A	Contextual analysis [I]: derecha (NOUN). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+home-vocab	cómoda	home-vocab.5	above	T	These are room, furniture and furniture-part examples being taught.
+home-vocab	lámpara	home-vocab.6	above	T	These are room, furniture and furniture-part examples being taught.
+home-vocab	encendida	home-vocab.6	above	A	The observed encendido reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+home-vocab	pongo	home-vocab.7	mixed	B	Contextual analysis [I]: poner (VERB). The C1 lemma/POS rank is within this level.
+home-vocab	armario	home-vocab.7	above	T	These are room, furniture and furniture-part examples being taught.
+home-vocab	patas	home-vocab.8	above	T	These are room, furniture and furniture-part examples being taught.
+home-vocab	sofá	home-vocab.9	above	T	These are room, furniture and furniture-part examples being taught.
+home-vocab	duermo	home-vocab.p2	unmatched	B	Contextual analysis [I]: dormir (VERB). The C1 lemma/POS rank is within this level.
+home-vocab	una	home-vocab.p2	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+home-vocab	abierta	home-vocab.p3	mixed	B	Contextual analysis [I]: abierto (ADJ). The C1 lemma/POS rank is within this level.
+colors-vocab	una	colors-vocab.1,colors-vocab.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+colors-vocab	roja	colors-vocab.1,colors-vocab.p1	mixed	B	Contextual analysis [I]: rojo (ADJ). The C1 lemma/POS rank is within this level.
+colors-vocab	quiero	colors-vocab.3	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+colors-vocab	camisa	colors-vocab.3	above	A	The observed camisa reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+colors-vocab	verde	colors-vocab.3	above	T	The color or inflected color form is an explicit target.
+colors-vocab	son	colors-vocab.4,colors-vocab.5,colors-vocab.8,colors-vocab.10	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+colors-vocab	casas	colors-vocab.4	mixed	B	Contextual analysis [I]: casa (NOUN). The C1 lemma/POS rank is within this level.
+colors-vocab	blancas	colors-vocab.4	mixed	B	Contextual analysis [I]: blanco (ADJ). The C1 lemma/POS rank is within this level.
+colors-vocab	pantalones	colors-vocab.5	above	A	The observed pantalón reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+colors-vocab	negros	colors-vocab.5	mixed	B	Contextual analysis [I]: negro (ADJ). The C1 lemma/POS rank is within this level.
+colors-vocab	está	colors-vocab.6	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+colors-vocab	gris	colors-vocab.6	above	T	The color or inflected color form is an explicit target.
+colors-vocab	paredes	colors-vocab.8	mixed	B	Contextual analysis [I]: pared (NOUN). The C1 lemma/POS rank is within this level.
+colors-vocab	amarillas	colors-vocab.8	above	T	The color or inflected color form is an explicit target.
+colors-vocab	me	colors-vocab.9	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+colors-vocab	ojos	colors-vocab.9,colors-vocab.10	mixed	B	Contextual analysis [I]: ojo (NOUN). The C1 lemma/POS rank is within this level.
+colors-vocab	verdes	colors-vocab.9	above	T	The color or inflected color form is an explicit target.
+colors-vocab	azules	colors-vocab.10,colors-vocab.p2	mixed	B	Contextual analysis [I]: azul (ADJ). The C1 lemma/POS rank is within this level.
+colors-vocab	dos	colors-vocab.p2	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+colors-vocab	amarillo	colors-vocab.p3	above	T	The color or inflected color form is an explicit target.
+body-vocab	me	body-vocab.1,body-vocab.2,body-vocab.3,body-vocab.7,body-vocab.9,body-vocab.10,body-vocab.p1,body-vocab.p2,body-vocab.p3	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+body-vocab	duelen	body-vocab.2,body-vocab.p1	unmatched	T	The lesson explicitly teaches body parts and the plural hurt expression.
+body-vocab	pies	body-vocab.2,body-vocab.p1	mixed	B	Contextual analysis [I]: pie (NOUN). The C1 lemma/POS rank is within this level.
+body-vocab	lavo	body-vocab.3,body-vocab.9,body-vocab.p2	unmatched	A	Contextual analysis [I]: lavar (VERB). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+body-vocab	ojos	body-vocab.4	mixed	B	Contextual analysis [I]: ojo (NOUN). The C1 lemma/POS rank is within this level.
+body-vocab	cara	body-vocab.9	mixed	B	Contextual analysis [I]: cara (NOUN). The C1 lemma/POS rank is within this level.
+body-vocab	rodilla	body-vocab.10	above	T	The lesson explicitly teaches body parts and the plural hurt expression.
+clothing-vocab	una	clothing-vocab.1,clothing-vocab.6	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+clothing-vocab	camisa	clothing-vocab.1	above	T	These garments are the named lexical targets.
+clothing-vocab	unos	clothing-vocab.2	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+clothing-vocab	pantalones	clothing-vocab.2	above	T	These garments are the named lexical targets.
+clothing-vocab	negros	clothing-vocab.2	mixed	B	Contextual analysis [I]: negro (ADJ). The C1 lemma/POS rank is within this level.
+clothing-vocab	falda	clothing-vocab.4	unmatched	T	These garments are the named lexical targets.
+clothing-vocab	corta	clothing-vocab.4	mixed	B	Contextual analysis [I]: corto (ADJ). The C1 lemma/POS rank is within this level.
+clothing-vocab	quiero	clothing-vocab.5	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+clothing-vocab	un	clothing-vocab.5,clothing-vocab.9,clothing-vocab.p2,clothing-vocab.p3	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+clothing-vocab	chaqueta	clothing-vocab.6	above	T	These garments are the named lexical targets.
+clothing-vocab	calcetines	clothing-vocab.7,clothing-vocab.p1	above	T	These garments are the named lexical targets.
+clothing-vocab	abrigo	clothing-vocab.8,clothing-vocab.p3	above	T	These garments are the named lexical targets.
+clothing-vocab	pone	clothing-vocab.9	mixed	B	Contextual analysis [I]: poner (VERB). The C1 lemma/POS rank is within this level.
+clothing-vocab	sombrero	clothing-vocab.9	above	T	These garments are the named lexical targets.
+clothing-vocab	me	clothing-vocab.10,clothing-vocab.p1	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+clothing-vocab	camiseta	clothing-vocab.10	above	T	These garments are the named lexical targets.
+clothing-vocab	pongo	clothing-vocab.p1	mixed	B	Contextual analysis [I]: poner (VERB). The C1 lemma/POS rank is within this level.
+clothing-vocab	hace	clothing-vocab.p3	mixed	B	Contextual analysis [I]: hacer (VERB). The C1 lemma/POS rank is within this level.
+weather-vocab	hace	weather-vocab.1,weather-vocab.4,weather-vocab.6,weather-vocab.10,weather-vocab.p1	mixed	B	Contextual analysis [I]: hacer (VERB). The C1 lemma/POS rank is within this level.
+weather-vocab	afuera	weather-vocab.1	unmatched	U	Recover the contextual lemma and POS against the primary source or rewrite the supporting context. The raw lookup cannot qualify this use.
+weather-vocab	hay	weather-vocab.2,weather-vocab.8	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+weather-vocab	niebla	weather-vocab.2	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	está	weather-vocab.3,weather-vocab.7,weather-vocab.p2,weather-vocab.p3	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+weather-vocab	nublado	weather-vocab.3,weather-vocab.p2	unmatched	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	verano	weather-vocab.4	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	calor	weather-vocab.4	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	llueve	weather-vocab.5	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	viento	weather-vocab.6	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	playa	weather-vocab.6	above	A	The observed playa reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+weather-vocab	despejado	weather-vocab.7	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	una	weather-vocab.8	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+weather-vocab	tormenta	weather-vocab.8	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	invierno	weather-vocab.9	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	nieva	weather-vocab.9	above	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	un	weather-vocab.p3	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+weather-vocab	paraguas	weather-vocab.p3	unmatched	T	The lesson teaches season/weather reports, plus the response to rain.
+weather-vocab	lloviendo	weather-vocab.p3	unmatched	T	The lesson teaches season/weather reports, plus the response to rain.
+places-town-vocab	compro	places-town-vocab.1	unmatched	B	Contextual analysis [I]: comprar (VERB). The C1 lemma/POS rank is within this level.
+places-town-vocab	pan	places-town-vocab.1	above	A	The observed pan reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+places-town-vocab	panadería	places-town-vocab.1	above	T	These venues are taught place names.
+places-town-vocab	voy	places-town-vocab.2,places-town-vocab.p3	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+places-town-vocab	farmacia	places-town-vocab.2,places-town-vocab.p1	above	T	These venues are taught place names.
+places-town-vocab	medicina	places-town-vocab.2	above	A	The observed medicina reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+places-town-vocab	leo	places-town-vocab.3	above	B	Contextual analysis [I]: leer (VERB). The C1 lemma/POS rank is within this level.
+places-town-vocab	biblioteca	places-town-vocab.3	above	T	These venues are taught place names.
+places-town-vocab	librería	places-town-vocab.4,places-town-vocab.p2	above	T	These venues are taught place names.
+places-town-vocab	espero	places-town-vocab.5	mixed	B	Contextual analysis [I]: esperar (VERB). The C1 lemma/POS rank is within this level.
+places-town-vocab	parada	places-town-vocab.5,places-town-vocab.p3	above	T	These venues are taught place names.
+places-town-vocab	saco	places-town-vocab.6	above	B	Contextual analysis [I]: sacar (VERB). The C1 lemma/POS rank is within this level.
+places-town-vocab	hay	places-town-vocab.8	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+places-town-vocab	un	places-town-vocab.8	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+places-town-vocab	parque	places-town-vocab.8	above	T	These venues are taught place names.
+places-town-vocab	mercado	places-town-vocab.9	above	T	These venues are taught place names.
+places-town-vocab	está	places-town-vocab.10	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+places-town-vocab	una	places-town-vocab.p1,places-town-vocab.p2	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+places-town-vocab	autobús	places-town-vocab.p3	above	A	The observed autobús reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+directions-vocab	gire	directions-vocab.2,directions-vocab.3,directions-vocab.p1	unmatched	T	These forms name the route actions, sides and landmarks that distinguish the directions.
+directions-vocab	derecha	directions-vocab.2	mixed	T	The direction is the explicit navigation target.
+directions-vocab	izquierda	directions-vocab.3,directions-vocab.p1	above	T	These forms name the route actions, sides and landmarks that distinguish the directions.
+directions-vocab	está	directions-vocab.4,directions-vocab.5,directions-vocab.7,directions-vocab.8,directions-vocab.9,directions-vocab.p2,directions-vocab.p3	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+directions-vocab	cruce	directions-vocab.6	above	T	These forms name the route actions, sides and landmarks that distinguish the directions.
+directions-vocab	parque	directions-vocab.7	above	A	The observed parque reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+directions-vocab	bici	directions-vocab.8	unmatched	U	Recover the contextual lemma and POS against the primary source or rewrite the supporting context. The raw lookup cannot qualify this use.
+directions-vocab	parada	directions-vocab.9	above	A	The observed parada reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+directions-vocab	enfrente	directions-vocab.9	above	T	These forms name the route actions, sides and landmarks that distinguish the directions.
+directions-vocab	camine	directions-vocab.10	unmatched	T	These forms name the route actions, sides and landmarks that distinguish the directions.
+directions-vocab	esquina	directions-vocab.10	above	T	These forms name the route actions, sides and landmarks that distinguish the directions.
+jobs-vocab	profesora	jobs-vocab.1,jobs-vocab.p2	above	T	These are the named occupational titles being taught.
+jobs-vocab	dentista	jobs-vocab.3,jobs-vocab.p3	above	T	These are the named occupational titles being taught.
+jobs-vocab	médica	jobs-vocab.5	mixed	T	The female doctor is one of the occupational titles being taught.
+jobs-vocab	está	jobs-vocab.5	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+jobs-vocab	un	jobs-vocab.5	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+jobs-vocab	enfermero	jobs-vocab.6	unmatched	T	These are the named occupational titles being taught.
+jobs-vocab	ingeniera	jobs-vocab.7	unmatched	T	These are the named occupational titles being taught.
+jobs-vocab	cocinera	jobs-vocab.8	above	T	These are the named occupational titles being taught.
+jobs-vocab	periodista	jobs-vocab.9,jobs-vocab.p1	above	T	These are the named occupational titles being taught.
+jobs-vocab	conductor	jobs-vocab.10	above	T	These are the named occupational titles being taught.
+jobs-vocab	marta	jobs-vocab.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+jobs-vocab	voy	jobs-vocab.p3	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+days-months-seasons	viernes	days-months-seasons.1	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	sábados	days-months-seasons.2	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	dos	days-months-seasons.3,days-months-seasons.p2	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+days-months-seasons	mayo	days-months-seasons.3,days-months-seasons.p2	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	miércoles	days-months-seasons.4,days-months-seasons.p1	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	curso	days-months-seasons.5	above	A	The observed curso reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+days-months-seasons	marzo	days-months-seasons.5	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	jueves	days-months-seasons.6,days-months-seasons.p3	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	descanso	days-months-seasons.7	above	A	Contextual analysis [I]: descansar (VERB). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+days-months-seasons	domingo	days-months-seasons.7	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	primavera	days-months-seasons.8	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	otoño	days-months-seasons.9	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	hojas	days-months-seasons.9	above	A	The observed hoja reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+days-months-seasons	diciembre	days-months-seasons.10	above	T	These are the names of days, months or seasons being taught.
+days-months-seasons	treinta	days-months-seasons.10	above	A	The observed treinta reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+days-months-seasons	un	days-months-seasons.10	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+days-months-seasons	días	days-months-seasons.10	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+days-months-seasons	leo	days-months-seasons.p3	above	B	Contextual analysis [I]: leer (VERB). The C1 lemma/POS rank is within this level.
+common-adjectives	baja	common-adjectives.2	mixed	T	The exercise explicitly contrasts descriptors of height.
+common-adjectives	caro	common-adjectives.3	above	T	The target adjective expresses cost, condition or speed.
+common-adjectives	son	common-adjectives.4	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+common-adjectives	baratas	common-adjectives.4	above	T	The target adjective expresses cost, condition or speed.
+common-adjectives	está	common-adjectives.7,common-adjectives.8,common-adjectives.p2	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+common-adjectives	limpia	common-adjectives.7,common-adjectives.p2	mixed	B	Contextual analysis [I]: limpio (ADJ). The C1 lemma/POS rank is within this level.
+common-adjectives	camisa	common-adjectives.8	above	A	The observed camisa reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+common-adjectives	sucia	common-adjectives.8	above	T	The target adjective expresses cost, condition or speed.
+common-adjectives	lento	common-adjectives.10,common-adjectives.p3	above	T	The target adjective expresses cost, condition or speed.
+common-adjectives	barato	common-adjectives.p1	above	T	The target adjective expresses cost, condition or speed.
+common-verbs	leo	common-verbs.1	above	T	These are explicitly modelled common verbs.
+common-verbs	una	common-verbs.1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+common-verbs	bebo	common-verbs.7,common-verbs.p2	unmatched	T	These are explicitly modelled common verbs.
+common-verbs	un	common-verbs.7	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+common-verbs	lavo	common-verbs.10	unmatched	T	These are explicitly modelled common verbs.
+common-verbs	platos	common-verbs.10	above	A	The observed plato reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+common-verbs	me	common-verbs.p1	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+common-verbs	voy	common-verbs.p3	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+five-vowels	me	five-vowels.2	mixed	T	The example contrasts vowel qualities through model words, syllables or letter names.
+five-vowels	misa	five-vowels.3	above	T	The example contrasts vowel qualities through model words, syllables or letter names.
+five-vowels	dos	five-vowels.4,five-vowels.p1	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+five-vowels	oes	five-vowels.4	unmatched	T	The example contrasts vowel qualities through model words, syllables or letter names.
+five-vowels	u	five-vowels.5	above	T	The example contrasts vowel qualities through model words, syllables or letter names.
+five-vowels	ana	five-vowels.6	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+five-vowels	oso	five-vowels.8	above	T	The example contrasts vowel qualities through model words, syllables or letter names.
+five-vowels	una	five-vowels.9	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+five-vowels	sola	five-vowels.9	mixed	B	Contextual analysis [I]: solo (ADJ). The C1 lemma/POS rank is within this level.
+five-vowels	vocal	five-vowels.9,five-vowels.p3	above	T	The example contrasts vowel qualities through model words, syllables or letter names.
+five-vowels	peso	five-vowels.9	above	T	The example contrasts vowel qualities through model words, syllables or letter names.
+five-vowels	leche	five-vowels.10	above	T	The vowel(s) are identified explicitly inside this model word.
+five-vowels	repite	five-vowels.10	above	A	The observed repetir reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+five-vowels	aes	five-vowels.p1	unmatched	T	The example contrasts vowel qualities through model words, syllables or letter names.
+five-vowels	pan	five-vowels.p2	above	T	The vowel(s) are identified explicitly inside this model word.
+five-vowels	primera	five-vowels.p3	mixed	B	Contextual analysis [I]: primero (ADJ). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	hay	letter-sound-correspondences.1	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	queso	letter-sound-correspondences.1,letter-sound-correspondences.p2	above	T	The source models qu, k, gu or j graphemes with these words.
+letter-sound-correspondences	está	letter-sound-correspondences.3	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	un	letter-sound-correspondences.4,letter-sound-correspondences.6,letter-sound-correspondences.10	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	lee	letter-sound-correspondences.5	mixed	B	Contextual analysis [I]: leer (VERB). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	quiero	letter-sound-correspondences.6,letter-sound-correspondences.p2	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	kilo	letter-sound-correspondences.6	above	T	The source models qu, k, gu or j graphemes with these words.
+letter-sound-correspondences	arroz	letter-sound-correspondences.6	above	A	The observed arroz reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+letter-sound-correspondences	guitarra	letter-sound-correspondences.7	above	T	The source models qu, k, gu or j graphemes with these words.
+letter-sound-correspondences	va	letter-sound-correspondences.8	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	chile	letter-sound-correspondences.8	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+letter-sound-correspondences	tomo	letter-sound-correspondences.9	above	B	Contextual analysis [I]: tomar (VERB). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	jugo	letter-sound-correspondences.9	unmatched	T	The source models qu, k, gu or j graphemes with these words.
+letter-sound-correspondences	doce	letter-sound-correspondences.10	above	T	Doce provides the specified c before e.
+letter-sound-correspondences	meses	letter-sound-correspondences.10	mixed	B	Contextual analysis [I]: mes (NOUN). The C1 lemma/POS rank is within this level.
+letter-sound-correspondences	ana	letter-sound-correspondences.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+tapped-and-trilled-r	quiero	tapped-and-trilled-r.1	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+tapped-and-trilled-r	rosa	tapped-and-trilled-r.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+tapped-and-trilled-r	pera	tapped-and-trilled-r.4	above	T	These words model the target tap or trill in their specified position.
+tapped-and-trilled-r	está	tapped-and-trilled-r.4,tapped-and-trilled-r.10,tapped-and-trilled-r.p2	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+tapped-and-trilled-r	madura	tapped-and-trilled-r.4	above	A	The observed maduro reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+tapped-and-trilled-r	carro	tapped-and-trilled-r.6	above	T	These words model the target tap or trill in their specified position.
+tapped-and-trilled-r	me	tapped-and-trilled-r.7	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+tapped-and-trilled-r	cara	tapped-and-trilled-r.7	mixed	B	Contextual analysis [I]: cara (NOUN). The C1 lemma/POS rank is within this level.
+tapped-and-trilled-r	torre	tapped-and-trilled-r.8	above	T	These words model the target tap or trill in their specified position.
+tapped-and-trilled-r	alta	tapped-and-trilled-r.8	mixed	B	Contextual analysis [I]: alto (ADJ). The C1 lemma/POS rank is within this level.
+tapped-and-trilled-r	coro	tapped-and-trilled-r.9	above	T	These words model the target tap or trill in their specified position.
+tapped-and-trilled-r	canta	tapped-and-trilled-r.9	mixed	B	Contextual analysis [I]: cantar (VERB). The C1 lemma/POS rank is within this level.
+tapped-and-trilled-r	un	tapped-and-trilled-r.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+tapped-and-trilled-r	limpia	tapped-and-trilled-r.p2	mixed	B	Contextual analysis [I]: limpio (ADJ). The C1 lemma/POS rank is within this level.
+b-v-merger	vaso	b-v-merger.1	above	T	These spellings explicitly exemplify b/v.
+b-v-merger	está	b-v-merger.1,b-v-merger.9	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+b-v-merger	vacío	b-v-merger.1	above	A	The observed vacío reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+b-v-merger	me	b-v-merger.2	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+b-v-merger	un	b-v-merger.2,b-v-merger.p2,b-v-merger.p3	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+b-v-merger	tubo	b-v-merger.3,b-v-merger.p2,b-v-merger.p3	above	T	These spellings explicitly exemplify b/v.
+b-v-merger	vamos	b-v-merger.5	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+b-v-merger	vaca	b-v-merger.6	above	T	These spellings explicitly exemplify b/v.
+b-v-merger	viernes	b-v-merger.7	above	T	These spellings explicitly exemplify b/v.
+b-v-merger	llena	b-v-merger.9	mixed	B	Contextual analysis [I]: lleno (ADJ). The C1 lemma/POS rank is within this level.
+b-v-merger	una	b-v-merger.10,b-v-merger.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+b-v-merger	vela	b-v-merger.10	above	T	These spellings explicitly exemplify b/v.
+seseo-and-distincion	está	seseo-and-distincion.1	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	mesas	seseo-and-distincion.4	mixed	B	Contextual analysis [I]: mesa (NOUN). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	taza	seseo-and-distincion.5	above	T	These are grapheme examples for the target s/c/z sounds.
+seseo-and-distincion	cita	seseo-and-distincion.6	mixed	B	Contextual analysis [I]: cita (NOUN). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	busca	seseo-and-distincion.7	mixed	B	Contextual analysis [I]: buscar (VERB). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	hay	seseo-and-distincion.8	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	dos	seseo-and-distincion.8	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	niños	seseo-and-distincion.8	mixed	B	Contextual analysis [I]: niño (NOUN). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	plaza	seseo-and-distincion.8	above	T	These are grapheme examples for the target s/c/z sounds.
+seseo-and-distincion	quiero	seseo-and-distincion.9	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	una	seseo-and-distincion.9	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	cereza	seseo-and-distincion.9	above	T	These are grapheme examples for the target s/c/z sounds.
+seseo-and-distincion	cenamos	seseo-and-distincion.p1	unmatched	T	These are grapheme examples for the target s/c/z sounds.
+seseo-and-distincion	voy	seseo-and-distincion.p3	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+seseo-and-distincion	cine	seseo-and-distincion.p3	above	T	These are grapheme examples for the target s/c/z sounds.
+yeismo-variety	dos	yeismo-variety.1	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+yeismo-variety	bolsas	yeismo-variety.1	mixed	B	Contextual analysis [I]: bolsa (NOUN). The C1 lemma/POS rank is within this level.
+yeismo-variety	está	yeismo-variety.3,yeismo-variety.5,yeismo-variety.6	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+yeismo-variety	vacía	yeismo-variety.3	above	A	Every available analysis exceeds the limit. Simplify the supporting context or document a different reading and its rank.
+yeismo-variety	llovió	yeismo-variety.4	unmatched	T	These words contain the explicitly taught ll spelling.
+yeismo-variety	pollo	yeismo-variety.5	above	T	These words contain the explicitly taught ll spelling.
+yeismo-variety	me	yeismo-variety.7	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+yeismo-variety	sara	yeismo-variety.7	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+yeismo-variety	necesitas	yeismo-variety.8	unmatched	B	Contextual analysis [I]: necesitar (VERB). The C1 lemma/POS rank is within this level.
+yeismo-variety	silla	yeismo-variety.8	above	T	These words contain the explicitly taught ll spelling.
+yeismo-variety	una	yeismo-variety.10	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+yeismo-variety	busca	yeismo-variety.p2	mixed	B	Contextual analysis [I]: buscar (VERB). The C1 lemma/POS rank is within this level.
+stress-and-written-accent	está	stress-and-written-accent.1	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+stress-and-written-accent	quiero	stress-and-written-accent.2,stress-and-written-accent.p2	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+stress-and-written-accent	papa	stress-and-written-accent.2	above	T	Examples of stress or absence/presence of the graphic accent.
+stress-and-written-accent	tomo	stress-and-written-accent.4	above	B	Contextual analysis [I]: tomar (VERB). The C1 lemma/POS rank is within this level.
+stress-and-written-accent	un	stress-and-written-accent.5,stress-and-written-accent.7,stress-and-written-accent.8	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+stress-and-written-accent	lápiz	stress-and-written-accent.5	above	T	Examples of stress or absence/presence of the graphic accent.
+stress-and-written-accent	caro	stress-and-written-accent.6	above	A	The observed caro reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+stress-and-written-accent	lee	stress-and-written-accent.9	mixed	B	Contextual analysis [I]: leer (VERB). The C1 lemma/POS rank is within this level.
+stress-and-written-accent	pan	stress-and-written-accent.10	above	A	The observed pan reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+stress-and-written-accent	luis	stress-and-written-accent.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+inverted-question-exclamation-marks	llamas	inverted-question-exclamation-marks.1	mixed	B	Contextual analysis [I]: llamar (VERB). The C1 lemma/POS rank is within this level.
+inverted-question-exclamation-marks	ana	inverted-question-exclamation-marks.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+inverted-question-exclamation-marks	está	inverted-question-exclamation-marks.6	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+inverted-question-exclamation-marks	vienes	inverted-question-exclamation-marks.p1	unmatched	B	Contextual analysis [I]: venir (VERB). The C1 lemma/POS rank is within this level.
+alphabet-and-spelling-aloud	ana	alphabet-and-spelling-aloud.1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+alphabet-and-spelling-aloud	ene	alphabet-and-spelling-aloud.1	above	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	eñe	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.p1	above	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	com	alphabet-and-spelling-aloud.3	above	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	apellido	alphabet-and-spelling-aloud.4	above	A	The observed apellido reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+alphabet-and-spelling-aloud	be	alphabet-and-spelling-aloud.4	above	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	sara	alphabet-and-spelling-aloud.5	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+alphabet-and-spelling-aloud	hache	alphabet-and-spelling-aloud.6	unmatched	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	letra	alphabet-and-spelling-aloud.7,alphabet-and-spelling-aloud.10	above	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	eme	alphabet-and-spelling-aloud.7,alphabet-and-spelling-aloud.p3	unmatched	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	va	alphabet-and-spelling-aloud.7	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+alphabet-and-spelling-aloud	una	alphabet-and-spelling-aloud.8,alphabet-and-spelling-aloud.9	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+alphabet-and-spelling-aloud	ele	alphabet-and-spelling-aloud.8	unmatched	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	erre	alphabet-and-spelling-aloud.8	above	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	escriba	alphabet-and-spelling-aloud.9	unmatched	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	arroba	alphabet-and-spelling-aloud.9,alphabet-and-spelling-aloud.p2	unmatched	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	ce	alphabet-and-spelling-aloud.10	above	T	Letter names, address dictation and a spelling request are specific contents of this unit.
+alphabet-and-spelling-aloud	españa	alphabet-and-spelling-aloud.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+question-intonation	hay	question-intonation.5,question-intonation.6	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+question-intonation	trabajas	question-intonation.7,question-intonation.8,question-intonation.p3	unmatched	B	Contextual analysis [I]: trabajar (VERB). The C1 lemma/POS rank is within this level.
+question-intonation	vienes	question-intonation.p2	unmatched	B	Contextual analysis [I]: venir (VERB). The C1 lemma/POS rank is within this level.
+introducing-yourself	me	introducing-yourself.1,introducing-yourself.p1	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+introducing-yourself	elena	introducing-yourself.1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	pablo	introducing-yourself.2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	quito	introducing-yourself.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	bogotá	introducing-yourself.4	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	dieciocho	introducing-yourself.5	above	T	Age, name and languages spoken are specifically modeled introduction elements.
+introducing-yourself	años	introducing-yourself.5,introducing-yourself.p3	mixed	B	Contextual analysis [I]: año (NOUN). The C1 lemma/POS rank is within this level.
+introducing-yourself	apellido	introducing-yourself.6	above	T	Age, name and languages spoken are specifically modeled introduction elements.
+introducing-yourself	mora	introducing-yourself.6	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	español	introducing-yourself.7	above	T	Age, name and languages spoken are specifically modeled introduction elements.
+introducing-yourself	lima	introducing-yourself.8	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	rosa	introducing-yourself.9	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	llamas	introducing-yourself.10	mixed	B	Contextual analysis [I]: llamar (VERB). The C1 lemma/POS rank is within this level.
+introducing-yourself	mateo	introducing-yourself.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	perú	introducing-yourself.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+introducing-yourself	dieciséis	introducing-yourself.p3	above	T	Age, name and languages spoken are specifically modeled introduction elements.
+likes-and-dislikes	me	likes-and-dislikes.1,likes-and-dislikes.2,likes-and-dislikes.3,likes-and-dislikes.4,likes-and-dislikes.5,likes-and-dislikes.7,likes-and-dislikes.9,likes-and-dislikes.10,likes-and-dislikes.p1,likes-and-dislikes.p2,likes-and-dislikes.p3	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+likes-and-dislikes	mí	likes-and-dislikes.3,likes-and-dislikes.4,likes-and-dislikes.9,likes-and-dislikes.10,likes-and-dislikes.p1,likes-and-dislikes.p2	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+likes-and-dislikes	ruido	likes-and-dislikes.4	above	A	The observed ruido reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+likes-and-dislikes	nadar	likes-and-dislikes.5	above	A	The observed nadar reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+likes-and-dislikes	té	likes-and-dislikes.p1	unmatched	U	Recover the contextual lemma and POS against the primary source or rewrite the supporting context. The raw lookup cannot qualify this use.
+likes-and-dislikes	deportes	likes-and-dislikes.p3	above	A	Contextual analysis [I]: deporte (NOUN). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+everyday-transactions	un	everyday-transactions.1,everyday-transactions.10	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+everyday-transactions	vaso	everyday-transactions.1	above	A	The observed vaso reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+everyday-transactions	me	everyday-transactions.2,everyday-transactions.10	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+everyday-transactions	naranjas	everyday-transactions.3	above	A	The observed naranja reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+everyday-transactions	pago	everyday-transactions.5	above	T	The exercises teach quantities, payment methods and asking for the receipt.
+everyday-transactions	efectivo	everyday-transactions.5,everyday-transactions.p2	above	T	The exercises teach quantities, payment methods and asking for the receipt.
+everyday-transactions	una	everyday-transactions.6	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+everyday-transactions	libre	everyday-transactions.6	mixed	B	Contextual analysis [I]: libre (ADJ). The C1 lemma/POS rank is within this level.
+everyday-transactions	quiero	everyday-transactions.8	mixed	B	Contextual analysis [I]: querer (VERB). The C1 lemma/POS rank is within this level.
+everyday-transactions	kilo	everyday-transactions.8	above	T	The exercises teach quantities, payment methods and asking for the receipt.
+everyday-transactions	queso	everyday-transactions.8	above	A	The observed queso reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+everyday-transactions	llevar	everyday-transactions.9	mixed	B	Contextual analysis [I]: llevar (VERB). The C1 lemma/POS rank is within this level.
+everyday-transactions	recibo	everyday-transactions.10	mixed	T	The learner explicitly asks for a receipt.
+simple-online-posts	me	simple-online-posts.1	mixed	B	Contextual analysis [I]: yo (PRON). The C1 lemma/POS rank is within this level.
+simple-online-posts	video	simple-online-posts.1	above	T	The lesson teaches particular post and form fields, and how to describe posting.
+simple-online-posts	apellido	simple-online-posts.3,simple-online-posts.p1	above	T	The lesson teaches particular post and form fields, and how to describe posting.
+simple-online-posts	gil	simple-online-posts.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+simple-online-posts	correo	simple-online-posts.5	above	T	The lesson teaches particular post and form fields, and how to describe posting.
+simple-online-posts	electrónico	simple-online-posts.5	above	T	The lesson teaches particular post and form fields, and how to describe posting.
+simple-online-posts	buena	simple-online-posts.7	mixed	B	Contextual analysis [I]: buen (ADJ). The C1 lemma/POS rank is within this level.
+simple-online-posts	publico	simple-online-posts.8	unmatched	T	The lesson teaches particular post and form fields, and how to describe posting.
+simple-online-posts	un	simple-online-posts.8	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+simple-online-posts	fecha	simple-online-posts.9,simple-online-posts.p2	above	T	The lesson teaches particular post and form fields, and how to describe posting.
+simple-online-posts	nacimiento	simple-online-posts.9,simple-online-posts.p2	above	T	The lesson teaches particular post and form fields, and how to describe posting.
+simple-online-posts	está	simple-online-posts.9	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+simple-online-posts	leo	simple-online-posts.10	above	B	Contextual analysis [I]: leer (VERB). The C1 lemma/POS rank is within this level.
+simple-online-posts	comentarios	simple-online-posts.10	above	T	The lesson teaches particular post and form fields, and how to describe posting.
+simple-online-posts	cita	simple-online-posts.p3	mixed	B	Contextual analysis [I]: cita (NOUN). The C1 lemma/POS rank is within this level.
+simple-online-posts	marzo	simple-online-posts.p3	above	A	The observed marzo reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+relaying-simple-information	museo	relaying-simple-information.1	above	A	The observed museo reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+relaying-simple-information	cuesta	relaying-simple-information.2,relaying-simple-information.8,relaying-simple-information.p2	mixed	B	Contextual analysis [I]: costar (VERB). The C1 lemma/POS rank is within this level.
+relaying-simple-information	pesos	relaying-simple-information.2,relaying-simple-information.8,relaying-simple-information.p2	above	T	These are exact prices, times, days or named stop details that the learner must communicate.
+relaying-simple-information	dos	relaying-simple-information.3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+relaying-simple-information	dice	relaying-simple-information.4,relaying-simple-information.10	mixed	B	Contextual analysis [I]: decir (VERB). The C1 lemma/POS rank is within this level.
+relaying-simple-information	está	relaying-simple-information.4,relaying-simple-information.6	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+relaying-simple-information	cerrado	relaying-simple-information.4	mixed	T	The closure of the facility is the notice being communicated.
+relaying-simple-information	sale	relaying-simple-information.5,relaying-simple-information.p3	mixed	B	Contextual analysis [I]: salir (VERB). The C1 lemma/POS rank is within this level.
+relaying-simple-information	nueve	relaying-simple-information.5	above	T	These are exact prices, times, days or named stop details that the learner must communicate.
+relaying-simple-information	parada	relaying-simple-information.6	above	T	These are exact prices, times, days or named stop details that the learner must communicate.
+relaying-simple-information	concierto	relaying-simple-information.7	above	A	The observed concierto reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+relaying-simple-information	lunes	relaying-simple-information.7	above	T	These are exact prices, times, days or named stop details that the learner must communicate.
+relaying-simple-information	menú	relaying-simple-information.8	above	A	The observed menú reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+relaying-simple-information	una	relaying-simple-information.9	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+relaying-simple-information	aviso	relaying-simple-information.10	above	A	The observed aviso reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+relaying-simple-information	libre	relaying-simple-information.10	mixed	B	Contextual analysis [I]: libre (ADJ). The C1 lemma/POS rank is within this level.
+relaying-simple-information	once	relaying-simple-information.p1	above	T	These are exact prices, times, days or named stop details that the learner must communicate.
+relaying-simple-information	martes	relaying-simple-information.p3	above	T	These are exact prices, times, days or named stop details that the learner must communicate.
+greetings-politeness	días	greetings-politeness.1,greetings-politeness.p1	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+greetings-politeness	buenas	greetings-politeness.2,greetings-politeness.3	mixed	B	Contextual analysis [I]: buen (ADJ). The C1 lemma/POS rank is within this level.
+greetings-politeness	noches	greetings-politeness.3	mixed	B	Contextual analysis [I]: noche (NOUN). The C1 lemma/POS rank is within this level.
+greetings-politeness	luis	greetings-politeness.4	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+greetings-politeness	un	greetings-politeness.7	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+greetings-politeness	ana	greetings-politeness.9,greetings-politeness.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+greetings-politeness	conocerla	greetings-politeness.10	unmatched	B	Contextual analysis [I]: conocer (VERB). The C1 lemma/POS rank is within this level.
+greetings-politeness	todos	greetings-politeness.p1	mixed	B	Contextual analysis [I]: todo (DET). The C1 lemma/POS rank is within this level.
+tu-usted-ustedes	sentarte	tu-usted-ustedes.1	unmatched	B	Contextual analysis [I]: sentar (VERB). The C1 lemma/POS rank is within this level.
+tu-usted-ustedes	luis	tu-usted-ustedes.1,tu-usted-ustedes.p3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+tu-usted-ustedes	sentarse	tu-usted-ustedes.2,tu-usted-ustedes.3	unmatched	B	Contextual analysis [I]: sentar (VERB). The C1 lemma/POS rank is within this level.
+tu-usted-ustedes	señoras	tu-usted-ustedes.3	unmatched	T	The address to multiple women provides the contrast for ustedes.
+tu-usted-ustedes	estudias	tu-usted-ustedes.4	unmatched	B	Contextual analysis [I]: estudiar (VERB). The C1 lemma/POS rank is within this level.
+tu-usted-ustedes	llamas	tu-usted-ustedes.8	mixed	B	Contextual analysis [I]: llamar (VERB). The C1 lemma/POS rank is within this level.
+tu-usted-ustedes	pase	tu-usted-ustedes.10	mixed	B	Contextual analysis [I]: pasar (VERB). The C1 lemma/POS rank is within this level.
+preterito-indefinido-regular	hablé	preterito-indefinido-regular.1	unmatched	T	These are exact model preterite forms.
+preterito-indefinido-regular	ana	preterito-indefinido-regular.1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+preterito-indefinido-regular	comí	preterito-indefinido-regular.3	unmatched	T	These are exact model preterite forms.
+preterito-indefinido-regular	vendimos	preterito-indefinido-regular.5	unmatched	T	These are exact model preterite forms.
+preterito-indefinido-regular	padres	preterito-indefinido-regular.6	mixed	B	Contextual analysis [I]: padre (NOUN). The C1 lemma/POS rank is within this level.
+preterito-indefinido-regular	viviste	preterito-indefinido-regular.7	unmatched	T	These are exact model preterite forms.
+preterito-indefinido-regular	trabajaste	preterito-indefinido-regular.9	unmatched	T	These are exact model preterite forms.
+preterito-indefinido-regular	martes	preterito-indefinido-regular.p2	above	A	The observed martes reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+preterito-indefinido-regular	compraron	preterito-indefinido-regular.p3	unmatched	T	These are exact model preterite forms.
+preterito-indefinido-irregular	luis	preterito-indefinido-irregular.1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+preterito-indefinido-irregular	ana	preterito-indefinido-irregular.5,preterito-indefinido-irregular.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+preterito-indefinido-irregular	busqué	preterito-indefinido-irregular.8	unmatched	T	Both forms illustrate an assessed preterite stem or spelling alternation.
+preterito-indefinido-irregular	durmió	preterito-indefinido-irregular.10	unmatched	T	Both forms illustrate an assessed preterite stem or spelling alternation.
+preterito-indefinido-irregular	una	preterito-indefinido-irregular.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+preterito-indefinido-irregular	dos	preterito-indefinido-irregular.p3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+preterito-perfecto	he	preterito-perfecto.1,preterito-perfecto.4,preterito-perfecto.8,preterito-perfecto.p1	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+preterito-perfecto	nosotras	preterito-perfecto.3	unmatched	U	Recover the contextual lemma and POS against the primary source or rewrite the supporting context. The raw lookup cannot qualify this use.
+preterito-perfecto	hemos	preterito-perfecto.3,preterito-perfecto.7,preterito-perfecto.p2	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+preterito-perfecto	terminado	preterito-perfecto.3	mixed	B	Contextual analysis [I]: terminar (VERB). The C1 lemma/POS rank is within this level.
+preterito-perfecto	han	preterito-perfecto.5,preterito-perfecto.9	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+preterito-perfecto	llegado	preterito-perfecto.5	mixed	B	Contextual analysis [I]: llegar (VERB). The C1 lemma/POS rank is within this level.
+preterito-perfecto	hablado	preterito-perfecto.7	mixed	B	Contextual analysis [I]: hablar (VERB). The C1 lemma/POS rank is within this level.
+preterito-perfecto	vivido	preterito-perfecto.10	mixed	B	Contextual analysis [I]: vivir (VERB). The C1 lemma/POS rank is within this level.
+preterito-perfecto	perú	preterito-perfecto.10	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+preterito-perfecto	visitado	preterito-perfecto.p1	mixed	B	Contextual analysis [I]: visitar (VERB). The C1 lemma/POS rank is within this level.
+preterito-perfecto	quito	preterito-perfecto.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+perfecto-vs-indefinido-variety	he	perfecto-vs-indefinido-variety.2,perfecto-vs-indefinido-variety.5,perfecto-vs-indefinido-variety.p2	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+perfecto-vs-indefinido-variety	comprado	perfecto-vs-indefinido-variety.5	mixed	B	Contextual analysis [I]: comprar (VERB). The C1 lemma/POS rank is within this level.
+perfecto-vs-indefinido-variety	sara	perfecto-vs-indefinido-variety.6,perfecto-vs-indefinido-variety.7	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+perfecto-vs-indefinido-variety	hemos	perfecto-vs-indefinido-variety.7	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+perfecto-vs-indefinido-variety	salido	perfecto-vs-indefinido-variety.9	mixed	B	Contextual analysis [I]: salir (VERB). The C1 lemma/POS rank is within this level.
+perfecto-vs-indefinido-variety	viajé	perfecto-vs-indefinido-variety.10	unmatched	T	The simple-past verb is part of the taught variety comparison.
+perfecto-vs-indefinido-variety	chile	perfecto-vs-indefinido-variety.10	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+perfecto-vs-indefinido-variety	ana	perfecto-vs-indefinido-variety.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+perfecto-vs-indefinido-variety	luis	perfecto-vs-indefinido-variety.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+perfecto-vs-indefinido-variety	comí	perfecto-vs-indefinido-variety.p3	unmatched	T	The simple-past verb is part of the taught variety comparison.
+imperfecto	vecinos	imperfecto.4	mixed	B	Contextual analysis [I]: vecino (NOUN). The C1 lemma/POS rank is within this level.
+imperfecto	todas	imperfecto.5	mixed	B	Contextual analysis [I]: todo (DET). The C1 lemma/POS rank is within this level.
+imperfecto	noches	imperfecto.5	mixed	B	Contextual analysis [I]: noche (NOUN). The C1 lemma/POS rank is within this level.
+imperfecto	dormías	imperfecto.9	unmatched	T	The imperfect form is the example being taught.
+imperfecto	padres	imperfecto.10	mixed	B	Contextual analysis [I]: padre (NOUN). The C1 lemma/POS rank is within this level.
+imperfecto	días	imperfecto.p1	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+imperfecto	amigos	imperfecto.p2	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.
+imperfecto	niños	imperfecto.p2	mixed	B	Contextual analysis [I]: niño (NOUN). The C1 lemma/POS rank is within this level.
+imperfecto	ana	imperfecto.p3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+indefinido-vs-imperfecto	llamaste	indefinido-vs-imperfecto.1	unmatched	T	These inflections show the aspectual contrast.
+indefinido-vs-imperfecto	comíamos	indefinido-vs-imperfecto.2	unmatched	T	These inflections show the aspectual contrast.
+indefinido-vs-imperfecto	salíamos	indefinido-vs-imperfecto.3	unmatched	T	These inflections show the aspectual contrast.
+indefinido-vs-imperfecto	dos	indefinido-vs-imperfecto.4	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+indefinido-vs-imperfecto	ana	indefinido-vs-imperfecto.6,indefinido-vs-imperfecto.p3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+indefinido-vs-imperfecto	empezó	indefinido-vs-imperfecto.8	mixed	B	Contextual analysis [I]: empezar (VERB). The C1 lemma/POS rank is within this level.
+indefinido-vs-imperfecto	llover	indefinido-vs-imperfecto.8	above	A	The observed llover reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+indefinido-vs-imperfecto	veranos	indefinido-vs-imperfecto.p3	mixed	B	Contextual analysis [I]: verano (NOUN). The C1 lemma/POS rank is within this level.
+personal-a	luis	personal-a.5	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+personal-a	espero	personal-a.8	mixed	B	Contextual analysis [I]: esperar (VERB). The C1 lemma/POS rank is within this level.
+personal-a	marta	personal-a.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+direct-object-pronouns	comprarlo	direct-object-pronouns.3	unmatched	T	Each attaches the assessed object clitic to a verb.
+direct-object-pronouns	días	direct-object-pronouns.6	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+direct-object-pronouns	lavarlas	direct-object-pronouns.8	unmatched	T	Each attaches the assessed object clitic to a verb.
+direct-object-pronouns	leyéndolo	direct-object-pronouns.9	unmatched	T	Each attaches the assessed object clitic to a verb.
+direct-object-pronouns	lavarlos	direct-object-pronouns.p2	unmatched	T	Each attaches the assessed object clitic to a verb.
+indirect-object-pronouns	ana	indirect-object-pronouns.1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+indirect-object-pronouns	una	indirect-object-pronouns.2,indirect-object-pronouns.6,indirect-object-pronouns.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+indirect-object-pronouns	padres	indirect-object-pronouns.2	mixed	B	Contextual analysis [I]: padre (NOUN). The C1 lemma/POS rank is within this level.
+indirect-object-pronouns	luis	indirect-object-pronouns.5,indirect-object-pronouns.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+indirect-object-pronouns	envían	indirect-object-pronouns.6	unmatched	B	Contextual analysis [I]: enviar (VERB). The C1 lemma/POS rank is within this level.
+indirect-object-pronouns	presté	indirect-object-pronouns.9	unmatched	B	Contextual analysis [I]: prestar (VERB). The C1 lemma/POS rank is within this level.
+indirect-object-pronouns	lápiz	indirect-object-pronouns.9	above	A	The observed lápiz reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+indirect-object-pronouns	marta	indirect-object-pronouns.9	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+indirect-object-pronouns	amigos	indirect-object-pronouns.10	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.
+indirect-object-pronouns	dos	indirect-object-pronouns.p1	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+reflexive-verbs	lavas	reflexive-verbs.2	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	andrés	reflexive-verbs.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+reflexive-verbs	vestimos	reflexive-verbs.4	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	niños	reflexive-verbs.5	mixed	B	Contextual analysis [I]: niño (NOUN). The C1 lemma/POS rank is within this level.
+reflexive-verbs	bañan	reflexive-verbs.5	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	sentarme	reflexive-verbs.6	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	acuestas	reflexive-verbs.8	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	peina	reflexive-verbs.9	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	levantarnos	reflexive-verbs.10	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	despierto	reflexive-verbs.p1	above	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	sentamos	reflexive-verbs.p2	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+reflexive-verbs	levantarme	reflexive-verbs.p3	unmatched	T	The caregiver and daily activity examples illustrate specific reflexive pronouns or their attachment.
+imperative-tu-usted	habla	imperative-tu-usted.1	mixed	B	Contextual analysis [I]: hablar (VERB). The C1 lemma/POS rank is within this level.
+imperative-tu-usted	ana	imperative-tu-usted.1,imperative-tu-usted.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+imperative-tu-usted	luis	imperative-tu-usted.4	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+imperative-tu-usted	dime	imperative-tu-usted.7	unmatched	T	This is the irregular affirmative imperative plus clitic.
+tener-que-hay-que	hay	tener-que-hay-que.2,tener-que-hay-que.7,tener-que-hay-que.p2	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+tener-que-hay-que	hijas	tener-que-hay-que.6	mixed	B	Contextual analysis [I]: hija (NOUN). The C1 lemma/POS rank is within this level.
+tener-que-hay-que	debe	tener-que-hay-que.8	mixed	B	Contextual analysis [I]: deber (AUX). The C1 lemma/POS rank is within this level.
+tener-que-hay-que	marta	tener-que-hay-que.9	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+comparatives-superlatives	años	comparatives-superlatives.6	mixed	B	Contextual analysis [I]: año (NOUN). The C1 lemma/POS rank is within this level.
+comparatives-superlatives	barata	comparatives-superlatives.7	mixed	B	Contextual analysis [I]: barato (ADJ). The C1 lemma/POS rank is within this level.
+comparatives-superlatives	pequeñísimo	comparatives-superlatives.8	above	T	The suffix forms the explicitly taught absolute superlative.
+muy-vs-mucho	está	muy-vs-mucho.1	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+muy-vs-mucho	hay	muy-vs-mucho.3	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+muy-vs-mucho	hablas	muy-vs-mucho.5	unmatched	B	Contextual analysis [I]: hablar (VERB). The C1 lemma/POS rank is within this level.
+muy-vs-mucho	amigos	muy-vs-mucho.7	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.
+muy-vs-mucho	cuartos	muy-vs-mucho.8	mixed	U	Intended reading [I]: cuarto (NOUN). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+muy-vs-mucho	son	muy-vs-mucho.8	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+muy-vs-mucho	pequeños	muy-vs-mucho.8	mixed	B	Contextual analysis [I]: pequeño (ADJ). The C1 lemma/POS rank is within this level.
+muy-vs-mucho	traigo	muy-vs-mucho.9	unmatched	B	Contextual analysis [I]: traer (VERB). The C1 lemma/POS rank is within this level.
+acabar-de-recent-past	ana	acabar-de-recent-past.2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+acabar-de-recent-past	terminamos	acabar-de-recent-past.3	unmatched	B	Contextual analysis [I]: terminar (VERB). The C1 lemma/POS rank is within this level.
+acabar-de-recent-past	padres	acabar-de-recent-past.4	mixed	B	Contextual analysis [I]: padre (NOUN). The C1 lemma/POS rank is within this level.
+acabar-de-recent-past	acabamos	acabar-de-recent-past.5,acabar-de-recent-past.p3	unmatched	B	Contextual analysis [I]: acabar (VERB). The C1 lemma/POS rank is within this level.
+acabar-de-recent-past	amigos	acabar-de-recent-past.p2	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.
+duration-hace-desde	dos	duration-hace-desde.1,duration-hace-desde.3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+duration-hace-desde	días	duration-hace-desde.1	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+duration-hace-desde	años	duration-hace-desde.3,duration-hace-desde.p3	mixed	B	Contextual analysis [I]: año (NOUN). The C1 lemma/POS rank is within this level.
+duration-hace-desde	una	duration-hace-desde.4,duration-hace-desde.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+duration-hace-desde	niños	duration-hace-desde.5	mixed	B	Contextual analysis [I]: niño (NOUN). The C1 lemma/POS rank is within this level.
+duration-hace-desde	meses	duration-hace-desde.6	mixed	B	Contextual analysis [I]: mes (NOUN). The C1 lemma/POS rank is within this level.
+duration-hace-desde	enero	duration-hace-desde.7	above	A	The observed enero reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+duration-hace-desde	espero	duration-hace-desde.9	mixed	B	Contextual analysis [I]: esperar (VERB). The C1 lemma/POS rank is within this level.
+indefinite-and-negative-words	hay	indefinite-and-negative-words.1,indefinite-and-negative-words.3	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+indefinite-and-negative-words	he	indefinite-and-negative-words.10	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+indefinite-and-negative-words	queda	indefinite-and-negative-words.p3	mixed	B	Contextual analysis [I]: quedar (VERB). The C1 lemma/POS rank is within this level.
+por-para-basic	caminamos	por-para-basic.3	unmatched	B	Contextual analysis [I]: caminar (VERB). The C1 lemma/POS rank is within this level.
+por-para-basic	cambié	por-para-basic.6	unmatched	B	Contextual analysis [I]: cambiar (VERB). The C1 lemma/POS rank is within this level.
+por-para-basic	lima	por-para-basic.7	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+por-para-basic	pedido	por-para-basic.p2	mixed	U	Intended reading [I]: pedido (NOUN). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+por-para-basic	pagué	por-para-basic.p3	unmatched	B	Contextual analysis [I]: pagar (VERB). The C1 lemma/POS rank is within this level.
+relative-que-donde	está	relative-que-donde.1,relative-que-donde.7	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+relative-que-donde	nací	relative-que-donde.2	above	B	Contextual analysis [I]: nacer (VERB). The C1 lemma/POS rank is within this level.
+relative-que-donde	ana	relative-que-donde.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+relative-que-donde	lees	relative-que-donde.5	unmatched	B	Contextual analysis [I]: leer (VERB). The C1 lemma/POS rank is within this level.
+relative-que-donde	crecí	relative-que-donde.6	unmatched	B	Contextual analysis [I]: crecer (VERB). The C1 lemma/POS rank is within this level.
+relative-que-donde	preparaste	relative-que-donde.7	unmatched	B	Contextual analysis [I]: preparar (VERB). The C1 lemma/POS rank is within this level.
+relative-que-donde	rica	relative-que-donde.7	mixed	B	Contextual analysis [I]: rico (ADJ). The C1 lemma/POS rank is within this level.
+relative-que-donde	estudié	relative-que-donde.10	unmatched	B	Contextual analysis [I]: estudiar (VERB). The C1 lemma/POS rank is within this level.
+relative-que-donde	plaza	relative-que-donde.p2	above	A	The observed plaza reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+adverbs-mente	lentamente	adverbs-mente.4	above	T	These are the assessed manner adverbs.
+adverbs-mente	correctamente	adverbs-mente.5	above	T	These are the assessed manner adverbs.
+adverbs-mente	dos	adverbs-mente.7	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+adverbs-mente	tranquilamente	adverbs-mente.8	above	T	These are the assessed manner adverbs.
+adverbs-mente	amablemente	adverbs-mente.9	unmatched	T	These are the assessed manner adverbs.
+apocope-adjectives	una	apocope-adjectives.3,apocope-adjectives.8,apocope-adjectives.10	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+apocope-adjectives	primer	apocope-adjectives.4	mixed	B	Contextual analysis [I]: primero (ADJ). The C1 lemma/POS rank is within this level.
+apocope-adjectives	está	apocope-adjectives.5	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+apocope-adjectives	tercer	apocope-adjectives.5,apocope-adjectives.p2	mixed	B	Contextual analysis [I]: tercero (ADJ). The C1 lemma/POS rank is within this level.
+apocope-adjectives	hay	apocope-adjectives.6	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+apocope-adjectives	buena	apocope-adjectives.8	mixed	B	Contextual analysis [I]: buen (ADJ). The C1 lemma/POS rank is within this level.
+futuro-simple	llamaré	futuro-simple.1,futuro-simple.p1	unmatched	T	These are the modeled future formations, including irregular stems.
+futuro-simple	podrás	futuro-simple.4	unmatched	T	These are the modeled future formations, including irregular stems.
+futuro-simple	ayudarme	futuro-simple.4	unmatched	B	Contextual analysis [I]: ayudar (VERB). The C1 lemma/POS rank is within this level.
+futuro-simple	haré	futuro-simple.5	unmatched	T	These are the modeled future formations, including irregular stems.
+futuro-simple	comeremos	futuro-simple.7	unmatched	T	These are the modeled future formations, including irregular stems.
+futuro-simple	lloverá	futuro-simple.8	unmatched	T	These are the modeled future formations, including irregular stems.
+futuro-simple	vivirás	futuro-simple.9	unmatched	T	These are the modeled future formations, including irregular stems.
+futuro-simple	lima	futuro-simple.10	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+futuro-simple	luis	futuro-simple.p3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+prepositional-pronouns	queda	prepositional-pronouns.8	mixed	B	Contextual analysis [I]: quedar (VERB). The C1 lemma/POS rank is within this level.
+prepositional-pronouns	vienes	prepositional-pronouns.p2	unmatched	B	Contextual analysis [I]: venir (VERB). The C1 lemma/POS rank is within this level.
+preposition-plus-infinitive	entró	preposition-plus-infinitive.7	mixed	B	Contextual analysis [I]: entrar (VERB). The C1 lemma/POS rank is within this level.
+preposition-plus-infinitive	descansamos	preposition-plus-infinitive.10	unmatched	B	Contextual analysis [I]: descansar (VERB). The C1 lemma/POS rank is within this level.
+preposition-plus-infinitive	lavo	preposition-plus-infinitive.p1	unmatched	A	Contextual analysis [I]: lavar (VERB). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+preposition-plus-infinitive	sale	preposition-plus-infinitive.p2	mixed	B	Contextual analysis [I]: salir (VERB). The C1 lemma/POS rank is within this level.
+quantifiers	todas	quantifiers.1	mixed	B	Contextual analysis [I]: todo (DET). The C1 lemma/POS rank is within this level.
+quantifiers	hay	quantifiers.4	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+quantifiers	amigos	quantifiers.7	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.
+quantifiers	vinieron	quantifiers.7	unmatched	B	Contextual analysis [I]: venir (VERB). The C1 lemma/POS rank is within this level.
+quantifiers	queda	quantifiers.8	mixed	B	Contextual analysis [I]: quedar (VERB). The C1 lemma/POS rank is within this level.
+quantifiers	poca	quantifiers.8	mixed	U	Intended reading [I]: poco (DET). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+quantifiers	vasos	quantifiers.9	unmatched	B	Contextual analysis [I]: vaso (NOUN). The C1 lemma/POS rank is within this level.
+quantifiers	días	quantifiers.p1	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+pero-vs-sino	té	pero-vs-sino.2	unmatched	U	Recover the contextual lemma and POS against the primary source or rewrite the supporting context. The raw lookup cannot qualify this use.
+pero-vs-sino	está	pero-vs-sino.6	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+pero-vs-sino	hizo	pero-vs-sino.8	mixed	B	Contextual analysis [I]: hacer (VERB). The C1 lemma/POS rank is within this level.
+pero-vs-sino	martes	pero-vs-sino.10	above	A	The observed martes reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+pero-vs-sino	llueve	pero-vs-sino.p2	above	A	The observed llover reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+exclamatives	llueve	exclamatives.7	above	A	The observed llover reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+exclamatives	buena	exclamatives.8	mixed	B	Contextual analysis [I]: buen (ADJ). The C1 lemma/POS rank is within this level.
+exclamatives	canta	exclamatives.10	mixed	B	Contextual analysis [I]: cantar (VERB). The C1 lemma/POS rank is within this level.
+exclamatives	hay	exclamatives.p2	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+si-clauses-real	llueve	si-clauses-real.2,si-clauses-real.7	above	A	The observed llover reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+si-clauses-real	sale	si-clauses-real.3	mixed	B	Contextual analysis [I]: salir (VERB). The C1 lemma/POS rank is within this level.
+si-clauses-real	llámame	si-clauses-real.4,si-clauses-real.p2	unmatched	B	Contextual analysis [I]: llamar (VERB). The C1 lemma/POS rank is within this level.
+si-clauses-real	puede	si-clauses-real.6	mixed	B	Contextual analysis [I]: poder (AUX). The C1 lemma/POS rank is within this level.
+si-clauses-real	veré	si-clauses-real.8	unmatched	B	Contextual analysis [I]: ver (VERB). The C1 lemma/POS rank is within this level.
+si-clauses-real	ayudo	si-clauses-real.9	unmatched	B	Contextual analysis [I]: ayudar (VERB). The C1 lemma/POS rank is within this level.
+si-clauses-real	ana	si-clauses-real.10	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+shopping-money-vocab	talla	shopping-money-vocab.1,shopping-money-vocab.p1	above	T	These are shopping terms or the explicit try-on, delivery and return actions.
+shopping-money-vocab	recibo	shopping-money-vocab.3,shopping-money-vocab.p2	mixed	T	These are shopping terms or the explicit try-on, delivery and return actions.
+shopping-money-vocab	arroz	shopping-money-vocab.6	above	A	The observed arroz reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+shopping-money-vocab	probarme	shopping-money-vocab.7	unmatched	T	These are shopping terms or the explicit try-on, delivery and return actions.
+shopping-money-vocab	envío	shopping-money-vocab.8	above	T	These are shopping terms or the explicit try-on, delivery and return actions.
+shopping-money-vocab	cuesta	shopping-money-vocab.9	mixed	B	Contextual analysis [I]: costar (VERB). The C1 lemma/POS rank is within this level.
+shopping-money-vocab	devolverlo	shopping-money-vocab.10	unmatched	T	These are shopping terms or the explicit try-on, delivery and return actions.
+shopping-money-vocab	una	shopping-money-vocab.p1	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+shopping-money-vocab	guarda	shopping-money-vocab.p2	mixed	B	Contextual analysis [I]: guardar (VERB). The C1 lemma/POS rank is within this level.
+shopping-money-vocab	son	shopping-money-vocab.p3	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+travel-transport-vocab	boleto	travel-transport-vocab.1,travel-transport-vocab.p1	above	T	Ticketing, platform, luggage and reservation vocabulary are explicit scene targets.
+travel-transport-vocab	ida	travel-transport-vocab.1,travel-transport-vocab.2,travel-transport-vocab.p1	above	T	Ticketing, platform, luggage and reservation vocabulary are explicit scene targets.
+travel-transport-vocab	salida	travel-transport-vocab.3	mixed	B	Contextual analysis [I]: salida (NOUN). The C1 lemma/POS rank is within this level.
+travel-transport-vocab	andén	travel-transport-vocab.4,travel-transport-vocab.p2	above	T	Ticketing, platform, luggage and reservation vocabulary are explicit scene targets.
+travel-transport-vocab	está	travel-transport-vocab.4,travel-transport-vocab.5	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+travel-transport-vocab	reservé	travel-transport-vocab.6	unmatched	T	Ticketing, platform, luggage and reservation vocabulary are explicit scene targets.
+travel-transport-vocab	una	travel-transport-vocab.6,travel-transport-vocab.p3	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+travel-transport-vocab	dos	travel-transport-vocab.8,travel-transport-vocab.p3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+travel-transport-vocab	equipaje	travel-transport-vocab.9	above	T	Ticketing, platform, luggage and reservation vocabulary are explicit scene targets.
+travel-transport-vocab	espero	travel-transport-vocab.p2	mixed	B	Contextual analysis [I]: esperar (VERB). The C1 lemma/POS rank is within this level.
+travel-transport-vocab	reservo	travel-transport-vocab.p3	unmatched	T	Ticketing, platform, luggage and reservation vocabulary are explicit scene targets.
+health-vocab	fiebre	health-vocab.1	above	T	Fever, hurting, pharmacy, cough and prescription are specific health targets.
+health-vocab	duelen	health-vocab.3,health-vocab.p1	unmatched	T	Fever, hurting, pharmacy, cough and prescription are specific health targets.
+health-vocab	piernas	health-vocab.3	mixed	B	Contextual analysis [I]: pierna (NOUN). The C1 lemma/POS rank is within this level.
+health-vocab	una	health-vocab.4,health-vocab.p2	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+health-vocab	médica	health-vocab.4	mixed	T	The lesson teaches requesting a medical appointment.
+health-vocab	está	health-vocab.5	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+health-vocab	farmacia	health-vocab.5	above	T	Fever, hurting, pharmacy, cough and prescription are specific health targets.
+health-vocab	tos	health-vocab.6,health-vocab.p3	above	T	Fever, hurting, pharmacy, cough and prescription are specific health targets.
+health-vocab	frecuencia	health-vocab.8	above	A	The observed frecuencia reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+health-vocab	tomarlo	health-vocab.8	unmatched	B	Contextual analysis [I]: tomar (VERB). The C1 lemma/POS rank is within this level.
+health-vocab	receta	health-vocab.9	above	T	Fever, hurting, pharmacy, cough and prescription are specific health targets.
+daily-routine-vocab	despierto	daily-routine-vocab.1	above	T	These are specific actions or garments used to describe everyday routines.
+daily-routine-vocab	ducho	daily-routine-vocab.2	unmatched	T	These are specific actions or garments used to describe everyday routines.
+daily-routine-vocab	cepillo	daily-routine-vocab.4,daily-routine-vocab.p2	above	T	These are specific actions or garments used to describe everyday routines.
+daily-routine-vocab	salgo	daily-routine-vocab.5,daily-routine-vocab.p3	unmatched	T	These are specific actions or garments used to describe everyday routines.
+daily-routine-vocab	pongo	daily-routine-vocab.8	mixed	B	Contextual analysis [I]: poner (VERB). The C1 lemma/POS rank is within this level.
+daily-routine-vocab	pijama	daily-routine-vocab.8	above	T	These are specific actions or garments used to describe everyday routines.
+daily-routine-vocab	acuesto	daily-routine-vocab.9,daily-routine-vocab.p1	unmatched	T	These are specific actions or garments used to describe everyday routines.
+daily-routine-vocab	duermo	daily-routine-vocab.10	unmatched	T	These are specific actions or garments used to describe everyday routines.
+leisure-sports-vocab	guitarra	leisure-sports-vocab.1	above	T	The lesson names these leisure activities, sports and instruments.
+leisure-sports-vocab	jugamos	leisure-sports-vocab.2	unmatched	T	The lesson names these leisure activities, sports and instruments.
+leisure-sports-vocab	salsa	leisure-sports-vocab.3	above	T	The lesson names these leisure activities, sports and instruments.
+leisure-sports-vocab	toca	leisure-sports-vocab.5,leisure-sports-vocab.p1	mixed	B	Contextual analysis [I]: tocar (VERB). The C1 lemma/POS rank is within this level.
+leisure-sports-vocab	piano	leisure-sports-vocab.5,leisure-sports-vocab.p1	above	T	The lesson names these leisure activities, sports and instruments.
+leisure-sports-vocab	tenis	leisure-sports-vocab.6	above	T	The lesson names these leisure activities, sports and instruments.
+leisure-sports-vocab	dibujo	leisure-sports-vocab.8	above	T	The lesson names these leisure activities, sports and instruments.
+leisure-sports-vocab	nadar	leisure-sports-vocab.p2	above	T	The lesson names these leisure activities, sports and instruments.
+describing-people	ojos	describing-people.2,describing-people.p1	mixed	B	Contextual analysis [I]: ojo (NOUN). The C1 lemma/POS rank is within this level.
+describing-people	verdes	describing-people.2	mixed	B	Contextual analysis [I]: verde (ADJ). The C1 lemma/POS rank is within this level.
+describing-people	ana	describing-people.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+describing-people	una	describing-people.3,describing-people.9,describing-people.10,describing-people.p2	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+describing-people	gris	describing-people.3	above	A	The observed gris reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+describing-people	elena	describing-people.4	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+describing-people	alta	describing-people.4	mixed	B	Contextual analysis [I]: alto (ADJ). The C1 lemma/POS rank is within this level.
+describing-people	juan	describing-people.5	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+describing-people	gafas	describing-people.6	above	T	These are feature or character descriptions explicitly practiced.
+describing-people	son	describing-people.7,describing-people.p3	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+describing-people	tranquilas	describing-people.7,describing-people.p3	unmatched	T	These are feature or character descriptions explicitly practiced.
+describing-people	alegre	describing-people.10	above	T	These are feature or character descriptions explicitly practiced.
+describing-people	azules	describing-people.p1	mixed	B	Contextual analysis [I]: azul (ADJ). The C1 lemma/POS rank is within this level.
+describing-people	luis	describing-people.p2	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+feelings-vocab	contenta	feelings-vocab.1	unmatched	T	These are the named emotions or their agreement variants.
+feelings-vocab	está	feelings-vocab.2	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+feelings-vocab	primas	feelings-vocab.4	mixed	A	Contextual analysis [I]: prima (NOUN). The C1 lemma/POS rank is above this level; simplify its incidental role or provide approved teaching-rank evidence.
+feelings-vocab	nerviosas	feelings-vocab.4,feelings-vocab.p1	unmatched	T	These are the named emotions or their agreement variants.
+feelings-vocab	sorprendidos	feelings-vocab.6	mixed	T	The reaction to news is an emotion targeted by the lesson.
+feelings-vocab	orgullosas	feelings-vocab.10	unmatched	T	These are the named emotions or their agreement variants.
+feelings-vocab	ana	feelings-vocab.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+feelings-vocab	marta	feelings-vocab.p1	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+feelings-vocab	sola	feelings-vocab.p3	mixed	B	Contextual analysis [I]: solo (ADJ). The C1 lemma/POS rank is within this level.
+nature-and-animals-vocab	hay	nature-and-animals-vocab.2	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+nature-and-animals-vocab	peces	nature-and-animals-vocab.2	above	T	The fish plural and valley are named vocabulary targets.
+nature-and-animals-vocab	está	nature-and-animals-vocab.4,nature-and-animals-vocab.8	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+nature-and-animals-vocab	pájaros	nature-and-animals-vocab.5	mixed	B	Contextual analysis [I]: pájaro (NOUN). The C1 lemma/POS rank is within this level.
+nature-and-animals-vocab	caminamos	nature-and-animals-vocab.7,nature-and-animals-vocab.p3	unmatched	B	Contextual analysis [I]: caminar (VERB). The C1 lemma/POS rank is within this level.
+nature-and-animals-vocab	valle	nature-and-animals-vocab.10	above	T	The fish plural and valley are named vocabulary targets.
+saber-vs-conocer	sabe	saber-vs-conocer.3	mixed	B	Contextual analysis [I]: saber (VERB). The C1 lemma/POS rank is within this level.
+saber-vs-conocer	nadar	saber-vs-conocer.3	above	A	The observed nadar reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+saber-vs-conocer	conoces	saber-vs-conocer.10,saber-vs-conocer.p2	unmatched	B	Contextual analysis [I]: conocer (VERB). The C1 lemma/POS rank is within this level.
+spirant-b-d-g	dos	spirant-b-d-g.3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+spirant-b-d-g	probamos	spirant-b-d-g.4	unmatched	B	Contextual analysis [I]: probar (VERB). The C1 lemma/POS rank is within this level.
+spirant-b-d-g	está	spirant-b-d-g.5,spirant-b-d-g.9	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+spirant-b-d-g	luis	spirant-b-d-g.7	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+spirant-b-d-g	una	spirant-b-d-g.p2	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+spirant-b-d-g	duda	spirant-b-d-g.p2	mixed	B	Contextual analysis [I]: duda (NOUN). The C1 lemma/POS rank is within this level.
+linking-and-synalepha	amigos	linking-and-synalepha.1,linking-and-synalepha.7,linking-and-synalepha.p1	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.
+linking-and-synalepha	otros	linking-and-synalepha.2,linking-and-synalepha.p3	mixed	U	Intended reading [I]: otro (PRON). Verify the matching lemma/POS against the primary source or replace this supporting word. Other observed readings do not resolve this use.
+linking-and-synalepha	son	linking-and-synalepha.7,linking-and-synalepha.9	mixed	B	Contextual analysis [I]: ser (AUX). The C1 lemma/POS rank is within this level.
+linking-and-synalepha	cocinar	linking-and-synalepha.8	above	A	The observed cocinar reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+linking-and-synalepha	olas	linking-and-synalepha.9	above	A	The observed ola reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+linking-and-synalepha	altas	linking-and-synalepha.9	mixed	B	Contextual analysis [I]: alto (ADJ). The C1 lemma/POS rank is within this level.
+linking-and-synalepha	vuelve	linking-and-synalepha.p2	mixed	B	Contextual analysis [I]: volver (VERB). The C1 lemma/POS rank is within this level.
+diphthongs-and-hiatus	está	diphthongs-and-hiatus.1	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+diphthongs-and-hiatus	sale	diphthongs-and-hiatus.9	mixed	B	Contextual analysis [I]: salir (VERB). The C1 lemma/POS rank is within this level.
+everyday-connectors	quedo	everyday-connectors.4	unmatched	B	Contextual analysis [I]: quedar (VERB). The C1 lemma/POS rank is within this level.
+everyday-connectors	llueve	everyday-connectors.4	above	A	The observed llover reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+everyday-connectors	habla	everyday-connectors.p1	mixed	B	Contextual analysis [I]: hablar (VERB). The C1 lemma/POS rank is within this level.
+invitations-and-arrangements	plaza	invitations-and-arrangements.6	above	A	The observed plaza reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+invitations-and-arrangements	va	invitations-and-arrangements.7	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+invitations-and-arrangements	llego	invitations-and-arrangements.9	unmatched	B	Contextual analysis [I]: llegar (VERB). The C1 lemma/POS rank is within this level.
+invitations-and-arrangements	minutos	invitations-and-arrangements.9	mixed	B	Contextual analysis [I]: minuto (NOUN). The C1 lemma/POS rank is within this level.
+invitations-and-arrangements	invitarme	invitations-and-arrangements.10	unmatched	B	Contextual analysis [I]: invitar (VERB). The C1 lemma/POS rank is within this level.
+invitations-and-arrangements	encantaría	invitations-and-arrangements.p1	unmatched	B	Contextual analysis [I]: encantar (VERB). The C1 lemma/POS rank is within this level.
+invitations-and-arrangements	martes	invitations-and-arrangements.p3	above	A	The observed martes reading is above the cutoff. Rewrite the surrounding example or justify its role against the pinned can-do note.
+online-transactions	añadir	online-transactions.1	above	T	These express ordering actions, fields and delivery terminology taught in this lesson.
+online-transactions	carrito	online-transactions.1	unmatched	T	These express ordering actions, fields and delivery terminology taught in this lesson.
+online-transactions	una	online-transactions.3	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+online-transactions	pulse	online-transactions.4,online-transactions.p1	unmatched	T	These express ordering actions, fields and delivery terminology taught in this lesson.
+online-transactions	cancelar	online-transactions.5,online-transactions.p3	above	T	These express ordering actions, fields and delivery terminology taught in this lesson.
+online-transactions	pedido	online-transactions.5,online-transactions.p3	mixed	T	Placing and confirming the order is explicit scene vocabulary.
+online-transactions	confirmación	online-transactions.6	above	T	These express ordering actions, fields and delivery terminology taught in this lesson.
+online-transactions	escriba	online-transactions.7,online-transactions.p2	unmatched	T	These express ordering actions, fields and delivery terminology taught in this lesson.
+online-transactions	envío	online-transactions.9,online-transactions.p2	above	T	These express ordering actions, fields and delivery terminology taught in this lesson.
+online-transactions	tarda	online-transactions.9	unmatched	B	Contextual analysis [I]: tardar (VERB). The C1 lemma/POS rank is within this level.
+online-transactions	dos	online-transactions.9	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+online-transactions	días	online-transactions.9	mixed	B	Contextual analysis [I]: día (NOUN). The C1 lemma/POS rank is within this level.
+online-transactions	reserva	online-transactions.10	mixed	B	Contextual analysis [I]: reserva (NOUN). The C1 lemma/POS rank is within this level.
+online-transactions	está	online-transactions.10	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+online-transactions	confirmada	online-transactions.10	mixed	T	Placing and confirming the order is explicit scene vocabulary.
+relaying-the-main-point	dice	relaying-the-main-point.1	mixed	B	Contextual analysis [I]: decir (VERB). The C1 lemma/POS rank is within this level.
+relaying-the-main-point	sale	relaying-the-main-point.3	mixed	B	Contextual analysis [I]: salir (VERB). The C1 lemma/POS rank is within this level.
+relaying-the-main-point	andén	relaying-the-main-point.3	above	T	The task depends on passing on the precise platform or day from the notice.
+relaying-the-main-point	dos	relaying-the-main-point.3	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+relaying-the-main-point	llevar	relaying-the-main-point.4	mixed	B	Contextual analysis [I]: llevar (VERB). The C1 lemma/POS rank is within this level.
+relaying-the-main-point	martes	relaying-the-main-point.5	above	T	The task depends on passing on the precise platform or day from the notice.
+relaying-the-main-point	hay	relaying-the-main-point.8,relaying-the-main-point.p1	mixed	B	Contextual analysis [I]: haber (AUX). The C1 lemma/POS rank is within this level.
+relaying-the-main-point	va	relaying-the-main-point.9	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+relaying-the-main-point	una	relaying-the-main-point.10	mixed	B	Contextual analysis [I]: uno (DET). The C1 lemma/POS rank is within this level.
+relaying-the-main-point	caminemos	relaying-the-main-point.p3	unmatched	B	Contextual analysis [I]: caminar (VERB). The C1 lemma/POS rank is within this level.
+group-task-language	opinan	group-task-language.1,group-task-language.p1	above	T	Asking for views or discussing a proposal is a named group activity.
+group-task-language	ana	group-task-language.3	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+group-task-language	parece	group-task-language.6	mixed	B	Contextual analysis [I]: parecer (VERB). The C1 lemma/POS rank is within this level.
+group-task-language	propuesta	group-task-language.7,group-task-language.p1	above	T	Asking for views or discussing a proposal is a named group activity.
+polite-requests	puede	polite-requests.3	mixed	B	Contextual analysis [I]: poder (AUX). The C1 lemma/POS rank is within this level.
+polite-requests	está	polite-requests.8	mixed	B	Contextual analysis [I]: estar (AUX). The C1 lemma/POS rank is within this level.
+polite-requests	salida	polite-requests.8	mixed	B	Contextual analysis [I]: salida (NOUN). The C1 lemma/POS rank is within this level.
+polite-requests	repetirlo	polite-requests.9	unmatched	B	Contextual analysis [I]: repetir (VERB). The C1 lemma/POS rank is within this level.
+polite-requests	ayudarme	polite-requests.p2	unmatched	B	Contextual analysis [I]: ayudar (VERB). The C1 lemma/POS rank is within this level.
+polite-requests	repítalo	polite-requests.p3	unmatched	B	Contextual analysis [I]: repetir (VERB). The C1 lemma/POS rank is within this level.
+informal-messages	va	informal-messages.1	mixed	B	Contextual analysis [I]: ir (VERB). The C1 lemma/POS rank is within this level.
+informal-messages	vienes	informal-messages.2	unmatched	B	Contextual analysis [I]: venir (VERB). The C1 lemma/POS rank is within this level.
+informal-messages	porfa	informal-messages.2,informal-messages.p1	unmatched	T	These are the informal courtesy or closing markers being taught.
+informal-messages	abrazo	informal-messages.5,informal-messages.p2	above	T	These are the informal courtesy or closing markers being taught.
+informal-messages	ana	informal-messages.5	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+informal-messages	escribirme	informal-messages.6	unmatched	B	Contextual analysis [I]: escribir (VERB). The C1 lemma/POS rank is within this level.
+informal-messages	buena	informal-messages.7	mixed	B	Contextual analysis [I]: buen (ADJ). The C1 lemma/POS rank is within this level.
+informal-messages	llego	informal-messages.8,informal-messages.p3	unmatched	B	Contextual analysis [I]: llegar (VERB). The C1 lemma/POS rank is within this level.
+informal-messages	minutos	informal-messages.8,informal-messages.p3	mixed	B	Contextual analysis [I]: minuto (NOUN). The C1 lemma/POS rank is within this level.
+informal-messages	mándame	informal-messages.p1	unmatched	B	Contextual analysis [I]: mandar (VERB). The C1 lemma/POS rank is within this level.
+vosotros-recognition	vosotros	vosotros-recognition.1	unmatched	T	These regional second-person plural forms are all marked receptive.
+vosotros-recognition	vivís	vosotros-recognition.1,vosotros-recognition.p2	unmatched	T	These regional second-person plural forms are all marked receptive.
+vosotros-recognition	queréis	vosotros-recognition.2	unmatched	T	These regional second-person plural forms are all marked receptive.
+vosotros-recognition	hacer	vosotros-recognition.2	mixed	B	Contextual analysis [I]: hacer (VERB). The C1 lemma/POS rank is within this level.
+vosotros-recognition	tenéis	vosotros-recognition.4,vosotros-recognition.p1	unmatched	T	These regional second-person plural forms are all marked receptive.
+vosotros-recognition	dos	vosotros-recognition.4	mixed	B	Contextual analysis [I]: dos (NUM). The C1 lemma/POS rank is within this level.
+vosotros-recognition	minutos	vosotros-recognition.4	mixed	B	Contextual analysis [I]: minuto (NOUN). The C1 lemma/POS rank is within this level.
+vosotros-recognition	habláis	vosotros-recognition.5	unmatched	T	These regional second-person plural forms are all marked receptive.
+vosotros-recognition	venís	vosotros-recognition.6	unmatched	T	These regional second-person plural forms are all marked receptive.
+vosotros-recognition	llamáis	vosotros-recognition.8	unmatched	T	These regional second-person plural forms are all marked receptive.
+vosotros-recognition	ana	vosotros-recognition.8	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+vosotros-recognition	luis	vosotros-recognition.8	above	N	This occurrence names a specific person or place. Preserve the case and referent.
+vosotros-recognition	sois	vosotros-recognition.9	unmatched	T	These regional second-person plural forms are all marked receptive.
+vosotros-recognition	amigos	vosotros-recognition.9	mixed	B	Contextual analysis [I]: amigo (NOUN). The C1 lemma/POS rank is within this level.

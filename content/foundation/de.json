@@ -1771,11 +1771,11 @@
         },
         {
           "id": "kein-vs-nicht.10",
-          "fr": "Wir trinken keinen Saft.",
-          "en": "We are not drinking any juice.",
+          "fr": "Wir trinken keinen Kaffee.",
+          "en": "We are not drinking any coffee.",
           "note": "Kein negates a noun that would otherwise have ein or no article. Its ending follows the noun. Nicht can negate an adjective, a verb phrase, or a particular part of a statement. Listen for the difference between no noun and a property that is untrue.",
-          "ex": "Wir trinken keinen Saft.",
-          "exEn": "We are not drinking any juice.",
+          "ex": "Wir trinken keinen Kaffee.",
+          "exEn": "We are not drinking any coffee.",
           "blank": "keinen",
           "alts": [],
           "testable": true

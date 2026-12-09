@@ -304,11 +304,11 @@
         },
         {
           "id": "definite-suffix.9",
-          "fr": "Skorna står i hallen.",
-          "en": "The shoes are in the hallway.",
+          "fr": "Skorna står här.",
+          "en": "The shoes are here.",
           "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
-          "ex": "Skorna står i hallen.",
-          "exEn": "The shoes are in the hallway.",
+          "ex": "Skorna står här.",
+          "exEn": "The shoes are here.",
           "blank": "Skorna",
           "testable": true,
           "alts": []

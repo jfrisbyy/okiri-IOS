@@ -271,11 +271,11 @@
         },
         {
           "id": "svo-word-order.6",
-          "fr": "Ibu membeli roti di pasar.",
-          "en": "Mum buys bread at the market.",
-          "note": "Roti follows the buying verb.",
-          "ex": "Ibu membeli roti di pasar.",
-          "exEn": "Mum buys bread at the market.",
+          "fr": "Ibu membeli buku di kota.",
+          "en": "Mum buys a book in town.",
+          "note": "Buku follows the buying verb.",
+          "ex": "Ibu membeli buku di kota.",
+          "exEn": "Mum buys a book in town.",
           "blank": "membeli",
           "alts": [],
           "testable": true
@@ -315,12 +315,12 @@
         },
         {
           "id": "svo-word-order.10",
-          "fr": "Malam ini saya memasak nasi.",
-          "en": "Tonight I'm cooking rice.",
-          "note": "The time expression does not change the order of the verb and object.",
-          "ex": "Malam ini saya memasak nasi.",
-          "exEn": "Tonight I'm cooking rice.",
-          "blank": "memasak",
+          "fr": "Malam ini saya membaca buku.",
+          "en": "Tonight I’m reading a book.",
+          "note": "The time expression leaves the verb before the object.",
+          "ex": "Malam ini saya membaca buku.",
+          "exEn": "Tonight I’m reading a book.",
+          "blank": "membaca",
           "alts": [],
           "testable": true
         }
@@ -617,11 +617,11 @@
         },
         {
           "id": "personal-pronouns.4",
-          "fr": "Apakah Anda punya tiket?",
-          "en": "Do you have a ticket?",
-          "note": "Anda occurs in forms and formal notices.",
-          "ex": "Apakah Anda punya tiket?",
-          "exEn": "Do you have a ticket?",
+          "fr": "Apakah Anda punya waktu?",
+          "en": "Do you have time?",
+          "note": "Anda is a respectful way to address this person.",
+          "ex": "Apakah Anda punya waktu?",
+          "exEn": "Do you have time?",
           "blank": "Anda",
           "alts": [],
           "testable": true
@@ -816,24 +816,26 @@
         },
         {
           "id": "kami-vs-kita.5",
-          "fr": "Bagaimana kalau kita naik bus?",
-          "en": "How about we take the bus?",
-          "note": "The speaker proposes a joint trip.",
-          "ex": "Bagaimana kalau kita naik bus?",
-          "exEn": "How about we take the bus?",
+          "fr": "Bagaimana kalau kita pergi bersama?",
+          "en": "How about we go together?",
+          "note": "The speaker proposes going with the listener.",
+          "ex": "Bagaimana kalau kita pergi bersama?",
+          "exEn": "How about we go together?",
           "blank": "kita",
           "alts": [],
           "testable": true
         },
         {
           "id": "kami-vs-kita.6",
-          "fr": "Letakkan tas kami di sini, ya.",
-          "en": "Please put our bags here.",
-          "note": "Kami identifies the speaker's group as owners.",
-          "ex": "Letakkan tas kami di sini, ya.",
-          "exEn": "Please put our bags here.",
-          "blank": "Letakkan",
-          "alts": [],
+          "fr": "Pak, ini tas kami berdua.",
+          "en": "Sir, this bag belongs to the two of us.",
+          "note": "Two people tell someone outside their group who owns the bag.",
+          "ex": "Pak, ini tas kami berdua.",
+          "exEn": "Sir, this bag belongs to the two of us.",
+          "blank": "kami",
+          "alts": [
+            "kita"
+          ],
           "testable": true
         },
         {
@@ -1059,11 +1061,11 @@
         },
         {
           "id": "zero-copula.10",
-          "fr": "Dalam buku tertulis, “Air adalah benda cair.”",
-          "en": "The book says, “Water is a liquid.”",
+          "fr": "Dalam buku tertulis, “Sekolah adalah tempat belajar.”",
+          "en": "The book says, “A school is a place to learn.”",
           "note": "Recognition only: a formal definition can use adalah.",
-          "ex": "Dalam buku tertulis, “Air adalah benda cair.”",
-          "exEn": "The book says, “Water is a liquid.”",
+          "ex": "Dalam buku tertulis, “Sekolah adalah tempat belajar.”",
+          "exEn": "The book says, “A school is a place to learn.”",
           "blank": "adalah",
           "alts": [],
           "testable": false
@@ -1135,8 +1137,8 @@
         ],
         "contrast": [
           {
-            "fr": "Tidak ada air di botol ini.",
-            "en": "There's no water in this bottle.",
+            "fr": "Tidak ada air di rumah itu.",
+            "en": "There’s no water in that house.",
             "note": "Tidak ada denies existence or availability."
           }
         ]
@@ -1166,11 +1168,11 @@
         },
         {
           "id": "ada-existential.3",
-          "fr": "Tidak ada air di botol ini.",
-          "en": "There's no water in this bottle.",
+          "fr": "Tidak ada air di rumah itu.",
+          "en": "There’s no water in that house.",
           "note": "Tidak ada denies existence or availability.",
-          "ex": "Tidak ada air di botol ini.",
-          "exEn": "There's no water in this bottle.",
+          "ex": "Tidak ada air di rumah itu.",
+          "exEn": "There’s no water in that house.",
           "blank": "Tidak ada",
           "alts": [],
           "testable": true
@@ -1258,9 +1260,9 @@
           "id": "ada-existential.p1",
           "fr": "Pilih jawaban.",
           "en": "Nggak ada.",
-          "ask": "Which reply says there is no bread? Rotinya ada?",
-          "ex": "Rotinya nggak ada.",
-          "exEn": "There's no bread.",
+          "ask": "Someone asks Bukunya ada? Which reply says the book is unavailable?",
+          "ex": "Bukunya nggak ada.",
+          "exEn": "The book isn’t available.",
           "options": [
             "Masih ada.",
             "Ada dua.",
@@ -1506,8 +1508,8 @@
         "commonMistake": "Kemarin names yesterday. Sudah marks an action as completed in relation to the moment under discussion. These two jobs are different.",
         "examples": [
           {
-            "fr": "Saya sudah sarapan.",
-            "en": "I've already had breakfast.",
+            "fr": "Saya sudah makan di rumah.",
+            "en": "I’ve already eaten at home.",
             "note": "Sudah marks completion."
           },
           {
@@ -1527,11 +1529,11 @@
       "items": [
         {
           "id": "time-words-not-tense.1",
-          "fr": "Saya sudah sarapan.",
-          "en": "I've already had breakfast.",
+          "fr": "Saya sudah makan di rumah.",
+          "en": "I’ve already eaten at home.",
           "note": "Sudah marks completion.",
-          "ex": "Saya sudah sarapan.",
-          "exEn": "I've already had breakfast.",
+          "ex": "Saya sudah makan di rumah.",
+          "exEn": "I’ve already eaten at home.",
           "blank": "sudah",
           "alts": [
             "udah"
@@ -1700,9 +1702,9 @@
         "commonMistake": "Apa can ask “what” or introduce a yes-or-no question. Decide whether the speaker needs information or simply confirmation.",
         "examples": [
           {
-            "fr": "Kamu capek?",
-            "en": "Are you tired?",
-            "note": "No extra verb is needed."
+            "fr": "Kamu di rumah?",
+            "en": "Are you at home?",
+            "note": "The word order stays the same when the statement becomes a question."
           },
           {
             "fr": "Apa kamu mau ikut?",
@@ -1721,12 +1723,12 @@
       "items": [
         {
           "id": "yes-no-questions.1",
-          "fr": "Kamu capek?",
-          "en": "Are you tired?",
-          "note": "No extra verb is needed.",
-          "ex": "Kamu capek?",
-          "exEn": "Are you tired?",
-          "blank": "Kamu capek",
+          "fr": "Kamu di rumah?",
+          "en": "Are you at home?",
+          "note": "The word order stays the same when the statement becomes a question.",
+          "ex": "Kamu di rumah?",
+          "exEn": "Are you at home?",
+          "blank": "Kamu di rumah",
           "alts": [],
           "testable": true
         },
@@ -1820,11 +1822,11 @@
         },
         {
           "id": "yes-no-questions.10",
-          "fr": "Di formulir tertulis, “Sudahkah Anda mendaftar?”",
-          "en": "The form says, “Have you registered yet?”",
-          "note": "Recognition only: -kah attaches in a formal written question.",
-          "ex": "Di formulir tertulis, “Sudahkah Anda mendaftar?”",
-          "exEn": "The form says, “Have you registered yet?”",
+          "fr": "Di sini tertulis, “Sudahkah Anda membaca buku ini?”",
+          "en": "It says here, “Have you read this book yet?”",
+          "note": "Recognition only: -kah attaches to sudah in this formal written question.",
+          "ex": "Di sini tertulis, “Sudahkah Anda membaca buku ini?”",
+          "exEn": "It says here, “Have you read this book yet?”",
           "blank": "Sudahkah",
           "alts": [],
           "testable": false

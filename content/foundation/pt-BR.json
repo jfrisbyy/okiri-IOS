@@ -553,8 +553,8 @@
         "rule": "Common subject forms in Brazil include eu, você, ele, ela, nós, a gente, vocês, eles and elas. Você takes a third-person singular verb, and vocês takes a third-person plural verb. A gente includes the speaker.",
         "examples": [
           {
-            "fr": "Eu moro aqui.",
-            "en": "I live here.",
+            "fr": "Eu trabalho aqui.",
+            "en": "I work here.",
             "note": "Eu identifies the speaker."
           },
           {
@@ -575,11 +575,11 @@
       "items": [
         {
           "id": "subject-pronouns-br.1",
-          "fr": "Eu moro aqui.",
-          "en": "I live here.",
+          "fr": "Eu trabalho aqui.",
+          "en": "I work here.",
           "note": "Eu identifies the speaker.",
-          "ex": "Eu moro aqui.",
-          "exEn": "I live here.",
+          "ex": "Eu trabalho aqui.",
+          "exEn": "I work here.",
           "blank": "Eu",
           "alts": [],
           "testable": true

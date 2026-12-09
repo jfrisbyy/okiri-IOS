@@ -30,7 +30,7 @@ Use the per-language private frequency replay in C2-final-verification.md to qua
 
 ## Checklist reconciliation
 
-Items 1–3, 13 and 14 are done. Items 4–12 have complete authored material, resolved independent review findings and passing full A1/A2 validators. The residual vocabulary-band acceptance substep is explicitly blocked on missing contextual rank evidence or unresolved incidental word readings for each language. The exact audit invocation for each row is `python3 -B content/foundation/tools/audit_frequency.py content/foundation/<code>.json <private-table-directory> --cases <private-code-cases.tsv>`. The final verification receipt gives each directory version, input hashes, unresolved above-threshold and unmatched counts, and data limitations. These are semantic admission blockers; the audit itself ran successfully. Nothing is unchecked. This is a candidate branch; runtime registration was outside this package. The terminal commit itself can be included by running `git log --oneline origin/main..HEAD`.
+Items 1–3, 13 and 14 are done. Items 4–12 have complete authored material, resolved independent review findings and passing full A1/A2 validators. The remaining vocabulary-band acceptance substep includes actionable editorial edits as well as missing contextual rank evidence. C2-REPORT.md links the 75 Spanish rewrite candidates, the 18 additional Spanish reading cases, 177 Indonesian residuals and exact cases for each other language. The exact audit invocation for each row is `python3 -B content/foundation/tools/audit_frequency.py content/foundation/<code>.json <private-table-directory> --cases <private-code-cases.tsv>`. The final verification receipt gives each directory version, input hashes, unresolved above-threshold and unmatched counts, and data limitations. These are semantic admission blockers; the audit itself ran successfully. Nothing is unchecked. This is a candidate branch; runtime registration was outside this package. The terminal commit itself can be included by running `git log --oneline origin/main..HEAD`.
 
 ## Commit log
 
@@ -75,6 +75,7 @@ Items 1–3, 13 and 14 are done. Items 4–12 have complete authored material, r
 - 3691b01 Complete the full Swedish A2 inventory and record nine-language candidate coverage
 - 0f3d162 Honor curriculum scoring exclusions in Spanish and Turkish and refine Polish contexts
 - fd98b86 Enforce modality-specific written credit and freeze all independently reviewed Foundation packs
+- ec3930a Close nine-language Foundation checklist with exact coverage and independently reproduced lexical evidence
 
 ## Current structural inventory
 

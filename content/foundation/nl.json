@@ -5396,11 +5396,11 @@
         },
         {
           "id": "colors-vocab.4",
-          "fr": "De banaan is geel.",
-          "en": "The banana is yellow.",
+          "fr": "De zon is geel.",
+          "en": "The sun is yellow.",
           "note": "Name a color after zijn without adding an adjective ending. De tas is blauw and de tassen zijn blauw have the same color form. This lets you identify objects or clothes by color.",
-          "ex": "De banaan is geel.",
-          "exEn": "The banana is yellow.",
+          "ex": "De zon is geel.",
+          "exEn": "The sun is yellow.",
           "blank": "geel",
           "testable": true,
           "alts": []
@@ -5475,17 +5475,17 @@
       "probes": [
         {
           "id": "colors-vocab.p1",
-          "fr": "De banaan is geel.",
+          "fr": "De zon is geel.",
           "en": "yellow",
-          "ex": "De banaan is geel.",
-          "exEn": "The banana is yellow.",
+          "ex": "De zon is geel.",
+          "exEn": "The sun is yellow.",
           "options": [
             "green",
             "pink",
             "gray"
           ],
           "mode": "recognition",
-          "ask": "De banaan is geel. — In this sentence, what does “geel” mean?"
+          "ask": "De zon is geel. — In this sentence, what does “geel” mean?"
         },
         {
           "id": "colors-vocab.p2",

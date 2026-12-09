@@ -301,11 +301,11 @@
         },
         {
           "id": "no-articles.9",
-          "fr": "Poproszę ten sok.",
-          "en": "I would like this juice.",
-          "ex": "Poproszę ten sok.",
-          "exEn": "I would like this juice.",
-          "note": "Ten points out one particular juice.",
+          "fr": "Poproszę ten telefon.",
+          "en": "I would like this phone.",
+          "ex": "Poproszę ten telefon.",
+          "exEn": "I would like this phone.",
+          "note": "Ten points out one particular phone.",
           "blank": "ten",
           "alts": [],
           "testable": true

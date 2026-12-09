@@ -4,15 +4,15 @@ The complete A1 and A2 commands passed on these exact FoundationContent JSON fil
 
 | Language | A1 full | A2 full | Total skills | Practice items | Probes | Pack SHA-256 |
 |---|---:|---:|---:|---:|---:|---|
-| es | 55/55 | 48/48 | 103 | 1030 | 309 | 9d720d70901cc2b179c293f962414669173675e7ceb5bb6745c32ec167f278ea |
-| de | 55/55 | 47/47 | 102 | 1020 | 306 | dbbba9d408f91ec3d2719b185f1b32e265185294691544ad2eca69b389e0ae06 |
-| it | 52/52 | 45/45 | 97 | 970 | 291 | 70ffe4a77af18327ec4e11275f7b8d373e13da850f18be2363c0cf41f1fa2ecb |
-| pt-BR | 51/51 | 49/49 | 100 | 1000 | 300 | bb106475c583726d00e765d7314e2285b23a6292779dd5203adb896daf88afbd |
-| nl | 56/56 | 47/47 | 103 | 1030 | 309 | d58392288cf944cec27b365c5bd8c41a60092895f889929e842d500833bcf00d |
-| sv | 58/58 | 47/47 | 105 | 1050 | 315 | 018d36266989390db18028da92567267004ac262641c8e14afdc76a3dc34d459 |
-| pl | 61/61 | 46/46 | 107 | 1070 | 321 | 23afbd43b9b7ad3877c2fa0f1c98cf9d065035ddc305f3b31dc2d1969084c4df |
-| tr | 65/65 | 47/47 | 112 | 1120 | 336 | 3b7e1c6936901128e54927b24211599a296640f8d3d066191509b6afff349744 |
-| id | 55/55 | 46/46 | 101 | 1010 | 303 | 243fbf08761d91f95ac58529ab04337ddf503829f557d7f72f53e94c3016ad08 |
+| es | 55/55 | 48/48 | 103 | 1030 | 309 | a8bb214b353d1dc48c64ba1ce2813ac261d0d33f9c57d8edebb566ddbf02974f |
+| de | 55/55 | 47/47 | 102 | 1020 | 306 | 4ebae9a521f0fd04fe8d926457f32b577fb2a6f2ce702c856904c38a39cd4093 |
+| it | 52/52 | 45/45 | 97 | 970 | 291 | 6929f0a1e32d7edfdd82ad598234515c7611870882644f387b9e57917809cb8b |
+| pt-BR | 51/51 | 49/49 | 100 | 1000 | 300 | 5dd115792eca90667f5c68b4827873f469405e680cf633a261c7bef414b4fc91 |
+| nl | 56/56 | 47/47 | 103 | 1030 | 309 | 501db671c2edeb92db64d6fdc1ff7aad059626ff917b0c74fc3bf79fc5dee484 |
+| sv | 58/58 | 47/47 | 105 | 1050 | 315 | 45e8489f7df96761e43cf5d99e7d32b7e26cdcbfb4d3192ed501826513038e81 |
+| pl | 61/61 | 46/46 | 107 | 1070 | 321 | d73ffbd52dcffe34b7e68a45f143e20d8ce84ed1129b98a7a5aa79b7e53d8dc5 |
+| tr | 65/65 | 47/47 | 112 | 1120 | 336 | 7c7a8efe8efb1a5f97ecd645e248948021a7206571666c02a4ac7af94d5d463a |
+| id | 55/55 | 46/46 | 101 | 1010 | 303 | 260f245618db3beda4002f545b181d45a0195fc6016ff0cc60922a9d83f1b930 |
 
 ## Frequency eligibility
 
@@ -20,15 +20,15 @@ The following [V-computed] counts join authored target examples to the private C
 
 | Language | Unique skill × surface | Possible in band | All known readings within | Mixed readings | All known readings above limit | Unmatched |
 |---|---:|---:|---:|---:|---:|---:|
-| es | 3853 | 3307 | 2881 | 426 | 368 | 178 |
-| de | 4045 | 3202 | 2951 | 251 | 465 | 378 |
-| it | 4265 | 3594 | 3526 | 68 | 564 | 107 |
-| pt-BR | 4162 | 3445 | 3255 | 190 | 373 | 344 |
-| nl | 4395 | 3746 | 3532 | 214 | 388 | 261 |
-| sv | 4448 | 3769 | 3443 | 326 | 618 | 61 |
-| pl | 3818 | 3049 | 2495 | 554 | 632 | 137 |
-| tr | 3503 | 2604 | 2465 | 139 | 301 | 598 |
-| id | 4110 | 3367 | 3276 | 91 | 302 | 441 |
+| es | 3852 | 3340 | 2911 | 429 | 338 | 174 |
+| de | 4045 | 3203 | 2952 | 251 | 464 | 378 |
+| it | 4265 | 3595 | 3527 | 68 | 563 | 107 |
+| pt-BR | 4162 | 3446 | 3256 | 190 | 372 | 344 |
+| nl | 4395 | 3747 | 3533 | 214 | 387 | 261 |
+| sv | 4446 | 3768 | 3442 | 326 | 617 | 61 |
+| pl | 3817 | 3049 | 2495 | 554 | 631 | 137 |
+| tr | 3502 | 2604 | 2465 | 139 | 300 | 598 |
+| id | 4103 | 3372 | 3282 | 90 | 296 | 435 |
 
 The exact reproducible command is `python3 -B content/foundation/tools/audit_frequency.py content/foundation/<language>.json <private-tables>`. Add `--cases <private-file>.tsv` to locate outstanding authored forms for contextual review. The screen examines the Swedish corrected POS mapping and the listed per-language table digests. The verified C1 branch containing the improved PL and IT source builds was c3899f8e5461f4815db8bd620e2f5190768e7d2d. Refer to package C1 for per-language source admission decisions. Some tables are engineering or provisional inputs. Automated screening does not examine mixed-language distractors or questions for corpus rank.
 

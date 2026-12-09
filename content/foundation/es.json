@@ -198,8 +198,8 @@
         ],
         "contrast": [
           {
-            "fr": "Apaga las luces.",
-            "en": "Turn off the lights.",
+            "fr": "Veo dos luces.",
+            "en": "I see two lights.",
             "note": "Change the z of luz to c before -es."
           }
         ],
@@ -271,8 +271,8 @@
           "fr": "luces",
           "en": "lights",
           "note": "Change the z of luz to c before -es.",
-          "ex": "Apaga las luces.",
-          "exEn": "Turn off the lights.",
+          "ex": "Veo dos luces.",
+          "exEn": "I see two lights.",
           "blank": "luces",
           "alts": [],
           "testable": true
@@ -1286,10 +1286,10 @@
         },
         {
           "id": "ser-vs-estar.p2",
-          "fr": "La plaza ___ en el centro. (is located)",
+          "fr": "La escuela ___ en el centro. (is located)",
           "en": "está",
-          "ex": "La plaza está en el centro.",
-          "exEn": "The square is in the center.",
+          "ex": "La escuela está en el centro.",
+          "exEn": "The school is in the center.",
           "options": [
             "es",
             "soy",
@@ -1451,10 +1451,10 @@
       "probes": [
         {
           "id": "hay-existential.p1",
-          "fr": "En mi calle ___ dos parques. (there are)",
+          "fr": "En mi calle ___ dos escuelas. (there are)",
           "en": "hay",
-          "ex": "En mi calle hay dos parques.",
-          "exEn": "There are two parks on my street.",
+          "ex": "En mi calle hay dos escuelas.",
+          "exEn": "There are two schools on my street.",
           "options": [
             "está",
             "es",
@@ -1522,22 +1522,22 @@
         },
         {
           "id": "hay-existential.4",
-          "fr": "no hay leche",
-          "en": "there isn't any milk",
+          "fr": "no hay tiempo",
+          "en": "there isn't any time",
           "note": "Put no directly before hay to deny that something is available.",
-          "ex": "Hoy no hay leche.",
-          "exEn": "There isn't any milk today.",
+          "ex": "Hoy no hay tiempo.",
+          "exEn": "There isn't any time today.",
           "blank": "no hay",
           "alts": [],
           "testable": true
         },
         {
           "id": "hay-existential.5",
-          "fr": "¿Hay pan?",
-          "en": "Is there any bread?",
+          "fr": "¿Hay dinero?",
+          "en": "Is there any money?",
           "note": "The question uses the same form as the statement.",
-          "ex": "¿Hay pan?",
-          "exEn": "Is there any bread?",
+          "ex": "¿Hay dinero?",
+          "exEn": "Is there any money?",
           "blank": "Hay",
           "alts": [],
           "testable": true
@@ -1547,19 +1547,19 @@
           "fr": "hay gente",
           "en": "there are people",
           "note": "Hay can introduce the collective noun gente.",
-          "ex": "Afuera hay gente.",
-          "exEn": "There are people outside.",
+          "ex": "En casa hay gente.",
+          "exEn": "There are people at home.",
           "blank": "hay",
           "alts": [],
           "testable": true
         },
         {
           "id": "hay-existential.7",
-          "fr": "hay tres sillas",
-          "en": "there are three chairs",
+          "fr": "hay tres personas",
+          "en": "there are three people",
           "note": "Do not change hay for the plural.",
-          "ex": "Aquí hay tres sillas.",
-          "exEn": "There are three chairs here.",
+          "ex": "Aquí hay tres personas.",
+          "exEn": "There are three people here.",
           "blank": "hay",
           "alts": [],
           "testable": true
@@ -1569,8 +1569,8 @@
           "fr": "hay agua",
           "en": "there is water",
           "note": "Water is introduced without an article here.",
-          "ex": "En la botella hay agua.",
-          "exEn": "There's water in the bottle.",
+          "ex": "En casa hay agua.",
+          "exEn": "There's water at home.",
           "blank": "hay",
           "alts": [],
           "testable": true
@@ -1588,11 +1588,11 @@
         },
         {
           "id": "hay-existential.10",
-          "fr": "hay mucho ruido",
-          "en": "there's a lot of noise",
+          "fr": "hay mucho trabajo",
+          "en": "there's a lot of work",
           "note": "Hay can introduce a quantity or an uncountable thing.",
-          "ex": "Aquí hay mucho ruido.",
-          "exEn": "There's a lot of noise here.",
+          "ex": "Aquí hay mucho trabajo.",
+          "exEn": "There's a lot of work here.",
           "blank": "hay",
           "alts": [],
           "testable": true
@@ -2857,15 +2857,15 @@
             "note": "No appears before trabajo."
           },
           {
-            "fr": "No me gusta el arroz.",
-            "en": "I don't like rice.",
+            "fr": "No me gusta la música.",
+            "en": "I don't like music.",
             "note": "No comes before the pronoun me and the verb."
           }
         ],
         "contrast": [
           {
-            "fr": "Trabajo los martes.",
-            "en": "I work on Tuesdays.",
+            "fr": "Trabajo todos los días.",
+            "en": "I work every day.",
             "note": "Without no, the statement is affirmative."
           }
         ],
@@ -2899,10 +2899,10 @@
         },
         {
           "id": "negation-no.p3",
-          "fr": "___ quiero el postre. (I do not want dessert.)",
+          "fr": "___ quiero el dinero. (I do not want the money.)",
           "en": "No",
-          "ex": "No quiero el postre.",
-          "exEn": "I do not want dessert.",
+          "ex": "No quiero el dinero.",
+          "exEn": "I do not want the money.",
           "options": [
             "Sí",
             "También",
@@ -2924,22 +2924,22 @@
         },
         {
           "id": "negation-no.2",
-          "fr": "No me gusta el arroz.",
-          "en": "I don't like rice.",
+          "fr": "No me gusta la música.",
+          "en": "I don't like music.",
           "note": "No comes before the pronoun me and the verb.",
-          "ex": "No me gusta el arroz.",
-          "exEn": "I don't like rice.",
+          "ex": "No me gusta la música.",
+          "exEn": "I don't like music.",
           "blank": "No",
           "alts": [],
           "testable": true
         },
         {
           "id": "negation-no.3",
-          "fr": "Trabajo los martes.",
-          "en": "I work on Tuesdays.",
+          "fr": "Trabajo todos los días.",
+          "en": "I work every day.",
           "note": "Without no, the statement is affirmative.",
-          "ex": "Trabajo los martes.",
-          "exEn": "I work on Tuesdays.",
+          "ex": "Trabajo todos los días.",
+          "exEn": "I work every day.",
           "blank": "Trabajo",
           "alts": [],
           "testable": true
@@ -3313,11 +3313,11 @@
         },
         {
           "id": "adjective-agreement.5",
-          "fr": "Las sillas son pequeñas.",
-          "en": "The chairs are small.",
-          "note": "The adjective matches plural feminine sillas.",
-          "ex": "Las sillas son pequeñas.",
-          "exEn": "The chairs are small.",
+          "fr": "Las casas son pequeñas.",
+          "en": "The houses are small.",
+          "note": "Pequeñas agrees with the feminine plural noun casas.",
+          "ex": "Las casas son pequeñas.",
+          "exEn": "The houses are small.",
           "blank": "pequeñas",
           "alts": [],
           "testable": true
@@ -3858,11 +3858,11 @@
         },
         {
           "id": "basic-prepositions.6",
-          "fr": "Caminamos hasta la plaza.",
-          "en": "We walk as far as the square.",
+          "fr": "Voy hasta la escuela.",
+          "en": "I go as far as the school.",
           "note": "A marks a destination, en often marks a location, de can mark origin, and con expresses company. To give both ends of a route, use desde for the starting point and hasta for the end.",
-          "ex": "Caminamos hasta la plaza.",
-          "exEn": "We walk as far as the square.",
+          "ex": "Voy hasta la escuela.",
+          "exEn": "I go as far as the school.",
           "blank": "hasta",
           "alts": [],
           "testable": true
@@ -3943,10 +3943,10 @@
       "probes": [
         {
           "id": "contractions-al-del.p1",
-          "fr": "Voy ___ mercado. (a + el)",
+          "fr": "Voy ___ centro. (a + el)",
           "en": "al",
-          "ex": "Voy al mercado.",
-          "exEn": "I'm going to the market.",
+          "ex": "Voy al centro.",
+          "exEn": "I'm going to the town center.",
           "options": [
             "del",
             "a la",
@@ -3955,10 +3955,10 @@
         },
         {
           "id": "contractions-al-del.p2",
-          "fr": "La luz ___ baño. (de + el)",
+          "fr": "Veo la luz ___ baño. (de + el)",
           "en": "del",
-          "ex": "La luz del baño está encendida.",
-          "exEn": "The bathroom light is on.",
+          "ex": "Veo la luz del baño.",
+          "exEn": "I see the bathroom light.",
           "options": [
             "al",
             "a los",
@@ -4280,8 +4280,8 @@
         "rule": "Use uno when counting by itself. Before a noun, use un with a masculine noun or una with a feminine one. Cientos in numbers such as doscientos can also agree. For telling time, say es la una but son las dos.",
         "examples": [
           {
-            "fr": "Hay una silla libre.",
-            "en": "There is one free chair.",
+            "fr": "Hay una persona aquí.",
+            "en": "There is one person here.",
             "note": "Use una before a feminine noun."
           },
           {
@@ -4340,11 +4340,11 @@
       "items": [
         {
           "id": "numbers-time.1",
-          "fr": "Hay una silla libre.",
-          "en": "There is one free chair.",
+          "fr": "Hay una persona aquí.",
+          "en": "There is one person here.",
           "note": "Use una before a feminine noun.",
-          "ex": "Hay una silla libre.",
-          "exEn": "There is one free chair.",
+          "ex": "Hay una persona aquí.",
+          "exEn": "There is one person here.",
           "blank": "una",
           "alts": [],
           "testable": true
@@ -4997,8 +4997,8 @@
         "rule": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
         "examples": [
           {
-            "fr": "Tengo una falda roja.",
-            "en": "I have a red skirt.",
+            "fr": "Tengo una casa roja.",
+            "en": "I have a red house.",
             "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules."
           },
           {
@@ -5019,10 +5019,10 @@
       "probes": [
         {
           "id": "colors-vocab.p1",
-          "fr": "Una chaqueta ___. (red)",
+          "fr": "Una puerta ___. (red)",
           "en": "roja",
-          "ex": "Tengo una chaqueta roja.",
-          "exEn": "I have a red jacket.",
+          "ex": "Tengo una puerta roja.",
+          "exEn": "I have a red door.",
           "options": [
             "rojo",
             "rojos",
@@ -5058,11 +5058,11 @@
       "items": [
         {
           "id": "colors-vocab.1",
-          "fr": "Tengo una falda roja.",
-          "en": "I have a red skirt.",
+          "fr": "Tengo una casa roja.",
+          "en": "I have a red house.",
           "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
-          "ex": "Tengo una falda roja.",
-          "exEn": "I have a red skirt.",
+          "ex": "Tengo una casa roja.",
+          "exEn": "I have a red house.",
           "blank": "roja",
           "alts": [],
           "testable": true
@@ -5091,11 +5091,11 @@
         },
         {
           "id": "colors-vocab.4",
-          "fr": "Son flores blancas.",
-          "en": "They're white flowers.",
+          "fr": "Son casas blancas.",
+          "en": "They're white houses.",
           "note": "Use most color adjectives after the noun. A color ending in -o often changes for gender and number, as in rojo and rojas. Verde and azul do not change for gender, but their plurals are verdes and azules.",
-          "ex": "Son flores blancas.",
-          "exEn": "They're white flowers.",
+          "ex": "Son casas blancas.",
+          "exEn": "They're white houses.",
           "blank": "blancas",
           "alts": [],
           "testable": true
@@ -5473,11 +5473,11 @@
         },
         {
           "id": "clothing-vocab.6",
-          "fr": "Tengo una chaqueta ligera.",
-          "en": "I have a light jacket.",
+          "fr": "Tengo una chaqueta nueva.",
+          "en": "I have a new jacket.",
           "note": "Use llevo to describe what you are wearing. Clothing words vary by region. For example, pantalones is widely understood, while jeans can also be called vaqueros in Spain. Learn the term together with its article.",
-          "ex": "Tengo una chaqueta ligera.",
-          "exEn": "I have a light jacket.",
+          "ex": "Tengo una chaqueta nueva.",
+          "exEn": "I have a new jacket.",
           "blank": "chaqueta",
           "alts": [],
           "testable": true
@@ -6213,11 +6213,11 @@
         },
         {
           "id": "jobs-vocab.8",
-          "fr": "La cocinera prepara la sopa.",
-          "en": "The cook makes the soup.",
+          "fr": "La cocinera prepara la comida.",
+          "en": "The cook makes the food.",
           "note": "Many job titles have a masculine and a feminine form. Others keep one form and change the article, as in el dentista and la dentista. For an unmodified job after ser, Spanish usually leaves out the article.",
-          "ex": "La cocinera prepara la sopa.",
-          "exEn": "The cook makes the soup.",
+          "ex": "La cocinera prepara la comida.",
+          "exEn": "The cook makes the food.",
           "blank": "cocinera",
           "alts": [],
           "testable": true
@@ -6446,8 +6446,8 @@
         ],
         "contrast": [
           {
-            "fr": "Este bolso es caro.",
-            "en": "This bag is expensive.",
+            "fr": "Este libro es caro.",
+            "en": "This book is expensive.",
             "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun."
           }
         ],
@@ -6468,10 +6468,10 @@
         },
         {
           "id": "common-adjectives.p2",
-          "fr": "Una taza sin suciedad está ___.",
+          "fr": "La mesa ya no está sucia. Ahora está ___.",
           "en": "limpia",
-          "ex": "La taza está limpia ahora.",
-          "exEn": "The cup is clean now.",
+          "ex": "La mesa está limpia ahora.",
+          "exEn": "The table is clean now.",
           "options": [
             "sucia",
             "rápida",
@@ -6517,11 +6517,11 @@
         },
         {
           "id": "common-adjectives.3",
-          "fr": "Este bolso es caro.",
-          "en": "This bag is expensive.",
+          "fr": "Este libro es caro.",
+          "en": "This book is expensive.",
           "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
-          "ex": "Este bolso es caro.",
-          "exEn": "This bag is expensive.",
+          "ex": "Este libro es caro.",
+          "exEn": "This book is expensive.",
           "blank": "caro",
           "alts": [],
           "testable": true
@@ -6561,11 +6561,11 @@
         },
         {
           "id": "common-adjectives.7",
-          "fr": "La taza está limpia.",
-          "en": "The cup is clean.",
+          "fr": "La casa está limpia.",
+          "en": "The house is clean.",
           "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
-          "ex": "La taza está limpia.",
-          "exEn": "The cup is clean.",
+          "ex": "La casa está limpia.",
+          "exEn": "The house is clean.",
           "blank": "limpia",
           "alts": [],
           "testable": true
@@ -6594,11 +6594,11 @@
         },
         {
           "id": "common-adjectives.10",
-          "fr": "El autobús es lento.",
-          "en": "The bus is slow.",
+          "fr": "El coche es lento.",
+          "en": "The car is slow.",
           "note": "Adjectives describe a person, thing or state. Opposite pairs help you remember them: grande and pequeño describe size, and caro and barato describe price. Choose the adjective for the meaning and match it to the noun.",
-          "ex": "El autobús es lento.",
-          "exEn": "The bus is slow.",
+          "ex": "El coche es lento.",
+          "exEn": "The car is slow.",
           "blank": "lento",
           "alts": [],
           "testable": true
@@ -7370,10 +7370,10 @@
         },
         {
           "id": "b-v-merger.p2",
-          "fr": "Compró un ___ de metal. (tube)",
+          "fr": "Compró un ___ para el agua. (pipe)",
           "en": "tubo",
-          "ex": "Compró un tubo de metal.",
-          "exEn": "He bought a metal tube.",
+          "ex": "Compró un tubo para el agua.",
+          "exEn": "He bought a pipe for the water.",
           "options": [
             "tuvo",
             "beso",
@@ -7430,11 +7430,11 @@
         },
         {
           "id": "b-v-merger.4",
-          "fr": "Ayer tuvo fiebre.",
-          "en": "Yesterday he had a fever.",
+          "fr": "Ayer tuvo tiempo.",
+          "en": "Yesterday he had time.",
           "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
-          "ex": "Ayer tuvo fiebre.",
-          "exEn": "Yesterday he had a fever.",
+          "ex": "Ayer tuvo tiempo.",
+          "exEn": "Yesterday he had time.",
           "blank": "tuvo",
           "alts": [],
           "testable": false
@@ -7452,11 +7452,11 @@
         },
         {
           "id": "b-v-merger.6",
-          "fr": "La vaca come pasto.",
-          "en": "The cow eats grass.",
+          "fr": "Mira la vaca.",
+          "en": "Look at the cow.",
           "note": "In the variety taught here, b and v represent the same Spanish consonant sound. You cannot reliably decide between those spellings by listening alone. Compare the identical pronunciation of tuvo and tubo with their different meanings.",
-          "ex": "La vaca come pasto.",
-          "exEn": "The cow eats grass.",
+          "ex": "Mira la vaca.",
+          "exEn": "Look at the cow.",
           "blank": "vaca",
           "alts": [],
           "testable": false
@@ -7527,8 +7527,8 @@
         ],
         "contrast": [
           {
-            "fr": "La casa tiene patio.",
-            "en": "The house has a patio.",
+            "fr": "Veo mi casa desde aquí.",
+            "en": "I can see my house from here.",
             "note": "Casa is spelled with s in both varieties."
           }
         ],
@@ -7600,11 +7600,11 @@
         },
         {
           "id": "seseo-and-distincion.3",
-          "fr": "La casa tiene patio.",
-          "en": "The house has a patio.",
+          "fr": "Veo mi casa desde aquí.",
+          "en": "I can see my house from here.",
           "note": "Casa is spelled with s in both varieties.",
-          "ex": "La casa tiene patio.",
-          "exEn": "The house has a patio.",
+          "ex": "Veo mi casa desde aquí.",
+          "exEn": "I can see my house from here.",
           "blank": "casa",
           "alts": [],
           "testable": false
@@ -7836,11 +7836,11 @@
         },
         {
           "id": "yeismo-variety.8",
-          "fr": "La silla está rota.",
-          "en": "The chair is broken.",
+          "fr": "¿Necesitas otra silla?",
+          "en": "Do you need another chair?",
           "note": "In most of the Spanish-speaking world, including the Latin American teaching model here, ll in llave and y in yo share a consonant. Their spelling still differs. Around the Río de la Plata, that consonant may sound closer to English sh or the sound in measure.",
-          "ex": "La silla está rota.",
-          "exEn": "The chair is broken.",
+          "ex": "¿Necesitas otra silla?",
+          "exEn": "Do you need another chair?",
           "blank": "silla",
           "alts": [],
           "testable": false
@@ -16288,10 +16288,10 @@
       "probes": [
         {
           "id": "saber-vs-conocer.p1",
-          "fr": "Yo ___ tocar la guitarra. (know how)",
+          "fr": "Yo ___ leer en español. (know how)",
           "en": "sé",
-          "ex": "Sé tocar la guitarra.",
-          "exEn": "I know how to play the guitar.",
+          "ex": "Sé leer en español.",
+          "exEn": "I know how to read in Spanish.",
           "options": [
             "conozco",
             "conoce",
@@ -16584,22 +16584,22 @@
         },
         {
           "id": "spirant-b-d-g.8",
-          "fr": "Es un gato gris.",
-          "en": "It's a gray cat.",
+          "fr": "Tengo un gato grande.",
+          "en": "I have a big cat.",
           "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
-          "ex": "Es un gato gris.",
-          "exEn": "It's a gray cat.",
+          "ex": "Tengo un gato grande.",
+          "exEn": "I have a big cat.",
           "blank": "gato",
           "alts": [],
           "testable": false
         },
         {
           "id": "spirant-b-d-g.9",
-          "fr": "El agua está fresca.",
-          "en": "The water is cool.",
+          "fr": "El agua está aquí.",
+          "en": "The water is here.",
           "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
-          "ex": "El agua está fresca.",
-          "exEn": "The water is cool.",
+          "ex": "El agua está aquí.",
+          "exEn": "The water is here.",
           "blank": "agua",
           "alts": [],
           "testable": false
@@ -17021,10 +17021,10 @@
         },
         {
           "id": "everyday-connectors.p2",
-          "fr": "Estoy en casa ___ tengo fiebre. (because)",
+          "fr": "Estoy en casa ___ hoy no trabajo. (because)",
           "en": "porque",
-          "ex": "Hoy estoy en casa porque tengo fiebre.",
-          "exEn": "I'm home today because I have a fever.",
+          "ex": "Estoy en casa porque hoy no trabajo.",
+          "exEn": "I'm at home because I'm not working today.",
           "options": [
             "pero",
             "después",

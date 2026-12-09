@@ -44,6 +44,20 @@ Deno.test("band edges of every shipped language agree on device and server (FE-2
   }
 });
 
+Deno.test("languages wired behind the readiness gate: device and server agree, and none is served (STANDARD §4.2)", () => {
+  // Every server gated language has a device config with the same band edges inside `gatedConfig(code: ...)`.
+  for (const [code, lang] of Object.entries(CONFIG.gatedLanguages)) {
+    assert(!(code in CONFIG.languages), `${code} is gated and served at once`);
+    const block = new RegExp(`gatedConfig\\(code:\\s*"${code}"[\\s\\S]*?tokenizerId:\\s*"([^"]+)"[\\s\\S]*?bandEdges:\\s*\\[([0-9_,\\s]+)\\]`).exec(languageConfig);
+    assert(block, `device gated config for ${code}`);
+    assertEquals(block[1], lang.tokenizerId, code);
+    const edges = block[2].split(",").map((s) => Number(s.replaceAll("_", "").trim())).filter((n) => Number.isFinite(n) && n > 0);
+    assertEquals(edges, lang.bandEdges, code);
+  }
+  const deviceGated = [...languageConfig.matchAll(/gatedConfig\(code:\s*"([^"]+)"/g)].map((m) => m[1]).sort();
+  assertEquals(deviceGated, Object.keys(CONFIG.gatedLanguages).sort());
+});
+
 Deno.test("speak-transcribe: the phone's chunks fit the server's safety caps (one journal path, chunked tier)", () => {
   const t = CONFIG.speak.transcribe;
   assertEquals(swiftNumber(tuning, "speakTranscribeMaxSessionSeconds"), t.maxSessionSeconds);

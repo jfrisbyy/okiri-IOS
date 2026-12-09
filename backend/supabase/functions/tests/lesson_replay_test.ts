@@ -50,8 +50,11 @@ Deno.test("replay: production's 8 December rejections pass the rule stage after 
       assert(!/:accepted_duplicate|:close_enough_duplicate|\.prompt:missing|\.statement:missing|:fill_blank_count|:hint_reveals_answer|:close_enough_not_containing_answer|:accepted_does_not_fit_blank/.test(p), `${row.id}: ${p}`);
     }
   }
-  // The two left fail for real: a 9-word translate answer (row 63) and a one-question lesson (row 278).
-  assertEquals(pass, doc.rows.length - 2, failing.join("\n"));
+  // Left failing for real: a 9-word translate answer (row 63), a one-question lesson (row 278) and
+  // fill-blank answers that double the next word once filled (rows 245, 251).
+  assertEquals(pass, doc.rows.length - 4, failing.join("\n"));
+  assert(failing.some((f) => f.startsWith("245:") && f.includes("repeats_next_word")));
+  assert(failing.some((f) => f.startsWith("251:") && f.includes("repeats_next_word")));
   assert(failing.some((f) => f.startsWith("63:") && f.includes("typed_answer_too_long")));
   assert(failing.some((f) => f.startsWith("278:") && f.includes("questions:count")));
 });
@@ -142,6 +145,14 @@ Deno.test("the intro example rule counts a one-word answer only with the word be
   assert(!itemProblems(lesson).some((p) => p.endsWith(":answer_in_intro_example")));
   lesson.intro = { ...lesson.intro!, example: "Yy art noun-a." };
   assert(itemProblems(lesson).some((p) => p.endsWith(":answer_in_intro_example")));
+});
+
+Deno.test("a multi-word fill-blank answer that repeats the word after the blank is refused; a one-word answer is not checked", () => {
+  const fb = (prompt: string, answer: string) => questionProblems(q({ kind: "fill_blank", prompt, answer, evidence: "recall" }));
+  assert(fb(`${BLANK_TOKEN} est yy.`, "c'est").includes("q1:fill_blank_answer_repeats_next_word"));
+  assert(fb(`Xx ${BLANK_TOKEN} noun.`, "art noun").includes("q1:fill_blank_answer_repeats_next_word"));
+  assert(!fb(`Xx ${BLANK_TOKEN} noun.`, "art").some((p) => p.endsWith("repeats_next_word")));
+  assert(!fb(`${BLANK_TOKEN} pro verb.`, "pro").some((p) => p.endsWith("repeats_next_word")), "a reflexive pair stays legal");
 });
 
 Deno.test("a translate or true/false question may leave `prompt` empty (the app shows its own line); mc and fill-blank may not", () => {

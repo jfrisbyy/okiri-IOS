@@ -156,6 +156,14 @@ export function questionProblems(q: LibraryQuestion, cfg: LibCfg = CONFIG.lesson
         if (blankCount(q.prompt) !== 1) out.push(`${p}:fill_blank_count`);
         const printed = q.prompt.split(BLANK_TOKEN).join(" ");
         if (containsWholeWords(printed, answer)) out.push(`${p}:fill_blank_answer_printed`);
+        // "_____ est ..." answered "c'est", "j'ai _____ ami" answered "un ami": a multi-word answer whose
+        // last word is the word right after the blank doubles it once filled (8 December replay).
+        if (wordCount(answer) > 1) {
+          const lastWord = normalizeAnswer(answer).split(/[\s']+/u).filter(Boolean).pop() ?? "";
+          const after = q.prompt.split(BLANK_TOKEN)[1] ?? "";
+          const nextWord = normalizeAnswer(after).split(/[\s']+/u).filter(Boolean)[0]?.replace(/[^\p{L}\p{N}-]+/gu, "") ?? "";
+          if (lastWord && foldDiacritics(lastWord) === foldDiacritics(nextWord)) out.push(`${p}:fill_blank_answer_repeats_next_word`);
+        }
         if (q.promptLanguage !== "target") out.push(`${p}:fill_blank_prompt_language`);
       } else {
         out.push(...textProblems(`${p}.statement`, q.statement, cfg.maxPromptChars, true));

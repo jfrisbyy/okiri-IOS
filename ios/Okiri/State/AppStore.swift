@@ -252,6 +252,7 @@ final class AppStore {
     /// The feed tastes of the OTHER target languages this learner has used (FE-21):
     /// `feedTaste` is always the current language's, and a language switch swaps them.
     @ObservationIgnored private var otherLanguageFeedTastes = LanguageKeyed<FeedTaste>()
+    @ObservationIgnored private var declaredFeedInterestsCache: [String: DeclaredFeedInterests] = [:]
     /// The target language `feedTaste` belongs to (FE-21).
     @ObservationIgnored private(set) var feedTasteLanguageCode: String = TargetLanguageConfig.legacySaveLanguageCode
     /// Cards saved from the feed, newest first, for the Profile grid.
@@ -4323,8 +4324,72 @@ extension AppStore {
     /// After the target language changes: park the old language's taste and bring
     /// back (or start) the new one's. A no-op when the language is unchanged.
     fileprivate func switchFeedTasteToCurrentLanguage() {
-        guard currentTargetLanguage.code != feedTasteLanguageCode else { return }
-        installFeedTastes(allFeedTastes)
+        let code = currentTargetLanguage.code
+        guard code != feedTasteLanguageCode else { return }
+        let all = allFeedTastes
+        installFeedTastes(all)
+        if all[code] == nil {
+            updateDeclaredFeedInterests { $0.startTarget(code) }
+        }
+    }
+
+    func feedTasteScope(targetLanguageCode: String, context: FeedTasteScope.Context = .personal) -> FeedTasteScope {
+        let learnerID = lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(guestRecordId)"
+        return FeedTasteScope(learnerID: learnerID, targetLanguageCode: targetLanguageCode, context: context,
+                              activationID: feedActivationID)
+    }
+
+    func canUsePersonalFollows(in scope: FeedTasteScope) -> Bool {
+        isCurrentPersonalTasteScope(scope)
+    }
+
+    private func isCurrentPersonalTasteScope(_ scope: FeedTasteScope) -> Bool {
+        scope.context == .personal && scope.targetLanguageCode == currentTargetLanguage.code
+            && scope == feedTasteScope(targetLanguageCode: scope.targetLanguageCode)
+    }
+
+    /// Called only with the learner's own broad interest declaration.
+    func setDeclaredFeedInterests(_ topics: Set<FeedTopic>, in scope: FeedTasteScope, tree: FeedTopicTree) {
+        guard isCurrentPersonalTasteScope(scope) else { return }
+        updateDeclaredFeedInterests { $0.declare(topics, tree: tree) }
+    }
+
+    func declaredFeedInterestSeed(in scope: FeedTasteScope) -> Set<FeedTopic> {
+        guard isCurrentPersonalTasteScope(scope), feedTaste.allowsDeclaredInterestTieBreak, followList.isEmpty else {
+            return []
+        }
+        return declaredFeedInterests(for: scope.learnerID).targetSeeds[scope.targetLanguageCode] ?? []
+    }
+
+    private func declaredFeedInterests(for learnerID: String) -> DeclaredFeedInterests {
+        if let cached = declaredFeedInterestsCache[learnerID] { return cached }
+        let stored = persistence?.data(forKey: "ff.declaredFeedInterests.v1.\(learnerID)")
+            .flatMap { try? JSONDecoder().decode(DeclaredFeedInterests.self, from: $0) }
+        let interests = stored ?? DeclaredFeedInterests()
+        declaredFeedInterestsCache[learnerID] = interests
+        return interests
+    }
+
+    private func updateDeclaredFeedInterests(_ change: (inout DeclaredFeedInterests) -> Void) {
+        let learnerID = feedTasteScope(targetLanguageCode: currentTargetLanguage.code).learnerID
+        var interests = declaredFeedInterests(for: learnerID)
+        change(&interests)
+        declaredFeedInterestsCache[learnerID] = interests
+        if let data = try? JSONEncoder().encode(interests) {
+            persistence?.set(data, forKey: "ff.declaredFeedInterests.v1.\(learnerID)")
+        }
+    }
+
+    /// Qualifying services capture the scope before starting their work. The
+    /// activation check also rejects responses from an earlier visit to this target.
+    @discardableResult
+    func receiveFeedTasteSignal(_ signal: ScopedFeedTasteSignal, tree: FeedTopicTree, now: Date = Date()) -> Bool {
+        guard isCurrentPersonalTasteScope(signal.scope) else { return false }
+        var taste = feedTaste
+        guard taste.recordQualified(signal, tree: tree, now: now) else { return false }
+        feedTaste = taste
+        save(pushToCloud: false)
+        return true
     }
 }
 
@@ -4607,7 +4672,8 @@ extension AppStore {
     /// shown to anyone, never sent to YouTube.
     var follows: FollowStore {
         if let handle = followStoreHandle { return handle }
-        let made = FollowStore(defaults: persistence, isSignedIn: { [weak self] in self?.lastSignedInUserId != nil })
+        let made = FollowStore(defaults: persistence, isSignedIn: { [weak self] in self?.lastSignedInUserId != nil },
+                               allowsPersonalScope: { [weak self] scope in self?.canUsePersonalFollows(in: scope) == true })
         followStoreHandle = made
         return made
     }

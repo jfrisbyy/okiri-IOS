@@ -211,7 +211,7 @@ nonisolated enum TelemetryCatalog {
         .sessionStart: [],
         .sessionEnd: ["durationMs", "eventCount"],
         .feedRequest: ["countsBySource", "rankerConfigVersion", "latencyMs", "fallback"],
-        .feedCardView: ["kind", "itemId", "position", "source", "sourceScore", "propensity", "value", "valueTerms",
+        .feedCardView: ["kind", "itemId", "position", "source", "sourceScore", "propensity", "slotPropensity", "value", "valueTerms",
                         "coverage", "coverageClass", "explore", "reason", "topicL1", "topicL2", "slotType",
                         "support", "speed"],
         .feedCardExit: ["itemId", "dwellMs", "watchedMs", "completion", "windowMs", "maxProgress", "loops", "fastSkip"],
@@ -323,6 +323,7 @@ nonisolated struct FeedImpressionContext: Hashable, Sendable {
     var source: String? = nil
     var sourceScore: Double? = nil
     var propensity: Double? = nil
+    var slotPropensity: Double? = nil
     var value: Double? = nil
     var valueTerms: [String: Double]? = nil
     var coverage: Double? = nil
@@ -405,6 +406,7 @@ nonisolated enum TelemetryEvents {
         if let v = context.source { p["source"] = .string(v) }
         if let v = context.sourceScore { p["sourceScore"] = .double(v) }
         if let v = context.propensity { p["propensity"] = .double(v) }
+        if let v = context.slotPropensity { p["slotPropensity"] = .double(v) }
         if let v = context.value { p["value"] = .double(v) }
         if let v = context.valueTerms { p["valueTerms"] = .numbers(v) }
         if let v = context.coverage { p["coverage"] = .double(v) }

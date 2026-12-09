@@ -218,4 +218,106 @@ struct LanguagePlumbingTests {
         #expect(back == keyed)
         #expect(LanguageScopedKey.key("ff.follows.v1", language: "xx") == "ff.follows.v1.xx")
     }
+
+    @Test func scopedBasketballReplayLeavesSpanishSchoolAndPlaybackFailureNeutral() throws {
+        let scratch = ScratchDefaults()
+        let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let tree = FeedTopicTree.bundled
+        let basketball = try #require(tree.id(forSlug: "basketball"))
+        let frenchScope = store.feedTasteScope(targetLanguageCode: "fr")
+        let school = store.feedTasteScope(targetLanguageCode: "fr", context: .school(classID: "class-fixture"))
+        let model = FeedModel(store: store, seed: 4)
+        model.tasteTree = tree
+        func video(_ id: String) -> FeedItem {
+            var item = FeedItem(id: id, kind: .short, topic: .sports, level: .A2, title: id,
+                                source: FeedSource(creator: "synthetic", platform: .youtube, url: nil),
+                                video: FeedVideo(videoId: id, durationSeconds: 20, isShort: true, thumbnailUrl: "",
+                                                 isTargetLanguageAudio: true, requiresTargetTranscript: false))
+            item.topics = [FeedTopicWeight(id: basketball, w: 1)]
+            return item
+        }
+        let mastery = store.concepts
+        for i in 0..<3 {
+            let item = video("fr-play-\(i)")
+            let appeared = now.addingTimeInterval(Double(i * 30))
+            model.cardDidAppear(item, now: appeared)
+            model.cardDidDisappear(item, watchedSeconds: 20, now: appeared.addingTimeInterval(20))
+        }
+        #expect(store.feedTaste.affinity(for: .sports) > 0)
+        #expect(store.concepts == mastery)
+
+        let stalled = video("fr-stall")
+        model.cardDidAppear(stalled, now: now.addingTimeInterval(100))
+        let beforeStall = store.feedTaste
+        model.cardDidDisappear(stalled, watchedSeconds: 0, now: now.addingTimeInterval(100.1))
+        #expect(store.feedTaste == beforeStall)
+        #expect(store.concepts == mastery)
+
+        let topic = FeedFollowHandle(kind: .topic, ref: String(basketball), label: "Basketball")
+        #expect(store.follows.follow(topic, scope: school, now: now) == .invalid)
+        #expect(store.follows.list(scope: school).isEmpty)
+        #expect(model.follow(topic, scope: frenchScope, now: now) == .followed)
+        #expect(store.follows.list(scope: frenchScope).isFollowing(topic))
+
+        func search(_ id: String, scope: FeedTasteScope? = nil, target: String = "fr",
+                    eligible: Bool = true, qualified: Bool = true, lifetime: TimeInterval = 600) -> ScopedFeedTasteSignal {
+            ScopedFeedTasteSignal(id: id, scope: scope ?? frenchScope, contentTargetLanguageCode: target,
+                                  isEligible: eligible, isQualified: qualified,
+                                  occurredAt: now, expiresAt: now.addingTimeInterval(lifetime),
+                                  engagement: .searchResult(topics: [FeedTopicWeight(id: basketball, w: 1)]))
+        }
+        let accepted = search("qualified-result")
+        let delayed = search("delayed-result")
+        #expect(!store.receiveFeedTasteSignal(search("class", scope: school), tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(search("wrong-language", target: "es"), tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(search("expired", lifetime: 0), tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(search("ineligible", eligible: false), tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(search("unqualified", qualified: false), tree: tree, now: now))
+        #expect(store.receiveFeedTasteSignal(accepted, tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(accepted, tree: tree, now: now))
+        let frenchTaste = store.feedTaste
+
+        try #require(store.switchTargetLanguage(to: "es", now: now))
+        let spanishScope = store.feedTasteScope(targetLanguageCode: "es")
+        #expect(store.feedTaste == FeedTaste())
+        #expect(store.declaredFeedInterestSeed(in: spanishScope).isEmpty)
+        #expect(store.follows.list(scope: spanishScope).isEmpty)
+        #expect(!store.receiveFeedTasteSignal(delayed, tree: tree, now: now))
+        model.record(.liked, for: stalled, now: now)
+        #expect(store.feedTaste == FeedTaste())
+        try #require(store.switchTargetLanguage(to: "fr", now: now))
+        #expect(!store.receiveFeedTasteSignal(delayed, tree: tree, now: now))
+        #expect(store.feedTaste == frenchTaste)
+        #expect(store.followList.isFollowing(topic))
+
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let renewed = relaunched.feedTasteScope(targetLanguageCode: "fr")
+        #expect(relaunched.feedTaste == frenchTaste)
+        #expect(!relaunched.receiveFeedTasteSignal(search(accepted.id, scope: renewed), tree: tree, now: now))
+        #expect(relaunched.followList.isFollowing(topic))
+    }
+
+    @Test func declaredBroadInterestsCopyOnceAndLoseToTargetSettings() throws {
+        let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let store = AppStore(persistence: nil, languageRegistry: [.french, es])
+        let tree = FeedTopicTree.bundled
+        let french = store.feedTasteScope(targetLanguageCode: "fr")
+        store.setDeclaredFeedInterests([.sports, .politics], in: french, tree: tree)
+        #expect(store.declaredFeedInterestSeed(in: french).isEmpty)
+        try #require(store.switchTargetLanguage(to: "es", now: now))
+        let spanish = store.feedTasteScope(targetLanguageCode: "es")
+        #expect(store.feedTaste == FeedTaste())
+        #expect(store.declaredFeedInterestSeed(in: spanish) == [.sports])
+
+        let school = store.feedTasteScope(targetLanguageCode: "es", context: .school(classID: "class-fixture"))
+        #expect(store.declaredFeedInterestSeed(in: school).isEmpty)
+        store.setDeclaredFeedInterests([.music], in: spanish, tree: tree)
+        #expect(store.declaredFeedInterestSeed(in: spanish) == [.sports])
+        store.feedTaste.hiddenKinds.insert(.news)
+        #expect(store.declaredFeedInterestSeed(in: spanish).isEmpty)
+        try #require(store.switchTargetLanguage(to: "fr", now: now))
+        try #require(store.switchTargetLanguage(to: "es", now: now))
+        #expect(store.declaredFeedInterestSeed(in: store.feedTasteScope(targetLanguageCode: "es")).isEmpty)
+    }
 }

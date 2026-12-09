@@ -247,16 +247,19 @@ final class FollowStore {
     @ObservationIgnored private let defaults: UserDefaults?
     @ObservationIgnored private let transport: any FollowSyncTransport
     @ObservationIgnored private let isSignedIn: () -> Bool
-    @ObservationIgnored private var inFlight: Set<String> = []
+    @ObservationIgnored private let allowsPersonalScope: (FeedTasteScope) -> Bool
+    @ObservationIgnored private var recordID = UUID()
+    @ObservationIgnored private var inFlight: [String: UUID] = [:]
     @ObservationIgnored private var pushTasks: [String: Task<Void, Never>] = [:]
     /// Seconds between the last change and its push (tests set 0 or call `sync` directly).
     @ObservationIgnored var debounceSeconds: Double = Tuning.followSyncDebounceSeconds
 
     init(defaults: UserDefaults?, transport: any FollowSyncTransport = SupabaseFollowSyncTransport(),
-         isSignedIn: @escaping () -> Bool) {
+         isSignedIn: @escaping () -> Bool, allowsPersonalScope: @escaping (FeedTasteScope) -> Bool = { _ in false }) {
         self.defaults = defaults
         self.transport = transport
         self.isSignedIn = isSignedIn
+        self.allowsPersonalScope = allowsPersonalScope
         if let data = defaults?.data(forKey: Self.defaultsKey),
            let decoded = try? JSONDecoder().decode(LanguageKeyed<FollowList>.self, from: data) {
             lists = decoded
@@ -269,11 +272,28 @@ final class FollowStore {
 
     func list(language code: String) -> FollowList { lists[code] ?? FollowList() }
 
+    func list(scope: FeedTasteScope) -> FollowList {
+        guard scope.context == .personal, allowsPersonalScope(scope) else { return .empty }
+        return list(language: scope.targetLanguageCode)
+    }
+
     func isFollowing(_ handle: FeedFollowHandle, language code: String) -> Bool {
         list(language: code).isFollowing(handle)
     }
 
     // MARK: Changing
+
+    @discardableResult
+    func follow(_ handle: FeedFollowHandle, scope: FeedTasteScope, now: Date = Date()) -> FollowOutcome {
+        guard scope.context == .personal, allowsPersonalScope(scope) else { return .invalid }
+        return follow(handle, language: scope.targetLanguageCode, now: now)
+    }
+
+    @discardableResult
+    func unfollow(_ handle: FeedFollowHandle, scope: FeedTasteScope, now: Date = Date()) -> Bool {
+        guard scope.context == .personal, allowsPersonalScope(scope) else { return false }
+        return unfollow(handle, language: scope.targetLanguageCode, now: now)
+    }
 
     @discardableResult
     func follow(_ handle: FeedFollowHandle, language code: String, now: Date = Date()) -> FollowOutcome {
@@ -298,6 +318,8 @@ final class FollowStore {
     func reset() {
         for task in pushTasks.values { task.cancel() }
         pushTasks = [:]
+        recordID = UUID()
+        inFlight = [:]
         lists = LanguageKeyed()
         revision += 1
         defaults?.removeObject(forKey: Self.defaultsKey)
@@ -324,19 +346,26 @@ final class FollowStore {
         let l = list(language: code)
         let stale = l.lastSyncedAt.map { now.timeIntervalSince($0) >= Tuning.followSyncMinIntervalSeconds } ?? true
         guard stale || !l.pendingChanges.isEmpty else { return }
-        Task { [weak self] in _ = await self?.sync(language: code, now: now) }
+        let recordID = self.recordID
+        Task { [weak self] in
+            guard let self, self.recordID == recordID else { return }
+            _ = await self.sync(language: code, now: now)
+        }
     }
 
     /// One round trip for `code`: push the unconfirmed changes, merge the account's list.
     /// True when the account answered.
     @discardableResult
     func sync(language code: String, now: Date = Date()) async -> Bool {
-        guard isSignedIn(), !inFlight.contains(code) else { return false }
-        inFlight.insert(code)
-        defer { inFlight.remove(code) }
+        guard isSignedIn(), inFlight[code] == nil else { return false }
+        let recordID = self.recordID
+        inFlight[code] = recordID
+        defer {
+            if inFlight[code] == recordID { inFlight[code] = nil }
+        }
         let sent = list(language: code).pendingChanges
         guard let reply = await transport.sync(FollowSync.syncRequest(language: code, changes: sent)),
-              FollowSync.matches(reply, language: code) else { return false }
+              self.recordID == recordID, isSignedIn(), FollowSync.matches(reply, language: code) else { return false }
         var l = list(language: code)   // the list may have changed while the request was out
         l.applyAccount(FollowSync.entries(reply.entries), sent: sent, rejectedKeys: FollowSync.rejectedKeys(reply), at: now)
         store(l.compacted(now: now), language: code)

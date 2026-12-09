@@ -66,6 +66,7 @@ nonisolated enum FeedPreparation: Hashable, Sendable {
 @Observable
 final class FeedModel {
     let language: FeedLanguage
+    let followScope: FeedTasteScope
     let activationID: UUID
     @ObservationIgnored private let cacheOwnerID: String
     private(set) var playbackGeneration = UUID()
@@ -250,7 +251,9 @@ final class FeedModel {
          sceneResponder: FeedSceneResponder = .live) {
         self.store = store
         self.scenes = FeedSceneController(store: store, responder: sceneResponder)
-        self.language = language ?? store.currentTargetLanguage
+        let target = language ?? store.currentTargetLanguage
+        self.language = target
+        self.followScope = store.feedTasteScope(targetLanguageCode: target.code)
         self.activationID = store.feedActivationID
         self.cacheOwnerID = store.lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(store.guestRecordId)"
         self.sources = sources
@@ -514,6 +517,7 @@ final class FeedModel {
         if readsActiveLearningTarget { applyFollows() }
         mergeMicroPacks(now: now)   // FE-13: pack cards ready on the shelf join the learning pool
         var context = compositionContext(now: now)
+        context.declaredInterests = store.declaredFeedInterestSeed(in: followScope)
         lastComposedAt = now
         if readsActiveLearningTarget { context.scoring = scoringInputs(now: now) }
         let inputs = buildComposeInputs(now: now)
@@ -1163,6 +1167,11 @@ final class FeedModel {
         store.noteFeedActivity(now: now)   // wave 5: "Create an account to save your progress" after active scrolling
         let current = self.item(id: item.id) ?? item
         let dwell = max(0, now.timeIntervalSince(appeared))
+        if current.kind.isVideo && !FeedSignal.hasPlayback(watchedSeconds) {
+            lineReplays[current.id] = nil
+            recordExit(current, dwell: dwell, watchedSeconds: watchedSeconds, now: now)
+            return
+        }
         let signal = FeedSignal.onExit(item: current, dwellSeconds: dwell, watchedSeconds: watchedSeconds)
         if let signal {
             record(signal, for: current, now: now)
@@ -1229,6 +1238,7 @@ final class FeedModel {
     /// the session layer) and persist it. FE-9: where the card sat for the learner
     /// (its comprehension zone) decides how much a skip says about taste.
     func record(_ signal: FeedSignal, for item: FeedItem, now: Date = Date()) {
+        guard followScope.activationID == store.feedActivationID else { return }
         var taste = store.feedTaste
         let features = tasteFeatures(for: item)
         let fit = item.kind.isContent ? TasteFitClass(zone: zones.zone(for: item)) : .unknown
@@ -1390,8 +1400,15 @@ final class FeedModel {
     /// Following the card's own channel or outlet is also taste's strongest signal (FE-9).
     @discardableResult
     func follow(_ handle: FeedFollowHandle, on item: FeedItem? = nil, surface: FollowSurface = .card,
-                now: Date = Date()) -> FollowOutcome {
-        let outcome = store.follows.follow(handle, language: language.code, now: now)
+                scope: FeedTasteScope? = nil, now: Date = Date()) -> FollowOutcome {
+        guard followScope.activationID == store.feedActivationID else { return .invalid }
+        let outcome: FollowOutcome
+        if let scope {
+            guard scope == followScope else { return .invalid }
+            outcome = store.follows.follow(handle, scope: scope, now: now)
+        } else {
+            outcome = store.follows.follow(handle, language: language.code, now: now)
+        }
         guard outcome == .followed else { return outcome }
         if let item { checkImpression(item, now: now) }
         emit(TelemetryEvents.follow(true, kind: handle.kind.rawValue, ref: handle.ref, surface: surface.rawValue), now: now)
@@ -1403,8 +1420,13 @@ final class FeedModel {
     /// Unfollow (a tombstone the account's other devices learn of). The floor and Cr = 1 go at once.
     @discardableResult
     func unfollow(_ handle: FeedFollowHandle, on item: FeedItem? = nil, surface: FollowSurface = .card,
-                  now: Date = Date()) -> Bool {
-        guard store.follows.unfollow(handle, language: language.code, now: now) else { return false }
+                  scope: FeedTasteScope? = nil, now: Date = Date()) -> Bool {
+        guard followScope.activationID == store.feedActivationID else { return false }
+        if let scope {
+            guard scope == followScope, store.follows.unfollow(handle, scope: scope, now: now) else { return false }
+        } else {
+            guard store.follows.unfollow(handle, language: language.code, now: now) else { return false }
+        }
         emit(TelemetryEvents.follow(false, kind: handle.kind.rawValue, ref: handle.ref, surface: surface.rawValue), now: now)
         if let item, handle.kind != .topic { record(.unfollowed, for: item, now: now) }
         applyFollows()
@@ -1438,7 +1460,10 @@ final class FeedModel {
     }
 
     /// Ask the account for this language's follows when due (Profile's Following list opening).
-    func syncFollows(now: Date = Date()) { store.follows.syncIfDue(language: language.code, now: now) }
+    func syncFollows(now: Date = Date()) {
+        guard followScope.activationID == store.feedActivationID else { return }
+        store.follows.syncIfDue(language: language.code, now: now)
+    }
 
     /// Taste's view of the follows (FE-9's `TasteReadContext`), profile priors kept.
     func applyFollows() {
@@ -1777,6 +1802,10 @@ final class FeedModel {
             context.sourceScore = origin.score
             context.propensity = origin.propensity
         }
+        if let mark = composerMarks[current.id] {
+            context.explore = mark.exploration
+            context.slotPropensity = mark.slotPropensity
+        }
         emit(TelemetryEvents.impression(current, position: position, context: context), now: now)
         guard TelemetryEvents.defaultSlot(for: current.kind) == .learning else { return }
         let conceptId = current.proving?.conceptId ?? current.microLesson?.conceptId
@@ -1899,6 +1928,7 @@ extension FeedModel {
         }
         rebuildCadence()
         var context = compositionContext(now: now)
+        context.declaredInterests = store.declaredFeedInterestSeed(in: followScope)
         let inputs: FeedComposeInputs
         if composeInputsStale || swipesSinceInputs >= max(1, Tuning.feedRecomposeInputsEveryCards)
             || (readsActiveLearningTarget && previousInputs.dayKey != store.dayKey(now)) {

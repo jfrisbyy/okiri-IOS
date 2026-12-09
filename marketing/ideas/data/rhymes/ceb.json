@@ -1,0 +1,106 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "ceb",
+ "items": [
+  {
+   "id": "pick-and-pick",
+   "kind": "proverb",
+   "title": "píling pílì sa pinilian paúlì",
+   "title_en": "Picking and picking",
+   "author": "Anonymous Cebuano saying, recorded by John U. Wolff",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#ingun2",
+    "edition": "John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry ingun, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebuano spelling and notation",
+    "Quoted saying only"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ceb/pick-and-pick.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-cackling-hen",
+   "kind": "proverb",
+   "title": "ang nagputak mauy nangitlug",
+   "title_en": "The cackling hen",
+   "author": "Anonymous Cebuano saying, recorded by John U. Wolff",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#puxlung",
+    "edition": "John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry púlung, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebuano spelling and notation",
+    "Quoted saying only"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ceb/the-cackling-hen.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-flourish",
+   "kind": "proverb",
+   "title": "maáyus tayáda, way ági",
+   "title_en": "The flourish",
+   "author": "Anonymous Cebuano saying, recorded by John U. Wolff",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#timpasaw",
+    "edition": "John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry timpásaw, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebuano spelling and notation",
+    "Quoted saying only"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ceb/the-flourish.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "wrapping-gossip",
+   "kind": "proverb",
+   "title": "ang tábì dílì maputus",
+   "title_en": "Wrapping gossip",
+   "author": "Anonymous Cebuano saying, recorded by John U. Wolff",
+   "source": {
+    "url": "https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#ripla4n",
+    "edition": "John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Entry riplǎn, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "Historical Cebuano spelling and notation",
+    "Quoted saying only"
+   ],
+   "note_en": "Proverb. Read the exact text and literal gloss in content/rhymes/ceb/wrapping-gossip.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

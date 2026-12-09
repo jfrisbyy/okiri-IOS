@@ -49,7 +49,118 @@ deno run --allow-read backend/tools/engine-eval/backend_eval.ts
 
 ## 2. Scorecard (measured on main's engine, 9 Dec)
 
-SCORECARD_PLACEHOLDER
+### iOS engine (EngineEval suites, 12 tests, harness green with 7 known issues)
+
+**33 of 46 goldens met.**
+
+| Area | ID | Result | Value | Golden | What |
+|---|---|---|---|---|---|
+| placement | P-beginner-exact | **FAIL** | 0.8833 | >= 0.95 | true beginner who takes the test reads A1 |
+| placement | P-beginner-display-gap | PASS | 0.0000 | <= 0 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-A1-exact | **FAIL** | 0.4667 | >= 0.7 | A1 learner placed at A1 |
+| placement | P-A1-within1 | PASS | 0.9833 | >= 0.97 | A1 learner placed within one band |
+| placement | P-A1-far | **FAIL** | 0.0167 | <= 0.01 | A1 learner placed two or more bands off |
+| placement | P-A1-display-gap | PASS | 0.0000 | <= 0 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-A2-exact | PASS | 0.7333 | >= 0.7 | A2 learner placed at A2 |
+| placement | P-A2-within1 | PASS | 1.0000 | >= 0.97 | A2 learner placed within one band |
+| placement | P-A2-far | PASS | 0.0000 | <= 0.01 | A2 learner placed two or more bands off |
+| placement | P-A2-display-gap | PASS | 0.0000 | <= 0 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-B1-exact | **FAIL** | 0.6333 | >= 0.7 | B1 learner placed at B1 |
+| placement | P-B1-within1 | PASS | 1.0000 | >= 0.97 | B1 learner placed within one band |
+| placement | P-B1-far | PASS | 0.0000 | <= 0.01 | B1 learner placed two or more bands off |
+| placement | P-B1-display-gap | PASS | 0.0000 | <= 0 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-B2-atLeastB1 | PASS | 0.9833 | >= 0.95 | B2 learner (above the authored map) reads B1 or higher |
+| placement | P-B2-display-gap | PASS | 0.0000 | <= 0 | displayed (certified) level two+ bands from the ranking level after placement |
+| placement | P-false-beginner | PASS | 0.0000 | <= 0.05 | false beginner (knows vocabulary, not grammar) read as a true beginner |
+| review | R-recall-overall | PASS | 0.9363 | in [0.83, 0.97] | observed recall at the reviews the scheduler sets (target 0.9) |
+| review | R-recall-early | PASS | 0.9237 | in [0.83, 0.97] | observed recall at reviews 2-3 |
+| review | R-recall-late | PASS | 0.9366 | in [0.83, 0.97] | observed recall at reviews 5+ (runaway intervals show here) |
+| review | R-ece | PASS | 0.0363 | <= 0.08 | calibration error of the engine's predicted recall |
+| review | R-same-session | **FAIL** | 1.6857 | <= 1.25 | stability growth from a second correct answer 60 s after the first |
+| review | R-monotone | **FAIL** | 0.0008 | <= 0 | share of reviews where a success shrinks stability or a miss is not sooner |
+| level | L-over-down-by14 | **FAIL** | 0.1250 | >= 0.8 | true A1 placed B1 reads ≤ A2 by day 14 |
+| level | L-under-A2-by7 | PASS | 1.0000 | >= 0.8 | true B1 who declared beginner reads ≥ A2 by day 7 |
+| level | L-under-B1-by21 | **FAIL** | 0.0000 | >= 0.8 | true B1 who declared beginner reads B1 by day 21 |
+| level | L-steady-changes | PASS | 1.0000 | <= 2 | most band changes in 30 days for a correctly placed A2 learner |
+| level | L-steady-end | PASS | 1.0000 | >= 1 | ends within one band of A2 |
+| mastery | M-false-cert-0.0 | PASS | 0.0000 | <= 0.02 | concept proven within 21 days at true ability 0.0 |
+| mastery | M-false-cert-0.3 | PASS | 0.0000 | <= 0.02 | concept proven within 21 days at true ability 0.3 |
+| mastery | M-false-cert-0.5 | **FAIL** | 0.0500 | <= 0.02 | concept proven within 21 days at true ability 0.5 |
+| mastery | M-false-cert-0.65 | PASS | 0.1200 | <= 0.2 | concept proven within 21 days at true ability 0.65 |
+| mastery | M-proven-0.8 | PASS | 0.6200 | report | concept proven within 21 days at true ability 0.8 |
+| mastery | M-time-to-proof-0.95 | PASS | 0.9600 | >= 0.9 | concept proven within 7 days at true ability 0.95 |
+| mastery | M-loop-precision | PASS | 1.0000 | >= 0.9 | share of engine-mastered (non-provisional) concepts truly held at day 30 (A2 learner, 2 lessons/day) |
+| mastery | M-loop-recall | PASS | 0.9471 | >= 0.5 | share of practised concepts truly held (truth ≥ 0.85) that the engine credits |
+| mastery | M-forgotten-demotes | PASS | 1.0000 | >= 0.9 | a mastered concept answered at truth 0.3 leaves .mastered within 10 days |
+| feed | F-taste-lift | **FAIL** | 1.5986 | >= 2 | mean lift of true top-3 nodes, days 3+, over catalogue share |
+| feed | F-taste-rising | **FAIL** | 0.6667 | >= 1 | share of viewers whose top-3 share rose from day 0 to days 3+ |
+| feed | F-dislike-ratio | PASS | 0.2264 | <= 0.34 | disliked-domain share days 2+ over its catalogue share |
+| feed | F-dislike-abs | **FAIL** | 0.0341 | <= 0.03 | worst disliked-domain share of content days 2+ |
+| feed | F-not-interested-node | PASS | 0.0071 | <= 0.05 | worst share of later content from a node the viewer marked not interested |
+| feed | F-not-interested-creator | PASS | 0.0000 | <= 0 | same-creator cards later in the session after not interested |
+| feed | F-repeats | PASS | 0.0000 | <= 0 | content items shown twice in the week (not liked or saved) |
+| feed | F-incomprehensible | PASS | 0.0000 | <= 0.05 | worst share of content truly incomprehensible to the viewer |
+| feed | F-hidden-interest | **FAIL** | 0.1667 | >= 0.5 | share of viewers whose hidden interest is shown above its catalogue share, days 3+ |
+
+### Backend (`backend_eval.ts`)
+
+**5 of 33 goldens met.**
+
+| Area | ID | Result | Value | Golden | What |
+|---|---|---|---|---|---|
+| backend-feed | D1.A1.news | **FAIL** | 0.0000 | 4.0000 | A1 limit 30: news items after official+discover+reverse merges equal the planned news quota |
+| backend-feed | D1.A1.official | **FAIL** | 0.0000 | 1.0000 | A1: the official item supplied (5 rows) survives the later merges |
+| backend-feed | D1.A1.discover | **FAIL** | 0.0000 | 1.0000 | A1: the discover item supplied (3 rows) survives the reverse merge |
+| backend-feed | D1.A1.vocab | **FAIL** | 0.0000 | >=1.0000 | A1: the vocab source item (learner lemmas) is not cut from the tail |
+| backend-feed | D1.A1.search | **FAIL** | 0.0000 | >=1.0000 | A1: the search source item is not cut from the tail |
+| backend-feed | D1.A1.length | PASS | 30.0000 | 30.0000 | A1: final page keeps the requested 30 items |
+| backend-feed | D1.B1.news | **FAIL** | 2.0000 | 4.0000 | B1 limit 30: news items after official+discover+reverse merges equal the planned news quota |
+| backend-feed | D1.B1.official | **FAIL** | 0.0000 | 1.0000 | B1: the official item supplied (5 rows) survives the later merges |
+| backend-feed | D1.B1.discover | **FAIL** | 0.0000 | 1.0000 | B1: the discover item supplied (3 rows) survives the reverse merge |
+| backend-feed | D1.B1.vocab | PASS | 1.0000 | >=1.0000 | B1: the vocab source item (learner lemmas) is not cut from the tail |
+| backend-feed | D1.B1.search | PASS | 1.0000 | >=1.0000 | B1: the search source item is not cut from the tail |
+| backend-feed | D1.B1.length | PASS | 30.0000 | 30.0000 | B1: final page keeps the requested 30 items |
+| backend-news | D4.bucket_overlap | **FAIL** | 5.0000 | 6.0000 | story S1 ranked in both country and intl buckets (slots 3+3, 6 distinct stories): distinct news items served |
+| backend-feed | D6.disliked_child | **FAIL** | 1.0000 | 0.0000 | topics [1201 a=0.9, child 12011 a=-1]: entries of the disliked child in the interest source params |
+| backend-feed | D6.session_dislike_vs_profile | **FAIL** | 1.0000 | 0.0000 | session affinity 1201 a=-0.9 with profile weight 0.6: topics sampled (session dislike must win) |
+| backend-news | D3.le_monde_common | **FAIL** | 1.0000 | 0.0000 | namesOutlet: 'tout le monde' is not a mention of Le Monde |
+| backend-news | D3.lequipe_common | **FAIL** | 1.0000 | 0.0000 | namesOutlet: the common noun 'l'équipe' is not a mention of L'Équipe |
+| backend-news | D3.le_point_common | **FAIL** | 1.0000 | 0.0000 | namesOutlet: 'le point' is not a mention of Le Point |
+| backend-news | D3.20_minutes_common | **FAIL** | 1.0000 | 0.0000 | namesOutlet: '20 minutes' is not a mention of 20 Minutes |
+| backend-news | D3.liberation_common | **FAIL** | 1.0000 | 0.0000 | namesOutlet: 'libération' is not a mention of Libération |
+| backend-news | D3.le_monde_mention | PASS | 1.0000 | 1.0000 | namesOutlet: a real 'Selon Le Monde' mention is detected |
+| backend-news | D3.lequipe_typographic | **FAIL** | 0.0000 | 1.0000 | namesOutlet: a real mention with the typographic apostrophe (L’Équipe) is detected |
+| backend-lexicon | D2.profile_oe_resolved | **FAIL** | 0.0000 | 1.0000 | 'Mon cœur bat pour ma sœur. Un œuf.' with rows stored as coeur/soeur/oeuf: share of cœur, sœur, œuf resolved to their rows |
+| backend-lexicon | D2.profile_oov | **FAIL** | 3.0000 | 0.0000 | same text: stats.oov (every word is in the lexicon) |
+| backend-lexicon | D2.answer_forms_oe | **FAIL** | 0.0000 | 1.0000 | answerForms(['cœur','Cœur','sœur','œuf']): share returning the stored lemma id |
+| backend-lexicon | D8.on_le_fait | **FAIL** | 0.0000 | 1.0000 | 'On le fait.': fait resolves to the verb reading (faire), not the noun |
+| backend-lexicon | D8.je_le_porte | **FAIL** | 0.0000 | 1.0000 | 'Je le porte.': porte resolves to the verb reading (porter), not the noun |
+| backend-lexicon | D8.le_as_pron | **FAIL** | 0.0000 | 1.0000 | 'On le fait.': le is read as PRON (object clitic), not DET |
+| backend-lexicon | D12.profile_daccord | **FAIL** | 0.0000 | 1.0000 | 'D'accord.' with d'accord in the lexicon: resolves to the single d'accord lemma |
+| backend-lexicon | D12.answer_daccord | **FAIL** | 0.0000 | 1.0000 | answerForms(['d'accord']) returns the d'accord lemma id, not accord |
+| backend-lexicon | D15.nonascii_hyphen | **FAIL** | 0.0000 | 1.0000 | 'est‑à‑dire' (U+2011 hyphens) tokenises to est, à, dire |
+| backend-lexicon | D15.title_abbrev_name | **FAIL** | 0.0000 | 1.0000 | 'Bonjour M. Homme est là': Homme after the title abbreviation M. is a name |
+| backend-lessons | D10.lesson_coverage_oov | **FAIL** | 1.0000 | 0.8182 | lesson bandProfiler + expectedCoverage, 9 band-1 tokens and 2 OOV, learner knows band 1 only: coverage |
+
+### What the measurements add to the code audits
+
+- **The scheduler is calibrated on its own schedule.** Over a year of reviews taken exactly when due, against an FSRS-4.5 reference memory, recall at each review is 0.92 to 0.94 for a 0.90 target, with calibration error 0.036. The suspected runaway of long intervals (B12) does **not** show over that horizon; the engine is slightly conservative. The defect is the **same-sitting** path (×1.69 from an answer 60 s later), plus rare monotonicity breaks (0.08 % of reviews).
+- **Mastery on the evidence path is better than the port suggested, but not clean.** With guess-floored recognition and a daily format mix:
+  - true ability 0.5 is proven in 5 % of runs (golden ≤ 2 %), mostly on day 1;
+  - 0.65 is proven in 12 %;
+  - 0.95 is proven within a week in 96 %;
+  - a forgotten concept demotes within 10 days every time;
+  - in the lesson loop, 100 % of mastered concepts are truly held.
+
+  The B2 risk is concentrated in the first two days, when a lesson's quick repeats can pay for the earn line. That is where the fix goes.
+- **Level:**
+  - **Over-placement sticks.** An A1 learner placed B1 is still B1 after 14 days in 7 of 8 runs.
+  - **Under-placement is capped at A2 while Foundation is locked.** A B1 learner who declared beginner reaches A2 by day 3 and stays at A2 through day 21 in all 8 runs.
+  - **A correctly placed A2 learner** whom placement read as B1 (3 of 8 runs) drifts back to A2 around day 20. So demotion is possible, just slow.
+- **Feed surfacing:**
+  - **Safe:** no repeats, no incomprehensible content, "not interested" leaks 0.7 %, disliked domains at 23 % of their catalogue share.
+  - **Under-personalised:** true top-3 share is ×1.6 the catalogue share by days 3+ (golden ×2), it rose for only 4 of 6 viewers, and the hidden interest surfaced for 1 of 6. This matches the FE gates G4 and G5 that are marked expected-to-fail. Taste learning (A1, A2, A5) is the lever.
+
 
 ## 3. Findings, ranked
 
@@ -59,10 +170,10 @@ Ranked by harm to a real learner × how many learners it reaches. "Measured" mea
 
 | # | Finding | Evidence | Area |
 |---|---|---|---|
-| 1 | **The working level ratchets up and never comes down.** θ has a fixed point at "difficulty served + 1.0" for anyone above ~69 % correct, which is everyone, because the flow controller targets 85 %. Captures inherit the learner's level, so it runs away: A2 → C2 in 12 days in the port. Demotion needs < 34 % correct, close to guessing. | C4, C5 (traced); **measured**: an A1 learner placed B1 is still ≥ B1 at day 14 in 7 of 8 runs (`L-over-down-by14`) | `AppStore.recordReview` θ update, capture level |
+| 1 | **The working level ratchets up and comes down only slowly.** θ has a fixed point at "difficulty served + 1.0" for anyone above ~69 % correct, which is everyone, because the flow controller targets 85 %. Captures inherit the learner's level, so it runs away: A2 → C2 in 12 days in the port. Demotion needs < 34 % correct, close to guessing. | C4, C5 (traced); **measured**: an A1 learner placed B1 is still ≥ B1 at day 14 in 7 of 8 runs (`L-over-down-by14`) | `AppStore.recordReview` θ update, capture level |
 | 2 | **An unplaced learner reads as A2**: default θ 0.2. A declared beginner gets a *stronger* vocabulary prior than a guest. | C6, C7 (traced) | `Tuning.defaultAbilityTheta`, vocabulary prior |
 | 3 | **Placement is noisy, and skips failed low bands.** A guessing beginner is placed A2 about 9–12 % of the time. A1 is placed exactly only about half the time. B2 is "cleared" by two items that test B1 concepts. | C1–C3 (traced); **measured**: `P-beginner-exact` 0.88, `P-A1-exact` 0.47, `P-B1-exact` 0.63 | `AssessmentService` staircase, the hand bank |
-| 4 | **Mastery counts guesses.** The Beta estimate takes a correct multiple-choice or true/false answer at face value, and the 0.85 earn line can be met inside the concept's first lesson. In the port a learner who truly knows 60 % is certified 32 % of the time. Certification counts toward the level permanently. Mastery then holds down to ~61 % observed accuracy. | B2, B3 (traced); measured in `M-false-cert-*`, `M-forgotten-demotes` (§2) | `AppStore.recordConceptAnswer`, `MasteryRule`, `Concept.settleMasteryHold` |
+| 4 | **Mastery counts guesses.** The Beta estimate takes a correct multiple-choice or true/false answer at face value, and the 0.85 earn line can be met inside the concept's first lesson. In the port a learner who truly knows 60 % is certified 32 % of the time. Certification counts toward the level permanently. Mastery then holds down to ~61 % observed accuracy. | B2, B3 (traced); **measured**: ability 0.5 is proven in 5 % of runs, mostly on day 1 (golden ≤ 2 %); demotion of a forgotten concept is fine | `AppStore.recordConceptAnswer`, `MasteryRule`, `Concept.settleMasteryHold` |
 | 5 | **Repeats in one sitting compound the review interval.** Every answer is a full FSRS review, and the growth term stays large at R ≈ 1. A new word answered 3× in a lesson plus 2× in the feed is pushed ~19 days out; six quick typed answers push it 97 days. | B1 (traced); **measured** `R-same-session` ×1.69 (golden ≤ 1.25) | `FSRS.successStability`, `AppStore.recordReview` |
 | 6 | **The server feed truncates news, official, discover, search and vocab items.** The official, discover and reverse merges make room by cutting the page tail, and news is assembled last. An A1 page of 30 ends with 0 news and 0 vocab, and vocab is the only source of the learner's own learning words. | D1 (**measured**, backend eval) | `official_accounts.ts`, `first_open.ts`, `reverse.ts` |
 | 7 | **Taste learning depends on event order.** The centring mean is frozen at write time and includes like/save/share/"not interested" deltas. The same events in two orders give −0.59 or +0.045. One fast skip outweighs a like plus a full watch. | A1 (traced, port) | `FeedTaste.swift:567-572, :425` |

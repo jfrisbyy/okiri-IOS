@@ -1771,6 +1771,1786 @@
           "testable": true
         }
       ]
+    },
+    {
+      "id": "stem-changing-verbs",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "In the present tense, some verbs change a vowel in their stem when that vowel carries the stress. Compare quiero and queremos, puedo and podemos, or pido and pedimos. The nosotros form normally keeps the infinitive's stem vowel.",
+        "examples": [
+          {
+            "fr": "Quiero pan.",
+            "en": "I want bread.",
+            "note": "Querer changes e to ie in the stressed yo form."
+          },
+          {
+            "fr": "¿Puedes venir?",
+            "en": "Can you come?",
+            "note": "Poder has o to ue in the tú form."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Queremos agua.",
+            "en": "We want water.",
+            "note": "The stressed syllable is in the ending, so querer keeps its e here."
+          }
+        ],
+        "commonMistake": "Learn the particular verb and its pattern. An e or o in a verb does not by itself mean the stem changes."
+      },
+      "probes": [
+        {
+          "id": "stem-changing-verbs.p1",
+          "fr": "Yo ___ agua. (querer)",
+          "en": "quiero",
+          "ex": "Yo quiero agua.",
+          "exEn": "I want water.",
+          "options": [
+            "quero",
+            "quiere",
+            "queremos"
+          ]
+        },
+        {
+          "id": "stem-changing-verbs.p2",
+          "fr": "Nosotros ___ aquí. (dormir)",
+          "en": "dormimos",
+          "ex": "Nosotros dormimos aquí.",
+          "exEn": "We sleep here.",
+          "options": [
+            "duermen",
+            "duermo",
+            "dormir"
+          ]
+        },
+        {
+          "id": "stem-changing-verbs.p3",
+          "fr": "Ella ___ la cuenta. (pedir)",
+          "en": "pide",
+          "ex": "Ella pide la cuenta.",
+          "exEn": "She asks for the bill.",
+          "options": [
+            "pedo",
+            "pido",
+            "pedimos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "stem-changing-verbs.1",
+          "fr": "Quiero pan.",
+          "en": "I want bread.",
+          "note": "Querer changes e to ie in the stressed yo form.",
+          "ex": "Quiero pan.",
+          "exEn": "I want bread.",
+          "blank": "Quiero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.2",
+          "fr": "¿Puedes venir?",
+          "en": "Can you come?",
+          "note": "Poder has o to ue in the tú form.",
+          "ex": "¿Puedes venir?",
+          "exEn": "Can you come?",
+          "blank": "Puedes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.3",
+          "fr": "Queremos agua.",
+          "en": "We want water.",
+          "note": "The stressed syllable is in the ending, so querer keeps its e here.",
+          "ex": "Queremos agua.",
+          "exEn": "We want water.",
+          "blank": "Queremos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.4",
+          "fr": "Ella pide café.",
+          "en": "She orders coffee.",
+          "note": "Pedir changes e to i, rather than to ie.",
+          "ex": "Ella pide café.",
+          "exEn": "She orders coffee.",
+          "blank": "pide",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.5",
+          "fr": "Mis hijos duermen aquí.",
+          "en": "My children sleep here.",
+          "note": "Dormir has the stressed stem duerm-.",
+          "ex": "Mis hijos duermen aquí.",
+          "exEn": "My children sleep here.",
+          "blank": "duermen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.6",
+          "fr": "Cierro la ventana.",
+          "en": "I close the window.",
+          "note": "Cerrar has e to ie before the ending.",
+          "ex": "Cierro la ventana.",
+          "exEn": "I close the window.",
+          "blank": "Cierro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.7",
+          "fr": "Volvemos mañana.",
+          "en": "We're coming back tomorrow.",
+          "note": "The nosotros form of volver keeps o.",
+          "ex": "Volvemos mañana.",
+          "exEn": "We're coming back tomorrow.",
+          "blank": "Volvemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.8",
+          "fr": "¿Cuánto cuesta esto?",
+          "en": "How much does this cost?",
+          "note": "Costar has o to ue when the stem is stressed.",
+          "ex": "¿Cuánto cuesta esto?",
+          "exEn": "How much does this cost?",
+          "blank": "cuesta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.9",
+          "fr": "Prefiero esta mesa.",
+          "en": "I prefer this table.",
+          "note": "Preferir changes its second e to ie in this form.",
+          "ex": "Prefiero esta mesa.",
+          "exEn": "I prefer this table.",
+          "blank": "Prefiero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "stem-changing-verbs.10",
+          "fr": "Pedimos dos platos.",
+          "en": "We order two dishes.",
+          "note": "The nosotros form of pedir keeps e in the stem.",
+          "ex": "Pedimos dos platos.",
+          "exEn": "We order two dishes.",
+          "blank": "Pedimos",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "irregular-yo-forms",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Several common verbs have a special first-person singular present. Learn the pair: poner gives pongo, salir gives salgo, and hacer gives hago. The form for someone else can be regular even when the yo form is not.",
+        "examples": [
+          {
+            "fr": "Hago la comida.",
+            "en": "I make the meal.",
+            "note": "The first-person form of hacer is hago."
+          },
+          {
+            "fr": "Pongo la mesa.",
+            "en": "I set the table.",
+            "note": "Poner gains g in pongo."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ella pone la mesa.",
+            "en": "She sets the table.",
+            "note": "Pone has no g; compare yo pongo."
+          }
+        ],
+        "commonMistake": "Do not build the yo form by guessing from the infinitive. For saber it is sé, with an accent."
+      },
+      "probes": [
+        {
+          "id": "irregular-yo-forms.p1",
+          "fr": "Yo ___ el libro aquí. (poner)",
+          "en": "pongo",
+          "ex": "Yo pongo el libro aquí.",
+          "exEn": "I put the book here.",
+          "options": [
+            "pone",
+            "ponen",
+            "ponemos"
+          ]
+        },
+        {
+          "id": "irregular-yo-forms.p2",
+          "fr": "Yo ___ temprano. (salir)",
+          "en": "salgo",
+          "ex": "Yo salgo temprano.",
+          "exEn": "I leave early.",
+          "options": [
+            "sale",
+            "salimos",
+            "salen"
+          ]
+        },
+        {
+          "id": "irregular-yo-forms.p3",
+          "fr": "Yo no ___ su nombre. (saber)",
+          "en": "sé",
+          "ex": "Yo no sé su nombre.",
+          "exEn": "I don't know their name.",
+          "options": [
+            "sabe",
+            "sabemos",
+            "saben"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "irregular-yo-forms.1",
+          "fr": "Hago la comida.",
+          "en": "I make the meal.",
+          "note": "The first-person form of hacer is hago.",
+          "ex": "Hago la comida.",
+          "exEn": "I make the meal.",
+          "blank": "Hago",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.2",
+          "fr": "Pongo la mesa.",
+          "en": "I set the table.",
+          "note": "Poner gains g in pongo.",
+          "ex": "Pongo la mesa.",
+          "exEn": "I set the table.",
+          "blank": "Pongo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.3",
+          "fr": "Ella pone la mesa.",
+          "en": "She sets the table.",
+          "note": "Pone has no g; compare yo pongo.",
+          "ex": "Ella pone la mesa.",
+          "exEn": "She sets the table.",
+          "blank": "pone",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.4",
+          "fr": "Salgo a las ocho.",
+          "en": "I leave at eight.",
+          "note": "Use salgo for salir in the first person.",
+          "ex": "Salgo a las ocho.",
+          "exEn": "I leave at eight.",
+          "blank": "Salgo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.5",
+          "fr": "Traigo el pan.",
+          "en": "I bring the bread.",
+          "note": "Traer has the yo form traigo.",
+          "ex": "Traigo el pan.",
+          "exEn": "I bring the bread.",
+          "blank": "Traigo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.6",
+          "fr": "Oigo música.",
+          "en": "I hear music.",
+          "note": "Oír becomes oigo for yo.",
+          "ex": "Oigo música.",
+          "exEn": "I hear music.",
+          "blank": "Oigo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.7",
+          "fr": "Digo mi nombre.",
+          "en": "I say my name.",
+          "note": "Decir has digo in the first person.",
+          "ex": "Digo mi nombre.",
+          "exEn": "I say my name.",
+          "blank": "Digo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.8",
+          "fr": "Conozco a Luis.",
+          "en": "I know Luis.",
+          "note": "Conocer changes to conozco before the yo ending.",
+          "ex": "Conozco a Luis.",
+          "exEn": "I know Luis.",
+          "blank": "Conozco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.9",
+          "fr": "No sé la respuesta.",
+          "en": "I don't know the answer.",
+          "note": "Sé is the first-person form of saber.",
+          "ex": "No sé la respuesta.",
+          "exEn": "I don't know the answer.",
+          "blank": "sé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "irregular-yo-forms.10",
+          "fr": "Veo el mar.",
+          "en": "I see the sea.",
+          "note": "Ver has veo rather than vo.",
+          "ex": "Veo el mar.",
+          "exEn": "I see the sea.",
+          "blank": "Veo",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "querer-poder-infinitive",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Querer, poder and necesitar can introduce another action. Conjugate the first verb for the person, then leave the action in its infinitive form. Quiero leer means I want to read. No linking a or de is needed.",
+        "examples": [
+          {
+            "fr": "Quiero salir.",
+            "en": "I want to go out.",
+            "note": "After quiero, keep salir in the infinitive."
+          },
+          {
+            "fr": "Podemos entrar.",
+            "en": "We can go in.",
+            "note": "Podemos carries the subject marking."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sé nadar.",
+            "en": "I know how to swim.",
+            "note": "Saber with an infinitive expresses a learned skill."
+          }
+        ],
+        "commonMistake": "In quiero comer, the second verb stays comer even though the same person does both actions."
+      },
+      "probes": [
+        {
+          "id": "querer-poder-infinitive.p1",
+          "fr": "Quiero ___ ahora. (to eat)",
+          "en": "comer",
+          "ex": "Quiero comer ahora.",
+          "exEn": "I want to eat now.",
+          "options": [
+            "como",
+            "comes",
+            "comemos"
+          ]
+        },
+        {
+          "id": "querer-poder-infinitive.p2",
+          "fr": "Nosotros ___ salir. (can)",
+          "en": "podemos",
+          "ex": "Nosotros podemos salir.",
+          "exEn": "We can go out.",
+          "options": [
+            "puedo",
+            "puede",
+            "puedes"
+          ]
+        },
+        {
+          "id": "querer-poder-infinitive.p3",
+          "fr": "Necesitas ___ más. (to sleep)",
+          "en": "dormir",
+          "ex": "Necesitas dormir más.",
+          "exEn": "You need to sleep more.",
+          "options": [
+            "duermes",
+            "duermo",
+            "duermen"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "querer-poder-infinitive.1",
+          "fr": "Quiero salir.",
+          "en": "I want to go out.",
+          "note": "After quiero, keep salir in the infinitive.",
+          "ex": "Quiero salir.",
+          "exEn": "I want to go out.",
+          "blank": "salir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.2",
+          "fr": "Podemos entrar.",
+          "en": "We can go in.",
+          "note": "Podemos carries the subject marking.",
+          "ex": "Podemos entrar.",
+          "exEn": "We can go in.",
+          "blank": "entrar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.3",
+          "fr": "Sé nadar.",
+          "en": "I know how to swim.",
+          "note": "Saber with an infinitive expresses a learned skill.",
+          "ex": "Sé nadar.",
+          "exEn": "I know how to swim.",
+          "blank": "nadar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.4",
+          "fr": "¿Quieres leer?",
+          "en": "Do you want to read?",
+          "note": "The question changes the intonation, not the infinitive.",
+          "ex": "¿Quieres leer?",
+          "exEn": "Do you want to read?",
+          "blank": "leer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.5",
+          "fr": "Necesito dormir.",
+          "en": "I need to sleep.",
+          "note": "Necesitar takes the action directly.",
+          "ex": "Necesito dormir.",
+          "exEn": "I need to sleep.",
+          "blank": "dormir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.6",
+          "fr": "Puedo esperar aquí.",
+          "en": "I can wait here.",
+          "note": "Poder expresses the possibility of waiting.",
+          "ex": "Puedo esperar aquí.",
+          "exEn": "I can wait here.",
+          "blank": "esperar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.7",
+          "fr": "Prefiero caminar.",
+          "en": "I prefer to walk.",
+          "note": "Preferir also takes a following infinitive.",
+          "ex": "Prefiero caminar.",
+          "exEn": "I prefer to walk.",
+          "blank": "caminar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.8",
+          "fr": "¿Pueden ayudarme?",
+          "en": "Can you all help me?",
+          "note": "The pronoun me can attach to the infinitive.",
+          "ex": "¿Pueden ayudarme?",
+          "exEn": "Can you all help me?",
+          "blank": "ayudarme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.9",
+          "fr": "Queremos cocinar.",
+          "en": "We want to cook.",
+          "note": "Mark the plural subject on queremos.",
+          "ex": "Queremos cocinar.",
+          "exEn": "We want to cook.",
+          "blank": "cocinar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "querer-poder-infinitive.10",
+          "fr": "Ella no puede venir.",
+          "en": "She can't come.",
+          "note": "No goes before the conjugated verb puede.",
+          "ex": "Ella no puede venir.",
+          "exEn": "She can't come.",
+          "blank": "venir",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "ir-a-future",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "To say what someone plans to do, use a present form of ir, then a, then an infinitive. Voy a comer means I'm going to eat. Change voy, vas, va, vamos or van for the person and keep a before the next action.",
+        "examples": [
+          {
+            "fr": "Voy a leer.",
+            "en": "I'm going to read.",
+            "note": "The speaker's plan begins voy a."
+          },
+          {
+            "fr": "¿Vas a comer?",
+            "en": "Are you going to eat?",
+            "note": "Vas matches informal singular you."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vamos al mercado.",
+            "en": "We're going to the market.",
+            "note": "This is movement toward a place, rather than ir a plus an action."
+          }
+        ],
+        "commonMistake": "English going to can sound like one unit; Spanish needs the separate a in vamos a salir."
+      },
+      "probes": [
+        {
+          "id": "ir-a-future.p1",
+          "fr": "Mañana voy ___ trabajar.",
+          "en": "a",
+          "ex": "Mañana voy a trabajar.",
+          "exEn": "Tomorrow I'm going to work.",
+          "options": [
+            "de",
+            "por",
+            "en"
+          ]
+        },
+        {
+          "id": "ir-a-future.p2",
+          "fr": "Mis padres ___ a viajar.",
+          "en": "van",
+          "ex": "Mis padres van a viajar.",
+          "exEn": "My parents are going to travel.",
+          "options": [
+            "voy",
+            "vas",
+            "va"
+          ]
+        },
+        {
+          "id": "ir-a-future.p3",
+          "fr": "Vamos a ___. (to read)",
+          "en": "leer",
+          "ex": "Vamos a leer.",
+          "exEn": "We're going to read.",
+          "options": [
+            "leemos",
+            "leen",
+            "leo"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "ir-a-future.1",
+          "fr": "Voy a leer.",
+          "en": "I'm going to read.",
+          "note": "The speaker's plan begins voy a.",
+          "ex": "Voy a leer.",
+          "exEn": "I'm going to read.",
+          "blank": "a leer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.2",
+          "fr": "¿Vas a comer?",
+          "en": "Are you going to eat?",
+          "note": "Vas matches informal singular you.",
+          "ex": "¿Vas a comer?",
+          "exEn": "Are you going to eat?",
+          "blank": "a comer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.3",
+          "fr": "Vamos al mercado.",
+          "en": "We're going to the market.",
+          "note": "This is movement toward a place, rather than ir a plus an action.",
+          "ex": "Vamos al mercado.",
+          "exEn": "We're going to the market.",
+          "blank": "al mercado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.4",
+          "fr": "Van a llegar tarde.",
+          "en": "They're going to arrive late.",
+          "note": "Van can refer to ellos, ellas or ustedes.",
+          "ex": "Van a llegar tarde.",
+          "exEn": "They're going to arrive late.",
+          "blank": "a llegar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.5",
+          "fr": "Va a llover.",
+          "en": "It's going to rain.",
+          "note": "Use va for an impersonal weather prediction.",
+          "ex": "Va a llover.",
+          "exEn": "It's going to rain.",
+          "blank": "a llover",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.6",
+          "fr": "Mi hija va a estudiar.",
+          "en": "My daughter is going to study.",
+          "note": "Va agrees with one daughter.",
+          "ex": "Mi hija va a estudiar.",
+          "exEn": "My daughter is going to study.",
+          "blank": "va",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.7",
+          "fr": "Vamos a viajar juntos.",
+          "en": "We're going to travel together.",
+          "note": "Vamos already includes the speaker.",
+          "ex": "Vamos a viajar juntos.",
+          "exEn": "We're going to travel together.",
+          "blank": "a viajar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.8",
+          "fr": "No voy a comprar nada.",
+          "en": "I'm not going to buy anything.",
+          "note": "Negation goes before voy.",
+          "ex": "No voy a comprar nada.",
+          "exEn": "I'm not going to buy anything.",
+          "blank": "voy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.9",
+          "fr": "¿Qué vas a hacer?",
+          "en": "What are you going to do?",
+          "note": "The question keeps hacer in the infinitive.",
+          "ex": "¿Qué vas a hacer?",
+          "exEn": "What are you going to do?",
+          "blank": "hacer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ir-a-future.10",
+          "fr": "¿Van a salir hoy?",
+          "en": "Are you all going out today?",
+          "note": "Addressing a group in Latin America uses van.",
+          "ex": "¿Van a salir hoy?",
+          "exEn": "Are you all going out today?",
+          "blank": "salir",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "estar-gerund-progressive",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "To focus on an action in progress, use a form of estar followed by a gerund. Hablar gives hablando and comer gives comiendo. The gerund stays the same for one person or several; change estar to agree with the subject.",
+        "examples": [
+          {
+            "fr": "Estoy leyendo.",
+            "en": "I'm reading.",
+            "note": "Leer has the gerund leyendo."
+          },
+          {
+            "fr": "Están comiendo.",
+            "en": "They're eating.",
+            "note": "Comer changes -er to -iendo for the gerund."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hablo español.",
+            "en": "I speak Spanish.",
+            "note": "This simple present can describe an ability or habit."
+          }
+        ],
+        "commonMistake": "Use voy a trabajar for a future plan. Estoy trabajando draws attention to work already in progress."
+      },
+      "probes": [
+        {
+          "id": "estar-gerund-progressive.p1",
+          "fr": "Ahora ella ___ cocinando.",
+          "en": "está",
+          "ex": "Ahora ella está cocinando.",
+          "exEn": "She's cooking now.",
+          "options": [
+            "están",
+            "estoy",
+            "estamos"
+          ]
+        },
+        {
+          "id": "estar-gerund-progressive.p2",
+          "fr": "Estoy ___. (leer)",
+          "en": "leyendo",
+          "ex": "Estoy leyendo el mensaje.",
+          "exEn": "I'm reading the message.",
+          "options": [
+            "leer",
+            "leo",
+            "leí"
+          ]
+        },
+        {
+          "id": "estar-gerund-progressive.p3",
+          "fr": "Los dos están ___. (dormir)",
+          "en": "durmiendo",
+          "ex": "Los dos están durmiendo.",
+          "exEn": "Both of them are sleeping.",
+          "options": [
+            "duermen",
+            "dormir",
+            "dormimos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "estar-gerund-progressive.1",
+          "fr": "Estoy leyendo.",
+          "en": "I'm reading.",
+          "note": "Leer has the gerund leyendo.",
+          "ex": "Estoy leyendo.",
+          "exEn": "I'm reading.",
+          "blank": "leyendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.2",
+          "fr": "Están comiendo.",
+          "en": "They're eating.",
+          "note": "Comer changes -er to -iendo for the gerund.",
+          "ex": "Están comiendo.",
+          "exEn": "They're eating.",
+          "blank": "comiendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.3",
+          "fr": "Hablo español.",
+          "en": "I speak Spanish.",
+          "note": "This simple present can describe an ability or habit.",
+          "ex": "Hablo español.",
+          "exEn": "I speak Spanish.",
+          "blank": "Hablo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.4",
+          "fr": "¿Estás trabajando?",
+          "en": "Are you working?",
+          "note": "Trabajar forms trabajando.",
+          "ex": "¿Estás trabajando?",
+          "exEn": "Are you working?",
+          "blank": "trabajando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.5",
+          "fr": "Estamos esperando.",
+          "en": "We're waiting.",
+          "note": "Estar agrees with we. Esperando stays the same.",
+          "ex": "Estamos esperando.",
+          "exEn": "We're waiting.",
+          "blank": "esperando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.6",
+          "fr": "La niña está durmiendo.",
+          "en": "The girl is sleeping.",
+          "note": "Dormir changes o to u in its gerund.",
+          "ex": "La niña está durmiendo.",
+          "exEn": "The girl is sleeping.",
+          "blank": "durmiendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.7",
+          "fr": "Los niños están jugando.",
+          "en": "The children are playing.",
+          "note": "Jugar forms jugando without the present-tense ue.",
+          "ex": "Los niños están jugando.",
+          "exEn": "The children are playing.",
+          "blank": "jugando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.8",
+          "fr": "Sigo aquí y estoy escuchando.",
+          "en": "I'm still here and I'm listening.",
+          "note": "Use the gerund to describe the listening in progress.",
+          "ex": "Sigo aquí y estoy escuchando.",
+          "exEn": "I'm still here and I'm listening.",
+          "blank": "escuchando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.9",
+          "fr": "Está escribiendo un mensaje.",
+          "en": "She's writing a message.",
+          "note": "Escribir forms escribiendo.",
+          "ex": "Está escribiendo un mensaje.",
+          "exEn": "She's writing a message.",
+          "blank": "escribiendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-gerund-progressive.10",
+          "fr": "Mi amigo está pidiendo café.",
+          "en": "My friend is ordering coffee.",
+          "note": "Pedir has pidiendo with i.",
+          "ex": "Mi amigo está pidiendo café.",
+          "exEn": "My friend is ordering coffee.",
+          "blank": "pidiendo",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "gustar-type-verbs",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "With gustar, the thing someone likes determines the verb. Use me gusta with one thing or an activity, and me gustan with plural things. Me, te, le, nos and les show the person having the feeling.",
+        "examples": [
+          {
+            "fr": "Me gusta el té.",
+            "en": "I like tea.",
+            "note": "Té is singular."
+          },
+          {
+            "fr": "Me gustan las peras.",
+            "en": "I like pears.",
+            "note": "Peras is plural, so use gustan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nos gusta bailar.",
+            "en": "We like dancing.",
+            "note": "The activity bailar takes singular gusta even with nos."
+          }
+        ],
+        "commonMistake": "Do not match gusta to the number of people who like something. A mis padres les gusta el cine still has singular gusta."
+      },
+      "probes": [
+        {
+          "id": "gustar-type-verbs.p1",
+          "fr": "Me ___ estos libros.",
+          "en": "gustan",
+          "ex": "Me gustan estos libros.",
+          "exEn": "I like these books.",
+          "options": [
+            "gusta",
+            "gusto",
+            "gustas"
+          ]
+        },
+        {
+          "id": "gustar-type-verbs.p2",
+          "fr": "Nos ___ viajar.",
+          "en": "gusta",
+          "ex": "Nos gusta viajar.",
+          "exEn": "We like traveling.",
+          "options": [
+            "gustan",
+            "gustamos",
+            "gustas"
+          ]
+        },
+        {
+          "id": "gustar-type-verbs.p3",
+          "fr": "A Ana ___ gusta el café.",
+          "en": "le",
+          "ex": "A Ana le gusta el café.",
+          "exEn": "Ana likes coffee.",
+          "options": [
+            "les",
+            "nos",
+            "te"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "gustar-type-verbs.1",
+          "fr": "Me gusta el té.",
+          "en": "I like tea.",
+          "note": "Té is singular.",
+          "ex": "Me gusta el té.",
+          "exEn": "I like tea.",
+          "blank": "gusta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.2",
+          "fr": "Me gustan las peras.",
+          "en": "I like pears.",
+          "note": "Peras is plural, so use gustan.",
+          "ex": "Me gustan las peras.",
+          "exEn": "I like pears.",
+          "blank": "gustan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.3",
+          "fr": "Nos gusta bailar.",
+          "en": "We like dancing.",
+          "note": "The activity bailar takes singular gusta even with nos.",
+          "ex": "Nos gusta bailar.",
+          "exEn": "We like dancing.",
+          "blank": "gusta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.4",
+          "fr": "¿Te gusta este libro?",
+          "en": "Do you like this book?",
+          "note": "Te refers to the listener addressed as tú.",
+          "ex": "¿Te gusta este libro?",
+          "exEn": "Do you like this book?",
+          "blank": "Te",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.5",
+          "fr": "A Luis le gusta nadar.",
+          "en": "Luis likes swimming.",
+          "note": "Le identifies the person who enjoys the activity.",
+          "ex": "A Luis le gusta nadar.",
+          "exEn": "Luis likes swimming.",
+          "blank": "le",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.6",
+          "fr": "Les gustan los parques.",
+          "en": "They like parks.",
+          "note": "Parques controls the plural verb.",
+          "ex": "Les gustan los parques.",
+          "exEn": "They like parks.",
+          "blank": "gustan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.7",
+          "fr": "A mí me encanta el mar.",
+          "en": "I love the sea.",
+          "note": "Even with a mí, keep the pronoun me.",
+          "ex": "A mí me encanta el mar.",
+          "exEn": "I love the sea.",
+          "blank": "me",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.8",
+          "fr": "Nos encantan estas flores.",
+          "en": "We love these flowers.",
+          "note": "Encantar follows the same pattern as gustar.",
+          "ex": "Nos encantan estas flores.",
+          "exEn": "We love these flowers.",
+          "blank": "encantan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.9",
+          "fr": "Me interesa la música.",
+          "en": "I'm interested in music.",
+          "note": "Música is the singular subject of interesa.",
+          "ex": "Me interesa la música.",
+          "exEn": "I'm interested in music.",
+          "blank": "interesa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "gustar-type-verbs.10",
+          "fr": "¿Le gustan estos zapatos?",
+          "en": "Do you like these shoes? (formal)",
+          "note": "Le addresses usted here; zapatos makes the verb plural.",
+          "ex": "¿Le gustan estos zapatos?",
+          "exEn": "Do you like these shoes? (formal)",
+          "blank": "gustan",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "negation-no",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Put no directly before the conjugated verb to make a statement negative. With a short pronoun such as me, the pronoun stays next to its verb: no me gusta. A negative question can still ask for confirmation.",
+        "examples": [
+          {
+            "fr": "No trabajo aquí.",
+            "en": "I don't work here.",
+            "note": "No appears before trabajo."
+          },
+          {
+            "fr": "No me gusta el arroz.",
+            "en": "I don't like rice.",
+            "note": "No comes before the pronoun me and the verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Trabajo los martes.",
+            "en": "I work on Tuesdays.",
+            "note": "Without no, the statement is affirmative."
+          }
+        ],
+        "commonMistake": "English uses do not or does not. Spanish needs no extra verb in No trabajo aquí."
+      },
+      "probes": [
+        {
+          "id": "negation-no.p1",
+          "fr": "Ella ___ vive aquí. (does not live)",
+          "en": "no",
+          "ex": "Ella no vive aquí.",
+          "exEn": "She doesn't live here.",
+          "options": [
+            "muy",
+            "más",
+            "ya"
+          ]
+        },
+        {
+          "id": "negation-no.p2",
+          "fr": "Which sentence means I don't like it?",
+          "en": "No me gusta.",
+          "ex": "No me gusta.",
+          "exEn": "I don't like it.",
+          "options": [
+            "Me gusta.",
+            "Le gusta.",
+            "Nos gusta."
+          ]
+        },
+        {
+          "id": "negation-no.p3",
+          "fr": "No ___ el nombre. (I don't know the name)",
+          "en": "sé",
+          "ex": "No sé el nombre.",
+          "exEn": "I don't know the name.",
+          "options": [
+            "sabe",
+            "saben",
+            "sabemos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "negation-no.1",
+          "fr": "No trabajo aquí.",
+          "en": "I don't work here.",
+          "note": "No appears before trabajo.",
+          "ex": "No trabajo aquí.",
+          "exEn": "I don't work here.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.2",
+          "fr": "No me gusta el arroz.",
+          "en": "I don't like rice.",
+          "note": "No comes before the pronoun me and the verb.",
+          "ex": "No me gusta el arroz.",
+          "exEn": "I don't like rice.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.3",
+          "fr": "Trabajo los martes.",
+          "en": "I work on Tuesdays.",
+          "note": "Without no, the statement is affirmative.",
+          "ex": "Trabajo los martes.",
+          "exEn": "I work on Tuesdays.",
+          "blank": "Trabajo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.4",
+          "fr": "Ella no come carne.",
+          "en": "She doesn't eat meat.",
+          "note": "Put no after the subject and before come.",
+          "ex": "Ella no come carne.",
+          "exEn": "She doesn't eat meat.",
+          "blank": "no",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.5",
+          "fr": "Hoy no puedo salir.",
+          "en": "I can't go out today.",
+          "note": "No goes before the conjugated modal puedo.",
+          "ex": "Hoy no puedo salir.",
+          "exEn": "I can't go out today.",
+          "blank": "no",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.6",
+          "fr": "No tenemos tiempo.",
+          "en": "We don't have time.",
+          "note": "The same no works with a plural subject.",
+          "ex": "No tenemos tiempo.",
+          "exEn": "We don't have time.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.7",
+          "fr": "No es mi libro.",
+          "en": "It isn't my book.",
+          "note": "Negate ser by putting no before es.",
+          "ex": "No es mi libro.",
+          "exEn": "It isn't my book.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.8",
+          "fr": "¿No viene Ana?",
+          "en": "Isn't Ana coming?",
+          "note": "Questions can also contain no before the verb.",
+          "ex": "¿No viene Ana?",
+          "exEn": "Isn't Ana coming?",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.9",
+          "fr": "No lo sé.",
+          "en": "I don't know.",
+          "note": "No comes before lo sé.",
+          "ex": "No lo sé.",
+          "exEn": "I don't know.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negation-no.10",
+          "fr": "No quiero más.",
+          "en": "I don't want any more.",
+          "note": "Quiero stays in the first-person form.",
+          "ex": "No quiero más.",
+          "exEn": "I don't want any more.",
+          "blank": "No",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "question-words",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use qué for what, quién for who, dónde for where, cuándo for when and cómo for how. The written accent on these words marks a question, even when it is a question inside a statement.",
+        "examples": [
+          {
+            "fr": "¿Dónde vives?",
+            "en": "Where do you live?",
+            "note": "Dónde asks about a place."
+          },
+          {
+            "fr": "¿Cuándo llegas?",
+            "en": "When do you arrive?",
+            "note": "Cuándo asks about a time."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Cómo estás?",
+            "en": "How are you?",
+            "note": "Cómo asks about someone's state here."
+          }
+        ],
+        "commonMistake": "Cómo estás asks how someone is. Dónde estás asks where they are. The verb alone does not decide the question word."
+      },
+      "probes": [
+        {
+          "id": "question-words.p1",
+          "fr": "¿___ está mi bolso? (where)",
+          "en": "Dónde",
+          "ex": "¿Dónde está mi bolso?",
+          "exEn": "Where is my bag?",
+          "options": [
+            "Cuándo",
+            "Quién",
+            "Cómo"
+          ]
+        },
+        {
+          "id": "question-words.p2",
+          "fr": "¿___ es ella? (who)",
+          "en": "Quién",
+          "ex": "¿Quién es ella?",
+          "exEn": "Who is she?",
+          "options": [
+            "Qué",
+            "Cuándo",
+            "Cuánto"
+          ]
+        },
+        {
+          "id": "question-words.p3",
+          "fr": "¿___ cuesta el libro? (how much)",
+          "en": "Cuánto",
+          "ex": "¿Cuánto cuesta el libro?",
+          "exEn": "How much does the book cost?",
+          "options": [
+            "Quién",
+            "Dónde",
+            "Por qué"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "question-words.1",
+          "fr": "¿Dónde vives?",
+          "en": "Where do you live?",
+          "note": "Dónde asks about a place.",
+          "ex": "¿Dónde vives?",
+          "exEn": "Where do you live?",
+          "blank": "Dónde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.2",
+          "fr": "¿Cuándo llegas?",
+          "en": "When do you arrive?",
+          "note": "Cuándo asks about a time.",
+          "ex": "¿Cuándo llegas?",
+          "exEn": "When do you arrive?",
+          "blank": "Cuándo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.3",
+          "fr": "¿Cómo estás?",
+          "en": "How are you?",
+          "note": "Cómo asks about someone's state here.",
+          "ex": "¿Cómo estás?",
+          "exEn": "How are you?",
+          "blank": "Cómo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.4",
+          "fr": "¿Quién viene?",
+          "en": "Who's coming?",
+          "note": "Quién asks about a person.",
+          "ex": "¿Quién viene?",
+          "exEn": "Who's coming?",
+          "blank": "Quién",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.5",
+          "fr": "¿Qué quieres?",
+          "en": "What do you want?",
+          "note": "Qué asks for information about a thing or choice.",
+          "ex": "¿Qué quieres?",
+          "exEn": "What do you want?",
+          "blank": "Qué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.6",
+          "fr": "¿Por qué estudias?",
+          "en": "Why do you study?",
+          "note": "Write the question phrase por qué as two words.",
+          "ex": "¿Por qué estudias?",
+          "exEn": "Why do you study?",
+          "blank": "Por qué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.7",
+          "fr": "¿Cuántas sillas hay?",
+          "en": "How many chairs are there?",
+          "note": "Cuántas agrees with feminine plural sillas.",
+          "ex": "¿Cuántas sillas hay?",
+          "exEn": "How many chairs are there?",
+          "blank": "Cuántas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.8",
+          "fr": "¿Cuánto cuesta?",
+          "en": "How much does it cost?",
+          "note": "Use cuánto for the unknown amount.",
+          "ex": "¿Cuánto cuesta?",
+          "exEn": "How much does it cost?",
+          "blank": "Cuánto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.9",
+          "fr": "¿Adónde vamos?",
+          "en": "Where are we going?",
+          "note": "Adónde asks about a destination.",
+          "ex": "¿Adónde vamos?",
+          "exEn": "Where are we going?",
+          "blank": "Adónde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.10",
+          "fr": "¿De quién es esto?",
+          "en": "Whose is this?",
+          "note": "De quién asks who something belongs to.",
+          "ex": "¿De quién es esto?",
+          "exEn": "Whose is this?",
+          "blank": "quién",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "adjective-agreement",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A descriptive adjective normally agrees with its noun. Rojo changes to roja, rojos or rojas. Some adjectives, such as grande, have one singular form for either gender, but still change for the plural.",
+        "examples": [
+          {
+            "fr": "La mesa es roja.",
+            "en": "The table is red.",
+            "note": "Roja matches the feminine singular mesa."
+          },
+          {
+            "fr": "Los libros son rojos.",
+            "en": "The books are red.",
+            "note": "Rojos matches masculine plural libros."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La casa es grande.",
+            "en": "The house is big.",
+            "note": "Grande has the same singular form with either gender."
+          }
+        ],
+        "commonMistake": "An adjective describing two feminine nouns takes a feminine plural ending when the adjective has distinct gender forms."
+      },
+      "probes": [
+        {
+          "id": "adjective-agreement.p1",
+          "fr": "Las puertas son ___. (red)",
+          "en": "rojas",
+          "ex": "Las puertas son rojas.",
+          "exEn": "The doors are red.",
+          "options": [
+            "rojo",
+            "roja",
+            "rojos"
+          ]
+        },
+        {
+          "id": "adjective-agreement.p2",
+          "fr": "Los vasos son ___. (small)",
+          "en": "pequeños",
+          "ex": "Los vasos son pequeños.",
+          "exEn": "The glasses are small.",
+          "options": [
+            "pequeña",
+            "pequeño",
+            "pequeñas"
+          ]
+        },
+        {
+          "id": "adjective-agreement.p3",
+          "fr": "La ciudad es ___. (big)",
+          "en": "grande",
+          "ex": "La ciudad es grande.",
+          "exEn": "The city is big.",
+          "options": [
+            "grandes",
+            "pequeños",
+            "rojos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "adjective-agreement.1",
+          "fr": "La mesa es roja.",
+          "en": "The table is red.",
+          "note": "Roja matches the feminine singular mesa.",
+          "ex": "La mesa es roja.",
+          "exEn": "The table is red.",
+          "blank": "roja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.2",
+          "fr": "Los libros son rojos.",
+          "en": "The books are red.",
+          "note": "Rojos matches masculine plural libros.",
+          "ex": "Los libros son rojos.",
+          "exEn": "The books are red.",
+          "blank": "rojos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.3",
+          "fr": "La casa es grande.",
+          "en": "The house is big.",
+          "note": "Grande has the same singular form with either gender.",
+          "ex": "La casa es grande.",
+          "exEn": "The house is big.",
+          "blank": "grande",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.4",
+          "fr": "Los cuartos son grandes.",
+          "en": "The rooms are big.",
+          "note": "Grande still changes to grandes for plural nouns.",
+          "ex": "Los cuartos son grandes.",
+          "exEn": "The rooms are big.",
+          "blank": "grandes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.5",
+          "fr": "Las sillas son pequeñas.",
+          "en": "The chairs are small.",
+          "note": "The adjective matches plural feminine sillas.",
+          "ex": "Las sillas son pequeñas.",
+          "exEn": "The chairs are small.",
+          "blank": "pequeñas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.6",
+          "fr": "El vestido es nuevo.",
+          "en": "The dress is new.",
+          "note": "Vestido is grammatically masculine.",
+          "ex": "El vestido es nuevo.",
+          "exEn": "The dress is new.",
+          "blank": "nuevo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.7",
+          "fr": "La falda es nueva.",
+          "en": "The skirt is new.",
+          "note": "Falda takes the feminine adjective.",
+          "ex": "La falda es nueva.",
+          "exEn": "The skirt is new.",
+          "blank": "nueva",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.8",
+          "fr": "Mis amigas están contentas.",
+          "en": "My female friends are happy.",
+          "note": "Use feminine plural for these friends.",
+          "ex": "Mis amigas están contentas.",
+          "exEn": "My female friends are happy.",
+          "blank": "contentas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.9",
+          "fr": "Los zapatos son negros.",
+          "en": "The shoes are black.",
+          "note": "The number and gender both match zapatos.",
+          "ex": "Los zapatos son negros.",
+          "exEn": "The shoes are black.",
+          "blank": "negros",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement.10",
+          "fr": "Las paredes son blancas.",
+          "en": "The walls are white.",
+          "note": "Although pared ends in a consonant, it is feminine.",
+          "ex": "Las paredes son blancas.",
+          "exEn": "The walls are white.",
+          "blank": "blancas",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "possessive-adjectives",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Before a noun, use mi, tu or su for one thing and mis, tus or sus for several. Nuestro and nuestra also agree in gender and can become nuestros or nuestras. These endings describe what is owned.",
+        "examples": [
+          {
+            "fr": "Mi hermana vive aquí.",
+            "en": "My sister lives here.",
+            "note": "Use mi with one sister."
+          },
+          {
+            "fr": "Mis hermanas viven aquí.",
+            "en": "My sisters live here.",
+            "note": "The plural ending matches hermanas."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nuestra familia vive aquí.",
+            "en": "Our family lives here.",
+            "note": "Nuestra agrees with feminine singular familia."
+          }
+        ],
+        "commonMistake": "Two people can share one house: su casa. One person can own two houses: sus casas. Count the houses, not the owners."
+      },
+      "probes": [
+        {
+          "id": "possessive-adjectives.p1",
+          "fr": "Yo tengo dos llaves. Son ___ llaves.",
+          "en": "mis",
+          "ex": "Son mis llaves.",
+          "exEn": "They're my keys.",
+          "options": [
+            "mi",
+            "tu",
+            "su"
+          ]
+        },
+        {
+          "id": "possessive-adjectives.p2",
+          "fr": "Tenemos una casa. Es ___ casa.",
+          "en": "nuestra",
+          "ex": "Es nuestra casa.",
+          "exEn": "It's our house.",
+          "options": [
+            "nuestro",
+            "nuestros",
+            "nuestras"
+          ]
+        },
+        {
+          "id": "possessive-adjectives.p3",
+          "fr": "Tú tienes un libro. Es ___ libro.",
+          "en": "tu",
+          "ex": "Es tu libro.",
+          "exEn": "It's your book.",
+          "options": [
+            "tú",
+            "tus",
+            "mis"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "possessive-adjectives.1",
+          "fr": "Mi hermana vive aquí.",
+          "en": "My sister lives here.",
+          "note": "Use mi with one sister.",
+          "ex": "Mi hermana vive aquí.",
+          "exEn": "My sister lives here.",
+          "blank": "Mi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.2",
+          "fr": "Mis hermanas viven aquí.",
+          "en": "My sisters live here.",
+          "note": "The plural ending matches hermanas.",
+          "ex": "Mis hermanas viven aquí.",
+          "exEn": "My sisters live here.",
+          "blank": "Mis",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.3",
+          "fr": "Nuestra familia vive aquí.",
+          "en": "Our family lives here.",
+          "note": "Nuestra agrees with feminine singular familia.",
+          "ex": "Nuestra familia vive aquí.",
+          "exEn": "Our family lives here.",
+          "blank": "Nuestra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.4",
+          "fr": "¿Dónde está tu bolsa?",
+          "en": "Where is your bag?",
+          "note": "Possessive tu has no written accent.",
+          "ex": "¿Dónde está tu bolsa?",
+          "exEn": "Where is your bag?",
+          "blank": "tu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.5",
+          "fr": "Tus llaves están aquí.",
+          "en": "Your keys are here.",
+          "note": "Tus agrees with plural llaves.",
+          "ex": "Tus llaves están aquí.",
+          "exEn": "Your keys are here.",
+          "blank": "Tus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.6",
+          "fr": "Su padre trabaja hoy.",
+          "en": "Her father works today.",
+          "note": "Su can refer to her when context makes the owner clear.",
+          "ex": "Su padre trabaja hoy.",
+          "exEn": "Her father works today.",
+          "blank": "Su",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.7",
+          "fr": "Sus hijos van juntos.",
+          "en": "Their children go together.",
+          "note": "Sus is plural because hijos is plural.",
+          "ex": "Sus hijos van juntos.",
+          "exEn": "Their children go together.",
+          "blank": "Sus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.8",
+          "fr": "Nuestro amigo está aquí.",
+          "en": "Our friend is here.",
+          "note": "Amigo takes masculine singular nuestro.",
+          "ex": "Nuestro amigo está aquí.",
+          "exEn": "Our friend is here.",
+          "blank": "Nuestro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.9",
+          "fr": "Nuestras tías vienen hoy.",
+          "en": "Our aunts are coming today.",
+          "note": "Tías is feminine and plural.",
+          "ex": "Nuestras tías vienen hoy.",
+          "exEn": "Our aunts are coming today.",
+          "blank": "Nuestras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessive-adjectives.10",
+          "fr": "Nuestros libros están allí.",
+          "en": "Our books are over there.",
+          "note": "Libros is masculine and plural.",
+          "ex": "Nuestros libros están allí.",
+          "exEn": "Our books are over there.",
+          "blank": "Nuestros",
+          "alts": [],
+          "testable": true
+        }
+      ]
     }
   ]
 }

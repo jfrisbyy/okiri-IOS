@@ -1,0 +1,1816 @@
+{
+  "version": 2,
+  "language": "it",
+  "skills": [
+    {
+      "id": "noun-gender-o-a-e",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn each noun together with its article. Nouns ending in -o are often masculine and nouns ending in -a are often feminine. An ending in -e can go with either gender. Look at the article or an agreeing adjective for evidence.",
+        "examples": [
+          {
+            "fr": "Il libro è sul tavolo.",
+            "en": "The book is on the table.",
+            "note": "Libro is a masculine singular noun."
+          },
+          {
+            "fr": "La casa è piccola.",
+            "en": "The house is small.",
+            "note": "Both la and piccola show the gender of casa."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La chiave è qui.",
+            "en": "The key is here.",
+            "note": "Chiave ends in -e but takes the feminine article."
+          }
+        ],
+        "commonMistake": "Avoid guessing the gender of a noun ending in -e. Learn la notte and il ponte as pairs."
+      },
+      "items": [
+        {
+          "id": "noun-gender-o-a-e.1",
+          "fr": "Il libro è sul tavolo.",
+          "en": "The book is on the table.",
+          "note": "Libro is a masculine singular noun.",
+          "ex": "Il libro è sul tavolo.",
+          "exEn": "The book is on the table.",
+          "blank": "Il libro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.2",
+          "fr": "La casa è piccola.",
+          "en": "The house is small.",
+          "note": "Both la and piccola show the gender of casa.",
+          "ex": "La casa è piccola.",
+          "exEn": "The house is small.",
+          "blank": "La casa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.3",
+          "fr": "La chiave è qui.",
+          "en": "The key is here.",
+          "note": "Chiave ends in -e but takes the feminine article.",
+          "ex": "La chiave è qui.",
+          "exEn": "The key is here.",
+          "blank": "La chiave",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.4",
+          "fr": "Il fiore è giallo.",
+          "en": "The flower is yellow.",
+          "note": "Fiore also ends in -e but takes il.",
+          "ex": "Il fiore è giallo.",
+          "exEn": "The flower is yellow.",
+          "blank": "Il fiore",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.5",
+          "fr": "La strada è lunga.",
+          "en": "The road is long.",
+          "note": "The ending on lunga agrees with strada.",
+          "ex": "La strada è lunga.",
+          "exEn": "The road is long.",
+          "blank": "La strada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.6",
+          "fr": "Il bagno è libero.",
+          "en": "The bathroom is free.",
+          "note": "Bagno takes the masculine article.",
+          "ex": "Il bagno è libero.",
+          "exEn": "The bathroom is free.",
+          "blank": "Il bagno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.7",
+          "fr": "La notte è lunga.",
+          "en": "The night is long.",
+          "note": "The article tells you the gender of notte.",
+          "ex": "La notte è lunga.",
+          "exEn": "The night is long.",
+          "blank": "La notte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.8",
+          "fr": "Il ponte è alto.",
+          "en": "The bridge is high.",
+          "note": "Ponte is masculine even though its ending is -e.",
+          "ex": "Il ponte è alto.",
+          "exEn": "The bridge is high.",
+          "blank": "Il ponte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.9",
+          "fr": "La porta è chiusa.",
+          "en": "The door is closed.",
+          "note": "Porta and chiusa agree in gender.",
+          "ex": "La porta è chiusa.",
+          "exEn": "The door is closed.",
+          "blank": "La porta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender-o-a-e.10",
+          "fr": "Il muro è bianco.",
+          "en": "The wall is white.",
+          "note": "Muro pairs with the masculine bianco.",
+          "ex": "Il muro è bianco.",
+          "exEn": "The wall is white.",
+          "blank": "Il muro",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-gender-o-a-e.p1",
+          "fr": "___ ponte è nuovo.",
+          "en": "Il",
+          "ex": "Il ponte è nuovo.",
+          "exEn": "The bridge is new.",
+          "options": [
+            "La",
+            "Lo",
+            "Le"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "noun-gender-o-a-e.p2",
+          "fr": "___ notte è fredda.",
+          "en": "La",
+          "ex": "La notte è fredda.",
+          "exEn": "The night is cold.",
+          "options": [
+            "Il",
+            "Lo",
+            "Gli"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "noun-gender-o-a-e.p3",
+          "fr": "___ chiave è piccola.",
+          "en": "La",
+          "ex": "La chiave è piccola.",
+          "exEn": "The key is small.",
+          "options": [
+            "Il",
+            "Lo",
+            "I"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "noun-plural-patterns",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Italian usually marks the plural by changing a final vowel. Many masculine nouns in -o take -i, feminine nouns in -a take -e, and nouns in -e take -i. Some nouns, such as città, keep their form. Their article can still mark number.",
+        "examples": [
+          {
+            "fr": "Ci sono due libri.",
+            "en": "There are two books.",
+            "note": "Libro changes its final -o to -i."
+          },
+          {
+            "fr": "Vedo tre case.",
+            "en": "I see three houses.",
+            "note": "Casa changes its final -a to -e."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Le città sono grandi.",
+            "en": "The cities are big.",
+            "note": "Città has the same form in the singular and plural."
+          }
+        ],
+        "commonMistake": "A plural in English often ends in -s. In Italian, change the noun ending and choose a matching article."
+      },
+      "items": [
+        {
+          "id": "noun-plural-patterns.1",
+          "fr": "Ci sono due libri.",
+          "en": "There are two books.",
+          "note": "Libro changes its final -o to -i.",
+          "ex": "Ci sono due libri.",
+          "exEn": "There are two books.",
+          "blank": "libri",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.2",
+          "fr": "Vedo tre case.",
+          "en": "I see three houses.",
+          "note": "Casa changes its final -a to -e.",
+          "ex": "Vedo tre case.",
+          "exEn": "I see three houses.",
+          "blank": "case",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.3",
+          "fr": "Le città sono grandi.",
+          "en": "The cities are big.",
+          "note": "Città has the same form in the singular and plural.",
+          "ex": "Le città sono grandi.",
+          "exEn": "The cities are big.",
+          "blank": "città",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.4",
+          "fr": "Ho due chiavi.",
+          "en": "I have two keys.",
+          "note": "Chiave changes its final -e to -i.",
+          "ex": "Ho due chiavi.",
+          "exEn": "I have two keys.",
+          "blank": "chiavi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.5",
+          "fr": "I treni sono pieni.",
+          "en": "The trains are full.",
+          "note": "The singular is il treno.",
+          "ex": "I treni sono pieni.",
+          "exEn": "The trains are full.",
+          "blank": "treni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.6",
+          "fr": "Le porte sono aperte.",
+          "en": "The doors are open.",
+          "note": "Porte is the plural of porta.",
+          "ex": "Le porte sono aperte.",
+          "exEn": "The doors are open.",
+          "blank": "porte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.7",
+          "fr": "Mi piacciono i fiori.",
+          "en": "I like flowers.",
+          "note": "The last vowel of fiore changes to -i.",
+          "ex": "Mi piacciono i fiori.",
+          "exEn": "I like flowers.",
+          "blank": "fiori",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.8",
+          "fr": "Ho tre penne.",
+          "en": "I have three pens.",
+          "note": "Penna becomes penne after tre.",
+          "ex": "Ho tre penne.",
+          "exEn": "I have three pens.",
+          "blank": "penne",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.9",
+          "fr": "Le amiche sono qui.",
+          "en": "The female friends are here.",
+          "note": "The h in amiche keeps the hard c sound of amica.",
+          "ex": "Le amiche sono qui.",
+          "exEn": "The female friends are here.",
+          "blank": "amiche",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-plural-patterns.10",
+          "fr": "Cerco due posti.",
+          "en": "I'm looking for two seats.",
+          "note": "Posto becomes posti after due.",
+          "ex": "Cerco due posti.",
+          "exEn": "I'm looking for two seats.",
+          "blank": "posti",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-plural-patterns.p1",
+          "fr": "Una finestra, due ___.",
+          "en": "finestre",
+          "ex": "Apro due finestre.",
+          "exEn": "I open two windows.",
+          "options": [
+            "finestra",
+            "finestri",
+            "finestras"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "noun-plural-patterns.p2",
+          "fr": "Un cane, due ___.",
+          "en": "cani",
+          "ex": "Ci sono due cani.",
+          "exEn": "There are two dogs.",
+          "options": [
+            "cane",
+            "canes",
+            "cana"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "noun-plural-patterns.p3",
+          "fr": "Una città, due ___.",
+          "en": "città",
+          "ex": "Visitiamo due città.",
+          "exEn": "We visit two cities.",
+          "options": [
+            "citte",
+            "citti",
+            "cittàs"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "definite-article-forms",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Choose the definite article from the noun's gender and number and the sound directly after the article. Use il before many masculine consonants, lo before z or s plus a consonant, and l’ before a vowel in the singular. The masculine plurals are i and gli; the feminine plural is le.",
+        "examples": [
+          {
+            "fr": "Il cane dorme.",
+            "en": "The dog is sleeping.",
+            "note": "Use il before the single consonant at the start of cane."
+          },
+          {
+            "fr": "Lo zaino è pesante.",
+            "en": "The backpack is heavy.",
+            "note": "Use lo before a masculine singular word starting with z."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il nuovo zaino è qui.",
+            "en": "The new backpack is here.",
+            "note": "Nuovo comes directly after the article, so il is right here."
+          }
+        ],
+        "commonMistake": "Listen to the word immediately after the article. Lo studente becomes il nuovo studente because nuovo starts with a different sound."
+      },
+      "items": [
+        {
+          "id": "definite-article-forms.1",
+          "fr": "Il cane dorme.",
+          "en": "The dog is sleeping.",
+          "note": "Use il before the single consonant at the start of cane.",
+          "ex": "Il cane dorme.",
+          "exEn": "The dog is sleeping.",
+          "blank": "Il",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.2",
+          "fr": "Lo zaino è pesante.",
+          "en": "The backpack is heavy.",
+          "note": "Use lo before a masculine singular word starting with z.",
+          "ex": "Lo zaino è pesante.",
+          "exEn": "The backpack is heavy.",
+          "blank": "Lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.3",
+          "fr": "Il nuovo zaino è qui.",
+          "en": "The new backpack is here.",
+          "note": "Nuovo comes directly after the article, so il is right here.",
+          "ex": "Il nuovo zaino è qui.",
+          "exEn": "The new backpack is here.",
+          "blank": "Il",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.4",
+          "fr": "L’amica di Lia è a casa.",
+          "en": "Lia's friend is at home.",
+          "note": "Elide the feminine singular article before the vowel in amica.",
+          "ex": "L’amica di Lia è a casa.",
+          "exEn": "Lia's friend is at home.",
+          "blank": "L’amica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.5",
+          "fr": "La scuola apre alle otto.",
+          "en": "The school opens at eight.",
+          "note": "Scuola is feminine singular.",
+          "ex": "La scuola apre alle otto.",
+          "exEn": "The school opens at eight.",
+          "blank": "La",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.6",
+          "fr": "I tavoli sono pronti.",
+          "en": "The tables are ready.",
+          "note": "Il tavolo has the plural i tavoli.",
+          "ex": "I tavoli sono pronti.",
+          "exEn": "The tables are ready.",
+          "blank": "I",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.7",
+          "fr": "Gli studenti aspettano fuori.",
+          "en": "The students are waiting outside.",
+          "note": "The plural of lo studente begins with gli.",
+          "ex": "Gli studenti aspettano fuori.",
+          "exEn": "The students are waiting outside.",
+          "blank": "Gli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.8",
+          "fr": "Le amiche entrano insieme.",
+          "en": "The female friends come in together.",
+          "note": "Keep le in full before a plural feminine noun beginning with a vowel.",
+          "ex": "Le amiche entrano insieme.",
+          "exEn": "The female friends come in together.",
+          "blank": "Le",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.9",
+          "fr": "Gli alberi sono alti.",
+          "en": "The trees are tall.",
+          "note": "A masculine plural starting with a vowel takes gli.",
+          "ex": "Gli alberi sono alti.",
+          "exEn": "The trees are tall.",
+          "blank": "Gli",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-article-forms.10",
+          "fr": "Lo specchio è grande.",
+          "en": "The mirror is big.",
+          "note": "Masculine sp- takes lo in the singular.",
+          "ex": "Lo specchio è grande.",
+          "exEn": "The mirror is big.",
+          "blank": "Lo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "definite-article-forms.p1",
+          "fr": "___ zii arrivano domani.",
+          "en": "Gli",
+          "ex": "Gli zii arrivano domani.",
+          "exEn": "The uncles arrive tomorrow.",
+          "options": [
+            "I",
+            "Le",
+            "Lo"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "definite-article-forms.p2",
+          "fr": "___ nuovo studente entra.",
+          "en": "Il",
+          "ex": "Il nuovo studente entra.",
+          "exEn": "The new student comes in.",
+          "options": [
+            "Lo",
+            "La",
+            "Gli"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "definite-article-forms.p3",
+          "fr": "___ isole sono piccole.",
+          "en": "Le",
+          "ex": "Le isole sono piccole.",
+          "exEn": "The islands are small.",
+          "options": [
+            "Gli",
+            "La",
+            "I"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "indefinite-article-forms",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use un with most masculine singular nouns and uno before sounds such as z or s followed by another consonant. Use una for a feminine singular noun and un’ before a feminine vowel. Masculine un before a vowel has no apostrophe.",
+        "examples": [
+          {
+            "fr": "Cerco un posto.",
+            "en": "I'm looking for a seat.",
+            "note": "Posto takes the masculine un."
+          },
+          {
+            "fr": "Porto una borsa.",
+            "en": "I'm carrying a bag.",
+            "note": "Borsa takes the feminine una."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Conosco un’amica di Paolo.",
+            "en": "I know a female friend of Paolo's.",
+            "note": "Un’amica is the shortened feminine form before a vowel."
+          }
+        ],
+        "commonMistake": "Compare un amico and un’amica. The apostrophe belongs to the shortened feminine form una."
+      },
+      "items": [
+        {
+          "id": "indefinite-article-forms.1",
+          "fr": "Cerco un posto.",
+          "en": "I'm looking for a seat.",
+          "note": "Posto takes the masculine un.",
+          "ex": "Cerco un posto.",
+          "exEn": "I'm looking for a seat.",
+          "blank": "un",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.2",
+          "fr": "Porto una borsa.",
+          "en": "I'm carrying a bag.",
+          "note": "Borsa takes the feminine una.",
+          "ex": "Porto una borsa.",
+          "exEn": "I'm carrying a bag.",
+          "blank": "una",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.3",
+          "fr": "Conosco un’amica di Paolo.",
+          "en": "I know a female friend of Paolo's.",
+          "note": "Un’amica is the shortened feminine form before a vowel.",
+          "ex": "Conosco un’amica di Paolo.",
+          "exEn": "I know a female friend of Paolo's.",
+          "blank": "un’amica",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.4",
+          "fr": "Arriva uno studente.",
+          "en": "A student is arriving.",
+          "note": "Use uno before st- in this masculine noun.",
+          "ex": "Arriva uno studente.",
+          "exEn": "A student is arriving.",
+          "blank": "uno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.5",
+          "fr": "Ho un ombrello.",
+          "en": "I have an umbrella.",
+          "note": "Masculine un stays un before the vowel.",
+          "ex": "Ho un ombrello.",
+          "exEn": "I have an umbrella.",
+          "blank": "un",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.6",
+          "fr": "Serve uno zaino.",
+          "en": "A backpack is needed.",
+          "note": "A masculine word beginning with z takes uno.",
+          "ex": "Serve uno zaino.",
+          "exEn": "A backpack is needed.",
+          "blank": "uno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.7",
+          "fr": "Vedo una barca.",
+          "en": "I see a boat.",
+          "note": "A feminine singular word beginning with b takes una.",
+          "ex": "Vedo una barca.",
+          "exEn": "I see a boat.",
+          "blank": "una",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.8",
+          "fr": "È un’isola piccola.",
+          "en": "It's a small island.",
+          "note": "The feminine noun isola begins with a vowel.",
+          "ex": "È un’isola piccola.",
+          "exEn": "It's a small island.",
+          "blank": "un’isola",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.9",
+          "fr": "Aspetto un amico.",
+          "en": "I'm waiting for a male friend.",
+          "note": "There is no apostrophe in un amico.",
+          "ex": "Aspetto un amico.",
+          "exEn": "I'm waiting for a male friend.",
+          "blank": "un",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-article-forms.10",
+          "fr": "Vorrei una mela.",
+          "en": "I'd like an apple.",
+          "note": "Mela is feminine and begins with a consonant.",
+          "ex": "Vorrei una mela.",
+          "exEn": "I'd like an apple.",
+          "blank": "una",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "indefinite-article-forms.p1",
+          "fr": "___ specchio è rotto.",
+          "en": "Uno",
+          "ex": "Uno specchio è rotto.",
+          "exEn": "A mirror is broken.",
+          "options": [
+            "Un",
+            "Una",
+            "Un’"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "indefinite-article-forms.p2",
+          "fr": "Ho ___ idea.",
+          "en": "un’",
+          "ex": "Ho un’idea.",
+          "exEn": "I have an idea.",
+          "options": [
+            "un",
+            "uno",
+            "una"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "indefinite-article-forms.p3",
+          "fr": "È ___ uomo gentile.",
+          "en": "un",
+          "ex": "È un uomo gentile.",
+          "exEn": "He's a kind man.",
+          "options": [
+            "un’",
+            "uno",
+            "una"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "subject-pronoun-dropping",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "The ending of an Italian verb often identifies its subject. In a normal exchange you can leave out io, tu and the other subject pronouns when the listener knows who is acting. Include a pronoun to contrast speakers or clarify the subject.",
+        "examples": [
+          {
+            "fr": "Abito a Roma.",
+            "en": "I live in Rome.",
+            "note": "The ending -o already points to the speaker."
+          },
+          {
+            "fr": "Arrivi domani?",
+            "en": "Are you arriving tomorrow?",
+            "note": "The ending -i signals the person you are addressing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Io resto, tu vai.",
+            "en": "I'm staying; you're going.",
+            "note": "The two pronouns set up a contrast."
+          }
+        ],
+        "commonMistake": "Avoid automatically adding io to every sentence about yourself. Use it when you want the listener to notice the contrast."
+      },
+      "items": [
+        {
+          "id": "subject-pronoun-dropping.1",
+          "fr": "Abito a Roma.",
+          "en": "I live in Rome.",
+          "note": "The ending -o already points to the speaker.",
+          "ex": "Abito a Roma.",
+          "exEn": "I live in Rome.",
+          "blank": "Abito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.2",
+          "fr": "Arrivi domani?",
+          "en": "Are you arriving tomorrow?",
+          "note": "The ending -i signals the person you are addressing.",
+          "ex": "Arrivi domani?",
+          "exEn": "Are you arriving tomorrow?",
+          "blank": "Arrivi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.3",
+          "fr": "Io resto, tu vai.",
+          "en": "I'm staying; you're going.",
+          "note": "The two pronouns set up a contrast.",
+          "ex": "Io resto, tu vai.",
+          "exEn": "I'm staying; you're going.",
+          "blank": "Io",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.4",
+          "fr": "Partiamo presto.",
+          "en": "We're leaving early.",
+          "note": "The ending -iamo includes the speaker in a group.",
+          "ex": "Partiamo presto.",
+          "exEn": "We're leaving early.",
+          "blank": "Partiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.5",
+          "fr": "Parlate italiano?",
+          "en": "Do you all speak Italian?",
+          "note": "The -ate ending addresses several people.",
+          "ex": "Parlate italiano?",
+          "exEn": "Do you all speak Italian?",
+          "blank": "Parlate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.6",
+          "fr": "Cerco le chiavi.",
+          "en": "I'm looking for the keys.",
+          "note": "The first-person singular ending identifies the speaker.",
+          "ex": "Cerco le chiavi.",
+          "exEn": "I'm looking for the keys.",
+          "blank": "Cerco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.7",
+          "fr": "Lavori qui?",
+          "en": "Do you work here?",
+          "note": "Tu can be left out of this familiar question.",
+          "ex": "Lavori qui?",
+          "exEn": "Do you work here?",
+          "blank": "Lavori",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.8",
+          "fr": "Prendiamo il treno.",
+          "en": "We're taking the train.",
+          "note": "Noi is understood from the verb.",
+          "ex": "Prendiamo il treno.",
+          "exEn": "We're taking the train.",
+          "blank": "Prendiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.9",
+          "fr": "Loro mangiano qui, noi a casa.",
+          "en": "They eat here; we eat at home.",
+          "note": "Loro and noi explicitly contrast the two groups.",
+          "ex": "Loro mangiano qui, noi a casa.",
+          "exEn": "They eat here; we eat at home.",
+          "blank": "Loro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.10",
+          "fr": "Scrivo a mia madre.",
+          "en": "I'm writing to my mother.",
+          "note": "Io is understood from scrivo.",
+          "ex": "Scrivo a mia madre.",
+          "exEn": "I'm writing to my mother.",
+          "blank": "Scrivo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subject-pronoun-dropping.p1",
+          "fr": "Leggiamo a casa. Who is reading?",
+          "en": "We are.",
+          "ex": "Leggiamo a casa.",
+          "exEn": "We read at home.",
+          "options": [
+            "I am.",
+            "You alone are.",
+            "They are."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "subject-pronoun-dropping.p2",
+          "fr": "Entrate adesso? Who is being addressed?",
+          "en": "Several people.",
+          "ex": "Entrate adesso?",
+          "exEn": "Are you all coming in now?",
+          "options": [
+            "Only the speaker.",
+            "One friend.",
+            "Someone being spoken about."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "subject-pronoun-dropping.p3",
+          "fr": "In «Io parto, lei resta», why include io?",
+          "en": "To contrast the two people.",
+          "ex": "Io parto, lei resta.",
+          "exEn": "I'm leaving and she's staying.",
+          "options": [
+            "To mark a past action.",
+            "To make a question.",
+            "To address a group."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "essere-avere-present",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use essere to say who someone is, what they are like, or where they are. Use avere to say what someone has and how old they are. Both verbs have irregular present forms. The subject can be understood from the conversation.",
+        "examples": [
+          {
+            "fr": "Sono di Milano.",
+            "en": "I'm from Milan.",
+            "note": "Sono introduces the speaker's origin here."
+          },
+          {
+            "fr": "Hai una penna?",
+            "en": "Do you have a pen?",
+            "note": "Hai is the form of avere for tu."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mio figlio ha otto anni.",
+            "en": "My son is eight years old.",
+            "note": "Italian expresses age with avere."
+          }
+        ],
+        "commonMistake": "English uses be for age. In Italian use avere plus a number and anni."
+      },
+      "items": [
+        {
+          "id": "essere-avere-present.1",
+          "fr": "Sono di Milano.",
+          "en": "I'm from Milan.",
+          "note": "Sono introduces the speaker's origin here.",
+          "ex": "Sono di Milano.",
+          "exEn": "I'm from Milan.",
+          "blank": "Sono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.2",
+          "fr": "Hai una penna?",
+          "en": "Do you have a pen?",
+          "note": "Hai is the form of avere for tu.",
+          "ex": "Hai una penna?",
+          "exEn": "Do you have a pen?",
+          "blank": "Hai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.3",
+          "fr": "Mio figlio ha otto anni.",
+          "en": "My son is eight years old.",
+          "note": "Italian expresses age with avere.",
+          "ex": "Mio figlio ha otto anni.",
+          "exEn": "My son is eight years old.",
+          "blank": "ha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.4",
+          "fr": "Tu sei a casa?",
+          "en": "Are you at home?",
+          "note": "Sei gives the location of one familiar person.",
+          "ex": "Tu sei a casa?",
+          "exEn": "Are you at home?",
+          "blank": "sei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.5",
+          "fr": "Anna è stanca.",
+          "en": "Anna is tired.",
+          "note": "È links Anna to an adjective.",
+          "ex": "Anna è stanca.",
+          "exEn": "Anna is tired.",
+          "blank": "è",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.6",
+          "fr": "Siamo amici.",
+          "en": "We're friends.",
+          "note": "Siamo is the noi form of essere.",
+          "ex": "Siamo amici.",
+          "exEn": "We're friends.",
+          "blank": "Siamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.7",
+          "fr": "Voi siete in cucina.",
+          "en": "You are all in the kitchen.",
+          "note": "Siete identifies the location of a group you address.",
+          "ex": "Voi siete in cucina.",
+          "exEn": "You are all in the kitchen.",
+          "blank": "siete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.8",
+          "fr": "I bambini sono fuori.",
+          "en": "The children are outside.",
+          "note": "Here sono goes with a third-person plural subject.",
+          "ex": "I bambini sono fuori.",
+          "exEn": "The children are outside.",
+          "blank": "sono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.9",
+          "fr": "Abbiamo due gatti.",
+          "en": "We have two cats.",
+          "note": "Abbiamo is the noi form of avere.",
+          "ex": "Abbiamo due gatti.",
+          "exEn": "We have two cats.",
+          "blank": "Abbiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "essere-avere-present.10",
+          "fr": "I vicini hanno un cane.",
+          "en": "The neighbors have a dog.",
+          "note": "Hanno agrees with the plural subject i vicini.",
+          "ex": "I vicini hanno un cane.",
+          "exEn": "The neighbors have a dog.",
+          "blank": "hanno",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "essere-avere-present.p1",
+          "fr": "Io ___ due fratelli.",
+          "en": "ho",
+          "ex": "Io ho due fratelli.",
+          "exEn": "I have two brothers.",
+          "options": [
+            "sono",
+            "hai",
+            "ha"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "essere-avere-present.p2",
+          "fr": "Voi ___ pronti?",
+          "en": "siete",
+          "ex": "Voi siete pronti?",
+          "exEn": "Are you all ready?",
+          "options": [
+            "sono",
+            "avete",
+            "ha"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "essere-avere-present.p3",
+          "fr": "Quanti anni ___ Luca?",
+          "en": "ha",
+          "ex": "Quanti anni ha Luca?",
+          "exEn": "How old is Luca?",
+          "options": [
+            "è",
+            "hai",
+            "hanno"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "present-are-ere-ire",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "A regular present verb changes its ending to match the subject. Compare parlo, prendo and dormo for io, and parli, prendi and dormi for tu. In the third person singular, -are verbs end in -a, while regular -ere and -ire verbs end in -e.",
+        "examples": [
+          {
+            "fr": "Parlo con Luca.",
+            "en": "I speak with Luca.",
+            "note": "Replace -are in parlare with -o for io."
+          },
+          {
+            "fr": "Tu prendi il pane.",
+            "en": "You take the bread.",
+            "note": "Prendere takes -i for tu."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Marta dorme ancora.",
+            "en": "Marta is still asleep.",
+            "note": "The regular -ire verb dormire has third-person singular -e."
+          }
+        ],
+        "commonMistake": "After noi, all three groups use -iamo. The voi forms keep three distinct patterns: -ate, -ete and -ite."
+      },
+      "items": [
+        {
+          "id": "present-are-ere-ire.1",
+          "fr": "Parlo con Luca.",
+          "en": "I speak with Luca.",
+          "note": "Replace -are in parlare with -o for io.",
+          "ex": "Parlo con Luca.",
+          "exEn": "I speak with Luca.",
+          "blank": "Parlo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.2",
+          "fr": "Tu prendi il pane.",
+          "en": "You take the bread.",
+          "note": "Prendere takes -i for tu.",
+          "ex": "Tu prendi il pane.",
+          "exEn": "You take the bread.",
+          "blank": "prendi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.3",
+          "fr": "Marta dorme ancora.",
+          "en": "Marta is still asleep.",
+          "note": "The regular -ire verb dormire has third-person singular -e.",
+          "ex": "Marta dorme ancora.",
+          "exEn": "Marta is still asleep.",
+          "blank": "dorme",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.4",
+          "fr": "Noi ascoltiamo la radio.",
+          "en": "We listen to the radio.",
+          "note": "The noi form ends in -iamo.",
+          "ex": "Noi ascoltiamo la radio.",
+          "exEn": "We listen to the radio.",
+          "blank": "ascoltiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.5",
+          "fr": "Voi scrivete bene.",
+          "en": "You all write well.",
+          "note": "The voi form of scrivere ends in -ete.",
+          "ex": "Voi scrivete bene.",
+          "exEn": "You all write well.",
+          "blank": "scrivete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.6",
+          "fr": "Partite domani?",
+          "en": "Are you all leaving tomorrow?",
+          "note": "Partire has -ite in the voi form.",
+          "ex": "Partite domani?",
+          "exEn": "Are you all leaving tomorrow?",
+          "blank": "Partite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.7",
+          "fr": "I nonni abitano vicino.",
+          "en": "The grandparents live nearby.",
+          "note": "Abitare has -ano for loro.",
+          "ex": "I nonni abitano vicino.",
+          "exEn": "The grandparents live nearby.",
+          "blank": "abitano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.8",
+          "fr": "Le ragazze vendono il pane.",
+          "en": "The girls sell bread.",
+          "note": "Vendere has -ono in the third person plural.",
+          "ex": "Le ragazze vendono il pane.",
+          "exEn": "The girls sell bread.",
+          "blank": "vendono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.9",
+          "fr": "Marco compra il latte.",
+          "en": "Marco buys milk.",
+          "note": "Comprare belongs to the -are group.",
+          "ex": "Marco compra il latte.",
+          "exEn": "Marco buys milk.",
+          "blank": "compra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-are-ere-ire.10",
+          "fr": "Noi apriamo la finestra.",
+          "en": "We open the window.",
+          "note": "Aprire uses -iamo with noi.",
+          "ex": "Noi apriamo la finestra.",
+          "exEn": "We open the window.",
+          "blank": "apriamo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-are-ere-ire.p1",
+          "fr": "Voi ___ la porta. (aprire)",
+          "en": "aprite",
+          "ex": "Voi aprite la porta.",
+          "exEn": "You all open the door.",
+          "options": [
+            "apri",
+            "apriamo",
+            "aprono"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "present-are-ere-ire.p2",
+          "fr": "Lia ___ una foto. (guardare)",
+          "en": "guarda",
+          "ex": "Lia guarda una foto.",
+          "exEn": "Lia looks at a photo.",
+          "options": [
+            "guardo",
+            "guardate",
+            "guardano"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "present-are-ere-ire.p3",
+          "fr": "Noi ___ a casa. (mangiare)",
+          "en": "mangiamo",
+          "ex": "Noi mangiamo a casa.",
+          "exEn": "We eat at home.",
+          "options": [
+            "mangio",
+            "mangia",
+            "mangiate"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "present-isc-verbs",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Some -ire verbs insert -isc- in the present for io, tu, lui or lei, and loro. Compare finisco, finisci, finisce and finiscono with finiamo and finite. Learn whether a particular verb belongs to this group; dormire, for example, does not.",
+        "examples": [
+          {
+            "fr": "Finisco il lavoro alle sei.",
+            "en": "I finish work at six.",
+            "note": "Finire inserts -isc- in the io form."
+          },
+          {
+            "fr": "Tu capisci la domanda?",
+            "en": "Do you understand the question?",
+            "note": "The tu form of capire is capisci."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Noi finiamo alle nove.",
+            "en": "We finish at nine.",
+            "note": "The noi form is finiamo, without -isc-."
+          }
+        ],
+        "commonMistake": "With noi and voi, use the regular ending without adding -isc-."
+      },
+      "items": [
+        {
+          "id": "present-isc-verbs.1",
+          "fr": "Finisco il lavoro alle sei.",
+          "en": "I finish work at six.",
+          "note": "Finire inserts -isc- in the io form.",
+          "ex": "Finisco il lavoro alle sei.",
+          "exEn": "I finish work at six.",
+          "blank": "Finisco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.2",
+          "fr": "Tu capisci la domanda?",
+          "en": "Do you understand the question?",
+          "note": "The tu form of capire is capisci.",
+          "ex": "Tu capisci la domanda?",
+          "exEn": "Do you understand the question?",
+          "blank": "capisci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.3",
+          "fr": "Noi finiamo alle nove.",
+          "en": "We finish at nine.",
+          "note": "The noi form is finiamo, without -isc-.",
+          "ex": "Noi finiamo alle nove.",
+          "exEn": "We finish at nine.",
+          "blank": "finiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.4",
+          "fr": "Leo preferisce il tè.",
+          "en": "Leo prefers tea.",
+          "note": "Preferire inserts -isc- with a singular third-person subject.",
+          "ex": "Leo preferisce il tè.",
+          "exEn": "Leo prefers tea.",
+          "blank": "preferisce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.5",
+          "fr": "Voi capite tutto?",
+          "en": "Do you all understand everything?",
+          "note": "Capire has the regular voi form capite.",
+          "ex": "Voi capite tutto?",
+          "exEn": "Do you all understand everything?",
+          "blank": "capite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.6",
+          "fr": "I bambini finiscono la pasta.",
+          "en": "The children finish their pasta.",
+          "note": "The loro form includes -isc-.",
+          "ex": "I bambini finiscono la pasta.",
+          "exEn": "The children finish their pasta.",
+          "blank": "finiscono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.7",
+          "fr": "Io pulisco il tavolo.",
+          "en": "I clean the table.",
+          "note": "Pulire is another verb in this group.",
+          "ex": "Io pulisco il tavolo.",
+          "exEn": "I clean the table.",
+          "blank": "pulisco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.8",
+          "fr": "Tu preferisci il mare?",
+          "en": "Do you prefer the sea?",
+          "note": "Use -isci with one familiar listener.",
+          "ex": "Tu preferisci il mare?",
+          "exEn": "Do you prefer the sea?",
+          "blank": "preferisci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.9",
+          "fr": "Lei capisce bene.",
+          "en": "She understands well.",
+          "note": "Capisce agrees with lei.",
+          "ex": "Lei capisce bene.",
+          "exEn": "She understands well.",
+          "blank": "capisce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-isc-verbs.10",
+          "fr": "Noi preferiamo la pizza.",
+          "en": "We prefer pizza.",
+          "note": "Preferiamo has no -isc- in the middle.",
+          "ex": "Noi preferiamo la pizza.",
+          "exEn": "We prefer pizza.",
+          "blank": "preferiamo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-isc-verbs.p1",
+          "fr": "Io ___ la lezione. (capire)",
+          "en": "capisco",
+          "ex": "Io capisco la lezione.",
+          "exEn": "I understand the lesson.",
+          "options": [
+            "capisci",
+            "capiamo",
+            "capiscono"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "present-isc-verbs.p2",
+          "fr": "Voi ___ presto. (finire)",
+          "en": "finite",
+          "ex": "Voi finite presto.",
+          "exEn": "You all finish early.",
+          "options": [
+            "finisce",
+            "finiscono",
+            "finisci"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "present-isc-verbs.p3",
+          "fr": "Loro ___ il caffè. (preferire)",
+          "en": "preferiscono",
+          "ex": "Loro preferiscono il caffè.",
+          "exEn": "They prefer coffee.",
+          "options": [
+            "preferiamo",
+            "preferite",
+            "preferisce"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "present-irregular-verbs",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Common verbs such as andare, fare, dare and venire have present forms that you cannot build from one unchanged stem. Learn the form inside a short everyday phrase. Compare vado and andiamo, faccio and facciamo, vengo and veniamo.",
+        "examples": [
+          {
+            "fr": "Vado al lavoro a piedi.",
+            "en": "I walk to work.",
+            "note": "Vado is the io form of andare."
+          },
+          {
+            "fr": "Che cosa fai oggi?",
+            "en": "What are you doing today?",
+            "note": "Fai is the tu form of fare."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Paolo mi dà una penna.",
+            "en": "Paolo gives me a pen.",
+            "note": "The verb dà carries a written accent."
+          }
+        ],
+        "commonMistake": "The spelling of dà, meaning gives, includes an accent. Da without an accent is a preposition."
+      },
+      "items": [
+        {
+          "id": "present-irregular-verbs.1",
+          "fr": "Vado al lavoro a piedi.",
+          "en": "I walk to work.",
+          "note": "Vado is the io form of andare.",
+          "ex": "Vado al lavoro a piedi.",
+          "exEn": "I walk to work.",
+          "blank": "Vado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.2",
+          "fr": "Che cosa fai oggi?",
+          "en": "What are you doing today?",
+          "note": "Fai is the tu form of fare.",
+          "ex": "Che cosa fai oggi?",
+          "exEn": "What are you doing today?",
+          "blank": "fai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.3",
+          "fr": "Paolo mi dà una penna.",
+          "en": "Paolo gives me a pen.",
+          "note": "The verb dà carries a written accent.",
+          "ex": "Paolo mi dà una penna.",
+          "exEn": "Paolo gives me a pen.",
+          "blank": "dà",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.4",
+          "fr": "Vieni con noi?",
+          "en": "Are you coming with us?",
+          "note": "Vieni is the tu form of venire.",
+          "ex": "Vieni con noi?",
+          "exEn": "Are you coming with us?",
+          "blank": "Vieni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.5",
+          "fr": "Lia va in centro.",
+          "en": "Lia goes downtown.",
+          "note": "Va is the singular third-person form of andare.",
+          "ex": "Lia va in centro.",
+          "exEn": "Lia goes downtown.",
+          "blank": "va",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.6",
+          "fr": "Faccio la spesa qui.",
+          "en": "I do my grocery shopping here.",
+          "note": "Use faccio with io.",
+          "ex": "Faccio la spesa qui.",
+          "exEn": "I do my grocery shopping here.",
+          "blank": "Faccio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.7",
+          "fr": "I miei fratelli vengono a cena.",
+          "en": "My brothers are coming for dinner.",
+          "note": "Vengono goes with the plural subject.",
+          "ex": "I miei fratelli vengono a cena.",
+          "exEn": "My brothers are coming for dinner.",
+          "blank": "vengono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.8",
+          "fr": "Andiamo al cinema stasera.",
+          "en": "We're going to the movies tonight.",
+          "note": "The noi form of andare starts with and-.",
+          "ex": "Andiamo al cinema stasera.",
+          "exEn": "We're going to the movies tonight.",
+          "blank": "Andiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.9",
+          "fr": "I ragazzi fanno colazione.",
+          "en": "The boys are having breakfast.",
+          "note": "Fare becomes fanno for loro.",
+          "ex": "I ragazzi fanno colazione.",
+          "exEn": "The boys are having breakfast.",
+          "blank": "fanno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-irregular-verbs.10",
+          "fr": "Ti do il mio numero.",
+          "en": "I'll give you my number.",
+          "note": "The usual spelling of the io form do has no written accent.",
+          "ex": "Ti do il mio numero.",
+          "exEn": "I'll give you my number.",
+          "blank": "do",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-irregular-verbs.p1",
+          "fr": "Io ___ da te. (venire)",
+          "en": "vengo",
+          "ex": "Io vengo da te.",
+          "exEn": "I'm coming to your place.",
+          "options": [
+            "vieni",
+            "va",
+            "andate"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "present-irregular-verbs.p2",
+          "fr": "Loro ___ a Roma. (andare)",
+          "en": "vanno",
+          "ex": "Loro vanno a Roma.",
+          "exEn": "They go to Rome.",
+          "options": [
+            "va",
+            "vai",
+            "andiamo"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "present-irregular-verbs.p3",
+          "fr": "Tu ___ il caffè. (fare)",
+          "en": "fai",
+          "ex": "Tu fai il caffè.",
+          "exEn": "You make the coffee.",
+          "options": [
+            "fa",
+            "faccio",
+            "fanno"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "avere-expressions",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Italian describes several everyday sensations with avere and a noun. Ho fame means I am hungry, ho sete means I am thirsty, and ho freddo means I feel cold. Change avere to match the person; the following noun keeps its form.",
+        "examples": [
+          {
+            "fr": "Ho fame adesso.",
+            "en": "I'm hungry now.",
+            "note": "Use avere plus fame for hunger."
+          },
+          {
+            "fr": "Hai sete dopo la corsa?",
+            "en": "Are you thirsty after the run?",
+            "note": "Sete names the sensation of thirst."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Marta ha freddo in cucina.",
+            "en": "Marta feels cold in the kitchen.",
+            "note": "Ha freddo describes how Marta feels."
+          }
+        ],
+        "commonMistake": "Distinguish ho caldo, a person's sensation, from fa caldo, a description of the weather."
+      },
+      "items": [
+        {
+          "id": "avere-expressions.1",
+          "fr": "Ho fame adesso.",
+          "en": "I'm hungry now.",
+          "note": "Use avere plus fame for hunger.",
+          "ex": "Ho fame adesso.",
+          "exEn": "I'm hungry now.",
+          "blank": "Ho fame",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.2",
+          "fr": "Hai sete dopo la corsa?",
+          "en": "Are you thirsty after the run?",
+          "note": "Sete names the sensation of thirst.",
+          "ex": "Hai sete dopo la corsa?",
+          "exEn": "Are you thirsty after the run?",
+          "blank": "Hai sete",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.3",
+          "fr": "Marta ha freddo in cucina.",
+          "en": "Marta feels cold in the kitchen.",
+          "note": "Ha freddo describes how Marta feels.",
+          "ex": "Marta ha freddo in cucina.",
+          "exEn": "Marta feels cold in the kitchen.",
+          "blank": "ha freddo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.4",
+          "fr": "Abbiamo sonno dopo cena.",
+          "en": "We're sleepy after dinner.",
+          "note": "Sonno is a noun, so use avere.",
+          "ex": "Abbiamo sonno dopo cena.",
+          "exEn": "We're sleepy after dinner.",
+          "blank": "Abbiamo sonno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.5",
+          "fr": "Avete caldo qui?",
+          "en": "Do you all feel hot here?",
+          "note": "Avete goes with the people you are addressing.",
+          "ex": "Avete caldo qui?",
+          "exEn": "Do you all feel hot here?",
+          "blank": "Avete caldo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.6",
+          "fr": "I bambini hanno paura del cane.",
+          "en": "The children are afraid of the dog.",
+          "note": "Use avere paura di to name what causes fear.",
+          "ex": "I bambini hanno paura del cane.",
+          "exEn": "The children are afraid of the dog.",
+          "blank": "hanno paura",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.7",
+          "fr": "Oggi ho fretta.",
+          "en": "I'm in a hurry today.",
+          "note": "Avere fretta describes being in a hurry.",
+          "ex": "Oggi ho fretta.",
+          "exEn": "I'm in a hurry today.",
+          "blank": "ho fretta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.8",
+          "fr": "Su questo hai ragione.",
+          "en": "You're right about this.",
+          "note": "Use avere ragione when someone's view is correct.",
+          "ex": "Su questo hai ragione.",
+          "exEn": "You're right about this.",
+          "blank": "hai ragione",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.9",
+          "fr": "Gianni ha bisogno di aiuto.",
+          "en": "Gianni needs help.",
+          "note": "Avere bisogno di introduces the thing needed.",
+          "ex": "Gianni ha bisogno di aiuto.",
+          "exEn": "Gianni needs help.",
+          "blank": "ha bisogno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "avere-expressions.10",
+          "fr": "Abbiamo voglia di uscire.",
+          "en": "We feel like going out.",
+          "note": "Avere voglia di can be followed by an infinitive.",
+          "ex": "Abbiamo voglia di uscire.",
+          "exEn": "We feel like going out.",
+          "blank": "Abbiamo voglia",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "avere-expressions.p1",
+          "fr": "Giulia ___ sonno.",
+          "en": "ha",
+          "ex": "Giulia ha sonno.",
+          "exEn": "Giulia is sleepy.",
+          "options": [
+            "è",
+            "sei",
+            "hanno"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "avere-expressions.p2",
+          "fr": "Tu hai ___. (You are thirsty.)",
+          "en": "sete",
+          "ex": "Tu hai sete.",
+          "exEn": "You are thirsty.",
+          "options": [
+            "fame",
+            "sonno",
+            "freddo"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "avere-expressions.p3",
+          "fr": "Which describes the speaker feeling cold?",
+          "en": "Ho freddo.",
+          "ex": "Ho freddo qui.",
+          "exEn": "I feel cold here.",
+          "options": [
+            "Fa caldo.",
+            "Ho sete.",
+            "Ho fame."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    }
+  ]
+}

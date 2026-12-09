@@ -22,10 +22,14 @@
 
 ## Next step
 
-Continue Spanish A1 from stem-changing-verbs. German and Italian writers own their separate drafts. Keep early drafts out of release admission pending independent review.
+Continue Spanish A1 from demonstratives. German and Italian writers own their separate drafts. Keep early drafts out of release admission pending independent review.
 
 ## Commit log
 
 - 412d5de: initial progress checkpoint.
 - b29ba5c: pinned all nine curriculum maps and added multilingual validation.
-- First ten Spanish A1 concepts: 100 practice items and 30 probes pass structural validation. Two independent content reviews pending.
+- First ten Spanish A1 concepts: 100 practice items and 30 probes pass structural validation. Independent content reviews tracked separately.
+
+- es: 20 structurally checked A1 skills at this draft checkpoint.
+- de: 30 structurally checked A1 skills at this draft checkpoint.
+- it: 10 structurally checked A1 skills at this draft checkpoint.

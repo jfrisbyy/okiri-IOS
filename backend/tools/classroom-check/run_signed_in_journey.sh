@@ -9,12 +9,14 @@ pg="okiri-classroom-signed-in-pg-$$"
 auth="okiri-classroom-signed-in-auth-$$"
 rest="okiri-classroom-signed-in-rest-$$"
 proxy_pid=
+storage=
 run_dir="$(mktemp -d /tmp/okiri-classroom-signed-in-test.XXXXXX)"
 cleanup() {
   if [ -n "$proxy_pid" ]; then kill "$proxy_pid" 2>/dev/null || true; fi
-  docker rm -f "$rest" "$auth" "$pg" >/dev/null 2>&1 || true
+  if [ -n "$storage" ]; then docker rm -fv "$storage" >/dev/null 2>&1 || true; fi
+  docker rm -fv "$rest" "$auth" "$pg" >/dev/null 2>&1 || true
   docker network rm "$network" >/dev/null 2>&1 || true
-  rm -f "$run_dir/gateway_port"
+  rm -f "$run_dir/gateway_port" "$run_dir/state-before" "$run_dir/state-after"
   rmdir "$run_dir"
 }
 trap cleanup EXIT
@@ -92,21 +94,28 @@ SQL
 for migration in 0002_clip_pool_schema.sql 0003_clip_pool_rls.sql 0004_measurement_events.sql 0007_languages.sql; do
   sql < "backend/migrations/$migration"
 done
-sql -c "create schema school;"
-sql < backend/migrations/0049_classrooms.sql
-sql < backend/tools/pg-check/classroom_authority_fixture.sql
-sql < backend/migrations/0051_classroom_assignments_activity.sql
-exec_runner=backend/tools/classroom-check/run_signed_in_journey.ts
-runner_permissions=()
-case "${CLASSROOM_SIGNED_IN_CASE:-journey}" in
-  journey) ;;
-  joins)
-    sql < backend/migrations/0056_classroom_join_codes.sql
-    exec_runner=backend/tools/classroom-check/run_join_http.ts
-    runner_permissions+=(--allow-read=backend/tools/pg-check/classroom_join_fixture.sql)
-    ;;
-  *) echo "Unknown disposable classroom acceptance case." >&2; exit 1 ;;
-esac
+if [[ "${CLASSROOM_SIGNED_IN_CASE:-journey}" = school-services ]]; then
+  source backend/tools/school-services-check/stack.sh
+  start_school_storage
+  apply_school_migrations
+  sql < backend/tools/school-services-check/enrollment_regression.sql
+else
+  sql -c "create schema school;"
+  sql < backend/migrations/0049_classrooms.sql
+  sql < backend/tools/pg-check/classroom_authority_fixture.sql
+  sql < backend/migrations/0051_classroom_assignments_activity.sql
+  exec_runner=backend/tools/classroom-check/run_signed_in_journey.ts
+  runner_permissions=()
+  case "${CLASSROOM_SIGNED_IN_CASE:-journey}" in
+    journey) ;;
+    joins)
+      sql < backend/migrations/0056_classroom_join_codes.sql
+      exec_runner=backend/tools/classroom-check/run_join_http.ts
+      runner_permissions+=(--allow-read=backend/tools/pg-check/classroom_join_fixture.sql)
+      ;;
+    *) echo "Unknown disposable classroom acceptance case." >&2; exit 1 ;;
+  esac
+fi
 docker run --detach --name "$rest" --network "$network" -p 127.0.0.1::3000 \
   -e PGRST_DB_URI="postgres://authenticator:${db_password}@${pg}:5432/okiri?sslmode=disable" \
   -e PGRST_JWT_SECRET="$jwt_secret" -e PGRST_DB_ANON_ROLE=anon -e PGRST_DB_SCHEMAS=public \
@@ -117,7 +126,12 @@ for _ in $(seq 1 45); do
   sleep 1
 done
 curl --noproxy '*' -sf "http://127.0.0.1:${rest_port}/" >/dev/null
-python3 "$helpers/local_gateway.py" "$auth_port" "$rest_port" "$run_dir/gateway_port" &
+if [[ -n "$storage" ]]; then
+  "$deno_bin" run --allow-net=127.0.0.1 --allow-write="$run_dir/gateway_port" backend/tools/school-services-check/gateway.ts \
+    "$auth_port" "$rest_port" "$storage_port" "$run_dir/gateway_port" &
+else
+  python3 "$helpers/local_gateway.py" "$auth_port" "$rest_port" "$run_dir/gateway_port" &
+fi
 proxy_pid=$!
 for _ in $(seq 1 15); do
   if [ -s "$run_dir/gateway_port" ]; then break; fi
@@ -127,6 +141,22 @@ export SUPABASE_URL="http://127.0.0.1:$(cat "$run_dir/gateway_port")"
 export SUPABASE_DB_URL="postgres://postgres:${db_password}@127.0.0.1:${pg_port}/okiri?sslmode=disable"
 export SUPABASE_SERVICE_ROLE_KEY="$(jwt service_role)"
 export SUPABASE_ANON_KEY="$(jwt anon)"
+if [[ -n "$storage" ]]; then
+  (
+    cd backend/supabase/functions
+    "$deno_bin" run --check --frozen --allow-net=127.0.0.1 --allow-env --allow-run="$deno_bin" ../../tools/school-services-check/journey.ts
+  )
+  # Exercise the pinned private-media entry with its scanner absent and its synthetic scanner fixture.
+  OKIRI_LOCAL_ANON_KEY="$SUPABASE_ANON_KEY" CLIP_POOL_CRON_SECRET="$(python3 -c 'import secrets; print(secrets.token_hex(32))')" \
+    "$deno_bin" run --config=backend/supabase/functions/deno.json --frozen --allow-env --allow-net=127.0.0.1 \
+    --allow-read=backend/supabase/functions/tests/fixtures/class_media backend/tools/class-media-check/journey.ts
+  school_state > "$run_dir/state-before"
+  apply_school_migrations
+  school_state > "$run_dir/state-after"
+  cmp "$run_dir/state-before" "$run_dir/state-after"
+  echo "Populated migration replay preserved school records, audits, jobs and private object identities."
+  exit 0
+fi
 "$deno_bin" run --check --no-lock --allow-net=127.0.0.1 \
   '--allow-env=SUPABASE_URL,SUPABASE_DB_URL,SUPABASE_SERVICE_ROLE_KEY,SUPABASE_ANON_KEY,SUPABASE_SECRET_KEYS,SUPABASE_PUBLISHABLE_KEYS,PG*' \
   --allow-run="$deno_bin" "${runner_permissions[@]}" "$exec_runner"

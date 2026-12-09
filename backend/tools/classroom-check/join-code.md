@@ -35,6 +35,10 @@ The successful response contains the original grant on both the first response a
 
 A missing enrollment authority returns `{"result":{"outcome":"authority_unavailable"}}` and leaves the code available for retry. A wrong learner, wrong class, expired unused code, revoked code, consumed code with a different operation, or revoked original enrollment returns `{"result":{"outcome":"invalid_code"}}`. The successful retry checks the committed enrollment rather than the issued code’s original expiry. Revocation applies to unused codes. The enrollment authority owns grant revocation.
 
+With migrations 0050, 0056 and 0058 installed, redemption passes the original operation ID to `school.enroll_student` in the code-spending transaction. The adapter takes the school and target language from the locked classroom and the learner from the authenticated request. S08's personal scope resolver supplies the versioned age decision for that account. A new enrollment requires `13_17` or `18_plus`. Missing, conflicting or ineligible evidence returns `invalid_code` and leaves the code unspent. The default `school.personal_age_scope` view is empty until a trusted provider supplies evidence.
+
+S08 keeps the original grant ID in its enrollment receipt after revocation. Redemption checks current roster authority on the specific grant before returning a successful replay. A fresh enrollment after revocation needs a new code and operation. It receives a new grant ID.
+
 Issuance and code revocation require a current teacher or co-teacher grant and MFA. Issuance ends at the earliest of seven days, the staff grant deadline or the class term deadline. An unauthenticated call returns HTTP 401. Malformed inputs return HTTP 400 and denied staff mutations return HTTP 403. Domain outcomes are returned with HTTP 200. Service errors return HTTP 503.
 
 ## Verification
@@ -46,7 +50,7 @@ CLASSROOM_SIGNED_IN_CASE=joins bash backend/tools/classroom-check/run_signed_in_
 
 The PostgreSQL 17 check observed one enrollment and a matching replay under a real lock wait. It also verified that archive wins when it already holds the classroom row, stale replay leaves a replacement grant untouched, B remains usable, and replaying migration 0056 preserves the redemption record. Denied or incomplete adapters produced no grant, including an injected write before adapter denial.
 
-The signed-in runner uses disposable GoTrue, PostgREST, PostgreSQL and the normal `classroom-join` HTTP handler. It first observes no A grant without an adapter. Then it installs a **test-only** enrollment function and verifies parallel HTTP claims, stale A replay denial after re-enrollment and B’s unchanged grant. The local roster and learner eligibility are fixtures. A production enrollment provider must implement the locked `school.enroll_classroom_join_student(uuid,uuid,uuid)` boundary. This migration creates no enrollment provider.
+The standalone S10 signed-in runner uses disposable GoTrue, PostgREST, PostgreSQL and the normal `classroom-join` HTTP handler. It first observes no A grant without an adapter. It then installs its test-only enrollment function and verifies parallel HTTP claims, stale A replay denial after re-enrollment and B’s unchanged grant. The combined school-services runner uses migration 0058 and the real S08 roster authority.
 
 The private code row is deleted when either the issuing staff account or the
 intended learner account is deleted. This does not delete a roster grant or

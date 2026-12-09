@@ -8,6 +8,9 @@ import {
 } from "../_shared/classroom_gradebook.ts";
 import { CLASS_PROGRESS_COLUMNS } from "../_shared/classroom_progress.ts";
 
+import type { ClassExportJob } from "../_shared/class_export.ts";
+import { canDeliverGradebook, readDelegatedProgress, reserveGradebook } from "../class-export/delegated.ts";
+
 const binding: ClassroomGradebookBinding = {
   jobId: "26000000-0000-4000-8000-000000000001",
   actorId: "25000000-0000-4000-8000-000000000002",
@@ -82,4 +85,62 @@ Deno.test("gradebook output is withheld on a changed binding, cross-subject rows
     cause: auditError,
   });
   assert.equal(await checkClassroomGradebookDelivery(rpc(false), binding), false);
+});
+
+Deno.test("export reservation uses the saved job identity and checks it again before generation and delivery", async () => {
+  const job: ClassExportJob = {
+    id: binding.jobId,
+    requestId: "replayed-request",
+    binding: {
+      accountId: binding.actorId,
+      grantId: binding.grantId,
+      schoolId: "school",
+      classId: binding.classId,
+      mode: "teacher",
+      format: "progress_csv",
+      scope: { kind: "class" },
+      targetLanguage: binding.targetLanguage,
+      mediaGrantId: null,
+      window: { start: binding.from, end: binding.until },
+      schemaVersion: 1,
+    },
+    createdAt: binding.until,
+    expiresAt: binding.expiresAt,
+    state: "queued",
+    attempts: 0,
+    revision: 0,
+    snapshot: null,
+  };
+  const actor = {
+    rpc: (_procedure: string, input: { p_job_id: string }) => {
+      assert.equal(input.p_job_id, job.id);
+      return Promise.resolve({ data: binding, error: null });
+    },
+  };
+  const gradebook = await reserveGradebook(actor, job);
+  assert.deepEqual(gradebook, binding);
+  const calls: string[] = [];
+  const worker: ClassroomGradebookWorkerDatabase = {
+    rpc(name, { p_binding }) {
+      calls.push(name);
+      assert.deepEqual(p_binding, binding);
+      const data = name === "generate_classroom_gradebook" ? { binding, snapshot: snapshot() } : true;
+      return Promise.resolve({ data, error: null });
+    },
+  };
+  for (
+    const candidate of [job, { ...job, gradebook: null }, { ...job, gradebook, id: "different-job" }, {
+      ...job,
+      gradebook,
+      expiresAt: binding.until,
+    }, { ...job, gradebook, binding: { ...job.binding, grantId: "replacement" } }]
+  ) {
+    await assert.rejects(readDelegatedProgress(worker, candidate), /forbidden/);
+    assert.equal(await canDeliverGradebook(worker, candidate), false);
+  }
+  assert.deepEqual(calls, []);
+  const saved = { ...job, gradebook };
+  assert.equal((await readDelegatedProgress(worker, saved)).confirmationId, job.id);
+  assert.equal(await canDeliverGradebook(worker, saved), true);
+  assert.deepEqual(calls, ["generate_classroom_gradebook", "check_classroom_gradebook_delivery"]);
 });

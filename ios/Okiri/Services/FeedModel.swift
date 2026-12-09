@@ -479,7 +479,7 @@ final class FeedModel {
         practiceHasMore = false
         videoFailure = nil
         newsFailure = nil
-        firstPagePoolFailure = nil
+        // Kept: a refresh the open circuit skips still has the first page's reason (s02).
         preparation = [:]
         preparationRequests = [:]
         subtitles = [:]

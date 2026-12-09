@@ -65,12 +65,22 @@ enum SpeakJournalEvidenceAdapter {
               session.nativeLanguage == origin.nativeLanguage, session.startedAt == origin.startedAt,
               session.activity == .journal, session.mode == .speech,
               let endedAt = session.endedAt, endedAt >= origin.startedAt else { return .discarded }
-        // Without an origin bound at close, book against the store as it is now (the hub's path).
-        guard let booking = bound ?? store.currentJournalBooking(for: session) else { return .deferred }
+        guard store.activeLanguageCode == origin.targetLanguage else { return .deferred }
+        let booking: SpeakEvidenceOrigin
+        if let bound {
+            // Bound at close (learning loop): it must still be this learner's personal journal in the
+            // same reviewed pack.
+            guard let pack = bound.pack else { return .discarded }
+            guard pack == store.activeSpeakEvidencePack else { return .deferred }
+            booking = bound
+        } else {
+            // Without an origin bound at close, book against the store as it is now (the hub's path).
+            guard let current = store.speakEvidenceOrigin(for: session) else { return .deferred }
+            booking = current
+        }
         guard booking.learner == store.speakEvidenceLearner, booking.eventId == session.id,
               booking.occurredAt == session.startedAt, booking.scope == .personal, booking.source == .journal,
-              booking.languageCode == origin.targetLanguage, let pack = booking.pack else { return .discarded }
-        guard store.activeLanguageCode == origin.targetLanguage, pack == store.activeSpeakEvidencePack else { return .deferred }
+              booking.languageCode == origin.targetLanguage else { return .discarded }
 
         var evidenceSession = session
         let duration = endedAt.timeIntervalSince(origin.startedAt)

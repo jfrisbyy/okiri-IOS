@@ -142,14 +142,6 @@ extension AppStore {
         return SpeakAnalysisEvidence(concepts: request.concepts, matches: request.matches)
     }
 
-    /// The booking origin for a journal closed and booked at once, in the active record and pack.
-    func currentJournalBooking(for session: SpeakSession) -> SpeakEvidenceOrigin? {
-        guard let base = speakEvidenceOrigin(for: session), let pack = activeSpeakEvidencePack else { return nil }
-        return SpeakEvidenceOrigin(learner: base.learner, scope: base.scope, languageCode: base.languageCode,
-                                   eventId: base.eventId, occurredAt: base.occurredAt, dayKey: base.dayKey,
-                                   source: base.source, pack: pack)
-    }
-
     /// Bound while the authorized private entry is being closed, before any
     /// analysis or delivery. The archive carries this value through a restart.
     func journalBookingOrigin(for session: SpeakSession, context: SpeakJournalContext,
@@ -208,6 +200,19 @@ extension AppStore {
     @discardableResult
     func recordJournalEvidence(_ entry: SpeakArchiveEntry, authorizedBy original: SpeakJournalContext,
                                current: SpeakJournalContext) -> SpeakJournalEvidenceAdapter.Outcome {
+        // No reviewed pack was active at close, so no origin was bound: book now under the
+        // original authorization against the current record (the hub's path).
+        if entry.evidenceOrigin == nil {
+            guard original.processingConsent != nil, current.hasSameAuthorization(as: original),
+                  entry.key.ownerID == original.ownerID, entry.key.language == original.targetLanguage else { return .discarded }
+            let session = entry.session
+            let evidence = SpeakJournalEvidenceOrigin(ownerID: entry.key.ownerID, sessionID: entry.key.sessionID,
+                                                      generation: entry.generation, targetLanguage: entry.key.language,
+                                                      nativeLanguage: original.nativeLanguage, startedAt: session.startedAt)
+            return SpeakJournalEvidenceAdapter.recordClosed(session: session, origin: evidence, currentOwnerID: current.ownerID,
+                                                            store: self, analysis: entry.analysis,
+                                                            sentMatches: entry.analysisEvidence?.matches)
+        }
         guard original.processingConsent != nil, original.assignmentContextID == nil,
               let sealed = entry.evidenceAuthorization, sealed.hasSameAuthorization(as: original), sealed.pack == original.pack,
               let booking = entry.evidenceOrigin, booking.pack != nil, booking.pack == original.pack,

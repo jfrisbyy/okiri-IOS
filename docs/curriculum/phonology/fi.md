@@ -178,7 +178,7 @@ sound [V KORP; V WP]. The rules a learner needs:
   unstressed syllable stays long (*taloon*) and a short stressed vowel stays short [I; STY].
 
 **Rhythm and timing.**
-- Finnish is not truly syllable-timed or stress-timed [V WP].
+- Finnish is "not really isochronic at any level" (the source does not label it syllable-timed or stress-timed) [V WP, read 2026-12-09].
 - The first syllable is longer than the others, except when it is an open syllable with a short
   vowel. Then the second syllable is longer [V WP]. This "half-long" second vowel after a short
   first syllable (*kala*) is the main cue that tells a native ear the word is right [I; STY].

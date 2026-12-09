@@ -10,6 +10,11 @@ findings_b: 22
 applied: 49
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 21
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 51
+evidence_claims_corrected: 5
 ```
 
 **What this is.** Two independent AI reviews of the four Swedish files (`docs/curriculum/sv.md`,
@@ -109,3 +114,59 @@ notes gate `concepts` is 232 and the phonology gate `pronunciation_concepts` is 
 | 5 | Compound-accent transfer predictions (notes vs phonology) | Harmonise on one [I] prediction per language | Not raised | en first-part stress (positive), accent 2 flattened; fr last part; es, pt-BR stress shifted to the last part; zh-Hans a tone per syllable; hi equal stress; same text in both files | Follows each language's own compound or word stress pattern; all [I] | resolved |
 | 6 | `passive-forms-advanced` gave "*läses* beside *läss*" | -s stems keep -es (*läses*, not *läss*), raised on `s-passive` | Not raised | Both notes now say -s stems keep -es; the short-form example changed to *stärkes*/*stärks* | Wikipedia's Verbs section, read today, names "verbs where the root ends in -s" as an exception to the loss of -e- | resolved |
 | 7 | What pronunciation can be scored today (map vs phonology vs notes) | Not raised | Notes promise scorer-based proof that the phonology file says does not exist | Map's scoring paragraph now separates today (transcript matching on real-word pairs) from once phoneme scoring is built; notes say practice evidence, outside level-up (D8) | The phonology Scoring fields are the more careful statement and match owner decision D8 | resolved |
+| 8 | `phonology` Vowels, i row: frication of long /iː/ (reviewer A finding A18 left frication as [I]) | Frication not in the cited EUR text; keep it [I] | Not raised | Frication of long /iː, yː/ in younger speakers ("Lidingö-i") now tagged [V] to Wikipedia, Swedish phonology, Diphthongisation, read 2026-12-09; the EUR-backed diphthongisation tag is unchanged | Wikipedia states the frication and names it; A18 was right that EUR does not, and the new tag cites the page that does | resolved |
+
+---
+
+## Evidence pass (sources fetched)
+
+Pass of 2026-12-09 (evidence pass brief). Each tag upgrade below was traced to a passage read in
+the fetched page or file (Wikipedia articles were also fetched as raw wikitext and searched);
+nothing was upgraded from memory. A V tag on a rule sentence verifies the rule as the source states
+it; example words inside the sentence stay unverified unless the source gives them (stated in the
+notes file's introduction). Existing V and V-doc tags that cite a fetched source were re-checked and
+all held, except the points in the second table. V-doc tags were left as they are. Print sources
+(SAG, Holmes and Hinchliffe, Riad, Svenska skrivregler, Kotsinas, SFI syllabi) have no URL and were
+not fetched; their [I] tags are unchanged. The brief names a JIPA Swedish illustration by Engstrand
+1999; the files cite Engstrand 1990, JIPA 20(1), and that is the record that was looked up.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Engstrand 1990, "Swedish", JIPA 20(1) (article text) | https://doi.org/10.1017/S0025100300004060 | unreachable: Cambridge Core shows the record and a preview only, no readable text; record gives vol. 20 issue 1, pp. 42–44 (Crossref agrees); inventory stays secondary | 2 (page range, title) | 0 | 0 |
+| 2 | EURPhon, Swedish (Central) | https://eurphon.info/languages/html?lang_id=26 | fetched 2026-12-09 | 9 | 0 | 0 |
+| 3 | PHOIBLE source entry swe_engstrand1990 | https://phoible.org/sources/swe_engstrand1990 | fetched 2026-12-09 (bibliography only, pp. 41–42) | 2 | 0 | 0 |
+| 4 | Wikipedia, Swedish phonology (page and raw text) | https://en.wikipedia.org/wiki/Swedish_phonology | fetched 2026-12-09 | 40 | 11 | 2 |
+| 5 | Wikipedia, Swedish grammar (page and raw text) | https://en.wikipedia.org/wiki/Swedish_grammar | fetched 2026-12-09 | 60 | 34 | 0 |
+| 6 | Wikipedia (sv), Hen (pronomen) | https://sv.wikipedia.org/wiki/Hen_(pronomen) | fetched 2026-12-09 | 5 | 4 | 0 |
+| 7 | Språklag (2009:600), riksdagen.se | https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/spraklag-2009600_sfs-2009-600/ | fetched 2026-12-09 (sections 4, 7, 9, 11 read) | 4 | 0 | 0 |
+| 8 | Språkbanken, Twitter Mix | https://sprakbanken.se/en/resources/twitter | fetched 2026-12-09 (also the DOI https://doi.org/10.23695/r5vp-v013, which resolves to the same resource, and a HEAD request on the file: 228,854,264 bytes, Last-Modified 2025-04-22) | 12 | 0 | 0 |
+| 9 | CC BY 4.0 legal code | https://creativecommons.org/licenses/by/4.0/legalcode.en | fetched 2026-12-09 | 5 | 1 | 0 |
+| 10 | Språkbanken, SUC 3.0 | https://sprakbanken.se/en/resources/suc3 | fetched 2026-12-09 (the table lists the scrambled corpus and the statistics file as CC-BY-4.0; the body text keeps the individual-licence statement for SUC itself) | 4 | 0 | 0 |
+| 11 | Språkbanken, Swedish Kelly list | https://sprakbanken.se/en/resources/kelly | fetched 2026-12-09 | 6 | 0 | 0 |
+| 12 | Språkbanken, SVALex | https://sprakbanken.se/en/resources/svalex | fetched 2026-12-09 | 6 | 0 | 2 |
+| 13 | Språkbanken, 8 Sidor | https://sprakbanken.se/en/resources/attasidor | fetched 2026-12-09 | 3 | 0 | 0 |
+| 14 | Språkbanken, Swedish Wikipedia statistics | https://sprakbanken.se/en/resources/wikipedia-sv | fetched 2026-12-09 | 3 | 0 | 0 |
+| 15 | Språkbanken, SALDO | https://sprakbanken.se/en/resources/saldo | fetched 2026-12-09 | 2 | 0 | 0 |
+| 16 | ACL Anthology, SVALex paper (LREC 2016) | https://aclanthology.org/L16-1032/ | fetched 2026-12-09 | 4 | 0 | 0 |
+| 17 | Azure Speech language support | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support | fetched 2026-12-09 (pronunciation-assessment list names sv-SE) | 2 | 0 | 0 |
+| 18 | svenska.se | https://svenska.se | fetched 2026-12-09 | 2 | 0 | 1 |
+| 19 | Sparv and Stanza licence files | https://raw.githubusercontent.com/spraakbanken/sparv/main/LICENSE and https://raw.githubusercontent.com/stanfordnlp/stanza/main/LICENSE | fetched 2026-12-09 (MIT; Apache 2.0) | 2 | 0 | 0 |
+| 20 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 (MIT code, CC-by-sa-4.0 content) | 2 | 0 | 0 |
+| 21 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | 4 | 1 | 0 |
+
+Upgrade totals by file: notes 38, phonology 8, map 3, frequency 2 (51). Source rows 9 and 21 are the
+two frequency upgrades; row 1 adds a V for the page range in the phonology gate block but is not
+counted as an upgrade of an [I]. The Leipzig Corpora page (https://wortschatz.uni-leipzig.de/en/download/Swedish)
+was not fetched again: the frequency file already records that it returned an anti-bot challenge.
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology | Inventory > Vowels, unstressed vowels | "unstressed *e* in endings is a centralised [ə]" [I] | in Central Standard Swedish unstressed /ɛ/ is a slightly retracted front [ɛ̠], not central [ə]; a true schwa only in the voiced release of a voiced consonant; [ə] is common in Southern Swedish [V] | Wikipedia, Swedish phonology, Vowels |
+| 2 | phonology | Inventory > Main allophonic rules, dental place | "/t d n s l/ are dental" (EUR, unqualified) | EUR claim kept and qualified: /t, l/ dental, /n, d, s/ dental or alveolar, dental /n, d/ predominant in Central Standard Swedish [V] | Wikipedia, Swedish phonology, Consonants |
+| 3 | map | Vocabulary targets, SVALex row | level range "A1–C1" | "six CEFR levels", as the page states; the page names a1, b2 and c1 columns as examples and no c2 column; the old range was not on the page | https://sprakbanken.se/en/resources/svalex |
+| 4 | map | Vocabulary targets, SweLLex row | level range "A1–C1" | "six CEFR levels", the SVALex page saying both resources report across six levels | https://sprakbanken.se/en/resources/svalex |
+| 5 | map | Orthography; Reference descriptions (SAOL); Sources | SAOL "14th edition, 2015, published online at svenska.se" with the edition-year tagged [I] | 14th edition published April 2015 [V]; svenska.se serves SAOL but shows no edition number and marks its SAOL entry "Publicerad: 2026", so that the online text is the 14th edition is not verified | https://sv.wikipedia.org/wiki/Hen_(pronomen); https://svenska.se |
+| 6 | notes | `predicative-adjective-agreement`, Form | "After *är*/*blir*" with one [I] | rule upgraded to V for *är*; the tag states that the article does not mention *blir* | Wikipedia, Swedish grammar, Strong inflection |
+
+No existing V tag had to be downgraded to [I]. Row 6 is a caveat on a new tag, not a contradiction
+(not counted in `evidence_claims_corrected`, which is 5: rows 1 to 5).

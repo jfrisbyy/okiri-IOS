@@ -37,9 +37,12 @@ pairs; the two short phrases quoted from JIPA 2003 are marked as quotations.
 **Which description, and why.** JIPA has several illustrations for Spanish, among them
 Castilian (Martínez-Celdrán et al. 2003, "formal Spanish spoken in Castile (Central Spain) by
 educated middle-aged speakers" [V JIPA 2003, p. 255]), Mexico City (Avelino 2018) and Argentine
-(Coloma 2018) [V, all three read today]; Murcian (2015) and Eastern Andalusian (2020)
-illustrations also exist according to reviewer A, who found them listed in the English
-Wikipedia "Spanish phonology" article [I: not checked by the resolver, not read]. Okiri teaches a general Latin American standard (map header, [V-doc
+(Coloma 2018) [V, all three read today]. Reviewer A reported Murcian (2015) and Eastern
+Andalusian (2020) JIPA illustrations from the English Wikipedia "Spanish phonology" article; the
+reference list of that article, read in the evidence pass (https://en.wikipedia.org/wiki/Spanish_phonology,
+2026-12-09, final part of the page not fully visible), shows the Castilian (2003) and Argentine
+(2018) illustrations and Martínez Celdrán (2004), and no Murcian or Eastern Andalusian JIPA entry
+[V], so the report is not confirmed and no claim rests on it [I]. Okiri teaches a general Latin American standard (map header, [V-doc
 `docs/curriculum/es.md`]), so the taught inventory follows **Avelino 2018**, the educated
 middle-class speech of the Mexico City metropolitan area: no [θ], "pronounced as [s]", and a
 palatal fricative /ʝ/ that "varies in a continuum from an approximant to a fricative to an
@@ -716,9 +719,9 @@ item below is "not measured" as to frequency.**
   48(2), 243–250. doi:10.1017/S0025100317000275. Crossref and Cambridge Core full text as above
   (2026-12-09).
 - English Wikipedia, "Spanish phonology" (wikitext read through the MediaWiki API), used only to
-  locate references (Hualde 2005; Martínez Celdrán 2004); reviewer A reports that it also lists
-  Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations [I, not checked or read]; no claim here rests on it alone.
-
+  locate references (Hualde 2005; Martínez Celdrán 2004); reviewer A reported that it also lists
+  Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations; its reference list was re-read
+  in the evidence pass (2026-12-09) and shows neither [V]; no claim here rests on it alone.
 - Instituto Cervantes (2006). *Plan curricular del Instituto Cervantes*, Pronunciación y prosodia
   inventories A1–A2, B1–B2 and C1–C2, read in the evidence pass of 2026-12-09 [V]:
   https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_a1-a2.htm,

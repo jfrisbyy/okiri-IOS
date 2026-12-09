@@ -473,7 +473,10 @@ struct FeedSimulationTests {
         // catalogue: the band window holds nothing they follow comfortably; FE-15's starter set changes that.
         func inBand(_ x: Double) -> Bool { abs(x - FeedSimGates.flowSuccessTarget) <= FeedSimGates.flowSuccessBand }
         let placedSuccess = french.filter { $0.archetype.spec.level != nil }.compactMap(\.flowSuccessMean)
-        let beginnerSuccess = french.filter { $0.archetype.spec.level == nil }.compactMap(\.flowSuccessMean)
+        let trueBeginners = french.filter { $0.archetype.spec.level == nil }
+        let beginnerSuccess = trueBeginners.compactMap(\.flowSuccessMean)
+        let beginnerOutcomes = trueBeginners.flatMap(\.flowOutcomes)
+            .map { "\($0.successes)/\($0.total)" }.joined(separator: ", ")
         let successes = french.compactMap(\.flowSuccessMean)
         let successMean = successes.isEmpty ? nil : successes.reduce(0, +) / Double(successes.count)
         gates.append(SimGate(id: "G17", text: "session success within \(FeedSimGates.flowSuccessTarget) ± \(FeedSimGates.flowSuccessBand) for every placed French archetype (the 85% rule)",
@@ -483,7 +486,7 @@ struct FeedSimulationTests {
         gates.append(SimGate(id: "G17b", text: "session success within \(FeedSimGates.flowSuccessTarget) ± \(FeedSimGates.flowSuccessBand) for the true beginner",
                              expectedToFailUntil: "beginner content beyond the starter set (wave 5 first open moved it 62.6% → ~69%)",
                              passed: !beginnerSuccess.isEmpty && beginnerSuccess.allSatisfy(inBand),
-                             detail: "true beginner \(pct(beginnerSuccess.min())); the band window holds nothing a 60-word learner follows comfortably"))
+                             detail: "true beginner \(pct(beginnerSuccess.min())); per-session flow successes \(beginnerOutcomes)"))
 
         // 13. Recompose budget.
         // FE-11: asserted in the release build by `FeedRecomposeBudget` (FeedComposerTests.swift:
@@ -544,6 +547,13 @@ struct FeedSimulationTests {
 /// language (about 20 s).
 @MainActor
 struct FeedSimulationFast {
+    @Test func counterfactualDecisionTraces() async throws {
+        let replay = CounterfactualReplay()
+        try replay.pairedDecisions()
+        try replay.scopedDecisionsAndTelemetry()
+        try await replay.playbackFailureHasNoLearningEffect()
+    }
+
     @Test func baselineAndGates() async throws {
         let french = await FeedSimulationTests.runAll(language: .french, mode: FeedSimulationTests.gateMode, days: FeedSimulationTests.fastDays, cards: FeedSimulationTests.fastCards)
         let synthetic = await FeedSimulationTests.runAll(language: .synthetic(), mode: FeedSimulationTests.gateMode, days: FeedSimulationTests.fastDays, cards: FeedSimulationTests.fastCards)

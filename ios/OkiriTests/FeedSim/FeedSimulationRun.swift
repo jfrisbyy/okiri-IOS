@@ -82,6 +82,7 @@ struct SimSessionRecord: Sendable {
     /// FE-12: the flow controller's per-swipe adjustments and its success rate.
     var flowWindows: [FeedFlowWindow] = []
     var flowSuccess: Double? = nil
+    var flowOutcomes: (successes: Int, total: Int) = (0, 0)
     var easeTriggers: Int = 0
     /// FE-22: the learner followed something when the session began, and how many followed
     /// cards the engine could serve then (`FeedModel.followSupply`).
@@ -269,6 +270,7 @@ final class FeedSimulation {
                                        composeMillis: composeMillis, fetches: source.fetchCount - fetchesBefore,
                                        flowWindows: model.flowWindows, flowSuccess: model.flowState.sessionSuccessRate,
                                        easeTriggers: model.flowState.easeTriggers)
+        session.flowOutcomes = (model.flowState.successes, model.flowState.successes + model.flowState.failures)
         session.followsAtStart = followsAtStart
         session.followItemsAtStart = followSupplyAtStart
         session.recomposeMillis = model.recomposeMillis
@@ -561,6 +563,7 @@ struct SimMetrics: Sendable {
     let checkRateComfort: Double?
     /// The flow controller's own session success rate, mean over sessions.
     let flowSuccessMean: Double?
+    let flowOutcomes: [(successes: Int, total: Int)]
     let easeTriggers: Int
     /// Content cards per zone (the stub estimate; most v1 videos have none).
     let zoneShares: [String: Double]
@@ -773,6 +776,7 @@ struct SimMetrics: Sendable {
         checkRateComfort = comfortSeen == 0 ? nil : Double(comfortChecked) / Double(comfortSeen)
         let successes = sessions.compactMap(\.flowSuccess)
         flowSuccessMean = successes.isEmpty ? nil : successes.reduce(0, +) / Double(successes.count)
+        flowOutcomes = sessions.map(\.flowOutcomes)
         easeTriggers = sessions.map(\.easeTriggers).reduce(0, +)
         var zoneCounts: [String: Int] = [:]
         for card in content { zoneCounts[card.zone?.rawValue ?? "unknown", default: 0] += 1 }

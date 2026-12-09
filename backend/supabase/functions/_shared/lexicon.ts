@@ -97,9 +97,23 @@ export function bandEdgesProblems(edges: unknown): string[] {
   return out;
 }
 
-/** Lower-cases and normalises a surface form the way `lemma_forms.form` stores it (NFC, typographic apostrophes to '). */
+/**
+ * Lower-cases and normalises a written form for tokenising: NFC, typographic apostrophes to ',
+ * the Unicode hyphen and non-breaking hyphen (U+2010, U+2011) to "-". Letters are kept as written
+ * ("cœur" stays "cœur"), so a form map key matches the word as the learner sees it.
+ */
+export function normaliseWritten(form: string): string {
+  return form.normalize("NFC").replace(/[’ʼ‘`´]/gu, "'").replace(/[‐‑]/gu, "-").toLowerCase();
+}
+
+/**
+ * The lexicon key of a form, the way `lemma_forms.form` stores it: `normaliseWritten`, then the
+ * ligatures folded as ios/tools/build_frequency_resource.py `norm` folds them (œ → oe, æ → ae,
+ * after lower-casing so Œ and Æ fold too). Every lookup goes through this, so "cœur" in a
+ * transcript finds the stored "coeur".
+ */
 export function normaliseForm(form: string): string {
-  return form.normalize("NFC").replace(/[’ʼ‘`´]/gu, "'").toLowerCase();
+  return normaliseWritten(form).replace(/œ/gu, "oe").replace(/æ/gu, "ae");
 }
 
 /** An in-memory lexicon from lookup rows (tests, and enrich's per-transcript cache). Readings are sorted by share, highest first. */

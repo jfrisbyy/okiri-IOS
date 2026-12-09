@@ -2,8 +2,19 @@
  {
   "code": "fr",
   "curriculum": true,
-  "runtime": false,
+  "runtime": true,
   "wired": "shipped",
+  "evidence": {
+   "grade": "B",
+   "share": 0.269,
+   "verified": 181,
+   "unverified": 491,
+   "doc": 549,
+   "computed": 28,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "9",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -38,10 +49,8 @@
     "messages": []
    },
    "R3": {
-    "ok": false,
-    "messages": [
-     "lexiconVersion not set"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R4": {
     "ok": true,
@@ -66,6 +75,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.202,
+   "verified": 401,
+   "unverified": 1586,
+   "doc": 362,
+   "computed": 31,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "4"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -130,6 +150,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.163,
+   "verified": 170,
+   "unverified": 876,
+   "doc": 357,
+   "computed": 26,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "14",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -194,6 +225,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.191,
+   "verified": 280,
+   "unverified": 1184,
+   "doc": 419,
+   "computed": 27,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "10",
+   "sources_unreachable": "3"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -258,6 +300,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.167,
+   "verified": 273,
+   "unverified": 1363,
+   "doc": 258,
+   "computed": 16,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "9",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -322,6 +375,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "B",
+   "share": 0.28,
+   "verified": 361,
+   "unverified": 926,
+   "doc": 269,
+   "computed": 20,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "10",
+   "sources_unreachable": "0"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -388,6 +452,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.105,
+   "verified": 128,
+   "unverified": 1088,
+   "doc": 306,
+   "computed": 34,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "13",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -452,6 +527,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.15,
+   "verified": 167,
+   "unverified": 948,
+   "doc": 287,
+   "computed": 31,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "18",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -516,6 +602,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.197,
+   "verified": 355,
+   "unverified": 1443,
+   "doc": 353,
+   "computed": 27,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "21",
+   "sources_unreachable": "0"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -580,6 +677,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.158,
+   "verified": 257,
+   "unverified": 1368,
+   "doc": 341,
+   "computed": 33,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "22",
+   "sources_unreachable": "4"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -644,6 +752,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.123,
+   "verified": 248,
+   "unverified": 1764,
+   "doc": 190,
+   "computed": 15,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "21",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -708,6 +827,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.179,
+   "verified": 293,
+   "unverified": 1340,
+   "doc": 235,
+   "computed": 22,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "17",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -772,6 +902,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.179,
+   "verified": 261,
+   "unverified": 1198,
+   "doc": 245,
+   "computed": 28,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -820,10 +961,8 @@
     "messages": []
    },
    "R6": {
-    "ok": false,
-    "messages": [
-     "seeds: 2 channels (need 3), 7 outlets (need 2)"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R7": {
     "ok": false,
@@ -838,6 +977,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.197,
+   "verified": 274,
+   "unverified": 1114,
+   "doc": 289,
+   "computed": 28,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "5"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -902,6 +1052,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.191,
+   "verified": 257,
+   "unverified": 1089,
+   "doc": 221,
+   "computed": 0,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -968,6 +1129,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.127,
+   "verified": 250,
+   "unverified": 1715,
+   "doc": 262,
+   "computed": 37,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1029,44 +1201,44 @@
  },
  {
   "code": "pl",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.194,
+   "verified": 187,
+   "unverified": 779,
+   "doc": 409,
+   "computed": 37,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "14",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/pl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/pl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/pl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/pl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1108,44 +1280,44 @@
  },
  {
   "code": "cs",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.09,
+   "verified": 105,
+   "unverified": 1064,
+   "doc": 401,
+   "computed": 12,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "10",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/cs.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/cs.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/cs.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/cs.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1187,44 +1359,44 @@
  },
  {
   "code": "sk",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.133,
+   "verified": 132,
+   "unverified": 863,
+   "doc": 363,
+   "computed": 18,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/sk.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/sk.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/sk.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/sk.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1268,44 +1440,44 @@
  },
  {
   "code": "hr",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.106,
+   "verified": 86,
+   "unverified": 725,
+   "doc": 122,
+   "computed": 16,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "17",
+   "sources_unreachable": "3"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/hr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/hr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/hr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/hr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1349,44 +1521,44 @@
  },
  {
   "code": "ru",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.14,
+   "verified": 96,
+   "unverified": 589,
+   "doc": 449,
+   "computed": 33,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "10",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ru.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ru.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ru.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ru.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1428,44 +1600,44 @@
  },
  {
   "code": "el",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.123,
+   "verified": 81,
+   "unverified": 579,
+   "doc": 397,
+   "computed": 39,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "15",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/el.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/el.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/el.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/el.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1509,44 +1681,44 @@
  },
  {
   "code": "tr",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.086,
+   "verified": 60,
+   "unverified": 637,
+   "doc": 322,
+   "computed": 25,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "14",
+   "sources_unreachable": "5"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/tr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/tr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/tr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/tr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1588,44 +1760,44 @@
  },
  {
   "code": "ja",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.077,
+   "verified": 91,
+   "unverified": 1096,
+   "doc": 52,
+   "computed": 46,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "9",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ja.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ja.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ja.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ja.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1667,44 +1839,44 @@
  },
  {
   "code": "ko",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.048,
+   "verified": 38,
+   "unverified": 758,
+   "doc": 614,
+   "computed": 12,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ko.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ko.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ko.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ko.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1748,44 +1920,44 @@
  },
  {
   "code": "zh",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "B",
+   "share": 0.355,
+   "verified": 461,
+   "unverified": 839,
+   "doc": 595,
+   "computed": 23,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "15",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/zh.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/zh.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/zh.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/zh.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1829,44 +2001,44 @@
  },
  {
   "code": "hi",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.102,
+   "verified": 103,
+   "unverified": 903,
+   "doc": 146,
+   "computed": 18,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "5",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/hi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/hi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/hi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/hi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1908,44 +2080,44 @@
  },
  {
   "code": "ar",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.051,
+   "verified": 52,
+   "unverified": 961,
+   "doc": 298,
+   "computed": 9,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "15",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ar.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ar.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ar.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ar.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -1989,44 +2161,44 @@
  },
  {
   "code": "id",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.216,
+   "verified": 198,
+   "unverified": 718,
+   "doc": 146,
+   "computed": 12,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/id.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/id.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/id.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/id.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2068,44 +2240,44 @@
  },
  {
   "code": "ms",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.128,
+   "verified": 97,
+   "unverified": 663,
+   "doc": 119,
+   "computed": 20,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "3"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ms.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ms.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ms.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ms.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2149,44 +2321,44 @@
  },
  {
   "code": "vi",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.105,
+   "verified": 102,
+   "unverified": 873,
+   "doc": 358,
+   "computed": 27,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "8",
+   "sources_unreachable": "3"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/vi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/vi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/vi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/vi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2228,44 +2400,44 @@
  },
  {
   "code": "tl",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.096,
+   "verified": 95,
+   "unverified": 898,
+   "doc": 271,
+   "computed": 15,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/tl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/tl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/tl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/tl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2307,44 +2479,44 @@
  },
  {
   "code": "ceb",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.206,
+   "verified": 218,
+   "unverified": 842,
+   "doc": 293,
+   "computed": 13,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "0"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ceb.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ceb.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ceb.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ceb.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2388,44 +2560,44 @@
  },
  {
   "code": "sw",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.103,
+   "verified": 47,
+   "unverified": 409,
+   "doc": 290,
+   "computed": 13,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "9",
+   "sources_unreachable": "0"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/sw.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/sw.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/sw.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/sw.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2467,44 +2639,44 @@
  },
  {
   "code": "ln",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.125,
+   "verified": 86,
+   "unverified": 604,
+   "doc": 531,
+   "computed": 73,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "15",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ln.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ln.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ln.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ln.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2546,44 +2718,44 @@
  },
  {
   "code": "ht",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.132,
+   "verified": 111,
+   "unverified": 727,
+   "doc": 258,
+   "computed": 40,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "14",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ht.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ht.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ht.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ht.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2627,44 +2799,44 @@
  },
  {
   "code": "jam",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "A",
+   "share": 0.661,
+   "verified": 786,
+   "unverified": 403,
+   "doc": 298,
+   "computed": 77,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "17",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/jam.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/jam.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/jam.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/jam.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2708,44 +2880,44 @@
  },
  {
   "code": "pcm",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "A",
+   "share": 0.639,
+   "verified": 480,
+   "unverified": 271,
+   "doc": 451,
+   "computed": 154,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "10",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/pcm.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/pcm.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/pcm.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/pcm.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2793,44 +2965,44 @@
  },
  {
   "code": "so",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.134,
+   "verified": 191,
+   "unverified": 1237,
+   "doc": 296,
+   "computed": 73,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "13",
+   "sources_unreachable": "0"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/so.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/so.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/so.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/so.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2872,44 +3044,44 @@
  },
  {
   "code": "tw",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "B",
+   "share": 0.339,
+   "verified": 354,
+   "unverified": 691,
+   "doc": 276,
+   "computed": 56,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "9",
+   "sources_unreachable": "3"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/tw.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/tw.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/tw.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/tw.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -2955,44 +3127,44 @@
  },
  {
   "code": "kea",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "A",
+   "share": 0.523,
+   "verified": 539,
+   "unverified": 492,
+   "doc": 465,
+   "computed": 36,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/kea.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/kea.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/kea.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/kea.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -3040,44 +3212,44 @@
  },
  {
   "code": "ha",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "B",
+   "share": 0.337,
+   "verified": 332,
+   "unverified": 652,
+   "doc": 665,
+   "computed": 40,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ha.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ha.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ha.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ha.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -3119,44 +3291,44 @@
  },
  {
   "code": "am",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "B",
+   "share": 0.337,
+   "verified": 310,
+   "unverified": 610,
+   "doc": 1050,
+   "computed": 122,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "17",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/am.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/am.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/am.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/am.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -3200,44 +3372,44 @@
  },
  {
   "code": "zu",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "B",
+   "share": 0.289,
+   "verified": 311,
+   "unverified": 764,
+   "doc": 192,
+   "computed": 21,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "18",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/zu.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/zu.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/zu.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/zu.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,

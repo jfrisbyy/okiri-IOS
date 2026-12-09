@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-042",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "3f55f7ab-d420-4345-8aa5-0a31f7b16da2",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "sympa",
+   "approcher",
+   "éviter",
+   "lancer",
+   "discuter"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Friends and Everyday Actions",
+  "intro": null,
+  "entries": [
+   {
+    "form": "sympa",
+    "meaning": "nice, friendly",
+    "example": "Ton ami est sympa.",
+    "exampleMeaning": "Your friend is nice."
+   },
+   {
+    "form": "approcher",
+    "meaning": "to come near, to approach",
+    "example": "Le train approche.",
+    "exampleMeaning": "The train is coming near."
+   },
+   {
+    "form": "éviter",
+    "meaning": "to avoid",
+    "example": "J'évite le bruit.",
+    "exampleMeaning": "I avoid the noise."
+   },
+   {
+    "form": "lancer",
+    "meaning": "to throw",
+    "example": "Il lance la balle.",
+    "exampleMeaning": "He throws the ball."
+   },
+   {
+    "form": "discuter",
+    "meaning": "to chat, to talk",
+    "example": "Nous discutons au café.",
+    "exampleMeaning": "We chat at the café."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"nice, friendly\"?",
+    "statement": null,
+    "options": [
+     "éviter",
+     "sympa",
+     "approcher"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sympa",
+    "meaning": "nice, friendly",
+    "hint": null,
+    "explanation": "Sympa describes a person who is nice and pleasant: \"Ton ami est sympa.\"",
+    "conceptId": null,
+    "targets": [
+     "sympa"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word lancer means to throw.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "lancer",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Lancer means to throw: \"Il lance la balle\" is \"He throws the ball.\"",
+    "conceptId": null,
+    "targets": [
+     "lancer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I avoid the noise.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'évite le bruit.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "éviter",
+    "meaning": "to avoid",
+    "hint": null,
+    "explanation": "Éviter means to avoid. With je it becomes j'évite, because the e drops before a vowel.",
+    "conceptId": null,
+    "targets": [
+     "éviter"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:712.713.714.715.716"
+ }
+}

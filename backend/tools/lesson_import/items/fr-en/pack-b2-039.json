@@ -1,0 +1,169 @@
+{
+ "case": "pack-b2-039",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "b07fa35a-0ed8-47cd-8f5e-d7852194dad9",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "mener",
+   "bienvenue",
+   "ferme",
+   "magnifique",
+   "dix"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Welcome to the Farm",
+  "intro": null,
+  "entries": [
+   {
+    "form": "mener",
+    "meaning": "to lead",
+    "example": "Cette route mène au parc.",
+    "exampleMeaning": "This road leads to the park."
+   },
+   {
+    "form": "bienvenue",
+    "meaning": "welcome",
+    "example": "Bienvenue chez nous !",
+    "exampleMeaning": "Welcome to our home!"
+   },
+   {
+    "form": "ferme",
+    "meaning": "farm",
+    "example": "La ferme est grande.",
+    "exampleMeaning": "The farm is big."
+   },
+   {
+    "form": "magnifique",
+    "meaning": "beautiful, wonderful",
+    "example": "Le jardin est magnifique.",
+    "exampleMeaning": "The garden is beautiful."
+   },
+   {
+    "form": "dix",
+    "meaning": "ten",
+    "example": "J'ai dix ans.",
+    "exampleMeaning": "I am ten years old."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"to lead\"?",
+    "statement": null,
+    "options": [
+     "mener",
+     "dix",
+     "ferme"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mener",
+    "meaning": "to lead",
+    "hint": null,
+    "explanation": "Mener means to lead. A road can lead somewhere: \"Cette route mène au parc.\"",
+    "conceptId": null,
+    "targets": [
+     "mener"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In \"La ferme est grande\", the word ferme means a farm.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ferme",
+    "meaning": null,
+    "hint": null,
+    "explanation": "After \"la\", ferme is a noun: la ferme is the farm.",
+    "conceptId": null,
+    "targets": [
+     "ferme"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'ai _____ ans.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "dix",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dix",
+    "meaning": "ten",
+    "hint": "I am ten years old.",
+    "explanation": "Dix is the number ten. In French you say \"J'ai dix ans\" (literally \"I have ten years\").",
+    "conceptId": null,
+    "targets": [
+     "dix"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:697.698.699.700.701"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-064",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "fae92894-b70b-4bcc-8296-9b094fadfcce",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "triste",
+   "entier",
+   "doucement",
+   "mignon",
+   "charger"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Cute, Sad and Gently",
+  "intro": null,
+  "entries": [
+   {
+    "form": "triste",
+    "meaning": "sad",
+    "example": "Je suis triste aujourd'hui.",
+    "exampleMeaning": "I am sad today."
+   },
+   {
+    "form": "entier",
+    "meaning": "whole, entire",
+    "example": "Je mange un gâteau entier.",
+    "exampleMeaning": "I eat a whole cake."
+   },
+   {
+    "form": "doucement",
+    "meaning": "gently, softly, slowly",
+    "example": "Parle doucement, s'il te plaît.",
+    "exampleMeaning": "Speak softly, please."
+   },
+   {
+    "form": "mignon",
+    "meaning": "cute",
+    "example": "Le bébé est très mignon.",
+    "exampleMeaning": "The baby is very cute."
+   },
+   {
+    "form": "charger",
+    "meaning": "to load, to charge",
+    "example": "Je charge mon téléphone.",
+    "exampleMeaning": "I am charging my phone."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"cute\"?",
+    "statement": null,
+    "options": [
+     "triste",
+     "mignon",
+     "entier",
+     "doucement"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mignon",
+    "meaning": "cute",
+    "hint": null,
+    "explanation": "\"Mignon\" means cute, for a baby, a cat or a child.",
+    "conceptId": null,
+    "targets": [
+     "mignon"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Doucement\" means \"loudly\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "doucement",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Doucement\" means gently or softly, the opposite of loudly.",
+    "conceptId": null,
+    "targets": [
+     "doucement"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je suis _____ aujourd'hui.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "triste",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "triste",
+    "meaning": "sad",
+    "hint": "I am sad today.",
+    "explanation": "\"Triste\" means sad, and it is the same for a man or a woman.",
+    "conceptId": null,
+    "targets": [
+     "triste"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:824.825.826.827.828"
+ }
+}

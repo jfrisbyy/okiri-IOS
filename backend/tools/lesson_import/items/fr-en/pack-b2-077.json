@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-077",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "e36d8090-97e7-4f7c-89c5-9c393d68b0ac",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "bruit",
+   "risque",
+   "membre",
+   "enquête",
+   "bosser"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Noise, Risk and Work",
+  "intro": null,
+  "entries": [
+   {
+    "form": "bruit",
+    "meaning": "noise",
+    "example": "J'entends un bruit.",
+    "exampleMeaning": "I hear a noise."
+   },
+   {
+    "form": "risque",
+    "meaning": "risk",
+    "example": "Il y a un risque.",
+    "exampleMeaning": "There is a risk."
+   },
+   {
+    "form": "membre",
+    "meaning": "member",
+    "example": "Il est membre du club.",
+    "exampleMeaning": "He is a member of the club."
+   },
+   {
+    "form": "enquête",
+    "meaning": "investigation, inquiry",
+    "example": "La police fait une enquête.",
+    "exampleMeaning": "The police are carrying out an investigation."
+   },
+   {
+    "form": "bosser",
+    "meaning": "to work (informal)",
+    "example": "Je bosse beaucoup.",
+    "exampleMeaning": "I work a lot."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"noise\"?",
+    "statement": null,
+    "options": [
+     "risque",
+     "bruit",
+     "membre",
+     "enquête"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bruit",
+    "meaning": "noise",
+    "hint": null,
+    "explanation": "Bruit means noise. Risque is risk, membre is member and enquête is investigation.",
+    "conceptId": null,
+    "targets": [
+     "bruit"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Bosser is an informal word for \"to work\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bosser",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, bosser is the everyday, casual way to say to work.",
+    "conceptId": null,
+    "targets": [
+     "bosser"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "La police fait une _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "enquête",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "enquête",
+    "meaning": "investigation, inquiry",
+    "hint": "The police are carrying out an investigation.",
+    "explanation": "Enquête is a feminine noun, so it follows une.",
+    "conceptId": null,
+    "targets": [
+     "enquête"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:889.890.891.892.893"
+ }
+}

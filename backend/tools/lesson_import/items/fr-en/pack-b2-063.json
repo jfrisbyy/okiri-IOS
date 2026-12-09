@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-063",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "652a1126-3b3d-4e0c-82bd-048d7ece7ddd",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "remarquer",
+   "traverser",
+   "selon",
+   "intéressant",
+   "bleu"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Notice, Cross and Blue",
+  "intro": null,
+  "entries": [
+   {
+    "form": "remarquer",
+    "meaning": "to notice",
+    "example": "Je remarque un chat dans la rue.",
+    "exampleMeaning": "I notice a cat in the street."
+   },
+   {
+    "form": "traverser",
+    "meaning": "to cross",
+    "example": "Je traverse la rue avec Paul.",
+    "exampleMeaning": "I cross the street with Paul."
+   },
+   {
+    "form": "selon",
+    "meaning": "according to",
+    "example": "Selon Marie, c'est facile.",
+    "exampleMeaning": "According to Marie, it is easy."
+   },
+   {
+    "form": "intéressant",
+    "meaning": "interesting",
+    "example": "Ce livre est très intéressant.",
+    "exampleMeaning": "This book is very interesting."
+   },
+   {
+    "form": "bleu",
+    "meaning": "blue",
+    "example": "J'aime le ciel bleu.",
+    "exampleMeaning": "I like the blue sky."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"according to\"?",
+    "statement": null,
+    "options": [
+     "bleu",
+     "traverser",
+     "selon"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "selon",
+    "meaning": "according to",
+    "hint": null,
+    "explanation": "\"Selon\" means \"according to\", as in \"selon Marie\".",
+    "conceptId": null,
+    "targets": [
+     "selon"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Traverser\" means \"to cross\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "traverser",
+    "meaning": "to cross",
+    "hint": null,
+    "explanation": "Yes, \"traverser\" is \"to cross\", for example a street.",
+    "conceptId": null,
+    "targets": [
+     "traverser"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le ciel est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "bleu",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bleu",
+    "meaning": "blue",
+    "hint": "The sky is blue.",
+    "explanation": "\"Bleu\" is the colour blue; the sky is \"le ciel\", which is masculine.",
+    "conceptId": null,
+    "targets": [
+     "bleu"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:819.820.821.822.823"
+ }
+}

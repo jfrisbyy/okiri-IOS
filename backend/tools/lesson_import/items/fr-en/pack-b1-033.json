@@ -1,0 +1,162 @@
+{
+ "case": "pack-b1-033",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "9a0de36d-3d06-47e9-8ad0-372d6c15adec",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "chercher",
+   "mieux",
+   "enfant",
+   "gens",
+   "tes"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Looking, People and Better",
+  "intro": null,
+  "entries": [
+   {
+    "form": "chercher",
+    "meaning": "to look for, to search for",
+    "example": "Je cherche un livre.",
+    "exampleMeaning": "I am looking for a book."
+   },
+   {
+    "form": "mieux",
+    "meaning": "better",
+    "example": "Ça va mieux.",
+    "exampleMeaning": "It is going better."
+   },
+   {
+    "form": "enfant",
+    "meaning": "child",
+    "example": "L'enfant dort.",
+    "exampleMeaning": "The child is sleeping."
+   },
+   {
+    "form": "gens",
+    "meaning": "people",
+    "example": "Les gens sont gentils.",
+    "exampleMeaning": "The people are kind."
+   },
+   {
+    "form": "tes",
+    "meaning": "your (before plural nouns, speaking to one friend or family member)",
+    "example": "Tes amis sont là.",
+    "exampleMeaning": "Your friends are here."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"better\"?",
+    "statement": null,
+    "options": [
+     "gens",
+     "mieux",
+     "tes",
+     "chercher"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mieux",
+    "meaning": "better",
+    "hint": null,
+    "explanation": "Mieux means \"better\", as in Ça va mieux (It is going better).",
+    "conceptId": null,
+    "targets": [
+     "mieux"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Gens means \"children\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gens",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Gens means \"people\". The word for one child is enfant.",
+    "conceptId": null,
+    "targets": [
+     "gens",
+     "enfant"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu cherches _____ clés ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "tes",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tes",
+    "meaning": "your (before plural nouns, speaking to one friend or family member)",
+    "hint": "Are you looking for your keys?",
+    "explanation": "With tu, \"your\" before a plural noun is tes.",
+    "conceptId": null,
+    "targets": [
+     "tes",
+     "chercher"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:166.167.168.169.170"
+ }
+}

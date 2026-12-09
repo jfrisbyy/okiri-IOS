@@ -1,0 +1,162 @@
+{
+ "case": "pack-b2-008",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "de6f4baf-7beb-42a9-8df0-6dbf1bfa9ce8",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "million",
+   "rire",
+   "client",
+   "simple",
+   "impossible"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Customers, Laughs and Easy Things",
+  "intro": null,
+  "entries": [
+   {
+    "form": "million",
+    "meaning": "million",
+    "example": "Un million, c'est beaucoup.",
+    "exampleMeaning": "A million is a lot."
+   },
+   {
+    "form": "rire",
+    "meaning": "to laugh",
+    "example": "Les enfants aiment rire.",
+    "exampleMeaning": "Children like to laugh."
+   },
+   {
+    "form": "client",
+    "meaning": "customer, client",
+    "example": "Le client est content.",
+    "exampleMeaning": "The customer is happy."
+   },
+   {
+    "form": "simple",
+    "meaning": "simple, easy",
+    "example": "C'est très simple.",
+    "exampleMeaning": "It is very simple."
+   },
+   {
+    "form": "impossible",
+    "meaning": "impossible",
+    "example": "C'est impossible.",
+    "exampleMeaning": "It is impossible."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"rire\" mean?",
+    "statement": null,
+    "options": [
+     "to cry",
+     "to laugh",
+     "to wait"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rire",
+    "meaning": "to laugh",
+    "hint": null,
+    "explanation": "\"Rire\" means to laugh.",
+    "conceptId": null,
+    "targets": [
+     "rire"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Simple\" means \"impossible\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "simple",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Simple\" means simple or easy, the opposite of \"impossible\".",
+    "conceptId": null,
+    "targets": [
+     "simple",
+     "impossible"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "C'est très _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "simple",
+    "accepted": [
+     "facile"
+    ],
+    "closeEnough": [],
+    "form": "simple",
+    "meaning": "simple, easy",
+    "hint": "It is very easy.",
+    "explanation": "\"Simple\" means easy, and it fits after \"C'est très\".",
+    "conceptId": null,
+    "targets": [
+     "simple"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:542.543.544.545.546"
+ }
+}

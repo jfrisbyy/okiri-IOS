@@ -1,0 +1,144 @@
+{
+ "case": "ml-daily-routine-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "ede155cd-71cb-437c-8970-8ec39f9fe128",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "daily-routine-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Describing your daily routine",
+  "intro": {
+   "rule": "Most daily routine verbs are reflexive: they come with a small pronoun (me, te, se, nous, vous, se) that matches the subject. Use m' before a vowel or a silent h.",
+   "example": "Le soir, nous nous douchons avant le dîner.",
+   "exampleMeaning": "In the evening, we shower before dinner.",
+   "commonMistake": "Dropping the reflexive pronoun, for example saying 'je lave' instead of 'je me lave' when you mean that you wash yourself."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does 'se réveiller' mean?",
+    "statement": null,
+    "options": [
+     "to wake up",
+     "to get dressed",
+     "to go to bed",
+     "to take a shower"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "se réveiller",
+    "meaning": "to wake up",
+    "hint": null,
+    "explanation": "Se réveiller means to wake up. Getting dressed is s'habiller, going to bed is se coucher.",
+    "conceptId": "daily-routine-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Elle se lève' means 'She goes to bed'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "se lever",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False. Se lever means to get up. To go to bed is se coucher.",
+    "conceptId": "daily-routine-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Les enfants se _____ à huit heures.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "couchent",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "couchent",
+    "meaning": "The children go to bed at eight o'clock.",
+    "hint": "The children go to bed at eight o'clock.",
+    "explanation": "Se coucher means to go to bed. With les enfants, the verb ends in -ent: ils se couchent.",
+    "conceptId": "daily-routine-vocab",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I get dressed quickly.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je m'habille vite.",
+    "accepted": [
+     "Je m'habille rapidement."
+    ],
+    "closeEnough": [],
+    "form": "je m'habille",
+    "meaning": "I get dressed quickly.",
+    "hint": null,
+    "explanation": "S'habiller means to get dressed. The pronoun me becomes m' before the vowel sound.",
+    "conceptId": "daily-routine-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

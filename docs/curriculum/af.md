@@ -28,7 +28,7 @@ recognition-only descriptions marked; `verb-second` added as a prerequisite of `
   `associative-plural`, `daar-is`) are taught, not only the written ones.
 - **Orthography:** *Afrikaanse Woordelys en Spelreëls* (AWS), 11th edition, 2017, by the
   Taalkommissie of the Suid-Afrikaanse Akademie vir Wetenskap en Kuns [V, secondary: Wikipedia
-  and a *Lexikos* review found by search, 8 December 2026]. Diacritics (ê, ë, ô, û, î and the
+  and a *Lexikos* review found by search, 8 December 2026; re-read 2026-12-09: the review's heading names "Die Taalkommissie van die Suid-Afrikaanse Akademie vir Wetenskap en Kuns. Afrikaanse Woordelys en Spelreëls. Elfde ... uitgawe. 2017", Pharos Woordeboeke, 457 rules, https://lexikos.journals.ac.za/pub/article/view/1419/873]. Diacritics (ê, ë, ô, û, î and the
   others) are part of the spelling; typed answers without them get a gentle note, not a fail
   *(judgement)*.
 - **Accepted in grading and taught for recognition:** the uvular r of parts of the former Cape
@@ -38,7 +38,7 @@ recognition-only descriptions marked; `verb-second` added as a prerequisite of `
   and of Northern Cape and Namibian Afrikaans in spoken answers (`varieties-introduction`).
 - **Recognition only:** the few old simple-past forms of writing (`old-past-forms`); Kaaps in
   depth (`kaaps-in-depth`, C1); early Afrikaans texts, including the fact that some of the
-  earliest written Afrikaans used Arabic script (`early-afrikaans-texts`, C2) [I].
+  earliest written Afrikaans used Arabic script (`early-afrikaans-texts`, C2) [V WP Arabic Afrikaans, en.wikipedia.org/wiki/Arabic_Afrikaans, read 2026-12-09] (madrasas of Cape Town from the 1830s; oldest surviving manuscript 1868).
 
 **Kaaps, with respect.** Kaaps is the Afrikaans of many communities in and around Cape Town,
 historically looked down on and now increasingly written, studied and performed [I]. Its first
@@ -115,7 +115,7 @@ level-up only after the owner's FE-21 exemption (STANDARD §2.1). All 103 shared
 
 **Why the shape differs from German.** Afrikaans keeps the Germanic word order (V2, verb-final
 subordinate clauses, separable verbs) but has lost almost all inflection: no gender, no case, no
-person endings and, for most verbs, one past form [I]. A1 grammar is therefore about word order,
+person endings and, for most verbs, one past form [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]. A1 grammar is therefore about word order,
 the double negation and the periphrastic past, not paradigms. The remaining morphology is in
 adjective endings, plurals and diminutives. Pronunciation is moderate at A1: the *g*, the rolled
 *r*, the long vowels and diphthongs, and *'n* as a schwa.
@@ -648,8 +648,9 @@ In rough order of impact:
     Afrikaans. Files: map.
 16. **Earlier past** (`earlier-past`): the plain perfect with *al*/*klaar* is the default and
     *het ... gehad* the marked form; *had* plus participle archaic; verify in Donaldson 1993.
-17. **Diminutive after stressed -ng** (`diminutives`): *-etjie* (*ringetjie*) [I] against the
-    WP rule summary; verify in AWS 2017.
+17. **Diminutive after stressed -ng** (`diminutives`): WP states *-tjie* after stressed *-ng* with the
+    examples *ringetjie* and *dingetjie* [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; the note keeps
+    the written *-etjie* form of those examples; verify the rule wording in AWS 2017.
 
 ---
 
@@ -660,6 +661,7 @@ In rough order of impact:
   https://en.wikipedia.org/wiki/Afrikaanse_Woordelys_en_Spelre%C3%ABls and a *Lexikos* review
   (https://lexikos.journals.ac.za/pub/article/view/1419/873), found by search 8 December 2026.
   [V, secondary]
+- Wikipedia, "Afrikaans grammar", https://en.wikipedia.org/wiki/Afrikaans_grammar; "Afrikaans phonology", https://en.wikipedia.org/wiki/Afrikaans_phonology; "Arabic Afrikaans", https://en.wikipedia.org/wiki/Arabic_Afrikaans (all read 2026-12-09). [V, secondary]
 - Donaldson, B. C. (1993). *A Grammar of Afrikaans*. Mouton de Gruyter. [I]
 - Ponelis, F. (1993). *The Development of Afrikaans*. Rodopi. [I]
 - Biberauer, T. Work on Afrikaans negation (various papers). [I]
@@ -685,7 +687,7 @@ well-known learner difficulty had no concept (header, "Changes, 2026-12-09"). Fo
 are labels and function words only, all [I] unless marked.
 
 ```coverage
-g-nominal-classification | one-article-die | No grammatical gender and no noun classes: one article die for every noun; person nouns with natural-gender suffixes (-es, -in, -ster, in jobs-vocab and word-building) are lexical, not grammatical gender [I]
+g-nominal-classification | one-article-die | No grammatical gender and no noun classes: one article die for every noun [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; person nouns with natural-gender suffixes (-es, -in, -ster, in jobs-vocab and word-building) are lexical, not grammatical gender [I]
 g-determiners-definiteness | one-article-die | die for the definite article, 'n (a schwa) for the indefinite; no partitive [I]
 g-number | plurals, associative-plural | -e and -s plurals learnt per noun; the spoken associative plural -hulle at B1 [I]
 g-personal-reference | personal-pronouns, no-person-endings, associative-plural | Subject and object pronoun forms; no person endings on verbs, so the subject pronoun is not dropped in standard speech [I]
@@ -699,13 +701,13 @@ g-modification-basic | frequent-adjective-forms, adjective-endings, common-adjec
 g-space-basic | basic-prepositions | Prepositions only; no case [I]
 g-modality-basic | modal-verbs | kan, moet, wil, mag and sal with the main verb at the end [I]
 g-future-near | future-sal-and-gaan | gaan for going to, sal for will, the present with a time word [I]
-g-past-core | perfect-past, was-and-past-modals, participle-types | One past for almost every verb: het plus ge- [I]
+g-past-core | perfect-past, was-and-past-modals, participle-types | One past for almost every verb: het plus ge- [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]
 g-past-aspect | habitual-and-background-past, in-progress-besig, posture-verbs-en | No past aspect in the verb; habit and background are marked with adverbs, besig om te and posture verbs with en (habitual-and-background-past added 2026-12-09) [I]
 g-future-simple | future-sal-and-gaan | sal is the future proper; it is taught with gaan at A1 [I]
 g-object-reference | object-and-reflexive-pronouns, vir-before-people | Object pronouns; the spoken vir before a person as object [I]
-g-reflexive-middle | object-and-reflexive-pronouns | Reflexive verbs with my, jou and hom, -self for emphasis, and reciprocal mekaar [I]
+g-reflexive-middle | object-and-reflexive-pronouns | Reflexive verbs with my, jou and hom [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09], -self for emphasis [I], and reciprocal mekaar [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]
 g-imperative | imperatives-and-moenie | Bare verb, moenie and kom ons [I]
-g-comparison | comparative-superlative | -er and -ste, meer and mees, as and so ... soos [I]
+g-comparison | comparative-superlative | -er and -ste, meer and mees [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09], as and so ... soos [I]
 g-adverbs | adverbs-and-adverb-order | Adjectives as adverbs with no ending; time, manner, place order (added 2026-12-09) [I]
 g-time-relations | time-expressions, in-progress-besig | al and vir for durations, gelede for ago, besig om te for in progress [I]
 g-deixis | demonstratives | hierdie, daardie and dié (added 2026-12-09) [I]
@@ -713,7 +715,7 @@ g-quantity | quantity-words | Quantifiers and measure nouns with no word for of 
 g-relative-basic | relative-clauses-wat | wat for every noun, with the verb at the end [I]
 g-necessity-obligation | moet-nie-and-hoef-nie, modal-verbs | moet, moet nie and hoef ... nie te ... nie (added 2026-12-09) [I]
 g-word-order-clauses | verb-second, coordinating-conjunctions, verb-final-clauses, want-vs-omdat, separable-verbs, verb-clusters, time-and-reason-clauses, fronting-and-afterthoughts | V2 in main clauses, verb-final in subordinate clauses, as in Dutch (LL §3.4) [V-doc]
-g-case-system | n/a | No case on nouns or adjectives; pronoun subject and object forms are in g-personal-reference (personal-pronouns) [I]
+g-case-system | n/a | No case on nouns or adjectives [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; pronoun subject and object forms are in g-personal-reference (personal-pronouns) [I]
 g-conditional-hypothesis | as-conditions, unreal-conditions-sou | as for real conditions; was, sou and kon for unreal ones [I]
 g-mood-intro | n/a | No mood inflection; wishes and irrealis use sou, was, kon, optative mag and as ... maar, taught in unreal-conditions-sou (g-conditional-hypothesis) [I]
 g-anteriority-past | earlier-past | No true pluperfect: the plain past with al or klaar is the default [V, secondary: WP "Afrikaans grammar"]; het ... gehad as the marked form; had plus participle archaic, recognition only [I]
@@ -722,7 +724,7 @@ g-relative-extended | relatives-beyond-wat | wie after prepositions, wie se, waa
 g-nonfinite-basic | om-te-infinitive, te-and-om-te-extended | om ... te and te after begin, probeer and hoef [I]
 g-reported-speech-basic | reported-speech | dat- and of-clauses [I]
 g-negation-extended | negation-in-complex-sentences, indefinite-pronouns, negation-scope | The final nie across clauses and with negative words; scope at B2 [I]
-g-passive | passive, passive-with-modals | word plus ge- and is plus ge- [I]
+g-passive | passive, passive-with-modals | word plus ge- and is plus ge- [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]
 g-counterfactual-past | past-counterfactuals | sou ... het and as ... het (added 2026-12-09) [I]
 g-mood-full | n/a | No mood category in Afrikaans (see g-mood-intro); the unreal past is in g-counterfactual-past (past-counterfactuals) [I]
 g-reported-speech-full | reported-speech, hearsay-in-the-news | Reported questions with of; no tense shift; the hearsay words of the news [I]

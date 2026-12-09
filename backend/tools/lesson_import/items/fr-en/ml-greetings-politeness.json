@@ -1,0 +1,151 @@
+{
+ "case": "ml-greetings-politeness",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [
+   {
+    "question": "q3",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [
+    {
+     "question": "q3",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "bc9ff11a-2d1c-4c23-84e8-c7a2d223f794",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "greetings-politeness",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Greetings and politeness",
+  "intro": {
+   "rule": "With friends and family use casual greetings and tu. With strangers, older people or in shops use Bonjour and vous, and add monsieur or madame.",
+   "example": "Salut Léa, ça va ?",
+   "exampleMeaning": "Hi Léa, how are you?",
+   "commonMistake": "Using casual words and tu with people you do not know well."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You meet your friend's grandmother for the first time. Which greeting fits best?",
+    "statement": null,
+    "options": [
+     "Salut !",
+     "Bonjour, madame.",
+     "Coucou !"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Bonjour, madame.",
+    "meaning": "Hello, madam.",
+    "hint": null,
+    "explanation": "With an older person you have just met, use the polite Bonjour and madame; Salut and Coucou are for friends.",
+    "conceptId": "greetings-politeness",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "You can say « Salut ! » to your boss at a first meeting.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Salut !",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Salut is casual. Meeting your boss for the first time calls for Bonjour and vous.",
+    "conceptId": "greetings-politeness",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu veux un café ? Oui, s'il _____ plaît !",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "te",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "te",
+    "meaning": "please (to someone you call tu)",
+    "hint": "Do you want a coffee? Yes, please!",
+    "explanation": "The question uses tu, so the polite word keeps the same person: s'il te plaît.",
+    "conceptId": "greetings-politeness",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Thank you very much, sir.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Merci beaucoup, monsieur.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Merci beaucoup, monsieur.",
+    "meaning": "Thank you very much, sir.",
+    "hint": null,
+    "explanation": "Merci beaucoup with monsieur is a polite way to thank someone you do not know well.",
+    "conceptId": "greetings-politeness",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

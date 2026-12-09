@@ -1,0 +1,162 @@
+{
+ "case": "pack-b1-072",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "71fcec6e-ea9e-4b98-8417-386a1678d905",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "euh",
+   "marier",
+   "bureau",
+   "mari",
+   "dur"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Um, Marry, Office, Husband, Hard",
+  "intro": null,
+  "entries": [
+   {
+    "form": "euh",
+    "meaning": "um, er",
+    "example": "Euh, je ne sais pas.",
+    "exampleMeaning": "Um, I don't know."
+   },
+   {
+    "form": "marier",
+    "meaning": "to marry",
+    "example": "Ils vont se marier.",
+    "exampleMeaning": "They are going to get married."
+   },
+   {
+    "form": "bureau",
+    "meaning": "office, desk",
+    "example": "Le bureau est grand.",
+    "exampleMeaning": "The office is big."
+   },
+   {
+    "form": "mari",
+    "meaning": "husband",
+    "example": "Mon mari est ici.",
+    "exampleMeaning": "My husband is here."
+   },
+   {
+    "form": "dur",
+    "meaning": "hard",
+    "example": "Le pain est dur.",
+    "exampleMeaning": "The bread is hard."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"husband\"?",
+    "statement": null,
+    "options": [
+     "bureau",
+     "mari",
+     "dur"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mari",
+    "meaning": "husband",
+    "hint": null,
+    "explanation": "Mari means husband. Bureau is an office or a desk, and dur means hard.",
+    "conceptId": null,
+    "targets": [
+     "mari",
+     "bureau",
+     "dur"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "People say euh when they hesitate, like \"um\" in English.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "euh",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Euh is the French filler sound for a pause while you think, just like um.",
+    "conceptId": null,
+    "targets": [
+     "euh"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mon _____ est au bureau.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "mari",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mari",
+    "meaning": "husband",
+    "hint": "My husband is at the office.",
+    "explanation": "Mari means husband, and mon is the form of my used before a masculine word.",
+    "conceptId": null,
+    "targets": [
+     "mari",
+     "bureau"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:361.362.363.364.365"
+ }
+}

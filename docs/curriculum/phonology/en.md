@@ -83,8 +83,8 @@ where noted):
 - **Flap (GA).** /t/ and /d/ are a voiced flap [ɾ] between vowels when the second is unstressed,
   "very often in the United States and Canada" [V S3, citing Trudgill & Hannah 2002]; S1's narrow
   transcription shows [ɾ] in *disputing* [V S1]. RP keeps [t] there [I: Cruttenden 2014].
-- **/l/.** RP: "clear" before vowels, "dark" [ɫ] elsewhere [V S2]. GA: /l/ is dark in most
-  positions, onsets included [I: Wells 1982].
+- **/l/.** RP: "clear" before vowels, "dark" [ɫ] elsewhere [V S2]. GA: /l/ is "generally dark, but to varying degrees: before stressed
+  vowels it is neutral or only slightly velarized" [V Wikipedia "English phonology" (secondary), en.wikipedia.org, read 2026-12-09] (corrected from "dark in most positions, onsets included").
 - **/r/.** An approximant [ɹ]: post-alveolar in S2 (RP) [V S2], charted as alveolar in S1 (GA)
   [V S1]. GA is rhotic: /r/ is
   pronounced after vowels (S1 transcribes *north* /noɹθ/, *warm* /woɹm/) [V S1]. RP is non-rhotic
@@ -111,8 +111,8 @@ have largely or entirely merged" [V S1].
 | KIT | /ɪ/ | *wind* | |
 | FACE | /e/ (≈[eɪ]) | *take* | diphthongised toward [i] [V S1] |
 | DRESS | /ɛ/ | *then* | |
-| TRAP | /æ/ | *traveler* | raised and fronted in Northern Cities speech [V S1]; raised before nasals in much of the US [I] |
-| LOT / PALM | /ɑ/ | *cot*; *father*, *spa* [I] | LOT and PALM merged in GA [I: Wells 1982] |
+| TRAP | /æ/ | *traveler* | raised and fronted in Northern Cities speech [V S1]; in American speech tenser and more closed, "particularly before a nasal consonant" [V Wikipedia "English phonology" (secondary), en.wikipedia.org, read 2026-12-09] |
+| LOT / PALM | /ɑ/ | *cot*; *father*, *spa* [I] | LOT and PALM share /ɑ/ in GA [V Wikipedia "English phonology" (secondary), en.wikipedia.org, read 2026-12-09] |
 | THOUGHT | /ɔ/ | *caught*, *off* | merged with LOT for many speakers [V S1] |
 | STRUT | /ʌ/ | *sun*, *up* | |
 | GOAT | /o/ (≈[oʊ]) | *cloak* | diphthongised toward [u] [V S1] |
@@ -160,8 +160,8 @@ monophthongal (*dare* as [ɛː]) [V S2].
 **GA–RP differences a learner hears** (for `major-varieties-recognition`): rhoticity; the flap;
 LOT as unrounded [ɑ] (GA) vs rounded [ɒ] (RP); the BATH set (*half*, *last*) with TRAP in GA but
 PALM in RP (S1 *last* /læst/ [V S1], S2 *last* /lɑːst/ [V S2]); GOAT [oʊ] vs [əʊ]; centring
-diphthongs in RP where GA has vowel + /r/; yod after alveolars (*tune*, *new*) kept in RP,
-dropped in GA [I: Wells 1982].
+diphthongs in RP where GA has vowel + /r/; yod after alveolars (*tune*, *new*) kept in RP (with /sj/ and /lj/
+optional), dropped in GA, which has no /tj dj nj θj sj zj lj/ onsets except in loans [V Wikipedia "English phonology" (secondary), en.wikipedia.org, read 2026-12-09].
 
 ### Tone and pitch accent
 
@@ -275,7 +275,7 @@ All taught for listening first; production is optional below C1 (map §4) [V-doc
 - **Glottalling.** [ʔ] for or before /t/ (S2 *that* [ðəʔ], *attempt* [əˈtʰemʔt]) [V S2]; in GA
   before syllabic /n/ and before consonants [I].
 - **Flapping (GA).** /t d/ → [ɾ] between vowels (*water*, *city*, *got it*), across word
-  boundaries too [V S3, secondary; I for the word-boundary detail].
+  boundaries too (*put it on*) [V Wikipedia "English phonology" (secondary), en.wikipedia.org, read 2026-12-09].
 - **Fast casual reductions** (`fast-speech-reduction`): *going to* → "gonna", *want to* →
   "wanna", *got to* → "gotta", *let me* → "lemme", *don't know* → "dunno", *-ing* → [ɪn] [I].
   These are spoken forms; written-form acceptance is a grader policy question (Scoring fields).
@@ -332,7 +332,7 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   a weak dental stop in fluent speech and assimilates after /n/ [V S2]. Know which spellings are
   /ð/ (function words: *the*, *this*, *that*, *they*, *there*, *then*, *than*, *though*)
   [I]. Weighted low in the score (map judgement call 6; LFC treats /θ ð/ as non-core) [V-doc
-  `docs/curriculum/en.md` §4; I: Jenkins 2000].
+  `docs/curriculum/en.md` §4; V LFC (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09: "/θ, ð/ may be substituted by other consonants"].
 - **Common errors:** es: Latin American speakers substitute [t] or [s] for /θ/ and [d] for /ð/;
   Peninsular speakers have [θ] already but may use [d̪]/[ð] variably [V-doc `en.md` §5; I].
   pt-BR: [t], [f] or [s] for /θ/, [d] or [z] for /ð/ [V-doc `en.md` §5]. hi: dental stops
@@ -349,8 +349,7 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   transcript. Needs phone-level scoring (goodness of pronunciation) [V-doc `en.md` §4]. Under
   D8: practice only.
 - **Sources:** S1, S2 consonant charts and keywords [V]; S2 on weak [ð] [V]; native-language
-  substitutions [V-doc `docs/curriculum/en.md` §5, itself I: Swan & Smith 2001]; LFC [I: Jenkins
-  2000].
+  substitutions [V-doc `docs/curriculum/en.md` §5, itself I: Swan & Smith 2001]; LFC [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09].
 
 ### `vowel-length-and-quality`
 - **Target:** The GA "tense–lax" contrasts that five- and seven-vowel systems merge: FLEECE /i/
@@ -486,8 +485,9 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
 - **Target:** Initial clusters (*sp-*, *st-*, *sk-*, *str-*, *spl-*, *scr-*; *pl-*, *tr-*,
   *kw-*) and final clusters (*-st*, *-nt*, *-nd*, *-ks*, *-sts*, *-lfth*) said without an
   inserted or added vowel, and final consonants kept, not dropped. LFC: initial clusters are core;
-  medial and final clusters may be simplified by elision as native speakers do, but not by
-  deletion that changes the word [I: Jenkins 2000]. English allows initial /spl spr str skr skw/
+  "omission of consonants in clusters is allowed word-medially and finally (but not initially)"
+  and vowel epenthesis between consonants is allowed [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09]; that elision must not change the
+  word is the author's inference [I: Jenkins 2000]. English allows initial /spl spr str skr skw/
   [V S3 cluster table, secondary].
 - **Common errors:** es: an added [e] before initial *s*-clusters (*e-school*) [V-doc `en.md`
   §5]; final clusters reduced. pt-BR: an added [i] after final stops and inside clusters
@@ -501,7 +501,7 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   → *estate*): those are caught. Often the recogniser still returns the target [I, not
   measured]. Dropped final consonants are caught when the result is another word. Under D8:
   practice only.
-- **Sources:** LFC [I: Jenkins 2000]; cluster inventory [V S3, secondary]; native notes [V-doc
+- **Sources:** LFC [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09]; cluster inventory [V S3, secondary]; native notes [V-doc
   `en.md` §5].
 
 ### `labial-and-h-contrasts`
@@ -551,7 +551,7 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
   results: strong syllables fully pronounced, weak ones "almost undetectable" in some contexts
   [V S2]. Cards do not promise isochrony (map judgement call 9) [V S2: evidence "not completely
   conclusive"; V-doc `en.md` §4]. Nuclear stress on the last content word by default [I: Wells
-  2006]. LFC treats contrastive (nuclear) stress as core [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98].
+  2006]. LFC treats contrastive stress as core [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98].
 - **Common errors:** zh-Hans: level, syllable-by-syllable delivery, pitch used for tone [V-doc
   `en.md` §5]. fr: phrase-final prominence and even syllable weight [V-doc `en.md` §5]. es,
   pt-BR: syllable-based rhythm with full vowels; pt-BR reduces some unstressed vowels, which
@@ -628,8 +628,7 @@ marked wrong; feedback says "in American English ..." [V-doc `docs/curriculum/en
 - **Target:** GA /r/ as an approximant [ɹ] (no trill or tap) in all positions, **including after
   vowels** (rhotic: *north* /noɹθ/, *warm*, *hard*, *more* [V S1]); NURSE /ɝ/ and lettER /ɚ/ as
   r-coloured vowels [V S1]. The flap [ɾ] for /t/ and /d/ between vowels when the second is
-  unstressed (*water*, *city*; S1 *disputing* [V S1]) [V S3, secondary]. Dark [ɫ] (GA in most
-  positions) [I: Wells 1982]; /l/ kept distinct from /r/ and from /n/. Recognise RP
+  unstressed (*water*, *city*; S1 *disputing* [V S1]) [V S3, secondary]. Dark [ɫ] (GA generally dark, to varying degrees [V Wikipedia "English phonology" (secondary), en.wikipedia.org, read 2026-12-09]); /l/ kept distinct from /r/ and from /n/. Recognise RP
   non-rhoticity [V S2]. **LFC:** syllable-final rhotic /r/ is core and intervocalic [t] (no
   flapping) is preferred; dark l is non-core [V, secondary: Wikipedia "Lingua Franca Core", https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw, read 2026-12-09, citing Jenkins 2002 pp. 96–98]. So GA r is encouraged in production
   from the start, and the flap is taught for recognition, with [t] always accepted.

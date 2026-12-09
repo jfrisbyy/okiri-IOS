@@ -23,9 +23,9 @@
 import { CEFR_BANDS, OFFICIAL_CONFIG } from "./config.ts";
 import type { CefrBand } from "./config.ts";
 import { FEED_CONTRACT_VERSION } from "./feed_v2_contract.ts";
-import type { CandidateSource, FeedOfficialAccount, FeedV2Item, FeedV2Request, FeedV2Response } from "./feed_v2_contract.ts";
-import { wireTopics } from "./feed_v2_select.ts";
-import { feedTopicOf, isSensitive } from "./topics.ts";
+import type { FeedOfficialAccount, FeedV2Item, FeedV2Request, FeedV2Response } from "./feed_v2_contract.ts";
+import { expandNodes, makeRoom, wireTopics, withPagePropensities } from "./feed_v2_select.ts";
+import { feedTopicOf, isSensitive, TOPIC_TREE } from "./topics.ts";
 import type { TopicTree } from "./topics.ts";
 
 /** The configuration this file reads (tests pass variants of the same shape). */
@@ -73,6 +73,10 @@ export interface OfficialParams {
   userId: string | null;
   seenDays: number;
   limit: number;
+  /** D7 (engine audit): the request's blocked topic nodes, expanded to every node below them. */
+  blockedTopics: number[];
+  /** D7: the request's blocked creators (channel ids; an account's follow ref blocks the account). */
+  blockedCreators: string[];
 }
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -117,21 +121,49 @@ export function officialLevels(level: CefrBand, stretch: boolean, cfg: OfficialC
 }
 
 /** The SQL arguments, or null when the request leaves no room for official items. */
-export function officialParams(req: FeedV2Request, userId: string | null, cfg: OfficialConfig = DEFAULT): OfficialParams | null {
+export function officialParams(
+  req: FeedV2Request,
+  userId: string | null,
+  cfg: OfficialConfig = DEFAULT,
+  tree: TopicTree = TOPIC_TREE,
+): OfficialParams | null {
   const slots = officialSlots(req, cfg);
   if (slots <= 0) return null;
+  const accounts = Object.keys(cfg.accounts).filter((a) => !accountBlocked(a, req, cfg));
+  if (accounts.length === 0) return null;
   return {
     language: req.language,
     levels: officialLevels(req.level, req.stretch, cfg),
     kinds: req.kinds.filter((k): k is "short" | "clip" => k === "short" || k === "clip"),
-    accounts: Object.keys(cfg.accounts),
+    accounts,
     followed: followedAccounts(req, cfg),
     rights: [...cfg.inAppRightsTiers],
     exclude: req.exclude.filter((id) => id.startsWith("yt:")),
     userId,
     seenDays: cfg.seenWindowDays,
     limit: slots * Math.max(1, cfg.overFetchFactor),
+    blockedTopics: expandNodes(tree, req.blocked.topics),
+    blockedCreators: [...req.blocked.creators],
   };
+}
+
+/** D7: the learner blocked this account (its follow ref is in `blocked.creators`). */
+function accountBlocked(account: string, req: FeedV2Request, cfg: OfficialConfig): boolean {
+  const ref = cfg.accounts[account]?.followRef.toLowerCase();
+  return ref !== undefined && req.blocked.creators.some((c) => c.trim().toLowerCase() === ref);
+}
+
+/**
+ * D7 (engine audit): whether a row is blocked for this request: its channel or its account is a
+ * blocked creator, or one of its topics sits at or below a blocked topic node. The SQL filters the
+ * same (migration 0069); this keeps the merge honest whatever the rows.
+ */
+export function officialRowBlocked(tree: TopicTree, row: OfficialCandidateRow, req: FeedV2Request, cfg: OfficialConfig = DEFAULT): boolean {
+  if (row.channel_id && req.blocked.creators.includes(row.channel_id)) return true;
+  if (accountBlocked(row.account, req, cfg)) return true;
+  if (req.blocked.topics.length === 0) return false;
+  const blocked = new Set(expandNodes(tree, req.blocked.topics));
+  return (row.topics ?? []).some((t) => blocked.has(t.id));
 }
 
 const round4 = (x: number) => Math.round(x * 1e4) / 1e4;
@@ -210,8 +242,8 @@ export function orderOfficialRows(rows: readonly OfficialCandidateRow[], followe
 
 /**
  * The response with up to `officialSlots` official items added. Items already in the page (the
- * same YouTube video from the pool) are skipped; when the page is full, the last items (the fill
- * order's tail) make room. Every item's propensity and `countsBySource` are recomputed.
+ * same YouTube video from the pool) are skipped; when the page is full, its slack makes room
+ * (`makeRoom`: interest's last items first, never the news, search or vocab at its tail). Every item's propensity and `countsBySource` are recomputed.
  */
 export function withOfficialItems(
   tree: TopicTree,
@@ -226,18 +258,14 @@ export function withOfficialItems(
   const picked: FeedV2Item[] = [];
   for (const row of orderOfficialRows(rows, followedAccounts(req, cfg))) {
     if (picked.length >= slots) break;
+    if (officialRowBlocked(tree, row, req, cfg)) continue;
     const item = officialItemV2(tree, row, 0, req.language, cfg);
     if (!item || present.has(item.id) || !req.kinds.includes(item.kind as FeedV2Request["kinds"][number])) continue;
     present.add(item.id);
     picked.push(item);
   }
   if (picked.length === 0) return response;
-  const room = Math.max(0, req.limit - picked.length);
-  const items = [...response.items.slice(0, room), ...picked];
-  const counts: Partial<Record<CandidateSource, number>> = {};
-  for (const it of items) counts[it.origin.source] = (counts[it.origin.source] ?? 0) + 1;
-  const withPropensity = items.map((it) => ({
-    ...it, origin: { ...it.origin, propensity: round4((counts[it.origin.source] ?? 0) / items.length) },
-  }));
-  return { ...response, countsBySource: counts, items: withPropensity };
+  // D1 (engine audit): room comes from the page's slack (`makeRoom`: interest first), never its tail.
+  const kept = makeRoom(response.items, response.items.length + picked.length - req.limit);
+  return withPagePropensities(response, [...kept, ...picked]);
 }

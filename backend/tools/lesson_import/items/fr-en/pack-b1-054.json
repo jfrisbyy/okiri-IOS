@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-054",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "b206adc5-13b6-4afc-83e2-5fdf70a9117d",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "espérer",
+   "montrer",
+   "importer",
+   "ouvrir",
+   "ensemble"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Hope, Show, Open, Together",
+  "intro": null,
+  "entries": [
+   {
+    "form": "espérer",
+    "meaning": "to hope",
+    "example": "J'espère que tu vas bien.",
+    "exampleMeaning": "I hope you are well."
+   },
+   {
+    "form": "montrer",
+    "meaning": "to show",
+    "example": "Je montre la photo à mon frère.",
+    "exampleMeaning": "I show the photo to my brother."
+   },
+   {
+    "form": "importer",
+    "meaning": "to matter",
+    "example": "Peu importe !",
+    "exampleMeaning": "It doesn't matter!"
+   },
+   {
+    "form": "ouvrir",
+    "meaning": "to open",
+    "example": "J'ouvre la porte.",
+    "exampleMeaning": "I open the door."
+   },
+   {
+    "form": "ensemble",
+    "meaning": "together",
+    "example": "Nous mangeons ensemble.",
+    "exampleMeaning": "We eat together."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"ouvrir\" mean?",
+    "statement": null,
+    "options": [
+     "to open",
+     "to show",
+     "to hope"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ouvrir",
+    "meaning": "to open",
+    "hint": null,
+    "explanation": "\"Ouvrir\" means to open, as in \"J'ouvre la porte.\"",
+    "conceptId": null,
+    "targets": [
+     "ouvrir",
+     "montrer",
+     "espérer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Ensemble\" means \"together\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ensemble",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Ensemble\" means together, as in \"Nous mangeons ensemble.\"",
+    "conceptId": null,
+    "targets": [
+     "ensemble"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Nous _____ la porte.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "ouvrons",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ouvrons",
+    "meaning": "we open (from ouvrir, to open)",
+    "hint": "We open the door.",
+    "explanation": "With \"nous\", \"ouvrir\" becomes \"ouvrons\".",
+    "conceptId": null,
+    "targets": [
+     "ouvrir"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:271.272.273.274.275"
+ }
+}

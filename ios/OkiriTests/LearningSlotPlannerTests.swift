@@ -125,6 +125,15 @@ struct LearningSlotPlannerTests {
 
     // MARK: - Planner
 
+    @Test func dueRecallWinsOverTeachingTheSameConceptUntilIndependentSuccess() {
+        let assisted = input("practice", proof: proof(recognition: [yesterday]))
+        let independent = input("practice", proof: proof(recognition: [yesterday], recall: [today], productive: [today]))
+        let candidates = [micro("practice"), recall("practice")]
+        let session = LearningPlannerSession()
+        #expect(LearningSlotPlanner.pick(candidates, targets: targets([assisted]), session: session, profile: profile()) == 1)
+        #expect(LearningSlotPlanner.pick(candidates, targets: targets([independent]), session: session, profile: profile()) == 0)
+    }
+
     @Test func aNearMasteryGrammarConceptMissingProductionGetsASceneOrTypedRecallNotAMicroLesson() throws {
         let t = targets([input("near", mastery: 0.85, proof: proof(recognition: [yesterday], recall: [yesterday]))])
         #expect(t["near"]?.servableEvidence == [.productive])

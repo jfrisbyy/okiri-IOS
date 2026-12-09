@@ -1,0 +1,142 @@
+{
+ "case": "ml-object-pronouns",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "96c90988-b2c9-4e29-842e-d1fe82662e07",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "object-pronouns",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Object pronouns: le, la, lui, leur",
+  "intro": {
+   "rule": "Use le or la to replace a direct object (a person or thing with no preposition). Use lui (to him or her) or leur (to them) to replace à + a person.",
+   "example": "Je connais Marie, donc je la salue.",
+   "exampleMeaning": "I know Marie, so I greet her.",
+   "commonMistake": "Using la or le with a verb that takes à, such as saying je la parle instead of je lui parle."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Replace the object in 'Je téléphone à ma sœur': Je ___ téléphone.",
+    "statement": null,
+    "options": [
+     "la",
+     "lui",
+     "leur",
+     "le"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "lui",
+    "meaning": "to her",
+    "hint": null,
+    "explanation": "Téléphoner takes à + person, so the indirect pronoun lui replaces à ma sœur.",
+    "conceptId": "object-pronouns",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "To replace 'ce garçon' in 'Je connais ce garçon', you say 'Je lui connais'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "le",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Connaître takes a direct object, so you say Je le connais.",
+    "conceptId": "object-pronouns",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "C'est l'anniversaire de ma mère : je _____ offre des fleurs.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "lui",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "lui",
+    "meaning": "to her",
+    "hint": "It's my mother's birthday: I give her flowers.",
+    "explanation": "Offrir quelque chose à quelqu'un takes the indirect pronoun lui.",
+    "conceptId": "object-pronouns",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I see her.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je la vois.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la",
+    "meaning": "her (direct object)",
+    "hint": null,
+    "explanation": "Voir takes a direct object, so the feminine pronoun la goes before the verb.",
+    "conceptId": "object-pronouns",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-061",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "fcb60778-6737-40b5-808a-c32da0eedcc6",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "forme",
+   "dame",
+   "responsable",
+   "capable",
+   "allô"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "People and Phone Calls",
+  "intro": null,
+  "entries": [
+   {
+    "form": "forme",
+    "meaning": "shape; form; good health (as in \"en forme\")",
+    "example": "Je suis en forme aujourd'hui.",
+    "exampleMeaning": "I am in good shape today."
+   },
+   {
+    "form": "dame",
+    "meaning": "lady",
+    "example": "La dame est très gentille.",
+    "exampleMeaning": "The lady is very kind."
+   },
+   {
+    "form": "responsable",
+    "meaning": "person in charge; responsible",
+    "example": "Le responsable est là.",
+    "exampleMeaning": "The person in charge is here."
+   },
+   {
+    "form": "capable",
+    "meaning": "capable, able",
+    "example": "Elle est capable de le faire.",
+    "exampleMeaning": "She is able to do it."
+   },
+   {
+    "form": "allô",
+    "meaning": "hello (on the phone)",
+    "example": "Allô, c'est Marie.",
+    "exampleMeaning": "Hello, it's Marie."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word do you say when you answer the phone?",
+    "statement": null,
+    "options": [
+     "dame",
+     "forme",
+     "allô",
+     "capable"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "allô",
+    "meaning": "hello (on the phone)",
+    "hint": null,
+    "explanation": "\"Allô\" is how you say hello on the phone.",
+    "conceptId": null,
+    "targets": [
+     "allô"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Dame\" means \"lady\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dame",
+    "meaning": "lady",
+    "hint": null,
+    "explanation": "Yes, \"dame\" is a polite word for a lady.",
+    "conceptId": null,
+    "targets": [
+     "dame"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "She is capable.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Elle est capable.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "capable",
+    "meaning": "capable, able",
+    "hint": null,
+    "explanation": "\"Capable\" stays the same for a man or a woman, so \"elle est capable\" works.",
+    "conceptId": null,
+    "targets": [
+     "capable"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:809.810.811.812.813"
+ }
+}

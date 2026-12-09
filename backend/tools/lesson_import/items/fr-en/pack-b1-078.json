@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-078",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "4a7f5206-1ca2-4d5f-8e5a-1f1702eb91be",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "mentir",
+   "hier",
+   "feu",
+   "dehors",
+   "confiance"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Lie, Yesterday, Fire, Outside, Trust",
+  "intro": null,
+  "entries": [
+   {
+    "form": "mentir",
+    "meaning": "to lie",
+    "example": "Je ne veux pas mentir.",
+    "exampleMeaning": "I don't want to lie."
+   },
+   {
+    "form": "hier",
+    "meaning": "yesterday",
+    "example": "C'était hier.",
+    "exampleMeaning": "It was yesterday."
+   },
+   {
+    "form": "feu",
+    "meaning": "fire",
+    "example": "Le feu est chaud.",
+    "exampleMeaning": "The fire is hot."
+   },
+   {
+    "form": "dehors",
+    "meaning": "outside",
+    "example": "Les enfants sont dehors.",
+    "exampleMeaning": "The children are outside."
+   },
+   {
+    "form": "confiance",
+    "meaning": "trust, confidence",
+    "example": "J'ai confiance en toi.",
+    "exampleMeaning": "I trust you."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"outside\"?",
+    "statement": null,
+    "options": [
+     "feu",
+     "dehors",
+     "hier"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dehors",
+    "meaning": "outside",
+    "hint": null,
+    "explanation": "Dehors means outside. Feu means fire, and hier means yesterday.",
+    "conceptId": null,
+    "targets": [
+     "dehors",
+     "feu",
+     "hier"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word hier means \"tomorrow\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "hier",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Hier means yesterday, the day before today.",
+    "conceptId": null,
+    "targets": [
+     "hier"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il ne _____ pas.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "ment",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mentir",
+    "meaning": "to lie",
+    "hint": "He is not lying.",
+    "explanation": "With il, the verb mentir becomes ment.",
+    "conceptId": null,
+    "targets": [
+     "mentir"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:391.392.393.394.395"
+ }
+}

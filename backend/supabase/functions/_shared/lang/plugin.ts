@@ -88,6 +88,11 @@ export interface LexicalRules {
   contextPreference: boolean;
   /** Whether the script has letter case, so a capital inside a sentence can mark a name. */
   hasCase: boolean;
+  /**
+   * Title abbreviations written before a name (lower case, without the dot): capitalised, they do
+   * not end a sentence, and the capitalised word after one is a name. A closed class.
+   */
+  titleAbbreviations?: readonly string[];
 }
 
 /** The rules of a language with no lexical plug-in yet. */

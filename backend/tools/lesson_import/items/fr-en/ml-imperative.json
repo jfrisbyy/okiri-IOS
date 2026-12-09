@@ -1,0 +1,143 @@
+{
+ "case": "ml-imperative",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "5002b0fe-49ca-4d0f-80e6-056b23e2aa75",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "imperative",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "The imperative",
+  "intro": {
+   "rule": "The imperative tells someone what to do. It uses the tu, nous and vous forms with no subject pronoun, and for -er verbs the tu form loses its final -s.",
+   "example": "Ouvre la fenêtre, s'il te plaît.",
+   "exampleMeaning": "Open the window, please.",
+   "commonMistake": "Keeping the subject pronoun, or the extra -s of the present tense, in the tu form of -er verbs."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You tell a friend (tu) to eat. Which form is right?",
+    "statement": null,
+    "options": [
+     "Manges !",
+     "Mange !",
+     "Mangez !"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Mange !",
+    "meaning": "Eat!",
+    "hint": null,
+    "explanation": "For -er verbs the tu imperative drops the -s: Mange ! Mangez is the vous form.",
+    "conceptId": "imperative",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Allons-y ! » is the vous form telling someone else to go.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Allons-y !",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Allons-y ! is the nous form: it means \"let's go\" and includes the speaker.",
+    "conceptId": "imperative",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "N'_____ pas ton sac dans le train !",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "oublie",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "oublie",
+    "meaning": "forget",
+    "hint": "Don't forget your bag on the train!",
+    "explanation": "A negative order puts ne ... pas around the tu form, which drops its -s: N'oublie pas.",
+    "conceptId": "imperative",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "Let's start!",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Commençons !",
+    "accepted": [
+     "On commence !"
+    ],
+    "closeEnough": [],
+    "form": "Commençons !",
+    "meaning": "Let's start!",
+    "hint": null,
+    "explanation": "The nous form of the imperative means \"let's\": Commençons !",
+    "conceptId": "imperative",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

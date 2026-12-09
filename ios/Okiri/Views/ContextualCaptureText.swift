@@ -30,82 +30,78 @@ struct ContextualCaptureText: View {
             }
 
             ForEach(source.cues) { cue in
-                HStack(alignment: .top, spacing: 10) {
-                    if let onSeek, let timestamp = cue.timestamp, timestamp < Double(Int.max) {
-                        Button { onSeek(cue) } label: {
-                            Text(Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond)))
-                                .font(.caption.monospacedDigit())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Play from \(Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond)))")
-                    }
-                    Group {
-                        if source.reviewedRoute != nil {
-                            ReviewedScriptParagraph(cue: cue, revisionIdentity: source.revisionIdentity,
-                                                    foreground: foreground, onHold: onHold) { first, last in
-                                finish(from: .init(cueID: cue.id, index: first),
-                                       through: .init(cueID: cue.id, index: last))
-                            }
-                        } else {
-                            tokenFlow(cue)
-                        }
-                    }
-                    .foregroundStyle(foreground)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(.vertical, 5)
-                .background(cue.id == activeCueID ? Theme.primary.opacity(0.12) : Color.clear,
-                            in: RoundedRectangle(cornerRadius: 5))
-                .id(cue.id)
+                cueRow(cue)
             }
         }
         .coordinateSpace(.named("contextual-capture-text"))
         .onPreferenceChange(ContextualCaptureFrames.self) { value in
             Task { @MainActor in frames = value }
         }
-        // A reviewed script handles its own press (ReviewedScriptParagraph), so the phrase press is attached only
-        // to plain text. `ReaderPhrasePress` is a UIGestureRecognizerRepresentable: it has no `including:` mask.
-        .modifier(PlainTextPhrasePress(enabled: source.reviewedRoute == nil, action: updateSelection))
+        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, isEnabled: source.reviewedRoute == nil,
+                                   action: updateSelection))
         .onChange(of: source) { _, _ in clearSelection() }
         .onChange(of: source.revisionIdentity) { _, _ in clearSelection() }
     }
 
-    /// One cue's words as tappable tokens, with the text between them. Split out of `body` (and each piece typed
-    /// explicitly) because Xcode could not type-check the inline version in reasonable time.
-    private func tokenFlow(_ cue: ContextualCaptureSource.Cue) -> some View {
-        FlowLayout(spacing: 0, lineSpacing: 6) {
-            ForEach(cue.tokenRanges.indices, id: \.self) { index in
-                tokenWithGap(cue, index: index)
+    // The row is split into small builders: as one closure the Xcode type checker gave up on it
+    // ("unable to type-check this expression in reasonable time", macOS build gate, 9 Dec).
+    private func cueRow(_ cue: ContextualCaptureSource.Cue) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            seekButton(cue)
+            cueText(cue)
+                .foregroundStyle(foreground)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 5)
+        .background(cue.id == activeCueID ? Theme.primary.opacity(0.12) : Color.clear,
+                    in: RoundedRectangle(cornerRadius: 5))
+        .id(cue.id)
+    }
+
+    @ViewBuilder
+    private func seekButton(_ cue: ContextualCaptureSource.Cue) -> some View {
+        if let onSeek, let timestamp = cue.timestamp, timestamp < Double(Int.max) {
+            let time = Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond))
+            Button { onSeek(cue) } label: {
+                Text(time)
+                    .font(.caption.monospacedDigit())
             }
-            if let trailing = trailingText(cue) {
-                Text(trailing).font(font)
-            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Play from \(time)")
         }
     }
 
     @ViewBuilder
-    private func tokenWithGap(_ cue: ContextualCaptureSource.Cue, index: Int) -> some View {
-        if let gap = gapText(cue, before: index) {
-            Text(gap).font(font)
-        }
-        let range: Range<Int> = cue.tokenRanges[index]
-        if let text = cue.span(range).selectedText {
-            tokenButton(text, cue: cue, index: index)
+    private func cueText(_ cue: ContextualCaptureSource.Cue) -> some View {
+        if source.reviewedRoute != nil {
+            ReviewedScriptParagraph(cue: cue, revisionIdentity: source.revisionIdentity,
+                                    foreground: foreground, onHold: onHold) { first, last in
+                finish(from: .init(cueID: cue.id, index: first),
+                       through: .init(cueID: cue.id, index: last))
+            }
+        } else {
+            plainTokens(cue)
         }
     }
 
-    /// The text between token `index - 1` and token `index`, if any.
-    private func gapText(_ cue: ContextualCaptureSource.Cue, before index: Int) -> String? {
-        let start: Int = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
-        let end: Int = cue.tokenRanges[index].lowerBound
-        guard start < end else { return nil }
-        return cue.span(start..<end).selectedText
-    }
-
-    /// The text after the last token, if any.
-    private func trailingText(_ cue: ContextualCaptureSource.Cue) -> String? {
-        guard let end = cue.tokenRanges.last?.upperBound, end < cue.text.count else { return nil }
-        return cue.span(end..<cue.text.count).selectedText
+    private func plainTokens(_ cue: ContextualCaptureSource.Cue) -> some View {
+        FlowLayout(spacing: 0, lineSpacing: 6) {
+            ForEach(cue.tokenRanges.indices, id: \.self) { index in
+                let range = cue.tokenRanges[index]
+                let previousEnd = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
+                if previousEnd < range.lowerBound,
+                   let gap = cue.span(previousEnd..<range.lowerBound).selectedText {
+                    Text(gap).font(font)
+                }
+                if let text = cue.span(range).selectedText {
+                    tokenButton(text, cue: cue, index: index)
+                }
+            }
+            if let end = cue.tokenRanges.last?.upperBound, end < cue.text.count,
+               let trailing = cue.span(end..<cue.text.count).selectedText {
+                Text(trailing).font(font)
+            }
+        }
     }
 
     private func tokenButton(_ text: String, cue: ContextualCaptureSource.Cue, index: Int) -> some View {
@@ -173,21 +169,6 @@ struct ContextualCaptureText: View {
     private func clearGesture() {
         gesture = nil
         candidate = nil
-    }
-}
-
-/// Attaches the reader's hold-and-drag phrase press only when `enabled`.
-private struct PlainTextPhrasePress: ViewModifier {
-    let enabled: Bool
-    let action: (UIGestureRecognizer.State, CGPoint) -> Void
-
-    @ViewBuilder
-    func body(content: Content) -> some View {
-        if enabled {
-            content.gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: action))
-        } else {
-            content
-        }
     }
 }
 

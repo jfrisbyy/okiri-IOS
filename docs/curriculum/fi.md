@@ -86,7 +86,7 @@ following the brief for this map)*:
    (`dialect-pronunciation`, `dialect-awareness`). The grader accepts regional pronoun forms.
 
 **Orthography.** Kotus norms as above [I]. The spoken forms have no official spelling; Okiri
-writes them as the Uusi kielemme and *Puhutsä suomee?* materials do (*mä oon*, *onks*) [I]
+writes them as the Uusi kielemme [I] and *Puhutsä suomee?* materials do: *mä* and *Onks* are attested in the course page's module titles [V-att Puhutsä suomee?, sites.google.com/view/puhekielikurssi/puhekielen-verkkokurssi/for-students, read 2026-12-09], *mä oon* in Wikipedia "Finnish grammar" [V-att, https://en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]
 and accepts the common variants in chat (`orthography-and-norm-points`).
 
 **Finland is officially bilingual.** Swedish is the second national language and is taught as
@@ -779,12 +779,17 @@ In rough order of impact:
   returned Kotus's "page not found" page on 2026-12-09 [V])
 - Paunonen, H. *Tsennaaks stadii, bonjaaks slangii: Stadin slangin suursanakirja*. [I]
 - *Puhutsä suomee?* Spoken Finnish online materials.
-  https://sites.google.com/view/puhekielikurssi/puhekielen-verkkokurssi/for-students [V exists]
+  https://sites.google.com/view/puhekielikurssi/puhekielen-verkkokurssi/for-students [V exists; read 2026-12-09: module titles attest *mä*, *sä*, *sul*, *oot*, *Onks*, *Meneeks*, *Mennäänks*, *muuttanu*]
 - Suomi, K., Toivanen, J., & Ylitalo, R. (2008). *Finnish Sound Structure*. University of Oulu. [I]
 - Uusi kielemme. https://uusikielemme.fi [V that the site serves]
 - YKI test: six levels aligned with CEFR (A1 = 1 ... B1 = 3 ... C2 = 6).
   https://en.wikipedia.org/wiki/YKI_test [V, read 2026-12-09]; the Migri page
-  https://migri.fi/en/national-certificate-of-language-proficiency-yki- was not read [I]
+  https://migri.fi/en/national-certificate-of-language-proficiency-yki- returned HTTP 403 to the evidence pass on 2026-12-09 and was not read [I]
+- Wikipedia. *Finnish grammar*. https://en.wikipedia.org/wiki/Finnish_grammar [V, read 2026-12-09];
+  used for the forms named in `notes/fi.md` Sources lines.
+- International Phonetic Association. List of the Illustrations of the IPA published in JIPA since 1998.
+  https://www.internationalphoneticassociation.org/content/audio-files-illustrations-ipa-public [V, read
+  2026-12-09]: no Finnish entry.
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/de.md` (structure, compound rule);
   `docs/launch-languages.md` §3; `docs/redesign-pass3-notes.md` (owner decisions of 8 December
   2026); `docs/languages/fi.md`.

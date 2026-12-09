@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-055",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "1ae48ea1-a6f4-484d-8bd1-354c97e85f52",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "semaine",
+   "revoir",
+   "gros",
+   "amour",
+   "part"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Week, Big, Love",
+  "intro": null,
+  "entries": [
+   {
+    "form": "semaine",
+    "meaning": "week",
+    "example": "Une semaine a sept jours.",
+    "exampleMeaning": "A week has seven days."
+   },
+   {
+    "form": "revoir",
+    "meaning": "to see again",
+    "example": "Je veux revoir ce film.",
+    "exampleMeaning": "I want to see this film again."
+   },
+   {
+    "form": "gros",
+    "meaning": "big, fat",
+    "example": "Le chien est gros.",
+    "exampleMeaning": "The dog is big."
+   },
+   {
+    "form": "amour",
+    "meaning": "love",
+    "example": "Mon amour, je t'aime.",
+    "exampleMeaning": "My love, I love you."
+   },
+   {
+    "form": "part",
+    "meaning": "share, slice, part",
+    "example": "Une part de gâteau, s'il vous plaît.",
+    "exampleMeaning": "A slice of cake, please."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"week\"?",
+    "statement": null,
+    "options": [
+     "semaine",
+     "amour",
+     "part"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "semaine",
+    "meaning": "week",
+    "hint": null,
+    "explanation": "\"Semaine\" means week; \"amour\" is love and \"part\" is a share or slice.",
+    "conceptId": null,
+    "targets": [
+     "semaine",
+     "amour",
+     "part"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Gros\" means \"small\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gros",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Gros\" means big or fat, the opposite of small.",
+    "conceptId": null,
+    "targets": [
+     "gros"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Une _____ a sept jours.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "semaine",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "semaine",
+    "meaning": "week",
+    "hint": "A week has seven days.",
+    "explanation": "A week has seven days, and \"semaine\" is a feminine word, so it follows \"une\".",
+    "conceptId": null,
+    "targets": [
+     "semaine"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:276.277.278.279.280"
+ }
+}

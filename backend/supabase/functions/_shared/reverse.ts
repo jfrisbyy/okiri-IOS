@@ -27,7 +27,8 @@
 import { CEFR_BANDS, CONFIG, REVERSE_CONFIG } from "./config.ts";
 import type { CefrBand, ReverseNativeConfig } from "./config.ts";
 import { FEED_CONTRACT_VERSION } from "./feed_v2_contract.ts";
-import type { CandidateSource, FeedV2Item, FeedV2Request, FeedV2Response } from "./feed_v2_contract.ts";
+import type { FeedV2Item, FeedV2Request, FeedV2Response } from "./feed_v2_contract.ts";
+import { makeRoom, withPagePropensities } from "./feed_v2_select.ts";
 import type { Quotas } from "./feed_v2_select.ts";
 import { itemPriors } from "./smoothing.ts";
 import type { SmoothingConfig } from "./smoothing.ts";
@@ -270,7 +271,7 @@ export function reverseItemV2(row: ReverseCandidateRow, req: FeedV2Request, prop
 /**
  * The response with up to `reverseSlots` reverse cards added (never one already present), spread
  * through the page rather than stacked at its end: the k-th reverse card goes after every
- * `1/share`-th item. When the page is full the last items make room. Propensities and
+ * `1/share`-th item. When the page is full its slack makes room (`makeRoom`, interest first). Propensities and
  * `countsBySource` are recomputed, as `withOfficialItems` does.
  */
 export function withReverseItems(response: FeedV2Response, rows: readonly ReverseCandidateRow[], req: FeedV2Request, quotas: Quotas, cfg: ReverseConfig = DEFAULT): FeedV2Response {
@@ -288,7 +289,8 @@ export function withReverseItems(response: FeedV2Response, rows: readonly Revers
     picked.push(item);
   }
   if (picked.length === 0) return response;
-  const kept = response.items.slice(0, Math.max(0, req.limit - picked.length));
+  // D1 (engine audit): room comes from the page's slack (`makeRoom`: interest first), never its tail.
+  const kept = makeRoom(response.items, response.items.length + picked.length - req.limit);
   const total = kept.length + picked.length;
   const step = total / picked.length;
   // Spread: the n-th reverse card at floor(n·step + step/2), strictly increasing because step ≥ 1.
@@ -296,11 +298,5 @@ export function withReverseItems(response: FeedV2Response, rows: readonly Revers
   const items: FeedV2Item[] = [];
   let next = 0, k = 0;
   for (let index = 0; index < total; index++) items.push(at.has(index) || k >= kept.length ? picked[next++] : kept[k++]);
-  const counts: Partial<Record<CandidateSource, number>> = {};
-  for (const it of items) counts[it.origin.source] = (counts[it.origin.source] ?? 0) + 1;
-  return {
-    ...response,
-    countsBySource: counts,
-    items: items.map((it) => ({ ...it, origin: { ...it.origin, propensity: round4((counts[it.origin.source] ?? 0) / items.length) } })),
-  };
+  return withPagePropensities(response, items);
 }

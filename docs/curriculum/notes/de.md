@@ -324,7 +324,7 @@ only, except where `phonology/de.md` says the error yields a different word in i
 - **Sources:** DA [I]; `docs/curriculum/de.md` §4–§5 [V-doc].
 
 ### `ich-and-ach-sounds`
-- **Form:** *ch* is palatal after front vowels, after *l*, *n*, *r* and in *-chen* (*ich*, *Milch*, *Mädchen*); velar/uvular after *a*, *o*, *u*, *au* (*ach*, *Buch*, *auch*). Final *-ig*: palatal in the northern standard, *k* in the south (both accepted). Only the suffix *-ig* takes the palatal: final *g* elsewhere is *k* (*Tag*), and the northern and central fricative for it is regional, recognised but not taught [V, secondary: WP "Standard German phonology", read 2026-12-09]. Initial *ch* in loans varies (*Chef* with *sch*, *Chor* with *k*).
+- **Form:** *ch* is palatal after front vowels, after *l*, *n*, *r* and in *-chen* (*ich*, *Milch*, *Mädchen*); velar/uvular after *a*, *o*, *u*, *au* (*ach*, *Buch*, *auch*). Final *-ig*: palatal in the northern standard, voiceless [ɡ̊] (k-like) in the south (both accepted). Only the suffix *-ig* takes the palatal: final *g* elsewhere is *k* (*Tag*), and the northern and central fricative for it is regional, recognised but not taught [V, secondary: WP "Standard German phonology", read 2026-12-09]. Initial *ch* in loans varies (*Chef* with *sch*, *Chor* with *k*).
 - **Use:** Phonetic; errors rarely change meaning but strongly mark an accent.
 - **Pitfalls:** en and fr speakers use *k* or *sch* for both. es speakers have the *ach* sound (*j*) but substitute it for *ich* too. zh-Hans: pinyin *x* and *h* are close (positive). hi: the *ach* sound from Urdu-origin words helps.
 - **Teach and prove:** Sort words by sound, Say-it as feedback. Mastery = a scored listening-discrimination item; transcript matching cannot see the wrong allophone, so a scored Say-it counts only for *Kirche*/*Kirsche* type pairs in isolation (`phonology/de.md` Scoring).
@@ -955,7 +955,7 @@ only, except where `phonology/de.md` says the error yields a different word in i
 - **Use:** Applications, describing work and education.
 - **Pitfalls:** *Gymnasium* (school) for en speakers; *Chef* (boss); *studieren* only for university; *Ausbildung* has no direct L1 equivalent. School-type names differ in Austria and Switzerland (*Matura*).
 - **Teach and prove:** CV reading, job-ad scenes, typed answers. One productive use = a work or study term used correctly in context.
-- **Sources:** Goethe-Zertifikat B1 word list (about 2,400 units, verified per `docs/curriculum/de.md` §3) [V-doc]; school types [I].
+- **Sources:** Goethe-Zertifikat B1 word list ("circa 2400 lexikalische Einheiten") [V Goethe-Zertifikat B1 Wortliste, goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf, read 2026-12-09]; school types [I].
 
 ### `technology-internet-vocab`
 - **Form:** *Handy*, *Smartphone*, *Laptop*, *App*, *Konto*, *Passwort*, *herunterladen*/*downloaden*, *hochladen*, *WLAN*, *Akku*, *Link*, *E-Mail* (feminine; *das* in parts of the south and Austria [I]); loans take German verb morphology (*gepostet*, *gelikt*/*geliked*). Band: band 4 (ranks 2,001–3,000) primary; overflow 3,001–5,000, at most 20% of a lesson's new words [V-doc: `frequency/de.md` Lessons and feed].
@@ -1112,7 +1112,7 @@ only, except where `phonology/de.md` says the error yields a different word in i
 - **Sources:** DG on spoken German [I]; `docs/curriculum/de.md` judgement [V-doc].
 
 ### `austrian-swiss-standard-features`
-- **Form:** Swiss *ss* for *ß*; Perfekt with *sein* for *stehen*, *liegen*, *sitzen*; lexical variants (VWB); southern pronunciations (voiceless *s*, *-ig* as *k*, alveolar *r*).
+- **Form:** Swiss *ss* for *ß*; Perfekt with *sein* for *stehen*, *liegen*, *sitzen*; lexical variants (VWB); southern pronunciations (voiceless *s*, *-ig* as [ɡ̊], alveolar *r*).
 - **Use:** Recognition and acceptance in grading; not production targets.
 - **Pitfalls:** Marking these as errors; treating them as dialect.
 - **Teach and prove:** Recognition items; the grader accepts these forms. Recognition only (accepted in answers); counts for level-up only after FE-21 (map §6 item 11).
@@ -1529,7 +1529,7 @@ only, except where `phonology/de.md` says the error yields a different word in i
 - **Sources:** Krech et al., *Deutsches Aussprachewörterbuch* [I]; map `de.md` §4 [V-doc].
 
 ### `standard-variety-pronunciation`
-- **Form:** Austrian and Swiss Standard German features: final *-ig* as [ɪk], voiceless *s* before vowels, alveolar or uvular *r*, initial *ch* as [k] in words like *Chemie* (south, AT, CH), Swiss [x] after front vowels where Germany has [ç], less aspiration and lenis stops, loanword stress (Austrian final stress in *Kaffee*, Swiss initial stress in *Büro*) [I].
+- **Form:** Austrian and Swiss Standard German features: final *-ig* as [ɪɡ̊] [V Standard German phonology, en.wikipedia.org/wiki/Standard_German_phonology, read 2026-12-09], voiceless *s* before vowels, alveolar or uvular *r*, initial *ch* as [k] in words like *Chemie* (south, AT, CH), Swiss [x] after front vowels where Germany has [ç], less aspiration and lenis stops, loanword stress (Austrian final stress in *Kaffee*, Swiss initial stress in *Büro*) [I].
 - **Use:** Following Austrian and Swiss news, series and speakers; graded as accepted, never as an error (map variety policy).
 - **Pitfalls:** Treating these forms as mistakes or as dialect (all learners). Learners from all groups need exposure; English speakers notice the *r* and aspiration differences first.
 - **Teach and prove:** Listen-and-identify the variety, matching variant to Bundesdeutsch form. Recognition only; excluded from level-up (D8).

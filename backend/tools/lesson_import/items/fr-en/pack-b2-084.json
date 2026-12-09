@@ -1,0 +1,171 @@
+{
+ "case": "pack-b2-084",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "2cef8f57-fc18-4822-81c9-91e206cf77e3",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "grandir",
+   "image",
+   "là-dedans",
+   "environ",
+   "banque"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Growing Up, Pictures and Banks",
+  "intro": null,
+  "entries": [
+   {
+    "form": "grandir",
+    "meaning": "to grow up, to get bigger",
+    "example": "Il grandit vite.",
+    "exampleMeaning": "He is growing up fast."
+   },
+   {
+    "form": "image",
+    "meaning": "picture, image",
+    "example": "Cette image est belle.",
+    "exampleMeaning": "This picture is beautiful."
+   },
+   {
+    "form": "là-dedans",
+    "meaning": "in there, inside",
+    "example": "Il y a un chat là-dedans.",
+    "exampleMeaning": "There is a cat in there."
+   },
+   {
+    "form": "environ",
+    "meaning": "about, approximately",
+    "example": "Il y a environ dix personnes.",
+    "exampleMeaning": "There are about ten people."
+   },
+   {
+    "form": "banque",
+    "meaning": "bank",
+    "example": "La banque est fermée.",
+    "exampleMeaning": "The bank is closed."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"about, approximately\"?",
+    "statement": null,
+    "options": [
+     "environ",
+     "banque",
+     "image"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "environ",
+    "meaning": "about, approximately",
+    "hint": null,
+    "explanation": "Environ means \"about\" before a number, as in environ dix personnes.",
+    "conceptId": null,
+    "targets": [
+     "environ"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word \"banque\" means \"bench\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "banque",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Banque means \"bank\", the place where you keep money.",
+    "conceptId": null,
+    "targets": [
+     "banque"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le chat est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "là-dedans",
+    "accepted": [
+     "dedans"
+    ],
+    "closeEnough": [],
+    "form": "là-dedans",
+    "meaning": "in there",
+    "hint": "The cat is in there.",
+    "explanation": "Là-dedans means \"in there\", inside something you are pointing at.",
+    "conceptId": null,
+    "targets": [
+     "là-dedans"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:924.925.926.927.928"
+ }
+}

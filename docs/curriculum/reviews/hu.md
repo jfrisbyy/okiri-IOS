@@ -10,6 +10,11 @@ findings_b: 25
 applied: 46
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 16
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 33
+evidence_claims_corrected: 0
 ```
 
 Two independent AI reviews of the four Hungarian curriculum files (`docs/curriculum/hu.md`,
@@ -110,3 +115,52 @@ notes gate now count 228 concepts. No id was renamed, removed or re-levelled.
 | 7 | First relative clauses before B1 | No finding | B24: add an A2 concept, or an A2 chunk line in `describing-people` | Chunk line chosen; `g-relative-basic` keeps its `late:` reason, which now names the chunks | The full case-marked system needs the B1 grammar; nominative and accusative chunks cover the A2 can-dos without a new id | resolved |
 | 8 | How to tag untagged notes claims | A19: tag per sentence, or a header default rule that needs the owner | B18: add [I] or a source to each claim | Per-sentence [I] applied mechanically to every untagged Form, Use and Pitfalls sentence (753) | Satisfies both reviewers without the weaker header-only rule that would need the standard's owner | resolved |
 | 9 | Hindi in Pitfalls | No finding | B8: hi absent from 169 Pitfalls fields | Hindi pitfalls added where a Hindi-specific point is known (for example `pointer-words-azt-hogy`, `demonstrative-case-agreement`, `verb-case-government`, `introducing-yourself`); other entries state that no single-language pitfall is known | Adding a Hindi line to every entry without a known Hindi-specific error would be invention, which the ground rules forbid | resolved |
+
+---
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 under `docs/languages/STANDARD.md` §2.6. Every upgrade below is traceable
+to a passage read today. The JIPA Illustration was read from the PDF's OCR text layer (the fetch
+tool could not decode the scanned pages; the PDF was saved and its text layer read with
+`pdftotext`). Wikipedia pages were read as raw wikitext. The lemma-level and level-placement claims
+of the map have no fetched source (no published CEFR inventory of Hungarian was reachable), so they
+stay `[I]`.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Szende 1994, "Hungarian", JIPA Illustrations of the IPA 24(2) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DF52EB096930FFBB3103006F0A618AD6/S0025100300005090a.pdf/div-class-title-hungarian-div.pdf | fetched 2026-12-09 (OCR text layer) | about 20 existing `[V: SZ]` tags in `phonology/hu.md` (25 consonant phonemes, seven vowel pairs, marginal vowels, ë system "some 50 %", first-syllable stress, /h/ allophones, nasalisation, length pairs, word list and glosses) | 0 | 0 |
+| 2 | Wikipedia, "Hungarian phonology" | https://en.wikipedia.org/wiki/Hungarian_phonology | fetched 2026-12-09 (rendered page and raw wikitext) | about 25 existing `[V, secondary: WPH]` tags (assimilation examples, degemination *varrtam*, hiatus, /j/ and /h/ allophones, stress, regional e-table) | 0 | 0 |
+| 3 | Wikipedia, "Hungarian noun phrase" | https://en.wikipedia.org/wiki/Hungarian_noun_phrase | fetched 2026-12-09 (raw wikitext) | accusative link-vowel rule, plural with numerals, case table, town rule, possessive tables, -val/-vel assimilation | 13 | 0 |
+| 4 | Wikipedia, "Hungarian verbs" | https://en.wikipedia.org/wiki/Hungarian_verbs | fetched 2026-12-09 (raw wikitext) | present indefinite and definite tables, sibilant 2sg *-l*, past types I-III, conditional table and *volna*, subjunctive stems, *-hat/-het*, *tud* | 13 | 0 |
+| 5 | Wikipedia, "Hungarian grammar" | https://en.wikipedia.org/wiki/Hungarian_grammar | fetched 2026-12-09 | case count ("18 case suffixes"), definiteness, harmony, focus | 1 | 0 |
+| 6 | A magyar helyesírás szabályai, 12th ed. (AkH 12), portal | https://helyesiras.mta.hu/helyesiras/default/akh12 | fetched 2026-12-09 | edition, year, rule 139 text ("A hat szótagnál hosszabb ...", *csapatzászló-avatás*), rule numbers 7, 50-58, 82, 92, 120 | 3 | 0 |
+| 7 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | licence wording ("MIT License for code", "CC-by-sa-4.0 for content"), OpenSubtitles2018 pointer | 0 (already `[V]`; gate `licence_checked` stays) | 0 |
+| 8 | FrequencyWords LICENSE and `hu_full.txt` | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/hu/hu_full.txt | fetched 2026-12-09 (downloaded) | MIT text; sha256 d97b4e60... matches the gate pin; 3,151,356 lines; 46,693,881 bytes; 225,798,381 tokens; ranks *szia* 114, *köszi* 417, *asszem* 2,712, *tök* 1,295 | 0 (already `[V computed]`) | 0 |
+| 9 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | title, Section 3(b) ShareAlike, Section 4 Sui Generis Database Rights | 0 (already `[V]`) | 0 |
+| 10 | Hunspell hu_HU README | https://raw.githubusercontent.com/LibreOffice/dictionaries/master/hu_HU/README_hu_HU.txt | fetched 2026-12-09 | "MPLv2 and LesserGPLv3+", version 1.9, authors | 0 (already `[V]`) | 0 |
+| 11 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | Apache code, CC BY-SA 4.0 data, "unlikely to be updated again", CSV statement, hu sources | 0 (already `[V]`) | 0 |
+| 12 | Hungarian Webcorpus 2.0 | https://hlt.bme.hu/en/resources/webcorpus2 | fetched 2026-12-09 | "a little over 9 billion words", clean 83 GB, licence split | 0 (already `[V]`) | 0 |
+| 13 | HuSpaCy `hu_core_news_lg` model card | https://huggingface.co/huspacy/hu_core_news_lg | fetched 2026-12-09 | `cc-by-sa-4.0`, version 3.8.1, UD Hungarian Szeged listed | 0 (already `[V]`) | 0 |
+| 14 | UD Hungarian-Szeged LICENSE | https://raw.githubusercontent.com/UniversalDependencies/UD_Hungarian-Szeged/master/LICENSE.txt | fetched 2026-12-09 | "Creative Commons BY-NC-SA 3.0" | 0 (already `[V]`) | 0 |
+| 15 | Mihajlik et al. 2022, BEA-Base (LREC 2022) | https://aclanthology.org/2022.lrec-1.211 | fetched 2026-12-09 | title, authors, venue, "subset of the BEA spoken Hungarian database" | 1 | 0 |
+| 16 | Gedeon et al., BEA-Large and BEA-Dialogue | https://arxiv.org/abs/2511.13529 | fetched 2026-12-09 | 255 h and 433 speakers (BEA-Large), 85 h (BEA-Dialogue) | 2 | 0 |
+| 17 | Tempus Public Foundation, Stipendium Hungaricum MID course outcomes | https://www.tka.hu/docs/palyazatok/mid_kurzus_kimeneti_kovetelmenyek_0302.pdf | unreachable: HTTP 503 twice through WebFetch; direct request failed TLS (certificate name mismatch), not bypassed | 0 | 0 | 0 |
+| 18 | Hungarian Webcorpus 1 (MOKK) | http://mokk.bme.hu/resources/webcorpus/ | unreachable: HTTP 503 | 0 (existing `[V]` tags left as they are, not re-checked) | 0 | 0 |
+
+The ECL, ORIGÓ and Balassi level descriptions are cited without a URL and were not located; the
+map's level placements stay `[I]` (see the map's "How far the sources were checked").
+
+### Corrections and downgrades
+
+No claim was contradicted by a fetched source.
+
+Notes on what was upgraded, so the next reader can find it: `notes/hu.md` concepts `accusative-t`,
+`plural-k`, `inner-local-cases`, `surface-local-cases`, `proximity-local-cases`, `dative-nak-nek`,
+`instrumental-val-vel`, `translative-essive-and-ert`, `present-indefinite-conjugation`,
+`definite-conjugation`, `past-tense-full`, `conditional-full`, the *-hat/-het* concept,
+`imperative-basic`, `possessive-suffixes-singular`, `orthography-and-norm-points` (the stray `[I]`
+inside the rule 139 sentence is replaced by a `[V]` tag); `hu.md` the case count, the AkH edition
+(two places) and the BEA references (three places). Parts of those sentences the source does not
+state (front-rounded endings, the gloss "at someone's place", *magyarul*, front-vowel past forms)
+keep `[I]`.

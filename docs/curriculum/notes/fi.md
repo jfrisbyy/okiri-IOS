@@ -24,7 +24,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Written Finnish drops the first- and second-person pronoun because the verb ending shows the person (*olen*); the third person keeps it. Speech normally keeps all pronouns (*mä oon*). In speech *se* and *ne* refer to people as well as things; *hän* in casual talk sounds formal or reports someone's words.
 - **Pitfalls:** en speakers hear *se* for a person as "it" and avoid it as rude; it is the normal spoken form. es and pt-BR speakers transfer pronoun drop correctly to writing but then drop pronouns in speech, where natives use them. fr and en speakers use *hän* in casual speech and sound bookish. zh-Hans speakers transfer positively (one spoken pronoun for he and she). Mixing *mä* with *olen* is natural and must not be marked wrong. [I]
 - **Teach and prove:** Paired cards (written and spoken form), choose-the-form by register cue (form vs chat), Say-it with *mä*/*sä*. Productive use: one correct pronoun plus verb in the register the task names.
-- **Sources:** ISK, personal pronouns and spoken pronoun forms [I]; Wikipedia "Finnish grammar", Pronouns section heading (section seen 2026-12-09; the forms in this entry were not verified there) [I]; map two-track rules [V-doc].
+- **Sources:** ISK, personal pronouns and spoken pronoun forms [I]; Wikipedia "Finnish grammar", personal pronoun tables: written *minä*, *sinä*, *hän*, *me*, *te*, *he*; spoken *mä*, *sä*, *se*, *me*, *te*, *ne* in *mä oon*, *sä oot*, *me ollaan*, *te ootte*, *ne on* [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the genitives and the regional variants are not stated there [I]; map two-track rules [V-doc].
 
 ### `olla-present`
 - **Form:** Written *olen*, *olet*, *on*, *olemme*, *olette*, *ovat*; negative *en ole*, *et ole*, *ei ole*, *emme ole*, *ette ole*, *eivät ole*. Spoken *mä oon*, *sä oot*, *se on*, *me ollaan*, *te ootte*, *ne on*. Question forms *olenko*, *oletko*, *onko*; spoken *ooksä*/*ootsä*, *onks*.
@@ -38,7 +38,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** The present covers present, habitual and future meaning (`present-for-future`). Spoken Finnish uses the third singular for the third plural (*ne puhuu*) and the passive for *we* (`passive-as-we`).
 - **Pitfalls:** All learners attach endings to the basic form instead of the stem (*puhuan* for *puhun*); zh-Hans speakers find stem extraction hardest because Mandarin has no inflection. es, pt-BR and fr speakers expect stems to stay stable and miss gradation (*nukkun*). en speakers forget the third-singular lengthening. [I]
 - **Teach and prove:** Stem-finding drill (basic form to stem), ending tiles, then typed fill-blank from A2. Productive use: one correct present form of a verb of a type already taught, including gradation where it applies.
-- **Sources:** ISK, verb inflection types [I]; KAR, verb types [I]; Wikipedia "Finnish grammar", Verb conjugation section heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, verb inflection types [I]; KAR, verb types [I]; Wikipedia "Finnish grammar", Verbs section: "usually divided into seven groups depending on the stem type" (this entry follows the six-type school scheme; the two counts are not reconciled here) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09] [I for the six-type forms].
 
 ### `negative-verb`
 - **Form:** The negative is an inflected verb: *en*, *et*, *ei*, *emme*, *ette*, *eivät*, followed by the connegative, which equals the present stem with no person ending and the weak grade where gradation applies (*en puhu*, *en nuku*, *ei ole*). Spoken *me ei* + connegative (or *me ei mennä* with the passive), *ne ei*. *Ei* alone is the everyday "no".
@@ -59,7 +59,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Open questions, question word first. *mikä*, *kuka* and *mitä* inflect in all cases; at A1 the local-case trio *missä*, *mistä*, *mihin* is the key to the case system.
 - **Pitfalls:** en, es, pt-BR and fr speakers use one "where" for location and direction; Finnish forces *missä*/*mistä*/*mihin*. es and fr speakers say *mikä* where the partitive *mitä* is needed with most verbs. zh-Hans and hi speakers leave the question word in place (Mandarin and Hindi keep it in situ) instead of fronting it. [I]
 - **Teach and prove:** Match the question word to the answer's case ending, choose-the-form, Say-it. Productive use: one question word in the right case for the answer expected.
-- **Sources:** ISK, interrogative pronouns and adverbs [I]; Wikipedia "Finnish grammar", Interrogative pronouns heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, interrogative pronouns and adverbs [I]; Wikipedia "Finnish grammar", interrogative pronoun table: *kuka*, *mikä*, *kumpi* [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the other forms and the spoken short forms are not stated there [I].
 
 ### `echo-answers`
 - **Form:** Yes by repeating the finite verb of the question (*on*, *puhun*); no with the negative verb, with or without the main verb (*ei*, *en puhu*). *joo* is the everyday yes, *kyllä* the emphatic or formal one, *niin* agrees with a statement.
@@ -73,7 +73,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Plural subjects and the plural total object (`object-cases`). After numerals other than one the noun is singular partitive, not plural (`partitive-singular`).
 - **Pitfalls:** en, es, pt-BR and fr speakers put a plural noun after a number (*kaksi talot*). Learners add *-t* to the basic form instead of the stem (*kivit*, *naisent*). zh-Hans and hi speakers forget to mark the plural at all. [I]
 - **Teach and prove:** Singular to plural transform with stem tiles, choose-the-form. Productive use: one correct nominative plural from a stem type taught.
-- **Sources:** ISK, number [I]; Wikipedia "Finnish grammar", Nominative/accusative plural heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, number [I]; Wikipedia "Finnish grammar", nominative plural examples *koirat*, *huoneet*, *linnut* [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the other forms are not stated there [I].
 
 ### `consonant-gradation-basics`
 - **Form:** In many stems *k*, *p*, *t* alternate between a strong and a weak grade. Quantitative: *kk*/*k*, *pp*/*p*, *tt*/*t*. Qualitative, frequent: *k*/zero (*jalka*, *jalan*), *p*/*v* (*leipä*, *leivän*), *t*/*d* (*katu*, *kadun*), *nk*/*ng* (*kenkä*, *kengän*), *nt*/*nn* (*ranta*, *rannan*), *mp*/*mm*, *lt*/*ll*, *rt*/*rr*. The weak grade usually appears when the syllable after the stop is closed (genitive *-n*, plural *-t*, inessive *-ssa*); the illative and the third-person verb forms keep the strong grade.
@@ -136,21 +136,21 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Pointing (*tämä*, *tuo*), referring back (*se*). In speech *se* and *ne* also mean he/she and they (`personal-pronouns`). Demonstratives agree in case with their noun (`adjective-case-agreement`, A2).
 - **Pitfalls:** en speakers have two terms, es and pt-BR three but distance-based; Finnish *se* is anaphoric rather than distal, so learners use *tuo* for "that" already mentioned. fr speakers default to one form. zh-Hans speakers transfer *zhè*/*nà* but forget agreement. [I]
 - **Teach and prove:** Pointing scenes, choose-the-form, spoken/written pairs. Productive use: one correctly chosen and inflected demonstrative.
-- **Sources:** ISK, demonstrative pronouns [I]; Wikipedia "Finnish grammar", Demonstrative pronouns heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, demonstrative pronouns [I]; Wikipedia "Finnish grammar", demonstrative table: *tämä*, *tuo*, *se*, *nämä*, *nuo*, *ne*, and colloquial *se*/*ne* for people [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the case forms and the spoken *tää*, *toi*, *nää*, *noi* are not stated there [I].
 
 ### `imperative-singular`
 - **Form:** The singular imperative equals the present stem without ending, weak grade where the stem grades (*puhu*, *tule*, *osta*, *ota*). Negative *älä* + the same form (*älä puhu*). Softened spoken forms with *-s* or *-pa* (*tules*) come at B1.
 - **Use:** Instructions, signs, recipes and requests to one person addressed with *sinä*. Direct imperatives are normal and not rude between equals; politeness is added with *kiitos* or a conditional question (`polite-requests`).
 - **Pitfalls:** es, pt-BR and fr speakers expect irregular imperative forms or use the infinitive. Learners use *ei* instead of *älä*. en speakers avoid imperatives as impolite; hi speakers transfer the respect gradation and overuse the plural form. [I]
 - **Teach and prove:** Sign and instruction reading, transform affirmative to negative, Say-it. Productive use: one correct singular imperative and one with *älä*.
-- **Sources:** ISK, imperative [I]; Wikipedia "Finnish grammar", Imperative mood heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, imperative [I]; Wikipedia "Finnish grammar", imperative section: singular = first-person present without *-n* (*tule*, *syö*), negative *älä* + the positive form (*älä sano*, *älä mene*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the softened spoken forms (*tules*) are not stated there [I].
 
 ### `infinitive-after-verbs`
 - **Form:** The basic (first) infinitive after *haluta* (want), *voida* (can, be able), *osata* (know how), *saada* (may, be allowed), *aikoa* (intend), *jaksaa* (have energy to), *ehtiä* (have time to): *haluan*, *voin*, *osaan*, *saan* + infinitive. Negative *en halua* + infinitive.
 - **Use:** Modality at A1. *Voida* is ability or possibility, *osata* skill, *saada* permission; *täytyy* and *pitää* (must) are met as chunks at A1; their genitive-subject grammar comes at A2 (`necessity-genitive-subject`) [I].
 - **Pitfalls:** en, es, pt-BR and fr speakers use *voida* for skills (one "can"); *osaan* is the skill verb (*osaan uida*). zh-Hans speakers transfer *néng*/*huì* split partly. Learners conjugate the second verb (*haluan menen*), common for hi speakers too. [I]
 - **Teach and prove:** Choose *voida*/*osata*/*saada* by situation label; verb+infinitive tiles. Productive use: one modal verb with a correct infinitive.
-- **Sources:** ISK, infinitive complements [I]; Wikipedia "Finnish grammar", First infinitive heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, infinitive complements [I]; Wikipedia "Finnish grammar", first infinitive: the dictionary form with *-a/-ä* (*sanoa*, *tietää*, *lukea*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the list of governing verbs is not stated there [I].
 
 ### `liking-with-elative`
 - **Form:** *tykätä* + elative (*tykkään*, *tykkäät*, *tykkää*, reverse gradation in the stem), *pitää* + elative (*pidän*, *pidät*, *pitää*), with a noun in the elative (*kahvista*) or an infinitive with *tykätä* in speech. *Rakastaa* takes the partitive.
@@ -192,7 +192,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Future reference in all registers. Context or a time word disambiguates.
 - **Pitfalls:** en, es, pt-BR and fr speakers look for a will/going-to form and overuse *tulla* + *-maan* or *aikoa*. hi speakers look for *-gā*. zh-Hans speakers transfer positively (time word + bare verb). [I]
 - **Teach and prove:** Plans scene with a calendar; translate future sentences; choose present vs *aikoa*. Productive use: one future plan in the present with a time word.
-- **Sources:** ISK, tense and future reference [I]; Wikipedia "Finnish grammar", Tense-aspect forms heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, tense and future reference [I]; Wikipedia "Finnish grammar", tense-aspect forms: the present corresponds to English present and future, a time qualifier avoids ambiguity, there is no grammatical future, and *tulla* as a future auxiliary is called deprecated by some [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; *aikoa* and the total-object remark are not stated there [I].
 
 ### `everyday-vocab`
 - **Form:** The core 300–500 lemmas of people, things and daily life, frequency bands 1–2 (ranks 1–1,000) (`frequency/fi.md`), each learnt with basic form, genitive and partitive.
@@ -353,7 +353,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Recognition and production in spoken tasks from A1.
 - **Pitfalls:** Learners from all native languages fail to recognise the forms in clips; some write them in formal tasks. [I]
 - **Teach and prove:** Paired listening (written and spoken). Proven by listening-discrimination items (choose the full form of the spoken form you heard); Say-it is practice with feedback only (D8). Typed spoken forms in chat are evidence for `kirjakieli-and-puhekieli`, not for this pronunciation concept.
-- **Sources:** Uusi kielemme (site exists, not read today) [I]; ISK, spoken language [I].
+- **Sources:** *Puhutsä suomee?* course page, https://sites.google.com/view/puhekielikurssi/puhekielen-verkkokurssi/for-students (read 2026-12-09): the module titles attest *mä*, *sä*, *sul*, *oot*, the *-ks* forms *Onks*, *Meneeks*, *Mennäänks*, and the participle *muuttanu* [V-att PSK]; *oon* is attested in Wikipedia "Finnish grammar" (*mä oon*), https://en.wikipedia.org/wiki/Finnish_grammar [V-att, read 2026-12-09]; the other forms in the Form field (*kaks*, *yks*, *tääl*, *siel*, *vaikee*) and the derivation of *-ks* are not attested there [I]; Uusi kielemme (site exists, not read today) [I]; ISK, spoken language [I].
 
 ### `d-and-loan-sounds`
 - **Form:** *d* occurs in weak-grade forms and loans; in speech it varies regionally (*meidän*, spoken *meiän*, *meijän*, *meirän*) [I]. *b*, *g*, *f*, *š* appear in loans (*baari*, *golf*, *filmi*, *šakki*).
@@ -432,28 +432,28 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Completed past events, the narrative tense. It contrasts with the perfect, which links the past to now (`perfect-tense`).
 - **Pitfalls:** The *a*-stem rule is the hardest part for all learners (*antain*, *ostoin*). es, pt-BR and fr speakers look for a second, imperfective past; Finnish has none (aspect goes into the object case). en speakers transfer the past/perfect split almost positively. zh-Hans speakers drop tense when a time word is present. [I]
 - **Teach and prove:** Present-to-past transform by verb type, typed fill-blank, story retelling. Productive use: one correct past form of a verb of a type that changes its stem.
-- **Sources:** ISK, past tense and stem alternations [I]; KAR, imperfect [I]; Wikipedia "Finnish grammar", Tense-aspect forms heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, past tense and stem alternations [I]; KAR, imperfect [I]; Wikipedia "Finnish grammar", tense-aspect forms: the imperfect is formed with the suffix *-i-* and the personal suffixes (*otin*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the stem changes listed in the Form are not stated there [I].
 
 ### `past-negative`
 - **Form:** Negative verb (*en*, *et*, *ei*, *emme*, *ette*, *eivät*) + the active past participle *-nut/-nyt* in the singular and *-neet* in the plural (*en puhunut*, *emme puhuneet*). Type 3 assimilates (*tullut*, *mennyt*, *pessyt*), type 4 doubles (*halunnut*), type 2 adds directly (*syönyt*). Spoken *-nu/-ny* (*en ostanu*), *me ei puhuttu* (passive).
 - **Use:** Negating any completed past event.
 - **Pitfalls:** All learners negate the past form (*en puhuin*). Singular vs plural participle (*emme puhunut*) for all; es, pt-BR and fr speakers do not expect number on a participle in this slot. Harmony *-nut/-nyt* errors. [I]
 - **Teach and prove:** Affirmative-to-negative past transform, choose-the-participle. Productive use: one correct past negative with the participle agreeing in number.
-- **Sources:** ISK, negation in the past [I]; Wikipedia "Finnish grammar", Imperfect indicative negation heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, negation in the past [I]; Wikipedia "Finnish grammar", negation section: negative verb + the active past participle, singular *en puhunut*, *et puhunut*, *ei puhunut*, plural *emme puhuneet*, *ette puhuneet*, *eivät puhuneet*; past participle *-nut/-nyt* with assimilation *mennyt*, *pessyt*, *halunnut*, *syönyt*; imperfect passive negative *ei puhuttu*, spoken *me ei menty* [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the spoken *-nu/-ny* is not stated there [I].
 
 ### `perfect-tense`
 - **Form:** *olla* in the present + *-nut/-nyt* (singular) or *-neet* (plural): *olen puhunut*, *olemme puhuneet*; negative *en ole puhunut*. Spoken *mä oon puhunu*, *me ollaan puhuttu* (passive form for we).
 - **Use:** Experience (ever, never), states that began earlier and continue (with *jo*, *vielä*, duration), and results relevant now. Not used with a finished past time word.
 - **Pitfalls:** fr speakers use it as the narrative past (from *passé composé*); es (Latin American) and pt-BR speakers under-use it; pt-BR *tenho feito* means repeated action, a false bridge. en speakers transfer reasonably. Participle number errors as in `past-negative`. [I]
 - **Teach and prove:** Choose past vs perfect with a time-word cue, experience questions in a scene. Productive use: one perfect for experience or continuing state, with participle agreement.
-- **Sources:** ISK, perfect [I]; Wikipedia "Finnish grammar", Tense-aspect forms heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, perfect [I]; Wikipedia "Finnish grammar", tense-aspect forms: the perfect = present of *olla* + the *-nut/-nyt* participle (*olen ottanut*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the spoken forms are not stated there [I].
 
 ### `plural-stem-i`
 - **Form:** Plural oblique cases add *-i-* (*-j-* between vowels) to the stem: *talo*, *taloissa*; *kivi*, *kivissä*; *nainen*, *naisissa*; *huone*, *huoneissa*. Changes: a long vowel shortens (*maa*, *maissa*; *puu*, *puissa*); *ie*, *uo*, *yö* lose the first element (*tie*, *teissä*; *työ*, *töissä*); stem-final *a*/*ä* drops or becomes *o* in two-syllable words (*koira*, *koirissa*; *kala*, *kaloissa*); *e* drops. The illative plural is *-ihin*/*-isiin* (*taloihin*, *huoneisiin*).
 - **Use:** All plural cases except the nominative.
 - **Pitfalls:** All learners add *-i-* to the singular stem without the vowel changes (*koiraissa*, *maaissa*). zh-Hans and hi speakers forget to mark the plural; es, pt-BR and fr speakers put *-s*-like plural marking at the end. [I]
 - **Teach and prove:** Singular-to-plural case transform by stem type, tiles. Productive use: one plural local-case form with the correct stem change.
-- **Sources:** ISK, plural stems [I]; Wikipedia "Finnish grammar", Inflected plural heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, plural stems [I]; Wikipedia "Finnish grammar", inflected plural: the suffix *-i-* suppresses long vowels (*huone*, *huoneissa*; *puu*, *puissa*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the other stem changes in the Form are not stated there [I].
 
 ### `partitive-plural`
 - **Form:** *-a/-ä* after the plural *-i-*, written *-ja/-jä* between vowels (*taloja*, *kukkia*, *naisia*) and *-ita/-itä* after a long vowel stem or *-e* nouns (*maita*, *huoneita*). Stem changes as in `plural-stem-i`.
@@ -474,7 +474,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Partitive when the verb is negated, when the action is ongoing or unbounded, with an indefinite amount, and with verbs of feeling and contact (*rakastaa*, *auttaa*). Total object for a finished, bounded action on a whole.
 - **Pitfalls:** This is the hardest A2 choice for speakers of every native language served; en, es, pt-BR and fr mark aspect on the verb, so they choose the object case at random. A total object (the *-n* form) after a negated verb where the partitive is required, for all. Choosing the total object because the noun is definite (en, es, pt-BR and fr speakers mapping *the* onto the total object): object case marks boundedness and quantity (the whole vs some, finished vs ongoing), not definiteness; it overlaps with *the*/*some* only for mass and plural objects. hi speakers map *-ko* (definite or animate object) onto the total object and choose by definiteness or animacy instead of boundedness. zh-Hans speakers transfer *le* aspect but not into a case. Pronoun *-t* forms forgotten (*minun* for *minut*). [I]
 - **Teach and prove:** Pairs of situations (finished vs ongoing), choose the case with a reason label, transform to negative. Productive use: one total and one partial object chosen correctly in context.
-- **Sources:** ISK, object case [I]; KAR, object [I]; Wikipedia "Finnish grammar", Nominative/accusative plural heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, object case [I]; KAR, object [I]; Wikipedia "Finnish grammar", cases note and examples: the accusative has the form *-t* on personal pronouns (*sinut*), otherwise the form of the nominative or genitive (*talon*, *talo*); the plural object of a telic verb has the nominative plural form (*näin koirat*); the partitive marks the object of an atelic verb (*sinua*, *taloa*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; *meidät*, *heidät* and *kenet* are not stated there [I].
 
 ### `necessity-genitive-subject`
 - **Form:** Subject in the genitive + the necessity verb in the third person singular + infinitive: *minun täytyy*, *minun pitää*, *minun on pakko*, negative *minun ei tarvitse*. Spoken *mun täytyy*, *mun pitää*, *mun on pakko*, *mun ei tarvii*.
@@ -488,7 +488,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Locations relative to something, accompaniment, time order and cause.
 - **Pitfalls:** en, es, pt-BR and fr speakers put the word before the noun (*kanssa Annan*). hi speakers transfer the noun + postposition order positively (*ke sāth*). Static vs motion forms (*pöydän alla* vs *alle*) for all. [I]
 - **Teach and prove:** Picture scenes, tiles noun-in-genitive + postposition. Productive use: one genitive + postposition phrase, static or motion as needed.
-- **Sources:** Wikipedia "Finnish grammar", Postpositions and Prepositions headings (section seen 2026-12-09; the forms in this entry were not verified there) [I]; ISK, adpositions [I].
+- **Sources:** Wikipedia "Finnish grammar", adposition sections: postpositions after the genitive (*pöydän alla*, *joulun jälkeen*, *lasten tähden*), prepositions with the partitive (*ennen joulua*, *ilman sinua*), possessive suffix on the postposition (*mukanasi*, *mukaanne*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the other adpositions and the spoken forms are not stated there [I]; ISK, adpositions [I].
 
 ### `time-expressions-cases`
 - **Form:** Days essive *maanantaina*; seasons and parts of the day adessive (*kesällä*, *illalla*); months inessive (*tammikuussa*); *viime*/*ensi* + adessive or essive (*ensi viikolla*, *viime vuonna*); duration to completion inessive (*tunnissa*); *päästä* (in, from now) + genitive; *sitten* (ago) after the amount; duration of time accusative/partitive (*koko päivän*, *kaksi tuntia*); *juuri* (just) and *lähtien*/*alkaen* (since, from) with the elative or a time word [I]. The progressive (*olla* + *-massa*) comes at B1 (`ma-infinitive-forms`).
@@ -572,7 +572,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Doing something to or for oneself; emphasis.
 - **Pitfalls:** es, pt-BR and fr speakers translate *se/me* reflexives with *itse* where Finnish uses a derived verb; en speakers transfer *-self* positively. Wrong suffix person (all). [I]
 - **Teach and prove:** Choose *itse*-form vs derived verb, fill-blank. Productive use: one correct *itse* form with suffix.
-- **Sources:** Wikipedia "Finnish grammar", Reflexive pronoun heading (section seen 2026-12-09; the forms in this entry were not verified there) [I]; ISK, reflexives [I].
+- **Sources:** Wikipedia "Finnish grammar", reflexive pronoun: *itse* plus the possessive suffix (*itselleni*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the other cases, the person list and the spoken forms are not stated there [I]; ISK, reflexives [I].
 
 ### `numerals-in-cases`
 - **Form:** Ordinals *ensimmäinen*, *toinen*, *kolmas*, *neljäs*, *viides*, ...; numerals inflect like nouns (*kahdessa*, *kolmella*, *viidennellä*); dates: ordinal + month in partitive (*viides joulukuuta*, written *5.12.*); clock times *puoli*, *yli*, *vaille* (*viittä vaille*, *viisi yli*), *kello kolmelta* (at three, ablative) [I].
@@ -735,7 +735,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** An event before another past event, in stories and explanations.
 - **Pitfalls:** zh-Hans and hi speakers rarely mark anteriority and leave it out; es, pt-BR and fr speakers transfer the pluperfect positively. Participle number errors (all). [I]
 - **Teach and prove:** Timeline ordering items, transform past to pluperfect in story context. Productive use: one pluperfect marking an earlier past event.
-- **Sources:** ISK, pluperfect [I]; Wikipedia "Finnish grammar", Tense-aspect forms heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, pluperfect [I]; Wikipedia "Finnish grammar", tense-aspect forms: the pluperfect = past of *olla* + the *-nut/-nyt* participle (*olin ottanut*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the spoken forms are not stated there [I].
 
 ### `conditional-full`
 - **Form:** *-isi-* between stem and ending for all types: *puhuisin*, *ostaisin*, *lukisin* (*e* drops), *oppisin* (*i* drops), *saisin* and *joisin* (long vowel and diphthong shorten), *söisin*, *tulisin*, *haluaisin*, *tarvitsisin*; third singular *puhuisi* (no lengthening). Gradation follows the closed syllable rule (*tietäisin* from *tietää*, *tiedän*). Perfect conditional *olisin puhunut*. Spoken *mä puhuisin*, *se puhuis*, *me puhuttais*, *olis*.
@@ -756,7 +756,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Describing people and things with clauses.
 - **Pitfalls:** All learners copy the antecedent's case instead of the role case (en, es, pt-BR, fr speakers have uninflected *who/que*). zh-Hans and hi speakers put the modifier before the noun (*de*, participle) and avoid relatives. [I]
 - **Teach and prove:** Join two clauses with *joka* in the right case, choose-the-form. Productive use: one relative clause with *joka* in an oblique case.
-- **Sources:** Wikipedia "Finnish grammar", Relative pronouns heading (section seen 2026-12-09; the forms in this entry were not verified there) [I]; ISK, relative clauses [I].
+- **Sources:** Wikipedia "Finnish grammar", relative pronouns: *joka* (*jonka*) refers to the preceding word, *mikä* (*minkä*) to a preceding clause or to a pronoun or superlative referring to a thing [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the other case forms and the plural are not stated there [I]; ISK, relative clauses [I].
 
 ### `indirect-questions`
 - **Form:** Yes/no: *-ko/-kö* on the first word of the clause (usually the verb: *tuleeko*), after a comma; open: the question word keeps its place first. No *jos* for "whether".
@@ -777,14 +777,14 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** News, reports, history and summaries; in speech the past we-form.
 - **Pitfalls:** All learners add an agent; en, es, pt-BR and fr speakers expect *be* + participle and agreement (*on puhuttuja*). Negative past passive form (*ei puhuttiin*) for all. [I]
 - **Teach and prove:** News-reading items, transform active to passive, chat in past we. Productive use: one past passive in a summary and one spoken past we-form.
-- **Sources:** Wikipedia "Finnish grammar", Imperfect passive negation heading and passive section (section seen 2026-12-09; the forms in this entry were not verified there) [I]; ISK, passive [I].
+- **Sources:** Wikipedia "Finnish grammar", negation section: present passive negative *ei puhuta*, *ei tiedetä*; imperfect passive negative *ei puhuttu*, *ei tiedetty*, spoken *me ei menty* for we; past passive participle *-ttu/-tty* [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the past passive *-ttiin* forms and the perfect forms are not stated there [I]; ISK, passive [I].
 
 ### `imperative-plural-and-lets`
 - **Form:** Plural imperative *-kaa/-kää* on the stem (*puhukaa*, *tulkaa*, *menkää*, *ostakaa*); negative *älkää* + *-ko/-kö* form (*älkää puhuko*); the written let's form *-kaamme/-käämme* recognised. The spoken let's (the bare passive *mennään*, negative *ei mennä*) is owned by `passive-as-we` (A1) and is not re-proven here.
 - **Use:** Instructions to several people or formal *te*; suggestions with the passive.
 - **Pitfalls:** All learners use *älä* with plural addressees or *-kaa* in the negative (*älkää puhukaa*). Written *menkäämme* produced in speech. [I]
 - **Teach and prove:** Classroom and sign scenes, transform singular to plural. Productive use: one plural imperative and one negative plural imperative.
-- **Sources:** ISK, imperative [I]; Wikipedia "Finnish grammar", Imperative mood heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, imperative [I]; Wikipedia "Finnish grammar", imperative section: plural *-kaa/-kää* on the stem (*tulkaa*), negative *älkää* + *-ko/-kö* (*älkää sanoko*, *älkää menkö*), the first-person-plural imperative *menkäämme* sounds archaic and the passive *mennään* replaces it [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the spoken use is not stated there [I].
 
 ### `essive-and-translative`
 - **Form:** Essive *-na/-nä* (*lapsena*, *opettajana*, *maanantaina*), translative *-ksi* (*sairaaksi*, *opettajaksi*, *suomeksi*); on the vowel stem with the strong grade in the essive.
@@ -798,14 +798,14 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Motion purposes, ongoing activities, *käydä* + *-massa* for a round trip to do something.
 - **Pitfalls:** All learners use the basic infinitive after motion verbs (*menen syödä*); es, pt-BR and fr speakers transfer *ir a* + infinitive; the strong grade is forgotten (*lukemaan* fine but *nukumaan* for *nukkumaan*). [I]
 - **Teach and prove:** Where-are-they-going scenes, choose the case of the *-ma* form. Productive use: one *-maan* after a motion verb and one *-massa*.
-- **Sources:** ISK, third infinitive [I]; Wikipedia "Finnish grammar", Third infinitive heading (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** ISK, third infinitive [I]; Wikipedia "Finnish grammar", third infinitive: strong-grade stem + *-ma/-mä* in the inessive *-massa*, elative *-masta*, illative *-maan*, adessive *-malla*, abessive *-matta* [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the example verbs are not stated there [I].
 
 ### `indefinite-pronouns`
 - **Form:** *joku* (someone; spoken also something), *jokin* (something), cases *jonkun*, *jotakuta*, *jotakin*/*jotain*; negative-polarity *kukaan*, *mikään* (*ei kukaan*, *en mitään*); *kaikki* (everyone, everything; partitive *kaikkea*), *jokainen*, *joka* (every, indeclinable), *muutama*, *moni*.
 - **Use:** Indefinite reference; *kukaan*/*mikään* only with negatives and in questions.
 - **Pitfalls:** es, pt-BR and fr speakers transfer negative concord but use *joku* in negatives; en speakers use *joku* for "anyone" in negatives. Case forms of *joku* are irregular (all). [I]
 - **Teach and prove:** Choose *joku*/*kukaan*, fill-blank with case. Productive use: one negative with *kukaan* or *mikään*.
-- **Sources:** Wikipedia "Finnish grammar", Indefinite pronouns heading (section seen 2026-12-09; the forms in this entry were not verified there) [I]; ISK, indefinite pronouns [I].
+- **Sources:** Wikipedia "Finnish grammar", indefinite pronoun table: *joku*, *jokin*, *kukaan*, *mikään* (*ei kukaan*), *jokainen*, *joka* (uninflected, "every"), and the adjectives *kaikki*, *moni*, *muutama* [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the case forms and the spoken uses are not stated there [I]; ISK, indefinite pronouns [I].
 
 ### `nominative-object-rule`
 - **Form:** The total singular object has no *-n* (nominative) after an imperative (*osta auto*), in necessity sentences with a genitive subject, and with the passive; personal pronouns keep *-t* (*minut*).
@@ -847,7 +847,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** On signs, labels, notices and before nouns.
 - **Pitfalls:** All learners confuse active and passive participles; es, pt-BR and fr speakers map *-ttu* to their passive participles positively. [I]
 - **Teach and prove:** Sign reading, choose the participle. Productive use: one participle used as an adjective.
-- **Sources:** Wikipedia "Finnish grammar", Participles headings (section seen 2026-12-09; the forms in this entry were not verified there) [I].
+- **Sources:** Wikipedia "Finnish grammar", participles: past active *-nut/-nyt* (*puhunut*, *mennyt*), past passive *-ttu/-tty*, present passive *-ava/-ävä* from the past passive (*syötävä*, *annettava*), present active from the third plural minus *-t* (*nukkuva*, *häikäisevä*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; *väsynyt*, *suljettu* and the *-(t)tava* rule are not stated there [I].
 
 ### `genitive-plural`
 - **Form:** *-en* after the plural *-j-* or *-i-* (*talojen*, *kukkien*), *-ten* on some consonant stems (*lasten*, *ihmisten*), *-sten* or *-sien* for *-nen* words (*naisten*, *naisien*), and *-den*/*-tten*, *-iden*/*-itten* after long-vowel and *-e* stems (*maiden*, *maitten*; *huoneiden*, *huoneitten*). Many words allow two forms; both are correct [I].
@@ -1083,11 +1083,11 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Sources:** ISK, second infinitive instructive [I]; Karlsson, second infinitive [I]; `docs/curriculum/fi.md` B2 table [V-doc].
 
 ### `potential-mood-recognition`
-- **Form:** Verb stem + *-ne-* + person ending (*mennee*, *tehnee*, *lähtenee*), with assimilation after *l*, *r*, *s* (*tullee*, *purree*, *noussee*). *Olla* has the suppletive *lienee*, *lienen*, *lienevät*; negative *ei liene*, *ei menne* (the connegative of the potential: potential stem with *-ne-*, no person ending) [I]. Perfect: *lienee mennyt*.
+- **Form:** Verb stem + *-ne-* + person ending (*mennee*, *tehnee*, *lähtenee*), with assimilation after *l*, *r*, *s* (*tullee*, *purree*, *noussee*). *Olla* has the suppletive *lienee*, *lienen*, *lienevät*; negative *ei liene annettu* (the connegative of the potential is the *-ne-* stem with no person ending) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09], so *ei menne* follows the same pattern [I]. Perfect *lienette nähneet* [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; *lienee mennyt* by the same pattern [I].
 - **Use:** Probability ("probably, presumably") in formal writing, news and legal or official texts. Almost never spoken in everyday Finnish, where *varmaan*, *luultavasti* or *kai* carry the meaning. Recognition only.
 - **Pitfalls:** Reading *-ne-* forms as the past participle (*mennyt*) or as a typo for the present (all learners). Taking *lienee* for an unknown verb (all). Spanish, Portuguese and French speakers may map it onto their subjunctive or future of probability; English speakers onto "may". None of these is needed in production. [I]
 - **Teach and prove:** Reading and listening items only: identify the meaning (probably), match *lienee* to *olla*. Recognition only.
-- **Sources:** ISK, potential mood [I]; Karlsson, potential [I]; recognition policy in `docs/curriculum/fi.md` two-track rule 3 [V-doc].
+- **Sources:** Wikipedia "Finnish grammar", potential section: *-ne-* inserted between stem and personal ending, assimilation (*pes+ne* > *pesse-*), *lienen*, *pessee*, *korjannee*, only present and perfect, used mostly in news reports and official written proposals, rare in speech [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; ISK, potential mood [I]; Karlsson, potential [I]; recognition policy in `docs/curriculum/fi.md` two-track rule 3 [V-doc].
 
 ### `passive-other-moods`
 - **Form:** Passive conditional *-ttAisiin* / *-tAisiin* (*tehtäisiin*, *mentäisiin*, *luettaisiin*), negative *ei tehtäisi*; passive perfect conditional *olisi tehty*. Puhekieli suggestion form with the question clitic: *mentäiskö*, *tehtäiskö* [I]. The passive potential (*tehtäneen*) and passive imperative (*tehtäköön*) exist and are recognition only.
@@ -1341,7 +1341,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Fixed phrases and formal writing. Recognition only (two-track rule 3), except fixed chunks like *jalan*, *käsin*, *syyttä* that are learnt as words.
 - **Pitfalls:** Reading the comitative as genitive plural (all). Producing abessive forms in speech where *ilman* is expected. [I]
 - **Teach and prove:** Reading and listening items only. Recognition only.
-- **Sources:** ISK, the instructive, comitative and abessive [I]; recognition policy in `docs/curriculum/fi.md` [V-doc].
+- **Sources:** Wikipedia "Finnish grammar", case table and notes: instructive *-n/-in* (*taloin*), abessive *-tta/-ttä* (*talotta*), comitative *-ne-* always followed by a possessive suffix (*taloineen*, adjective *ylellisine*), marginal cases mostly written, *ilman* with the partitive (*ilman sinua*) [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_grammar, read 2026-12-09]; the other example words and the everyday-alternative remark are not stated there [I]; ISK, the instructive, comitative and abessive [I]; recognition policy in `docs/curriculum/fi.md` [V-doc].
 
 ### `academic-lexicon`
 - **Form:** General academic vocabulary in frequency bands 5–7 (`frequency/fi.md`) (cumulative receptive target 8,000+ lemmas, planning number): *tutkimus*, *menetelmä*, *aineisto*, *tulos*, *johtopäätös*, *käsite*, *teoria*, *näkökulma*, *väite*, *perustelu* [I]; native terms alongside international words (Finnish often has a native coinage where other languages use the international word, as *tietokone* for computer, while other fields keep the international root, as *kemia*) [I].

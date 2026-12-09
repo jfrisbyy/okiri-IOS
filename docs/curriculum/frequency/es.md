@@ -68,6 +68,25 @@ version_pin: repo HEAD 525f9b560de45753a5ea01069454e72e9aa541c6 (git ls-remote, 
 | **Wiktionary Spanish frequency lists** | A directory: Leipzig (CC BY 4.0), OpenSubtitles 50k lists (CC BY-SA 4.0), Leeds lists (CC BY 2.5), Wikisource-based lists 1–50,000, RAE CREA forms, a Chilean list (Lifcach) | Various | — | As stated per link | **[V]** that the page says so; the linked lists were not opened | A directory, not a source |
 | **Okiri's own clip-pool counts** | Counts from transcripts the pool already processes | YouTube captions, all varieties | Grows with the pool | Okiri's own; transcript storage needs a terms review [V-doc `vocabulary-frequency-plan.md` §1.1] | [I] | **Long-term companion**: the best fix for the variety skew (§Checks) |
 
+**Licence texts and files re-read in the evidence pass (2026-12-09) [V].**
+- https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md ("MIT License for
+  code. CC-by-sa-4.0 for content.") and `.../LICENSE` (MIT); `es_full.txt` downloaded again:
+  1,202,520 lines, 423,290,924 tokens, sha256 `b4794c42…`, the same as the version pin.
+- https://creativecommons.org/licenses/by-sa/4.0/legalcode.en (definitions of "Share" and "Adapted
+  Material"; the grant to "reproduce and Share the Licensed Material, in whole or in part; and
+  produce, reproduce, and Share Adapted Material"; no NonCommercial term).
+- https://opendatacommons.org/licenses/odbl/1-0/ (sections 4.3 Produced Work notice and 4.4 share
+  alike; definitions of Derivative Database and Produced Work).
+- https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/ (the
+  list of licences compatible with BY-SA 4.0).
+- https://github.com/michmech/lemmatization-lists (README: "Available under the Open Database
+  License"; file `LICENCE`) and `lemmatization-es.txt` downloaded again: 497,560 lines, sha256
+  `6d3638c2…`, the same as the version pin.
+- Not reachable on 2026-12-09: https://cental.uclouvain.be/cefrlex/elelex/download/ (HTTP 503; the
+  ELELex terms above stay as recorded by the authoring pass earlier on 2026-12-09), https://www.rae.es/banco-de-datos/corpes-xxi
+  (HTTP 403), https://wortschatz.uni-leipzig.de/en/download/Spanish (bot-check page), so the
+  CORPES XXI, Leipzig and ELELex rows are unchanged.
+
 ### Why FrequencyWords is the primary
 
 1. **Licence.** It is the only candidate whose licence I read today that allows commercial use and
@@ -107,8 +126,12 @@ opendatacommons.org [V]:
 - A **Produced Work** (a work made from the database, such as a rank table built with its help)
   that is publicly used must carry a notice saying the database was used, under ODbL [V for the
   notice requirement; I for its application here].
-- A **Derivative Database** that is publicly shared (for example a form-to-lemma map shipped in the
-  app) must itself be offered under ODbL [I: share-alike clause not quoted here].
+- A **Derivative Database** that is publicly used (for example a form-to-lemma map shipped in the
+  app) must itself be offered under ODbL: section 4.4 says "Any Derivative Database that You
+  Publicly Use must be only under the terms of: i. This License; ii. A later version of this
+  License similar in spirit to this License; or iii. A compatible license" [V ODbL 1.0 §4.4,
+  https://opendatacommons.org/licenses/odbl/1-0/, read 2026-12-09]; that a form-to-lemma map is a
+  Derivative Database is [I].
 
 How this applies, case by case (cases A–D as in `vocabulary-frequency-plan.md` §1.2):
 
@@ -116,7 +139,7 @@ How this applies, case by case (cases A–D as in `vocabulary-frequency-plan.md`
 |---|---|---|---|
 | **A. Server-side ranking only** (Supabase `word_frequency`, lemma ranks used to order teaching and to score clips; clients receive "teach these next" and per-clip band shares) | No | Nothing is required. Credit the sources anyway | [I], high for copyright, medium for the database right if per-clip payloads add up (same caveat as French) |
 | **B. A bundled rank file**, e.g. `Resources/SpanishFrequency.tsv` (lemma, rank, band, pos, flags) | Yes | Release **that file only** under CC BY-SA 4.0: credit Hermit Dave's FrequencyWords and OpenSubtitles/OPUS, link the licence, say it was modified (lemmatised, filtered, re-ranked), apply no measure that stops users exercising the licence; also publish the same file DRM-free at a public URL. Add the ODbL Produced Work notice for the lemma table used to build it | [I], from the verified text |
-| **B2. A bundled form-to-lemma map** (for offline lemmatisation of subtitles) | Yes | It is a Derivative Database of the ODbL list: ship it as a **separate** file under **ODbL 1.0**, built from the lemma list and Okiri's rules only, **without** FrequencyWords counts in it, so the two share-alike licences never meet in one file. If a per-form share column is wanted, keep that map server-side | [I]. CC BY-SA 4.0 and ODbL are not known to be compatible with each other [I], so separating them is the safe pattern |
+| **B2. A bundled form-to-lemma map** (for offline lemmatisation of subtitles) | Yes | It is a Derivative Database of the ODbL list: ship it as a **separate** file under **ODbL 1.0**, built from the lemma list and Okiri's rules only, **without** FrequencyWords counts in it, so the two share-alike licences never meet in one file. If a per-form share column is wanted, keep that map server-side | [I]. Creative Commons' list of licences compatible with BY-SA 4.0 names only BY-SA 4.0 (or a later BY-SA) and GPLv3, so ODbL is not designated compatible [V, https://creativecommons.org/share-your-work/licensing-considerations/compatible-licenses/, read 2026-12-09]; whether ODbL accepts CC BY-SA as a "compatible license" is [I], so separating them is the safe pattern |
 | **C. One word's rank in the UI** ("top 500 word") | One fact at a time | Nothing on its own | [I] |
 | **D. Okiri's lessons, glosses, examples, code, backend, user data** | Not derived from either database | Nothing to release. Keep Okiri's glosses in a **separate glosses file** keyed by lemma (e.g. `Resources/SpanishCoreVocabulary.json`), never as columns of the CC BY-SA table | [I] |
 | **simplemma output** | Not shipped | Use only at build time to suggest lemmas for forms the ODbL table lacks; every accepted suggestion is re-entered as an Okiri rule (§Build), so no simplemma data table is distributed. If that is ever not possible, review the FreeLing (AGPL) provenance first | [I] |

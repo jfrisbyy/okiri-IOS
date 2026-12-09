@@ -1,0 +1,157 @@
+{
+ "case": "ml-negation",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [
+   {
+    "question": "q4",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [
+    {
+     "question": "q4",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "867ced8f-7ed8-44c3-8b2b-8fd82cc4974b",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "negation",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Negation with ne ... pas",
+  "intro": {
+   "rule": "To make a sentence negative, put ne before the verb and pas after it.",
+   "example": "Nous ne dansons pas ce soir.",
+   "exampleMeaning": "We are not dancing tonight.",
+   "commonMistake": "Leaving out ne, or putting pas in front of the verb."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence is the correct negative of 'Tu travailles ici'?",
+    "statement": null,
+    "options": [
+     "Tu ne travailles pas ici.",
+     "Tu travailles ne pas ici.",
+     "Tu ne pas travailles ici.",
+     "Tu pas travailles ici."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ne travailles pas",
+    "meaning": "you do not work",
+    "hint": null,
+    "explanation": "Ne goes before the verb and pas goes right after it.",
+    "conceptId": "negation",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Before a verb that starts with a vowel, ne becomes n': Tu n'ouvres pas la porte.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "n'ouvres pas",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Ne shortens to n' in front of a vowel sound, and pas still follows the verb.",
+    "conceptId": "negation",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does 'Il ne dort jamais' mean?",
+    "statement": null,
+    "options": [
+     "He never sleeps.",
+     "He is not sleeping now.",
+     "He sleeps a lot.",
+     "He no longer sleeps."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ne ... jamais",
+    "meaning": "never",
+    "hint": null,
+    "explanation": "Jamais replaces pas in the same position and means never.",
+    "conceptId": "negation",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Les enfants _____ regardent pas la télé.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "ne",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ne",
+    "meaning": "not (first part of the negation)",
+    "hint": "The children are not watching TV.",
+    "explanation": "Regardent starts with a consonant, so the first part of the negation is ne, before the verb.",
+    "conceptId": "negation",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

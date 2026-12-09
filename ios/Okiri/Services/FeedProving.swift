@@ -44,6 +44,8 @@ nonisolated struct FeedProvingCandidate: Hashable, Sendable {
     let provedOnlyToday: Bool
     /// The rule counted it mastered once and it slipped since: a refresher.
     var wasProven: Bool = false
+    /// Whether the prerequisite recognition happened before today's review window.
+    var recallAllowedToday: Bool = true
 }
 
 /// A concept the feed works to prove, and the requirement its cards serve.
@@ -54,6 +56,7 @@ nonisolated struct FeedProvingTarget: Hashable, Sendable {
     let needs: [MasteryRequirement]
     /// A concept proven once that slipped back to learning: its cards are refreshers.
     var isRefresher: Bool = false
+    var recallAllowedToday: Bool = true
 
     var tag: FeedProvingTag { FeedProvingTag(conceptId: conceptId, requirement: requirement) }
 }
@@ -103,7 +106,7 @@ nonisolated enum FeedProving {
             }
             .prefix(limit)
             .map { FeedProvingTarget(conceptId: $0.0.conceptId, requirement: $0.1, needs: $0.0.needs,
-                                     isRefresher: $0.0.wasProven) }
+                                     isRefresher: $0.0.wasProven, recallAllowedToday: $0.0.recallAllowedToday) }
     }
 
     // MARK: Typed recall
@@ -224,6 +227,40 @@ nonisolated enum SayItGrader {
 // MARK: - Store-reading builders
 
 extension AppStore {
+    /// A clean, displayed assistance occurrence is a practice signal. Matching against the
+    /// original saved card keeps a different expression in the same skill from resolving it.
+    func pendingSpeakPractice(at now: Date) -> [(origin: SpeakEvidenceOrigin, conceptID: String, gap: GapItem?)] {
+        let receipts = activePackSpeakReceipts.filter { $0.origin.occurredAt <= now }
+        var retrieved: [String: Date] = [:]
+        for receipt in receipts {
+            for link in receipt.independentLibraryMatches where eligibleJournalCard(for: link) != nil {
+                let at = receipt.origin.occurredAt
+                retrieved[link.gapID] = max(retrieved[link.gapID] ?? at, at)
+            }
+        }
+        var needs: [(SpeakEvidenceOrigin, String, GapItem?)] = []
+        let today = dayKey(now)
+        for receipt in receipts {
+            for occurrence in receipt.blockedMatches ?? [] where occurrence.failed == [.g11Assisted] {
+                let skill = occurrence.conceptId
+                let links = (receipt.origin.libraryMatches ?? []).filter { $0.conceptId == skill && $0.range == occurrence.range }
+                if links.isEmpty {
+                    if let concept = concept(skill),
+                       !concept.proof.recallDays.contains(where: { $0 > receipt.origin.dayKey && $0 <= today }) {
+                        needs.append((receipt.origin, skill, nil))
+                    }
+                }
+                for link in links {
+                    guard let gap = eligibleJournalCard(for: link),
+                          (gap.lastIndependentRecallAt ?? .distantPast) < receipt.origin.occurredAt,
+                          (retrieved[gap.id] ?? .distantPast) < receipt.origin.occurredAt else { continue }
+                    needs.append((receipt.origin, skill, gap))
+                }
+            }
+        }
+        return needs
+    }
+
     /// The proving candidates: teachable concepts that count toward the level, at or
     /// below the displayed level's band, that some answer has already touched.
     func feedProvingCandidates(now: Date = Date()) -> [FeedProvingCandidate] {
@@ -239,7 +276,8 @@ extension AppStore {
             return FeedProvingCandidate(conceptId: concept.id, level: concept.cefrLevel, needs: needs,
                                         mastery: concept.mastery,
                                         provedOnlyToday: !days.isEmpty && days == [today],
-                                        wasProven: concept.provenAt != nil)
+                                        wasProven: concept.provenAt != nil,
+                                        recallAllowedToday: concept.proof.days(.recognition).contains { $0 < today })
         }
     }
 
@@ -254,10 +292,35 @@ extension AppStore {
     func feedRecallChecks(targets: [FeedProvingTarget], limit: Int = Tuning.feedRecallCheckPoolSize,
                           now: Date = Date(), language: FeedLanguage = .default,
                           rng: inout LessonRandom) -> [FeedItem] {
-        guard limit > 0 else { return [] }
+        guard limit > 0, currentTargetLanguage.code == language.code else { return [] }
         let day = dayKey(now)
+        var due: [String: (gap: GapItem, origin: SpeakEvidenceOrigin)] = [:]
+        let needs = language.readiness.offersConceptCards ? pendingSpeakPractice(at: now) : []
+        for need in needs {
+            guard let gap = need.gap, gap.nextReviewAt <= now, !gap.isProbe, !gap.needsTranslation,
+                  LessonScheduler.isProducible(gap), !gap.englishTranslation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                  let skill = concept(need.conceptID), skill.productive, !skill.isProvisional,
+                  skill.cefrLevel.order <= certifiedLevel.order,
+                  skill.proof.recognitionDays.contains(where: { $0 < day }),
+                  due[gap.id].map({ $0.origin.occurredAt >= need.origin.occurredAt }) != true else { continue }
+            due[gap.id] = (gap, need.origin)
+        }
+        let ordered = due.values.map(\.gap).sorted { ($0.nextReviewAt, $0.id) < ($1.nextReviewAt, $1.id) }
+        var exactByConcept: [String: [GapItem]] = [:]
+        for gap in ordered {
+            if let skill = gap.conceptId { exactByConcept[skill, default: []].append(gap) }
+        }
+        var remaining = Set(exactByConcept.keys)
         var queues: [(FeedProvingTarget, [GapItem])] = targets.map { target in
-            (target, FeedPractice.microCandidates(gaps(forConcept: target.conceptId), conceptId: target.conceptId, now: now))
+            if let exact = exactByConcept[target.conceptId] {
+                remaining.remove(target.conceptId)
+                return (target, exact)
+            }
+            return (target, FeedPractice.microCandidates(gaps(forConcept: target.conceptId), conceptId: target.conceptId, now: now))
+        }
+        // An individually owed expression can still be due after the wider skill has enough proof.
+        for id in remaining.sorted() {
+            queues.append((FeedProvingTarget(conceptId: id, requirement: .recall, needs: [.recall]), exactByConcept[id] ?? []))
         }
         var out: [FeedItem] = []
         var progressed = true
@@ -266,17 +329,25 @@ extension AppStore {
             for index in queues.indices where out.count < limit {
                 while let gap = queues[index].1.first {
                     queues[index].1.removeFirst()
-                    guard let prompt = FeedProving.recallPrompt(for: gap, rng: &rng) else { continue }
+                    guard var prompt = FeedProving.recallPrompt(for: gap, rng: &rng) else { continue }
+                    prompt.practiceOrigin = due[gap.id]?.origin
                     let target = queues[index].0
                     let concept = concept(target.conceptId)
+                    let tag = prompt.practiceOrigin == nil ? target.tag : FeedProvingTag(conceptId: target.conceptId, requirement: .recall)
                     out.append(FeedProving.recallCheckItem(prompt, title: concept?.name ?? gap.frenchWord,
                                                            level: concept?.cefrLevel, dayKey: day,
-                                                           tag: target.tag, language: language,
+                                                           tag: tag, language: language,
                                                            refresher: target.isRefresher))
                     progressed = true
                     break
                 }
             }
+        }
+        // Keep the round-robin cap shared across the same concepts when a recall
+        // is waiting for a later day, so it cannot expand the other review queues.
+        let deferred = Set(targets.filter { !$0.recallAllowedToday && $0.needs.contains(.recall) }.map(\.conceptId))
+        if !deferred.isEmpty {
+            out.removeAll { card in card.proving.map { deferred.contains($0.conceptId) } ?? false }
         }
         return out
     }
@@ -286,7 +357,7 @@ extension AppStore {
     /// ranker never prefers them as proving cards and nothing they do is scored.
     func feedSayItCards(targets: [FeedProvingTarget], limit: Int = Tuning.feedSayItPoolSize,
                         now: Date = Date(), language: FeedLanguage = .default) -> [FeedItem] {
-        guard limit > 0 else { return [] }
+        guard limit > 0, currentTargetLanguage.code == language.code else { return [] }
         let day = dayKey(now)
         var out: [FeedItem] = []
         for target in targets where out.count < limit {

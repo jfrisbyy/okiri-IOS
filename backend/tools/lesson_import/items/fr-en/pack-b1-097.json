@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-097",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "3ec3e5c6-28e6-4759-8a7e-ecc88de0f854",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "descendre",
+   "route",
+   "frapper",
+   "différent",
+   "compte"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Roads, Knocks and Differences",
+  "intro": null,
+  "entries": [
+   {
+    "form": "descendre",
+    "meaning": "to go down, to get off",
+    "example": "Il descend de la voiture.",
+    "exampleMeaning": "He gets out of the car."
+   },
+   {
+    "form": "route",
+    "meaning": "road",
+    "example": "La route est longue.",
+    "exampleMeaning": "The road is long."
+   },
+   {
+    "form": "frapper",
+    "meaning": "to knock, to hit",
+    "example": "Elle frappe à la porte.",
+    "exampleMeaning": "She knocks on the door."
+   },
+   {
+    "form": "différent",
+    "meaning": "different",
+    "example": "Mon sac est différent.",
+    "exampleMeaning": "My bag is different."
+   },
+   {
+    "form": "compte",
+    "meaning": "account",
+    "example": "Tu as un compte ici ?",
+    "exampleMeaning": "Do you have an account here?"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"road\"?",
+    "statement": null,
+    "options": [
+     "compte",
+     "route",
+     "frapper"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "route",
+    "meaning": "road",
+    "hint": null,
+    "explanation": "\"Route\" is the road. \"Compte\" is an account and \"frapper\" is a verb meaning to knock.",
+    "conceptId": null,
+    "targets": [
+     "route",
+     "compte",
+     "frapper"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Différent\" means \"the same\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "différent",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Différent\" means different, the opposite of the same.",
+    "conceptId": null,
+    "targets": [
+     "différent"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "the road",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "la route",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "route",
+    "meaning": "road",
+    "hint": "You drive on it.",
+    "explanation": "\"Route\" is a feminine noun, so it takes \"la\".",
+    "conceptId": null,
+    "targets": [
+     "route"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:487.488.489.490.491"
+ }
+}

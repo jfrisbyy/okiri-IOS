@@ -10,6 +10,11 @@ findings_b: 24
 applied: 40
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 10
+evidence_sources_unreachable: 3
+evidence_tags_upgraded: 4
+evidence_claims_corrected: 0
 ```
 
 Two independent AI reviews of the four Italian curriculum files (`docs/curriculum/it.md`,
@@ -112,3 +117,34 @@ and `validate.py` passes.
 | 9 | Article use (B7) | (not raised) | Add `definite-article-use` (A2), or widen `definite-article-forms` | Widened, with an article-or-no-article proof | Keeps counts stable; the note's Use field already held the content | resolved |
 | 10 | *bel*/*buon* level (B18) | (not raised) | Production at A2, or A1 recognition chunks | A1 recognition chunks, production at B2 | No re-level needed; B2 row already owns the forms | resolved |
 | 11 | "seven" A1 pronunciation concepts (A9, B12) | Change to eight | Change to eight | Changed | Same finding | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (one reviewer, fetching the cited sources). Earlier passes had already
+verified most claims whose sources are online; the remaining [I] tags rest mainly on reference
+grammars, the Profilo and L1-transfer judgements that no fetchable source states, so they stay [I].
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Rogers & d'Arcangeli 2004, JIPA Illustration of Italian (full PDF) | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100304001628 (via https://doi.org/10.1017/S0025100304001628) | fetched 2026-12-09 | 23 consonant symbols, 15 geminating phonemes, intrinsic geminates, 7 vowels, e/E o/O only stressed, no phonemic length, stress phonemic, word-initial /dz/, raddoppiamento absent in North, vowel reduction in speaker | 0 (already [V]) | 0 |
+| 2 | FrequencyWords README (licence) | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | "MIT License for code. CC-by-sa-4.0 for content."; 2018 lists from OpenSubtitles2018 | 0 (already [V]) | 0 |
+| 3 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 3(b) ShareAlike conditions; no stated commercial-use restriction | 0 (already [V]) | 0 |
+| 4 | CC BY-SA 2.0 legal code | https://creativecommons.org/licenses/by-sa/2.0/legalcode | fetched 2026-12-09 | §4(b): later version with the same License Elements | 0 (already [V]) | 0 |
+| 5 | Morph-it! page | https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it | fetched 2026-12-09 | CC BY-SA 2.0 plus a GNU licence (heading LGPL, body text GPL v2); page states version 0.4.7, 504,906 entries, 34,968 lemmas (file pins archive 0.4.8, counts stay as in the archive README) | 0 | 0 |
+| 6 | De Mauro, NVdB, Internazionale | https://www.internazionale.it/opinione/tullio-de-mauro/2016/12/23/il-nuovo-vocabolario-di-base-della-lingua-italiana | fetched 2026-12-09 | about 2,000 / 3,000 / 2,500 layers; no reuse licence ("Tutti i diritti riservati") | 0 (already [V]) | 0 |
+| 7 | Treccani EI, Alfabeto | https://www.treccani.it/enciclopedia/alfabeto_(Enciclopedia-dell'Italiano)/ | fetched 2026-12-09 | c/g by context, gl+i, gn, q+u, cq, diacritic i | 3 (`phonology/it.md`, sound-and-spelling table: c,g + a,o,u; c,g + e,i; cq) | 0 |
+| 8 | Treccani EI, Intonazione | https://www.treccani.it/enciclopedia/intonazione_(Enciclopedia-dell'Italiano)/ | fetched 2026-12-09 | intonation distinguishes yes/no question from assertion | 1 (`phonology/it.md`, melody marks yes/no questions; the word-order half stays [I]) | 0 |
+| 9 | Treccani EI, Pronuncia | https://www.treccani.it/enciclopedia/pronuncia_(Enciclopedia-dell'Italiano)/ | fetched 2026-12-09 | loan graphemes, gn, acronyms, geminate length, Northern absence of length | 0 (already [V]) | 0 |
+| 10 | Treccani EI, Raddoppiamento sintattico | https://www.treccani.it/enciclopedia/raddoppiamento-sintattico_(Enciclopedia-dell'Italiano)/ | fetched 2026-12-09 | two types, North absent, South without accent constraint, Rome vs Florence triggers | 0 (already [V]) | 0 |
+| 11 | Bertinetto & Loporcaro 2005, JIPA | https://doi.org/10.1017/S0025100305002148 | unreachable: DOI redirects (302) to the publisher, full text not fetched in this pass; existing [V B&L 2005] tags left unchanged | 0 | 0 | 0 |
+| 12 | RAI Dizionario d'ortografia e di pronunzia | http://www.dizionario.rai.it/ | unreachable: HTTP 403 | 0 | 0 | 0 |
+| 13 | Profilo della lingua italiana (Spinelli & Parizzi 2010), Sillabo, CELI/CILS/PLIDA, Serianni, Salvi & Vanelli, Maiden & Robustelli, Canepari | no URL (commercial books or exam specifications, not fetchable) | unreachable: no online text; all "PLI An" and chapter tags stay [I] | 0 | 0 | 0 |
+
+(Sources 11 to 13 are the three unreachable ones counted in the gate block; source 13 groups several works.)
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+
+No claim was contradicted by a fetched source.

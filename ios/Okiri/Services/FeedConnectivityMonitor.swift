@@ -9,8 +9,10 @@
 
 import Foundation
 import Network
+import Observation
 
 @MainActor
+@Observable
 final class FeedConnectivityMonitor {
     static let shared = FeedConnectivityMonitor()
 

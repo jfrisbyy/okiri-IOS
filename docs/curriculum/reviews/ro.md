@@ -10,6 +10,11 @@ findings_b: 26
 applied: 46
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 13
+evidence_sources_unreachable: 2
+evidence_tags_upgraded: 6
+evidence_claims_corrected: 2
 ```
 
 Two independent AI reviewer passes over the four Romanian files (map `docs/curriculum/ro.md`,
@@ -108,3 +113,36 @@ point where the reviewers differ. No native speaker took part.
 | 7 | The @ term and letter names | Not raised | Use one spelling and verify against DOOM3 (B26) | *a rond* in both files, still [I]; recognition items only until verified; map judgement call 12 | dexonline has no entry for *arond* or *a rond* (checked today), so the spelling cannot be verified now | resolved |
 | 8 | Level of the two added concepts | Not raised | `vreun-and-ori-indefinites` and `adjectival-article-cel` at A2 or B1 (B5, B6) | Both at A2 | Their forms are in bands 1–2 of the primary list (*orice* 203, *cel* 122) and A2 tasks need them; recorded as map judgement call 13 for a Nivel prag check | resolved |
 | 9 | Where *dânsul*, *dânsa* are first recognised | Not raised | A1 `tu-and-dumneavoastra` or B1 `formal-register` (B12) | B1 `formal-register` (recognition) | Subtitle rank 10,559 suits recognition at B1 rather than A1, where the address system already carries *dumneata* and *dumnealui* | resolved |
+| 10 | Nivel prag citation (B18 downgraded it to [I]) | Not raised | Downgrade the citation until the source is opened (B18) | Citation upgraded to [V] (reference list and note 6 of the diacronia.ro article opened 2026-12-09); the work's inventories remain unread and placements attributed to it stay [I] | B18 downgraded because the article had not been opened; it now has, and it gives authors, title, year and the Council of Europe imprint | resolved |
+
+## Evidence pass (sources fetched)
+
+Run 2026-12-09 under the evidence-pass brief. Tags were upgraded only where a passage read today states the claim.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Romanian phonology | https://en.wikipedia.org/wiki/Romanian_phonology | fetched 2026-12-09 | 24 (vowels, diphthongs, consonants, allophones, stress, rhythm, intonation, spelling) | 3 | 2 (+1 downgrade) |
+| 2 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | 2 (licence line, OPUS 2018 source) | 0 | 0 |
+| 3 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | 4 (§1 Share, §3(b), §4, no NC term) | 1 | 0 |
+| 4 | ANCE B1 test | https://ance.gov.md/sites/default/files/b1.pdf | fetched 2026-12-09 (WebFetch met a bot challenge; read through curl and pdftotext) | 1 | 0 | 0 |
+| 5 | ANCE B2 test | https://ance.gov.md/sites/default/files/b2.pdf | fetched 2026-12-09 (same route) | 1 | 0 | 0 |
+| 6 | dexonline licence | https://dexonline.ro/licenta | fetched 2026-12-09 | 1 (definitions GPL; scraping barred; consistent with "never shipped") | 0 | 0 |
+| 7 | Vasiu and Arieșan, diacronia.ro | https://www.diacronia.ro/indexing/details/V4042/pdf | fetched 2026-12-09 (PDF text extracted) | 2 (Nivel prag citation, twice in the map) | 2 | 0 |
+| 8 | OPUS OpenSubtitles v2018 page | https://opus.nlpl.eu/legacy/OpenSubtitles-v2018.php | fetched 2026-12-09 (first 100,000 characters) | 1 (no licence stated; link and citation requested) | 0 | 0 |
+| 9 | CoRoLa LREC 2016 abstract | https://aclanthology.org/L16-1399/ | fetched 2026-12-09 | 2 (IPR-cleared; oral target 300 hours) | 0 | 0 |
+| 10 | UD Romanian RRT licence | https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/master/LICENSE.txt | fetched 2026-12-09 | 1 (CC BY-SA 4.0) | 0 | 0 |
+| 11 | Stanza licence | https://raw.githubusercontent.com/stanfordnlp/stanza/main/LICENSE | fetched 2026-12-09 | 1 (Apache-2.0) | 0 | 0 |
+| 12 | RFE/RL, Moldova language bill | https://www.rferl.org/a/moldova-parliament-approves-final-reading-romanian-language-bill/32321571.html | fetched 2026-12-09 | 1 (16 March 2023 final reading) | 0 | 0 |
+| 13 | dexonline, *decât* (DOOM3 entry) | https://dexonline.ro/definitie/decât | fetched 2026-12-09 | 1 (*decât 4*, negative constructions) | 0 | 0 |
+| 14 | Council of Europe national curriculum of Romanian | https://rm.coe.int/curriculumul-national-la-limba-romana/48802e12a5 | unreachable: HTTP 403 | 0 | 0 | 0 |
+| 15 | IPA illustrations list (JIPA Romanian) | https://richardbeare.github.io/marijatabain/ipa_illustrations_all.html | unreachable: fetch returned only the page heading, no entries | 0 | 0 | 0 |
+
+Not fetched: DOOM3 (doom.lingv.ro, 200 on a bare request, content is a search interface), CoRoLa platform, Leipzig, the *vrea* and *voi* dexonline pages (already read by the resolver; the *decât* entry was re-read and agrees), and the book sources (Chițoran 2001, Sarlin 2014, GBLR, GALR, Nivel prag), which have no URL. Notes-file claims rest on GBLR and DOOM3 and stay [I]. The existing [V] tags on the sources above were checked and none contradicts the page.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology | Consonants, main allophones (`/t/, /d/, /n/`) | "/t/, /d/, /n/ are dental, not alveolar" [I] | /t/, /d/ (with /t͡s/, /s/, /z/) apico-dental; /n/, /l/, /r/ apico-alveolar [V] | Wikipedia, Romanian phonology: "/t t͡s d s z/ are apico-dental", "/n l r/ are apico-alveolar" |
+| 2 | phonology | Prosody, rhythm | "between stress-timed and syllable-timed" [I] | "syllable-timed, like most Romance languages" [V] | Wikipedia, Romanian phonology: "Romanian is syllable-timed, along with most Romance languages (but not Portuguese)" |
+| 3 | phonology | Sound and spelling, c and g table | che, chi "(palatalised [kʲ])" and ghe, ghi "([ɡʲ])" under a blanket [V] | the same two cells now carry their own [I] (downgrade) | Wikipedia gives only /k/ and /ɡ/ for these spellings and says nothing on palatalisation |

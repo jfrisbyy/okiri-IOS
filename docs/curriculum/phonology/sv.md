@@ -3,7 +3,7 @@
 ```gate
 language: sv
 variety: Central Standard Swedish (rikssvenska), Stockholm and Mälardalen based; Finland Swedish and the regional standards accepted
-inventory_source: Engstrand, O. (1990). Illustrations of the IPA: Swedish. Journal of the International Phonetic Association 20(1), Cambridge University Press (pages given as 41–42 by PHOIBLE and 42–44 by eurphon.info) [V, secondary: the article's inventory read on 2026-12-09 through eurphon.info lang_id=26 and the Wikipedia article "Swedish phonology", which credits its vowel chart to Engstrand 1990: 42; the article itself was not read]
+inventory_source: Engstrand, O. (1990). Illustrations of the IPA: Swedish. Journal of the International Phonetic Association 20(1), Cambridge University Press (pages given as 41–42 by PHOIBLE and 42–44 by eurphon.info; the Cambridge Core record, doi 10.1017/S0025100300004060, gives 20(1), pp. 42–44 [V Cambridge Core record, cambridge.org, read 2026-12-09]) [V, secondary: the article's inventory read on 2026-12-09 through eurphon.info lang_id=26 and the Wikipedia article "Swedish phonology", which credits its vowel chart to Engstrand 1990: 42; the article's text was not readable on Cambridge Core (record page only), so the inventory remains secondary]
 pronunciation_concepts: 24
 written_by: Claude (session 7, stage 3 phonology), 2026-12-09; review resolution 2026-12-09 (docs/curriculum/reviews/sv.md)
 ```
@@ -22,6 +22,7 @@ only. AI-written; no native speaker or phonetician has reviewed it. It goes deep
     Riad 2014).
   - **PH**: PHOIBLE source entry, https://phoible.org/sources/swe_engstrand1990 (bibliographic
     reference only).
+- **The evidence-pass form** (the word V, a short source name, a host and "read 2026-12-09", in square brackets), used for claims checked on that date directly against the named page (here the Wikipedia article "Swedish phonology", https://en.wikipedia.org/wiki/Swedish_phonology, raw text read in full, and the Cambridge Core record https://doi.org/10.1017/S0025100300004060). Wikipedia is still a secondary source for Engstrand's description.
 - **[V-doc]**: from another Okiri document (named).
 - **[I]**: my own knowledge, unverified. **Every Swedish word given as an example or a minimal
   pair is [I] unless it carries a [V] tag**, and needs checking against SAOL / *Svenska
@@ -46,7 +47,7 @@ lead]. The taught variety (central) has the merger, so 17 is the working count.
 
 | Letter | Long | Short | Pair (long / short) | Notes |
 |---|---|---|---|---|
-| i | /iː/ | /ɪ/ | *sil* / *sill* [V, secondary: WP] | Long /iː/ is often diphthongised [ij] [V, secondary: EUR]; any frication of the glide is [I] |
+| i | /iː/ | /ɪ/ | *sil* / *sill* [V, secondary: WP] | Long /iː/ is often diphthongised [ij] [V, secondary: EUR]; in younger speakers /iː, yː/ may be fricated ([iːᶻ], "Lidingö-i") [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09] |
 | y | /yː/ | /ʏ/ | *syl* / *syll* [V, secondary: WP] | Out-rounded (lips pushed forward) [V, secondary: EUR] |
 | u | /ʉː/ | /ɵ/ | *ful* / *full* [V, secondary: WP] | In-rounded (lips compressed); the central "Swedish u" [V, secondary: EUR]. Long /ʉː/ glides [ʉβ] [V, secondary: EUR] |
 | o | /uː/ | /ʊ/ | *lo* / *lomma* [V, secondary: WP] | Letter *o* is also /oː/, /ɔ/ in many words (*son*, *kom*) [I] |
@@ -61,7 +62,7 @@ lead]. The taught variety (central) has the merger, so 17 is the working count.
 - Long vowels, especially the high ones, are generally diphthongised: [ij, yɥ, uw, ʉβ]
   [V, secondary: EUR].
 - Unstressed vowels keep their quality more than English ones do; there is no general reduction to
-  schwa, but unstressed *e* in endings is a centralised [ə] [I].
+  schwa [I]. In Central Standard Swedish unstressed /ɛ/ is a slightly retracted front [ɛ̠], not a central [ə]; a true schwa is heard only in the voiced release of a voiced consonant (*bädd*), and [ə] is the common pronunciation in Southern Swedish [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09].
 
 ### Consonants
 
@@ -75,14 +76,12 @@ lead]. The taught variety (central) has the merger, so 17 is the working count.
 
 Sources: phonemes [V, secondary: WP (18 consonants) and EUR (symbols pʰ, t̪ʰ, kʰ, s̪, ɕ, ʝ, ɧ, ɹ,
 l̪)]; retroflex allophones [V, secondary: WP]; the column placement of /ɧ/ (often called
-"dorso-velar" or "palatal-velar" in the literature) and the rhotic variants are [I].
+"dorso-velar" or "palatal-velar" in the literature) is [I]; the rhotic variants (alveolar trill with emphatic stress, fricative [ʐ] or approximant [ɹ] in Central Swedish, tap, uvular in the south) are [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09].
 
 **Main allophonic rules.**
 - **Aspiration:** /p t k/ are aspirated in stressed position unless preceded by /s/ in the same
-  morpheme [V, secondary: EUR]. (EUR's quoted text has a garbled word in place of "/s/"; the rule
-  as usually stated is after *s* [I].) Unstressed and post-stress stops are weakly aspirated or
-  unaspirated; pre-aspiration is reported for some speakers [I].
-- **Dental place:** /t d n s l/ are dental [V, secondary: EUR].
+  morpheme [V, secondary: EUR]. (EUR's quoted text has a garbled word in place of "/s/"; Wikipedia states the rule as "unaspirated when preceded by /s/ within the same morpheme" [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09].) Preaspiration of medial and final fortis stops is common and, in Central Standard Swedish, optional and idiolectal; stops that are not preaspirated are unaspirated [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09]. Unstressed and post-stress stops are weakly aspirated or unaspirated [I].
+- **Dental place:** /t d n s l/ are dental [V, secondary: EUR]. Wikipedia is more hedged: /t, l/ are dental, /n, d, s/ may be dental or alveolar, and dental /n, d/ predominate in Central Standard Swedish [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09].
 - **Consonant length:** consonants are long after a stressed short vowel and short after a long
   vowel (complementary quantity) [V, secondary: EUR].
 - **Devoicing:** voiced consonants are often devoiced in voiceless contexts [V, secondary: EUR,
@@ -106,10 +105,7 @@ l̪)]; retroflex allophones [V, secondary: WP]; the column placement of /ɧ/ (of
 - **Southern Swedish:** one-peaked; accent 1 is high at the start of the stressed syllable,
   accent 2 low [V, secondary: WP].
 - **Finland Swedish:** most varieties lack the distinction [V, secondary: WP].
-- Distribution (rules of thumb, [I]): monosyllables have accent 1; most native disyllables with
-  initial stress have accent 2; compounds have accent 2; many words with the definite suffix keep
-  the accent of their stem (the root of the *anden* pairs); loan words with non-initial stress and
-  many words ending in *-el*, *-en*, *-er* in their base form have accent 1 (Riad 2014) [I].
+- Distribution: monosyllables have accent 1 (accent 2 cannot occur in a monosyllable); polysyllabic words, including those formed by inflection or derivation, tend to have accent 2, except when the definite article is added; many loan words and former monosyllables now have accent 1 [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09]. Rules of thumb that Wikipedia does not state, [I]: compounds have accent 2; many words ending in *-el*, *-en*, *-er* in their base form have accent 1 (Riad 2014) [I].
 
 ---
 
@@ -168,7 +164,7 @@ The letter values a learner needs, central Swedish. Rules [I] unless tagged; Ria
   *-ist*, *-ant*, *-ent*, *-ör*, *-é* (*station*, *studera*) [I]. Stress placement in loans is
   lexical (*kaffe* initial, *kafé* final) [I].
 - **Stressed syllables are heavy.** Every stressed syllable has a long vowel or a long consonant
-  (complementary quantity) [V, secondary: EUR]; unstressed syllables have short segments [I].
+  (complementary quantity) [V, secondary: EUR]; unstressed syllables have short segments [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09].
 - **Word accents** sit on the stressed syllable and its following syllable (see Inventory). In
   central Swedish the accent-2 second peak falls on the secondary stress of compounds [I].
 - **Particle verbs** stress the particle; the verb loses its word stress (*hälsa 'på* vs *'hälsa
@@ -219,12 +215,12 @@ What learners hear in the feed. All [I]; recognition is taught at B1
   [V-doc: `docs/curriculum/sv.md` header; WP for the accent shape: V, secondary].
 - **Finland Swedish** (*finlandssvenska*), accepted and taught for recognition: most varieties have
   no word-accent distinction [V, secondary: WP]; usually no retroflex fusion [V, secondary: WP];
-  the tj-sound as an affricate [t͡ɕ] or [t͡ʃ] [V, secondary: WP]; the sj-sound typically [ʃ]
-  [I]; less complementary quantity in some words, short consonants after short vowels in some
+  the tj-sound as an affricate [t͡ɕ] or [t͡ʃ] [V, secondary: WP]; the sj-sound a light sh-like sound, [ʃ] or [ɕ]
+  [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09]; less complementary quantity in some words, short consonants after short vowels in some
   words [I]; shorter long vowels and fewer diphthongised realisations [I].
 - **Southern Swedish (Skåne, Blekinge):** uvular /r/ and therefore no retroflex fusion
-  [V, secondary: WP]; one-peaked accent 2 [V, secondary: WP]; strongly diphthongised long vowels
-  [I].
+  [V, secondary: WP]; one-peaked accent 2 [V, secondary: WP]; diphthongised long vowels (in Scania and Blekinge, for example, /ʉː/ as [eʉ] and /ɑː/ as [aɑ])
+  [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09].
 - **Western (Gothenburg) and Northern (Norrland) standards:** single-peaked or differently timed
   accents in parts of the north, distinct vowel colours (Gothenburg *e*, *ö*), more [ʂ]-like
   sj-sound in some areas [I]. Gotland has its own accent pattern [I].

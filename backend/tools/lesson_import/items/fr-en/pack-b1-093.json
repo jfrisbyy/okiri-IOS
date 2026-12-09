@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-093",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "d591b3c8-48c7-4d3b-80c5-3cac05949bad",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "bas",
+   "prison",
+   "bientôt",
+   "envie",
+   "instant"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Soon, Low and a Moment",
+  "intro": null,
+  "entries": [
+   {
+    "form": "bas",
+    "meaning": "low",
+    "example": "Le mur est bas.",
+    "exampleMeaning": "The wall is low."
+   },
+   {
+    "form": "prison",
+    "meaning": "prison",
+    "example": "Il est en prison.",
+    "exampleMeaning": "He is in prison."
+   },
+   {
+    "form": "bientôt",
+    "meaning": "soon",
+    "example": "Il arrive bientôt.",
+    "exampleMeaning": "He is arriving soon."
+   },
+   {
+    "form": "envie",
+    "meaning": "desire, wish (avoir envie de = to feel like)",
+    "example": "J'ai envie d'un café.",
+    "exampleMeaning": "I feel like having a coffee."
+   },
+   {
+    "form": "instant",
+    "meaning": "moment",
+    "example": "Un instant, s'il vous plaît.",
+    "exampleMeaning": "Just a moment, please."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"soon\"?",
+    "statement": null,
+    "options": [
+     "instant",
+     "bientôt",
+     "prison",
+     "bas"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bientôt",
+    "meaning": "soon",
+    "hint": null,
+    "explanation": "Bientôt means soon, as in À bientôt for see you soon.",
+    "conceptId": null,
+    "targets": [
+     "bientôt"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word \"bas\" means \"high\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bas",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Bas means low. The opposite, high, is haut.",
+    "conceptId": null,
+    "targets": [
+     "bas"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "See you soon!",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "À bientôt !",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bientôt",
+    "meaning": "soon",
+    "hint": null,
+    "explanation": "À bientôt is the usual way to say see you soon.",
+    "conceptId": null,
+    "targets": [
+     "bientôt"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:466.467.468.469.470"
+ }
+}

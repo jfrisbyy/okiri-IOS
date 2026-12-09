@@ -1,0 +1,65 @@
+{
+ "writer": "offline:claude-sonnet (subagent, model alias sonnet)",
+ "judge": "offline:claude-sonnet (subagent), strict protocol",
+ "judges": 1,
+ "cases": "golden.json",
+ "byType": {
+  "micro_lesson": {
+   "cases": 13,
+   "firstRules": 13,
+   "firstPass": 7,
+   "pass": 7,
+   "problems": {
+    "qN:ambiguous": 6,
+    "qN:off_concept": 1
+   }
+  },
+  "lesson_set": {
+   "cases": 2,
+   "firstRules": 2,
+   "firstPass": 1,
+   "pass": 1,
+   "problems": {
+    "qN:ambiguous": 1,
+    "incorrect": 1
+   }
+  },
+  "word_pack": {
+   "cases": 3,
+   "firstRules": 3,
+   "firstPass": 0,
+   "pass": 0,
+   "problems": {
+    "qN:ambiguous": 2,
+    "qN:unnatural": 1,
+    "qN:not_gradable": 1
+   }
+  },
+  "phrase_pack": {
+   "cases": 2,
+   "firstRules": 2,
+   "firstPass": 1,
+   "pass": 1,
+   "problems": {
+    "qN:ambiguous": 1,
+    "qN:unnatural": 1
+   }
+  },
+  "scenario_pack": {
+   "cases": 2,
+   "firstRules": 2,
+   "firstPass": 1,
+   "pass": 1,
+   "problems": {
+    "qN:ambiguous": 1
+   }
+  },
+  "comprehension_check": {
+   "cases": 3,
+   "firstRules": 3,
+   "firstPass": 3,
+   "pass": 3,
+   "problems": {}
+  }
+ }
+}

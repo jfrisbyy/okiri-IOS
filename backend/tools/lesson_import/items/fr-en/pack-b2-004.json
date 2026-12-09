@@ -1,0 +1,172 @@
+{
+ "case": "pack-b2-004",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "c17cd82d-956b-4a6b-87a4-35c880e72964",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "victime",
+   "rapport",
+   "appel",
+   "idiot",
+   "préférer"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Calls, Reports and Choices",
+  "intro": null,
+  "entries": [
+   {
+    "form": "victime",
+    "meaning": "victim",
+    "example": "La victime est à l'hôpital.",
+    "exampleMeaning": "The victim is in the hospital."
+   },
+   {
+    "form": "rapport",
+    "meaning": "report",
+    "example": "Le rapport est sur la table.",
+    "exampleMeaning": "The report is on the table."
+   },
+   {
+    "form": "appel",
+    "meaning": "call",
+    "example": "J'ai un appel à midi.",
+    "exampleMeaning": "I have a call at noon."
+   },
+   {
+    "form": "idiot",
+    "meaning": "stupid, idiot",
+    "example": "Il n'est pas idiot.",
+    "exampleMeaning": "He is not stupid."
+   },
+   {
+    "form": "préférer",
+    "meaning": "to prefer",
+    "example": "Je préfère le thé.",
+    "exampleMeaning": "I prefer tea."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"appel\" mean?",
+    "statement": null,
+    "options": [
+     "report",
+     "call",
+     "victim"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "appel",
+    "meaning": "call",
+    "hint": null,
+    "explanation": "\"Un appel\" is a call, for example a phone call.",
+    "conceptId": null,
+    "targets": [
+     "appel",
+     "rapport",
+     "victime"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Idiot\" means \"clever\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "idiot",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Idiot\" means stupid, the opposite of clever.",
+    "conceptId": null,
+    "targets": [
+     "idiot"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I prefer the report.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je préfère le rapport.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "préférer",
+    "meaning": "to prefer",
+    "hint": null,
+    "explanation": "\"Je préfère\" means \"I prefer\", and \"le rapport\" is the report.",
+    "conceptId": null,
+    "targets": [
+     "préférer",
+     "rapport"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:522.523.524.525.526"
+ }
+}

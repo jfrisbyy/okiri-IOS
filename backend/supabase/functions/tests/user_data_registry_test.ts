@@ -38,12 +38,21 @@ const SCHOOL_SCOPE = {
   "school.data_access_log.subject_id": "school audit; retain under the school's DPA and legal holds",
 };
 
-// School-owned records stay scoped to their DPA and legal holds.
+// School-owned records stay scoped to their DPA and legal holds, and have a cleanup path.
 const SCHOOL_RECORDS = new Set([
-  "public.classroom_activity_ledger.student_id",
-  "public.classroom_assignments.target_id",
   // Education-record audit identities follow the term and hold cleanup in 0062.
   "school.social_audit.actor_id",
+]);
+
+// OPEN DELETION GAPS (audit codex-school-0912, "account deletion coverage"; roadmap §10.3, item SCH-1).
+// These learner columns have NO deletion or retention path yet: when a student's account is deleted, the
+// rows stay. They pass here only while the school stack is dark (migrations 0048–0068 are not deployed).
+// Never add to this list. SCH-1 sweeps or cascades each column and empties it BEFORE any school migration
+// is deployed; the pin test at the end of this file fails if the list grows. `classroom_focus_plans.target_id`
+// and the gradebook snapshots are part of the same gap (a `target_id` may name a student).
+const SCHOOL_DELETION_GAPS = new Set([
+  "public.classroom_activity_ledger.student_id",
+  "public.classroom_assignments.target_id",
 ]);
 
 const LEARNER_NAME = /^(user_id|install_id|subject|owner|owner_id|account_id|learner_id|created_by|device_id|device_token|email|actor_id|subject_id|child_ref)$|user_id$|install_id$|learner_id$/;
@@ -132,7 +141,10 @@ export function learnerColumns(file: string, sql: string): Column[] {
     const table = `${(m[1] ?? "public.").toLowerCase()}${m[2].toLowerCase()}`;
     cols.push({ file, table, column: m[3].toLowerCase(), type: m[4].toLowerCase(), authFk: /references auth\.users/i.test(m[5]) });
   }
-  return cols.filter((c) => c.authFk || LEARNER_NAME.test(c.column) || SCHOOL_RECORDS.has(`${c.table}.${c.column}`));
+  return cols.filter((c) => {
+    const name = `${c.table}.${c.column}`;
+    return c.authFk || LEARNER_NAME.test(c.column) || SCHOOL_RECORDS.has(name) || SCHOOL_DELETION_GAPS.has(name);
+  });
 }
 
 // Account deletion drops these school links through the declared auth foreign keys.
@@ -165,6 +177,7 @@ function covered(c: Column): boolean {
   if (schoolColumn === "school.class_export_jobs.account_id") return c.type === "uuid";
 
   if (Object.hasOwn(SCHOOL_SCOPE, schoolColumn) || SCHOOL_RECORDS.has(schoolColumn)) return true;
+  if (SCHOOL_DELETION_GAPS.has(schoolColumn)) return true; // Tolerated while the school stack is dark; see the list.
   if (schoolColumn === "school.class_export_audit.actor_id") return c.type === "uuid"; // 0052 purge_class_export_audit.
   // 0044: Kids rows hang off the parent's family. families.user_id cascades from auth.users and delete_user_data's
   // guarded Kids block deletes the family; consent_records cascade from the family (family_id on delete cascade).
@@ -277,4 +290,11 @@ Deno.test("registry: the main account sweep does not cover learner keys in indep
   assertEquals(cols.filter((c) => !covered(c)).map((c) => `${c.table}.${c.column}`), [
     "school.pending_work.user_id", "kids.profiles.child_ref",
   ]);
+});
+
+Deno.test("registry: the open school deletion gaps are pinned and may only shrink (SCH-1, before any school deploy)", () => {
+  const allowed = ["public.classroom_activity_ledger.student_id", "public.classroom_assignments.target_id"];
+  assert([...SCHOOL_DELETION_GAPS].every((column) => allowed.includes(column)), "no new deletion gap may be exempted");
+  assert([...SCHOOL_DELETION_GAPS].every((column) => !SCHOOL_RECORDS.has(column) && !Object.hasOwn(SCHOOL_SCOPE, column)),
+    "a gap is not a retention scope");
 });

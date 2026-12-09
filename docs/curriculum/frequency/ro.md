@@ -70,7 +70,7 @@ legal-code URL in the gate block].
 
 - **Server-side ranking (case A).** The lemma rank lives in Supabase `word_frequency`, hidden from
   clients by RLS. Clients receive "teach these words next" and per-clip band shares. Nothing is
-  shared, so share-alike is not triggered [I, inferred from §1(a), §1(k), §3(b) as in the French
+  shared, so share-alike is not triggered [V CC BY-SA 4.0 legal code, creativecommons.org, read 2026-12-09: §3(b) applies "if You Share Adapted Material You produce", and §1(k) defines Share as providing material to the public; that Okiri's server-side use is not Sharing is my inference, [I], as in the French
   plan]. Attribution is still given.
 - **Bundled rank file (case B).** If a lemma-rank table (lemma, rank, band, part of speech, form to
   lemma map) ships in the app, that file, and only that file, is released under CC BY-SA 4.0: credit

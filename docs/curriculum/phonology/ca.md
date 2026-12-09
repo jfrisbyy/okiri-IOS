@@ -3,7 +3,7 @@
 ```gate
 language: ca
 variety: Central Catalan (Barcelona area); Valencian accepted in production and taught for recognition from A2; Balearic, North-Western, Northern and Alguerese for recognition later
-inventory_source: Carbonell, J. F. & Llisterri, J. (1992), "Catalan", Journal of the International Phonetic Association 22(1-2): 53-56, doi:10.1017/S0025100300004618 [V: Crossref metadata read 2026-12-09; article text not read]; tables taken from Wikipedia "Catalan phonology", which cites it with Wheeler (2005) and Recasens [V, secondary: read 2026-12-09]
+inventory_source: Carbonell, J. F. & Llisterri, J. (1992), "Catalan", Journal of the International Phonetic Association 22(1-2): 53-56, doi:10.1017/S0025100300004618 [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09: the whole 4-page article was read from the Cambridge Core PDF; Crossref metadata also read]; the longer tables are taken from Wikipedia "Catalan phonology", which cites it with Wheeler (2005) and Recasens [V, secondary: read 2026-12-09]
 pronunciation_concepts: 19
 written_by: Claude (session 7 language agent), 2026-12-09
 ```
@@ -32,8 +32,8 @@ English.
 ### Vowels
 
 **Stressed vowels, Central Catalan: seven phonemes** [V, secondary: Wikipedia "Catalan
-phonology", vowel chart and the Central lexical-set table; the JIPA illustration is the cited
-primary, not read].
+phonology", vowel chart and the Central lexical-set table; the cited primary, the JIPA illustration, gives the
+same seven stressed vowels /i e ɛ a ɔ o u/ for the educated Central Catalan of Barcelona [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]].
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -45,8 +45,12 @@ primary, not read].
 The lexical set the article uses for Central: *sac* /a/ 'bag', *sec* /ɛ/ 'dry', *sec* /e/
 'fold', *sic* /i/, *soc* /ɔ/ 'clog', *soc* /o/ 'I am', *suc* /u/ 'juice' [V, secondary].
 The two *sec* and the two *soc* are homographs told apart only by vowel quality.
+The JIPA's own lexical set for the stressed vowels: *ric* /i/ 'I laugh', *cec* /e/ 'blind', *sec* /ɛ/
+'dry', *sac* /a/ 'sack', *soc* /ɔ/ 'log' (n.), *sóc* /o/ 'I am' (the 1992 spelling; the 2016 reform
+writes *soc*), *suc* /u/ 'juice' [V-att JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]. It glosses /ɔ/ *soc* as 'log', where the article above says
+'clog'; the JIPA gloss is the one quoted from a primary source.
 
-**Unstressed vowels, Central Catalan: three** [V, secondary: same article, "Reduced vowels"]:
+**Unstressed vowels, Central Catalan: three** [V, secondary: same article, "Reduced vowels"]. The JIPA says the same for Eastern Catalan: /e ɛ a/ reduce to schwa [ə] and /o ɔ/ to [u], while /i u/ keep their quality; in Western Catalan [e o a] also occur unstressed [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]:
 
 | Written in unstressed syllable | Central | Valencian and North-Western (Western) | Mallorcan |
 |---|---|---|---|
@@ -95,14 +99,20 @@ Notes on the table [V, secondary]:
 - /v/ is a phoneme in Balearic, Alguerese, standard Valencian (southern and traditional northern
   Valencian) and some of southern Catalonia; Central Catalan merges it with /b/ ("betacism").
 - The phonemic status of the affricates is debated; Carbonell & Llisterri (1992) include
-  /dʒ/ and /tʃ/; /ts/ is rare and arises mostly at morpheme joins (*potser*).
+  /dʒ/ and /tʃ/ [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]; /ts/ is rare and arises mostly at morpheme joins (*potser*).
 - /t d/ are laminal denti-alveolar; /s z/ apical alveolar; /ʃ ʒ tʃ dʒ/ are transcribed as
   palato-alveolar but described by some phoneticians as alveolo-palatal.
-- /ŋ/ is phonemic for some analyses in standard Catalan (spelling ng, nc at word end).
+- /ŋ/ is phonemic for some analyses in standard Catalan (spelling ng, nc at word end); the JIPA
+  chart lists /ŋ/ among the Central nasals (*sang*) [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09].
+- The JIPA (Central, Barcelona) lists the consonants p b t d tʃ dʒ k g; m n ɲ ŋ; r ɾ; f s z ʃ ʒ; j w;
+  l ʎ [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]. It lists no /ts/ and no /dz/, so the (ts) and dz cells of the table above are
+  Wikipedia's analysis, not the JIPA's. It also lists no /v/: "/v/ does not occur in the Central
+  Catalan system, but is present in some dialects (e.g. Majorcan Catalan, in the Camp de
+  Tarragona)" [V-att JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09].
 - Marginal: /x/ and /h/ in Spanish and other loans and interjections; /θ/ only in Ribagorçan and
   Lower Aragon.
 
-**Main consonant allophones (Central)** [V, secondary]:
+**Main consonant allophones (Central)** [V, secondary]. The JIPA confirms the lenition of /b d g/ to approximants after a vowel or liquid (except /d/ after /l/), the final devoicing of all obstruents before a pause, the velarised /l/ in all positions, the geminate [bb] in *poble* (devoiced in Barcelona), and [ll] in *il·lusió* usually reduced to a single [l] in colloquial speech [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]:
 - /b d ɡ/ are lenited to approximants [β ð ɣ] in onsets after a continuant (so between vowels);
   stops after a pause or a nasal (and /d/ after a lateral).
 - **Final obstruent devoicing**: voiced obstruents are voiceless at word end and before a pause.
@@ -144,7 +154,7 @@ orthography" and "Catalan phonology" unless marked]:
   Otherwise the learner must learn it word by word (*sec* 'dry' /ɛ/ vs *sec* 'fold' /e/).
 - *à* is always grave, *í ú* always acute: these accents mark stress only.
 
-**Consonant letters and digraphs** [V, secondary except where marked]:
+**Consonant letters and digraphs** [V, secondary except where marked]. The JIPA word list confirms these Central values: *eixut* /ʃ/, *metxa* /tʃ/, *metge* /dʒ/, *ajut* /ʒ/, *manya* /ɲ/, *palla* /ʎ/, *passar* /s/, *pesar* /z/, *sang* /ŋ/ [V-att JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]:
 
 | Spelling | Central value | Notes |
 |---|---|---|
@@ -171,7 +181,7 @@ orthography" and "Catalan phonology" unless marked]:
 | v | Central /b/; Valencian, Balearic /v/ | |
 | b, d, g between vowels | [β ð ɣ] | |
 
-**Silent and alternating final letters** [V, secondary]:
+**Silent and alternating final letters** [V, secondary]. The JIPA gives the same Central facts: final /r/ lost before a word boundary in most words, including infinitives (*color*), restored before a vowel-initial morpheme, with exceptions such as *futur*; final nasal or lateral plus stop clusters reduced (*pont* against *pontet*) [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]:
 - final *r* is silent in most infinitives and many nouns and adjectives in Central and
   North-Western (*color* [kuˈɫo]), and comes back in derived words (*coloraina*);
 - final *t* after *n* or *l* (and *p* after *m*) is not pronounced in Central and North-Western
@@ -212,7 +222,7 @@ in loans, foreign names keeping their spelling (*whisky*), and the -ig/-tx plura
 
 ## Prosody
 
-**Word stress** [V, secondary: "Catalan phonology", Stress; "Catalan orthography"]:
+**Word stress** [V, secondary: "Catalan phonology", Stress; "Catalan orthography"]. The JIPA gives the same: stress on the last, penultimate or antepenultimate syllable, one stressed syllable per word, compounds keeping the stress of each element (*parallamps*), -ment adverbs double-stressed (*totalment*), and stress contrastive in a minimal pair (*surti*, *sortir*) [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]:
 - one main stress per lexical word, on one of the last three syllables (*brúixola*, *càstig*,
   *pallús*);
 - predictable from spelling (the written-accent rule above); stress is contrastive (*fàbrica*
@@ -251,9 +261,7 @@ What the learner hears in the feed [V, secondary: "Catalan phonology", Obstruent
 contact, Assimilations, Phonotactics, unless marked]:
 
 - **Voicing across words**: a final obstruent takes the voicing of a following consonant; before
-  a vowel, final sibilants and affricates are voiced but final stops stay voiceless in Central [I
-  for the stop clause; the article states the rule loosely, and only Valencian is described
-  there as lenising final p, t, k before a vowel]. The article's quoted cases: *els* [əɫs] but "els amics" [əɫz‿əˈmiks]; *peix* [ʃ] but "peix gran" [ʒ];
+  a vowel, final sibilants and affricates are voiced but final stops stay voiceless in Central [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09 for the stop clause: plosives are voiceless before a vowel, fricatives assimilate voicing before a vowel; the Wikipedia article states the rule loosely, and only Valencian is described there as lenising final p, t, k before a vowel]. The article's quoted cases: *els* [əɫs] but "els amics" [əɫz‿əˈmiks]; *peix* [ʃ] but "peix gran" [ʒ];
   *faig* [tʃ] but "faig allò" [dʒ]; "cuc de seda" [ɡ‿d].
 - **Place assimilation and gemination**: "tot bé" [ˈtob‿ˈbe]; nasals and laterals take the place
   of the next consonant.
@@ -339,7 +347,7 @@ Valencian or Balearic learners (map judgement call 10).
   language model repair it; the unaccented homographs (*sec*, *soc*, and since 2016 *dona*,
   *neta*) are invisible in a transcript. Azure phone scores could
   catch /ɛ/ against /e/ (not measured). Valencian distribution (*anglés*) is accepted.
-- **Sources:** Carbonell & Llisterri (1992) JIPA [V: Crossref metadata only]; Wikipedia "Catalan
+- **Sources:** Carbonell & Llisterri (1992) JIPA, the stressed-vowel set and its word list [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]; Wikipedia "Catalan
   phonology", vowels [V, secondary]; Wikipedia "Catalan orthography", acute and grave accents
   [V, secondary]; contrast notes in `docs/curriculum/ca.md` [V-doc].
 
@@ -363,7 +371,7 @@ Valencian or Balearic learners (map judgement call 10).
   The only visible effect is spelling: learners who write by ear misspell unstressed vowels in
   typed items (a spelling, not a pronunciation, finding). Azure phone scores may flag unreduced
   vowels as wrong; this must be switched off or tolerated for Valencian learners.
-- **Sources:** Wikipedia "Catalan phonology", "Reduced vowels" [V, secondary]; map pronunciation
+- **Sources:** Wikipedia "Catalan phonology", "Reduced vowels" [V, secondary]; JIPA, unstressed vowels [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]; map pronunciation
   notes [V-doc: `docs/curriculum/ca.md`]; Wheeler (2005) *The Phonology of Catalan*, cited there
   [I: not read].
 
@@ -511,9 +519,7 @@ Valencian or Balearic learners (map judgement call 10).
 - **Target:** final obstruents devoiced at a pause and before a voiceless consonant. Final
   sibilants and affricates are voiced before a vowel or a voiced consonant (the plural *-s*
   before a vowel said [z]; *faig* before a vowel [dʒ]) [V, secondary]. Final stops are voiced
-  only before a voiced consonant ("cuc de seda" [ɡ]) and stay voiceless before a vowel [I: to be
-  checked in Wheeler (2005) or the IEC phonetics volume; the article's pre-vowel examples are all
-  sibilants or affricates].
+  only before a voiced consonant ("cuc de seda" [ɡ]) and stay voiceless before a vowel [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09: plosives have voiced allophones before a voiced consonant and voiceless ones before a vowel or a voiceless consonant, while fricatives also assimilate voicing before a vowel].
 - **Common errors:**
   es: keeps [s] before vowels; no voicing [I].
   en: voices final consonants that should be devoiced (English final /d z/) [I].
@@ -528,7 +534,7 @@ Valencian or Balearic learners (map judgement call 10).
   [V, secondary].
 - **Scoring:** invisible in a transcript; Azure could score the phone (not measured). Practice
   only.
-- **Sources:** Wikipedia "Catalan phonology", Obstruents and Phonotactics [V, secondary];
+- **Sources:** Wikipedia "Catalan phonology", Obstruents and Phonotactics [V, secondary]; JIPA, Conventions [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
   Carbonell & Llisterri (1999) and Wheeler (2005), cited there [I: not read].
 
 ### `silent-final-consonants`
@@ -547,7 +553,7 @@ Valencian or Balearic learners (map judgement call 10).
   [V, secondary].
 - **Scoring:** a transcript cannot see a pronounced silent consonant (same word). Valencian and
   Balearic keep final *t* and are never scored down.
-- **Sources:** Wikipedia "Catalan phonology", Phonotactics [V, secondary]; map [V-doc].
+- **Sources:** Wikipedia "Catalan phonology", Phonotactics [V, secondary]; JIPA, Conventions [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09]; map [V-doc].
 
 ### `diphthongs-and-diaeresis`
 - **Target:** the falling diphthongs (*ai, ei, oi, au, eu, iu, ou*) as one syllable; the u said
@@ -565,7 +571,7 @@ Valencian or Balearic learners (map judgement call 10).
   *aigua*, *taula*, *peu*, *rei*, *niu*, *nou* [V, secondary].
 - **Scoring:** transcript match catches syllable errors only when the word changes (rare); typed
   items score the diaeresis exactly.
-- **Sources:** Wikipedia "Catalan phonology", "Diphthongs and triphthongs" [V, secondary];
+- **Sources:** Wikipedia "Catalan phonology", "Diphthongs and triphthongs" [V, secondary]; JIPA, diphthongs (*rei* [ej], *peu* [ɛw], *avui* [uj], *pou* [ow]; /j/ and /w/ treated as non-syllabic phonemes) [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09];
   Wikipedia "Catalan orthography", "Diaeresis" [V, secondary].
 
 ### `intonation-patterns`
@@ -740,8 +746,11 @@ checked TTS rendering) because the spelling cannot tell the TTS which vowel to u
 **Read today (9 December 2026):**
 - Crossref record for Carbonell, J. F. & Llisterri, J. (1992). "Catalan". *Journal of the
   International Phonetic Association* 22(1-2): 53-56. doi:10.1017/S0025100300004618,
-  https://api.crossref.org/works/10.1017/S0025100300004618 [V: metadata only; the article text is
-  paywalled on Cambridge Core and was not read].
+  https://api.crossref.org/works/10.1017/S0025100300004618 [V: metadata].
+- The article itself, read in full on 2026-12-09 (4 pages, 53-56, Cambridge Core PDF reached through
+  https://doi.org/10.1017/S0025100300004618): consonant chart and word list, the seven stressed
+  vowels and their word list, vowel reduction, diphthongs, stress, Eastern against Western
+  dialects, and the Conventions on voicing, gemination and final consonants [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.1017/S0025100300004618, read 2026-12-09].
 - Wikipedia, "Catalan phonology", raw wikitext,
   https://en.wikipedia.org/w/index.php?title=Catalan_phonology&action=raw [V, secondary]: consonant
   and vowel tables, lexical sets, reduced vowels, diphthongs, assimilations, prosody,

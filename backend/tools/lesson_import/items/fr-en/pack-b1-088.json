@@ -1,0 +1,169 @@
+{
+ "case": "pack-b1-088",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": "q3",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [
+    {
+     "question": "q3",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "07857718-d265-4033-8c88-cb88e673f9bf",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "secret",
+   "capitaine",
+   "ben",
+   "raconter",
+   "accepter"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Secrets, captains and stories",
+  "intro": null,
+  "entries": [
+   {
+    "form": "secret",
+    "meaning": "secret",
+    "example": "C'est un secret.",
+    "exampleMeaning": "It's a secret."
+   },
+   {
+    "form": "capitaine",
+    "meaning": "captain",
+    "example": "Le capitaine est là.",
+    "exampleMeaning": "The captain is here."
+   },
+   {
+    "form": "ben",
+    "meaning": "well, um (spoken filler)",
+    "example": "Ben, je ne sais pas.",
+    "exampleMeaning": "Well, I don't know."
+   },
+   {
+    "form": "raconter",
+    "meaning": "to tell (a story)",
+    "example": "Il raconte une histoire.",
+    "exampleMeaning": "He is telling a story."
+   },
+   {
+    "form": "accepter",
+    "meaning": "to accept",
+    "example": "J'accepte.",
+    "exampleMeaning": "I accept."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does 'ben' mean at the start of a spoken sentence?",
+    "statement": null,
+    "options": [
+     "captain",
+     "well, um",
+     "secret"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ben",
+    "meaning": "well, um",
+    "hint": null,
+    "explanation": "'Ben' is a casual spoken filler, like 'well' or 'um'.",
+    "conceptId": null,
+    "targets": [
+     "ben"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« raconter » means « to tell a story ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "raconter",
+    "meaning": null,
+    "hint": null,
+    "explanation": "'Raconter' means to tell or recount a story.",
+    "conceptId": null,
+    "targets": [
+     "raconter"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "It's a secret.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "C'est un secret.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "secret",
+    "meaning": "secret",
+    "hint": null,
+    "explanation": "'Secret' is masculine here, so it takes 'un'.",
+    "conceptId": null,
+    "targets": [
+     "secret"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:441.442.443.444.445"
+ }
+}

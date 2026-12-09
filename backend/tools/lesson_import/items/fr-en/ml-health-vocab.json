@@ -1,0 +1,141 @@
+{
+ "case": "ml-health-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "9868f48c-5aaa-4f64-8b39-8015538f8f54",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "health-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Health and the doctor",
+  "intro": {
+   "rule": "Say where it hurts with j'ai mal à + the body part (au, à la, aux). At the doctor's you make an appointment, and at the pharmacy you ask for medicine with je voudrais.",
+   "example": "J'ai mal à la tête depuis hier.",
+   "exampleMeaning": "I have had a headache since yesterday.",
+   "commonMistake": "Saying \"je suis mal\" or \"j'ai douleur\" for pain; French uses avoir mal à."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does « J'ai mal au ventre » mean?",
+    "statement": null,
+    "options": [
+     "I have a fever.",
+     "I have a stomachache.",
+     "I have a cough."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "J'ai mal au ventre",
+    "meaning": "I have a stomachache.",
+    "hint": null,
+    "explanation": "Avoir mal à means to hurt somewhere, and le ventre is the stomach or belly.",
+    "conceptId": "health-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Une ordonnance » is the paper from the doctor that you take to the pharmacy.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une ordonnance",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Une ordonnance is a prescription, which the pharmacist uses to give you the medicine.",
+    "conceptId": "health-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'ai un _____ chez le dentiste demain à dix heures.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "rendez-vous",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rendez-vous",
+    "meaning": "appointment",
+    "hint": "I have an appointment at the dentist's tomorrow at ten.",
+    "explanation": "Un rendez-vous is an appointment, for example with the doctor or the dentist.",
+    "conceptId": "health-vocab",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I have a sore throat.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai mal à la gorge.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "J'ai mal à la gorge.",
+    "meaning": "I have a sore throat.",
+    "hint": null,
+    "explanation": "Use j'ai mal à + la gorge to say your throat hurts.",
+    "conceptId": "health-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

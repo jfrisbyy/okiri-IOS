@@ -7,7 +7,7 @@
 ```gate
 language: nb
 variety: Bokmål writing with Urban East Norwegian (Oslo area) as the spoken reference; every dialect accepted in learner speech
-inventory_source: Kristoffersen, G. (2000), The Phonology of Norwegian, Oxford University Press, pp. 13 and 22 (book not read [I]); tables as reproduced from it in Wikipedia "Norwegian phonology" [V, secondary, https://en.wikipedia.org/wiki/Norwegian_phonology, read 2026-12-09]. No JIPA "Illustrations of the IPA" article for Norwegian is cited there; whether one exists was not checked [I].
+inventory_source: Kristoffersen, G. (2000), The Phonology of Norwegian, Oxford University Press, pp. 13 and 22 (book not read [I]); tables as reproduced from it in Wikipedia "Norwegian phonology" [V, secondary, https://en.wikipedia.org/wiki/Norwegian_phonology, read 2026-12-09]. No JIPA "Illustrations of the IPA" article for Norwegian is cited there, and none appears in the IPA's list of the Illustrations published in JIPA since 1998 (https://www.internationalphoneticassociation.org/content/audio-files-illustrations-ipa-public) [V IPA list, read 2026-12-09]; Kristoffersen 2000 is therefore the primary description and was not read [I].
 pronunciation_concepts: 23
 ```
 
@@ -133,16 +133,16 @@ letter [I]; (2) many short function words have a short vowel and a single conson
 only in content words not ending in *m* [I].
 
 **Consonant letters and clusters.**
-- *rt, rd, rn, rl, rs* → retroflex [ʈ ɖ ɳ ɭ ʂ] in the East, also across word boundaries (*har
-  sett* → [ʂ]) [I]; see `retroflex-clusters`.
+- *rt, rd, rn, rl, rs* → retroflex [ʈ ɖ ɳ ɭ ʂ] in the East [V WP-NP, secondary, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw, read 2026-12-09]; exception: /rd/ across word boundaries, in loans and in some literary words may stay [ɾd] (*verden* [ˈʋæɾdn̩]) [V WP-NP, secondary, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw, read 2026-12-09]; the sample also shows *var den* → [ʋɑː ɖɳ̍], a retroflex across a word boundary [V-att WP-NP sample transcription of *The North Wind and the Sun*, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw]; that the other clusters also assimilate across word boundaries (*har
+  sett* → [ʂ]) is [I]; see `retroflex-clusters`.
 - *sj, skj*, and *sk* before *i, y, øy, ei* → /ʂ/ (*sjø*, *skjerf*, *skøyte* in WP-HELP [V]);
   also *s* in *sl* for many speakers (WP-HELP lists *slott* under /ʂ/ [V]).
 - *kj, tj*, and *k* before *i, y, ei, øy* → /ç/ or [ɕ] (*bikkje*, *tjuv* in WP-HELP [V]).
 - *g* before *i, y, ei, øy* → /j/ (*geit* in WP-HELP [V]); *gj, hj, lj* → /j/ (*hjelpe*, *ljå*,
   *gjorde* in WP-HELP [V]).
-- *hv* → /ʋ/: silent h (*hvit* in WP-HELP [V]; *hva*, *hvem*, *hvor* [I]).
+- *hv* → /ʋ/: silent h (*hvit* in WP-HELP [V]; *hvem* [ʋɛm] in the WP-NP sample transcription [V-att WP-NP sample transcription of *The North Wind and the Sun*, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw]; *hva*, *hvor* [I]).
 - *-ig* → [ɪ] with silent g in the adjective ending (*viktig*, *farlig*) [I].
-- *ng* → /ŋ/; *nk* → [ŋk] [I].
+- *ng* → /ŋ/ (*mange*, *signing* listed under /ŋ/ in WP-HELP [V WP-HELP, https://en.wikipedia.org/w/index.php?title=Help:IPA/Norwegian&action=raw, read 2026-12-09]); *nk*: the *n* is /ŋ/ (*tenke* listed under /ŋ/ in WP-HELP [V WP-HELP, https://en.wikipedia.org/w/index.php?title=Help:IPA/Norwegian&action=raw, read 2026-12-09]), the following *k* is [k] [I].
 - Final *d* is often silent after a long vowel (*god*, *med*) and in *-ld*, *-nd* (*kald*,
   *land*) — but *d* is pronounced in *dåd* (WP-HELP [V] lists it under /d/), so it is a word-level
   fact, taught word by word *(judgement)*.
@@ -210,9 +210,10 @@ by verb-first order and tags (*ikke sant*, *eller*) rather than by a rise [I].
 ## Connected speech
 
 All [I] unless marked; listed so content can teach recognition.
-- **Retroflexion across words:** r + s, t, d, n, l across a word boundary gives a retroflex in
-  Eastern speech (*for*/*sent* → [ʂ]) [I].
-- **Weak forms:** *jeg* [jæɪ] or [jə]; *det* [deː] or [də]; *og*, *å* [ɔ]; *er* [æɾ] or [ə];
+- **Retroflexion across words:** r + s, t, n, l across a word boundary gives a retroflex in
+  Eastern speech (*for*/*sent* → [ʂ]) [I]; r + d across a word boundary may stay [ɾd]
+  [V WP-NP, secondary, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw, read 2026-12-09]; the sample transcription has [ɖ] across the boundary in *var den*, so both occur (WP-NP, as above).
+- **Weak forms:** *jeg* [jæɪ] or [jə]; *det* [deː] or [də]; *og* [ɔ] (the WP-NP sample transcription reads *og* as [ɔ] [V-att WP-NP sample transcription of *The North Wind and the Sun*, https://en.wikipedia.org/w/index.php?title=Norwegian_phonology&action=raw]), *å* [ɔ]; *er* [æɾ] or [ə];
   *har* [hɑ] with r dropped before consonants [I].
 - **Dropped endings and letters:** *-et* [-ə] (*huset*), *ikke* reduced to [kə] in fast speech;
   *noe* [nuː]; *hva* [ʋɑ]; *meg*, *deg*, *seg* [mæɪ dæɪ sæɪ] [I].
@@ -249,7 +250,8 @@ All [I] unless marked; listed so content can teach recognition.
 | Dropped final vowels (apocope) | Trøndelag [I] | Recognition at C1 |
 | Oslo multiethnolect | Oslo [V-doc: map, C1] | Recognition at C1 |
 
-- **Bokmål vs Nynorsk** is a written distinction; speech is dialect, and a speaker's writing norm
+- **Bokmål vs Nynorsk** is a written distinction: SSB, citing Språkrådet, says that very few or
+  nobody "speak Nynorsk" and that Nynorsk is a written language like Bokmål [V SSB, ssb.no/utdanning/grunnskoler/artikler/kor-mange-har-nynorsk-som-hovudmal-i-noreg, https://www.ssb.no/utdanning/grunnskoler/artikler/kor-mange-har-nynorsk-som-hovudmal-i-noreg, read 2026-12-09]; speech is dialect, and a speaker's writing norm
   does not predict their pronunciation [I].
 - **ElevenLabs voices** for the dialect concepts: `no-oslo` for teaching, `no-bergen`,
   `no-trøndersk`, `no-northern` for B1+ recognition [V-doc: `docs/languages/nb.md` §4].
@@ -626,6 +628,10 @@ output; every request must set the code explicitly *(judgement)*.
   Eklund 2008.
 - Wikipedia, "Help:IPA/Norwegian" (WP-HELP). https://en.wikipedia.org/wiki/Help:IPA/Norwegian
   (raw wikitext read 2026-12-09) [V].
+- International Phonetic Association, "Audio Files of Illustrations of the IPA" (list of JIPA Illustrations since 1998). https://www.internationalphoneticassociation.org/content/audio-files-illustrations-ipa-public
+  (read 2026-12-09) [V]: lists Danish (Grønnum 1998), Dutch and German varieties, among others, and no Norwegian.
+- Statistics Norway (SSB), "Kor mange har nynorsk som hovudmål i Noreg?".
+  https://www.ssb.no/utdanning/grunnskoler/artikler/kor-mange-har-nynorsk-som-hovudmal-i-noreg (read 2026-12-09) [V].
 - Kristoffersen, G. (2000). *The Phonology of Norwegian*. Oxford University Press. [I, not read]
 - Vanvik, A. (1979). *Norsk fonetikk*. Universitetet i Oslo. [I, not read; cited via WP-NP]
 - Vanvik, A. (1985). *Norsk uttaleordbok*. Fonetisk institutt, Universitetet i Oslo. [I, not read]

@@ -1,0 +1,160 @@
+{
+ "case": "ml-modal-verbs",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [
+   {
+    "question": "q4",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [
+    {
+     "question": "q4",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "dac1cce5-6c65-4500-8003-b92a4fc221bb",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "modal-verbs",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Pouvoir, vouloir, devoir",
+  "intro": {
+   "rule": "After pouvoir (can), vouloir (want) and devoir (must), the next verb stays in the infinitive. Only the first verb changes with the subject: je veux, il veut.",
+   "example": "Je veux manger une pizza.",
+   "exampleMeaning": "I want to eat a pizza.",
+   "commonMistake": "Conjugating the second verb too, as in 'je peux manges' instead of 'je peux manger'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence says that they are able to swim?",
+    "statement": null,
+    "options": [
+     "Ils peuvent nager.",
+     "Ils veulent nager.",
+     "Ils doivent nager.",
+     "Ils peut nager."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Ils peuvent nager",
+    "meaning": "They can swim",
+    "hint": null,
+    "explanation": "Pouvoir expresses ability, and the plural form is ils peuvent. Ils peut is the wrong form.",
+    "conceptId": "modal-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The correct way to say 'We want to eat' is 'Nous voulons mangeons'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Nous voulons manger",
+    "meaning": null,
+    "hint": null,
+    "explanation": "The second verb stays in the infinitive: nous voulons manger.",
+    "conceptId": "modal-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Your boss says working tonight is not optional. What do you tell a friend?",
+    "statement": null,
+    "options": [
+     "Je dois travailler ce soir.",
+     "Je veux travailler ce soir.",
+     "Je peux travailler ce soir."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je dois travailler",
+    "meaning": "I have to work",
+    "hint": null,
+    "explanation": "Devoir expresses obligation: je dois travailler. Vouloir is wanting and pouvoir is being able.",
+    "conceptId": "modal-verbs",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "We can leave at eight.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Nous pouvons partir à huit heures.",
+    "accepted": [
+     "On peut partir à huit heures.",
+     "Nous pouvons partir à 8 heures.",
+     "On peut partir à 8 heures."
+    ],
+    "closeEnough": [],
+    "form": "Nous pouvons partir",
+    "meaning": "We can leave",
+    "hint": null,
+    "explanation": "Pouvoir becomes nous pouvons, and the next verb stays in the infinitive: partir.",
+    "conceptId": "modal-verbs",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

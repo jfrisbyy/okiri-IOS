@@ -1,0 +1,141 @@
+{
+ "case": "ml-indefinite-articles",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.91,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "169a8725-c453-4998-84bf-b3a7c82a4283",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "indefinite-articles",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Un, une, des",
+  "intro": {
+   "rule": "Use un before a masculine singular noun, une before a feminine singular noun, and des before any plural noun. They mean a, an or some.",
+   "example": "Léa porte une robe et des chaussures.",
+   "exampleMeaning": "Léa is wearing a dress and shoes.",
+   "commonMistake": "Choosing the article from the English word instead of the noun's gender, or leaving out the article before a plural noun."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which article goes with « table » when you mean one table?",
+    "statement": null,
+    "options": [
+     "un",
+     "une",
+     "des"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une table",
+    "meaning": "a table",
+    "hint": null,
+    "explanation": "Table is feminine and singular, so it takes une.",
+    "conceptId": "indefinite-articles",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Un maison » is correct.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une maison",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Maison is feminine, so it takes une: une maison.",
+    "conceptId": "indefinite-articles",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Marie mange _____ pomme.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "une",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une",
+    "meaning": "an",
+    "hint": "Marie is eating an apple.",
+    "explanation": "Pomme is feminine and singular, so the article is une.",
+    "conceptId": "indefinite-articles",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "He has a brother.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Il a un frère.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "un frère",
+    "meaning": "a brother",
+    "hint": null,
+    "explanation": "Frère is masculine and singular, so it takes un.",
+    "conceptId": "indefinite-articles",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

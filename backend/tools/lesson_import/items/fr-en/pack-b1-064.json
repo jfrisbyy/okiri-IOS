@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-064",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "7e1e8cdf-b7f4-4720-89bb-5ea66df93590",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "train",
+   "plein",
+   "boire",
+   "retourner",
+   "asseoir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Train, Full and Drinking",
+  "intro": null,
+  "entries": [
+   {
+    "form": "train",
+    "meaning": "train",
+    "example": "Le train est là.",
+    "exampleMeaning": "The train is here."
+   },
+   {
+    "form": "plein",
+    "meaning": "full",
+    "example": "Le train est plein.",
+    "exampleMeaning": "The train is full."
+   },
+   {
+    "form": "boire",
+    "meaning": "to drink",
+    "example": "Je veux boire de l'eau.",
+    "exampleMeaning": "I want to drink some water."
+   },
+   {
+    "form": "retourner",
+    "meaning": "to go back, to return",
+    "example": "Je retourne à la maison.",
+    "exampleMeaning": "I'm going back home."
+   },
+   {
+    "form": "asseoir",
+    "meaning": "to sit down (s'asseoir)",
+    "example": "Je veux m'asseoir ici.",
+    "exampleMeaning": "I want to sit down here."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"to drink\"?",
+    "statement": null,
+    "options": [
+     "plein",
+     "train",
+     "boire"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "boire",
+    "meaning": "to drink",
+    "hint": null,
+    "explanation": "Boire means to drink. Plein means full and train means train.",
+    "conceptId": null,
+    "targets": [
+     "boire"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French word \"plein\" means \"full\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "plein",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Plein means full, as in le train est plein.",
+    "conceptId": null,
+    "targets": [
+     "plein"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I want to drink.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je veux boire",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "boire",
+    "meaning": "to drink",
+    "hint": null,
+    "explanation": "Je veux is followed by the basic form of the verb: je veux boire.",
+    "conceptId": null,
+    "targets": [
+     "boire"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:321.322.323.324.325"
+ }
+}

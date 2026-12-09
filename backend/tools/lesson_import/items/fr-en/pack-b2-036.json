@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-036",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "b4f8f676-40fd-4b9c-8b7b-03a105dac6a6",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "cheval",
+   "parfait",
+   "réaliser",
+   "voyage",
+   "embrasser"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Horses, Trips and Kisses",
+  "intro": null,
+  "entries": [
+   {
+    "form": "cheval",
+    "meaning": "horse",
+    "example": "Le cheval est grand.",
+    "exampleMeaning": "The horse is big."
+   },
+   {
+    "form": "parfait",
+    "meaning": "perfect",
+    "example": "C'est parfait !",
+    "exampleMeaning": "It is perfect!"
+   },
+   {
+    "form": "réaliser",
+    "meaning": "to achieve, to make happen",
+    "example": "Il veut réaliser son rêve.",
+    "exampleMeaning": "He wants to achieve his dream."
+   },
+   {
+    "form": "voyage",
+    "meaning": "trip, journey",
+    "example": "Le voyage est long.",
+    "exampleMeaning": "The trip is long."
+   },
+   {
+    "form": "embrasser",
+    "meaning": "to kiss",
+    "example": "Il embrasse sa mère.",
+    "exampleMeaning": "He kisses his mother."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means “to kiss”?",
+    "statement": null,
+    "options": [
+     "embrasser",
+     "réaliser",
+     "parfait"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "embrasser",
+    "meaning": "to kiss",
+    "hint": null,
+    "explanation": "“Embrasser” means to kiss, not to embrace.",
+    "conceptId": null,
+    "targets": [
+     "embrasser"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Cheval » means “cow”.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "cheval",
+    "meaning": null,
+    "hint": null,
+    "explanation": "“Cheval” means horse, not cow.",
+    "conceptId": null,
+    "targets": [
+     "cheval"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Bon _____ !",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "voyage",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "voyage",
+    "meaning": "trip, journey",
+    "hint": "Have a nice trip!",
+    "explanation": "“Bon voyage !” is the set phrase wishing someone a good trip.",
+    "conceptId": null,
+    "targets": [
+     "voyage"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:682.683.684.685.686"
+ }
+}

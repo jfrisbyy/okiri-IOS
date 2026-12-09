@@ -185,9 +185,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `ordinals-and-dates` | vocabulary | Ordinal numbers (første, anden, tredje and on) for dates, floors and rankings; a full stop after a written number marks an ordinal in dates; the score-based ordinals of the tens recognised | `numbers-time`, `days-months-seasons` | DCG [I]; RO [I] |
 | `common-adjectives` | vocabulary | The most frequent adjectives, with their -t and -e forms | `adjective-agreement-indefinite` | frequency list (§3) [I] |
 | `common-verbs` | vocabulary | The most frequent verbs in speech, with their past forms marked | `present-tense-one-form` | frequency list (§3) [I] |
-| `vowel-inventory` | pronunciation | A large set of vowel qualities including y, æ, ø and å, long and short; one written vowel can stand for several sounds | — | PHON [I] |
+| `vowel-inventory` | pronunciation | A large set of vowel qualities including y, æ, ø and å, long and short; one written vowel can stand for several sounds | — | [V Grønnum 1998 JIPA, doi.org/10.1017/S0025100300006290, read 2026-12-09] |
 | `soft-d` | pronunciation | The soft d after vowels, an approximant that learners often hear as an l (English voiced th is a partial bridge only, too fricative and too dental), and the silent d after l, n and r | `vowel-inventory` | PHON [I]; phonology/da.md, citing Grønnum via WIKI [V-doc] |
-| `vocalised-r` | pronunciation | A uvular r before vowels and a vocalised r after vowels, where it colours the vowel; the ending -er as a single vowel sound | `vowel-inventory` | PHON [I] |
+| `vocalised-r` | pronunciation | A uvular r before vowels and a vocalised r after vowels, where it colours the vowel; the ending -er as a single vowel sound | `vowel-inventory` | [V Grønnum 1998 JIPA, doi.org/10.1017/S0025100300006290, read 2026-12-09] [V Wikipedia Danish phonology, en.wikipedia.org/wiki/Danish_phonology, read 2026-12-09] |
 | `sound-spelling-patterns` | pronunciation | Silent h before v and j, soft g and v after vowels, double consonants after short vowels, and the many silent or weakened final letters | `vowel-inventory` | PHON [I]; RO [I] |
 | `high-frequency-spoken-forms` | pronunciation | The reduced spoken forms of the most frequent words (I, it, what, and, to, of, also, much, something), taught from day one so real speech is recognisable | `sound-spelling-patterns` | PHON [I]; spoken corpus check (§3) *(judgement)* |
 | `stoed-awareness` | pronunciation | The creaky glottal feature on some syllables, which distinguishes many word pairs, noun-verb pairs among them, but is largely predictable and almost always disambiguated by context; heard and recognised, never graded in production at this level | `vowel-inventory` | PHON [I]; Grønnum 1998, JIPA p. 103, via phonology/da.md [V-doc] |
@@ -269,7 +269,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `feelings-vocab` | vocabulary | Feelings and moods, many with reflexive verbs | `reflexive-verbs` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Coast, beach, forest, fields, weather and animals, with their plurals | `plural-patterns` | CEFR |
 | `confusable-verb-pairs` | vocabulary | vide, kende and kunne for know; gå and køre for going on foot or by vehicle; bo and leve for live; tage, hente and bringe; lægge, stille and sætte for put; være against blive (be, become), and blive for stay | `common-verbs` | DCG [I] |
-| `schwa-and-reduced-endings` | pronunciation | Unstressed e merges with neighbouring sounds, so endings like -e, -er, -en, -ene and -ede can sound alike; context carries the grammar | `vocalised-r`, `soft-d` | PHON [I] |
+| `schwa-and-reduced-endings` | pronunciation | Unstressed e merges with neighbouring sounds, so endings like -e, -er, -en, -ene and -ede can sound alike; context carries the grammar | `vocalised-r`, `soft-d` | [V Grønnum 1998 JIPA, doi.org/10.1017/S0025100300006290, read 2026-12-09] [V Wikipedia Danish phonology, en.wikipedia.org/wiki/Danish_phonology, read 2026-12-09] |
 | `soft-g-and-v` | pronunciation | g and v after vowels turning into glides and diphthongs, and the frequent words where g is silent | `sound-spelling-patterns` | PHON [I] |
 | `vowel-length-and-double-consonants` | pronunciation | Vowel length distinguishes words; a double consonant after a vowel marks it short | `vowel-inventory` | PHON [I]; RO [I] |
 | `stoed-minimal-pairs` | pronunciation | Recognising stød pairs, which are many (such as a man and the pronoun one, she and a dog, and noun-verb pairs such as buyer and buys), though context almost always disambiguates; imitation encouraged, not graded | `stoed-awareness` | PHON [I]; Grønnum 1998, JIPA p. 103, via phonology/da.md [V-doc] |
@@ -338,7 +338,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `everyday-admin-vocab` | vocabulary | Registering an address, the CPR number, the digital post box, tax and the health card | `everyday-vocab` | CEFR; DU [I] |
 | `false-friends` | vocabulary | Words that look like words in the learner's language but differ in meaning, keyed by native language | `everyday-vocab` | CEFR; contrast notes |
 | `particle-verb-meanings` | vocabulary | The recurring meanings of op, ud, ind, ned, af, over and til across verbs, to guess unknown particle verbs | `particle-verbs` | DCG [I]; GDS [I] |
-| `unit-accent-and-rhythm` | pronunciation | Verbs and other words lose their stress inside a unit such as verb plus object, the key to natural Danish rhythm | `word-stress-first-syllable`, `schwa-and-reduced-endings` | PHON [I] |
+| `unit-accent-and-rhythm` | pronunciation | Verbs and other words lose their stress inside a unit such as verb plus object, the key to natural Danish rhythm | `word-stress-first-syllable`, `schwa-and-reduced-endings` | [V Grønnum 1998 JIPA, doi.org/10.1017/S0025100300006290, read 2026-12-09] |
 | `connected-speech-reductions` | pronunciation | Recognising the heavy reductions of fast speech (whole syllables dropped, endings merged); recognition only, nothing graded in production | `high-frequency-spoken-forms`, `schwa-and-reduced-endings` | PHON [I]; placement *(judgement)* |
 | `intonation-patterns` | pronunciation | The falling sentence melody of standard Danish, continuation melodies, and recognising regional melodies | `question-intonation` | PHON [I] |
 | `spoken-fillers` | phrasing | Hesitation sounds, the tag ikke and other fillers that buy time and invite agreement | — | CEFR |
@@ -700,6 +700,9 @@ In rough order of impact:
   https://ordregister.dk ; licence per Henrichsen (abstract) and the COR.SEM data management plan
   (https://cst.ku.dk/projekter/centralt-ordregister-for-dansk/COR.SEM-datamanagementplan_final.pdf)
   [V, secondary]
+- Grønnum, N. (1998). Illustrations of the IPA: Danish. *JIPA* 28(1-2): 99-105.
+  https://doi.org/10.1017/S0025100300006290 [V, PDF read 2026-12-09]
+- Wikipedia, "Danish phonology". https://en.wikipedia.org/wiki/Danish_phonology [V, secondary, read 2026-12-09]
 - Grønnum, N. *Fonetik og fonologi: Almen og dansk*. Akademisk Forlag. [I]
 - Hansen, E., & Heltoft, L. (2011). *Grammatik over det Danske Sprog*. Syddansk
   Universitetsforlag. [I]

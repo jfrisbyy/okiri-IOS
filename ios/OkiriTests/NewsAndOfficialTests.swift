@@ -137,7 +137,7 @@ struct NewsAndOfficialTests {
 
     @Test func aSignalOnANewsCardTeachesItsBucketThroughTheFeedModel() async {
         for language in TargetLanguageConfig.testRuns {
-            let store = EngineFixtures.store()
+            let store = EngineFixtures.store(selecting: language)
             let story = summary("s1", bucket: "country")
             let sources = FeedSources(fetch: { request in
                 var batch = FeedSourceBatch()

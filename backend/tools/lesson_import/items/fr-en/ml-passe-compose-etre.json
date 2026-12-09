@@ -1,0 +1,146 @@
+{
+ "case": "ml-passe-compose-etre",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.92,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "8d905612-8bc8-4148-8ced-b1f742363375",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "passe-compose-etre",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Passé composé with être",
+  "intro": {
+   "rule": "A small group of verbs of movement or change (like aller, venir, partir, rester) form the passé composé with être, not avoir. The past participle agrees with the subject: add -e for feminine and -s for plural.",
+   "example": "Ma cousine est partie à huit heures.",
+   "exampleMeaning": "My cousin left at eight o'clock.",
+   "commonMistake": "Using avoir with these verbs, or forgetting to make the participle agree with the subject."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence is correct?",
+    "statement": null,
+    "options": [
+     "Elle a tombé hier.",
+     "Elle est tombée hier.",
+     "Elle est tombé hier."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Elle est tombée",
+    "meaning": "She fell",
+    "hint": null,
+    "explanation": "Tomber takes être, and the participle agrees with the feminine subject: tombée.",
+    "conceptId": "passe-compose-etre",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The verb manger takes être in the passé composé.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "j'ai mangé",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Manger is not a verb of movement or change, so it takes avoir: j'ai mangé.",
+    "conceptId": "passe-compose-etre",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Choose the form that completes the sentence: Marie et Léa sont _____ hier soir.",
+    "statement": null,
+    "options": [
+     "sorti",
+     "sortie",
+     "sorties",
+     "sortis"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sorties",
+    "meaning": "went out",
+    "hint": null,
+    "explanation": "Sortir takes être, and the subject is two girls, so the participle is feminine plural: sorties.",
+    "conceptId": "passe-compose-etre",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mes sœurs sont _____ en retard.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "arrivées",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "arrivées",
+    "meaning": "arrived",
+    "hint": "My sisters arrived late.",
+    "explanation": "Arriver takes être, and the subject is feminine plural, so the participle takes -es: arrivées.",
+    "conceptId": "passe-compose-etre",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

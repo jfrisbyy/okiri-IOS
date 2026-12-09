@@ -10,6 +10,11 @@ findings_b: 22
 applied: 44
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 18
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 20
+evidence_claims_corrected: 3
 ```
 
 **What this is.** The two independent AI reviews of the German files (STANDARD §2.6) and their
@@ -106,3 +111,52 @@ phonology gate 23). `validate.py` passes, and acceptance C1–C6 pass. Two point
 | 3 | How to fix `relative-clauses` (B1) | Cut the Form to B1 content, or re-level in the map | Cut the Form; remove or narrow the dessen/deren cross-reference | Form cut; map levels unchanged; dessen/deren in `possessive-and-demonstrative-pronouns` demonstrative-only | Keeps the map's B2 sequencing argument (coverage `g-relative-extended`); no re-level needed | resolved |
 | 4 | `ja-nein-doch` fix | Rewrite the zh-Hans (and hi) pitfall | Same rewrite, plus a proof item for nein confirming a negative | Both applied | The second proof item is where the transfer error shows; the two findings are compatible | resolved |
 | 5 | TIGER corpus licence behind the spaCy model | Add a lawyer question on commercial use of a model trained on research-licensed TIGER | No finding | Question added to `frequency/de.md` Licence obligations and map §6 item 12 | Legal interpretation is for the owner and the lawyer; the model is used as a tool only | owner |
+| 6 | Southern `-ig` as [ɪk] (phonology, notes; the map's "k" prose) | A22 applied the Siebs fricative and WP's [ɪɡ̊] for Austro-Bavarian and Alemannic in one place | No finding | [ɪk] replaced by [ɪɡ̊] everywhere in phonology and notes; map prose now "voiceless [ɡ̊] (k-like)"; acceptance policy unchanged (both accepted) | WP "Standard German phonology" gives [ɪɡ̊], never [ɪk], for these regions; the leftover [ɪk] contradicted A22's own applied text | resolved |
+| 7 | simplemma's Kaikki data licence tagged [V] as CC BY-SA (frequency, Licence obligations) | A21 and the resolver accepted the README as the source | No finding | Tag downgraded: the README names Kaikki but states no licence for it; "CC BY-SA" is [I] (Wiktionary text is CC BY-SA per its page footer) | The README section "Credits and licenses" was re-read 2026-12-09 and has no such statement | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (STANDARD ground rules; brief `evidence-brief.md`). Sources were read
+with WebFetch; where WebFetch could not read a page (HTTP 403, a PDF with no text layer) the file
+was fetched with curl and read locally (`pdftotext`, or page images for the scanned Kohler PDF).
+No tag was upgraded without the passage being read.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Kohler 1990, "German", JIPA 20(1):48–50 (the JIPA Illustration) | https://doi.org/10.1017/S0025100300004084 (Cambridge Core PDF, scanned) | fetched 2026-12-09; read as page images (consonant and vowel tables, conventions, recorded passage); the 1999 Handbook version not read | inventory source; r, ç/x/χ, aspiration, glottal stop, -er [ɐ], -ig in the passage | 12 (phonology) + 2 (map §4) | 0 |
+| 2 | Wikipedia, Standard German phonology | https://en.wikipedia.org/wiki/Standard_German_phonology | fetched 2026-12-09 (first 100,000 of 179,119 characters, plus the -ig passage at offset 100,000) | consonant count 22–26, vowel table, r, ç/x, -chen, aspiration, devoicing regions, glottal stop, ɐ/Oper-Opa, ɛː, ŋ, l, j, diphthongs, stress affixes, Hanover, Austrian [ɑ], voiceless lenes, -ig | 1 (-ig [ɪɡ̊], notes) | 1 (-ig) |
+| 3 | Wikipedia, Swiss Standard German | https://en.wikipedia.org/wiki/Swiss_Standard_German | fetched 2026-12-09 | ss for ß | 0 (existing [V, secondary] confirmed) | 0 |
+| 4 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 (WebFetch and curl) | MIT code, CC-by-sa-4.0 content, OPUS 2016 and 2018 | 0 (existing [V] confirmed) | 0 |
+| 5 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | "produce, reproduce, and Share Adapted Material"; no NC or ND term | 0 (existing [V] confirmed; `licence_checked` unchanged) | 0 |
+| 6 | Goethe Start Deutsch 1 Wortliste | https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf | fetched 2026-12-09 (PDF read with pdftotext) | "circa 650 Wörter/Einträge", about half active; no © line found | 0 | 0 |
+| 7 | Goethe-Zertifikat B1 Wortliste | https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_B1_Wortliste.pdf | fetched 2026-12-09 (pdftotext) | "circa 2400 lexikalische Einheiten"; D, A, CH variants; developers; "© 2016 Goethe-Institut und ÖSD" | 2 (frequency © cell; notes Goethe B1 size) | 0 |
+| 8 | Rechtschreibrat, Regeln und Wörterverzeichnis | https://www.rechtschreibrat.com/regeln-und-woerterverzeichnis/ | fetched 2026-12-09 | binding since 1 July 2024; Infinitivgruppen comma | 0 (existing [V] confirmed) | 0 |
+| 9 | Rechtschreibrat press release 3 July 2024 | https://www.rechtschreibrat.com/DOX/RfdR_PM_2024-07-03_Aktualisierung_Regelwerk.pdf | fetched 2026-12-09 (pdftotext) | binding since 01.07.2024; comma rule; timen, mailen, liken, faken/gefakt/gefaked; Kernbestand quote | 2 (map `gender-inclusive-forms` row, §7) | 0 |
+| 10 | Rechtschreibrat press release 15 Dec 2023 | https://www.rechtschreibrat.com/DOX/rfdr_PM_2023-12-15_Geschlechtergerechte_Schreibung.pdf | fetched 2026-12-09 (pdftotext) | 14.07.2023 decision not to recommend word-internal signs | (with row 9) | 0 |
+| 11 | DeReWo terms | https://www.ids-mannheim.de/digspra/kl/projekte/methoden/derewo/ (redirects to …/pb-s1/…) | fetched 2026-12-09: WebFetch got HTTP 403; curl followed the redirect and read it | no commercial use; no passing on without documentation; list sizes | 1 (list sizes) | 0 |
+| 12 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | Apache code, CC BY-SA 4.0 data, Google Books Ngrams, "unlikely to be updated again", German row, no CSV | 0 (confirmed) | 0 |
+| 13 | spaCy de_core_news_sm model card | https://huggingface.co/spacy/de_core_news_sm/raw/main/README.md | fetched 2026-12-09 | MIT, 3.7.0, TIGER, Tiger2Dep, WikiNER, `svp` | 0 (confirmed) | 0 |
+| 14 | simplemma README | https://raw.githubusercontent.com/adbar/simplemma/main/README.md | fetched 2026-12-09 | MIT code; Měchura lists "Open Database License"; Kaikki named without a licence | 0 | 2 (downgrades) |
+| 15 | FrequencyWords `de_50k.txt` | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt | fetched 2026-12-09 (curl, 50,000 lines) | ranks of töten 389, polizei 406, waffe 610, mörder 874, mord 909, leiche 966, brötchen 8,261, fahrkarte 10,762, bäckerei 11,355, kartoffel 14,091 | 0 (all match the resolver's figures) | 0 |
+| 16 | Wiktionary Frequency lists/German | https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/German | fetched 2026-12-09 | Leipzig "(CC BY-4.0)", FrequencyWords "(CC BY-SA-4.0)", 2009 subtitle list, Tschirner/Möhring 2020 | 0 (confirmed) | 0 |
+| 17 | Stanza LICENSE | https://raw.githubusercontent.com/stanfordnlp/stanza/main/LICENSE | fetched 2026-12-09 (curl) | Apache License 2.0 | 0 (confirmed) | 0 |
+| 18 | UD German GSD LICENSE | https://raw.githubusercontent.com/UniversalDependencies/UD_German-GSD/master/LICENSE.txt | fetched 2026-12-09 (curl) | CC BY-SA 4.0 | 0 (confirmed) | 0 |
+| 19 | Leipzig Corpora Collection | https://wortschatz-leipzig.de/en/download | unreachable: Anubis proof-of-work page, not bypassed | licence at source | 0 | 0 |
+
+Not fetched (no URL in the files, or no obvious URL): Profile deutsch (Langenscheidt 2002, print),
+Hentschel & Weydt, Duden grammar, Variantenwörterbuch, the pronunciation dictionaries
+(Krech et al. 2009; Duden 6), SUBTLEX-DE (the Ghent pages were 404 in the earlier pass). Their
+`[I]` tags stay.
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology, notes, map | `ich-and-ach-sounds`; Varieties; map header and §4, notes `ich-and-ach-sounds`, `dach-variety-recognition` | southern final -ig as [ɪk] or "k" (in phonology line 330 even tagged [V, secondary: WP]) | [ɪɡ̊], a voiceless lenis, with Siebs' fricative for the north; map and notes prose "voiceless [ɡ̊] (k-like)"; acceptance policy unchanged | WP Standard German phonology (-ig passage: "in these regions -ig is pronounced [ɪɡ̊]") |
+| 2 | frequency | Licence obligations, simplemma | Kaikki Wiktionary data "(CC BY-SA) [V: README]" | named without licence in the README; "CC BY-SA" now [I] (downgrade) | simplemma README, "Credits and licenses" |
+| 3 | frequency | gate `lemmatiser` | "ODbL-1.0" [V] | "Open Database License", version not stated in the README (downgrade) | simplemma README |
+
+Existing tags that cite a source fetched today and were left unchanged because the source
+supports them: Goethe A1 and B1 sizes, Regelwerk 2024 status and comma rule, CC BY-SA grant,
+FrequencyWords licence, DeReWo prohibition, wordfreq status and licence, spaCy MIT/3.7.0/TIGER/`svp`,
+the ten FrequencyWords ranks, and the WP-based phonology facts listed in row 2 above.

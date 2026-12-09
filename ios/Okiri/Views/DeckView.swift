@@ -961,7 +961,7 @@ private struct LibraryClipsSection: View {
                     ForEach(shown) { item in
                         let source = LibraryMediaReturnSource.bookmark(id: item.id, access: access)
                         ClipTile(item: item, onOpen: { beginOpening(item) }, onRemove: { remove(item) },
-                                 onReturn: store.canRequestLibraryMediaReturn(source) ? { requestReturn(source) } : nil,
+                                 onReturn: returnAction(source),
                                  onSource: item.sourcePageRef.map { ref in { onSource(ref) } })
                     }
                 }
@@ -1002,6 +1002,12 @@ private struct LibraryClipsSection: View {
                 }
             }
         }
+    }
+
+    /// The return action, only where this source may ask for one (no closure-valued ternary in a view).
+    private func returnAction(_ source: LibraryMediaReturnSource) -> (() -> Void)? {
+        guard store.canRequestLibraryMediaReturn(source) else { return nil }
+        return { requestReturn(source) }
     }
 
     private func requestReturn(_ source: LibraryMediaReturnSource) {

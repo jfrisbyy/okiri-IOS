@@ -11,11 +11,11 @@ import type { FeedV2Request, FeedV2Response } from "../_shared/feed_v2_contract.
 import { parseFeedRequestV2 } from "../_shared/feed_v2_select.ts";
 import {
   accountForType, followedAccounts, isOfficialFollowRef, officialAccount, officialItemV2, officialLevels, officialParams,
-  officialSlots, orderOfficialRows, withOfficialItems,
+  officialRowBlocked, officialSlots, orderOfficialRows, withOfficialItems,
 } from "../_shared/official_accounts.ts";
 import type { OfficialCandidateRow } from "../_shared/official_accounts.ts";
 import { retiredResponse } from "../_shared/retired_function.ts";
-import { isTasteNode, TOPIC_TREE } from "../_shared/topics.ts";
+import { childrenOf, isTasteNode, TOPIC_TREE } from "../_shared/topics.ts";
 import { fixtureJson } from "./support/fixtures.ts";
 import { configWithXx } from "./support/synthetic_language.ts";
 
@@ -150,7 +150,7 @@ Deno.test("merge: within the cap, deduped, the page kept at its limit, propensit
   }
 });
 
-Deno.test("merge: a full page makes room from its tail and stays at its limit", () => {
+Deno.test("merge: a full page makes room from its slack (interest first, never the news) and stays at its limit", () => {
   for (const code of CODES) {
     const res = response(code);
     const cfg = { ...OFFICIAL_CONFIG, shareMax: 0.5, followedShareMax: 0.5 };
@@ -159,9 +159,44 @@ Deno.test("merge: a full page makes room from its tail and stays at its limit", 
     const merged = withOfficialItems(TOPIC_TREE, res, rows, req, cfg);
     assertEquals(merged.items.length, res.items.length);
     assertEquals(merged.items.filter((i) => i.origin.source === "official").length, Math.floor(res.items.length * 0.5));
-    // The head of the page is kept in order.
+    // The head of the page is kept in order, and the page's news item is never what makes room (D1).
     assertEquals(merged.items[0].id, res.items[0].id);
+    for (const it of res.items.filter((i) => i.kind === "news")) assert(merged.items.some((i) => i.id === it.id), `${it.id} kept`);
   }
+});
+
+Deno.test("D7: official items honour blocked topics (and the nodes below them), blocked channels and blocked accounts", () => {
+  const parent = 1201;
+  const child = childrenOf(TOPIC_TREE, parent)[0];
+  const free = NODE === parent || NODE === child ? 2001 : NODE;
+  for (const code of CODES) {
+    const req = request(code, { limit: 100, blocked: { topics: [parent], creators: ["UCblockedChannel00000000", "sports.okiri.app"] } });
+    // The SQL arguments carry both lists (topics expanded to every node below a blocked one) and leave the blocked account out.
+    const p = officialParams(req, null)!;
+    assert(p.blockedTopics.includes(parent) && p.blockedTopics.includes(child));
+    assertEquals(p.blockedCreators, ["UCblockedChannel00000000", "sports.okiri.app"]);
+    assert(!p.accounts.includes("sports") && p.accounts.includes("okiri"));
+    const rows = [
+      row({ video_id: "blkTopic001", topics: [{ id: child, w: 1 }] }),
+      row({ video_id: "blkChan0001", channel_id: "UCblockedChannel00000000" }),
+      row({ video_id: "blkAcct0001", account: "sports" }),
+      row({ video_id: "okVideo0001", topics: [{ id: free, w: 1 }] }),
+    ];
+    assertEquals(rows.map((r) => officialRowBlocked(TOPIC_TREE, r, req)), [true, true, true, false]);
+    const merged = withOfficialItems(TOPIC_TREE, response(code), rows, req);
+    assertEquals(merged.items.filter((i) => i.origin.source === "official").map((i) => i.id), ["yt:okVideo0001"]);
+    // Nothing blocked: every row may be served.
+    const open = request(code, { blocked: { topics: [], creators: [] } });
+    assert(!rows.some((r) => officialRowBlocked(TOPIC_TREE, r, open)));
+  }
+  // Every account blocked: no call at all.
+  const all = Object.values(OFFICIAL_CONFIG.accounts).map((a) => a.followRef);
+  assertEquals(officialParams(request("fr", { blocked: { topics: [], creators: all } }), null), null);
+  // The SQL (migration 0069) filters the same two lists.
+  const sql = Deno.readTextFileSync(new URL("../../../migrations/0069_official_blocks.sql", import.meta.url));
+  assert(sql.includes("create or replace function public.official_candidates(p jsonb)"));
+  assert(sql.includes("o.channel_id = any (prm.blocked_creators)"));
+  assert(sql.includes("(t ->> 'id') = any (prm.blocked_topics)"));
 });
 
 Deno.test("merge: a shorts-only request never gets an official clip", () => {

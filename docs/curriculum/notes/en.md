@@ -30,6 +30,8 @@ clause-length formulas replaced by labels; native-language contrast errors corre
 and the writers' knowledge) unless another tag is given; the tag is written at the end of each
 such field.
 
+**Sources fetched in the evidence pass (2026-12-09).** Wikipedia, "Lingua Franca Core", raw text, https://en.wikipedia.org/w/index.php?title=Lingua_Franca_Core&action=raw (a secondary summary of Jenkins 2002, pp. 96–98: core and non-core features); Wikipedia, "English phonology", https://en.wikipedia.org/w/index.php?title=English_phonology&action=raw (used only through `phonology/en.md`). The English Grammar Profile and English Vocabulary Profile (https://www.englishprofile.org/) could not be read (see `reviews/en.md`), so every EGP, EVP, PEU, H&F, CI and LE citation in this file stays [I].
+
 **Item types and fallbacks.** The engine today has choose-the-form, typed fill-blank, transform,
 translate, Say-it with transcript grading, the scene judge and the mediation format (STANDARD
 §2.2; `curriculum-map.md` §3 step 0) [V-doc]. Where a Teach and prove field names a type the engine
@@ -347,18 +349,18 @@ sorting, spot-the-error, ranking and pitch display item types.
 - **Use:** Intelligibility is little affected (outside the Lingua Franca Core), so the map weights it low in scoring (judgement call 6).
 - **Pitfalls:** Peninsular es speakers already have the voiceless sound; Latin American es speakers use *s* or *t*. pt-BR speakers use *t*, *d*, *f* or *s*. fr speakers use *s*, *z* or *f*. hi speakers use dental stops, often aspirated for the voiceless one. zh-Hans speakers use *s*, *f*, *z* or *d*.
 - **Teach and prove:** Minimal-pair listening (choose), Say-it with a tongue-position card as practice. Proof: a hear-and-choose item (*th* word vs its *t*, *s*, *f* or *d* neighbour), or an isolated-word minimal-pair Say-it where a substitution makes the other real word and the transcript shows it. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
-- **Sources:** LE, all five chapters [I]; LFC (Jenkins 2000) [I]; contrast notes for all five in `docs/curriculum/en.md` §5 [V-doc].
+- **Sources:** LE, all five chapters [I]; LFC (/θ, ð/ "may be substituted by other consonants"; non-core) [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09]; contrast notes for all five in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `vowel-length-and-quality`
 - **Form:** The FLEECE–KIT pair (*sheep*, *ship*) and GOOSE–FOOT pair (*pool*, *pull*): tense, longer vowels vs lax, shorter, more central ones. TRAP–DRESS (*bad*, *bed*) is a quality contrast between two lax vowels, not a tense-lax pair [I]. Length and quality both carry the contrast.
-- **Use:** Many high-frequency minimal pairs depend on these contrasts; the LFC keeps vowel length contrasts as core [I].
+- **Use:** Many high-frequency minimal pairs depend on these contrasts; the LFC keeps the checked–free vowel contrast "quantitatively, not necessarily qualitatively" and requires pre-fortis clipping, and allows "non-native vowel qualities" if consistent (except NURSE) [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09].
 - **Pitfalls:** es and pt-BR speakers (five and seven vowel systems) merge each pair; fr speakers have no length contrast and nasalise or round vowels; pt-BR speakers nasalise vowels before nasals; zh-Hans speakers merge tense and lax vowels. hi has a short/long *i* and *u* contrast that helps with FLEECE–KIT and GOOSE–FOOT, but TRAP–DRESS remains hard [I].
 - **Teach and prove:** Minimal-pair listening (choose), Say-it with a pair card as practice. Proof: a hear-and-choose minimal-pair item, or an isolated-word minimal-pair Say-it (one word, no context) where a merger makes the other real word visible in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
-- **Sources:** LE [I]; LFC [I]; Wells lexical sets [I]; contrast notes es, fr and zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
+- **Sources:** LE [I]; LFC [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09]; Wells lexical sets [I]; contrast notes es, fr and zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `word-stress`
 - **Form:** One primary stressed syllable per word; unstressed syllables often reduce to schwa. Most two-syllable nouns and adjectives stress the first syllable, many two-syllable verbs the second; suffixes such as *-tion*, *-ic*, *-ity* put stress on the syllable before them.
-- **Use:** Wrong stress harms intelligibility for GA listeners more than most single sounds (Celce-Murcia et al. 2010 [I]). The LFC lists lexical stress as non-core (its core prosodic item is nuclear stress) [V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98]; Okiri keeps word stress at A1 by judgement.
+- **Use:** Wrong stress harms intelligibility for GA listeners more than most single sounds (Celce-Murcia et al. 2010 [I]). The LFC lists lexical stress as non-core (its core prosodic item is contrastive stress) [V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98]; Okiri keeps word stress at A1 by judgement.
 - **Pitfalls:** fr speakers stress the last syllable. es and pt-BR speakers carry over the stress of cognates (stress on the wrong syllable of long Latinate words). hi speakers follow Indian English stress placement, the main intelligibility issue for GA listeners (map). zh-Hans speakers give syllables equal weight.
 - **Teach and prove:** Stress-marking choose items, Say-it with a stress card as practice. Proof: a receptive item, "tap the stressed syllable" of a heard or written word (scored exactly); the transcript cannot see stress. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; LFC [I]; contrast notes fr, hi and zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
@@ -668,10 +670,10 @@ sorting, spot-the-error, ranking and pitch display item types.
 
 ### `consonant-clusters-no-added-vowel`
 - **Form:** Initial *s*-clusters (*sp*, *st*, *sk*, *str*, *spr*) and final clusters (*-sts*, *-nds*, *-xt*, *-lpt*) said without an added vowel; final consonants kept.
-- **Use:** Clusters carry inflections and are a core LFC area [I].
+- **Use:** Clusters carry inflections [I]. In the LFC, initial clusters are core, but "omission of consonants in clusters is allowed word-medially and finally (but not initially)" and vowel epenthesis between consonants is allowed [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09] (corrected: this entry called clusters in general a core LFC area).
 - **Pitfalls:** es and hi speakers add a vowel before initial *s*-clusters. pt-BR speakers add a vowel after final stops and in clusters. zh-Hans speakers drop final consonants or add a vowel (Mandarin syllables end only in *n* or *ng*).
 - **Teach and prove:** Listen-and-choose, Say-it with cluster words. Proof: a hear-and-choose item, or an isolated-word Say-it where an added vowel makes another real word (*sport* / *support*) and the transcript shows it. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
-- **Sources:** LFC [I]; LE, Spanish, Portuguese, Hindi and Chinese chapters [I]; contrast notes in `docs/curriculum/en.md` §5 [V-doc].
+- **Sources:** LFC [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09]; LE, Spanish, Portuguese, Hindi and Chinese chapters [I]; contrast notes in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `labial-and-h-contrasts`
 - **Form:** *v* (lip-teeth, voiced fricative) vs *w* (rounded lips, approximant) vs *b* (stop); *h* as a breathy glottal sound, distinct from silence and from a velar or uvular fricative.
@@ -706,7 +708,7 @@ sorting, spot-the-error, ranking and pitch display item types.
 - **Use:** Many minimal pairs differ only here.
 - **Pitfalls:** es and pt-BR speakers devoice or drop final obstruents. zh-Hans speakers have no final obstruents. fr speakers keep final voicing and do comparatively well [I].
 - **Teach and prove:** Minimal-pair choose, Say-it as practice. Proof: a hear-and-choose item (which word: *bet* or *bed*), scored exactly; an isolated-word Say-it counts when the other member of the pair appears in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
-- **Sources:** Celce [I]; LE, Spanish, Portuguese and Chinese chapters [I]; LFC [I].
+- **Sources:** Celce [I]; LE, Spanish, Portuguese and Chinese chapters [I]; LFC (pre-fortis clipping present) [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09].
 
 
 ### `aspirated-voiceless-stops`
@@ -1026,7 +1028,7 @@ sorting, spot-the-error, ranking and pitch display item types.
 - **Sources:** PEU, entries on each pair [I]; LE, all five chapters [I]; contrast notes `verb-noun-collocations` es and fr in `docs/curriculum/en.md` §5 [V-doc].
 
 ### `rhotic-r-and-flap-t`
-- **Form:** GA approximant *r* pronounced after vowels (*car*, *hard*, *teacher*); the flapped *t* (and *d*) between vowels before an unstressed syllable (*water*, *better*, *city*), making *latter* and *ladder* sound alike in GA; dark [ɫ] (in GA in most positions, onsets included; RP has clear *l* before vowels) [I: Wells 1982], with *l* kept distinct from *r* and *n*.
+- **Form:** GA approximant *r* pronounced after vowels (*car*, *hard*, *teacher*); the flapped *t* (and *d*) between vowels before an unstressed syllable (*water*, *better*, *city*), making *latter* and *ladder* sound alike in GA; dark [ɫ] (GA /l/ is "generally dark, but to varying degrees: before stressed vowels it is neutral or only slightly velarized"; RP has clear *l* before vowels) [V Wikipedia "English phonology" (secondary), en.wikipedia.org, read 2026-12-09], with *l* kept distinct from *r* and *n*.
 - **Use:** GA *r* is encouraged in production from A1 and taught here at B1 as a concept; the flap is taught for recognition. The LFC (Jenkins 2000, 2002) counts rhotic [ɹ] as core and prefers non-flapped intervocalic [t] [V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98], so [t] is always accepted, and British non-rhotic speech is accepted too (variety policy).
 - **Pitfalls:** es and pt-BR speakers use a tap or trill; pt-BR speakers' initial *r* is a glottal or velar fricative and their *t*/*d* before *i* become affricates. fr speakers use a uvular *r* and drop post-vocalic *r* (accepted). hi speakers use a tap or trill and retroflex *t*/*d* (Indian English norm, intelligible, low priority). pt-BR speakers vocalise syllable-final *l* to [w] (*milk*, *feel*), as in Portuguese [I]. zh-Hans speakers (some southern varieties) confuse *l*/*n* and *l*/*r* [V-doc: map §5]. All groups hear the flap as *d*.
 - **Teach and prove:** Listening choose items (flap vs *d*, *r* after vowels, *r* vs *l*), optional Say-it. Proof: a hear-and-choose item (flap heard as *t*, not *d*; *r* vs *l*), or an isolated-word Say-it of an *r*/*l* pair where a swap shows in the transcript; rhotic and non-rhotic production and [t] for the flap are all accepted. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
@@ -1338,7 +1340,7 @@ sorting, spot-the-error, ranking and pitch display item types.
 
 ### `contrastive-and-emphatic-stress`
 - **Form:** Moving the nuclear (tonic) stress from its default position (last content word of the intonation unit) to the word that carries contrast, correction or new information, including function words and auxiliaries (stressed *do*, *did*, *was*, full vowel in the auxiliary). Stressed auxiliaries and pronouns take their strong form.
-- **Use:** Signalling what is new or contrasted, correcting a misunderstanding, and emphatic confirmation (stressed auxiliary). The Lingua Franca Core counts nuclear stress placement as essential for intelligibility [I].
+- **Use:** Signalling what is new or contrasted, correcting a misunderstanding, and emphatic confirmation (stressed auxiliary). The Lingua Franca Core lists "contrastive stress is present" among its core features [V Wikipedia "Lingua Franca Core" (secondary, citing Jenkins 2002 pp. 96–98), en.wikipedia.org, read 2026-12-09]; that it is placed on the nuclear syllable and essential for intelligibility is Jenkins's own account [I].
 - **Pitfalls:** fr natives stress the final syllable of the phrase and use word order or *c'est... qui* instead of moving stress. es and pt-BR natives use lexical means or fronting rather than stress shift. zh-Hans natives use tone and particles and give every syllable similar weight. hi natives may place nuclear stress on the last word regardless of focus [I].
 - **Teach and prove:** Listen-and-choose (which word is stressed, what is being contrasted); choose the stressed word in a dialogue line; Say-it with a cued correction as practice. Proof: a receptive item (which word was stressed, or what the stress contrasts), scored exactly. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce-Murcia et al. 2010, prominence and contrastive stress [I]; Jenkins 2000, Lingua Franca Core, nuclear stress [I]; map row and §5 French note [V-doc].

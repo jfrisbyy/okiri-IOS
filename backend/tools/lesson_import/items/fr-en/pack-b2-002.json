@@ -1,0 +1,164 @@
+{
+ "case": "pack-b2-002",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "d6b0927a-3327-4990-86cc-9a54ddb5a34d",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "état",
+   "réveiller",
+   "lâcher",
+   "humain",
+   "drôle"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "People, Moods and Actions",
+  "intro": null,
+  "entries": [
+   {
+    "form": "état",
+    "meaning": "state, condition",
+    "example": "La voiture est en bon état.",
+    "exampleMeaning": "The car is in good condition."
+   },
+   {
+    "form": "réveiller",
+    "meaning": "to wake (someone) up",
+    "example": "Je réveille mon frère.",
+    "exampleMeaning": "I wake my brother up."
+   },
+   {
+    "form": "lâcher",
+    "meaning": "to let go of, to drop",
+    "example": "Ne lâche pas ma main.",
+    "exampleMeaning": "Don't let go of my hand."
+   },
+   {
+    "form": "humain",
+    "meaning": "human",
+    "example": "Un chien n'est pas un humain.",
+    "exampleMeaning": "A dog is not a human."
+   },
+   {
+    "form": "drôle",
+    "meaning": "funny",
+    "example": "Ce film est drôle.",
+    "exampleMeaning": "This film is funny."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"lâcher\" mean?",
+    "statement": null,
+    "options": [
+     "to wake (someone) up",
+     "to let go of",
+     "to be funny"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "lâcher",
+    "meaning": "to let go of, to drop",
+    "hint": null,
+    "explanation": "\"Lâcher\" means to let go of something or to drop it.",
+    "conceptId": null,
+    "targets": [
+     "lâcher",
+     "réveiller",
+     "drôle"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Humain\" means \"human\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "humain",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Humain\" is the French word for \"human\".",
+    "conceptId": null,
+    "targets": [
+     "humain"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Ce film est très _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "drôle",
+    "accepted": [
+     "amusant",
+     "marrant"
+    ],
+    "closeEnough": [],
+    "form": "drôle",
+    "meaning": "funny",
+    "hint": "This film is very funny.",
+    "explanation": "\"Drôle\" means funny and does not change for a masculine noun like \"film\".",
+    "conceptId": null,
+    "targets": [
+     "drôle"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:512.513.514.515.516"
+ }
+}

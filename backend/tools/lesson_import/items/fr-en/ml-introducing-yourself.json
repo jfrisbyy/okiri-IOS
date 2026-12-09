@@ -1,0 +1,143 @@
+{
+ "case": "ml-introducing-yourself",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "304717ab-8513-45db-8f17-cd7e12f9370b",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "introducing-yourself",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Introducing yourself",
+  "intro": {
+   "rule": "Each fact has its own pattern: your name with \"Je m'appelle\", your age with \"J'ai ... ans\", your nationality with \"Je suis\", where you live with \"J'habite à\", and a language with \"Je parle\".",
+   "example": "Je m'appelle Léa.",
+   "exampleMeaning": "My name is Léa.",
+   "commonMistake": "Do not translate \"My name is\" word for word; French says \"Je m'appelle\", literally \"I call myself\"."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence tells someone where you live?",
+    "statement": null,
+    "options": [
+     "J'habite à Lyon.",
+     "Je m'appelle Lyon.",
+     "Je parle Lyon."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "J'habite à Lyon.",
+    "meaning": "I live in Lyon.",
+    "hint": null,
+    "explanation": "\"J'habite à\" plus a city says where you live.",
+    "conceptId": "introducing-yourself",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Je parle espagnol\" means \"I speak Spanish.\"",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je parle espagnol.",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Je parle\" followed by a language name tells which language you speak.",
+    "conceptId": "introducing-yourself",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je _____ canadienne.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "suis",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "suis",
+    "meaning": "I am Canadian.",
+    "hint": "I am Canadian (said by a woman).",
+    "explanation": "Nationality is given with \"Je suis\" followed by the adjective.",
+    "conceptId": "introducing-yourself",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I am twenty years old.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai vingt ans.",
+    "accepted": [
+     "J'ai 20 ans."
+    ],
+    "closeEnough": [],
+    "form": "J'ai vingt ans.",
+    "meaning": "I am twenty years old.",
+    "hint": null,
+    "explanation": "French gives age with the verb \"avoir\" (to have): \"J'ai ... ans\".",
+    "conceptId": "introducing-yourself",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

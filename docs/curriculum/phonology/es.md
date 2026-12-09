@@ -37,9 +37,12 @@ pairs; the two short phrases quoted from JIPA 2003 are marked as quotations.
 **Which description, and why.** JIPA has several illustrations for Spanish, among them
 Castilian (Martínez-Celdrán et al. 2003, "formal Spanish spoken in Castile (Central Spain) by
 educated middle-aged speakers" [V JIPA 2003, p. 255]), Mexico City (Avelino 2018) and Argentine
-(Coloma 2018) [V, all three read today]; Murcian (2015) and Eastern Andalusian (2020)
-illustrations also exist according to reviewer A, who found them listed in the English
-Wikipedia "Spanish phonology" article [I: not checked by the resolver, not read]. Okiri teaches a general Latin American standard (map header, [V-doc
+(Coloma 2018) [V, all three read today]. Reviewer A reported Murcian (2015) and Eastern
+Andalusian (2020) JIPA illustrations from the English Wikipedia "Spanish phonology" article; the
+reference list of that article, read in the evidence pass (https://en.wikipedia.org/wiki/Spanish_phonology,
+2026-12-09, final part of the page not fully visible), shows the Castilian (2003) and Argentine
+(2018) illustrations and Martínez Celdrán (2004), and no Murcian or Eastern Andalusian JIPA entry
+[V], so the report is not confirmed and no claim rests on it [I]. Okiri teaches a general Latin American standard (map header, [V-doc
 `docs/curriculum/es.md`]), so the taught inventory follows **Avelino 2018**, the educated
 middle-class speech of the Mexico City metropolitan area: no [θ], "pronounced as [s]", and a
 palatal fricative /ʝ/ that "varies in a continuum from an approximant to a fricative to an
@@ -54,8 +57,9 @@ seseo and yeísmo is [I] (Hualde 2005), consistent with both 2018 illustrations 
 
 ### Vowels
 
-Five vowel phonemes, occurring in stressed and unstressed syllables with the same quality; no
-phonemic length, no reduction of unstressed vowels [V JIPA 2003, pp. 256–257]. Vowels are
+Five vowel phonemes, occurring in stressed and unstressed syllables with the same quality [V
+JIPA 2003, p. 256], without outstanding vowel reduction in unstressed syllables [V JIPA 2003,
+p. 257]; no phonemic length [I] (the illustration does not state it). Vowels are
 nasalised between nasals or before a coda nasal (allophonic, never contrastive) [V JIPA 2003,
 p. 256].
 
@@ -100,7 +104,7 @@ learner hears an affricate after a pause or nasal and an approximant elsewhere.
 [V JIPA 2003, p. 255, *zona*]; /ʎ/ (spelled ll) survives in the Castilian description but is
 merged with /ʝ/ "in all the large cities in the Iberian Peninsula" [V JIPA 2003, p. 258], so it
 may survive in non-urban Spain [I]. Some Andean and Paraguayan
-speech keeps /ʎ/ [I] (Hualde 2005).
+speech keeps /ʎ/ [V PCIC Pronunciación A1–A2 5.2.1, cvc.cervantes.es, read 2026-12-09].
 
 ### Main allophones (what the learner hears)
 
@@ -224,11 +228,11 @@ verb forms with enclitic pronouns can be stressed on the fourth syllable from th
 | Feature | Taught (Latin American standard) | Accepted, recognition | Where (recognition) | Map concept |
 |---|---|---|---|---|
 | c(e,i), z | /s/ (seseo) | /θ/ (distinción) | Castile, central Spain [V JIPA 2003]; also northern Spain [I]; ceceo in parts of Andalusia [V JIPA 2003, p. 258] | `seseo-and-distincion` |
-| ll vs y | one sound /ʝ/ (yeísmo) | /ʎ/ for ll; [ʒ ~ ʃ] for both | /ʎ/: Castilian description [V], some Andean and Paraguayan speech [I]; [ʒ]: "some countries of South America" [V JIPA 2003]; [ʃ] ~ [ʒ] in Buenos Aires [V Coloma 2018]; Uruguay [I] | `yeismo-variety`, `regional-consonant-variation` |
-| coda s | [s] | [h] or zero | Andalusia, the Canaries, Latin America [V JIPA 2003, p. 258]; mainly the Caribbean, coastal areas, Chile, the Río de la Plata [I] | `regional-consonant-variation` |
+| ll vs y | one sound /ʝ/ (yeísmo) | /ʎ/ for ll; [ʒ ~ ʃ] for both | /ʎ/: Castilian description [V], some Andean and Paraguayan speech [V PCIC Pronunciación A1–A2 5.2.1, cvc.cervantes.es, read 2026-12-09]; [ʒ]: "some countries of South America" [V JIPA 2003]; [ʃ] ~ [ʒ] in Buenos Aires [V Coloma 2018]; Uruguay [I] | `yeismo-variety`, `regional-consonant-variation` |
+| coda s | [s] | [h] or zero | Andalusia, the Canaries, Latin America [V JIPA 2003, p. 258]; weakened in the Caribbean, Central America, Venezuela, the coasts of Colombia, Ecuador, Mexico and Peru, Chile and the Buenos Aires region, and kept in the Mexican highlands, Quito and Lima [V PCIC Pronunciación y prosodia B1–B2, cvc.cervantes.es, read 2026-12-09, 5.2.6] | `regional-consonant-variation` |
 | j, g(e,i) | [x] | [h]; uvular [χ] | [h]: parts of Andalusia, the Canaries, Latin America [V JIPA 2003]; [χ] strong in central and northern Spain [I] | `regional-consonant-variation` |
-| coda r and l | distinct | merged or exchanged ([l] for r, [i̯] or [r] for both) | Caribbean (Puerto Rico, Dominican Republic, Cuba), parts of Andalusia [I] | `regional-consonant-variation` |
-| word-final n | [n] | velar [ŋ] or vowel nasalisation | Caribbean, Andean areas, Galicia and parts of Andalusia [I] | `regional-accents` |
+| coda r and l | distinct | merged or exchanged ([l] for r, [i̯] or [r] for both) | islands and coasts: Puerto Rico, Cuba, the Dominican Republic, Panama, the coasts of Colombia, Ecuador, Venezuela and Peru, central Chile [V PCIC Pronunciación y prosodia C1–C2, cvc.cervantes.es, read 2026-12-09, 5.2.4]; parts of Andalusia [I] | `regional-consonant-variation` |
+| word-final n | [n] | velar [ŋ] or vowel nasalisation | Cuba, Puerto Rico, the Dominican Republic, Central America (not the Valley of Mexico), Venezuela, Colombia, Ecuador, Peru, Paraguay, Uruguay and the Buenos Aires region [V PCIC Pronunciación y prosodia C1–C2, cvc.cervantes.es, read 2026-12-09, 5.2.4]; Galicia and parts of Andalusia [I] | `regional-accents` |
 | intervocalic and final d | kept (approximant) | weakened or dropped | widespread informally, strongest in Spain and the Caribbean [I] | `connected-speech-reductions` |
 | intonation | general falling statements, rising yes/no questions | Rioplatense, Mexican, Caribbean, Chilean melodies | [I] | `regional-accents` |
 
@@ -273,8 +277,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** a transcript catches a vowel only when it yields another word (*peso* heard as
   *piso*); reduction, gliding and quality drift that still yield the right word cannot be
   caught. Vowel purity needs phone-level scoring (D8).
-- **Sources:** JIPA 2003, vowels and word list [V]; Hualde 2005, ch. on vowels [I]; PCIC
-  Pronunciación A1 [I]; `docs/curriculum/es.md` contrast notes [V-doc].
+- **Sources:** JIPA 2003, vowels and word list [V]; Hualde 2005, ch. on vowels [I]; PCIC Pronunciación y prosodia A1–A2 (5.1, vowels) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together, so the A1 placement is *(judgement)*; `docs/curriculum/es.md` contrast notes [V-doc].
 
 ### `letter-sound-correspondences`
 
@@ -324,8 +327,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** the tap-for-trill error can be caught when it yields the other word of a pair
   (*pero* for *perro*), and only if the recogniser does not correct from context. A uvular or
   approximant r that still yields the right word cannot be caught. Not measured.
-- **Sources:** JIPA 2003, trill and tap convention and word list [V]; Hualde 2005 [I]; PCIC
-  Pronunciación A1–A2 [I]; `docs/curriculum/es.md` contrast notes [V-doc].
+- **Sources:** JIPA 2003, trill and tap convention and word list [V]; Hualde 2005 [I]; PCIC Pronunciación y prosodia A1–A2 (5.2.1, simple and multiple vibrant) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; `docs/curriculum/es.md` contrast notes [V-doc].
 
 ### `b-v-merger`
 
@@ -470,7 +472,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** transcripts do not carry the melody; a question mark in the transcript is the
   recogniser's punctuation guess and is not evidence [I]. Not scorable today; needs pitch
   analysis (D8). Recognition items (statement or question?) scored as choices.
-- **Sources:** JIPA 2003, Prosody: intonation [V]; Sosa 1999 [I]; PCIC Pronunciación A1 [I].
+- **Sources:** JIPA 2003, Prosody: intonation [V]; Sosa 1999 [I]; PCIC Pronunciación y prosodia A1–A2 (2.3, interrogative intonation) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together, so the A1 placement is *(judgement)*.
 
 ### `spirant-b-d-g`
 
@@ -489,13 +491,13 @@ measured, and every "can catch" below assumes it is not.
   flapped d sounds like r: *todo*/*toro*, *cada*/*cara*, *modo*/*moro* [I].
 - **Scoring:** not visible in a transcript except when a d flap yields an r word (*cara* for
   *cada*), and even that is often corrected from context [I]. Needs phone-level scoring (D8).
-- **Sources:** JIPA 2003, Conventions [V]; Hualde 2005 [I]; PCIC Pronunciación A2 [I].
+- **Sources:** JIPA 2003, Conventions [V]; Hualde 2005 [I]; PCIC Pronunciación y prosodia B1–B2 (5.2.2, fricative or approximant allophones alternating with stops) [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; A1–A2 (5.2.1) lists only the stop and fricative contrasts [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; A2 placement *(judgement)*.
 
 ### `linking-and-synalepha`
 
 - **Target:** link a final consonant to the next word's vowel and merge vowels across word
   boundaries into one syllable; identical vowels fuse (quoted "la Alhambra" [la ˈlambɾa]) [V
-  JIPA 2003, p. 256]; no glottal stops before word-initial vowels [I]. Also practised here: onset
+  JIPA 2003, p. 256]; a glottal stop is not phonemic in Spanish but may be inserted as the onset of an onsetless syllable, as in the Mexico City passage [V Avelino 2018], so a light optional glottal onset is not an error, and the aim is no strong break between words [I]. Also practised here: onset
   clusters of plosive or f + r or l (*pr*, *tr*, *bl*, *fl*) and the final consonants that linking
   moves into the next onset [I] (Hualde 2005); the flap in plosive–flap clusters [V Avelino 2018].
 - **Common errors:**
@@ -511,8 +513,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** a transcript cannot show linking (spelling is the same); it helps recognition
   rather than hurting it. Listening items (where are the word boundaries?) are scored as choices.
   Not measured.
-- **Sources:** JIPA 2003, Diphthongs and the transcribed passage [V]; Hualde 2005 [I]; PCIC
-  Pronunciación A2 [I].
+- **Sources:** JIPA 2003, Diphthongs and the transcribed passage [V]; Hualde 2005 [I]; PCIC Pronunciación y prosodia A1–A2 (5.3, linking of vowels and the sirrema) [V, PCIC Pronunciación y prosodia A1–A2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands A1 and A2 together.
 
 ### `diphthongs-and-hiatus`
 
@@ -550,15 +551,14 @@ measured, and every "can catch" below assumes it is not.
 - **Minimal pairs:** not segmental; melody pairs on one word, as in `question-intonation` [I].
 - **Scoring:** not visible in a transcript (D8). Recognition items scored as choices; production
   needs pitch tracking against reference audio, not built.
-- **Sources:** JIPA 2003, Prosody: intonation (citing Sosa 1999) [V]; Sosa 1999 [I]; PCIC
-  Pronunciación B1 [I].
+- **Sources:** JIPA 2003, Prosody: intonation (citing Sosa 1999) [V]; Sosa 1999 [I]; PCIC Pronunciación y prosodia B1–B2 (2.2.4 and 2.3) [V, PCIC Pronunciación y prosodia B1–B2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands B1 and B2 together.
 
 ### `regional-consonant-variation`
 
 - **Target:** (recognition) recognise aspirated or dropped coda s, the Rioplatense [ʒ ~ ʃ] for ll
   and y, glottal [h] for j, weakened final d, and Caribbean r and l, so that a word heard in these
-  accents is still identified [V JIPA 2003, p. 258 for s, [h], [ʒ]; V Coloma 2018 for [ʃ]; I for
-  d, r and l].
+  accents is still identified [V JIPA 2003, p. 258 for s, [h], [ʒ]; V Coloma 2018 for [ʃ]; V PCIC
+  Pronunciación B1–B2 and C1–C2 for the regions of weak s, velar n and merged r and l; I for d].
 - **Common errors:**
   All: hearing a plural without its s as a singular (aspirated s carries the plural); taking
   Rioplatense [ʃ] for ch; taking [h] for a silent h; learners copying regional features into
@@ -589,7 +589,7 @@ measured, and every "can catch" below assumes it is not.
   avoid invented sentences [I].
 - **Scoring:** not visible in a transcript; the word order part can be checked in text (which
   constituent ends the clause). Prosody needs audio scoring (D8).
-- **Sources:** Hualde 2005 [I]; Zubizarreta 1998 [I]; PCIC Pronunciación B2 [I].
+- **Sources:** Hualde 2005 [I]; Zubizarreta 1998 [I]; PCIC Pronunciación y prosodia C1–C2 (3.2.3, stress for emphasis) [V, PCIC Pronunciación y prosodia C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; B2 placement *(judgement)*.
 
 ### `connected-speech-reductions`
 
@@ -624,7 +624,7 @@ measured, and every "can catch" below assumes it is not.
 - **Scoring:** not visible in a transcript; needs audio comparison with reference (D8).
   Recognition items (which attitude?) scored as choices.
 - **Sources:** Sosa 1999 [I]; Prieto and Roseano 2010 [I]; CEFR shared id [V-doc
-  `docs/curriculum/can-do.md`]; PCIC Pronunciación C1 [I].
+  `docs/curriculum/can-do.md`]; PCIC Pronunciación y prosodia C1–C2 (2.4, expressive speech acts and exclamations of surprise) [V, PCIC Pronunciación y prosodia C1–C2 inventory, cvc.cervantes.es, read 2026-12-09]; the inventory bands C1 and C2 together.
 
 ### `prosody-for-precision`
 
@@ -720,8 +720,19 @@ item below is "not measured" as to frequency.**
   48(2), 243–250. doi:10.1017/S0025100317000275. Crossref and Cambridge Core full text as above
   (2026-12-09).
 - English Wikipedia, "Spanish phonology" (wikitext read through the MediaWiki API), used only to
-  locate references (Hualde 2005; Martínez Celdrán 2004); reviewer A reports that it also lists
-  Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations [I, not checked or read]; no claim here rests on it alone.
+  locate references (Hualde 2005; Martínez Celdrán 2004); reviewer A reported that it also lists
+  Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations; its reference list was re-read
+  in the evidence pass (2026-12-09) and shows neither in its visible part [V]; no claim here rests on it alone.
+- Instituto Cervantes (2006). *Plan curricular del Instituto Cervantes*, Pronunciación y prosodia
+  inventories A1–A2, B1–B2 and C1–C2, read in the evidence pass of 2026-12-09 [V]:
+  https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_a1-a2.htm,
+  https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_b1-b2.htm
+  and
+  https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_c1-c2.htm.
+  The inventories band two levels together, so they confirm a concept's band, not its A1 against
+  A2 split. In the evidence pass the JIPA 2003 PDF was fetched again
+  (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/39B1C556856D62AF8FC53D3F22435750/S0025100303001373a.pdf/castilian-spanish.pdf)
+  and the quotations tagged [V JIPA 2003] were re-checked against it.
 
 **Tried today and not readable:** RAE DPD entries *seseo*, *yeísmo*, *tilde* at
 https://www.rae.es/dpd/… returned HTTP 403 (bot check). Claims citing the DPD or OLE stay [I].
@@ -737,8 +748,6 @@ https://www.rae.es/dpd/… returned HTTP 403 (bot check). Claims citing the DPD 
   Munich: Lincom.
 - Lipski, J. M. (1994). *Latin American Spanish.* London: Longman.
 - Zubizarreta, M. L. (1998). *Prosody, Focus, and Word Order.* MIT Press.
-- Instituto Cervantes (2006). *Plan curricular del Instituto Cervantes*, Pronunciación y prosodia
-  inventory.
 
 **Okiri documents [V-doc]:** `docs/curriculum/es.md` (map, variety policy, pronunciation
 inventory notes, contrast notes, Judgement calls 7 and 10), `docs/curriculum-map.md` (D8),

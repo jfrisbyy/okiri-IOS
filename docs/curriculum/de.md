@@ -32,7 +32,7 @@ right, not dialects. Concretely, the grader accepts:
 - the Perfekt with *sein* for the position verbs, as in southern Germany, Austria and
   Switzerland (`positional-verb-pairs`), and the southern preference for Perfekt over
   Präteritum in speech (`praeteritum-modals-and-spoken-past`);
-- southern standard pronunciations: voiceless *s* before vowels, final *-ig* as *k*, alveolar
+- southern standard pronunciations: voiceless *s* before vowels, final *-ig* as voiceless [ɡ̊], alveolar
   *r* (`s-sounds`, `ich-and-ach-sounds`, `uvular-and-vocalised-r`).
 
 Dialects (Low German, Bavarian, Alemannic and Swiss German, among others) are not taught for
@@ -188,7 +188,7 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 | `common-verbs` | vocabulary | The most frequent verbs, with stem-changing and separable ones marked | `present-regular-verbs` | GI SD1 [I]; frequency list |
 | `vowel-length` | pronunciation | Each vowel has a long tense and a short lax form that distinguish words; spelling cues: a double consonant after a short vowel, h, ie or a doubled vowel after a long one | — | DA [I]; LL §3.4 |
 | `umlauts` | pronunciation | The front rounded vowels ö and ü, long and short, and ä; umlaut in plurals and stem changes; ae, oe and ue as substitute spellings | `vowel-length` | DA [I]; LL §3.4 |
-| `ich-and-ach-sounds` | pronunciation | The two values of ch: palatal after front vowels and consonants, velar after a, o, u and au; final -ig as palatal in the northern standard and as k in the south (both accepted); only the suffix -ig takes the palatal, other final g is k (Tag), and a fricative for other final g is regional, recognised but not taught | — | DA [I]; LL §3.4 |
+| `ich-and-ach-sounds` | pronunciation | The two values of ch: palatal after front vowels and consonants, velar after a, o, u and au; final -ig as palatal in the northern standard and as voiceless [ɡ̊] (k-like) in the south (both accepted); only the suffix -ig takes the palatal, other final g is k (Tag), and a fricative for other final g is regional, recognised but not taught | — | DA [I]; LL §3.4 |
 | `final-devoicing` | pronunciation | b, d, g, s and v said voiceless at the end of a word or syllable, so the same consonant sounds different in singular and plural | — | DA [I]; LL §3.4 |
 | `uvular-and-vocalised-r` | pronunciation | Uvular r (alveolar r accepted, as in parts of the south) before vowels; vocalised r after vowels in the syllable coda (obligatory after long vowels, usual after short ones) and in the ending -er, an open central vowel | `vowel-length` | DA [I] |
 | `sound-spelling-patterns` | pronunciation | ei, ie, eu, äu, sch, sp and st at the start of a stem, z as ts, v as f, w as v, j, ß and qu | `vowel-length` | DA [I] |
@@ -432,7 +432,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `verb-noun-collocations` | phrasing | Fixed verb-noun pairs, including the common functional verb constructions of everyday and written German | `prepositional-object-verbs` | CEFR; HB [I] |
 | `professional-writing-register` | register | Reports, applications and work emails: neutral tone, nominal style in moderation and expected formulas | `formal-register`, `nominalisation` | CEFR; GI B2 exam spec [I] |
 | `everyday-colloquial-german` | register | Colloquial features of the standard heard in films and conversation: reduced forms, tag questions, everyday slang and casual word order | `spoken-vs-written-german`, `connected-speech-reductions` | DG [I] |
-| `gender-inclusive-forms` | register | Pair forms, participle forms and the contested typographic forms with star, colon or capital I; where each is used, and the official orthography council's position | `jobs-vocab`, `participles-as-adjectives` | RdR: word-internal gender signs not recommended for the official rules (14 July 2023) and "nicht zum Kernbestand der deutschen Orthografie" in the Amtliches Regelwerk 2024, binding since 1 July 2024 [V-doc: `notes/de.md` `gender-inclusive-forms`, RdR press releases read 2026-12-09] |
+| `gender-inclusive-forms` | register | Pair forms, participle forms and the contested typographic forms with star, colon or capital I; where each is used, and the official orthography council's position | `jobs-vocab`, `participles-as-adjectives` | RdR: word-internal gender signs not recommended for the official rules (14 July 2023) and "nicht zum Kernbestand der deutschen Orthografie" in the Amtliches Regelwerk 2024, binding since 1 July 2024 [V RdR press releases of 15.12.2023 and 03.07.2024, https://www.rechtschreibrat.com/DOX/rfdr_PM_2023-12-15_Geschlechtergerechte_Schreibung.pdf and https://www.rechtschreibrat.com/DOX/RfdR_PM_2024-07-03_Aktualisierung_Regelwerk.pdf, read 2026-12-09: the Council did not recommend word-internal signs on 14.07.2023; the 2024 text says "Diese Wortbinnenzeichen gehören nicht zum Kernbestand der deutschen Orthografie."] |
 
 **Placement.** B2 adds the rest of the passive (tenses, modal passive, state passive,
 alternatives), Konjunktiv I for reading reported speech in the news, the double infinitive and
@@ -602,7 +602,7 @@ variants, which no other list here does [I].
 
 **Consonants.**
 - **ich and ach** (`ich-and-ach-sounds`): two values of *ch* by context. Final *-ig* is accepted
-  both ways (palatal north, *k* south). Only the suffix *-ig* takes the fricative: other final *g*
+  both ways (palatal north, voiceless [ɡ̊] south). Only the suffix *-ig* takes the fricative: other final *g*
   is [k] (*Tag*), and the northern and central fricative for it (*Krieg*, *lag*) is regional,
   recognised but not taught [V, secondary: WP "Standard German phonology", read 2026-12-09].
 - **r** (`uvular-and-vocalised-r`): uvular fricative or approximant before vowels (alveolar
@@ -611,9 +611,10 @@ variants, which no other list here does [I].
   a learner's clear alveolar r.
 - **Final devoicing** (`final-devoicing`): voiced obstruents are voiceless at the end of a word or
   syllable. Invisible to transcript matching (`phonology/de.md`).
-- **Aspiration** (`aspirated-fortis-plosives`): word-initial *p*, *t*, *k* are aspirated and
-  *b*, *d*, *g* are not; unaspirated fortis stops are heard as lenis [I].
-- **Glottal stop** (`glottal-stop-onsets`): hard onset before vowel-initial words and stems; no
+- **Aspiration** (`aspirated-fortis-plosives`): word-initial *p*, *t*, *k* are aspirated (also in stressed
+  syllables, but not after a fricative in the same word) and *b*, *d*, *g* are not [V Kohler 1990, doi.org/10.1017/S0025100300004084, read 2026-12-09]; unaspirated fortis stops are heard as lenis [I].
+- **Glottal stop** (`glottal-stop-onsets`): hard onset before vowel-initial words and stems (Kohler: always, except in unstressed function
+  words [V Kohler 1990, doi.org/10.1017/S0025100300004084, read 2026-12-09]); no
   linking across words.
 - **Affricates** *pf* and *ts* (`affricates-and-clusters`), and long clusters without inserted vowels.
 - **s-sounds** (`s-sounds`): voiced vs voiceless *s* before vowels varies by region; both accepted.
@@ -863,7 +864,7 @@ In rough order of impact:
 - Rat für deutsche Rechtschreibung. *Amtliches Regelwerk der deutschen Rechtschreibung* 2024,
   binding since 1 July 2024 [V, https://www.rechtschreibrat.com/regeln-und-woerterverzeichnis/,
   read 2026-12-09]; press releases of 15 December 2023 (gender-inclusive writing) and 3 July 2024
-  (the 2024 update) [V-doc: `notes/de.md`, read 2026-12-09].
+  (the 2024 update) [V, https://www.rechtschreibrat.com/DOX/rfdr_PM_2023-12-15_Geschlechtergerechte_Schreibung.pdf and https://www.rechtschreibrat.com/DOX/RfdR_PM_2024-07-03_Aktualisierung_Regelwerk.pdf, read 2026-12-09].
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum-map.md` §1, §7, §9, §10;
   `docs/launch-languages.md` §3; `docs/lingala-pilot.md` §2.4.
 
@@ -1010,7 +1011,7 @@ common-adjectives | Common adjectives | vocabulary | A1 | sein-and-haben | cando
 common-verbs | Common verbs | vocabulary | A1 | present-regular-verbs | cando.a1.vocabulary | The most frequent verbs, with stem-changing and separable ones marked
 vowel-length | Long and short vowels | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | Each vowel has a long tense and a short lax form that distinguish words; spelling cues: a double consonant after a short vowel, h, ie or a doubled vowel after a long one
 umlauts | Umlauts | pronunciation | A1 | vowel-length | cando.a1.phonology | The front rounded vowels ö and ü, long and short, and ä; umlaut in plurals and stem changes; ae, oe and ue as substitute spellings
-ich-and-ach-sounds | ich and ach sounds | pronunciation | A1 | - | cando.a1.phonology | The two values of ch: palatal after front vowels and consonants, velar after a, o, u and au; final -ig as palatal in the northern standard and as k in the south (both accepted); only the suffix -ig takes the palatal, other final g is k (Tag), and a fricative for other final g is regional, recognised but not taught
+ich-and-ach-sounds | ich and ach sounds | pronunciation | A1 | - | cando.a1.phonology | The two values of ch: palatal after front vowels and consonants, velar after a, o, u and au; final -ig as palatal in the northern standard and as voiceless [ɡ̊] (k-like) in the south (both accepted); only the suffix -ig takes the palatal, other final g is k (Tag), and a fricative for other final g is regional, recognised but not taught
 final-devoicing | Final devoicing | pronunciation | A1 | - | cando.a1.phonology, cando.a1.listening | b, d, g, s and v said voiceless at the end of a word or syllable, so the same consonant sounds different in singular and plural
 uvular-and-vocalised-r | The German r | pronunciation | A1 | vowel-length | cando.a1.phonology | Uvular r (alveolar r accepted, as in parts of the south) before vowels; vocalised r after vowels in the syllable coda (obligatory after long vowels, usual after short ones) and in the ending -er, an open central vowel
 sound-spelling-patterns | Reading letter groups aloud | pronunciation | A1 | vowel-length | cando.a1.phonology, cando.a1.reading | ei, ie, eu, äu, sch, sp and st at the start of a stem, z as ts, v as f, w as v, j, ß and qu

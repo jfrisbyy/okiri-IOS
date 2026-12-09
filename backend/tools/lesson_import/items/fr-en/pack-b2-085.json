@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-085",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "c831d885-716a-4605-87a5-1650ad9f130d",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "monstre",
+   "proposer",
+   "nettoyer",
+   "terrible",
+   "urgence"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Monsters and Emergencies",
+  "intro": null,
+  "entries": [
+   {
+    "form": "monstre",
+    "meaning": "monster",
+    "example": "Le monstre est grand.",
+    "exampleMeaning": "The monster is big."
+   },
+   {
+    "form": "proposer",
+    "meaning": "to suggest, to offer",
+    "example": "Je propose une idée.",
+    "exampleMeaning": "I suggest an idea."
+   },
+   {
+    "form": "nettoyer",
+    "meaning": "to clean",
+    "example": "Je dois nettoyer la cuisine.",
+    "exampleMeaning": "I have to clean the kitchen."
+   },
+   {
+    "form": "terrible",
+    "meaning": "terrible, awful",
+    "example": "Le bruit est terrible.",
+    "exampleMeaning": "The noise is terrible."
+   },
+   {
+    "form": "urgence",
+    "meaning": "emergency",
+    "example": "C'est une urgence.",
+    "exampleMeaning": "It is an emergency."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"emergency\"?",
+    "statement": null,
+    "options": [
+     "urgence",
+     "monstre",
+     "terrible"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "urgence",
+    "meaning": "emergency",
+    "hint": null,
+    "explanation": "Urgence means \"emergency\", as in c'est une urgence.",
+    "conceptId": null,
+    "targets": [
+     "urgence"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The French verb \"nettoyer\" means \"to clean\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "nettoyer",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Nettoyer means \"to clean\", for example nettoyer la cuisine.",
+    "conceptId": null,
+    "targets": [
+     "nettoyer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Elle _____ un café.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "propose",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "propose",
+    "meaning": "suggests",
+    "hint": "She suggests a coffee.",
+    "explanation": "With elle, the verb proposer takes the form propose.",
+    "conceptId": null,
+    "targets": [
+     "proposer"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:929.930.931.932.933"
+ }
+}

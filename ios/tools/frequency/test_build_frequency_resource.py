@@ -152,6 +152,14 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(lemmas["g"]["flags"], "artefact")
         self.assertEqual(lemmas["g"]["rank"], "", "artefacts are unranked")
 
+    def test_norm_matches_the_server_lexicon_key(self):
+        # The same cases as backend tests/lexicon_test.ts (normaliseForm): both sides must agree.
+        self.assertEqual(tool.norm("Cœur"), "coeur")
+        self.assertEqual(tool.norm("ŒUF"), "oeuf")
+        self.assertEqual(tool.norm("Æther"), "aether")
+        self.assertEqual(tool.norm("l’Aa"), "l'aa")
+        self.assertEqual(tool.norm("aa‑bb"), "aa-bb")
+
     def test_rejects_a_bad_language_code(self):
         with redirect_stderr(io.StringIO()):
             self.assertEqual(tool.main(["--language", "French", "--source", "S", "--lexique", LEXIQUE,

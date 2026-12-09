@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-078",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.83,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.83,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "cb6db010-7b69-484c-87c4-707bf3fe1de0",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "chacun",
+   "officier",
+   "dommage",
+   "lieutenant",
+   "base"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Officers and Everyone",
+  "intro": null,
+  "entries": [
+   {
+    "form": "chacun",
+    "meaning": "each one, everyone",
+    "example": "Chacun a un livre.",
+    "exampleMeaning": "Each one has a book."
+   },
+   {
+    "form": "officier",
+    "meaning": "officer",
+    "example": "Mon père est officier.",
+    "exampleMeaning": "My father is an officer."
+   },
+   {
+    "form": "dommage",
+    "meaning": "pity, shame (as in \"what a pity\")",
+    "example": "C'est dommage.",
+    "exampleMeaning": "It is a pity."
+   },
+   {
+    "form": "lieutenant",
+    "meaning": "lieutenant",
+    "example": "Le lieutenant parle.",
+    "exampleMeaning": "The lieutenant is speaking."
+   },
+   {
+    "form": "base",
+    "meaning": "base",
+    "example": "La base est grande.",
+    "exampleMeaning": "The base is big."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"each one, everyone\"?",
+    "statement": null,
+    "options": [
+     "chacun",
+     "base",
+     "dommage",
+     "lieutenant"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "chacun",
+    "meaning": "each one, everyone",
+    "hint": null,
+    "explanation": "\"Chacun\" means each one, as in \"Chacun a un livre\".",
+    "conceptId": null,
+    "targets": [
+     "chacun"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"C'est dommage\" means \"It is a pity\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dommage",
+    "meaning": "pity, shame",
+    "hint": null,
+    "explanation": "Yes, \"dommage\" means a pity or a shame.",
+    "conceptId": null,
+    "targets": [
+     "dommage"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "officer",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "officier",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "officier",
+    "meaning": "officer",
+    "hint": null,
+    "explanation": "\"Officier\" is the French word for officer.",
+    "conceptId": null,
+    "targets": [
+     "officier"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:894.895.896.897.898"
+ }
+}

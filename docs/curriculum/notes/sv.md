@@ -6,20 +6,20 @@ concepts: 232
 written_by: workflow notes agents, 2026-12-09; review resolution 2026-12-09 (docs/curriculum/reviews/sv.md)
 ```
 
-This file holds one grammar and usage note per concept of the Swedish curriculum map (`docs/curriculum/sv.md`), in map order and grouped by CEFR level, for lesson writers to teach and check each concept without inventing facts. Each entry gives the Form, Use, Pitfalls (with the native languages served: en, es, zh-Hans, hi, pt-BR, fr), Teach and prove, and Sources. Every factual claim in every field carries an evidence tag; a tag at the end of a field (or sentence) covers the claims of that field (or sentence) that carry no tag of their own. Tags: [V] verified on the date given with the source named, [V-doc] taken from an Okiri doc, [V-att] attested in a named corpus, [I] model knowledge, unverified. The notes were written by AI agents only; no native speaker of Swedish has checked them, so [I] claims are to be verified before they are relied on.
+This file holds one grammar and usage note per concept of the Swedish curriculum map (`docs/curriculum/sv.md`), in map order and grouped by CEFR level, for lesson writers to teach and check each concept without inventing facts. Each entry gives the Form, Use, Pitfalls (with the native languages served: en, es, zh-Hans, hi, pt-BR, fr), Teach and prove, and Sources. Every factual claim in every field carries an evidence tag; a tag at the end of a field (or sentence) covers the claims of that field (or sentence) that carry no tag of their own. Tags: [V] verified on the date given with the source named, [V-doc] taken from an Okiri doc, [V-att] attested in a named corpus, [I] model knowledge, unverified. The notes were written by AI agents only; no native speaker of Swedish has checked them, so [I] claims are to be verified before they are relied on. A V tag on a rule sentence verifies the rule as the named source states it; example words inside that sentence stay unverified unless the source itself gives them. The evidence pass of 2026-12-09 is recorded in `docs/curriculum/reviews/sv.md`.
 
 ## A1
 
 ### `noun-gender-en-ett`
-- **Form:** Two genders: common (*utrum*, article *en*) and neuter (*neutrum*, article *ett*) [I]. About three quarters of nouns are common gender [I]. Gender shows on the indefinite article (*en*/*ett*), the definite ending (`definite-suffix`), adjectives (`predicative-adjective-agreement`), possessives (*min*/*mitt*) and pronouns (*den*/*det*) [I]. Weak cues only: nouns for people are mostly *en*-words; most nouns ending in unstressed *-e* that are not people, and many in *-um*, are *ett*-words; *-ing*, *-het*, *-else* (mostly), *-tion*, *-are* are *en*-words [I].
-- **Use:** Every noun is stored with its article from the first lesson; the gender decides every later agreement form [I]. There is no male/female split for nouns: *en* covers what masculine and feminine are in other languages [I].
+- **Form:** Two genders: common (*utrum*, article *en*) and neuter (*neutrum*, article *ett*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. About three quarters of nouns are common gender [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Gender shows on the indefinite article (*en*/*ett*), the definite ending (`definite-suffix`), adjectives (`predicative-adjective-agreement`), possessives (*min*/*mitt*) and pronouns (*den*/*det*) [I]. Weak cues only: nouns for people are mostly *en*-words; most nouns ending in unstressed *-e* that are not people, and many in *-um*, are *ett*-words; *-ing*, *-het*, *-else* (mostly), *-tion*, *-are* are *en*-words [I].
+- **Use:** Every noun is stored with its article from the first lesson; the gender decides every later agreement form [I]. There is no male/female split for nouns: *en* covers what masculine and feminine are in other languages (masculine and feminine merged into common gender in the standard language) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Pitfalls:** es, pt-BR, fr and hi speakers try to map masculine/feminine onto *en*/*ett* (Spanish *la casa* gives no clue to *ett hus*) [I]. en and zh-Hans speakers have no gender at all and drop or default everything to *en*; this is the most frequent agreement source error [I]. All learners over-use *en* for unknown nouns, which is statistically safe but wrong on frequent *ett*-words (*ett hus*, *ett barn*, *ett år*) [I].
 - **Teach and prove:** Present nouns only with their article; choose-the-form (*en*/*ett*), typed fill-blank of the article, and later agreement items that depend on gender. One productive use = a correct *en*/*ett* on a noun in a typed or spoken answer where the article is required, not given in the prompt. Gender errors on rare nouns get a note, not a fail (`docs/curriculum/sv.md`, grading notes).
 - **Sources:** en.wikipedia.org/wiki/Swedish_grammar, "Nouns" (common/neuter, roughly three quarters common, largely arbitrary), read 2026-12-09 [V]; Holmes & Hinchliffe, *Swedish: A Comprehensive Grammar*, nouns: gender [I] for the suffix cues; `docs/curriculum/sv.md`, contrast notes [V-doc].
 
 ### `definite-suffix`
-- **Form:** Singular: *-en* or *-n* for *en*-words (*bil* → *bilen*, *flicka* → *flickan*), *-et* or *-t* for *ett*-words (*hus* → *huset*, *äpple* → *äpplet*) [I]. Plural: *-na* after a plural in *-or*, *-ar*, *-er* (*bilarna*), *-a* after a plural in *-n* (*äpplena*), *-en* on *ett*-words with no plural ending (*husen*); *en*-words in *-are* drop the *e*: *lärarna* [I]. Nouns in unstressed *-el*, *-er*, *-en* lose that *e* in some forms (*fågel* → *fågeln*, *fåglar*) [I].
-- **Use:** "The" is an ending, not a word, when no adjective comes before the noun [I]. The definite form is also used where English uses a possessive with body parts and many generic and time phrases (`article-use-bare-nouns`) [I]. With an adjective in front, a front article is added as well (`double-definiteness`, A2) [I].
+- **Form:** Singular: *-en* or *-n* for *en*-words (*bil* → *bilen*, *flicka* → *flickan*), *-et* or *-t* for *ett*-words (*hus* → *huset*, *äpple* → *äpplet*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Plural: *-na* after a plural in *-or*, *-ar*, *-er* (*bilarna*), *-a* after a plural in *-n* (*äpplena*), *-en* on *ett*-words with no plural ending (*husen*); *en*-words in *-are* drop the *e*: *lärarna* [I]. Nouns in unstressed *-el*, *-er*, *-en* lose that *e* in some forms (*fågel* → *fågeln*, *fåglar*) [I].
+- **Use:** "The" is an ending, not a word, when no adjective comes before the noun [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. The definite form is also used where English uses a possessive with body parts and many generic and time phrases (`article-use-bare-nouns`) [I]. With an adjective in front, a front article is added as well (`double-definiteness`, A2) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Pitfalls:** en, fr, es, pt-BR and hi speakers (and English-dominant hi speakers) put a separate word before the noun (*den bil*) or use both indefinite and definite; zh-Hans speakers drop definiteness altogether [I]. Learners mix up *-en* as the singular common ending and *-en* as the neuter plural ending (*husen*) [I].
 - **Teach and prove:** Transform indefinite → definite (singular, then plural), choose-the-form between *-en*/*-et*/*-na*, picture items "the one already mentioned". One productive use = a correctly formed definite noun (right ending for gender and number) produced in a typed or spoken answer.
 - **Sources:** en.wikipedia.org/wiki/Swedish_grammar, "Articles and definite forms" (-en/-n, -et/-t, plural -na, -a, -en), read 2026-12-09 [V]; Holmes & Hinchliffe, nouns: definite declension [I].
@@ -33,13 +33,13 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 
 ### `personal-pronouns`
 - **Form:** *jag* (said *ja*), *du*, *han*, *hon*, *hen*, *den*, *det* (said *de*), *vi*, *ni*, *de* (said *dom*) [I]. *den* and *det* refer to things by the noun's gender; *det* is also the dummy subject [I].
-- **Use:** A subject is obligatory in every main clause, including weather and existential sentences (*det*) [I]. *han*/*hon* are for people (and pets), *den*/*det* for things [I]. *hen* is the gender-neutral pronoun listed in SAOL (`gender-neutral-hen` later) [I]. *dom* is taught for speech from A1; *de* is the written subject form (`written-de-dem`, B1) [I].
+- **Use:** A subject is obligatory in every main clause, including weather and existential sentences (*det*) [I]. *han*/*hon* are for people (and pets), *den*/*det* for things [I]. *hen* is the gender-neutral pronoun listed in SAOL (`gender-neutral-hen` later) [V Wikipedia Hen (pronomen), sv.wikipedia.org, read 2026-12-09]. *dom* is taught for speech from A1; *de* is the written subject form (`written-de-dem`, B1) [I].
 - **Pitfalls:** es and pt-BR speakers drop the subject (pro-drop); zh-Hans speakers sometimes drop it in context [I]. en, fr and es speakers use *han*/*hon* for things with grammatical gender, or *det* for every thing (en "it") [I]. Learners write *dom* in formal writing (flagged from B1, not wrong at A1) [I].
 - **Teach and prove:** Choose-the-form (*den*/*det*/*han* for a given noun), Say-it with the spoken forms, typed fill-blank of the subject. At A1–A2 typed items accept *dom*, *de* and *dem* for the third person plural in both functions; the *de*/*dem* choice is not tested before `written-de-dem` (B1). *hen* is a form met for recognition here; producing it is optional (register task at `gender-neutral-hen`, B2). One productive use = a correct subject pronoun, including *den*/*det* matched to a noun's gender.
 - **Sources:** Holmes & Hinchliffe, pronouns: personal pronouns [I]; `docs/curriculum/sv.md`, spoken-forms decision (*dom*, *ja*, *de*) [V-doc].
 
 ### `present-tense-r`
-- **Form:** One form for all persons ending in *-r*: group 1 *-ar* (*talar*), group 2 *-er* (*köper*, *stänger*), group 3 *-r* on short vowel-final stems (*bor*, *tror*), strong verbs mostly *-er* (*skriver*) [I]. Irregular short forms: *är* (*vara*), *har* (*ha*), *gör* (*göra*), *vet* (*veta*), *ser* (*se*); *kan*, *vill*, *ska* and *måste* add no *-r* ending; *bör* ends in *r* as part of its stem (*böra*), and *får* has the normal present *-r* (*få*) [I].
+- **Form:** One form for all persons ending in *-r*: group 1 *-ar* (*talar*), group 2 *-er* (*köper*, *stänger*), group 3 *-r* on short vowel-final stems (*bor*, *tror*), strong verbs mostly *-er* (*skriver*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Irregular short forms: *är* (*vara*), *har* (*ha*), *gör* (*göra*), *vet* (*veta*), *ser* (*se*); *kan*, *vill*, *ska* and *måste* add no *-r* ending; *bör* ends in *r* as part of its stem (*böra*), and *får* has the normal present *-r* (*få*) [I].
 - **Use:** The present covers present, habitual, ongoing and (with a time word) future action; there is no progressive form (`habit-and-progress-periphrases`) [I].
 - **Pitfalls:** es, pt-BR, fr and hi speakers look for person endings that do not exist (positive once noticed) [I]. en speakers drop the *-r* on the model of "I talk", or add *-s* thinking of "he talks" [I]. Learners add *-r* to modals (*kanr*, *viller*) or drop it on group 3 verbs (*bo* for *bor*) [I].
 - **Teach and prove:** Transform infinitive → present, choose-the-form, Say-it. One productive use = a correctly formed present-tense verb (including the irregular *är*, *har*, *gör*) in a produced answer.
@@ -53,7 +53,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** Holmes & Hinchliffe, verbs: *vara* and *ha*; nouns: omission of the article [I].
 
 ### `verb-second-word-order`
-- **Form:** In a main clause the finite verb is the second element [I]. If anything other than the subject comes first (a time word like *i dag*, a place, an object, a subordinate clause), the subject follows the verb (inversion) [I].
+- **Form:** In a main clause the finite verb is the second element [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. If anything other than the subject comes first (a time word like *i dag*, a place, an object, a subordinate clause), the subject follows the verb (inversion) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Use:** Swedish often starts a sentence with time or place to link it to context, so inversion is constant in speech and writing [I]. The first slot can hold only one element [I].
 - **Pitfalls:** en, es, pt-BR, fr and zh-Hans speakers keep subject before verb after a fronted adverbial (adverb, subject, verb): the most persistent error of all learners [I]. hi speakers, whose language is verb-final, put the verb late [I]. Learners also fill the first slot with two elements (time word plus subject before the verb) [I].
 - **Teach and prove:** Word-order ordering items (tap to build), transform by fronting a time word, typed fill-blank of the verb in second position. One productive use = a produced main clause with a fronted non-subject and correct inversion. Graded by morpheme-level matchers on the finite verb's position (map grading notes).
@@ -67,7 +67,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** Holmes & Hinchliffe, word order: questions; interrogative pronouns and adverbs [I].
 
 ### `inte-placement`
-- **Form:** In a main clause *inte* follows the finite verb (and the subject, if inverted) [I]. An unstressed object pronoun may come before *inte* with a simple verb (object shift: *ser honom inte*); with a full noun object, *inte* comes before it [I]. Short negative answers: *nej*, *inte jag*, *inte nu* [I].
+- **Form:** In a main clause *inte* follows the finite verb (and the subject, if inverted) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. An unstressed object pronoun may come before *inte* with a simple verb (object shift: *ser honom inte*); with a full noun object, *inte* comes before it [I]. Short negative answers: *nej*, *inte jag*, *inte nu* [I].
 - **Use:** The basic negation; position changes in subordinate clauses (`subordinate-clause-order`, A2), and *inte* + *någon* is the common negative pattern (`indefinite-pronouns`) [I].
 - **Pitfalls:** en speakers put *inte* before the verb ("not" with "do"-support logic, *jag inte talar*); es, pt-BR and fr speakers do the same (*no hablo*, *não falo*) or copy French *ne... pas* bracketing [I]. hi speakers place the negator just before the verb (*nahīṁ*) [I]. zh-Hans speakers put *bù* before the verb and transfer it [I].
 - **Teach and prove:** Transform affirmative → negative; ordering items; choose the slot for *inte*. One productive use = *inte* correctly placed after the finite verb in a produced main clause.
@@ -95,35 +95,35 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** Holmes & Hinchliffe, verbs: the infinitive and the infinitive marker [I]; `docs/curriculum/sv.md`, spoken-forms decision (*å*) [V-doc].
 
 ### `imperative-forms`
-- **Form:** The verb stem: group 1 and 3 = the infinitive (*tala*, *bo*), group 2 and strong verbs = infinitive minus *-a* (*stäng*, *köp*, *skriv*, *spring*) [I]. Negative: *inte* after the imperative (*glöm inte*) [I].
+- **Form:** The verb stem: group 1 and 3 = the infinitive (*tala*, *bo*), group 2 and strong verbs = infinitive minus *-a* (*stäng*, *köp*, *skriv*, *spring*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Negative: *inte* after the imperative (*glöm inte*) [I].
 - **Use:** Instructions, signs and recipes [I]. Social requests are softened with *kan du...*, *får jag...*, *tack* (`polite-requests`); a bare imperative to a person is normal between friends and in instructions, not rude in itself in short phrases [I].
 - **Pitfalls:** en and zh-Hans speakers use the infinitive with *-a* for group 2 verbs (*stänga!*) [I]. fr, es and pt-BR speakers look for a polite plural imperative (there is none; *ni* is not used for politeness) [I]. hi speakers expect a politeness-graded imperative (*karo*/*kījie*) and may feel the bare stem is rude [I].
 - **Teach and prove:** Transform infinitive → imperative; read signs (recognition); Say-it an instruction. One productive use = a correctly formed imperative (group 2 or strong verb) in a produced instruction.
 - **Sources:** Holmes & Hinchliffe, verbs: the imperative [I].
 
 ### `object-pronouns`
-- **Form:** *mig* (said *mej*), *dig* (*dej*), *honom*, *henne*, *hen*, *den*, *det*, *oss*, *er*, *dem* (*dom*); reflexive *sig* (*sej*) [I].
-- **Use:** After verbs and prepositions [I]. *sig* appears first as part of reflexive verbs (`reflexive-verbs`, A2) [I]. Written *mig*/*dig*/*sig* are pronounced with *-ej*; *dem* is said *dom* [I].
+- **Form:** *mig* (said *mej*), *dig* (*dej*), *honom*, *henne*, *hen*, *den*, *det*, *oss*, *er*, *dem* (*dom*); reflexive *sig* (*sej*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
+- **Use:** After verbs and prepositions [I]. *sig* appears first as part of reflexive verbs (`reflexive-verbs`, A2) [I]. Written *mig*/*dig*/*sig* are pronounced with *-ej*; *dem* is said *dom* [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Pitfalls:** en speakers write *mej* in formal writing or pronounce *mig* with a final *g*; es, pt-BR and fr speakers put object pronouns before the verb (clitic order: *me ve*) [I]. zh-Hans speakers reuse the subject form (Mandarin uses one form) [I]. hi speakers may use the subject form as the object [I].
 - **Teach and prove:** Choose subject vs object form; Say-it with *mej*/*dej*/*dom*; typed fill-blank accepting written or spoken forms (*dom*, *de* or *dem*; *mej* or *mig*; *dej* or *dig*; *sej* or *sig*). The *de*/*dem* distinction is tested in choose-the-form items only from B1 (`written-de-dem`); *hen* is met for recognition, production optional. One productive use = a correct object pronoun after a verb or preposition.
 - **Sources:** Holmes & Hinchliffe, pronouns: object forms [I]; `docs/curriculum/sv.md`, spoken-forms decision [V-doc].
 
 ### `possessive-determiners`
-- **Form:** *min*/*mitt*/*mina*, *din*/*ditt*/*dina*, *vår*/*vårt*/*våra*, *er*/*ert*/*era*, reflexive *sin*/*sitt*/*sina* (A2), agreeing with the thing owned; *hans*, *hennes*, *hens*, *dess*, *deras* do not change [I]. The noun stays indefinite: *min bil*, not *min bilen* [I].
-- **Use:** Ownership and relationships [I]. An adjective between possessive and noun takes the *-a* form (`weak-adjective-after-possessive`) [I]. In speech possessives can also follow a definite noun (*bilen min*), mostly informal and family words [I].
+- **Form:** *min*/*mitt*/*mina*, *din*/*ditt*/*dina*, *vår*/*vårt*/*våra*, *er*/*ert*/*era*, reflexive *sin*/*sitt*/*sina* (A2), agreeing with the thing owned; *hans*, *hennes*, *hens*, *dess*, *deras* do not change [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. The noun stays indefinite: *min bil*, not *min bilen* [I].
+- **Use:** Ownership and relationships [I]. An adjective between possessive and noun takes the *-a* form (`weak-adjective-after-possessive`) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. In speech possessives can also follow a definite noun (*bilen min*), mostly informal and family words [I].
 - **Pitfalls:** fr, es and pt-BR speakers make the possessive agree with the owner's gender, or (pt-BR) use the definite noun after it on the model of *o meu carro*, though pt-BR usage of the article varies [I]. en speakers forget *mitt* with *ett*-words (*min hus*) [I]. zh-Hans speakers add the definite ending (*min bilen*) [I]. hi speakers expect agreement with the possessed noun's gender (close in principle, different categories) [I].
 - **Teach and prove:** Choose *min*/*mitt*/*mina*; transform with a new noun; typed fill-blank. One productive use = a possessive agreeing with an *ett*-noun or a plural, with the noun left indefinite.
 - **Sources:** en.wikipedia.org/wiki/Swedish_grammar, "Personal pronouns" (min/mitt/mina inflect like adjectives; hans invariable), read 2026-12-09 [V]; Holmes & Hinchliffe, pronouns: possessives [I].
 
 ### `genitive-s`
-- **Form:** *-s* added with no apostrophe: *Annas*, *pappas*, *Sveriges* [I]. Names already ending in *-s*, *-x* or *-z* take no extra *s* and may take an apostrophe in writing (*Lars'*) [I]. The owned noun stays indefinite: *Annas bil* [I].
+- **Form:** *-s* added with no apostrophe: *Annas*, *pappas*, *Sveriges* [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Names already ending in *-s*, *-x* or *-z* take no extra *s* and may take an apostrophe in writing (*Lars'*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. The owned noun stays indefinite: *Annas bil* [I].
 - **Use:** Possession with names and nouns, and many fixed time and place phrases [I]. Longer phrases with *av* or *till* exist but *-s* is the default [I].
 - **Pitfalls:** en speakers write the apostrophe (*Anna's*), a frequent spelling error; fr, es and pt-BR speakers use *av* or *till* phrases like *de*/*of* everywhere; all learners make the owned noun definite (*Annas bilen*) [I]. hi speakers transfer *kā*/*kī* agreement [I].
 - **Teach and prove:** Transform "X of Y" into the *-s* genitive; typed spelling item (no apostrophe). One productive use = a correctly written *-s* genitive with an indefinite noun.
 - **Sources:** Holmes & Hinchliffe, nouns: the genitive [I]; en.wikipedia.org/wiki/Swedish_grammar, "Genitive" section exists, read 2026-12-09 [V]; Språkrådet, *Svenska skrivregler*, apostrophe [I].
 
 ### `predicative-adjective-agreement`
-- **Form:** After *är*/*blir*: base form for an *en*-word subject (*stor*), *-t* for an *ett*-word subject (*stort*), *-a* in the plural (*stora*) [I]. Spelling adjustments: *-d* after a long vowel becomes *-tt* (*röd* → *rött*), long vowel + *-t* doubles (*vit* → *vitt*), *-d* after a consonant becomes *-t* (*hård* → *hårt*); *ny* → *nytt* [I]. Invariable: *bra*, *kul*, *slut*, and most adjectives in *-a* and many colour loans (*rosa*, *lila*) [I]; *liten* → *litet*, plural *små*.
+- **Form:** After *är*/*blir*: base form for an *en*-word subject (*stor*), *-t* for an *ett*-word subject (*stort*), *-a* in the plural (*stora*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09; the article states it for *är*, not for *blir*]. Spelling adjustments: *-d* after a long vowel becomes *-tt* (*röd* → *rött*), long vowel + *-t* doubles (*vit* → *vitt*), *-d* after a consonant becomes *-t* (*hård* → *hårt*); *ny* → *nytt* [I]. Invariable: *bra*, *kul*, *slut*, and most adjectives in *-a* and many colour loans (*rosa*, *lila*) [I]; *liten* → *litet*, plural *små*.
 - **Use:** Describing a subject; *det är* + *-t* form for general statements (*det är roligt*) [I].
 - **Pitfalls:** en and zh-Hans speakers never inflect (*huset är stor*); fr, es and pt-BR speakers inflect for masculine/feminine and miss the neuter *-t*; hi speakers transfer the *-ā*/*-ī* gender pattern [I]. All learners over-generalise *-t* to plurals [I].
 - **Teach and prove:** Choose the form for a given subject; typed fill-blank. One productive use = a correctly agreeing predicative adjective with an *ett*-word or plural subject.
@@ -172,7 +172,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** Holmes & Hinchliffe, particle verbs; verbs of liking and thinking [I].
 
 ### `demonstratives-den-har`
-- **Form:** *den här*, *det här*, *de här* (*dom här*), *den där*, *det där*, *de där* + the definite noun (*den här bilen*) [I]. Written *denna*, *detta*, *dessa* + usually indefinite noun (*denna bil*) recognised at A1, produced in writing from B1 [I].
+- **Form:** *den här*, *det här*, *de här* (*dom här*), *den där*, *det där*, *de där* + the definite noun (*den här bilen*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Written *denna*, *detta*, *dessa* + usually indefinite noun (*denna bil*) recognised at A1, produced in writing from B1 [I].
 - **Use:** Pointing near and far in speech [I]. *det här* and *det där* also stand alone as pronouns for situations [I].
 - **Pitfalls:** en, fr, es and pt-BR speakers leave the noun indefinite after *den här* (*den här bil*) or add *där*/*här* inconsistently; zh-Hans speakers omit the definite ending [I]. Learners use *denna* in speech, which sounds bookish [I].
 - **Teach and prove:** Choose *den här*/*det här*/*de här* for a noun; transform indefinite → demonstrative phrase. One productive use = *den här*/*det här* with the correct gender and a definite noun.
@@ -291,7 +291,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** `docs/curriculum/sv.md`, pronunciation inventory notes [V-doc]; Riad, *The Phonology of Swedish* (2014), quantity [I].
 
 ### `nine-vowels`
-- **Form:** Vowel letters *a, e, i, o, u, y, å, ä, ö*, each long and short: 17 vowel phonemes in EUR's count, 18 in Wikipedia's for most dialects, where short *e* and *ä* stay apart [V-doc: `docs/curriculum/phonology/sv.md` § Inventory]. *o* is often /uː/ (*sol*, *bo*) and sometimes /oː/; long *u* is a close central rounded vowel; *y* is a close front rounded vowel; short *e* and *ä* merge in central Swedish; *ä* and *ö* open before *r* [I].
+- **Form:** Vowel letters *a, e, i, o, u, y, å, ä, ö*, each long and short: 17 vowel phonemes in EUR's count, 18 in Wikipedia's for most dialects, where short *e* and *ä* stay apart [V-doc: `docs/curriculum/phonology/sv.md` § Inventory]. *o* is often /uː/ (*sol*, *bo*) and sometimes /oː/; long *u* is a close central rounded vowel; *y* is a close front rounded vowel; short *e* and *ä* merge in central Swedish; *ä* and *ö* open before *r* [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09].
 - **Use:** Vowel quality separates words (*ful* vs *fyl*-type pairs, *sju* vs *sjö*) [I].
 - **Pitfalls:** es, pt-BR and hi speakers lack front rounded vowels and say *y* as *i* or *u*; en speakers diphthongise; zh-Hans speakers can use pinyin *ü* for *y* (positive); fr speakers have *y*/*u*/*eu* (positive for *y* and *ö*) but map Swedish *u* to French *u* [y], merging *u* and *y* (the prediction of `docs/curriculum/phonology/sv.md`) [I].
 - **Teach and prove:** Listen-and-pick, forced-choice or constrained-vocabulary minimal-pair items (*lys* / *lus*), Say-it with feedback only until phoneme scoring exists (phonology Scoring field). Practice evidence; not counted for level-up (D8).
@@ -420,14 +420,14 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 ## A2
 
 ### `past-tense-verb-groups`
-- **Form:** Group 1 *-ade* (*talade*); group 2 *-de* after a voiced stem (*stängde*) and *-te* after a voiceless one (*köpte*); group 3 *-dde* (*bodde*); group 4 strong verbs with a vowel change (*skriva* → *skrev*, *dricka* → *drack*, *springa* → *sprang*) [I]. Irregular: *var*, *hade*, *gjorde*, *gick*, *fick*, *kom*, *såg*, *tog*, *gav*, *visste*, *sa* (*sade*), *la* (*lade*) [I].
+- **Form:** Group 1 *-ade* (*talade*); group 2 *-de* after a voiced stem (*stängde*) and *-te* after a voiceless one (*köpte*); group 3 *-dde* (*bodde*); group 4 strong verbs with a vowel change (*skriva* → *skrev*, *dricka* → *drack*, *springa* → *sprang*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Irregular: *var*, *hade*, *gjorde*, *gick*, *fick*, *kom*, *såg*, *tog*, *gav*, *visste*, *sa* (*sade*), *la* (*lade*) [I].
 - **Use:** The simple past for completed events at a stated or understood past time (`perfect-vs-past`) [I].
 - **Pitfalls:** en speakers regularise strong verbs; fr, es and pt-BR speakers prefer a compound form; zh-Hans speakers omit tense marking (Mandarin uses aspect and time words); hi speakers transfer gender agreement of the past participle [I]. All confuse *-de*/*-te* by spelling [I].
 - **Teach and prove:** Transform present → past; choose group; strong-verb drill with spaced review. One productive use = a correct past form of a group 2 or strong verb in a produced narrative.
 - **Sources:** en.wikipedia.org/wiki/Swedish_grammar, "Conjugating verbs" (four groups), read 2026-12-09 [V]; Holmes & Hinchliffe, verbs: past tense and strong verb list [I].
 
 ### `supine-and-perfect`
-- **Form:** *har* + supine: group 1 *-at* (*talat*), group 2 *-t* (*stängt*, *köpt*), group 3 *-tt* (*bott*), group 4 *-it* (*skrivit*, *druckit*) [I]. The supine (*skrivit*) differs from the past participle (*skriven*, *skrivet*, `past-participle-forms`) for strong verbs; groups 1–3 supine = neuter participle [I].
+- **Form:** *har* + supine: group 1 *-at* (*talat*), group 2 *-t* (*stängt*, *köpt*), group 3 *-tt* (*bott*), group 4 *-it* (*skrivit*, *druckit*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. The supine (*skrivit*) differs from the past participle (*skriven*, *skrivet*, `past-participle-forms`) for strong verbs; groups 1–3 supine = neuter participle [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Use:** Perfect tense with *ha*; *ha* is the only perfect auxiliary [I].
 - **Pitfalls:** fr, es and pt-BR speakers look for *vara* as an auxiliary with motion verbs (*être*/*ser*-type) and write *har skriven*; en speakers use the past form (*har skrev*); zh-Hans speakers drop *har* [I]. hi speakers use agreement [I].
 - **Teach and prove:** Transform past → perfect; choose supine vs participle. One productive use = *har* + a correct supine of a strong verb.
@@ -448,21 +448,21 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** Holmes & Hinchliffe, verbs: expressing the future [I].
 
 ### `attributive-adjective-indefinite`
-- **Form:** Before an indefinite noun: *en stor bil*, *ett stort hus*, *stora bilar* [I]. Irregular *liten* (*en liten*, *ett litet*, *små*; definite *lilla*), *annan* (*en annan*, *ett annat*, *andra*), *gammal* (*gamla*), *bra* invariable [I].
+- **Form:** Before an indefinite noun: *en stor bil*, *ett stort hus*, *stora bilar* [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Irregular *liten* (*en liten*, *ett litet*, *små*; definite *lilla*), *annan* (*en annan*, *ett annat*, *andra*), *gammal* (*gamla*), *bra* invariable [I].
 - **Use:** Describing within the noun phrase; same endings as predicative (`predicative-adjective-agreement`) [I].
 - **Pitfalls:** fr, es and pt-BR speakers put the adjective after the noun; en and zh-Hans speakers skip agreement; all forget *små* and *annat* [I].
 - **Teach and prove:** Transform adding an adjective; choose form. One productive use = an attributive adjective agreeing with an *ett*-noun or plural.
 - **Sources:** en.wikipedia.org/wiki/Swedish_grammar, "Strong inflection", read 2026-12-09 [V]; Holmes & Hinchliffe, adjectives: *liten*, *annan* [I].
 
 ### `double-definiteness`
-- **Form:** Front article *den*/*det*/*de* + adjective in *-a* + definite noun: *den stora bilen*, *det stora huset*, *de stora bilarna* [I]. Masculine *-e* for a male person (*den gamle mannen*) in writing, recognised [I]. Front article often omitted in set phrases (*Vita huset*, *förra veckan*) [I].
-- **Use:** Any definite noun with an adjective before it [I].
+- **Form:** Front article *den*/*det*/*de* + adjective in *-a* + definite noun: *den stora bilen*, *det stora huset*, *de stora bilarna* [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Masculine *-e* for a male person (*den gamle mannen*) in writing, recognised [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Front article often omitted in set phrases (*Vita huset*, *förra veckan*) [I].
+- **Use:** Any definite noun with an adjective before it [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Pitfalls:** en, fr, es and pt-BR speakers use only one marker (*den stora bil* or *stora bilen*); zh-Hans speakers drop all definiteness (heaviest load); hi speakers have no articles at all [I]. Danish/Norwegian-type single marking is sometimes heard but is not standard Swedish [I].
 - **Teach and prove:** Transform definite noun + adjective; build-the-phrase. One productive use = a full double-definite phrase with all three markers correct.
 - **Sources:** en.wikipedia.org/wiki/Swedish_grammar, "Articles and definite forms" (extra article *den/det/de* before an adjective with a definite noun), read 2026-12-09 [V]; Holmes & Hinchliffe, adjectives: weak declension and *-e* [I].
 
 ### `comparative-superlative`
-- **Form:** *-are*, *-ast* (*billig*, *billigare*, *billigast*; definite attributive *billigaste*) [I]. Irregular: *bra* → *bättre*, *bäst*; *dålig* → *sämre*, *sämst* (or *värre*, *värst*); *stor* → *större*, *störst*; *gammal* → *äldre*, *äldst*; *ung* → *yngre*, *yngst*; *liten* → *mindre*, *minst*; *lång* → *längre*, *längst*; *mycket* → *mer*, *mest*; *många* → *fler*, *flest* [I]. *mer*/*mest* with long adjectives and participles (*mer intressant*) [I]. *än* "than"; *lika* ... *som* "as ... as" [I]. Preference: *gärna*, *hellre*, *helst* (the irregular comparison of *gärna*: like to, rather, most of all) [I].
+- **Form:** *-are*, *-ast* (*billig*, *billigare*, *billigast*; definite attributive *billigaste*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Irregular: *bra* → *bättre*, *bäst*; *dålig* → *sämre*, *sämst* (or *värre*, *värst*); *stor* → *större*, *störst*; *gammal* → *äldre*, *äldst*; *ung* → *yngre*, *yngst*; *liten* → *mindre*, *minst*; *lång* → *längre*, *längst*; *mycket* → *mer*, *mest*; *många* → *fler*, *flest* [I]. *mer*/*mest* with long adjectives and participles (*mer intressant*) [I]. *än* "than"; *lika* ... *som* "as ... as" [I]. Preference: *gärna*, *hellre*, *helst* (the irregular comparison of *gärna*: like to, rather, most of all) [I].
 - **Use:** Comparing prices, people, places [I].
 - **Pitfalls:** en speakers use *mer* with short adjectives (*mer stor*); fr, es and pt-BR speakers use *mer* everywhere and *som* for "than"; zh-Hans speakers use a *bǐ*-like word order [I]. All learners: *än* vs *som*, superlative definite *-aste*/*-a* [I]. en, es, pt-BR and fr speakers have no direct equivalent of *gärna* and use *tycker om* or *vill* instead, or *mer gärna* for *hellre* [I].
 - **Teach and prove:** Transform to comparative; choose irregular form; compare-two-items task; choose-the-form *gärna*/*hellre*/*helst* in a preference item. One productive use = a correct comparative with *än* or an irregular form.
@@ -483,7 +483,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** en.wikipedia.org/wiki/Swedish_grammar, "Personal pronouns" (*sin* reflexive possessive inflects; *hans* invariable), read 2026-12-09 [V]; Holmes & Hinchliffe, reflexive possessive [I]; `docs/curriculum/sv.md`, Hindi contrast [V-doc] for hi.
 
 ### `subordinate-clause-order`
-- **Form:** In subordinate clauses: subject, then sentence adverbs (*inte*, *alltid*, *aldrig*, *också*), then the finite verb (label order: subordinator, subject, *inte*, finite verb) [I]. No inversion [I]. In casual speech after *att* main-clause order (with *inte* after the verb) is heard (recognition) [I].
+- **Form:** In subordinate clauses: subject, then sentence adverbs (*inte*, *alltid*, *aldrig*, *också*), then the finite verb (label order: subordinator, subject, *inte*, finite verb) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. No inversion [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. In casual speech after *att* main-clause order (with *inte* after the verb) is heard (recognition) [I].
 - **Use:** All *att*, *om*, *när*, *eftersom* and relative clauses [I].
 - **Pitfalls:** en speakers have no model for *inte* before the verb in subordinates (they apply the main-clause rule); fr, es and pt-BR speakers likewise; hi speakers place the verb last [I]. Learners invert after subordinators [I].
 - **Teach and prove:** Ordering items with *inte* in a subordinate clause; transform main → subordinate. One productive use = a subordinate clause with *inte* before the finite verb. Graded by morpheme-level matchers.
@@ -560,7 +560,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** Holmes & Hinchliffe, nouns: use of the articles [I].
 
 ### `place-vs-direction-adverbs`
-- **Form:** Location vs direction: *hemma*/*hem*, *inne*/*in*, *ute*/*ut*, *uppe*/*upp*, *nere*/*ner*, *borta*/*bort*, *framme*/*fram*; *var*/*vart*, *här*/*hit*, *där*/*dit* [I].
+- **Form:** Location vs direction: *hemma*/*hem*, *inne*/*in*, *ute*/*ut*, *uppe*/*upp*, *nere*/*ner*, *borta*/*bort*, *framme*/*fram*; *var*/*vart*, *här*/*hit*, *där*/*dit* [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Use:** Location with *vara*, *bo* and position verbs; direction with *gå*, *åka*, *komma* [I].
 - **Pitfalls:** All learners use the location form for direction; en speakers map "home" to *hemma* always; es, pt-BR and fr speakers have *aquí*/*aqui*/*ici* without the split (*ici* vs *par ici* partial) [I]. zh-Hans and hi speakers mark direction with a verb [I].
 - **Teach and prove:** Choose the pair member by verb; typed fill-blank. One productive use = *hem* vs *hemma* (or *hit*/*här*) chosen correctly.
@@ -759,7 +759,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 
 ### `bli-passive`
 - **Form:** *bli* + past participle agreeing with the subject (*blev stulen*, *blev stulet*, *blev stulna*); *vara* + participle for a resulting state (*är stängd*) [I].
-- **Use:** *bli* marks an event or change, often a single occurrence; *vara* the state that results [I]. The s-passive is more neutral for routine or general processes [I].
+- **Use:** *bli* marks an event or change; *vara* the state that results [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. *bli* is often a single occurrence [I]. The s-passive is more neutral for routine or general processes [I].
 - **Pitfalls:** en speakers use *vara* for events ("was stolen"); all learners leave the participle unagreeing (*blev stulen* with an *ett*-subject); fr, es and pt-BR speakers agree for masculine/feminine and miss the neuter *-t* [I].
 - **Teach and prove:** Choose *bli*/*vara*; agreement items. One productive use = *bli* + an agreeing participle describing an event.
 - **Sources:** Holmes & Hinchliffe, the periphrastic passive [I].
@@ -793,7 +793,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** Holmes & Hinchliffe, conditional clauses and the subjunctive *vore* [I]; `docs/curriculum/sv.md`, spoken-forms decision (*vore*) [V-doc].
 
 ### `past-participle-forms`
-- **Form:** Group 1 *-ad*/*-at*/*-ade* (*målad*); group 2 *-d*/*-t*/*-da* (*stängd*, *stängt*, *stängda*) or *-t*/*-t*/*-ta* (*köpt*, *köpta*); group 3 *-dd*/*-tt*/*-dda* (*sydd*); strong *-en*/*-et*/*-na* (*skriven*, *skrivet*, *skrivna*) [I]. Definite and plural in *-a*; group 1 *-ade* [I].
+- **Form:** Group 1 *-ad*/*-at*/*-ade* (*målad*); group 2 *-d*/*-t*/*-da* (*stängd*, *stängt*, *stängda*) or *-t*/*-t*/*-ta* (*köpt*, *köpta*); group 3 *-dd*/*-tt*/*-dda* (*sydd*); strong *-en*/*-et*/*-na* (*skriven*, *skrivet*, *skrivna*) [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09]. Definite and plural in *-a*; group 1 *-ade* [I].
 - **Use:** Adjectival use and with *bli*/*vara*; frequent on signs (*stängt*, *förbjuden*-type labels) [I].
 - **Pitfalls:** All learners use the supine (*skrivit*) as an adjective; en and zh-Hans speakers leave participles unagreeing; fr, es and pt-BR speakers agree for gender categories that do not exist [I].
 - **Teach and prove:** Agreement items; sign reading. One productive use = an agreeing participle in *-en*/*-et*/*-na* or *-d*/*-t*/*-da*.
@@ -821,14 +821,14 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** Holmes & Hinchliffe, relative pronouns and adverbs [I].
 
 ### `sentence-adverb-placement`
-- **Form:** Sentence adverbs *inte*, *alltid*, *aldrig*, *också*, *kanske*, *ju*, *väl*, *nog*, *redan*, *bara*: in main clauses after the finite verb (and after the subject if inverted); in subordinate clauses before the finite verb [I].
+- **Form:** Sentence adverbs *inte*, *alltid*, *aldrig*, *också*, *kanske*, *ju*, *väl*, *nog*, *redan*, *bara*: in main clauses after the finite verb (and after the subject if inverted); in subordinate clauses before the finite verb [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Use:** The core of Swedish clause structure; *ju*, *väl*, *nog* are unstressed (`discourse-particles`) [I].
 - **Pitfalls:** en speakers put *alltid*/*aldrig* before the main-clause verb; fr, es and pt-BR speakers place adverbs after the object; hi speakers place them before the final verb [I].
 - **Teach and prove:** Ordering items in both clause types. One productive use = correct placement of a sentence adverb in a main and a subordinate clause.
 - **Sources:** Teleman et al., *Svenska Akademiens grammatik*, positional scheme [I]; en.wikipedia.org/wiki/Swedish_grammar, "Syntax", read 2026-12-09 [V].
 
 ### `fronting-and-inversion`
-- **Form:** Any constituent (object, adverbial, predicative, subordinate clause) in first position, followed by the finite verb, then the subject [I].
+- **Form:** Any constituent (object, adverbial, predicative, subordinate clause) in first position, followed by the finite verb, then the subject [V Wikipedia Swedish grammar, en.wikipedia.org, read 2026-12-09].
 - **Use:** Linking to the previous sentence or putting emphasis; fronted objects and adverbials are common in speech [I].
 - **Pitfalls:** en, es, pt-BR, fr and zh-Hans speakers keep subject before verb; hi speakers place the verb last [I]. Learners also front two constituents [I].
 - **Teach and prove:** Transform by fronting; ordering. One productive use = a fronted non-subject with inversion.
@@ -1059,7 +1059,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** `docs/curriculum/sv.md`, spoken-forms decision [V-doc].
 
 ### `regional-standard-recognition`
-- **Form:** Finland Swedish (no word accents, no retroflex fusion, different sj-sound, some own vocabulary), southern Swedish (Skåne: uvular *r*, diphthongised vowels), Gothenburg and Norrland standards [I].
+- **Form:** Finland Swedish (no word accents, no retroflex fusion, different sj-sound) and southern Swedish (Skåne: uvular *r*, diphthongised vowels) [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09]; Finland Swedish's own vocabulary, Gothenburg and Norrland standards [I].
 - **Use:** Recognising varieties in the feed and in real life; all are accepted in grading [I].
 - **Pitfalls:** All learners take Finland Swedish or southern speech for errors or another language; learners with a uvular *r* (fr speakers) fear it is wrong (it is accepted) [I].
 - **Teach and prove:** Listening: identify the same word across varieties; recognition only.
@@ -1406,7 +1406,7 @@ This file holds one grammar and usage note per concept of the Swedish curriculum
 - **Sources:** RIAD, chapter on intonation [I].
 
 ### `regional-standard-pronunciation`
-- **Form:** Southern Swedish: uvular r, diphthongised long vowels; Finland Swedish: no tonal word accents, no retroflex fusion, a different *sj*-sound; Gotland: distinct diphthongs; Gothenburg and Norrland features [I].
+- **Form:** Southern Swedish: uvular r, diphthongised long vowels; Finland Swedish: no tonal word accents, no retroflex fusion, a different *sj*-sound; Gotland: distinct diphthongs [V Wikipedia Swedish phonology, en.wikipedia.org, read 2026-12-09]; Gothenburg and Norrland features [I].
 - **Use:** Following these varieties at natural speed; all are accepted in grading [I].
 - **Pitfalls:** Learners assume their own uvular or front r is wrong; fr speakers benefit from the uvular r (positive) [I].
 - **Teach and prove:** Listening items tagged by variety; identification items. Recognition only; not counted for level-up (D8).

@@ -1,7 +1,11 @@
 name: Native UI candidate
 on:
+  # Roadmap §10.2 change 1: the simulator tests follow main, not the retired Codex branch. They are not run on
+  # every push to claude/p24-integrate: macOS runners are scarce and the build gate must not wait behind them.
   push:
-    branches: [codex/okiri-20261209/native-ui]
+    branches: [main, 'integration/**']
+    paths: ['ios/**', '.github/workflows/native-ui-candidate.yml']
+  workflow_dispatch:
 
 permissions:
   contents: read

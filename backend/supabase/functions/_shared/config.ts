@@ -387,12 +387,14 @@ export const CONFIG = {
 
   // MARK: Difficulty — v1 heuristic, UNCALIBRATED (see docs/backend-clip-pool.md).
   difficulty: {
-    /** Version stored with every estimate; bump when features or weights change. */
-    version: 1,
+    /** Version stored with every estimate; bump when features or weights change. 2: elision-aware long words, sparse-speech rate. */
+    version: 2,
     /** Fewest transcript words before a band is estimated at all. */
     minWords: 40,
     /** Speech rate (words/s) mapped to 0 (slow) … 1 (fast). */
     speechRateRange: [1.5, 3.5] as [number, number],
+    /** Below this share of the span covered by caption lines, the rate is words over the covered time (difficulty.ts speechRate). */
+    sparseSpeechShare: 0.6,
     /** Mean sentence length (words) mapped to 0 … 1. */
     sentenceWordsRange: [5, 20] as [number, number],
     /** Share of tokens outside the frequency list's top ranks, mapped to 0 … 1. */
@@ -743,6 +745,12 @@ export const CONFIG = {
     verbalContextPos: ["PRON"] as string[],
     /** Parts of speech preferred after a subject pronoun. */
     verbalPos: ["VERB", "AUX"] as string[],
+    /**
+     * Parts of speech of an object clitic: after a pronoun and directly before a form with a
+     * `verbalPos` reading, a form with such a reading takes it ("subject + object + verb"), and the
+     * verb preference carries over to the next form (audit D8).
+     */
+    objectCliticPos: ["PRON"] as string[],
     /** Share of word tokens that need a syllable count before syllables per second is reported (else null). */
     spsMinKnownShare: 0.9,
     /** Ready items a run re-profiles after a new lexicon version (one transcript credit each, inside the daily cap). */
@@ -1426,6 +1434,14 @@ export const CONFIG = {
     },
     /** Generation limits. */
     generation: {
+      /**
+       * The models that write and judge library items (OpenRouter ids); null = CONFIG.llm.writerModel / judgeModel.
+       * Owner decision (docs/lesson-quality-report.md §0, 9 Dec 2026): a lesson-only choice, so news rewrites and
+       * Discover keep their model. The ledger books each call's real cost; the daily reserve still uses the
+       * per-task estimate (llm.estimatedMicroUsd), so raise that estimate with a dearer model.
+       */
+      writerModel: null as string | null,
+      judgeModel: null as string | null,
       /** Generation attempts per need before the request is answered `generation_failed`. */
       maxAttempts: 2,
       /** Fresh items the service generates per UTC day (global counter `lesson_generate`); reuse is free. */

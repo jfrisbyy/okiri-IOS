@@ -1,0 +1,162 @@
+{
+ "case": "pack-b2-020",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "b1a694d2-d975-43af-86d1-3d533e7b2b03",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "général",
+   "garde",
+   "tromper",
+   "apprécier",
+   "grave"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Guards, Generals and Serious Matters",
+  "intro": null,
+  "entries": [
+   {
+    "form": "général",
+    "meaning": "general (army officer)",
+    "example": "Le général parle aux soldats.",
+    "exampleMeaning": "The general speaks to the soldiers."
+   },
+   {
+    "form": "garde",
+    "meaning": "guard",
+    "example": "Le garde ferme la porte.",
+    "exampleMeaning": "The guard closes the door."
+   },
+   {
+    "form": "tromper",
+    "meaning": "to deceive; to cheat on",
+    "example": "Il ne veut pas tromper son ami.",
+    "exampleMeaning": "He does not want to deceive his friend."
+   },
+   {
+    "form": "apprécier",
+    "meaning": "to appreciate; to like",
+    "example": "J'apprécie ton aide.",
+    "exampleMeaning": "I appreciate your help."
+   },
+   {
+    "form": "grave",
+    "meaning": "serious",
+    "example": "Ce n'est pas grave.",
+    "exampleMeaning": "It is not serious."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"to deceive\"?",
+    "statement": null,
+    "options": [
+     "tromper",
+     "apprécier",
+     "garde",
+     "grave"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tromper",
+    "meaning": "to deceive; to cheat on",
+    "hint": null,
+    "explanation": "Tromper means to deceive or to cheat on someone.",
+    "conceptId": null,
+    "targets": [
+     "tromper"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Ce n'est pas grave\" means \"It is not serious.\"",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "grave",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Grave means serious, so \"Ce n'est pas grave\" means \"It is not serious\" or \"No problem.\"",
+    "conceptId": null,
+    "targets": [
+     "grave"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I appreciate your help.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'apprécie ton aide.",
+    "accepted": [
+     "J'apprécie votre aide."
+    ],
+    "closeEnough": [],
+    "form": "apprécier",
+    "meaning": "to appreciate; to like",
+    "hint": null,
+    "explanation": "Apprécier is a regular -er verb: j'apprécie. Je becomes j' before a vowel.",
+    "conceptId": null,
+    "targets": [
+     "apprécier"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:602.603.604.605.606"
+ }
+}

@@ -10,6 +10,11 @@ findings_b: 25
 applied: 40
 rejected: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 21
+evidence_sources_unreachable: 0
+evidence_tags_upgraded: 5
+evidence_claims_corrected: 3
 ```
 
 This file holds two independent AI reviews of the four Dutch curriculum files and the resolution pass. The files are `docs/curriculum/nl.md`, `notes/nl.md`, `phonology/nl.md` and `frequency/nl.md`. The process follows `docs/languages/STANDARD.md` §2.6, and a resolver workflow agent did the resolution on 2026-12-09. Reviewer A read for linguistic accuracy and Reviewer B for pedagogy and completeness. Neither saw the other's findings. This is AI work only: no native speaker has checked any file.
@@ -90,3 +95,44 @@ This file holds two independent AI reviews of the four Dutch curriculum files an
 | 7 | Per-language Pitfalls coverage (B15) | (not raised) | Add per-language lines to about 70 entries | Fixed the entries B named and those that contradicted map §5; the rest keep "(all)" with [I] | The contradictions (verb-final order for hi, strong verbs for en and zh-Hans, reflexives) were the risk; generic "(all)" entries are not wrong, only less specific | resolved |
 | 8 | Article before a job (A5, B13) | Restrict the error to en; es, pt-BR and fr positive; fr *c'est un* caution | Same, plus zh-Hans and hi via English | Merged: en error; zh-Hans and hi via English; es, pt-BR and fr positive with the fr caution | The reviewers agree; the fixes combine | resolved |
 | 9 | Ten added concepts missing from tables (A10, B3) | Add the rows with sources | Add the rows plus one Placement sentence per level and a judgement call (B21) | All done | Compatible fixes | resolved |
+| 10 | Participle-first order in informal speech (evidence pass, resolver line above and A3) | (resolved row 1: "participle-first is the most usual in informal speech") | (not raised) | Wording corrected to "common in informal speech" in `notes/nl.md` (`verb-clusters`, `verb-cluster-variation`) | The Taaladvies page says the order is "in principe vrij" and that participle-before-auxiliary is common in informal speech; it does not say most usual. Source re-read 2026-12-09. | resolved |
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09. Each source below was fetched or rendered and read on that date; a tag was changed only where a passage supports it. The JIPA article is a scanned PDF with no text layer, so its three pages were rendered to images and read as images. Existing tags that already cite these sources were checked as well.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Gussenhoven 1992, Dutch, JIPA 22(1-2) 45-47 | https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S002510030000459X | fetched 2026-12-09 (scan, read as page images) | inventory, key words, aspiration, diphthong key words, stress rule, passage transcription | 3 | 0 |
+| 2 | Wikipedia, Dutch phonology (raw) | https://en.wikipedia.org/w/index.php?title=Dutch_phonology&action=raw | fetched 2026-12-09 | devoicing, n-deletion, schwa epenthesis, stress, loanword stress, r, w, h | 1 | 0 |
+| 3 | e-ANS home page | https://e-ans.ivdnt.org | fetched 2026-12-09 (first 100,000 characters plus the chapter 19 to 30 list) | edition, version, section numbers cited in notes (1.8, 2.3.3, 3.3, 3.3.2, 4.4, 4.5, 5.2, 5.2.7, 8.6.x) | 0 | 1 |
+| 4 | Taaladvies, verb order in two-verb groups | https://taaladvies.net/werkwoordvolgorde-in-werkwoordgroepen-groepen-van-twee-werkwoorden-algemeen/ | fetched 2026-12-09 | free order, informal speech, journalistic use | 0 | 1 |
+| 5 | Taaladvies, geworden in the passive | https://taaladvies.net/geworden-in-zinnen-in-de-lijdende-vorm/ | fetched 2026-12-09 | superfluous, more Belgian, official texts, geweest | 0 | 0 |
+| 6 | Taaladvies, capital U | https://taaladvies.net/u-hoofdletter/ | fetched 2026-12-09 | lower case, capital for God only | 0 | 0 |
+| 7 | Tack et al. 2018, NT2Lex (ACL Anthology) | https://aclanthology.org/W18-0514/ | fetched 2026-12-09 | 17,743 words and expressions, 11,999 senses, 8,934 synsets, CC BY 4.0 for the paper | 0 | 0 |
+| 8 | NT2Lex page (CEFRLex) | https://cental.uclouvain.be/cefrlex/nt2lex/ | fetched 2026-12-09 (failed in the first pass) | levels A1 to C1, licence not stated | 1 | 0 |
+| 9 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | licence elements Attribution and ShareAlike only, 3(a), 3(b), section 4 | 0 | 0 |
+| 10 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | "MIT License for code", "CC-by-sa-4.0 for content", 2018 lists from OpenSubtitles2018 | 0 | 0 |
+| 11 | FrequencyWords LICENSE | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/LICENSE | fetched 2026-12-09 | MIT text, Hermit Dave 2016 (covers software and documentation) | 0 | 0 |
+| 12 | UD Dutch-Alpino page | https://universaldependencies.org/treebanks/nl_alpino/index.html | fetched 2026-12-09 | CC BY-SA 4.0, 208,613 tokens | 0 | 0 |
+| 13 | spaCy nl_core_news_sm 3.8.0 meta | https://raw.githubusercontent.com/explosion/spacy-models/master/meta/nl_core_news_sm-3.8.0.json | fetched 2026-12-09 | CC BY-SA 4.0, training data LassySmall v2.8, NLP Town NER, Alpino v2.8 | 0 | 0 |
+| 14 | Stanza on PyPI | https://pypi.org/pypi/stanza/json | fetched 2026-12-09 | version 1.15.1, Apache License 2.0 | 0 | 0 |
+| 15 | Stanza LICENSE | https://raw.githubusercontent.com/stanfordnlp/stanza/main/LICENSE | fetched 2026-12-09 | Apache 2.0 | 0 | 0 |
+| 16 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | data CC BY-SA 4.0, five Dutch sources, sunset | 0 | 0 |
+| 17 | UD Dutch-LassySmall LICENSE.txt | https://raw.githubusercontent.com/UniversalDependencies/UD_Dutch-LassySmall/master/LICENSE.txt | fetched 2026-12-09 | states BY-SA, links by-nc-sa | 0 | 0 |
+| 18 | Taalportaal, Dutch phonology | https://www.taalportaal.org/taalportaal/topic/link/syntax__Dutch__phonology.13.html | fetched 2026-12-09 (topic list only, no body text) | topic list | 0 | 0 |
+| 19 | ToDI second edition | https://todi.cls.ru.nl/ | fetched 2026-12-09 (title page only) | nothing beyond the title | 0 | 0 |
+| 20 | Wiktionary, Dutch frequency lists | https://en.wiktionary.org/wiki/Wiktionary:Frequency_lists/Dutch | fetched 2026-12-09 | Leipzig "CC BY-4.0" statement | 0 | 0 |
+| 21 | Stanza available models | https://stanfordnlp.github.io/stanza/available_models.html | fetched 2026-12-09, but it does not name the Dutch default treebank | Dutch default model (Alpino) | 0 | 0 |
+
+Not retried or still open: Leipzig terms pages (bot check and 403 in the first pass), the old SUBTLEX-NL URL and CRR site, the Woordenlijst, the Staatsexamen NT2 pages, Verhoeven 2005 (P2) and the Dutch Taalunie spelling rules were not read in this pass, so their tags are unchanged. The Stanza claim "default Dutch model trained on UD Dutch-Alpino" stays [I].
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `docs/curriculum/nl.md` | header (ANS bullet) and section 7 Sources | ANS "2nd ed., 1997" is the online e-ANS | the e-ANS is the third edition, version 3.1.7 (March 2026); the 1997 second edition is archived on the site | https://e-ans.ivdnt.org |
+| 2 | `docs/curriculum/notes/nl.md` | `verb-clusters` Pitfalls | participle-first is "the most usual order in informal speech" [V Taaladvies] | participle-first is "common in informal speech" | Taaladvies verb order page |
+| 3 | `docs/curriculum/notes/nl.md` | `verb-cluster-variation` Form | Participle-first is "the most usual order in informal speech" [V Taaladvies] | Participle-first is "common in informal speech" | Taaladvies verb order page |
+
+Tags upgraded from [I] (5): `phonology/nl.md` voiceless stops unaspirated (JIPA); *ui* /œy/ and *eu* /øː/ (JIPA); *ei*, *ij* and *ou* transcriptions [V-att] (JIPA); loanwords keep source stress (Wikipedia); `nl.md` NT2Lex levels A1 to C1 (CEFRLex page). Also `frequency/nl.md`: the NT2Lex page status was updated from "did not answer" to read (not an upgrade).

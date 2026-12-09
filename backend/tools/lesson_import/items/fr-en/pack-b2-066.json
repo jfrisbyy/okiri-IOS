@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-066",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "bbd7eb3c-a755-469e-81ed-46f97d77ddc6",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "parole",
+   "réunion",
+   "parier",
+   "opération",
+   "compagnie"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Meetings, Bets and Companies",
+  "intro": null,
+  "entries": [
+   {
+    "form": "parole",
+    "meaning": "word, spoken word; promise",
+    "example": "Je te donne ma parole.",
+    "exampleMeaning": "I give you my word."
+   },
+   {
+    "form": "réunion",
+    "meaning": "meeting",
+    "example": "La réunion est ici.",
+    "exampleMeaning": "The meeting is here."
+   },
+   {
+    "form": "parier",
+    "meaning": "to bet",
+    "example": "Je peux parier avec toi.",
+    "exampleMeaning": "I can bet with you."
+   },
+   {
+    "form": "opération",
+    "meaning": "operation (surgery or action)",
+    "example": "L'opération est facile.",
+    "exampleMeaning": "The operation is easy."
+   },
+   {
+    "form": "compagnie",
+    "meaning": "company",
+    "example": "Je travaille pour une compagnie.",
+    "exampleMeaning": "I work for a company."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"company\"?",
+    "statement": null,
+    "options": [
+     "parole",
+     "opération",
+     "compagnie",
+     "réunion"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "compagnie",
+    "meaning": "company",
+    "hint": null,
+    "explanation": "\"Une compagnie\" is a company, a business where people work.",
+    "conceptId": null,
+    "targets": [
+     "compagnie"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Parier\" means \"to speak\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "parier",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Parier\" means to bet. It looks like \"parler\" (to speak), but it is a different verb.",
+    "conceptId": null,
+    "targets": [
+     "parier"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il y a une _____ avec Paul.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "réunion",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "réunion",
+    "meaning": "meeting",
+    "hint": "There is a meeting with Paul.",
+    "explanation": "\"Une réunion\" is a meeting, and it is feminine, so it takes \"une\".",
+    "conceptId": null,
+    "targets": [
+     "réunion"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:834.835.836.837.838"
+ }
+}

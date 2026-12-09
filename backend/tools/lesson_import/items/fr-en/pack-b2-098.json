@@ -1,0 +1,171 @@
+{
+ "case": "pack-b2-098",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": "q3",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [
+    {
+     "question": "q3",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "e5c05701-d6fc-46e3-8aa2-2c7e4dc45854",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "zone",
+   "débarrasser",
+   "séparer",
+   "espoir",
+   "oser"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Hope, Dare and Clear the Table",
+  "intro": null,
+  "entries": [
+   {
+    "form": "zone",
+    "meaning": "zone, area",
+    "example": "Cette zone est calme.",
+    "exampleMeaning": "This area is quiet."
+   },
+   {
+    "form": "débarrasser",
+    "meaning": "to clear (a table), to get rid of",
+    "example": "Je vais débarrasser la table.",
+    "exampleMeaning": "I am going to clear the table."
+   },
+   {
+    "form": "séparer",
+    "meaning": "to separate",
+    "example": "Je vais séparer les jouets.",
+    "exampleMeaning": "I am going to separate the toys."
+   },
+   {
+    "form": "espoir",
+    "meaning": "hope",
+    "example": "Il y a de l'espoir.",
+    "exampleMeaning": "There is hope."
+   },
+   {
+    "form": "oser",
+    "meaning": "to dare",
+    "example": "Je n'ose pas parler.",
+    "exampleMeaning": "I do not dare to speak."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"hope\"?",
+    "statement": null,
+    "options": [
+     "oser",
+     "espoir",
+     "zone"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "espoir",
+    "meaning": "hope",
+    "hint": null,
+    "explanation": "Espoir means \"hope\". Oser is a verb meaning \"to dare\" and zone means \"area\".",
+    "conceptId": null,
+    "targets": [
+     "espoir",
+     "oser",
+     "zone"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Oser\" means \"to dare\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "oser",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Oser means \"to dare\", as in \"Je n'ose pas\" (I do not dare).",
+    "conceptId": null,
+    "targets": [
+     "oser"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je vais _____ la table.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "débarrasser",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "débarrasser",
+    "meaning": "to clear (a table)",
+    "hint": "I am going to clear the table.",
+    "explanation": "After vais (going to), the verb stays in its dictionary form: débarrasser la table means to clear the table.",
+    "conceptId": null,
+    "targets": [
+     "débarrasser"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:995.996.997.998.999"
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "case": "ml-savoir-vs-connaitre",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "dac33e47-9174-46fe-83e3-6ffee056f37b",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "savoir-vs-connaitre",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Savoir or connaître",
+  "intro": {
+   "rule": "Use savoir for facts and for skills you have learned. Use connaître for being familiar with people, places and things you have met or visited.",
+   "example": "Je sais nager, mais je ne connais pas cette piscine.",
+   "exampleMeaning": "I know how to swim, but I don't know this swimming pool.",
+   "commonMistake": "Using one verb for every kind of \"know\" because English has only one word for it."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You have often visited Lyon and you want to say you are familiar with the city. Which sentence fits?",
+    "statement": null,
+    "options": [
+     "Je sais bien Lyon.",
+     "Je connais bien Lyon.",
+     "Je sais Lyon très bien."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je connais bien Lyon.",
+    "meaning": "I know Lyon well.",
+    "hint": null,
+    "explanation": "Being familiar with a place is connaître; savoir is for facts and learned skills.",
+    "conceptId": "savoir-vs-connaitre",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false? This sentence is correct French.",
+    "statement": "Il connaît parler trois langues.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "savoir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False: being able to speak languages is a learned skill, so it takes sait (Il sait parler trois langues).",
+    "conceptId": "savoir-vs-connaitre",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu _____ à quelle heure commence le film ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "sais",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sais",
+    "meaning": "you know",
+    "hint": "Do you know what time the film starts?",
+    "explanation": "A piece of information (the start time) is a fact, so French uses savoir.",
+    "conceptId": "savoir-vs-connaitre",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "We know this café well.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Nous connaissons bien ce café",
+    "accepted": [
+     "On connaît bien ce café"
+    ],
+    "closeEnough": [],
+    "form": "connaître",
+    "meaning": "to be familiar with",
+    "hint": null,
+    "explanation": "A café is a place you are familiar with, so French uses connaître.",
+    "conceptId": "savoir-vs-connaitre",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

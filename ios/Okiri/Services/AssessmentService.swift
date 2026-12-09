@@ -112,6 +112,7 @@ nonisolated struct PlacementResult {
     var targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode
     /// An explicit beginner choice can place a learner without assessment answers.
     var isDeclaredBeginner: Bool = false
+    var activation: LearnerActivation? = nil
 
     /// The category the evidence shows AHEAD of the other, or nil. A cleared band is
     /// a floor, not a ceiling: above A1 the bank holds little vocabulary, so a
@@ -149,6 +150,7 @@ nonisolated struct PlacementResult {
 nonisolated struct PlacementEngine {
     private let bank: [AssessmentQuestion]
     let targetLanguageCode: String
+    private let activation: LearnerActivation?
     private(set) var asked: [AssessmentQuestion] = []
     private(set) var missed: [AssessmentQuestion] = []
     private(set) var correctCount: Int = 0
@@ -183,9 +185,11 @@ nonisolated struct PlacementEngine {
     /// `seed` makes the staircase fully reproducible (tests, the headless driver);
     /// the app leaves it nil.
     init(bank: [AssessmentQuestion]? = nil, seed: UInt64? = nil,
-         targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode) {
+         targetLanguageCode: String = LanguageOffer.authoredContentLanguageCode,
+         activation: LearnerActivation? = nil) {
         self.bank = bank ?? (targetLanguageCode == LanguageOffer.authoredContentLanguageCode ? AssessmentService.bank : [])
         self.targetLanguageCode = targetLanguageCode
+        self.activation = activation
         self.random = PlacementRandom(seed: seed)
     }
 
@@ -390,7 +394,7 @@ nonisolated struct PlacementEngine {
             return PlacementResult(
                 vocabBand: 0, grammarBand: 0, estimatedLevel: .A1, isTrueBeginner: true,
                 masteredConceptIds: [], missedGaps: [], askedCount: 0, correctCount: 0,
-                targetLanguageCode: targetLanguageCode, isDeclaredBeginner: true
+                targetLanguageCode: targetLanguageCode, isDeclaredBeginner: true, activation: activation
             )
         }
         let lookup = items ?? { id in
@@ -430,7 +434,7 @@ nonisolated struct PlacementEngine {
             inferredConceptIds: inferred,
             askedCounts: askedCounts,
             lowestMissedBand: lowestMissed,
-            targetLanguageCode: targetLanguageCode
+            targetLanguageCode: targetLanguageCode, activation: activation
         )
     }
 

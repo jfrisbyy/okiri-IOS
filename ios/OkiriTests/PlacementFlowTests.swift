@@ -178,6 +178,21 @@ struct PlacementFlowTests {
         #expect(relaunched.parkedLanguageRecord("es")?.hasCompletedAssessment == false)
     }
 
+    @Test func returningToTheSameLanguageDoesNotReviveAnOldPlacement() {
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        var stale = store.makePlacementTest(seed: 1)
+        _ = run(&stale) { _ in true }
+        #expect(store.switchTargetLanguage(to: "es", now: now))
+        #expect(store.switchTargetLanguage(to: "fr", now: now))
+        store.applyPlacementTest(stale.result(), now: now)
+        #expect(!store.hasCompletedAssessment)
+
+        var fresh = store.makePlacementTest(seed: 1)
+        _ = run(&fresh) { _ in true }
+        store.applyPlacementTest(fresh.result(), now: now)
+        #expect(store.hasCompletedAssessment)
+    }
+
     // MARK: D6 / B9 — the placement bank is built from content probes
 
     @Test func placementBankComesFromShippedContentProbesWithHandItemsOnlyAsFallback() throws {

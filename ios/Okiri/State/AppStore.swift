@@ -2612,6 +2612,7 @@ final class AppStore {
     func applyPlacement(_ result: PlacementResult, isFirstRun: Bool, now: Date = Date()) {
         guard result.targetLanguageCode == activeLanguageCode,
               result.isDeclaredBeginner || (canTakePlacementTest && result.askedCount > 0) else { return }
+        if let activation = result.activation, !isCurrentActivation(activation) { return }
         // A7: a "first run" is only a first run while nothing has placed this
         // learner yet. If a reconcile applied an account snapshot that already
         // completed placement (another device) while the first-run assessment was
@@ -4190,7 +4191,7 @@ extension AppStore {
         let bank = canTakePlacementTest
             ? AssessmentService.placementBank(concepts: concepts, targetLanguageCode: code, probes: probeContent)
             : []
-        return PlacementEngine(bank: bank, seed: seed, targetLanguageCode: code)
+        return PlacementEngine(bank: bank, seed: seed, targetLanguageCode: code, activation: learnerActivation)
     }
 
     /// Apply a finished placement test: a first placement, or a retake that only
@@ -4204,7 +4205,7 @@ extension AppStore {
     /// lesson answers. A learner already placed keeps their placement.
     func placeAsDeclaredBeginner(now: Date = Date()) {
         guard !hasCompletedAssessment else { return }
-        var engine = PlacementEngine(bank: [], targetLanguageCode: activeLanguageCode)
+        var engine = PlacementEngine(bank: [], targetLanguageCode: activeLanguageCode, activation: learnerActivation)
         engine.declareBeginner()
         applyPlacement(engine.result(), isFirstRun: true, now: now)
     }

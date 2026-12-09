@@ -568,7 +568,7 @@ struct AssessmentView: View {
 
     private func finish(_ result: PlacementResult) {
         Haptics.success()
-        store.applyPlacement(result, isFirstRun: isFirstRun)
+        store.applyPlacementTest(result)
         dismiss()
     }
 

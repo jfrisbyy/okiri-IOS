@@ -10,7 +10,7 @@
 [x] 6. it — 15 independently checked pieces.
 [ ] 7. pt-BR — verify 15–30 eligible pieces.
 [x] 8. nl — 15 independently checked pieces.
-[ ] 9. sv — verify 15–30 eligible pieces.
+[x] 9. sv — 15 independently checked pieces.
 [ ] 10. pl — verify 15–30 eligible pieces.
 [ ] 11. tr — verify 15–30 eligible pieces.
 [ ] 12. id — verify 15–30 eligible pieces.

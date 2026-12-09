@@ -14,7 +14,7 @@
 [x] 10. pl — 15 independently checked pieces.
 [ ] 11. tr — verify 15–30 eligible pieces.
 [ ] 12. id — verify 15–30 eligible pieces.
-[ ] 13. ca — verify 15–30 eligible pieces.
+[x] 13. ca — 17 independently checked pieces.
 [x] 14. gl — 17 independently checked pieces.
 [x] 15. ro — 16 independently checked pieces.
 [x] 16. en — 16 independently checked pieces.

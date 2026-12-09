@@ -1,0 +1,1038 @@
+skill	authored_example_surface	example_ids	machine_flag	disposition	reason
+no-gender-and-o	annem	no-gender-and-o.1,no-gender-and-o.teaching.examples.1	mixed	B	Contextual lemma and use [I]: anne (NOUN), rank withheld; annem = anne + 1sg possessive -m, "my mother"
+no-gender-and-o	burada	no-gender-and-o.1,no-gender-and-o.p3,no-gender-and-o.teaching.examples.1	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+no-gender-and-o	ece	no-gender-and-o.4	unmatched	N	Proper name: Ece (given name)
+no-gender-and-o	ile	no-gender-and-o.4	mixed	B	Contextual lemma and use [I]: ile (CONJ), rank withheld "with"
+no-gender-and-o	ali'yi	no-gender-and-o.5	unmatched	N	Proper name: Ali + accusative -yi (given name with apostrophe suffix)
+no-gender-and-o	komşum	no-gender-and-o.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: komşum (komşu rank withheld) -> öğretmenim (öğretmen rank withheld)
+no-gender-and-o	kedim	no-gender-and-o.6	unmatched	B	Contextual lemma and use [I]: kedi (NOUN), rank withheld; kedim = kedi + 1sg possessive -m, "my cat"
+no-gender-and-o	şimdi	no-gender-and-o.6	mixed	B	Contextual lemma and use [I]: şimdi (ADV), rank withheld "now"
+no-gender-and-o	benim	no-gender-and-o.10,no-gender-and-o.7	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+no-gender-and-o	ablam	no-gender-and-o.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ablam (abla rank withheld) -> kız kardeşim (kız 79, kardeş …)
+no-gender-and-o	dedem	no-gender-and-o.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: dedem (dede rank withheld) -> amcam (amca rank withheld)
+no-gender-and-o	ankara'da	no-gender-and-o.10	unmatched	N	Proper name: Ankara + locative -da (city name)
+no-gender-and-o	teyzem	no-gender-and-o.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: teyzem (teyze rank withheld) -> annem (anne 78)
+no-gender-and-o	kardeşlerim	no-gender-and-o.p3	unmatched	B	Contextual lemma and use [I]: kardeş (NOUN), rank withheld; kardeşlerim = kardeş + plural -ler + 1sg possessive -im
+no-definite-article-bir	sorabilir	no-definite-article-bir.5	unmatched	B	Contextual lemma and use [I]: sor (VERB), rank withheld; sorabilir = sor + -abil (ability) + aorist -ir, as in "sorabilir miyim" (may I ask)
+no-definite-article-bir	elma	no-definite-article-bir.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: elma (rank withheld) -> araba (araba rank withheld)
+no-definite-article-bir	pencere	no-definite-article-bir.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: pencere (rank withheld) -> okul (okul rank withheld)
+no-definite-article-bir	bulduk	no-definite-article-bir.8	unmatched	B	Contextual lemma and use [I]: bul (VERB), rank withheld; bulduk = bul + past -du + 1pl -k
+no-definite-article-bir	hazır	no-definite-article-bir.10	mixed	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld "ready"
+no-definite-article-bir	kalem	no-definite-article-bir.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalem (rank withheld) -> çanta (çanta rank withheld)
+no-definite-article-bir	burada	no-definite-article-bir.p3	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+personal-pronouns-and-drop	bekliyorum	personal-pronouns-and-drop.3,personal-pronouns-and-drop.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: bekle (VERB), rank withheld; bekliyorum = bekle + present continuous -iyor + 1sg -um
+personal-pronouns-and-drop	neredesin	personal-pronouns-and-drop.4	unmatched	B	Contextual lemma and use [I]: nere (PRON), rank withheld; neredesin = nere + locative -de + 2sg copula -sin, "where are you"
+personal-pronouns-and-drop	nerelisiniz	personal-pronouns-and-drop.7	unmatched	B	Contextual lemma and use [I]: nere (PRON), rank withheld; nerelisiniz = nere + -li (from) + 2pl copula -siniz, "where are you from"
+personal-pronouns-and-drop	hazırım	personal-pronouns-and-drop.9	unmatched	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld; hazırım = hazır + 1sg copula -ım
+personal-pronouns-and-drop	çalışıyorsun	personal-pronouns-and-drop.p3	unmatched	B	Contextual lemma and use [I]: çalış (VERB), rank withheld; çalışıyorsun = çalış + present continuous -ıyor + 2sg -sun
+e-type-vowel-harmony	hazır	e-type-vowel-harmony.2,e-type-vowel-harmony.teaching.examples.2	mixed	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld "ready"
+e-type-vowel-harmony	gözler	e-type-vowel-harmony.6	mixed	B	Contextual lemma and use [I]: göz (NOUN), rank withheld; gözler = göz + plural -ler (not gözle VERB)
+e-type-vowel-harmony	burada	e-type-vowel-harmony.7	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+e-type-vowel-harmony	köyler	e-type-vowel-harmony.10	unmatched	B	Contextual lemma and use [I]: köy (NOUN), rank withheld; köyler = köy + plural -ler
+e-type-vowel-harmony	köprüler	e-type-vowel-harmony.p1	above	T	Tested form: probe p1 asks for the plural of köprü (köprüler), exactly the e-type -ler harmony after ü that the skill teaches; the word is the headword of the drill
+i-type-vowel-harmony	kızım	i-type-vowel-harmony.1,i-type-vowel-harmony.teaching.examples.1	mixed	B	Contextual lemma and use [I]: kız (NOUN), rank withheld; kızım = kız + 1sg possessive -ım
+i-type-vowel-harmony	ağrıyor	i-type-vowel-harmony.3,i-type-vowel-harmony.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ağrıyor (ağrı rank withheld) -> iyi görüyor (iyi 24, gör 45)
+i-type-vowel-harmony	elif	i-type-vowel-harmony.5	above	N	Proper name: Elif (given name)
+i-type-vowel-harmony	dilim	i-type-vowel-harmony.6	above	B	Contextual lemma and use [I]: dil (NOUN), rank withheld; dilim = dil + 1sg possessive -im, "my tongue" (not the noun dilim "slice", rank withheld)
+i-type-vowel-harmony	boyum	i-type-vowel-harmony.7	unmatched	B	Contextual lemma and use [I]: boy (NOUN), rank withheld; boyum = boy + 1sg possessive -um, "my height"
+i-type-vowel-harmony	saçım	i-type-vowel-harmony.10	unmatched	B	Contextual lemma and use [I]: saç (NOUN), rank withheld; saçım = saç + 1sg possessive -ım
+i-type-vowel-harmony	sesim	i-type-vowel-harmony.p1	unmatched	B	Contextual lemma and use [I]: ses (NOUN), rank withheld; sesim = ses + 1sg possessive -im
+suffix-consonant-alternation	buluşuyoruz	suffix-consonant-alternation.1,suffix-consonant-alternation.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: buluşuyoruz (buluş rank withheld) -> oturuyoruz (otur rank withheld)
+suffix-consonant-alternation	mutluyum	suffix-consonant-alternation.2,suffix-consonant-alternation.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: mutlu (ADJ), rank withheld; mutluyum = mutlu + 1sg copula -yum
+suffix-consonant-alternation	ali	suffix-consonant-alternation.3,suffix-consonant-alternation.teaching.contrast.1	above	N	Proper name: Ali (given name)
+suffix-consonant-alternation	sepette	suffix-consonant-alternation.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: sepette (sepet rank withheld) -> cepte (cep rank withheld)
+suffix-consonant-alternation	elma	suffix-consonant-alternation.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: elma (rank withheld), removed with the sentence -> Cepte para var (para …)
+suffix-consonant-alternation	yurtta	suffix-consonant-alternation.p1	unmatched	T	Tested stem: probe p1 "Yurt + yer: yurtta" drills the t-alternation of the locative on this word; the word is the answer
+suffix-consonant-alternation	markette	suffix-consonant-alternation.p2	above	T	Tested stem: probe p2 "Market + yer: markette" drills the t-alternation of the locative on this word; the word is the answer
+buffer-consonants	çantası	buffer-consonants.2,buffer-consonants.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: çanta (NOUN), rank withheld; çantası = çanta + 3sg possessive -sı
+buffer-consonants	ece	buffer-consonants.3,buffer-consonants.teaching.contrast.1	unmatched	N	Proper name: Ece (given name)
+buffer-consonants	sildim	buffer-consonants.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: sildim (sil rank withheld) -> gördüm (gör rank withheld)
+buffer-consonants	ece'nin	buffer-consonants.p2	unmatched	N	Proper name: Ece + genitive -nin (given name with apostrophe suffix)
+buffer-consonants	burada	buffer-consonants.p2	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+buffer-consonants	arabasına	buffer-consonants.p3	unmatched	B	Contextual lemma and use [I]: araba (NOUN), rank withheld; arabasına = araba + 3sg possessive -sı + dative -na
+buffer-consonants	bindi	buffer-consonants.p3	unmatched	B	Contextual lemma and use [I]: bin (VERB), rank withheld; bindi = bin (binmek, to get on; lexicon lists bin/VERB under rank withheld) + past -di; same verb as bindim in item 1, which the lexicon clears
+consonant-softening	ağacı	consonant-softening.2,consonant-softening.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ağaç (NOUN), rank withheld; ağacı = ağaç + accusative -ı with ç>c softening (not ağa)
+consonant-softening	ismim	consonant-softening.6	unmatched	B	Contextual lemma and use [I]: isim (NOUN), rank withheld; ismim = isim + 1sg possessive -im with vowel drop
+consonant-softening	üşüyor	consonant-softening.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: üşüyor (üşü rank withheld) -> soğuk (soğuk rank withheld)
+consonant-softening	gezdik	consonant-softening.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: gezdik (gez rank withheld) -> gördük (gör rank withheld)
+consonant-softening	katladım	consonant-softening.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: katladım (katla rank withheld) -> aldım (al, top-… verb) [I]
+consonant-softening	hakkı	consonant-softening.10	mixed	B	Contextual lemma and use [I]: hak (NOUN), rank withheld; hakkı = hak + 3sg possessive -ı with kk doubling (not the rank-… noun hakkı)
+consonant-softening	kanadı	consonant-softening.p1	above	T	Tested stem: probe p1 "Kanat + ı: kanadı" drills the t>d softening on this word; the word is the answer
+consonant-softening	ağzım	consonant-softening.p2	unmatched	B	Contextual lemma and use [I]: ağız (NOUN), rank withheld; ağzım = ağız + 1sg possessive -ım with vowel drop
+consonant-softening	kuru	consonant-softening.p2	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kuru (kuru ADJ rank withheld) -> açık (açık rank withheld)
+personal-endings-copula	öğrenciyim	personal-endings-copula.1,personal-endings-copula.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: öğrenci (NOUN), rank withheld; öğrenciyim = öğrenci + 1sg copula -yim
+personal-endings-copula	yorgunsun	personal-endings-copula.2,personal-endings-copula.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yorgunsun (yorgun rank withheld) -> uzunsun (uzun rank withheld)
+personal-endings-copula	ablam	personal-endings-copula.3,personal-endings-copula.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ablam (abla rank withheld) -> annem (anne rank withheld)
+personal-endings-copula	hazırız	personal-endings-copula.4	unmatched	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld; hazırız = hazır + 1pl copula -ız
+personal-endings-copula	mutluyum	personal-endings-copula.5,personal-endings-copula.p1	unmatched	B	Contextual lemma and use [I]: mutlu (ADJ), rank withheld; mutluyum = mutlu + 1sg copula -yum
+personal-endings-copula	hastasınız	personal-endings-copula.6	unmatched	B	Contextual lemma and use [I]: hasta (ADJ/NOUN), rank withheld; hastasınız = hasta + 2pl copula -sınız
+personal-endings-copula	iyiyiz	personal-endings-copula.9	unmatched	B	Contextual lemma and use [I]: iyi (ADJ), rank withheld; iyiyiz = iyi + 1pl copula -yiz
+personal-endings-copula	şimdi	personal-endings-copula.10	mixed	B	Contextual lemma and use [I]: şimdi (ADV), rank withheld "now"
+personal-endings-copula	evdeyim	personal-endings-copula.10	unmatched	B	Contextual lemma and use [I]: ev (NOUN), rank withheld; evdeyim = ev + locative -de + 1sg copula -yim
+personal-endings-copula	yorgunuz	personal-endings-copula.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yorgunuz (yorgun rank withheld) -> uzunuz (uzun rank withheld)
+personal-endings-copula	hazırsınız	personal-endings-copula.p3	unmatched	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld; hazırsınız = hazır + 2pl copula -sınız
+plural-lar-ler	kalemler	plural-lar-ler.1,plural-lar-ler.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalemler (kalem rank withheld) -> çiçekler (çiçek rank withheld)
+plural-lar-ler	elma	plural-lar-ler.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: elma (rank withheld) -> çay (çay rank withheld)
+plural-lar-ler	yedim	plural-lar-ler.4	unmatched	B	Contextual lemma and use [I]: ye (VERB), rank withheld; yedim = ye + past -di + 1sg -m (sentence also rewritten for elma)
+plural-lar-ler	kediler	plural-lar-ler.5	unmatched	B	Contextual lemma and use [I]: kedi (NOUN), rank withheld; kediler = kedi + plural -ler
+plural-lar-ler	bardaklar	plural-lar-ler.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: bardaklar (bardak rank withheld) -> odalar (oda rank withheld)
+plural-lar-ler	sandalye	plural-lar-ler.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: sandalye (rank withheld) -> masa (masa rank withheld)
+plural-lar-ler	burada	plural-lar-ler.p3	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+var-and-yok	ekmek	var-and-yok.2,var-and-yok.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ekmek (rank withheld) -> su (su rank withheld)
+var-and-yok	burada	var-and-yok.3,var-and-yok.p3,var-and-yok.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+var-and-yok	cebimde	var-and-yok.4	unmatched	B	Contextual lemma and use [I]: cep (NOUN), rank withheld; cebimde = cep + 1sg possessive -im + locative -de, with p>b softening
+var-and-yok	markette	var-and-yok.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: markette (market rank withheld) -> evde (ev rank withheld)
+var-and-yok	süt	var-and-yok.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: süt (rank withheld) -> çay (çay rank withheld)
+var-and-yok	buzdolabında	var-and-yok.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: buzdolabında (buzdolabı rank withheld) -> odada (oda rank withheld)
+var-and-yok	peynir	var-and-yok.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: peynir (rank withheld) -> kimse
+var-and-yok	sandalye	var-and-yok.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: sandalye (rank withheld) -> oda (oda rank withheld)
+var-and-yok	tabak	var-and-yok.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: tabak (rank withheld) -> çanta (çanta rank withheld)
+possessive-suffixes	kalemin	possessive-suffixes.2,possessive-suffixes.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalemin (kalem rank withheld) -> telefonun (telefon rank withheld)
+possessive-suffixes	odamız	possessive-suffixes.4	unmatched	B	Contextual lemma and use [I]: oda (NOUN), rank withheld; odamız = oda + 1pl possessive -mız
+possessive-suffixes	isminiz	possessive-suffixes.5	unmatched	B	Contextual lemma and use [I]: isim (NOUN), rank withheld; isminiz = isim + 2pl possessive -iniz with vowel drop
+possessive-suffixes	anahtarım	possessive-suffixes.6	unmatched	B	Contextual lemma and use [I]: anahtar (NOUN), rank withheld; anahtarım = anahtar + 1sg possessive -ım
+possessive-suffixes	kayıp	possessive-suffixes.6	mixed	B	Contextual lemma and use [I]: kayıp (ADJ/NOUN), rank withheld "missing" (lexicon maps kayıp/ADJ to rank withheld)
+possessive-suffixes	burada	possessive-suffixes.10,possessive-suffixes.7	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+possessive-suffixes	kapınız	possessive-suffixes.9	unmatched	B	Contextual lemma and use [I]: kapı (NOUN), rank withheld; kapınız = kapı + 2pl possessive -nız
+possessive-suffixes	benim	possessive-suffixes.p1	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+possessive-suffixes	biletim	possessive-suffixes.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: biletim (bilet rank withheld) -> çantam (çanta rank withheld)
+possessive-suffixes	bizim	possessive-suffixes.p2	mixed	B	Contextual lemma and use [I]: biz (PRON), rank withheld; bizim = biz + genitive, "our/ours"
+possessive-suffixes	yemeğimiz	possessive-suffixes.p2	unmatched	B	Contextual lemma and use [I]: yemek (NOUN), rank withheld; yemeğimiz = yemek + 1pl possessive -imiz with k>ğ softening
+possessive-suffixes	hazır	possessive-suffixes.p2	mixed	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld "ready"
+genitive-possessive-construction	ece'nin	genitive-possessive-construction.1,genitive-possessive-construction.teaching.examples.1	unmatched	N	Proper name: Ece + genitive -nin (given name)
+genitive-possessive-construction	çantası	genitive-possessive-construction.2,genitive-possessive-construction.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: çanta (NOUN), rank withheld; çantası = çanta + 3sg possessive -sı
+genitive-possessive-construction	benim	genitive-possessive-construction.3,genitive-possessive-construction.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+genitive-possessive-construction	ali'nin	genitive-possessive-construction.4	unmatched	N	Proper name: Ali + genitive -nin (given name)
+genitive-possessive-construction	evin	genitive-possessive-construction.5	mixed	B	Contextual lemma and use [I]: ev (NOUN), rank withheld; evin = ev + genitive -in (not the rank-… noun evin)
+genitive-possessive-construction	odan	genitive-possessive-construction.6	unmatched	B	Contextual lemma and use [I]: oda (NOUN), rank withheld; odan = oda + 2sg possessive -n
+genitive-possessive-construction	bizim	genitive-possessive-construction.10	mixed	B	Contextual lemma and use [I]: biz (PRON), rank withheld; bizim = biz + genitive, "our/ours"
+genitive-possessive-construction	deniz'in	genitive-possessive-construction.p1	unmatched	N	Proper name: Deniz + genitive -in (given name)
+genitive-possessive-construction	adı	genitive-possessive-construction.p2	mixed	B	Contextual lemma and use [I]: ad (NOUN), rank withheld; adı = ad + 3sg possessive -ı, "his/her name"
+genitive-possessive-construction	biletin	genitive-possessive-construction.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: biletin (bilet rank withheld) -> çantan (çanta rank withheld)
+genitive-possessive-construction	burada	genitive-possessive-construction.p3	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+noun-compounds-si	durağı	noun-compounds-si.1,noun-compounds-si.teaching.examples.1	above	T	Teaching target: part of a compound name taught as a unit in this skill (otobüs durağı); the compound is the blank/answer of the item
+noun-compounds-si	türk	noun-compounds-si.2,noun-compounds-si.teaching.examples.2	above	T	Teaching target: part of a compound name taught as a unit in this skill (Türk kahvesi); the compound is the blank/answer of the item
+noun-compounds-si	kahvesi	noun-compounds-si.2,noun-compounds-si.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: kahve (NOUN), rank withheld; kahvesi = kahve + compound ending -si
+noun-compounds-si	geniş	noun-compounds-si.3,noun-compounds-si.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: geniş (rank withheld) -> büyük (büyük rank withheld)
+noun-compounds-si	elma	noun-compounds-si.4	above	T	Teaching target: part of a compound name taught as a unit in this skill (elma suyu, the skill rule's own example); the compound is the blank/answer of the item
+noun-compounds-si	burada	noun-compounds-si.5	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+noun-compounds-si	bileti	noun-compounds-si.6,noun-compounds-si.p1	above	T	Teaching target: part of a compound name taught as a unit in this skill (tren bileti); the compound is the blank/answer of the item
+noun-compounds-si	bardağı	noun-compounds-si.8	above	T	Teaching target: part of a compound name taught as a unit in this skill (çay bardağı); the compound is the blank/answer of the item
+noun-compounds-si	ekmek	noun-compounds-si.9	above	T	Teaching target: part of a compound name taught as a unit in this skill (ekmek bıçağı); the compound is the blank/answer of the item
+noun-compounds-si	bıçağı	noun-compounds-si.9	unmatched	T	Teaching target: part of a compound name taught as a unit in this skill (ekmek bıçağı); the compound is the blank/answer of the item
+noun-compounds-si	portakal	noun-compounds-si.p2	above	T	Teaching target: part of a compound name taught as a unit in this skill (portakal suyu); the compound is the blank/answer of the item
+having-benim-var	arabam	having-benim-var.2,having-benim-var.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: araba (NOUN), rank withheld; arabam = araba + 1sg possessive -m
+having-benim-var	kedimiz	having-benim-var.4	unmatched	B	Contextual lemma and use [I]: kedi (NOUN), rank withheld; kedimiz = kedi + 1pl possessive -miz
+having-benim-var	biletiniz	having-benim-var.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: biletiniz (bilet rank withheld) -> çantanız (çanta rank withheld)
+having-benim-var	kalemim	having-benim-var.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalemim (kalem rank withheld) -> telefonum (telefon rank withheld)
+having-benim-var	ece'nin	having-benim-var.7	unmatched	N	Proper name: Ece + genitive -nin (given name)
+having-benim-var	sorunuz	having-benim-var.8	unmatched	B	Contextual lemma and use [I]: soru (NOUN), rank withheld; sorunuz = soru + 2pl possessive -nuz
+having-benim-var	benim	having-benim-var.10,having-benim-var.p1	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+having-benim-var	anahtarım	having-benim-var.p1	unmatched	B	Contextual lemma and use [I]: anahtar (NOUN), rank withheld; anahtarım = anahtar + 1sg possessive -ım
+having-benim-var	bizim	having-benim-var.p2	mixed	B	Contextual lemma and use [I]: biz (PRON), rank withheld; bizim = biz + genitive, "our/ours"
+having-benim-var	araban	having-benim-var.p3	above	B	Contextual lemma and use [I]: araba (NOUN), rank withheld; araban = araba + 2sg possessive -n (lexicon row araban/… is a spurious lemma)
+present-continuous-iyor	şimdi	present-continuous-iyor.1,present-continuous-iyor.p1,present-continuous-iyor.teaching.examples.1	mixed	B	Contextual lemma and use [I]: şimdi (ADV), rank withheld "now"
+present-continuous-iyor	geliyoruz	present-continuous-iyor.2,present-continuous-iyor.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: gel (VERB), rank withheld; geliyoruz = gel + -iyor + 1pl -uz
+present-continuous-iyor	durakta	present-continuous-iyor.3,present-continuous-iyor.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: durakta (durak rank withheld) -> kapıda (kapı rank withheld)
+present-continuous-iyor	içiyorum	present-continuous-iyor.8	unmatched	B	Contextual lemma and use [I]: iç (VERB), rank withheld; içiyorum = iç- (içmek, to drink; lexicon lists iç/VERB under rank withheld) + -iyor + 1sg
+present-continuous-iyor	yazıyorum	present-continuous-iyor.p1	unmatched	B	Contextual lemma and use [I]: yaz (VERB), rank withheld; yazıyorum = yaz + -ıyor + 1sg -um
+present-continuous-iyor	anda	present-continuous-iyor.p3	mixed	B	Contextual lemma and use [I]: an (NOUN), rank withheld; anda = an + locative -da, in "şu anda" (right now)
+present-continuous-iyor	gidiyorsun	present-continuous-iyor.p3	unmatched	B	Contextual lemma and use [I]: git (VERB), rank withheld; gidiyorsun = git (t>d) + -iyor + 2sg -sun
+verb-negation-and-degil	çalışmıyorum	verb-negation-and-degil.1,verb-negation-and-degil.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: çalış (VERB), rank withheld; çalışmıyorum = çalış + negative -mı + -yor + 1sg
+verb-negation-and-degil	duymuyorum	verb-negation-and-degil.4	unmatched	B	Contextual lemma and use [I]: duy (VERB), rank withheld; duymuyorum = duy + negative -mu + -yor + 1sg
+verb-negation-and-degil	yorgun	verb-negation-and-degil.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yorgun (rank withheld) -> hazır (hazır rank withheld)
+verb-negation-and-degil	şimdi	verb-negation-and-degil.6	mixed	B	Contextual lemma and use [I]: şimdi (ADV), rank withheld "now"
+verb-negation-and-degil	gitmiyoruz	verb-negation-and-degil.6	unmatched	B	Contextual lemma and use [I]: git (VERB), rank withheld; gitmiyoruz = git + negative -mi + -yor + 1pl
+verb-negation-and-degil	benim	verb-negation-and-degil.7	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+verb-negation-and-degil	ağlamıyor	verb-negation-and-degil.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ağlamıyor (ağla rank withheld) -> uyumuyor (uyu rank withheld)
+verb-negation-and-degil	gelmiyoruz	verb-negation-and-degil.p2	unmatched	B	Contextual lemma and use [I]: gel (VERB), rank withheld; gelmiyoruz = gel + negative -mi + -yor + 1pl
+question-particle-mi	hazır	question-particle-mi.1,question-particle-mi.teaching.examples.1	mixed	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld "ready"
+question-particle-mi	beni	question-particle-mi.7	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; beni = ben + accusative -i, "me"
+question-particle-mi	çorba	question-particle-mi.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: çorba (rank withheld) -> su (su rank withheld)
+question-particle-mi	tuzlu	question-particle-mi.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: tuzlu (rank withheld) -> soğuk (soğuk rank withheld)
+question-words	oturuyorsun	question-words.3,question-words.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: otur (VERB), rank withheld; oturuyorsun = otur + -uyor + 2sg -sun
+question-words	geliyorsun	question-words.5	unmatched	B	Contextual lemma and use [I]: gel (VERB), rank withheld; geliyorsun = gel + -iyor + 2sg -sin
+question-words	bineceğiz	question-words.8	unmatched	B	Contextual lemma and use [I]: bin (VERB), rank withheld; bineceğiz = bin- (binmek) + future -eceğ + 1pl -iz; lexicon lists bin/VERB under rank withheld
+question-words	buradasın	question-words.10	unmatched	B	Contextual lemma and use [I]: bura (PRON), rank withheld; buradasın = bura + locative -da + 2sg copula -sın
+question-words	gidiyorsun	question-words.p1	unmatched	B	Contextual lemma and use [I]: git (VERB), rank withheld; gidiyorsun = git + -iyor + 2sg
+question-words	ayşe	question-words.p2	above	N	Proper name: Ayşe (given name)
+question-words	yaşıyorsun	question-words.p3	unmatched	B	Contextual lemma and use [I]: yaşa (VERB), rank withheld; yaşıyorsun = yaşa + -ıyor + 2sg -sun
+sov-word-order	ali	sov-word-order.1,sov-word-order.p2,sov-word-order.teaching.examples.1	above	N	Proper name: Ali (given name)
+sov-word-order	ece	sov-word-order.2,sov-word-order.9,sov-word-order.teaching.examples.2	unmatched	N	Proper name: Ece (given name)
+sov-word-order	annem	sov-word-order.4	mixed	B	Contextual lemma and use [I]: anne (NOUN), rank withheld; annem = anne + 1sg possessive -m, "my mother"
+sov-word-order	çorba	sov-word-order.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: çorba (rank withheld) -> yemek (yemek rank withheld)
+sov-word-order	çiziyor	sov-word-order.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: çiziyor (çiz rank withheld) -> yapıyor (yap rank withheld)
+sov-word-order	süt	sov-word-order.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: süt (rank withheld) -> su (su rank withheld)
+sov-word-order	ayşe	sov-word-order.p1	above	N	Proper name: Ayşe (given name)
+sov-word-order	ekmek	sov-word-order.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ekmek (rank withheld) -> kitap (kitap rank withheld)
+sov-word-order	elma	sov-word-order.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: elma (rank withheld) -> balık (balık rank withheld)
+locative-da	arabada	locative-da.1,locative-da.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: araba (NOUN), rank withheld; arabada = araba + locative -da
+locative-da	buluşalım	locative-da.2,locative-da.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: buluşalım (buluş rank withheld) -> gidelim (git rank withheld)
+locative-da	bilet	locative-da.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: bilet (rank withheld) -> para (para rank withheld)
+locative-da	cebimde	locative-da.4	unmatched	B	Contextual lemma and use [I]: cep (NOUN), rank withheld; cebimde = cep + 1sg possessive -im + locative -de, with p>b softening
+locative-da	izmir'de	locative-da.6	unmatched	N	Proper name: İzmir + locative -de (city name)
+locative-da	bekliyorum	locative-da.9	unmatched	B	Contextual lemma and use [I]: bekle (VERB), rank withheld; bekliyorum = bekle + -iyor + 1sg
+locative-da	ankara'da	locative-da.p1	unmatched	N	Proper name: Ankara + locative -da (city name)
+locative-da	üçte	locative-da.p2	unmatched	B	Contextual lemma and use [I]: üç (NUM), rank withheld; üçte = üç + locative -te (clock time)
+locative-da	çorba	locative-da.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: çorba (rank withheld) -> kedi (kedi rank withheld)
+locative-da	mutfakta	locative-da.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: mutfakta (mutfak rank withheld) -> parkta (park rank withheld)
+dative-a	dönüyorum	dative-a.1,dative-a.p3,dative-a.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: dön (VERB), rank withheld; dönüyorum = dön + -üyor + 1sg -um
+dative-a	ece'ye	dative-a.3,dative-a.teaching.contrast.1	unmatched	N	Proper name: Ece + dative -ye (given name)
+dative-a	oturduk	dative-a.4	unmatched	B	Contextual lemma and use [I]: otur (VERB), rank withheld; oturduk = otur + past -du + 1pl -k
+dative-a	yürüyorum	dative-a.5	unmatched	B	Contextual lemma and use [I]: yürü (VERB), rank withheld; yürüyorum = yürü + -yor + 1sg -m
+dative-a	komşuma	dative-a.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: komşuma (komşu rank withheld) -> arkadaşıma (arkadaş rank withheld)
+dative-a	istanbul'a	dative-a.10	unmatched	N	Proper name: İstanbul + dative -a (city name)
+dative-a	parka	dative-a.p1	mixed	B	Contextual lemma and use [I]: park (NOUN), rank withheld; parka = park + dative -a (not the rank-… noun parka "anorak")
+ablative-dan	marketten	ablative-dan.3,ablative-dan.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: marketten (market rank withheld) -> sokaktan (sokak rank withheld)
+ablative-dan	ekmek	ablative-dan.3,ablative-dan.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ekmek (rank withheld) -> geçtim (geç rank withheld), object removed
+ablative-dan	ankara'dan	ablative-dan.4	unmatched	N	Proper name: Ankara + ablative -dan (city name)
+ablative-dan	otobüsten	ablative-dan.5	unmatched	B	Contextual lemma and use [I]: otobüs (NOUN), rank withheld; otobüsten = otobüs + ablative -ten
+ablative-dan	bekliyorum	ablative-dan.6	unmatched	B	Contextual lemma and use [I]: bekle (VERB), rank withheld; bekliyorum = bekle + -iyor + 1sg
+ablative-dan	bahçeden	ablative-dan.7	unmatched	B	Contextual lemma and use [I]: bahçe (NOUN), rank withheld; bahçeden = bahçe + ablative -den
+ablative-dan	pencereden	ablative-dan.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: pencereden (pencere rank withheld) -> kapıdan (kapı rank withheld)
+ablative-dan	izmir'den	ablative-dan.p2	unmatched	N	Proper name: İzmir + ablative -den (city name)
+accusative-specific-object	içtim	accusative-specific-object.3,accusative-specific-object.4,accusative-specific-object.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: iç (VERB), rank withheld; içtim = iç- (içmek, to drink; lexicon lists iç/VERB under rank withheld) + past -ti + 1sg -m
+accusative-specific-object	kapat	accusative-specific-object.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kapat (rank withheld) -> görüyor musun (gör rank withheld); sentence rewritten Kapıyı görüyor musun?
+accusative-specific-object	kediyi	accusative-specific-object.8	unmatched	B	Contextual lemma and use [I]: kedi (NOUN), rank withheld; kediyi = kedi + accusative -yi
+accusative-specific-object	annem	accusative-specific-object.9	mixed	B	Contextual lemma and use [I]: anne (NOUN), rank withheld; annem = anne + 1sg possessive -m, "my mother"
+accusative-specific-object	çorba	accusative-specific-object.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: çorba (rank withheld) -> çay (çay rank withheld)
+accusative-specific-object	telefonumu	accusative-specific-object.10	unmatched	B	Contextual lemma and use [I]: telefon (NOUN), rank withheld; telefonumu = telefon + 1sg possessive -um + accusative -u
+accusative-specific-object	öyküyü	accusative-specific-object.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: öyküyü (öykü rank withheld) -> filmi (film rank withheld)
+accusative-specific-object	bitirdim	accusative-specific-object.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: bitirdim (bitir rank withheld) -> gördüm (gör rank withheld)
+accusative-specific-object	içiyorum	accusative-specific-object.p3	unmatched	B	Contextual lemma and use [I]: iç (VERB), rank withheld; içiyorum = iç- (to drink; lexicon lists iç/VERB under rank withheld) + -iyor + 1sg
+with-ile-la	otobüsle	with-ile-la.1,with-ile-la.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: otobüs (NOUN), rank withheld; otobüsle = otobüs + instrumental -le
+with-ile-la	yürüdüm	with-ile-la.2,with-ile-la.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: yürü (VERB), rank withheld; yürüdüm = yürü + past -dü + 1sg -m
+with-ile-la	trenle	with-ile-la.4	unmatched	B	Contextual lemma and use [I]: tren (NOUN), rank withheld; trenle = tren + instrumental -le
+with-ile-la	kalemle	with-ile-la.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalemle (kalem rank withheld) -> elle (el rank withheld)
+with-ile-la	kaşıkla	with-ile-la.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kaşıkla (kaşık rank withheld) -> telefonla (telefon rank withheld)
+with-ile-la	ece'yle	with-ile-la.7	unmatched	N	Proper name: Ece + instrumental -yle (given name)
+with-ile-la	konuştuk	with-ile-la.7	unmatched	B	Contextual lemma and use [I]: konuş (VERB), rank withheld; konuştuk = konuş + past -tu + 1pl -k
+with-ile-la	buluştum	with-ile-la.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: buluştum (buluş rank withheld) -> gittim (git rank withheld)
+with-ile-la	bisikletle	with-ile-la.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: bisikletle (bisiklet rank withheld) -> gemiyle (gemi rank withheld)
+with-ile-la	bıçakla	with-ile-la.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: bıçakla (bıçak rank withheld) -> babamla (baba rank withheld)
+with-ile-la	kestim	with-ile-la.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kestim (kes rank withheld in band; sentence rewritten for bıçakla) -> geldim (gel rank withheld)
+with-ile-la	metroyla	with-ile-la.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: metroyla (metro rank withheld) -> arabayla (araba rank withheld)
+demonstratives-bu-su-o	benim	demonstratives-bu-su-o.1,demonstratives-bu-su-o.p1,demonstratives-bu-su-o.teaching.examples.1	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+demonstratives-bu-su-o	kalemim	demonstratives-bu-su-o.1,demonstratives-bu-su-o.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalemim (kalem rank withheld) -> çantam (çanta rank withheld)
+demonstratives-bu-su-o	binaya	demonstratives-bu-su-o.2,demonstratives-bu-su-o.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: bina (NOUN), rank withheld; binaya = bina + dative -ya
+demonstratives-bu-su-o	uzaktaki	demonstratives-bu-su-o.3,demonstratives-bu-su-o.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: uzak (ADJ), rank withheld; uzaktaki = uzak + locative -ta + relative -ki, "the one far away"
+demonstratives-bu-su-o	bizim	demonstratives-bu-su-o.10,demonstratives-bu-su-o.3,demonstratives-bu-su-o.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: biz (PRON), rank withheld; bizim = biz + genitive, "our/ours"
+demonstratives-bu-su-o	uzatır	demonstratives-bu-su-o.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: uzatır (uzat not in lexicon) -> verir (ver rank withheld) + aorist -ir
+demonstratives-bu-su-o	burada	demonstratives-bu-su-o.7,demonstratives-bu-su-o.p3	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+demonstratives-bu-su-o	sandalye	demonstratives-bu-su-o.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: sandalye (rank withheld) -> masa (masa rank withheld)
+demonstratives-bu-su-o	orası	demonstratives-bu-su-o.9	mixed	B	Contextual lemma and use [I]: ora (PRON), rank withheld; orası = ora + 3sg possessive -sı, "that place"
+demonstratives-bu-su-o	elimdeki	demonstratives-bu-su-o.p1	unmatched	B	Contextual lemma and use [I]: el (NOUN), rank withheld; elimdeki = el + 1sg possessive -im + locative -de + -ki
+demonstratives-bu-su-o	kalalım	demonstratives-bu-su-o.p3	unmatched	B	Contextual lemma and use [I]: kal (VERB), rank withheld; kalalım = kal + 1pl optative -alım
+apostrophe-proper-nouns	ankara'da	apostrophe-proper-nouns.1,apostrophe-proper-nouns.teaching.examples.1	unmatched	N	Proper name: Ankara + locative -da (city name)
+apostrophe-proper-nouns	ece'ye	apostrophe-proper-nouns.2,apostrophe-proper-nouns.teaching.examples.2	unmatched	N	Proper name: Ece + dative -ye (given name)
+apostrophe-proper-nouns	istanbullu	apostrophe-proper-nouns.3,apostrophe-proper-nouns.teaching.contrast.1	above	T	Teaching target: the rule names İstanbullu as the example of a derivation written together (no apostrophe); it is the blank of item 3
+apostrophe-proper-nouns	izmir'e	apostrophe-proper-nouns.4	unmatched	N	Proper name: İzmir + dative -e (city name)
+apostrophe-proper-nouns	ali'nin	apostrophe-proper-nouns.5	unmatched	N	Proper name: Ali + genitive -nin (given name)
+apostrophe-proper-nouns	türkiye'den	apostrophe-proper-nouns.6	unmatched	N	Proper name: Türkiye + ablative -den (country name)
+apostrophe-proper-nouns	deniz'i	apostrophe-proper-nouns.8	unmatched	N	Proper name: Deniz + accusative -i (given name)
+apostrophe-proper-nouns	türkçe	apostrophe-proper-nouns.9	above	T	Teaching target: Türkçe is a derivation written without an apostrophe (contrast with names + endings); it is the blank of item 9
+apostrophe-proper-nouns	öğreniyorum	apostrophe-proper-nouns.9	unmatched	B	Contextual lemma and use [I]: öğren (VERB), rank withheld; öğreniyorum = öğren + -iyor + 1sg
+apostrophe-proper-nouns	ptt'ye	apostrophe-proper-nouns.10	unmatched	N	Proper name: PTT (abbreviation of the Turkish postal service) + dative -ye; apostrophe after abbreviation is the skill target
+apostrophe-proper-nouns	ayşe'ye	apostrophe-proper-nouns.p1	unmatched	N	Proper name: Ayşe + dative -ye (given name)
+apostrophe-proper-nouns	buluşalım	apostrophe-proper-nouns.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: buluşalım (buluş rank withheld) -> gidelim (git rank withheld)
+apostrophe-proper-nouns	ankaralı	apostrophe-proper-nouns.p3	above	T	Teaching target: probe p3 asks for the derived Ankaralı written together without apostrophe
+want-istemek-infinitive	dinlenmek	want-istemek-infinitive.3,want-istemek-infinitive.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: dinlenmek (dinlen rank withheld) -> kalmak (kal rank withheld)
+want-istemek-infinitive	istiyoruz	want-istemek-infinitive.10,want-istemek-infinitive.3,want-istemek-infinitive.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: iste (VERB), rank withheld; istiyoruz = iste + -iyor + 1pl (the rank-… lemma istiyoruz is a spurious entry)
+want-istemek-infinitive	yüzmek	want-istemek-infinitive.4	unmatched	B	Contextual lemma and use [I]: yüz (VERB), rank withheld; yüzmek = yüz- (to swim) + infinitive -mek; lexicon lists only yüz (NOUN/NUM) rank withheld under this spelling
+want-istemek-infinitive	oturmak	want-istemek-infinitive.6	unmatched	B	Contextual lemma and use [I]: otur (VERB), rank withheld; oturmak = otur + infinitive -mak
+want-istemek-infinitive	istersin	want-istemek-infinitive.8	unmatched	B	Contextual lemma and use [I]: iste (VERB), rank withheld; istersin = iste + aorist -r + 2sg -sin
+want-istemek-infinitive	yürümek	want-istemek-infinitive.p3	above	B	Contextual lemma and use [I]: yürü (VERB), rank withheld; yürümek = yürü + infinitive -mek (lexicon lists the infinitive as a rare noun)
+simple-past-di	elma	simple-past-di.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: elma (rank withheld) -> balık (balık rank withheld)
+simple-past-di	yedim	simple-past-di.5	unmatched	B	Contextual lemma and use [I]: ye (VERB), rank withheld; yedim = ye + past -di + 1sg -m
+simple-past-di	koştuk	simple-past-di.7	unmatched	B	Contextual lemma and use [I]: koş (VERB), rank withheld; koştuk = koş + past -tu + 1pl -k
+simple-past-di	içtiler	simple-past-di.8	unmatched	B	Contextual lemma and use [I]: iç (VERB), rank withheld; içtiler = iç- (to drink; lexicon lists iç/VERB under rank withheld) + past -ti + 3pl -ler
+simple-past-di	içtin	simple-past-di.p2	unmatched	B	Contextual lemma and use [I]: iç (VERB), rank withheld; içtin = iç- (to drink) + past -ti + 2sg -n
+imperative-and-in	göstereyim	imperative-and-in.1,imperative-and-in.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: göster (VERB), rank withheld; göstereyim = göster + optative -eyim
+imperative-and-in	burada	imperative-and-in.3,imperative-and-in.p3,imperative-and-in.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+imperative-and-in	dinlenin	imperative-and-in.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: dinlenin (dinlen rank withheld) -> bekleyin (bekle rank withheld)
+imperative-and-in	girmeyin	imperative-and-in.6	unmatched	B	Contextual lemma and use [I]: gir (VERB), rank withheld; girmeyin = gir + negative -me + polite imperative -yin
+imperative-and-in	ıslak	imperative-and-in.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ıslak (rank withheld) -> dolu (dolu rank withheld); sentence rewritten Girmeyin, oda dolu
+imperative-and-in	yazın	imperative-and-in.8	above	B	Contextual lemma and use [I]: yaz (VERB), rank withheld; yazın = yaz + polite imperative -ın (verb use, not the noun yazın "in summer")
+imperative-and-in	kapat	imperative-and-in.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kapat (rank withheld) -> al (al rank withheld)
+imperative-and-in	üçte	imperative-and-in.10	unmatched	B	Contextual lemma and use [I]: üç (NUM), rank withheld; üçte = üç + locative -te
+coordinating-conjunctions	ece	coordinating-conjunctions.1,coordinating-conjunctions.p1,coordinating-conjunctions.teaching.examples.1	unmatched	N	Proper name: Ece (given name)
+coordinating-conjunctions	yorgunum	coordinating-conjunctions.2,coordinating-conjunctions.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yorgunum (yorgun rank withheld) -> param yok (para rank withheld)
+coordinating-conjunctions	elma	coordinating-conjunctions.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: elma (rank withheld) -> çanta/masa (çanta …, masa …)
+coordinating-conjunctions	armut	coordinating-conjunctions.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: armut (not in lexicon) -> çanta/masa
+coordinating-conjunctions	konuşalım	coordinating-conjunctions.8	unmatched	B	Contextual lemma and use [I]: konuş (VERB), rank withheld; konuşalım = konuş + optative -alım
+coordinating-conjunctions	ali	coordinating-conjunctions.p1	above	N	Proper name: Ali (given name)
+coordinating-conjunctions	ekmek	coordinating-conjunctions.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ekmek (rank withheld) -> kitap (kitap rank withheld)
+coordinating-conjunctions	süt	coordinating-conjunctions.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: süt (rank withheld) -> telefon (telefon rank withheld)
+coordinating-conjunctions	güneşli	coordinating-conjunctions.p3	mixed	B	Contextual lemma and use [I]: güneş (NOUN), rank withheld; güneşli = güneş + transparent derivational -li "with sun"; [I] derivation is regular, the rank-… entry is the derived form itself
+need-lazim-gerek	kalem	need-lazim-gerek.2,need-lazim-gerek.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalem (rank withheld) -> telefon (telefon rank withheld)
+need-lazim-gerek	bize	need-lazim-gerek.4,need-lazim-gerek.p2	mixed	B	Contextual lemma and use [I]: biz (PRON), rank withheld; bize = biz + dative -e, "to us"
+need-lazim-gerek	bilet	need-lazim-gerek.5,need-lazim-gerek.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: bilet (rank withheld) -> çanta (çanta rank withheld)
+need-lazim-gerek	sandalye	need-lazim-gerek.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: sandalye (rank withheld) -> oda (oda rank withheld)
+everyday-vocab	burada	everyday-vocab.6	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+everyday-vocab	kalem	everyday-vocab.9	above	T	Vocabulary-skill topic word: kalem is one of the everyday nouns the skill teaches (item 9 blank "kalem")
+everyday-vocab	benim	everyday-vocab.p2	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+numbers-time	buçuk	numbers-time.1,numbers-time.p2,numbers-time.teaching.examples.1	above	T	Teaching target: buçuk (half past) is a number/time word the skill (numbers and clock time) drills
+numbers-time	ikiyi	numbers-time.2,numbers-time.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: iki (NUM), rank withheld; ikiyi = iki + accusative -yi in the clock phrase
+numbers-time	çeyrek	numbers-time.2,numbers-time.teaching.contrast.1,numbers-time.teaching.examples.2	above	T	Teaching target: çeyrek (quarter) is a number/time word the skill (numbers and clock time) drills
+numbers-time	yirmi	numbers-time.4	above	T	Teaching target: yirmi (twenty) is a number/time word the skill (numbers and clock time) drills
+numbers-time	lira	numbers-time.4,numbers-time.9	above	T	Teaching target: lira is the counted unit in the price numerals this skill drills (blank "yirmi beş")
+numbers-time	liram	numbers-time.5	unmatched	T	Teaching target: lira + 1sg possessive in the price/amount numerals drilled (item 5 "Yüz liram var")
+numbers-time	dokuzda	numbers-time.7	unmatched	T	Teaching target: dokuz (nine) + locative -da, the blank of item 7 is a number/time word the skill (numbers and clock time) drills
+numbers-time	kalem	numbers-time.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalem (rank withheld) -> çanta (çanta rank withheld)
+numbers-time	elli	numbers-time.8	above	T	Teaching target: elli (fifty) is a number/time word the skill (numbers and clock time) drills
+numbers-time	kuruş	numbers-time.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kuruş (rank withheld) -> lira (taught unit)
+numbers-time	biletim	numbers-time.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: biletim (bilet rank withheld) -> çantam (çanta rank withheld)
+numbers-time	altıyı	numbers-time.10	unmatched	B	Contextual lemma and use [I]: altı (NUM), rank withheld; altıyı = altı + accusative -yı in the clock phrase
+numbers-time	kırk	numbers-time.p3	above	T	Teaching target: kırk (forty) is a number/time word the skill (numbers and clock time) drills
+family-vocab	annem	family-vocab.1,family-vocab.teaching.examples.1	mixed	B	Contextual lemma and use [I]: anne (NOUN), rank withheld; annem = anne + 1sg possessive -m, "my mother"
+family-vocab	dayım	family-vocab.3,family-vocab.teaching.contrast.1	above	T	Vocabulary-skill topic word taught by the skill: dayım (maternal uncle)
+family-vocab	teyzem	family-vocab.5,family-vocab.p1	above	T	Vocabulary-skill topic word taught by the skill: teyzem (maternal aunt)
+family-vocab	bize	family-vocab.5	mixed	B	Contextual lemma and use [I]: biz (PRON), rank withheld; bize = biz + dative -e, "to us"
+family-vocab	ablam	family-vocab.7,family-vocab.p3	above	T	Vocabulary-skill topic word taught by the skill: ablam (older sister, named in the rule)
+family-vocab	ağabeyim	family-vocab.8	unmatched	T	Vocabulary-skill topic word taught by the skill: ağabeyim (older brother, named in the rule)
+family-vocab	dedem	family-vocab.9	above	T	Vocabulary-skill topic word taught by the skill: dedem (grandfather)
+family-vocab	benim	family-vocab.p1,family-vocab.p2	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+family-vocab	burada	family-vocab.p3	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+food-drink-vocab	bardak	food-drink-vocab.1,food-drink-vocab.p1,food-drink-vocab.teaching.examples.1	above	T	Vocabulary-skill topic word taught by the skill: bardak (glass, container in "bir bardak su")
+food-drink-vocab	dilim	food-drink-vocab.2,food-drink-vocab.p3,food-drink-vocab.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: dilim (slice, amount word)
+food-drink-vocab	ekmek	food-drink-vocab.2,food-drink-vocab.p3,food-drink-vocab.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: ekmek (bread)
+food-drink-vocab	bardağı	food-drink-vocab.3,food-drink-vocab.teaching.contrast.1	above	T	Vocabulary-skill topic word taught by the skill: çay bardağı (tea glass, container)
+food-drink-vocab	kahvaltıda	food-drink-vocab.4	unmatched	T	Vocabulary-skill topic word taught by the skill: kahvaltı (breakfast) + locative -da, meal word in the food topic
+food-drink-vocab	peynir	food-drink-vocab.4,food-drink-vocab.p2	above	T	Vocabulary-skill topic word taught by the skill: peynir (cheese)
+food-drink-vocab	yumurta	food-drink-vocab.5	above	T	Vocabulary-skill topic word taught by the skill: yumurta (egg)
+food-drink-vocab	şekersiz	food-drink-vocab.6	unmatched	B	Contextual lemma and use [I]: şeker (NOUN), rank withheld; şekersiz = şeker + transparent -siz "without"
+food-drink-vocab	çorba	food-drink-vocab.7	above	T	Vocabulary-skill topic word taught by the skill: çorba (soup)
+food-drink-vocab	yoğurt	food-drink-vocab.8	above	T	Vocabulary-skill topic word taught by the skill: yoğurt
+food-drink-vocab	kilo	food-drink-vocab.9	above	T	Vocabulary-skill topic word taught by the skill: kilo (amount word in "bir kilo elma")
+food-drink-vocab	elma	food-drink-vocab.9	above	T	Vocabulary-skill topic word taught by the skill: elma (apple)
+food-drink-vocab	çaya	food-drink-vocab.10	unmatched	B	Contextual lemma and use [I]: çay (NOUN), rank withheld; çaya = çay + dative -a
+food-drink-vocab	koymuyorum	food-drink-vocab.10	unmatched	B	Contextual lemma and use [I]: koy (VERB), rank withheld; koymuyorum = koy + negative -mu + -yor + 1sg
+food-drink-vocab	süt	food-drink-vocab.p1	above	T	Vocabulary-skill topic word taught by the skill: süt (milk)
+food-drink-vocab	menüde	food-drink-vocab.p2	unmatched	T	Vocabulary-skill topic word taught by the skill: menü + locative -de; the skill teaches menu phrases
+home-vocab	annem	home-vocab.1,home-vocab.teaching.examples.1	mixed	B	Contextual lemma and use [I]: anne (NOUN), rank withheld; annem = anne + 1sg possessive -m, "my mother"
+home-vocab	mutfakta	home-vocab.1,home-vocab.teaching.examples.1	above	T	Vocabulary-skill topic word taught by the skill: mutfakta (in the kitchen, named in the rule)
+home-vocab	havlu	home-vocab.2,home-vocab.teaching.examples.2	unmatched	T	Vocabulary-skill topic word taught by the skill: havlu (towel)
+home-vocab	banyoda	home-vocab.2,home-vocab.p1,home-vocab.teaching.examples.2	unmatched	T	Vocabulary-skill topic word taught by the skill: banyo + locative
+home-vocab	serin	home-vocab.3,home-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: serin (rank withheld) -> büyük (büyük rank withheld)
+home-vocab	pencere	home-vocab.4	above	T	Vocabulary-skill topic word taught by the skill: pencere (window)
+home-vocab	çekmecede	home-vocab.5	unmatched	T	Vocabulary-skill topic word taught by the skill: çekmece + locative (drawer)
+home-vocab	dolap	home-vocab.6	above	T	Vocabulary-skill topic word taught by the skill: dolap (cupboard)
+home-vocab	dolu	home-vocab.6	mixed	B	Contextual lemma and use [I]: dolu (ADJ), rank withheld "full"
+home-vocab	koltuk	home-vocab.7	above	T	Vocabulary-skill topic word taught by the skill: koltuk (armchair)
+home-vocab	rafta	home-vocab.8	unmatched	T	Vocabulary-skill topic word taught by the skill: raf + locative (shelf)
+home-vocab	pencerenin	home-vocab.9	above	T	Vocabulary-skill topic word taught by the skill: pencere + genitive
+home-vocab	buzdolabı	home-vocab.10	above	T	Vocabulary-skill topic word taught by the skill: buzdolabı (refrigerator)
+home-vocab	ayna	home-vocab.p1	above	T	Vocabulary-skill topic word taught by the skill: ayna (mirror)
+home-vocab	oturma	home-vocab.p2	mixed	T	Vocabulary-skill topic word taught by the skill: oturma odası (living room)
+home-vocab	rafa	home-vocab.p3	unmatched	T	Vocabulary-skill topic word taught by the skill: raf + dative
+colors-vocab	gömleği	colors-vocab.1,colors-vocab.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: gömleği (gömlek rank withheld) -> çantayı (çanta rank withheld)
+colors-vocab	seçtim	colors-vocab.1,colors-vocab.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: seçtim (seç rank withheld in band; sentence rewritten with gömleği) -> aldım (al rank withheld)
+colors-vocab	lacivert	colors-vocab.2,colors-vocab.p1,colors-vocab.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: lacivert (navy blue, named in the rule)
+colors-vocab	ceket	colors-vocab.2,colors-vocab.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ceket (rank withheld) -> araba (araba rank withheld)
+colors-vocab	giydi	colors-vocab.2,colors-vocab.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: giydi (giy rank withheld) -> gördü (gör rank withheld)
+colors-vocab	elma	colors-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: elma (rank withheld) -> masa (masa rank withheld)
+colors-vocab	ekşi	colors-vocab.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ekşi (rank withheld) -> büyük (büyük rank withheld)
+colors-vocab	sarı	colors-vocab.6,colors-vocab.p2	above	T	Vocabulary-skill topic word taught by the skill: sarı (yellow)
+colors-vocab	benim	colors-vocab.6	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+colors-vocab	kalem	colors-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kalem (rank withheld) -> kitap (kitap rank withheld)
+colors-vocab	gri	colors-vocab.8	above	T	Vocabulary-skill topic word taught by the skill: gri (gray)
+colors-vocab	pantolon	colors-vocab.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: pantolon (rank withheld) -> tren (tren rank withheld)
+colors-vocab	mor	colors-vocab.9	above	T	Vocabulary-skill topic word taught by the skill: mor (purple)
+colors-vocab	pembe	colors-vocab.10	above	T	Vocabulary-skill topic word taught by the skill: pembe (pink)
+colors-vocab	fincan	colors-vocab.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: fincan (rank withheld) -> telefon (telefon rank withheld)
+colors-vocab	etek	colors-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: etek (rank withheld) -> çanta (çanta rank withheld)
+body-vocab	başım	body-vocab.1,body-vocab.teaching.examples.1	mixed	B	Contextual lemma and use [I]: baş (NOUN), rank withheld; başım = baş + 1sg possessive -ım
+body-vocab	ağrıyor	body-vocab.1,body-vocab.7,body-vocab.teaching.examples.1	above	T	Vocabulary-skill topic word taught by the skill: ağrıyor (hurts; the rule names the pattern body part + ağrıyor)
+body-vocab	ayağım	body-vocab.2,body-vocab.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: ayak (NOUN), rank withheld; ayağım = ayak + 1sg possessive -ım with k>ğ softening
+body-vocab	üşüyor	body-vocab.2,body-vocab.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: üşüyor (üşü rank withheld) -> soğuk (soğuk rank withheld)
+body-vocab	tıkalı	body-vocab.3,body-vocab.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: tıkalı (tıka rank withheld + -lı) -> kırmızı (kırmızı rank withheld)
+body-vocab	ağzım	body-vocab.4	unmatched	B	Contextual lemma and use [I]: ağız (NOUN), rank withheld; ağzım = ağız + 1sg possessive with vowel drop
+body-vocab	kuru	body-vocab.4	mixed	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kuru (ADJ rank withheld) -> temiz (temiz rank withheld)
+body-vocab	gözlerim	body-vocab.6	mixed	B	Contextual lemma and use [I]: göz (NOUN), rank withheld; gözlerim = göz + plural -ler + 1sg -im
+body-vocab	yoruldu	body-vocab.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yoruldu (yorul not in lexicon) -> güzel (güzel rank withheld)
+body-vocab	dişim	body-vocab.7	unmatched	B	Contextual lemma and use [I]: diş (NOUN), rank withheld; dişim = diş + 1sg possessive -im
+body-vocab	çınlıyor	body-vocab.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: çınlıyor (not in lexicon) -> ağrıyor
+body-vocab	boynum	body-vocab.9	unmatched	T	Vocabulary-skill topic word taught by the skill: boyun (neck) + 1sg possessive with vowel drop
+body-vocab	dizim	body-vocab.10	above	T	Vocabulary-skill topic word taught by the skill: dizim = diz (knee) + 1sg possessive; body-part topic word
+body-vocab	karnım	body-vocab.p1	unmatched	B	Contextual lemma and use [I]: karın (NOUN), rank withheld; karnım = karın (belly) + 1sg possessive with vowel drop [I]
+body-vocab	yıkıyorum	body-vocab.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yıkıyorum (yıka rank withheld) -> açıyorum (aç rank withheld)
+clothing-vocab	cekete	clothing-vocab.1,clothing-vocab.teaching.examples.1	unmatched	T	Vocabulary-skill topic word taught by the skill: ceket + dative (jacket)
+clothing-vocab	gömleği	clothing-vocab.2,clothing-vocab.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: gömlek + accusative
+clothing-vocab	deniyorum	clothing-vocab.2,clothing-vocab.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: dene (VERB), rank withheld; deniyorum = dene + -iyor + 1sg (e narrows to i)
+clothing-vocab	kazak	clothing-vocab.3,clothing-vocab.teaching.contrast.1	above	T	Vocabulary-skill topic word taught by the skill: kazak (sweater)
+clothing-vocab	elbiseyi	clothing-vocab.4	unmatched	T	Vocabulary-skill topic word taught by the skill: elbise + accusative (dress)
+clothing-vocab	beğendim	clothing-vocab.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: beğendim (beğen rank withheld) -> aldım (al rank withheld)
+clothing-vocab	etek	clothing-vocab.5,clothing-vocab.p2	above	T	Vocabulary-skill topic word taught by the skill: etek (skirt)
+clothing-vocab	pantolonu	clothing-vocab.6	unmatched	T	Vocabulary-skill topic word taught by the skill: pantolon + accusative
+clothing-vocab	değiştirdim	clothing-vocab.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: değiştirdim (değiştir not in lexicon; causative of değiş) -> aldım (al rank withheld)
+clothing-vocab	çoraplarım	clothing-vocab.7	unmatched	T	Vocabulary-skill topic word taught by the skill: çorap + plural + 1sg possessive (socks)
+clothing-vocab	dar	clothing-vocab.8,clothing-vocab.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: dar (rank withheld) -> yeni (yeni rank withheld)
+clothing-vocab	montumu	clothing-vocab.9	unmatched	T	Vocabulary-skill topic word taught by the skill: mont + 1sg possessive + accusative (coat)
+clothing-vocab	beden	clothing-vocab.10	above	T	Vocabulary-skill topic word taught by the skill: beden (size, named in the rule)
+clothing-vocab	kazağı	clothing-vocab.p1	unmatched	T	Vocabulary-skill topic word taught by the skill: kazak + accusative
+clothing-vocab	deneyebilir	clothing-vocab.p1	unmatched	B	Contextual lemma and use [I]: dene (VERB), rank withheld; deneyebilir = dene + -yebil + aorist -ir
+clothing-vocab	gömlek	clothing-vocab.p3	above	T	Vocabulary-skill topic word taught by the skill: gömlek (shirt)
+weather-vocab	yağıyor	weather-vocab.1,weather-vocab.teaching.examples.1,weather-vocab.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: yağıyor (yağmak, named in the rule)
+weather-vocab	kar	weather-vocab.2,weather-vocab.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: kar (snow)
+weather-vocab	rüzgâr	weather-vocab.3,weather-vocab.p3,weather-vocab.teaching.contrast.1	above	T	Vocabulary-skill topic word taught by the skill: rüzgâr (wind)
+weather-vocab	esiyor	weather-vocab.3,weather-vocab.teaching.contrast.1	above	T	Vocabulary-skill topic word taught by the skill: esiyor (esmek, named in the rule)
+weather-vocab	soğuktu	weather-vocab.5	unmatched	B	Contextual lemma and use [I]: soğuk (ADJ), rank withheld; soğuktu = soğuk + past copula -tu
+weather-vocab	serin	weather-vocab.6	above	T	Vocabulary-skill topic word taught by the skill: serin (cool, weather adjective, blank of item 6)
+weather-vocab	gökyüzü	weather-vocab.7	above	T	Vocabulary-skill topic word taught by the skill: gökyüzü (sky, weather topic noun)
+weather-vocab	bulutlu	weather-vocab.7	above	T	Vocabulary-skill topic word taught by the skill: bulutlu (cloudy, blank of item 7)
+weather-vocab	güneşli	weather-vocab.8	mixed	T	Vocabulary-skill topic word taught by the skill: güneşli (sunny, blank of item 8)
+weather-vocab	sis	weather-vocab.9	above	T	Vocabulary-skill topic word taught by the skill: sis (fog, blank of item 9)
+weather-vocab	karlı	weather-vocab.p1	above	T	Vocabulary-skill topic word taught by the skill: karlı (snowy, probe p1)
+places-town-vocab	eczane	places-town-vocab.1,places-town-vocab.teaching.examples.1	above	T	Vocabulary-skill topic word taught by the skill: eczane (named in the rule)
+places-town-vocab	durak	places-town-vocab.2,places-town-vocab.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: durak (named in the rule)
+places-town-vocab	bakkaldan	places-town-vocab.4	unmatched	T	Vocabulary-skill topic word taught by the skill: bakkal + ablative (neighborhood grocery, in the commonMistake note)
+places-town-vocab	süt	places-town-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: süt (rank withheld) -> su (su rank withheld)
+places-town-vocab	fırın	places-town-vocab.5	above	T	Vocabulary-skill topic word taught by the skill: fırın (bakery)
+places-town-vocab	kütüphane	places-town-vocab.7	above	T	Vocabulary-skill topic word taught by the skill: kütüphane (library)
+places-town-vocab	istasyon	places-town-vocab.9	above	T	Vocabulary-skill topic word taught by the skill: istasyon (station)
+places-town-vocab	postanede	places-town-vocab.10	unmatched	T	Vocabulary-skill topic word taught by the skill: postane + locative (post office)
+places-town-vocab	bekliyorum	places-town-vocab.10	unmatched	B	Contextual lemma and use [I]: bekle (VERB), rank withheld; bekliyorum = bekle + -iyor + 1sg
+places-town-vocab	eczaneden	places-town-vocab.p1	unmatched	T	Vocabulary-skill topic word taught by the skill: eczane + ablative
+places-town-vocab	fırında	places-town-vocab.p2	above	T	Vocabulary-skill topic word taught by the skill: fırın + locative
+places-town-vocab	ekmek	places-town-vocab.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ekmek (rank withheld) -> insan (insan rank withheld)
+places-town-vocab	durağı	places-town-vocab.p3	above	T	Vocabulary-skill topic word taught by the skill: otobüs durağı (bus stop), probe p3
+directions-vocab	dönün	directions-vocab.1,directions-vocab.p1,directions-vocab.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: dön (VERB), rank withheld; dönün = dön + polite imperative -ün
+directions-vocab	eczane	directions-vocab.3,directions-vocab.teaching.contrast.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: eczane (rank withheld) -> kapı (kapı rank withheld)
+directions-vocab	düz	directions-vocab.4,directions-vocab.p3	above	T	Vocabulary-skill topic word taught by the skill: düz (straight, "Düz git" named in the rule)
+directions-vocab	banka	directions-vocab.5	mixed	B	Contextual lemma and use [I]: banka (NOUN), rank withheld "bank" (not bank/NOUN)
+directions-vocab	durak	directions-vocab.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: durak (rank withheld) -> okul (okul rank withheld)
+directions-vocab	buradan	directions-vocab.8	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; buradan = bura + ablative -dan
+directions-vocab	köşeden	directions-vocab.9	unmatched	B	Contextual lemma and use [I]: köşe (NOUN), rank withheld; köşeden = köşe + ablative -den
+jobs-vocab	annem	jobs-vocab.2,jobs-vocab.teaching.examples.2	mixed	B	Contextual lemma and use [I]: anne (NOUN), rank withheld; annem = anne + 1sg possessive -m, "my mother"
+jobs-vocab	şoför	jobs-vocab.2,jobs-vocab.p2,jobs-vocab.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: şoför (driver, named in the rule)
+jobs-vocab	aşçıyım	jobs-vocab.3,jobs-vocab.p1,jobs-vocab.teaching.contrast.1	unmatched	T	Vocabulary-skill topic word taught by the skill: aşçı + 1sg copula (cook, named in the rule)
+jobs-vocab	ablam	jobs-vocab.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ablam (abla rank withheld) -> kız kardeşim (kız 79, kardeş …)
+jobs-vocab	hemşire	jobs-vocab.5	above	T	Vocabulary-skill topic word taught by the skill: hemşire (nurse)
+jobs-vocab	mühendis	jobs-vocab.6	above	T	Vocabulary-skill topic word taught by the skill: mühendis (engineer)
+jobs-vocab	garson	jobs-vocab.7	above	T	Vocabulary-skill topic word taught by the skill: garson (waiter)
+jobs-vocab	çiftçi	jobs-vocab.8	above	T	Vocabulary-skill topic word taught by the skill: çiftçi (farmer)
+jobs-vocab	satıcı	jobs-vocab.9	above	T	Vocabulary-skill topic word taught by the skill: satıcı (seller)
+days-months-seasons	pazartesi	days-months-seasons.1,days-months-seasons.p3,days-months-seasons.teaching.examples.1	above	T	Vocabulary-skill topic word taught by the skill: pazartesi (day, month or season name)
+days-months-seasons	salı	days-months-seasons.2,days-months-seasons.p1,days-months-seasons.teaching.examples.2	above	T	Vocabulary-skill topic word taught by the skill: salı (day, month or season name)
+days-months-seasons	mayıs'ta	days-months-seasons.3,days-months-seasons.teaching.contrast.1	unmatched	T	Vocabulary-skill topic word taught by the skill: Mayıs + locative: the specific date 12 Mayıs'ta is the capitalization rule's own example
+days-months-seasons	çarşamba	days-months-seasons.4	above	T	Vocabulary-skill topic word taught by the skill: çarşamba (day, month or season name)
+days-months-seasons	görüşelim	days-months-seasons.4	unmatched	B	Contextual lemma and use [I]: görüş (VERB), rank withheld; görüşelim = görüş + optative -elim
+days-months-seasons	perşembe	days-months-seasons.5	above	T	Vocabulary-skill topic word taught by the skill: perşembe (day, month or season name)
+days-months-seasons	cuma	days-months-seasons.6	above	T	Vocabulary-skill topic word taught by the skill: cuma (day, month or season name)
+days-months-seasons	cumartesi	days-months-seasons.7	above	T	Vocabulary-skill topic word taught by the skill: cumartesi (day, month or season name)
+days-months-seasons	dinleniyorum	days-months-seasons.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: dinleniyorum (dinlen rank withheld) -> çalışmıyorum (çalış rank withheld)
+days-months-seasons	kışın	days-months-seasons.9	above	T	Vocabulary-skill topic word taught by the skill: kışın (day, month or season name)
+days-months-seasons	yazın	days-months-seasons.10	above	T	Vocabulary-skill topic word taught by the skill: yazın (day, month or season name)
+days-months-seasons	yüzüyoruz	days-months-seasons.10	unmatched	B	Contextual lemma and use [I]: yüz (VERB), rank withheld; yüzüyoruz = yüz- (to swim) + -üyor + 1pl; lexicon lists yüz (NOUN/NUM) rank withheld under this spelling
+days-months-seasons	ilkbaharda	days-months-seasons.p2	above	T	Vocabulary-skill topic word taught by the skill: ilkbaharda (day, month or season name)
+common-adjectives	bulduk	common-adjectives.1,common-adjectives.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: bul (VERB), rank withheld; bulduk = bul + past -du + 1pl -k
+common-adjectives	ayakkabılarım	common-adjectives.8	unmatched	B	Contextual lemma and use [I]: ayakkabı (NOUN), rank withheld; ayakkabılarım = ayakkabı + plural -lar + 1sg -ım
+common-adjectives	burada	common-adjectives.8	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+common-adjectives	tabak	common-adjectives.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: tabak (rank withheld) -> oda (oda rank withheld)
+common-adjectives	masalar	common-adjectives.p1	unmatched	B	Contextual lemma and use [I]: masa (NOUN), rank withheld; masalar = masa + plural -lar
+common-verbs	ali	common-verbs.5	above	N	Proper name: Ali (given name)
+common-verbs	sormak	common-verbs.6	unmatched	B	Contextual lemma and use [I]: sor (VERB), rank withheld; sormak = sor + infinitive -mak
+common-verbs	beni	common-verbs.8	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; beni = ben + accusative -i, "me"
+common-verbs	kelimeyi	common-verbs.9	unmatched	B	Contextual lemma and use [I]: kelime (NOUN), rank withheld; kelimeyi = kelime + accusative -yi
+eight-vowels	elma	eight-vowels.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: elma (rank withheld) -> oda (oda rank withheld)
+eight-vowels	göl	eight-vowels.6,eight-vowels.p1	above	T	Teaching target: sound example word for the skill (göl, ö vs o contrast), the blank or the minimal-pair member of the item/probe
+eight-vowels	bilet	eight-vowels.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: bilet (rank withheld) -> kitap (kitap rank withheld)
+eight-vowels	üzüm	eight-vowels.9	above	T	Teaching target: sound example word for the skill (üzüm, ü example), the blank or the minimal-pair member of the item/probe
+eight-vowels	burada	eight-vowels.10,eight-vowels.p1	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+dotless-i	ip	dotless-i.2,dotless-i.teaching.examples.2	above	T	Teaching target: sound example word for the skill (ip, i vs ı contrast), the blank or the minimal-pair member of the item/probe
+dotless-i	koptu	dotless-i.2,dotless-i.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: koptu (kop not in lexicon) -> burada (bura rank withheld)
+dotless-i	kir	dotless-i.3,dotless-i.p2,dotless-i.teaching.contrast.1	above	T	Teaching target: sound example word for the skill (kir/kır contrast), the blank or the minimal-pair member of the item/probe
+dotless-i	kış	dotless-i.7	above	T	Teaching target: sound example word for the skill (kış, dotless ı example), the blank or the minimal-pair member of the item/probe
+dotless-i	kursu	dotless-i.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kursu (kurs not in lexicon) -> dersi (ders, in band)
+dotless-i	buradayız	dotless-i.10	unmatched	B	Contextual lemma and use [I]: bura (PRON), rank withheld; buradayız = bura + locative -da + 1pl copula -yız
+front-rounded-vowels	gölü	front-rounded-vowels.1,front-rounded-vowels.teaching.examples.1	above	T	Teaching target: sound example word for the skill (göl, named in the rule), the blank or the minimal-pair member of the item/probe
+front-rounded-vowels	kokladım	front-rounded-vowels.2,front-rounded-vowels.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kokladım (kokla not in lexicon) -> gördüm (gör rank withheld)
+front-rounded-vowels	gol	front-rounded-vowels.3,front-rounded-vowels.teaching.contrast.1	above	T	Teaching target: sound example word for the skill (gol/göl contrast), the blank or the minimal-pair member of the item/probe
+front-rounded-vowels	süt	front-rounded-vowels.7	above	T	Teaching target: sound example word for the skill (süt, ü example), the blank or the minimal-pair member of the item/probe
+front-rounded-vowels	taze	front-rounded-vowels.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: taze (rank withheld) -> soğuk (soğuk rank withheld)
+front-rounded-vowels	gözlük	front-rounded-vowels.10	above	T	Teaching target: sound example word for the skill (gözlük, ö example), the blank or the minimal-pair member of the item/probe
+front-rounded-vowels	göl	front-rounded-vowels.p1	above	T	Teaching target: sound example word for the skill (göl, named in the rule), the blank or the minimal-pair member of the item/probe
+front-rounded-vowels	kül	front-rounded-vowels.p2	above	T	Teaching target: sound example word for the skill (kül/kul contrast), the blank or the minimal-pair member of the item/probe
+front-rounded-vowels	soğudu	front-rounded-vowels.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: soğudu (soğu not in lexicon) -> soğuk (soğuk rank withheld)
+front-rounded-vowels	kokuyor	front-rounded-vowels.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kokuyor (kok rank withheld) -> çok güzel (çok 17, güzel 64)
+soft-g	yağ	soft-g.2,soft-g.teaching.examples.2	above	T	Teaching target: sound example word for the skill (yağ, ğ example), the blank or the minimal-pair member of the item/probe
+soft-g	ekleyin	soft-g.2,soft-g.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ekleyin (ekle rank withheld) -> alalım (al rank withheld)
+soft-g	ağacı	soft-g.6	mixed	B	Contextual lemma and use [I]: ağaç (NOUN), rank withheld; ağacı = ağaç + accusative -ı
+soft-g	suladım	soft-g.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: suladım (sula not in lexicon) -> buldum (bul rank withheld)
+soft-g	bulduk	soft-g.7	unmatched	B	Contextual lemma and use [I]: bul (VERB), rank withheld; bulduk = bul + past -du + 1pl
+soft-g	yoğurt	soft-g.8,soft-g.p2	above	T	Teaching target: sound example word for the skill (yoğurt, ğ example), the blank or the minimal-pair member of the item/probe
+soft-g	hazır	soft-g.9	mixed	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld "ready"
+soft-g	yedim	soft-g.p2	unmatched	B	Contextual lemma and use [I]: ye (VERB), rank withheld; yedim = ye + past -di + 1sg
+c-c-s-letters	çam	c-c-s-letters.2,c-c-s-letters.p1,c-c-s-letters.teaching.examples.2	above	T	Teaching target: sound example word for the skill (çam, ç example), the blank or the minimal-pair member of the item/probe
+c-c-s-letters	ağacı	c-c-s-letters.2,c-c-s-letters.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ağaç (NOUN), rank withheld; ağacı = ağaç + 3sg possessive -ı (çam ağacı)
+c-c-s-letters	şapka	c-c-s-letters.3,c-c-s-letters.p3,c-c-s-letters.teaching.contrast.1	above	T	Teaching target: sound example word for the skill (şapka, ş example), the blank or the minimal-pair member of the item/probe
+c-c-s-letters	ceket	c-c-s-letters.4	above	T	Teaching target: sound example word for the skill (ceket, c example), the blank or the minimal-pair member of the item/probe
+c-c-s-letters	çorap	c-c-s-letters.5	above	T	Teaching target: sound example word for the skill (çorap, ç example), the blank or the minimal-pair member of the item/probe
+c-c-s-letters	giydim	c-c-s-letters.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: giydim (giy rank withheld) -> aldım (al rank withheld)
+c-c-s-letters	jilet	c-c-s-letters.6	above	T	Teaching target: sound example word for the skill (jilet, j example named in the rule), the blank or the minimal-pair member of the item/probe
+c-c-s-letters	keskin	c-c-s-letters.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: keskin (rank withheld) -> yeni (yeni rank withheld)
+c-c-s-letters	kokuyor	c-c-s-letters.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kokuyor (kok rank withheld) -> çok güzel
+c-c-s-letters	burada	c-c-s-letters.p1	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+word-stress-and-exceptions	ucuz	word-stress-and-exceptions.1,word-stress-and-exceptions.teaching.examples.1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: ucuz (rank withheld) -> büyük (büyük rank withheld)
+word-stress-and-exceptions	evlerimiz	word-stress-and-exceptions.2,word-stress-and-exceptions.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: ev (NOUN), rank withheld; evlerimiz = ev + plural -ler + 1pl possessive -imiz
+word-stress-and-exceptions	burada	word-stress-and-exceptions.2,word-stress-and-exceptions.teaching.examples.2	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+word-stress-and-exceptions	ankara	word-stress-and-exceptions.3,word-stress-and-exceptions.p3,word-stress-and-exceptions.teaching.contrast.1	above	N	Proper name: Ankara (city name; item shows its place-name stress)
+word-stress-and-exceptions	odalarımız	word-stress-and-exceptions.6	unmatched	B	Contextual lemma and use [I]: oda (NOUN), rank withheld; odalarımız = oda + plural + 1pl possessive
+word-stress-and-exceptions	masalar	word-stress-and-exceptions.7	unmatched	B	Contextual lemma and use [I]: masa (NOUN), rank withheld; masalar = masa + plural -lar
+word-stress-and-exceptions	dolu	word-stress-and-exceptions.7	mixed	B	Contextual lemma and use [I]: dolu (ADJ), rank withheld "full"
+word-stress-and-exceptions	kedilerimiz	word-stress-and-exceptions.8	unmatched	B	Contextual lemma and use [I]: kedi (NOUN), rank withheld; kedilerimiz = kedi + plural + 1pl possessive
+word-stress-and-exceptions	müsait	word-stress-and-exceptions.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: müsait (rank withheld) -> işim var (iş rank withheld)
+spoken-turkish-reductions	şimdi	spoken-turkish-reductions.2,spoken-turkish-reductions.8,spoken-turkish-reductions.teaching.examples.2	mixed	B	Contextual lemma and use [I]: şimdi (ADV), rank withheld "now"
+spoken-turkish-reductions	beni	spoken-turkish-reductions.6	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; beni = ben + accusative -i, "me"
+spoken-turkish-reductions	yiyor	spoken-turkish-reductions.9	unmatched	B	Contextual lemma and use [I]: ye (VERB), rank withheld; yiyor = ye + -iyor (ye>yi before -yor)
+spoken-turkish-reductions	alayım	spoken-turkish-reductions.10	unmatched	B	Contextual lemma and use [I]: al (VERB), rank withheld; alayım = al + optative -ayım
+alphabet-and-spelling-aloud	harf	alphabet-and-spelling-aloud.1,alphabet-and-spelling-aloud.teaching.examples.1	above	T	Teaching target: harf (letter), the topic noun of spelling aloud, the letter/spelling vocabulary of the skill (blank or probe answer)
+alphabet-and-spelling-aloud	harfinin	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.teaching.examples.2	above	T	Teaching target: harf + genitive/possessive in "B harfinin adı", the letter/spelling vocabulary of the skill (blank or probe answer)
+alphabet-and-spelling-aloud	adı	alphabet-and-spelling-aloud.2,alphabet-and-spelling-aloud.teaching.examples.2	mixed	B	Contextual lemma and use [I]: ad (NOUN), rank withheld; adı = ad + 3sg possessive -ı, "his/her name"
+alphabet-and-spelling-aloud	ce	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.teaching.contrast.1	unmatched	T	Teaching target: ce (letter name), the letter/spelling vocabulary of the skill (blank or probe answer)
+alphabet-and-spelling-aloud	ile	alphabet-and-spelling-aloud.3,alphabet-and-spelling-aloud.5,alphabet-and-spelling-aloud.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: ile (CONJ), rank withheld "with"
+alphabet-and-spelling-aloud	çe	alphabet-and-spelling-aloud.4,alphabet-and-spelling-aloud.p2	unmatched	T	Teaching target: çe (letter name), the letter/spelling vocabulary of the skill (blank or probe answer)
+alphabet-and-spelling-aloud	şe	alphabet-and-spelling-aloud.6	unmatched	T	Teaching target: şe (letter name), the letter/spelling vocabulary of the skill (blank or probe answer)
+alphabet-and-spelling-aloud	koyun	alphabet-and-spelling-aloud.7	mixed	B	Contextual lemma and use [I]: koy (VERB), rank withheld; koyun = koy + polite imperative -un (verb "put"), not the noun koyun "sheep"
+alphabet-and-spelling-aloud	adreste	alphabet-and-spelling-aloud.8,alphabet-and-spelling-aloud.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: adreste (adres rank withheld) -> burada (bura rank withheld)
+alphabet-and-spelling-aloud	çizgi	alphabet-and-spelling-aloud.8	above	T	Teaching target: alt çizgi (underscore), the blank of item 8, the letter/spelling vocabulary of the skill (blank or probe answer)
+alphabet-and-spelling-aloud	burada	alphabet-and-spelling-aloud.9	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+alphabet-and-spelling-aloud	harfle	alphabet-and-spelling-aloud.10	unmatched	T	Teaching target: harf + instrumental -le in "Büyük harfle başlıyor", the letter/spelling vocabulary of the skill (blank or probe answer)
+question-intonation	ali	question-intonation.1,question-intonation.teaching.examples.1,question-intonation.teaching.examples.2	above	N	Proper name: Ali (given name)
+question-intonation	içtin	question-intonation.4,question-intonation.5	unmatched	B	Contextual lemma and use [I]: iç (VERB), rank withheld; içtin = iç- (to drink) + past -ti + 2sg -n; lexicon lists iç/VERB under rank withheld
+question-intonation	gidiyorsun	question-intonation.7	unmatched	B	Contextual lemma and use [I]: git (VERB), rank withheld; gidiyorsun = git + -iyor + 2sg
+question-intonation	bakıyorsun	question-intonation.9	unmatched	B	Contextual lemma and use [I]: bak (VERB), rank withheld; bakıyorsun = bak + -ıyor + 2sg
+question-intonation	yazdın	question-intonation.10	unmatched	B	Contextual lemma and use [I]: yaz (VERB), rank withheld; yazdın = yaz + past -dı + 2sg -n
+question-intonation	ece	question-intonation.p1	unmatched	N	Proper name: Ece (given name)
+introducing-yourself	zeynep	introducing-yourself.1,introducing-yourself.teaching.examples.1	above	N	Proper name: Zeynep (given name)
+introducing-yourself	ankaralıyım	introducing-yourself.2,introducing-yourself.teaching.examples.2	unmatched	T	Teaching target: origin with -lı + 1sg copula (Ankara + -lı + -yım), named in the rule
+introducing-yourself	anda	introducing-yourself.3,introducing-yourself.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: an (NOUN), rank withheld; anda = an + locative -da, in "şu anda" (right now)
+introducing-yourself	izmir'de	introducing-yourself.3,introducing-yourself.teaching.contrast.1	unmatched	N	Proper name: İzmir + locative -de (city name)
+introducing-yourself	öğrenciyim	introducing-yourself.4	unmatched	B	Contextual lemma and use [I]: öğrenci (NOUN), rank withheld; öğrenciyim = öğrenci + 1sg copula
+introducing-yourself	yirmi	introducing-yourself.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yirmi (rank withheld) -> on (on rank withheld)
+introducing-yourself	yaşındayım	introducing-yourself.5	unmatched	B	Contextual lemma and use [I]: yaş (NOUN), rank withheld; yaşındayım = yaş + 3sg possessive -ı + locative -nda + 1sg copula -yım
+introducing-yourself	memnun	introducing-yourself.6	mixed	B	Contextual lemma and use [I]: memnun (ADJ), rank withheld "pleased" (Memnun oldum)
+introducing-yourself	elif	introducing-yourself.6	above	N	Proper name: Elif (given name)
+introducing-yourself	adınız	introducing-yourself.7	unmatched	B	Contextual lemma and use [I]: ad (NOUN), rank withheld; adınız = ad + 2pl possessive -ınız
+introducing-yourself	benim	introducing-yourself.8	mixed	B	Contextual lemma and use [I]: ben (PRON), rank withheld; benim = ben + genitive -im, "my/mine"
+introducing-yourself	soyadım	introducing-yourself.8	unmatched	T	Teaching target: soyadım (my surname) in the self-introduction pattern, blank of item 8
+introducing-yourself	yılmaz	introducing-yourself.8	above	N	Proper name: Yılmaz (surname)
+introducing-yourself	antalyalıyım	introducing-yourself.9	unmatched	T	Teaching target: origin with -lı + 1sg copula (Antalya + -lı + -yım), blank of item 9
+introducing-yourself	nerelisiniz	introducing-yourself.10	unmatched	B	Contextual lemma and use [I]: nere (PRON), rank withheld; nerelisiniz = nere + -li + 2pl copula -siniz
+introducing-yourself	eren	introducing-yourself.p1	unmatched	N	Proper name: Eren (given name)
+introducing-yourself	bursalıyım	introducing-yourself.p2	unmatched	T	Teaching target: origin with -lı + 1sg copula (Bursa + -lı + -yım), probe p2
+introducing-yourself	ankara'da	introducing-yourself.p3	unmatched	N	Proper name: Ankara + locative -da (city name)
+likes-and-dislikes	sevmem	likes-and-dislikes.2,likes-and-dislikes.p1,likes-and-dislikes.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: sev (VERB), rank withheld; sevmem = sev + negative aorist -mem
+likes-and-dislikes	yüzmeyi	likes-and-dislikes.3,likes-and-dislikes.p2,likes-and-dislikes.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: yüz (VERB), rank withheld; yüzmeyi = yüz- (to swim) + -me + accusative -yi; lexicon lists yüz (NOUN/NUM) rank withheld
+likes-and-dislikes	sevmiyor	likes-and-dislikes.6	unmatched	B	Contextual lemma and use [I]: sev (VERB), rank withheld; sevmiyor = sev + negative -mi + -yor
+likes-and-dislikes	seversin	likes-and-dislikes.8	unmatched	B	Contextual lemma and use [I]: sev (VERB), rank withheld; seversin = sev + aorist -er + 2sg -sin
+likes-and-dislikes	yürümeyi	likes-and-dislikes.9	unmatched	B	Contextual lemma and use [I]: yürü (VERB), rank withheld; yürümeyi = yürü + -me + accusative -yi
+likes-and-dislikes	severiz	likes-and-dislikes.9	unmatched	B	Contextual lemma and use [I]: sev (VERB), rank withheld; severiz = sev + aorist -er + 1pl -iz
+likes-and-dislikes	sevmedim	likes-and-dislikes.10	unmatched	B	Contextual lemma and use [I]: sev (VERB), rank withheld; sevmedim = sev + negative -me + past -di + 1sg
+likes-and-dislikes	çikolatayı	likes-and-dislikes.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: çikolatayı (çikolata rank withheld) -> balığı (balık rank withheld)
+everyday-transactions	bozuk	everyday-transactions.4	above	T	Teaching target: bozuk para (small change) is a shop phrase taught in item 4
+everyday-transactions	paranız	everyday-transactions.4	unmatched	B	Contextual lemma and use [I]: para (NOUN), rank withheld; paranız = para + 2pl possessive -nız
+everyday-transactions	kartla	everyday-transactions.5,everyday-transactions.p3	unmatched	B	Contextual lemma and use [I]: kart (NOUN), rank withheld; kartla = kart + instrumental -la
+everyday-transactions	ödeyebilir	everyday-transactions.5	unmatched	T	Teaching target: ödeyebilir miyim, the blank of item 5 (may I pay)
+everyday-transactions	poşet	everyday-transactions.6	unmatched	T	Teaching target: poşet (bag at the till), blank of item 6
+everyday-transactions	fiş	everyday-transactions.7	above	T	Teaching target: fiş (receipt), blank of item 7
+everyday-transactions	kilo	everyday-transactions.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kilo (rank withheld) -> çay (çay rank withheld); sentence rewritten Bir çay lütfen
+everyday-transactions	domates	everyday-transactions.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: domates (rank withheld) -> çay (çay rank withheld)
+everyday-transactions	nakit	everyday-transactions.10	above	T	Teaching target: nakit (cash), blank of item 10
+everyday-transactions	ödüyorum	everyday-transactions.10	unmatched	T	Teaching target: ödemek (to pay) is the core verb of the skill (items 5, 10, probe p3)
+everyday-transactions	ödedim	everyday-transactions.p3	unmatched	T	Teaching target: ödemek (to pay), probe p3 "Kartla ödedim"
+simple-online-posts	parka	simple-online-posts.1,simple-online-posts.teaching.examples.1	mixed	B	Contextual lemma and use [I]: park (NOUN), rank withheld; parka = park + dative -a
+simple-online-posts	formda	simple-online-posts.3,simple-online-posts.teaching.contrast.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: formda (form rank withheld) -> burada (bura rank withheld)
+simple-online-posts	soyad	simple-online-posts.3,simple-online-posts.teaching.contrast.1	above	T	Teaching target: soyad, named in the rule as a form label (blank of item 3)
+simple-online-posts	paylaştım	simple-online-posts.4	unmatched	T	Teaching target: paylaştım (I shared), the finished-action verb of item 4 blank
+simple-online-posts	beğendim	simple-online-posts.5	unmatched	T	Teaching target: beğendim (I liked), the reaction verb of item 5 blank
+simple-online-posts	tarihi	simple-online-posts.6,simple-online-posts.p3	mixed	B	Contextual lemma and use [I]: tarih (NOUN), rank withheld; tarihi = tarih + 3sg possessive -i (doğum tarihi, date of birth)
+simple-online-posts	yoruma	simple-online-posts.7	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yoruma (yorum rank withheld) -> mesaja (mesaj rank withheld)
+simple-online-posts	teşekkürler	simple-online-posts.7	unmatched	T	Teaching target: teşekkürler, blank of item 7
+simple-online-posts	eğlendik	simple-online-posts.8	unmatched	T	Teaching target: eğlendik (we had fun), reaction verb and blank of item 8
+simple-online-posts	adınızı	simple-online-posts.9	unmatched	B	Contextual lemma and use [I]: ad (NOUN), rank withheld; adınızı = ad + 2pl possessive -ınız + accusative -ı
+simple-online-posts	yazın	simple-online-posts.9,simple-online-posts.p1	above	B	Contextual lemma and use [I]: yaz (VERB), rank withheld; yazın = yaz + polite imperative -ın (verb, not noun yazın)
+simple-online-posts	soyadınızı	simple-online-posts.p1	unmatched	T	Teaching target: soyad + possessive + accusative in the form instruction (probe p1)
+simple-online-posts	gezi	simple-online-posts.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: gezi (rank withheld) -> gün (gün rank withheld)
+relaying-simple-information	bilet	relaying-simple-information.2,relaying-simple-information.p2,relaying-simple-information.teaching.examples.2	above	T	Teaching target: bilet on lira is the rule's own example phrase (item 2)
+relaying-simple-information	lira	relaying-simple-information.2,relaying-simple-information.p2,relaying-simple-information.teaching.examples.2	above	T	Teaching target: lira in the rule's example "bilet on lira" (item 2 blank "on lira")
+relaying-simple-information	ikinci	relaying-simple-information.3,relaying-simple-information.teaching.contrast.1	mixed	T	Teaching target: ordinal ikinci (second) in "ikinci katta", the blank of item 3 (iki rank withheld + -nci)
+relaying-simple-information	adı	relaying-simple-information.6	mixed	B	Contextual lemma and use [I]: ad (NOUN), rank withheld; adı = ad + 3sg possessive -ı, "his/her name"
+relaying-simple-information	ece	relaying-simple-information.6	unmatched	N	Proper name: Ece (given name)
+relaying-simple-information	sekizde	relaying-simple-information.8	unmatched	B	Contextual lemma and use [I]: sekiz (NUM), rank withheld; sekizde = sekiz + locative -de
+relaying-simple-information	kafe	relaying-simple-information.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kafe (rank withheld) -> okul (okul rank withheld)
+relaying-simple-information	giriş	relaying-simple-information.10	mixed	T	Teaching target: giriş (admission/entrance), part of the blank "Giriş ücretsiz" in item 10
+relaying-simple-information	ücretsiz	relaying-simple-information.10	above	T	Teaching target: ücretsiz (free of charge), part of the blank "Giriş ücretsiz" in item 10
+relaying-simple-information	yirmi	relaying-simple-information.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: yirmi (rank withheld) -> beş (beş rank withheld)
+relaying-simple-information	kütüphanede	relaying-simple-information.p3	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: kütüphanede (kütüphane rank withheld) -> okulda (okul rank withheld)
+greetings-politeness	nasılsınız	greetings-politeness.1,greetings-politeness.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: nasıl (ADV), rank withheld; nasılsınız = nasıl + 2pl copula -sınız
+greetings-politeness	buyurun	greetings-politeness.2,greetings-politeness.teaching.examples.2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: buyurun (buyur rank withheld) -> oturun (otur rank withheld)
+greetings-politeness	bulduk	greetings-politeness.3,greetings-politeness.p1,greetings-politeness.teaching.contrast.1	unmatched	T	Teaching target: hoş bulduk is named in the rule as the answer to hoş geldiniz (item 3 blank)
+greetings-politeness	teşekkürler	greetings-politeness.3,greetings-politeness.p1,greetings-politeness.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: teşekkür (NOUN), rank withheld; teşekkürler = teşekkür + plural -ler, the thanks formula
+greetings-politeness	afiyet	greetings-politeness.4,greetings-politeness.p2	above	T	Teaching target: afiyet olsun is named in the rule (item 4 blank)
+greetings-politeness	usta	greetings-politeness.5	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: usta (rank withheld) -> baba (baba rank withheld)
+greetings-politeness	naziksiniz	greetings-politeness.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: naziksiniz (nazik rank withheld) -> iyisiniz (iyi rank withheld)
+greetings-politeness	rica	greetings-politeness.7,greetings-politeness.p3	above	T	Teaching target: rica ederim, the blank of item 7
+greetings-politeness	durak	greetings-politeness.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: durak (rank withheld) -> okul (okul rank withheld)
+greetings-politeness	nasılsın	greetings-politeness.9	unmatched	B	Contextual lemma and use [I]: nasıl (ADV), rank withheld; nasılsın = nasıl + 2sg copula -sın
+greetings-politeness	sizi	greetings-politeness.10	mixed	B	Contextual lemma and use [I]: siz (PRON), rank withheld; sizi = siz + accusative -i, "you"
+sen-vs-siz	nasılsın	sen-vs-siz.1,sen-vs-siz.teaching.examples.1	unmatched	B	Contextual lemma and use [I]: nasıl (ADV), rank withheld; nasılsın = nasıl + 2sg copula -sın
+sen-vs-siz	ece	sen-vs-siz.1,sen-vs-siz.teaching.examples.1	unmatched	N	Proper name: Ece (given name)
+sen-vs-siz	nasılsınız	sen-vs-siz.2,sen-vs-siz.p1,sen-vs-siz.teaching.examples.2	unmatched	B	Contextual lemma and use [I]: nasıl (ADV), rank withheld; nasılsınız = nasıl + 2pl copula -sınız
+sen-vs-siz	ayşe	sen-vs-siz.2,sen-vs-siz.teaching.examples.2	above	N	Proper name: Ayşe (given name)
+sen-vs-siz	hazır	sen-vs-siz.3,sen-vs-siz.p2,sen-vs-siz.teaching.contrast.1	mixed	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld "ready"
+sen-vs-siz	adın	sen-vs-siz.8	mixed	B	Contextual lemma and use [I]: ad (NOUN), rank withheld; adın = ad + 2sg possessive -ın, "your name"
+sen-vs-siz	adınız	sen-vs-siz.9	unmatched	B	Contextual lemma and use [I]: ad (NOUN), rank withheld; adınız = ad + 2pl possessive -ınız
+sen-vs-siz	hocam	sen-vs-siz.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: hocam (hoca rank withheld) -> efendim (efendi rank withheld)
+sen-vs-siz	oturuyorsunuz	sen-vs-siz.p3	unmatched	B	Contextual lemma and use [I]: otur (VERB), rank withheld; oturuyorsunuz = otur + -uyor + 2pl -sunuz
+hanim-bey-titles	ayşe	hanim-bey-titles.1,hanim-bey-titles.p1,hanim-bey-titles.teaching.examples.1	above	N	Proper name: Ayşe (given name)
+hanim-bey-titles	burada	hanim-bey-titles.1,hanim-bey-titles.teaching.examples.1	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+hanim-bey-titles	teşekkürler	hanim-bey-titles.3,hanim-bey-titles.teaching.contrast.1	unmatched	B	Contextual lemma and use [I]: teşekkür (NOUN), rank withheld; teşekkürler = teşekkür + plural -ler
+hanim-bey-titles	elif	hanim-bey-titles.3,hanim-bey-titles.teaching.contrast.1	above	N	Proper name: Elif (given name)
+hanim-bey-titles	ahmet	hanim-bey-titles.4	above	N	Proper name: Ahmet (given name)
+hanim-bey-titles	müsait	hanim-bey-titles.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: müsait (rank withheld) -> burada (bura rank withheld)
+hanim-bey-titles	buyurun	hanim-bey-titles.5	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): Incidental word above cutoff; sentence rewritten: buyurun (buyur rank withheld) -> hoş geldiniz (hoş …, gel 23)
+hanim-bey-titles	zeynep	hanim-bey-titles.5	above	N	Proper name: Zeynep (given name)
+hanim-bey-titles	mehmet	hanim-bey-titles.6	above	N	Proper name: Mehmet (given name)
+hanim-bey-titles	sizi	hanim-bey-titles.6,hanim-bey-titles.p2	mixed	B	Contextual lemma and use [I]: siz (PRON), rank withheld; sizi = siz + accusative -i, "you"
+hanim-bey-titles	selin	hanim-bey-titles.7	unmatched	N	Proper name: Selin (given name)
+hanim-bey-titles	hasan	hanim-bey-titles.8	above	N	Proper name: Hasan (given name)
+hanim-bey-titles	nasılsınız	hanim-bey-titles.9	unmatched	B	Contextual lemma and use [I]: nasıl (ADV), rank withheld; nasılsınız = nasıl + 2pl copula -sınız
+hanim-bey-titles	derya	hanim-bey-titles.9	above	N	Proper name: Derya (given name)
+hanim-bey-titles	murat	hanim-bey-titles.10	above	N	Proper name: Murat (given name)
+hanim-bey-titles	ali	hanim-bey-titles.p2	above	N	Proper name: Ali (given name)
+hanim-bey-titles	ece	hanim-bey-titles.p3	unmatched	N	Proper name: Ece (given name)
+hanim-bey-titles	ile	hanim-bey-titles.p3	mixed	B	Contextual lemma and use [I]: ile (CONJ), rank withheld "with"
+typing-turkish-letters	izmir	typing-turkish-letters.1,typing-turkish-letters.teaching.examples.1	above	N	Proper name: İzmir (city name)
+typing-turkish-letters	ısparta	typing-turkish-letters.2,typing-turkish-letters.teaching.examples.2	unmatched	N	Proper name: Isparta (city name)
+typing-turkish-letters	şimdi	typing-turkish-letters.4	mixed	B	Contextual lemma and use [I]: şimdi (ADV), rank withheld "now"
+typing-turkish-letters	ödev	typing-turkish-letters.5	above	T	Teaching target: ödev is the example word for typing ö (blank of item 5)
+typing-turkish-letters	hazır	typing-turkish-letters.5	mixed	B	Contextual lemma and use [I]: hazır (ADJ), rank withheld "ready"
+typing-turkish-letters	kayıp	typing-turkish-letters.8	mixed	B	Contextual lemma and use [I]: kayıp (ADJ/NOUN), rank withheld "missing" (lexicon maps kayıp/ADJ to rank withheld)
+typing-turkish-letters	burada	typing-turkish-letters.9	mixed	B	Contextual lemma and use [I]: bura (PRON), rank withheld; burada = bura + locative -da, "here"
+typing-turkish-letters	görüşürüz	typing-turkish-letters.10,typing-turkish-letters.p3	unmatched	B	Contextual lemma and use [I]: görüş (VERB), rank withheld; görüşürüz = görüş + aorist -ür + 1pl -üz
+typing-turkish-letters	ece	typing-turkish-letters.10	unmatched	N	Proper name: Ece (given name)
+typing-turkish-letters	izmir'e	typing-turkish-letters.p1	unmatched	N	Proper name: İzmir + dative -e (city name)
+future-acak	ece	future-acak.2,future-acak.p3,future-acak.teaching.examples.2	unmatched	N	Ece: personal name
+future-acak	arayacak	future-acak.2,future-acak.teaching.examples.2	unmatched	B	Lemma ara (VERB 'call/search', headword ara rank withheld) + -yacak future [I]
+future-acak	yiyeceksin	future-acak.4	unmatched	B	Lemma ye (VERB 'eat', rank withheld stem ye-/yi-) + -yecek future + -sin 2sg [I]
+future-acak	okuyacağım	future-acak.6	unmatched	B	Lemma oku (VERB, rank withheld) + -yacak future + -ım 1sg
+future-acak	annem	future-acak.8	mixed	B	Lemma anne (NOUN, rank withheld) + -m 1sg possessive; the ADJ 'annem' reading does not fit [I]
+future-acak	döneceksiniz	future-acak.9	unmatched	B	Lemma dön (VERB, rank withheld) + -ecek future + -siniz 2pl
+future-acak	buluşacağız	future-acak.10	unmatched	B	Lemma buluş (VERB, rank withheld) + -acak future + -ız 1pl
+future-acak	konuşacağız	future-acak.p2	unmatched	B	Lemma konuş (VERB, rank withheld) + -acak future + -ız 1pl
+aorist-ir-ar	içerim	aorist-ir-ar.1,aorist-ir-ar.teaching.examples.1	unmatched	B	Lemma iç (VERB 'drink'; headword iç rank withheld) + -er aorist + -im 1sg [I]
+aorist-ir-ar	içmem	aorist-ir-ar.6	unmatched	B	Lemma iç (VERB 'drink', headword rank withheld) + -me negative + -m 1sg (aorist negative) [I]
+aorist-ir-ar	kalmayız	aorist-ir-ar.7	unmatched	B	Lemma kal (VERB, rank withheld) + -ma negative + -yız 1pl (aorist negative)
+aorist-ir-ar	ece	aorist-ir-ar.8	unmatched	N	Ece: personal name
+aorist-ir-ar	yemem	aorist-ir-ar.p1	unmatched	B	Lemma ye (VERB, rank withheld) + -me negative + -m 1sg (aorist negative) [I]
+aorist-ir-ar	yürürüz	aorist-ir-ar.p3	unmatched	B	Lemma yürü (VERB, rank withheld) + -r aorist + -üz 1pl
+ability-abil	türkçe	ability-abil.1,ability-abil.teaching.examples.1	above	N	Türkçe: name of the language, capitalised proper noun in context [I]
+ability-abil	okuyabiliyorum	ability-abil.1,ability-abil.teaching.examples.1	unmatched	B	Lemma oku (VERB, rank withheld) + -yabil ability + -iyor + -um
+ability-abil	gelebilirim	ability-abil.2,ability-abil.teaching.examples.2	unmatched	B	Lemma gel (VERB, rank withheld) + -ebil + -ir aorist + -im
+ability-abil	oturabilir	ability-abil.4	unmatched	B	Lemma otur (VERB, rank withheld) + -abil + -ir aorist (3sg/question)
+ability-abil	açabildik	ability-abil.6	unmatched	B	Lemma aç (VERB 'open', rank withheld) + -abil + -di + -k 1pl
+ability-abil	yüzebilir	ability-abil.7	unmatched	B	Lemma yüz (VERB 'swim', headword yüz rank withheld) + -ebil + -ir aorist [I]
+ability-abil	buluşabiliriz	ability-abil.8	unmatched	B	Lemma buluş (VERB, rank withheld) + -abil + -ir + -iz 1pl
+ability-abil	okuyamadım	ability-abil.9	unmatched	B	Lemma oku (VERB, rank withheld) + -ya-ma negative ability + -dı + -m
+ability-abil	anda	ability-abil.p1	mixed	B	Lemma an (NOUN 'moment', rank withheld) + locative -da (şu anda 'right now'); not the NOUN 'anda' entry [I]
+ability-abil	konuşamam	ability-abil.p1	unmatched	B	Lemma konuş (VERB, rank withheld) + -ama negative ability + -m 1sg
+necessity-mali-lazim	dinlenmelisin	necessity-mali-lazim.1,necessity-mali-lazim.teaching.examples.1	unmatched	B	Lemma dinlen (VERB, rank withheld) + -meli necessity + -sin 2sg
+necessity-mali-lazim	zorundayım	necessity-mali-lazim.3,necessity-mali-lazim.teaching.contrast.1	unmatched	T	Taught contrast of necessity-mali-lazim ('zorunda olmak', obligation); zorunda (NOUN, rank withheld) + -yım is the target form
+necessity-mali-lazim	içmeliyim	necessity-mali-lazim.4	unmatched	B	Lemma iç (VERB 'drink', headword rank withheld) + -meli necessity + -yim 1sg [I]
+necessity-mali-lazim	kalkmamız	necessity-mali-lazim.5	unmatched	B	Lemma kalk (VERB, rank withheld) + -ma verbal noun + -mız 1pl possessive
+necessity-mali-lazim	dinlemeliyiz	necessity-mali-lazim.6	unmatched	B	Lemma dinle (VERB, rank withheld) + -meli + -yiz 1pl
+necessity-mali-lazim	almanız	necessity-mali-lazim.7	unmatched	B	Lemma al (VERB, rank withheld) + -ma verbal noun + -nız 2pl possessive
+necessity-mali-lazim	formu	necessity-mali-lazim.8	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): form (NOUN, rank withheld) above the A2 cutoff and not taught here: Bu formu doldurmak zorundasınız → Bu kitabı okumak zorundasınız (kitap rank withheld oku rank withheld; blank now 'okumak zorundasınız')
+necessity-mali-lazim	doldurmak	necessity-mali-lazim.8	unmatched	B	Lemma dol (VERB, rank withheld) + -dur causative + -mak infinitive (the lexicon maps the form to dol); sentence is now replaced anyway [I]
+necessity-mali-lazim	zorundasınız	necessity-mali-lazim.8	unmatched	T	Target form of necessity-mali-lazim: zorunda (NOUN, rank withheld) + -sınız, the obligation pattern taught by the skill
+necessity-mali-lazim	kalmamalıyız	necessity-mali-lazim.9	unmatched	B	Lemma kal (VERB, rank withheld) + -mamalı negative necessity + -yız 1pl
+necessity-mali-lazim	ece	necessity-mali-lazim.10	unmatched	N	Ece: personal name
+necessity-mali-lazim	beklemeli	necessity-mali-lazim.10	unmatched	B	Lemma bekle (VERB, rank withheld) + -meli necessity (3sg)
+necessity-mali-lazim	çıkmalıyım	necessity-mali-lazim.p1	unmatched	B	Lemma çık (VERB, rank withheld) + -malı necessity + -yım 1sg
+necessity-mali-lazim	zorundayız	necessity-mali-lazim.p2	unmatched	T	Target form of necessity-mali-lazim: zorunda (NOUN, rank withheld) + -yız, the obligation pattern taught by the skill
+necessity-mali-lazim	almamız	necessity-mali-lazim.p3	unmatched	B	Lemma al (VERB, rank withheld) + -ma verbal noun + -mız 1pl possessive
+optative-alim	yürüyelim	optative-alim.1,optative-alim.teaching.examples.1	unmatched	B	Lemma yürü (VERB, rank withheld) + -yelim optative 1pl
+optative-alim	oturalım	optative-alim.3,optative-alim.teaching.contrast.1	unmatched	B	Lemma otur (VERB, rank withheld) + -alım optative 1pl
+optative-alim	buluşalım	optative-alim.4	unmatched	B	Lemma buluş (VERB, rank withheld) + -alım optative 1pl
+optative-alim	taşıyayım	optative-alim.9	unmatched	B	Lemma taşı (VERB, rank withheld) + -yayım optative 1sg
+optative-alim	katılalım	optative-alim.p1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): katıl (VERB, rank withheld) above the A2 cutoff, incidental: probe optative-alim.p1 rewritten with gitmek: gidelim mi? (git rank withheld; options and ask updated; note mi after front vowel)
+optative-alim	getireyim	optative-alim.p2	unmatched	B	Lemma getir (VERB, rank withheld) + -eyim optative 1sg
+past-continuous-iyordu	çaldığında	past-continuous-iyordu.1,past-continuous-iyordu.teaching.examples.1	unmatched	B	Lemma çal (VERB 'ring/play', rank withheld) + -dık participle + -ı 3sg possessive + -nda locative ('when')
+past-continuous-iyordu	okuyordum	past-continuous-iyordu.1,past-continuous-iyordu.teaching.examples.1	unmatched	B	Lemma oku (VERB, rank withheld) + -yordu past continuous + -m
+past-continuous-iyordu	içiyorduk	past-continuous-iyordu.2,past-continuous-iyordu.teaching.examples.2	unmatched	B	Lemma iç (VERB 'drink', headword rank withheld) + -iyordu + -k 1pl [I]
+past-continuous-iyordu	uyuyordun	past-continuous-iyordu.3,past-continuous-iyordu.teaching.contrast.1	unmatched	B	Lemma uyu (VERB, rank withheld) + -yordu + -n 2sg
+past-continuous-iyordu	yağıyordu	past-continuous-iyordu.4	unmatched	B	Lemma yağ (VERB 'rain', headword yağ rank withheld) + -ıyordu [I]
+past-continuous-iyordu	ece	past-continuous-iyordu.5	unmatched	N	Ece: personal name
+past-continuous-iyordu	yapıyordu	past-continuous-iyordu.5	unmatched	B	Lemma yap (VERB, rank withheld) + -ıyordu
+past-continuous-iyordu	bekliyordum	past-continuous-iyordu.6	unmatched	B	Lemma bekle (VERB, rank withheld) + -iyordu + -m
+past-continuous-iyordu	eskiden	past-continuous-iyordu.7	mixed	B	Contextual lemma and use [I]: eski (ADJ, rank withheld) + ablative -den, 'formerly'; transparent derivation
+past-continuous-iyordu	çalışıyordum	past-continuous-iyordu.7	unmatched	B	Lemma çalış (VERB, rank withheld) + -ıyordu + -m
+past-continuous-iyordu	konuşuyordunuz	past-continuous-iyordu.8	unmatched	B	Lemma konuş (VERB, rank withheld) + -uyordu + -nuz 2pl
+past-continuous-iyordu	oynuyordu	past-continuous-iyordu.9	unmatched	B	Lemma oyna (VERB, rank withheld) + -yordu (stem vowel drops before -yor)
+past-continuous-iyordu	dönüyorduk	past-continuous-iyordu.10	unmatched	B	Lemma dön (VERB, rank withheld) + -üyordu + -k 1pl
+past-continuous-iyordu	bekliyorduk	past-continuous-iyordu.p2	unmatched	B	Lemma bekle (VERB, rank withheld) + -iyorduk
+past-continuous-iyordu	yürüyordun	past-continuous-iyordu.p3	unmatched	B	Lemma yürü (VERB, rank withheld) + -yordun
+copula-past-ydi	evdeydim	copula-past-ydi.1,copula-past-ydi.teaching.examples.1	unmatched	B	Lemma ev (NOUN, rank withheld) + locative -de + copula -ydi + -m
+copula-past-ydi	çocukken	copula-past-ydi.2,copula-past-ydi.teaching.examples.2	unmatched	B	Lemma çocuk (NOUN, rank withheld) + -ken 'while/when'
+copula-past-ydi	hastaydım	copula-past-ydi.2,copula-past-ydi.teaching.examples.2	unmatched	B	Lemma hasta (NOUN/ADJ, rank withheld) + copula -ydı + -m
+copula-past-ydi	yoktu	copula-past-ydi.3,copula-past-ydi.teaching.contrast.1	unmatched	B	Lemma yok (NOUN, rank withheld) + copula -tu
+copula-past-ydi	sıcaktı	copula-past-ydi.4	unmatched	B	Lemma sıcak (ADJ, rank withheld) + copula -tı
+copula-past-ydi	ece	copula-past-ydi.5	unmatched	N	Ece: personal name
+copula-past-ydi	eskiden	copula-past-ydi.5,copula-past-ydi.p2	mixed	B	Contextual lemma and use [I]: eski (ADJ, rank withheld) + ablative -den, 'formerly'; transparent derivation
+copula-past-ydi	öğretmendi	copula-past-ydi.5	unmatched	B	Lemma öğretmen (NOUN, rank withheld) + copula -di
+copula-past-ydi	yorgunduk	copula-past-ydi.6	unmatched	B	Lemma yorgun (ADJ, rank withheld) + copula -duk
+copula-past-ydi	kolaydı	copula-past-ydi.7	unmatched	B	Lemma kolay (ADJ, rank withheld) + copula -ydı
+copula-past-ydi	buradaydın	copula-past-ydi.9	unmatched	B	Lemma bura (PRON, rank withheld) + locative -da + copula -ydı + -n 2sg
+copula-past-ydi	okuldaydım	copula-past-ydi.p1	unmatched	B	Lemma okul (NOUN, rank withheld) + locative -da + copula -ydı + -m
+copula-past-ydi	mutluyduk	copula-past-ydi.p3	unmatched	B	Lemma mutlu (ADJ, rank withheld) + copula -ydu + -k
+reported-past-mis	annem	reported-past-mis.1,reported-past-mis.teaching.examples.1	mixed	B	Lemma anne (NOUN, rank withheld) + -m 1sg possessive; the ADJ 'annem' reading does not fit [I]
+reported-past-mis	ece	reported-past-mis.1,reported-past-mis.p2,reported-past-mis.teaching.examples.1	unmatched	N	Ece: personal name
+reported-past-mis	ıslak	reported-past-mis.2,reported-past-mis.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): ıslak (ADV/ADJ, rank withheld) above the A2 cutoff: Yerler ıslak → Yerde su var (yer 52, su …); teaching example, item, note and en updated
+reported-past-mis	yağmış	reported-past-mis.2,reported-past-mis.p1,reported-past-mis.teaching.examples.2	unmatched	B	Lemma yağ (VERB 'rain', headword yağ rank withheld) + -mış reported past [I]
+reported-past-mis	anahtarımı	reported-past-mis.5	unmatched	B	Lemma anahtar (NOUN, rank withheld) + -ım 1sg possessive + -ı accusative
+reported-past-mis	unutmuşum	reported-past-mis.5,reported-past-mis.p3	unmatched	B	Lemma unut (VERB, rank withheld) + -muş + -um 1sg
+reported-past-mis	duyduğuma	reported-past-mis.7	unmatched	B	Lemma duy (VERB, rank withheld) + -dık participle + -ım possessive + -a dative ('duyduğuma göre')
+reported-past-mis	ece'ye	reported-past-mis.8	unmatched	N	Ece: personal name + dative 'ye
+reported-past-mis	gecikmiş	reported-past-mis.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): gecik (VERB, rank withheld) above the A2 cutoff: Ece'ye göre otobüs gecikmiş → ...otobüs gelmemiş (gel rank withheld; blank now gelmemiş, en/exEn updated)
+reported-past-mis	tükenmiş	reported-past-mis.9	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): tüken (VERB, rank withheld) above the A2 cutoff: Biletler tükenmiş → Biletler bitmiş (bit rank withheld; blank now bitmiş)
+reported-past-mis	meğer	reported-past-mis.10	above	T	meğer (ADV, rank withheld): the realization marker whose use is named in the item note ('Meğer signals a realization'), taught in reported-past-mis
+reported-past-mis	biliyormuş	reported-past-mis.10	unmatched	B	Lemma bil (VERB, rank withheld) + -iyor + -muş reported copula
+reported-past-mis	çantamı	reported-past-mis.p3	unmatched	B	Lemma çanta (NOUN, rank withheld) + -m possessive + -ı accusative
+spatial-nouns-ust-alt	sandalyenin	spatial-nouns-ust-alt.2,spatial-nouns-ust-alt.teaching.examples.2	unmatched	B	Lemma sandalye (NOUN, rank withheld) + genitive -nin
+spatial-nouns-ust-alt	durak	spatial-nouns-ust-alt.4	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): durak (ADJ/NOUN, rank withheld) above the A2 cutoff, incidental: Durak okulun önünde → Park okulun önünde (park rank withheld)
+spatial-nouns-ust-alt	evin	spatial-nouns-ust-alt.5,spatial-nouns-ust-alt.9	mixed	B	Lemma ev (NOUN, rank withheld) + genitive -in; not the NOUN evin entry [I]
+spatial-nouns-ust-alt	kutunun	spatial-nouns-ust-alt.7,spatial-nouns-ust-alt.p2	unmatched	B	Lemma kutu (NOUN, rank withheld) + genitive -nun
+spatial-nouns-ust-alt	banka	spatial-nouns-ust-alt.8	mixed	B	Lemma banka (NOUN 'bank', rank withheld)
+spatial-nouns-ust-alt	rafın	spatial-nouns-ust-alt.10	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): raf (NOUN, rank withheld) above the A2 cutoff, incidental: Kitabı rafın üstüne → masanın üstüne (masa rank withheld; the üstüne blank unchanged)
+spatial-nouns-ust-alt	kafe	spatial-nouns-ust-alt.p3	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): kafe (NOUN, rank withheld) above the A2 cutoff, incidental: probe Kafe okulun karşısında → Otel okulun karşısında (otel rank withheld; ask updated)
+postpositions-case-governed	dersten	postpositions-case-governed.1,postpositions-case-governed.p1,postpositions-case-governed.teaching.examples.1	unmatched	B	Lemma ders (NOUN, rank withheld) + ablative -ten
+postpositions-case-governed	görüşelim	postpositions-case-governed.1,postpositions-case-governed.teaching.examples.1	unmatched	B	Lemma görüş (VERB, rank withheld) + -elim optative 1pl
+postpositions-case-governed	yıka	postpositions-case-governed.2,postpositions-case-governed.teaching.examples.2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): yıka (VERB, rank withheld) above the A2 cutoff, incidental here: Yemekten önce ellerini yıka → Yemekten önce biraz dinlen (dinlen rank withheld); blank 'Yemekten önce' unchanged
+postpositions-case-governed	saatlerinden	postpositions-case-governed.6	unmatched	B	Lemma saat (NOUN, rank withheld) + -ler plural + -i 3sg possessive + -nden ablative
+postpositions-case-governed	buradayım	postpositions-case-governed.6	unmatched	B	Lemma bura (PRON, rank withheld) + locative -da + copula -yım
+comparative-superlative	ötekinden	comparative-superlative.1,comparative-superlative.p1,comparative-superlative.teaching.examples.1	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): öteki (NOUN, rank withheld) above the A2 cutoff: Bu yol ötekinden daha kısa → öbüründen (öbür ADJ rank withheld + -ü + ablative -nden); blank 'daha kısa' unchanged
+comparative-superlative	ece	comparative-superlative.2,comparative-superlative.teaching.examples.2	unmatched	N	Ece: personal name
+comparative-superlative	üçü	comparative-superlative.p2	unmatched	B	Lemma üç (NUM, rank withheld) + -ü pronominal 3sg possessive ('the three of them')
+comparative-superlative	ucuzu	comparative-superlative.p2	unmatched	B	Lemma ucuz (ADJ, rank withheld) + -u (nominalised 'en ucuzu')
+pronoun-case-forms	unutmadık	pronoun-case-forms.5	unmatched	B	Lemma unut (VERB, rank withheld) + -ma negative + -dı + -k 1pl
+pronoun-case-forms	anlattık	pronoun-case-forms.8	unmatched	B	Lemma anlat (VERB, rank withheld) + -tı + -k 1pl
+pronoun-case-forms	ece	pronoun-case-forms.p2	unmatched	N	Ece: personal name
+case-governing-verbs	kardeşime	case-governing-verbs.2,case-governing-verbs.teaching.examples.2	unmatched	B	Lemma kardeş (NOUN, rank withheld) + -im 1sg possessive + -e dative
+case-governing-verbs	köpeklerden	case-governing-verbs.3,case-governing-verbs.teaching.contrast.1	unmatched	B	Lemma köpek (NOUN, rank withheld) + -ler + ablative -den
+case-governing-verbs	müzikten	case-governing-verbs.4	unmatched	B	Lemma müzik (NOUN, rank withheld) + ablative -ten
+case-governing-verbs	bindiler	case-governing-verbs.8	unmatched	B	Lemma bin (VERB 'board/ride', headword bin rank withheld) + -di + -ler 3pl [I]
+case-governing-verbs	alıştım	case-governing-verbs.9	unmatched	T	Target verb of case-governing-verbs (alışmak takes the dative, Bu işe alıştım); lemma alış (VERB, rank withheld) is above the cutoff but is what the skill teaches
+case-governing-verbs	sudan	case-governing-verbs.10	mixed	B	Lemma su (NOUN, rank withheld) + ablative -dan (sudan korkmak); not the NOUN sudan entry [I]
+case-governing-verbs	bindi	case-governing-verbs.p1	unmatched	B	Lemma bin (VERB 'board/ride', headword bin rank withheld) + -di past [I]
+case-governing-verbs	ece	case-governing-verbs.p2	unmatched	N	Ece: personal name
+case-governing-verbs	danstan	case-governing-verbs.p2	unmatched	B	Lemma dans (NOUN, rank withheld) + ablative -tan
+case-governing-verbs	hoşlanıyor	case-governing-verbs.p2	unmatched	B	Lemma hoşlan (VERB, rank withheld) + -ıyor
+personal-verbal-noun-ma	kalkmam	personal-verbal-noun-ma.1,personal-verbal-noun-ma.teaching.examples.1	unmatched	B	Lemma kalk (VERB, rank withheld) + -ma verbal noun + -m 1sg possessive
+personal-verbal-noun-ma	gelmen	personal-verbal-noun-ma.2,personal-verbal-noun-ma.teaching.examples.2	unmatched	B	Lemma gel (VERB, rank withheld) + -me verbal noun + -n 2sg possessive
+personal-verbal-noun-ma	sevindirdi	personal-verbal-noun-ma.2,personal-verbal-noun-ma.teaching.examples.2	unmatched	B	Lemma sevin (VERB, rank withheld) + -dir causative + -di
+personal-verbal-noun-ma	gelmenizi	personal-verbal-noun-ma.5	unmatched	B	Lemma gel (VERB, rank withheld) + -me + -niz 2pl possessive + -i accusative
+personal-verbal-noun-ma	ece'nin	personal-verbal-noun-ma.6	unmatched	N	Ece: personal name + genitive 'nin
+personal-verbal-noun-ma	gelmeleri	personal-verbal-noun-ma.8	unmatched	B	Lemma gel (VERB, rank withheld) + -me + -leri 3pl possessive
+personal-verbal-noun-ma	dinlenmem	personal-verbal-noun-ma.9	unmatched	B	Lemma dinlen (VERB, rank withheld) + -me + -m 1sg possessive
+personal-verbal-noun-ma	kalman	personal-verbal-noun-ma.10	unmatched	B	Lemma kal (VERB, rank withheld) + -ma + -n 2sg possessive
+personal-verbal-noun-ma	gelmem	personal-verbal-noun-ma.p1	unmatched	B	Lemma gel (VERB, rank withheld) + -me + -m 1sg possessive
+personal-verbal-noun-ma	okuman	personal-verbal-noun-ma.p2	unmatched	B	Lemma oku (VERB, rank withheld) + -ma + -n 2sg possessive
+personal-verbal-noun-ma	çıkmamız	personal-verbal-noun-ma.p3	unmatched	B	Lemma çık (VERB, rank withheld) + -ma + -mız 1pl possessive
+purpose-mak-icin	türkçe	purpose-mak-icin.2,purpose-mak-icin.teaching.examples.2	above	N	Türkçe: name of the language, capitalised proper noun in context [I]
+purpose-mak-icin	görmen	purpose-mak-icin.3,purpose-mak-icin.teaching.contrast.1	unmatched	B	Lemma gör (VERB, rank withheld) + -me + -n 2sg possessive
+purpose-mak-icin	dinlenmek	purpose-mak-icin.5	unmatched	B	Lemma dinlen (VERB, rank withheld) + -mek infinitive
+purpose-mak-icin	durduk	purpose-mak-icin.5	unmatched	B	Lemma dur (VERB, rank withheld) + -du + -k 1pl
+purpose-mak-icin	uyusun	purpose-mak-icin.6	unmatched	B	Lemma uyu (VERB, rank withheld) + -sun 3sg imperative/optative
+purpose-mak-icin	çalıştı	purpose-mak-icin.8	unmatched	B	Lemma çalış (VERB, rank withheld) + -tı
+purpose-mak-icin	ayırdık	purpose-mak-icin.10	unmatched	B	Lemma ayır (VERB, rank withheld) + -dı + -k 1pl
+purpose-mak-icin	girmen	purpose-mak-icin.p2	unmatched	B	Lemma gir (VERB, rank withheld) + -me + -n 2sg possessive
+purpose-mak-icin	aradım	purpose-mak-icin.p3	unmatched	B	Lemma ara (VERB 'call/search', headword ara rank withheld) + -dı + -m [I]
+hic-and-negative-pronouns	almadım	hic-and-negative-pronouns.2,hic-and-negative-pronouns.teaching.examples.2	unmatched	B	Lemma al (VERB, rank withheld) + -ma negative + -dı + -m
+hic-and-negative-pronouns	unutmayacağım	hic-and-negative-pronouns.4	unmatched	B	Lemma unut (VERB, rank withheld) + -ma + -yacak future + -ım
+hic-and-negative-pronouns	gitmedik	hic-and-negative-pronouns.5	unmatched	B	Lemma git (VERB, rank withheld) + -me + -di + -k
+hic-and-negative-pronouns	istemedik	hic-and-negative-pronouns.9	unmatched	B	Lemma iste (VERB, rank withheld) + -me + -di + -k
+hic-and-negative-pronouns	seçmedim	hic-and-negative-pronouns.10	unmatched	B	Lemma seç (VERB, rank withheld) + -me + -di + -m
+hic-and-negative-pronouns	denedin	hic-and-negative-pronouns.p2	unmatched	B	Lemma dene (VERB, rank withheld) + -di + -n 2sg
+adverbs-and-ca	sessizce	adverbs-and-ca.2,adverbs-and-ca.p1,adverbs-and-ca.teaching.examples.2	mixed	T	Target of adverbs-and-ca: adverb with -ce; sessiz (ADJ, rank withheld) + -ce (the lexicon lists the derived adverb at rank withheld)
+adverbs-and-ca	ece	adverbs-and-ca.5	unmatched	N	Ece: personal name
+adverbs-and-ca	türkçe	adverbs-and-ca.6	above	T	Target pattern of adverbs-and-ca: Türk + -çe (language/adverb suffix); Türkçe rank withheld
+adverbs-and-ca	dikkatlice	adverbs-and-ca.7	mixed	T	Target of adverbs-and-ca: adverb with -ce; dikkat (NOUN, rank withheld) + -li + -ce (derived adverb listed at rank withheld)
+adverbs-and-ca	kısaca	adverbs-and-ca.8,adverbs-and-ca.p3	above	T	Target of adverbs-and-ca: adverb with -ca; kısa (ADJ, rank withheld) + -ca (derived adverb listed at rank withheld)
+adverbs-and-ca	yazıyorsun	adverbs-and-ca.10	unmatched	B	Lemma yaz (VERB, rank withheld) + -ıyor + -sun 2sg
+productive-suffixes-ci-li-siz-lik	sütlü	productive-suffixes-ci-li-siz-lik.1,productive-suffixes-ci-li-siz-lik.teaching.examples.1	unmatched	T	Target derivation of productive-suffixes-ci-li-siz-lik: süt (NOUN, rank withheld) + -lü
+productive-suffixes-ci-li-siz-lik	sütsüz	productive-suffixes-ci-li-siz-lik.2,productive-suffixes-ci-li-siz-lik.teaching.examples.2	unmatched	T	Target derivation of productive-suffixes-ci-li-siz-lik: süt (NOUN, rank withheld) + -süz
+productive-suffixes-ci-li-siz-lik	balıkçı	productive-suffixes-ci-li-siz-lik.3,productive-suffixes-ci-li-siz-lik.teaching.contrast.1	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: balık (NOUN, rank withheld) + -çı
+productive-suffixes-ci-li-siz-lik	kitaplık	productive-suffixes-ci-li-siz-lik.4	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: kitap (NOUN, rank withheld) + -lık
+productive-suffixes-ci-li-siz-lik	doldu	productive-suffixes-ci-li-siz-lik.4	unmatched	B	Lemma dol (VERB, rank withheld) + -du past
+productive-suffixes-ci-li-siz-lik	tuzsuz	productive-suffixes-ci-li-siz-lik.5	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: tuz (NOUN, rank withheld) + -suz
+productive-suffixes-ci-li-siz-lik	şekerli	productive-suffixes-ci-li-siz-lik.6	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: şeker (NOUN, rank withheld) + -li
+productive-suffixes-ci-li-siz-lik	çaycı	productive-suffixes-ci-li-siz-lik.7	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: çay (NOUN, rank withheld) + -cı
+productive-suffixes-ci-li-siz-lik	gözlüklü	productive-suffixes-ci-li-siz-lik.8	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: gözlük (NOUN, rank withheld) + -lü
+productive-suffixes-ci-li-siz-lik	anahtarlık	productive-suffixes-ci-li-siz-lik.9	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: anahtar (NOUN, rank withheld) + -lık
+productive-suffixes-ci-li-siz-lik	dostluk	productive-suffixes-ci-li-siz-lik.10	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: dost (NOUN, rank withheld) + -luk
+productive-suffixes-ci-li-siz-lik	önemlidir	productive-suffixes-ci-li-siz-lik.10	unmatched	B	Lemma önemli (ADJ, rank withheld) + -dir copula
+productive-suffixes-ci-li-siz-lik	şekersiz	productive-suffixes-ci-li-siz-lik.p1	unmatched	T	Target derivation of productive-suffixes-ci-li-siz-lik: şeker (NOUN, rank withheld) + -siz
+productive-suffixes-ci-li-siz-lik	kitapçı	productive-suffixes-ci-li-siz-lik.p2	unmatched	T	Target derivation of productive-suffixes-ci-li-siz-lik: kitap (NOUN, rank withheld) + -çı
+productive-suffixes-ci-li-siz-lik	tuzlu	productive-suffixes-ci-li-siz-lik.p3	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: tuz (NOUN, rank withheld) + -lu
+question-particle-with-tenses	geliyorsun	question-particle-with-tenses.3,question-particle-with-tenses.teaching.contrast.1	unmatched	B	Lemma gel (VERB, rank withheld) + -iyor + -sun
+question-particle-with-tenses	kapattınız	question-particle-with-tenses.5	unmatched	B	Lemma kapat (VERB, rank withheld) + -tı + -nız 2pl
+question-particle-with-tenses	arayacak	question-particle-with-tenses.9	unmatched	B	Lemma ara (VERB 'call/search', headword ara rank withheld) + -yacak future [I]
+question-particle-with-tenses	yedin	question-particle-with-tenses.10	unmatched	B	Lemma ye (VERB, rank withheld) + -di + -n 2sg
+light-verbs-etmek-olmak	etti	light-verbs-etmek-olmak.1,light-verbs-etmek-olmak.teaching.examples.1	mixed	B	Lemma et (VERB, rank withheld light verb) + -ti past; reading etti/VERB is just the inflected form [I]
+light-verbs-etmek-olmak	ece	light-verbs-etmek-olmak.2,light-verbs-etmek-olmak.teaching.examples.2	unmatched	N	Ece: personal name
+light-verbs-etmek-olmak	bize	light-verbs-etmek-olmak.p1	mixed	B	Lemma biz (PRON, rank withheld) + dative -e (suppletive bize); the form is listed as bize/PRON but is the regular dative of biz
+shopping-money-vocab	kilosu	shopping-money-vocab.1,shopping-money-vocab.p1,shopping-money-vocab.teaching.examples.1	unmatched	B	Lemma kilo (NOUN, rank withheld) + -su 3sg possessive
+shopping-money-vocab	lira	shopping-money-vocab.1,shopping-money-vocab.p1,shopping-money-vocab.teaching.examples.1	above	T	Currency word, topic vocabulary of shopping-money-vocab (lira NOUN rank withheld)
+shopping-money-vocab	toplam	shopping-money-vocab.2,shopping-money-vocab.teaching.examples.2	above	T	Topic word of shopping-money-vocab ('total', NOUN rank withheld just above the cutoff)
+shopping-money-vocab	üründe	shopping-money-vocab.3,shopping-money-vocab.teaching.contrast.1	unmatched	B	Lemma ürün (NOUN, rank withheld) + locative -de
+shopping-money-vocab	indirim	shopping-money-vocab.3,shopping-money-vocab.p2,shopping-money-vocab.teaching.contrast.1	above	T	Topic word of shopping-money-vocab (discount, NOUN rank withheld)
+shopping-money-vocab	kasada	shopping-money-vocab.6	unmatched	B	Lemma kasa (NOUN, rank withheld) + locative -da
+shopping-money-vocab	fişimi	shopping-money-vocab.7	unmatched	T	Topic word of shopping-money-vocab: fiş ('receipt', NOUN rank withheld) + -im + -i
+shopping-money-vocab	kaybettim	shopping-money-vocab.7	unmatched	B	Lemma kaybet (VERB, rank withheld) + -ti + -m
+shopping-money-vocab	ödeyebilir	shopping-money-vocab.8	unmatched	B	Lemma öde (VERB, rank withheld) + -yebil + -ir aorist
+shopping-money-vocab	kartımda	shopping-money-vocab.9	unmatched	B	Lemma kart (NOUN, rank withheld) + -ım possessive + -da locative
+shopping-money-vocab	elli	shopping-money-vocab.p1	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): elli (NUM, rank withheld) just above the A2 cutoff, not taught here: probe Kilosu elli lira → Kilosu yirmi lira (yirmi rank withheld; en, options, ask updated)
+shopping-money-vocab	fişinizi	shopping-money-vocab.p3	unmatched	T	Topic word of shopping-money-vocab: fiş ('receipt', NOUN rank withheld) + -iniz + -i
+travel-transport-vocab	vapura	travel-transport-vocab.1,travel-transport-vocab.p2,travel-transport-vocab.teaching.examples.1	unmatched	T	Topic transport word of travel-transport-vocab: vapur ('ferry', NOUN rank withheld) + dative -a
+travel-transport-vocab	durakta	travel-transport-vocab.2,travel-transport-vocab.teaching.examples.2	above	T	Topic transport word of travel-transport-vocab: durak ('stop', rank withheld) + locative -ta
+travel-transport-vocab	ineceğim	travel-transport-vocab.2,travel-transport-vocab.teaching.examples.2	unmatched	B	Lemma in (VERB 'get off', headword in rank withheld) + -ecek future + -im [I]
+travel-transport-vocab	dolmuştan	travel-transport-vocab.3,travel-transport-vocab.teaching.contrast.1	unmatched	T	Topic transport word of travel-transport-vocab: dolmuş (shared taxi, rank withheld) + ablative -tan
+travel-transport-vocab	perondan	travel-transport-vocab.4	unmatched	T	Topic transport word of travel-transport-vocab: peron (NOUN, rank withheld) + ablative -dan
+travel-transport-vocab	aktarma	travel-transport-vocab.5,travel-transport-vocab.p3	above	T	Topic transport word of travel-transport-vocab: aktarma ('transfer', from aktar rank withheld)
+travel-transport-vocab	biletimi	travel-transport-vocab.6	unmatched	B	Lemma bilet (NOUN, rank withheld) + -im + -i
+travel-transport-vocab	kaçta	travel-transport-vocab.7	unmatched	B	Lemma kaç (NUM/question word, rank withheld) + locative -ta
+travel-transport-vocab	gecikti	travel-transport-vocab.8	unmatched	T	Topic transport word of travel-transport-vocab: gecik- ('be delayed', VERB rank withheld) + -ti
+travel-transport-vocab	otobüsten	travel-transport-vocab.p1	unmatched	B	Lemma otobüs (NOUN, rank withheld) + ablative -ten
+travel-transport-vocab	metroya	travel-transport-vocab.p3	unmatched	T	Topic transport word of travel-transport-vocab: metro (NOUN, rank withheld) + dative -ya
+health-vocab	boğazım	health-vocab.1,health-vocab.teaching.examples.1	unmatched	T	Body/health topic word of health-vocab: boğaz (NOUN, rank withheld) + -ım
+health-vocab	ateşim	health-vocab.2,health-vocab.p1,health-vocab.teaching.examples.2	unmatched	B	Lemma ateş (NOUN, rank withheld) + -im
+health-vocab	ece	health-vocab.3,health-vocab.teaching.contrast.1	unmatched	N	Ece: personal name
+health-vocab	öksürüyorum	health-vocab.4,health-vocab.p2	above	T	Health topic word of health-vocab: öksür- (VERB, rank withheld) + -üyor + -um
+health-vocab	halsizim	health-vocab.5	unmatched	T	Health topic word of health-vocab: halsiz (ADJ, not in lexicon) + -im
+health-vocab	doktora	health-vocab.6	mixed	B	Lemma doktor (NOUN, rank withheld) + dative -a
+health-vocab	eczacı	health-vocab.8	unmatched	T	Health topic word of health-vocab (pharmacist; not in lexicon)
+health-vocab	başım	health-vocab.9	mixed	B	Lemma baş (NOUN 'head', rank withheld) + -ım 1sg possessive
+health-vocab	ilacımı	health-vocab.10	unmatched	B	Lemma ilaç (NOUN, rank withheld) + -ım + -ı (consonant softening)
+health-vocab	görüşürüz	health-vocab.p3	unmatched	B	Lemma görüş (VERB, rank withheld) + -ür aorist + -üz 1pl
+daily-routine-vocab	kalkarım	daily-routine-vocab.1,daily-routine-vocab.teaching.examples.1	unmatched	B	Lemma kalk (VERB, rank withheld) + -ar aorist + -ım
+daily-routine-vocab	yüzümü	daily-routine-vocab.2,daily-routine-vocab.teaching.examples.2	unmatched	B	Lemma yüz (NOUN 'face', rank withheld) + -üm + -ü
+daily-routine-vocab	yıkarım	daily-routine-vocab.2,daily-routine-vocab.teaching.examples.2	unmatched	T	Topic verb of daily-routine-vocab (washing: yıka- VERB rank withheld) + -r + -ım
+daily-routine-vocab	yatmadan	daily-routine-vocab.3,daily-routine-vocab.teaching.contrast.1	unmatched	B	Lemma yat (VERB, rank withheld) + -madan 'before'
+daily-routine-vocab	dişlerimi	daily-routine-vocab.3,daily-routine-vocab.p2,daily-routine-vocab.teaching.contrast.1	unmatched	B	Lemma diş (NOUN, rank withheld) + -ler + -im + -i
+daily-routine-vocab	fırçalarım	daily-routine-vocab.3,daily-routine-vocab.p2,daily-routine-vocab.teaching.contrast.1	unmatched	T	Topic verb of daily-routine-vocab (brush: fırçala-, not in lexicon) + -r + -ım
+daily-routine-vocab	genelde	daily-routine-vocab.4	mixed	B	Contextual lemma and use [I]: genel (ADJ/ADV, rank withheld) + -de 'in general'; transparent
+daily-routine-vocab	dinlenirim	daily-routine-vocab.6	unmatched	B	Lemma dinlen (VERB, rank withheld) + -ir + -im
+daily-routine-vocab	dönerim	daily-routine-vocab.7	unmatched	B	Lemma dön (VERB, rank withheld) + -er + -im
+daily-routine-vocab	yatarım	daily-routine-vocab.8	unmatched	B	Lemma yat (VERB, rank withheld) + -ar + -ım
+daily-routine-vocab	toplarım	daily-routine-vocab.9	unmatched	B	Lemma topla (VERB, rank withheld) + -r + -ım
+daily-routine-vocab	uyurum	daily-routine-vocab.10	unmatched	B	Lemma uyu (VERB, rank withheld) + -r + -m
+leisure-sports-vocab	oynadık	leisure-sports-vocab.1,leisure-sports-vocab.teaching.examples.1	unmatched	B	Lemma oyna (VERB, rank withheld) + -dı + -k
+leisure-sports-vocab	takımım	leisure-sports-vocab.3,leisure-sports-vocab.p2,leisure-sports-vocab.teaching.contrast.1	unmatched	B	Lemma takım (NOUN, rank withheld) + -ım
+leisure-sports-vocab	yüzerim	leisure-sports-vocab.4	unmatched	B	Lemma yüz (VERB 'swim', headword yüz rank withheld) + -er + -im [I]
+leisure-sports-vocab	koşuya	leisure-sports-vocab.5	unmatched	T	Leisure topic word of leisure-sports-vocab: koşu ('run/jog', NOUN rank withheld) + dative -ya
+leisure-sports-vocab	biletleri	leisure-sports-vocab.6	unmatched	B	Lemma bilet (NOUN, rank withheld) + -ler + -i
+leisure-sports-vocab	dinlemeyi	leisure-sports-vocab.7	unmatched	B	Lemma dinle (VERB, rank withheld) + -me + -yi
+leisure-sports-vocab	severiz	leisure-sports-vocab.7	unmatched	B	Lemma sev (VERB, rank withheld) + -er + -iz
+leisure-sports-vocab	satranç	leisure-sports-vocab.8,leisure-sports-vocab.p3	unmatched	T	Leisure topic word of leisure-sports-vocab (chess, not in lexicon)
+leisure-sports-vocab	oynamayı	leisure-sports-vocab.8	unmatched	B	Lemma oyna (VERB, rank withheld) + -ma + -yı
+leisure-sports-vocab	buluştuk	leisure-sports-vocab.9	unmatched	B	Lemma buluş (VERB, rank withheld) + -tı + -k
+describing-people	dayım	describing-people.1,describing-people.teaching.examples.1	above	T	Family/describing topic word of describing-people: dayı ('maternal uncle', NOUN rank withheld) + -m
+describing-people	boylu	describing-people.1,describing-people.p2,describing-people.teaching.examples.1	above	T	Appearance adjective taught in describing-people: boy + -lu (boylu rank withheld)
+describing-people	ece	describing-people.2,describing-people.teaching.examples.2	unmatched	N	Ece: personal name
+describing-people	saçlı	describing-people.2,describing-people.8,describing-people.teaching.examples.2	mixed	T	Appearance adjective taught in describing-people: saç (NOUN, rank withheld) + -lı (saçlı listed at …)
+describing-people	güler	describing-people.4	mixed	B	Lemma gül (VERB, rank withheld) + -er aorist/participle (güler yüzlü 'smiling'); not the NOUN güler entry [I]
+describing-people	yüzlü	describing-people.4	above	T	Appearance adjective taught in describing-people: yüz + -lü (yüzlü rank withheld)
+describing-people	kapıdaki	describing-people.5	unmatched	B	Lemma kapı (NOUN, rank withheld) + locative -da + -ki
+describing-people	gözlüklü	describing-people.5,describing-people.p1	above	T	Target derivation of productive-suffixes-ci-li-siz-lik: gözlük (NOUN, rank withheld) + -lü
+describing-people	sabırlı	describing-people.6,describing-people.p3	above	T	Character adjective taught in describing-people: sabır (NOUN, rank withheld) + -lı (sabırlı rank withheld)
+describing-people	meraklı	describing-people.7	mixed	T	Character adjective taught in describing-people: merak (NOUN, rank withheld) + -lı (meraklı rank withheld)
+describing-people	komşumuz	describing-people.9	unmatched	B	Lemma komşu (NOUN, rank withheld) + -miz 1pl possessive
+describing-people	yardımsever	describing-people.9	unmatched	T	Character adjective taught in describing-people (helpful; not in lexicon): yardım + -sever
+describing-people	utangaç	describing-people.10	above	T	Character adjective taught in describing-people (shy, ADJ rank withheld)
+feelings-vocab	sevinçliyim	feelings-vocab.1,feelings-vocab.teaching.examples.1	unmatched	T	Feeling adjective taught in feelings-vocab: sevinç (NOUN, rank withheld) + -li + -yim (sevinçli rank withheld)
+feelings-vocab	üzgünüm	feelings-vocab.2,feelings-vocab.teaching.examples.2	unmatched	B	Lemma üzgün (ADJ, rank withheld) + -üm 1sg copula
+feelings-vocab	kızmadım	feelings-vocab.4	unmatched	T	Feeling verb taught in feelings-vocab (kız- 'get angry'; verb not separately in lexicon) + -ma + -dı + -m
+feelings-vocab	karanlıktan	feelings-vocab.5	unmatched	B	Lemma karanlık (ADJ/NOUN, rank withheld) + ablative -tan
+feelings-vocab	heyecanlıyım	feelings-vocab.6	unmatched	B	Lemma heyecanlı (ADJ, rank withheld) + -yım 1sg copula
+feelings-vocab	rahatladım	feelings-vocab.7	unmatched	T	Feeling verb taught in feelings-vocab: rahatla- (VERB, rank withheld) + -dı + -m
+feelings-vocab	endişeleniyor	feelings-vocab.10	unmatched	T	Feeling verb taught in feelings-vocab: endişelen- (VERB, rank withheld) + -iyor
+feelings-vocab	köpeklerden	feelings-vocab.p3	unmatched	B	Lemma köpek (NOUN, rank withheld) + -ler + ablative -den
+nature-and-animals-vocab	kuşlar	nature-and-animals-vocab.2,nature-and-animals-vocab.teaching.examples.2	mixed	B	Lemma kuş (NOUN, rank withheld) + -lar
+nature-and-animals-vocab	kelebek	nature-and-animals-vocab.5,nature-and-animals-vocab.p2	above	T	Animal topic word of nature-and-animals-vocab (butterfly, NOUN rank withheld)
+nature-and-animals-vocab	nehir	nature-and-animals-vocab.6	above	T	Nature topic word of nature-and-animals-vocab (river, NOUN rank withheld)
+nature-and-animals-vocab	sarardı	nature-and-animals-vocab.7	unmatched	T	Nature topic verb of nature-and-animals-vocab (sarar- 'turn yellow', rank withheld) + -dı
+nature-and-animals-vocab	koyunlar	nature-and-animals-vocab.8	unmatched	B	Lemma koyun (NOUN 'sheep', rank withheld) + -lar [I]
+nature-and-animals-vocab	tarlada	nature-and-animals-vocab.8	above	T	Nature topic word of nature-and-animals-vocab: tarla (NOUN 'field', rank withheld) + locative -da
+nature-and-animals-vocab	yüzüyor	nature-and-animals-vocab.9	unmatched	B	Lemma yüz (VERB 'swim', headword yüz rank withheld) + -üyor [I]
+nature-and-animals-vocab	arılar	nature-and-animals-vocab.10	unmatched	T	Animal topic word of nature-and-animals-vocab (bee; 'arı' + -lar, not in lexicon as the insect)
+nature-and-animals-vocab	oturduk	nature-and-animals-vocab.p3	unmatched	B	Lemma otur (VERB, rank withheld) + -du + -k
+circumflex-and-loan-vowel-length	etti	circumflex-and-loan-vowel-length.1,circumflex-and-loan-vowel-length.p1,circumflex-and-loan-vowel-length.teaching.examples.1	mixed	B	Lemma et (VERB, rank withheld light verb) + -ti past; reading etti/VERB is just the inflected form [I]
+circumflex-and-loan-vowel-length	yağmış	circumflex-and-loan-vowel-length.9	unmatched	B	Lemma yağ (VERB 'rain', headword yağ rank withheld) + -mış reported past [I]
+stress-shifting-suffixes	yapma	stress-shifting-suffixes.1,stress-shifting-suffixes.teaching.examples.1	mixed	B	Lemma yap (VERB, rank withheld) + -ma negative imperative
+stress-shifting-suffixes	gitme	stress-shifting-suffixes.2,stress-shifting-suffixes.teaching.examples.2	unmatched	B	Lemma git (VERB, rank withheld) + -me negative imperative
+stress-shifting-suffixes	ece	stress-shifting-suffixes.3,stress-shifting-suffixes.teaching.contrast.1	unmatched	N	Ece: personal name
+stress-shifting-suffixes	içerisi	stress-shifting-suffixes.6	unmatched	B	Lemma içeri (NOUN, rank withheld) + -si 'the inside'
+stress-shifting-suffixes	yazma	stress-shifting-suffixes.7	mixed	B	Lemma yaz (VERB, rank withheld) + -ma negative imperative
+stress-shifting-suffixes	gülme	stress-shifting-suffixes.8	unmatched	B	Lemma gül (VERB, rank withheld) + -me negative imperative
+stress-shifting-suffixes	ciddiyim	stress-shifting-suffixes.8	unmatched	B	Lemma ciddi (ADJ, rank withheld) + -yim 1sg copula
+stress-shifting-suffixes	üzülme	stress-shifting-suffixes.9,stress-shifting-suffixes.p2	unmatched	B	Lemma üz (VERB, rank withheld) + -ül passive/reflexive + -me negative imperative
+stress-shifting-suffixes	geçer	stress-shifting-suffixes.9	mixed	B	Lemma geç (VERB 'pass', rank withheld) + -er aorist; not the VERB entry geçer [I]
+stress-shifting-suffixes	evdeyken	stress-shifting-suffixes.10	unmatched	B	Lemma ev (NOUN, rank withheld) + locative -de + -yken
+stress-shifting-suffixes	aradım	stress-shifting-suffixes.10	unmatched	B	Lemma ara (VERB 'call/search', headword ara rank withheld) + -dı + -m [I]
+stress-shifting-suffixes	buradayım	stress-shifting-suffixes.p2	unmatched	B	Lemma bura (PRON, rank withheld) + locative -da + copula -yım
+focus-stress	ece	focus-stress.1,focus-stress.teaching.contrast.1,focus-stress.teaching.examples.1,focus-stress.teaching.examples.2	unmatched	N	Ece: personal name
+focus-stress	otobüsten	focus-stress.6	unmatched	B	Lemma otobüs (NOUN, rank withheld) + ablative -ten
+focus-stress	çizdim	focus-stress.7	unmatched	B	Lemma çiz (VERB, rank withheld) + -di + -m
+everyday-connectors	hastaydım	everyday-connectors.1,everyday-connectors.teaching.examples.1,everyday-connectors.teaching.examples.2	unmatched	B	Lemma hasta (NOUN/ADJ, rank withheld) + copula -ydı + -m
+everyday-connectors	ece	everyday-connectors.6,everyday-connectors.9	unmatched	N	Ece: personal name
+everyday-connectors	dersten	everyday-connectors.7	unmatched	B	Lemma ders (NOUN, rank withheld) + ablative -ten
+everyday-connectors	bize	everyday-connectors.9	mixed	B	Lemma biz (PRON, rank withheld) + dative -e (suppletive bize); the form is listed as bize/PRON but is the regular dative of biz
+everyday-connectors	etti	everyday-connectors.9	mixed	B	Lemma et (VERB, rank withheld light verb) + -ti past; reading etti/VERB is just the inflected form [I]
+everyday-connectors	kapalıydı	everyday-connectors.p2	unmatched	B	Lemma kapalı (ADJ, rank withheld) + copula -ydı
+everyday-connectors	yazdık	everyday-connectors.p3	unmatched	B	Lemma yaz (VERB, rank withheld) + -dı + -k
+invitations-and-arrangements	buluşalım	invitations-and-arrangements.1,invitations-and-arrangements.teaching.examples.1	unmatched	B	Lemma buluş (VERB, rank withheld) + -alım optative 1pl
+invitations-and-arrangements	teşekkürler	invitations-and-arrangements.3,invitations-and-arrangements.teaching.contrast.1	unmatched	B	Lemma teşekkür (NOUN, rank withheld) + -ler
+invitations-and-arrangements	görüşelim	invitations-and-arrangements.4	unmatched	B	Lemma görüş (VERB, rank withheld) + -elim optative 1pl
+invitations-and-arrangements	durakta	invitations-and-arrangements.6	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): durak (rank withheld) above the A2 cutoff, incidental: Durakta buluşuruz → Okulda buluşuruz (okul rank withheld; blank buluşuruz unchanged; en and note updated)
+invitations-and-arrangements	buluşuruz	invitations-and-arrangements.6	unmatched	B	Lemma buluş (VERB, rank withheld) + -ur aorist + -uz
+invitations-and-arrangements	uyar	invitations-and-arrangements.7,invitations-and-arrangements.p2	mixed	B	Lemma uy (VERB 'suit', rank withheld) + -ar aorist (Saat yedi bana uyar) [I]
+invitations-and-arrangements	memnuniyetle	invitations-and-arrangements.9	unmatched	T	Fixed polite acceptance formula that is the blank of invitations-and-arrangements.9 (memnuniyet NOUN rank withheld + -le 'gladly'; note: 'Memnuniyetle accepts warmly')
+online-transactions	sepete	online-transactions.1,online-transactions.p1,online-transactions.teaching.examples.1	unmatched	T	Topic word of online-transactions: sepet (NOUN, rank withheld) + dative -e
+online-transactions	eklendi	online-transactions.1,online-transactions.p1,online-transactions.teaching.examples.1	above	T	Interface phrase of online-transactions: ekle- (VERB, rank withheld) + passive -n + -di
+online-transactions	teslimat	online-transactions.2,online-transactions.p3,online-transactions.teaching.examples.2	unmatched	T	Topic word of online-transactions (delivery; not in lexicon)
+online-transactions	adresi	online-transactions.2,online-transactions.teaching.examples.2	unmatched	B	Lemma adres (NOUN, rank withheld) + -i 3sg possessive
+online-transactions	siparişiniz	online-transactions.3,online-transactions.teaching.contrast.1	unmatched	B	Lemma sipariş (NOUN, rank withheld) + -iniz 2pl possessive
+online-transactions	e-posta	online-transactions.4	unmatched	T	Topic word of online-transactions (e-mail; compound of e + posta rank withheld not in lexicon as one word)
+online-transactions	adresinizi	online-transactions.4	unmatched	B	Lemma adres (NOUN, rank withheld) + -iniz + -i
+online-transactions	girin	online-transactions.4	unmatched	B	Lemma gir (VERB, rank withheld) + -in polite imperative
+online-transactions	şifremi	online-transactions.6	unmatched	T	Topic word of online-transactions (password; şifre not in lexicon) + -m + -i
+online-transactions	sepeti	online-transactions.7	above	T	Topic word of online-transactions: sepet (NOUN, rank withheld) + accusative -i
+online-transactions	görüntüle	online-transactions.7	above	T	Interface command of online-transactions: görüntüle- (VERB, rank withheld)
+online-transactions	onay	online-transactions.8	above	T	Topic word of online-transactions (confirmation, NOUN rank withheld)
+online-transactions	stokta	online-transactions.9	unmatched	T	Topic word of online-transactions: stok (NOUN, rank withheld) + locative -ta
+online-transactions	iade	online-transactions.10	above	T	Topic word of online-transactions (return/refund, NOUN rank withheld)
+online-transactions	gönderdim	online-transactions.10	unmatched	B	Lemma gönder (VERB, rank withheld) + -di + -m
+relaying-the-main-point	kalacağım	relaying-the-main-point.1,relaying-the-main-point.teaching.examples.1	unmatched	B	Lemma kal (VERB, rank withheld) + -acak future + -ım
+relaying-the-main-point	duyduğuma	relaying-the-main-point.2,relaying-the-main-point.teaching.examples.2	unmatched	B	Lemma duy (VERB, rank withheld) + -dık participle + -ım possessive + -a dative ('duyduğuma göre')
+relaying-the-main-point	ilanda	relaying-the-main-point.3,relaying-the-main-point.teaching.contrast.1	unmatched	B	Lemma ilan (NOUN, rank withheld) + locative -da
+relaying-the-main-point	ece	relaying-the-main-point.4,relaying-the-main-point.p2	unmatched	N	Ece: personal name
+relaying-the-main-point	değiştirmiş	relaying-the-main-point.4	unmatched	B	Lemma değiş (VERB, rank withheld; the lexicon maps değiştir- to it) + -tir causative + -miş [I]
+relaying-the-main-point	kapıdaki	relaying-the-main-point.7	unmatched	B	Lemma kapı (NOUN, rank withheld) + locative -da + -ki
+relaying-the-main-point	trenin	relaying-the-main-point.8	unmatched	B	Lemma tren (NOUN, rank withheld) + genitive -in
+relaying-the-main-point	geciktiğini	relaying-the-main-point.8	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): gecik (VERB, rank withheld) above the A2 cutoff: Bana trenin geciktiğini söylediler → ...geç kaldığını söylediler (geç …, kal 68; blank söylediler unchanged)
+relaying-the-main-point	söylediler	relaying-the-main-point.8	unmatched	B	Lemma söyle (VERB, rank withheld) + -di + -ler 3pl
+relaying-the-main-point	kısacası	relaying-the-main-point.10	above	T	Summary connective taught in relaying-the-main-point (Kısacası = 'in short'): kısa (ADJ, rank withheld) + -ca + -sı
+relaying-the-main-point	dokuzda	relaying-the-main-point.p1	unmatched	B	Lemma dokuz (NUM, rank withheld) + locative -da
+relaying-the-main-point	gecikeceğini	relaying-the-main-point.p2	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): gecik (VERB, rank withheld) above the A2 cutoff: Ece otobüsün gecikeceğini söylüyor → ...geç kalacağını söylüyor (probe p2 fr/ex/ask updated)
+relaying-the-main-point	kapalıymış	relaying-the-main-point.p3	unmatched	B	Lemma kapalı (ADJ, rank withheld) + reported copula -ymış
+group-task-language	ece	group-task-language.1,group-task-language.teaching.examples.1	unmatched	N	Ece: personal name
+group-task-language	okuyalım	group-task-language.2,group-task-language.teaching.examples.2	unmatched	B	Lemma oku (VERB, rank withheld) + -yalım optative 1pl
+group-task-language	yazayım	group-task-language.3,group-task-language.teaching.contrast.1	unmatched	B	Lemma yaz (VERB, rank withheld) + -ayım optative 1sg
+group-task-language	seçelim	group-task-language.6	unmatched	B	Lemma seç (VERB, rank withheld) + -elim optative 1pl
+group-task-language	fikirdeyim	group-task-language.10	unmatched	B	Lemma fikir (NOUN, rank withheld) + locative -de + -yim ('aynı fikirdeyim')
+group-task-language	okuyayım	group-task-language.p1	unmatched	B	Lemma oku (VERB, rank withheld) + -yayım optative 1sg
+telling-what-you-did	içtim	telling-what-you-did.2,telling-what-you-did.teaching.examples.2	unmatched	B	Lemma iç (VERB 'drink', headword rank withheld) + -ti + -m [I]
+telling-what-you-did	annemi	telling-what-you-did.3,telling-what-you-did.teaching.contrast.1	mixed	B	Lemma anne (NOUN, rank withheld) + -m possessive + -i accusative [I]
+telling-what-you-did	aradım	telling-what-you-did.3,telling-what-you-did.teaching.contrast.1	unmatched	B	Lemma ara (VERB 'call/search', headword ara rank withheld) + -dı + -m [I]
+telling-what-you-did	çarşıya	telling-what-you-did.4	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): çarşı (NOUN, rank withheld) above the A2 cutoff: Öğleden sonra çarşıya gittik → parka gittik (park rank withheld; blank gittik unchanged)
+telling-what-you-did	buluştum	telling-what-you-did.5	unmatched	B	Lemma buluş (VERB, rank withheld) + -tu + -m
+telling-what-you-did	uyudum	telling-what-you-did.9	unmatched	B	Lemma uyu (VERB, rank withheld) + -du + -m
+telling-what-you-did	aradık	telling-what-you-did.10	unmatched	B	Lemma ara (VERB 'call', headword ara rank withheld) + -dı + -k [I]
+telling-what-you-did	yedim	telling-what-you-did.p1	unmatched	B	Lemma ye (VERB, rank withheld) + -di + -m
+situational-formulas	nasılsınız	situational-formulas.2,situational-formulas.teaching.examples.2	unmatched	B	Lemma nasıl (ADV, rank withheld) + -sınız 2pl copula
+situational-formulas	başınız	situational-formulas.3,situational-formulas.teaching.contrast.1	unmatched	B	Lemma baş (NOUN, rank withheld) + -ınız 2pl possessive (Başınız sağ olsun)
+situational-formulas	eviniz	situational-formulas.4	unmatched	B	Lemma ev (NOUN, rank withheld) + -iniz 2pl possessive
+situational-formulas	hayırlı	situational-formulas.4,situational-formulas.p3	above	T	Formula word taught in situational-formulas (hayırlı olsun, NOUN/ADJ rank withheld)
+situational-formulas	çalışanlara	situational-formulas.5	unmatched	B	Lemma çalışan (NOUN, rank withheld) + -lar + dative -a
+situational-formulas	afiyet	situational-formulas.6	above	T	Formula word taught in situational-formulas (afiyet olsun, NOUN rank withheld)
+situational-formulas	aydın	situational-formulas.7	above	T	Formula word taught in situational-formulas (Gözünüz aydın, ADJ/NOUN rank withheld)
+situational-formulas	görüşürüz	situational-formulas.9	unmatched	B	Lemma görüş (VERB, rank withheld) + -ür aorist + -üz 1pl
+situational-formulas	ararım	situational-formulas.10	unmatched	B	Lemma ara (VERB 'call', headword ara rank withheld) + -r + -ım [I]
+situational-formulas	başın	situational-formulas.p1	unmatched	B	Lemma baş (NOUN, rank withheld) + -ın 2sg possessive
+situational-formulas	yanındayım	situational-formulas.p1	unmatched	B	Lemma yan (NOUN, rank withheld) + -ın possessive + -da locative + -yım
+situational-formulas	dükkânın	situational-formulas.p3	unmatched	B	Lemma dükkân (NOUN, rank withheld) + -ın 2sg possessive
+polite-requests	pencereyi	polite-requests.2,polite-requests.teaching.examples.2	unmatched	B	Lemma pencere (NOUN, rank withheld) + accusative -yi
+polite-requests	kusura	polite-requests.3,polite-requests.4,polite-requests.teaching.contrast.1	unmatched	T	Fixed polite formula taught in polite-requests (Kusura bakma): kusur (NOUN, rank withheld) + dative -a
+polite-requests	bakmayın	polite-requests.4	unmatched	B	Lemma bak (VERB, rank withheld) + -ma + -yın polite imperative
+polite-requests	rica	polite-requests.6	above	T	Polite formula taught in polite-requests (Rica etsem; rica NOUN rank withheld)
+polite-requests	etsem	polite-requests.6	unmatched	B	Lemma et (VERB, rank withheld) + -se conditional + -m
+polite-requests	buyurun	polite-requests.8	unmatched	T	Polite formula taught in polite-requests (buyur- VERB rank withheld + -un)
+polite-requests	bekleyebilirim	polite-requests.9	unmatched	B	Lemma bekle (VERB, rank withheld) + -yebil + -ir + -im
+informal-messages	slm	informal-messages.1,informal-messages.teaching.examples.1	unmatched	T	Texting abbreviation (slm = selam) taught in informal-messages
+informal-messages	tmm	informal-messages.2,informal-messages.teaching.examples.2	unmatched	T	Texting abbreviation (tmm = tamam) taught in informal-messages
+informal-messages	nbr	informal-messages.3,informal-messages.teaching.contrast.1	unmatched	T	Texting abbreviation (nbr = ne haber) taught in informal-messages
+informal-messages	görüşürüz	informal-messages.10,informal-messages.5	unmatched	B	Lemma görüş (VERB, rank withheld) + -ür aorist + -üz 1pl
+informal-messages	nasılsın	informal-messages.6	unmatched	B	Lemma nasıl (ADV, rank withheld) + -sın 2sg copula
+informal-messages	dersteyim	informal-messages.7	unmatched	B	Lemma ders (NOUN, rank withheld) + locative -te + -yim
+informal-messages	yoldayım	informal-messages.8	unmatched	B	Lemma yol (NOUN, rank withheld) + locative -da + -yım
+informal-messages	işime	informal-messages.9	unmatched	B	Lemma iş (NOUN, rank withheld) + -im possessive + dative -e (işime yaramak)
+informal-messages	ece	informal-messages.p2	unmatched	N	Ece: personal name
+informal-messages	buradayım	informal-messages.p3	unmatched	B	Lemma bura (PRON, rank withheld) + locative -da + copula -yım
+fictive-kin-address	abla	fictive-kin-address.2,fictive-kin-address.5,fictive-kin-address.teaching.examples.2	mixed	B	Lemma abla (NOUN 'older sister / address', rank withheld)
+fictive-kin-address	kerem	fictive-kin-address.4	unmatched	N	Kerem: personal name (address form Kerem abi)
+fictive-kin-address	bize	fictive-kin-address.4	mixed	B	Lemma biz (PRON, rank withheld) + dative -e (suppletive bize); the form is listed as bize/PRON but is the regular dative of biz
+fictive-kin-address	etti	fictive-kin-address.4	mixed	B	Lemma et (VERB, rank withheld light verb) + -ti past; reading etti/VERB is just the inflected form [I]
+fictive-kin-address	selin	fictive-kin-address.5	unmatched	N	Selin: personal name (address form Selin abla)
+fictive-kin-address	hocam	fictive-kin-address.6,fictive-kin-address.p2	mixed	B	Lemma hoca (NOUN, rank withheld) + -m 1sg possessive (address form)
+fictive-kin-address	sorabilir	fictive-kin-address.6	unmatched	B	Lemma sor (VERB, rank withheld) + -abil + -ir
+fictive-kin-address	ayşe	fictive-kin-address.9	above	N	Ayşe: personal name (address form Ayşe teyze)
+fictive-kin-address	çantanız	fictive-kin-address.10	unmatched	B	Lemma çanta (NOUN, rank withheld) + -nız 2pl possessive
+fictive-kin-address	komşumuz	fictive-kin-address.p1	unmatched	B	Lemma komşu (NOUN, rank withheld) + -miz 1pl possessive
+olmak-as-be	öğrenciyim	olmak-as-be.1,olmak-as-be.teaching.examples.1	unmatched	B	Lemma öğrenci (NOUN, rank withheld) + -yim 1sg copula
+olmak-as-be	dakik	olmak-as-be.6	unmatched	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): dakik (ADJ 'punctual', not in lexicon): Dakik olmalıyız → Hazır olmalıyız (hazır rank withheld; blank olmalıyız unchanged)
+olmak-as-be	zamanla	olmak-as-be.8	mixed	B	Lemma zaman (NOUN, rank withheld) + instrumental -la ('with time'); not the VERB zamanla [I]
+olmak-as-be	meğer	olmak-as-be.10	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): meğer (ADV, rank withheld) above the A2 cutoff, not taught here: Meğer yer varmış → Bak, yer varmış (bak rank withheld; blank varmış unchanged)
+olmak-as-be	dinleyici	olmak-as-be.p2	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): dinleyici (NOUN, rank withheld) above the A2 cutoff: İyi bir dinleyici olmak istiyorum → İyi bir öğrenci olmak istiyorum (öğrenci rank withheld; blank olmak unchanged)
+third-person-imperative-sin	ece	third-person-imperative-sin.1,third-person-imperative-sin.teaching.examples.1	unmatched	N	Ece: personal name
+third-person-imperative-sin	girsinler	third-person-imperative-sin.2,third-person-imperative-sin.teaching.examples.2	unmatched	B	Lemma gir (VERB, rank withheld) + -sin imperative + -ler 3pl
+third-person-imperative-sin	açmasın	third-person-imperative-sin.5	unmatched	B	Lemma aç (VERB, rank withheld) + -ma + -sın 3sg imperative
+third-person-imperative-sin	gitsinler	third-person-imperative-sin.6	unmatched	B	Lemma git (VERB, rank withheld) + -sin + -ler
+third-person-imperative-sin	annem	third-person-imperative-sin.7	mixed	B	Lemma anne (NOUN, rank withheld) + -m 1sg possessive; the ADJ 'annem' reading does not fit [I]
+third-person-imperative-sin	konuşsun	third-person-imperative-sin.7	unmatched	B	Lemma konuş (VERB, rank withheld) + -sun 3sg imperative
+third-person-imperative-sin	kapatmayınız	third-person-imperative-sin.10	unmatched	B	Lemma kapat (VERB, rank withheld) + -ma + -yınız formal negative imperative
+third-person-imperative-sin	beklesin	third-person-imperative-sin.p1	unmatched	B	Lemma bekle (VERB, rank withheld) + -sin 3sg imperative
+third-person-imperative-sin	duysunlar	third-person-imperative-sin.p2	unmatched	B	Lemma duy (VERB, rank withheld) + -sun + -lar 3pl
+third-person-imperative-sin	içmeyiniz	third-person-imperative-sin.p3	unmatched	B	Lemma iç (VERB 'drink', headword rank withheld) + -me + -yiniz formal negative imperative [I]
+duration-dir-and-dan-beri	gündür	duration-dir-and-dan-beri.1,duration-dir-and-dan-beri.p1,duration-dir-and-dan-beri.teaching.examples.1	mixed	B	Lemma gün (NOUN, rank withheld) + -dür 'for (a duration)'; not the ADV entry gündür [I]
+duration-dir-and-dan-beri	buradayım	duration-dir-and-dan-beri.1,duration-dir-and-dan-beri.p1,duration-dir-and-dan-beri.teaching.examples.1	unmatched	B	Lemma bura (PRON, rank withheld) + locative -da + copula -yım
+duration-dir-and-dan-beri	pazartesiden	duration-dir-and-dan-beri.2,duration-dir-and-dan-beri.teaching.examples.2	unmatched	B	Lemma pazartesi (NOUN, rank withheld) + ablative -den
+duration-dir-and-dan-beri	saattir	duration-dir-and-dan-beri.6	unmatched	B	Lemma saat (NOUN, rank withheld) + -tir 'for (a duration)'
+duration-dir-and-dan-beri	döneceğim	duration-dir-and-dan-beri.8	unmatched	B	Lemma dön (VERB, rank withheld) + -ecek future + -im
+duration-dir-and-dan-beri	haftalardır	duration-dir-and-dan-beri.9	unmatched	B	Lemma hafta (NOUN, rank withheld) + -lar + -dır 'for weeks'
+duration-dir-and-dan-beri	görüşmedik	duration-dir-and-dan-beri.9	unmatched	B	Lemma görüş (VERB, rank withheld) + -me + -di + -k
+duration-dir-and-dan-beri	evdeyiz	duration-dir-and-dan-beri.10	unmatched	B	Lemma ev (NOUN, rank withheld) + locative -de + -yiz
+duration-dir-and-dan-beri	ikiden	duration-dir-and-dan-beri.p2	unmatched	B	Lemma iki (NUM, rank withheld) + ablative -den
+duration-dir-and-dan-beri	bekliyorum	duration-dir-and-dan-beri.p2	unmatched	B	Lemma bekle (VERB, rank withheld) + -iyor + -um
+ordinals-distributives-tane	oturuyorum	ordinals-distributives-tane.1,ordinals-distributives-tane.teaching.examples.1	unmatched	B	Lemma otur (VERB, rank withheld) + -uyor + -um
+ordinals-distributives-tane	ikişer	ordinals-distributives-tane.2,ordinals-distributives-tane.p1,ordinals-distributives-tane.teaching.examples.2	mixed	T	Distributive numeral taught in ordinals-distributives-tane: iki (rank withheld) + -şer
+ordinals-distributives-tane	ece	ordinals-distributives-tane.4	unmatched	N	Ece: personal name
+ordinals-distributives-tane	bize	ordinals-distributives-tane.5	mixed	B	Lemma biz (PRON, rank withheld) + dative -e (suppletive bize); the form is listed as bize/PRON but is the regular dative of biz
+ordinals-distributives-tane	birer	ordinals-distributives-tane.5	mixed	T	Distributive numeral taught in ordinals-distributives-tane (blank of item 5): bir + -er
+ordinals-distributives-tane	üçüncü	ordinals-distributives-tane.6	mixed	T	Ordinal taught in ordinals-distributives-tane: üç (rank withheld) + -üncü
+ordinals-distributives-tane	pirinç	ordinals-distributives-tane.7	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): pirinç (NOUN, rank withheld) above the A2 cutoff: Yarım kilo pirinç istiyorum → Yarım kilo şeker istiyorum (şeker rank withheld; blank Yarım unchanged)
+ordinals-distributives-tane	yüzde	ordinals-distributives-tane.9,ordinals-distributives-tane.p3	mixed	T	Percentage word taught in ordinals-distributives-tane (rule: Yüzde introduces a percentage; yüzde rank withheld)
+ordinals-distributives-tane	indirim	ordinals-distributives-tane.9	above	X	Incidental word outside the level band. A rewrite was drafted and NOT applied (see tr-proposed-rewrites.jsonl): indirim (NOUN, rank withheld) above the A2 cutoff, not taught here: Yüzde on indirim var → Bu ürün yüzde on daha ucuz (ürün …, ucuz …; blank now lowercase yüzde on)
+ordinals-distributives-tane	üçer	ordinals-distributives-tane.10	mixed	T	Distributive numeral taught in ordinals-distributives-tane (blank of item 10): üç + -er
+ordinals-distributives-tane	dördüncü	ordinals-distributives-tane.p2	above	T	Ordinal taught in ordinals-distributives-tane: dört + -üncü (dördüncü rank withheld)
+holidays-and-religious-expressions	bayramlar	holidays-and-religious-expressions.1,holidays-and-religious-expressions.10,holidays-and-religious-expressions.teaching.examples.1	unmatched	B	Lemma bayram (NOUN, rank withheld) + -lar
+holidays-and-religious-expressions	inşallah	holidays-and-religious-expressions.3,holidays-and-religious-expressions.p2,holidays-and-religious-expressions.teaching.contrast.1	above	T	Religious expression taught in holidays-and-religious-expressions (inşallah, rank withheld)
+holidays-and-religious-expressions	görüşürüz	holidays-and-religious-expressions.3,holidays-and-religious-expressions.teaching.contrast.1	unmatched	B	Lemma görüş (VERB, rank withheld) + -ür aorist + -üz 1pl
+holidays-and-religious-expressions	maşallah	holidays-and-religious-expressions.4	above	T	Religious expression taught in holidays-and-religious-expressions (maşallah, rank withheld)
+holidays-and-religious-expressions	büyümüş	holidays-and-religious-expressions.4	unmatched	B	Lemma büyü (VERB, rank withheld) + -müş reported past
+holidays-and-religious-expressions	ramazan	holidays-and-religious-expressions.5	above	N	Ramazan Bayramı: holiday title, named referent
+holidays-and-religious-expressions	cumhuriyet	holidays-and-religious-expressions.6,holidays-and-religious-expressions.p3	above	N	Cumhuriyet Bayramı: holiday title, named referent
+holidays-and-religious-expressions	ekim'de	holidays-and-religious-expressions.6	unmatched	T	Month in the holiday date taught in holidays-and-religious-expressions: Ekim (NOUN, rank withheld) + locative 'de; month name in a fixed holiday date [I]
+holidays-and-religious-expressions	bayramda	holidays-and-religious-expressions.7	unmatched	B	Lemma bayram (NOUN, rank withheld) + locative -da
+holidays-and-religious-expressions	ailemi	holidays-and-religious-expressions.7	unmatched	B	Lemma aile (NOUN, rank withheld) + -m + -i
+holidays-and-religious-expressions	kandiliniz	holidays-and-religious-expressions.8	unmatched	T	Religious expression taught in holidays-and-religious-expressions: kandil (NOUN, rank withheld) + -iniz
+holidays-and-religious-expressions	mübarek	holidays-and-religious-expressions.8	above	T	Religious expression taught in holidays-and-religious-expressions (mübarek, ADJ rank withheld)
+holidays-and-religious-expressions	başınız	holidays-and-religious-expressions.9	unmatched	B	Lemma baş (NOUN, rank withheld) + -ınız 2pl possessive (Başınız sağ olsun)
+holidays-and-religious-expressions	yanınızdayız	holidays-and-religious-expressions.9	unmatched	B	Lemma yan (NOUN, rank withheld) + -ınız + -da + -yız
+holidays-and-religious-expressions	yetişiriz	holidays-and-religious-expressions.p2	unmatched	B	Lemma yetiş (VERB, rank withheld) + -ir + -iz
+double-consonants	hakkı	double-consonants.1,double-consonants.p2,double-consonants.teaching.examples.1	mixed	B	Lemma hak (NOUN, rank withheld) + -ı 3sg possessive with the double-k spelling taught here
+double-consonants	elli	double-consonants.2,double-consonants.p1,double-consonants.teaching.examples.2	above	T	Spelling pattern taught in double-consonants: elli (NUM, rank withheld) with doubled l
+double-consonants	lira	double-consonants.2,double-consonants.teaching.examples.2	above	T	Spelling pattern/word of double-consonants: lira (NOUN, rank withheld) in the money example
+double-consonants	ödedim	double-consonants.2,double-consonants.teaching.examples.2	unmatched	B	Lemma öde (VERB, rank withheld) + -di + -m
+double-consonants	hissi	double-consonants.4,double-consonants.p3	unmatched	T	Spelling pattern taught in double-consonants: his (NOUN, rank withheld) + -i with doubled s
+double-consonants	zıddı	double-consonants.10	unmatched	T	Spelling pattern taught in double-consonants: zıt (not in lexicon) + -ı with doubled d

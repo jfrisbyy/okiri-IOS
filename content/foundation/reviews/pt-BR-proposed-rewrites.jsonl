@@ -1,0 +1,820 @@
+{"id": "noun-gender-pt.8", "field": "fr", "old": "A viagem foi curta.", "new": "A viagem foi boa."}
+{"id": "noun-gender-pt.8", "field": "en", "old": "The trip was short.", "new": "The trip was good."}
+{"id": "noun-gender-pt.8", "field": "ex", "old": "A viagem foi curta.", "new": "A viagem foi boa."}
+{"id": "noun-gender-pt.8", "field": "exEn", "old": "The trip was short.", "new": "The trip was good."}
+{"id": "articles-definite-indefinite.3", "field": "fr", "old": "Ela é professora.", "new": "Ela é médica."}
+{"id": "articles-definite-indefinite.3", "field": "en", "old": "She is a teacher.", "new": "She is a doctor."}
+{"id": "articles-definite-indefinite.3", "field": "ex", "old": "Ela é professora.", "new": "Ela é médica."}
+{"id": "articles-definite-indefinite.3", "field": "exEn", "old": "She is a teacher.", "new": "She is a doctor."}
+{"id": "articles-definite-indefinite.3", "field": "blank", "old": "professora", "new": "médica"}
+{"id": "articles-definite-indefinite.8", "field": "fr", "old": "As portas estão abertas.", "new": "As portas são grandes."}
+{"id": "articles-definite-indefinite.8", "field": "en", "old": "The doors are open.", "new": "The doors are big."}
+{"id": "articles-definite-indefinite.8", "field": "ex", "old": "As portas estão abertas.", "new": "As portas são grandes."}
+{"id": "articles-definite-indefinite.8", "field": "exEn", "old": "The doors are open.", "new": "The doors are big."}
+{"id": "articles-definite-indefinite", "field": "teaching.contrast.1.fr", "old": "Ela é professora.", "new": "Ela é médica."}
+{"id": "articles-definite-indefinite", "field": "teaching.contrast.1.en", "old": "She is a teacher.", "new": "She is a doctor."}
+{"id": "noun-plurals-regular.7", "field": "fr", "old": "Fiz duas viagens curtas.", "new": "Fiz duas viagens longas."}
+{"id": "noun-plurals-regular.7", "field": "en", "old": "I took two short trips.", "new": "I took two long trips."}
+{"id": "noun-plurals-regular.7", "field": "ex", "old": "Fiz duas viagens curtas.", "new": "Fiz duas viagens longas."}
+{"id": "noun-plurals-regular.7", "field": "exEn", "old": "I took two short trips.", "new": "I took two long trips."}
+{"id": "subject-pronouns-br.2", "field": "fr", "old": "Você fala português?", "new": "Você fala inglês?"}
+{"id": "subject-pronouns-br.2", "field": "en", "old": "Do you speak Portuguese?", "new": "Do you speak English?"}
+{"id": "subject-pronouns-br.2", "field": "ex", "old": "Você fala português?", "new": "Você fala inglês?"}
+{"id": "subject-pronouns-br.2", "field": "exEn", "old": "Do you speak Portuguese?", "new": "Do you speak English?"}
+{"id": "subject-pronouns-br.p1", "field": "fr", "old": "___ falam português?", "new": "___ falam inglês?"}
+{"id": "subject-pronouns-br.p1", "field": "ask", "old": "Which form addresses a group? «___ falam português?»", "new": "Which form addresses a group? «___ falam inglês?»"}
+{"id": "subject-pronouns-br.p1", "field": "ex", "old": "Vocês falam português?", "new": "Vocês falam inglês?"}
+{"id": "subject-pronouns-br.p1", "field": "exEn", "old": "Do you all speak Portuguese?", "new": "Do you all speak English?"}
+{"id": "subject-pronouns-br", "field": "teaching.examples.2.fr", "old": "Você fala português?", "new": "Você fala inglês?"}
+{"id": "subject-pronouns-br", "field": "teaching.examples.2.en", "old": "Do you speak Portuguese?", "new": "Do you speak English?"}
+{"id": "present-regular-ar-er-ir.5", "field": "fr", "old": "A gente estuda aqui.", "new": "A gente mora aqui."}
+{"id": "present-regular-ar-er-ir.5", "field": "en", "old": "We study here.", "new": "We live here."}
+{"id": "present-regular-ar-er-ir.5", "field": "ex", "old": "A gente estuda aqui.", "new": "A gente mora aqui."}
+{"id": "present-regular-ar-er-ir.5", "field": "exEn", "old": "We study here.", "new": "We live here."}
+{"id": "present-regular-ar-er-ir.5", "field": "blank", "old": "estuda", "new": "mora"}
+{"id": "present-regular-ar-er-ir.6", "field": "fr", "old": "Eu vendo frutas.", "new": "Eu vendo carros."}
+{"id": "present-regular-ar-er-ir.6", "field": "en", "old": "I sell fruit.", "new": "I sell cars."}
+{"id": "present-regular-ar-er-ir.6", "field": "ex", "old": "Eu vendo frutas.", "new": "Eu vendo carros."}
+{"id": "present-regular-ar-er-ir.6", "field": "exEn", "old": "I sell fruit.", "new": "I sell cars."}
+{"id": "present-regular-ar-er-ir.8", "field": "fr", "old": "Elas dividem o almoço.", "new": "Elas decidem agora."}
+{"id": "present-regular-ar-er-ir.8", "field": "en", "old": "They share lunch.", "new": "They decide now."}
+{"id": "present-regular-ar-er-ir.8", "field": "ex", "old": "Elas dividem o almoço.", "new": "Elas decidem agora."}
+{"id": "present-regular-ar-er-ir.8", "field": "exEn", "old": "They share lunch.", "new": "They decide now."}
+{"id": "present-regular-ar-er-ir.8", "field": "blank", "old": "dividem", "new": "decidem"}
+{"id": "present-regular-ar-er-ir.p2", "field": "fr", "old": "Eu ___ arroz.", "new": "Eu ___ carne."}
+{"id": "present-regular-ar-er-ir.p2", "field": "ask", "old": "Give the present of comer. «Eu ___ arroz.»", "new": "Give the present of comer. «Eu ___ carne.»"}
+{"id": "present-regular-ar-er-ir.p2", "field": "ex", "old": "Eu como arroz.", "new": "Eu como carne."}
+{"id": "present-regular-ar-er-ir.p2", "field": "exEn", "old": "I eat rice.", "new": "I eat meat."}
+{"id": "ser-vs-estar.6", "field": "fr", "old": "Nós somos estudantes.", "new": "Nós somos amigos."}
+{"id": "ser-vs-estar.6", "field": "en", "old": "We are students.", "new": "We are friends."}
+{"id": "ser-vs-estar.6", "field": "ex", "old": "Nós somos estudantes.", "new": "Nós somos amigos."}
+{"id": "ser-vs-estar.6", "field": "exEn", "old": "We are students.", "new": "We are friends."}
+{"id": "ser-vs-estar.7", "field": "fr", "old": "As crianças estão no parque.", "new": "As crianças estão na escola."}
+{"id": "ser-vs-estar.7", "field": "en", "old": "The children are at the park.", "new": "The children are at school."}
+{"id": "ser-vs-estar.7", "field": "ex", "old": "As crianças estão no parque.", "new": "As crianças estão na escola."}
+{"id": "ser-vs-estar.7", "field": "exEn", "old": "The children are at the park.", "new": "The children are at school."}
+{"id": "ser-vs-estar.8", "field": "fr", "old": "Hoje é sexta-feira.", "new": "Hoje é um bom dia."}
+{"id": "ser-vs-estar.8", "field": "en", "old": "Today is Friday.", "new": "Today is a good day."}
+{"id": "ser-vs-estar.8", "field": "ex", "old": "Hoje é sexta-feira.", "new": "Hoje é um bom dia."}
+{"id": "ser-vs-estar.8", "field": "exEn", "old": "Today is Friday.", "new": "Today is a good day."}
+{"id": "ser-vs-estar.9", "field": "fr", "old": "A porta está aberta.", "new": "O jantar está pronto."}
+{"id": "ser-vs-estar.9", "field": "en", "old": "The door is open.", "new": "The dinner is ready."}
+{"id": "ser-vs-estar.9", "field": "ex", "old": "A porta está aberta.", "new": "O jantar está pronto."}
+{"id": "ser-vs-estar.9", "field": "exEn", "old": "The door is open.", "new": "The dinner is ready."}
+{"id": "ter-existential.1", "field": "fr", "old": "Tem pão aqui.", "new": "Tem café aqui."}
+{"id": "ter-existential.1", "field": "en", "old": "There's bread here.", "new": "There's coffee here."}
+{"id": "ter-existential.1", "field": "ex", "old": "Tem pão aqui.", "new": "Tem café aqui."}
+{"id": "ter-existential.1", "field": "exEn", "old": "There's bread here.", "new": "There's coffee here."}
+{"id": "ter-existential.8", "field": "fr", "old": "Tem leite na geladeira?", "new": "Tem água na cozinha?"}
+{"id": "ter-existential.8", "field": "en", "old": "Is there milk in the fridge?", "new": "Is there water in the kitchen?"}
+{"id": "ter-existential.8", "field": "ex", "old": "Tem leite na geladeira?", "new": "Tem água na cozinha?"}
+{"id": "ter-existential.8", "field": "exEn", "old": "Is there milk in the fridge?", "new": "Is there water in the kitchen?"}
+{"id": "ter-existential", "field": "teaching.examples.1.fr", "old": "Tem pão aqui.", "new": "Tem café aqui."}
+{"id": "ter-existential", "field": "teaching.examples.1.en", "old": "There's bread here.", "new": "There's coffee here."}
+{"id": "negation-nao.6", "field": "fr", "old": "Não quero açúcar.", "new": "Não quero café."}
+{"id": "negation-nao.6", "field": "en", "old": "I don't want sugar.", "new": "I don't want coffee."}
+{"id": "negation-nao.6", "field": "ex", "old": "Não quero açúcar.", "new": "Não quero café."}
+{"id": "negation-nao.6", "field": "exEn", "old": "I don't want sugar.", "new": "I don't want coffee."}
+{"id": "questions-pt.9", "field": "fr", "old": "Você estuda aqui?", "new": "Você trabalha aqui?"}
+{"id": "questions-pt.9", "field": "en", "old": "Do you study here?", "new": "Do you work here?"}
+{"id": "questions-pt.9", "field": "ex", "old": "Você estuda aqui?", "new": "Você trabalha aqui?"}
+{"id": "questions-pt.9", "field": "exEn", "old": "Do you study here?", "new": "Do you work here?"}
+{"id": "questions-pt.9", "field": "blank", "old": "estuda", "new": "trabalha"}
+{"id": "contractions-de-em-with-articles.1", "field": "fr", "old": "A porta do carro está aberta.", "new": "A porta do carro é nova."}
+{"id": "contractions-de-em-with-articles.1", "field": "en", "old": "The car door is open.", "new": "The car door is new."}
+{"id": "contractions-de-em-with-articles.1", "field": "ex", "old": "A porta do carro está aberta.", "new": "A porta do carro é nova."}
+{"id": "contractions-de-em-with-articles.1", "field": "exEn", "old": "The car door is open.", "new": "The car door is new."}
+{"id": "contractions-de-em-with-articles.p2", "field": "fr", "old": "O leite está ___ copo.", "new": "O livro está ___ carro."}
+{"id": "contractions-de-em-with-articles.p2", "field": "ask", "old": "Combine em with o. «O leite está ___ copo.»", "new": "Combine em with o. «O livro está ___ carro.»"}
+{"id": "contractions-de-em-with-articles.p2", "field": "ex", "old": "O leite está no copo.", "new": "O livro está no carro."}
+{"id": "contractions-de-em-with-articles.p2", "field": "exEn", "old": "The milk is in the glass.", "new": "The book is in the car."}
+{"id": "contractions-de-em-with-articles.p3", "field": "ex", "old": "A bicicleta é dela.", "new": "O carro é dela."}
+{"id": "contractions-de-em-with-articles.p3", "field": "exEn", "old": "The bicycle is hers.", "new": "The car is hers."}
+{"id": "contractions-de-em-with-articles", "field": "teaching.examples.1.fr", "old": "A porta do carro está aberta.", "new": "A porta do carro é nova."}
+{"id": "contractions-de-em-with-articles", "field": "teaching.examples.1.en", "old": "The car door is open.", "new": "The car door is new."}
+{"id": "basic-prepositions-pt.9", "field": "fr", "old": "Café com leite, por favor.", "new": "Posso ir com você?"}
+{"id": "basic-prepositions-pt.9", "field": "en", "old": "Coffee with milk, please.", "new": "Can I go with you?"}
+{"id": "basic-prepositions-pt.9", "field": "ex", "old": "Café com leite, por favor.", "new": "Posso ir com você?"}
+{"id": "basic-prepositions-pt.9", "field": "exEn", "old": "Coffee with milk, please.", "new": "Can I go with you?"}
+{"id": "possessives-and-dele.5", "field": "fr", "old": "Cadê seus óculos?", "new": "Onde estão seus livros?"}
+{"id": "possessives-and-dele.5", "field": "en", "old": "Where are your glasses?", "new": "Where are your books?"}
+{"id": "possessives-and-dele.5", "field": "ex", "old": "Cadê seus óculos?", "new": "Onde estão seus livros?"}
+{"id": "possessives-and-dele.5", "field": "exEn", "old": "Where are your glasses?", "new": "Where are your books?"}
+{"id": "possessives-and-dele.6", "field": "fr", "old": "Nossa rua é curta.", "new": "Nossa rua é grande."}
+{"id": "possessives-and-dele.6", "field": "en", "old": "Our street is short.", "new": "Our street is big."}
+{"id": "possessives-and-dele.6", "field": "ex", "old": "Nossa rua é curta.", "new": "Nossa rua é grande."}
+{"id": "possessives-and-dele.6", "field": "exEn", "old": "Our street is short.", "new": "Our street is big."}
+{"id": "adjective-agreement-pt.7", "field": "fr", "old": "As lojas estão abertas.", "new": "As lojas são caras."}
+{"id": "adjective-agreement-pt.7", "field": "en", "old": "The shops are open.", "new": "The shops are expensive."}
+{"id": "adjective-agreement-pt.7", "field": "ex", "old": "As lojas estão abertas.", "new": "As lojas são caras."}
+{"id": "adjective-agreement-pt.7", "field": "exEn", "old": "The shops are open.", "new": "The shops are expensive."}
+{"id": "adjective-agreement-pt.7", "field": "blank", "old": "abertas", "new": "caras"}
+{"id": "adjective-agreement-pt.p3", "field": "fr", "old": "Minha camisa é ___.", "new": "Minha casa é ___."}
+{"id": "adjective-agreement-pt.p3", "field": "ask", "old": "Choose the singular adjective. «Minha camisa é ___.»", "new": "Choose the singular adjective. «Minha casa é ___.»"}
+{"id": "adjective-agreement-pt.p3", "field": "ex", "old": "Minha camisa é nova.", "new": "Minha casa é nova."}
+{"id": "adjective-agreement-pt.p3", "field": "exEn", "old": "My shirt is new.", "new": "My house is new."}
+{"id": "gostar-de.p1", "field": "fr", "old": "Eu gosto ___ nadar.", "new": "Eu gosto ___ ler."}
+{"id": "gostar-de.p1", "field": "ask", "old": "Which preposition introduces the action? «Eu gosto ___ nadar.»", "new": "Which preposition introduces the action? «Eu gosto ___ ler.»"}
+{"id": "gostar-de.p1", "field": "ex", "old": "Eu gosto de nadar.", "new": "Eu gosto de ler."}
+{"id": "gostar-de.p1", "field": "exEn", "old": "I like swimming.", "new": "I like reading."}
+{"id": "ir-infinitive-future.1", "field": "fr", "old": "Eu vou estudar hoje.", "new": "Eu vou trabalhar hoje."}
+{"id": "ir-infinitive-future.1", "field": "en", "old": "I'm going to study today.", "new": "I'm going to work today."}
+{"id": "ir-infinitive-future.1", "field": "ex", "old": "Eu vou estudar hoje.", "new": "Eu vou trabalhar hoje."}
+{"id": "ir-infinitive-future.1", "field": "exEn", "old": "I'm going to study today.", "new": "I'm going to work today."}
+{"id": "ir-infinitive-future.1", "field": "blank", "old": "vou estudar", "new": "vou trabalhar"}
+{"id": "ir-infinitive-future.6", "field": "fr", "old": "Vai chover à tarde.", "new": "Ele vai sair à tarde."}
+{"id": "ir-infinitive-future.6", "field": "en", "old": "It's going to rain in the afternoon.", "new": "He's going to go out in the afternoon."}
+{"id": "ir-infinitive-future.6", "field": "ex", "old": "Vai chover à tarde.", "new": "Ele vai sair à tarde."}
+{"id": "ir-infinitive-future.6", "field": "exEn", "old": "It's going to rain in the afternoon.", "new": "He's going to go out in the afternoon."}
+{"id": "ir-infinitive-future.6", "field": "blank", "old": "chover", "new": "sair"}
+{"id": "ir-infinitive-future.10", "field": "fr", "old": "Vocês vão viajar no sábado?", "new": "Vocês vão viajar amanhã?"}
+{"id": "ir-infinitive-future.10", "field": "en", "old": "Are you all going to travel on Saturday?", "new": "Are you all going to travel tomorrow?"}
+{"id": "ir-infinitive-future.10", "field": "ex", "old": "Vocês vão viajar no sábado?", "new": "Vocês vão viajar amanhã?"}
+{"id": "ir-infinitive-future.10", "field": "exEn", "old": "Are you all going to travel on Saturday?", "new": "Are you all going to travel tomorrow?"}
+{"id": "ir-infinitive-future.p2", "field": "fr", "old": "Eles ___ estudar.", "new": "Eles ___ trabalhar."}
+{"id": "ir-infinitive-future.p2", "field": "ask", "old": "Complete the plan for a group. «Eles ___ estudar.»", "new": "Complete the plan for a group. «Eles ___ trabalhar.»"}
+{"id": "ir-infinitive-future.p2", "field": "ex", "old": "Eles vão estudar amanhã.", "new": "Eles vão trabalhar amanhã."}
+{"id": "ir-infinitive-future.p2", "field": "exEn", "old": "They're going to study tomorrow.", "new": "They're going to work tomorrow."}
+{"id": "ir-infinitive-future", "field": "teaching.commonMistake", "old": "Brazilian Portuguese does not insert the Spanish a in this pattern. Say vou estudar, with nothing between vou and estudar.", "new": "Brazilian Portuguese does not insert the Spanish a in this pattern. Say vou trabalhar, with nothing between vou and trabalhar."}
+{"id": "ir-infinitive-future", "field": "teaching.examples.1.fr", "old": "Eu vou estudar hoje.", "new": "Eu vou trabalhar hoje."}
+{"id": "ir-infinitive-future", "field": "teaching.examples.1.en", "old": "I'm going to study today.", "new": "I'm going to work today."}
+{"id": "estar-gerund-progressive.p2", "field": "fr", "old": "Elas ___ sorrindo.", "new": "Elas ___ falando."}
+{"id": "estar-gerund-progressive.p2", "field": "ask", "old": "Choose the correct estar for elas. «Elas ___ sorrindo.»", "new": "Choose the correct estar for elas. «Elas ___ falando.»"}
+{"id": "estar-gerund-progressive.p2", "field": "ex", "old": "Elas estão sorrindo.", "new": "Elas estão falando."}
+{"id": "estar-gerund-progressive.p2", "field": "exEn", "old": "They are smiling.", "new": "They are speaking."}
+{"id": "modal-verbs-pt.8", "field": "fr", "old": "Quero comprar pão.", "new": "Quero comprar café."}
+{"id": "modal-verbs-pt.8", "field": "en", "old": "I want to buy bread.", "new": "I want to buy coffee."}
+{"id": "modal-verbs-pt.8", "field": "ex", "old": "Quero comprar pão.", "new": "Quero comprar café."}
+{"id": "modal-verbs-pt.8", "field": "exEn", "old": "I want to buy bread.", "new": "I want to buy coffee."}
+{"id": "modal-verbs-pt.p1", "field": "fr", "old": "Eu quero ___ português.", "new": "Eu quero ___ inglês."}
+{"id": "modal-verbs-pt.p1", "field": "ask", "old": "Choose the second verb. «Eu quero ___ português.»", "new": "Choose the second verb. «Eu quero ___ inglês.»"}
+{"id": "modal-verbs-pt.p1", "field": "ex", "old": "Eu quero falar português.", "new": "Eu quero falar inglês."}
+{"id": "modal-verbs-pt.p1", "field": "exEn", "old": "I want to speak Portuguese.", "new": "I want to speak English."}
+{"id": "countries-and-place-names.6", "field": "fr", "old": "Minha tia mora na Bahia.", "new": "Minha mãe mora na Bahia."}
+{"id": "countries-and-place-names.6", "field": "en", "old": "My aunt lives in Bahia.", "new": "My mother lives in Bahia."}
+{"id": "countries-and-place-names.6", "field": "ex", "old": "Minha tia mora na Bahia.", "new": "Minha mãe mora na Bahia."}
+{"id": "countries-and-place-names.6", "field": "exEn", "old": "My aunt lives in Bahia.", "new": "My mother lives in Bahia."}
+{"id": "countries-and-place-names.7", "field": "fr", "old": "As alunas são brasileiras.", "new": "As amigas são brasileiras."}
+{"id": "countries-and-place-names.7", "field": "en", "old": "The students are Brazilian women.", "new": "The friends are Brazilian women."}
+{"id": "countries-and-place-names.7", "field": "ex", "old": "As alunas são brasileiras.", "new": "As amigas são brasileiras."}
+{"id": "countries-and-place-names.7", "field": "exEn", "old": "The students are Brazilian women.", "new": "The friends are Brazilian women."}
+{"id": "countries-and-place-names.p3", "field": "ex", "old": "Minhas vizinhas são canadenses.", "new": "Minhas amigas são canadenses."}
+{"id": "countries-and-place-names.p3", "field": "exEn", "old": "My neighbors are Canadian women.", "new": "My friends are Canadian women."}
+{"id": "everyday-vocab.3", "field": "fr", "old": "Desculpa pelo atraso.", "new": "Desculpa pelo erro."}
+{"id": "everyday-vocab.3", "field": "en", "old": "Sorry I'm late.", "new": "Sorry for the mistake."}
+{"id": "everyday-vocab.3", "field": "ex", "old": "Desculpa pelo atraso.", "new": "Desculpa pelo erro."}
+{"id": "everyday-vocab.3", "field": "exEn", "old": "Sorry I'm late.", "new": "Sorry for the mistake."}
+{"id": "everyday-vocab.4", "field": "fr", "old": "Minha chave sumiu.", "new": "Minha chave caiu."}
+{"id": "everyday-vocab.4", "field": "en", "old": "My key disappeared.", "new": "My key fell."}
+{"id": "everyday-vocab.4", "field": "ex", "old": "Minha chave sumiu.", "new": "Minha chave caiu."}
+{"id": "everyday-vocab.4", "field": "exEn", "old": "My key disappeared.", "new": "My key fell."}
+{"id": "everyday-vocab.5", "field": "fr", "old": "A porta da frente está aberta.", "new": "A porta da frente é nova."}
+{"id": "everyday-vocab.5", "field": "en", "old": "The front door is open.", "new": "The front door is new."}
+{"id": "everyday-vocab.5", "field": "ex", "old": "A porta da frente está aberta.", "new": "A porta da frente é nova."}
+{"id": "everyday-vocab.5", "field": "exEn", "old": "The front door is open.", "new": "The front door is new."}
+{"id": "everyday-vocab", "field": "teaching.contrast.1.fr", "old": "Desculpa pelo atraso.", "new": "Desculpa pelo erro."}
+{"id": "everyday-vocab", "field": "teaching.contrast.1.en", "old": "Sorry I'm late.", "new": "Sorry for the mistake."}
+{"id": "numbers-time.3", "field": "fr", "old": "São duzentas páginas.", "new": "São duzentas casas."}
+{"id": "numbers-time.3", "field": "en", "old": "There are two hundred pages.", "new": "There are two hundred houses."}
+{"id": "numbers-time.3", "field": "ex", "old": "São duzentas páginas.", "new": "São duzentas casas."}
+{"id": "numbers-time.3", "field": "exEn", "old": "There are two hundred pages.", "new": "There are two hundred houses."}
+{"id": "numbers-time.4", "field": "fr", "old": "São dois ingressos.", "new": "São dois livros."}
+{"id": "numbers-time.4", "field": "en", "old": "There are two tickets.", "new": "There are two books."}
+{"id": "numbers-time.4", "field": "ex", "old": "São dois ingressos.", "new": "São dois livros."}
+{"id": "numbers-time.4", "field": "exEn", "old": "There are two tickets.", "new": "There are two books."}
+{"id": "numbers-time.6", "field": "fr", "old": "Hoje é primeiro de maio.", "new": "Hoje é o primeiro dia do mês."}
+{"id": "numbers-time.6", "field": "en", "old": "Today is May first.", "new": "Today is the first day of the month."}
+{"id": "numbers-time.6", "field": "ex", "old": "Hoje é primeiro de maio.", "new": "Hoje é o primeiro dia do mês."}
+{"id": "numbers-time.6", "field": "exEn", "old": "Today is May first.", "new": "Today is the first day of the month."}
+{"id": "numbers-time.p1", "field": "ex", "old": "O suco custa três reais e cinquenta centavos.", "new": "O café custa três reais e cinquenta centavos."}
+{"id": "numbers-time.p1", "field": "exEn", "old": "The juice costs three reais and fifty centavos.", "new": "The coffee costs three reais and fifty centavos."}
+{"id": "numbers-time", "field": "teaching.contrast.1.fr", "old": "São duzentas páginas.", "new": "São duzentas casas."}
+{"id": "numbers-time", "field": "teaching.contrast.1.en", "old": "There are two hundred pages.", "new": "There are two hundred houses."}
+{"id": "family-vocab.5", "field": "fr", "old": "Meu avô tem uma horta.", "new": "Meu avô tem uma casa."}
+{"id": "family-vocab.5", "field": "en", "old": "My grandfather has a vegetable garden.", "new": "My grandfather has a house."}
+{"id": "family-vocab.5", "field": "ex", "old": "Meu avô tem uma horta.", "new": "Meu avô tem uma casa."}
+{"id": "family-vocab.5", "field": "exEn", "old": "My grandfather has a vegetable garden.", "new": "My grandfather has a house."}
+{"id": "family-vocab.p3", "field": "fr", "old": "A filha da minha tia estuda aqui.", "new": "A filha da minha tia trabalha aqui."}
+{"id": "family-vocab.p3", "field": "ask", "old": "Which relative did João mention? «A filha da minha tia estuda aqui.»", "new": "Which relative did João mention? «A filha da minha tia trabalha aqui.»"}
+{"id": "family-vocab.p3", "field": "ex", "old": "Minha prima estuda no centro.", "new": "Minha prima trabalha no centro."}
+{"id": "family-vocab.p3", "field": "exEn", "old": "My cousin studies downtown.", "new": "My cousin works downtown."}
+{"id": "preterite-irregular.5", "field": "fr", "old": "Estive no Rio em maio.", "new": "Estive no Rio ontem."}
+{"id": "preterite-irregular.5", "field": "en", "old": "I was in Rio in May.", "new": "I was in Rio yesterday."}
+{"id": "preterite-irregular.5", "field": "ex", "old": "Estive no Rio em maio.", "new": "Estive no Rio ontem."}
+{"id": "preterite-irregular.5", "field": "exEn", "old": "I was in Rio in May.", "new": "I was in Rio yesterday."}
+{"id": "preterite-irregular.10", "field": "fr", "old": "Eu dei água ao cachorro.", "new": "Eu dei água ao menino."}
+{"id": "preterite-irregular.10", "field": "en", "old": "I gave the dog water.", "new": "I gave the boy water."}
+{"id": "preterite-irregular.10", "field": "ex", "old": "Eu dei água ao cachorro.", "new": "Eu dei água ao menino."}
+{"id": "preterite-irregular.10", "field": "exEn", "old": "I gave the dog water.", "new": "I gave the boy water."}
+{"id": "object-pronouns-spoken-br.4", "field": "fr", "old": "Encontrei ele na feira.", "new": "Encontrei ele no parque."}
+{"id": "object-pronouns-spoken-br.4", "field": "en", "old": "I ran into him at the market.", "new": "I ran into him at the park."}
+{"id": "object-pronouns-spoken-br.4", "field": "ex", "old": "Encontrei ele na feira.", "new": "Encontrei ele no parque."}
+{"id": "object-pronouns-spoken-br.4", "field": "exEn", "old": "I ran into him at the market.", "new": "I ran into him at the park."}
+{"id": "object-pronouns-spoken-br.5", "field": "fr", "old": "O aviso diz que a diretora o recebeu.", "new": "O aviso diz que a professora o recebeu."}
+{"id": "object-pronouns-spoken-br.5", "field": "en", "old": "The notice says the director received him.", "new": "The notice says the teacher received him."}
+{"id": "object-pronouns-spoken-br.5", "field": "ex", "old": "O aviso diz que a diretora o recebeu.", "new": "O aviso diz que a professora o recebeu."}
+{"id": "object-pronouns-spoken-br.5", "field": "exEn", "old": "The notice says the director received him.", "new": "The notice says the teacher received him."}
+{"id": "imperative-spoken-and-standard", "field": "teaching.examples.2.fr", "old": "Pegue uma senha.", "new": "Pegue uma cadeira."}
+{"id": "imperative-spoken-and-standard", "field": "teaching.examples.2.en", "old": "Take a ticket number.", "new": "Take a chair."}
+{"id": "imperative-spoken-and-standard.2", "field": "fr", "old": "Pegue uma senha.", "new": "Pegue uma cadeira."}
+{"id": "imperative-spoken-and-standard.2", "field": "en", "old": "Take a ticket number.", "new": "Take a chair."}
+{"id": "imperative-spoken-and-standard.2", "field": "ex", "old": "Pegue uma senha.", "new": "Pegue uma cadeira."}
+{"id": "imperative-spoken-and-standard.2", "field": "exEn", "old": "Take a ticket number.", "new": "Take a chair."}
+{"id": "imperative-spoken-and-standard.p1", "field": "ex", "old": "Não entre sem autorização.", "new": "Não entre sem avisar."}
+{"id": "imperative-spoken-and-standard.p1", "field": "exEn", "old": "Do not enter without authorization.", "new": "Do not enter without notifying anyone."}
+{"id": "imperative-spoken-and-standard.p3", "field": "fr", "old": "___ o envelope com cuidado.", "new": "___ a carta com cuidado."}
+{"id": "imperative-spoken-and-standard.p3", "field": "ex", "old": "Abra o envelope aqui.", "new": "Abra a carta aqui."}
+{"id": "imperative-spoken-and-standard.p3", "field": "exEn", "old": "Open the envelope here.", "new": "Open the letter here."}
+{"id": "imperative-spoken-and-standard.p3", "field": "ask", "old": "Choose the formal positive command for abrir. «___ o envelope com cuidado.»", "new": "Choose the formal positive command for abrir. «___ a carta com cuidado.»"}
+{"id": "demonstratives-esse-aquele.6", "field": "fr", "old": "Moro naquela rua lá embaixo.", "new": "Moro naquela rua lá longe."}
+{"id": "demonstratives-esse-aquele.6", "field": "en", "old": "I live on that street down there.", "new": "I live on that street far over there."}
+{"id": "demonstratives-esse-aquele.6", "field": "ex", "old": "Moro naquela rua lá embaixo.", "new": "Moro naquela rua lá longe."}
+{"id": "demonstratives-esse-aquele.6", "field": "exEn", "old": "I live on that street down there.", "new": "I live on that street far over there."}
+{"id": "demonstratives-esse-aquele.10", "field": "fr", "old": "Guarde os papéis nesta pasta.", "new": "Guarde os papéis nesta caixa."}
+{"id": "demonstratives-esse-aquele.10", "field": "en", "old": "Put the papers in this folder.", "new": "Put the papers in this box."}
+{"id": "demonstratives-esse-aquele.10", "field": "ex", "old": "Guarde os papéis nesta pasta.", "new": "Guarde os papéis nesta caixa."}
+{"id": "demonstratives-esse-aquele.10", "field": "exEn", "old": "Put the papers in this folder.", "new": "Put the papers in this box."}
+{"id": "comparatives-superlatives-pt.6", "field": "fr", "old": "O trânsito está pior.", "new": "O tempo está pior."}
+{"id": "comparatives-superlatives-pt.6", "field": "en", "old": "Traffic is worse.", "new": "The weather is worse."}
+{"id": "comparatives-superlatives-pt.6", "field": "ex", "old": "O trânsito está pior.", "new": "O tempo está pior."}
+{"id": "comparatives-superlatives-pt.6", "field": "exEn", "old": "Traffic is worse.", "new": "The weather is worse."}
+{"id": "comparatives-superlatives-pt.p2", "field": "ex", "old": "O ingresso estava caríssimo.", "new": "O hotel estava caríssimo."}
+{"id": "comparatives-superlatives-pt.p2", "field": "exEn", "old": "The ticket was extremely expensive.", "new": "The hotel was extremely expensive."}
+{"id": "noun-plurals-ao-and-l.p2", "field": "ex", "old": "Os papéis ficaram na pasta.", "new": "Os papéis ficaram na mesa."}
+{"id": "noun-plurals-ao-and-l.p2", "field": "exEn", "old": "The papers stayed in the folder.", "new": "The papers stayed on the table."}
+{"id": "acabar-de-recent-past.5", "field": "fr", "old": "O bebê começou a andar.", "new": "A criança começou a andar."}
+{"id": "acabar-de-recent-past.5", "field": "en", "old": "The baby started walking.", "new": "The child started walking."}
+{"id": "acabar-de-recent-past.5", "field": "ex", "old": "O bebê começou a andar.", "new": "A criança começou a andar."}
+{"id": "acabar-de-recent-past.5", "field": "exEn", "old": "The baby started walking.", "new": "The child started walking."}
+{"id": "acabar-de-recent-past.10", "field": "fr", "old": "Ela parou de correr na esquina.", "new": "Ela parou de correr na rua."}
+{"id": "acabar-de-recent-past.10", "field": "en", "old": "She stopped running at the corner.", "new": "She stopped running in the street."}
+{"id": "acabar-de-recent-past.10", "field": "ex", "old": "Ela parou de correr na esquina.", "new": "Ela parou de correr na rua."}
+{"id": "acabar-de-recent-past.10", "field": "exEn", "old": "She stopped running at the corner.", "new": "She stopped running in the street."}
+{"id": "time-expressions-faz-ha-desde", "field": "teaching.rule", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde", "field": "teaching.examples.1.fr", "old": "Moro aqui desde março.", "new": "Moro aqui desde sábado."}
+{"id": "time-expressions-faz-ha-desde", "field": "teaching.examples.1.en", "old": "I've lived here since March.", "new": "I've lived here since Saturday."}
+{"id": "time-expressions-faz-ha-desde", "field": "teaching.examples.1.note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde", "field": "teaching.examples.2.note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde", "field": "teaching.contrast.1.note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.1", "field": "fr", "old": "Moro aqui desde março.", "new": "Moro aqui desde sábado."}
+{"id": "time-expressions-faz-ha-desde.1", "field": "en", "old": "I've lived here since March.", "new": "I've lived here since Saturday."}
+{"id": "time-expressions-faz-ha-desde.1", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.1", "field": "ex", "old": "Moro aqui desde março.", "new": "Moro aqui desde sábado."}
+{"id": "time-expressions-faz-ha-desde.1", "field": "exEn", "old": "I've lived here since March.", "new": "I've lived here since Saturday."}
+{"id": "time-expressions-faz-ha-desde.2", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.3", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.4", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.5", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.6", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.7", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.8", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.9", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.10", "field": "note", "old": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde março. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular.", "new": "Use faz or há plus an amount of time for an elapsed interval. Desde introduces a starting point, as in desde sábado. A present tense can describe a state continuing from that point. Impersonal faz and há stay singular."}
+{"id": "time-expressions-faz-ha-desde.p1", "field": "fr", "old": "Estudo aqui ___ janeiro.", "new": "Estudo aqui ___ domingo."}
+{"id": "time-expressions-faz-ha-desde.p1", "field": "ex", "old": "Estudo português desde janeiro.", "new": "Estudo inglês desde domingo."}
+{"id": "time-expressions-faz-ha-desde.p1", "field": "exEn", "old": "I've studied Portuguese since January.", "new": "I've studied English since Sunday."}
+{"id": "time-expressions-faz-ha-desde.p1", "field": "ask", "old": "Choose the expression that introduces a starting date. «Estudo aqui ___ janeiro.»", "new": "Choose the expression that introduces a starting date. «Estudo aqui ___ domingo.»"}
+{"id": "por-vs-para.7", "field": "fr", "old": "O trem vai para Recife.", "new": "O ônibus vai para Recife."}
+{"id": "por-vs-para.7", "field": "en", "old": "The train goes to Recife.", "new": "The bus goes to Recife."}
+{"id": "por-vs-para.7", "field": "ex", "old": "O trem vai para Recife.", "new": "O ônibus vai para Recife."}
+{"id": "por-vs-para.7", "field": "exEn", "old": "The train goes to Recife.", "new": "The bus goes to Recife."}
+{"id": "por-vs-para.p3", "field": "ex", "old": "Guardei uma fruta para você.", "new": "Guardei uma carta para você."}
+{"id": "por-vs-para.p3", "field": "exEn", "old": "I saved a piece of fruit for you.", "new": "I saved a letter for you."}
+{"id": "adverbs-mente.8", "field": "fr", "old": "Eu sempre pego esse trem.", "new": "Eu sempre pego esse ônibus."}
+{"id": "adverbs-mente.8", "field": "en", "old": "I always take this train.", "new": "I always take this bus."}
+{"id": "adverbs-mente.8", "field": "ex", "old": "Eu sempre pego esse trem.", "new": "Eu sempre pego esse ônibus."}
+{"id": "adverbs-mente.8", "field": "exEn", "old": "I always take this train.", "new": "I always take this bus."}
+{"id": "relative-que-onde", "field": "teaching.contrast.1.fr", "old": "A mulher que chegou é minha tia.", "new": "A mulher que chegou é minha irmã."}
+{"id": "relative-que-onde", "field": "teaching.contrast.1.en", "old": "The woman who arrived is my aunt.", "new": "The woman who arrived is my sister."}
+{"id": "relative-que-onde.3", "field": "fr", "old": "A mulher que chegou é minha tia.", "new": "A mulher que chegou é minha irmã."}
+{"id": "relative-que-onde.3", "field": "en", "old": "The woman who arrived is my aunt.", "new": "The woman who arrived is my sister."}
+{"id": "relative-que-onde.3", "field": "ex", "old": "A mulher que chegou é minha tia.", "new": "A mulher que chegou é minha irmã."}
+{"id": "relative-que-onde.3", "field": "exEn", "old": "The woman who arrived is my aunt.", "new": "The woman who arrived is my sister."}
+{"id": "relative-que-onde.8", "field": "fr", "old": "Esta é a praça onde jogamos bola.", "new": "Esta é a rua onde jogamos bola."}
+{"id": "relative-que-onde.8", "field": "en", "old": "This is the square where we play ball.", "new": "This is the street where we play ball."}
+{"id": "relative-que-onde.8", "field": "ex", "old": "Esta é a praça onde jogamos bola.", "new": "Esta é a rua onde jogamos bola."}
+{"id": "relative-que-onde.8", "field": "exEn", "old": "This is the square where we play ball.", "new": "This is the street where we play ball."}
+{"id": "present-stem-changing-verbs.9", "field": "fr", "old": "Eu passeio com o cachorro.", "new": "Eu passeio com minha filha."}
+{"id": "present-stem-changing-verbs.9", "field": "en", "old": "I walk the dog.", "new": "I go for a walk with my daughter."}
+{"id": "present-stem-changing-verbs.9", "field": "ex", "old": "Eu passeio com o cachorro.", "new": "Eu passeio com minha filha."}
+{"id": "present-stem-changing-verbs.9", "field": "exEn", "old": "I walk the dog.", "new": "I go for a walk with my daughter."}
+{"id": "present-stem-changing-verbs.p1", "field": "ex", "old": "Eu durmo cedo de segunda a sexta.", "new": "Eu durmo cedo todo dia."}
+{"id": "present-stem-changing-verbs.p1", "field": "exEn", "old": "I go to bed early Monday through Friday.", "new": "I go to bed early every day."}
+{"id": "present-stem-changing-verbs.p3", "field": "ex", "old": "Eu ouço o sino, mas nós ouvimos música.", "new": "Eu ouço o vento, mas nós ouvimos música."}
+{"id": "present-stem-changing-verbs.p3", "field": "exEn", "old": "I hear the bell, but we hear music.", "new": "I hear the wind, but we hear music."}
+{"id": "verb-spelling-changes.4", "field": "fr", "old": "Eu conheço a praça.", "new": "Eu conheço a cidade."}
+{"id": "verb-spelling-changes.4", "field": "en", "old": "I know the square.", "new": "I know the city."}
+{"id": "verb-spelling-changes.4", "field": "ex", "old": "Eu conheço a praça.", "new": "Eu conheço a cidade."}
+{"id": "verb-spelling-changes.4", "field": "exEn", "old": "I know the square.", "new": "I know the city."}
+{"id": "verb-spelling-changes.7", "field": "fr", "old": "Toquei a campainha.", "new": "Toquei a mão dele."}
+{"id": "verb-spelling-changes.7", "field": "en", "old": "I rang the bell.", "new": "I touched his hand."}
+{"id": "verb-spelling-changes.7", "field": "ex", "old": "Toquei a campainha.", "new": "Toquei a mão dele."}
+{"id": "verb-spelling-changes.7", "field": "exEn", "old": "I rang the bell.", "new": "I touched his hand."}
+{"id": "verb-spelling-changes.p3", "field": "ex", "old": "Eu protejo o bebê do sol.", "new": "Eu protejo o menino do sol."}
+{"id": "verb-spelling-changes.p3", "field": "exEn", "old": "I protect the baby from the sun.", "new": "I protect the boy from the sun."}
+{"id": "prepositional-pronouns-mim-comigo.p3", "field": "ex", "old": "Deixaram um texto para eu ler.", "new": "Deixaram um livro para eu ler."}
+{"id": "prepositional-pronouns-mim-comigo.p3", "field": "exEn", "old": "They left a text for me to read.", "new": "They left a book for me to read."}
+{"id": "shopping-money-vocab.p2", "field": "ex", "old": "À vista, custa noventa reais.", "new": "À vista, custa cem reais."}
+{"id": "shopping-money-vocab.p2", "field": "exEn", "old": "It costs ninety reais if you pay in full.", "new": "It costs one hundred reais if you pay in full."}
+{"id": "travel-transport-vocab.10", "field": "fr", "old": "Confira o horário de saída.", "new": "Veja o horário de saída."}
+{"id": "travel-transport-vocab.10", "field": "ex", "old": "Confira o horário de saída.", "new": "Veja o horário de saída."}
+{"id": "health-vocab.8", "field": "fr", "old": "Minha garganta está seca.", "new": "Minha garganta está ruim."}
+{"id": "health-vocab.8", "field": "en", "old": "My throat is dry.", "new": "My throat is bad."}
+{"id": "health-vocab.8", "field": "ex", "old": "Minha garganta está seca.", "new": "Minha garganta está ruim."}
+{"id": "health-vocab.8", "field": "exEn", "old": "My throat is dry.", "new": "My throat is bad."}
+{"id": "daily-routine-vocab.7", "field": "fr", "old": "Pego o ônibus na esquina.", "new": "Pego o ônibus perto de casa."}
+{"id": "daily-routine-vocab.7", "field": "en", "old": "I catch the bus on the corner.", "new": "I catch the bus near home."}
+{"id": "daily-routine-vocab.7", "field": "ex", "old": "Pego o ônibus na esquina.", "new": "Pego o ônibus perto de casa."}
+{"id": "daily-routine-vocab.7", "field": "exEn", "old": "I catch the bus on the corner.", "new": "I catch the bus near home."}
+{"id": "daily-routine-vocab.p2", "field": "ex", "old": "Almoço com a Bia às segundas.", "new": "Almoço com a Bia todo sábado."}
+{"id": "daily-routine-vocab.p2", "field": "exEn", "old": "I have lunch with Bia on Mondays.", "new": "I have lunch with Bia every Saturday."}
+{"id": "leisure-sports-vocab", "field": "teaching.contrast.1.fr", "old": "O treino é na quarta.", "new": "O treino é no sábado."}
+{"id": "leisure-sports-vocab", "field": "teaching.contrast.1.en", "old": "Practice is on Wednesday.", "new": "Practice is on Saturday."}
+{"id": "leisure-sports-vocab.3", "field": "fr", "old": "O treino é na quarta.", "new": "O treino é no sábado."}
+{"id": "leisure-sports-vocab.3", "field": "en", "old": "Practice is on Wednesday.", "new": "Practice is on Saturday."}
+{"id": "leisure-sports-vocab.3", "field": "ex", "old": "O treino é na quarta.", "new": "O treino é no sábado."}
+{"id": "leisure-sports-vocab.3", "field": "exEn", "old": "Practice is on Wednesday.", "new": "Practice is on Saturday."}
+{"id": "nature-and-animals-vocab.5", "field": "fr", "old": "O peixe pulou na água.", "new": "O peixe vive na água."}
+{"id": "nature-and-animals-vocab.5", "field": "en", "old": "The fish jumped in the water.", "new": "The fish lives in the water."}
+{"id": "nature-and-animals-vocab.5", "field": "ex", "old": "O peixe pulou na água.", "new": "O peixe vive na água."}
+{"id": "nature-and-animals-vocab.5", "field": "exEn", "old": "The fish jumped in the water.", "new": "The fish lives in the water."}
+{"id": "nature-and-animals-vocab.9", "field": "fr", "old": "Vi uma vaca perto da cerca.", "new": "Vi uma vaca perto da casa."}
+{"id": "nature-and-animals-vocab.9", "field": "en", "old": "I saw a cow near the fence.", "new": "I saw a cow near the house."}
+{"id": "nature-and-animals-vocab.9", "field": "ex", "old": "Vi uma vaca perto da cerca.", "new": "Vi uma vaca perto da casa."}
+{"id": "nature-and-animals-vocab.9", "field": "exEn", "old": "I saw a cow near the fence.", "new": "I saw a cow near the house."}
+{"id": "ficar-uses.4", "field": "fr", "old": "Pode ficar com a caneta.", "new": "Pode ficar com a chave."}
+{"id": "ficar-uses.4", "field": "en", "old": "You can keep the pen.", "new": "You can keep the key."}
+{"id": "ficar-uses.4", "field": "ex", "old": "Pode ficar com a caneta.", "new": "Pode ficar com a chave."}
+{"id": "ficar-uses.4", "field": "exEn", "old": "You can keep the pen.", "new": "You can keep the key."}
+{"id": "ficar-uses.10", "field": "fr", "old": "Ele vai ficar com o ingresso.", "new": "Ele vai ficar com a bolsa."}
+{"id": "ficar-uses.10", "field": "en", "old": "He's going to keep the ticket.", "new": "He's going to keep the bag."}
+{"id": "ficar-uses.10", "field": "ex", "old": "Ele vai ficar com o ingresso.", "new": "Ele vai ficar com a bolsa."}
+{"id": "ficar-uses.10", "field": "exEn", "old": "He's going to keep the ticket.", "new": "He's going to keep the bag."}
+{"id": "ficar-uses.p3", "field": "ex", "old": "Pode ficar com este exemplar.", "new": "Pode ficar com este livro."}
+{"id": "ficar-uses.p3", "field": "exEn", "old": "You can keep this copy.", "new": "You can keep this book."}
+{"id": "saber-vs-conhecer.5", "field": "fr", "old": "Não sei o endereço.", "new": "Não sei a resposta."}
+{"id": "saber-vs-conhecer.5", "field": "en", "old": "I don't know the address.", "new": "I don't know the answer."}
+{"id": "saber-vs-conhecer.5", "field": "ex", "old": "Não sei o endereço.", "new": "Não sei a resposta."}
+{"id": "saber-vs-conhecer.5", "field": "exEn", "old": "I don't know the address.", "new": "I don't know the answer."}
+{"id": "open-closed-e-o", "field": "teaching.contrast.1.fr", "old": "Tem um ovo no prato.", "new": "Tem um ovo na mesa."}
+{"id": "open-closed-e-o", "field": "teaching.contrast.1.en", "old": "There's an egg on the plate.", "new": "There's an egg on the table."}
+{"id": "open-closed-e-o.3", "field": "fr", "old": "Tem um ovo no prato.", "new": "Tem um ovo na mesa."}
+{"id": "open-closed-e-o.3", "field": "en", "old": "There's an egg on the plate.", "new": "There's an egg on the table."}
+{"id": "open-closed-e-o.3", "field": "ex", "old": "Tem um ovo no prato.", "new": "Tem um ovo na mesa."}
+{"id": "open-closed-e-o.3", "field": "exEn", "old": "There's an egg on the plate.", "new": "There's an egg on the table."}
+{"id": "open-closed-e-o.4", "field": "fr", "old": "Os ovos estão cozidos.", "new": "Os ovos estão frios."}
+{"id": "open-closed-e-o.4", "field": "en", "old": "The eggs are cooked.", "new": "The eggs are cold."}
+{"id": "open-closed-e-o.4", "field": "ex", "old": "Os ovos estão cozidos.", "new": "Os ovos estão frios."}
+{"id": "open-closed-e-o.4", "field": "exEn", "old": "The eggs are cooked.", "new": "The eggs are cold."}
+{"id": "open-closed-e-o.5", "field": "fr", "old": "Meu pé esquerdo dói.", "new": "Meu pé esquerdo está cansado."}
+{"id": "open-closed-e-o.5", "field": "en", "old": "My left foot hurts.", "new": "My left foot is tired."}
+{"id": "open-closed-e-o.5", "field": "ex", "old": "Meu pé esquerdo dói.", "new": "Meu pé esquerdo está cansado."}
+{"id": "open-closed-e-o.5", "field": "exEn", "old": "My left foot hurts.", "new": "My left foot is tired."}
+{"id": "coda-l-vocalisation.5", "field": "fr", "old": "O papel está na pasta.", "new": "O papel está na mesa."}
+{"id": "coda-l-vocalisation.5", "field": "en", "old": "The paper is in the folder.", "new": "The paper is on the table."}
+{"id": "coda-l-vocalisation.5", "field": "ex", "old": "O papel está na pasta.", "new": "O papel está na mesa."}
+{"id": "coda-l-vocalisation.5", "field": "exEn", "old": "The paper is in the folder.", "new": "The paper is on the table."}
+{"id": "coda-l-vocalisation.7", "field": "fr", "old": "O gol foi lindo.", "new": "O gol foi bonito."}
+{"id": "coda-l-vocalisation.7", "field": "ex", "old": "O gol foi lindo.", "new": "O gol foi bonito."}
+{"id": "coda-l-vocalisation.p2", "field": "ex", "old": "Dobrei o papel ao meio.", "new": "Cortei o papel ao meio."}
+{"id": "coda-l-vocalisation.p2", "field": "exEn", "old": "I folded the paper in half.", "new": "I cut the paper in half."}
+{"id": "am-ao-endings.4", "field": "fr", "old": "Os guias falarão amanhã.", "new": "Os alunos falarão amanhã."}
+{"id": "am-ao-endings.4", "field": "en", "old": "The guides will speak tomorrow.", "new": "The students will speak tomorrow."}
+{"id": "am-ao-endings.4", "field": "ex", "old": "Os guias falarão amanhã.", "new": "Os alunos falarão amanhã."}
+{"id": "am-ao-endings.4", "field": "exEn", "old": "The guides will speak tomorrow.", "new": "The students will speak tomorrow."}
+{"id": "am-ao-endings.6", "field": "fr", "old": "Meus primos voltarão em julho.", "new": "Meus primos voltarão no domingo."}
+{"id": "am-ao-endings.6", "field": "en", "old": "My cousins will return in July.", "new": "My cousins will return on Sunday."}
+{"id": "am-ao-endings.6", "field": "ex", "old": "Meus primos voltarão em julho.", "new": "Meus primos voltarão no domingo."}
+{"id": "am-ao-endings.6", "field": "exEn", "old": "My cousins will return in July.", "new": "My cousins will return on Sunday."}
+{"id": "epenthetic-vowel-br", "field": "teaching.contrast.1.fr", "old": "O pneu furou.", "new": "O pneu está velho."}
+{"id": "epenthetic-vowel-br", "field": "teaching.contrast.1.en", "old": "The tire went flat.", "new": "The tire is old."}
+{"id": "epenthetic-vowel-br.3", "field": "fr", "old": "O pneu furou.", "new": "O pneu está velho."}
+{"id": "epenthetic-vowel-br.3", "field": "en", "old": "The tire went flat.", "new": "The tire is old."}
+{"id": "epenthetic-vowel-br.3", "field": "ex", "old": "O pneu furou.", "new": "O pneu está velho."}
+{"id": "epenthetic-vowel-br.3", "field": "exEn", "old": "The tire went flat.", "new": "The tire is old."}
+{"id": "epenthetic-vowel-br.7", "field": "fr", "old": "O clube tem uma piscina.", "new": "O clube tem um parque."}
+{"id": "epenthetic-vowel-br.7", "field": "en", "old": "The club has a swimming pool.", "new": "The club has a park."}
+{"id": "epenthetic-vowel-br.7", "field": "ex", "old": "O clube tem uma piscina.", "new": "O clube tem um parque."}
+{"id": "epenthetic-vowel-br.7", "field": "exEn", "old": "The club has a swimming pool.", "new": "The club has a park."}
+{"id": "everyday-connectors", "field": "teaching.examples.1.fr", "old": "Queria sair, mas choveu.", "new": "Queria sair, mas não pude."}
+{"id": "everyday-connectors", "field": "teaching.examples.1.en", "old": "I wanted to go out, but it rained.", "new": "I wanted to go out, but I couldn't."}
+{"id": "everyday-connectors", "field": "teaching.examples.2.fr", "old": "Fiquei em casa porque choveu.", "new": "Fiquei em casa porque estava cansado."}
+{"id": "everyday-connectors", "field": "teaching.examples.2.en", "old": "I stayed home because it rained.", "new": "I stayed home because I was tired."}
+{"id": "everyday-connectors.1", "field": "fr", "old": "Queria sair, mas choveu.", "new": "Queria sair, mas não pude."}
+{"id": "everyday-connectors.1", "field": "en", "old": "I wanted to go out, but it rained.", "new": "I wanted to go out, but I couldn't."}
+{"id": "everyday-connectors.1", "field": "ex", "old": "Queria sair, mas choveu.", "new": "Queria sair, mas não pude."}
+{"id": "everyday-connectors.1", "field": "exEn", "old": "I wanted to go out, but it rained.", "new": "I wanted to go out, but I couldn't."}
+{"id": "everyday-connectors.2", "field": "fr", "old": "Fiquei em casa porque choveu.", "new": "Fiquei em casa porque estava cansado."}
+{"id": "everyday-connectors.2", "field": "en", "old": "I stayed home because it rained.", "new": "I stayed home because I was tired."}
+{"id": "everyday-connectors.2", "field": "ex", "old": "Fiquei em casa porque choveu.", "new": "Fiquei em casa porque estava cansado."}
+{"id": "everyday-connectors.2", "field": "exEn", "old": "I stayed home because it rained.", "new": "I stayed home because I was tired."}
+{"id": "everyday-connectors.p1", "field": "ex", "old": "Fiquei em casa porque estava com febre.", "new": "Fiquei em casa porque estava cansado."}
+{"id": "everyday-connectors.p1", "field": "exEn", "old": "I stayed home because I had a fever.", "new": "I stayed home because I was tired."}
+{"id": "online-transactions", "field": "teaching.examples.1.fr", "old": "Adicionei o livro ao carrinho.", "new": "Coloquei o livro no carrinho."}
+{"id": "online-transactions", "field": "teaching.examples.1.en", "old": "I added the book to the cart.", "new": "I put the book in the cart."}
+{"id": "online-transactions", "field": "teaching.examples.2.fr", "old": "Confira o endereço de entrega.", "new": "Veja o dia de entrega."}
+{"id": "online-transactions", "field": "teaching.examples.2.en", "old": "Check the delivery address.", "new": "Check the delivery day."}
+{"id": "online-transactions.1", "field": "fr", "old": "Adicionei o livro ao carrinho.", "new": "Coloquei o livro no carrinho."}
+{"id": "online-transactions.1", "field": "en", "old": "I added the book to the cart.", "new": "I put the book in the cart."}
+{"id": "online-transactions.1", "field": "ex", "old": "Adicionei o livro ao carrinho.", "new": "Coloquei o livro no carrinho."}
+{"id": "online-transactions.1", "field": "exEn", "old": "I added the book to the cart.", "new": "I put the book in the cart."}
+{"id": "online-transactions.2", "field": "fr", "old": "Confira o endereço de entrega.", "new": "Veja o dia de entrega."}
+{"id": "online-transactions.2", "field": "en", "old": "Check the delivery address.", "new": "Check the delivery day."}
+{"id": "online-transactions.2", "field": "ex", "old": "Confira o endereço de entrega.", "new": "Veja o dia de entrega."}
+{"id": "online-transactions.2", "field": "exEn", "old": "Check the delivery address.", "new": "Check the delivery day."}
+{"id": "online-transactions.6", "field": "fr", "old": "Usei um cupom de desconto.", "new": "Usei um cupom na compra."}
+{"id": "online-transactions.6", "field": "en", "old": "I used a discount code.", "new": "I used a coupon for the purchase."}
+{"id": "online-transactions.6", "field": "ex", "old": "Usei um cupom de desconto.", "new": "Usei um cupom na compra."}
+{"id": "online-transactions.6", "field": "exEn", "old": "I used a discount code.", "new": "I used a coupon for the purchase."}
+{"id": "online-transactions.8", "field": "fr", "old": "Digite a senha para entrar.", "new": "Coloque a senha para entrar."}
+{"id": "online-transactions.8", "field": "ex", "old": "Digite a senha para entrar.", "new": "Coloque a senha para entrar."}
+{"id": "relaying-the-main-point", "field": "teaching.examples.2.fr", "old": "O evento foi adiado para terça.", "new": "O evento foi adiado para sábado."}
+{"id": "relaying-the-main-point", "field": "teaching.examples.2.en", "old": "The event was postponed until Tuesday.", "new": "The event was postponed until Saturday."}
+{"id": "relaying-the-main-point.2", "field": "fr", "old": "O evento foi adiado para terça.", "new": "O evento foi adiado para sábado."}
+{"id": "relaying-the-main-point.2", "field": "en", "old": "The event was postponed until Tuesday.", "new": "The event was postponed until Saturday."}
+{"id": "relaying-the-main-point.2", "field": "ex", "old": "O evento foi adiado para terça.", "new": "O evento foi adiado para sábado."}
+{"id": "relaying-the-main-point.2", "field": "exEn", "old": "The event was postponed until Tuesday.", "new": "The event was postponed until Saturday."}
+{"id": "relaying-the-main-point.9", "field": "fr", "old": "No posto, guarde a senha até seu número aparecer no painel.", "new": "No posto, guarde a senha até seu número aparecer na tela."}
+{"id": "relaying-the-main-point.9", "field": "ex", "old": "No posto, guarde a senha até seu número aparecer no painel.", "new": "No posto, guarde a senha até seu número aparecer na tela."}
+{"id": "relaying-the-main-point.p3", "field": "fr", "old": "Sem documento com foto não há atendimento.", "new": "Sem documento com foto ninguém entra."}
+{"id": "relaying-the-main-point.p3", "field": "ex", "old": "Para o atendimento, leve um documento com foto.", "new": "Para entrar, leve um documento com foto."}
+{"id": "relaying-the-main-point.p3", "field": "exEn", "old": "For the appointment, bring photo identification.", "new": "To get in, bring photo identification."}
+{"id": "relaying-the-main-point.p3", "field": "ask", "old": "Which detail must be relayed? «Sem documento com foto não há atendimento.»", "new": "Which detail must be relayed? «Sem documento com foto ninguém entra.»"}
+{"id": "group-task-language.5", "field": "fr", "old": "Você pode ler o enunciado?", "new": "Você pode ler a pergunta?"}
+{"id": "group-task-language.5", "field": "en", "old": "Can you read the instructions?", "new": "Can you read the question?"}
+{"id": "group-task-language.5", "field": "ex", "old": "Você pode ler o enunciado?", "new": "Você pode ler a pergunta?"}
+{"id": "group-task-language.5", "field": "exEn", "old": "Can you read the instructions?", "new": "Can you read the question?"}
+{"id": "group-task-language.9", "field": "fr", "old": "Podemos rever o texto juntos.", "new": "Podemos rever o trabalho juntos."}
+{"id": "group-task-language.9", "field": "en", "old": "We can review the text together.", "new": "We can review the work together."}
+{"id": "group-task-language.9", "field": "ex", "old": "Podemos rever o texto juntos.", "new": "Podemos rever o trabalho juntos."}
+{"id": "group-task-language.9", "field": "exEn", "old": "We can review the text together.", "new": "We can review the work together."}
+{"id": "polite-requests.9", "field": "fr", "old": "Pode me emprestar uma caneta?", "new": "Pode me emprestar um livro?"}
+{"id": "polite-requests.9", "field": "en", "old": "Could you lend me a pen?", "new": "Could you lend me a book?"}
+{"id": "polite-requests.9", "field": "ex", "old": "Pode me emprestar uma caneta?", "new": "Pode me emprestar um livro?"}
+{"id": "polite-requests.9", "field": "exEn", "old": "Could you lend me a pen?", "new": "Could you lend me a book?"}
+{"id": "reflexive-verbs-pt.8", "field": "fr", "old": "Minha filha se penteou.", "new": "Minha filha se lavou."}
+{"id": "reflexive-verbs-pt.8", "field": "en", "old": "My daughter combed her hair.", "new": "My daughter washed herself."}
+{"id": "reflexive-verbs-pt.8", "field": "ex", "old": "Minha filha se penteou.", "new": "Minha filha se lavou."}
+{"id": "reflexive-verbs-pt.8", "field": "exEn", "old": "My daughter combed her hair.", "new": "My daughter washed herself."}
+{"id": "food-drink-vocab.8", "field": "fr", "old": "O almoço é ao meio-dia.", "new": "O almoço é em casa."}
+{"id": "food-drink-vocab.8", "field": "en", "old": "Lunch is at noon.", "new": "Lunch is at home."}
+{"id": "food-drink-vocab.8", "field": "ex", "old": "O almoço é ao meio-dia.", "new": "O almoço é em casa."}
+{"id": "food-drink-vocab.8", "field": "exEn", "old": "Lunch is at noon.", "new": "Lunch is at home."}
+{"id": "home-vocab.3", "field": "fr", "old": "O bebê dorme no quarto.", "new": "O menino dorme no quarto."}
+{"id": "home-vocab.3", "field": "en", "old": "The baby sleeps in the bedroom.", "new": "The boy sleeps in the bedroom."}
+{"id": "home-vocab.3", "field": "ex", "old": "O bebê dorme no quarto.", "new": "O menino dorme no quarto."}
+{"id": "home-vocab.3", "field": "exEn", "old": "The baby sleeps in the bedroom.", "new": "The boy sleeps in the bedroom."}
+{"id": "home-vocab.p1", "field": "ex", "old": "O anúncio diz que há três quartos.", "new": "A casa tem três quartos."}
+{"id": "home-vocab.p1", "field": "exEn", "old": "The listing says there are three bedrooms.", "new": "The house has three bedrooms."}
+{"id": "home-vocab.p2", "field": "ex", "old": "A manteiga está na geladeira.", "new": "O café está na geladeira."}
+{"id": "home-vocab.p2", "field": "exEn", "old": "The butter is in the refrigerator.", "new": "The coffee is in the refrigerator."}
+{"id": "home-vocab", "field": "teaching.contrast.1.fr", "old": "O bebê dorme no quarto.", "new": "O menino dorme no quarto."}
+{"id": "home-vocab", "field": "teaching.contrast.1.en", "old": "The baby sleeps in the bedroom.", "new": "The boy sleeps in the bedroom."}
+{"id": "colors-vocab.1", "field": "fr", "old": "Comprei uma caneta preta.", "new": "Comprei uma bolsa preta."}
+{"id": "colors-vocab.1", "field": "en", "old": "I bought a black pen.", "new": "I bought a black bag."}
+{"id": "colors-vocab.1", "field": "ex", "old": "Comprei uma caneta preta.", "new": "Comprei uma bolsa preta."}
+{"id": "colors-vocab.1", "field": "exEn", "old": "I bought a black pen.", "new": "I bought a black bag."}
+{"id": "colors-vocab.2", "field": "fr", "old": "Meus sapatos são pretos.", "new": "Meus livros são pretos."}
+{"id": "colors-vocab.2", "field": "en", "old": "My shoes are black.", "new": "My books are black."}
+{"id": "colors-vocab.2", "field": "ex", "old": "Meus sapatos são pretos.", "new": "Meus livros são pretos."}
+{"id": "colors-vocab.2", "field": "exEn", "old": "My shoes are black.", "new": "My books are black."}
+{"id": "colors-vocab.3", "field": "fr", "old": "A blusa é azul.", "new": "A casa é azul."}
+{"id": "colors-vocab.3", "field": "en", "old": "The blouse is blue.", "new": "The house is blue."}
+{"id": "colors-vocab.3", "field": "ex", "old": "A blusa é azul.", "new": "A casa é azul."}
+{"id": "colors-vocab.3", "field": "exEn", "old": "The blouse is blue.", "new": "The house is blue."}
+{"id": "colors-vocab.5", "field": "fr", "old": "As folhas estão verdes.", "new": "As portas estão verdes."}
+{"id": "colors-vocab.5", "field": "en", "old": "The leaves are green.", "new": "The doors are green."}
+{"id": "colors-vocab.5", "field": "ex", "old": "As folhas estão verdes.", "new": "As portas estão verdes."}
+{"id": "colors-vocab.5", "field": "exEn", "old": "The leaves are green.", "new": "The doors are green."}
+{"id": "colors-vocab.6", "field": "fr", "old": "Quero a camisa branca.", "new": "Quero a bolsa branca."}
+{"id": "colors-vocab.6", "field": "en", "old": "I want the white shirt.", "new": "I want the white bag."}
+{"id": "colors-vocab.6", "field": "ex", "old": "Quero a camisa branca.", "new": "Quero a bolsa branca."}
+{"id": "colors-vocab.6", "field": "exEn", "old": "I want the white shirt.", "new": "I want the white bag."}
+{"id": "colors-vocab.7", "field": "fr", "old": "Os copos são vermelhos.", "new": "Os carros são vermelhos."}
+{"id": "colors-vocab.7", "field": "en", "old": "The cups are red.", "new": "The cars are red."}
+{"id": "colors-vocab.7", "field": "ex", "old": "Os copos são vermelhos.", "new": "Os carros são vermelhos."}
+{"id": "colors-vocab.7", "field": "exEn", "old": "The cups are red.", "new": "The cars are red."}
+{"id": "colors-vocab.p1", "field": "ex", "old": "Os dois lenços são azuis.", "new": "Os dois carros são azuis."}
+{"id": "colors-vocab.p1", "field": "exEn", "old": "Both scarves are blue.", "new": "Both cars are blue."}
+{"id": "colors-vocab.p2", "field": "fr", "old": "Minha bicicleta é vermelha.", "new": "Minha casa é vermelha."}
+{"id": "colors-vocab.p2", "field": "ask", "old": "What color is the bicycle? «Minha bicicleta é vermelha.»", "new": "What color is the house? «Minha casa é vermelha.»"}
+{"id": "colors-vocab.p2", "field": "ex", "old": "A bicicleta vermelha é da Lia.", "new": "A casa vermelha é da Lia."}
+{"id": "colors-vocab.p2", "field": "exEn", "old": "The red bike is Lia's.", "new": "The red house is Lia's."}
+{"id": "colors-vocab.p3", "field": "fr", "old": "duas saias ___", "new": "duas bolsas ___"}
+{"id": "colors-vocab.p3", "field": "ask", "old": "Choose the adjective for two white skirts. «duas saias ___»", "new": "Choose the adjective for two white bags. «duas bolsas ___»"}
+{"id": "colors-vocab.p3", "field": "ex", "old": "Ela trouxe duas saias brancas.", "new": "Ela trouxe duas bolsas brancas."}
+{"id": "colors-vocab.p3", "field": "exEn", "old": "She brought two white skirts.", "new": "She brought two white bags."}
+{"id": "colors-vocab", "field": "teaching.examples.1.fr", "old": "Comprei uma caneta preta.", "new": "Comprei uma bolsa preta."}
+{"id": "colors-vocab", "field": "teaching.examples.1.en", "old": "I bought a black pen.", "new": "I bought a black bag."}
+{"id": "colors-vocab", "field": "teaching.examples.2.fr", "old": "Meus sapatos são pretos.", "new": "Meus livros são pretos."}
+{"id": "colors-vocab", "field": "teaching.examples.2.en", "old": "My shoes are black.", "new": "My books are black."}
+{"id": "colors-vocab", "field": "teaching.contrast.1.fr", "old": "A blusa é azul.", "new": "A casa é azul."}
+{"id": "colors-vocab", "field": "teaching.contrast.1.en", "old": "The blouse is blue.", "new": "The house is blue."}
+{"id": "body-vocab.5", "field": "fr", "old": "Lavei a mão direita.", "new": "Levantei a mão direita."}
+{"id": "body-vocab.5", "field": "en", "old": "I washed my right hand.", "new": "I raised my right hand."}
+{"id": "body-vocab.5", "field": "ex", "old": "Lavei a mão direita.", "new": "Levantei a mão direita."}
+{"id": "body-vocab.5", "field": "exEn", "old": "I washed my right hand.", "new": "I raised my right hand."}
+{"id": "body-vocab.6", "field": "fr", "old": "Machuquei o joelho.", "new": "Estou com dor no joelho."}
+{"id": "body-vocab.6", "field": "en", "old": "I hurt my knee.", "new": "My knee hurts."}
+{"id": "body-vocab.6", "field": "ex", "old": "Machuquei o joelho.", "new": "Estou com dor no joelho."}
+{"id": "body-vocab.6", "field": "exEn", "old": "I hurt my knee.", "new": "My knee hurts."}
+{"id": "clothing-vocab.2", "field": "fr", "old": "Quero um tamanho menor.", "new": "Quero outro tamanho."}
+{"id": "clothing-vocab.2", "field": "en", "old": "I'd like a smaller size.", "new": "I'd like another size."}
+{"id": "clothing-vocab.2", "field": "ex", "old": "Quero um tamanho menor.", "new": "Quero outro tamanho."}
+{"id": "clothing-vocab.2", "field": "exEn", "old": "I'd like a smaller size.", "new": "I'd like another size."}
+{"id": "clothing-vocab.5", "field": "fr", "old": "A camiseta rasgou.", "new": "A camiseta é nova."}
+{"id": "clothing-vocab.5", "field": "en", "old": "The T-shirt tore.", "new": "The T-shirt is new."}
+{"id": "clothing-vocab.5", "field": "ex", "old": "A camiseta rasgou.", "new": "A camiseta é nova."}
+{"id": "clothing-vocab.5", "field": "exEn", "old": "The T-shirt tore.", "new": "The T-shirt is new."}
+{"id": "clothing-vocab.6", "field": "fr", "old": "O vestido tem bolsos.", "new": "O vestido é bonito."}
+{"id": "clothing-vocab.6", "field": "en", "old": "The dress has pockets.", "new": "The dress is pretty."}
+{"id": "clothing-vocab.6", "field": "ex", "old": "O vestido tem bolsos.", "new": "O vestido é bonito."}
+{"id": "clothing-vocab.6", "field": "exEn", "old": "The dress has pockets.", "new": "The dress is pretty."}
+{"id": "clothing-vocab.7", "field": "fr", "old": "A saia é comprida.", "new": "A saia é grande."}
+{"id": "clothing-vocab.7", "field": "en", "old": "The skirt is long.", "new": "The skirt is big."}
+{"id": "clothing-vocab.7", "field": "ex", "old": "A saia é comprida.", "new": "A saia é grande."}
+{"id": "clothing-vocab.7", "field": "exEn", "old": "The skirt is long.", "new": "The skirt is big."}
+{"id": "clothing-vocab.9", "field": "fr", "old": "Cadê meu casaco?", "new": "Onde está meu casaco?"}
+{"id": "clothing-vocab.9", "field": "ex", "old": "Cadê meu casaco?", "new": "Onde está meu casaco?"}
+{"id": "clothing-vocab.p2", "field": "ex", "old": "Levei três pares de meias.", "new": "Comprei meias novas."}
+{"id": "clothing-vocab.p2", "field": "exEn", "old": "I took three pairs of socks.", "new": "I bought new socks."}
+{"id": "clothing-vocab", "field": "teaching.examples.2.fr", "old": "Quero um tamanho menor.", "new": "Quero outro tamanho."}
+{"id": "clothing-vocab", "field": "teaching.examples.2.en", "old": "I'd like a smaller size.", "new": "I'd like another size."}
+{"id": "weather-vocab.p1", "field": "ex", "old": "Olha, está chovendo na praça.", "new": "Olha, está chovendo na rua."}
+{"id": "weather-vocab.p1", "field": "exEn", "old": "Look, it's raining in the square.", "new": "Look, it's raining in the street."}
+{"id": "places-town-vocab.2", "field": "fr", "old": "Encontrei o remédio na farmácia.", "new": "Encontrei minha mãe na farmácia."}
+{"id": "places-town-vocab.2", "field": "en", "old": "I found the medicine at the pharmacy.", "new": "I met my mother at the pharmacy."}
+{"id": "places-town-vocab.2", "field": "ex", "old": "Encontrei o remédio na farmácia.", "new": "Encontrei minha mãe na farmácia."}
+{"id": "places-town-vocab.2", "field": "exEn", "old": "I found the medicine at the pharmacy.", "new": "I met my mother at the pharmacy."}
+{"id": "places-town-vocab.6", "field": "fr", "old": "O mercado vende frutas.", "new": "O mercado vende carne."}
+{"id": "places-town-vocab.6", "field": "en", "old": "The market sells fruit.", "new": "The market sells meat."}
+{"id": "places-town-vocab.6", "field": "ex", "old": "O mercado vende frutas.", "new": "O mercado vende carne."}
+{"id": "places-town-vocab.6", "field": "exEn", "old": "The market sells fruit.", "new": "The market sells meat."}
+{"id": "places-town-vocab.p3", "field": "ex", "old": "A biblioteca do bairro empresta livros.", "new": "A biblioteca da escola tem livros."}
+{"id": "places-town-vocab.p3", "field": "exEn", "old": "The neighborhood library lends books.", "new": "The school library has books."}
+{"id": "places-town-vocab", "field": "teaching.examples.2.fr", "old": "Encontrei o remédio na farmácia.", "new": "Encontrei minha mãe na farmácia."}
+{"id": "places-town-vocab", "field": "teaching.examples.2.en", "old": "I found the medicine at the pharmacy.", "new": "I met my mother at the pharmacy."}
+{"id": "directions-vocab.2", "field": "fr", "old": "Siga em frente até a praça.", "new": "Siga em frente até a escola."}
+{"id": "directions-vocab.2", "field": "en", "old": "Keep going straight to the square.", "new": "Keep going straight to the school."}
+{"id": "directions-vocab.2", "field": "ex", "old": "Siga em frente até a praça.", "new": "Siga em frente até a escola."}
+{"id": "directions-vocab.2", "field": "exEn", "old": "Keep going straight to the square.", "new": "Keep going straight to the school."}
+{"id": "directions-vocab.7", "field": "fr", "old": "O estádio fica longe.", "new": "A escola fica longe."}
+{"id": "directions-vocab.7", "field": "en", "old": "The stadium is far away.", "new": "The school is far away."}
+{"id": "directions-vocab.7", "field": "ex", "old": "O estádio fica longe.", "new": "A escola fica longe."}
+{"id": "directions-vocab.7", "field": "exEn", "old": "The stadium is far away.", "new": "The school is far away."}
+{"id": "directions-vocab.10", "field": "fr", "old": "Cruze a rua aqui.", "new": "Vire na rua aqui."}
+{"id": "directions-vocab.10", "field": "en", "old": "Cross the street here.", "new": "Turn onto the street here."}
+{"id": "directions-vocab.10", "field": "ex", "old": "Cruze a rua aqui.", "new": "Vire na rua aqui."}
+{"id": "directions-vocab.10", "field": "exEn", "old": "Cross the street here.", "new": "Turn onto the street here."}
+{"id": "directions-vocab.p1", "field": "ex", "old": "Depois da ponte, entre à esquerda.", "new": "Depois da escola, entre à esquerda."}
+{"id": "directions-vocab.p1", "field": "exEn", "old": "After the bridge, turn left.", "new": "After the school, turn left."}
+{"id": "directions-vocab.p2", "field": "ex", "old": "A padaria também fica ao lado da escola.", "new": "A loja também fica ao lado da escola."}
+{"id": "directions-vocab.p2", "field": "exEn", "old": "The bakery is also next to the school.", "new": "The shop is also next to the school."}
+{"id": "directions-vocab", "field": "teaching.examples.2.fr", "old": "Siga em frente até a praça.", "new": "Siga em frente até a escola."}
+{"id": "directions-vocab", "field": "teaching.examples.2.en", "old": "Keep going straight to the square.", "new": "Keep going straight to the school."}
+{"id": "jobs-vocab.p2", "field": "ex", "old": "O motorista conhece a rota.", "new": "O motorista conhece a rua."}
+{"id": "jobs-vocab.p2", "field": "exEn", "old": "The driver knows the route.", "new": "The driver knows the street."}
+{"id": "days-months-seasons.7", "field": "fr", "old": "O parque abre no domingo.", "new": "A loja abre no domingo."}
+{"id": "days-months-seasons.7", "field": "en", "old": "The park opens on Sunday.", "new": "The shop opens on Sunday."}
+{"id": "days-months-seasons.7", "field": "ex", "old": "O parque abre no domingo.", "new": "A loja abre no domingo."}
+{"id": "days-months-seasons.7", "field": "exEn", "old": "The park opens on Sunday.", "new": "The shop opens on Sunday."}
+{"id": "days-months-seasons.8", "field": "fr", "old": "Em janeiro, faz calor aqui.", "new": "Em janeiro, faz sol aqui."}
+{"id": "days-months-seasons.8", "field": "en", "old": "It's hot here in January.", "new": "It's sunny here in January."}
+{"id": "days-months-seasons.8", "field": "ex", "old": "Em janeiro, faz calor aqui.", "new": "Em janeiro, faz sol aqui."}
+{"id": "days-months-seasons.8", "field": "exEn", "old": "It's hot here in January.", "new": "It's sunny here in January."}
+{"id": "days-months-seasons.p3", "field": "ex", "old": "O curso começa em março.", "new": "A aula começa em março."}
+{"id": "days-months-seasons.p3", "field": "exEn", "old": "The course starts in March.", "new": "The class starts in March."}
+{"id": "common-adjectives.2", "field": "fr", "old": "O bilhete é barato.", "new": "O livro é barato."}
+{"id": "common-adjectives.2", "field": "en", "old": "The ticket is cheap.", "new": "The book is cheap."}
+{"id": "common-adjectives.2", "field": "ex", "old": "O bilhete é barato.", "new": "O livro é barato."}
+{"id": "common-adjectives.2", "field": "exEn", "old": "The ticket is cheap.", "new": "The book is cheap."}
+{"id": "common-adjectives.4", "field": "fr", "old": "O jardim é grande.", "new": "O quarto é grande."}
+{"id": "common-adjectives.4", "field": "en", "old": "The garden is big.", "new": "The room is big."}
+{"id": "common-adjectives.4", "field": "ex", "old": "O jardim é grande.", "new": "O quarto é grande."}
+{"id": "common-adjectives.4", "field": "exEn", "old": "The garden is big.", "new": "The room is big."}
+{"id": "common-adjectives.6", "field": "fr", "old": "O portão é velho.", "new": "O carro é velho."}
+{"id": "common-adjectives.6", "field": "en", "old": "The gate is old.", "new": "The car is old."}
+{"id": "common-adjectives.6", "field": "ex", "old": "O portão é velho.", "new": "O carro é velho."}
+{"id": "common-adjectives.6", "field": "exEn", "old": "The gate is old.", "new": "The car is old."}
+{"id": "common-adjectives.7", "field": "fr", "old": "O pão está duro.", "new": "A carne está dura."}
+{"id": "common-adjectives.7", "field": "en", "old": "The bread is hard.", "new": "The meat is tough."}
+{"id": "common-adjectives.7", "field": "ex", "old": "O pão está duro.", "new": "A carne está dura."}
+{"id": "common-adjectives.7", "field": "exEn", "old": "The bread is hard.", "new": "The meat is tough."}
+{"id": "common-adjectives.7", "field": "blank", "old": "duro", "new": "dura"}
+{"id": "common-adjectives.8", "field": "fr", "old": "O bolo está bom.", "new": "O jantar está bom."}
+{"id": "common-adjectives.8", "field": "en", "old": "The cake is good.", "new": "The dinner is good."}
+{"id": "common-adjectives.8", "field": "ex", "old": "O bolo está bom.", "new": "O jantar está bom."}
+{"id": "common-adjectives.8", "field": "exEn", "old": "The cake is good.", "new": "The dinner is good."}
+{"id": "common-adjectives.10", "field": "fr", "old": "O exercício é difícil.", "new": "O trabalho é difícil."}
+{"id": "common-adjectives.10", "field": "en", "old": "The exercise is difficult.", "new": "The job is difficult."}
+{"id": "common-adjectives.10", "field": "ex", "old": "O exercício é difícil.", "new": "O trabalho é difícil."}
+{"id": "common-adjectives.10", "field": "exEn", "old": "The exercise is difficult.", "new": "The job is difficult."}
+{"id": "common-adjectives.p3", "field": "ex", "old": "Só cabe uma mesa pequena.", "new": "Eu quero uma mesa pequena."}
+{"id": "common-adjectives.p3", "field": "exEn", "old": "Only a small table will fit.", "new": "I want a small table."}
+{"id": "common-adjectives", "field": "teaching.examples.2.fr", "old": "O bilhete é barato.", "new": "O livro é barato."}
+{"id": "common-adjectives", "field": "teaching.examples.2.en", "old": "The ticket is cheap.", "new": "The book is cheap."}
+{"id": "common-verbs.2", "field": "fr", "old": "Preciso fechar a mala.", "new": "Preciso fechar a loja."}
+{"id": "common-verbs.2", "field": "en", "old": "I need to close the suitcase.", "new": "I need to close the shop."}
+{"id": "common-verbs.2", "field": "ex", "old": "Preciso fechar a mala.", "new": "Preciso fechar a loja."}
+{"id": "common-verbs.2", "field": "exEn", "old": "I need to close the suitcase.", "new": "I need to close the shop."}
+{"id": "common-verbs.5", "field": "fr", "old": "Vou levar a pasta ao escritório.", "new": "Vou levar a caixa ao escritório."}
+{"id": "common-verbs.5", "field": "en", "old": "I'll take the folder to the office.", "new": "I'll take the box to the office."}
+{"id": "common-verbs.5", "field": "ex", "old": "Vou levar a pasta ao escritório.", "new": "Vou levar a caixa ao escritório."}
+{"id": "common-verbs.5", "field": "exEn", "old": "I'll take the folder to the office.", "new": "I'll take the box to the office."}
+{"id": "common-verbs.7", "field": "fr", "old": "Ela vai comprar pão.", "new": "Ela vai comprar café."}
+{"id": "common-verbs.7", "field": "en", "old": "She's going to buy bread.", "new": "She's going to buy coffee."}
+{"id": "common-verbs.7", "field": "ex", "old": "Ela vai comprar pão.", "new": "Ela vai comprar café."}
+{"id": "common-verbs.7", "field": "exEn", "old": "She's going to buy bread.", "new": "She's going to buy coffee."}
+{"id": "common-verbs.8", "field": "fr", "old": "Vamos vender o sofá.", "new": "Vamos vender o carro."}
+{"id": "common-verbs.8", "field": "en", "old": "We're going to sell the sofa.", "new": "We're going to sell the car."}
+{"id": "common-verbs.8", "field": "ex", "old": "Vamos vender o sofá.", "new": "Vamos vender o carro."}
+{"id": "common-verbs.8", "field": "exEn", "old": "We're going to sell the sofa.", "new": "We're going to sell the car."}
+{"id": "common-verbs.p3", "field": "fr", "old": "Vem para cá. Pode ___ uma caneta?", "new": "Vem para cá. Pode ___ uma bolsa?"}
+{"id": "common-verbs.p3", "field": "ask", "old": "Which verb asks a friend to bring a pen here? «Vem para cá. Pode ___ uma caneta?»", "new": "Which verb asks a friend to bring a bag here? «Vem para cá. Pode ___ uma bolsa?»"}
+{"id": "common-verbs.p3", "field": "ex", "old": "Pode trazer uma caneta para mim?", "new": "Pode trazer uma bolsa para mim?"}
+{"id": "common-verbs.p3", "field": "exEn", "old": "Can you bring me a pen?", "new": "Can you bring me a bag?"}
+{"id": "common-verbs", "field": "teaching.examples.2.fr", "old": "Preciso fechar a mala.", "new": "Preciso fechar a loja."}
+{"id": "common-verbs", "field": "teaching.examples.2.en", "old": "I need to close the suitcase.", "new": "I need to close the shop."}
+{"id": "nasal-vowels-and-diphthongs.5", "field": "fr", "old": "A blusa é de lã.", "new": "A bolsa é de lã."}
+{"id": "nasal-vowels-and-diphthongs.5", "field": "en", "old": "The blouse is made of wool.", "new": "The bag is made of wool."}
+{"id": "nasal-vowels-and-diphthongs.5", "field": "ex", "old": "A blusa é de lã.", "new": "A bolsa é de lã."}
+{"id": "nasal-vowels-and-diphthongs.5", "field": "exEn", "old": "The blouse is made of wool.", "new": "The bag is made of wool."}
+{"id": "nasal-vowels-and-diphthongs.6", "field": "fr", "old": "O campo está verde.", "new": "O campo está bonito."}
+{"id": "nasal-vowels-and-diphthongs.6", "field": "en", "old": "The field is green.", "new": "The field is beautiful."}
+{"id": "nasal-vowels-and-diphthongs.6", "field": "ex", "old": "O campo está verde.", "new": "O campo está bonito."}
+{"id": "nasal-vowels-and-diphthongs.6", "field": "exEn", "old": "The field is green.", "new": "The field is beautiful."}
+{"id": "nasal-vowels-and-diphthongs.p2", "field": "ex", "old": "Minha mãe leu o bilhete.", "new": "Minha mãe leu o livro."}
+{"id": "nasal-vowels-and-diphthongs.p2", "field": "exEn", "old": "My mother read the note.", "new": "My mother read the book."}
+{"id": "nasal-vowels-and-diphthongs.p3", "field": "ex", "old": "O campo fica vazio à noite.", "new": "O campo fica longe."}
+{"id": "nasal-vowels-and-diphthongs.p3", "field": "exEn", "old": "The field is empty at night.", "new": "The field is far away."}
+{"id": "unstressed-vowel-reduction.8", "field": "fr", "old": "A fruta está madura.", "new": "A fruta está boa."}
+{"id": "unstressed-vowel-reduction.8", "field": "en", "old": "The fruit is ripe.", "new": "The fruit is good."}
+{"id": "unstressed-vowel-reduction.8", "field": "ex", "old": "A fruta está madura.", "new": "A fruta está boa."}
+{"id": "unstressed-vowel-reduction.8", "field": "exEn", "old": "The fruit is ripe.", "new": "The fruit is good."}
+{"id": "t-d-palatalisation.2", "field": "fr", "old": "O dia está lindo.", "new": "O dia está bonito."}
+{"id": "t-d-palatalisation.2", "field": "en", "old": "The day is beautiful.", "new": "The day is pretty."}
+{"id": "t-d-palatalisation.2", "field": "ex", "old": "O dia está lindo.", "new": "O dia está bonito."}
+{"id": "t-d-palatalisation.2", "field": "exEn", "old": "The day is beautiful.", "new": "The day is pretty."}
+{"id": "t-d-palatalisation.6", "field": "fr", "old": "O dente está limpo.", "new": "O dente está bom."}
+{"id": "t-d-palatalisation.6", "field": "en", "old": "The tooth is clean.", "new": "The tooth is fine."}
+{"id": "t-d-palatalisation.6", "field": "ex", "old": "O dente está limpo.", "new": "O dente está bom."}
+{"id": "t-d-palatalisation.6", "field": "exEn", "old": "The tooth is clean.", "new": "The tooth is fine."}
+{"id": "t-d-palatalisation.7", "field": "fr", "old": "O piso está quente.", "new": "O quarto está quente."}
+{"id": "t-d-palatalisation.7", "field": "en", "old": "The floor is warm.", "new": "The room is warm."}
+{"id": "t-d-palatalisation.7", "field": "ex", "old": "O piso está quente.", "new": "O quarto está quente."}
+{"id": "t-d-palatalisation.7", "field": "exEn", "old": "The floor is warm.", "new": "The room is warm."}
+{"id": "t-d-palatalisation.9", "field": "fr", "old": "Comi doce de leite.", "new": "Comi um doce."}
+{"id": "t-d-palatalisation.9", "field": "en", "old": "I ate dulce de leche.", "new": "I ate a sweet."}
+{"id": "t-d-palatalisation.9", "field": "ex", "old": "Comi doce de leite.", "new": "Comi um doce."}
+{"id": "t-d-palatalisation.9", "field": "exEn", "old": "I ate dulce de leche.", "new": "I ate a sweet."}
+{"id": "t-d-palatalisation", "field": "teaching.examples.2.fr", "old": "O dia está lindo.", "new": "O dia está bonito."}
+{"id": "t-d-palatalisation", "field": "teaching.examples.2.en", "old": "The day is beautiful.", "new": "The day is pretty."}
+{"id": "r-sounds-br.4", "field": "fr", "old": "O rato sumiu.", "new": "O rato saiu."}
+{"id": "r-sounds-br.4", "field": "en", "old": "The mouse disappeared.", "new": "The mouse left."}
+{"id": "r-sounds-br.4", "field": "ex", "old": "O rato sumiu.", "new": "O rato saiu."}
+{"id": "r-sounds-br.4", "field": "exEn", "old": "The mouse disappeared.", "new": "The mouse left."}
+{"id": "r-sounds-br.7", "field": "fr", "old": "A pera está madura.", "new": "A pera está boa."}
+{"id": "r-sounds-br.7", "field": "en", "old": "The pear is ripe.", "new": "The pear is good."}
+{"id": "r-sounds-br.7", "field": "ex", "old": "A pera está madura.", "new": "A pera está boa."}
+{"id": "r-sounds-br.7", "field": "exEn", "old": "The pear is ripe.", "new": "The pear is good."}
+{"id": "r-sounds-br.8", "field": "fr", "old": "A terra está seca.", "new": "A terra é boa."}
+{"id": "r-sounds-br.8", "field": "en", "old": "The soil is dry.", "new": "The soil is good."}
+{"id": "r-sounds-br.8", "field": "ex", "old": "A terra está seca.", "new": "A terra é boa."}
+{"id": "r-sounds-br.8", "field": "exEn", "old": "The soil is dry.", "new": "The soil is good."}
+{"id": "r-sounds-br.10", "field": "fr", "old": "Vou correr no parque.", "new": "Vou correr na rua."}
+{"id": "r-sounds-br.10", "field": "en", "old": "I'm going to run in the park.", "new": "I'm going to run in the street."}
+{"id": "r-sounds-br.10", "field": "ex", "old": "Vou correr no parque.", "new": "Vou correr na rua."}
+{"id": "r-sounds-br.10", "field": "exEn", "old": "I'm going to run in the park.", "new": "I'm going to run in the street."}
+{"id": "r-sounds-br.p1", "field": "ex", "old": "Esse caderno está caro.", "new": "Esse livro está caro."}
+{"id": "r-sounds-br.p1", "field": "exEn", "old": "This notebook is expensive.", "new": "This book is expensive."}
+{"id": "stress-and-written-accents.4", "field": "fr", "old": "Vou à feira amanhã.", "new": "Vou à escola amanhã."}
+{"id": "stress-and-written-accents.4", "field": "en", "old": "I'm going to the market tomorrow.", "new": "I'm going to school tomorrow."}
+{"id": "stress-and-written-accents.4", "field": "ex", "old": "Vou à feira amanhã.", "new": "Vou à escola amanhã."}
+{"id": "stress-and-written-accents.4", "field": "exEn", "old": "I'm going to the market tomorrow.", "new": "I'm going to school tomorrow."}
+{"id": "stress-and-written-accents.10", "field": "fr", "old": "Guarde o chapéu aqui.", "new": "Pegue o chapéu aqui."}
+{"id": "stress-and-written-accents.10", "field": "en", "old": "Put the hat here.", "new": "Take the hat here."}
+{"id": "stress-and-written-accents.10", "field": "ex", "old": "Guarde o chapéu aqui.", "new": "Pegue o chapéu aqui."}
+{"id": "stress-and-written-accents.10", "field": "exEn", "old": "Put the hat here.", "new": "Take the hat here."}
+{"id": "sound-spelling-patterns-pt.2", "field": "fr", "old": "O ninho está vazio.", "new": "O ninho é novo."}
+{"id": "sound-spelling-patterns-pt.2", "field": "en", "old": "The nest is empty.", "new": "The nest is new."}
+{"id": "sound-spelling-patterns-pt.2", "field": "ex", "old": "O ninho está vazio.", "new": "O ninho é novo."}
+{"id": "sound-spelling-patterns-pt.2", "field": "exEn", "old": "The nest is empty.", "new": "The nest is new."}
+{"id": "sound-spelling-patterns-pt.10", "field": "fr", "old": "Lave a taça com cuidado.", "new": "Pegue a taça com cuidado."}
+{"id": "sound-spelling-patterns-pt.10", "field": "en", "old": "Wash the glass carefully.", "new": "Hold the glass carefully."}
+{"id": "sound-spelling-patterns-pt.10", "field": "ex", "old": "Lave a taça com cuidado.", "new": "Pegue a taça com cuidado."}
+{"id": "sound-spelling-patterns-pt.10", "field": "exEn", "old": "Wash the glass carefully.", "new": "Hold the glass carefully."}
+{"id": "sound-spelling-patterns-pt", "field": "teaching.examples.2.fr", "old": "O ninho está vazio.", "new": "O ninho é novo."}
+{"id": "sound-spelling-patterns-pt", "field": "teaching.examples.2.en", "old": "The nest is empty.", "new": "The nest is new."}
+{"id": "question-intonation.7", "field": "fr", "old": "O curso começa amanhã?", "new": "A aula começa amanhã?"}
+{"id": "question-intonation.7", "field": "en", "old": "Does the course start tomorrow?", "new": "Does the class start tomorrow?"}
+{"id": "question-intonation.7", "field": "ex", "old": "O curso começa amanhã?", "new": "A aula começa amanhã?"}
+{"id": "question-intonation.7", "field": "exEn", "old": "Does the course start tomorrow?", "new": "Does the class start tomorrow?"}
+{"id": "question-intonation.8", "field": "fr", "old": "O curso começa amanhã.", "new": "A aula começa amanhã."}
+{"id": "question-intonation.8", "field": "en", "old": "The course starts tomorrow.", "new": "The class starts tomorrow."}
+{"id": "question-intonation.8", "field": "ex", "old": "O curso começa amanhã.", "new": "A aula começa amanhã."}
+{"id": "question-intonation.8", "field": "exEn", "old": "The course starts tomorrow.", "new": "The class starts tomorrow."}
+{"id": "introducing-yourself.2", "field": "fr", "old": "Tenho vinte anos.", "new": "Tenho dez anos."}
+{"id": "introducing-yourself.2", "field": "en", "old": "I'm twenty years old.", "new": "I'm ten years old."}
+{"id": "introducing-yourself.2", "field": "ex", "old": "Tenho vinte anos.", "new": "Tenho dez anos."}
+{"id": "introducing-yourself.2", "field": "exEn", "old": "I'm twenty years old.", "new": "I'm ten years old."}
+{"id": "introducing-yourself.5", "field": "fr", "old": "Minha língua é o português.", "new": "Eu falo português."}
+{"id": "introducing-yourself.5", "field": "en", "old": "My language is Portuguese.", "new": "I speak Portuguese."}
+{"id": "introducing-yourself.5", "field": "ex", "old": "Minha língua é o português.", "new": "Eu falo português."}
+{"id": "introducing-yourself.5", "field": "exEn", "old": "My language is Portuguese.", "new": "I speak Portuguese."}
+{"id": "introducing-yourself.9", "field": "fr", "old": "Estudo música.", "new": "Moro com minha mãe."}
+{"id": "introducing-yourself.9", "field": "en", "old": "I study music.", "new": "I live with my mother."}
+{"id": "introducing-yourself.9", "field": "ex", "old": "Estudo música.", "new": "Moro com minha mãe."}
+{"id": "introducing-yourself.9", "field": "exEn", "old": "I study music.", "new": "I live with my mother."}
+{"id": "introducing-yourself.9", "field": "blank", "old": "Estudo", "new": "Moro"}
+{"id": "introducing-yourself.p1", "field": "ex", "old": "Moro em Belém desde maio.", "new": "Moro em Belém há um ano."}
+{"id": "introducing-yourself.p1", "field": "exEn", "old": "I've lived in Belém since May.", "new": "I've lived in Belém for a year."}
+{"id": "introducing-yourself.p2", "field": "fr", "old": "___ dezenove anos.", "new": "___ dez anos."}
+{"id": "introducing-yourself.p2", "field": "ask", "old": "Which verb gives age in the first person? «___ dezenove anos.»", "new": "Which verb gives age in the first person? «___ dez anos.»"}
+{"id": "introducing-yourself.p2", "field": "ex", "old": "Tenho dezenove anos hoje.", "new": "Tenho dez anos hoje."}
+{"id": "introducing-yourself.p2", "field": "exEn", "old": "I'm nineteen today.", "new": "I'm ten today."}
+{"id": "introducing-yourself", "field": "teaching.examples.2.fr", "old": "Tenho vinte anos.", "new": "Tenho dez anos."}
+{"id": "introducing-yourself", "field": "teaching.examples.2.en", "old": "I'm twenty years old.", "new": "I'm ten years old."}
+{"id": "likes-and-dislikes.4", "field": "fr", "old": "Odeio esperar na fila.", "new": "Odeio esperar o ônibus."}
+{"id": "likes-and-dislikes.4", "field": "en", "old": "I hate waiting in line.", "new": "I hate waiting for the bus."}
+{"id": "likes-and-dislikes.4", "field": "ex", "old": "Odeio esperar na fila.", "new": "Odeio esperar o ônibus."}
+{"id": "likes-and-dislikes.4", "field": "exEn", "old": "I hate waiting in line.", "new": "I hate waiting for the bus."}
+{"id": "likes-and-dislikes.7", "field": "fr", "old": "A gente adora cozinhar.", "new": "A gente adora viajar."}
+{"id": "likes-and-dislikes.7", "field": "en", "old": "We love cooking.", "new": "We love traveling."}
+{"id": "likes-and-dislikes.7", "field": "ex", "old": "A gente adora cozinhar.", "new": "A gente adora viajar."}
+{"id": "likes-and-dislikes.7", "field": "exEn", "old": "We love cooking.", "new": "We love traveling."}
+{"id": "likes-and-dislikes.9", "field": "fr", "old": "Não suporto barulho.", "new": "Não suporto esperar."}
+{"id": "likes-and-dislikes.9", "field": "en", "old": "I can't stand noise.", "new": "I can't stand waiting."}
+{"id": "likes-and-dislikes.9", "field": "ex", "old": "Não suporto barulho.", "new": "Não suporto esperar."}
+{"id": "likes-and-dislikes.9", "field": "exEn", "old": "I can't stand noise.", "new": "I can't stand waiting."}
+{"id": "likes-and-dislikes.p3", "field": "ex", "old": "Não gosto de correr no calor.", "new": "Não gosto de correr na rua."}
+{"id": "likes-and-dislikes.p3", "field": "exEn", "old": "I don't like running in the heat.", "new": "I don't like running in the street."}
+{"id": "everyday-transactions.7", "field": "fr", "old": "Quanto custa este pão?", "new": "Quanto custa este livro?"}
+{"id": "everyday-transactions.7", "field": "en", "old": "How much does this bread cost?", "new": "How much does this book cost?"}
+{"id": "everyday-transactions.7", "field": "ex", "old": "Quanto custa este pão?", "new": "Quanto custa este livro?"}
+{"id": "everyday-transactions.7", "field": "exEn", "old": "How much does this bread cost?", "new": "How much does this book cost?"}
+{"id": "everyday-transactions.8", "field": "fr", "old": "Tem troco para vinte?", "new": "Tem troco para dez?"}
+{"id": "everyday-transactions.8", "field": "en", "old": "Do you have change for twenty?", "new": "Do you have change for ten?"}
+{"id": "everyday-transactions.8", "field": "ex", "old": "Tem troco para vinte?", "new": "Tem troco para dez?"}
+{"id": "everyday-transactions.8", "field": "exEn", "old": "Do you have change for twenty?", "new": "Do you have change for ten?"}
+{"id": "everyday-transactions.p1", "field": "fr", "old": "um suco no balcão", "new": "um café no balcão"}
+{"id": "everyday-transactions.p1", "field": "ask", "old": "Which phrase asks for the price? «um suco no balcão»", "new": "Which phrase asks for the price? «um café no balcão»"}
+{"id": "everyday-transactions.p1", "field": "en", "old": "Quanto custa o suco?", "new": "Quanto custa o café?"}
+{"id": "everyday-transactions.p1", "field": "options", "old": "Tem gelo no suco?", "new": "Tem gelo no café?"}
+{"id": "everyday-transactions.p1", "field": "options", "old": "O suco é seu?", "new": "O café é seu?"}
+{"id": "everyday-transactions.p1", "field": "options", "old": "Quem pediu o suco?", "new": "Quem pediu o café?"}
+{"id": "everyday-transactions.p1", "field": "ex", "old": "Quanto custa esse suco?", "new": "Quanto custa esse café?"}
+{"id": "everyday-transactions.p1", "field": "exEn", "old": "How much is that juice?", "new": "How much is that coffee?"}
+{"id": "simple-online-posts.2", "field": "fr", "old": "Hoje visitei minha avó.", "new": "Hoje visitei minha mãe."}
+{"id": "simple-online-posts.2", "field": "en", "old": "Today I visited my grandmother.", "new": "Today I visited my mother."}
+{"id": "simple-online-posts.2", "field": "ex", "old": "Hoje visitei minha avó.", "new": "Hoje visitei minha mãe."}
+{"id": "simple-online-posts.2", "field": "exEn", "old": "Today I visited my grandmother.", "new": "Today I visited my mother."}
+{"id": "simple-online-posts.7", "field": "fr", "old": "Informe sua data de nascimento.", "new": "Escreva sua data de nascimento."}
+{"id": "simple-online-posts.7", "field": "en", "old": "Enter your date of birth.", "new": "Write your date of birth."}
+{"id": "simple-online-posts.7", "field": "ex", "old": "Informe sua data de nascimento.", "new": "Escreva sua data de nascimento."}
+{"id": "simple-online-posts.7", "field": "exEn", "old": "Enter your date of birth.", "new": "Write your date of birth."}
+{"id": "simple-online-posts.p1", "field": "ex", "old": "Confira a data de nascimento.", "new": "Escreva a data de nascimento."}
+{"id": "simple-online-posts.p1", "field": "exEn", "old": "Check the date of birth.", "new": "Write the date of birth."}
+{"id": "simple-online-posts", "field": "teaching.examples.2.fr", "old": "Hoje visitei minha avó.", "new": "Hoje visitei minha mãe."}
+{"id": "simple-online-posts", "field": "teaching.examples.2.en", "old": "Today I visited my grandmother.", "new": "Today I visited my mother."}
+{"id": "relaying-simple-information.5", "field": "fr", "old": "O trem sai da plataforma dois.", "new": "O jantar é na mesa dois."}
+{"id": "relaying-simple-information.5", "field": "en", "old": "The train leaves from platform two.", "new": "Dinner is at table two."}
+{"id": "relaying-simple-information.5", "field": "ex", "old": "O trem sai da plataforma dois.", "new": "O jantar é na mesa dois."}
+{"id": "relaying-simple-information.5", "field": "exEn", "old": "The train leaves from platform two.", "new": "Dinner is at table two."}
+{"id": "relaying-simple-information.9", "field": "fr", "old": "O filme dura duas horas.", "new": "A aula é às duas horas."}
+{"id": "relaying-simple-information.9", "field": "en", "old": "The film lasts two hours.", "new": "The class is at two o'clock."}
+{"id": "relaying-simple-information.9", "field": "ex", "old": "O filme dura duas horas.", "new": "A aula é às duas horas."}
+{"id": "relaying-simple-information.9", "field": "exEn", "old": "The film lasts two hours.", "new": "The class is at two o'clock."}
+{"id": "relaying-simple-information.10", "field": "fr", "old": "A saída fica no térreo.", "new": "A saída fica no quarto andar."}
+{"id": "relaying-simple-information.10", "field": "en", "old": "The exit is on the ground floor.", "new": "The exit is on the fourth floor."}
+{"id": "relaying-simple-information.10", "field": "ex", "old": "A saída fica no térreo.", "new": "A saída fica no quarto andar."}
+{"id": "relaying-simple-information.10", "field": "exEn", "old": "The exit is on the ground floor.", "new": "The exit is on the fourth floor."}
+{"id": "relaying-simple-information.10", "field": "blank", "old": "térreo", "new": "quarto"}
+{"id": "relaying-simple-information.p1", "field": "ex", "old": "A palestra começa às três da tarde.", "new": "A aula começa às três da tarde."}
+{"id": "relaying-simple-information.p1", "field": "exEn", "old": "The talk starts at three p.m.", "new": "The class starts at three p.m."}
+{"id": "relaying-simple-information.p2", "field": "ex", "old": "A senha da Bia é vinte e oito.", "new": "O número da Bia é vinte e oito."}
+{"id": "relaying-simple-information.p2", "field": "exEn", "old": "Bia's ticket number is twenty-eight.", "new": "Bia's number is twenty-eight."}
+{"id": "greetings-politeness.8", "field": "fr", "old": "Até logo, vizinha.", "new": "Até logo, amiga."}
+{"id": "greetings-politeness.8", "field": "en", "old": "See you later, neighbor.", "new": "See you later, friend."}
+{"id": "greetings-politeness.8", "field": "ex", "old": "Até logo, vizinha.", "new": "Até logo, amiga."}
+{"id": "greetings-politeness.8", "field": "exEn", "old": "See you later, neighbor.", "new": "See you later, friend."}
+{"id": "greetings-politeness.9", "field": "fr", "old": "Tchau, até segunda.", "new": "Tchau, até amanhã."}
+{"id": "greetings-politeness.9", "field": "en", "old": "Bye, see you Monday.", "new": "Bye, see you tomorrow."}
+{"id": "greetings-politeness.9", "field": "ex", "old": "Tchau, até segunda.", "new": "Tchau, até amanhã."}
+{"id": "greetings-politeness.9", "field": "exEn", "old": "Bye, see you Monday.", "new": "Bye, see you tomorrow."}
+{"id": "voce-and-o-senhor.p3", "field": "fr", "old": "O senhor tem o recibo?", "new": "O senhor tem o livro?"}
+{"id": "voce-and-o-senhor.p3", "field": "ask", "old": "To whom is the clerk speaking? «O senhor tem o recibo?»", "new": "To whom is the clerk speaking? «O senhor tem o livro?»"}
+{"id": "voce-and-o-senhor.p3", "field": "ex", "old": "O senhor ainda tem o recibo?", "new": "O senhor ainda tem o livro?"}
+{"id": "voce-and-o-senhor.p3", "field": "exEn", "old": "Do you still have the receipt, sir?", "new": "Do you still have the book, sir?"}
+{"id": "relaying-simple-information.4", "field": "fr", "old": "A reunião mudou para sexta.", "new": "A reunião mudou para amanhã."}
+{"id": "relaying-simple-information.4", "field": "en", "old": "The meeting moved to Friday.", "new": "The meeting moved to tomorrow."}
+{"id": "relaying-simple-information.4", "field": "ex", "old": "A reunião mudou para sexta.", "new": "A reunião mudou para amanhã."}
+{"id": "relaying-simple-information.4", "field": "exEn", "old": "The meeting moved to Friday.", "new": "The meeting moved to tomorrow."}
+{"id": "relaying-simple-information.4", "field": "blank", "old": "sexta", "new": "amanhã"}
+{"id": "simple-online-posts.5", "field": "fr", "old": "Digite seu nome.", "new": "Escreva seu nome."}
+{"id": "simple-online-posts.5", "field": "en", "old": "Enter your name.", "new": "Write your name."}
+{"id": "simple-online-posts.5", "field": "ex", "old": "Digite seu nome.", "new": "Escreva seu nome."}
+{"id": "simple-online-posts.5", "field": "exEn", "old": "Enter your name.", "new": "Write your name."}
+{"id": "relaying-simple-information.p1", "field": "fr", "old": "Palestra hoje às 15h.", "new": "Aula hoje às 15h."}
+{"id": "relaying-simple-information.p1", "field": "ask", "old": "Which message passes on the correct start time? «Palestra hoje às 15h.»", "new": "Which message passes on the correct start time? «Aula hoje às 15h.»"}
+{"id": "relaying-simple-information.p2", "field": "fr", "old": "Senha 28, guichê 3.", "new": "Número 28, guichê 3."}
+{"id": "relaying-simple-information.p2", "field": "ask", "old": "Which ticket number was called? «Senha 28, guichê 3.»", "new": "Which ticket number was called? «Número 28, guichê 3.»"}

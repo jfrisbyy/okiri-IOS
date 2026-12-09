@@ -42,6 +42,32 @@ private struct SourceWatchRequest: Identifiable {
     let startAt: Double?
 }
 
+private struct SourceArticleRequest: Identifiable {
+    var id: String { item.id }
+    let item: FeedItem
+    let article: NewsArticle
+}
+
+private struct SourceArticleCover: View {
+    let item: FeedItem
+    @State private var displayedPhotoURL: String?
+
+    var body: some View {
+        let cover = FeedCardCover.of(item)
+        VStack(alignment: .leading, spacing: 4) {
+            Color.clear
+                .aspectRatio(2.2, contentMode: .fit)
+                .overlay { FeedArticleCover(cover: cover, displayedPhotoURL: $displayedPhotoURL) }
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .accessibilityHidden(true)
+            if case .image(let url) = cover, displayedPhotoURL == url,
+               let credit = item.newsCredit?.imageCreditLine ?? item.article?.imageCredit {
+                Text(credit).scaledFont(11).foregroundStyle(Theme.textMuted)
+            }
+        }
+    }
+}
+
 private enum PageLayout {
     static let avatar: CGFloat = 76
     static let episodeThumbWidth: CGFloat = 148
@@ -60,7 +86,7 @@ struct SourcePageView: View {
     @State private var phase: Phase = .loading
     @State private var loadingMore = false
     @State private var watch: SourceWatchRequest?
-    @State private var article: NewsArticle?
+    @State private var article: SourceArticleRequest?
     @State private var rewrites = NewsRewriteClient()
     @State private var preparing: String?
     @State private var notice: String?
@@ -96,7 +122,7 @@ struct SourcePageView: View {
         }
         .fullScreenCover(item: $article) { a in
             NavigationStack {
-                ArticleReaderView(article: a, feedModel: model)
+                ArticleReaderView(article: a.article, feedModel: model, sourceItem: a.item)
             }
             .environment(store)
         }
@@ -413,6 +439,7 @@ struct SourcePageView: View {
             openArticle(item)
         } label: {
             VStack(alignment: .leading, spacing: 6) {
+                SourceArticleCover(item: item)
                 Text(item.title)
                     .scaledFont(17, weight: .bold)
                     .foregroundStyle(Theme.text)
@@ -554,7 +581,9 @@ struct SourcePageView: View {
         guard item.article != nil else { return }
         Haptics.tap()
         Task {
-            article = await rewrites.readableArticle(for: item, store: store, language: model.language)
+            if let readable = await rewrites.readableArticle(for: item, store: store, language: model.language) {
+                article = SourceArticleRequest(item: item, article: readable)
+            }
         }
     }
 }

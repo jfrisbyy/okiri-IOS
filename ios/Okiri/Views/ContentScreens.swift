@@ -56,6 +56,7 @@ struct ArticleReaderView: View {
     let article: NewsArticle
     /// The feed the article was opened from; nil from Read (no card to save or follow).
     var feedModel: FeedModel? = nil
+    var sourceItem: FeedItem? = nil
 
     @Environment(AppStore.self) private var store
     @State private var rewrites = NewsRewriteClient()
@@ -104,10 +105,10 @@ struct ArticleReaderView: View {
     /// A card carries only its lead photo: ask for the story's level version once, for the
     /// photos inside the text and the sources. Silent on any failure.
     private func loadMedia() async {
-        guard Tuning.articleFetchMediaOnOpen, media == nil, article.images.isEmpty,
-              let context = feedContext else { return }
-        media = await rewrites.levelArticle(for: context.item, level: article.level, store: store,
-                                            language: context.model.language)
+        guard Tuning.articleFetchMediaOnOpen, media == nil, !article.hasInlineImages,
+              let feedModel, let item = sourceItem ?? feedModel.item(id: article.id) else { return }
+        media = await rewrites.levelArticle(for: item, level: article.level, store: store,
+                                            language: feedModel.language)
     }
 
     /// The level switch: the opened article for its own level, else the story's shared

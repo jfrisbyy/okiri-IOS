@@ -23,7 +23,7 @@ struct OkiriApp: App {
         WindowGroup {
 #if DEBUG
             if ProcessInfo.processInfo.arguments.contains("-test-article-reader") {
-                NavigationStack { ArticleReaderView(article: ArticlePreviewData.news) }
+                NavigationStack { ArticleReaderView(article: Self.readerTestArticle) }
                     .environment(store)
             } else {
                 root
@@ -33,6 +33,14 @@ struct OkiriApp: App {
 #endif
         }
     }
+
+#if DEBUG
+    private static var readerTestArticle: NewsArticle {
+        var article = ArticlePreviewData.discover
+        article.images = []
+        return article
+    }
+#endif
 
     private var root: some View {
         ContentView()

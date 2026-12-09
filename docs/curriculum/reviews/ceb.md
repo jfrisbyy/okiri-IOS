@@ -13,6 +13,11 @@ applied: 24
 rejected: 0
 owner: 0
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 11
+evidence_sources_unreachable: 0
+evidence_tags_upgraded: 35
+evidence_claims_corrected: 5
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **What was reviewed:** the map
@@ -178,6 +183,7 @@ and the KWF 2022 PDF. The corpus counts reproduced (2,017 docs, 1,135,183 tokens
 | D12 | FE-21 recognition-only exemption for four grammar concepts (interim open item 6) | — | (B4) `cando.c2.grammar` must not depend on it. | `voice-and-focus-for-style-ceb` added (B4); the exemption is still needed for `instrumental-ipang-ceb`, `deep-affixation-recognition-ceb`, `regional-cebuano-recognition`, `archaic-literary-forms-ceb`. | The FE-21 exemption is the owner's decision (map "Proving content" item 1, judgement call 4). | owner |
 | D13 | [I] forms behind the attestation rule (interim open item 5) | — | (B5) no gate that can never be met. | Map judgement call 3 is an attestation rule: a form not tagged [V] is used in content only once attested in a cited reference or Okiri's captions. | A rule, not a pending decision; it applies to the *ganahan*-type pronoun cases, *-ay*/*-anay*, *ania*/*anaa*/*atua*, the duration frames, *ipang-*/*ika-* and the forms of the added concepts. | resolved |
 | D14 | Upstream licence of the FLEURS transcript text (post-migration check C3) | — | — | Gate keeps the card's CC BY 4.0 (allowed); the plan treats a shipped FLEURS-derived rank file as CC BY-SA 4.0 (share-alike) until decided. | FLEURS text is FLoRes sentences; the FLoRes README lists FLORES-200 as CC BY-SA 4.0 [V]; FLoRes-101 terms not opened [I]. Whether word counts are an adaptation is an owner/lawyer question. Map judgement call 21. | owner |
+| D15 | Primary frequency source restored (evidence pass; supersedes D10) | — | — | FineWeb-2 `ceb_Latn` (ODC-By 1.0) is primary again, FLEURS is the companion cross-check. | ODC-By-1.0 is now in the STANDARD §2.4 allowed set; the FineWeb-2 card ("License: Open Data Commons Attribution License (ODC-By) v1.0") and the ODC-By 1.0 text (§3.1 commercial use explicit) were read on 2026-12-09. The Common Crawl Terms of Use question stays an owner item (map call 18). | resolved |
 
 ## Verdict
 
@@ -273,3 +279,46 @@ reviewers A and B; the suite does not count reviewer C rows, so they are left un
 ## Lead note (9 Dec 2026): FLEURS licence made consistent
 
 Reviewer C for Hausa found that FLEURS transcripts are FLORES-200 sentences, and the FLORES README says "FLORES-200: CC-BY-SA 4.0" (re-read with curl by the lead today [V]). For consistency across languages, `frequency/ceb.md` now declares `CC-BY-SA-4.0` with `share_alike: yes`. Commercial use is unaffected. Counsel decides which licence governs (owner item, as for ha).
+
+## Evidence pass (sources fetched)
+
+Run 2026-12-09 by an evidence-pass agent (AI only). Tags added have the form
+`[V <source>, <host>, read 2026-12-09]`; the full URLs are in the Sources sections of the map,
+notes and phonology files and the source table of the frequency plan. Only claims the fetched
+text states were upgraded; neighbouring `[I]` statements stayed `[I]`.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Cebuano language | https://en.wikipedia.org/wiki/Cebuano_language | fetched 2026-12-09 (first 100,000 of 155,036 characters read) | vowels, consonants, unaspirated stops, initial /ŋ/, /dʒ/, phonemic stress, dialects, naming, Bislish, Davao Tagalog, Boholano [dʒ], name objection | 6 | 2 |
+| 2 | Wikipedia, Cebuano grammar | https://en.wikipedia.org/wiki/Cebuano_grammar | fetched 2026-12-09 (also raw wikitext, to check imnon/imna, na/pa, reciprocal, gi- after wala) | pronoun table, markers, *nga*, *ka*, affix tables, negators, existentials, aspect, *mas*, *kaayo*, *mang-* | 27 | 1 |
+| 3 | Wikipedia, Cebuano Wikipedia | https://en.wikipedia.org/wiki/Cebuano_Wikipedia | fetched 2026-12-09 | article count, Lsjbot start, bot share | 1 | 2 |
+| 4 | KWF 2022 guide (PDF, read as text) | https://kwfwikaatkultura.ph/wp-content/uploads/2024/03/Sebwano.pdf | fetched 2026-12-09 | ISBNs and partner universities, §1.1 alphabet and three historical vowels, §1.2 and Tandaan (accents not used in writing), §9 *dápit*/*dapìt*, §11, §12, §14, §15 (*kung* is Filipino) | 0 (all existing [V] tags confirmed) | 0 |
+| 5 | FLEURS dataset card | https://huggingface.co/datasets/google/fleurs | fetched 2026-12-09 (raw README and API via curl; WebFetch showed navigation only) | licence cc-by-4.0, `ceb_ph` configuration, commit 70bb2e84…, last modified 2026-05-15T09:35:34Z | 0 (existing [V] confirmed) | 0 |
+| 6 | FLoRes repository README | https://github.com/facebookresearch/flores | fetched 2026-12-09 | "FLORES-200: CC-BY-SA 4.0" present; no FLoRes-101 licence entry | 0 (existing [V] confirmed) | 0 |
+| 7 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09 | title, §3.1 commercial use, attribution | licence_checked basis for the restored primary | 0 |
+| 8 | FineWeb-2 dataset card | https://huggingface.co/datasets/HuggingFaceFW/fineweb-2 | fetched 2026-12-09 (raw README and API via curl) | `license: odc-by`, ODC-By v1.0 text, Common Crawl Terms of Use, `ceb_Latn` config, commit af9c1333…, last modified 2025-10-27T18:32:07Z | version pin and licence for the primary | 0 |
+| 9 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | §2(a)(1) grant, no NC/ND term, §3(b) ShareAlike | 0 (existing [V] confirmed) | 0 |
+| 10 | WALS, Cebuano | https://wals.info/languoid/lect/wals_code_ceb | fetched 2026-12-09; feature table empty in the fetched page | none usable (genus Greater Central Philippine only) | 0 | 0 |
+| 11 | PHOIBLE, Cebuano | https://phoible.org/languages/cebu1242 | fetched 2026-12-09; inventories GM 1692 (21 segments) and EA 2430 (19 segments); segment lists did not render as text | counts only; no phoneme claim | 0 | 0 |
+
+Not fetched: the Azure Speech language-support page and the Superbalita Cebu page (tags that
+rest on them were not changed); Wolff 1972, Bunye & Yap 1971 and Tanangkingsing 2009 have no
+URL and stay `[I]`. Upgrades by file: notes 27, map 5 (three form columns, the Cebuano Wikipedia
+sentence, the 6.1 million statement), phonology 3 (consonant inventory block counted as 3 claims
+and stress as 2; one tag), frequency 0 (licence and pins were already [V]; the primary change
+below is a restoration, not an upgrade).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `ceb.md` (Sources) and `frequency/ceb.md` (source table) | Cebuano Wikipedia size and bot share | "6,116,383 articles, nearly all created by bots, Lsjbot from December 2012" | 6,116,371 on the page read today (live counter); most articles made by automated programs, Lsjbot from December 2012; about 99 % of the 1.4 million articles of end 2015 bot-made. "Nearly all" is no longer claimed as a present-day share | Wikipedia, Cebuano Wikipedia |
+| 2 | `phonology/ceb.md` | Inventory, consonant table | no affricate | row added: /dʒ/ (⟨j, dy⟩, loans, as in *dyip*), listed as a phoneme by the source; /j/ stays with the Boholano [dʒ] note | Wikipedia, Cebuano language |
+| 3 | `phonology/ceb.md` | Inventory, vowels | loan vowel written /e/ with no source variant | note that the source transcribes ⟨e⟩ as /ɛ/ and lists four diphthongs /aj uj aw iw/; table symbols left unchanged | Wikipedia, Cebuano language |
+| 4 | `notes/ceb.md` | `nominative-pronouns-ceb` | "*siya* has no short form" | *siya* has no short form among the enclitics, but the source's table lists a reduced spoken *sya* as its short form | Wikipedia, Cebuano grammar |
+| 5 | `frequency/ceb.md` and `ceb.md` call 18 | primary source | FLEURS `ceb_ph` primary; FineWeb-2 internal cross-check because ODC-By was not allowed | FineWeb-2 primary (ODC-By-1.0, card and licence text read), FLEURS companion; `licence_checked` re-dated on the ODC-By text; version pin moved to the FineWeb-2 commit | FineWeb-2 card; ODC-By 1.0 |
+
+No `[V]` tag citing a fetched source was downgraded: every KWF, FLEURS, FLoRes, CC BY-SA and
+Wikipedia grammar tag checked (*imnon*/*imna*, *na* and *pa* never together, the reciprocal
+*-in-* pattern "not in common use anymore", *gi-* after *wala*, *-a*/*-i* imperatives) matched the
+fetched text.

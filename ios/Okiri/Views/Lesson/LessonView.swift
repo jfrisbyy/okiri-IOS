@@ -6,8 +6,9 @@
 //  This file only switches stages, hosts the quit confirmation and relays the
 //  scene phase; the state machine is `LessonSession` (Services), the glue is
 //  `LessonViewModel`, and each stage renders in its own file under Views/Lesson.
-//  Since the redesign every stage is story-style on `AuraBackground`: segments
-//  across the top, a glass close button, one glass card at a time.
+//  Every stage is drawn on the native kit's paper: a paper navigation bar
+//  holding the plain ink close glyph (its light colour scheme keeps the status
+//  bar dark on paper), a thin amber progress rule, ink text and hairlines.
 //
 
 import SwiftUI
@@ -34,27 +35,18 @@ struct LessonView: View {
     }
 
     var body: some View {
-        ZStack {
-            // The redesign's full-bleed ground: dark with soft orange and teal
-            // glows, so the glass cards and controls have something to refract.
-            AuraBackground()
-            switch model.stage {
-            case .intro:
-                LessonIntroStage(model: model, onClose: close)
-            case .teaching:
-                LessonTeachingStage(model: model, onClose: close)
-            case .generating:
-                LessonGeneratingStage(model: model, onClose: close)
-            case .practice:
-                LessonPracticeStage(model: model, onClose: close)
-            case .complete:
-                LessonCompleteStage(model: model, onDone: { dismiss() })
-            }
-
-            if let word = model.masteryFlash {
-                LessonFlashOverlay(title: LessonCopy.solidFlashTitle, subtitle: word)
-            }
+        NavigationStack {
+            stages
+                .background { Theme.kitPaper.ignoresSafeArea() }
+                .foregroundStyle(Theme.kitInk)
+                .tint(Theme.kitTeal)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(Theme.kitPaper, for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
+                .toolbarColorScheme(.light, for: .navigationBar)
         }
+        // The lesson is paper: text fields, progress views and dialogs draw for a light ground.
+        .environment(\.colorScheme, .light)
         .confirmationDialog("Quit this lesson?", isPresented: $showQuitConfirmation, titleVisibility: .visible) {
             Button("Quit", role: .destructive) {
                 model.confirmQuit(store: store)
@@ -76,6 +68,29 @@ struct LessonView: View {
         .onDisappear {
             model.cancelPending()
             store.endLesson()
+        }
+    }
+
+    /// The stage on screen, with the mastery flash over it.
+    private var stages: some View {
+        ZStack {
+            Theme.kitPaper.ignoresSafeArea()
+            switch model.stage {
+            case .intro:
+                LessonIntroStage(model: model, onClose: close)
+            case .teaching:
+                LessonTeachingStage(model: model, onClose: close)
+            case .generating:
+                LessonGeneratingStage(model: model, onClose: close)
+            case .practice:
+                LessonPracticeStage(model: model, onClose: close)
+            case .complete:
+                LessonCompleteStage(model: model, onDone: { dismiss() })
+            }
+
+            if let word = model.masteryFlash {
+                LessonFlashOverlay(title: LessonCopy.solidFlashTitle, subtitle: word)
+            }
         }
     }
 

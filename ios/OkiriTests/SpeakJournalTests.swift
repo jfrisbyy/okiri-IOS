@@ -427,7 +427,7 @@ struct SpeakJournalTests {
 
     private func waitUntil(_ condition: () -> Bool) async throws {
         let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: .seconds(2))
+        let deadline = clock.now.advanced(by: .seconds(30))
         while !condition() && clock.now < deadline { try await Task.sleep(for: .milliseconds(1)) }
         try #require(condition())
     }

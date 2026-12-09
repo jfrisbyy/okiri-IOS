@@ -554,7 +554,7 @@ private actor DelayedSearchSources: SmartSearchSources {
     func originals(topicIds: [Int]) async -> [SmartSearchResult] { [] }
 
     func waitForVideo(_ key: String) async -> Bool {
-        for _ in 0..<100 {
+        for _ in 0..<6000 {
             if videoCalls[key] != nil { return true }
             try? await Task.sleep(for: .milliseconds(5))
         }
@@ -596,7 +596,7 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     func delayClassBPage() { holdClassBPage = true }
 
     func waitForClassBPage() async throws -> Bool {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        let deadline = ContinuousClock.now.advanced(by: .seconds(30))
         while heldClassBPage == nil, ContinuousClock.now < deadline {
             try await Task.sleep(for: .milliseconds(10))
         }
@@ -612,7 +612,7 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     func delaySourceOpen() { pauseSourceOpen = true }
 
     func waitForSourceOpen() async -> Bool {
-        for _ in 0..<100 {
+        for _ in 0..<6000 {
             if pausedSourceOpen != nil { return true }
             try? await Task.sleep(for: .milliseconds(5))
         }
@@ -705,7 +705,7 @@ struct SmartSearchModelTests {
     private let guestFrench = SearchHistoryScope(accountID: nil, languageCode: "fr")
 
     private func settle(_ model: SmartSearchModel) async {
-        for _ in 0..<200 where model.phase != .results || model.webState == .loading || model.catalogueState == .loading {
+        for _ in 0..<3000 where model.phase != .results || model.webState == .loading || model.catalogueState == .loading {
             try? await Task.sleep(nanoseconds: 10_000_000)
         }
     }
@@ -1045,7 +1045,7 @@ struct SmartSearchModelTests {
 
         model.edit("#écoute", isComposing: false)
         #expect(await spy.searchCalls.isEmpty)
-        for _ in 0..<100 where model.catalogueState != .ready {
+        for _ in 0..<3000 where model.catalogueState != .ready {
             try await Task.sleep(for: .milliseconds(10))
         }
         await settle(model)

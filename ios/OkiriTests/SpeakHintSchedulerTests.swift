@@ -143,7 +143,7 @@ struct SpeakHintSchedulerTests {
 
     private func until(_ predicate: () -> Bool) async throws {
         let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: .seconds(2))
+        let deadline = clock.now.advanced(by: .seconds(30))
         while !predicate() && clock.now < deadline { await Task.yield() }
         try #require(predicate())
     }

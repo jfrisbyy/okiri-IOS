@@ -18,6 +18,8 @@ Standard library only. Reads files; never writes outside docs/languages/ (and on
 from __future__ import annotations
 
 import argparse
+import sys as _sys
+_sys.dont_write_bytecode = True  # importing docs/curriculum/validate.py must not leave __pycache__ in docs
 import contextlib
 import importlib.util
 import io

@@ -134,41 +134,62 @@ async function publicPublisherRecords(
     if (configuredBlocks.length) sources = sources.not("id", "in", `(${configuredBlocks.join(",")})`);
     return sources;
   };
-  // The original headline is authored in the target language. Reader-level versions are
-  // resolved by the source page at the learner's CEFR, separately from discovery eligibility.
-  let news = db.from("originals").select("id,headline,outlet_id,outlet_name:provenance->>outletName")
-    .eq("kind", "news").eq("language", language).eq("quality_ok", true).not("outlet_id", "is", null)
-    .neq("provenance->>outletName", "").like("provenance->>url", "https://%")
-    .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`);
+  type PublisherRow = { id: string; headline: string; outlet_id: string; outlet_name: string; target_versions?: { headline: string }[] };
+  const columns = "id,headline,outlet_id,outlet_name:provenance->>outletName";
+  const eligible = (select: string) =>
+    db.from("originals").select<string, PublisherRow>(select).eq("kind", "news").eq("quality_ok", true)
+      .not("outlet_id", "is", null).neq("provenance->>outletName", "").like("provenance->>url", "https://%")
+      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`);
+  let authored = eligible(columns).eq("language", language);
+  const translated = () =>
+    eligible(`${columns},target_versions:original_level_versions!inner(headline,level)`)
+      .neq("language", language).eq("target_versions.language", language).eq("target_versions.status", "ready")
+      .neq("target_versions.headline", "").neq("target_versions.paragraphs", "[]")
+      .order("level", { referencedTable: "target_versions" });
+  const read = (query: ReturnType<typeof eligible>) =>
+    query.order("published_at", { ascending: false, nullsFirst: false }).order("id").limit(limit).abortSignal(signal);
+  const translatedQueries = [];
   if ("query" in selector) {
     const pattern = `*${selector.query.value}*`;
     const { data, error } = await approvedSources().ilike("name", pattern).order("id").limit(limit).abortSignal(signal);
     if (error) throw new Error("Publisher name lookup failed");
     const ids = (data ?? []).map(({ id }) => id).filter(publisherDomain);
-    news = ids.length ? news.or(`headline.ilike.${pattern},outlet_id.in.(${ids.join(",")})`) : news.ilike("headline", pattern);
+    authored = ids.length ? authored.or(`headline.ilike.${pattern},outlet_id.in.(${ids.join(",")})`) : authored.ilike("headline", pattern);
+    translatedQueries.push(translated().ilike("target_versions.headline", pattern));
+    if (ids.length) translatedQueries.push(translated().in("outlet_id", ids));
   } else if (selector.target.kind === "publisherItem") {
     if (!ORIGINAL_ID.test(selector.target.id)) return [];
-    news = news.eq("id", selector.target.id);
+    authored = authored.eq("id", selector.target.id);
+    translatedQueries.push(translated().eq("id", selector.target.id));
   } else if (selector.target.kind === "source" && selector.target.source.kind === "news") {
     const { id } = selector.target.source;
     if (!publisherDomain(id)) return [];
-    news = news.eq("outlet_id", id);
+    authored = authored.eq("outlet_id", id);
+    translatedQueries.push(translated().eq("outlet_id", id));
   }
 
-  const { data, error } = await news.order("published_at", { ascending: false, nullsFirst: false }).order("id").limit(limit).abortSignal(
-    signal,
-  );
-  if (error) throw new Error("Publisher item lookup failed");
-  if (!data?.length) return [];
-  const { data: sources, error: sourceError } = await approvedSources().in("id", [...new Set(data.map(({ outlet_id }) => outlet_id))])
+  const results = await Promise.all([authored, ...translatedQueries].map(read));
+  if (results.some(({ error }) => error)) throw new Error("Publisher item lookup failed");
+  const rows = new Map<string, PublisherRow>();
+  for (const { data } of results) {
+    for (const row of data ?? []) {
+      // A title match takes precedence over a second occurrence from the outlet-name match.
+      if (!rows.has(row.id)) rows.set(row.id, row);
+    }
+  }
+  if (rows.size === 0) return [];
+  const { data: sources, error: sourceError } = await approvedSources().in("id", [
+    ...new Set([...rows.values()].map(({ outlet_id }) => outlet_id)),
+  ])
     .abortSignal(signal);
   if (sourceError) throw new Error("Publisher approval lookup failed");
   const names = new Map((sources ?? []).map(({ id, name }) => [id, name]));
   const records: CatalogueRecord[] = [];
-  for (const { id, headline, outlet_id: outlet, outlet_name: credit } of data) {
+  for (const { id, headline, outlet_id: outlet, outlet_name: credit, target_versions: versions } of rows.values()) {
     const name = names.get(outlet);
-    if (!name || !credit?.trim() || !publisherDomain(outlet)) continue;
-    records.push(publicRecord(language, headline, { kind: "publisherItem", id }));
+    const title = versions ? versions.find(({ headline }) => headline.trim())?.headline : headline;
+    if (!name || !title || !credit?.trim() || !publisherDomain(outlet)) continue;
+    records.push(publicRecord(language, title, { kind: "publisherItem", id }));
     records.push(publicRecord(language, name, { kind: "source", source: { kind: "news", id: outlet } }));
   }
   return records;

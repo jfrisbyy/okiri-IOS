@@ -223,8 +223,17 @@ Deno.test("typed public publishers: canonical source and original require curren
   const id = "10000000-0000-4000-8000-000000000001";
   const publisher = { id: outlet, name: "Journal Démo" };
   const article = { id, outlet_id: outlet, outlet_name: publisher.name, headline: "Cité en pratique" };
+  const translatedId = "10000000-0000-4000-8000-000000000002";
+  const translatedHeadline = "Version en français";
+  const translation = {
+    ...article,
+    id: translatedId,
+    headline: "Foreign source wording",
+    target_versions: [{ headline: translatedHeadline }],
+  };
   let canServePublisher = true;
   let canServeArticle = true;
+  let canServeTranslation = true;
   const db = {
     rpc(name: string) {
       assertEquals(name, "feed_v2_eligible");
@@ -233,8 +242,10 @@ Deno.test("typed public publishers: canonical source and original require curren
     from(table: string) {
       return catalogueStoreQuery((filters) => {
         if (table === "originals") {
-          assertEquals(filters.get("select"), ["id,headline,outlet_id,outlet_name:provenance->>outletName"]);
+          const columns = filters.get("select")?.[0];
+          assert(typeof columns === "string" && columns.startsWith("id,headline,outlet_id,outlet_name:provenance->>outletName"));
           assertEquals(filters.get("like"), ["provenance->>url", "https://%"]);
+          if (columns.includes("target_versions")) return { data: canServeTranslation ? [translation] : [], error: null };
           return { data: canServeArticle ? [article] : [], error: null };
         }
         assertEquals(table, "news_sources");
@@ -254,6 +265,13 @@ Deno.test("typed public publishers: canonical source and original require curren
   assertEquals(targets(await run({ ...base, query: { kind: "text", value: "cité en pratique" } })), [item]);
   assertEquals(targets(await run({ ...base, target: source, purpose: "open" })), [source]);
   assertEquals(targets(await run({ ...base, target: item, purpose: "preview" })), [item]);
+  const translatedTarget = { kind: "publisherItem", id: translatedId } as const;
+  const translatedHits = await run({ ...base, query: { kind: "text", value: translatedHeadline } });
+  assertEquals(targets(translatedHits), [translatedTarget]);
+  assertEquals(translatedHits.hits[0]?.title, translatedHeadline);
+  assertEquals((await run({ ...base, query: { kind: "text", value: translation.headline } })).status, "empty");
+  canServeTranslation = false;
+  assertEquals((await run({ ...base, target: translatedTarget, purpose: "open" })).status, "empty");
   canServePublisher = false;
   assertEquals((await run({ ...base, target: item, purpose: "open" })).status, "empty");
   canServePublisher = true;

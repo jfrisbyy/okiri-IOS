@@ -52,3 +52,8 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   Packed target languages (`active_target_packs.json`, empty today) must use their course map's concept ids.
 - **Deploy (session 4, after funding):** `lessons`, `lesson_starter`, `pack_pregen`; no migration. Then run a
   small starter plan and read `lesson_rejections where prompt_version = 2` (report §6).
+- ~20:15 · iOS harness on the merged tree: 1801/1804; the 3 failures are SmartSearchTests ×2 and SpeakJournalTests ×1
+  (timing), and those suites plus LessonLibrary pass alone (81/81). The pre-merge run was 1623/1623.
+- HANDOVER claude/p24-lessons @ c258caa: lesson prompt v2 + reader repairs + rule fixes + concept briefs +
+  unknown_concept guard + eval harness and report; checks: node shim 816/816, deno test 817/817, deno task check clean,
+  iOS harness as above. Content→concept tagging audit still running; it will follow as a second handover.

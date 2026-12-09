@@ -29,7 +29,7 @@
 - [x] el — measured 2,601 lemmas and 4,474 form–lemma rows. [Report](../../backend/tools/lexicon/languages/el/BUILD-REPORT.md)
 - [x] ja — measured 15,732 lemmas and 17,987 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ja/BUILD-REPORT.md)
 - [x] ko — measured 4,355 lemmas and 4,390 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ko/BUILD-REPORT.md)
-- [ ] zh source, grant, mapping, measurement.
+- [x] zh — measured 297,111 lemmas and 297,111 form–lemma rows. [Report](../../backend/tools/lexicon/languages/zh/BUILD-REPORT.md)
 - [ ] hi source, grant, mapping, measurement.
 - [BLOCKED] ar — inspected all 913,400 MASC rows. Exact Egyptian segment decisions and morphology are missing.
 - [ ] ms source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for zh.
+Publish checked report for hi.
 
 ## Commits
 

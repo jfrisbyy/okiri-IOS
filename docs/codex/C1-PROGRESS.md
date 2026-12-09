@@ -45,7 +45,7 @@
 - [x] tw — measured 267 lemmas and 292 form–lemma rows. [Report](../../backend/tools/lexicon/languages/tw/BUILD-REPORT.md)
 - [x] kea — measured 278 lemmas and 278 form–lemma rows. [Report](../../backend/tools/lexicon/languages/kea/BUILD-REPORT.md)
 - [x] ha — measured 42 lemmas and 45 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ha/BUILD-REPORT.md)
-- [ ] am source, grant, mapping, measurement.
+- [x] am — measured 481 lemmas and 503 form–lemma rows. [Report](../../backend/tools/lexicon/languages/am/BUILD-REPORT.md)
 - [ ] zu source, grant, mapping, measurement.
 - [ ] fr source, grant, mapping, measurement.
 - [ ] Emit per-language report and loader/rights exceptions.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for am.
+Publish checked report for zu.
 
 ## Commits
 

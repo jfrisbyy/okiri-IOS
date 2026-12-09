@@ -35,7 +35,7 @@
 - [x] ms — measured 5,407 lemmas and 6,024 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ms/BUILD-REPORT.md)
 - [x] vi — measured 2,082 lemmas and 2,083 form–lemma rows. [Report](../../backend/tools/lexicon/languages/vi/BUILD-REPORT.md)
 - [x] tl — measured 112 lemmas and 134 form–lemma rows. [Report](../../backend/tools/lexicon/languages/tl/BUILD-REPORT.md)
-- [ ] ceb source, grant, mapping, measurement.
+- [x] ceb — measured 229 lemmas and 263 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ceb/BUILD-REPORT.md)
 - [ ] sw source, grant, mapping, measurement.
 - [ ] ln source, grant, mapping, measurement.
 - [ ] ht source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for ceb.
+Publish checked report for sw.
 
 ## Commits
 

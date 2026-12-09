@@ -23,3 +23,5 @@ No unchecked implementation items. Preserve this final package receipt for the s
 ## Commit log
 
 39e848d opened the ledger. 9d029e2 introduced the reader, rights, identity, atoms, withdrawal, CLI and initial tests. 5e6b2ae captured the full inventory and schema draft. The final checklist commit includes exact territory evidence, a manifest for each edition, stable work keys, a replayed sample and the final report. The branch history records each implementation checkpoint and exact object ID.
+
+[V] Optional item 4 received a real-edition replay after network access became available. It fetched one rights-checked Royal Danish Library dataset member into scratch and verified 99 populated line atoms and the precise withdrawal plan. See RUN-REPORT.md for provenance, numeric conservation checks and the separate metadata-only baseline.

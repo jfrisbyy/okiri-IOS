@@ -65,3 +65,16 @@ UTF-8 input is normalized to NFC and LF; offsets are half-open Unicode code-poin
 ## Territorial evidence
 
 An edition qualifying on dates retains conservative FR and RU holds pending curated wartime-extension determinations. Optional `--territory-evidence path.json` takes an array of separately reviewed records. Each names the exact collection, id, source row_sha256, storefront (FR or RU), decision (clear or block), evidence_url and ISO checked_on date. Stale, duplicate or unmatched determinations fail the run. Clearing an extension hold preserves any other explicit restriction in that edition's catalogue record. Unknown storefronts receive the union rule. French, Russian and other territorial eligibility can change with new evidence without rewriting the catalogue.
+
+## Repeat the optional Danish edition check
+
+From a full checkout, first run the default build above. This separate command checks the source declaration, fetches one pinned member of the Royal Danish Library's public-domain Danish dataset with HTTP Range and runs both the full build and dry-run withdrawal. Give each concurrent run its own scratch directory outside the checkout. It fails if the recorded rights, archive or exact text no longer match.
+
+```sh
+python3 backend/tools/content-library/replays/baggesen.py \
+  --catalogue backend/seed/catalogue \
+  --baseline /tmp/content-library-out/cb0de27e4eeb5785460c9c8060156f69bd9b2aef8664486db16c47c0a765ed74 \
+  --scratch /tmp/content-library-baggesen
+```
+
+The run report records the pre-1931 print, author, edition, complete selected poem, projection, digests, territorial holdbacks and withdrawal result. The command writes the selected poem in plain text and in the compressed snapshot only in the requested scratch directory.

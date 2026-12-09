@@ -28,3 +28,5 @@ python3 backend/tools/content-library/cli.py build
 ```
 
 See the [tool README](../../backend/tools/content-library/README.md) for the local rights-evidence and text interfaces and a read-only withdrawal-plan example.
+
+[V] A separate optional full-catalogue run traced all 99 lines of one real poem from Jens Baggesen's 1889 Danish edition directly to the Royal Danish Library's marked public-domain transcription. The withdrawal plan selected the one edition, its 99 versioned line atoms and two synthetic downstream references. All 71,436 unrelated edition and manifest records matched the original output. The default import still emits zero source-text atoms. [Rights, digests and exact checks](../../backend/tools/content-library/RUN-REPORT.md#optional-real-text-replay) · [Replay command](../../backend/tools/content-library/README.md#repeat-the-optional-danish-edition-check)

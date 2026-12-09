@@ -1,0 +1,145 @@
+{
+ "case": "ml-days-months-seasons",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "3cb41d89-7d46-452a-83b2-0792881153c9",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "days-months-seasons",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Days, months and seasons",
+  "intro": {
+   "rule": "The French week starts on lundi (Monday). Days and months are not capitalised. Use en with months and most seasons, but au with the spring.",
+   "example": "Le lundi, je travaille à la maison.",
+   "exampleMeaning": "On Mondays, I work at home.",
+   "commonMistake": "Writing days and months with a capital letter, as in English."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which day comes right after mercredi (Wednesday)?",
+    "statement": null,
+    "options": [
+     "mardi",
+     "jeudi",
+     "vendredi",
+     "dimanche"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "jeudi",
+    "meaning": "Thursday",
+    "hint": null,
+    "explanation": "Jeudi (Thursday) follows mercredi. Mardi is Tuesday, vendredi is Friday and dimanche is Sunday.",
+    "conceptId": "days-months-seasons",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Juillet' is the French name for June.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "juillet",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False. Juillet is July. June is juin.",
+    "conceptId": "days-months-seasons",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "En _____, il neige souvent dans les Alpes.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "hiver",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "hiver",
+    "meaning": "In winter, it often snows in the Alps.",
+    "hint": "In winter, it often snows in the Alps.",
+    "explanation": "L'hiver is winter, the season when it snows. Seasons other than spring take en.",
+    "conceptId": "days-months-seasons",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "My birthday is in May.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Mon anniversaire est en mai.",
+    "accepted": [
+     "Mon anniversaire, c'est en mai.",
+     "Mon anniversaire est au mois de mai."
+    ],
+    "closeEnough": [],
+    "form": "en mai",
+    "meaning": "My birthday is in May.",
+    "hint": null,
+    "explanation": "Mai is May, written without a capital letter, and months take en.",
+    "conceptId": "days-months-seasons",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

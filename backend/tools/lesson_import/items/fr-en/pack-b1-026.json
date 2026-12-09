@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-026",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.92,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "20e3ee31-ec00-4b2d-8855-de59a999e302",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "donc",
+   "monde",
+   "parce que",
+   "sans",
+   "ami"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "So, Because and Without",
+  "intro": null,
+  "entries": [
+   {
+    "form": "donc",
+    "meaning": "so, therefore",
+    "example": "Il est tard, donc je pars.",
+    "exampleMeaning": "It is late, so I am leaving."
+   },
+   {
+    "form": "monde",
+    "meaning": "world; people (tout le monde = everyone)",
+    "example": "Tout le monde est ici.",
+    "exampleMeaning": "Everyone is here."
+   },
+   {
+    "form": "parce que",
+    "meaning": "because",
+    "example": "Je reste parce que je suis content.",
+    "exampleMeaning": "I am staying because I am happy."
+   },
+   {
+    "form": "sans",
+    "meaning": "without",
+    "example": "Un café sans sucre, s'il vous plaît.",
+    "exampleMeaning": "A coffee without sugar, please."
+   },
+   {
+    "form": "ami",
+    "meaning": "friend (a male friend)",
+    "example": "Paul est mon ami.",
+    "exampleMeaning": "Paul is my friend."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"without\"?",
+    "statement": null,
+    "options": [
+     "donc",
+     "sans",
+     "monde",
+     "ami"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sans",
+    "meaning": "without",
+    "hint": null,
+    "explanation": "\"Sans\" means without, as in \"un café sans sucre\".",
+    "conceptId": null,
+    "targets": [
+     "sans"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Donc » means \"because\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "donc",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Donc\" means so or therefore; \"because\" is \"parce que\".",
+    "conceptId": null,
+    "targets": [
+     "donc",
+     "parce que"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Un café _____ sucre.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "sans",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sans",
+    "meaning": "without",
+    "hint": "A coffee without sugar.",
+    "explanation": "\"Sans\" means without, so \"un café sans sucre\" is a coffee with no sugar.",
+    "conceptId": null,
+    "targets": [
+     "sans"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:131.132.133.134.135"
+ }
+}

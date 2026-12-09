@@ -1234,6 +1234,14 @@ export const CONFIG = {
     },
     /** Generation limits. */
     generation: {
+      /**
+       * The models that write and judge library items (OpenRouter ids); null = CONFIG.llm.writerModel / judgeModel.
+       * Owner decision (docs/lesson-quality-report.md §0, 9 Dec 2026): a lesson-only choice, so news rewrites and
+       * Discover keep their model. The ledger books each call's real cost; the daily reserve still uses the
+       * per-task estimate (llm.estimatedMicroUsd), so raise that estimate with a dearer model.
+       */
+      writerModel: null as string | null,
+      judgeModel: null as string | null,
       /** Generation attempts per need before the request is answered `generation_failed`. */
       maxAttempts: 2,
       /** Fresh items the service generates per UTC day (global counter `lesson_generate`); reuse is free. */

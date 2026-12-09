@@ -71,3 +71,37 @@ Deno.test("import: stable ids, and a file is refused unless every rule and every
   assertEquals(planPack(pack)!.lemmas.map((l) => l.lemmaId), [1, 2, 3, 4, 5]);
   assertEquals(planPack(c), null);
 });
+
+Deno.test("import: every prepared French item file passes every check again, and ids are unique", () => {
+  const dir = new URL("../../../tools/lesson_import/items/fr-en/", import.meta.url);
+  const plan = JSON.parse(text("../../../tools/lesson_import/plan-fr-en.json")) as { cases: PlanCase[] };
+  const byCase = new Map(plan.cases.map((c) => [c.id, c]));
+  const ids = new Set<string>();
+  let n = 0;
+  for (const e of Deno.readDirSync(dir)) {
+    if (!e.name.endsWith(".json")) continue;
+    const file = JSON.parse(Deno.readTextFileSync(new URL(e.name, dir))) as ImportFile;
+    assertEquals(fileProblems(file, byCase.get(file.case)), [], e.name);
+    assert(!ids.has(file.item.id), e.name);
+    ids.add(file.item.id);
+    assertEquals(file.judges.length, 2, e.name);
+    n++;
+  }
+  assert(n >= 200, `${n} item files`);
+});
+
+Deno.test("lesson-only models: the writer and judge of library items follow lessonLibrary.generation, defaulting to the shared ones", async () => {
+  const { harness } = await import("./support/lesson_stub.ts");
+  const { runStarterSet } = await import("../_shared/lesson_library.ts");
+  const plan = { language: "fr", concepts: [{ id: "negation", level: "A1" as const }], natives: ["en"] };
+  const plain = harness();
+  await runStarterSet(plain.deps, plan, () => 1_000);
+  assert(plain.stub.calls.length >= 2 && plain.stub.calls.every((c) => c.model === undefined), "default: no override");
+  assertEquals(CONFIG.lessonLibrary.generation.writerModel, null);
+  assertEquals(CONFIG.lessonLibrary.generation.judgeModel, null);
+  const h = harness();
+  h.deps.cfg = { ...CONFIG.lessonLibrary, generation: { ...CONFIG.lessonLibrary.generation, writerModel: "writer/x", judgeModel: "judge/y" } };
+  await runStarterSet(h.deps, plan, () => 1_000);
+  assertEquals(h.stub.calls.find((c) => c.task === "piece")?.model, "writer/x");
+  assertEquals(h.stub.calls.find((c) => c.task === "judge")?.model, "judge/y");
+});

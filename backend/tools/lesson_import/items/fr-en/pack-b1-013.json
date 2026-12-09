@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-013",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "1c008768-009a-4a23-8d01-17f6799d98ae",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "parler",
+   "là",
+   "où",
+   "cette",
+   "rien"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Speak, there, where, this, nothing",
+  "intro": null,
+  "entries": [
+   {
+    "form": "parler",
+    "meaning": "to speak, to talk",
+    "example": "Elle aime parler.",
+    "exampleMeaning": "She likes to talk."
+   },
+   {
+    "form": "là",
+    "meaning": "there",
+    "example": "Le chat est là.",
+    "exampleMeaning": "The cat is there."
+   },
+   {
+    "form": "où",
+    "meaning": "where",
+    "example": "Où est ma clé ?",
+    "exampleMeaning": "Where is my key?"
+   },
+   {
+    "form": "cette",
+    "meaning": "this (before a feminine word)",
+    "example": "Cette maison est grande.",
+    "exampleMeaning": "This house is big."
+   },
+   {
+    "form": "rien",
+    "meaning": "nothing",
+    "example": "Je ne fais rien.",
+    "exampleMeaning": "I am doing nothing."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"where\"?",
+    "statement": null,
+    "options": [
+     "rien",
+     "où",
+     "cette"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "où",
+    "meaning": "where",
+    "hint": null,
+    "explanation": "\"Où\" means \"where\", as in \"Où est ma clé ?\".",
+    "conceptId": null,
+    "targets": [
+     "où"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In French, \"là\" means \"where\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "là",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Là\" means \"there\". The word for \"where\" is \"où\".",
+    "conceptId": null,
+    "targets": [
+     "là",
+     "où"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'aime _____ maison.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "cette",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "cette",
+    "meaning": "this (before a feminine word)",
+    "hint": "I like this house.",
+    "explanation": "\"Maison\" is a feminine word, so \"this\" is \"cette\".",
+    "conceptId": null,
+    "targets": [
+     "cette"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:66.67.68.69.70"
+ }
+}

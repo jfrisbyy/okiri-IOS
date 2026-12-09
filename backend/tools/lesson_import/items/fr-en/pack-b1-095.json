@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-095",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "a47bed32-cee2-470f-89e1-b1a77f371da9",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "disparaître",
+   "ignorer",
+   "autant",
+   "cinq",
+   "carte"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Cards, Numbers and Disappearing",
+  "intro": null,
+  "entries": [
+   {
+    "form": "disparaître",
+    "meaning": "to disappear",
+    "example": "Le chat disparaît.",
+    "exampleMeaning": "The cat disappears."
+   },
+   {
+    "form": "ignorer",
+    "meaning": "not to know, to be unaware of",
+    "example": "J'ignore la réponse.",
+    "exampleMeaning": "I do not know the answer."
+   },
+   {
+    "form": "autant",
+    "meaning": "as much, as many",
+    "example": "Je mange autant que lui.",
+    "exampleMeaning": "I eat as much as he does."
+   },
+   {
+    "form": "cinq",
+    "meaning": "five",
+    "example": "J'ai cinq amis.",
+    "exampleMeaning": "I have five friends."
+   },
+   {
+    "form": "carte",
+    "meaning": "card, map, menu",
+    "example": "La carte est sur la table.",
+    "exampleMeaning": "The card is on the table."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"five\"?",
+    "statement": null,
+    "options": [
+     "carte",
+     "cinq",
+     "autant",
+     "ignorer"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "cinq",
+    "meaning": "five",
+    "hint": null,
+    "explanation": "Cinq is the number five.",
+    "conceptId": null,
+    "targets": [
+     "cinq"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word \"disparaître\" means \"to appear\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "disparaître",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Disparaître means to disappear, the opposite of appearing.",
+    "conceptId": null,
+    "targets": [
+     "disparaître"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I have five cards.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai cinq cartes.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "cinq",
+    "meaning": "five",
+    "hint": null,
+    "explanation": "Cinq goes before the noun, and cartes takes an s in the plural.",
+    "conceptId": null,
+    "targets": [
+     "cinq",
+     "carte"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:477.478.479.480.481"
+ }
+}

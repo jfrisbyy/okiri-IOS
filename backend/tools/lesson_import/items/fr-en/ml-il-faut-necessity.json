@@ -1,0 +1,146 @@
+{
+ "case": "ml-il-faut-necessity",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.87,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "4c1555dd-f771-4802-8352-366f3bb645f2",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "il-faut-necessity",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Il faut: what has to happen",
+  "intro": {
+   "rule": "Il faut + infinitive says what has to be done. Il faut + noun says what is needed. It is a fixed expression: it does not change for who does the action.",
+   "example": "Il faut travailler pour réussir.",
+   "exampleMeaning": "You have to work to succeed.",
+   "commonMistake": "Changing the first word to match a person, as in 'tu faut', instead of keeping the fixed il faut."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You tell a friend that waiting here is necessary. Which sentence is correct?",
+    "statement": null,
+    "options": [
+     "Il faut attendre ici.",
+     "Je faut attendre ici.",
+     "Il faut attends ici."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Il faut attendre",
+    "meaning": "One has to wait",
+    "hint": null,
+    "explanation": "Il faut stays fixed and is followed by the infinitive attendre.",
+    "conceptId": "il-faut-necessity",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In 'Il faut du pain', il faut is followed by a noun and says that bread is needed.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Il faut du pain",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Il faut can be followed by a noun to say what is needed: we need bread.",
+    "conceptId": "il-faut-necessity",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does 'Il faut payer' mean?",
+    "statement": null,
+    "options": [
+     "You have to pay.",
+     "He pays.",
+     "You may pay.",
+     "Nobody pays."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Il faut payer",
+    "meaning": "You have to pay",
+    "hint": null,
+    "explanation": "Il faut + infinitive says that doing the action is necessary.",
+    "conceptId": "il-faut-necessity",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Pour entrer, il _____ une carte.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "faut",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "faut",
+    "meaning": "is needed",
+    "hint": "To get in, you need a card.",
+    "explanation": "Il faut followed by a noun says what is needed: il faut une carte.",
+    "conceptId": "il-faut-necessity",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

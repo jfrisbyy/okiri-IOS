@@ -1,0 +1,149 @@
+{
+ "case": "ml-body-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "fc406a3d-cf4f-44c4-8556-75c33d74cf4c",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "body-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "The body",
+  "intro": {
+   "rule": "Learn body words with their article: la tête, le bras, la main. To say something hurts, use avoir mal à plus the body part.",
+   "example": "Elle a mal au dos.",
+   "exampleMeaning": "Her back hurts.",
+   "commonMistake": "Using a possessive like 'mon' for the aching part instead of the article, as in English 'my head hurts'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means 'hand'?",
+    "statement": null,
+    "options": [
+     "la main",
+     "le pied",
+     "la jambe",
+     "le bras"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la main",
+    "meaning": "the hand",
+    "hint": null,
+    "explanation": "La main is the hand; le pied is the foot, la jambe the leg and le bras the arm.",
+    "conceptId": "body-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Le pied means 'the leg'.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "le pied",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Le pied is the foot; the leg is la jambe.",
+    "conceptId": "body-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A friend says 'J'ai mal à la tête.' What hurts?",
+    "statement": null,
+    "options": [
+     "Their head",
+     "Their stomach",
+     "Their throat",
+     "Their back"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la tête",
+    "meaning": "the head",
+    "hint": null,
+    "explanation": "La tête is the head, so avoir mal à la tête means to have a headache.",
+    "conceptId": "body-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "My foot hurts.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai mal au pied.",
+    "accepted": [
+     "Mon pied me fait mal."
+    ],
+    "closeEnough": [],
+    "form": "J'ai mal au pied",
+    "meaning": "My foot hurts.",
+    "hint": null,
+    "explanation": "Use avoir mal à plus the body part: à + le pied becomes au pied.",
+    "conceptId": "body-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

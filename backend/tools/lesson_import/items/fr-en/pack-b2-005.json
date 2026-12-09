@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-005",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.92,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "ce839fea-1a9c-4c78-86dd-e7849d2bbfef",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "erreur",
+   "malade",
+   "blanc",
+   "dîner",
+   "rêve"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Dinner, Dreams and Mistakes",
+  "intro": null,
+  "entries": [
+   {
+    "form": "erreur",
+    "meaning": "mistake, error",
+    "example": "C'est une erreur.",
+    "exampleMeaning": "It is a mistake."
+   },
+   {
+    "form": "malade",
+    "meaning": "sick, ill",
+    "example": "Mon fils est malade.",
+    "exampleMeaning": "My son is sick."
+   },
+   {
+    "form": "blanc",
+    "meaning": "white",
+    "example": "Le chat est blanc.",
+    "exampleMeaning": "The cat is white."
+   },
+   {
+    "form": "dîner",
+    "meaning": "dinner",
+    "example": "Le dîner est prêt.",
+    "exampleMeaning": "Dinner is ready."
+   },
+   {
+    "form": "rêve",
+    "meaning": "dream",
+    "example": "C'est un beau rêve.",
+    "exampleMeaning": "It is a beautiful dream."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"sick\"?",
+    "statement": null,
+    "options": [
+     "blanc",
+     "malade",
+     "erreur"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "malade",
+    "meaning": "sick, ill",
+    "hint": null,
+    "explanation": "\"Malade\" means sick or ill; \"blanc\" is a colour and \"erreur\" is a mistake.",
+    "conceptId": null,
+    "targets": [
+     "malade",
+     "blanc",
+     "erreur"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Un rêve\" is a dream.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rêve",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Rêve\" means dream.",
+    "conceptId": null,
+    "targets": [
+     "rêve"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le chat est _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "blanc",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "blanc",
+    "meaning": "white",
+    "hint": "The cat is white.",
+    "explanation": "\"Blanc\" means white; it takes this masculine form because \"chat\" is masculine.",
+    "conceptId": null,
+    "targets": [
+     "blanc"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:527.528.529.530.531"
+ }
+}

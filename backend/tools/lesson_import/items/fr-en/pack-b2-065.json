@@ -1,0 +1,159 @@
+{
+ "case": "pack-b2-065",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.83,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.83,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "83e65a05-2a06-45a4-8c14-1ae0eb139616",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "blague",
+   "second",
+   "dépêcher",
+   "répéter",
+   "appartenir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Jokes, Hurrying and Repeating",
+  "intro": null,
+  "entries": [
+   {
+    "form": "blague",
+    "meaning": "joke",
+    "example": "Cette blague est drôle.",
+    "exampleMeaning": "This joke is funny."
+   },
+   {
+    "form": "second",
+    "meaning": "second (in order)",
+    "example": "C'est mon second chat.",
+    "exampleMeaning": "It is my second cat."
+   },
+   {
+    "form": "dépêcher",
+    "meaning": "to hurry (se dépêcher)",
+    "example": "Il faut se dépêcher.",
+    "exampleMeaning": "We have to hurry."
+   },
+   {
+    "form": "répéter",
+    "meaning": "to repeat",
+    "example": "Tu peux répéter, s'il te plaît ?",
+    "exampleMeaning": "Can you repeat that, please?"
+   },
+   {
+    "form": "appartenir",
+    "meaning": "to belong",
+    "example": "Ce livre appartient à Marie.",
+    "exampleMeaning": "This book belongs to Marie."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"joke\"?",
+    "statement": null,
+    "options": [
+     "second",
+     "répéter",
+     "blague"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "blague",
+    "meaning": "joke",
+    "hint": null,
+    "explanation": "\"Une blague\" is a joke, and it is feminine.",
+    "conceptId": null,
+    "targets": [
+     "blague"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Appartenir\" means \"to belong\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "appartenir",
+    "meaning": "to belong",
+    "hint": null,
+    "explanation": "Yes, \"appartenir à\" means \"to belong to\".",
+    "conceptId": null,
+    "targets": [
+     "appartenir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu peux _____, s'il te plaît ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "répéter",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "répéter",
+    "meaning": "to repeat",
+    "hint": "Can you repeat that, please?",
+    "explanation": "After \"tu peux\" (you can) the verb stays in its dictionary form: \"répéter\".",
+    "conceptId": null,
+    "targets": [
+     "répéter"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:829.830.831.832.833"
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "case": "pack-b2-075",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.81,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.81,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.83,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "ace20bc3-a8b8-41a3-814e-f8a5cfd5e370",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "contrôler",
+   "pourtant",
+   "sourire",
+   "fonctionner",
+   "enfer"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Smiles, Control and Hell",
+  "intro": null,
+  "entries": [
+   {
+    "form": "contrôler",
+    "meaning": "to check, to inspect, to control",
+    "example": "Le policier veut contrôler les sacs.",
+    "exampleMeaning": "The police officer wants to check the bags."
+   },
+   {
+    "form": "pourtant",
+    "meaning": "yet, however",
+    "example": "Il est petit, pourtant il est fort.",
+    "exampleMeaning": "He is small, yet he is strong."
+   },
+   {
+    "form": "sourire",
+    "meaning": "to smile",
+    "example": "Elle aime sourire.",
+    "exampleMeaning": "She likes to smile."
+   },
+   {
+    "form": "fonctionner",
+    "meaning": "to work, to function",
+    "example": "Ça ne veut pas fonctionner.",
+    "exampleMeaning": "It will not work."
+   },
+   {
+    "form": "enfer",
+    "meaning": "hell",
+    "example": "Pour lui, c'est l'enfer.",
+    "exampleMeaning": "For him, it is hell."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"hell\"?",
+    "statement": null,
+    "options": [
+     "sourire",
+     "enfer",
+     "pourtant",
+     "contrôler"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "enfer",
+    "meaning": "hell",
+    "hint": null,
+    "explanation": "Enfer means hell. Sourire is to smile, pourtant is yet and contrôler is to check.",
+    "conceptId": null,
+    "targets": [
+     "enfer"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Pourtant means \"because\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pourtant",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Pourtant means yet or however, and it shows a contrast. It does not give a reason.",
+    "conceptId": null,
+    "targets": [
+     "pourtant"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Elle aime _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "sourire",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "sourire",
+    "meaning": "to smile",
+    "hint": "She likes to smile.",
+    "explanation": "After aime, the verb stays in the infinitive: sourire.",
+    "conceptId": null,
+    "targets": [
+     "sourire"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:879.880.881.882.883"
+ }
+}

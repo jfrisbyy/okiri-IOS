@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-082",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "443cf736-591a-4a77-85b5-58b0e2118640",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "parent",
+   "passé",
+   "dessus",
+   "vendre",
+   "décider"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Relatives, Past and Selling",
+  "intro": null,
+  "entries": [
+   {
+    "form": "parent",
+    "meaning": "parent; relative (any family member)",
+    "example": "Mes parents habitent ici.",
+    "exampleMeaning": "My parents live here."
+   },
+   {
+    "form": "passé",
+    "meaning": "past",
+    "example": "Il pense au passé.",
+    "exampleMeaning": "He thinks about the past."
+   },
+   {
+    "form": "dessus",
+    "meaning": "on it, on top (of it)",
+    "example": "Le chat est dessus.",
+    "exampleMeaning": "The cat is on it."
+   },
+   {
+    "form": "vendre",
+    "meaning": "to sell",
+    "example": "Je vends ma maison.",
+    "exampleMeaning": "I am selling my house."
+   },
+   {
+    "form": "décider",
+    "meaning": "to decide",
+    "example": "Elle décide vite.",
+    "exampleMeaning": "She decides quickly."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"on it, on top\"?",
+    "statement": null,
+    "options": [
+     "passé",
+     "dessus",
+     "décider"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "dessus",
+    "meaning": "on it, on top (of it)",
+    "hint": null,
+    "explanation": "Dessus means \"on it\" or \"on top\". Passé means \"past\" and décider means \"to decide\".",
+    "conceptId": null,
+    "targets": [
+     "dessus",
+     "passé",
+     "décider"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In French, \"parent\" can mean any relative, not only a mother or father.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "parent",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Careful with this false friend: \"les parents\" are mother and father, but \"un parent\" can be any relative.",
+    "conceptId": null,
+    "targets": [
+     "parent"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "to sell",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "vendre",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "vendre",
+    "meaning": "to sell",
+    "hint": null,
+    "explanation": "Vendre is the verb \"to sell\".",
+    "conceptId": null,
+    "targets": [
+     "vendre"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:411.412.413.414.415"
+ }
+}

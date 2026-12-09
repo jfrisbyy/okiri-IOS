@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-011",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "4c81970c-a93d-47cf-8be7-2db81aa2e88b",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "venir",
+   "ici",
+   "bon",
+   "ma",
+   "toi"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Come, here, good, my, you",
+  "intro": null,
+  "entries": [
+   {
+    "form": "venir",
+    "meaning": "to come",
+    "example": "Je veux venir avec toi.",
+    "exampleMeaning": "I want to come with you."
+   },
+   {
+    "form": "ici",
+    "meaning": "here",
+    "example": "Mon livre est ici.",
+    "exampleMeaning": "My book is here."
+   },
+   {
+    "form": "bon",
+    "meaning": "good",
+    "example": "Le pain est bon.",
+    "exampleMeaning": "The bread is good."
+   },
+   {
+    "form": "ma",
+    "meaning": "my (before a feminine word)",
+    "example": "Voici ma sœur.",
+    "exampleMeaning": "Here is my sister."
+   },
+   {
+    "form": "toi",
+    "meaning": "you (after a word like \"with\", or for emphasis)",
+    "example": "Et toi, ça va ?",
+    "exampleMeaning": "And you, how are you?"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"here\"?",
+    "statement": null,
+    "options": [
+     "ma",
+     "bon",
+     "ici"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ici",
+    "meaning": "here",
+    "hint": null,
+    "explanation": "\"Ici\" means \"here\". \"Bon\" means \"good\" and \"ma\" means \"my\".",
+    "conceptId": null,
+    "targets": [
+     "ici"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "In French, \"venir\" means \"to go\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "venir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Venir\" means \"to come\", not \"to go\".",
+    "conceptId": null,
+    "targets": [
+     "venir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "C'est _____ mère.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "ma",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "ma",
+    "meaning": "my (before a feminine word)",
+    "hint": "This is my mother.",
+    "explanation": "\"Mère\" is a feminine word, so \"my\" is \"ma\".",
+    "conceptId": null,
+    "targets": [
+     "ma"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:56.57.58.59.60"
+ }
+}

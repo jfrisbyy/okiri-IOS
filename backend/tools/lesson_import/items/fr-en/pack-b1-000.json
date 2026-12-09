@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-000",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "348811f7-e196-497a-87eb-7b6b26487d40",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "être",
+   "je",
+   "de",
+   "avoir",
+   "le"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Core words: be, have, I, of, the",
+  "intro": null,
+  "entries": [
+   {
+    "form": "être",
+    "meaning": "to be",
+    "example": "Elle est ici.",
+    "exampleMeaning": "She is here."
+   },
+   {
+    "form": "je",
+    "meaning": "I",
+    "example": "Je parle français.",
+    "exampleMeaning": "I speak French."
+   },
+   {
+    "form": "de",
+    "meaning": "of, from",
+    "example": "Elle est de Lyon.",
+    "exampleMeaning": "She is from Lyon."
+   },
+   {
+    "form": "avoir",
+    "meaning": "to have",
+    "example": "J'ai un chat.",
+    "exampleMeaning": "I have a cat."
+   },
+   {
+    "form": "le",
+    "meaning": "the (before a masculine noun)",
+    "example": "Le chat dort.",
+    "exampleMeaning": "The cat is sleeping."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"avoir\" mean?",
+    "statement": null,
+    "options": [
+     "to be",
+     "to have",
+     "to go"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avoir",
+    "meaning": "to have",
+    "hint": null,
+    "explanation": "\"Avoir\" means \"to have\", as in \"J'ai un chat\".",
+    "conceptId": null,
+    "targets": [
+     "avoir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Le\" is the word for \"the\" before a masculine noun.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "le",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Le\" goes before masculine nouns, for example \"le chat\".",
+    "conceptId": null,
+    "targets": [
+     "le"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je suis _____ Paris.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "de",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "de",
+    "meaning": "of, from",
+    "hint": "I am from Paris.",
+    "explanation": "\"Être de\" followed by a city says where someone comes from.",
+    "conceptId": null,
+    "targets": [
+     "de"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:1.2.3.4.5"
+ }
+}

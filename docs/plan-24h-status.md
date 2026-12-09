@@ -61,3 +61,25 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   (docs/lesson-quality-report-tagging.md) and difficulty v2 (`_shared/difficulty.ts`, `config.ts` difficulty block:
   version 2 and `sparseSpeechShare`); node shim 819/819, deno task check clean. For session 5 (engine):
   unrated videos (20% of ready fr) outrank rated ones one band away, both in the SQL pool filter and on the device.
+- 2026-12-09 late · **roadmap §10.2 item 6 done** (third hand-over). Details: `docs/lesson-quality-report.md` §0.
+  - **Production writer measured:** all 366 stored `lesson_rejections` candidates (gpt-4o-mini, prompt v1, all French A1
+    micro lessons) replayed: 0 → 316 (86%) pass the rules; a Sonnet judge passes 1 of 61 sampled rule passes (2%; 7% with a
+    second panel). Per concept, per learner language and per problem: `backend/tools/lesson_eval/results/replay-2026-12-08/`.
+  - **Writer adapter:** `backend/tools/lesson_eval/writers.ts` + new `eval.ts` commands (`init`, `write`, `judge-write`,
+    `replay`, `replay-verdicts`, `compare`, `cost`). Golden set, saved within 2 tries: Haiku 16/25 (micro lessons 4/13),
+    Sonnet 21/25 (micro lessons 11/13); `results/compare-writers.md`.
+  - **Recommendation for the owner:** Sonnet 5.5 as lesson writer and judge, about $19 per 1,000 saved items, about $70
+    for all of French. New config keys `lessonLibrary.generation.writerModel` / `judgeModel` (null = unchanged) make it a
+    lesson-only switch; `lesson_library.ts` passes them to the two LLM calls.
+  - **Import prepared, NOT executed (O-LES1):** `backend/tools/lesson_import/` = `plan.ts`, `build.ts`, `validate.ts`,
+    `import.ts`, 222 item files in `items/fr-en/` (156 of 200 band 1–2 core packs, 66 of 80 A1–A2 concepts, native en; each
+    passed the rules and two independent judges), `dry-run-report.md` (222 would insert, 0 refused).
+    **Session 4, only after the owner approves O-LES1:** live dry run first
+    (`deno run --allow-read --allow-env --allow-net backend/tools/lesson_import/import.ts`, reads only), then the same with
+    `--execute` and `LESSON_IMPORT_APPROVAL=O-LES1`. Rows carry `writer_model like 'offline:%'`.
+  - **Files touched outside tools/docs:** `_shared/config.ts` (two keys inside `lessonLibrary.generation` only),
+    `_shared/lesson_library.ts` (two `model:` arguments), new `tests/lesson_writer_eval_test.ts`. No migration, no iOS change.
+  - **Checks:** node shim 824/824. Deno is not installed in this container: `deno task check` and `deno test` NOT re-run
+    on this hand-over (the new test imports `backend/tools/lesson_eval` and `lesson_import`; session 1, please run them).
+  - **Production:** SELECT only (`lesson_rejections`, `lemmas`, schema). Nothing written, nothing deployed.
+- HANDOVER claude/p24-lessons @ (this commit) (third): roadmap item 6 as above; node shim 824/824; deno checks not run here.

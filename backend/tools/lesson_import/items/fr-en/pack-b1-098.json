@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-098",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "82c92bfd-a888-436f-83b0-0bdd9f15cfcf",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "offrir",
+   "pièce",
+   "sujet",
+   "faute",
+   "conduire"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Offering, Rooms and Mistakes",
+  "intro": null,
+  "entries": [
+   {
+    "form": "offrir",
+    "meaning": "to give as a gift, to offer",
+    "example": "J'offre un livre à mon père.",
+    "exampleMeaning": "I give my father a book as a gift."
+   },
+   {
+    "form": "pièce",
+    "meaning": "room, coin, piece",
+    "example": "La pièce est grande.",
+    "exampleMeaning": "The room is big."
+   },
+   {
+    "form": "sujet",
+    "meaning": "subject, topic",
+    "example": "Quel est le sujet ?",
+    "exampleMeaning": "What is the topic?"
+   },
+   {
+    "form": "faute",
+    "meaning": "mistake, fault",
+    "example": "C'est ma faute.",
+    "exampleMeaning": "It is my fault."
+   },
+   {
+    "form": "conduire",
+    "meaning": "to drive",
+    "example": "Il conduit une voiture.",
+    "exampleMeaning": "He drives a car."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"mistake, fault\"?",
+    "statement": null,
+    "options": [
+     "sujet",
+     "pièce",
+     "faute"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "faute",
+    "meaning": "mistake, fault",
+    "hint": null,
+    "explanation": "Faute means mistake or fault, as in C'est ma faute.",
+    "conceptId": null,
+    "targets": [
+     "faute"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word \"offrir\" means \"to ask for\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "offrir",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Offrir means to give as a gift or to offer, not to ask for.",
+    "conceptId": null,
+    "targets": [
+     "offrir"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "C'est ma _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "faute",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "faute",
+    "meaning": "mistake, fault",
+    "hint": "It is my fault.",
+    "explanation": "Faute is feminine, which is why it follows ma.",
+    "conceptId": null,
+    "targets": [
+     "faute"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:492.493.494.495.496"
+ }
+}

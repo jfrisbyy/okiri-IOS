@@ -1,0 +1,169 @@
+{
+ "case": "pack-b1-058",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": null,
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [
+    {
+     "question": null,
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "7dc94777-afee-4d16-8e36-b6ebf73ac9fd",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "mauvais",
+   "genre",
+   "seulement",
+   "bébé",
+   "gagner"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Bad, Kind, Baby, Win",
+  "intro": null,
+  "entries": [
+   {
+    "form": "mauvais",
+    "meaning": "bad",
+    "example": "Ce café est mauvais.",
+    "exampleMeaning": "This coffee is bad."
+   },
+   {
+    "form": "genre",
+    "meaning": "kind, type",
+    "example": "Quel genre de film aimes-tu ?",
+    "exampleMeaning": "What kind of film do you like?"
+   },
+   {
+    "form": "seulement",
+    "meaning": "only",
+    "example": "Je veux seulement un café.",
+    "exampleMeaning": "I only want a coffee."
+   },
+   {
+    "form": "bébé",
+    "meaning": "baby",
+    "example": "Le bébé dort.",
+    "exampleMeaning": "The baby is sleeping."
+   },
+   {
+    "form": "gagner",
+    "meaning": "to win, to earn",
+    "example": "Nous allons gagner !",
+    "exampleMeaning": "We are going to win!"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"bébé\" mean?",
+    "statement": null,
+    "options": [
+     "baby",
+     "dog",
+     "friend"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "bébé",
+    "meaning": "baby",
+    "hint": null,
+    "explanation": "\"Bébé\" means baby, as in \"Le bébé dort.\"",
+    "conceptId": null,
+    "targets": [
+     "bébé"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Mauvais\" means \"good\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mauvais",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Mauvais\" means bad, the opposite of good.",
+    "conceptId": null,
+    "targets": [
+     "mauvais"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Nous allons _____ !",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "gagner",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "gagner",
+    "meaning": "to win",
+    "hint": "We are going to win!",
+    "explanation": "After \"aller\" (going to), the verb stays in its dictionary form: \"gagner\".",
+    "conceptId": null,
+    "targets": [
+     "gagner"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:291.292.293.294.295"
+ }
+}

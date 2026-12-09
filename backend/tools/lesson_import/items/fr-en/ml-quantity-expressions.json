@@ -1,0 +1,144 @@
+{
+ "case": "ml-quantity-expressions",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "24dc0527-44d8-45c5-8455-e2bbf97e2775",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "quantity-expressions",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Beaucoup de, un peu de, trop de",
+  "intro": {
+   "rule": "Words of quantity such as beaucoup, un peu and trop are followed by plain de (d' before a vowel), never by du, de la or des.",
+   "example": "Il y a beaucoup de touristes ici.",
+   "exampleMeaning": "There are a lot of tourists here.",
+   "commonMistake": "Keeping du, de la or des after a quantity word because the noun seems to need an article."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word completes « J'ai un peu ___ temps » (I have a little time)?",
+    "statement": null,
+    "options": [
+     "de",
+     "du",
+     "des",
+     "de la"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "un peu de temps",
+    "meaning": "a little time",
+    "hint": null,
+    "explanation": "After un peu, use plain de, even before a masculine noun like temps.",
+    "conceptId": "quantity-expressions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "For 'too much salt', French says « trop du sel ».",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "trop de sel",
+    "meaning": null,
+    "hint": null,
+    "explanation": "After trop, the article disappears: trop de sel.",
+    "conceptId": "quantity-expressions",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il y a trop _____ voitures dans cette rue.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "de",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "de",
+    "meaning": "of (after a quantity word)",
+    "hint": "There are too many cars on this street.",
+    "explanation": "Trop is followed by plain de: trop de voitures, not trop des voitures.",
+    "conceptId": "quantity-expressions",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "She has a lot of friends.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Elle a beaucoup d'amis.",
+    "accepted": [
+     "Elle a beaucoup d'amies."
+    ],
+    "closeEnough": [],
+    "form": "beaucoup d'amis",
+    "meaning": "a lot of friends",
+    "hint": null,
+    "explanation": "Beaucoup takes de, which becomes d' before the vowel in amis.",
+    "conceptId": "quantity-expressions",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

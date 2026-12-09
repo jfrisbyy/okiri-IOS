@@ -1,0 +1,162 @@
+{
+ "case": "pack-b2-074",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "c7968d73-f76e-4cdd-89e8-61184c924114",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "intelligent",
+   "riche",
+   "télé",
+   "cerveau",
+   "santé"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Brain, Health and Money",
+  "intro": null,
+  "entries": [
+   {
+    "form": "intelligent",
+    "meaning": "intelligent, smart",
+    "example": "Mon chien est intelligent.",
+    "exampleMeaning": "My dog is smart."
+   },
+   {
+    "form": "riche",
+    "meaning": "rich",
+    "example": "Il est riche.",
+    "exampleMeaning": "He is rich."
+   },
+   {
+    "form": "télé",
+    "meaning": "TV",
+    "example": "Je regarde la télé.",
+    "exampleMeaning": "I am watching TV."
+   },
+   {
+    "form": "cerveau",
+    "meaning": "brain",
+    "example": "Le cerveau est important.",
+    "exampleMeaning": "The brain is important."
+   },
+   {
+    "form": "santé",
+    "meaning": "health",
+    "example": "La santé, c'est important.",
+    "exampleMeaning": "Health is important."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"brain\"?",
+    "statement": null,
+    "options": [
+     "santé",
+     "télé",
+     "cerveau",
+     "riche"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "cerveau",
+    "meaning": "brain",
+    "hint": null,
+    "explanation": "Cerveau means brain. Santé is health, télé is TV and riche is rich.",
+    "conceptId": null,
+    "targets": [
+     "cerveau"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "Santé means \"health\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "santé",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, santé means health.",
+    "conceptId": null,
+    "targets": [
+     "santé"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je regarde la _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "télé",
+    "accepted": [
+     "télévision"
+    ],
+    "closeEnough": [],
+    "form": "télé",
+    "meaning": "TV",
+    "hint": "I am watching TV.",
+    "explanation": "Télé is the short, everyday word for TV. It is feminine, so it follows la.",
+    "conceptId": null,
+    "targets": [
+     "télé"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:874.875.876.877.878"
+ }
+}

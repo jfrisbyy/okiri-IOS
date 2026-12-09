@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-041",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "7f208319-e555-49d0-8d55-4947a14e4f45",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "épouser",
+   "table",
+   "complètement",
+   "doute",
+   "signer"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Marriage, doubt and signing",
+  "intro": null,
+  "entries": [
+   {
+    "form": "épouser",
+    "meaning": "to marry",
+    "example": "Il veut épouser Marie.",
+    "exampleMeaning": "He wants to marry Marie."
+   },
+   {
+    "form": "table",
+    "meaning": "table",
+    "example": "La table est grande.",
+    "exampleMeaning": "The table is big."
+   },
+   {
+    "form": "complètement",
+    "meaning": "completely",
+    "example": "Je suis complètement perdu.",
+    "exampleMeaning": "I am completely lost."
+   },
+   {
+    "form": "doute",
+    "meaning": "doubt",
+    "example": "J'ai un doute.",
+    "exampleMeaning": "I have a doubt."
+   },
+   {
+    "form": "signer",
+    "meaning": "to sign",
+    "example": "Il va signer le papier.",
+    "exampleMeaning": "He is going to sign the paper."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"to sign\"?",
+    "statement": null,
+    "options": [
+     "épouser",
+     "signer",
+     "table"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "signer",
+    "meaning": "to sign",
+    "hint": null,
+    "explanation": "Signer means to sign. Épouser means to marry and table is a table.",
+    "conceptId": null,
+    "targets": [
+     "signer",
+     "épouser",
+     "table"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Doute » means \"doubt\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "doute",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Yes, doute means doubt, as in J'ai un doute.",
+    "conceptId": null,
+    "targets": [
+     "doute"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je dois _____ ici.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "signer",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "signer",
+    "meaning": "to sign",
+    "hint": "I have to sign here.",
+    "explanation": "After je dois, the verb stays in its dictionary form: signer.",
+    "conceptId": null,
+    "targets": [
+     "signer"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:707.708.709.710.711"
+ }
+}

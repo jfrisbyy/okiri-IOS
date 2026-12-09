@@ -1,0 +1,141 @@
+{
+ "case": "ml-stressed-pronouns",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "3d4a4e99-7ab5-4977-8379-7dbd2a38b994",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "stressed-pronouns",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Stressed pronouns",
+  "intro": {
+   "rule": "Stressed pronouns (moi, toi, lui, elle, nous, vous, eux, elles) are used after a preposition, for emphasis, and when the pronoun stands alone.",
+   "example": "Tu viens au marché avec nous ?",
+   "exampleMeaning": "Are you coming to the market with us?",
+   "commonMistake": "Using a subject pronoun (je, tu, il) after a preposition instead of the stressed form."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Someone asks who here speaks French. You want to answer for yourself with a single word. Which fits?",
+    "statement": null,
+    "options": [
+     "Je !",
+     "Moi !",
+     "Mon !"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Moi !",
+    "meaning": "Me!",
+    "hint": null,
+    "explanation": "When a pronoun stands alone as an answer, French uses the stressed form moi, not je.",
+    "conceptId": "stressed-pronouns",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false? This sentence is correct French.",
+    "statement": "Je vais au cinéma avec il.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "avec lui",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False: after a preposition like avec, French uses the stressed form lui, not il.",
+    "conceptId": "stressed-pronouns",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Mes frères ? Je dîne souvent avec _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "eux",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "eux",
+    "meaning": "them",
+    "hint": "My brothers? I often have dinner with them.",
+    "explanation": "After the preposition avec, the stressed pronoun for several males is eux.",
+    "conceptId": "stressed-pronouns",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "It's me!",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "C'est moi",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "C'est moi",
+    "meaning": "It's me",
+    "hint": null,
+    "explanation": "After c'est, French uses the stressed pronoun moi, never je.",
+    "conceptId": "stressed-pronouns",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

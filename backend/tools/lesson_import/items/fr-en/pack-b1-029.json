@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-029",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "4164c0aa-f75a-4f38-8c2e-d159aca69688",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "an",
+   "père",
+   "aider",
+   "dieu",
+   "ok"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Family, Years and Helping",
+  "intro": null,
+  "entries": [
+   {
+    "form": "an",
+    "meaning": "year (used for age and counting years)",
+    "example": "Il a un an.",
+    "exampleMeaning": "He is one year old."
+   },
+   {
+    "form": "père",
+    "meaning": "father",
+    "example": "Mon père est ici.",
+    "exampleMeaning": "My father is here."
+   },
+   {
+    "form": "aider",
+    "meaning": "to help",
+    "example": "Tu peux m'aider ?",
+    "exampleMeaning": "Can you help me?"
+   },
+   {
+    "form": "dieu",
+    "meaning": "god (mon Dieu = my goodness)",
+    "example": "Mon Dieu, il est tard !",
+    "exampleMeaning": "My goodness, it is late!"
+   },
+   {
+    "form": "ok",
+    "meaning": "okay, all right",
+    "example": "Ok, je viens !",
+    "exampleMeaning": "Okay, I'm coming!"
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"père\" mean?",
+    "statement": null,
+    "options": [
+     "mother",
+     "father",
+     "brother"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "père",
+    "meaning": "father",
+    "hint": null,
+    "explanation": "\"Père\" means father, as in \"mon père\".",
+    "conceptId": null,
+    "targets": [
+     "père"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Il a un an » means \"He is one year old\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "an",
+    "meaning": null,
+    "hint": null,
+    "explanation": "French uses \"avoir\" (to have) for age, so \"il a un an\" literally says \"he has one year\".",
+    "conceptId": null,
+    "targets": [
+     "an"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Tu peux m'_____ ?",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "aider",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "aider",
+    "meaning": "to help",
+    "hint": "Can you help me?",
+    "explanation": "After \"tu peux\" the verb stays in its dictionary form, so \"m'aider\".",
+    "conceptId": null,
+    "targets": [
+     "aider"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:146.147.148.149.150"
+ }
+}

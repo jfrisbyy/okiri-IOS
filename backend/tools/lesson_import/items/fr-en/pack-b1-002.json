@@ -1,0 +1,161 @@
+{
+ "case": "pack-b1-002",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.92,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "8bf1944e-5d1e-4d1c-8cc2-fbb540ee2af2",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "vous",
+   "tu",
+   "et",
+   "à",
+   "un"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Core words: you, and, to, a",
+  "intro": null,
+  "entries": [
+   {
+    "form": "vous",
+    "meaning": "you (formal or plural)",
+    "example": "Vous êtes ici.",
+    "exampleMeaning": "You are here."
+   },
+   {
+    "form": "tu",
+    "meaning": "you (informal, one person)",
+    "example": "Tu es mon ami.",
+    "exampleMeaning": "You are my friend."
+   },
+   {
+    "form": "et",
+    "meaning": "and",
+    "example": "Marie et Paul sont ici.",
+    "exampleMeaning": "Marie and Paul are here."
+   },
+   {
+    "form": "à",
+    "meaning": "to, at, in",
+    "example": "Je suis à la maison.",
+    "exampleMeaning": "I am at home."
+   },
+   {
+    "form": "un",
+    "meaning": "a, one (masculine)",
+    "example": "Il a un chat.",
+    "exampleMeaning": "He has a cat."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"you\" when you speak to one close friend?",
+    "statement": null,
+    "options": [
+     "vous",
+     "tu",
+     "un"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tu",
+    "meaning": "you (informal, one person)",
+    "hint": null,
+    "explanation": "\"Tu\" is the informal \"you\" for one friend; \"vous\" is formal or plural.",
+    "conceptId": null,
+    "targets": [
+     "tu",
+     "vous"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word \"à\" means \"and\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "à",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"À\" means \"to\" or \"at\"; \"and\" is \"et\".",
+    "conceptId": null,
+    "targets": [
+     "à",
+     "et"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Pierre _____ Marie sont ici.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "et",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "et",
+    "meaning": "and",
+    "hint": "Pierre and Marie are here.",
+    "explanation": "\"Et\" joins two names, like \"and\" in English.",
+    "conceptId": null,
+    "targets": [
+     "et"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:11.12.13.14.15"
+ }
+}

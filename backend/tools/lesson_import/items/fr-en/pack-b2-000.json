@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-000",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.8,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.8,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "d37c774f-3c7b-4f87-8cc4-28cb7d8d10f3",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "vérifier",
+   "bizarre",
+   "dollar",
+   "parfois",
+   "flic"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Strange Things and Everyday Words",
+  "intro": null,
+  "entries": [
+   {
+    "form": "vérifier",
+    "meaning": "to check, to verify",
+    "example": "Il vérifie la porte.",
+    "exampleMeaning": "He checks the door."
+   },
+   {
+    "form": "bizarre",
+    "meaning": "strange, odd",
+    "example": "C'est bizarre.",
+    "exampleMeaning": "That is strange."
+   },
+   {
+    "form": "dollar",
+    "meaning": "dollar",
+    "example": "Ça coûte dix dollars.",
+    "exampleMeaning": "That costs ten dollars."
+   },
+   {
+    "form": "parfois",
+    "meaning": "sometimes",
+    "example": "Parfois, je mange ici.",
+    "exampleMeaning": "Sometimes I eat here."
+   },
+   {
+    "form": "flic",
+    "meaning": "cop (informal)",
+    "example": "Le flic est devant la porte.",
+    "exampleMeaning": "The cop is in front of the door."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"flic\" mean?",
+    "statement": null,
+    "options": [
+     "dollar",
+     "sometimes",
+     "cop (informal)"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "flic",
+    "meaning": "cop (informal)",
+    "hint": null,
+    "explanation": "\"Flic\" is the everyday, informal word for a police officer.",
+    "conceptId": null,
+    "targets": [
+     "flic"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Parfois\" means \"always\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "parfois",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Parfois\" means \"sometimes\", not \"always\".",
+    "conceptId": null,
+    "targets": [
+     "parfois"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "That is strange.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "C'est bizarre.",
+    "accepted": [
+     "C'est étrange."
+    ],
+    "closeEnough": [],
+    "form": "bizarre",
+    "meaning": "strange, odd",
+    "hint": null,
+    "explanation": "\"C'est\" means \"it is\" or \"that is\", and \"bizarre\" means strange.",
+    "conceptId": null,
+    "targets": [
+     "bizarre"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:502.503.504.505.506"
+ }
+}

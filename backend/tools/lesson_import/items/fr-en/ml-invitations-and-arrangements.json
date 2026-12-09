@@ -1,0 +1,147 @@
+{
+ "case": "ml-invitations-and-arrangements",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "c174c2c5-79eb-4960-8734-74b8621368d5",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A2",
+  "conceptId": "invitations-and-arrangements",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Invitations and arrangements",
+  "intro": {
+   "rule": "Invite someone, accept or decline politely, then agree on a time and a place, and apologise if something goes wrong.",
+   "example": "On se retrouve devant le cinéma à huit heures ?",
+   "exampleMeaning": "Shall we meet in front of the cinema at eight?",
+   "commonMistake": "Declining too bluntly with just 'non'; French usually adds thanks or an apology."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A friend asks: 'Tu viens au cinéma samedi ?' You want to say yes. Which reply fits?",
+    "statement": null,
+    "options": [
+     "Oui, avec plaisir !",
+     "Désolé, je ne peux pas.",
+     "Non, merci, je suis déjà pris.",
+     "Pas de problème, ce n'est pas grave."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Avec plaisir",
+    "meaning": "With pleasure",
+    "hint": null,
+    "explanation": "Oui, avec plaisir is a warm way to accept an invitation.",
+    "conceptId": "invitations-and-arrangements",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A colleague invites you to dinner on Friday, but you are busy. Which reply declines politely?",
+    "statement": null,
+    "options": [
+     "Merci, mais je suis pris vendredi.",
+     "Oui, avec plaisir !",
+     "À quelle heure, vendredi ?",
+     "Où est le restaurant ?"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Merci, mais je suis pris",
+    "meaning": "Thanks, but I am busy",
+    "hint": null,
+    "explanation": "Thanking the person and giving a reason is a polite refusal. The other replies accept or ask for details.",
+    "conceptId": "invitations-and-arrangements",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'À quelle heure ?' is the question you ask to find out where to meet.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "À quelle heure ?",
+    "meaning": null,
+    "hint": null,
+    "explanation": "À quelle heure ? asks what time. To ask where, you use où.",
+    "conceptId": "invitations-and-arrangements",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Excuse-moi, je suis en _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "retard",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "retard",
+    "meaning": "late",
+    "hint": "Sorry, I am late.",
+    "explanation": "Être en retard means to be late, the usual reason to apologise when meeting someone.",
+    "conceptId": "invitations-and-arrangements",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

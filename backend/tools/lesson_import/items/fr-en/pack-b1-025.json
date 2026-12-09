@@ -1,0 +1,160 @@
+{
+ "case": "pack-b1-025",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "9e77dce9-0a8b-4cc5-8cbd-f257455093df",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "femme",
+   "sortir",
+   "demander",
+   "rester",
+   "jour"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Going Out, Asking and Staying",
+  "intro": null,
+  "entries": [
+   {
+    "form": "femme",
+    "meaning": "woman; wife",
+    "example": "Cette femme est contente.",
+    "exampleMeaning": "This woman is happy."
+   },
+   {
+    "form": "sortir",
+    "meaning": "to go out, to leave a place",
+    "example": "Je veux sortir ce soir.",
+    "exampleMeaning": "I want to go out tonight."
+   },
+   {
+    "form": "demander",
+    "meaning": "to ask",
+    "example": "Tu peux demander ici.",
+    "exampleMeaning": "You can ask here."
+   },
+   {
+    "form": "rester",
+    "meaning": "to stay, to remain",
+    "example": "Je veux rester à la maison.",
+    "exampleMeaning": "I want to stay at home."
+   },
+   {
+    "form": "jour",
+    "meaning": "day",
+    "example": "Je travaille tous les jours.",
+    "exampleMeaning": "I work every day."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"rester\" mean?",
+    "statement": null,
+    "options": [
+     "to ask",
+     "to go out",
+     "to stay",
+     "to eat"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rester",
+    "meaning": "to stay, to remain",
+    "hint": null,
+    "explanation": "\"Rester\" means to stay or to remain in a place.",
+    "conceptId": null,
+    "targets": [
+     "rester"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "« Demander » means \"to answer\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "demander",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Demander\" means to ask, not to answer.",
+    "conceptId": null,
+    "targets": [
+     "demander"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je veux _____ à la maison.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "rester",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "rester",
+    "meaning": "to stay, to remain",
+    "hint": "I want to stay at home.",
+    "explanation": "After \"je veux\" the verb stays in its dictionary form, so \"rester\".",
+    "conceptId": null,
+    "targets": [
+     "rester"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:126.127.128.129.130"
+ }
+}

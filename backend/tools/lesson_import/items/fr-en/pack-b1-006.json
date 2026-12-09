@@ -1,0 +1,159 @@
+{
+ "case": "pack-b1-006",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "3d1fef36-a009-4b1c-8812-f743f600ae4e",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "des",
+   "vouloir",
+   "qui",
+   "mais",
+   "savoir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Core words: some, want, who, but, know",
+  "intro": null,
+  "entries": [
+   {
+    "form": "des",
+    "meaning": "some (before a plural noun)",
+    "example": "Il a des amis.",
+    "exampleMeaning": "He has some friends."
+   },
+   {
+    "form": "vouloir",
+    "meaning": "to want",
+    "example": "Je veux du pain.",
+    "exampleMeaning": "I want some bread."
+   },
+   {
+    "form": "qui",
+    "meaning": "who",
+    "example": "Qui est ici ?",
+    "exampleMeaning": "Who is here?"
+   },
+   {
+    "form": "mais",
+    "meaning": "but",
+    "example": "Il est petit mais fort.",
+    "exampleMeaning": "He is small but strong."
+   },
+   {
+    "form": "savoir",
+    "meaning": "to know (a fact)",
+    "example": "Je ne sais pas.",
+    "exampleMeaning": "I do not know."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"but\"?",
+    "statement": null,
+    "options": [
+     "qui",
+     "mais",
+     "des"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mais",
+    "meaning": "but",
+    "hint": null,
+    "explanation": "\"Mais\" means \"but\", as in \"petit mais fort\".",
+    "conceptId": null,
+    "targets": [
+     "mais"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Qui\" means \"who\" in a question like \"Qui est ici ?\"",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "qui",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Qui\" asks about a person: \"Who is here?\"",
+    "conceptId": null,
+    "targets": [
+     "qui"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Elle est petite, _____ forte.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "mais",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mais",
+    "meaning": "but",
+    "hint": "She is small, but strong.",
+    "explanation": "\"Mais\" links two ideas that contrast: small, but strong.",
+    "conceptId": null,
+    "targets": [
+     "mais"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:31.32.33.34.35"
+ }
+}

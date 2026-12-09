@@ -1,0 +1,162 @@
+{
+ "case": "pack-b2-090",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "4a275db1-b049-405e-895d-adacdb81782f",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "futur",
+   "pierre",
+   "peuple",
+   "époque",
+   "mer"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Time, People and Nature",
+  "intro": null,
+  "entries": [
+   {
+    "form": "futur",
+    "meaning": "future",
+    "example": "Le futur est beau.",
+    "exampleMeaning": "The future is beautiful."
+   },
+   {
+    "form": "pierre",
+    "meaning": "stone",
+    "example": "Il y a une pierre dans l'eau.",
+    "exampleMeaning": "There is a stone in the water."
+   },
+   {
+    "form": "peuple",
+    "meaning": "people (a nation)",
+    "example": "Le peuple est content.",
+    "exampleMeaning": "The people are happy."
+   },
+   {
+    "form": "époque",
+    "meaning": "era, period of time",
+    "example": "C'est une belle époque.",
+    "exampleMeaning": "It is a beautiful era."
+   },
+   {
+    "form": "mer",
+    "meaning": "sea",
+    "example": "La mer est bleue.",
+    "exampleMeaning": "The sea is blue."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"sea\"?",
+    "statement": null,
+    "options": [
+     "pierre",
+     "peuple",
+     "mer"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mer",
+    "meaning": "sea",
+    "hint": null,
+    "explanation": "Mer means \"sea\". Pierre is a stone and peuple is a people.",
+    "conceptId": null,
+    "targets": [
+     "mer",
+     "pierre",
+     "peuple"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Époque\" means \"stone\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "époque",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Époque means \"era\" or \"period of time\". The word for \"stone\" is pierre.",
+    "conceptId": null,
+    "targets": [
+     "époque",
+     "pierre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "La _____ est bleue aujourd'hui.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "mer",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "mer",
+    "meaning": "sea",
+    "hint": "The sea is blue today.",
+    "explanation": "Mer is the word for \"sea\", and it is feminine: la mer.",
+    "conceptId": null,
+    "targets": [
+     "mer"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:954.955.956.957.958"
+ }
+}

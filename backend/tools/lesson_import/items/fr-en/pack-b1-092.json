@@ -1,0 +1,163 @@
+{
+ "case": "pack-b1-092",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "fd47f8f9-482b-48aa-8cc8-76b49659b3cf",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "pays",
+   "retour",
+   "certain",
+   "suffire",
+   "découvrir"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Country, Return and Discovery",
+  "intro": null,
+  "entries": [
+   {
+    "form": "pays",
+    "meaning": "country",
+    "example": "La France est un beau pays.",
+    "exampleMeaning": "France is a beautiful country."
+   },
+   {
+    "form": "retour",
+    "meaning": "return, way back",
+    "example": "Le retour est demain.",
+    "exampleMeaning": "The return trip is tomorrow."
+   },
+   {
+    "form": "certain",
+    "meaning": "sure, certain",
+    "example": "Je suis certain.",
+    "exampleMeaning": "I am sure."
+   },
+   {
+    "form": "suffire",
+    "meaning": "to be enough",
+    "example": "Ça suffit.",
+    "exampleMeaning": "That is enough."
+   },
+   {
+    "form": "découvrir",
+    "meaning": "to discover",
+    "example": "Nous découvrons la ville.",
+    "exampleMeaning": "We discover the city."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"country\"?",
+    "statement": null,
+    "options": [
+     "retour",
+     "pays",
+     "certain"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pays",
+    "meaning": "country",
+    "hint": null,
+    "explanation": "Pays means country, and it stays the same in the plural.",
+    "conceptId": null,
+    "targets": [
+     "pays"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What does \"suffire\" mean?",
+    "statement": null,
+    "options": [
+     "to be enough",
+     "to discover",
+     "to be sure"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "suffire",
+    "meaning": "to be enough",
+    "hint": null,
+    "explanation": "Suffire means to be enough, as in Ça suffit.",
+    "conceptId": null,
+    "targets": [
+     "suffire"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Le _____ est demain.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "retour",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "retour",
+    "meaning": "return, way back",
+    "hint": "The return trip is tomorrow.",
+    "explanation": "Le retour is the return trip, the way back.",
+    "conceptId": null,
+    "targets": [
+     "retour"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:461.462.463.464.465"
+ }
+}

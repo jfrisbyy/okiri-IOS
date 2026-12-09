@@ -1,0 +1,170 @@
+{
+ "case": "pack-b1-099",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [
+   {
+    "question": null,
+    "code": "level"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.84,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [
+    {
+     "question": null,
+     "code": "level"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "4f41f861-208a-43a5-82da-1c4526149a78",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "choix",
+   "pire",
+   "esprit",
+   "seconde",
+   "quatre"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Choices, Numbers and Seconds",
+  "intro": null,
+  "entries": [
+   {
+    "form": "choix",
+    "meaning": "choice",
+    "example": "C'est un bon choix.",
+    "exampleMeaning": "It is a good choice."
+   },
+   {
+    "form": "pire",
+    "meaning": "worse, worst",
+    "example": "C'est pire.",
+    "exampleMeaning": "It is worse."
+   },
+   {
+    "form": "esprit",
+    "meaning": "mind, spirit, wit",
+    "example": "Elle a l'esprit vif.",
+    "exampleMeaning": "She has a quick mind."
+   },
+   {
+    "form": "seconde",
+    "meaning": "second (of time)",
+    "example": "Attends une seconde.",
+    "exampleMeaning": "Wait a second."
+   },
+   {
+    "form": "quatre",
+    "meaning": "four",
+    "example": "J'ai quatre frères.",
+    "exampleMeaning": "I have four brothers."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"four\"?",
+    "statement": null,
+    "options": [
+     "seconde",
+     "choix",
+     "quatre"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "quatre",
+    "meaning": "four",
+    "hint": null,
+    "explanation": "Quatre is the number four.",
+    "conceptId": null,
+    "targets": [
+     "quatre"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word \"pire\" means \"better\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "pire",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Pire means worse or worst. Better is meilleur.",
+    "conceptId": null,
+    "targets": [
+     "pire"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I have four choices.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'ai quatre choix.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "quatre",
+    "meaning": "four",
+    "hint": null,
+    "explanation": "Choix does not change in the plural: un choix, quatre choix.",
+    "conceptId": null,
+    "targets": [
+     "quatre",
+     "choix"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:497.498.499.500.501"
+ }
+}

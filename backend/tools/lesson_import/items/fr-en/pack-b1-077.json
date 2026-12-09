@@ -1,0 +1,162 @@
+{
+ "case": "pack-b1-077",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "bd38e4e6-9386-4d23-851e-c9fc26b1b82f",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "propos",
+   "école",
+   "celui",
+   "d'autres",
+   "prochain"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "By the Way, School, One, Others, Next",
+  "intro": null,
+  "entries": [
+   {
+    "form": "propos",
+    "meaning": "subject, remark (à propos = by the way)",
+    "example": "À propos, tu as faim ?",
+    "exampleMeaning": "By the way, are you hungry?"
+   },
+   {
+    "form": "école",
+    "meaning": "school",
+    "example": "L'école est grande.",
+    "exampleMeaning": "The school is big."
+   },
+   {
+    "form": "celui",
+    "meaning": "the one, that one",
+    "example": "Je prends celui-là.",
+    "exampleMeaning": "I take that one."
+   },
+   {
+    "form": "d'autres",
+    "meaning": "others, other ones",
+    "example": "J'ai d'autres amis.",
+    "exampleMeaning": "I have other friends."
+   },
+   {
+    "form": "prochain",
+    "meaning": "next",
+    "example": "Le prochain train est à midi.",
+    "exampleMeaning": "The next train is at noon."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which French word means \"school\"?",
+    "statement": null,
+    "options": [
+     "propos",
+     "école",
+     "celui"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "école",
+    "meaning": "school",
+    "hint": null,
+    "explanation": "École means school. Propos means subject or remark, and celui means the one.",
+    "conceptId": null,
+    "targets": [
+     "école",
+     "propos",
+     "celui"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "The word prochain means \"last\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "prochain",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Prochain means next, not last. It looks ahead to what comes after now.",
+    "conceptId": null,
+    "targets": [
+     "prochain"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il y a _____ écoles.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "d'autres",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "d'autres",
+    "meaning": "others, other ones",
+    "hint": "There are other schools.",
+    "explanation": "Before a plural noun, other is written d'autres, with d' joined to autres.",
+    "conceptId": null,
+    "targets": [
+     "d'autres",
+     "école"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:386.387.388.389.390"
+ }
+}

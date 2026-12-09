@@ -1,0 +1,147 @@
+{
+ "case": "ml-home-vocab",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.86,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.86,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 2,
+ "item": {
+  "v": 1,
+  "id": "0ac26c6b-f182-4d0e-8d5d-5dd822babcf9",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "home-vocab",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "The home",
+  "intro": {
+   "rule": "Learn the rooms of a house and the objects in them together with their article, such as le or la, un or une.",
+   "example": "Il y a un canapé dans le salon.",
+   "exampleMeaning": "There is a sofa in the living room.",
+   "commonMistake": "Forgetting the article and saying 'cuisine' instead of 'la cuisine'."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "In which room do you usually cook?",
+    "statement": null,
+    "options": [
+     "la cuisine",
+     "la chambre",
+     "la salle de bains",
+     "le garage"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la cuisine",
+    "meaning": "the kitchen",
+    "hint": null,
+    "explanation": "La cuisine is the kitchen, the room where you cook.",
+    "conceptId": "home-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Une fenêtre' is the door you use to enter a house.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "une fenêtre",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Une fenêtre is a window. A door has a different word.",
+    "conceptId": "home-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "You want to take a shower. Where do you go in a French home?",
+    "statement": null,
+    "options": [
+     "la salle de bains",
+     "le salon",
+     "la chambre",
+     "la cuisine"
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "la salle de bains",
+    "meaning": "the bathroom",
+    "hint": null,
+    "explanation": "La salle de bains is the bathroom, where the shower is.",
+    "conceptId": "home-vocab",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q4",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Je dors dans mon _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "lit",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "lit",
+    "meaning": "bed",
+    "hint": "I sleep in my bed.",
+    "explanation": "Un lit is a bed, and it is masculine, so you say mon lit.",
+    "conceptId": "home-vocab",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

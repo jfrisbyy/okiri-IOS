@@ -1,0 +1,162 @@
+{
+ "case": "pack-b2-025",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "f25a8c97-64eb-45ba-8ad2-3352a59e4289",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "mériter",
+   "cadeau",
+   "jurer",
+   "début",
+   "stupide"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Gifts, Promises and Beginnings",
+  "intro": null,
+  "entries": [
+   {
+    "form": "mériter",
+    "meaning": "to deserve",
+    "example": "Tu mérites du repos.",
+    "exampleMeaning": "You deserve some rest."
+   },
+   {
+    "form": "cadeau",
+    "meaning": "gift; present",
+    "example": "J'aime ton cadeau.",
+    "exampleMeaning": "I like your gift."
+   },
+   {
+    "form": "jurer",
+    "meaning": "to swear; to promise",
+    "example": "Je te jure que c'est vrai.",
+    "exampleMeaning": "I swear to you that it is true."
+   },
+   {
+    "form": "début",
+    "meaning": "beginning; start",
+    "example": "Au début, c'est difficile.",
+    "exampleMeaning": "At the beginning, it is difficult."
+   },
+   {
+    "form": "stupide",
+    "meaning": "stupid; silly",
+    "example": "Cette idée est stupide.",
+    "exampleMeaning": "This idea is stupid."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"gift\"?",
+    "statement": null,
+    "options": [
+     "début",
+     "stupide",
+     "cadeau",
+     "jurer"
+    ],
+    "correctIndex": 2,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "cadeau",
+    "meaning": "gift; present",
+    "hint": null,
+    "explanation": "Cadeau means gift or present.",
+    "conceptId": null,
+    "targets": [
+     "cadeau"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Début\" means \"end\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "début",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Début means beginning or start, the opposite of end.",
+    "conceptId": null,
+    "targets": [
+     "début"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "This gift is for you.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Ce cadeau est pour toi.",
+    "accepted": [
+     "Ce cadeau est pour vous."
+    ],
+    "closeEnough": [],
+    "form": "cadeau",
+    "meaning": "gift; present",
+    "hint": null,
+    "explanation": "Cadeau is masculine, so it takes \"ce\": ce cadeau. \"For you\" is pour toi (informal) or pour vous (formal).",
+    "conceptId": null,
+    "targets": [
+     "cadeau"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:627.628.629.630.631"
+ }
+}

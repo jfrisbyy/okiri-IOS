@@ -222,7 +222,7 @@ export async function generateItem(
     });
     let reply;
     try {
-      reply = await deps.llm.complete({ task: "piece", system: prompt.system, user: prompt.user, json: true });
+      reply = await deps.llm.complete({ task: "piece", system: prompt.system, user: prompt.user, json: true, model: cfg.generation.writerModel ?? undefined });
     } catch (e) {
       if (e instanceof BudgetExceeded) return { ok: false, error: "budget" };
       problems = ["llm_error"];
@@ -250,7 +250,7 @@ export async function generateItem(
     const jp = lessonJudgePrompt(item, input.sourceText);
     let verdict;
     try {
-      verdict = await deps.llm.complete({ task: "judge", system: jp.system, user: jp.user, json: true });
+      verdict = await deps.llm.complete({ task: "judge", system: jp.system, user: jp.user, json: true, model: cfg.generation.judgeModel ?? undefined });
     } catch (e) {
       if (e instanceof BudgetExceeded) return { ok: false, error: "budget" };
       problems = ["judge_error"];

@@ -1,0 +1,161 @@
+{
+ "case": "pack-b2-009",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.88,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.88,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "479291ec-08a9-466e-8fe0-eb09a8710350",
+  "type": "word_pack",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": null,
+  "targets": [
+   "obtenir",
+   "café",
+   "tôt",
+   "hôpital",
+   "couper"
+  ],
+  "theme": null,
+  "source": null,
+  "title": "Early Coffee and the Hospital",
+  "intro": null,
+  "entries": [
+   {
+    "form": "obtenir",
+    "meaning": "to get, to obtain",
+    "example": "Il veut obtenir un bon travail.",
+    "exampleMeaning": "He wants to get a good job."
+   },
+   {
+    "form": "café",
+    "meaning": "coffee, café",
+    "example": "Un café, s'il vous plaît.",
+    "exampleMeaning": "A coffee, please."
+   },
+   {
+    "form": "tôt",
+    "meaning": "early",
+    "example": "Je me lève tôt.",
+    "exampleMeaning": "I get up early."
+   },
+   {
+    "form": "hôpital",
+    "meaning": "hospital",
+    "example": "Il est à l'hôpital.",
+    "exampleMeaning": "He is at the hospital."
+   },
+   {
+    "form": "couper",
+    "meaning": "to cut",
+    "example": "Je coupe le pain.",
+    "exampleMeaning": "I cut the bread."
+   }
+  ],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which word means \"early\"?",
+    "statement": null,
+    "options": [
+     "café",
+     "tôt",
+     "hôpital"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "tôt",
+    "meaning": "early",
+    "hint": null,
+    "explanation": "\"Tôt\" means early; the other two are places.",
+    "conceptId": null,
+    "targets": [
+     "tôt",
+     "café",
+     "hôpital"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Couper\" means \"to cut\".",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "couper",
+    "meaning": null,
+    "hint": null,
+    "explanation": "\"Couper\" means to cut.",
+    "conceptId": null,
+    "targets": [
+     "couper"
+    ],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Elle est à l'_____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "hôpital",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "hôpital",
+    "meaning": "hospital",
+    "hint": "She is at the hospital.",
+    "explanation": "\"Hôpital\" is a masculine noun that starts with a silent h, so \"le\" becomes \"l'\".",
+    "conceptId": null,
+    "targets": [
+     "hôpital"
+    ],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z",
+  "packId": "core:fr:547.548.549.550.551"
+ }
+}

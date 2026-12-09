@@ -1,0 +1,151 @@
+{
+ "case": "ml-likes-and-dislikes",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.85,
+  "issues": [
+   {
+    "question": "q4",
+    "code": "other"
+   }
+  ],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [
+    {
+     "question": "q4",
+     "code": "other"
+    }
+   ],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.87,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "1011ffaf-dd91-497c-8a04-24e9f745a92e",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "likes-and-dislikes",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Likes and dislikes",
+  "intro": {
+   "rule": "Use \"aimer\", \"adorer\" or \"détester\" to say what you like, love or hate. When you speak about something in general, put \"le\", \"la\", \"l'\" or \"les\" after the verb.",
+   "example": "J'adore la musique.",
+   "exampleMeaning": "I love music.",
+   "commonMistake": "Leaving out the article, or using \"du\" or \"de la\", because English says \"I like music\" with no word before it; French needs \"le\", \"la\" or \"les\" here."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "Which sentence says that you love dogs?",
+    "statement": null,
+    "options": [
+     "J'adore les chiens.",
+     "Je déteste les chiens.",
+     "Je n'ai pas de chien."
+    ],
+    "correctIndex": 0,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "J'adore les chiens.",
+    "meaning": "I love dogs.",
+    "hint": null,
+    "explanation": "\"J'adore\" means I love, and \"les chiens\" speaks about dogs in general.",
+    "conceptId": "likes-and-dislikes",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "\"Je déteste le café\" means that you really dislike coffee.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je déteste le café.",
+    "meaning": "I hate coffee.",
+    "hint": null,
+    "explanation": "\"Détester\" means to hate, and it takes \"le\" before the thing you hate.",
+    "conceptId": "likes-and-dislikes",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "J'aime beaucoup _____ fromage.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "le",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "le",
+    "meaning": "I like cheese a lot.",
+    "hint": "I like cheese a lot.",
+    "explanation": "After \"aimer\", a general thing takes the definite article, here \"le\" before a masculine noun.",
+    "conceptId": "likes-and-dislikes",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I hate the rain.",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "Je déteste la pluie.",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Je déteste la pluie.",
+    "meaning": "I hate the rain.",
+    "hint": null,
+    "explanation": "\"Détester\" is followed by the article, here \"la\" before the feminine noun \"pluie\".",
+    "conceptId": "likes-and-dislikes",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

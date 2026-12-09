@@ -1,0 +1,144 @@
+{
+ "case": "ml-simple-online-posts",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.82,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.85,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.82,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "ae8c5ac7-f066-4cb8-83fb-6d82461cab76",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "simple-online-posts",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Short posts and online forms",
+  "intro": {
+   "rule": "In a short post, say where you are or what you like with a simple present-tense sentence, and react with a short exclamation such as Super ! or Bravo !. In a form, give only the detail each field asks for (Nom, Adresse e-mail...).",
+   "example": "Je suis au parc avec mes amis !",
+   "exampleMeaning": "I'm at the park with my friends!",
+   "commonMistake": "Writing a whole sentence in a form field instead of just the detail that is asked for."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "A friend posts a photo of a cake they made. Which comment fits?",
+    "statement": null,
+    "options": [
+     "Adresse e-mail",
+     "Il a l'air délicieux !",
+     "Je suis né en mai."
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Il a l'air délicieux !",
+    "meaning": "It looks delicious!",
+    "hint": null,
+    "explanation": "A short friendly reaction to the photo fits; the other options are form fields or unrelated.",
+    "conceptId": "simple-online-posts",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "On a form, « Prénom » asks for your family name.",
+    "options": [],
+    "correctIndex": null,
+    "correct": false,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "Prénom",
+    "meaning": null,
+    "hint": null,
+    "explanation": "False: Prénom is your first name; your family name goes in Nom.",
+    "conceptId": "simple-online-posts",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Sur le formulaire, j'écris ma date de _____.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "naissance",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "naissance",
+    "meaning": "birth",
+    "hint": "On the form, I write my date of birth.",
+    "explanation": "Date de naissance is the usual form field for your birthday.",
+    "conceptId": "simple-online-posts",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "I love this photo!",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "J'adore cette photo",
+    "accepted": [
+     "J'aime cette photo",
+     "J'aime beaucoup cette photo"
+    ],
+    "closeEnough": [],
+    "form": "J'adore cette photo !",
+    "meaning": "I love this photo!",
+    "hint": null,
+    "explanation": "J'adore is a common, enthusiastic way to react to a post.",
+    "conceptId": "simple-online-posts",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

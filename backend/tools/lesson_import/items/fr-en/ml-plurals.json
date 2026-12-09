@@ -1,0 +1,142 @@
+{
+ "case": "ml-plurals",
+ "writerModel": "offline:anthropic/claude-sonnet (session 6 subagent, 2026-12-09)",
+ "judge": {
+  "ok": true,
+  "score": 0.9,
+  "issues": [],
+  "model": "claude-sonnet-5-5"
+ },
+ "judges": [
+  {
+   "ok": true,
+   "score": 0.92,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "ok": true,
+   "score": 0.9,
+   "issues": [],
+   "model": "claude-sonnet-5-5"
+  }
+ ],
+ "attempt": 1,
+ "item": {
+  "v": 1,
+  "id": "77cbdcd6-2720-433f-8525-1d5c8cb05825",
+  "type": "micro_lesson",
+  "language": "fr",
+  "nativeLanguage": "en",
+  "level": "A1",
+  "conceptId": "plurals",
+  "targets": [],
+  "theme": null,
+  "source": null,
+  "title": "Noun plurals",
+  "intro": {
+   "rule": "Most nouns add -s in the plural. Nouns ending in -eau add -x, most nouns ending in -al change to -aux, and nouns already ending in -s, -x or -z do not change.",
+   "example": "un animal, des animaux",
+   "exampleMeaning": "an animal, some animals",
+   "commonMistake": "Adding -s to everything, as in des animals, instead of using the special endings."
+  },
+  "entries": [],
+  "scenario": null,
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "mc",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "What is the plural of 'un cheval' (a horse)?",
+    "statement": null,
+    "options": [
+     "des chevals",
+     "des chevaux",
+     "des chevaus",
+     "des chevales"
+    ],
+    "correctIndex": 1,
+    "correct": null,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "des chevaux",
+    "meaning": "horses",
+    "hint": null,
+    "explanation": "Nouns ending in -al usually change to -aux in the plural.",
+    "conceptId": "plurals",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q2",
+    "kind": "tf",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "True or false?",
+    "statement": "'Un fils' (a son) stays 'des fils' in the plural.",
+    "options": [],
+    "correctIndex": null,
+    "correct": true,
+    "answer": null,
+    "accepted": [],
+    "closeEnough": [],
+    "form": "des fils",
+    "meaning": null,
+    "hint": null,
+    "explanation": "Nouns that already end in -s do not change in the plural.",
+    "conceptId": "plurals",
+    "targets": [],
+    "evidence": "recognition"
+   },
+   {
+    "id": "q3",
+    "kind": "fill_blank",
+    "role": null,
+    "promptLanguage": "target",
+    "prompt": "Il y a trois _____ dans le jardin.",
+    "statement": null,
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "oiseaux",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "oiseaux",
+    "meaning": "birds",
+    "hint": "There are three birds in the garden.",
+    "explanation": "Oiseau ends in -eau, so its plural takes -x: oiseaux.",
+    "conceptId": "plurals",
+    "targets": [],
+    "evidence": "recall"
+   },
+   {
+    "id": "q4",
+    "kind": "translate",
+    "role": null,
+    "promptLanguage": "native",
+    "prompt": "",
+    "statement": "two newspapers",
+    "options": [],
+    "correctIndex": null,
+    "correct": null,
+    "answer": "deux journaux",
+    "accepted": [],
+    "closeEnough": [],
+    "form": "journaux",
+    "meaning": "newspapers",
+    "hint": null,
+    "explanation": "Journal ends in -al, so the plural is journaux.",
+    "conceptId": "plurals",
+    "targets": [],
+    "evidence": "recall"
+   }
+  ],
+  "bandCounts": null,
+  "personal": false,
+  "status": "active",
+  "promptVersion": 2,
+  "createdAt": "2026-12-09T00:00:00.000Z"
+ }
+}

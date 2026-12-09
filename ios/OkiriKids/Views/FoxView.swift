@@ -66,29 +66,3 @@ struct FoxView: View {
             .accessibilityAddTraits(.isImage)
     }
 }
-
-/// The fox with a speech bubble (the bubble text is only shown to readers; the line is spoken).
-struct FoxSays: View {
-    var pose: FoxPose = .wave
-    let text: String?
-    let band: KidsAgeBand
-    var size: CGFloat = 120
-
-    var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            FoxView(pose: pose, size: size)
-            if let text, !band.isPreReader {
-                Text(text)
-                    .font(KidsStyle.body)
-                    .foregroundStyle(KidsStyle.ink)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(16)
-                    .background(
-                        RoundedRectangle(cornerRadius: 22, style: .continuous).fill(KidsStyle.card)
-                            .shadow(color: KidsStyle.ink.opacity(0.08), radius: 5, y: 2)
-                    )
-            }
-        }
-    }
-}

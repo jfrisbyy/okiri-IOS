@@ -88,8 +88,9 @@ struct KidsTileStyle: ButtonStyle {
 
 // MARK: - Gentle wiggle (the only reaction to a wrong tap)
 
-/// Animate `shakes` up by one to wiggle the view side to side.
-struct Wiggle: GeometryEffect {
+/// Animate `shakes` up by one to wiggle the view side to side. Nonisolated: the geometry and
+/// animation requirements are called by SwiftUI's renderer, not on the main actor.
+nonisolated struct Wiggle: GeometryEffect {
     var shakes: CGFloat
 
     var animatableData: CGFloat {
@@ -173,12 +174,13 @@ struct ReaderText: View {
     let text: String
     let band: KidsAgeBand
     var font: Font = KidsStyle.body
+    var color: Color = KidsStyle.ink
 
     var body: some View {
         if !band.isPreReader {
             Text(text)
                 .font(font)
-                .foregroundStyle(KidsStyle.ink)
+                .foregroundStyle(color)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }

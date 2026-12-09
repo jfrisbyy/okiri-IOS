@@ -7667,10 +7667,10 @@
         },
         {
           "id": "alphabet-and-spelling-aloud.4",
-          "fr": "Tem um ponto depois de ana.",
+          "fr": "No endereço, tem um ponto depois de “ana”.",
           "en": "There is a dot after ana.",
           "note": "When spelling a name or an address aloud, use Portuguese letter names. Arroba names @, ponto names a dot and hífen names a hyphen. Mention an accent or cedilha if it distinguishes the written form.",
-          "ex": "Tem um ponto depois de ana.",
+          "ex": "No endereço, tem um ponto depois de “ana”.",
           "exEn": "There is a dot after ana.",
           "blank": "ponto",
           "alts": [],
@@ -8497,7 +8497,7 @@
         {
           "id": "everyday-transactions.p3",
           "fr": "Depois de pagar.",
-          "ask": "Which request asks for a receipt? «Depois de pagar.»",
+          "ask": "Which asks for the fiscal receipt after a shop purchase? «Depois de pagar.»",
           "en": "Pode me dar a nota fiscal?",
           "options": [
             "Tem um lugar livre?",
@@ -8845,8 +8845,8 @@
         },
         {
           "id": "relaying-simple-information.p2",
-          "fr": "Atendimento: retire a senha 28.",
-          "ask": "Which number should your friend take? «Atendimento: retire a senha 28.»",
+          "fr": "Senha 28, guichê 3.",
+          "ask": "Which ticket number was called? «Senha 28, guichê 3.»",
           "en": "vinte e oito",
           "options": [
             "dezoito",
@@ -8945,10 +8945,10 @@
         },
         {
           "id": "greetings-politeness.5",
-          "fr": "Muito obrigada, disse Bia.",
+          "fr": "“Muito obrigada”, disse Bia.",
           "en": "Thank you very much, Bia said.",
           "note": "Bom dia, boa tarde and boa noite are greetings tied to the time of day. Tudo bem? works as a familiar greeting. Obrigado and obrigada traditionally agree with the person expressing thanks, not the person receiving it.",
-          "ex": "Muito obrigada, disse Bia.",
+          "ex": "“Muito obrigada”, disse Bia.",
           "exEn": "Thank you very much, Bia said.",
           "blank": "obrigada",
           "alts": [],
@@ -8956,10 +8956,10 @@
         },
         {
           "id": "greetings-politeness.6",
-          "fr": "Obrigado pelo café, disse Davi.",
+          "fr": "“Obrigado pelo café”, disse Davi.",
           "en": "Thanks for the coffee, Davi said.",
           "note": "Bom dia, boa tarde and boa noite are greetings tied to the time of day. Tudo bem? works as a familiar greeting. Obrigado and obrigada traditionally agree with the person expressing thanks, not the person receiving it.",
-          "ex": "Obrigado pelo café, disse Davi.",
+          "ex": "“Obrigado pelo café”, disse Davi.",
           "exEn": "Thanks for the coffee, Davi said.",
           "blank": "Obrigado",
           "alts": [],
@@ -9195,7 +9195,7 @@
         {
           "id": "voce-and-o-senhor.p1",
           "fr": "___ deseja mais chá?",
-          "ask": "Choose respectful direct address to a woman who prefers a senhora. «___ deseja mais chá?»",
+          "ask": "Choose respectful direct address to one woman who requests formal address. «___ deseja mais chá?»",
           "en": "A senhora",
           "options": [
             "O senhor",
@@ -9557,12 +9557,12 @@
         {
           "id": "preterite-irregular.p1",
           "fr": "Fui à praia no domingo.",
-          "ask": "What does fui mean here? «Fui à praia no domingo.»",
-          "en": "I went",
+          "ask": "Which activity did the speaker report? «Fui à praia no domingo.»",
+          "en": "I went to the beach.",
           "options": [
-            "I was a beach",
-            "I saw",
-            "I brought"
+            "I came back from the beach.",
+            "I lived by the beach.",
+            "I saw the beach from home."
           ],
           "ex": "Fui à praia com minha irmã.",
           "exEn": "I went to the beach with my sister."
@@ -10280,13 +10280,13 @@
       "probes": [
         {
           "id": "proclitic-pronoun-placement.p1",
-          "fr": "Ela não ___ viu.",
-          "ask": "Choose the usual placement after não. «Ela não ___ viu.»",
-          "en": "me",
+          "fr": "Ela ___ na sala. (She did not see me.)",
+          "ask": "Which phrase places the pronoun appropriately after não in formal writing? «Ela ___ na sala. (She did not see me.)»",
+          "en": "não me viu",
           "options": [
-            "viu-me",
-            "mim",
-            "comigo"
+            "não viu-me",
+            "me não viu",
+            "não viu mim"
           ],
           "ex": "Ela não me viu na sala.",
           "exEn": "She didn't see me in the room."
@@ -12669,6 +12669,1816 @@
           ],
           "ex": "O filme de que gosto começa às nove.",
           "exEn": "The movie I like starts at nine."
+        }
+      ]
+    },
+    {
+      "id": "diminutives-and-augmentatives",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+        "examples": [
+          {
+            "fr": "Quer um cafezinho?",
+            "en": "Would you like a coffee?",
+            "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer."
+          },
+          {
+            "fr": "Espere um minutinho.",
+            "en": "Wait just a moment.",
+            "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A casinha tem duas portas.",
+            "en": "The little house has two doors.",
+            "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer."
+          }
+        ],
+        "commonMistake": "Do not always translate -inho as tiny. Só um minutinho can soften a request even when the wait is not exactly a minute."
+      },
+      "items": [
+        {
+          "id": "diminutives-and-augmentatives.1",
+          "fr": "Quer um cafezinho?",
+          "en": "Would you like a coffee?",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "Quer um cafezinho?",
+          "exEn": "Would you like a coffee?",
+          "blank": "cafezinho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.2",
+          "fr": "Espere um minutinho.",
+          "en": "Wait just a moment.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "Espere um minutinho.",
+          "exEn": "Wait just a moment.",
+          "blank": "minutinho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.3",
+          "fr": "A casinha tem duas portas.",
+          "en": "The little house has two doors.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "A casinha tem duas portas.",
+          "exEn": "The little house has two doors.",
+          "blank": "casinha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.4",
+          "fr": "O cachorrinho dormiu.",
+          "en": "The puppy fell asleep.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "O cachorrinho dormiu.",
+          "exEn": "The puppy fell asleep.",
+          "blank": "cachorrinho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.5",
+          "fr": "Li o livrinho no ônibus.",
+          "en": "I read the little book on the bus.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "Li o livrinho no ônibus.",
+          "exEn": "I read the little book on the bus.",
+          "blank": "livrinho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.6",
+          "fr": "Esse carrão é do meu tio.",
+          "en": "That big car is my uncle's.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "Esse carrão é do meu tio.",
+          "exEn": "That big car is my uncle's.",
+          "blank": "carrão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.7",
+          "fr": "Comprei um pãozinho.",
+          "en": "I bought a little bread roll.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "Comprei um pãozinho.",
+          "exEn": "I bought a little bread roll.",
+          "blank": "pãozinho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.8",
+          "fr": "Minha irmãzinha está em casa.",
+          "en": "My little sister is home.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "Minha irmãzinha está em casa.",
+          "exEn": "My little sister is home.",
+          "blank": "irmãzinha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.9",
+          "fr": "Sente aqui pertinho.",
+          "en": "Sit right here close by.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "Sente aqui pertinho.",
+          "exEn": "Sit right here close by.",
+          "blank": "pertinho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diminutives-and-augmentatives.10",
+          "fr": "A rua termina num casarão.",
+          "en": "The street ends at a large house.",
+          "note": "The endings -inho and -zinho can indicate small size, affection, or a softer request. The augmentative -ão can suggest large size. Context tells whether a cafezinho is literally small or simply a friendly offer.",
+          "ex": "A rua termina num casarão.",
+          "exEn": "The street ends at a large house.",
+          "blank": "casarão",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "diminutives-and-augmentatives.p1",
+          "fr": "Espere só um minutinho.",
+          "ask": "What tone can the ending give this request? «Espere só um minutinho.»",
+          "en": "a softer, friendly request",
+          "options": [
+            "a requirement to wait exactly one second",
+            "an order to leave",
+            "a statement about last week"
+          ],
+          "ex": "Me dá um minutinho?",
+          "exEn": "Can you give me just a moment?"
+        },
+        {
+          "id": "diminutives-and-augmentatives.p2",
+          "fr": "casa",
+          "ask": "Which word suggests a large house? «casa»",
+          "en": "casarão",
+          "options": [
+            "casinha",
+            "casinhas",
+            "casas"
+          ],
+          "ex": "A família mora num casarão.",
+          "exEn": "The family lives in a big house."
+        },
+        {
+          "id": "diminutives-and-augmentatives.p3",
+          "fr": "Quer um ___?",
+          "ask": "Which word is a friendly offer of coffee? «Quer um ___?»",
+          "en": "cafezinho",
+          "options": [
+            "livrinho",
+            "carrão",
+            "casarão"
+          ],
+          "ex": "Aceita um cafezinho agora?",
+          "exEn": "Would you like a coffee now?"
+        }
+      ]
+    },
+    {
+      "id": "estar-com-expressions",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+        "examples": [
+          {
+            "fr": "Estou com fome.",
+            "en": "I'm hungry.",
+            "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information."
+          },
+          {
+            "fr": "Ela está com sede.",
+            "en": "She's thirsty.",
+            "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ele está com sono.",
+            "en": "He's sleepy.",
+            "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information."
+          }
+        ],
+        "commonMistake": "Do not use estar com to give a neutral age in this introductory pattern. Tenho trinta anos is the ordinary way to say I am thirty."
+      },
+      "items": [
+        {
+          "id": "estar-com-expressions.1",
+          "fr": "Estou com fome.",
+          "en": "I'm hungry.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "Estou com fome.",
+          "exEn": "I'm hungry.",
+          "blank": "fome",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.2",
+          "fr": "Ela está com sede.",
+          "en": "She's thirsty.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "Ela está com sede.",
+          "exEn": "She's thirsty.",
+          "blank": "sede",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.3",
+          "fr": "Ele está com sono.",
+          "en": "He's sleepy.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "Ele está com sono.",
+          "exEn": "He's sleepy.",
+          "blank": "sono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.4",
+          "fr": "Estamos com frio.",
+          "en": "We're feeling cold.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "Estamos com frio.",
+          "exEn": "We're feeling cold.",
+          "blank": "frio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.5",
+          "fr": "Estou com calor aqui.",
+          "en": "I'm hot here.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "Estou com calor aqui.",
+          "exEn": "I'm hot here.",
+          "blank": "calor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.6",
+          "fr": "O menino está com medo.",
+          "en": "The boy is afraid.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "O menino está com medo.",
+          "exEn": "The boy is afraid.",
+          "blank": "medo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.7",
+          "fr": "Você está com pressa?",
+          "en": "Are you in a hurry?",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "Você está com pressa?",
+          "exEn": "Are you in a hurry?",
+          "blank": "pressa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.8",
+          "fr": "A Bia tem vinte anos.",
+          "en": "Bia is twenty.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "A Bia tem vinte anos.",
+          "exEn": "Bia is twenty.",
+          "blank": "tem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.9",
+          "fr": "Estou com dor de cabeça.",
+          "en": "I have a headache.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "Estou com dor de cabeça.",
+          "exEn": "I have a headache.",
+          "blank": "dor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "estar-com-expressions.10",
+          "fr": "Estou com vontade de dançar.",
+          "en": "I feel like dancing.",
+          "note": "Brazilian Portuguese often expresses a current physical state with estar com followed by a noun: estou com fome, sede, sono or frio. Use ter with a person's age. These expressions describe different kinds of information.",
+          "ex": "Estou com vontade de dançar.",
+          "exEn": "I feel like dancing.",
+          "blank": "vontade",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "estar-com-expressions.p1",
+          "fr": "Estou com muita sede.",
+          "ask": "What does this person want most directly? «Estou com muita sede.»",
+          "en": "something to drink",
+          "options": [
+            "a blanket",
+            "a nap",
+            "a faster bus"
+          ],
+          "ex": "Com sede, pedi um copo de água.",
+          "exEn": "Feeling thirsty, I asked for a glass of water."
+        },
+        {
+          "id": "estar-com-expressions.p2",
+          "fr": "Eu ___ vinte e dois anos.",
+          "ask": "Choose the neutral age expression. «Eu ___ vinte e dois anos.»",
+          "en": "tenho",
+          "options": [
+            "estou",
+            "fico",
+            "sou"
+          ],
+          "ex": "Tenho vinte e dois anos agora.",
+          "exEn": "I'm twenty-two now."
+        },
+        {
+          "id": "estar-com-expressions.p3",
+          "fr": "Estou com pressa hoje.",
+          "ask": "What does the speaker report? «Estou com pressa hoje.»",
+          "en": "being in a hurry",
+          "options": [
+            "being sleepy",
+            "being cold",
+            "being thirsty"
+          ],
+          "ex": "Ela está com pressa para sair.",
+          "exEn": "She's in a hurry to leave."
+        }
+      ]
+    },
+    {
+      "id": "present-stem-changing-verbs",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+        "examples": [
+          {
+            "fr": "Eu durmo pouco.",
+            "en": "I sleep little.",
+            "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person."
+          },
+          {
+            "fr": "Nós dormimos bem aqui.",
+            "en": "We sleep well here.",
+            "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eu peço ajuda.",
+            "en": "I ask for help.",
+            "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person."
+          }
+        ],
+        "commonMistake": "Do not add only -o to the unchanged stem of pedir. The present first person is peço, while você uses pede."
+      },
+      "items": [
+        {
+          "id": "present-stem-changing-verbs.1",
+          "fr": "Eu durmo pouco.",
+          "en": "I sleep little.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Eu durmo pouco.",
+          "exEn": "I sleep little.",
+          "blank": "durmo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.2",
+          "fr": "Nós dormimos bem aqui.",
+          "en": "We sleep well here.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Nós dormimos bem aqui.",
+          "exEn": "We sleep well here.",
+          "blank": "dormimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.3",
+          "fr": "Eu peço ajuda.",
+          "en": "I ask for help.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Eu peço ajuda.",
+          "exEn": "I ask for help.",
+          "blank": "peço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.4",
+          "fr": "Nós pedimos água.",
+          "en": "We ask for water.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Nós pedimos água.",
+          "exEn": "We ask for water.",
+          "blank": "pedimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.5",
+          "fr": "Eu ouço música no carro.",
+          "en": "I listen to music in the car.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Eu ouço música no carro.",
+          "exEn": "I listen to music in the car.",
+          "blank": "ouço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.6",
+          "fr": "Eu prefiro o azul.",
+          "en": "I prefer the blue one.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Eu prefiro o azul.",
+          "exEn": "I prefer the blue one.",
+          "blank": "prefiro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.7",
+          "fr": "A gente prefere chá.",
+          "en": "We prefer tea.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "A gente prefere chá.",
+          "exEn": "We prefer tea.",
+          "blank": "prefere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.8",
+          "fr": "Eu perco tempo na fila.",
+          "en": "I lose time in the queue.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Eu perco tempo na fila.",
+          "exEn": "I lose time in the queue.",
+          "blank": "perco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.9",
+          "fr": "Eu passeio com o cachorro.",
+          "en": "I walk the dog.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Eu passeio com o cachorro.",
+          "exEn": "I walk the dog.",
+          "blank": "passeio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-stem-changing-verbs.10",
+          "fr": "Ela passeia no parque.",
+          "en": "She takes a walk in the park.",
+          "note": "Some frequent present-tense verbs change their stem in the eu form. Compare durmo with dormimos, peço with pedimos, and ouço with ouvimos. Learn each changed form with its infinitive and another person.",
+          "ex": "Ela passeia no parque.",
+          "exEn": "She takes a walk in the park.",
+          "blank": "passeia",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-stem-changing-verbs.p1",
+          "fr": "Eu ___ cedo durante a semana.",
+          "ask": "Choose eu in the present of dormir. «Eu ___ cedo durante a semana.»",
+          "en": "durmo",
+          "options": [
+            "dorme",
+            "dormimos",
+            "dormem"
+          ],
+          "ex": "Eu durmo cedo de segunda a sexta.",
+          "exEn": "I go to bed early Monday through Friday."
+        },
+        {
+          "id": "present-stem-changing-verbs.p2",
+          "fr": "Eu ___ o recibo.",
+          "ask": "Choose the ordinary first-person form of pedir. «Eu ___ o recibo.»",
+          "en": "peço",
+          "options": [
+            "pede",
+            "pedimos",
+            "pedem"
+          ],
+          "ex": "Sempre peço a nota.",
+          "exEn": "I always ask for the receipt."
+        },
+        {
+          "id": "present-stem-changing-verbs.p3",
+          "fr": "ouvir",
+          "ask": "Which pair correctly contrasts eu with nós? «ouvir»",
+          "en": "eu ouço, nós ouvimos",
+          "options": [
+            "eu ouve, nós ouvimos",
+            "eu ouço, nós ouvem",
+            "eu ouvem, nós ouve"
+          ],
+          "ex": "Eu ouço o sino, mas nós ouvimos música.",
+          "exEn": "I hear the bell, but we hear music."
+        }
+      ]
+    },
+    {
+      "id": "verb-spelling-changes",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+        "examples": [
+          {
+            "fr": "Ontem fiquei em casa.",
+            "en": "Yesterday I stayed home.",
+            "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo."
+          },
+          {
+            "fr": "Ontem cheguei cedo.",
+            "en": "Yesterday I arrived early.",
+            "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eu comecei no mês passado.",
+            "en": "I started last month.",
+            "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo."
+          }
+        ],
+        "commonMistake": "These spelling changes depend on the following vowel. In cheguei the u helps preserve the g sound before e."
+      },
+      "items": [
+        {
+          "id": "verb-spelling-changes.1",
+          "fr": "Ontem fiquei em casa.",
+          "en": "Yesterday I stayed home.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Ontem fiquei em casa.",
+          "exEn": "Yesterday I stayed home.",
+          "blank": "fiquei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.2",
+          "fr": "Ontem cheguei cedo.",
+          "en": "Yesterday I arrived early.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Ontem cheguei cedo.",
+          "exEn": "Yesterday I arrived early.",
+          "blank": "cheguei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.3",
+          "fr": "Eu comecei no mês passado.",
+          "en": "I started last month.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Eu comecei no mês passado.",
+          "exEn": "I started last month.",
+          "blank": "comecei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.4",
+          "fr": "Eu conheço a praça.",
+          "en": "I know the square.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Eu conheço a praça.",
+          "exEn": "I know the square.",
+          "blank": "conheço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.5",
+          "fr": "Eu protejo meus olhos.",
+          "en": "I protect my eyes.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Eu protejo meus olhos.",
+          "exEn": "I protect my eyes.",
+          "blank": "protejo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.6",
+          "fr": "Paguei a conta no banco.",
+          "en": "I paid the bill at the bank.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Paguei a conta no banco.",
+          "exEn": "I paid the bill at the bank.",
+          "blank": "Paguei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.7",
+          "fr": "Toquei a campainha.",
+          "en": "I rang the bell.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Toquei a campainha.",
+          "exEn": "I rang the bell.",
+          "blank": "Toquei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.8",
+          "fr": "Almocei com a Lia.",
+          "en": "I had lunch with Lia.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Almocei com a Lia.",
+          "exEn": "I had lunch with Lia.",
+          "blank": "Almocei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.9",
+          "fr": "Busquei meu filho na escola.",
+          "en": "I picked my son up from school.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Busquei meu filho na escola.",
+          "exEn": "I picked my son up from school.",
+          "blank": "Busquei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verb-spelling-changes.10",
+          "fr": "Eu dirijo com calma.",
+          "en": "I drive calmly.",
+          "note": "Some verbs change letters to keep a consonant's sound when the next vowel changes. Compare ficar → fiquei, chegar → cheguei and começar → comecei. In the present, conhecer gives conheço and proteger gives protejo.",
+          "ex": "Eu dirijo com calma.",
+          "exEn": "I drive calmly.",
+          "blank": "dirijo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "verb-spelling-changes.p1",
+          "fr": "Ontem eu ___ no hotel.",
+          "ask": "Which spelling gives the completed eu form of ficar? «Ontem eu ___ no hotel.»",
+          "en": "fiquei",
+          "options": [
+            "ficei",
+            "ficar",
+            "fica"
+          ],
+          "ex": "Fiquei no hotel até sexta.",
+          "exEn": "I stayed at the hotel until Friday."
+        },
+        {
+          "id": "verb-spelling-changes.p2",
+          "fr": "Eu ___ a ler ontem.",
+          "ask": "Choose the standard form of começar. «Eu ___ a ler ontem.»",
+          "en": "comecei",
+          "options": [
+            "começei",
+            "começo",
+            "comece"
+          ],
+          "ex": "Comecei a ler o jornal ontem.",
+          "exEn": "I started reading the newspaper yesterday."
+        },
+        {
+          "id": "verb-spelling-changes.p3",
+          "fr": "Eu ___ minha filha.",
+          "ask": "Choose the standard first-person singular present of proteger. «Eu ___ minha filha.»",
+          "en": "protejo",
+          "options": [
+            "protego",
+            "protege",
+            "protegi"
+          ],
+          "ex": "Eu protejo o bebê do sol.",
+          "exEn": "I protect the baby from the sun."
+        }
+      ]
+    },
+    {
+      "id": "prepositional-pronouns-mim-comigo",
+      "category": "grammar",
+      "level": "A2",
+      "teaching": {
+        "rule": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+        "examples": [
+          {
+            "fr": "O bilhete é para mim.",
+            "en": "The ticket is for me.",
+            "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer."
+          },
+          {
+            "fr": "Você vem comigo?",
+            "en": "Are you coming with me?",
+            "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Eu vou com você.",
+            "en": "I'm going with you.",
+            "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer."
+          }
+        ],
+        "commonMistake": "Keep com and mim together in comigo. The regular construction with você is com você, not a fused first-person form."
+      },
+      "items": [
+        {
+          "id": "prepositional-pronouns-mim-comigo.1",
+          "fr": "O bilhete é para mim.",
+          "en": "The ticket is for me.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "O bilhete é para mim.",
+          "exEn": "The ticket is for me.",
+          "blank": "mim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.2",
+          "fr": "Você vem comigo?",
+          "en": "Are you coming with me?",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Você vem comigo?",
+          "exEn": "Are you coming with me?",
+          "blank": "comigo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.3",
+          "fr": "Eu vou com você.",
+          "en": "I'm going with you.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Eu vou com você.",
+          "exEn": "I'm going with you.",
+          "blank": "você",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.4",
+          "fr": "Ela falou de mim.",
+          "en": "She talked about me.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Ela falou de mim.",
+          "exEn": "She talked about me.",
+          "blank": "mim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.5",
+          "fr": "Entre mim e você, está tudo bem.",
+          "en": "Between you and me, everything is fine.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Entre mim e você, está tudo bem.",
+          "exEn": "Between you and me, everything is fine.",
+          "blank": "mim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.6",
+          "fr": "Ele trouxe flores para ela.",
+          "en": "He brought flowers for her.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Ele trouxe flores para ela.",
+          "exEn": "He brought flowers for her.",
+          "blank": "ela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.7",
+          "fr": "Isso fica entre nós.",
+          "en": "This stays between us.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Isso fica entre nós.",
+          "exEn": "This stays between us.",
+          "blank": "nós",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.8",
+          "fr": "Venha conosco.",
+          "en": "Come with us.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Venha conosco.",
+          "exEn": "Come with us.",
+          "blank": "conosco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.9",
+          "fr": "Ela ficou com a gente.",
+          "en": "She stayed with us.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Ela ficou com a gente.",
+          "exEn": "She stayed with us.",
+          "blank": "gente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.10",
+          "fr": "Separei a carta para eu ler.",
+          "en": "I set the letter aside for me to read.",
+          "note": "After many prepositions use mim for me. With com, the ordinary first-person form is comigo. Para mim identifies a recipient or point of view; before an infinitive whose subject is I, formal edited language uses para eu fazer.",
+          "ex": "Separei a carta para eu ler.",
+          "exEn": "I set the letter aside for me to read.",
+          "blank": "eu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "prepositional-pronouns-mim-comigo.p1",
+          "fr": "Esse dinheiro é para ___. (me)",
+          "ask": "Choose the pronoun for a recipient after para. «Esse dinheiro é para ___. (me)»",
+          "en": "mim",
+          "options": [
+            "eu",
+            "meu",
+            "minha"
+          ],
+          "ex": "Esta carta é para mim.",
+          "exEn": "This letter is for me."
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.p2",
+          "fr": "Pode vir comigo.",
+          "ask": "What does comigo express? «Pode vir comigo.»",
+          "en": "with me",
+          "options": [
+            "from me",
+            "without me",
+            "for me"
+          ],
+          "ex": "Seu irmão foi comigo.",
+          "exEn": "Your brother went with me."
+        },
+        {
+          "id": "prepositional-pronouns-mim-comigo.p3",
+          "fr": "Deixei o livro para ___ ler. (I)",
+          "ask": "Choose the subject of ler in formal edited Portuguese. «Deixei o livro para ___ ler. (I)»",
+          "en": "eu",
+          "options": [
+            "mim",
+            "meu",
+            "comigo"
+          ],
+          "ex": "Deixaram um texto para eu ler.",
+          "exEn": "They left a text for me to read."
+        }
+      ]
+    },
+    {
+      "id": "shopping-money-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+        "examples": [
+          {
+            "fr": "Tem desconto à vista?",
+            "en": "Is there a discount if I pay in full?",
+            "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned."
+          },
+          {
+            "fr": "Posso pagar em duas parcelas?",
+            "en": "Can I pay in two installments?",
+            "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Preciso do troco.",
+            "en": "I need the change.",
+            "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned."
+          }
+        ],
+        "commonMistake": "À vista does not by itself mean cash. A shopper can pay the entire price at once by another method."
+      },
+      "items": [
+        {
+          "id": "shopping-money-vocab.1",
+          "fr": "Tem desconto à vista?",
+          "en": "Is there a discount if I pay in full?",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "Tem desconto à vista?",
+          "exEn": "Is there a discount if I pay in full?",
+          "blank": "desconto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.2",
+          "fr": "Posso pagar em duas parcelas?",
+          "en": "Can I pay in two installments?",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "Posso pagar em duas parcelas?",
+          "exEn": "Can I pay in two installments?",
+          "blank": "parcelas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.3",
+          "fr": "Preciso do troco.",
+          "en": "I need the change.",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "Preciso do troco.",
+          "exEn": "I need the change.",
+          "blank": "troco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.4",
+          "fr": "Fiz o pagamento por Pix.",
+          "en": "I made the payment by Pix.",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "Fiz o pagamento por Pix.",
+          "exEn": "I made the payment by Pix.",
+          "blank": "Pix",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.5",
+          "fr": "O preço está na caixa.",
+          "en": "The price is on the box.",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "O preço está na caixa.",
+          "exEn": "The price is on the box.",
+          "blank": "preço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.6",
+          "fr": "Vou pagar no débito.",
+          "en": "I'll pay by debit card.",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "Vou pagar no débito.",
+          "exEn": "I'll pay by debit card.",
+          "blank": "débito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.7",
+          "fr": "Comprei meio quilo de queijo.",
+          "en": "I bought half a kilogram of cheese.",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "Comprei meio quilo de queijo.",
+          "exEn": "I bought half a kilogram of cheese.",
+          "blank": "quilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.8",
+          "fr": "Quero um litro de leite.",
+          "en": "I'd like a liter of milk.",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "Quero um litro de leite.",
+          "exEn": "I'd like a liter of milk.",
+          "blank": "litro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.9",
+          "fr": "A oferta acaba hoje.",
+          "en": "The offer ends today.",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "A oferta acaba hoje.",
+          "exEn": "The offer ends today.",
+          "blank": "oferta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "shopping-money-vocab.10",
+          "fr": "Guarde o recibo da compra.",
+          "en": "Keep the receipt for the purchase.",
+          "note": "When shopping, compare the price à vista, paid in one payment, with the number and value of parcelas, installments. Desconto lowers a price. A Pix payment is an instant transfer, while troco is change returned.",
+          "ex": "Guarde o recibo da compra.",
+          "exEn": "Keep the receipt for the purchase.",
+          "blank": "recibo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "shopping-money-vocab.p1",
+          "fr": "Três parcelas de vinte reais.",
+          "ask": "How many separate payments are offered? «Três parcelas de vinte reais.»",
+          "en": "three",
+          "options": [
+            "one",
+            "two",
+            "twenty"
+          ],
+          "ex": "Ela pagou a primeira das três parcelas.",
+          "exEn": "She paid the first of the three installments."
+        },
+        {
+          "id": "shopping-money-vocab.p2",
+          "fr": "Como vai pagar?",
+          "ask": "Which expression means payment in full? «Como vai pagar?»",
+          "en": "à vista",
+          "options": [
+            "em parcelas",
+            "a prazo",
+            "em seis vezes"
+          ],
+          "ex": "À vista, custa noventa reais.",
+          "exEn": "It costs ninety reais if you pay in full."
+        },
+        {
+          "id": "shopping-money-vocab.p3",
+          "fr": "Paguei com cinquenta; o total foi trinta.",
+          "ask": "What should the cashier give back? «Paguei com cinquenta; o total foi trinta.»",
+          "en": "vinte reais de troco",
+          "options": [
+            "trinta reais de troco",
+            "cinquenta reais de troco",
+            "oitenta reais de troco"
+          ],
+          "ex": "Recebi vinte reais de troco.",
+          "exEn": "I got twenty reais in change."
+        }
+      ]
+    },
+    {
+      "id": "travel-transport-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+        "examples": [
+          {
+            "fr": "Comprei a passagem de volta.",
+            "en": "I bought the return ticket.",
+            "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place."
+          },
+          {
+            "fr": "O embarque começa agora.",
+            "en": "Boarding starts now.",
+            "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O desembarque é pela frente.",
+            "en": "Passengers get off at the front.",
+            "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place."
+          }
+        ],
+        "commonMistake": "Um passageiro buys a passagem. Do not confuse the person traveling with the ticket they need."
+      },
+      "items": [
+        {
+          "id": "travel-transport-vocab.1",
+          "fr": "Comprei a passagem de volta.",
+          "en": "I bought the return ticket.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "Comprei a passagem de volta.",
+          "exEn": "I bought the return ticket.",
+          "blank": "passagem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.2",
+          "fr": "O embarque começa agora.",
+          "en": "Boarding starts now.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "O embarque começa agora.",
+          "exEn": "Boarding starts now.",
+          "blank": "embarque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.3",
+          "fr": "O desembarque é pela frente.",
+          "en": "Passengers get off at the front.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "O desembarque é pela frente.",
+          "exEn": "Passengers get off at the front.",
+          "blank": "desembarque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.4",
+          "fr": "O ônibus sai da rodoviária.",
+          "en": "The coach leaves from the bus terminal.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "O ônibus sai da rodoviária.",
+          "exEn": "The coach leaves from the bus terminal.",
+          "blank": "rodoviária",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.5",
+          "fr": "Procure o portão cinco.",
+          "en": "Look for gate five.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "Procure o portão cinco.",
+          "exEn": "Look for gate five.",
+          "blank": "portão",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.6",
+          "fr": "A plataforma mudou.",
+          "en": "The platform has changed.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "A plataforma mudou.",
+          "exEn": "The platform has changed.",
+          "blank": "plataforma",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.7",
+          "fr": "O voo atrasou.",
+          "en": "The flight was delayed.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "O voo atrasou.",
+          "exEn": "The flight was delayed.",
+          "blank": "voo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.8",
+          "fr": "Vamos de metrô ao centro.",
+          "en": "Let's go downtown by metro.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "Vamos de metrô ao centro.",
+          "exEn": "Let's go downtown by metro.",
+          "blank": "metrô",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.9",
+          "fr": "Pedi um carro por aplicativo.",
+          "en": "I requested a ride through an app.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "Pedi um carro por aplicativo.",
+          "exEn": "I requested a ride through an app.",
+          "blank": "aplicativo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "travel-transport-vocab.10",
+          "fr": "Confira o horário de saída.",
+          "en": "Check the departure time.",
+          "note": "Passagem is the ticket for a journey. Embarque means boarding and desembarque means getting off. A rodoviária handles intercity coaches. Use plataforma or portão to find where a departure takes place.",
+          "ex": "Confira o horário de saída.",
+          "exEn": "Check the departure time.",
+          "blank": "horário",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "travel-transport-vocab.p1",
+          "fr": "Embarque imediato no portão três.",
+          "ask": "What is starting? «Embarque imediato no portão três.»",
+          "en": "boarding",
+          "options": [
+            "baggage claim",
+            "ticket refund",
+            "arrival by train"
+          ],
+          "ex": "O embarque será no portão três.",
+          "exEn": "Boarding will be at gate three."
+        },
+        {
+          "id": "travel-transport-vocab.p2",
+          "fr": "O ônibus para outra cidade sai da rodoviária.",
+          "ask": "Where does the intercity coach leave from? «O ônibus para outra cidade sai da rodoviária.»",
+          "en": "the bus terminal",
+          "options": [
+            "the airport",
+            "the train platform",
+            "the taxi rank"
+          ],
+          "ex": "Ficamos na rodoviária até o ônibus sair.",
+          "exEn": "We stayed at the bus terminal until the coach left."
+        },
+        {
+          "id": "travel-transport-vocab.p3",
+          "fr": "Atenção: o trem sai agora da plataforma quatro.",
+          "ask": "What did the notice change? «Atenção: o trem sai agora da plataforma quatro.»",
+          "en": "the departure platform",
+          "options": [
+            "the fare",
+            "the destination city",
+            "the date"
+          ],
+          "ex": "A nova plataforma é a quatro.",
+          "exEn": "The new platform is number four."
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+        "examples": [
+          {
+            "fr": "Estou com febre desde ontem.",
+            "en": "I've had a fever since yesterday.",
+            "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center."
+          },
+          {
+            "fr": "A tosse passou.",
+            "en": "The cough went away.",
+            "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Marquei uma consulta.",
+            "en": "I made an appointment.",
+            "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center."
+          }
+        ],
+        "commonMistake": "A receita in a pharmacy is a prescription. In a kitchen the same word can mean recipe; the setting determines the intended sense."
+      },
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Estou com febre desde ontem.",
+          "en": "I've had a fever since yesterday.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "Estou com febre desde ontem.",
+          "exEn": "I've had a fever since yesterday.",
+          "blank": "febre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "A tosse passou.",
+          "en": "The cough went away.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "A tosse passou.",
+          "exEn": "The cough went away.",
+          "blank": "tosse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "Marquei uma consulta.",
+          "en": "I made an appointment.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "Marquei uma consulta.",
+          "exEn": "I made an appointment.",
+          "blank": "consulta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "A médica escreveu uma receita.",
+          "en": "The doctor wrote a prescription.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "A médica escreveu uma receita.",
+          "exEn": "The doctor wrote a prescription.",
+          "blank": "receita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "Comprei o remédio na farmácia.",
+          "en": "I bought the medicine at the pharmacy.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "Comprei o remédio na farmácia.",
+          "exEn": "I bought the medicine at the pharmacy.",
+          "blank": "farmácia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "O posto de saúde abre cedo.",
+          "en": "The health center opens early.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "O posto de saúde abre cedo.",
+          "exEn": "The health center opens early.",
+          "blank": "posto de saúde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Sinto dor nas costas.",
+          "en": "I feel pain in my back.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "Sinto dor nas costas.",
+          "exEn": "I feel pain in my back.",
+          "blank": "dor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "Minha garganta está seca.",
+          "en": "My throat is dry.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "Minha garganta está seca.",
+          "exEn": "My throat is dry.",
+          "blank": "garganta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "O remédio está na bolsa.",
+          "en": "The medicine is in the bag.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "O remédio está na bolsa.",
+          "exEn": "The medicine is in the bag.",
+          "blank": "remédio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "Preciso descansar hoje.",
+          "en": "I need to rest today.",
+          "note": "Use estou com plus a symptom, such as febre or tosse. At a farmácia you can ask about a medicine. Consulta names an appointment, receita can mean prescription, and posto de saúde is a local public health center.",
+          "ex": "Preciso descansar hoje.",
+          "exEn": "I need to rest today.",
+          "blank": "hoje",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Levei a receita da médica à farmácia.",
+          "ask": "Which meaning of receita fits? «Levei a receita da médica à farmácia.»",
+          "en": "a prescription",
+          "options": [
+            "a cooking recipe",
+            "a sales receipt",
+            "a bus ticket"
+          ],
+          "ex": "A farmácia pediu a receita.",
+          "exEn": "The pharmacy asked for the prescription."
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "Estou com tosse desde terça.",
+          "ask": "What symptom does the speaker report? «Estou com tosse desde terça.»",
+          "en": "a cough",
+          "options": [
+            "a fever",
+            "a headache",
+            "back pain"
+          ],
+          "ex": "Ela falou da tosse na consulta.",
+          "exEn": "She mentioned the cough at the appointment."
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "Marquei uma consulta no posto de saúde.",
+          "ask": "Where was the appointment booked? «Marquei uma consulta no posto de saúde.»",
+          "en": "at the local health center",
+          "options": [
+            "at the market",
+            "at the school office",
+            "at the train station"
+          ],
+          "ex": "Meu filho foi ao posto de saúde.",
+          "exEn": "My son went to the health center."
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+        "examples": [
+          {
+            "fr": "Eu acordo às seis e meia.",
+            "en": "I wake up at half past six.",
+            "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages."
+          },
+          {
+            "fr": "Depois eu me levanto.",
+            "en": "Then I get up.",
+            "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vou escovar os dentes.",
+            "en": "I'm going to brush my teeth.",
+            "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages."
+          }
+        ],
+        "commonMistake": "Acordei às seis gives the moment you woke up. It does not say that you immediately got out of bed or left home."
+      },
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Eu acordo às seis e meia.",
+          "en": "I wake up at half past six.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Eu acordo às seis e meia.",
+          "exEn": "I wake up at half past six.",
+          "blank": "acordo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Depois eu me levanto.",
+          "en": "Then I get up.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Depois eu me levanto.",
+          "exEn": "Then I get up.",
+          "blank": "levanto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Vou escovar os dentes.",
+          "en": "I'm going to brush my teeth.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Vou escovar os dentes.",
+          "exEn": "I'm going to brush my teeth.",
+          "blank": "escovar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Tomo banho antes do café.",
+          "en": "I shower before breakfast.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Tomo banho antes do café.",
+          "exEn": "I shower before breakfast.",
+          "blank": "banho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Preparo meu café da manhã.",
+          "en": "I make my breakfast.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Preparo meu café da manhã.",
+          "exEn": "I make my breakfast.",
+          "blank": "Preparo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Saio de casa às sete.",
+          "en": "I leave home at seven.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Saio de casa às sete.",
+          "exEn": "I leave home at seven.",
+          "blank": "Saio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "Pego o ônibus na esquina.",
+          "en": "I catch the bus on the corner.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Pego o ônibus na esquina.",
+          "exEn": "I catch the bus on the corner.",
+          "blank": "Pego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "Almoço no trabalho.",
+          "en": "I have lunch at work.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Almoço no trabalho.",
+          "exEn": "I have lunch at work.",
+          "blank": "Almoço",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Volto para casa às cinco.",
+          "en": "I return home at five.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Volto para casa às cinco.",
+          "exEn": "I return home at five.",
+          "blank": "Volto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Vou me deitar cedo.",
+          "en": "I'm going to bed early.",
+          "note": "Put a sequence of daily actions around their times: acordar comes before levantar if you wake up before getting out of bed. Escovar os dentes, tomar banho and pegar o ônibus describe distinct stages.",
+          "ex": "Vou me deitar cedo.",
+          "exEn": "I'm going to bed early.",
+          "blank": "deitar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "Acordei às seis e me levantei às sete.",
+          "ask": "Which action came first? «Acordei às seis e me levantei às sete.»",
+          "en": "waking up",
+          "options": [
+            "getting up",
+            "brushing teeth",
+            "leaving home"
+          ],
+          "ex": "Acordei antes de me levantar.",
+          "exEn": "I woke up before getting out of bed."
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "Ao meio-dia, almoço com a Bia.",
+          "ask": "What does the speaker do at noon? «Ao meio-dia, almoço com a Bia.»",
+          "en": "has lunch",
+          "options": [
+            "has breakfast",
+            "goes to bed",
+            "takes a shower"
+          ],
+          "ex": "Almoço com a Bia às segundas.",
+          "exEn": "I have lunch with Bia on Mondays."
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "Antes de sair, preciso escovar os dentes.",
+          "ask": "Which activity involves a toothbrush? «Antes de sair, preciso escovar os dentes.»",
+          "en": "brushing teeth",
+          "options": [
+            "combing hair",
+            "shaving",
+            "washing hands"
+          ],
+          "ex": "Ele escovou os dentes antes da aula.",
+          "exEn": "He brushed his teeth before class."
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+        "examples": [
+          {
+            "fr": "Vamos jogar futebol.",
+            "en": "Let's play soccer.",
+            "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match."
+          },
+          {
+            "fr": "Ela gosta de tocar violão.",
+            "en": "She likes playing guitar.",
+            "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "O treino é na quarta.",
+            "en": "Practice is on Wednesday.",
+            "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match."
+          }
+        ],
+        "commonMistake": "Jogo violão is not the neutral phrase for playing guitar. Use toco violão when describing the instrument."
+      },
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Vamos jogar futebol.",
+          "en": "Let's play soccer.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "Vamos jogar futebol.",
+          "exEn": "Let's play soccer.",
+          "blank": "jogar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Ela gosta de tocar violão.",
+          "en": "She likes playing guitar.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "Ela gosta de tocar violão.",
+          "exEn": "She likes playing guitar.",
+          "blank": "tocar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "O treino é na quarta.",
+          "en": "Practice is on Wednesday.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "O treino é na quarta.",
+          "exEn": "Practice is on Wednesday.",
+          "blank": "treino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "A partida terminou empatada.",
+          "en": "The match ended in a draw.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "A partida terminou empatada.",
+          "exEn": "The match ended in a draw.",
+          "blank": "partida",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Meu time venceu ontem.",
+          "en": "My team won yesterday.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "Meu time venceu ontem.",
+          "exEn": "My team won yesterday.",
+          "blank": "time",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "Eu gosto de nadar no mar.",
+          "en": "I like swimming in the sea.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "Eu gosto de nadar no mar.",
+          "exEn": "I like swimming in the sea.",
+          "blank": "nadar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Ele foi à praia cedo.",
+          "en": "He went to the beach early.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "Ele foi à praia cedo.",
+          "exEn": "He went to the beach early.",
+          "blank": "praia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "As amigas foram ao cinema.",
+          "en": "The friends went to the movies.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "As amigas foram ao cinema.",
+          "exEn": "The friends went to the movies.",
+          "blank": "cinema",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Fiz uma caminhada curta.",
+          "en": "I took a short walk.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "Fiz uma caminhada curta.",
+          "exEn": "I took a short walk.",
+          "blank": "caminhada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "Eles querem dançar hoje.",
+          "en": "They want to dance today.",
+          "note": "Use jogar for many games and sports with a ball, such as jogar futebol. Tocar introduces a musical instrument. A partida is a match, whereas o treino is practice before the match.",
+          "ex": "Eles querem dançar hoje.",
+          "exEn": "They want to dance today.",
+          "blank": "dançar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "A Bia sabe ___ piano.",
+          "ask": "Complete the activity with an instrument. «A Bia sabe ___ piano.»",
+          "en": "tocar",
+          "options": [
+            "jogar",
+            "chutar",
+            "correr"
+          ],
+          "ex": "Ela toca piano em casa.",
+          "exEn": "She plays piano at home."
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "Hoje é treino; a partida é amanhã.",
+          "ask": "Which event is practice? «Hoje é treino; a partida é amanhã.»",
+          "en": "today's session",
+          "options": [
+            "tomorrow's match",
+            "both are matches",
+            "both are performances"
+          ],
+          "ex": "O treino começa às oito.",
+          "exEn": "Practice starts at eight."
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "O jogo terminou empatado.",
+          "ask": "What was the result? «O jogo terminou empatado.»",
+          "en": "a draw",
+          "options": [
+            "a home win",
+            "a visiting win",
+            "a cancelled match"
+          ],
+          "ex": "A partida de domingo também terminou empatada.",
+          "exEn": "Sunday's match also ended in a draw."
         }
       ]
     }

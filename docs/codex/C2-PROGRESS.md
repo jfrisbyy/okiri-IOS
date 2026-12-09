@@ -50,6 +50,7 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 - 96d15f1 Freeze Dutch Foundation, align German pronunciation and extend independent review evidence
 - d51b08e Freeze full Polish, resolve Dutch follow-up and extend Italian accuracy review
 - 7c70e88 Complete Portuguese A1, confirm Indonesian subform policy and publish eight-language evidence
+- 099db45 Extend Portuguese and Indonesian; integrate Turkish, Dutch, and reviewer updates
 
 ## Current structural inventory
 
@@ -58,11 +59,11 @@ Continue the remaining authoring, collect separate accuracy/pedagogy reports for
 | es | 55/55 | 48/48 | 1030 | 309 |
 | de | 55/55 | 47/47 | 1020 | 306 |
 | it | 52/52 | 45/45 | 970 | 291 |
-| pt-BR | 51/51 | 19/49 | 700 | 210 |
+| pt-BR | 51/51 | 29/49 | 800 | 240 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
 | sv | 0/58 | 0/47 | 0 | 0 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
-| tr | 65/65 | 5/47 | 700 | 210 |
-| id | 20/55 | 0/46 | 200 | 60 |
+| tr | 65/65 | 15/47 | 800 | 240 |
+| id | 30/55 | 0/46 | 300 | 90 |
 
 The report and individual review files identify the exact stage reached.

@@ -12881,6 +12881,1846 @@
           "ask": "Who is invited to act? Gidelim mi?"
         }
       ]
+    },
+    {
+      "id": "past-continuous-iyordu",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Put -du and the short person ending after -iyor to describe something that was happening. A second past event can interrupt it. Use the longer form for the background action.",
+        "examples": [
+          {
+            "fr": "Telefon çaldığında kitap okuyordum.",
+            "en": "I was reading when the phone rang.",
+            "note": "Okuyordum gives the background."
+          },
+          {
+            "fr": "Sen geldiğinde çay içiyorduk.",
+            "en": "We were drinking tea when you arrived.",
+            "note": "-k marks we."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dün bu saatte uyuyordun.",
+            "en": "You were sleeping at this time yesterday.",
+            "note": "-n identifies one listener."
+          }
+        ],
+        "commonMistake": "Compare okuyordum, I was reading, with okudum, I read. The choice changes how the past event is presented."
+      },
+      "items": [
+        {
+          "id": "past-continuous-iyordu.1",
+          "fr": "Telefon çaldığında kitap okuyordum.",
+          "en": "I was reading when the phone rang.",
+          "ex": "Telefon çaldığında kitap okuyordum.",
+          "exEn": "I was reading when the phone rang.",
+          "blank": "okuyordum",
+          "note": "Okuyordum gives the background.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.2",
+          "fr": "Sen geldiğinde çay içiyorduk.",
+          "en": "We were drinking tea when you arrived.",
+          "ex": "Sen geldiğinde çay içiyorduk.",
+          "exEn": "We were drinking tea when you arrived.",
+          "blank": "içiyorduk",
+          "note": "-k marks we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.3",
+          "fr": "Dün bu saatte uyuyordun.",
+          "en": "You were sleeping at this time yesterday.",
+          "ex": "Dün bu saatte uyuyordun.",
+          "exEn": "You were sleeping at this time yesterday.",
+          "blank": "uyuyordun",
+          "note": "-n identifies one listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.4",
+          "fr": "Ben çıkarken yağmur yağıyordu.",
+          "en": "It was raining when I went out.",
+          "ex": "Ben çıkarken yağmur yağıyordu.",
+          "exEn": "It was raining when I went out.",
+          "blank": "yağıyordu",
+          "note": "The rain was already in progress.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.5",
+          "fr": "O sırada Ece yemek yapıyordu.",
+          "en": "At that moment Ece was making food.",
+          "ex": "O sırada Ece yemek yapıyordu.",
+          "exEn": "At that moment Ece was making food.",
+          "blank": "yapıyordu",
+          "note": "The action was ongoing.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.6",
+          "fr": "Tren gelince seni bekliyordum.",
+          "en": "I was waiting for you when the train arrived.",
+          "ex": "Tren gelince seni bekliyordum.",
+          "exEn": "I was waiting for you when the train arrived.",
+          "blank": "bekliyordum",
+          "note": "Bekliyordum describes the ongoing action.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.7",
+          "fr": "Eskiden burada çalışıyordum.",
+          "en": "I used to work here.",
+          "ex": "Eskiden burada çalışıyordum.",
+          "exEn": "I used to work here.",
+          "blank": "çalışıyordum",
+          "note": "The same form can describe an earlier routine.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.8",
+          "fr": "Siz ne konuşuyordunuz?",
+          "en": "What were you talking about?",
+          "ex": "Siz ne konuşuyordunuz?",
+          "exEn": "What were you talking about?",
+          "blank": "konuşuyordunuz",
+          "note": "The plural or polite ending follows the past marker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.9",
+          "fr": "Çocuklar dışarıda oynuyordu.",
+          "en": "The children were playing outside.",
+          "ex": "Çocuklar dışarıda oynuyordu.",
+          "exEn": "The children were playing outside.",
+          "blank": "oynuyordu",
+          "note": "Plural human subjects can occur with this singular verb form.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-continuous-iyordu.10",
+          "fr": "Dün akşam eve dönüyorduk.",
+          "en": "We were going home last night.",
+          "ex": "Dün akşam eve dönüyorduk.",
+          "exEn": "We were going home last night.",
+          "blank": "dönüyorduk",
+          "note": "The action was underway.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "past-continuous-iyordu.p1",
+          "fr": "Ben o sırada ___. (yazmak)",
+          "en": "yazıyordum",
+          "options": [
+            "yazıyorum",
+            "yazacağım",
+            "yazıyordun"
+          ],
+          "ex": "Ben o sırada yazıyordum.",
+          "exEn": "I was writing at that moment.",
+          "mode": "recognition",
+          "ask": "Choose the ongoing past for I. Ben o sırada ___. (yazmak)"
+        },
+        {
+          "id": "past-continuous-iyordu.p2",
+          "fr": "Biz yemek ___. (beklemek, ongoing past)",
+          "en": "bekliyorduk",
+          "options": [
+            "bekliyoruz",
+            "bekledim",
+            "bekleyeceğiz"
+          ],
+          "ex": "Biz yemek bekliyorduk.",
+          "exEn": "We were waiting for food.",
+          "mode": "recognition",
+          "ask": "Choose the ongoing past for we. Biz yemek ___. (beklemek, ongoing past)"
+        },
+        {
+          "id": "past-continuous-iyordu.p3",
+          "fr": "Yürüyordun.",
+          "en": "You were walking.",
+          "options": [
+            "You are walking.",
+            "I walked.",
+            "We will walk."
+          ],
+          "ex": "Sen eve yürüyordun.",
+          "exEn": "You were walking home.",
+          "mode": "recognition",
+          "ask": "Which time and person are expressed? Yürüyordun."
+        }
+      ]
+    },
+    {
+      "id": "copula-past-ydi",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Attach -(y)dı and a personal ending to say what someone or something was. A location, noun or adjective can take it. Vardı means there was and yoktu means there was no such thing.",
+        "examples": [
+          {
+            "fr": "Dün evdeydim.",
+            "en": "I was home yesterday.",
+            "note": "Evde ends in a vowel and takes y."
+          },
+          {
+            "fr": "Çocukken hastaydım.",
+            "en": "I was ill as a child.",
+            "note": "Hasta needs linking y."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Odada kimse yoktu.",
+            "en": "There was nobody in the room.",
+            "note": "Yok takes the past form yoktu."
+          }
+        ],
+        "commonMistake": "Check whether there is an action or a state. Evdeydim means I was at home and takes the past ending directly on the location."
+      },
+      "items": [
+        {
+          "id": "copula-past-ydi.1",
+          "fr": "Dün evdeydim.",
+          "en": "I was home yesterday.",
+          "ex": "Dün evdeydim.",
+          "exEn": "I was home yesterday.",
+          "blank": "evdeydim",
+          "note": "Evde ends in a vowel and takes y.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.2",
+          "fr": "Çocukken hastaydım.",
+          "en": "I was ill as a child.",
+          "ex": "Çocukken hastaydım.",
+          "exEn": "I was ill as a child.",
+          "blank": "hastaydım",
+          "note": "Hasta needs linking y.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.3",
+          "fr": "Odada kimse yoktu.",
+          "en": "There was nobody in the room.",
+          "ex": "Odada kimse yoktu.",
+          "exEn": "There was nobody in the room.",
+          "blank": "yoktu",
+          "note": "Yok takes the past form yoktu.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.4",
+          "fr": "Hava çok sıcaktı.",
+          "en": "The weather was very hot.",
+          "ex": "Hava çok sıcaktı.",
+          "exEn": "The weather was very hot.",
+          "blank": "sıcaktı",
+          "note": "The final k gives t.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.5",
+          "fr": "Ece eskiden öğretmendi.",
+          "en": "Ece used to be a teacher.",
+          "ex": "Ece eskiden öğretmendi.",
+          "exEn": "Ece used to be a teacher.",
+          "blank": "öğretmendi",
+          "note": "The noun takes -di.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.6",
+          "fr": "İkimiz de yorgunduk.",
+          "en": "We were both tired.",
+          "ex": "İkimiz de yorgunduk.",
+          "exEn": "We were both tired.",
+          "blank": "yorgunduk",
+          "note": "-k identifies we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.7",
+          "fr": "Ders kolaydı.",
+          "en": "The class was easy.",
+          "ex": "Ders kolaydı.",
+          "exEn": "The class was easy.",
+          "blank": "kolaydı",
+          "note": "The ending attaches to kolay.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.8",
+          "fr": "Masada su vardı.",
+          "en": "There was water on the table.",
+          "ex": "Masada su vardı.",
+          "exEn": "There was water on the table.",
+          "blank": "vardı",
+          "note": "Past of var.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.9",
+          "fr": "Sen o gün buradaydın.",
+          "en": "You were here that day.",
+          "ex": "Sen o gün buradaydın.",
+          "exEn": "You were here that day.",
+          "blank": "buradaydın",
+          "note": "-n identifies one listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "copula-past-ydi.10",
+          "fr": "Dün tatil değildi.",
+          "en": "Yesterday was not a holiday.",
+          "ex": "Dün tatil değildi.",
+          "exEn": "Yesterday was not a holiday.",
+          "blank": "değildi",
+          "note": "The negative değil carries past tense.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "copula-past-ydi.p1",
+          "fr": "Dün ___. (ben, okulda)",
+          "en": "okuldaydım",
+          "options": [
+            "okuldayım",
+            "okuldaydın",
+            "okuldayız"
+          ],
+          "ex": "Dün okuldaydım.",
+          "exEn": "I was at school yesterday.",
+          "mode": "recognition",
+          "ask": "Choose the whole past location form for I. Dün ___. (ben, okulda)"
+        },
+        {
+          "id": "copula-past-ydi.p2",
+          "fr": "Eskiden burada bir park ___.",
+          "en": "vardı",
+          "options": [
+            "gidecek",
+            "gidiyorum",
+            "yazdı"
+          ],
+          "ex": "Eskiden burada bir park vardı.",
+          "exEn": "There used to be a park here.",
+          "mode": "recognition",
+          "ask": "Choose the past existence form. Eskiden burada bir park ___."
+        },
+        {
+          "id": "copula-past-ydi.p3",
+          "fr": "Mutluyduk.",
+          "en": "We were happy.",
+          "options": [
+            "We are happy.",
+            "I am happy.",
+            "You were happy."
+          ],
+          "ex": "O gün mutluyduk.",
+          "exEn": "We were happy that day.",
+          "mode": "recognition",
+          "ask": "Which time and person are expressed? Mutluyduk."
+        }
+      ]
+    },
+    {
+      "id": "reported-past-mis",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -mış, -miş, -muş or -müş when you report something you heard or infer an earlier event from its result. It can also express a fresh realization. Say how you learned the news when context matters.",
+        "examples": [
+          {
+            "fr": "Annem söyledi. Ece gelmiş.",
+            "en": "My mother told me that Ece has arrived.",
+            "note": "The speaker heard the news."
+          },
+          {
+            "fr": "Yerler ıslak. Yağmur yağmış.",
+            "en": "The ground is wet. It looks as though it rained.",
+            "note": "The wet ground is evidence."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saat geç olmuş.",
+            "en": "Oh, it has gotten late.",
+            "note": "The speaker has just noticed."
+          }
+        ],
+        "commonMistake": "Compare Geldi, a direct past report, with Gelmiş, a report based on what you heard or discovered. The second can be reliable information."
+      },
+      "items": [
+        {
+          "id": "reported-past-mis.1",
+          "fr": "Annem söyledi. Ece gelmiş.",
+          "en": "My mother told me that Ece has arrived.",
+          "ex": "Annem söyledi. Ece gelmiş.",
+          "exEn": "My mother told me that Ece has arrived.",
+          "blank": "gelmiş",
+          "note": "The speaker heard the news.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.2",
+          "fr": "Yerler ıslak. Yağmur yağmış.",
+          "en": "The ground is wet. It looks as though it rained.",
+          "ex": "Yerler ıslak. Yağmur yağmış.",
+          "exEn": "The ground is wet. It looks as though it rained.",
+          "blank": "yağmış",
+          "note": "The wet ground is evidence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.3",
+          "fr": "Saat geç olmuş.",
+          "en": "Oh, it has gotten late.",
+          "ex": "Saat geç olmuş.",
+          "exEn": "Oh, it has gotten late.",
+          "blank": "olmuş",
+          "note": "The speaker has just noticed.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.4",
+          "fr": "Komşum söyledi. Ali taşınmış.",
+          "en": "My neighbor says Ali has moved.",
+          "ex": "Komşum söyledi. Ali taşınmış.",
+          "exEn": "My neighbor says Ali has moved.",
+          "blank": "taşınmış",
+          "note": "The news comes from someone else.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.5",
+          "fr": "Anahtarımı evde unutmuşum.",
+          "en": "I have just realized I left my key at home.",
+          "ex": "Anahtarımı evde unutmuşum.",
+          "exEn": "I have just realized I left my key at home.",
+          "blank": "unutmuşum",
+          "note": "-um identifies the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.6",
+          "fr": "Bak, kapı açık kalmış.",
+          "en": "Look, it seems the door was left open.",
+          "ex": "Bak, kapı açık kalmış.",
+          "exEn": "Look, it seems the door was left open.",
+          "blank": "kalmış",
+          "note": "The current result supports an inference.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.7",
+          "fr": "Duyduğuma göre ders bitmiş.",
+          "en": "From what I hear, class has finished.",
+          "ex": "Duyduğuma göre ders bitmiş.",
+          "exEn": "From what I hear, class has finished.",
+          "blank": "bitmiş",
+          "note": "The wording identifies a report.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.8",
+          "fr": "Ece'ye göre otobüs gecikmiş.",
+          "en": "According to Ece, the bus was delayed.",
+          "ex": "Ece'ye göre otobüs gecikmiş.",
+          "exEn": "According to Ece, the bus was delayed.",
+          "blank": "gecikmiş",
+          "note": "The source is named.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.9",
+          "fr": "Biletler tükenmiş.",
+          "en": "It turns out the tickets have sold out.",
+          "ex": "Biletler tükenmiş.",
+          "exEn": "It turns out the tickets have sold out.",
+          "blank": "tükenmiş",
+          "note": "The speaker reports a discovered result.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "reported-past-mis.10",
+          "fr": "Meğer yolu biliyormuş.",
+          "en": "It turns out that person knew the way.",
+          "ex": "Meğer yolu biliyormuş.",
+          "exEn": "It turns out that person knew the way.",
+          "blank": "biliyormuş",
+          "note": "Meğer signals a realization.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "reported-past-mis.p1",
+          "fr": "Çim ıslak. Gece yağmur ___.",
+          "en": "yağmış",
+          "options": [
+            "yağacak",
+            "yağıyorum",
+            "yağalım"
+          ],
+          "ex": "Gece yağmur yağmış.",
+          "exEn": "It seems it rained during the night.",
+          "mode": "recognition",
+          "ask": "Infer a past event from the wet grass. Çim ıslak. Gece yağmur ___."
+        },
+        {
+          "id": "reported-past-mis.p2",
+          "fr": "Ali gelmiş.",
+          "en": "I hear or gather that Ali came.",
+          "options": [
+            "Ali will come.",
+            "Ali should come.",
+            "Ali is coming now."
+          ],
+          "ex": "Ali gelmiş, bana Ece söyledi.",
+          "exEn": "I hear Ali came. Ece told me.",
+          "mode": "recognition",
+          "ask": "Which reading fits the reported past? Ali gelmiş."
+        },
+        {
+          "id": "reported-past-mis.p3",
+          "fr": "Ben çantamı trende ___.",
+          "en": "unutmuşum",
+          "options": [
+            "unutmuşsun",
+            "unutmuşuz",
+            "unutmuşlar"
+          ],
+          "ex": "Ben çantamı trende unutmuşum.",
+          "exEn": "I have just realized I left my bag on the train.",
+          "mode": "recognition",
+          "ask": "Choose the first-person realization. Ben çantamı trende ___."
+        }
+      ]
+    },
+    {
+      "id": "spatial-nouns-ust-alt",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Name the landmark and use a spatial noun such as üst, alt or yan with a possessive ending and a case ending. Masanın altında gives a location. Masanın altına gives a destination.",
+        "examples": [
+          {
+            "fr": "Anahtar masanın üstünde.",
+            "en": "The key is on the table.",
+            "note": "Üstünde describes a location."
+          },
+          {
+            "fr": "Kedi sandalyenin altında.",
+            "en": "The cat is under the chair.",
+            "note": "Altında means underneath."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kutuyu masanın altına koy.",
+            "en": "Put the box under the table.",
+            "note": "Altına describes movement toward that spot."
+          }
+        ],
+        "commonMistake": "Distinguish an object already on the table, masanın üstünde, from placing it onto the table, masanın üstüne."
+      },
+      "items": [
+        {
+          "id": "spatial-nouns-ust-alt.1",
+          "fr": "Anahtar masanın üstünde.",
+          "en": "The key is on the table.",
+          "ex": "Anahtar masanın üstünde.",
+          "exEn": "The key is on the table.",
+          "blank": "üstünde",
+          "note": "Üstünde describes a location.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.2",
+          "fr": "Kedi sandalyenin altında.",
+          "en": "The cat is under the chair.",
+          "ex": "Kedi sandalyenin altında.",
+          "exEn": "The cat is under the chair.",
+          "blank": "altında",
+          "note": "Altında means underneath.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.3",
+          "fr": "Kutuyu masanın altına koy.",
+          "en": "Put the box under the table.",
+          "ex": "Kutuyu masanın altına koy.",
+          "exEn": "Put the box under the table.",
+          "blank": "altına",
+          "note": "Altına describes movement toward that spot.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.4",
+          "fr": "Durak okulun önünde.",
+          "en": "The stop is in front of the school.",
+          "ex": "Durak okulun önünde.",
+          "exEn": "The stop is in front of the school.",
+          "blank": "önünde",
+          "note": "Önünde is in front of.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.5",
+          "fr": "Bahçe evin arkasında.",
+          "en": "The garden is behind the house.",
+          "ex": "Bahçe evin arkasında.",
+          "exEn": "The garden is behind the house.",
+          "blank": "arkasında",
+          "note": "Arkasında locates the garden.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.6",
+          "fr": "Çanta koltuğun yanında.",
+          "en": "The bag is beside the armchair.",
+          "ex": "Çanta koltuğun yanında.",
+          "exEn": "The bag is beside the armchair.",
+          "blank": "yanında",
+          "note": "Yanında means beside.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.7",
+          "fr": "Kalem kutunun içinde.",
+          "en": "The pen is inside the box.",
+          "ex": "Kalem kutunun içinde.",
+          "exEn": "The pen is inside the box.",
+          "blank": "içinde",
+          "note": "İçinde means inside.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.8",
+          "fr": "Banka okulun karşısında.",
+          "en": "The bank is opposite the school.",
+          "ex": "Banka okulun karşısında.",
+          "exEn": "The bank is opposite the school.",
+          "blank": "karşısında",
+          "note": "Karşısında is across from.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.9",
+          "fr": "Top iki evin arasında.",
+          "en": "The ball is between the two houses.",
+          "ex": "Top iki evin arasında.",
+          "exEn": "The ball is between the two houses.",
+          "blank": "arasında",
+          "note": "Arasında gives a position between things.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "spatial-nouns-ust-alt.10",
+          "fr": "Kitabı rafın üstüne bıraktım.",
+          "en": "I left the book on top of the shelf.",
+          "ex": "Kitabı rafın üstüne bıraktım.",
+          "exEn": "I left the book on top of the shelf.",
+          "blank": "üstüne",
+          "note": "Üstüne gives the destination.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "spatial-nouns-ust-alt.p1",
+          "fr": "Kedi nerede? Masanın ___. (under)",
+          "en": "altında",
+          "options": [
+            "altına",
+            "altından",
+            "üstüne"
+          ],
+          "ex": "Kedi masanın altında.",
+          "exEn": "The cat is under the table.",
+          "mode": "recognition",
+          "ask": "Choose the location. Kedi nerede? Masanın ___. (under)"
+        },
+        {
+          "id": "spatial-nouns-ust-alt.p2",
+          "fr": "Anahtarı kutunun ___ koyduk. (into)",
+          "en": "içine",
+          "options": [
+            "içinde",
+            "içinden",
+            "yanından"
+          ],
+          "ex": "Anahtarı kutunun içine koyduk.",
+          "exEn": "We put the key into the box.",
+          "mode": "recognition",
+          "ask": "Choose the destination. Anahtarı kutunun ___ koyduk. (into)"
+        },
+        {
+          "id": "spatial-nouns-ust-alt.p3",
+          "fr": "Okulun karşısında.",
+          "en": "Across from the school.",
+          "options": [
+            "Behind the school.",
+            "Inside the school.",
+            "Under the school."
+          ],
+          "ex": "Kafe okulun karşısında.",
+          "exEn": "The café is across from the school.",
+          "mode": "recognition",
+          "ask": "Where is the café? Okulun karşısında."
+        }
+      ]
+    },
+    {
+      "id": "postpositions-case-governed",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Turkish postpositions come after their noun phrase. Some require a case ending, as in dersten sonra and bana göre. Learn the postposition together with the form it expects.",
+        "examples": [
+          {
+            "fr": "Dersten sonra görüşelim.",
+            "en": "Let's meet after class.",
+            "note": "Sonra follows the ablative dersten."
+          },
+          {
+            "fr": "Yemekten önce ellerini yıka.",
+            "en": "Wash your hands before the meal.",
+            "note": "Önce follows yemekten."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Bana göre bu iyi.",
+            "en": "In my opinion this is good.",
+            "note": "Göre follows the dative bana."
+          }
+        ],
+        "commonMistake": "Use -den before önce or sonra when referring to an event. A pronoun before için takes a form such as benim or senin."
+      },
+      "items": [
+        {
+          "id": "postpositions-case-governed.1",
+          "fr": "Dersten sonra görüşelim.",
+          "en": "Let's meet after class.",
+          "ex": "Dersten sonra görüşelim.",
+          "exEn": "Let's meet after class.",
+          "blank": "Dersten sonra",
+          "note": "Sonra follows the ablative dersten.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.2",
+          "fr": "Yemekten önce ellerini yıka.",
+          "en": "Wash your hands before the meal.",
+          "ex": "Yemekten önce ellerini yıka.",
+          "exEn": "Wash your hands before the meal.",
+          "blank": "Yemekten önce",
+          "note": "Önce follows yemekten.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.3",
+          "fr": "Bana göre bu iyi.",
+          "en": "In my opinion this is good.",
+          "ex": "Bana göre bu iyi.",
+          "exEn": "In my opinion this is good.",
+          "blank": "Bana göre",
+          "note": "Göre follows the dative bana.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.4",
+          "fr": "Senin için geldim.",
+          "en": "I came for you.",
+          "ex": "Senin için geldim.",
+          "exEn": "I came for you.",
+          "blank": "Senin için",
+          "note": "İçin takes senin.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.5",
+          "fr": "Eve kadar yürüdük.",
+          "en": "We walked as far as the house.",
+          "ex": "Eve kadar yürüdük.",
+          "exEn": "We walked as far as the house.",
+          "blank": "Eve kadar",
+          "note": "Kadar follows dative eve for the endpoint.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.6",
+          "fr": "Sabah saatlerinden beri buradayım.",
+          "en": "I have been here since the morning hours.",
+          "ex": "Sabah saatlerinden beri buradayım.",
+          "exEn": "I have been here since the morning hours.",
+          "blank": "Sabah saatlerinden beri",
+          "note": "Beri follows an ablative starting point.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.7",
+          "fr": "Okula doğru gidiyor.",
+          "en": "This person is heading toward the school.",
+          "ex": "Okula doğru gidiyor.",
+          "exEn": "This person is heading toward the school.",
+          "blank": "Okula doğru",
+          "note": "Doğru follows dative okula.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.8",
+          "fr": "Babası gibi konuşuyor.",
+          "en": "This person speaks like their father.",
+          "ex": "Babası gibi konuşuyor.",
+          "exEn": "This person speaks like their father.",
+          "blank": "Babası gibi",
+          "note": "Gibi gives a comparison.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.9",
+          "fr": "Benden başka kimse yok.",
+          "en": "There is nobody besides me.",
+          "ex": "Benden başka kimse yok.",
+          "exEn": "There is nobody besides me.",
+          "blank": "Benden başka",
+          "note": "Başka follows benden.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "postpositions-case-governed.10",
+          "fr": "Çocuklar için kitap aldık.",
+          "en": "We bought books for the children.",
+          "ex": "Çocuklar için kitap aldık.",
+          "exEn": "We bought books for the children.",
+          "blank": "Çocuklar için",
+          "note": "A noun phrase before için can stay bare.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "postpositions-case-governed.p1",
+          "fr": "___ sonra eve gidiyoruz. (ders)",
+          "en": "dersten",
+          "options": [
+            "derse",
+            "dersi",
+            "derste"
+          ],
+          "ex": "Dersten sonra eve gidiyoruz.",
+          "exEn": "We go home after class.",
+          "mode": "recognition",
+          "ask": "Choose the complete form required by sonra. ___ sonra eve gidiyoruz. (ders)"
+        },
+        {
+          "id": "postpositions-case-governed.p2",
+          "fr": "___ göre bu doğru. (ben)",
+          "en": "Bana",
+          "options": [
+            "Beni",
+            "Bende",
+            "Benden"
+          ],
+          "ex": "Bana göre bu doğru.",
+          "exEn": "In my opinion this is correct.",
+          "mode": "recognition",
+          "ask": "Choose the pronoun form before göre. ___ göre bu doğru. (ben)"
+        },
+        {
+          "id": "postpositions-case-governed.p3",
+          "fr": "___ için aldım. (sen)",
+          "en": "Senin",
+          "options": [
+            "Seni",
+            "Sana",
+            "Senden"
+          ],
+          "ex": "Senin için aldım.",
+          "exEn": "I bought it for you.",
+          "mode": "recognition",
+          "ask": "Choose the pronoun form before için. ___ için aldım. (sen)"
+        }
+      ]
+    },
+    {
+      "id": "comparative-superlative",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -dan or -den on the thing you compare against, and daha for more. En marks the highest degree in a group. Kadar can express equality and gibi can describe resemblance.",
+        "examples": [
+          {
+            "fr": "Bu yol ötekinden daha kısa.",
+            "en": "This road is shorter than the other one.",
+            "note": "Daha kısa compares lengths."
+          },
+          {
+            "fr": "Sınıfta en uzun öğrenci Ece.",
+            "en": "Ece is the tallest student in class.",
+            "note": "En chooses the tallest in the group."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Can benim kadar uzun.",
+            "en": "Can is as tall as I am.",
+            "note": "Kadar expresses equality here."
+          }
+        ],
+        "commonMistake": "Daha compares two things and en picks the extreme in a group. Benim kadar uzun means as tall as me."
+      },
+      "items": [
+        {
+          "id": "comparative-superlative.1",
+          "fr": "Bu yol ötekinden daha kısa.",
+          "en": "This road is shorter than the other one.",
+          "ex": "Bu yol ötekinden daha kısa.",
+          "exEn": "This road is shorter than the other one.",
+          "blank": "daha kısa",
+          "note": "Daha kısa compares lengths.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.2",
+          "fr": "Sınıfta en uzun öğrenci Ece.",
+          "en": "Ece is the tallest student in class.",
+          "ex": "Sınıfta en uzun öğrenci Ece.",
+          "exEn": "Ece is the tallest student in class.",
+          "blank": "en uzun",
+          "note": "En chooses the tallest in the group.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.3",
+          "fr": "Can benim kadar uzun.",
+          "en": "Can is as tall as I am.",
+          "ex": "Can benim kadar uzun.",
+          "exEn": "Can is as tall as I am.",
+          "blank": "kadar",
+          "note": "Kadar expresses equality here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.4",
+          "fr": "Bugün dünden daha sıcak.",
+          "en": "Today is warmer than yesterday.",
+          "ex": "Bugün dünden daha sıcak.",
+          "exEn": "Today is warmer than yesterday.",
+          "blank": "daha sıcak",
+          "note": "Dünden is the comparison point.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.5",
+          "fr": "Bu çanta ondan hafif.",
+          "en": "This bag is lighter than that one.",
+          "ex": "Bu çanta ondan hafif.",
+          "exEn": "This bag is lighter than that one.",
+          "blank": "hafif",
+          "note": "The ablative can signal comparison without daha.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.6",
+          "fr": "Ali kuş gibi hafif.",
+          "en": "Ali is as light as a bird.",
+          "ex": "Ali kuş gibi hafif.",
+          "exEn": "Ali is as light as a bird.",
+          "blank": "gibi",
+          "note": "Gibi evokes a resemblance.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.7",
+          "fr": "Bu en iyi fikir.",
+          "en": "This is the best idea.",
+          "ex": "Bu en iyi fikir.",
+          "exEn": "This is the best idea.",
+          "blank": "en iyi",
+          "note": "En iyi is the superlative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.8",
+          "fr": "Çay kahveden ucuz.",
+          "en": "Tea is cheaper than coffee.",
+          "ex": "Çay kahveden ucuz.",
+          "exEn": "Tea is cheaper than coffee.",
+          "blank": "ucuz",
+          "note": "Kahveden supplies the comparison.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.9",
+          "fr": "Köy şehirden daha sessiz.",
+          "en": "The village is quieter than the city.",
+          "ex": "Köy şehirden daha sessiz.",
+          "exEn": "The village is quieter than the city.",
+          "blank": "daha sessiz",
+          "note": "Daha sessiz contrasts places.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "comparative-superlative.10",
+          "fr": "Ben senin kadar hızlı değilim.",
+          "en": "I am not as fast as you.",
+          "ex": "Ben senin kadar hızlı değilim.",
+          "exEn": "I am not as fast as you.",
+          "blank": "kadar",
+          "note": "Negation changes the equality claim.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "comparative-superlative.p1",
+          "fr": "Bu ev ötekinden ___ büyük.",
+          "en": "daha",
+          "options": [
+            "en",
+            "kadar",
+            "gibi"
+          ],
+          "ex": "Bu ev ötekinden daha büyük.",
+          "exEn": "This house is bigger than the other one.",
+          "mode": "recognition",
+          "ask": "Choose the comparative. Bu ev ötekinden ___ büyük."
+        },
+        {
+          "id": "comparative-superlative.p2",
+          "fr": "Üçü arasında ___ ucuzu bu.",
+          "en": "en",
+          "options": [
+            "daha",
+            "kadar",
+            "gibi"
+          ],
+          "ex": "Üçü arasında en ucuzu bu.",
+          "exEn": "Of the three, this is the cheapest.",
+          "mode": "recognition",
+          "ask": "Choose the superlative. Üçü arasında ___ ucuzu bu."
+        },
+        {
+          "id": "comparative-superlative.p3",
+          "fr": "Benim kadar uzun.",
+          "en": "As tall as I am.",
+          "options": [
+            "Taller than everyone.",
+            "Shorter than me.",
+            "Like my house."
+          ],
+          "ex": "Can benim kadar uzun.",
+          "exEn": "Can is as tall as I am.",
+          "mode": "recognition",
+          "ask": "How do the heights compare? Benim kadar uzun."
+        }
+      ]
+    },
+    {
+      "id": "pronoun-case-forms",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Personal pronouns change with their role. Compare beni, the direct object, bana, to me, bende, with me or at my place, and benden, from me. The forms bana and sana change the stem vowel.",
+        "examples": [
+          {
+            "fr": "Beni aradı.",
+            "en": "That person called me.",
+            "note": "Beni is the direct object."
+          },
+          {
+            "fr": "Bana yazdı.",
+            "en": "That person wrote to me.",
+            "note": "Bana marks the recipient."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Anahtar bende.",
+            "en": "I have the key with me.",
+            "note": "Bende locates the key with the speaker."
+          }
+        ],
+        "commonMistake": "Learn bana and sana as whole words. For the third person use forms with n, including onu, ona and ondan."
+      },
+      "items": [
+        {
+          "id": "pronoun-case-forms.1",
+          "fr": "Beni aradı.",
+          "en": "That person called me.",
+          "ex": "Beni aradı.",
+          "exEn": "That person called me.",
+          "blank": "Beni",
+          "note": "Beni is the direct object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.2",
+          "fr": "Bana yazdı.",
+          "en": "That person wrote to me.",
+          "ex": "Bana yazdı.",
+          "exEn": "That person wrote to me.",
+          "blank": "Bana",
+          "note": "Bana marks the recipient.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.3",
+          "fr": "Anahtar bende.",
+          "en": "I have the key with me.",
+          "ex": "Anahtar bende.",
+          "exEn": "I have the key with me.",
+          "blank": "bende",
+          "note": "Bende locates the key with the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.4",
+          "fr": "Bu haber benden gelmedi.",
+          "en": "This news did not come from me.",
+          "ex": "Bu haber benden gelmedi.",
+          "exEn": "This news did not come from me.",
+          "blank": "benden",
+          "note": "Benden gives the source.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.5",
+          "fr": "Seni unutmadık.",
+          "en": "We did not forget you.",
+          "ex": "Seni unutmadık.",
+          "exEn": "We did not forget you.",
+          "blank": "Seni",
+          "note": "Seni is the direct object.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.6",
+          "fr": "Sana bir şey soracağım.",
+          "en": "I am going to ask you something.",
+          "ex": "Sana bir şey soracağım.",
+          "exEn": "I am going to ask you something.",
+          "blank": "Sana",
+          "note": "Sana marks the listener addressed.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.7",
+          "fr": "Onu dışarıda gördüm.",
+          "en": "I saw that person outside.",
+          "ex": "Onu dışarıda gördüm.",
+          "exEn": "I saw that person outside.",
+          "blank": "Onu",
+          "note": "Onu has n before the object ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.8",
+          "fr": "Ona anlattık.",
+          "en": "We told that person about it.",
+          "ex": "Ona anlattık.",
+          "exEn": "We told that person about it.",
+          "blank": "Ona",
+          "note": "Ona marks the recipient.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.9",
+          "fr": "Bu defter benim.",
+          "en": "This notebook is mine.",
+          "ex": "Bu defter benim.",
+          "exEn": "This notebook is mine.",
+          "blank": "benim",
+          "note": "Benim marks possession.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "pronoun-case-forms.10",
+          "fr": "Bizden yardım istediler.",
+          "en": "They asked us for help.",
+          "ex": "Bizden yardım istediler.",
+          "exEn": "They asked us for help.",
+          "blank": "Bizden",
+          "note": "Bizden gives the source of the requested help.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "pronoun-case-forms.p1",
+          "fr": "Bu mektup ___. (to you, familiar)",
+          "en": "sana",
+          "options": [
+            "seni",
+            "sende",
+            "senden"
+          ],
+          "ex": "Bu mektup sana.",
+          "exEn": "This letter is for you.",
+          "mode": "recognition",
+          "ask": "Choose the recipient. Bu mektup ___. (to you, familiar)"
+        },
+        {
+          "id": "pronoun-case-forms.p2",
+          "fr": "Ece ___ bekliyor. (me)",
+          "en": "beni",
+          "options": [
+            "bana",
+            "bende",
+            "benden"
+          ],
+          "ex": "Ece beni bekliyor.",
+          "exEn": "Ece is waiting for me.",
+          "mode": "recognition",
+          "ask": "Choose the direct object. Ece ___ bekliyor. (me)"
+        },
+        {
+          "id": "pronoun-case-forms.p3",
+          "fr": "Para ___. (with me)",
+          "en": "bende",
+          "options": [
+            "beni",
+            "bana",
+            "benden"
+          ],
+          "ex": "Para bende.",
+          "exEn": "I have the money with me.",
+          "mode": "recognition",
+          "ask": "Choose the location form. Para ___. (with me)"
+        }
+      ]
+    },
+    {
+      "id": "case-governing-verbs",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn the case as part of a verb's pattern. Binmek and yardım etmek take a dative complement. Korkmak and hoşlanmak use the ablative. Turkish patterns do not follow English prepositions word for word.",
+        "examples": [
+          {
+            "fr": "Trene bindik.",
+            "en": "We boarded the train.",
+            "note": "Binmek takes a dative vehicle."
+          },
+          {
+            "fr": "Kardeşime yardım ettim.",
+            "en": "I helped my sibling.",
+            "note": "The assisted person takes -e."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Köpeklerden korkuyor.",
+            "en": "This person is afraid of dogs.",
+            "note": "Korkmak takes -den."
+          }
+        ],
+        "commonMistake": "Say otobüse bindim and köpekten korkuyorum. Reusing one ending for both would change or break the pattern."
+      },
+      "items": [
+        {
+          "id": "case-governing-verbs.1",
+          "fr": "Trene bindik.",
+          "en": "We boarded the train.",
+          "ex": "Trene bindik.",
+          "exEn": "We boarded the train.",
+          "blank": "Trene",
+          "note": "Binmek takes a dative vehicle.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.2",
+          "fr": "Kardeşime yardım ettim.",
+          "en": "I helped my sibling.",
+          "ex": "Kardeşime yardım ettim.",
+          "exEn": "I helped my sibling.",
+          "blank": "Kardeşime",
+          "note": "The assisted person takes -e.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.3",
+          "fr": "Köpeklerden korkuyor.",
+          "en": "This person is afraid of dogs.",
+          "ex": "Köpeklerden korkuyor.",
+          "exEn": "This person is afraid of dogs.",
+          "blank": "Köpeklerden",
+          "note": "Korkmak takes -den.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.4",
+          "fr": "Müzikten hoşlanıyorum.",
+          "en": "I enjoy music.",
+          "ex": "Müzikten hoşlanıyorum.",
+          "exEn": "I enjoy music.",
+          "blank": "Müzikten",
+          "note": "Hoşlanmak takes the ablative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.5",
+          "fr": "Sana inanıyorum.",
+          "en": "I believe you.",
+          "ex": "Sana inanıyorum.",
+          "exEn": "I believe you.",
+          "blank": "Sana",
+          "note": "İnanmak takes the dative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.6",
+          "fr": "Derse başladık.",
+          "en": "We started class.",
+          "ex": "Derse başladık.",
+          "exEn": "We started class.",
+          "blank": "Derse",
+          "note": "Başlamak takes a dative complement.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.7",
+          "fr": "Gürültüden nefret ederim.",
+          "en": "I hate noise.",
+          "ex": "Gürültüden nefret ederim.",
+          "exEn": "I hate noise.",
+          "blank": "Gürültüden",
+          "note": "Nefret etmek takes the ablative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.8",
+          "fr": "Uçağa bindiler.",
+          "en": "They boarded the plane.",
+          "ex": "Uçağa bindiler.",
+          "exEn": "They boarded the plane.",
+          "blank": "Uçağa",
+          "note": "Uçak becomes uçağa in the dative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.9",
+          "fr": "Bu işe alıştım.",
+          "en": "I got used to this job.",
+          "ex": "Bu işe alıştım.",
+          "exEn": "I got used to this job.",
+          "blank": "Bu işe",
+          "note": "Alışmak takes the dative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "case-governing-verbs.10",
+          "fr": "Sudan korkmuyor.",
+          "en": "This person is not afraid of water.",
+          "ex": "Sudan korkmuyor.",
+          "exEn": "This person is not afraid of water.",
+          "blank": "Sudan",
+          "note": "Sudan follows the pattern for korkmak.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "case-governing-verbs.p1",
+          "fr": "Ali ___ bindi. (otobüs)",
+          "en": "otobüse",
+          "options": [
+            "otobüsü",
+            "otobüste",
+            "otobüsten"
+          ],
+          "ex": "Ali otobüse bindi.",
+          "exEn": "Ali got on the bus.",
+          "mode": "recognition",
+          "ask": "Choose the case for boarding. Ali ___ bindi. (otobüs)"
+        },
+        {
+          "id": "case-governing-verbs.p2",
+          "fr": "Ece ___ hoşlanıyor. (dans)",
+          "en": "danstan",
+          "options": [
+            "dansa",
+            "dansı",
+            "dansta"
+          ],
+          "ex": "Ece danstan hoşlanıyor.",
+          "exEn": "Ece enjoys dancing.",
+          "mode": "recognition",
+          "ask": "Choose the complement of hoşlanmak. Ece ___ hoşlanıyor. (dans)"
+        },
+        {
+          "id": "case-governing-verbs.p3",
+          "fr": "Ben ___ inanıyorum. (o)",
+          "en": "ona",
+          "options": [
+            "onu",
+            "onda",
+            "ondan"
+          ],
+          "ex": "Ben ona inanıyorum.",
+          "exEn": "I believe that person.",
+          "mode": "recognition",
+          "ask": "Choose the form used with inanmak. Ben ___ inanıyorum. (o)"
+        }
+      ]
+    },
+    {
+      "id": "personal-verbal-noun-ma",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -ma or -me and a possessive ending to name an action together with the person doing it. Gelmem can mean my coming in a phrase such as gelmem lazım. The whole phrase can also take a case ending.",
+        "examples": [
+          {
+            "fr": "Erken kalkmam gerek.",
+            "en": "I need to get up early.",
+            "note": "-m marks the speaker as the one getting up."
+          },
+          {
+            "fr": "Gelmen beni sevindirdi.",
+            "en": "Your coming made me happy.",
+            "note": "-n identifies the listener."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Gitmesi iyi oldu.",
+            "en": "It was good that this person went.",
+            "note": "-si identifies a third-person actor."
+          }
+        ],
+        "commonMistake": "The same spelling can have another job. Gelmem means I don't come when it finishes an ordinary habit statement. In gelmem lazım it names the action I need to do."
+      },
+      "items": [
+        {
+          "id": "personal-verbal-noun-ma.1",
+          "fr": "Erken kalkmam gerek.",
+          "en": "I need to get up early.",
+          "ex": "Erken kalkmam gerek.",
+          "exEn": "I need to get up early.",
+          "blank": "kalkmam",
+          "note": "-m marks the speaker as the one getting up.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.2",
+          "fr": "Gelmen beni sevindirdi.",
+          "en": "Your coming made me happy.",
+          "ex": "Gelmen beni sevindirdi.",
+          "exEn": "Your coming made me happy.",
+          "blank": "Gelmen",
+          "note": "-n identifies the listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.3",
+          "fr": "Gitmesi iyi oldu.",
+          "en": "It was good that this person went.",
+          "ex": "Gitmesi iyi oldu.",
+          "exEn": "It was good that this person went.",
+          "blank": "Gitmesi",
+          "note": "-si identifies a third-person actor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.4",
+          "fr": "Beklememiz gerekiyor.",
+          "en": "We need to wait.",
+          "ex": "Beklememiz gerekiyor.",
+          "exEn": "We need to wait.",
+          "blank": "Beklememiz",
+          "note": "-miz identifies we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.5",
+          "fr": "Gelmenizi istiyoruz.",
+          "en": "We want you to come.",
+          "ex": "Gelmenizi istiyoruz.",
+          "exEn": "We want you to come.",
+          "blank": "Gelmenizi",
+          "note": "The possessed action takes the object ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.6",
+          "fr": "Ece'nin gülmesi güzeldi.",
+          "en": "It was lovely to see Ece laugh.",
+          "ex": "Ece'nin gülmesi güzeldi.",
+          "exEn": "It was lovely to see Ece laugh.",
+          "blank": "gülmesi",
+          "note": "Ece is the actor of the nominalized action.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.7",
+          "fr": "Bunu bilmen önemli.",
+          "en": "It is important for you to know this.",
+          "ex": "Bunu bilmen önemli.",
+          "exEn": "It is important for you to know this.",
+          "blank": "bilmen",
+          "note": "-n marks the listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.8",
+          "fr": "Onların gelmeleri uzun sürdü.",
+          "en": "It took them a long time to get here.",
+          "ex": "Onların gelmeleri uzun sürdü.",
+          "exEn": "It took them a long time to get here.",
+          "blank": "gelmeleri",
+          "note": "Onların identifies the actors.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.9",
+          "fr": "Dinlenmem iyi olacak.",
+          "en": "It will be good for me to rest.",
+          "ex": "Dinlenmem iyi olacak.",
+          "exEn": "It will be good for me to rest.",
+          "blank": "Dinlenmem",
+          "note": "-m identifies the person resting.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-verbal-noun-ma.10",
+          "fr": "Burada kalman daha iyi.",
+          "en": "It is better for you to stay here.",
+          "ex": "Burada kalman daha iyi.",
+          "exEn": "It is better for you to stay here.",
+          "blank": "kalman",
+          "note": "Kalman means your staying.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "personal-verbal-noun-ma.p1",
+          "fr": "Benim erken ___ gerek. (gelmek)",
+          "en": "gelmem",
+          "options": [
+            "gelmen",
+            "gelmesi",
+            "gelmemiz"
+          ],
+          "ex": "Benim erken gelmem gerek.",
+          "exEn": "I need to come early.",
+          "mode": "recognition",
+          "ask": "Choose the action marked for me. Benim erken ___ gerek. (gelmek)"
+        },
+        {
+          "id": "personal-verbal-noun-ma.p2",
+          "fr": "Senin ___ önemli. (okumak)",
+          "en": "okuman",
+          "options": [
+            "okumam",
+            "okuması",
+            "okumamız"
+          ],
+          "ex": "Senin okuman önemli.",
+          "exEn": "Your reading is important.",
+          "mode": "recognition",
+          "ask": "Choose the form agreeing with senin. Senin ___ önemli. (okumak)"
+        },
+        {
+          "id": "personal-verbal-noun-ma.p3",
+          "fr": "Bizim ___ lazım. (çıkmak)",
+          "en": "çıkmamız",
+          "options": [
+            "çıkmam",
+            "çıkman",
+            "çıkması"
+          ],
+          "ex": "Bizim çıkmamız lazım.",
+          "exEn": "We need to leave.",
+          "mode": "recognition",
+          "ask": "Choose the form for our leaving. Bizim ___ lazım. (çıkmak)"
+        }
+      ]
+    },
+    {
+      "id": "purpose-mak-icin",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -mak için or -mek için for the purpose of your own action. When someone else is to perform the intended action, use -ma/-me and a possessive ending, as in senin görmen için.",
+        "examples": [
+          {
+            "fr": "Seni görmek için geldim.",
+            "en": "I came to see you.",
+            "note": "I do both actions."
+          },
+          {
+            "fr": "Türkçe öğrenmek için çalışıyorum.",
+            "en": "I study in order to learn Turkish.",
+            "note": "The speaker is the learner."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Senin görmen için getirdim.",
+            "en": "I brought it for you to see.",
+            "note": "The listener will see it."
+          }
+        ],
+        "commonMistake": "Compare Görmek için geldim, I came to see, with Görmen için getirdim, I brought it for you to see. The person doing the seeing differs."
+      },
+      "items": [
+        {
+          "id": "purpose-mak-icin.1",
+          "fr": "Seni görmek için geldim.",
+          "en": "I came to see you.",
+          "ex": "Seni görmek için geldim.",
+          "exEn": "I came to see you.",
+          "blank": "görmek için",
+          "note": "I do both actions.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.2",
+          "fr": "Türkçe öğrenmek için çalışıyorum.",
+          "en": "I study in order to learn Turkish.",
+          "ex": "Türkçe öğrenmek için çalışıyorum.",
+          "exEn": "I study in order to learn Turkish.",
+          "blank": "öğrenmek için",
+          "note": "The speaker is the learner.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.3",
+          "fr": "Senin görmen için getirdim.",
+          "en": "I brought it for you to see.",
+          "ex": "Senin görmen için getirdim.",
+          "exEn": "I brought it for you to see.",
+          "blank": "görmen için",
+          "note": "The listener will see it.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.4",
+          "fr": "Ekmek almak için çıktım.",
+          "en": "I went out to buy bread.",
+          "ex": "Ekmek almak için çıktım.",
+          "exEn": "I went out to buy bread.",
+          "blank": "almak için",
+          "note": "The buyer is the person going out.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.5",
+          "fr": "Dinlenmek için durduk.",
+          "en": "We stopped to rest.",
+          "ex": "Dinlenmek için durduk.",
+          "exEn": "We stopped to rest.",
+          "blank": "Dinlenmek için",
+          "note": "We do both actions.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.6",
+          "fr": "Çocuklar uyusun diye sessiz olduk.",
+          "en": "We were quiet so the children could sleep.",
+          "ex": "Çocuklar uyusun diye sessiz olduk.",
+          "exEn": "We were quiet so the children could sleep.",
+          "blank": "uyusun",
+          "note": "Diye provides another way to name a different actor's purpose.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.7",
+          "fr": "Onun okuması için kitap aldık.",
+          "en": "We bought a book for that person to read.",
+          "ex": "Onun okuması için kitap aldık.",
+          "exEn": "We bought a book for that person to read.",
+          "blank": "okuması için",
+          "note": "-sı marks a third-person reader.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.8",
+          "fr": "Sınavı geçmek için çalıştı.",
+          "en": "This person studied to pass the exam.",
+          "ex": "Sınavı geçmek için çalıştı.",
+          "exEn": "This person studied to pass the exam.",
+          "blank": "geçmek için",
+          "note": "The same person studies and hopes to pass.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.9",
+          "fr": "Senin yetişmen için bekledik.",
+          "en": "We waited so you could catch up.",
+          "ex": "Senin yetişmen için bekledik.",
+          "exEn": "We waited so you could catch up.",
+          "blank": "yetişmen için",
+          "note": "-n marks the listener's action.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "purpose-mak-icin.10",
+          "fr": "Konuşmak için zaman ayırdık.",
+          "en": "We set aside time to talk.",
+          "ex": "Konuşmak için zaman ayırdık.",
+          "exEn": "We set aside time to talk.",
+          "blank": "Konuşmak için",
+          "note": "The speakers do the talking.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "purpose-mak-icin.p1",
+          "fr": "Ben su ___ için çıktım.",
+          "en": "almak",
+          "options": [
+            "alman",
+            "alması",
+            "almanız"
+          ],
+          "ex": "Ben su almak için çıktım.",
+          "exEn": "I went out to get water.",
+          "mode": "recognition",
+          "ask": "The speaker performs both actions. Choose the verb. Ben su ___ için çıktım."
+        },
+        {
+          "id": "purpose-mak-icin.p2",
+          "fr": "Senin ___ için kapıyı açtım. (girmek)",
+          "en": "girmen",
+          "options": [
+            "girmem",
+            "girmesi",
+            "girmemiz"
+          ],
+          "ex": "Senin girmen için kapıyı açtım.",
+          "exEn": "I opened the door so you could come in.",
+          "mode": "recognition",
+          "ask": "Who will enter? Choose the form for you. Senin ___ için kapıyı açtım. (girmek)"
+        },
+        {
+          "id": "purpose-mak-icin.p3",
+          "fr": "Onun gelmesi için aradım.",
+          "en": "I called so that person would come.",
+          "options": [
+            "I came to call myself.",
+            "I left before they called.",
+            "I am coming now."
+          ],
+          "ex": "Onun gelmesi için aradım.",
+          "exEn": "I called so that person would come.",
+          "mode": "recognition",
+          "ask": "Which person is intended to come? Onun gelmesi için aradım."
+        }
+      ]
     }
   ]
 }

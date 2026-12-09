@@ -3681,6 +3681,1846 @@
           "mode": "recognition"
         }
       ]
+    },
+    {
+      "id": "adjective-predicates",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "An adjective can describe the subject directly. Sangat comes before it and sekali after it. Agak means somewhat, kurang can mean insufficiently, and conversational banget commonly follows the adjective.",
+        "commonMistake": "Say sangat panas or panas sekali. The basic adjective does not change to agree with the thing described.",
+        "examples": [
+          {
+            "fr": "Air ini dingin.",
+            "en": "This water is cold.",
+            "note": "The adjective follows the subject directly."
+          },
+          {
+            "fr": "Kamarnya sangat bersih.",
+            "en": "The room is very clean.",
+            "note": "Sangat comes before bersih."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Baju itu mahal sekali.",
+            "en": "That shirt is very expensive.",
+            "note": "Sekali follows mahal."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "adjective-predicates.1",
+          "fr": "Air ini dingin.",
+          "en": "This water is cold.",
+          "note": "The adjective follows the subject directly.",
+          "ex": "Air ini dingin.",
+          "exEn": "This water is cold.",
+          "blank": "dingin",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.2",
+          "fr": "Kamarnya sangat bersih.",
+          "en": "The room is very clean.",
+          "note": "Sangat comes before bersih.",
+          "ex": "Kamarnya sangat bersih.",
+          "exEn": "The room is very clean.",
+          "blank": "sangat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.3",
+          "fr": "Baju itu mahal sekali.",
+          "en": "That shirt is very expensive.",
+          "note": "Sekali follows mahal.",
+          "ex": "Baju itu mahal sekali.",
+          "exEn": "That shirt is very expensive.",
+          "blank": "sekali",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.4",
+          "fr": "Sup saya agak asin.",
+          "en": "My soup is somewhat salty.",
+          "note": "Agak reduces the intensity.",
+          "ex": "Sup saya agak asin.",
+          "exEn": "My soup is somewhat salty.",
+          "blank": "agak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.5",
+          "fr": "Kopi ini kurang manis.",
+          "en": "This coffee isn't sweet enough.",
+          "note": "The speaker wants more sweetness.",
+          "ex": "Kopi ini kurang manis.",
+          "exEn": "This coffee isn't sweet enough.",
+          "blank": "kurang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.6",
+          "fr": "Film tadi seru banget.",
+          "en": "That film was really exciting.",
+          "note": "Banget is casual and follows seru.",
+          "ex": "Film tadi seru banget.",
+          "exEn": "That film was really exciting.",
+          "blank": "banget",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.7",
+          "fr": "Kedua pintu itu lebar.",
+          "en": "Both doors are wide.",
+          "note": "The adjective stays unchanged.",
+          "ex": "Kedua pintu itu lebar.",
+          "exEn": "Both doors are wide.",
+          "blank": "lebar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.8",
+          "fr": "Tas kecil ini ringan.",
+          "en": "This small bag is light.",
+          "note": "Ringan is the description.",
+          "ex": "Tas kecil ini ringan.",
+          "exEn": "This small bag is light.",
+          "blank": "ringan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.9",
+          "fr": "Jalan ini sangat panjang.",
+          "en": "This road is very long.",
+          "note": "Sangat means “very” here.",
+          "ex": "Jalan ini sangat panjang.",
+          "exEn": "This road is very long.",
+          "blank": "sangat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-predicates.10",
+          "fr": "Kamar belakang gelap sekali.",
+          "en": "The back room is very dark.",
+          "note": "Sekali means “very” here.",
+          "ex": "Kamar belakang gelap sekali.",
+          "exEn": "The back room is very dark.",
+          "blank": "sekali",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjective-predicates.p1",
+          "fr": "Pilih jawaban.",
+          "en": "sangat bersih",
+          "ask": "Choose the ordinary order with sangat when saying very clean.",
+          "ex": "Meja itu sangat bersih.",
+          "exEn": "That table is very clean.",
+          "options": [
+            "bersih sangatnya",
+            "bersih terlalu sangat",
+            "sekali sangat"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "adjective-predicates.p2",
+          "fr": "Sup saya ___ asin.",
+          "en": "agak",
+          "ask": "Complete the Indonesian for “My soup is somewhat salty.”: Sup saya ___ asin.",
+          "ex": "Sup saya agak asin.",
+          "exEn": "My soup is somewhat salty.",
+          "options": [
+            "paling",
+            "tidak pernah",
+            "sama sekali tidak"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "adjective-predicates.p3",
+          "fr": "Kopi ini kurang manis.",
+          "en": "This coffee isn't sweet enough.",
+          "ask": "What does this Indonesian sentence mean? “Kopi ini kurang manis.”",
+          "ex": "Kopi ini kurang manis.",
+          "exEn": "This coffee isn't sweet enough.",
+          "options": [
+            "The coffee is far too sweet.",
+            "The coffee has no taste at all.",
+            "The coffee is cold."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "yang-the-one",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use yang with a description to pick out one member of a group. Once the shopkeeper knows the thing you mean, yang merah can mean the red one. Add ini or itu to point out a particular choice.",
+        "commonMistake": "Which one takes yang mana. Yang merah asks for the red one, while merah on its own just names a colour.",
+        "examples": [
+          {
+            "fr": "Saya cari yang kecil.",
+            "en": "I'm looking for the small one.",
+            "note": "The item itself is already understood."
+          },
+          {
+            "fr": "Tolong berikan yang biru.",
+            "en": "Please give me the blue one.",
+            "note": "Yang turns the description into a choice."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Yang mana untuk saya?",
+            "en": "Which one is for me?",
+            "note": "Mana asks the listener to identify the choice."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "yang-the-one.1",
+          "fr": "Saya cari yang kecil.",
+          "en": "I'm looking for the small one.",
+          "note": "The item itself is already understood.",
+          "ex": "Saya cari yang kecil.",
+          "exEn": "I'm looking for the small one.",
+          "blank": "yang kecil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.2",
+          "fr": "Tolong berikan yang biru.",
+          "en": "Please give me the blue one.",
+          "note": "Yang turns the description into a choice.",
+          "ex": "Tolong berikan yang biru.",
+          "exEn": "Please give me the blue one.",
+          "blank": "yang biru",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.3",
+          "fr": "Yang mana untuk saya?",
+          "en": "Which one is for me?",
+          "note": "Mana asks the listener to identify the choice.",
+          "ex": "Yang mana untuk saya?",
+          "exEn": "Which one is for me?",
+          "blank": "Yang mana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.4",
+          "fr": "Aku mau yang ini saja.",
+          "en": "I'll just have this one.",
+          "note": "Ini singles out the near choice.",
+          "ex": "Aku mau yang ini saja.",
+          "exEn": "I'll just have this one.",
+          "blank": "yang ini",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.5",
+          "fr": "Kami beli yang murah.",
+          "en": "We buy the inexpensive one.",
+          "note": "Murah describes the chosen item.",
+          "ex": "Kami beli yang murah.",
+          "exEn": "We buy the inexpensive one.",
+          "blank": "yang murah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.6",
+          "fr": "Ada yang lebih besar?",
+          "en": "Is there a bigger one?",
+          "note": "The comparison follows yang.",
+          "ex": "Ada yang lebih besar?",
+          "exEn": "Is there a bigger one?",
+          "blank": "yang lebih besar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.7",
+          "fr": "Pilih yang baru, ya.",
+          "en": "Choose the new one, okay?",
+          "note": "Yang baru means “the new one” here.",
+          "ex": "Pilih yang baru, ya.",
+          "exEn": "Choose the new one, okay?",
+          "blank": "yang baru",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.8",
+          "fr": "Pak, yang pedas yang mana?",
+          "en": "Sir, which one is spicy?",
+          "note": "Two separate yang phrases are doing different jobs.",
+          "ex": "Pak, yang pedas yang mana?",
+          "exEn": "Sir, which one is spicy?",
+          "blank": "yang pedas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.9",
+          "fr": "Saya suka yang putih itu.",
+          "en": "I like that white one.",
+          "note": "Itu points to the particular one.",
+          "ex": "Saya suka yang putih itu.",
+          "exEn": "I like that white one.",
+          "blank": "yang putih",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yang-the-one.10",
+          "fr": "Buat saya, yang panas saja.",
+          "en": "For me, just the hot one.",
+          "note": "The food or drink is already clear.",
+          "ex": "Buat saya, yang panas saja.",
+          "exEn": "For me, just the hot one.",
+          "blank": "yang panas",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "yang-the-one.p1",
+          "fr": "Pilih jawaban.",
+          "en": "Yang hitam, tolong.",
+          "ask": "Two bags are on the counter. Ask for the black one.",
+          "ex": "Saya pilih yang hitam.",
+          "exEn": "I choose the black one.",
+          "options": [
+            "Hitam saya siapa?",
+            "Ada di mana?",
+            "Berapa tas?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "yang-the-one.p2",
+          "fr": "Yang mana untuk saya?",
+          "en": "Which one is for me?",
+          "ask": "What does this Indonesian sentence mean? “Yang mana untuk saya?”",
+          "ex": "Yang mana untuk saya?",
+          "exEn": "Which one is for me?",
+          "options": [
+            "Which item belongs to her?",
+            "This is only for him.",
+            "Why did you bring that?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "yang-the-one.p3",
+          "fr": "Kami beli ___.",
+          "en": "yang murah",
+          "ask": "Complete the Indonesian for “We buy the inexpensive one.”: Kami beli ___.",
+          "ex": "Kami beli yang murah.",
+          "exEn": "We buy the inexpensive one.",
+          "options": [
+            "yang mahal",
+            "yang jauh",
+            "yang dingin"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Listen for the everyday noun that carries the message. Orang names a person, barang a thing or someone's belongings, and uang money. Use the words for things you actually need, such as a phone, a key or a ticket.",
+        "commonMistake": "Surat refers to a letter, and pesan can mean a message. The surrounding verb and situation help identify the thing.",
+        "examples": [
+          {
+            "fr": "Ada orang di depan pintu.",
+            "en": "There's someone in front of the door.",
+            "note": "Orang can mean a person without naming them."
+          },
+          {
+            "fr": "Mana barang saya?",
+            "en": "Where are my things?",
+            "note": "Barang can refer to belongings."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saya simpan uang di tas.",
+            "en": "I keep money in my bag.",
+            "note": "Uang names money."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "Ada orang di depan pintu.",
+          "en": "There's someone in front of the door.",
+          "note": "Orang can mean a person without naming them.",
+          "ex": "Ada orang di depan pintu.",
+          "exEn": "There's someone in front of the door.",
+          "blank": "orang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "Mana barang saya?",
+          "en": "Where are my things?",
+          "note": "Barang can refer to belongings.",
+          "ex": "Mana barang saya?",
+          "exEn": "Where are my things?",
+          "blank": "barang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "Saya simpan uang di tas.",
+          "en": "I keep money in my bag.",
+          "note": "Uang names money.",
+          "ex": "Saya simpan uang di tas.",
+          "exEn": "I keep money in my bag.",
+          "blank": "uang",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "Dia kehilangan kunci rumah.",
+          "en": "She lost her house key.",
+          "note": "Kunci means “key” here.",
+          "ex": "Dia kehilangan kunci rumah.",
+          "exEn": "She lost her house key.",
+          "blank": "kunci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "Tolong bawa telepon saya.",
+          "en": "Please bring my phone.",
+          "note": "Telepon means “phone” here.",
+          "ex": "Tolong bawa telepon saya.",
+          "exEn": "Please bring my phone.",
+          "blank": "telepon",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "Saya dapat pesan dari Rini.",
+          "en": "I got a message from Rini.",
+          "note": "Pesan means “message” here.",
+          "ex": "Saya dapat pesan dari Rini.",
+          "exEn": "I got a message from Rini.",
+          "blank": "pesan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "Ada surat untuk Bapak.",
+          "en": "There's a letter for you, sir.",
+          "note": "Surat means “letter” here.",
+          "ex": "Ada surat untuk Bapak.",
+          "exEn": "There's a letter for you, sir.",
+          "blank": "surat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "Tiket ini berlaku hari ini.",
+          "en": "This ticket is valid today.",
+          "note": "Tiket means “ticket” here.",
+          "ex": "Tiket ini berlaku hari ini.",
+          "exEn": "This ticket is valid today.",
+          "blank": "Tiket",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "Saya perlu air untuk minum.",
+          "en": "I need some water to drink.",
+          "note": "Air means “water” here.",
+          "ex": "Saya perlu air untuk minum.",
+          "exEn": "I need some water to drink.",
+          "blank": "air",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "Buku itu untuk anak saya.",
+          "en": "That book is for my child.",
+          "note": "Buku means “book” here.",
+          "ex": "Buku itu untuk anak saya.",
+          "exEn": "That book is for my child.",
+          "blank": "Buku",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "fr": "Dia kehilangan ___ rumah.",
+          "en": "kunci",
+          "ask": "Complete the Indonesian for “She lost her house key.”: Dia kehilangan ___ rumah.",
+          "ex": "Dia kehilangan kunci rumah.",
+          "exEn": "She lost her house key.",
+          "options": [
+            "uang",
+            "surat",
+            "air"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "fr": "Saya dapat pesan dari Rini.",
+          "en": "I got a message from Rini.",
+          "ask": "What does this Indonesian sentence mean? “Saya dapat pesan dari Rini.”",
+          "ex": "Saya dapat pesan dari Rini.",
+          "exEn": "I got a message from Rini.",
+          "options": [
+            "I sent Rini money.",
+            "I called Rini yesterday.",
+            "Rini left a book for me."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "fr": "Saya perlu ___ untuk minum.",
+          "en": "air",
+          "ask": "Complete the Indonesian for “I need some water to drink.”: Saya perlu ___ untuk minum.",
+          "ex": "Saya perlu air untuk minum.",
+          "exEn": "I need some water to drink.",
+          "options": [
+            "api",
+            "meja",
+            "tas"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Build numbers from tens, hundreds and thousands. In Indonesian price writing a dot can divide groups of three digits. Setengah plus the coming hour gives the halfway point before it. Jam or the more formal pukul can introduce the hour.",
+        "commonMistake": "Setengah delapan is 7:30. The hour mentioned is the one that comes next.",
+        "examples": [
+          {
+            "fr": "Rotinya seribu rupiah.",
+            "en": "The bread costs one thousand rupiah.",
+            "note": "Seribu is one thousand."
+          },
+          {
+            "fr": "Totalnya dua belas ribu rupiah.",
+            "en": "The total is twelve thousand rupiah.",
+            "note": "Belas builds the teens."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ini nomor dua puluh.",
+            "en": "This is number twenty.",
+            "note": "Puluh builds a multiple of ten."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "Rotinya seribu rupiah.",
+          "en": "The bread costs one thousand rupiah.",
+          "note": "Seribu is one thousand.",
+          "ex": "Rotinya seribu rupiah.",
+          "exEn": "The bread costs one thousand rupiah.",
+          "blank": "seribu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "Totalnya dua belas ribu rupiah.",
+          "en": "The total is twelve thousand rupiah.",
+          "note": "Belas builds the teens.",
+          "ex": "Totalnya dua belas ribu rupiah.",
+          "exEn": "The total is twelve thousand rupiah.",
+          "blank": "dua belas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "Ini nomor dua puluh.",
+          "en": "This is number twenty.",
+          "note": "Puluh builds a multiple of ten.",
+          "ex": "Ini nomor dua puluh.",
+          "exEn": "This is number twenty.",
+          "blank": "dua puluh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "Ada seratus kursi di aula.",
+          "en": "There are a hundred chairs in the hall.",
+          "note": "Se- supplies one.",
+          "ex": "Ada seratus kursi di aula.",
+          "exEn": "There are a hundred chairs in the hall.",
+          "blank": "seratus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "Harga sepeda itu satu juta rupiah.",
+          "en": "That bicycle costs one million rupiah.",
+          "note": "Juta means million.",
+          "ex": "Harga sepeda itu satu juta rupiah.",
+          "exEn": "That bicycle costs one million rupiah.",
+          "blank": "satu juta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "Kami datang pukul setengah delapan.",
+          "en": "We arrive at half past seven.",
+          "note": "The next full hour is eight.",
+          "ex": "Kami datang pukul setengah delapan.",
+          "exEn": "We arrive at half past seven.",
+          "blank": "setengah delapan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "Pertemuan mulai jam sembilan.",
+          "en": "The meeting starts at nine.",
+          "note": "Jam introduces a clock time.",
+          "ex": "Pertemuan mulai jam sembilan.",
+          "exEn": "The meeting starts at nine.",
+          "blank": "sembilan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "Di label tertulis Rp15.000.",
+          "en": "The label says fifteen thousand rupiah.",
+          "note": "The dot groups thousands.",
+          "ex": "Di label tertulis Rp15.000.",
+          "exEn": "The label says fifteen thousand rupiah.",
+          "blank": "Rp15.000",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "Nomor rumahnya tujuh belas.",
+          "en": "Her house number is seventeen.",
+          "note": "The units come before belas.",
+          "ex": "Nomor rumahnya tujuh belas.",
+          "exEn": "Her house number is seventeen.",
+          "blank": "tujuh belas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "Kereta berangkat pukul setengah tiga.",
+          "en": "The train leaves at half past two.",
+          "note": "Think halfway to three.",
+          "ex": "Kereta berangkat pukul setengah tiga.",
+          "exEn": "The train leaves at half past two.",
+          "blank": "setengah tiga",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "fr": "Pilih jawaban.",
+          "en": "twenty-five thousand",
+          "ask": "A sign says Rp25.000. How many rupiah is that?",
+          "ex": "Harganya Rp25.000.",
+          "exEn": "It costs twenty-five thousand rupiah.",
+          "options": [
+            "twenty-five",
+            "two hundred fifty",
+            "two hundred fifty thousand"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "numbers-time.p2",
+          "fr": "Pilih jawaban.",
+          "en": "8:30",
+          "ask": "Besok kita bertemu setengah sembilan. What time is the meeting?",
+          "ex": "Besok kita bertemu setengah sembilan.",
+          "exEn": "Tomorrow we'll meet at half past eight.",
+          "options": [
+            "9:30",
+            "9:15",
+            "8:45"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "numbers-time.p3",
+          "fr": "Nomor rumahnya ___.",
+          "en": "tujuh belas",
+          "ask": "Complete the Indonesian for “Her house number is seventeen.”: Nomor rumahnya ___.",
+          "ex": "Nomor rumahnya tujuh belas.",
+          "exEn": "Her house number is seventeen.",
+          "options": [
+            "tujuh puluh",
+            "tiga belas",
+            "tujuh ribu"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "When talking about siblings, kakak identifies an older sibling and adik a younger one. Neither word by itself specifies gender. Add laki-laki or perempuan if needed. Use other family words with the person's name or a following owner.",
+        "commonMistake": "Check age before choosing kakak or adik. The English word sister alone does not tell you which one to use.",
+        "examples": [
+          {
+            "fr": "Kakak saya tinggal di Solo.",
+            "en": "My older sibling lives in Solo.",
+            "note": "Relative age determines the word."
+          },
+          {
+            "fr": "Adik perempuan saya baru pulang.",
+            "en": "My younger sister just got home.",
+            "note": "Perempuan makes the gender explicit."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dia anak Pak Dedi.",
+            "en": "That person is Mr Dedi's child.",
+            "note": "Anak means “child” here."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "Kakak saya tinggal di Solo.",
+          "en": "My older sibling lives in Solo.",
+          "note": "Relative age determines the word.",
+          "ex": "Kakak saya tinggal di Solo.",
+          "exEn": "My older sibling lives in Solo.",
+          "blank": "Kakak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "Adik perempuan saya baru pulang.",
+          "en": "My younger sister just got home.",
+          "note": "Perempuan makes the gender explicit.",
+          "ex": "Adik perempuan saya baru pulang.",
+          "exEn": "My younger sister just got home.",
+          "blank": "Adik perempuan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "Dia anak Pak Dedi.",
+          "en": "That person is Mr Dedi's child.",
+          "note": "Anak means “child” here.",
+          "ex": "Dia anak Pak Dedi.",
+          "exEn": "That person is Mr Dedi's child.",
+          "blank": "anak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "Nenek sedang membuat teh.",
+          "en": "Grandma is making tea.",
+          "note": "Nenek means “grandmother” here.",
+          "ex": "Nenek sedang membuat teh.",
+          "exEn": "Grandma is making tea.",
+          "blank": "Nenek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "Kami makan bersama kakek.",
+          "en": "We ate with Grandpa.",
+          "note": "Kakek means “grandfather” here.",
+          "ex": "Kami makan bersama kakek.",
+          "exEn": "We ate with Grandpa.",
+          "blank": "kakek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "Ayah saya suka berenang.",
+          "en": "My father likes swimming.",
+          "note": "Ayah means “father” here.",
+          "ex": "Ayah saya suka berenang.",
+          "exEn": "My father likes swimming.",
+          "blank": "Ayah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "Ibu bekerja di sekolah.",
+          "en": "Mum works at a school.",
+          "note": "Ibu means “mother” here.",
+          "ex": "Ibu bekerja di sekolah.",
+          "exEn": "Mum works at a school.",
+          "blank": "Ibu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "Paman saya punya toko kecil.",
+          "en": "My uncle has a small shop.",
+          "note": "Paman means “uncle” here.",
+          "ex": "Paman saya punya toko kecil.",
+          "exEn": "My uncle has a small shop.",
+          "blank": "Paman",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "Bibi datang hari Minggu.",
+          "en": "My aunt is coming on Sunday.",
+          "note": "Bibi means “aunt” here.",
+          "ex": "Bibi datang hari Minggu.",
+          "exEn": "My aunt is coming on Sunday.",
+          "blank": "Bibi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "Saya tinggal dengan orang tua saya.",
+          "en": "I live with my parents.",
+          "note": "The phrase names both parents in this context.",
+          "ex": "Saya tinggal dengan orang tua saya.",
+          "exEn": "I live with my parents.",
+          "blank": "orang tua",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "fr": "Pilih jawaban.",
+          "en": "adik laki-laki",
+          "ask": "Your brother is younger than you. Complete: Dia ___ saya.",
+          "ex": "Dia adik laki-laki saya.",
+          "exEn": "He is my younger brother.",
+          "options": [
+            "kakak perempuan",
+            "kakek",
+            "kakak laki-laki"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "family-vocab.p2",
+          "fr": "___ sedang membuat teh.",
+          "en": "Nenek",
+          "ask": "Complete the Indonesian for “Grandma is making tea.”: ___ sedang membuat teh.",
+          "ex": "Nenek sedang membuat teh.",
+          "exEn": "Grandma is making tea.",
+          "options": [
+            "Kakek",
+            "Paman",
+            "Adik"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "family-vocab.p3",
+          "fr": "Saya tinggal dengan orang tua saya.",
+          "en": "I live with my parents.",
+          "ask": "What does this Indonesian sentence mean? “Saya tinggal dengan orang tua saya.”",
+          "ex": "Saya tinggal dengan orang tua saya.",
+          "exEn": "I live with my parents.",
+          "options": [
+            "I live with my children.",
+            "My uncle is staying with us.",
+            "I live alone."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "At a food stall, name what you would like and any change to the order. Nasi is cooked rice, mie or the standard spelling mi means noodles, teh is tea and gula is sugar. Without an ingredient is tanpa plus its name.",
+        "commonMistake": "Do not order beras when you mean a plate of cooked rice. Beras is the uncooked rice you buy to cook.",
+        "examples": [
+          {
+            "fr": "Saya pesan nasi dan telur.",
+            "en": "I'll order cooked rice and an egg.",
+            "note": "Nasi is ready to eat."
+          },
+          {
+            "fr": "Ibu membeli beras di pasar.",
+            "en": "Mum buys uncooked rice at the market.",
+            "note": "Beras is a cooking ingredient."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Saya mau mi goreng, satu porsi.",
+            "en": "I'd like one portion of fried noodles.",
+            "note": "Mi is the standard spelling."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "Saya pesan nasi dan telur.",
+          "en": "I'll order cooked rice and an egg.",
+          "note": "Nasi is ready to eat.",
+          "ex": "Saya pesan nasi dan telur.",
+          "exEn": "I'll order cooked rice and an egg.",
+          "blank": "nasi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "Ibu membeli beras di pasar.",
+          "en": "Mum buys uncooked rice at the market.",
+          "note": "Beras is a cooking ingredient.",
+          "ex": "Ibu membeli beras di pasar.",
+          "exEn": "Mum buys uncooked rice at the market.",
+          "blank": "beras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "Saya mau mi goreng, satu porsi.",
+          "en": "I'd like one portion of fried noodles.",
+          "note": "Mi is the standard spelling.",
+          "ex": "Saya mau mi goreng, satu porsi.",
+          "exEn": "I'd like one portion of fried noodles.",
+          "blank": "mi goreng",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "Tolong buatkan teh tanpa gula.",
+          "en": "Please make me tea without sugar.",
+          "note": "Teh means “tea” here.",
+          "ex": "Tolong buatkan teh tanpa gula.",
+          "exEn": "Please make me tea without sugar.",
+          "blank": "teh",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "Ada susu di dalam kopi ini?",
+          "en": "Is there milk in this coffee?",
+          "note": "Susu means “milk” here.",
+          "ex": "Ada susu di dalam kopi ini?",
+          "exEn": "Is there milk in this coffee?",
+          "blank": "susu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "Saya pilih ayam bakar.",
+          "en": "I'll choose grilled chicken.",
+          "note": "Ayam means “chicken” here.",
+          "ex": "Saya pilih ayam bakar.",
+          "exEn": "I'll choose grilled chicken.",
+          "blank": "ayam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "Kami pesan ikan untuk berdua.",
+          "en": "We're ordering fish for the two of us.",
+          "note": "Ikan means “fish” here.",
+          "ex": "Kami pesan ikan untuk berdua.",
+          "exEn": "We're ordering fish for the two of us.",
+          "blank": "ikan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "Es jeruknya tanpa gula, ya.",
+          "en": "No sugar in the iced orange drink, please.",
+          "note": "Tanpa excludes an ingredient.",
+          "ex": "Es jeruknya tanpa gula, ya.",
+          "exEn": "No sugar in the iced orange drink, please.",
+          "blank": "tanpa gula",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "Mau tambah sambal?",
+          "en": "Would you like more chilli sauce?",
+          "note": "Sambal means “chilli sauce” here.",
+          "ex": "Mau tambah sambal?",
+          "exEn": "Would you like more chilli sauce?",
+          "blank": "sambal",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "Saya beli dua telur untuk sarapan.",
+          "en": "I'm buying two eggs for breakfast.",
+          "note": "Telur means “eggs” here.",
+          "ex": "Saya beli dua telur untuk sarapan.",
+          "exEn": "I'm buying two eggs for breakfast.",
+          "blank": "telur",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "fr": "Pilih jawaban.",
+          "en": "nasi dan ikan",
+          "ask": "You want ready-to-eat rice with fish at a stall. What do you order?",
+          "ex": "Saya pesan nasi dan ikan.",
+          "exEn": "I'll order rice and fish.",
+          "options": [
+            "beras dan susu",
+            "teh dan gula",
+            "ayam tanpa nasi"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "fr": "Es jeruknya ___, ya.",
+          "en": "tanpa gula",
+          "ask": "Complete the Indonesian for “No sugar in the iced orange drink, please.”: Es jeruknya ___, ya.",
+          "ex": "Es jeruknya tanpa gula, ya.",
+          "exEn": "No sugar in the iced orange drink, please.",
+          "options": [
+            "pakai gula",
+            "dengan susu",
+            "tanpa es"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "fr": "Mau tambah sambal?",
+          "en": "Would you like more chilli sauce?",
+          "ask": "What does this Indonesian sentence mean? “Mau tambah sambal?”",
+          "ex": "Mau tambah sambal?",
+          "exEn": "Would you like more chilli sauce?",
+          "options": [
+            "Would you like more plain water?",
+            "Should I remove the rice?",
+            "Do you have any milk?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Identify the room before the object you need. A kamar tidur is a bedroom, kamar mandi a bathroom, dapur a kitchen and ruang tamu a sitting room for receiving guests. Familiar household words often form two-word names.",
+        "commonMistake": "Kamar mandi names the bathroom as a whole. A bedroom needs tidur or a context that already makes its use clear.",
+        "examples": [
+          {
+            "fr": "Kami tidur di kamar tidur belakang.",
+            "en": "We sleep in the back bedroom.",
+            "note": "Tidur identifies the sleeping room."
+          },
+          {
+            "fr": "Handuk ada di kamar mandi.",
+            "en": "The towel is in the bathroom.",
+            "note": "Mandi refers to bathing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ibu memotong buah di dapur.",
+            "en": "Mum cuts fruit in the kitchen.",
+            "note": "Dapur means “kitchen” here."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "Kami tidur di kamar tidur belakang.",
+          "en": "We sleep in the back bedroom.",
+          "note": "Tidur identifies the sleeping room.",
+          "ex": "Kami tidur di kamar tidur belakang.",
+          "exEn": "We sleep in the back bedroom.",
+          "blank": "kamar tidur",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "Handuk ada di kamar mandi.",
+          "en": "The towel is in the bathroom.",
+          "note": "Mandi refers to bathing.",
+          "ex": "Handuk ada di kamar mandi.",
+          "exEn": "The towel is in the bathroom.",
+          "blank": "kamar mandi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "Ibu memotong buah di dapur.",
+          "en": "Mum cuts fruit in the kitchen.",
+          "note": "Dapur means “kitchen” here.",
+          "ex": "Ibu memotong buah di dapur.",
+          "exEn": "Mum cuts fruit in the kitchen.",
+          "blank": "dapur",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "Tamu menunggu di ruang tamu.",
+          "en": "Guests wait in the sitting room.",
+          "note": "Tamu means guest.",
+          "ex": "Tamu menunggu di ruang tamu.",
+          "exEn": "Guests wait in the sitting room.",
+          "blank": "ruang tamu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "Buku saya di atas meja.",
+          "en": "My book is on the table.",
+          "note": "Meja means “table” here.",
+          "ex": "Buku saya di atas meja.",
+          "exEn": "My book is on the table.",
+          "blank": "meja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "Ada dua kursi dekat jendela.",
+          "en": "There are two chairs by the window.",
+          "note": "Kursi means “chairs” here.",
+          "ex": "Ada dua kursi dekat jendela.",
+          "exEn": "There are two chairs by the window.",
+          "blank": "kursi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "Tolong nyalakan lampu kamar.",
+          "en": "Please turn on the room light.",
+          "note": "Lampu means “light” here.",
+          "ex": "Tolong nyalakan lampu kamar.",
+          "exEn": "Please turn on the room light.",
+          "blank": "lampu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "Saya menaruh baju di lemari.",
+          "en": "I put clothes in the wardrobe.",
+          "note": "Lemari means “wardrobe” here.",
+          "ex": "Saya menaruh baju di lemari.",
+          "exEn": "I put clothes in the wardrobe.",
+          "blank": "lemari",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "Tolong kunci pintu depan.",
+          "en": "Please lock the front door.",
+          "note": "Pintu means “door” here.",
+          "ex": "Tolong kunci pintu depan.",
+          "exEn": "Please lock the front door.",
+          "blank": "pintu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "Jendela kamar menghadap taman.",
+          "en": "The bedroom window faces the garden.",
+          "note": "Jendela means “window” here.",
+          "ex": "Jendela kamar menghadap taman.",
+          "exEn": "The bedroom window faces the garden.",
+          "blank": "Jendela",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "fr": "Handuk ada di ___.",
+          "en": "kamar mandi",
+          "ask": "Complete the Indonesian for “The towel is in the bathroom.”: Handuk ada di ___.",
+          "ex": "Handuk ada di kamar mandi.",
+          "exEn": "The towel is in the bathroom.",
+          "options": [
+            "kamar tidur",
+            "ruang tamu",
+            "lemari"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "home-vocab.p2",
+          "fr": "Ibu memotong buah di ___.",
+          "en": "dapur",
+          "ask": "Complete the Indonesian for “Mum cuts fruit in the kitchen.”: Ibu memotong buah di ___.",
+          "ex": "Ibu memotong buah di dapur.",
+          "exEn": "Mum cuts fruit in the kitchen.",
+          "options": [
+            "taman",
+            "garasi",
+            "kamar tidur"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "home-vocab.p3",
+          "fr": "Tolong nyalakan lampu kamar.",
+          "en": "Please turn on the room light.",
+          "ask": "What does this Indonesian sentence mean? “Tolong nyalakan lampu kamar.”",
+          "ex": "Tolong nyalakan lampu kamar.",
+          "exEn": "Please turn on the room light.",
+          "options": [
+            "Please shut the bedroom window.",
+            "Please move the chair outside.",
+            "Please lock the wardrobe."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "colors-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Place the colour after the noun it describes. You can introduce it explicitly with warna. In a conversation about a choice, yang followed by the colour means the one of that colour.",
+        "commonMistake": "Baju merah is a red shirt. Starting a sentence with Merah can be fine when simply naming the colour itself.",
+        "examples": [
+          {
+            "fr": "Saya pilih tas merah.",
+            "en": "I choose the red bag.",
+            "note": "Merah describes tas."
+          },
+          {
+            "fr": "Sepatu hitam saya basah.",
+            "en": "My black shoes are wet.",
+            "note": "Hitam follows sepatu."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ada bunga putih di meja.",
+            "en": "There are white flowers on the table.",
+            "note": "Putih means “white” here."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "Saya pilih tas merah.",
+          "en": "I choose the red bag.",
+          "note": "Merah describes tas.",
+          "ex": "Saya pilih tas merah.",
+          "exEn": "I choose the red bag.",
+          "blank": "merah",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "Sepatu hitam saya basah.",
+          "en": "My black shoes are wet.",
+          "note": "Hitam follows sepatu.",
+          "ex": "Sepatu hitam saya basah.",
+          "exEn": "My black shoes are wet.",
+          "blank": "hitam",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "Ada bunga putih di meja.",
+          "en": "There are white flowers on the table.",
+          "note": "Putih means “white” here.",
+          "ex": "Ada bunga putih di meja.",
+          "exEn": "There are white flowers on the table.",
+          "blank": "putih",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "Saya mau baju warna biru.",
+          "en": "I'd like a blue shirt.",
+          "note": "Warna introduces the colour.",
+          "ex": "Saya mau baju warna biru.",
+          "exEn": "I'd like a blue shirt.",
+          "blank": "biru",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "Pintu hijau itu terbuka.",
+          "en": "That green door is open.",
+          "note": "Hijau means “green” here.",
+          "ex": "Pintu hijau itu terbuka.",
+          "exEn": "That green door is open.",
+          "blank": "hijau",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "Mana payung kuning saya?",
+          "en": "Where is my yellow umbrella?",
+          "note": "Kuning means “yellow” here.",
+          "ex": "Mana payung kuning saya?",
+          "exEn": "Where is my yellow umbrella?",
+          "blank": "kuning",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "Dia memakai jaket cokelat.",
+          "en": "She is wearing a brown jacket.",
+          "note": "Cokelat means “brown” here.",
+          "ex": "Dia memakai jaket cokelat.",
+          "exEn": "She is wearing a brown jacket.",
+          "blank": "cokelat",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "Topi abu-abu ini kecil.",
+          "en": "This grey cap is small.",
+          "note": "The hyphen belongs to the colour word.",
+          "ex": "Topi abu-abu ini kecil.",
+          "exEn": "This grey cap is small.",
+          "blank": "abu-abu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "Kami melihat bunga ungu.",
+          "en": "We see purple flowers.",
+          "note": "Ungu means “purple” here.",
+          "ex": "Kami melihat bunga ungu.",
+          "exEn": "We see purple flowers.",
+          "blank": "ungu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "Pita merah muda itu untuk adik.",
+          "en": "That pink ribbon is for my younger sibling.",
+          "note": "Merah muda means pink.",
+          "ex": "Pita merah muda itu untuk adik.",
+          "exEn": "That pink ribbon is for my younger sibling.",
+          "blank": "merah muda",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "fr": "Saya pilih tas ___.",
+          "en": "merah",
+          "ask": "Complete the Indonesian for “I choose the red bag.”: Saya pilih tas ___.",
+          "ex": "Saya pilih tas merah.",
+          "exEn": "I choose the red bag.",
+          "options": [
+            "biru",
+            "putih",
+            "hitam"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "colors-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "tas putih",
+          "ask": "Which phrase means the white bag?",
+          "ex": "Saya bawa tas putih.",
+          "exEn": "I carry a white bag.",
+          "options": [
+            "tas hitam",
+            "tas hijau",
+            "putih itu siapa"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "colors-vocab.p3",
+          "fr": "Topi abu-abu ini kecil.",
+          "en": "This grey cap is small.",
+          "ask": "What does this Indonesian sentence mean? “Topi abu-abu ini kecil.”",
+          "ex": "Topi abu-abu ini kecil.",
+          "exEn": "This grey cap is small.",
+          "options": [
+            "This brown hat is too large.",
+            "That grey shirt is wet.",
+            "This purple bag is small."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "body-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Name the body part first to say where something hurts, or use it after a suitable action. A following owner or -nya can identify whose body part you mean. Everyday Indonesian uses tangan in many contexts where English says hand.",
+        "commonMistake": "Distinguish kepala, the head, from kelapa, a coconut. Listen to the order of the sounds.",
+        "examples": [
+          {
+            "fr": "Kepala saya sakit sejak pagi.",
+            "en": "My head has hurt since this morning.",
+            "note": "Kepala means head."
+          },
+          {
+            "fr": "Cuci tangan sebelum makan.",
+            "en": "Wash your hands before eating.",
+            "note": "Tangan refers to the hands here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Adik membuka mata pelan-pelan.",
+            "en": "My younger sibling slowly opens their eyes.",
+            "note": "Mata means “eyes” here."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Kepala saya sakit sejak pagi.",
+          "en": "My head has hurt since this morning.",
+          "note": "Kepala means head.",
+          "ex": "Kepala saya sakit sejak pagi.",
+          "exEn": "My head has hurt since this morning.",
+          "blank": "Kepala",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Cuci tangan sebelum makan.",
+          "en": "Wash your hands before eating.",
+          "note": "Tangan refers to the hands here.",
+          "ex": "Cuci tangan sebelum makan.",
+          "exEn": "Wash your hands before eating.",
+          "blank": "tangan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Adik membuka mata pelan-pelan.",
+          "en": "My younger sibling slowly opens their eyes.",
+          "note": "Mata means “eyes” here.",
+          "ex": "Adik membuka mata pelan-pelan.",
+          "exEn": "My younger sibling slowly opens their eyes.",
+          "blank": "mata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Telinga kiri saya sakit.",
+          "en": "My left ear hurts.",
+          "note": "Telinga means “ear” here.",
+          "ex": "Telinga kiri saya sakit.",
+          "exEn": "My left ear hurts.",
+          "blank": "Telinga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Dia menunjuk hidung sendiri.",
+          "en": "He points at his own nose.",
+          "note": "Hidung means “nose” here.",
+          "ex": "Dia menunjuk hidung sendiri.",
+          "exEn": "He points at his own nose.",
+          "blank": "hidung",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Buka mulut sebentar, ya.",
+          "en": "Open your mouth for a moment, okay?",
+          "note": "Mulut means “mouth” here.",
+          "ex": "Buka mulut sebentar, ya.",
+          "exEn": "Open your mouth for a moment, okay?",
+          "blank": "mulut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Saya sikat gigi sebelum tidur.",
+          "en": "I brush my teeth before bed.",
+          "note": "Gigi means “teeth” here.",
+          "ex": "Saya sikat gigi sebelum tidur.",
+          "exEn": "I brush my teeth before bed.",
+          "blank": "gigi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Perut saya sudah kenyang.",
+          "en": "My stomach is full already.",
+          "note": "Perut means “stomach” here.",
+          "ex": "Perut saya sudah kenyang.",
+          "exEn": "My stomach is full already.",
+          "blank": "Perut",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "Kaki kanan saya sakit kalau jalan.",
+          "en": "My right leg hurts when I walk.",
+          "note": "Kaki can cover the leg and foot according to context.",
+          "ex": "Kaki kanan saya sakit kalau jalan.",
+          "exEn": "My right leg hurts when I walk.",
+          "blank": "Kaki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Dia menyentuh bahu saya.",
+          "en": "She touches my shoulder.",
+          "note": "Bahu means “shoulder” here.",
+          "ex": "Dia menyentuh bahu saya.",
+          "exEn": "She touches my shoulder.",
+          "blank": "bahu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "Cuci ___ sebelum makan.",
+          "en": "tangan",
+          "ask": "Complete the Indonesian for “Wash your hands before eating.”: Cuci ___ sebelum makan.",
+          "ex": "Cuci tangan sebelum makan.",
+          "exEn": "Wash your hands before eating.",
+          "options": [
+            "hidung",
+            "mata",
+            "bahu"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "Dia menunjuk ___ sendiri.",
+          "en": "hidung",
+          "ask": "Complete the Indonesian for “He points at his own nose.”: Dia menunjuk ___ sendiri.",
+          "ex": "Dia menunjuk hidung sendiri.",
+          "exEn": "He points at his own nose.",
+          "options": [
+            "telinga",
+            "gigi",
+            "bahu"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "Saya sikat gigi sebelum tidur.",
+          "en": "I brush my teeth before bed.",
+          "ask": "What does this Indonesian sentence mean? “Saya sikat gigi sebelum tidur.”",
+          "ex": "Saya sikat gigi sebelum tidur.",
+          "exEn": "I brush my teeth before bed.",
+          "options": [
+            "I comb my hair before sleeping.",
+            "I wash my hands after waking.",
+            "I close my eyes before walking."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "level": "A1",
+      "category": "vocabulary",
+      "teaching": {
+        "rule": "Use pakai in conversation or memakai in fuller language for wearing clothes. Learn common garments by name. Batik can refer to cloth made with a wax-resist technique and to clothing made from it. Kebaya names a traditional blouse.",
+        "commonMistake": "Batik and kebaya are not interchangeable garment names. A batik shirt can be named as a kemeja batik.",
+        "examples": [
+          {
+            "fr": "Dia memakai kemeja putih.",
+            "en": "He is wearing a white shirt.",
+            "note": "Kemeja usually names a shirt with a collar."
+          },
+          {
+            "fr": "Saya pakai kaus di rumah.",
+            "en": "I wear a T-shirt at home.",
+            "note": "Kaus is a T-shirt here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Celana ini terlalu panjang.",
+            "en": "These trousers are too long.",
+            "note": "Celana names the garment."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Dia memakai kemeja putih.",
+          "en": "He is wearing a white shirt.",
+          "note": "Kemeja usually names a shirt with a collar.",
+          "ex": "Dia memakai kemeja putih.",
+          "exEn": "He is wearing a white shirt.",
+          "blank": "kemeja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "Saya pakai kaus di rumah.",
+          "en": "I wear a T-shirt at home.",
+          "note": "Kaus is a T-shirt here.",
+          "ex": "Saya pakai kaus di rumah.",
+          "exEn": "I wear a T-shirt at home.",
+          "blank": "kaus",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "Celana ini terlalu panjang.",
+          "en": "These trousers are too long.",
+          "note": "Celana names the garment.",
+          "ex": "Celana ini terlalu panjang.",
+          "exEn": "These trousers are too long.",
+          "blank": "Celana",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "Rina membeli rok hitam.",
+          "en": "Rina buys a black skirt.",
+          "note": "Rok means “skirt” here.",
+          "ex": "Rina membeli rok hitam.",
+          "exEn": "Rina buys a black skirt.",
+          "blank": "rok",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "Bawa jaket kalau dingin.",
+          "en": "Take a jacket if it's cold.",
+          "note": "Jaket means “jacket” here.",
+          "ex": "Bawa jaket kalau dingin.",
+          "exEn": "Take a jacket if it's cold.",
+          "blank": "jaket",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "Ibu memakai kebaya biru.",
+          "en": "Mum is wearing a blue kebaya blouse.",
+          "note": "Kebaya names the blouse.",
+          "ex": "Ibu memakai kebaya biru.",
+          "exEn": "Mum is wearing a blue kebaya blouse.",
+          "blank": "kebaya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "Ayah memilih kemeja batik.",
+          "en": "Dad chooses a batik shirt.",
+          "note": "Batik describes the cloth.",
+          "ex": "Ayah memilih kemeja batik.",
+          "exEn": "Dad chooses a batik shirt.",
+          "blank": "batik",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "Saya lepas sepatu di pintu.",
+          "en": "I take off my shoes at the door.",
+          "note": "Sepatu means “shoes” here.",
+          "ex": "Saya lepas sepatu di pintu.",
+          "exEn": "I take off my shoes at the door.",
+          "blank": "sepatu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Dia membawa topi ke pantai.",
+          "en": "She takes a hat to the beach.",
+          "note": "Topi means “hat” here.",
+          "ex": "Dia membawa topi ke pantai.",
+          "exEn": "She takes a hat to the beach.",
+          "blank": "topi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "Adik memakai kaus kaki merah.",
+          "en": "My younger sibling is wearing red socks.",
+          "note": "Kaus kaki means socks.",
+          "ex": "Adik memakai kaus kaki merah.",
+          "exEn": "My younger sibling is wearing red socks.",
+          "blank": "kaus kaki",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Rina membeli ___ hitam.",
+          "en": "rok",
+          "ask": "Complete the Indonesian for “Rina buys a black skirt.”: Rina membeli ___ hitam.",
+          "ex": "Rina membeli rok hitam.",
+          "exEn": "Rina buys a black skirt.",
+          "options": [
+            "jaket",
+            "kaus kaki",
+            "topi"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "Pilih jawaban.",
+          "en": "kebaya",
+          "ask": "Which names a traditional blouse in Ibu memakai ___ biru?",
+          "ex": "Ibu memakai kebaya biru.",
+          "exEn": "Mum is wearing a blue kebaya blouse.",
+          "options": [
+            "rok",
+            "sepatu",
+            "celana"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "Adik memakai kaus kaki merah.",
+          "en": "My younger sibling is wearing red socks.",
+          "ask": "What does this Indonesian sentence mean? “Adik memakai kaus kaki merah.”",
+          "ex": "Adik memakai kaus kaki merah.",
+          "exEn": "My younger sibling is wearing red socks.",
+          "options": [
+            "My younger sibling wears a red T-shirt.",
+            "My younger sibling takes off a red hat.",
+            "My younger sibling buys new red shoes."
+          ],
+          "mode": "recognition"
+        }
+      ]
     }
   ]
 }

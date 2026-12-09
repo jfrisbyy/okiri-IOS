@@ -1,8 +1,8 @@
 # Foundation teaching content
 
 - [x] 1. Establish scoped progress record.
-- [ ] 2. Implement and exercise multilingual Foundation validator.
-- [ ] 3. Document content, language scoping, validation and independent reviews.
+- [x] 2. Implement and exercise multilingual Foundation validator.
+- [x] 3. Document content, language scoping, validation and independent reviews.
 - [ ] 4. Spanish (es)
 - [ ] 5. German (de)
 - [ ] 6. Italian (it)
@@ -22,8 +22,10 @@
 
 ## Next step
 
-Record map and notes pins, validate the schema against the French reference and start the Spanish A1 batch.
+Continue Spanish A1 from stem-changing-verbs. German and Italian writers own their separate drafts. Keep early drafts out of release admission pending independent review.
 
 ## Commit log
 
-- Initial progress checkpoint.
+- 412d5de: initial progress checkpoint.
+- b29ba5c: pinned all nine curriculum maps and added multilingual validation.
+- First ten Spanish A1 concepts: 100 practice items and 30 probes pass structural validation. Two independent content reviews pending.

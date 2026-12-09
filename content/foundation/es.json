@@ -1,0 +1,1776 @@
+{
+  "version": 2,
+  "language": "es",
+  "skills": [
+    {
+      "id": "noun-gender",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn each noun together with its article. El often goes with nouns ending in -o and la with nouns ending in -a, but the ending is only a clue. La mano and el problema are common exceptions.",
+        "examples": [
+          {
+            "fr": "¿Dónde está el libro?",
+            "en": "Where is the book?",
+            "note": "Libro is masculine. Learn el with the noun."
+          },
+          {
+            "fr": "Veo la casa.",
+            "en": "I see the house.",
+            "note": "Casa is feminine. Use la for this particular house."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Levanta la mano.",
+            "en": "Raise your hand.",
+            "note": "Mano is feminine despite its final -o."
+          }
+        ],
+        "commonMistake": "Do not choose the article from the last letter alone. It is la mano even though mano ends in -o."
+      },
+      "probes": [
+        {
+          "id": "noun-gender.p1",
+          "fr": "___ mano (the hand)",
+          "en": "la",
+          "ex": "La mano está limpia.",
+          "exEn": "The hand is clean.",
+          "options": [
+            "el",
+            "los",
+            "las"
+          ]
+        },
+        {
+          "id": "noun-gender.p2",
+          "fr": "___ mapa (the map)",
+          "en": "el",
+          "ex": "Necesito el mapa.",
+          "exEn": "I need the map.",
+          "options": [
+            "la",
+            "las",
+            "los"
+          ]
+        },
+        {
+          "id": "noun-gender.p3",
+          "fr": "El agua está ___. (cold)",
+          "en": "fría",
+          "ex": "El agua está fría.",
+          "exEn": "The water is cold.",
+          "options": [
+            "frío",
+            "fríos",
+            "frías"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "noun-gender.1",
+          "fr": "el libro",
+          "en": "the book",
+          "note": "Libro is masculine. Learn el with the noun.",
+          "ex": "¿Dónde está el libro?",
+          "exEn": "Where is the book?",
+          "blank": "el libro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.2",
+          "fr": "la casa",
+          "en": "the house",
+          "note": "Casa is feminine. Use la for this particular house.",
+          "ex": "Veo la casa.",
+          "exEn": "I see the house.",
+          "blank": "la casa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.3",
+          "fr": "la mano",
+          "en": "the hand",
+          "note": "Mano is feminine despite its final -o.",
+          "ex": "Levanta la mano.",
+          "exEn": "Raise your hand.",
+          "blank": "la mano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.4",
+          "fr": "el problema",
+          "en": "the problem",
+          "note": "Problema belongs with el despite its final -a.",
+          "ex": "Entiendo el problema.",
+          "exEn": "I understand the problem.",
+          "blank": "el problema",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.5",
+          "fr": "el mapa",
+          "en": "the map",
+          "note": "Mapa is another masculine noun ending in -a.",
+          "ex": "Aquí está el mapa.",
+          "exEn": "Here is the map.",
+          "blank": "el mapa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.6",
+          "fr": "la foto",
+          "en": "the photo",
+          "note": "Foto is feminine, like the longer form fotografía.",
+          "ex": "Me gusta la foto.",
+          "exEn": "I like the photo.",
+          "blank": "la foto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.7",
+          "fr": "el día",
+          "en": "the day",
+          "note": "Learn día with el.",
+          "ex": "Hoy es el día.",
+          "exEn": "Today is the day.",
+          "blank": "el día",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.8",
+          "fr": "la calle",
+          "en": "the street",
+          "note": "A final -e does not tell you the gender. Calle takes la.",
+          "ex": "Mira la calle.",
+          "exEn": "Look at the street.",
+          "blank": "la calle",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.9",
+          "fr": "la ciudad",
+          "en": "the city",
+          "note": "Many nouns ending in -dad are feminine, including ciudad.",
+          "ex": "Quiero conocer la ciudad.",
+          "exEn": "I want to get to know the city.",
+          "blank": "la ciudad",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "noun-gender.10",
+          "fr": "el agua fría",
+          "en": "the cold water",
+          "note": "Agua takes el when singular because the first a is stressed. Fría still shows feminine agreement.",
+          "ex": "Me gusta el agua fría.",
+          "exEn": "I like cold water.",
+          "blank": "el agua fría",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "plural-formation",
+      "category": "grammar",
+      "teaching": {
+        "rule": "After an unstressed vowel, add -s to make most nouns plural. After many consonants, add -es. A final z changes to c before -es. Change the article to match, even when the noun itself stays the same.",
+        "examples": [
+          {
+            "fr": "Hay dos casas.",
+            "en": "There are two houses.",
+            "note": "Casa ends in an unstressed vowel. Add -s."
+          },
+          {
+            "fr": "Veo tres relojes.",
+            "en": "I see three clocks.",
+            "note": "Reloj ends in j. Add -es."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Apaga las luces.",
+            "en": "Turn off the lights.",
+            "note": "Change the z of luz to c before -es."
+          }
+        ],
+        "commonMistake": "An English plural in -s is no guide to a Spanish word ending in z. The plural of luz is luces."
+      },
+      "probes": [
+        {
+          "id": "plural-formation.p1",
+          "fr": "Una luz, dos ___.",
+          "en": "luces",
+          "ex": "Aquí hay dos luces.",
+          "exEn": "There are two lights here.",
+          "options": [
+            "luz",
+            "luzes",
+            "luzs"
+          ]
+        },
+        {
+          "id": "plural-formation.p2",
+          "fr": "Un reloj, tres ___.",
+          "en": "relojes",
+          "ex": "Hay tres relojes.",
+          "exEn": "There are three clocks.",
+          "options": [
+            "reloj",
+            "relojs",
+            "relojeces"
+          ]
+        },
+        {
+          "id": "plural-formation.p3",
+          "fr": "Un lunes, dos ___.",
+          "en": "lunes",
+          "ex": "Son dos lunes seguidos.",
+          "exEn": "They are two Mondays in a row.",
+          "options": [
+            "lun",
+            "luneses",
+            "luns"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "plural-formation.1",
+          "fr": "casas",
+          "en": "houses",
+          "note": "Casa ends in an unstressed vowel. Add -s.",
+          "ex": "Hay dos casas.",
+          "exEn": "There are two houses.",
+          "blank": "casas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.2",
+          "fr": "relojes",
+          "en": "clocks",
+          "note": "Reloj ends in j. Add -es.",
+          "ex": "Veo tres relojes.",
+          "exEn": "I see three clocks.",
+          "blank": "relojes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.3",
+          "fr": "luces",
+          "en": "lights",
+          "note": "Change the z of luz to c before -es.",
+          "ex": "Apaga las luces.",
+          "exEn": "Turn off the lights.",
+          "blank": "luces",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.4",
+          "fr": "mesas",
+          "en": "tables",
+          "note": "The final a stays before the plural -s.",
+          "ex": "Necesitamos dos mesas.",
+          "exEn": "We need two tables.",
+          "blank": "mesas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.5",
+          "fr": "papeles",
+          "en": "papers",
+          "note": "Add -es to papel.",
+          "ex": "Trae los papeles.",
+          "exEn": "Bring the papers.",
+          "blank": "papeles",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.6",
+          "fr": "ciudades",
+          "en": "cities",
+          "note": "Ciudad ends in a consonant. Its plural adds -es.",
+          "ex": "Visitamos dos ciudades.",
+          "exEn": "We visited two cities.",
+          "blank": "ciudades",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.7",
+          "fr": "lápices",
+          "en": "pencils",
+          "note": "Lápiz changes z to c. Keep the written accent on á.",
+          "ex": "Tengo dos lápices.",
+          "exEn": "I have two pencils.",
+          "blank": "lápices",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.8",
+          "fr": "flores",
+          "en": "flowers",
+          "note": "The final r stays and the noun gains -es.",
+          "ex": "Me gustan las flores.",
+          "exEn": "I like flowers.",
+          "blank": "flores",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.9",
+          "fr": "jóvenes",
+          "en": "young people",
+          "note": "Joven has no written accent, but jóvenes needs one to keep the stress in place.",
+          "ex": "Llegan tres jóvenes.",
+          "exEn": "Three young people arrive.",
+          "blank": "jóvenes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "plural-formation.10",
+          "fr": "los lunes",
+          "en": "Mondays",
+          "note": "Lunes has the same form in the singular and plural. Here los marks repetition.",
+          "ex": "Trabajo los lunes.",
+          "exEn": "I work on Mondays.",
+          "blank": "los lunes",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "definite-articles",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use el or la for one particular thing and los or las for more than one. Match the article to the noun's gender as well as its number. Spanish also uses the definite article for things you like in general.",
+        "examples": [
+          {
+            "fr": "Necesito el vaso.",
+            "en": "I need the glass.",
+            "note": "Vaso is masculine and singular."
+          },
+          {
+            "fr": "Cierra la puerta.",
+            "en": "Close the door.",
+            "note": "Puerta is feminine and singular."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Me gustan las manzanas.",
+            "en": "I like apples.",
+            "note": "The sentence is about apples in general and uses the plural article."
+          }
+        ],
+        "commonMistake": "English often drops the article in I like apples. Spanish keeps it in Me gustan las manzanas."
+      },
+      "probes": [
+        {
+          "id": "definite-articles.p1",
+          "fr": "Dame ___ llaves. (the keys)",
+          "en": "las",
+          "ex": "Dame las llaves.",
+          "exEn": "Give me the keys.",
+          "options": [
+            "el",
+            "la",
+            "los"
+          ]
+        },
+        {
+          "id": "definite-articles.p2",
+          "fr": "Me gusta ___ café. (coffee in general)",
+          "en": "el",
+          "ex": "Me gusta el café.",
+          "exEn": "I like coffee.",
+          "options": [
+            "la",
+            "los",
+            "las"
+          ]
+        },
+        {
+          "id": "definite-articles.p3",
+          "fr": "¿Dónde están ___ libros? (the books)",
+          "en": "los",
+          "ex": "¿Dónde están los libros?",
+          "exEn": "Where are the books?",
+          "options": [
+            "las",
+            "la",
+            "el"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "definite-articles.1",
+          "fr": "el vaso",
+          "en": "the glass",
+          "note": "Vaso is masculine and singular.",
+          "ex": "Necesito el vaso.",
+          "exEn": "I need the glass.",
+          "blank": "el",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.2",
+          "fr": "la puerta",
+          "en": "the door",
+          "note": "Puerta is feminine and singular.",
+          "ex": "Cierra la puerta.",
+          "exEn": "Close the door.",
+          "blank": "la",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.3",
+          "fr": "las manzanas",
+          "en": "apples in general",
+          "note": "The sentence is about apples in general and uses the plural article.",
+          "ex": "Me gustan las manzanas.",
+          "exEn": "I like apples.",
+          "blank": "las",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.4",
+          "fr": "los vasos",
+          "en": "the glasses",
+          "note": "A masculine plural uses los.",
+          "ex": "Lava los vasos.",
+          "exEn": "Wash the glasses.",
+          "blank": "los",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.5",
+          "fr": "las puertas",
+          "en": "the doors",
+          "note": "A feminine plural uses las.",
+          "ex": "Abre las puertas.",
+          "exEn": "Open the doors.",
+          "blank": "las",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.6",
+          "fr": "la leche",
+          "en": "milk in general",
+          "note": "Leche is feminine and takes la here.",
+          "ex": "Me gusta la leche.",
+          "exEn": "I like milk.",
+          "blank": "la",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.7",
+          "fr": "el pan",
+          "en": "bread in general",
+          "note": "Pan is masculine and takes el here.",
+          "ex": "Me gusta el pan.",
+          "exEn": "I like bread.",
+          "blank": "el",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.8",
+          "fr": "los gatos",
+          "en": "cats in general",
+          "note": "Gatos is masculine and plural.",
+          "ex": "Me gustan los gatos.",
+          "exEn": "I like cats.",
+          "blank": "los",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.9",
+          "fr": "la doctora",
+          "en": "the doctor (a woman)",
+          "note": "Use the article when referring to the doctor by her title.",
+          "ex": "La doctora Ruiz está aquí.",
+          "exEn": "Dr. Ruiz is here.",
+          "blank": "La",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "definite-articles.10",
+          "fr": "el martes",
+          "en": "on Tuesday",
+          "note": "A singular article can introduce the day of a planned meeting.",
+          "ex": "Nos vemos el martes.",
+          "exEn": "See you on Tuesday.",
+          "blank": "el",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "indefinite-articles",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use un or una when introducing one thing, and unos or unas for some things. The article agrees with the noun. When stating someone's job after ser, usually leave the article out unless you describe the person further.",
+        "examples": [
+          {
+            "fr": "Quiero un café.",
+            "en": "I want a coffee.",
+            "note": "Un introduces one masculine singular noun."
+          },
+          {
+            "fr": "Necesito una silla.",
+            "en": "I need a chair.",
+            "note": "Silla is feminine."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Me quedo unos días.",
+            "en": "I'm staying for a few days.",
+            "note": "Unos can mean a few before a masculine plural."
+          }
+        ],
+        "commonMistake": "English says I am a teacher. For a simple job label in Spanish, say Soy profesor or Soy profesora."
+      },
+      "probes": [
+        {
+          "id": "indefinite-articles.p1",
+          "fr": "Quiero ___ mesa. (a table)",
+          "en": "una",
+          "ex": "Quiero una mesa.",
+          "exEn": "I want a table.",
+          "options": [
+            "un",
+            "unos",
+            "unas"
+          ]
+        },
+        {
+          "id": "indefinite-articles.p2",
+          "fr": "Hay ___ zapatos aquí. (some shoes)",
+          "en": "unos",
+          "ex": "Hay unos zapatos aquí.",
+          "exEn": "There are some shoes here.",
+          "options": [
+            "un",
+            "una",
+            "unas"
+          ]
+        },
+        {
+          "id": "indefinite-articles.p3",
+          "fr": "Necesito ___ hojas. (some sheets of paper)",
+          "en": "unas",
+          "ex": "Necesito unas hojas.",
+          "exEn": "I need some sheets of paper.",
+          "options": [
+            "uno",
+            "un",
+            "una"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "indefinite-articles.1",
+          "fr": "un café",
+          "en": "a coffee",
+          "note": "Un introduces one masculine singular noun.",
+          "ex": "Quiero un café.",
+          "exEn": "I want a coffee.",
+          "blank": "un",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.2",
+          "fr": "una silla",
+          "en": "a chair",
+          "note": "Silla is feminine.",
+          "ex": "Necesito una silla.",
+          "exEn": "I need a chair.",
+          "blank": "una",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.3",
+          "fr": "unos días",
+          "en": "a few days",
+          "note": "Unos can mean a few before a masculine plural.",
+          "ex": "Me quedo unos días.",
+          "exEn": "I'm staying for a few days.",
+          "blank": "unos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.4",
+          "fr": "unas horas",
+          "en": "a few hours",
+          "note": "Hora is feminine, so the plural is unas.",
+          "ex": "Son unas horas de viaje.",
+          "exEn": "It's a journey of a few hours.",
+          "blank": "unas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.5",
+          "fr": "una pregunta",
+          "en": "a question",
+          "note": "Introduce one question with una.",
+          "ex": "Tengo una pregunta.",
+          "exEn": "I have a question.",
+          "blank": "una",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.6",
+          "fr": "un amigo",
+          "en": "a male friend",
+          "note": "Use un before the masculine noun amigo.",
+          "ex": "Viene un amigo.",
+          "exEn": "A friend is coming.",
+          "blank": "un",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.7",
+          "fr": "unas fotos",
+          "en": "some photos",
+          "note": "Foto is feminine even though it ends in -o.",
+          "ex": "Quiero mostrarte unas fotos.",
+          "exEn": "I want to show you some photos.",
+          "blank": "unas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.8",
+          "fr": "unos libros",
+          "en": "some books",
+          "note": "Libro is masculine. Unos introduces several.",
+          "ex": "Traigo unos libros.",
+          "exEn": "I'm bringing some books.",
+          "blank": "unos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.9",
+          "fr": "un buen médico",
+          "en": "a good doctor",
+          "note": "With a description such as buen, the article fits before the job title.",
+          "ex": "Es un buen médico.",
+          "exEn": "He's a good doctor.",
+          "blank": "un",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "indefinite-articles.10",
+          "fr": "soy enfermera",
+          "en": "I'm a nurse (female speaker)",
+          "note": "A plain job title after soy usually appears without an article.",
+          "ex": "Yo soy enfermera.",
+          "exEn": "I'm a nurse.",
+          "blank": "enfermera",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "subject-pronouns",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Choose a subject pronoun to make clear who acts. Yo is I, tú is informal singular you, and usted addresses one person formally. In the Latin American variety taught here, ustedes addresses more than one person in both friendly and formal situations.",
+        "examples": [
+          {
+            "fr": "Hoy cocino yo.",
+            "en": "Today I'm the one who's cooking.",
+            "note": "The speaker names themself for emphasis."
+          },
+          {
+            "fr": "¿Vienes tú también?",
+            "en": "Are you coming too?",
+            "note": "The written accent distinguishes the pronoun tú from possessive tu."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "¿Es usted la doctora?",
+            "en": "Are you the doctor?",
+            "note": "Usted addresses the listener respectfully."
+          }
+        ],
+        "commonMistake": "Usted and ustedes refer to the people you are speaking to, but take the same verb forms as él or ella and ellos or ellas, respectively."
+      },
+      "probes": [
+        {
+          "id": "subject-pronouns.p1",
+          "fr": "¿Cuál significa «I»?",
+          "en": "yo",
+          "ex": "Yo vivo aquí.",
+          "exEn": "I live here.",
+          "options": [
+            "ella",
+            "tú",
+            "ustedes"
+          ]
+        },
+        {
+          "id": "subject-pronouns.p2",
+          "fr": "Ana y yo somos dos mujeres. ___ somos amigas.",
+          "en": "Nosotras",
+          "ex": "Nosotras somos amigas.",
+          "exEn": "We're friends.",
+          "options": [
+            "Ustedes",
+            "Ellas",
+            "Ella"
+          ]
+        },
+        {
+          "id": "subject-pronouns.p3",
+          "fr": "Two listeners, in the Latin American variety: ¿vienen ___?",
+          "en": "ustedes",
+          "ex": "¿Vienen ustedes?",
+          "exEn": "Are you all coming?",
+          "options": [
+            "tú",
+            "usted",
+            "yo"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "subject-pronouns.1",
+          "fr": "yo",
+          "en": "I",
+          "note": "The speaker names themself for emphasis.",
+          "ex": "Hoy cocino yo.",
+          "exEn": "Today I'm the one who's cooking.",
+          "blank": "yo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.2",
+          "fr": "tú",
+          "en": "you (one familiar person)",
+          "note": "The written accent distinguishes the pronoun tú from possessive tu.",
+          "ex": "¿Vienes tú también?",
+          "exEn": "Are you coming too?",
+          "blank": "tú",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.3",
+          "fr": "usted",
+          "en": "you (one person, formal)",
+          "note": "Usted addresses the listener respectfully.",
+          "ex": "¿Es usted la doctora?",
+          "exEn": "Are you the doctor?",
+          "blank": "usted",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.4",
+          "fr": "él",
+          "en": "he",
+          "note": "The accent in él distinguishes he from the article el.",
+          "ex": "Hoy paga él.",
+          "exEn": "He's paying today.",
+          "blank": "él",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.5",
+          "fr": "ella",
+          "en": "she",
+          "note": "Ella refers to one woman or girl.",
+          "ex": "Esta vez habla ella.",
+          "exEn": "She is speaking this time.",
+          "blank": "ella",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.6",
+          "fr": "nosotros",
+          "en": "we (male or mixed group)",
+          "note": "The speaker includes themself in the group.",
+          "ex": "Vamos nosotros.",
+          "exEn": "We'll go.",
+          "blank": "nosotros",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.7",
+          "fr": "nosotras",
+          "en": "we (all-female group)",
+          "note": "A group of women can use nosotras.",
+          "ex": "Nosotras vivimos aquí.",
+          "exEn": "We live here.",
+          "blank": "Nosotras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.8",
+          "fr": "ustedes",
+          "en": "you (more than one listener)",
+          "note": "Use ustedes as the plural you in the taught variety.",
+          "ex": "¿Vienen ustedes mañana?",
+          "exEn": "Are you all coming tomorrow?",
+          "blank": "ustedes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.9",
+          "fr": "ellos",
+          "en": "they (male or mixed group)",
+          "note": "Ellos names the people being talked about.",
+          "ex": "Ellos trabajan juntos.",
+          "exEn": "They work together.",
+          "blank": "Ellos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronouns.10",
+          "fr": "ellas",
+          "en": "they (all-female group)",
+          "note": "Ellas refers to a group of women or girls.",
+          "ex": "Ellas trabajan juntas.",
+          "exEn": "They work together.",
+          "blank": "Ellas",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "present-ar-er-ir",
+      "category": "grammar",
+      "teaching": {
+        "rule": "To form the regular present, remove the infinitive ending and attach the ending for the subject. Compare yo hablo, yo como and yo vivo. For we, keep the difference between hablamos, comemos and vivimos.",
+        "examples": [
+          {
+            "fr": "Hablo español.",
+            "en": "I speak Spanish.",
+            "note": "Drop -ar from hablar and add -o for yo."
+          },
+          {
+            "fr": "¿Comes aquí?",
+            "en": "Do you eat here?",
+            "note": "Comer takes -es with tú."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vivimos cerca.",
+            "en": "We live nearby.",
+            "note": "An -ir verb takes -imos with nosotros or nosotras."
+          }
+        ],
+        "commonMistake": "After nosotros or nosotras, do not use the infinitive. Comemos tells you who is eating."
+      },
+      "probes": [
+        {
+          "id": "present-ar-er-ir.p1",
+          "fr": "Nosotros ___ aquí. (vivir)",
+          "en": "vivimos",
+          "ex": "Nosotros vivimos aquí.",
+          "exEn": "We live here.",
+          "options": [
+            "viven",
+            "vives",
+            "vivo"
+          ]
+        },
+        {
+          "id": "present-ar-er-ir.p2",
+          "fr": "Mis amigos ___ temprano. (comer)",
+          "en": "comen",
+          "ex": "Mis amigos comen temprano.",
+          "exEn": "My friends eat early.",
+          "options": [
+            "comes",
+            "comemos",
+            "como"
+          ]
+        },
+        {
+          "id": "present-ar-er-ir.p3",
+          "fr": "Yo ___ en casa. (trabajar)",
+          "en": "trabajo",
+          "ex": "Yo trabajo en casa.",
+          "exEn": "I work at home.",
+          "options": [
+            "trabajas",
+            "trabaja",
+            "trabajan"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "present-ar-er-ir.1",
+          "fr": "hablo",
+          "en": "I speak",
+          "note": "Drop -ar from hablar and add -o for yo.",
+          "ex": "Hablo español.",
+          "exEn": "I speak Spanish.",
+          "blank": "Hablo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.2",
+          "fr": "comes",
+          "en": "you eat (informal singular)",
+          "note": "Comer takes -es with tú.",
+          "ex": "¿Comes aquí?",
+          "exEn": "Do you eat here?",
+          "blank": "Comes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.3",
+          "fr": "vivimos",
+          "en": "we live",
+          "note": "An -ir verb takes -imos with nosotros or nosotras.",
+          "ex": "Vivimos cerca.",
+          "exEn": "We live nearby.",
+          "blank": "Vivimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.4",
+          "fr": "hablamos",
+          "en": "we speak",
+          "note": "The we ending for -ar verbs is -amos.",
+          "ex": "Hablamos español en casa.",
+          "exEn": "We speak Spanish at home.",
+          "blank": "Hablamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.5",
+          "fr": "trabajan",
+          "en": "they work",
+          "note": "Use -an with a plural subject for trabajar.",
+          "ex": "Mis padres trabajan aquí.",
+          "exEn": "My parents work here.",
+          "blank": "trabajan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.6",
+          "fr": "abre",
+          "en": "he opens",
+          "note": "Abrir takes -e with él.",
+          "ex": "Mi hermano abre la puerta.",
+          "exEn": "My brother opens the door.",
+          "blank": "abre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.7",
+          "fr": "comemos",
+          "en": "we eat",
+          "note": "Comer takes -emos for we.",
+          "ex": "Comemos a las dos.",
+          "exEn": "We eat at two.",
+          "blank": "Comemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.8",
+          "fr": "escribes",
+          "en": "you write (informal singular)",
+          "note": "Escribir takes -es with tú.",
+          "ex": "¿Escribes a tu abuelo?",
+          "exEn": "Do you write to your grandfather?",
+          "blank": "Escribes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.9",
+          "fr": "bebo",
+          "en": "I drink",
+          "note": "Beber has the yo form bebo.",
+          "ex": "Bebo agua con la comida.",
+          "exEn": "I drink water with my meal.",
+          "blank": "Bebo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "present-ar-er-ir.10",
+          "fr": "aprenden",
+          "en": "they learn",
+          "note": "Aprender takes -en in the third-person plural.",
+          "ex": "Mis hijos aprenden español.",
+          "exEn": "My children learn Spanish.",
+          "blank": "aprenden",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "subject-pronoun-dropping",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Spanish verb endings often identify the speaker, so a sentence can start directly with the verb. Use a pronoun when you want to contrast people or when the hearer might otherwise be unsure who you mean.",
+        "examples": [
+          {
+            "fr": "Hoy cocino en casa.",
+            "en": "I'm cooking at home today.",
+            "note": "The -o ending identifies the speaker."
+          },
+          {
+            "fr": "¿Vives aquí?",
+            "en": "Do you live here?",
+            "note": "The ending identifies informal singular you without tú."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Yo leo, tú escribes.",
+            "en": "I read and you write.",
+            "note": "Here the two pronouns make the contrast explicit."
+          }
+        ],
+        "commonMistake": "A missing pronoun does not make a Spanish statement a command. Hablo means I speak even without yo."
+      },
+      "probes": [
+        {
+          "id": "subject-pronoun-dropping.p1",
+          "fr": "En «Vivo cerca», ¿quién vive cerca?",
+          "en": "yo",
+          "ex": "Vivo cerca.",
+          "exEn": "I live nearby.",
+          "options": [
+            "tú",
+            "nosotros",
+            "ustedes"
+          ]
+        },
+        {
+          "id": "subject-pronoun-dropping.p2",
+          "fr": "En «Llegamos a las ocho», ¿quién llega?",
+          "en": "nosotros o nosotras",
+          "ex": "Llegamos a las ocho.",
+          "exEn": "We arrive at eight.",
+          "options": [
+            "yo",
+            "tú",
+            "él"
+          ]
+        },
+        {
+          "id": "subject-pronoun-dropping.p3",
+          "fr": "En «Comes aquí», ¿a quién se habla?",
+          "en": "a una persona de tú",
+          "ex": "Comes aquí.",
+          "exEn": "You eat here.",
+          "options": [
+            "a varias personas",
+            "a una persona de usted",
+            "a nadie"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "subject-pronoun-dropping.1",
+          "fr": "cocino en casa",
+          "en": "I cook at home",
+          "note": "The -o ending identifies the speaker.",
+          "ex": "Hoy cocino en casa.",
+          "exEn": "I'm cooking at home today.",
+          "blank": "cocino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.2",
+          "fr": "¿Vives aquí?",
+          "en": "Do you live here?",
+          "note": "The ending identifies informal singular you without tú.",
+          "ex": "¿Vives aquí?",
+          "exEn": "Do you live here?",
+          "blank": "Vives",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.3",
+          "fr": "Yo leo, tú escribes.",
+          "en": "I read and you write.",
+          "note": "Here the two pronouns make the contrast explicit.",
+          "ex": "Yo leo, tú escribes.",
+          "exEn": "I read and you write.",
+          "blank": "tú",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.4",
+          "fr": "salimos temprano",
+          "en": "we leave early",
+          "note": "The -imos ending identifies we.",
+          "ex": "Mañana salimos temprano.",
+          "exEn": "Tomorrow we're leaving early.",
+          "blank": "salimos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.5",
+          "fr": "tengo tiempo",
+          "en": "I have time",
+          "note": "Tengo already marks the speaker.",
+          "ex": "Hoy tengo tiempo.",
+          "exEn": "I have time today.",
+          "blank": "tengo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.6",
+          "fr": "llegamos juntas",
+          "en": "we arrive together (women)",
+          "note": "The speaker is part of the group without saying nosotras.",
+          "ex": "Siempre llegamos juntas.",
+          "exEn": "We always arrive together.",
+          "blank": "llegamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.7",
+          "fr": "¿Necesitas ayuda?",
+          "en": "Do you need help?",
+          "note": "The question can start with necesitas.",
+          "ex": "¿Necesitas ayuda?",
+          "exEn": "Do you need help?",
+          "blank": "Necesitas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.8",
+          "fr": "Yo sí puedo.",
+          "en": "I can, even if someone else can't.",
+          "note": "The explicit pronoun puts the contrast on the speaker.",
+          "ex": "Yo sí puedo.",
+          "exEn": "I can, even if someone else can't.",
+          "blank": "Yo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.9",
+          "fr": "¿Trabajan mañana?",
+          "en": "Are you all working tomorrow?",
+          "note": "Addressed to a group, this verb can stand alone for ustedes.",
+          "ex": "¿Trabajan mañana?",
+          "exEn": "Are you all working tomorrow?",
+          "blank": "Trabajan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subject-pronoun-dropping.10",
+          "fr": "Ella vive en Lima.",
+          "en": "She lives in Lima.",
+          "note": "Ella makes the intended person explicit when vive alone could be unclear.",
+          "ex": "Ella vive en Lima.",
+          "exEn": "She lives in Lima.",
+          "blank": "Ella",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "ser-vs-estar",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use ser to identify someone or something and to give its origin or a characteristic. Use estar to give someone's location or current state. The choice depends on what you mean, even when the situation lasts a long time.",
+        "examples": [
+          {
+            "fr": "Yo soy de Lima.",
+            "en": "I'm from Lima.",
+            "note": "Ser de gives the speaker's origin."
+          },
+          {
+            "fr": "Ahora estoy en Lima.",
+            "en": "I'm in Lima now.",
+            "note": "Estar en gives the speaker's current location."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ana es mi tía.",
+            "en": "Ana is my aunt.",
+            "note": "Ser identifies Ana's relationship to the speaker."
+          }
+        ],
+        "commonMistake": "Do not choose ser only because a place is permanent. A city is located somewhere with estar."
+      },
+      "probes": [
+        {
+          "id": "ser-vs-estar.p1",
+          "fr": "¿De dónde ___ tú? (origin)",
+          "en": "eres",
+          "ex": "¿De dónde eres tú?",
+          "exEn": "Where are you from?",
+          "options": [
+            "estás",
+            "estoy",
+            "es"
+          ]
+        },
+        {
+          "id": "ser-vs-estar.p2",
+          "fr": "La plaza ___ en el centro. (is located)",
+          "en": "está",
+          "ex": "La plaza está en el centro.",
+          "exEn": "The square is in the center.",
+          "options": [
+            "es",
+            "soy",
+            "son"
+          ]
+        },
+        {
+          "id": "ser-vs-estar.p3",
+          "fr": "Mis hermanos ___ médicos. (profession)",
+          "en": "son",
+          "ex": "Mis hermanos son médicos.",
+          "exEn": "My brothers are doctors.",
+          "options": [
+            "están",
+            "está",
+            "es"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "ser-vs-estar.1",
+          "fr": "soy de Lima",
+          "en": "I'm from Lima",
+          "note": "Ser de gives the speaker's origin.",
+          "ex": "Yo soy de Lima.",
+          "exEn": "I'm from Lima.",
+          "blank": "soy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.2",
+          "fr": "estoy en Lima",
+          "en": "I'm in Lima",
+          "note": "Estar en gives the speaker's current location.",
+          "ex": "Ahora estoy en Lima.",
+          "exEn": "I'm in Lima now.",
+          "blank": "estoy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.3",
+          "fr": "es mi tía",
+          "en": "she's my aunt",
+          "note": "Ser identifies Ana's relationship to the speaker.",
+          "ex": "Ana es mi tía.",
+          "exEn": "Ana is my aunt.",
+          "blank": "es",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.4",
+          "fr": "está cansada",
+          "en": "she's tired",
+          "note": "Estar describes a state.",
+          "ex": "Mi amiga está cansada.",
+          "exEn": "My friend is tired.",
+          "blank": "está",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.5",
+          "fr": "somos estudiantes",
+          "en": "we're students",
+          "note": "Ser gives a role or occupation.",
+          "ex": "Somos estudiantes.",
+          "exEn": "We're students.",
+          "blank": "Somos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.6",
+          "fr": "están en casa",
+          "en": "they're at home",
+          "note": "Use estar for where people are.",
+          "ex": "Mis primos están en casa.",
+          "exEn": "My cousins are at home.",
+          "blank": "están",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.7",
+          "fr": "es de madera",
+          "en": "it's made of wood",
+          "note": "Ser de can describe what something is made of.",
+          "ex": "La mesa es de madera.",
+          "exEn": "The table is made of wood.",
+          "blank": "es",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.8",
+          "fr": "está abierta",
+          "en": "it's open",
+          "note": "Estar describes the shop's current state.",
+          "ex": "La tienda está abierta.",
+          "exEn": "The shop is open.",
+          "blank": "está",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.9",
+          "fr": "son las tres",
+          "en": "it's three o'clock",
+          "note": "Telling time uses ser.",
+          "ex": "Son las tres.",
+          "exEn": "It's three o'clock.",
+          "blank": "Son",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-vs-estar.10",
+          "fr": "estamos contentos",
+          "en": "we're happy",
+          "note": "Use estar to say how the group feels.",
+          "ex": "Hoy estamos contentos.",
+          "exEn": "We're happy today.",
+          "blank": "estamos",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "hay-existential",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use hay to introduce something that exists or is present. The form stays the same for one thing or several. Once the listener knows exactly which thing you mean, use estar to say where that particular thing is.",
+        "examples": [
+          {
+            "fr": "En mi calle hay una tienda.",
+            "en": "There's a shop on my street.",
+            "note": "Hay introduces a place the listener has not yet identified."
+          },
+          {
+            "fr": "En el cuarto hay dos camas.",
+            "en": "There are two beds in the room.",
+            "note": "The verb stays the same before a plural."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mira, la cama está aquí.",
+            "en": "Look, the bed is here.",
+            "note": "You are pointing out a particular bed, so use estar."
+          }
+        ],
+        "commonMistake": "Hay dos mesas introduces two tables. Las dos mesas están aquí tells you where those particular tables are."
+      },
+      "probes": [
+        {
+          "id": "hay-existential.p1",
+          "fr": "En mi calle ___ dos parques. (there are)",
+          "en": "hay",
+          "ex": "En mi calle hay dos parques.",
+          "exEn": "There are two parks on my street.",
+          "options": [
+            "está",
+            "es",
+            "son"
+          ]
+        },
+        {
+          "id": "hay-existential.p2",
+          "fr": "¿Dónde ___ el baño? (the particular bathroom)",
+          "en": "está",
+          "ex": "¿Dónde está el baño?",
+          "exEn": "Where is the bathroom?",
+          "options": [
+            "hay",
+            "soy",
+            "son"
+          ]
+        },
+        {
+          "id": "hay-existential.p3",
+          "fr": "No ___ café. (there isn't any)",
+          "en": "hay",
+          "ex": "No hay café.",
+          "exEn": "There isn't any coffee.",
+          "options": [
+            "somos",
+            "están",
+            "eres"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hay-existential.1",
+          "fr": "hay una tienda",
+          "en": "there's a shop",
+          "note": "Hay introduces a place the listener has not yet identified.",
+          "ex": "En mi calle hay una tienda.",
+          "exEn": "There's a shop on my street.",
+          "blank": "hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.2",
+          "fr": "hay dos camas",
+          "en": "there are two beds",
+          "note": "The verb stays the same before a plural.",
+          "ex": "En el cuarto hay dos camas.",
+          "exEn": "There are two beds in the room.",
+          "blank": "hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.3",
+          "fr": "la cama está aquí",
+          "en": "the bed is here",
+          "note": "You are pointing out a particular bed, so use estar.",
+          "ex": "Mira, la cama está aquí.",
+          "exEn": "Look, the bed is here.",
+          "blank": "está",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.4",
+          "fr": "no hay leche",
+          "en": "there isn't any milk",
+          "note": "Put no directly before hay to deny that something is available.",
+          "ex": "Hoy no hay leche.",
+          "exEn": "There isn't any milk today.",
+          "blank": "no hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.5",
+          "fr": "¿Hay pan?",
+          "en": "Is there any bread?",
+          "note": "The question uses the same form as the statement.",
+          "ex": "¿Hay pan?",
+          "exEn": "Is there any bread?",
+          "blank": "Hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.6",
+          "fr": "hay gente",
+          "en": "there are people",
+          "note": "Hay can introduce the collective noun gente.",
+          "ex": "Afuera hay gente.",
+          "exEn": "There are people outside.",
+          "blank": "hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.7",
+          "fr": "hay tres sillas",
+          "en": "there are three chairs",
+          "note": "Do not change hay for the plural.",
+          "ex": "Aquí hay tres sillas.",
+          "exEn": "There are three chairs here.",
+          "blank": "hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.8",
+          "fr": "hay agua",
+          "en": "there is water",
+          "note": "Water is introduced without an article here.",
+          "ex": "En la botella hay agua.",
+          "exEn": "There's water in the bottle.",
+          "blank": "hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.9",
+          "fr": "¿Hay un baño?",
+          "en": "Is there a bathroom?",
+          "note": "Use hay to ask whether a facility exists.",
+          "ex": "¿Hay un baño?",
+          "exEn": "Is there a bathroom?",
+          "blank": "Hay",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "hay-existential.10",
+          "fr": "hay mucho ruido",
+          "en": "there's a lot of noise",
+          "note": "Hay can introduce a quantity or an uncountable thing.",
+          "ex": "Aquí hay mucho ruido.",
+          "exEn": "There's a lot of noise here.",
+          "blank": "hay",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "tener-expressions",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Spanish uses tener with a noun for age and many physical sensations. Tengo hambre means I am hungry, literally I have hunger. Change tener for the subject. The following noun does not change to match the person.",
+        "examples": [
+          {
+            "fr": "Después del viaje tengo hambre.",
+            "en": "I'm hungry after the trip.",
+            "note": "Spanish describes hunger with tener plus hambre."
+          },
+          {
+            "fr": "Mi madre tiene frío.",
+            "en": "My mother feels cold.",
+            "note": "Use frío for the sensation, even when the person is a woman."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mi hermano tiene veinte años.",
+            "en": "My brother is twenty years old.",
+            "note": "Age uses tener with a number of years."
+          }
+        ],
+        "commonMistake": "Use tener rather than ser for someone's age. Tengo veinte años means I am twenty years old."
+      },
+      "probes": [
+        {
+          "id": "tener-expressions.p1",
+          "fr": "Yo ___ diez años. (age)",
+          "en": "tengo",
+          "ex": "Yo tengo diez años.",
+          "exEn": "I'm ten years old.",
+          "options": [
+            "soy",
+            "estoy",
+            "hay"
+          ]
+        },
+        {
+          "id": "tener-expressions.p2",
+          "fr": "Nosotras ___ sed. (thirst)",
+          "en": "tenemos",
+          "ex": "Nosotras tenemos sed.",
+          "exEn": "We're thirsty.",
+          "options": [
+            "somos",
+            "estamos",
+            "tiene"
+          ]
+        },
+        {
+          "id": "tener-expressions.p3",
+          "fr": "Ellas tienen ___. (They feel cold.)",
+          "en": "frío",
+          "ex": "Ellas tienen frío.",
+          "exEn": "They feel cold.",
+          "options": [
+            "fría",
+            "frías",
+            "fríos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "tener-expressions.1",
+          "fr": "tengo hambre",
+          "en": "I'm hungry",
+          "note": "Spanish describes hunger with tener plus hambre.",
+          "ex": "Después del viaje tengo hambre.",
+          "exEn": "I'm hungry after the trip.",
+          "blank": "tengo hambre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.2",
+          "fr": "tiene frío",
+          "en": "she feels cold",
+          "note": "Use frío for the sensation, even when the person is a woman.",
+          "ex": "Mi madre tiene frío.",
+          "exEn": "My mother feels cold.",
+          "blank": "tiene frío",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.3",
+          "fr": "tiene veinte años",
+          "en": "he's twenty years old",
+          "note": "Age uses tener with a number of years.",
+          "ex": "Mi hermano tiene veinte años.",
+          "exEn": "My brother is twenty years old.",
+          "blank": "tiene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.4",
+          "fr": "tengo sed",
+          "en": "I'm thirsty",
+          "note": "Sed is a noun in this expression.",
+          "ex": "Ahora tengo sed.",
+          "exEn": "I'm thirsty now.",
+          "blank": "tengo sed",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.5",
+          "fr": "tienen sueño",
+          "en": "they're sleepy",
+          "note": "Use tienen with a plural subject.",
+          "ex": "Los niños tienen sueño.",
+          "exEn": "The children are sleepy.",
+          "blank": "tienen sueño",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.6",
+          "fr": "tenemos calor",
+          "en": "we feel hot",
+          "note": "Use tener calor for how people feel.",
+          "ex": "Hoy tenemos calor.",
+          "exEn": "We feel hot today.",
+          "blank": "tenemos calor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.7",
+          "fr": "tienes razón",
+          "en": "you're right",
+          "note": "This expression uses tener, even though English uses be.",
+          "ex": "Sí, tienes razón.",
+          "exEn": "Yes, you're right.",
+          "blank": "tienes razón",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.8",
+          "fr": "tiene miedo",
+          "en": "she's afraid",
+          "note": "Miedo is a noun and stays the same for any subject.",
+          "ex": "La niña tiene miedo.",
+          "exEn": "The girl is afraid.",
+          "blank": "tiene miedo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.9",
+          "fr": "tengo prisa",
+          "en": "I'm in a hurry",
+          "note": "Tener prisa means to be in a hurry.",
+          "ex": "Hoy tengo prisa.",
+          "exEn": "I'm in a hurry today.",
+          "blank": "tengo prisa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tener-expressions.10",
+          "fr": "tenemos suerte",
+          "en": "we're lucky",
+          "note": "The noun suerte follows the conjugated verb.",
+          "ex": "Hoy tenemos suerte.",
+          "exEn": "We're lucky today.",
+          "blank": "tenemos suerte",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    }
+  ]
+}

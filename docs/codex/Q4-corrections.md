@@ -33,3 +33,16 @@ Format: `file · id · field · current → corrected · reason`. Paths are as o
 
   Reason: `FoundationContentLoader` copies pack prerequisites into `Concept.prerequisites`, which gates unlocking; the flattened lists unlock the whole subjunctive family without `presente-subjuntivo-forms`. Also relax `ios/tools/validate_language_content.py` (`explicit prerequisites must match the mapped A1/A2 foundations`) to accept B1 ids that resolve to sibling A1/A2 ids.
 - Optional, not counted (variety consistency): convert the Peninsular perfects in `para-que-purpose.8`, `relative-lo-que-el-que.8`, `idioms.8`, `regional-consonant-variation.5`, `.6`, `.p3` and `formal-register.4`, `.7` to the simple preterite (*guardé, cambió, dimos, terminó, compré, llegué, leí, pude*); see Q4-REPORT minor notes.
+
+## C7 · Russian and Greek primers (`origin/codex/p24-scripts`)
+
+No corrections required. Optional improvements (not counted): `content/scripts/ru/primer.json` · `ru-0441` · `examples[0]` · *всё* → *сон* or *нос* (stays inside the unit-2 inventory); `ru-0449` · `examples[0]` · *ища* → *площадь* or *помощь* (a common word rather than a rare gerund); `content/scripts/el/primer.json` · `el-03b3` · `examples[1].meaning` · `reason` → `word, speech; reason`. Scope note for the content plan: the Greek primer has no unit for the digraphs ου, αι, ει, οι, αυ/ευ and μπ, ντ, γκ, τσ, τζ.
+
+## C8 · French and Indonesian readers (`origin/codex/p24-readers`)
+
+No corrections required. Optional improvements (not counted):
+
+- `content/readers/fr/A2-la-course-du-renard.json` · `fr:A2:la-course-du-renard` · `paragraphs[0]` (end) · `… elle lui propose de faire la course.` → `… elle lui propose de faire la course. Un renard qui passe accepte de l'organiser.` · the fox is otherwise introduced with a definite article in P2.
+- `content/readers/fr/A2-trois-avis-au-moulin.json` · `fr:A2:trois-avis-au-moulin` · `paragraphs[3]` · `À chaque rencontre, ils avaient essayé de faire plaisir à une nouvelle personne. À aucun moment ils ne s'étaient demandé si le conseil convenait à leur propre voyage.` → `À chaque rencontre, ils ont voulu faire plaisir à une nouvelle personne. Ils n'ont jamais pensé à leur propre voyage.` · keeps the tense inventory at A2 (glossary entry *convenait* would then go).
+- `content/readers/id/A1-suara-dari-pohon.json` · `id:A1:suara-dari-pohon` · `paragraphs[0]` · `Rubah tidak bisa mengambilnya dari tanah.` → `Rubah tidak bisa mengambilnya dari bawah.` · "from the ground" is not what is meant.
+- `content/readers/id/*.json` (all 16) · `source.rights` · `The C3 catalogue records his death in 1954 … The catalogue flags Spain and Mexico.` → `The Project Gutenberg catalogue records Werner Anttila (1869–1954) …` · cite the public catalogue, not an internal one.

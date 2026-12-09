@@ -2,7 +2,7 @@
 
 Session Q4, branch `claude/p24-codex-qa`. Same method as Q3 (`docs/codex/Q3-REPORT.md`): a seeded random sample (seed `20261209`, `random.sample` over ids in file order) of at least 10 % of each set, every sampled item read in full by this session, a 5 % gate (more than 5 % of sampled items with a real error sends the whole set to a full read), no verdict delegated to subagents. A "real error" is a wrong or unnatural target string, an inaccurate teaching claim, a probe or question with zero or several defensible answers, or a wrong level. Every fix is listed in `docs/codex/Q4-corrections.md` for session F8b to apply; no content file was edited on this branch.
 
-**Status: in progress.** Sets 1 (Spanish B1) and 2 (ru/el primers) complete; set 3 (fr/id readers) follows.
+**Status: complete.** All three sets checked. Summary: the Spanish B1 pack failed the gate and stands only after 5 string corrections and the restoration of its B1 prerequisites; both script primers stand with no real error; all 32 readers sampled stand, with every cited edition re-fetched and the named stories located.
 
 ## Summary
 
@@ -11,8 +11,8 @@ Session Q4, branch `claude/p24-codex-qa`. Same method as Q3 (`docs/codex/Q3-REPO
 | C6 Spanish B1 (`content/foundation/es-b1.json`) | `origin/codex/p24-content-b1` @ d95f371 | 49 skills | 8 → **49 (full read)** | 1 in sample (12.5 %); **5 skills in the full read (10.2 %)** + 1 structural | **fails the gate; stands after the 5 string corrections and the prerequisite restoration** |
 | C7 Russian primer (`content/scripts/ru/primer.json`) | `origin/codex/p24-scripts` | 33 letters, 6 units, 72 drills | all 33 | 0 (3 minor) | stands |
 | C7 Modern Greek primer (`content/scripts/el/primer.json`) | `origin/codex/p24-scripts` | 24 letters, 4 units, 52 drills | all 24 | 0 (2 minor, 1 coverage gap) | stands |
-| C8 French readers (`content/readers/fr/*.json`) | `origin/codex/p24-readers` | 16 | – | – | pending |
-| C8 Indonesian readers (`content/readers/id/*.json`) | `origin/codex/p24-readers` | 16 | – | – | pending |
+| C8 French readers (`content/readers/fr/*.json`) | `origin/codex/p24-readers` | 16 (8 A1, 8 A2) | 4 random (25 %) + 1 targeted | 0 (3 minor) | stands |
+| C8 Indonesian readers (`content/readers/id/*.json`) | `origin/codex/p24-readers` | 16 (8 A1, 8 A2) | 4 random (25 %) | 0 (2 minor) | stands |
 
 ## 1. C6 · Spanish B1 (49 skills, 490 items, 147 probes)
 
@@ -72,3 +72,40 @@ Minor notes and one gap (not counted):
 - Unit 1 (six letters) previews many later letters in its examples: *θα*, *δεν*, *ήταν*, *εγώ*, *έχω*. Hard to avoid with six letters; *τα*, *να*, *ναι*, *ότι* would keep more inside the inventory.
 - `el-03b3` (γ) example *λόγος* is glossed "reason"; "word, speech" is the more frequent sense, and "reason" is right only in some contexts. Acceptable.
 - **Coverage gap, not an error in the data:** the Greek primer teaches single letters only. The digraphs ου /u/, αι /e/, ει and οι /i/, αυ/ευ (av/af, ev/ef) and μπ, ντ, γκ, τσ, τζ are needed to decode almost any Greek sentence (*και* is in the primer with reading *kai* and IPA explained only in SOURCE.md). The README leaves digraphs optional, so this is a scope note for the content plan rather than a correction: a fifth unit on vowel digraphs and the nasal-stop clusters would complete the decoder.
+
+## 3. C8 · French and Indonesian A1/A2 graded readers
+
+Method: `random.sample` (seed 20261209) of 4 of the 16 files per language, in sorted file order, which is 25 % of each set; every sampled reader read in full (title, source block, every paragraph, glossary, all four questions with their distractors, discussion prompt). Level fit was measured for all 32 files by script (word count with the Foundation tokenizer convention, sentence count, mean and longest sentence, glossary size), and Codex's `validate_reader.py` passes all 32. Rights: the cited edition of every sampled reader was re-fetched today and the named story located in it; the two other editions used by the set (La Fontaine 1668 via Gutenberg 17941, Hambruch 1922 via archive.org) were re-fetched as well, so every edition behind the 32 readers was checked.
+
+| Language | Sampled (seed 20261209) | Extra read | Real errors | Minor | Verdict |
+|---|---|---|---:|---:|---|
+| fr | `A2-la-course-du-renard`, `A2-les-projets-du-lait`, `A2-trois-avis-au-moulin`, `A2-le-tresor-de-la-vigne` | `A1-perle` (longest A1 sentence, 22 words) | 0 | 3 | stands |
+| id | `A2-musik-di-tepi-air`, `A1-suara-dari-pohon`, `A2-dua-meja-makan`, `A2-tanda-di-leher` | – | 0 | 2 | stands |
+
+**Language.** The French is idiomatic and correctly spelled throughout the five readers read: natural narrative present with the futur simple and passé composé where A2 expects them, correct agreement and clitic placement (*elle lui propose de faire la course*, *il faut plus de paniers que d'habitude*, *sans avoir trouvé le moindre morceau d'or*). The Indonesian is standard written *bahasa Indonesia*, natural and well paced for learners (*Membayangkan makan malam saja sudah membuatnya lupa betapa lelah kakinya*; *Tangan yang tadi sibuk memainkan seruling sekarang sibuk menahan jaring*), with correct affixation and particle use. Glossary terms all occur in the stories (the validator's case-sensitive check is the only reason five files show "term absent": *Kancil/kancil*, *Singa/singa*, *Au signal*).
+
+**Level fit (all 32 files).** French A1: 130–145 words, 17–23 sentences, mean 5.7–8.0 words per sentence, longest 11–22 (the 22 is a quoted line in `perle`). French A2: 209–233 words, mean 8.1–11.2, longest 17–21. Indonesian A1: 121–139 words, mean 5.8–8.2, longest 10–15. Indonesian A2: 201–216 words, mean 7.8–10.2, longest 15–25 (the 25 is quoted dialogue in `tanda-di-leher`). All inside the README bands (A1 120–200, A2 200–350); every file has 4 questions with 4 distinct options and 3–6 glossary entries.
+
+**Questions.** All 36 questions read (9 readers × 4) have exactly one option supported by the text; the distractors are plausible, in the target language and never half-true. Examples of good design: `les-projets-du-lait` Q4 (*Laquelle de ces phrases est vraie quand le pot tombe ?*) tests the moral rather than a detail; `musik-di-tepi-air` Q4 forces the reader to reinterpret the fish's "dance".
+
+**Rights (re-fetched 2026-12-09).**
+- Gutenberg 18732, *Æsop's Fables: A New Revised Version* (New York, Frank F. Lovell & Co., copyright 1884 R. Worthington): header and title leaf confirm publisher and year; catalogue says "Public domain in the USA"; all eight A2 stories located by title (*The Hare and the Tortoise* l. 3152, *The Milkmaid and her Pot of Milk* l. 741, *The Miller, his Son and their Ass* l. 3603, *The Farmer and His Sons* l. 4545, and the other four).
+- Gutenberg 17941, La Fontaine *Fables*, Tome I: all eight A1 anchors (`Le_coq_et_la_perle`, `Le_Loup_et_le_Chien`, …) exist on the page; "Public domain in the USA"; author died 1695.
+- Gutenberg 74326, *Aisopoksen satuja* (Hämeenlinna, Karisto, 1927), translator Werner Anttila 1869–1954 per the catalogue: all ten cited fable titles located (*Koira ja susi* l. 510, *Pillinpuhaltaja ja kalat* l. 680, *Maalaishiiri ja kaupunkilaishiiri* l. 251, *Kettu ja korppi* l. 305, …); "Public domain in the USA". The readers use the Aesopic plot only, as the rights field says.
+- archive.org `batakschevertel00tuukgoog`, Pleyte *Bataksche vertellingen* (1894; Pleyte 1863–1917; `NOT_IN_COPYRIGHT`): *Nieuwe maan / Hala na godang* and the *Djonaha* tale located in the OCR text.
+- archive.org `malaiischemarchen`, Hambruch *Malaiische Märchen aus Madagaskar und Insulinde* (Jena, Diederichs, 1922; Hambruch 1882–1933): edition metadata confirmed; the Fraktur OCR is garbled, but *Der Zwerg[hirsch]* recurs at the cited mouse-deer pages (OCR lines 3046–4428), consistent with the three cited episodes. Pre-1930 publication and an author dead since 1933 make the rights reasoning sound.
+
+### Minor notes (not counted)
+
+- `fr:A2:la-course-du-renard` P2: *Le renard choisit le chemin* introduces the fox with a definite article although only the title has mentioned it; one sentence in P1 (*Un renard qui passe accepte d'organiser la course*) would fix the reference.
+- `fr:A2:trois-avis-au-moulin` P4 uses two plus-que-parfait forms (*avaient essayé*, *ne s'étaient demandé*) in an A2 text; comprehensible from context, and the moral reads well, but a present-tense closing (*Ils ont voulu faire plaisir à chaque personne rencontrée et n'ont jamais pensé à leur propre voyage*) would keep the tense inventory at A2.
+- `fr:A2:la-course-du-renard` title *La course que le renard organise* is grammatical but heavy for a title; *La course du renard* is the usual shape.
+- `id:A1:suara-dari-pohon` P1 *Rubah tidak bisa mengambilnya dari tanah* reads as "take it from the ground"; *dari bawah* ("from below") is what is meant.
+- `id:A1:suara-dari-pohon` capitalises *Rubah* as a name but writes *Burung gagak / Burung itu / suara Burung* inconsistently (the questions use *Gagak*). Harmless.
+- Rights wording: the Indonesian `rights` text refers to "the C3 catalogue" and "flags Spain and Mexico"; the published readers should cite the Gutenberg catalogue (which gives Anttila 1869–1954) rather than an internal catalogue name.
+
+## Appendix A · samples and seeds
+
+- Spanish B1 (seed 20261209, `random.sample(ids, 8)` over the 49 ids in file order): see section 1; then all 49 read.
+- Script primers: no sample; all 33 + 24 symbols read.
+- Readers (seed 20261209, `random.sample(sorted_files, 4)` per language): fr `A2-la-course-du-renard A2-les-projets-du-lait A2-trois-avis-au-moulin A2-le-tresor-de-la-vigne`; id `A2-musik-di-tepi-air A1-suara-dari-pohon A2-dua-meja-makan A2-tanda-di-leher`; plus fr `A1-perle` read as a targeted extra (outside the gate count).

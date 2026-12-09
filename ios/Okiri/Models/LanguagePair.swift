@@ -5,9 +5,8 @@
 //  The two languages onboarding asks for (redesign pass 2): the learner's own
 //  language and the one they learn. Only English → French is offered today; the
 //  pickers list the rest as "Coming soon" and never let them be chosen. The pair
-//  is a value the store persists, so a later language plugs in by adding a case
-//  and shipping its `TargetLanguageConfig` (FE-21) — no screen decides which
-//  languages exist.
+//  is a value the store persists. Targets use a config code so a reviewed
+//  target can appear without expanding the bundled native language list.
 //
 
 import Foundation
@@ -84,24 +83,51 @@ nonisolated struct LanguageOption: Identifiable, Hashable, Sendable {
 /// The learner's own language and the language they learn.
 nonisolated struct LanguagePair: Codable, Hashable, Sendable {
     var native: AppLanguage
-    var target: AppLanguage
+    let targetCode: String
+
+    init(native: AppLanguage, targetCode: String) {
+        self.native = native
+        self.targetCode = targetCode
+    }
+
+    private enum CodingKeys: String, CodingKey { case native, target }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        native = try values.decode(AppLanguage.self, forKey: .native)
+        let stored = try values.decode(String.self, forKey: .target)
+        guard let code = AppLanguage(rawValue: stored)?.code ?? TargetLanguageProfile.normalizedCode(stored) else {
+            throw DecodingError.dataCorruptedError(forKey: .target, in: values, debugDescription: "Invalid target code")
+        }
+        targetCode = code
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: CodingKeys.self)
+        try values.encode(native, forKey: .native)
+        let legacy = AppLanguage.allCases.first { $0.code == targetCode }
+        try values.encode(legacy?.rawValue ?? targetCode, forKey: .target)
+    }
 
     /// The only pair the app teaches today.
-    static let englishToFrench = LanguagePair(native: .english, target: .french)
+    static let englishToFrench = LanguagePair(native: .english, targetCode: "fr")
     /// The pair a learner gets before choosing (and the only one on offer).
     static let `default` = englishToFrench
 
     /// Languages the learner may pick as their own today.
     static let availableNative: Set<AppLanguage> = [.english]
-    /// Languages the learner may pick to learn today: exactly those the app ships a
-    /// `TargetLanguageConfig` for (FE-21), so adding a config is what makes a language learnable.
-    static let availableTarget: Set<AppLanguage> = Set(AppLanguage.allCases.filter {
-        TargetLanguageConfig.config(for: $0) != nil
-    })
+    /// Available targets from the bundled picker catalogue. Additional configured
+    /// targets are represented by `LanguageOffer.options`.
+    static var availableTarget: Set<AppLanguage> {
+        Set(AppLanguage.allCases.filter {
+            LanguageOffer.isOffered($0.code, registry: TargetLanguageConfig.shipped)
+        })
+    }
 
-    /// True when both sides of the pair are on offer.
+    /// True when both sides of the pair are on offer in the shipped registry.
     var isSupported: Bool {
-        Self.availableNative.contains(native) && Self.availableTarget.contains(target) && native != target
+        Self.availableNative.contains(native) && native.code != targetCode
+            && LanguageOffer.isOffered(targetCode, registry: TargetLanguageConfig.shipped)
     }
 
     /// The "your language" picker: the available languages first, then the rest as coming soon.
@@ -119,7 +145,7 @@ nonisolated struct LanguagePair: Codable, Hashable, Sendable {
     /// The pair a picker selection resolves to: nil unless both languages are on
     /// offer and differ, so a "Coming soon" row can never be stored.
     static func resolve(native: AppLanguage, target: AppLanguage) -> LanguagePair? {
-        let pair = LanguagePair(native: native, target: target)
+        let pair = LanguagePair(native: native, targetCode: target.code)
         return pair.isSupported ? pair : nil
     }
 }

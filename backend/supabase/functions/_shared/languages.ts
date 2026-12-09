@@ -12,7 +12,7 @@
 //     predate languages and get CONFIG.defaultLanguage, which keeps today's
 //     behaviour identical.
 
-import type { CefrBand, Config, LanguageConfig } from "./config.ts";
+import type { CefrBand, Config, LanguageConfig, TargetAdmissionProfile } from "./config.ts";
 import { CEFR_BANDS, CONFIG } from "./config.ts";
 import { isLanguageCode } from "./feed_v2_contract.ts";
 
@@ -29,6 +29,15 @@ export function configuredLanguages(cfg: Pick<Config, "languages">): string[] {
 export function languageConfig(cfg: Pick<Config, "languages">, code: string): LanguageConfig | null {
   if (!Object.prototype.hasOwnProperty.call(cfg.languages, code)) return null;
   return cfg.languages[code] ?? null;
+}
+
+/** Pack inventory for a registered target. Route configuration and reviewed status are separate. */
+export function targetAdmissionProfile(
+  cfg: Pick<Config, "languages">,
+  code: string,
+): TargetAdmissionProfile | null {
+  const profile = languageConfig(cfg, code)?.targetProfile;
+  return profile?.code === code ? profile : null;
 }
 
 /**

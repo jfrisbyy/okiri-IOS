@@ -323,6 +323,7 @@ final class AppStore {
     @ObservationIgnored fileprivate var learnerLanguagesDirty = false
     /// The languages this store may run on: the shipped configs (tests add "xx").
     let languageRegistry: [TargetLanguageConfig]
+    private let allowsSyntheticLanguages: Bool
 
     // MARK: - Pass 2 rules stored state (languages, guest, level-up)
     /// The learner's own language and the one they learn; nil until onboarding asks.
@@ -423,9 +424,11 @@ final class AppStore {
     @ObservationIgnored var activityCreditCarrySeconds: [String: TimeInterval] = [:]
 
     init(persistence: UserDefaults? = .standard,
-         languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped) {
+         languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped,
+         allowsSyntheticLanguages: Bool = false) {
         self.persistence = persistence
         self.languageRegistry = languageRegistry   // task #36
+        self.allowsSyntheticLanguages = allowsSyntheticLanguages
         load()
     }
 
@@ -2184,6 +2187,7 @@ final class AppStore {
            let pair = try? decoder.decode(LanguagePair.self, from: data) {
             languagePair = pair
         }
+        if languagePair != nil { syncLanguagePairTarget() }
         // The current language's taste is live; the others wait (FE-21).
         installFeedTastes(keyedFeedTastes)
         if let data = defaults.data(forKey: fullLessonPassesKey),
@@ -4122,9 +4126,15 @@ extension AppStore {
     /// that is not on offer — a "Coming soon" language can never be saved.
     @discardableResult
     func chooseLanguages(native: AppLanguage, target: AppLanguage) -> Bool {
-        guard let pair = LanguagePair.resolve(native: native, target: target) else { return false }
-        languagePair = pair
-        adoptChosenTargetLanguage(pair.target.code)   // task #36: the learner's language list follows
+        chooseLanguages(native: native, targetCode: target.code)
+    }
+
+    @discardableResult
+    func chooseLanguages(native: AppLanguage, targetCode: String) -> Bool {
+        guard let code = TargetLanguageProfile.normalizedCode(targetCode),
+              native.isAvailableAsNative, native.code != code, targetAdmission(code: code).available,
+              adoptChosenTargetLanguage(code) else { return false }
+        languagePair = LanguagePair(native: native, targetCode: code)
         switchFeedTasteToCurrentLanguage()   // FE-21: each target language keeps its own taste
         // A device choice, not learner progress: it never bumps the sync clock.
         save(pushToCloud: false)
@@ -4736,10 +4746,25 @@ extension AppStore {
     /// True when the learner learns `code` (active or parked).
     func isLearning(_ code: String) -> Bool { learnerLanguages.contains(code) }
 
+    func targetAdmission(code: String, effectiveConfig: RemoteConfig = RemoteConfigState.current) -> TargetAdmission {
+        let normalized = code.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return TargetAdmission.check(code: normalized, config: languageConfig(code: normalized),
+                                     effectiveConfig: effectiveConfig, allowsSynthetic: allowsSyntheticLanguages)
+    }
+
+    func firstLaunchTargetOptions(native: AppLanguage) -> [TargetLanguageOption] {
+        LanguageOffer.options(registry: languageRegistry, nativeCode: native.code,
+                              allowsSynthetic: allowsSyntheticLanguages)
+    }
+
+    var addLanguageOptions: [TargetLanguageOption] {
+        LanguageOffer.options(registry: languageRegistry, nativeCode: currentLanguagePair.native.code,
+                              learned: learnerLanguages, allowsSynthetic: allowsSyntheticLanguages)
+    }
+
     /// What "Learn a new language" may offer: the ready languages not learned yet.
     var addableTargetLanguages: [TargetLanguageConfig] {
-        LanguageOffer.addable(registry: languageRegistry, learned: learnerLanguages,
-                              nativeCode: currentLanguagePair.native.code)
+        addLanguageOptions.filter(\.isSelectable).compactMap { languageConfig(code: $0.code) }
     }
 
     /// One parked language's record (nil for the active language or one not learned).
@@ -4774,10 +4799,11 @@ extension AppStore {
     /// device could not be read. True when `code` is (now) the active language.
     @discardableResult
     func switchTargetLanguage(to code: String, now: Date = Date()) -> Bool {
-        let wanted = code.trimmingCharacters(in: .whitespaces).lowercased()
+        guard let wanted = TargetLanguageProfile.normalizedCode(code) else { return false }
         if wanted == learnerLanguages.active { return true }
-        guard loadError == nil, !isLessonInProgress,
-              LanguageOffer.isOffered(wanted, registry: languageRegistry) else { return false }
+        guard loadError == nil, !isLessonInProgress, wanted != currentLanguagePair.native.code,
+              isLearning(wanted) ? languageConfig(code: wanted) != nil : targetAdmission(code: wanted).available
+        else { return false }
         swapActiveLanguage(to: wanted, now: now)
         // Account state: the language list and the parked record travel with the row.
         save()
@@ -4787,14 +4813,15 @@ extension AppStore {
 
     /// Onboarding chose `code` as the language to learn. A first pick before anything was
     /// learned relabels the empty record; otherwise it is a switch.
-    fileprivate func adoptChosenTargetLanguage(_ code: String) {
-        guard code != learnerLanguages.active else { return }
+    fileprivate func adoptChosenTargetLanguage(_ code: String) -> Bool {
+        guard code != learnerLanguages.active else { return true }
+        guard loadError == nil, !isLessonInProgress else { return false }
         if isLearning(code) || !makeLanguageRecord(now: Date()).holdsNoLearnerActivity {
-            _ = switchTargetLanguage(to: code)
-        } else {
-            learnerLanguages.relabelActive(as: code)
-            learnerLanguagesDirty = true
+            return switchTargetLanguage(to: code)
         }
+        learnerLanguages.relabelActive(as: code)
+        learnerLanguagesDirty = true
+        return true
     }
 
     /// Park the active record and install `code`'s (or a fresh one). No save.
@@ -4885,12 +4912,12 @@ extension AppStore {
         refreshUnlocks(now: now)
     }
 
-    /// Keep the pair's target in step with the active language when the picker has a case
-    /// for it (the native side is shared by every language).
+    /// Keep the pair's target in step with the active record, including data-driven codes.
     fileprivate func syncLanguagePairTarget() {
-        guard let target = AppLanguage.allCases.first(where: { $0.code == learnerLanguages.active }) else { return }
+        let targetCode = learnerLanguages.active
+        guard languagePair?.targetCode != targetCode else { return }
         let native = languagePair?.native ?? LanguagePair.default.native
-        if languagePair?.target != target { languagePair = LanguagePair(native: native, target: target) }
+        languagePair = LanguagePair(native: native, targetCode: targetCode)
     }
 
     /// Stamp every card on the live record that has no language with the active one
@@ -4966,7 +4993,7 @@ extension AppStore {
             learnerLanguages = stored
         } else {
             let pair = defaults.data(forKey: languagePairKey).flatMap { try? decoder.decode(LanguagePair.self, from: $0) }
-            learnerLanguages = .migrating(legacyActive: pair?.target.code ?? TargetLanguageConfig.legacySaveLanguageCode)
+            learnerLanguages = .migrating(legacyActive: pair?.targetCode ?? TargetLanguageConfig.legacySaveLanguageCode)
         }
         if let data = defaults.data(forKey: Self.languageRecordsKey) {
             if let keyed = try? decoder.decode(LanguageKeyed<LanguageRecord>.self, from: data) {

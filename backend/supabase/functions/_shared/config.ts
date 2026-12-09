@@ -22,6 +22,29 @@ export const CEFR_BANDS: readonly CefrBand[] = ["A1", "A2", "B1", "B2", "C1", "C
  * (tokeniser, elision, summary prompt) is its plug-in in `_shared/lang/<code>.ts`.
  * Nothing outside `CONFIG.languages` and `_shared/lang/` may name a language (FE-21).
  */
+/** Versioned script and pack inventory. The importer supplies measured surface evidence. */
+export interface TargetAdmissionProfile {
+  code: string;
+  displayName: string;
+  configVersion: string;
+  packVersion?: string;
+  provenance: "reviewed" | "synthetic";
+  textLanguageTag: string;
+  rightToLeft: boolean;
+  analyzerID?: string;
+  capabilities: string[];
+  surfaces: Partial<Record<TargetSurface, SurfaceEvidence>>;
+}
+
+export type TargetSurface =
+  | "placement" | "content" | "feed" | "sourceSelection" | "segmentation"
+  | "readings" | "imeTiles" | "grading" | "tracing" | "layout" | "review" | "speak";
+
+export interface SurfaceEvidence {
+  status: "ready" | "limited" | "blocked" | "unverified";
+  reason: string;
+}
+
 export interface LanguageConfig {
   /** ISO 639 code; the key of `CONFIG.languages`, the `language` column of every keyed table. */
   code: string;
@@ -43,6 +66,7 @@ export interface LanguageConfig {
   bandEdges: number[];
   /** The loaded lexicon's version, null until FE-5 loads one for this language. */
   lexiconVersion: number | null;
+  targetProfile?: TargetAdmissionProfile;
 }
 
 export const CONFIG = {

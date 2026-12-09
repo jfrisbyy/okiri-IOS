@@ -29,7 +29,7 @@ struct MultiLanguageTests {
             scratch.defaults.set(try JSONEncoder().encode(LearnerLanguages(active: first.code)),
                                  forKey: AppStore.learnerLanguagesKey)
         }
-        let s = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry)
+        let s = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry, allowsSyntheticLanguages: true)
         s.probeContent = EngineFixtures.syntheticProbes
         return s
     }
@@ -87,7 +87,7 @@ struct MultiLanguageTests {
         scratch.defaults.set(["2027-01-14", "2027-01-15"], forKey: "ff.masteryDays.v1")
         scratch.defaults.set(77, forKey: "ff.xp.v1")
 
-        let s = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry)
+        let s = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry, allowsSyntheticLanguages: true)
         let legacy = TargetLanguageConfig.legacySaveLanguageCode
         #expect(s.learnerLanguages.codes == [legacy] && s.activeLanguageCode == legacy)
         #expect(s.gaps.map(\.id) == ["old-1"] && s.abilityTheta == 1.1 && s.hasCompletedAssessment)
@@ -98,7 +98,7 @@ struct MultiLanguageTests {
         s.flush()
         #expect(s.gaps.first?.language == nil, "an old card is the authored-content language's, never rewritten")
         #expect(GraderLanguageRules.rules(forGap: s.gaps[0]) == GraderLanguageRules.rules(for: legacy))
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry)
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: Self.registry, allowsSyntheticLanguages: true)
         #expect(relaunched.learnerLanguages.codes == [legacy])
         #expect(relaunched.gaps.map(\.id) == ["old-1"] && relaunched.abilityTheta == 1.1 && relaunched.xp == 77)
         #expect(scratch.defaults.data(forKey: AppStore.languageRecordsKey) == nil)

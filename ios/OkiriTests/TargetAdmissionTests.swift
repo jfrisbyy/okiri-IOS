@@ -1,0 +1,111 @@
+import Foundation
+import Testing
+@testable import Okiri
+
+@MainActor
+struct TargetAdmissionTests {
+    /// Engineering evidence only. No Korean curriculum, enrolment or provider has been reviewed.
+    private func profile(withPack: Bool) throws -> TargetLanguageConfig {
+        let raw = """
+        {
+          "code": "ko",
+          "displayName": "Korean (synthetic fixture)",
+          "configVersion": "synthetic-config-v1",
+          \(withPack ? #""packVersion": "synthetic-pack-v1","# : "")
+          "provenance": "synthetic",
+          "textLanguageTag": "ko",
+          "rightToLeft": false,
+          "capabilities": [],
+          "surfaces": {
+            "placement": {"status": "ready", "reason": "Synthetic probe"},
+            "content": {"status": "ready", "reason": "Synthetic cue"},
+            "sourceSelection": {"status": "ready", "reason": "Synthetic exact UTF-16 source range"},
+            "imeTiles": {"status": "ready", "reason": "Synthetic input contract"},
+            "grading": {"status": "ready", "reason": "Synthetic comparison"},
+            "layout": {"status": "ready", "reason": "Synthetic logical rendering"},
+            "review": {"status": "ready", "reason": "Synthetic review record"},
+            "speak": {"status": "ready", "reason": "Synthetic route observation"}
+          }
+        }
+        """
+        let profile = try JSONDecoder().decode(TargetLanguageProfile.self, from: Data(raw.utf8))
+        return try #require(TargetLanguageConfig(profile: profile))
+    }
+
+    @Test func bothPickerModelsDisableTheIncompleteProfileAndKeepFrench() throws {
+        let config = try profile(withPack: false)
+        let store = AppStore(persistence: nil, languageRegistry: [.french, config], allowsSyntheticLanguages: true)
+        let firstRow = try #require(store.firstLaunchTargetOptions(native: .english).first { $0.code == "ko" })
+        let addRow = try #require(store.addLanguageOptions.first { $0.code == "ko" })
+        #expect(firstRow == addRow)
+        #expect(firstRow.admission.configured && !firstRow.isSelectable)
+        #expect(firstRow.statusDetail == "Reviewed content pack is missing")
+        let before = store.learnerLanguages
+        #expect(!store.chooseLanguages(native: .english, targetCode: "ko"))
+        #expect(!store.switchTargetLanguage(to: "ko"))
+        #expect(store.learnerLanguages == before)
+        #expect(store.targetAdmission(code: "fr").available)
+        #expect(store.currentTargetLanguage == .french)
+    }
+
+    @Test func qualifiedFixtureUsesBothEntryPathsWithoutAnEnumCase() throws {
+        let config = try profile(withPack: true)
+        let scratch = ScratchDefaults()
+        let registry: [TargetLanguageConfig] = [.french, config]
+        let policy = AppStore(persistence: nil, languageRegistry: registry)
+        #expect(!policy.targetAdmission(code: "ko").available, "synthetic evidence is test-only")
+
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
+        #expect(store.firstLaunchTargetOptions(native: .english).first { $0.code == "ko" }?.isSelectable == true)
+        #expect(store.addLanguageOptions.first { $0.code == "ko" }?.isSelectable == true)
+        #expect(store.chooseLanguages(native: .english, targetCode: "ko"))
+        #expect(store.currentLanguagePair.targetCode == "ko")
+        #expect(store.currentTargetLanguage == config)
+        store.flush()
+
+        let restored = AppStore(persistence: scratch.defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
+        #expect(restored.currentLanguagePair.targetCode == "ko")
+        #expect(restored.currentTargetLanguage.code == "ko")
+
+        let add = AppStore(persistence: nil, languageRegistry: registry, allowsSyntheticLanguages: true)
+        add.hasCompletedAssessment = true
+        #expect(add.switchTargetLanguage(to: "ko"))
+        #expect(add.currentLanguagePair.targetCode == "ko")
+        #expect(!add.hasCompletedAssessment)
+        #expect(add.switchTargetLanguage(to: "fr"))
+        #expect(add.hasCompletedAssessment)
+    }
+
+    @Test func optionalEvidenceAndFeedRequirementsStaySeparateFromActivation() throws {
+        let config = try profile(withPack: true)
+        let admission = TargetAdmission.check(code: "ko", config: config, allowsSynthetic: true)
+        #expect(admission.available)
+        #expect(config.tokenizerId == "neutral-whitespace-v1")
+        #expect(admission.surfaces.first { $0.surface == .segmentation }?.measured.status == .limited)
+        #expect(admission.surfaces.first { $0.surface == .sourceSelection }?.measured.status == .ready)
+        #expect(admission.surfaces.first { $0.surface == .tracing }?.measured.status == .unverified)
+        #expect(admission.surfaces.first { $0.surface == .feed }?.measured.status == .blocked)
+        let text = "e\u{0301}😀 한글"
+        let range = try #require(Range(NSRange(location: 5, length: 4), in: text))
+        #expect(String(text[range]) == "한글")
+    }
+
+    @Test func effectiveSpeechSwitchAndExternalDecisionsLeaveEnrollmentIntact() throws {
+        let config = try profile(withPack: true)
+        let store = AppStore(persistence: nil, languageRegistry: [.french, config], allowsSyntheticLanguages: true)
+        #expect(store.switchTargetLanguage(to: "ko"))
+        let before = store.learnerLanguages
+        let enabled = try #require(RemoteConfigDecoding.decode(Data(#"{"v":1,"version":3,"switches":{"speech":true}}"#.utf8)))
+        let disabled = try #require(RemoteConfigDecoding.decode(Data(#"{"v":1,"version":4,"switches":{"speech":false}}"#.utf8)))
+        let on = store.targetAdmission(code: "ko", effectiveConfig: enabled.effective(channel: .testFlight))
+        let off = store.targetAdmission(code: "ko", effectiveConfig: disabled.effective(channel: .testFlight))
+        let live = try #require(on.surfaces.first { $0.surface == .speak })
+        let switchedOff = try #require(off.surfaces.first { $0.surface == .speak })
+        #expect(live.measured == switchedOff.measured && switchedOff.disableControl == .speech)
+        #expect(live.access(releaseSelected: true, authorityGranted: true).allowed)
+        #expect(!switchedOff.access(releaseSelected: true, authorityGranted: true).allowed)
+        #expect(!live.access(releaseSelected: false, authorityGranted: true).allowed)
+        #expect(!live.access(releaseSelected: true, authorityGranted: false).allowed)
+        #expect(on.available && off.available && store.learnerLanguages == before)
+    }
+}

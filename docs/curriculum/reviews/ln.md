@@ -16,6 +16,7 @@ evidence_sources_fetched: 15
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 12
 evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Status.** Two independent AI reviews of the Lingala map (`docs/curriculum/ln.md`) and the
@@ -268,3 +269,15 @@ and 60-173 and every [V] licence in the frequency file match the fetched text.
 
 Note on 60-120: the phonology file's quoted "comment" is the feature description on the page; the
 text is as quoted, so no tag changed.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (10 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ln-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `ln.md:186` | [V, apics-online.info/valuesets/60-327 and 328, read 2026-12… | hold | APiCS valuesets 60-327/328 pages |
+| 4 | `notes/ln.md:1192` | [V APiCS F327 for north-western Lingala: 7 vowel phonemes, l… | hold | 60-327: 'Northwestern Lingala has 7 vowel phonemes ... less tendency to shift the rounded mid vowel' |
+| 5 | `notes/ln.md:1192` | [V APiCS F333 for social variation: the higher the social cl… | hold | 60-333: 'The higher the social class, the more the phonology tends towards French' |
+| 7 | `frequency/ln.md:13` | [V Universal Dependencies treebank list, universaldependenci… | hold | universaldependencies.org front page: no Lingala |
+| 9 | `frequency/ln.md:158` | [V Universal Dependencies treebank list, universaldependenci… | hold | as [7] |

@@ -15,6 +15,7 @@ evidence_sources_fetched: 16
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 20
 evidence_claims_corrected: 3
+q2_check: 6 sampled, 0 errors, upgrades stand
 ```
 
 # Slovak (sk): reviews and disagreement log
@@ -345,3 +346,16 @@ Not opened (no URL in the files, or paywalled print works), left [I]: *Pravidlá
 No finding of reviewers A or B, and no row of the disagreement log, is contradicted by a fetched source. Row 7 (eastern and western features) is confirmed by HH 2010: eastern penultimate stress and no phonemic quantity; western neutralisation of *l*/*ľ* before all vowels and breaking of the rhythmic law.
 
 Observations for the owner, not applied (no primary source read): the softness exception list (*ten*, *tento*, *jeden*, *teda*, *vtedy*) stays [I]; the secondary page consulted lists *teraz* as well, so Kráľ or PSP should settle it (judgement call 18 area, log row 7).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 6 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (57 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-sk-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 3 | `sk.md:539` | [V Slovak Wikipedia siteinfo API, sk.wikipedia.org, read 202… | hold | sk.wikipedia siteinfo API: 262,838 articles today (262,837 when read) |
+| 9 | `sk.md:568` | [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09]… | hold | Hanulíková & Hamann 2010 PDF: regressive voice assimilation across word boundaries; final devoicing |
+| 11 | `sk.md:651` | [V SNK corpora page, korpus.sk, read 2026-12-09]… | hold | korpus.sk: 'Využitie na vedecko-výskumné ciele je bezplatné, prístup ... po zaregistrovaní' |
+| 20 | `notes/sk.md:39` | [V FrequencyWords README, raw.githubusercontent.com, read 20… | hold | FrequencyWords README: 'MIT License for code. CC-by-sa-4.0 for content.' |
+| 38 | `notes/sk.md:1477` | [V HH 2010 JIPA Slovak, cambridge.org, read 2026-12-09: East… | hold | HH 2010 PDF: Eastern dialects penultimate stress and no phonemic quantity; Western l/ľ neutralisation and violation of the rhythmical law |
+| 50 | `frequency/sk.md:46` | [V Stanza PyPI JSON, pypi.org, read 2026-12-09]… | hold | UD_Slovak-SNK page: License CC BY-SA 4.0; Stanza PyPI: Apache License 2.0 |

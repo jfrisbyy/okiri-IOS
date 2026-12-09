@@ -18,6 +18,7 @@ evidence_sources_fetched: 11
 evidence_sources_unreachable: 0
 evidence_tags_upgraded: 35
 evidence_claims_corrected: 5
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **What was reviewed:** the map
@@ -322,3 +323,15 @@ No `[V]` tag citing a fetched source was downgraded: every KWF, FLEURS, FLoRes, 
 Wikipedia grammar tag checked (*imnon*/*imna*, *na* and *pa* never together, the reciprocal
 *-in-* pattern "not in common use anymore", *gi-* after *wala*, *-a*/*-i* imperatives) matched the
 fetched text.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (47 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ceb-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `ceb.md:86` | [V Wikipedia Cebuano language, en.wikipedia.org/wiki/Cebuano… | hold | Cebuano language raw: Sialo Cebuano dialect; 'Urban Cebuano' |
+| 15 | `notes/ceb.md:91` | [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_… | hold | Cebuano grammar raw: short pronouns ko, ka, mi, ta, mo |
+| 24 | `notes/ceb.md:196` | [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_… | hold | raw: na 'now, already' |
+| 29 | `notes/ceb.md:473` | [V Wikipedia Cebuano grammar, en.wikipedia.org/wiki/Cebuano_… | hold | raw: naka-/maka-, na-/ma- tables |
+| 42 | `phonology/ceb.md:264` | [V]… | hold | generic |

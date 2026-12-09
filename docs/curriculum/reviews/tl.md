@@ -19,6 +19,7 @@ evidence_sources_fetched: 11
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 3
 evidence_claims_corrected: 5
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **What was reviewed:** the map
@@ -327,3 +328,15 @@ Upgrades (3, [I] to [V]): phonology "Unwritten" glottal-stop hyphen line, phonol
 | 5 | tl.md | Orthography, accent marks | the rules say the marks are "not mandatory" (quoted) | the article says optional, used to show pronunciation or tell homophones apart; quotation removed | 2 |
 
 No correction contradicts a reviewer finding or a resolved log row (D14 on the *sala* set is untouched; the article's homograph table does list *sala* with the glosses D14 doubted, so the owner row stands for a dictionary check).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (14 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-tl-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `tl.md:152` | [V Glottolog, glottolog.org/resource/reference/id/117594, re… | hold | Glottolog 117594: UC Press, Berkeley and Los Angeles, 1972, x+566pp., reprinted 1983 |
+| 2 | `tl.md:157` | [V Wikipedia Tagalog phonology reference list, en.wikipedia.… | hold | Tagalog phonology raw: Himmelmann 2005, Routledge |
+| 4 | `phonology/tl.md:38` | [V Wikipedia Tagalog phonology, en.wikipedia.org/wiki/Tagalo… | hold | raw: [ə] ⟨ë⟩ accepted by the KWF in loanwords from other Philippine languages |
+| 12 | `frequency/tl.md:85` | [V FrequencyWords README, github.com/hermitdave/FrequencyWor… | hold | FrequencyWords README: CC-by-sa-4.0 content |
+| 13 | `frequency/tl.md:86` | [V wordfreq README, github.com/rspeer/wordfreq, read 2026-12… | hold | wordfreq README: fil, 3 sources; data CC BY-SA 4.0 |

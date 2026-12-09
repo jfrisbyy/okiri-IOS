@@ -16,6 +16,7 @@ evidence_sources_fetched: 14
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 81
 evidence_claims_corrected: 13
+q2_check: 11 sampled, 0 errors, upgrades stand
 ```
 
 # Polish (pl): reviews and disagreement log
@@ -376,3 +377,21 @@ The Okiri levels of items 1 to 12 were not changed: they are can-do-driven and c
 placements *(judgement)*, not claims about the state certificate, and a re-levelling would move
 ids between levels. Items 1 to 12 are listed for the owner as candidates to review against the
 annex (disagreement log row 15).
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 11 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (109 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-pl-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 2 | `pl.md:149` | [V RJP-2026 list, gov.pl/web/uw-pomorski, read 2026-12-09]… | hold | gov.pl/web/uw-pomorski page: 'Od 1 stycznia 2026 r. - ortografia i interpunkcja po nowemu' |
+| 8 | `pl.md:236` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09:… | hold | Dz.U. 2016 poz. 405 annex PDF: negated sentences at A1 (lines in section C); 'Nigdy nie byłem...' first in the A2 section (D) |
+| 19 | `pl.md:249` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09:… | hold | annex: A1 narzędnik lists predicative and verb-modifier uses only; 'jako określenie rzeczownika (kawę z mlekiem)' first at A2 |
+| 31 | `pl.md:330` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]… | hold | annex: narzędnik with prepositions and means at A2 |
+| 37 | `pl.md:342` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09:… | hold | annex: 'który' as subordinating conjunction first in the B1 section; at A2 only as an interrogative pronoun |
+| 51 | `pl.md:460` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]… | hold | annex: imiesłowy przymiotnikowe and przysłówkowe in the B2 section |
+| 57 | `pl.md:857` | [V, read 8 and 9 December 2026]… | hold | morfeusz.sgjp.pl/doc/license/ reachable: Morfeusz 2 licence page |
+| 61 | `notes/pl.md:107` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]… | hold | generic PSO A1 citation; annex section C exists |
+| 77 | `notes/pl.md:247` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]… | hold | as [61] |
+| 86 | `notes/pl.md:551` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]… | hold | generic PSO A2 citation; annex section D exists |
+| 93 | `notes/pl.md:649` | [V Dz.U. 2016 poz. 405 annex 1, eli.gov.pl, read 2026-12-09]… | hold | as [86] |

@@ -13,6 +13,7 @@ evidence_sources_fetched: 9
 evidence_sources_unreachable: 0
 evidence_tags_upgraded: 11
 evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 # Swahili (sw): reviews and disagreement log
@@ -368,3 +369,15 @@ Upgrades (11): `phonology/sw.md` digraph, q/x and c bullet (1); map §4 vowel an
 | 1 | frequency, map | Helsinki Corpus of Swahili row; map §7 | annotated version "CLARIN ACA+NC; commercial only via ELRA-W0119" [I] | page shows "CLARIN RES +PLAN+BY+NC+LOC+NORED+ND"; no ELRA route and no word count on the page; status stays rejected | E7 |
 | 2 | frequency, map | primary-source paragraph; map §4 sources table; map §6 item 23 | "ODC-By 1.0 is not in the standard's allowed set" | ODC-By-1.0 is in `STANDARD.md` §2.4; the card and licence page say ODC-By 1.0; Wikipedia stays primary, switch is an owner rebuild decision (log row 21) | E2, E3 |
 | 3 | phonology | Inventory, notes on the table | prenasalised stops presented only as single onsets | added: the source says multiple studies classify prenasalisation as consonant clusters; the card's single-unit treatment is a teaching choice | E1 |
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (26 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-sw-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 3 | `sw.md:830` | [V BAKITA homepage, www.bakita.go.tz, read 2026-12-09]… | hold | bakita.go.tz: 'Istilahi na Kamusi' section |
+| 7 | `notes/sw.md:101` | [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahil… | hold | Swahili raw: subject-prefix table ni-, tu-, u-, ... and class prefixes |
+| 9 | `notes/sw.md:467` | [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahil… | hold | raw: class 11 takes class 10 plural; class 14 abstractions with no plural |
+| 11 | `notes/sw.md:481` | [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahil… | hold | raw: classes 16-18 locatives; -ni nouns take 16-18 agreement; pa-/ku-/mu- senses |
+| 16 | `phonology/sw.md:41` | [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahil… | hold | raw consonant table cites Mohamed 2001 p. 4 |

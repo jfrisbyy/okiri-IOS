@@ -17,6 +17,7 @@ evidence_sources_fetched: 5
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 11
 evidence_claims_corrected: 0
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/hi.md`
@@ -248,3 +249,15 @@ Not cited by any of the five files and therefore not fetched: the Devanagari Uni
 | 2 | phonology/hi.md | Inventory, consonants bullet (ɳ ʂ mainly loans; ɲ ŋ before homorganic stops) | [V, secondary] | [I] (downgraded: the page only says the retroflex nasal and sibilant are marginal) | Wikipedia Hindustani phonology |
 
 No claim was contradicted by a fetched source. The two rows above are downgrades, not corrections.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (13 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-hi-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `phonology/hi.md:6` | [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hin… | hold | Hindustani phonology raw cites Ohala 1999 p. 102 and Masica 1991 p. 110 |
+| 2 | `phonology/hi.md:27` | [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hin… | hold | raw vowel section |
+| 5 | `phonology/hi.md:51` | [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hin… | hold | raw consonant table citing Ohala 1999 / Masica 1991 |
+| 8 | `phonology/hi.md:78` | [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hin… | hold | raw: geminate consonants medial after short vowels |
+| 9 | `phonology/hi.md:81` | [V Wikipedia Hindustani phonology, en.wikipedia.org/wiki/Hin… | hold | raw: stress placement predicted by syllable weight |

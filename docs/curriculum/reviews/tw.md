@@ -14,6 +14,7 @@ evidence_sources_fetched: 9
 evidence_sources_unreachable: 3
 evidence_tags_upgraded: 3
 evidence_claims_corrected: 0
+q2_check: 3 sampled, 2 errors, re-checked in full
 ```
 
 # Twi (tw): reviews and disagreement log
@@ -332,3 +333,16 @@ No claim was contradicted by a fetched source. One difference is already logged:
 | # | file | concept or section | before | after | source |
 |---|---|---|---|---|---|
 | none | | | | | |
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 3 sampled, 2 errors, re-checked in full.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (3 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-tw-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `tw.md:132` | [V English Wikipedia "Akan language", https://en.wikipedia.o… | hold | Twi-Fante language raw (Akan language redirects there): 'C, J, Q, V, X and Z are also used, but only in loanwords' |
+| 1 | `notes/tw.md:383` | [V English Wikipedia "Akan language", https://en.wikipedia.o… | error | the page gives no letter count; '22-letter alphabet' not stated. Downgraded to [I] |
+| 2 | `phonology/tw.md:172` | [V English Wikipedia "Akan language", https://en.wikipedia.o… | error | as [1]; downgraded to [I] |
+
+Corrections applied (claims reworded to what the source states or the unsupported part retagged `[I]`):
+- notes/tw.md and phonology/tw.md: '22-letter Akan alphabet' retagged [I]

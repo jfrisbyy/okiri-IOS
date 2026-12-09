@@ -19,6 +19,7 @@ evidence_sources_fetched: 17
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 2
 evidence_claims_corrected: 1
+q2_check: 4 sampled, 0 errors, upgrades stand
 ```
 
 **Status:** file 5 of 5 of the jam curriculum (`docs/languages/STANDARD.md` §2.6). Two
@@ -351,3 +352,14 @@ Wikipedia, re-read today, says nothing on rhoticity or the *b*-glide (both stay 
 the owner: the Wikipedia "Jamaican Patois" palatalisation example is *guard*, not the *can't*,
 *girl*, *cart* classes the files tag `[V 8 Dec, W]`; not changed, since the article does describe
 palatalisation.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 4 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (4 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-jam-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `jam.md:858` | [V APiCS Online Jamaican F62, apics-online.info/contribution… | hold | APiCS values.csv: 8-62-1 (Jamaican, feature 62, value 1 obligatory) |
+| 1 | `phonology/jam.md:49` | [V APiCS Online Jamaican, parameters.csv and values.csv, git… | hold | parameters.csv and values.csv read |
+| 2 | `frequency/jam.md:54` | [V wordfreq README, github.com/rspeer/wordfreq, read 2026-12… | hold | wordfreq README: no 'jam' code |
+| 3 | `frequency/jam.md:54` | [V]… | hold | as [2] |

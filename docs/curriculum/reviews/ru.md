@@ -15,6 +15,7 @@ evidence_sources_fetched: 10
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 8
 evidence_claims_corrected: 2
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 # Russian (ru): reviews and disagreement log
@@ -324,3 +325,15 @@ No existing [V] tag was downgraded. In `phonology/ru.md` four tags were split so
 clause the JIPA text covers is [V] (hard/soft pairs; final devoicing and regressive assimilation;
 two degrees of vowel reduction; question-word questions fall) and the rest stays [I]; a Sources
 section with the full URL was added.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (11 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ru-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `ru.md:788` | [V PyPI, pypi.org/pypi/pymorphy3-dicts-ru/json, read 2026-12… | hold | PyPI JSON: 'The data is licensed under Creative Commons Attribution-Share Alike' (by-sa/3.0 link) |
+| 4 | `phonology/ru.md:198` | [V JIPA Illustration of Russian (Yanushevskaya & Bunčić 2015… | hold | Yanushevskaya & Bunčić 2015 PDF: only voiceless obstruents word-finally; regressive voicing assimilation |
+| 7 | `frequency/ru.md:48` | [V FrequencyWords README, raw.githubusercontent.com/hermitda… | hold | FrequencyWords README: CC-by-sa-4.0 content, MIT code |
+| 8 | `frequency/ru.md:50` | [V wordfreq README, raw.githubusercontent.com/rspeer/wordfre… | hold | wordfreq README: Wikipedia, Subtitles, News, Books, Twitter sources |
+| 9 | `frequency/ru.md:94` | [V PyPI metadata, https://pypi.org/pypi/pymorphy3/json, read… | hold | PyPI JSON: pymorphy3 2.0.6, MIT, uploaded 2025-10-09 |

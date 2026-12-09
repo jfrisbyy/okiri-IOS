@@ -17,6 +17,7 @@ evidence_sources_fetched: 11
 evidence_sources_unreachable: 3
 evidence_tags_upgraded: 10
 evidence_claims_corrected: 2
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/ms.md`
@@ -352,3 +353,15 @@ English loans keeping *k*, clusters in English loans).
 | 2 | `phonology/ms.md` | Inventory, vowels | diphthongs "in open final syllables" | "in open syllables" | Wikipedia "Malay phonology", "Diphthongs", read 2026-12-09 |
 
 No existing `[V]` tag was downgraded: every `[V]` that cites a fetched source matched it.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (13 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ms-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 3 | `phonology/ms.md:173` | [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_… | hold | Malay phonology raw: schwa-varieties in Peninsular Malaysia; Baku standard 'officially used and enforced in Singapore' aligns with /a/-varieties |
+| 7 | `phonology/ms.md:201` | [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_… | hold | raw: instrumental investigation finds no stress; English speakers perceive penultimate stress unless the penult has schwa |
+| 8 | `phonology/ms.md:222` | [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_… | hold | raw: /p t k/ unaspirated; /t/ dental in most varieties |
+| 9 | `phonology/ms.md:236` | [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_… | hold | raw: [e ɛ ə] written e; diacritics only in dictionaries |
+| 10 | `phonology/ms.md:250` | [V Wikipedia "Malay phonology", en.wikipedia.org/wiki/Malay_… | hold | raw: /f v z ʃ ð θ q/ only in loanwords |

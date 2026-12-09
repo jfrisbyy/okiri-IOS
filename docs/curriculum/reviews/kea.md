@@ -19,6 +19,7 @@ evidence_sources_fetched: 16
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 10
 evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 # Cape Verdean Creole (kea, Kriolu): reviews and disagreement log
@@ -319,3 +320,15 @@ legal code was not re-fetched in this pass; its existing [V] tag stands from the
 No existing [V] tag was downgraded: every [V] tag whose source was fetched in this pass agreed with
 the text read. No correction contradicts a reviewer finding or a resolved log row (neither reviewer
 treated the affricate status), so the Disagreement log is unchanged.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (30 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-kea-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 1 | `kea.md:324` | [V-att APiCS AP30 ex 30-200, https://raw.githubusercontent.c… | hold | APiCS examples.csv: 30-200 'óra ki óla ta kába'; 30-101 kántu; 30-107 inkuántu |
+| 6 | `notes/kea.md:348` | [V APiCS AP30 F139, F140, F145, F146, AP32 F139, F140, apics… | hold | values.csv: AP30 F139/F140 'does not exist', F145/F146 exist; AP32 F139 exists, F140 minor allophone |
+| 17 | `phonology/kea.md:37` | [V Wikipedia "Cape Verdean Creole", en.wikipedia.org, read 2… | hold | contributions/30 chart lists ə; Cape Verdean Creole raw: eight oral vowels |
+| 28 | `phonology/kea.md:314` | [V, read 2026-12-09]… | hold | page reachable |
+| 29 | `frequency/kea.md:62` | [V wordfreq README "Sources and supported languages", https:… | hold | wordfreq README: no kea |

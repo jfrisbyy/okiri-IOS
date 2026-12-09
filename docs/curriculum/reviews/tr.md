@@ -17,6 +17,7 @@ evidence_sources_fetched: 14
 evidence_sources_unreachable: 5
 evidence_tags_upgraded: 15
 evidence_claims_corrected: 3
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 **Both reviewers were AI.** No native speaker of Turkish checked the author's work, the reviews or
@@ -291,3 +292,15 @@ map vocabulary table, frequency table). Left [I] on purpose: aspiration being no
 yes/no question pitch peak before *mi* (the page itself marks it citation needed), *-ken* stress,
 vowel length in loans and the
 circumflex as a long-vowel mark (the page does not say so), the eight-vowel harmony grid.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (18 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-tr-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 2 | `tr.md:898` | [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkis… | hold | Turkish phonology raw reference list: Zimmer & Orgun 1999 pages 154–158 |
+| 4 | `phonology/tr.md:6` | [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkis… | hold | as [2] |
+| 8 | `phonology/tr.md:69` | [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkis… | hold | raw: [β] before or after a rounded vowel; 'Some speakers have only one bilabial allophone' |
+| 13 | `phonology/tr.md:115` | [V Wikipedia Turkish phonology, en.wikipedia.org/wiki/Turkis… | hold | raw: final accent disappears when the word is the second part of a compound |
+| 15 | `phonology/tr.md:347` | [V Azure Speech language support, learn.microsoft.com/en-us/… | hold | Azure pronunciation-assessment table: 33 locales, tr-TR absent |

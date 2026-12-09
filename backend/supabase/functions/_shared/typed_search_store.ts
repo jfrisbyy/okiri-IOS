@@ -136,10 +136,11 @@ async function publicPublisherRecords(
   };
   type PublisherRow = { id: string; headline: string; outlet_id: string; outlet_name: string; target_versions?: { headline: string }[] };
   const columns = "id,headline,outlet_id,outlet_name:provenance->>outletName";
+  const now = new Date().toISOString();
   const eligible = (select: string) =>
     db.from("originals").select<string, PublisherRow>(select).eq("kind", "news").eq("quality_ok", true)
       .not("outlet_id", "is", null).neq("provenance->>outletName", "").like("provenance->>url", "https://%")
-      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`);
+      .or(`expires_at.is.null,expires_at.gt.${now}`).or(`published_at.is.null,published_at.lte.${now}`);
   let authored = eligible(columns).eq("language", language);
   const translated = () =>
     eligible(`${columns},target_versions:original_level_versions!inner(headline,level)`)

@@ -245,6 +245,11 @@ Deno.test("typed public publishers: canonical source and original require curren
           const columns = filters.get("select")?.[0];
           assert(typeof columns === "string" && columns.startsWith("id,headline,outlet_id,outlet_name:provenance->>outletName"));
           assertEquals(filters.get("like"), ["provenance->>url", "https://%"]);
+          const field = filters.get("eq")?.[0];
+          if (field === "id" || field === "outlet_id") {
+            const publication = filters.get("or")?.[0];
+            assert(typeof publication === "string" && publication.startsWith("published_at.is.null,published_at.lte."));
+          }
           if (columns.includes("target_versions")) return { data: canServeTranslation ? [translation] : [], error: null };
           return { data: canServeArticle ? [article] : [], error: null };
         }

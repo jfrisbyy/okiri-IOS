@@ -66,9 +66,9 @@ Mälardalen region [I]. Concretely:
   (`social-meaning-of-variation`, `regional-accents`). Elfdalian (*älvdalska*) is treated as
   a separate language, not taught [I].
 
-**Orthography.** *Svenska Akademiens ordlista* (SAOL), 14th edition, 2015, published online at
-svenska.se [V that svenska.se serves SAOL; edition year I], and Språkrådet's *Svenska
-skrivregler* [I]. SAOL lists the gender-neutral pronoun *hen* [I] (`gender-neutral-hen`).
+**Orthography.** *Svenska Akademiens ordlista* (SAOL), whose 14th edition was published in April 2015 [V Wikipedia Hen (pronomen), sv.wikipedia.org, read 2026-12-09], served online at
+svenska.se [V svenska.se, read 2026-12-09: the site searches SAOL, SO and SAOB; it shows no edition number and marks its SAOL entry "Publicerad: 2026", so that the online text is the 14th edition is not verified], and Språkrådet's *Svenska
+skrivregler* [I]. SAOL lists the gender-neutral pronoun *hen* [V Wikipedia Hen (pronomen), sv.wikipedia.org, read 2026-12-09] (`gender-neutral-hen`).
 
 **The spoken-forms decision: frequency first, real usage taught** *(judgement)*. Swedish is
 written closer to an older pronunciation than it is spoken. Learners must hear and say the
@@ -94,7 +94,7 @@ forms natives actually use, and write the standard:
 **Reference descriptions used.**
 - **SAG:** Teleman, Hellberg & Andersson, *Svenska Akademiens grammatik* (1999), four volumes:
   the reference grammar for terminology and descriptions [I].
-- **SAOL:** *Svenska Akademiens ordlista* (14th ed.), online at svenska.se [V that it is online].
+- **SAOL:** *Svenska Akademiens ordlista* (14th ed., April 2015 [V Wikipedia Hen (pronomen), sv.wikipedia.org, read 2026-12-09]), online at svenska.se [V that it is online; the online edition number is not stated there].
 - **SSR:** Språkrådet, *Svenska skrivregler* [I].
 - **HH:** Holmes & Hinchliffe, *Swedish: A Comprehensive Grammar* (Routledge), the standard
   learner reference grammar in English [I].
@@ -551,8 +551,8 @@ in writing, compound spelling) *(judgement)*.
 | Level | Source | Size | Status |
 |---|---|---|---|
 | A1–C2 | **Swedish Kelly list** (Språkbanken Text): CEFR-tagged frequency list from the SweWAC web corpus (114M words) | 8,425 entries, about 80% coverage of the source corpus | [V] sprakbanken.se. Licence stated inconsistently on the page (CC BY-SA 3.0 and LGPL 3.0 in the text, CC BY 4.0 in the download table) [V]. Resolve before shipping anything derived from it |
-| A1–C1 | **SVALex**: receptive frequencies per CEFR level from L2 coursebooks (COCTAILL) | 15,681 entries | [V]. **CC BY-NC-SA 4.0**: internal checking only unless Språkbanken grants a commercial licence |
-| A1–C1 | **SweLLex**: the sister lexicon from learner essays (productive) | not checked | [V exists, as named on the SVALex page]; licence not checked |
+| six CEFR levels | **SVALex**: receptive frequencies per CEFR level from L2 coursebooks (COCTAILL) | 15,681 entries | [V]. **CC BY-NC-SA 4.0**: internal checking only unless Språkbanken grants a commercial licence |
+| six CEFR levels | **SweLLex**: the sister lexicon from learner essays (productive) | not checked | [V exists, as named on the SVALex page; the page says SVALex and SweLLex both report across "six levels of the CEFR" (https://sprakbanken.se/en/resources/svalex, read 2026-12-09); the earlier "A1–C1" level range of both rows was not on the page and is withdrawn]; licence not checked |
 | A–D | SFI course syllabi | no word list | [I] |
 
 **Okiri targets.** The same receptive targets as French (D5): about 1,000, 2,000, 3,000, 5,000,
@@ -608,7 +608,7 @@ the spoken ranks come from transcripts (`docs/languages/sv.md` §2).
 **What can be scored automatically** *(judgement; verify with the MMS-based scorer the owner
 chose, `redesign-pass3-notes.md`, and Azure's sv-SE pronunciation assessment as a benchmark,
 which lists sv-SE [V-doc: `docs/languages/sv.md` §4, its source S5,
-https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support])*:
+https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support; also read directly: the pronunciation-assessment locale list of that page names sv-SE [V Azure Speech language support, learn.microsoft.com, read 2026-12-09]])*:
 - **today (transcript matching only):** real-word minimal pairs in forced-choice or
   constrained-vocabulary items (quantity, vowel quality, sj vs tj vs *k* where a real-word pair
   exists). An open-vocabulary recogniser over-passes these errors, and ASR normalises spoken
@@ -788,7 +788,10 @@ In rough order of impact:
   neuter in most dialects]
 - Språkrådet. *Svenska skrivregler*. [I]
 - Svenska Akademien. *Svenska Akademiens ordlista*, 14th ed. https://svenska.se [V that the site
-  serves SAOL; edition I]
+  serves SAOL, read 2026-12-09; no edition number shown there; 14th edition April 2015 per
+  https://sv.wikipedia.org/wiki/Hen_(pronomen), read 2026-12-09]
+- Wikipedia (Swedish). "Hen (pronomen)". https://sv.wikipedia.org/wiki/Hen_(pronomen) [V, read
+  2026-12-09: SAOL 14th edition April 2015 includes *hen*; forms *hen*, *henom*, *hens*]
 - Teleman, U., Hellberg, S., & Andersson, E. (1999). *Svenska Akademiens grammatik*. [I]
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/de.md` (structure, compound rule);
   `docs/launch-languages.md` §3; `docs/redesign-pass3-notes.md` (owner decisions of 8 December

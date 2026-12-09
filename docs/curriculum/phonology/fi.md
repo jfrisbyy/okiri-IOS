@@ -226,7 +226,7 @@ uses less pitch movement than English [I; STY; ISK].
 5. **Puhekieli reductions** (Okiri teaches them for production from A1) [V-doc:
    `docs/curriculum/fi.md`, two-track rules; forms [I]]:
    - short pronouns *mä, sä* [V-att PSK];
-   - short verb forms *oon, oot* (*oot* [V-att PSK]; *oon* [I]);
+   - short verb forms *oon, oot* (*oot* [V-att PSK]; *oon* [V-att Wikipedia Finnish grammar, https://en.wikipedia.org/wiki/Finnish_grammar]);
    - final *-i* lost in *kaks, viis, kuus*;
    - final *-ä/-a* lost in *tääl, siel*;
    - *-ks* question forms *onks*, *meneeks*, *mennäänks* [V-att PSK]; their derivation from *-ko* + the clitic *-s* (*onkos* > *onks*) [I];

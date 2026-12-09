@@ -353,7 +353,7 @@ These are the grammar and usage notes for the Finnish concept map (`docs/curricu
 - **Use:** Recognition and production in spoken tasks from A1.
 - **Pitfalls:** Learners from all native languages fail to recognise the forms in clips; some write them in formal tasks. [I]
 - **Teach and prove:** Paired listening (written and spoken). Proven by listening-discrimination items (choose the full form of the spoken form you heard); Say-it is practice with feedback only (D8). Typed spoken forms in chat are evidence for `kirjakieli-and-puhekieli`, not for this pronunciation concept.
-- **Sources:** Uusi kielemme (site exists, not read today) [I]; ISK, spoken language [I].
+- **Sources:** *Puhutsä suomee?* course page, https://sites.google.com/view/puhekielikurssi/puhekielen-verkkokurssi/for-students (read 2026-12-09): the module titles attest *mä*, *sä*, *sul*, *oot*, the *-ks* forms *Onks*, *Meneeks*, *Mennäänks*, and the participle *muuttanu* [V-att PSK]; *oon* is attested in Wikipedia "Finnish grammar" (*mä oon*), https://en.wikipedia.org/wiki/Finnish_grammar [V-att, read 2026-12-09]; the other forms in the Form field (*kaks*, *yks*, *tääl*, *siel*, *vaikee*) and the derivation of *-ks* are not attested there [I]; Uusi kielemme (site exists, not read today) [I]; ISK, spoken language [I].
 
 ### `d-and-loan-sounds`
 - **Form:** *d* occurs in weak-grade forms and loans; in speech it varies regionally (*meidän*, spoken *meiän*, *meijän*, *meirän*) [I]. *b*, *g*, *f*, *š* appear in loans (*baari*, *golf*, *filmi*, *šakki*).

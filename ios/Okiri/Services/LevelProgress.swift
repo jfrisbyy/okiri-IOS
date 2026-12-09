@@ -115,17 +115,25 @@ nonisolated enum LevelProgress {
 
     // MARK: FE-18 — vocabulary in level-up
 
-    /// Proven lemmas that fall inside a band's cumulative word target: the proven count of
-    /// every frequency band that starts below the target (FE-6 bands; ranks never reach the
-    /// device, so a band that straddles the target counts whole).
+    /// Proven lemmas that fall inside a band's cumulative word target. Ranks never reach the
+    /// device, so a band that STRADDLES the target is prorated by the share of the band at or
+    /// below the target (band 1000-2000, target 1500: half its proven words count), rounded
+    /// down. Counting it whole let words ranked above the target pay the gate (engine audit B16).
+    /// A band with no upper edge counts whole.
     static func provenWithin(target: Int, provenPerBand: [Int], bandEdges: [Int]) -> Int {
-        var lower = 0, total = 0
+        var lower = 0
+        var total = 0.0
         for (i, proven) in provenPerBand.enumerated() {
             guard lower < target else { break }
-            total += max(0, proven)
+            let count = Double(max(0, proven))
+            if i < bandEdges.count, bandEdges[i] > target, bandEdges[i] > lower {
+                total += count * Double(target - lower) / Double(bandEdges[i] - lower)
+            } else {
+                total += count
+            }
             lower = i < bandEdges.count ? bandEdges[i] : Int.max
         }
-        return total
+        return Int(total.rounded(.down))
     }
 
     /// The vocabulary part of a level-up at `level`: passed once `vocabLevelGateShare` of the

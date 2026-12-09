@@ -423,11 +423,9 @@ struct FeedRecomposeTests {
             return batch
         }, transcript: { _ in .noCaptions })
         store.feedTaste.markSeen(clip.id)
-        let frenchActivation = store.feedActivationID
         let original = FeedModel(store: store, sources: sources, seed: 25)
-        original.pendingExactReturn = { _ in
-            FeedExactReturn(activationID: frenchActivation, targetLanguage: "fr", itemID: clip.id)
-        }
+        let originalRequest = FeedScopedReturn(id: UUID(), scope: original.followScope, itemID: clip.id)
+        #expect(original.stageReturn(originalRequest) == nil)
         await original.load(now: dayTwo)
         #expect(original.items.first(where: { $0.kind.isContent })?.id == clip.id)
         #expect(original.items.contains { $0.quickCheck?.recall?.conceptId == conceptID })
@@ -437,8 +435,7 @@ struct FeedRecomposeTests {
         let baseline = FeedModel(store: store, sources: sources, seed: 25)
         await baseline.load(now: dayTwo)
         let switched = FeedModel(store: store, sources: sources, seed: 25)
-        let wrongTarget = FeedExactReturn(activationID: store.feedActivationID, targetLanguage: "fr", itemID: clip.id)
-        switched.pendingExactReturn = { _ in wrongTarget }
+        #expect(switched.stageReturn(originalRequest) == nil)
         await switched.load(now: dayTwo)
         #expect(switched.items.map(\.id) == baseline.items.map(\.id))
         #expect(!switched.items.contains { $0.quickCheck?.recall?.conceptId == conceptID })
@@ -450,8 +447,10 @@ struct FeedRecomposeTests {
             config.storeMode = false
             return config
         }
-        let current = FeedExactReturn(activationID: store.feedActivationID, targetLanguage: "fr", itemID: clip.id)
-        restored.pendingExactReturn = { _ in current }
+        let current = FeedScopedReturn(id: UUID(), scope: restored.followScope, itemID: clip.id)
+        var reached: [FeedScopedReturn] = []
+        restored.onQualifiedReturn = { reached.append($0) }
+        #expect(restored.stageReturn(current) == nil)
         await restored.load(now: dayTwo)
         #expect(restored.items.first(where: { $0.kind.isContent })?.id == clip.id)
         #expect(restored.items.contains { $0.proving?.requirement == .recall && $0.proving?.conceptId == conceptID })
@@ -462,7 +461,7 @@ struct FeedRecomposeTests {
         await restored.prepareClip(for: clip)
         #expect(restored.preparation[clip.id] == .unavailable)
         #expect(!restored.canMountPlayer(for: clip))
-        #expect(restored.pendingExactReturn(dayTwo)?.itemID == clip.id)
+        #expect(reached.isEmpty && restored.stageReturn(current) == nil)
         #expect(store.concepts == concepts && store.gaps == gaps && store.feedTaste == taste)
     }
 

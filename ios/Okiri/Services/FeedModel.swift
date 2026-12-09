@@ -131,7 +131,6 @@ final class FeedModel {
 
     @ObservationIgnored private let store: AppStore
     /// A queue owner may supply one exact content id for this target and activation.
-    @ObservationIgnored var pendingExactReturn: (Date) -> FeedExactReturn? = { _ in nil }
     @ObservationIgnored private let sources: FeedSources
     /// FE-19: the effective remote config (kill switches, store mode); tests pass their own.
     @ObservationIgnored var remoteConfig: () -> RemoteConfig = { RemoteConfigState.current }
@@ -278,12 +277,15 @@ final class FeedModel {
             returnImpression.reset()
             return nil
         }
-        guard request.scope == followScope, !consumedReturnIDs.contains(request.id) else { return nil }
+        guard request.scope == followScope, store.canUsePersonalFollows(in: request.scope),
+              !consumedReturnIDs.contains(request.id) else { return nil }
         if pendingReturn != request {
             pendingReturn = request
             returnImpression.reset()
         }
-        return item(id: request.itemID)?.kind.isContent == true ? request.itemID : nil
+        guard let candidate = item(id: request.itemID), candidate.kind.isContent, taste.allows(candidate),
+              preparation[candidate.id] != .unavailable else { return nil }
+        return candidate.id
     }
 
     // MARK: - Reading
@@ -627,8 +629,8 @@ final class FeedModel {
         // A queued return may lead this tail if the ordinary composer can place it.
         // Merely planning it leaves the queue intact for the impression owner.
         var returned: FeedComposition?
-        if maxContent > 0, readsActiveLearningTarget, let request = pendingExactReturn(now),
-           request.activationID == activationID, request.targetLanguage == language.code,
+        if maxContent > 0, readsActiveLearningTarget, let request = pendingReturn,
+           request.scope == followScope,
            let candidate = offered.first(where: { $0.id == request.itemID && $0.kind.isContent }) {
             var attempt = ranker
             let trial = rankedPage(using: &attempt, candidates: [candidate], shown: items,
@@ -1942,12 +1944,6 @@ nonisolated struct FeedComposeInputs: Sendable {
 
 /// The queue owner resolves eligibility for the selected personal feed before peeking.
 /// Composition validates the target and activation and still applies card eligibility.
-nonisolated struct FeedExactReturn: Sendable {
-    let activationID: UUID
-    let targetLanguage: String
-    let itemID: String
-}
-
 extension FeedModel {
     private var lastShownIndex: Int {
         items.lastIndex { shownItemIDs.contains($0.id) } ?? -1

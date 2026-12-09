@@ -15,6 +15,7 @@ evidence_sources_fetched: 10
 evidence_sources_unreachable: 3
 evidence_tags_upgraded: 4
 evidence_claims_corrected: 0
+q2_check: 4 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four Italian curriculum files (`docs/curriculum/it.md`,
@@ -148,3 +149,14 @@ grammars, the Profilo and L1-transfer judgements that no fetchable source states
 |---|---|---|---|---|---|
 
 No claim was contradicted by a fetched source.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 4 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (4 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-it-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `phonology/it.md:142` | [V Treccani EI *Alfabeto*, https://www.treccani.it/enciclope… | hold | Treccani EI Alfabeto: /k/ cane, /g/ gusto |
+| 1 | `phonology/it.md:143` | [V Treccani EI *Alfabeto*, https://www.treccani.it/enciclope… | hold | Treccani EI Alfabeto: /ʧ/ cesta, /ʤ/ angelo |
+| 2 | `phonology/it.md:153` | [V Treccani EI *Alfabeto*, https://www.treccani.it/enciclope… | hold | Treccani EI Alfabeto: q 'raddoppiato con c: acqua' |
+| 3 | `phonology/it.md:223` | [V Treccani EI *Intonazione*, https://www.treccani.it/encicl… | hold | Treccani EI Intonazione: assertion vs question distinctive; rising AT in central and northern varieties |

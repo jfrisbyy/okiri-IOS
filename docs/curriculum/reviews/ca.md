@@ -15,6 +15,7 @@ evidence_sources_fetched: 9
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 26
 evidence_claims_corrected: 3
+q2_check: 7 sampled, 1 errors, re-checked in full
 ```
 
 Two independent AI reviewer passes over the four Catalan files (`docs/curriculum/ca.md`,
@@ -156,3 +157,27 @@ Not corrected, noted for the owner:
   keeps Wikipedia's 'clog' and *sec* 'fold' and now also quotes the JIPA set beside them.
 - Phonology consonant table: the JIPA lists no /ts/ and no /dz/; the table keeps Wikipedia's analysis
   and now says so.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 7 sampled, 1 errors, re-checked in full.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (65 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ca-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 7 | `ca.md:618` | [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.101… | error | JIPA PDF: plosives voiceless before a vowel, fricatives assimilate voicing before a vowel; affricates are not mentioned. Affricate clause retagged [I] |
+| 20 | `notes/ca.md:135` | [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_… | hold | Catalan grammar raw: Estar + gerund |
+| 28 | `notes/ca.md:174` | [V, secondary, read 2026-12-09]… | hold | raw: Possessives section |
+| 38 | `notes/ca.md:494` | [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_… | hold | raw: Haver de, Caldre, Haver-se de |
+| 40 | `notes/ca.md:501` | [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_… | hold | raw: Més ... que, El més ... de |
+| 41 | `notes/ca.md:515` | [V Wikipedia Catalan grammar, en.wikipedia.org/wiki/Catalan_… | hold | raw: Acabar de, Soler |
+| 57 | `phonology/ca.md:350` | [V JIPA Catalan (Carbonell & Llisterri 1992), doi.org/10.101… | hold | JIPA PDF: stressed vowels and word list |
+
+Full re-check of the remaining 43 upgrades (gate failed on the sample): 1 further error(s).
+
+| # | file:line | result | note |
+|---|---|---|---|
+| 9 | `notes/ca.md:37` | error | Catalan grammar raw has the rules (-os after a sibilant, -ns after a stressed vowel) but not the examples pa/pans, gas/gasos, braç/braços, llapis that the tag claimed as the source's own. Note corrected, examples [I] |
+
+Corrections applied (claims reworded to what the source states or the unsupported part retagged `[I]`):
+- ca.md voicing line: 'final sibilants and affricates voice before a vowel' -> 'fricatives assimilate voicing before a vowel'; affricates [I]
+- notes/ca.md `plural-formation` tag note: the page has the rules, not the examples pa/pans, gas/gasos, braç/braços, llapis

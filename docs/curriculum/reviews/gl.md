@@ -16,6 +16,7 @@ evidence_sources_fetched: 10
 evidence_sources_unreachable: 0
 evidence_tags_upgraded: 42
 evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviewers read the four Galician files: `docs/curriculum/gl.md`,
@@ -183,3 +184,15 @@ No downgrade of an existing [V] tag was needed.
 - Map (`gl.md`): 34 concept rows had "RAG/ILG Normas [I]" in the source column; each now names the Normas section it was checked against and is tagged [V]. The scope is narrowed where the Normas cover only forms (for example `negation-non`: the forms non, nin, tampouco; the pronoun-pull is not claimed).
 - Notes (`notes/gl.md`): 8 source lines upgraded (verb moods §17.1, plural §11, relatives §15.5, clitic allomorphs §15.1.2, diacritic accents §2.7.1 twice, future subjunctive §17.1, the JIPA vowel chart).
 - Left [I] on purpose: learner-error claims by native language, spoken frequency, uses and placement rules, the GLG Gramática placements, and anything about vostede beyond the courtesy line.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (47 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-gl-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 10 | `gl.md:181` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas PDF: 15.3.1 paradigma dos demostrativos; 15.3.3 contraccións deste, neste |
+| 14 | `gl.md:201` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas PDF: 1.1 (b/v) to 1.9 (x) |
+| 20 | `gl.md:247` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas PDF 15.1.2: lo after -r/-s, no after a diphthong |
+| 22 | `gl.md:251` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas PDF 17.1: IMPERATIVO anda, andade |
+| 30 | `gl.md:318` | [V Normas 23rd ed., publicacions.academia.gal, read 2026-12-… | hold | Normas 2013 PDF (the notes' URL): fixéralo example; 'recoméndase manter ben discriminados os usos dos dous tempos' |

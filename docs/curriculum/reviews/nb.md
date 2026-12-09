@@ -37,6 +37,7 @@ evidence_sources_unreachable: 1
 evidence_tags_upgraded: 31
 evidence_claims_corrected: 0
 evidence_tags_downgraded: 5
+q2_check: 7 sampled, 0 errors, upgrades stand
 ```
 
 Counts: every finding was accepted on its merits and applied, three of them with a correction or a
@@ -161,3 +162,17 @@ optional; both facts are now stated in the phonology and notes entries, and the 
 Face card gives CC0 for sound and transcriptions but CC-BY-SA-3 for its own curation; this is
 recorded in the map's §7 entry. No log row was needed, because no reviewer finding or resolved log
 row was reversed.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 7 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (62 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-nb-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `nb.md:76` | [V HK-dir, https://prove.hkdir.no/en/language-levels, read 2… | hold | prove.hkdir.no: 'tests for the levels A1-C1, but not for C2' |
+| 26 | `notes/nb.md:149` | [V Bokmålsordboka, https://ord.uib.no/bm/article/30960.json,… | hold | ord.uib.no 56144 JSON: spis, spist |
+| 35 | `notes/nb.md:452` | [V Bokmålsordboka, https://ord.uib.no/bm/article/56144.json,… | hold | 6740: bodd; 21740: gått |
+| 47 | `notes/nb.md:861` | [V Bokmålsordboka, https://ord.uib.no/bm/article/35408.json,… | hold | 35408 lita lite lille vesle små; 1973 anna annet andre; 11725 eget egne; 18979 gammelt gamle |
+| 54 | `phonology/nb.md:143` | [V-att WP-NP sample transcription of *The North Wind and the… | hold | Norwegian phonology raw: sample transcription has ʋɛm for *hvem* |
+| 55 | `phonology/nb.md:145` | [V WP-HELP, https://en.wikipedia.org/w/index.php?title=Help:… | hold | Help:IPA/Norwegian raw: *signing*, *mange* under ŋ |
+| 61 | `phonology/nb.md:634` | [V]… | hold | ssb.no article reachable |

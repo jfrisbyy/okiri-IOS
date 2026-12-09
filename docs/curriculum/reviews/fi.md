@@ -16,6 +16,7 @@ evidence_sources_fetched: 11
 evidence_sources_unreachable: 5
 evidence_tags_upgraded: 32
 evidence_claims_corrected: 1
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviewer passes over the four Finnish files (`docs/curriculum/fi.md`,
@@ -144,3 +145,15 @@ Counts: 11 source rows fetched (S10 and S11 each group several pages that were a
 
 No existing [V] tag was downgraded. No claim was contradicted by a fetched source; C1 narrows a paraphrase to what the source says. Notes: `verb-types-present` keeps the six-type scheme as [I]; the Wikipedia article says verbs are "usually divided into seven groups", a counting difference that is now recorded in that entry's Sources line and is not resolved.
 
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (40 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-fi-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 4 | `notes/fi.md:27` | [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_… | hold | Finnish grammar raw: mä oon, sä oot, me ollaan, te ootte, ne on |
+| 12 | `notes/fi.md:356` | [V-att PSK]… | hold | puhekielikurssi page: module titles Mä ja sä, Sul on flunssa!, Onks, Meneeks, Mennäänks, Ootsä jo muuttanu? |
+| 14 | `notes/fi.md:435` | [V Wikipedia Finnish grammar, en.wikipedia.org/wiki/Finnish_… | hold | raw: imperfect formed with -i- plus personal suffixes, e.g. otin |
+| 33 | `phonology/fi.md:27` | [V-att PSK]… | hold | as [12] |
+| 36 | `phonology/fi.md:229` | [V-att PSK]… | hold | raw table: mä oon |

@@ -15,6 +15,7 @@ evidence_sources_fetched: 9
 evidence_sources_unreachable: 1
 evidence_tags_upgraded: 6
 evidence_claims_corrected: 4
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 Two independent AI reviews of the four French curriculum files (`docs/curriculum/fr.md`,
@@ -164,3 +165,15 @@ a sentence; (2) `phonology` `liaison`, [ʁ] from *-er* and [p] only after *trop*
 
 Also: `guttural-r` [χ] context was narrower than the source ("after"); corrected as upgrade (1) and
 logged as disagreement-log row 13.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (7 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-fr-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 2 | `phonology/fr.md:221` | [V WP Liaison (French), en.wikipedia.org/wiki/Liaison_(Frenc… | hold | Liaison (French) raw: enchaînement for pronounced final consonants, *cher ami* |
+| 3 | `phonology/fr.md:225` | [V WP Liaison (French), en.wikipedia.org/wiki/Liaison_(Frenc… | hold | Liaison (French) raw: [p] only after *trop*, *beaucoup*; -er liaison /ʁ/ |
+| 4 | `phonology/fr.md:297` | [V WP French phonology, en.wikipedia.org/wiki/French_phonolo… | hold | French phonology raw: [χ] 'before or after a voiceless obstruent or at the end of a sentence' |
+| 5 | `frequency/fr.md:46` | [V computed: `wc -l` of the file fetched 2026-12-09, matchin… | hold | fr_full.txt re-downloaded: 834,768 lines |
+| 6 | `frequency/fr.md:47` | [V cental.uclouvain.be/cefrlex/flelex/download/, read 2026-1… | hold | FLELex download page: 14,236 / 17,871 lemmas, CC BY-NC-SA 4.0 |

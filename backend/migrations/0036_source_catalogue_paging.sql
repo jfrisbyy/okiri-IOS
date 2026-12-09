@@ -142,7 +142,6 @@ returns table (
   source_score double precision)
 language sql
 stable
-security definer
 set search_path = public
 as $$
   with prm as (

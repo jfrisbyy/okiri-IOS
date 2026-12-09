@@ -514,6 +514,16 @@ export const CONFIG = {
     poolSufficientCount: 12,
   },
 
+  // MARK: Typed search — the catalogue discovery endpoint (`typed-search`).
+  typedSearch: {
+    /** Database budget for one catalogue request, milliseconds. */
+    timeoutMs: 2_000,
+    /** Per-verified-user fixed windows (consume_proxy_allowance); a request must fit every window. */
+    limits: [{ windowSeconds: 60, max: 30 }, { windowSeconds: 86_400, max: 500 }] as { windowSeconds: number; max: number }[],
+    /** Limiter service key. */
+    service: "typed_search",
+  },
+
   // MARK: Smart search — the search screen's web answers and signed-out limits (docs/smart-search.md).
   // One block for the whole smart-search package; its overrides are the SMART_SEARCH_* / WEB_SEARCH_*
   // entries of CONFIG_OVERRIDES.

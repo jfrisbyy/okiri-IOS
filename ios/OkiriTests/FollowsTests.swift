@@ -345,7 +345,9 @@ struct FollowsTests {
     @Test func followingGivesCrOneAndTheFloorAtOnceAndUnfollowTakesThemAway() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
-            let store = EngineFixtures.store()
+            let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+            try #require(store.switchTargetLanguage(to: language.code, now: now))
+            store.probeContent = EngineFixtures.syntheticProbes
             let a = video("fm-a", creator: "ca", channel: chA, nodes: [tennis])
             let b = video("fm-b", creator: "cb", channel: chB, nodes: [basketball])
             let log = PoolRequestLog()
@@ -387,7 +389,9 @@ struct FollowsTests {
     @Test func notInterestedOnAFollowedCreatorAsksUnfollowFirst() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
-            let store = EngineFixtures.store()
+            let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+            try #require(store.switchTargetLanguage(to: language.code, now: now))
+            store.probeContent = EngineFixtures.syntheticProbes
             let a = video("ni-a", creator: "ca", channel: chA, nodes: [tennis])
             let sources = FeedSources(fetch: { request in
                 var batch = FeedSourceBatch()

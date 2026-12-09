@@ -15,3 +15,7 @@
 [V-doc] A/B 59–68 at 75196e0. Unqualified sa/la blanks accept sade/lade. A novel supine task contrasts a stated participle with a blank and gives the correct explanatory supine. A complete noun phrase now tests all three portions of double definiteness. The helst gloss retains “buy”.
 
 [V-doc] B 69–78 at 47d6c9b. The något question now uses water as an unambiguous mass noun. The main-clause inversion distractors include the grammatical declarative sequence lektionen börjar in the position where ordinary fronting requires börjar lektionen.
+
+[V-doc] A at 47d6c9b and B at bde2933. The preceding radio context now distinguishes switching it on from hitting an object. Present progressive English disambiguates ställer; the byte example states it concerns a train journey. The full possessive noun phrase fills its own blank, without duplicated mitt.
+
+[V-doc] B 89–98 at b39fe3d. An unfamiliar two-person example now distinguishes who teaches and who learns from the constructions lär Bo and lär sig av Ellen.

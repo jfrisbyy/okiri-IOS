@@ -9,12 +9,12 @@ Working candidate on codex/p24-content. Counts identify authored skill blocks in
 | it | 52/52 | 45/45 | 970 | 291 |
 | pt-BR | 51/51 | 49/49 | 1000 | 300 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
-| sv | 58/58 | 40/47 | 980 | 294 |
+| sv | 58/58 | 47/47 | 1050 | 315 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
 | tr | 65/65 | 47/47 | 1120 | 336 |
 | id | 55/55 | 46/46 | 1010 | 303 |
 
-There are 923/930 mapped A1/A2 skills with draft material. Each present skill must pass the shared structural validator. Use the language-specific review receipts and resolution documents in this directory for the reviewed scope, open findings and immutable source identifiers. The vocabulary-band supplement at a0355c9 identifies unresolved items that structural tests cannot settle. The written pronunciation material has no acoustic observation; hearing and speech judgments remain separate.
+There are 930/930 mapped A1/A2 skills with draft material. Each present skill must pass the shared structural validator. Use the language-specific review receipts and resolution documents in this directory for the reviewed scope, open findings and immutable source identifiers. The vocabulary-band supplement at a0355c9 identifies unresolved items that structural tests cannot settle. The written pronunciation material has no acoustic observation; hearing and speech judgments remain separate.
 
 Rerun a complete level with `python ios/tools/validate_language_content.py content/foundation/<code>.json --lang <code> --level A1 --full`, substituting the real code. Repeat with A2. A nonzero result names the missing or malformed concepts. Shared validator regressions run with `python -m unittest discover -s content/foundation/tests`.
 
@@ -29,10 +29,10 @@ Counts are reviewer observations by recorded severity, including repaired observ
 | it | 0 | 2 | 10 | 4 | 10 | 5 | 7 | [C2-it-resolution.md](C2-it-resolution.md) |
 | pt-BR | 0 | 1 | 13 | 25 | 5 | 6 | 16 | [C2-pt-BR-resolution.md](C2-pt-BR-resolution.md) |
 | nl | 0 | 1 | 9 | 10 | 0 | 4 | 5 | [C2-nl-resolution.md](C2-nl-resolution.md) |
-| sv | 0 | 3 | 12 | 18 | 3 | 8 | 14 | [C2-sv-resolution.md](C2-sv-resolution.md) |
-| pl | 0 | 0 | 6 | 10 | 8 | 2 | 7 | [C2-pl-resolution.md](C2-pl-resolution.md) |
+| sv | 0 | 3 | 13 | 20 | 3 | 10 | 16 | [C2-sv-resolution.md](C2-sv-resolution.md) |
+| pl | 0 | 0 | 6 | 10 | 8 | 2 | 8 | [C2-pl-resolution.md](C2-pl-resolution.md) |
 | tr | 0 | 0 | 11 | 14 | 7 | 6 | 12 | [C2-tr-resolution.md](C2-tr-resolution.md) |
-| id | 0 | 1 | 12 | 23 | 12 | 2 | 12 | [C2-id-resolution.md](C2-id-resolution.md) |
+| id | 0 | 1 | 13 | 25 | 12 | 3 | 14 | [C2-id-resolution.md](C2-id-resolution.md) |
 
 ## Unwritten concepts
 
@@ -43,7 +43,7 @@ The lists below identify exact mapped concepts still queued for the writer. Thes
 - **it** All A1/A2 blocks are present.
 - **pt-BR** All A1/A2 blocks are present.
 - **nl** All A1/A2 blocks are present.
-- **sv** ‘online-transactions’, ‘relaying-the-main-point’, ‘group-task-language’, ‘telling-what-you-did’, ‘polite-requests’, ‘informal-messages’, ‘thanking-routines’
+- **sv** All A1/A2 blocks are present.
 - **pl** All A1/A2 blocks are present.
 - **tr** All A1/A2 blocks are present.
 - **id** All A1/A2 blocks are present.

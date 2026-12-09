@@ -67,6 +67,7 @@ Finish Swedish A2 in content/foundation/sv.json, resolve independent Indonesian 
 - 75196e0 Add final independent Indonesian reviews and Swedish introductory A2
 - 47d6c9b Simplify Spanish and Brazilian contexts with corpus evidence and close Indonesian review dispositions
 - bde2933 Make the private frequency review reproducible and simplify Polish practice contexts
+- b39fe3d Simplify Indonesian contexts and incorporate final comparative vocabulary feedback
 
 ## Current structural inventory
 
@@ -77,7 +78,7 @@ Finish Swedish A2 in content/foundation/sv.json, resolve independent Indonesian 
 | it | 52/52 | 45/45 | 970 | 291 |
 | pt-BR | 51/51 | 49/49 | 1000 | 300 |
 | nl | 56/56 | 47/47 | 1030 | 309 |
-| sv | 58/58 | 40/47 | 980 | 294 |
+| sv | 58/58 | 47/47 | 1050 | 315 |
 | pl | 61/61 | 46/46 | 1070 | 321 |
 | tr | 65/65 | 47/47 | 1120 | 336 |
 | id | 55/55 | 46/46 | 1010 | 303 |

@@ -2144,12 +2144,12 @@
         },
         {
           "id": "infinitive-with-att.9",
-          "fr": "Tack för att du kom.",
-          "en": "Thank you for coming.",
+          "fr": "Tack för att du väntade på oss.",
+          "en": "Thank you for waiting for us.",
           "note": "Here att introduces a clause with its own subject and finite verb.",
-          "ex": "Tack för att du kom.",
-          "exEn": "Thank you for coming.",
-          "blank": "kom",
+          "ex": "Tack för att du väntade på oss.",
+          "exEn": "Thank you for waiting for us.",
+          "blank": "väntade",
           "testable": true,
           "alts": []
         },
@@ -13176,11 +13176,11 @@
         },
         {
           "id": "particle-verbs.8",
-          "fr": "Slå på den, tack.",
-          "en": "Switch it on, please.",
+          "fr": "Radion är av. Slå på den, tack.",
+          "en": "The radio is off. Please switch it on.",
           "note": "A verb and a stressed particle can form a unit with a meaning of its own: ge upp is give up and komma ihåg is remember. Stressed particles often go before the object in Swedish, even when the object is a short pronoun: slå på den.",
-          "ex": "Slå på den, tack.",
-          "exEn": "Switch it on, please.",
+          "ex": "Radion är av. Slå på den, tack.",
+          "exEn": "The radio is off. Please switch it on.",
           "blank": "på",
           "testable": true,
           "alts": []
@@ -14551,8 +14551,8 @@
             "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there."
           },
           {
-            "fr": "Jag ställer flaskan på bordet.",
-            "en": "I set the bottle on the table.",
+            "fr": "Jag ställer flaskan på bordet nu.",
+            "en": "I am setting the bottle on the table now.",
             "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there."
           }
         ],
@@ -14579,11 +14579,11 @@
         },
         {
           "id": "position-and-placement-verbs.2",
-          "fr": "Jag ställer flaskan på bordet.",
-          "en": "I set the bottle on the table.",
+          "fr": "Jag ställer flaskan på bordet nu.",
+          "en": "I am setting the bottle on the table now.",
           "note": "Swedish uses stå, ligga, sitta and hänga for position. Their placing counterparts include ställa, lägga, sätta and hänga. Compare boken låg där with jag la boken där: one tells where it was and the other who put it there.",
-          "ex": "Jag ställer flaskan på bordet.",
-          "exEn": "I set the bottle on the table.",
+          "ex": "Jag ställer flaskan på bordet nu.",
+          "exEn": "I am setting the bottle on the table now.",
           "blank": "ställer",
           "testable": true,
           "alts": []
@@ -14682,17 +14682,17 @@
       "probes": [
         {
           "id": "position-and-placement-verbs.p1",
-          "fr": "Jag ___ flaskan på bordet.",
+          "fr": "Jag ___ flaskan på bordet nu.",
           "en": "ställer",
-          "ex": "Jag ställer flaskan på bordet.",
-          "exEn": "I set the bottle on the table.",
+          "ex": "Jag ställer flaskan på bordet nu.",
+          "exEn": "I am setting the bottle on the table now.",
           "options": [
             "står",
             "ligger",
             "sitter"
           ],
           "mode": "recognition",
-          "ask": "Complete the Swedish sentence for “I set the bottle on the table.”: Jag ___ flaskan på bordet."
+          "ask": "Complete the Swedish sentence for “I am setting the bottle on the table now.”: Jag ___ flaskan på bordet nu."
         },
         {
           "id": "position-and-placement-verbs.p2",
@@ -15446,7 +15446,7 @@
         },
         {
           "id": "weak-adjective-after-possessive.p3",
-          "fr": "ett nytt rum → mitt ___",
+          "fr": "ett nytt rum → ___",
           "en": "mitt nya rum",
           "ex": "Vår första lektion börjar nu.",
           "exEn": "Our first lesson is starting now.",
@@ -15456,7 +15456,7 @@
             "mitt ny rum"
           ],
           "mode": "recognition",
-          "ask": "ett nytt rum → mitt ___ — Which full phrase means “my new room”?"
+          "ask": "ett nytt rum → ___ — Which full phrase means “my new room”?"
         }
       ]
     },
@@ -15657,8 +15657,8 @@
             "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss."
           },
           {
-            "fr": "Vi har ett byte i Uppsala.",
-            "en": "We have a change of trains in Uppsala.",
+            "fr": "Vi åker tåg med ett byte i Uppsala.",
+            "en": "We are travelling by train with one change of trains in Uppsala.",
             "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss."
           }
         ],
@@ -15685,11 +15685,11 @@
         },
         {
           "id": "travel-transport-vocab.2",
-          "fr": "Vi har ett byte i Uppsala.",
-          "en": "We have a change of trains in Uppsala.",
+          "fr": "Vi åker tåg med ett byte i Uppsala.",
+          "en": "We are travelling by train with one change of trains in Uppsala.",
           "note": "Read a departure using its destination, track or platform and any delay. Byte means a change of service. A biljett can be a single or return ticket. Med tells how a person travels, as in med buss.",
-          "ex": "Vi har ett byte i Uppsala.",
-          "exEn": "We have a change of trains in Uppsala.",
+          "ex": "Vi åker tåg med ett byte i Uppsala.",
+          "exEn": "We are travelling by train with one change of trains in Uppsala.",
           "blank": "byte",
           "testable": true,
           "alts": []
@@ -15786,17 +15786,17 @@
       "probes": [
         {
           "id": "travel-transport-vocab.p1",
-          "fr": "Vi har ett byte i Uppsala.",
+          "fr": "Vi åker tåg med ett byte i Uppsala.",
           "en": "change of trains",
-          "ex": "Vi har ett byte i Uppsala.",
-          "exEn": "We have a change of trains in Uppsala.",
+          "ex": "Vi åker tåg med ett byte i Uppsala.",
+          "exEn": "We are travelling by train with one change of trains in Uppsala.",
           "options": [
             "seat reservation",
             "return fare",
             "ticket inspection"
           ],
           "mode": "recognition",
-          "ask": "Vi har ett byte i Uppsala. — In this sentence, what does “byte” mean?"
+          "ask": "Vi åker tåg med ett byte i Uppsala. — In this sentence, what does “byte” mean?"
         },
         {
           "id": "travel-transport-vocab.p2",
@@ -17006,10 +17006,10 @@
         },
         {
           "id": "confusable-everyday-verbs.5",
-          "fr": "Han tror att bussen går här.",
+          "fr": "Han tror att bussen går härifrån.",
           "en": "He believes the bus leaves from here.",
           "note": "Veta introduces knowing a fact, känna can describe knowing a person and kunna can express a skill. Tycka gives an opinion, tro a belief and tänka the act of thinking. Lära sig is to learn, while lära någon something is to teach someone.",
-          "ex": "Han tror att bussen går här.",
+          "ex": "Han tror att bussen går härifrån.",
           "exEn": "He believes the bus leaves from here.",
           "blank": "tror",
           "testable": true,
@@ -17088,17 +17088,17 @@
         },
         {
           "id": "confusable-everyday-verbs.p2",
-          "fr": "Barnet lär sig att skriva.",
-          "en": "the child",
-          "ex": "Barnet lär sig att skriva.",
-          "exEn": "The child is learning to write.",
+          "fr": "Ellen lär Bo att simma. Bo lär sig av Ellen.",
+          "en": "Ellen teaches and Bo learns.",
+          "ex": "Ellen lär Bo att simma. Bo lär sig av Ellen.",
+          "exEn": "Ellen teaches Bo to swim. Bo learns from Ellen.",
           "options": [
-            "Grandpa",
-            "the teacher",
-            "the speaker"
+            "Bo teaches and Ellen learns.",
+            "Both teach a third person.",
+            "Both are learning from a third person."
           ],
           "mode": "recognition",
-          "ask": "Barnet lär sig att skriva. — Who is learning in this example?"
+          "ask": "Ellen lär Bo att simma. Bo lär sig av Ellen. — Who teaches, and who learns?"
         },
         {
           "id": "confusable-everyday-verbs.p3",
@@ -17656,8 +17656,8 @@
           "id": "double-consonant-spelling.p3",
           "fr": "ett ___ för två personer",
           "en": "rum",
-          "ex": "Deras rumsnummer står på nyckeln.",
-          "exEn": "Their room number is on the key.",
+          "ex": "Vi behöver ett rum för två personer.",
+          "exEn": "We need a room for two people.",
           "options": [
             "rumm",
             "ruum",
@@ -18033,6 +18033,1293 @@
           ],
           "mode": "recognition",
           "ask": "Onsdag går inte. Ska vi ses på lördag istället? — Which day is the alternative?"
+        }
+      ]
+    },
+    {
+      "id": "online-transactions",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+        "examples": [
+          {
+            "fr": "Jag lägger boken i varukorgen.",
+            "en": "I add the book to the shopping basket.",
+            "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden."
+          },
+          {
+            "fr": "Kontrollera din leveransadress.",
+            "en": "Check your delivery address.",
+            "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Beställningen är mottagen.",
+            "en": "The order has been received.",
+            "note": "This confirms receipt of the order by the shop."
+          }
+        ],
+        "commonMistake": "A message saying beställningen är mottagen acknowledges the order. It does not itself say that the parcel has already been delivered."
+      },
+      "items": [
+        {
+          "id": "online-transactions.1",
+          "fr": "Jag lägger boken i varukorgen.",
+          "en": "I add the book to the shopping basket.",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Jag lägger boken i varukorgen.",
+          "exEn": "I add the book to the shopping basket.",
+          "blank": "varukorgen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.2",
+          "fr": "Kontrollera din leveransadress.",
+          "en": "Check your delivery address.",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Kontrollera din leveransadress.",
+          "exEn": "Check your delivery address.",
+          "blank": "leveransadress",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.3",
+          "fr": "Beställningen är mottagen.",
+          "en": "The order has been received.",
+          "note": "This confirms receipt of the order by the shop.",
+          "ex": "Beställningen är mottagen.",
+          "exEn": "The order has been received.",
+          "blank": "mottagen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.4",
+          "fr": "Du får en bekräftelse via mejl.",
+          "en": "You will receive a confirmation by email.",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Du får en bekräftelse via mejl.",
+          "exEn": "You will receive a confirmation by email.",
+          "blank": "bekräftelse",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.5",
+          "fr": "Vill du avbryta köpet?",
+          "en": "Do you want to cancel the purchase?",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Vill du avbryta köpet?",
+          "exEn": "Do you want to cancel the purchase?",
+          "blank": "avbryta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.6",
+          "fr": "Jag väljer hämtning i butik.",
+          "en": "I choose collection in store.",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Jag väljer hämtning i butik.",
+          "exEn": "I choose collection in store.",
+          "blank": "hämtning",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.7",
+          "fr": "Vad kostar frakten till Malmö?",
+          "en": "How much is shipping to Malmö?",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Vad kostar frakten till Malmö?",
+          "exEn": "How much is shipping to Malmö?",
+          "blank": "frakten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.8",
+          "fr": "Skriv in ditt ordernummer.",
+          "en": "Enter your order number.",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Skriv in ditt ordernummer.",
+          "exEn": "Enter your order number.",
+          "blank": "ordernummer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.9",
+          "fr": "Varan är slutsåld just nu.",
+          "en": "The item is sold out at the moment.",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Varan är slutsåld just nu.",
+          "exEn": "The item is sold out at the moment.",
+          "blank": "slutsåld",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "online-transactions.10",
+          "fr": "Sidan ber mig att logga in med BankID.",
+          "en": "The page asks me to log in with BankID.",
+          "note": "A web order can ask for a delivery address, a payment decision and a confirmation. Bekräfta asks you to confirm; avbryt asks you to cancel the current action. A screen that asks you to logga in med BankID requests electronic identification in Sweden.",
+          "ex": "Sidan ber mig att logga in med BankID.",
+          "exEn": "The page asks me to log in with BankID.",
+          "blank": "logga in",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "online-transactions.p1",
+          "fr": "Din beställning är mottagen.",
+          "en": "The shop has received the order.",
+          "ex": "Beställningen är mottagen.",
+          "exEn": "The order has been received.",
+          "options": [
+            "The parcel is at your door.",
+            "The bank has refused payment.",
+            "The customer cancelled the order."
+          ],
+          "mode": "recognition",
+          "ask": "Din beställning är mottagen. — Which stage is confirmed?"
+        },
+        {
+          "id": "online-transactions.p2",
+          "fr": "Jag väljer hämtning i butik.",
+          "en": "collection",
+          "ex": "Jag väljer hämtning i butik.",
+          "exEn": "I choose collection in store.",
+          "options": [
+            "home delivery",
+            "shipping charge",
+            "payment by post"
+          ],
+          "mode": "recognition",
+          "ask": "Jag väljer hämtning i butik. — In this sentence, what does “hämtning” mean?"
+        },
+        {
+          "id": "online-transactions.p3",
+          "fr": "Din betalning har nekats.",
+          "en": "it was declined",
+          "ex": "Din betalning har nekats.",
+          "exEn": "Your payment has been declined.",
+          "options": [
+            "it went through",
+            "it was doubled",
+            "it will be collected on delivery"
+          ],
+          "mode": "recognition",
+          "ask": "Din betalning har nekats. — What happened to the payment?"
+        }
+      ]
+    },
+    {
+      "id": "relaying-the-main-point",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+        "examples": [
+          {
+            "fr": "På skylten står det att dörren är stängd.",
+            "en": "The sign says the door is closed.",
+            "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word."
+          },
+          {
+            "fr": "Hon säger att mötet börjar senare.",
+            "en": "She says the meeting starts later.",
+            "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De skriver att bussen går från centrum.",
+            "en": "They write that the bus leaves from the town centre.",
+            "note": "This reports the departure point."
+          }
+        ],
+        "commonMistake": "Track the important numbers and negatives. A change from room two to four should send someone to four, even if the old number still appears on the sign."
+      },
+      "items": [
+        {
+          "id": "relaying-the-main-point.1",
+          "fr": "På skylten står det att dörren är stängd.",
+          "en": "The sign says the door is closed.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "På skylten står det att dörren är stängd.",
+          "exEn": "The sign says the door is closed.",
+          "blank": "stängd",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.2",
+          "fr": "Hon säger att mötet börjar senare.",
+          "en": "She says the meeting starts later.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "Hon säger att mötet börjar senare.",
+          "exEn": "She says the meeting starts later.",
+          "blank": "senare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.3",
+          "fr": "De skriver att bussen går från centrum.",
+          "en": "They write that the bus leaves from the town centre.",
+          "note": "This reports the departure point.",
+          "ex": "De skriver att bussen går från centrum.",
+          "exEn": "They write that the bus leaves from the town centre.",
+          "blank": "centrum",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.4",
+          "fr": "På sidan står det att besöket är gratis.",
+          "en": "The page says the visit is free.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "På sidan står det att besöket är gratis.",
+          "exEn": "The page says the visit is free.",
+          "blank": "gratis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.5",
+          "fr": "Meddela att vi kommer efter lunch.",
+          "en": "Let them know that we will come after lunch.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "Meddela att vi kommer efter lunch.",
+          "exEn": "Let them know that we will come after lunch.",
+          "blank": "lunch",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.6",
+          "fr": "Skolan säger att provet är på onsdag.",
+          "en": "The school says the test is on Wednesday.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "Skolan säger att provet är på onsdag.",
+          "exEn": "The school says the test is on Wednesday.",
+          "blank": "onsdag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.7",
+          "fr": "De meddelar att tåget är försenat.",
+          "en": "They announce that the train is delayed.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "De meddelar att tåget är försenat.",
+          "exEn": "They announce that the train is delayed.",
+          "blank": "försenat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.8",
+          "fr": "Säg till Bo att han behöver legitimation.",
+          "en": "Tell Bo that he needs identification.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "Säg till Bo att han behöver legitimation.",
+          "exEn": "Tell Bo that he needs identification.",
+          "blank": "legitimation",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.9",
+          "fr": "Lappen säger att vi ska ta av oss skorna.",
+          "en": "The note says we should take off our shoes.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "Lappen säger att vi ska ta av oss skorna.",
+          "exEn": "The note says we should take off our shoes.",
+          "blank": "skorna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-the-main-point.10",
+          "fr": "Maja berättar att gruppen väntar utanför.",
+          "en": "Maja says the group is waiting outside.",
+          "note": "To pass on the main message of a notice, convey exactly what changed and what another person should do. Det står att and han sa att can introduce a report without needing to reproduce every original word.",
+          "ex": "Maja berättar att gruppen väntar utanför.",
+          "exEn": "Maja says the group is waiting outside.",
+          "blank": "utanför",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-the-main-point.p1",
+          "fr": "Mötet börjar 10.30 i stället för 10.00.",
+          "en": "10:30",
+          "ex": "Hon säger att mötet börjar senare.",
+          "exEn": "She says the meeting starts later.",
+          "options": [
+            "10:00",
+            "9:30",
+            "11:00"
+          ],
+          "mode": "recognition",
+          "ask": "Mötet börjar 10.30 i stället för 10.00. — What time should you give your colleague?"
+        },
+        {
+          "id": "relaying-the-main-point.p2",
+          "fr": "Använd sal 4 i stället för sal 2 idag.",
+          "en": "Gå till sal fyra idag.",
+          "ex": "Meddela att vi kommer efter lunch.",
+          "exEn": "Let them know that we will come after lunch.",
+          "options": [
+            "Gå till sal två idag.",
+            "Gå till sal fyra imorgon.",
+            "Vänta utanför sal två idag."
+          ],
+          "mode": "recognition",
+          "ask": "Använd sal 4 i stället för sal 2 idag. — Which message sends the learner to the right place?"
+        },
+        {
+          "id": "relaying-the-main-point.p3",
+          "fr": "Din tid har flyttats från tisdag till fredag.",
+          "en": "Friday",
+          "ex": "I mejlet står det att tiden ändrats till fredag.",
+          "exEn": "The email says the appointment has been moved to Friday.",
+          "options": [
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "mode": "recognition",
+          "ask": "Din tid har flyttats från tisdag till fredag. — Which day should the listener plan for?"
+        }
+      ]
+    },
+    {
+      "id": "group-task-language",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+        "examples": [
+          {
+            "fr": "Vad tycker ni om rubriken?",
+            "en": "What do you all think of the heading?",
+            "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion."
+          },
+          {
+            "fr": "Ska vi börja med en lista?",
+            "en": "Shall we start with a list?",
+            "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag kan anteckna svaren.",
+            "en": "I can write down the answers.",
+            "note": "The speaker volunteers to do the writing."
+          }
+        ],
+        "commonMistake": "Vi gör en lista states a plan or action. Ska vi göra en lista? asks the group to consider it. Watch for who volunteers."
+      },
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "Vad tycker ni om rubriken?",
+          "en": "What do you all think of the heading?",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Vad tycker ni om rubriken?",
+          "exEn": "What do you all think of the heading?",
+          "blank": "ni",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Ska vi börja med en lista?",
+          "en": "Shall we start with a list?",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Ska vi börja med en lista?",
+          "exEn": "Shall we start with a list?",
+          "blank": "börja",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Jag kan anteckna svaren.",
+          "en": "I can write down the answers.",
+          "note": "The speaker volunteers to do the writing.",
+          "ex": "Jag kan anteckna svaren.",
+          "exEn": "I can write down the answers.",
+          "blank": "anteckna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "Vem vill presentera vår idé?",
+          "en": "Who would like to present our idea?",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Vem vill presentera vår idé?",
+          "exEn": "Who would like to present our idea?",
+          "blank": "presentera",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Kan du rita kartan?",
+          "en": "Can you draw the map?",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Kan du rita kartan?",
+          "exEn": "Can you draw the map?",
+          "blank": "rita",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "Jag håller med dig.",
+          "en": "I agree with you.",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Jag håller med dig.",
+          "exEn": "I agree with you.",
+          "blank": "med",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Vi delar upp arbetet.",
+          "en": "We divide up the work.",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Vi delar upp arbetet.",
+          "exEn": "We divide up the work.",
+          "blank": "upp",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Jag har ett annat förslag.",
+          "en": "I have another suggestion.",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Jag har ett annat förslag.",
+          "exEn": "I have another suggestion.",
+          "blank": "förslag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Ska vi läsa texten tillsammans?",
+          "en": "Shall we read the text together?",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Ska vi läsa texten tillsammans?",
+          "exEn": "Shall we read the text together?",
+          "blank": "tillsammans",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "Är alla överens nu?",
+          "en": "Does everyone agree now?",
+          "note": "Invite opinions with vad tycker ni, propose a shared action with ska vi, and give each person a job. Jag kan skriva offers to take a job; kan du skriva asks someone else to do it. Check agreement before acting on a suggestion.",
+          "ex": "Är alla överens nu?",
+          "exEn": "Does everyone agree now?",
+          "blank": "överens",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "fr": "Vad tycker ni om rubriken?",
+          "en": "their opinion on the heading",
+          "ex": "Vad tycker ni om rubriken?",
+          "exEn": "What do you all think of the heading?",
+          "options": [
+            "the cost of the work",
+            "their home addresses",
+            "the time of the next train"
+          ],
+          "mode": "recognition",
+          "ask": "Vad tycker ni om rubriken? — What is the group being asked for?"
+        },
+        {
+          "id": "group-task-language.p2",
+          "fr": "Vem kan anteckna? Jag kan skriva svaren.",
+          "en": "the person who says jag",
+          "ex": "Jag kan anteckna svaren.",
+          "exEn": "I can write down the answers.",
+          "options": [
+            "everyone except the writer",
+            "only the teacher",
+            "nobody"
+          ],
+          "mode": "recognition",
+          "ask": "Vem kan anteckna? Jag kan skriva svaren. — Who has volunteered?"
+        },
+        {
+          "id": "group-task-language.p3",
+          "fr": "Lia ritar och jag skriver namnen.",
+          "en": "the speaker",
+          "ex": "Lia ritar och jag skriver namnen.",
+          "exEn": "Lia draws and I write the names.",
+          "options": [
+            "Lia",
+            "both people together",
+            "nobody"
+          ],
+          "mode": "recognition",
+          "ask": "Lia ritar och jag skriver namnen. — Who writes the names?"
+        }
+      ]
+    },
+    {
+      "id": "telling-what-you-did",
+      "category": "phrasing",
+      "level": "A2",
+      "teaching": {
+        "rule": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+        "examples": [
+          {
+            "fr": "Först köpte vi två biljetter.",
+            "en": "First we bought two tickets.",
+            "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next."
+          },
+          {
+            "fr": "Sedan satte vi oss längst fram.",
+            "en": "Then we sat at the front.",
+            "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Till slut gick vi hem.",
+            "en": "Finally we went home.",
+            "note": "Till slut marks the last event."
+          }
+        ],
+        "commonMistake": "A list of actions can be misunderstood if the listener misses först or sedan. Keep the time word attached to the event it orders."
+      },
+      "items": [
+        {
+          "id": "telling-what-you-did.1",
+          "fr": "Först köpte vi två biljetter.",
+          "en": "First we bought two tickets.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "Först köpte vi två biljetter.",
+          "exEn": "First we bought two tickets.",
+          "blank": "köpte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.2",
+          "fr": "Sedan satte vi oss längst fram.",
+          "en": "Then we sat at the front.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "Sedan satte vi oss längst fram.",
+          "exEn": "Then we sat at the front.",
+          "blank": "satte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.3",
+          "fr": "Till slut gick vi hem.",
+          "en": "Finally we went home.",
+          "note": "Till slut marks the last event.",
+          "ex": "Till slut gick vi hem.",
+          "exEn": "Finally we went home.",
+          "blank": "gick",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.4",
+          "fr": "I lördags besökte jag min syster.",
+          "en": "Last Saturday I visited my sister.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "I lördags besökte jag min syster.",
+          "exEn": "Last Saturday I visited my sister.",
+          "blank": "besökte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.5",
+          "fr": "Vi åt soppa till lunch.",
+          "en": "We had soup for lunch.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "Vi åt soppa till lunch.",
+          "exEn": "We had soup for lunch.",
+          "blank": "åt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.6",
+          "fr": "Efter maten spelade vi kort.",
+          "en": "After the meal we played cards.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "Efter maten spelade vi kort.",
+          "exEn": "After the meal we played cards.",
+          "blank": "spelade",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.7",
+          "fr": "På vägen hem såg jag en vän.",
+          "en": "On the way home I saw a friend.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "På vägen hem såg jag en vän.",
+          "exEn": "On the way home I saw a friend.",
+          "blank": "såg",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.8",
+          "fr": "Det regnade när vi kom fram.",
+          "en": "It was raining when we arrived.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "Det regnade när vi kom fram.",
+          "exEn": "It was raining when we arrived.",
+          "blank": "regnade",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.9",
+          "fr": "Senare ringde jag till pappa.",
+          "en": "Later I phoned Dad.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "Senare ringde jag till pappa.",
+          "exEn": "Later I phoned Dad.",
+          "blank": "ringde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.10",
+          "fr": "Dagen efter sov jag länge.",
+          "en": "The next day I slept late.",
+          "note": "Give a short series of past events using past verbs and time markers such as först, sedan and till slut. Let the listener know what was already happening and what happened next.",
+          "ex": "Dagen efter sov jag länge.",
+          "exEn": "The next day I slept late.",
+          "blank": "sov",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "telling-what-you-did.p1",
+          "fr": "Först ___ vi två biljetter.",
+          "en": "köpte",
+          "ex": "Först köpte vi två biljetter.",
+          "exEn": "First we bought two tickets.",
+          "options": [
+            "köper",
+            "köpt",
+            "köpa"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “First we bought two tickets.”: Först ___ vi två biljetter."
+        },
+        {
+          "id": "telling-what-you-did.p2",
+          "fr": "Det regnade när vi kom fram.",
+          "en": "it was raining",
+          "ex": "Det regnade när vi kom fram.",
+          "exEn": "It was raining when we arrived.",
+          "options": [
+            "we were ordering a meal",
+            "the rain had stopped",
+            "our friends were leaving"
+          ],
+          "mode": "recognition",
+          "ask": "Det regnade när vi kom fram. — What was already happening at the time of arrival?"
+        },
+        {
+          "id": "telling-what-you-did.p3",
+          "fr": "Först målade jag. Sedan ringde jag. Sist läste jag.",
+          "en": "painted, called, read",
+          "ex": "Först målade jag. Sedan ringde jag. Sist läste jag.",
+          "exEn": "First I painted. Then I made a call. Finally I read.",
+          "options": [
+            "called, read, painted",
+            "read, painted, called",
+            "painted, read, called"
+          ],
+          "mode": "recognition",
+          "ask": "Först målade jag. Sedan ringde jag. Sist läste jag. — Which sequence matches?"
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+        "examples": [
+          {
+            "fr": "Skulle du kunna hjälpa mig med dörren?",
+            "en": "Could you help me with the door?",
+            "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information."
+          },
+          {
+            "fr": "Kan jag få låna ett papper?",
+            "en": "May I borrow a sheet of paper?",
+            "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kan du tala lite långsammare, tack?",
+            "en": "Could you speak a little more slowly, please?",
+            "note": "The request concerns speed."
+          }
+        ],
+        "commonMistake": "Kan du låna mig en penna? asks the listener to lend a pen; kan jag få låna din penna? asks permission to borrow it. Track who gets the object."
+      },
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Skulle du kunna hjälpa mig med dörren?",
+          "en": "Could you help me with the door?",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Skulle du kunna hjälpa mig med dörren?",
+          "exEn": "Could you help me with the door?",
+          "blank": "hjälpa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "Kan jag få låna ett papper?",
+          "en": "May I borrow a sheet of paper?",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Kan jag få låna ett papper?",
+          "exEn": "May I borrow a sheet of paper?",
+          "blank": "låna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "Kan du tala lite långsammare, tack?",
+          "en": "Could you speak a little more slowly, please?",
+          "note": "The request concerns speed.",
+          "ex": "Kan du tala lite långsammare, tack?",
+          "exEn": "Could you speak a little more slowly, please?",
+          "blank": "långsammare",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "Skulle vi kunna öppna fönstret?",
+          "en": "Could we open the window?",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Skulle vi kunna öppna fönstret?",
+          "exEn": "Could we open the window?",
+          "blank": "öppna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Ursäkta, kan du visa vägen till torget?",
+          "en": "Excuse me, could you show me the way to the square?",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Ursäkta, kan du visa vägen till torget?",
+          "exEn": "Excuse me, could you show me the way to the square?",
+          "blank": "visa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "Jag skulle vilja fråga en sak.",
+          "en": "I would like to ask something.",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Jag skulle vilja fråga en sak.",
+          "exEn": "I would like to ask something.",
+          "blank": "fråga",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Kan jag få se menyn, tack?",
+          "en": "May I see the menu, please?",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Kan jag få se menyn, tack?",
+          "exEn": "May I see the menu, please?",
+          "blank": "se",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Skulle du kunna flytta din väska lite?",
+          "en": "Could you move your bag a little?",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Skulle du kunna flytta din väska lite?",
+          "exEn": "Could you move your bag a little?",
+          "blank": "flytta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "Kan du skriva adressen åt mig?",
+          "en": "Could you write the address down for me?",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Kan du skriva adressen åt mig?",
+          "exEn": "Could you write the address down for me?",
+          "blank": "skriva",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Får jag sätta mig här?",
+          "en": "May I sit down here?",
+          "note": "A request can be softened with skulle du kunna, kan jag få and tack. In ordinary Swedish the pronoun du can be courteous with a stranger. Make the practical action clear, especially when asking someone for directions or information.",
+          "ex": "Får jag sätta mig här?",
+          "exEn": "May I sit down here?",
+          "blank": "sätta",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "fr": "Kan du tala lite långsammare, tack?",
+          "en": "speaking speed",
+          "ex": "Kan du tala lite långsammare, tack?",
+          "exEn": "Could you speak a little more slowly, please?",
+          "options": [
+            "speaking volume",
+            "the language of the message",
+            "the meeting time"
+          ],
+          "mode": "recognition",
+          "ask": "Kan du tala lite långsammare, tack? — What should the listener change?"
+        },
+        {
+          "id": "polite-requests.p2",
+          "fr": "Kan jag få se menyn, tack?",
+          "en": "May I see the menu, please?",
+          "ex": "Kan jag få se menyn, tack?",
+          "exEn": "May I see the menu, please?",
+          "options": [
+            "Would you like to borrow my menu?",
+            "Can we buy a new menu, please?",
+            "Could you change the menu, please?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "polite-requests.p3",
+          "fr": "Skulle du kunna sänka ljudet lite?",
+          "en": "turning the volume down",
+          "ex": "Skulle du kunna sänka ljudet lite?",
+          "exEn": "Could you turn the sound down a little?",
+          "options": [
+            "changing the music",
+            "turning the volume up",
+            "speaking faster"
+          ],
+          "mode": "recognition",
+          "ask": "Skulle du kunna sänka ljudet lite? — Which action meets the request?"
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers.",
+        "examples": [
+          {
+            "fr": "Hej, jag blir lite sen.",
+            "en": "Hi, I will be a little late.",
+            "note": "Sen here means late, not sedan."
+          },
+          {
+            "fr": "Kan du skicka bilden till mej?",
+            "en": "Can you send the picture to me?",
+            "note": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Har du nåt att äta?",
+            "en": "Do you have something to eat?",
+            "note": "Nåt is colloquial något."
+          }
+        ],
+        "commonMistake": "A smile or a short answer can sound friendly, but the words still determine a changed time or plan. Do not infer agreement from an emoji alone."
+      },
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Hej, jag blir lite sen.",
+          "en": "Hi, I will be a little late.",
+          "note": "Sen here means late, not sedan.",
+          "ex": "Hej, jag blir lite sen.",
+          "exEn": "Hi, I will be a little late.",
+          "blank": "sen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "Kan du skicka bilden till mej?",
+          "en": "Can you send the picture to me?",
+          "note": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers.",
+          "ex": "Kan du skicka bilden till mej?",
+          "exEn": "Can you send the picture to me?",
+          "blank": "mej",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "Har du nåt att äta?",
+          "en": "Do you have something to eat?",
+          "note": "Nåt is colloquial något.",
+          "ex": "Har du nåt att äta?",
+          "exEn": "Do you have something to eat?",
+          "blank": "nåt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Dom väntar utanför huset.",
+          "en": "They are waiting outside the house.",
+          "note": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers.",
+          "ex": "Dom väntar utanför huset.",
+          "exEn": "They are waiting outside the house.",
+          "blank": "Dom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Vi ses sen, okej?",
+          "en": "See you later, okay?",
+          "note": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers.",
+          "ex": "Vi ses sen, okej?",
+          "exEn": "See you later, okay?",
+          "blank": "sen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Tack för bilden! 😊",
+          "en": "Thanks for the picture! 😊",
+          "note": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers.",
+          "ex": "Tack för bilden! 😊",
+          "exEn": "Thanks for the picture! 😊",
+          "blank": "Tack",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "Jag är där om fem minuter.",
+          "en": "I will be there in five minutes.",
+          "note": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers.",
+          "ex": "Jag är där om fem minuter.",
+          "exEn": "I will be there in five minutes.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Svara gärna innan lunch.",
+          "en": "Please reply before lunch.",
+          "note": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers.",
+          "ex": "Svara gärna innan lunch.",
+          "exEn": "Please reply before lunch.",
+          "blank": "gärna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Mvh Ali.",
+          "en": "Best regards, Ali.",
+          "note": "Mvh abbreviates med vänlig hälsning or med vänliga hälsningar.",
+          "ex": "Mvh Ali.",
+          "exEn": "Best regards, Ali.",
+          "blank": "Mvh",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "Hör av dig när du är framme.",
+          "en": "Get in touch when you arrive.",
+          "note": "In a chat you may meet short forms like nåt for något, mej for mig and sen for sedan. Abbreviations and emoji can also signal tone. Interpret them together with the words and use more explicit spelling for unfamiliar readers.",
+          "ex": "Hör av dig när du är framme.",
+          "exEn": "Get in touch when you arrive.",
+          "blank": "dig",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "fr": "Jag blir lite sen.",
+          "en": "they will be a little late",
+          "ex": "Hej, jag blir lite sen.",
+          "exEn": "Hi, I will be a little late.",
+          "options": [
+            "they are cancelling",
+            "they arrived early",
+            "they will come tomorrow"
+          ],
+          "mode": "recognition",
+          "ask": "Jag blir lite sen. — What is the sender reporting?"
+        },
+        {
+          "id": "informal-messages.p2",
+          "fr": "Mvh Ali",
+          "en": "Med vänlig hälsning",
+          "ex": "Mvh Ali.",
+          "exEn": "Best regards, Ali.",
+          "options": [
+            "Mycket varmt här",
+            "Min vän heter",
+            "Måste vila hemma"
+          ],
+          "mode": "recognition",
+          "ask": "Mvh Ali — Which common closing does Mvh abbreviate?"
+        },
+        {
+          "id": "informal-messages.p3",
+          "fr": "Vill du ha nåt från affären?",
+          "en": "något",
+          "ex": "Vill du ha nåt från affären?",
+          "exEn": "Do you want anything from the shop?",
+          "options": [
+            "någon",
+            "några",
+            "någonstans"
+          ],
+          "mode": "recognition",
+          "ask": "Vill du ha nåt från affären? — Which full form preserves the intended meaning of nåt?"
+        }
+      ]
+    },
+    {
+      "id": "thanking-routines",
+      "category": "register",
+      "level": "A2",
+      "teaching": {
+        "rule": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+        "examples": [
+          {
+            "fr": "Tack för maten, det var gott.",
+            "en": "Thank you for the meal; it was delicious.",
+            "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered."
+          },
+          {
+            "fr": "Tack för senast, vad roligt att ses igen.",
+            "en": "Thanks for last time; how lovely to see you again.",
+            "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tack för i dag, vi ses imorgon.",
+            "en": "Thanks for today; see you tomorrow.",
+            "note": "This closes the day's shared activity."
+          }
+        ],
+        "commonMistake": "Tack för senast is not a request for the latest news. It acknowledges the last time you spent together."
+      },
+      "items": [
+        {
+          "id": "thanking-routines.1",
+          "fr": "Tack för maten, det var gott.",
+          "en": "Thank you for the meal; it was delicious.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Tack för maten, det var gott.",
+          "exEn": "Thank you for the meal; it was delicious.",
+          "blank": "Tack för maten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.2",
+          "fr": "Tack för senast, vad roligt att ses igen.",
+          "en": "Thanks for last time; how lovely to see you again.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Tack för senast, vad roligt att ses igen.",
+          "exEn": "Thanks for last time; how lovely to see you again.",
+          "blank": "Tack för senast",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.3",
+          "fr": "Tack för i dag, vi ses imorgon.",
+          "en": "Thanks for today; see you tomorrow.",
+          "note": "This closes the day's shared activity.",
+          "ex": "Tack för i dag, vi ses imorgon.",
+          "exEn": "Thanks for today; see you tomorrow.",
+          "blank": "Tack för i dag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.4",
+          "fr": "Tack för hjälpen med cykeln.",
+          "en": "Thank you for the help with the bike.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Tack för hjälpen med cykeln.",
+          "exEn": "Thank you for the help with the bike.",
+          "blank": "hjälpen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.5",
+          "fr": "Tack för att du ringde i går.",
+          "en": "Thank you for calling yesterday.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Tack för att du ringde i går.",
+          "exEn": "Thank you for calling yesterday.",
+          "blank": "ringde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.6",
+          "fr": "Tack för sällskapet på tåget.",
+          "en": "Thank you for the company on the train.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Tack för sällskapet på tåget.",
+          "exEn": "Thank you for the company on the train.",
+          "blank": "sällskapet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.7",
+          "fr": "Stort tack för brevet.",
+          "en": "Many thanks for the letter.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Stort tack för brevet.",
+          "exEn": "Many thanks for the letter.",
+          "blank": "Stort tack",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.8",
+          "fr": "Tack själv, det var trevligt.",
+          "en": "Thank you too; it was lovely.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Tack själv, det var trevligt.",
+          "exEn": "Thank you too; it was lovely.",
+          "blank": "trevligt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.9",
+          "fr": "Tusen tack för presenten.",
+          "en": "Thank you very much for the gift.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Tusen tack för presenten.",
+          "exEn": "Thank you very much for the gift.",
+          "blank": "presenten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "thanking-routines.10",
+          "fr": "Tack för kaffet, nu måste jag gå.",
+          "en": "Thank you for the coffee; now I have to go.",
+          "note": "Tack för maten usually thanks the host after a meal. Tack för senast thanks someone when meeting again after a previous social occasion. Tack för i dag often closes a shared activity. Match the thanks to when and why it is offered.",
+          "ex": "Tack för kaffet, nu måste jag gå.",
+          "exEn": "Thank you for the coffee; now I have to go.",
+          "blank": "kaffet",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "thanking-routines.p1",
+          "fr": "Du har just ätit middag hos en vän.",
+          "en": "Tack för maten!",
+          "ex": "Tack för maten, det var gott.",
+          "exEn": "Thank you for the meal; it was delicious.",
+          "options": [
+            "Tack för senast!",
+            "Tack för lånet!",
+            "Tack för skjutsen!"
+          ],
+          "mode": "recognition",
+          "ask": "Du har just ätit middag hos en vän. — Which phrase thanks the host for that meal?"
+        },
+        {
+          "id": "thanking-routines.p2",
+          "fr": "Gruppen avslutar dagens arbete tillsammans.",
+          "en": "Tack för i dag!",
+          "ex": "Tack för i dag, vi ses imorgon.",
+          "exEn": "Thanks for today; see you tomorrow.",
+          "options": [
+            "Tack för senast!",
+            "Tack för maten!",
+            "Tack för presenten!"
+          ],
+          "mode": "recognition",
+          "ask": "Gruppen avslutar dagens arbete tillsammans. — Which thanks best closes this joint working day?"
+        },
+        {
+          "id": "thanking-routines.p3",
+          "fr": "Det är måndag. I fredags åt du middag hos de vänner du nu möter igen.",
+          "en": "Tack för senast!",
+          "ex": "Vi hade så roligt hemma hos er i fredags. Tack för senast!",
+          "exEn": "We had such a nice time at your place on Friday. Thanks for last time!",
+          "options": [
+            "Tack på förhand!",
+            "Tack för skjutsen!",
+            "Tack för hjälpen med läxan!"
+          ],
+          "mode": "recognition",
+          "ask": "Det är måndag. I fredags åt du middag hos de vänner du nu möter igen. — Which phrase thanks them for that previous occasion?"
         }
       ]
     }

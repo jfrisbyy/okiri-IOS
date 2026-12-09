@@ -2618,12 +2618,12 @@
         },
         {
           "id": "adjective-agreement-position.4",
-          "fr": "I prati sono verdi.",
-          "en": "The meadows are green.",
-          "note": "The plural of verde is verdi.",
-          "ex": "I prati sono verdi.",
-          "exEn": "The meadows are green.",
-          "blank": "verdi",
+          "fr": "Le case sono bianche.",
+          "en": "The houses are white.",
+          "note": "Bianche agrees with feminine plural case.",
+          "ex": "Le case sono bianche.",
+          "exEn": "The houses are white.",
+          "blank": "bianche",
           "alts": [],
           "testable": true
         },
@@ -3065,17 +3065,17 @@
       "probes": [
         {
           "id": "simple-prepositions.p1",
-          "fr": "Questo quaderno è ___ Lea.",
+          "fr": "Questo libro è ___ Lea.",
           "en": "di",
-          "ex": "Questo quaderno è di Lea.",
-          "exEn": "This notebook belongs to Lea.",
+          "ex": "Questo libro è di Lea.",
+          "exEn": "This book belongs to Lea.",
           "options": [
             "per",
             "in",
             "con"
           ],
           "mode": "recognition",
-          "ask": "Complete the Italian sentence. Questo quaderno è ___ Lea. (belongs to her)"
+          "ask": "Complete the Italian sentence. Questo libro è ___ Lea. (belongs to her)"
         },
         {
           "id": "simple-prepositions.p2",
@@ -3484,9 +3484,9 @@
             "note": "Il riso is singular."
           },
           {
-            "fr": "Ti piacciono le fragole?",
-            "en": "Do you like strawberries?",
-            "note": "Le fragole is plural."
+            "fr": "Ti piacciono i film?",
+            "en": "Do you like films?",
+            "note": "The article i marks film as plural."
           }
         ],
         "contrast": [
@@ -3512,11 +3512,11 @@
         },
         {
           "id": "piacere-construction.2",
-          "fr": "Ti piacciono le fragole?",
-          "en": "Do you like strawberries?",
-          "note": "Le fragole is plural.",
-          "ex": "Ti piacciono le fragole?",
-          "exEn": "Do you like strawberries?",
+          "fr": "Ti piacciono i film?",
+          "en": "Do you like films?",
+          "note": "The article i marks film as plural.",
+          "ex": "Ti piacciono i film?",
+          "exEn": "Do you like films?",
           "blank": "piacciono",
           "alts": [],
           "testable": true
@@ -10729,11 +10729,11 @@
         },
         {
           "id": "stare-gerund-progressive.7",
-          "fr": "State aspettando il tram?",
-          "en": "Are you all waiting for the tram?",
+          "fr": "State aspettando il treno?",
+          "en": "Are you all waiting for the train?",
           "note": "State matches voi.",
-          "ex": "State aspettando il tram?",
-          "exEn": "Are you all waiting for the tram?",
+          "ex": "State aspettando il treno?",
+          "exEn": "Are you all waiting for the train?",
           "blank": "aspettando",
           "alts": [],
           "testable": true
@@ -10837,8 +10837,8 @@
         ],
         "contrast": [
           {
-            "fr": "Ho appena finito la minestra.",
-            "en": "I've just finished my soup.",
+            "fr": "Ho appena finito il libro.",
+            "en": "I've just finished the book.",
             "note": "Appena sits between ho and finito."
           }
         ],
@@ -10869,11 +10869,11 @@
         },
         {
           "id": "stare-per-and-appena.3",
-          "fr": "Ho appena finito la minestra.",
-          "en": "I've just finished my soup.",
+          "fr": "Ho appena finito il libro.",
+          "en": "I've just finished the book.",
           "note": "Appena sits between ho and finito.",
-          "ex": "Ho appena finito la minestra.",
-          "exEn": "I've just finished my soup.",
+          "ex": "Ho appena finito il libro.",
+          "exEn": "I've just finished the book.",
           "blank": "appena",
           "alts": [],
           "testable": true
@@ -12118,9 +12118,9 @@
             "note": "Del goes with masculine singular formaggio."
           },
           {
-            "fr": "Prendiamo delle pere mature.",
-            "en": "Let's get some ripe pears.",
-            "note": "Delle goes with feminine plural pere."
+            "fr": "Prendiamo delle cose buone per cena.",
+            "en": "Let’s get some good things for dinner.",
+            "note": "Delle goes with feminine plural cose."
           }
         ],
         "contrast": [
@@ -12146,11 +12146,11 @@
         },
         {
           "id": "partitive-and-quantities.2",
-          "fr": "Prendiamo delle pere mature.",
-          "en": "Let's get some ripe pears.",
-          "note": "Delle goes with feminine plural pere.",
-          "ex": "Prendiamo delle pere mature.",
-          "exEn": "Let's get some ripe pears.",
+          "fr": "Prendiamo delle cose buone per cena.",
+          "en": "Let’s get some good things for dinner.",
+          "note": "Delle goes with feminine plural cose.",
+          "ex": "Prendiamo delle cose buone per cena.",
+          "exEn": "Let’s get some good things for dinner.",
           "blank": "delle",
           "alts": [],
           "testable": true
@@ -13229,8 +13229,8 @@
         ],
         "contrast": [
           {
-            "fr": "Vorrei due uova sode.",
-            "en": "I'd like two hard-boiled eggs.",
+            "fr": "Vorrei due uova, per favore.",
+            "en": "I’d like two eggs, please.",
             "note": "Un uovo has the feminine plural le uova."
           }
         ],
@@ -13261,11 +13261,11 @@
         },
         {
           "id": "irregular-noun-gender-and-plural.3",
-          "fr": "Vorrei due uova sode.",
-          "en": "I'd like two hard-boiled eggs.",
+          "fr": "Vorrei due uova, per favore.",
+          "en": "I’d like two eggs, please.",
           "note": "Un uovo has the feminine plural le uova.",
-          "ex": "Vorrei due uova sode.",
-          "exEn": "I'd like two hard-boiled eggs.",
+          "ex": "Vorrei due uova, per favore.",
+          "exEn": "I’d like two eggs, please.",
           "blank": "uova",
           "alts": [],
           "testable": true
@@ -13351,17 +13351,17 @@
       "probes": [
         {
           "id": "irregular-noun-gender-and-plural.p1",
-          "fr": "Vorrei due ___ sode.",
+          "fr": "Vorrei due ___, per favore.",
           "en": "uova",
-          "ex": "Vorrei due uova sode.",
-          "exEn": "I'd like two hard-boiled eggs.",
+          "ex": "Vorrei due uova, per favore.",
+          "exEn": "I’d like two eggs, please.",
           "options": [
             "uovi",
             "uovo",
             "uove"
           ],
           "mode": "recognition",
-          "ask": "For “I'd like two hard-boiled eggs.” choose the missing Italian: Vorrei due ___ sode."
+          "ask": "For “I’d like two eggs, please.” choose the missing Italian: Vorrei due ___, per favore."
         },
         {
           "id": "irregular-noun-gender-and-plural.p2",

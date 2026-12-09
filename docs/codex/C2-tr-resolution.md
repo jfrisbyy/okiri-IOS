@@ -23,3 +23,17 @@ Independent pedagogy and subsequent language batches are tracked separately.
 | days-months-seasons.8 | Changed the expression to Pazar günleri and explained its habitual meaning. |
 | everyday-vocab.8 | Changed the English gloss to “Is this spot empty?” |
 | family-vocab.7 | Retained the English translation. Its item note already identifies abla as an older sister. |
+
+## Pedagogy B, concepts 1–50
+
+[Pedagogy review](C2-tr-review-B-96d15f1.md)
+
+| Finding | Resolution |
+|---|---|
+| eight-vowels.p1–3 | Added a front/back contrast and an explicit rounded-to-unrounded comparison. Kept one orthographic identification. Neither exercise awards evidence of hearing or speaking. |
+| dotless-i and front-rounded-vowels | Added an articulatory contrast for dotless versus dotted i, an ö–ü tongue-height comparison and an ü–u front/back comparison. |
+| verb-negation-and-degil.p2 | Supplied a positive first-person plural and negative distractors belonging to other persons. |
+| sov-word-order.p2 | Replaced case-inflected distractors with whole sentences containing the same subject and past verb. The question requests focus on the subject immediately before the verb. |
+| Frequency | Retained proper names such as Ali, Elif and Ankara for reference and spelling. Retained kin terms, rounded-vowel pairs and target stem changes where they are the skill's subject. Replaced incidental kısık and koyu in early grammar contexts. The bridge did not map 199 distinct skill/surface pairs and flagged 193 above its threshold on this frozen edition. These figures do not establish that every remaining word satisfies a release rank after inflection. The published target map also admits can-do vocabulary outside a raw rank threshold. |
+
+The B review used a written tag and frequency bridge, not recorded playback. Hearing and speech acceptance require their own evidence.

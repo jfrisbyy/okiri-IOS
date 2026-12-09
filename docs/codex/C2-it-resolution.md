@@ -26,3 +26,15 @@ Pedagogy reviewer B inspected the first ten skills at 810a41ca189c49c42ac8cf741d
 Accuracy A at b70a76e found five issues in the 52 A1 skills. Named Luca as the parent of Ada, rewrote the scarf scene in ordinary Italian, and made the spelling of «ho» a direct question about its first letter. The indefinite-article probe now requests the complete elided spelling un’idea. English instructions accompanied by Italian clozes are now supplied in ask, with just the masked Italian stimulus in fr. The same convention applies to the A2 authoring.
 
 The full 97-skill Italian draft at ccb8b1c had 155 distinct skill/surface pairs over the reference threshold under every attested reading and 939 pairs without a matching lemma in the C1 build. These raw counts include names, explicit lesson targets and items pinned by the curriculum. I simplified incidental vocabulary across 13 authored groups, preserving the contrasting forms and complete questions. For example, a learner now chooses the existential before un posto libero, and infers a plural using two doors. The frequency plan explicitly pins the weekdays, months, numbers, greetings and setting words such as scontrino, and permits a limited proportion of above-band topic targets. Unmapped surface forms require separate evidence. No complete band pass is claimed.
+
+Full-pack accuracy A and pedagogy B reviewed 8c48b7c independently. [I] The resolutions below apply to the printed examples and four-choice checks.
+
+| Location | Resolution |
+|---|---|
+| present-for-future.p3, indirect-object-pronouns.1 | Changed medico to veterinario for the dog. The earlier simplification already models the neutral clitic as Paolo è qui. Gli offro un caffè. |
+| comparatives-superlatives.p3, online-transactions.3/p2 | Replaced ambiguous meglio as a distractor. Put the literal payment message in quotation marks and ask the learner to interpret it. |
+| group-task-language.9, s-and-z-voicing.p3, partitive-and-quantities.9 | Gave inviare an explicit object, specified the long voiceless affricate in pizza, and used d’acqua. |
+| ne-partitive.p2/p3 | One probe asks what ne refers back to and the other asks how many biscuits were eaten. |
+| r-tap-and-trill.p1–3, question-intonation.p3 | Added a tongue-tip question, a matched duration comparison and a practice-pair selection. Replaced the intonation question’s punctuation and verb-ending distractors. Written judgments do not demonstrate a learner's hearing or production. |
+| imperfetto.p3 | The context explicitly asks for a scene already in progress and offers a completed same-person past as a competing choice. |
+| Frequency and pure-vowels | The retained vowel check and separate lexical evidence above cover the carry-forward findings. The corpus cannot establish full lexical admission for items with unresolved readings. |

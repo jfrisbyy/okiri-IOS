@@ -131,11 +131,11 @@
         },
         {
           "id": "de-vs-het.10",
-          "fr": "Het brood is op.",
-          "en": "The bread is all gone.",
+          "fr": "Het geld is voor jou.",
+          "en": "The money is for you.",
           "note": "Learn a Dutch noun together with its definite article. Common-gender singular nouns take de, neuter singular nouns take het, and all plural nouns take de. A diminutive in -je is neuter in the singular.",
-          "ex": "Het brood is op.",
-          "exEn": "The bread is all gone.",
+          "ex": "Het geld is voor jou.",
+          "exEn": "The money is for you.",
           "blank": "Het",
           "testable": true,
           "alts": []
@@ -260,11 +260,11 @@
         },
         {
           "id": "indefinite-article-een.5",
-          "fr": "Wij huren een kamer.",
-          "en": "We rent a room.",
+          "fr": "Wij hebben een kamer.",
+          "en": "We have a room.",
           "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
-          "ex": "Wij huren een kamer.",
-          "exEn": "We rent a room.",
+          "ex": "Wij hebben een kamer.",
+          "exEn": "We have a room.",
           "blank": "een",
           "testable": true,
           "alts": []
@@ -304,23 +304,23 @@
         },
         {
           "id": "indefinite-article-een.9",
-          "fr": "Er ligt een appel op tafel.",
-          "en": "There is an apple on the table.",
+          "fr": "Er ligt een brief op tafel.",
+          "en": "There is a letter on the table.",
           "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
-          "ex": "Er ligt een appel op tafel.",
-          "exEn": "There is an apple on the table.",
+          "ex": "Er ligt een brief op tafel.",
+          "exEn": "There is a letter on the table.",
           "blank": "een",
           "testable": true,
           "alts": []
         },
         {
           "id": "indefinite-article-een.10",
-          "fr": "Ik koop bloemen voor Sara.",
-          "en": "I'm buying flowers for Sara.",
+          "fr": "Ik zie kinderen buiten.",
+          "en": "I see children outside.",
           "note": "Use een for a or an with any singular noun. An indefinite plural has no equivalent plural article. The article een is normally unstressed. The spelling één can emphasize the number one when a distinction matters.",
-          "ex": "Ik koop bloemen voor Sara.",
-          "exEn": "I'm buying flowers for Sara.",
-          "blank": "bloemen",
+          "ex": "Ik zie kinderen buiten.",
+          "exEn": "I see children outside.",
+          "blank": "kinderen",
           "testable": true,
           "alts": []
         }
@@ -2220,8 +2220,8 @@
             "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your."
           },
           {
-            "fr": "Onze deur klemt.",
-            "en": "Our door sticks.",
+            "fr": "Onze deur is open.",
+            "en": "Our door is open.",
             "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your."
           }
         ],
@@ -2248,11 +2248,11 @@
         },
         {
           "id": "possessives-and-reduced-forms.2",
-          "fr": "Onze deur klemt.",
-          "en": "Our door sticks.",
+          "fr": "Onze deur is open.",
+          "en": "Our door is open.",
           "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
-          "ex": "Onze deur klemt.",
-          "exEn": "Our door sticks.",
+          "ex": "Onze deur is open.",
+          "exEn": "Our door is open.",
           "blank": "Onze",
           "testable": true,
           "alts": []
@@ -2349,17 +2349,17 @@
       "probes": [
         {
           "id": "possessives-and-reduced-forms.p1",
-          "fr": "___ deur klemt.",
+          "fr": "___ deur is open.",
           "en": "Onze",
-          "ex": "Onze deur klemt.",
-          "exEn": "Our door sticks.",
+          "ex": "Onze deur is open.",
+          "exEn": "Our door is open.",
           "options": [
             "Ons",
             "Wij",
             "We"
           ],
           "mode": "recognition",
-          "ask": "Complete the Dutch sentence for “Our door sticks.”: ___ deur klemt."
+          "ask": "Complete the Dutch sentence for “Our door is open.”: ___ deur is open."
         },
         {
           "id": "possessives-and-reduced-forms.p2",
@@ -2855,11 +2855,11 @@
         },
         {
           "id": "gaan-future.7",
-          "fr": "Morgen begint de cursus.",
-          "en": "The course starts tomorrow.",
+          "fr": "Morgen begint de film.",
+          "en": "The film starts tomorrow.",
           "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
-          "ex": "Morgen begint de cursus.",
-          "exEn": "The course starts tomorrow.",
+          "ex": "Morgen begint de film.",
+          "exEn": "The film starts tomorrow.",
           "blank": "begint",
           "testable": true,
           "alts": []
@@ -2877,23 +2877,23 @@
         },
         {
           "id": "gaan-future.9",
-          "fr": "De kinderen gaan een hut bouwen.",
-          "en": "The children are going to build a hut.",
+          "fr": "De kinderen gaan een huis bouwen.",
+          "en": "The children are going to build a house.",
           "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
-          "ex": "De kinderen gaan een hut bouwen.",
-          "exEn": "The children are going to build a hut.",
+          "ex": "De kinderen gaan een huis bouwen.",
+          "exEn": "The children are going to build a house.",
           "blank": "bouwen",
           "testable": true,
           "alts": []
         },
         {
           "id": "gaan-future.10",
-          "fr": "Na de les gaan we sporten.",
-          "en": "After class we are going to exercise.",
+          "fr": "Na de les gaan we naar huis lopen.",
+          "en": "After class we are going to walk home.",
           "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
-          "ex": "Na de les gaan we sporten.",
-          "exEn": "After class we are going to exercise.",
-          "blank": "sporten",
+          "ex": "Na de les gaan we naar huis lopen.",
+          "exEn": "After class we are going to walk home.",
+          "blank": "lopen",
           "testable": true,
           "alts": []
         }
@@ -3762,11 +3762,11 @@
         },
         {
           "id": "coordinating-conjunctions.6",
-          "fr": "Het huis is klein maar prettig.",
-          "en": "The house is small but pleasant.",
+          "fr": "Het huis is klein maar mooi.",
+          "en": "The house is small but beautiful.",
           "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
-          "ex": "Het huis is klein maar prettig.",
-          "exEn": "The house is small but pleasant.",
+          "ex": "Het huis is klein maar mooi.",
+          "exEn": "The house is small but beautiful.",
           "blank": "maar",
           "testable": true,
           "alts": []
@@ -3795,22 +3795,22 @@
         },
         {
           "id": "coordinating-conjunctions.9",
-          "fr": "De thee is warm en zoet.",
-          "en": "The tea is warm and sweet.",
+          "fr": "De thee is warm en lekker.",
+          "en": "The tea is warm and tasty.",
           "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
-          "ex": "De thee is warm en zoet.",
-          "exEn": "The tea is warm and sweet.",
+          "ex": "De thee is warm en lekker.",
+          "exEn": "The tea is warm and tasty.",
           "blank": "en",
           "testable": true,
           "alts": []
         },
         {
           "id": "coordinating-conjunctions.10",
-          "fr": "Het regent, maar de zon schijnt.",
-          "en": "It is raining, but the sun is shining.",
+          "fr": "Het is koud, maar de zon is er weer.",
+          "en": "It is cold, but the sun is back.",
           "note": "En adds, maar contrasts, of offers alternatives and want gives a reason. When one of these words joins two statements, the next statement normally keeps main-clause order.",
-          "ex": "Het regent, maar de zon schijnt.",
-          "exEn": "It is raining, but the sun is shining.",
+          "ex": "Het is koud, maar de zon is er weer.",
+          "exEn": "It is cold, but the sun is back.",
           "blank": "maar",
           "testable": true,
           "alts": []

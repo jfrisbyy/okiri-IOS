@@ -20,3 +20,13 @@
 | Independent A, 26abdc6 | consonant-clusters.p3 | Rendered szkło in the prompt and offered its four genuinely adjacent written pairs. |
 | Independent A, 26abdc6 | diminutives.8 | Reframed the hand-holding example as Mum holding the child’s little hand. |
 | Independent A, 26abdc6 | comparative-superlative.10 | Replaced bardziej dokładna with bardziej znana to teach a natural analytic comparative. |
+| Independent B, 26abdc6/d51b08e | everyday-vocab.p1 | Replaced an isolated vocabulary definition with a short Polish lost-key scene and competing everyday objects. |
+| Independent B, 26abdc6/d51b08e | question-intonation.p2 | Removed labels that disclosed the intended answer directly beside the choices. |
+| Independent B, 26abdc6/d51b08e | stress-exceptions-and-variation.p1 | Removed capitalization from the prompt and asked for the stressed syllable in careful speech before offering four syllable positions. |
+| Independent B, 26abdc6/d51b08e | nasal-vowel-variants.p1 | Independently overlaps the 26abdc6 accuracy finding. Fixed before the full freeze by supplying the word and requiring a phonetic prediction. |
+| Independent B, 26abdc6/d51b08e | ordinals-and-dates.p2 | Added nominative calendar date Dziś jest piąty maja to contrast with the event date in p1. |
+| Independent B, 26abdc6/d51b08e | aspect-pairs.p3 | Replaced unrelated verb pairs with four actual uses of taking a key and asked for yesterday’s completed pickup. |
+| Independent B, 26abdc6/d51b08e | relaying-the-main-point.p2 | Learner must now route someone to room four on Thursday instead of simply identifying the type of changed information. |
+| Independent B, 26abdc6/d51b08e | titles-and-address.p3 | Reworded the situation to establish the courteous first-name relationship without revealing the vocative answer. |
+
+[V-doc] A local screen at d51b08e, using C1 Polish lemma/POS ranks and observed surface forms, counted 3,738 distinct skill/surface pairs in item and probe example sentences. For 1,674 pairs the local lookup had no analysis. For 98 pairs even the most frequent attested lemma reading was outside the 1,000 A1 or 2,000 A2 threshold. These counts include names and teaching targets. [I] The author simplified incidental food, colour, weather and pronoun contexts identified by this screen, including removing plastiku from the nasal example, kubek from a pronoun drill and tło from a colour question. Absence from the morphology sample is not a verified rank violation or a successful rank check. The documented curriculum's required domestic, civic, numeracy and speech examples also include material that needs item-level exemptions or corroboration.

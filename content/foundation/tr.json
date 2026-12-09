@@ -887,8 +887,8 @@
             "sesum",
             "sesüm"
           ],
-          "ex": "Sesim çok kısık.",
-          "exEn": "My voice is very hoarse.",
+          "ex": "Sesim güzel.",
+          "exEn": "My voice is beautiful.",
           "mode": "recognition",
           "ask": "Which word means my voice? Ses + ben: benim ___."
         },
@@ -1467,8 +1467,8 @@
             "renği",
             "renkı"
           ],
-          "ex": "Rengi çok koyu.",
-          "exEn": "Its color is very dark.",
+          "ex": "Rengi çok güzel.",
+          "exEn": "Its color is very beautiful.",
           "mode": "recognition",
           "ask": "Choose the form for its color. Renk + i: ___."
         }
@@ -3105,9 +3105,9 @@
           "fr": "Biz bugün ___. (gelmek, olumsuz)",
           "en": "gelmiyoruz",
           "options": [
-            "geliyorum",
-            "geliyorsunuz",
-            "geliyorlar"
+            "geliyoruz",
+            "gelmiyorum",
+            "gelmiyorsunuz"
           ],
           "ex": "Biz bugün gelmiyoruz.",
           "exEn": "We are not coming today.",
@@ -3654,17 +3654,17 @@
         },
         {
           "id": "sov-word-order.p2",
-          "fr": "Kim geldi? Bugün buraya ___ geldi.",
-          "en": "Ali",
+          "fr": "Kim geldi?",
+          "en": "Bugün buraya Ali geldi.",
           "options": [
-            "Ali'yi",
-            "Ali'ye",
-            "Ali'den"
+            "Ali buraya bugün geldi.",
+            "Bugün Ali buraya geldi.",
+            "Ali bugün geldi buraya."
           ],
           "ex": "Bugün buraya Ali geldi.",
           "exEn": "It was Ali who came here today.",
           "mode": "recognition",
-          "ask": "Fill in the focused subject. Kim geldi? Bugün buraya ___ geldi."
+          "ask": "Choose the sentence that answers who by placing the visitor immediately before the verb. Kim geldi?"
         },
         {
           "id": "sov-word-order.p3",
@@ -8792,17 +8792,17 @@
       "probes": [
         {
           "id": "eight-vowels.p1",
-          "fr": "göl",
-          "en": "ö",
+          "fr": "gol — göl",
+          "en": "The tongue moves forward while the lips stay rounded.",
           "options": [
-            "o",
-            "ü",
-            "u"
+            "The lips become unrounded.",
+            "The tongue moves back and the lips flatten.",
+            "Only the first consonant changes."
           ],
           "ex": "Göl burada.",
           "exEn": "The lake is here.",
           "mode": "recognition",
-          "ask": "Which vowel appears in the word? göl"
+          "ask": "When moving from the vowel of the first word to the second, what changes? gol — göl"
         },
         {
           "id": "eight-vowels.p2",
@@ -8820,17 +8820,17 @@
         },
         {
           "id": "eight-vowels.p3",
-          "fr": "üzüm",
-          "en": "ü",
+          "fr": "ü — i",
+          "en": "Keep the tongue forward and unround the lips.",
           "options": [
-            "u",
-            "ö",
-            "e"
+            "Round the lips more.",
+            "Move the tongue back and keep the lips rounded.",
+            "Keep the tongue back and open the jaw wide."
           ],
-          "ex": "Üzüm aldım.",
-          "exEn": "I bought grapes.",
+          "ex": "Üç kişi geldi.",
+          "exEn": "Three people came.",
           "mode": "recognition",
-          "ask": "Which vowel occurs twice? üzüm"
+          "ask": "Which change takes you from the first high vowel to the second? ü — i"
         }
       ]
     },
@@ -8990,17 +8990,17 @@
         },
         {
           "id": "dotless-i.p2",
-          "fr": "ip",
-          "en": "İP",
+          "fr": "kır — kir",
+          "en": "Move the tongue forward and keep the lips unrounded.",
           "options": [
-            "IP",
-            "İB",
-            "IB"
+            "Round the lips and lower the tongue.",
+            "Move the tongue farther back and round the lips.",
+            "Change the initial consonant."
           ],
-          "ex": "İp kısa.",
-          "exEn": "The rope is short.",
+          "ex": "Masada kir var.",
+          "exEn": "There is dirt on the table.",
           "mode": "recognition",
-          "ask": "Choose the all-capital spelling. ip"
+          "ask": "Compare the vowels from left to right. How does articulation change? kır — kir"
         },
         {
           "id": "dotless-i.p3",
@@ -9174,31 +9174,31 @@
         },
         {
           "id": "front-rounded-vowels.p2",
-          "fr": "gül",
-          "en": "rose",
+          "fr": "kül — kul",
+          "en": "Move the tongue farther back and keep the lips rounded.",
           "options": [
-            "lake",
-            "goal",
-            "milk"
+            "Unround the lips.",
+            "Move the tongue farther forward.",
+            "Change the final consonant."
           ],
-          "ex": "Bu gül kırmızı.",
-          "exEn": "This rose is red.",
+          "ex": "Kül soğudu.",
+          "exEn": "The ash cooled.",
           "mode": "recognition",
-          "ask": "Which noun is written here? gül"
+          "ask": "How do you move from the first vowel to the second? kül — kul"
         },
         {
           "id": "front-rounded-vowels.p3",
-          "fr": "süt",
-          "en": "ü",
+          "fr": "göl — gül",
+          "en": "The tongue is higher in gül.",
           "options": [
-            "ö",
-            "u",
-            "o"
+            "The lips become unrounded in gül.",
+            "The tongue is farther back in gül.",
+            "Only the initial consonant changes."
           ],
-          "ex": "Süt içtim.",
-          "exEn": "I drank milk.",
+          "ex": "Gül güzel kokuyor.",
+          "exEn": "The rose smells lovely.",
           "mode": "recognition",
-          "ask": "Which rounded vowel is in this word? süt"
+          "ask": "The lips stay rounded and the tongue stays forward. What changes? göl — gül"
         }
       ]
     },
@@ -11039,6 +11039,926 @@
           "exEn": "What is the date of birth?",
           "mode": "recognition",
           "ask": "Which information does the label request? Doğum tarihi"
+        }
+      ]
+    },
+    {
+      "id": "relaying-simple-information",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "When passing on a notice, keep the original time, number, price or place. Use simple phrases such as bilet on lira or ders saat ikide. Say what the number or place refers to.",
+        "examples": [
+          {
+            "fr": "Tren saat ikide.",
+            "en": "The train is at two.",
+            "note": "Saat identifies a time."
+          },
+          {
+            "fr": "Bilet on lira.",
+            "en": "The ticket is ten lira.",
+            "note": "Lira identifies the price."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Toplantı ikinci katta.",
+            "en": "The meeting is on the second floor.",
+            "note": "Kat identifies the floor."
+          }
+        ],
+        "commonMistake": "Check whether a number is a time, price or room. Oda beş is room five, while saat beş is five o'clock."
+      },
+      "items": [
+        {
+          "id": "relaying-simple-information.1",
+          "fr": "Tren saat ikide.",
+          "en": "The train is at two.",
+          "ex": "Tren saat ikide.",
+          "exEn": "The train is at two.",
+          "blank": "saat ikide",
+          "note": "Saat identifies a time.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.2",
+          "fr": "Bilet on lira.",
+          "en": "The ticket is ten lira.",
+          "ex": "Bilet on lira.",
+          "exEn": "The ticket is ten lira.",
+          "blank": "on lira",
+          "note": "Lira identifies the price.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.3",
+          "fr": "Toplantı ikinci katta.",
+          "en": "The meeting is on the second floor.",
+          "ex": "Toplantı ikinci katta.",
+          "exEn": "The meeting is on the second floor.",
+          "blank": "ikinci katta",
+          "note": "Kat identifies the floor.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.4",
+          "fr": "Kapı numarası altı.",
+          "en": "The door number is six.",
+          "ex": "Kapı numarası altı.",
+          "exEn": "The door number is six.",
+          "blank": "altı",
+          "note": "Kapı numarası identifies the number.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.5",
+          "fr": "Ders yarın.",
+          "en": "The class is tomorrow.",
+          "ex": "Ders yarın.",
+          "exEn": "The class is tomorrow.",
+          "blank": "yarın",
+          "note": "Yarın gives the date relative to today.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.6",
+          "fr": "Doktorun adı Ece.",
+          "en": "The doctor's name is Ece.",
+          "ex": "Doktorun adı Ece.",
+          "exEn": "The doctor's name is Ece.",
+          "blank": "Ece",
+          "note": "Adı introduces the name.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.7",
+          "fr": "Oda üç boş.",
+          "en": "Room three is available.",
+          "ex": "Oda üç boş.",
+          "exEn": "Room three is available.",
+          "blank": "Oda üç",
+          "note": "Oda labels the room number.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.8",
+          "fr": "Otobüs sekizde kalkıyor.",
+          "en": "The bus leaves at eight.",
+          "ex": "Otobüs sekizde kalkıyor.",
+          "exEn": "The bus leaves at eight.",
+          "blank": "sekizde",
+          "note": "The time ending marks when.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.9",
+          "fr": "Kafe parkın yanında.",
+          "en": "The café is next to the park.",
+          "ex": "Kafe parkın yanında.",
+          "exEn": "The café is next to the park.",
+          "blank": "parkın yanında",
+          "note": "The place relation locates the café.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "relaying-simple-information.10",
+          "fr": "Giriş ücretsiz.",
+          "en": "Admission is free.",
+          "ex": "Giriş ücretsiz.",
+          "exEn": "Admission is free.",
+          "blank": "Giriş ücretsiz",
+          "note": "Ücretsiz says there is no fee.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-simple-information.p1",
+          "fr": "Toplantı: saat 14.00.",
+          "en": "The meeting is at two in the afternoon.",
+          "options": [
+            "The meeting costs fourteen lira.",
+            "The meeting is in room two.",
+            "There are fourteen people."
+          ],
+          "ex": "Toplantı saat ikide.",
+          "exEn": "The meeting is at two.",
+          "mode": "recognition",
+          "ask": "What information should you pass on? Toplantı: saat 14.00."
+        },
+        {
+          "id": "relaying-simple-information.p2",
+          "fr": "Bilet: 20 TL.",
+          "en": "The ticket costs twenty lira.",
+          "options": [
+            "The train leaves at twenty past.",
+            "You need two tickets.",
+            "The ticket is free."
+          ],
+          "ex": "Bilet yirmi lira.",
+          "exEn": "The ticket costs twenty lira.",
+          "mode": "recognition",
+          "ask": "Which message matches the sign? Bilet: 20 TL."
+        },
+        {
+          "id": "relaying-simple-information.p3",
+          "fr": "Yer: kütüphane.",
+          "en": "It takes place at the library.",
+          "options": [
+            "It takes place tomorrow.",
+            "It costs ten lira.",
+            "The library is closed."
+          ],
+          "ex": "Toplantı kütüphanede.",
+          "exEn": "The meeting is at the library.",
+          "mode": "recognition",
+          "ask": "Which place does the notice give? Yer: kütüphane."
+        }
+      ]
+    },
+    {
+      "id": "greetings-politeness",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "Match the expression to what is happening. Greet someone with merhaba, wish someone eating afiyet olsun, and answer hoş geldiniz with hoş bulduk. Affedersiniz gets someone's attention politely.",
+        "examples": [
+          {
+            "fr": "Günaydın, nasılsınız?",
+            "en": "Good morning, how are you?",
+            "note": "Günaydın is a morning greeting."
+          },
+          {
+            "fr": "Hoş geldiniz, buyurun.",
+            "en": "Welcome, please come in.",
+            "note": "The host welcomes someone."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hoş bulduk, teşekkürler.",
+            "en": "Thank you for the welcome.",
+            "note": "The arriving guest replies."
+          }
+        ],
+        "commonMistake": "Learn both parts of a routine. The host says hoş geldiniz, while the arriving guest responds hoş bulduk."
+      },
+      "items": [
+        {
+          "id": "greetings-politeness.1",
+          "fr": "Günaydın, nasılsınız?",
+          "en": "Good morning, how are you?",
+          "ex": "Günaydın, nasılsınız?",
+          "exEn": "Good morning, how are you?",
+          "blank": "Günaydın",
+          "note": "Günaydın is a morning greeting.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.2",
+          "fr": "Hoş geldiniz, buyurun.",
+          "en": "Welcome, please come in.",
+          "ex": "Hoş geldiniz, buyurun.",
+          "exEn": "Welcome, please come in.",
+          "blank": "Hoş geldiniz",
+          "note": "The host welcomes someone.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.3",
+          "fr": "Hoş bulduk, teşekkürler.",
+          "en": "Thank you for the welcome.",
+          "ex": "Hoş bulduk, teşekkürler.",
+          "exEn": "Thank you for the welcome.",
+          "blank": "Hoş bulduk",
+          "note": "The arriving guest replies.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.4",
+          "fr": "Afiyet olsun, anne.",
+          "en": "Enjoy your meal, Mom.",
+          "ex": "Afiyet olsun, anne.",
+          "exEn": "Enjoy your meal, Mom.",
+          "blank": "Afiyet olsun",
+          "note": "Use this around a meal.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.5",
+          "fr": "Kolay gelsin, usta.",
+          "en": "I hope the work goes smoothly.",
+          "ex": "Kolay gelsin, usta.",
+          "exEn": "I hope the work goes smoothly.",
+          "blank": "Kolay gelsin",
+          "note": "This wishes someone well at work.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.6",
+          "fr": "Teşekkür ederim, çok naziksiniz.",
+          "en": "Thank you, you are very kind.",
+          "ex": "Teşekkür ederim, çok naziksiniz.",
+          "exEn": "Thank you, you are very kind.",
+          "blank": "Teşekkür ederim",
+          "note": "Teşekkür ederim suits a polite exchange.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.7",
+          "fr": "Rica ederim, ne demek.",
+          "en": "You're welcome, it was nothing.",
+          "ex": "Rica ederim, ne demek.",
+          "exEn": "You're welcome, it was nothing.",
+          "blank": "Rica ederim",
+          "note": "A reply to thanks.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.8",
+          "fr": "Affedersiniz, durak nerede?",
+          "en": "Excuse me, where is the stop?",
+          "ex": "Affedersiniz, durak nerede?",
+          "exEn": "Excuse me, where is the stop?",
+          "blank": "Affedersiniz",
+          "note": "A polite way to get attention.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.9",
+          "fr": "Selam, nasılsın?",
+          "en": "Hi, how are you?",
+          "ex": "Selam, nasılsın?",
+          "exEn": "Hi, how are you?",
+          "blank": "Selam",
+          "note": "Selam suits a familiar exchange.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "greetings-politeness.10",
+          "fr": "Efendim, sizi dinliyorum.",
+          "en": "Yes, I am listening.",
+          "ex": "Efendim, sizi dinliyorum.",
+          "exEn": "Yes, I am listening.",
+          "blank": "Efendim",
+          "note": "Efendim can answer when you are called.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "greetings-politeness.p1",
+          "fr": "Ev sahibi: Hoş geldiniz! Misafir: ___!",
+          "en": "Hoş bulduk",
+          "options": [
+            "Geçmiş olsun",
+            "İyi geceler",
+            "Günaydın"
+          ],
+          "ex": "Hoş bulduk, çok teşekkürler.",
+          "exEn": "Thank you very much for the welcome.",
+          "mode": "recognition",
+          "ask": "Choose the conventional guest response. Ev sahibi: Hoş geldiniz! Misafir: ___!"
+        },
+        {
+          "id": "greetings-politeness.p2",
+          "fr": "Biri yemek yiyor.",
+          "en": "Afiyet olsun.",
+          "options": [
+            "Hoş bulduk.",
+            "Geçmiş olsun.",
+            "İyi uykular."
+          ],
+          "ex": "Afiyet olsun!",
+          "exEn": "Enjoy your meal!",
+          "mode": "recognition",
+          "ask": "What do you wish someone who is eating? Biri yemek yiyor."
+        },
+        {
+          "id": "greetings-politeness.p3",
+          "fr": "Teşekkür ederim.",
+          "en": "Rica ederim.",
+          "options": [
+            "Hoş bulduk.",
+            "İyi yolculuklar.",
+            "Afiyet olsun."
+          ],
+          "ex": "Rica ederim.",
+          "exEn": "You're welcome.",
+          "mode": "recognition",
+          "ask": "Choose the conventional reply. Teşekkür ederim."
+        }
+      ]
+    },
+    {
+      "id": "sen-vs-siz",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "Use sen with a familiar person and siz with several people or for polite singular address. Match the verb or question ending to the choice. Nasılsın and nasılsınız address different relationships.",
+        "examples": [
+          {
+            "fr": "Nasılsın, Ece?",
+            "en": "How are you, Ece?",
+            "note": "The -sın ending is familiar."
+          },
+          {
+            "fr": "Nasılsınız, Ayşe Hanım?",
+            "en": "How are you, Ms. Ayşe?",
+            "note": "The ending is polite."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Çocuklar, hazır mısınız?",
+            "en": "Children, are you ready?",
+            "note": "Plural siz applies to a group as well."
+          }
+        ],
+        "commonMistake": "When meeting an unfamiliar adult, siz is a useful starting point. Do not mix sen with the siz verb ending in one question."
+      },
+      "items": [
+        {
+          "id": "sen-vs-siz.1",
+          "fr": "Nasılsın, Ece?",
+          "en": "How are you, Ece?",
+          "ex": "Nasılsın, Ece?",
+          "exEn": "How are you, Ece?",
+          "blank": "Nasılsın",
+          "note": "The -sın ending is familiar.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.2",
+          "fr": "Nasılsınız, Ayşe Hanım?",
+          "en": "How are you, Ms. Ayşe?",
+          "ex": "Nasılsınız, Ayşe Hanım?",
+          "exEn": "How are you, Ms. Ayşe?",
+          "blank": "Nasılsınız",
+          "note": "The ending is polite.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.3",
+          "fr": "Çocuklar, hazır mısınız?",
+          "en": "Children, are you ready?",
+          "ex": "Çocuklar, hazır mısınız?",
+          "exEn": "Children, are you ready?",
+          "blank": "hazır mısınız",
+          "note": "Plural siz applies to a group as well.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.4",
+          "fr": "Sen ne düşünüyorsun?",
+          "en": "What do you think, speaking to a friend?",
+          "ex": "Sen ne düşünüyorsun?",
+          "exEn": "What do you think, speaking to a friend?",
+          "blank": "Sen",
+          "note": "Sen matches -sun.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.5",
+          "fr": "Siz ne düşünüyorsunuz?",
+          "en": "What do you think, speaking politely?",
+          "ex": "Siz ne düşünüyorsunuz?",
+          "exEn": "What do you think, speaking politely?",
+          "blank": "Siz",
+          "note": "Siz matches -sunuz.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.6",
+          "fr": "Buraya gelir misin, Can?",
+          "en": "Would you come here, Can?",
+          "ex": "Buraya gelir misin, Can?",
+          "exEn": "Would you come here, Can?",
+          "blank": "gelir misin",
+          "note": "The ending addresses one familiar person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.7",
+          "fr": "Buraya gelir misiniz, efendim?",
+          "en": "Would you come here, please?",
+          "ex": "Buraya gelir misiniz, efendim?",
+          "exEn": "Would you come here, please?",
+          "blank": "gelir misiniz",
+          "note": "The question is polite.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.8",
+          "fr": "Adın ne, Deniz?",
+          "en": "What's your name, Deniz?",
+          "ex": "Adın ne, Deniz?",
+          "exEn": "What's your name, Deniz?",
+          "blank": "Adın",
+          "note": "Adın has the familiar ending.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.9",
+          "fr": "Adınız ne, efendim?",
+          "en": "What is your name, politely?",
+          "ex": "Adınız ne, efendim?",
+          "exEn": "What is your name, politely?",
+          "blank": "Adınız",
+          "note": "Adınız is appropriate for a new adult contact.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "sen-vs-siz.10",
+          "fr": "Yemek ister misiniz, arkadaşlar?",
+          "en": "Would you like food, everyone?",
+          "ex": "Yemek ister misiniz, arkadaşlar?",
+          "exEn": "Would you like food, everyone?",
+          "blank": "misiniz",
+          "note": "The plural ending addresses the group.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "sen-vs-siz.p1",
+          "fr": "Yeni bir öğretmene: ___?",
+          "en": "Nasılsınız",
+          "options": [
+            "Nasılsın",
+            "Nasıldım",
+            "Nasıldık"
+          ],
+          "ex": "Nasılsınız, hocam?",
+          "exEn": "How are you, teacher?",
+          "mode": "recognition",
+          "ask": "Choose the polite greeting for a new teacher. Yeni bir öğretmene: ___?"
+        },
+        {
+          "id": "sen-vs-siz.p2",
+          "fr": "Bir yakın arkadaşa: Sen ___?",
+          "en": "hazır mısın",
+          "options": [
+            "hazır mısınız",
+            "hazır mıyım",
+            "hazır mıyız"
+          ],
+          "ex": "Sen hazır mısın?",
+          "exEn": "Are you ready?",
+          "mode": "recognition",
+          "ask": "Choose the form matching familiar sen. Bir yakın arkadaşa: Sen ___?"
+        },
+        {
+          "id": "sen-vs-siz.p3",
+          "fr": "İki misafire: Siz nerede ___?",
+          "en": "oturuyorsunuz",
+          "options": [
+            "oturuyorsun",
+            "oturuyorum",
+            "oturuyor"
+          ],
+          "ex": "Siz nerede oturuyorsunuz?",
+          "exEn": "Where do you live?",
+          "mode": "recognition",
+          "ask": "Choose the form matching siz. İki misafire: Siz nerede ___?"
+        }
+      ]
+    },
+    {
+      "id": "hanim-bey-titles",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "In polite address, put Hanım or Bey after a person's given name. The order is Ayşe Hanım and Can Bey. These titles are also useful when referring to someone respectfully.",
+        "examples": [
+          {
+            "fr": "Ayşe Hanım burada mı?",
+            "en": "Is Ms. Ayşe here?",
+            "note": "Hanım follows the given name."
+          },
+          {
+            "fr": "Can Bey geliyor.",
+            "en": "Mr. Can is coming.",
+            "note": "Bey follows Can."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Teşekkürler, Elif Hanım.",
+            "en": "Thank you, Ms. Elif.",
+            "note": "The title stays after the name in direct address."
+          }
+        ],
+        "commonMistake": "Do not transfer the ordinary English title-before-name order. Use the person's given name first in this Turkish pattern."
+      },
+      "items": [
+        {
+          "id": "hanim-bey-titles.1",
+          "fr": "Ayşe Hanım burada mı?",
+          "en": "Is Ms. Ayşe here?",
+          "ex": "Ayşe Hanım burada mı?",
+          "exEn": "Is Ms. Ayşe here?",
+          "blank": "Ayşe Hanım",
+          "note": "Hanım follows the given name.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.2",
+          "fr": "Can Bey geliyor.",
+          "en": "Mr. Can is coming.",
+          "ex": "Can Bey geliyor.",
+          "exEn": "Mr. Can is coming.",
+          "blank": "Can Bey",
+          "note": "Bey follows Can.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.3",
+          "fr": "Teşekkürler, Elif Hanım.",
+          "en": "Thank you, Ms. Elif.",
+          "ex": "Teşekkürler, Elif Hanım.",
+          "exEn": "Thank you, Ms. Elif.",
+          "blank": "Elif Hanım",
+          "note": "The title stays after the name in direct address.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.4",
+          "fr": "Ahmet Bey müsait mi?",
+          "en": "Is Mr. Ahmet available?",
+          "ex": "Ahmet Bey müsait mi?",
+          "exEn": "Is Mr. Ahmet available?",
+          "blank": "Ahmet Bey",
+          "note": "The phrase politely refers to him.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.5",
+          "fr": "Buyurun, Zeynep Hanım.",
+          "en": "Please, go ahead, Ms. Zeynep.",
+          "ex": "Buyurun, Zeynep Hanım.",
+          "exEn": "Please, go ahead, Ms. Zeynep.",
+          "blank": "Zeynep Hanım",
+          "note": "This is a polite invitation to speak or act.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.6",
+          "fr": "Mehmet Bey sizi aradı.",
+          "en": "Mr. Mehmet called you.",
+          "ex": "Mehmet Bey sizi aradı.",
+          "exEn": "Mr. Mehmet called you.",
+          "blank": "Mehmet Bey",
+          "note": "The title follows Mehmet.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.7",
+          "fr": "Günaydın, Selin Hanım.",
+          "en": "Good morning, Ms. Selin.",
+          "ex": "Günaydın, Selin Hanım.",
+          "exEn": "Good morning, Ms. Selin.",
+          "blank": "Selin Hanım",
+          "note": "A respectful greeting.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.8",
+          "fr": "Hasan Bey dışarıda.",
+          "en": "Mr. Hasan is outside.",
+          "ex": "Hasan Bey dışarıda.",
+          "exEn": "Mr. Hasan is outside.",
+          "blank": "Hasan Bey",
+          "note": "A respectful reference.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.9",
+          "fr": "Nasılsınız, Derya Hanım?",
+          "en": "How are you, Ms. Derya?",
+          "ex": "Nasılsınız, Derya Hanım?",
+          "exEn": "How are you, Ms. Derya?",
+          "blank": "Derya Hanım",
+          "note": "The polite ending fits the title.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "hanim-bey-titles.10",
+          "fr": "İyi akşamlar, Murat Bey.",
+          "en": "Good evening, Mr. Murat.",
+          "ex": "İyi akşamlar, Murat Bey.",
+          "exEn": "Good evening, Mr. Murat.",
+          "blank": "Murat Bey",
+          "note": "The title follows the given name.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "hanim-bey-titles.p1",
+          "fr": "___, hoş geldiniz. (Ayşe)",
+          "en": "Ayşe Hanım",
+          "options": [
+            "Hanım Ayşe",
+            "Ayşe Bey",
+            "Bey Ayşe"
+          ],
+          "ex": "Ayşe Hanım, hoş geldiniz.",
+          "exEn": "Welcome, Ms. Ayşe.",
+          "mode": "recognition",
+          "ask": "Choose the usual respectful address with Hanım. ___, hoş geldiniz. (Ayşe)"
+        },
+        {
+          "id": "hanim-bey-titles.p2",
+          "fr": "___ sizi bekliyor. (Ali)",
+          "en": "Ali Bey",
+          "options": [
+            "Bey Ali",
+            "Ali Beyler",
+            "Ali'nin Bey"
+          ],
+          "ex": "Ali Bey sizi bekliyor.",
+          "exEn": "Mr. Ali is waiting for you.",
+          "mode": "recognition",
+          "ask": "Choose the usual address with Bey. ___ sizi bekliyor. (Ali)"
+        },
+        {
+          "id": "hanim-bey-titles.p3",
+          "fr": "Ece Hanım ile konuştum.",
+          "en": "I spoke with Ms. Ece.",
+          "options": [
+            "I spoke with Mr. Ece.",
+            "I have not met Ece.",
+            "Ece called me."
+          ],
+          "ex": "Ece Hanım ile konuştum.",
+          "exEn": "I spoke with Ms. Ece.",
+          "mode": "recognition",
+          "ask": "How is the person referred to? Ece Hanım ile konuştum."
+        }
+      ]
+    },
+    {
+      "id": "typing-turkish-letters",
+      "level": "A1",
+      "category": "pronunciation",
+      "teaching": {
+        "rule": "Use the Turkish keyboard letters ç, ğ, ı, ö, ş and ü, and distinguish capital İ from I. If the active keyboard lacks a key, switch to a Turkish layout or use its alternate-character menu where available.",
+        "examples": [
+          {
+            "fr": "İzmir çok güzel.",
+            "en": "İzmir is very beautiful.",
+            "note": "The city starts with dotted capital İ."
+          },
+          {
+            "fr": "Isparta nerede?",
+            "en": "Where is Isparta?",
+            "note": "Isparta starts with dotless capital I."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Çanta ağır mı?",
+            "en": "Is the bag heavy?",
+            "note": "Start çanta with Ç."
+          }
+        ],
+        "commonMistake": "A keyboard that automatically changes i to the English capital I will miss the Turkish dotted capital. Check names such as İzmir before submitting."
+      },
+      "items": [
+        {
+          "id": "typing-turkish-letters.1",
+          "fr": "İzmir çok güzel.",
+          "en": "İzmir is very beautiful.",
+          "ex": "İzmir çok güzel.",
+          "exEn": "İzmir is very beautiful.",
+          "blank": "İzmir",
+          "note": "The city starts with dotted capital İ.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.2",
+          "fr": "Isparta nerede?",
+          "en": "Where is Isparta?",
+          "ex": "Isparta nerede?",
+          "exEn": "Where is Isparta?",
+          "blank": "Isparta",
+          "note": "Isparta starts with dotless capital I.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.3",
+          "fr": "Çanta ağır mı?",
+          "en": "Is the bag heavy?",
+          "ex": "Çanta ağır mı?",
+          "exEn": "Is the bag heavy?",
+          "blank": "Çanta",
+          "note": "Start çanta with Ç.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.4",
+          "fr": "Şimdi çıkıyorum.",
+          "en": "I am leaving now.",
+          "ex": "Şimdi çıkıyorum.",
+          "exEn": "I am leaving now.",
+          "blank": "Şimdi",
+          "note": "Ş is a single letter.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.5",
+          "fr": "Ödev hazır.",
+          "en": "The homework is ready.",
+          "ex": "Ödev hazır.",
+          "exEn": "The homework is ready.",
+          "blank": "Ödev",
+          "note": "Use dotted Ö.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.6",
+          "fr": "Ülke büyük.",
+          "en": "The country is large.",
+          "ex": "Ülke büyük.",
+          "exEn": "The country is large.",
+          "blank": "Ülke",
+          "note": "Use Ü with two dots.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.7",
+          "fr": "Yağmur başladı.",
+          "en": "The rain has started.",
+          "ex": "Yağmur başladı.",
+          "exEn": "The rain has started.",
+          "blank": "Yağmur",
+          "note": "Write ğ inside yağmur.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.8",
+          "fr": "Kırmızı çanta kayıp.",
+          "en": "The red bag is missing.",
+          "ex": "Kırmızı çanta kayıp.",
+          "exEn": "The red bag is missing.",
+          "blank": "Kırmızı",
+          "note": "Both ı vowels are dotless.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.9",
+          "fr": "İsimler burada.",
+          "en": "The names are here.",
+          "ex": "İsimler burada.",
+          "exEn": "The names are here.",
+          "blank": "İsimler",
+          "note": "The initial capital retains the dot.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "typing-turkish-letters.10",
+          "fr": "Görüşürüz, Ece.",
+          "en": "See you, Ece.",
+          "ex": "Görüşürüz, Ece.",
+          "exEn": "See you, Ece.",
+          "blank": "Görüşürüz",
+          "note": "The familiar farewell contains ö, ş and ü.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "typing-turkish-letters.p1",
+          "fr": "izmir →",
+          "en": "İzmir",
+          "options": [
+            "Izmir",
+            "İzmır",
+            "İsmir"
+          ],
+          "ex": "İzmir'e gidiyorum.",
+          "exEn": "I am going to İzmir.",
+          "mode": "recognition",
+          "ask": "Choose the standard capitalized name. izmir →"
+        },
+        {
+          "id": "typing-turkish-letters.p2",
+          "fr": "ışık →",
+          "en": "Işık",
+          "options": [
+            "İşık",
+            "Işik",
+            "Isik"
+          ],
+          "ex": "Işık kapalı.",
+          "exEn": "The light is off.",
+          "mode": "recognition",
+          "ask": "Capitalize the word without changing its vowels. ışık →"
+        },
+        {
+          "id": "typing-turkish-letters.p3",
+          "fr": "görüşürüz",
+          "en": "See you.",
+          "options": [
+            "Good morning.",
+            "Thank you.",
+            "Enjoy your meal."
+          ],
+          "ex": "Yarın görüşürüz.",
+          "exEn": "See you tomorrow.",
+          "mode": "recognition",
+          "ask": "Which farewell is written with the Turkish letters ö, ş and ü? görüşürüz"
         }
       ]
     }

@@ -38,7 +38,9 @@ def read_map(path, language):
             key, _, category, level, _, _, description = parts
             if key in concepts or level not in (*LEVELS, 'B1', 'B2', 'C1', 'C2'):
                 raise ValueError(f'{path}: duplicate concept or invalid level: {key}')
-            recognition = bool(re.search(r'\brecognition[ -]only\b', description, re.I))
+            # A standalone marker scopes the rule to the entire concept.
+            # Some descriptions mark only a particular construction as receptive.
+            recognition = bool(re.search(r'(?:^|[.;])\s*recognition[ -]only[.!]?\s*$', description, re.I))
             concepts[key] = Concept(category, level, recognition)
     if not all(any(c.level == level for c in concepts.values()) for level in LEVELS):
         raise ValueError(f'{path}: missing A1 or A2 machine-readable concepts')

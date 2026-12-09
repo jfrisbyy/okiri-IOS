@@ -30,6 +30,19 @@ class Tests(unittest.TestCase):
                 taxonomy = V['read_map'](path, code)
                 self.assertEqual({c.level for c in taxonomy.values()}, {'A1','A2','B1','B2','C1','C2'})
 
+    def test_whole_concept_and_subform_recognition_markers(self):
+        def mapped(code):
+            return V['read_map'](ROOT / 'content/foundation/_maps' / f'{code}.md', code)
+
+        indonesian = mapped('id')
+        self.assertFalse(indonesian['zero-copula'].recognition)
+        self.assertFalse(indonesian['yes-no-questions'].recognition)
+        self.assertTrue(mapped('es')['vosotros-recognition'].recognition)
+        self.assertTrue(mapped('de')['dach-variety-recognition'].recognition)
+        self.assertTrue(mapped('it')['s-and-z-voicing'].recognition)
+        self.assertTrue(mapped('nl')['flemish-everyday-recognition'].recognition)
+        self.assertTrue(mapped('pt-BR')['tu-regional-variety'].recognition)
+
     def test_batch_and_coverage(self):
         pack = fixture()
         self.assertEqual(V['validate'](pack,'es',TAX,'A1',True), [])

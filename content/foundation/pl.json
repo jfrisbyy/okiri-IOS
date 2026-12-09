@@ -235,23 +235,23 @@
         },
         {
           "id": "no-articles.3",
-          "fr": "Kupuję chleb.",
-          "en": "I am buying bread.",
-          "ex": "Kupuję chleb.",
-          "exEn": "I am buying bread.",
+          "fr": "Kupuję ser.",
+          "en": "I am buying cheese.",
+          "ex": "Kupuję ser.",
+          "exEn": "I am buying cheese.",
           "note": "The noun can stand directly after the verb.",
-          "blank": "chleb",
+          "blank": "ser",
           "alts": [],
           "testable": true
         },
         {
           "id": "no-articles.4",
-          "fr": "Chleb jest świeży.",
-          "en": "The bread is fresh.",
-          "ex": "Chleb jest świeży.",
-          "exEn": "The bread is fresh.",
-          "note": "The bread already under discussion needs no article.",
-          "blank": "Chleb",
+          "fr": "Ser jest dobry.",
+          "en": "The cheese is good.",
+          "ex": "Ser jest dobry.",
+          "exEn": "The cheese is good.",
+          "note": "The cheese already under discussion needs no article.",
+          "blank": "Ser",
           "alts": [],
           "testable": true
         },
@@ -663,11 +663,11 @@
         },
         {
           "id": "byc-present.9",
-          "fr": "W domu nie ma chleba.",
-          "en": "There is no bread at home.",
-          "ex": "W domu nie ma chleba.",
-          "exEn": "There is no bread at home.",
-          "note": "Nie ma expresses the absence of bread.",
+          "fr": "W domu nie ma sera.",
+          "en": "There is no cheese at home.",
+          "ex": "W domu nie ma sera.",
+          "exEn": "There is no cheese at home.",
+          "note": "Nie ma expresses the absence of cheese.",
           "blank": "nie ma",
           "alts": [],
           "testable": true
@@ -5212,16 +5212,16 @@
       "probes": [
         {
           "id": "everyday-vocab.p1",
-          "ask": "Which everyday thing opens a locked door?",
-          "fr": "drzwi",
-          "en": "klucz",
+          "ask": "Read the message: „Nie mogę otworzyć drzwi. Gdzie jest mój klucz?” What is the speaker looking for?",
+          "fr": "Nie mogę otworzyć drzwi. Gdzie jest mój klucz?",
+          "en": "a key",
           "options": [
-            "torba",
-            "krzesło",
-            "telefon"
+            "a phone",
+            "a bag",
+            "a wallet"
           ],
-          "ex": "Mam klucz do drzwi.",
-          "exEn": "I have a key to the door."
+          "ex": "Bez klucza nie otworzę drzwi.",
+          "exEn": "Without a key I will not open the door."
         },
         {
           "id": "everyday-vocab.p2",
@@ -5495,10 +5495,10 @@
         },
         {
           "id": "family-vocab.4",
-          "fr": "Moja siostra lubi kino.",
-          "en": "My sister likes the cinema.",
-          "ex": "Moja siostra lubi kino.",
-          "exEn": "My sister likes the cinema.",
+          "fr": "Moja siostra lubi psy.",
+          "en": "My sister likes dogs.",
+          "ex": "Moja siostra lubi psy.",
+          "exEn": "My sister likes dogs.",
           "note": "Siostra names a female sibling.",
           "blank": "siostra",
           "alts": [],
@@ -6060,11 +6060,11 @@
         },
         {
           "id": "colors-vocab.6",
-          "fr": "Ten kubek jest niebieski.",
-          "en": "This mug is blue.",
-          "ex": "Ten kubek jest niebieski.",
-          "exEn": "This mug is blue.",
-          "note": "Kubek takes the masculine form.",
+          "fr": "Ten dom jest niebieski.",
+          "en": "This house is blue.",
+          "ex": "Ten dom jest niebieski.",
+          "exEn": "This house is blue.",
+          "note": "Dom takes the masculine form.",
           "blank": "niebieski",
           "alts": [],
           "testable": true
@@ -6143,16 +6143,16 @@
         },
         {
           "id": "colors-vocab.p3",
-          "ask": "Choose “white” for the neuter noun tło (background). ___ tło",
-          "fr": "___ tło",
+          "ask": "Choose the form of “white” for the neuter noun auto (car). ___ auto",
+          "fr": "___ auto",
           "en": "białe",
           "options": [
             "biały",
             "biała",
             "białą"
           ],
-          "ex": "Tło jest białe.",
-          "exEn": "The background is white."
+          "ex": "Moje auto jest białe.",
+          "exEn": "My car is white."
         }
       ]
     },
@@ -6581,10 +6581,10 @@
         },
         {
           "id": "weather-vocab.4",
-          "fr": "Jest ciepło jak na grudzień.",
-          "en": "It is warm for December.",
-          "ex": "Jest ciepło jak na grudzień.",
-          "exEn": "It is warm for December.",
+          "fr": "Dziś jest ciepło i sucho.",
+          "en": "It is warm and dry today.",
+          "ex": "Dziś jest ciepło i sucho.",
+          "exEn": "It is warm and dry today.",
           "note": "Ciepło means warm.",
           "blank": "ciepło",
           "alts": [],
@@ -8087,10 +8087,10 @@
         },
         {
           "id": "sibilant-series.9",
-          "fr": "Daj mi żółty kubek.",
-          "en": "Give me the yellow mug.",
-          "ex": "Daj mi żółty kubek.",
-          "exEn": "Give me the yellow mug.",
+          "fr": "Daj mi żółty ser.",
+          "en": "Give me the yellow cheese.",
+          "ex": "Daj mi żółty ser.",
+          "exEn": "Give me the yellow cheese.",
           "note": "Ż begins the voiced counterpart of the sz series.",
           "blank": "żółty",
           "alts": [],
@@ -8534,8 +8534,8 @@
             "note": "Before k, the nasal element anticipates the back of the mouth."
           },
           {
-            "fr": "Na stole leży ząb z plastiku.",
-            "en": "There is a plastic tooth on the table.",
+            "fr": "To mój ząb.",
+            "en": "That is my tooth.",
             "note": "Before b the nasal component is made with the lips."
           }
         ],
@@ -8562,10 +8562,10 @@
         },
         {
           "id": "nasal-vowels.2",
-          "fr": "Na stole leży ząb z plastiku.",
-          "en": "There is a plastic tooth on the table.",
-          "ex": "Na stole leży ząb z plastiku.",
-          "exEn": "There is a plastic tooth on the table.",
+          "fr": "To mój ząb.",
+          "en": "That is my tooth.",
+          "ex": "To mój ząb.",
+          "exEn": "That is my tooth.",
           "note": "Before b the nasal component is made with the lips.",
           "blank": "ząb",
           "alts": [],
@@ -9413,13 +9413,13 @@
         },
         {
           "id": "question-intonation.p2",
-          "ask": "Which can naturally have a neutral falling ending although it is a question?",
+          "ask": "Which question asks for a specific detail and commonly has a falling ending in a neutral reading?",
           "fr": "melody",
           "en": "Gdzie mieszkasz?",
           "options": [
-            "Mieszkasz tutaj? (neutral yes/no rise)",
-            "Masz czas? (neutral yes/no rise)",
-            "To kot? (neutral yes/no rise)"
+            "Mieszkasz tutaj?",
+            "Masz czas?",
+            "To kot?"
           ],
           "ex": "Gdzie mieszkasz?",
           "exEn": "Where do you live?",
@@ -11241,16 +11241,16 @@
         },
         {
           "id": "aspect-pairs.p3",
-          "ask": "Which pair joins an imperfective and its perfective for taking?",
-          "fr": "brać",
-          "en": "brać / wziąć",
+          "ask": "Which line reports one completed pickup yesterday?",
+          "fr": "brać / wziąć",
+          "en": "Wczoraj wzięłam klucz.",
           "options": [
-            "brać / dawać",
-            "brać / nosić",
-            "brać / nieść"
+            "Codziennie brałam klucz.",
+            "Zwykle brałam klucz.",
+            "Jutro wezmę klucz."
           ],
-          "ex": "Chcę wziąć bilet.",
-          "exEn": "I want to take a ticket."
+          "ex": "Wczoraj wzięłam klucz.",
+          "exEn": "Yesterday I picked up the key."
         }
       ]
     },
@@ -12348,8 +12348,8 @@
         "rule": "Choose personal pronouns by their job in the phrase. Short forms like mi, ci and go normally stay unstressed. Use a longer form for contrast, as in mnie rather than mi, and after prepositions use forms such as niego, niej or nimi.",
         "examples": [
           {
-            "fr": "Daj mi kubek.",
-            "en": "Give me the mug.",
+            "fr": "Daj mi ten list.",
+            "en": "Give me that letter.",
             "note": "Mi is an unstressed dative."
           },
           {
@@ -12370,10 +12370,10 @@
       "items": [
         {
           "id": "pronoun-case-forms.1",
-          "fr": "Daj mi kubek.",
-          "en": "Give me the mug.",
-          "ex": "Daj mi kubek.",
-          "exEn": "Give me the mug.",
+          "fr": "Daj mi ten list.",
+          "en": "Give me that letter.",
+          "ex": "Daj mi ten list.",
+          "exEn": "Give me that letter.",
           "note": "Mi is an unstressed dative.",
           "blank": "mi",
           "alts": [],
@@ -15391,16 +15391,16 @@
         },
         {
           "id": "ordinals-and-dates.p2",
-          "ask": "Choose “both” for two sisters. ___ siostry pracują.",
-          "fr": "___ siostry pracują.",
-          "en": "Obie",
+          "ask": "Give the calendar date “Today is May fifth.” Dziś jest ___ maja.",
+          "fr": "Dziś jest ___ maja.",
+          "en": "piąty",
           "options": [
-            "Oba",
-            "Obaj",
-            "Obu"
+            "piątego",
+            "piątym",
+            "piąta"
           ],
-          "ex": "Obie siostry pracują.",
-          "exEn": "Both sisters work."
+          "ex": "Dziś jest piąty maja.",
+          "exEn": "Today is May fifth."
         },
         {
           "id": "ordinals-and-dates.p3",
@@ -17737,13 +17737,13 @@
       "probes": [
         {
           "id": "stress-exceptions-and-variation.p1",
-          "ask": "In careful czy-TA-liś-my, how far from the end is the stressed syllable?",
+          "ask": "In a careful traditional pronunciation of czy-ta-liś-my, which syllable receives the main stress?",
           "fr": "czytaliśmy",
-          "en": "third from the end",
+          "en": "ta (the second syllable)",
           "options": [
-            "last",
-            "second from the end",
-            "fourth from the end"
+            "czy (the first syllable)",
+            "liś (the third syllable)",
+            "my (the last syllable)"
           ],
           "ex": "Czytaliśmy razem.",
           "exEn": "We read together.",
@@ -18477,13 +18477,13 @@
         },
         {
           "id": "relaying-the-main-point.p2",
-          "ask": "„Kurs jest w czwartek jak zwykle, ale w sali 4 zamiast 2.” What changed?",
+          "ask": "„Kurs jest w czwartek jak zwykle, ale w sali 4 zamiast 2.” Where and when should a classmate go?",
           "fr": "Kurs jest w czwartek jak zwykle, ale w sali 4 zamiast 2.",
-          "en": "the room",
+          "en": "room four on Thursday",
           "options": [
-            "the day",
-            "the teacher",
-            "the price"
+            "room two on Thursday",
+            "room three on Thursday",
+            "room two on Friday"
           ],
           "ex": "Kurs jest teraz w sali numer cztery.",
           "exEn": "The course is now in room four."
@@ -19395,7 +19395,7 @@
         },
         {
           "id": "titles-and-address.p3",
-          "ask": "You already address Anna politely as pani Aniu. Which is the appropriate direct form?",
+          "ask": "You and Anna use her first name together with a polite title at work. Which line fits that relationship?",
           "fr": "address to Anna",
           "en": "Pani Aniu, mam pytanie.",
           "options": [

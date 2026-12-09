@@ -8049,9 +8049,9 @@
           "ex": "Marta arriva stasera?",
           "exEn": "Is Marta arriving tonight?",
           "options": [
-            "an audible question mark",
-            "an obligatory extra verb",
-            "an obligatory change of verb ending"
+            "the length of a particular vowel on its own",
+            "the rhythm of the subject alone",
+            "a fixed stress change in the verb"
           ],
           "mode": "recognition",
           "ask": "What can tell a listener that the same words are a yes/no question in speech?"
@@ -8200,45 +8200,45 @@
       "probes": [
         {
           "id": "r-tap-and-trill.p1",
+          "fr": "È un caro amico.",
+          "en": "briefly taps near the ridge behind the upper teeth",
+          "ex": "È un caro amico.",
+          "exEn": "He is a dear friend.",
+          "options": [
+            "rests against the lower lip",
+            "closes at the back of the throat",
+            "stays still while the lips meet"
+          ],
+          "mode": "recognition",
+          "ask": "In the reference pronunciation of caro, what does the tongue tip usually do for its single r?"
+        },
+        {
+          "id": "r-tap-and-trill.p2",
           "fr": "Scegli la risposta.",
           "en": "carro",
           "ex": "Il carro è fermo.",
           "exEn": "The cart is stationary.",
           "options": [
             "caro",
-            "canto",
-            "campo"
+            "both are equally long",
+            "both r sounds disappear"
           ],
           "mode": "recognition",
-          "ask": "Which word in “caro / carro” names a cart?"
-        },
-        {
-          "id": "r-tap-and-trill.p2",
-          "fr": "Scegli la risposta.",
-          "en": "pera",
-          "ex": "Questa pera è matura.",
-          "exEn": "This pear is ripe.",
-          "options": [
-            "terra",
-            "torre",
-            "ferro"
-          ],
-          "mode": "recognition",
-          "ask": "Which word has a single r between vowels?"
+          "ask": "Compare caro and carro. Which word normally has a longer r sound in the reference pronunciation?"
         },
         {
           "id": "r-tap-and-trill.p3",
-          "fr": "Leggo mare e birra.",
-          "en": "single r versus double rr",
-          "ex": "Leggo mare e birra.",
-          "exEn": "I read mare and birra.",
+          "fr": "Caro e carro hanno significati diversi.",
+          "en": "caro, carro",
+          "ex": "Caro e carro hanno significati diversi.",
+          "exEn": "Caro and carro have different meanings.",
           "options": [
-            "a silent h",
-            "the final vowel only",
-            "an accent on the r"
+            "carro, terra",
+            "caro, pera",
+            "ferro, torre"
           ],
           "mode": "recognition",
-          "ask": "Which written feature distinguishes the r in mare from the r in birra?"
+          "ask": "Which pair gives a learner an intervocalic single r followed by a longer doubled rr to practise?"
         }
       ]
     },
@@ -10252,17 +10252,16 @@
         },
         {
           "id": "imperfetto.p3",
-          "fr": "Quando sono uscita, ___.",
+          "fr": "Describe rain already in progress as you stepped outside: Quando sono uscita, ___.",
           "en": "pioveva",
           "ex": "Quando sono uscita, pioveva.",
-          "exEn": "When I went out, it was raining.",
+          "exEn": "It was already raining when I went out.",
           "options": [
-            "piovere",
-            "piovendo",
+            "ha piovuto",
+            "pioverà",
             "piovevano"
           ],
-          "mode": "recognition",
-          "ask": "For “When I went out, it was raining.” choose the missing Italian: Quando sono uscita, ___."
+          "mode": "recognition"
         }
       ]
     },
@@ -10438,15 +10437,15 @@
           "id": "present-for-future.p3",
           "fr": "Scegli la risposta.",
           "en": "domani",
-          "ex": "Domani porto il cane dal medico.",
-          "exEn": "Tomorrow I'm taking the dog to the doctor.",
+          "ex": "Domani porto il cane dal veterinario.",
+          "exEn": "Tomorrow I'm taking the dog to the vet.",
           "options": [
             "porto",
             "cane",
-            "medico"
+            "veterinario"
           ],
           "mode": "recognition",
-          "ask": "In Domani porto il cane dal medico, which word makes the plan future?"
+          "ask": "In Domani porto il cane dal veterinario, which word makes the plan future?"
         }
       ]
     },
@@ -12224,12 +12223,12 @@
         },
         {
           "id": "partitive-and-quantities.9",
-          "fr": "Ho preso due bottiglie di acqua.",
+          "fr": "Ho preso due bottiglie d’acqua.",
           "en": "I got two bottles of water.",
-          "note": "Di links bottle and contents.",
-          "ex": "Ho preso due bottiglie di acqua.",
+          "note": "D’acqua tells you what the bottles contain.",
+          "ex": "Ho preso due bottiglie d’acqua.",
           "exEn": "I got two bottles of water.",
-          "blank": "di",
+          "blank": "bottiglie",
           "alts": [],
           "testable": true
         },
@@ -12649,9 +12648,9 @@
           "ex": "Il tuo pane è migliore del mio.",
           "exEn": "Your bread is better than mine.",
           "options": [
-            "meglio",
-            "bene",
-            "benissimo"
+            "migliori",
+            "buoni",
+            "migliorano"
           ],
           "mode": "recognition",
           "ask": "For “Your bread is better than mine.” choose the missing Italian: Il tuo pane è ___ del mio."
@@ -12998,31 +12997,31 @@
         },
         {
           "id": "ne-partitive.p2",
-          "fr": "Le pesche? Ne ho ___ quattro.",
-          "en": "comprate",
+          "fr": "Le pesche? Ne ho comprate quattro.",
+          "en": "the peaches",
           "ex": "Le pesche? Ne ho comprate quattro.",
           "exEn": "The peaches? I bought four of them.",
           "options": [
-            "comprato",
-            "comprati",
-            "comprata"
+            "the shop",
+            "the buyer",
+            "the price"
           ],
           "mode": "recognition",
-          "ask": "For “The peaches? I bought four of them.” choose the missing Italian: Le pesche? Ne ho ___ quattro."
+          "ask": "In «Le pesche? Ne ho comprate quattro», what does ne refer back to?"
         },
         {
           "id": "ne-partitive.p3",
-          "fr": "Di biscotti ne ho ___ due.",
-          "en": "mangiati",
+          "fr": "Di biscotti ne ho mangiati due.",
+          "en": "two",
           "ex": "Di biscotti ne ho mangiati due.",
           "exEn": "Speaking of biscuits, I ate two of them.",
           "options": [
-            "mangiate",
-            "mangiata",
-            "mangiato"
+            "all of them",
+            "none",
+            "twelve"
           ],
           "mode": "recognition",
-          "ask": "For “Speaking of biscuits, I ate two of them.” choose the missing Italian: Di biscotti ne ho ___ due."
+          "ask": "«Di biscotti ne ho mangiati due». How many biscuits did the speaker eat?"
         }
       ]
     },
@@ -16141,7 +16140,7 @@
         {
           "id": "s-and-z-voicing.p3",
           "fr": "La pizza è calda.",
-          "en": "a voiceless stop followed by friction, as a single affricate",
+          "en": "a long voiceless /ts/ affricate",
           "ex": "La pizza è calda.",
           "exEn": "The pizza is hot.",
           "options": [
@@ -16910,8 +16909,8 @@
         ],
         "contrast": [
           {
-            "fr": "Il messaggio dice pagamento riuscito.",
-            "en": "The message says payment successful.",
+            "fr": "Sul sito compare la scritta «Pagamento riuscito».",
+            "en": "The website displays “Payment successful.”",
             "note": "This confirms the outcome of payment."
           }
         ],
@@ -16942,12 +16941,12 @@
         },
         {
           "id": "online-transactions.3",
-          "fr": "Il messaggio dice pagamento riuscito.",
-          "en": "The message says payment successful.",
+          "fr": "Sul sito compare la scritta «Pagamento riuscito».",
+          "en": "The website displays “Payment successful.”",
           "note": "This confirms the outcome of payment.",
-          "ex": "Il messaggio dice pagamento riuscito.",
-          "exEn": "The message says payment successful.",
-          "blank": "pagamento riuscito",
+          "ex": "Sul sito compare la scritta «Pagamento riuscito».",
+          "exEn": "The website displays “Payment successful.”",
+          "blank": "Pagamento riuscito",
           "alts": [],
           "testable": true
         },
@@ -17046,17 +17045,17 @@
         },
         {
           "id": "online-transactions.p2",
-          "fr": "Il messaggio dice ___.",
-          "en": "pagamento riuscito",
-          "ex": "Il messaggio dice pagamento riuscito.",
-          "exEn": "The message says payment successful.",
+          "fr": "Sul sito compare la scritta «Pagamento riuscito».",
+          "en": "the payment succeeded",
+          "ex": "Sul sito compare la scritta «Pagamento riuscito».",
+          "exEn": "The website displays “Payment successful.”",
           "options": [
-            "ordine annullato",
-            "pagamento rifiutato",
-            "camera esaurita"
+            "the order was cancelled",
+            "the card was declined",
+            "the item has shipped"
           ],
           "mode": "recognition",
-          "ask": "For “The message says payment successful.” choose the missing Italian: Il messaggio dice ___."
+          "ask": "What does the status «Pagamento riuscito» on a website tell you?"
         },
         {
           "id": "online-transactions.p3",
@@ -17376,11 +17375,11 @@
         },
         {
           "id": "group-task-language.9",
-          "fr": "Controlliamo insieme i nomi prima di inviare.",
-          "en": "Let's check the names together before sending.",
+          "fr": "Controlliamo insieme i nomi prima di inviare il modulo.",
+          "en": "Let's check the names together before sending the form.",
           "note": "Insieme keeps the review collaborative.",
-          "ex": "Controlliamo insieme i nomi prima di inviare.",
-          "exEn": "Let's check the names together before sending.",
+          "ex": "Controlliamo insieme i nomi prima di inviare il modulo.",
+          "exEn": "Let's check the names together before sending the form.",
           "blank": "Controlliamo insieme",
           "alts": [],
           "testable": true

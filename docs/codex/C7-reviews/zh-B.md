@@ -1,0 +1,8 @@
+# Chinese independent pedagogy review
+
+[I] bdfb2b7b19e4310aaa44e790efb5da44e4344da6b22cde59a721d68dcb92468e. Inspected the 36-unit progression and cumulative reading keys, including neutral-tone syllables, two consecutive third tones in 你好, and the surface reading of 不 before 在. Hanzi appear in groups of six and the early phrases stay short and usable.
+
+- Major: the two reverse prompts for 作 (“make”) and 做 (“do”), both zuò, do not reliably distinguish the words. Use 已教过的 examples when possible, e.g. “choose the zuò in 工__ (work)” and “choose the zuò in __饭 (cook a meal)”, with the full Chinese word, pinyin and meaning visible if the partner character is new. Do not pretend an unseen compound is a cumulative reading.
+- Major for decodability: lesson 4 uses qù before the ü → u spelling convention is taught in lesson 11; add an explicit earlier note and identify the vowel as underlying ü. Similarly sì in lesson 5 has a different vowel from nǐ: link to the retroflex/dental syllabic-vowel hint there. Displaying an IPA transcription alone insufficiently explains why the same i sounds different.
+- Minor: note whose tone notation is asked for in larger phrases. 你好 is modelled as nǐ hǎo with spoken change in hint, 他不在 as tā bú zài with the surface change printed. Grade consistently, distinguishing citation/orthographic forms from spoken forms, and keep the alternative out of any distractors.
+- Pinyin forms ma appear with two instructional roles: the untoned shape in the first reading, the actual light syllable later. Tell the beginner when a missing tone mark is merely a drill prior to tones and when it denotes neutral tone in a real word.

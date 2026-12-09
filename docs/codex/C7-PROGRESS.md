@@ -9,7 +9,7 @@
 - [ ] 7. Greek.
 - [ ] 8. Arabic.
 - [ ] 9. Hindi.
-- [ ] 10. Simplified Chinese.
+- [BLOCKED] 10. Simplified Chinese. 150 measured characters, 63 romanisation/tone symbols and two resolved reviews. Thirteen characters have only one distinct word among the eligible 2,000. Reproduce with the private lexicon and --strict; per-symbol causes in zh/SOURCE.md.
 - [ ] 11. Amharic.
 - [ ] 12. Report exact coverage, exceptions and source rights.
 - [ ] 13. Reconcile the checklist and publish the branch.
@@ -20,7 +20,7 @@ The package permits C7-prefixed documents only, so the generic C1 progress filen
 
 ## Next step
 
-Author the independent script primers using the pinned source inventories and qualifying evidence.
+Finish the Greek reviews and author the Korean, Hindi, Arabic and Ethiopic primers while Japanese is in preparation.
 
 ## Commit log
 
@@ -29,3 +29,5 @@ Author the independent script primers using the pinned source inventories and qu
 55c803b specifies the schema. The validator checkpoint tests word-attestation identity, NFC, canonical Hangul composition, RTL joining, reading replay, duplicate symbols and bidirectional drills.
 
 b84fe4f added private rank and sequence verification. Russian now has two independent review receipts with all actionable findings resolved.
+
+5e1133e published the Russian primer. The Mandarin checkpoint preserves the measured top 150 and the remaining distinct-word holds.

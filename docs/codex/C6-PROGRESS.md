@@ -19,9 +19,11 @@
 
 ## Next step
 
-Author the language batches, run the private lexical screen and qualified sibling checks, and freeze each batch for independent reviews.
+Review the first ten Spanish B1 skills independently while the second Spanish batch and German originals are drafted.
 
 ## Commit log
 
 - `6cd22f0` established the pinned base and checklist.
 - B1 validation passed all eleven combined regressions. The Spanish A1 and A2 full outputs were byte-identical before and after, at 55/55 and 48/48.
+
+- `8f08f6c` added B1 validation. Spanish batch 1 contains 10 skills, 100 practice items and 30 probes. The private B1 screen found 861 wholly in-band, 77 mixed, 72 unobserved and 5 above-limit skill/surface pairs. These flags require sentence-level interpretation.

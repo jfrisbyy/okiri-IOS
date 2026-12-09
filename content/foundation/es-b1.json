@@ -1,0 +1,1860 @@
+{
+  "version": 2,
+  "language": "es",
+  "skills": [
+    {
+      "id": "presente-subjuntivo-forms",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "irregular-yo-forms",
+        "stem-changing-verbs"
+      ],
+      "teaching": {
+        "rule": "Start with the present yo stem for many verbs. In the present subjunctive an -ar verb takes e endings and -er and -ir verbs take a endings. Some frequent verbs have their own stems, including sea, vaya, haya, sepa, esté and dé.",
+        "examples": [
+          {
+            "fr": "La puerta está cerrada. Espero que Ana la abra.",
+            "en": "The door is closed. I hope Ana opens it.",
+            "note": "Abrir takes the a ending here."
+          },
+          {
+            "fr": "No podemos ir todos. Quiero que tú vayas primero.",
+            "en": "We cannot all go. I want you to go first.",
+            "note": "Ir uses the stem vay- in this form."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Siempre busco las llaves aquí. Mi hijo quiere que las busque en el auto.",
+            "en": "I always look for the keys here. My son wants me to look for them in the car.",
+            "note": "Compare busco with busque. The qu preserves the consonant sound before e."
+          }
+        ],
+        "commonMistake": "Write the accent on dé when it is a form of dar. The unaccented de links words and cannot carry a subject ending."
+      },
+      "items": [
+        {
+          "id": "presente-subjuntivo-forms.1",
+          "fr": "La puerta está cerrada. Espero que Ana la abra.",
+          "en": "The door is closed. I hope Ana opens it.",
+          "note": "Abrir takes the a ending here.",
+          "ex": "La puerta está cerrada. Espero que Ana la abra.",
+          "exEn": "The door is closed. I hope Ana opens it.",
+          "blank": "abra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.2",
+          "fr": "No podemos ir todos. Quiero que tú vayas primero.",
+          "en": "We cannot all go. I want you to go first.",
+          "note": "Ir uses the stem vay- in this form.",
+          "ex": "No podemos ir todos. Quiero que tú vayas primero.",
+          "exEn": "We cannot all go. I want you to go first.",
+          "blank": "vayas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.3",
+          "fr": "Siempre busco las llaves aquí. Mi hijo quiere que las busque en el auto.",
+          "en": "I always look for the keys here. My son wants me to look for them in the car.",
+          "note": "Compare busco with busque. The qu preserves the consonant sound before e.",
+          "ex": "Siempre busco las llaves aquí. Mi hijo quiere que las busque en el auto.",
+          "exEn": "I always look for the keys here. My son wants me to look for them in the car.",
+          "blank": "busque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.4",
+          "fr": "Tú conoces el lugar. Espero que tu hermana también lo conozca.",
+          "en": "You know the place. I hope your sister knows it too.",
+          "note": "Start with the present yo stem for many verbs. In the present subjunctive an -ar verb takes e endings and -er and -ir verbs take a endings. Some frequent verbs have their own stems, including sea, vaya, haya, sepa, esté and dé.",
+          "ex": "Tú conoces el lugar. Espero que tu hermana también lo conozca.",
+          "exEn": "You know the place. I hope your sister knows it too.",
+          "blank": "conozca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.5",
+          "fr": "Mi hijo sale a las tres. La maestra pide que los demás salgan después.",
+          "en": "My son leaves at three. The teacher asks the others to leave later.",
+          "note": "Start with the present yo stem for many verbs. In the present subjunctive an -ar verb takes e endings and -er and -ir verbs take a endings. Some frequent verbs have their own stems, including sea, vaya, haya, sepa, esté and dé.",
+          "ex": "Mi hijo sale a las tres. La maestra pide que los demás salgan después.",
+          "exEn": "My son leaves at three. The teacher asks the others to leave later.",
+          "blank": "salgan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.6",
+          "fr": "Todavía tengo una pregunta. Es importante que todos sepamos la respuesta.",
+          "en": "I still have one question. It is important that we all know the answer.",
+          "note": "Start with the present yo stem for many verbs. In the present subjunctive an -ar verb takes e endings and -er and -ir verbs take a endings. Some frequent verbs have their own stems, including sea, vaya, haya, sepa, esté and dé.",
+          "ex": "Todavía tengo una pregunta. Es importante que todos sepamos la respuesta.",
+          "exEn": "I still have one question. It is important that we all know the answer.",
+          "blank": "sepamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.7",
+          "fr": "Hoy hay poco tiempo. Ojalá mañana haya más.",
+          "en": "There is little time today. I hope there will be more tomorrow.",
+          "note": "Start with the present yo stem for many verbs. In the present subjunctive an -ar verb takes e endings and -er and -ir verbs take a endings. Some frequent verbs have their own stems, including sea, vaya, haya, sepa, esté and dé.",
+          "ex": "Hoy hay poco tiempo. Ojalá mañana haya más.",
+          "exEn": "There is little time today. I hope there will be more tomorrow.",
+          "blank": "haya",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.8",
+          "fr": "Te veo en una hora. Espero que ya estés en casa para entonces.",
+          "en": "I'll see you in an hour. I hope you're home by then.",
+          "note": "Start with the present yo stem for many verbs. In the present subjunctive an -ar verb takes e endings and -er and -ir verbs take a endings. Some frequent verbs have their own stems, including sea, vaya, haya, sepa, esté and dé.",
+          "ex": "Te veo en una hora. Espero que ya estés en casa para entonces.",
+          "exEn": "I'll see you in an hour. I hope you're home by then.",
+          "blank": "estés",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.9",
+          "fr": "Me pidió una foto. Quiere que le dé la de nuestra casa.",
+          "en": "She asked me for a photo. She wants me to give her the one of our house.",
+          "note": "Start with the present yo stem for many verbs. In the present subjunctive an -ar verb takes e endings and -er and -ir verbs take a endings. Some frequent verbs have their own stems, including sea, vaya, haya, sepa, esté and dé.",
+          "ex": "Me pidió una foto. Quiere que le dé la de nuestra casa.",
+          "exEn": "She asked me for a photo. She wants me to give her the one of our house.",
+          "blank": "dé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "presente-subjuntivo-forms.10",
+          "fr": "Las niñas tienen sueño. Es mejor que duerman un poco.",
+          "en": "The girls are sleepy. It is better for them to sleep a little.",
+          "note": "Start with the present yo stem for many verbs. In the present subjunctive an -ar verb takes e endings and -er and -ir verbs take a endings. Some frequent verbs have their own stems, including sea, vaya, haya, sepa, esté and dé.",
+          "ex": "Las niñas tienen sueño. Es mejor que duerman un poco.",
+          "exEn": "The girls are sleepy. It is better for them to sleep a little.",
+          "blank": "duerman",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "presente-subjuntivo-forms.p1",
+          "fr": "Tenemos la primera parte. Solo falta que el final ___ más claro.",
+          "ask": "Complete the sentence with the form of ser that fits. «Tenemos la primera parte. Solo falta que el final ___ más claro.»",
+          "en": "sea",
+          "ex": "Tenemos la primera parte. Solo falta que el final sea más claro.",
+          "exEn": "We have the first part. All we need now is for the ending to be clearer.",
+          "options": [
+            "es",
+            "son",
+            "sean"
+          ]
+        },
+        {
+          "id": "presente-subjuntivo-forms.p2",
+          "fr": "La comida sigue caliente. Mi madre quiere que nosotros ___ ahora.",
+          "ask": "Which present form of comer fits the speaker's group? «La comida sigue caliente. Mi madre quiere que nosotros ___ ahora.»",
+          "en": "comamos",
+          "ex": "La comida sigue caliente. Mi madre quiere que nosotros comamos ahora.",
+          "exEn": "The food is still hot. My mother wants us to eat now.",
+          "options": [
+            "comemos",
+            "coman",
+            "come"
+          ]
+        },
+        {
+          "id": "presente-subjuntivo-forms.p3",
+          "fr": "Ya tengo tu dirección. Espero que me ___ a qué hora llegar.",
+          "ask": "The speaker is addressing tú. Choose the form of decir. «Ya tengo tu dirección. Espero que me ___ a qué hora llegar.»",
+          "en": "digas",
+          "ex": "Ya tengo tu dirección. Espero que me digas a qué hora llegar.",
+          "exEn": "I already have your address. I hope you tell me what time to arrive.",
+          "options": [
+            "dices",
+            "diga",
+            "dijiste"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjunctive-wishes-influence",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "irregular-yo-forms",
+        "stem-changing-verbs"
+      ],
+      "teaching": {
+        "rule": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+        "examples": [
+          {
+            "fr": "La reunión es mañana. Quiero que tú vengas conmigo.",
+            "en": "The meeting is tomorrow. I want you to come with me.",
+            "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own."
+          },
+          {
+            "fr": "Hay mucho ruido aquí. Te pido que cierres la puerta.",
+            "en": "It's very noisy here. I'm asking you to close the door.",
+            "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mis amigos ya están listos. Yo también quiero salir temprano.",
+            "en": "My friends are ready. I also want to leave early.",
+            "note": "The person who wants to leave is the person who will leave."
+          }
+        ],
+        "commonMistake": "In quiero que vengas, the person doing the coming is tú. The same speaker can say quiero venir when they want to come themselves."
+      },
+      "items": [
+        {
+          "id": "subjunctive-wishes-influence.1",
+          "fr": "La reunión es mañana. Quiero que tú vengas conmigo.",
+          "en": "The meeting is tomorrow. I want you to come with me.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "La reunión es mañana. Quiero que tú vengas conmigo.",
+          "exEn": "The meeting is tomorrow. I want you to come with me.",
+          "blank": "vengas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.2",
+          "fr": "Hay mucho ruido aquí. Te pido que cierres la puerta.",
+          "en": "It's very noisy here. I'm asking you to close the door.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "Hay mucho ruido aquí. Te pido que cierres la puerta.",
+          "exEn": "It's very noisy here. I'm asking you to close the door.",
+          "blank": "cierres",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.3",
+          "fr": "Mis amigos ya están listos. Yo también quiero salir temprano.",
+          "en": "My friends are ready. I also want to leave early.",
+          "note": "The person who wants to leave is the person who will leave.",
+          "ex": "Mis amigos ya están listos. Yo también quiero salir temprano.",
+          "exEn": "My friends are ready. I also want to leave early.",
+          "blank": "salir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.4",
+          "fr": "El niño no ve bien la página. Le recomiendo que encienda la luz.",
+          "en": "The boy cannot see the page clearly. I recommend that he turn on the light.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "El niño no ve bien la página. Le recomiendo que encienda la luz.",
+          "exEn": "The boy cannot see the page clearly. I recommend that he turn on the light.",
+          "blank": "encienda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.5",
+          "fr": "Vamos a contar algo personal. Les pedimos que nos escuchen hasta el final.",
+          "en": "We are going to share something personal. We ask you all to listen to us until the end.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "Vamos a contar algo personal. Les pedimos que nos escuchen hasta el final.",
+          "exEn": "We are going to share something personal. We ask you all to listen to us until the end.",
+          "blank": "escuchen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.6",
+          "fr": "La cuesta es larga. Mi hermana prefiere que nosotros subamos despacio.",
+          "en": "The hill is long. My sister would rather we walk up slowly.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "La cuesta es larga. Mi hermana prefiere que nosotros subamos despacio.",
+          "exEn": "The hill is long. My sister would rather we walk up slowly.",
+          "blank": "subamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.7",
+          "fr": "Mi familia vive lejos. Ojalá podamos vernos en junio.",
+          "en": "My family lives far away. I hope we can see one another in June.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "Mi familia vive lejos. Ojalá podamos vernos en junio.",
+          "exEn": "My family lives far away. I hope we can see one another in June.",
+          "blank": "podamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.8",
+          "fr": "Luis empieza hoy. Su equipo espera que se sienta bienvenido.",
+          "en": "Luis starts today. His team hopes he feels welcome.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "Luis empieza hoy. Su equipo espera que se sienta bienvenido.",
+          "exEn": "Luis starts today. His team hopes he feels welcome.",
+          "blank": "sienta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.9",
+          "fr": "Ustedes conocen el barrio. Les sugiero que nos muestren su lugar favorito.",
+          "en": "You all know the neighborhood. I suggest that you show us your favorite place.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "Ustedes conocen el barrio. Les sugiero que nos muestren su lugar favorito.",
+          "exEn": "You all know the neighborhood. I suggest that you show us your favorite place.",
+          "blank": "muestren",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-wishes-influence.10",
+          "fr": "Todavía tengo trabajo. Espero terminar antes de la cena.",
+          "en": "I still have some work. I hope to finish before dinner.",
+          "note": "When one person wants, asks or recommends that someone else act, connect the people with que and a subjunctive verb. With one person carrying out both actions, querer and esperar can be followed by an infinitive. Ojalá can introduce a wish on its own.",
+          "ex": "Todavía tengo trabajo. Espero terminar antes de la cena.",
+          "exEn": "I still have some work. I hope to finish before dinner.",
+          "blank": "terminar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subjunctive-wishes-influence.p1",
+          "fr": "Tengo que practicar. Mi amiga me aconseja que yo ___ más en clase.",
+          "ask": "Which form of hablar fits the advice to the speaker? «Tengo que practicar. Mi amiga me aconseja que yo ___ más en clase.»",
+          "en": "hable",
+          "ex": "Tengo que practicar. Mi amiga me aconseja que yo hable más en clase.",
+          "exEn": "I need to practice. My friend advises me to speak more in class.",
+          "options": [
+            "hablo",
+            "hables",
+            "hablar"
+          ]
+        },
+        {
+          "id": "subjunctive-wishes-influence.p2",
+          "fr": "La salida es a las ocho. Los padres piden que sus hijos ___ a tiempo.",
+          "ask": "Choose the form for what the parents request. «La salida es a las ocho. Los padres piden que sus hijos ___ a tiempo.»",
+          "en": "lleguen",
+          "ex": "La salida es a las ocho. Los padres piden que sus hijos lleguen a tiempo.",
+          "exEn": "Departure is at eight. The parents ask their children to arrive on time.",
+          "options": [
+            "llegan",
+            "llegar",
+            "llegue"
+          ]
+        },
+        {
+          "id": "subjunctive-wishes-influence.p3",
+          "fr": "No tengo ningún plan para el viernes. Quiero ___ a mi abuela ese día.",
+          "ask": "One person both wants and performs the visit. Which form fits? «No tengo ningún plan para el viernes. Quiero ___ a mi abuela ese día.»",
+          "en": "visitar",
+          "ex": "No tengo ningún plan para el viernes. Quiero visitar a mi abuela ese día.",
+          "exEn": "I have no plans for Friday. I want to visit my grandmother that day.",
+          "options": [
+            "visite",
+            "visito",
+            "visitan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjunctive-emotion",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "irregular-yo-forms",
+        "stem-changing-verbs",
+        "gustar-type-verbs"
+      ],
+      "teaching": {
+        "rule": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+        "examples": [
+          {
+            "fr": "Por fin estás aquí. Me alegra que puedas quedarte.",
+            "en": "You're finally here. I'm glad you can stay.",
+            "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly."
+          },
+          {
+            "fr": "A Marta le encanta nuestro grupo. Le gusta que la invitemos a comer.",
+            "en": "Marta loves our group. She likes us inviting her to eat.",
+            "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hoy tengo tiempo libre. Me encanta caminar sin mirar el reloj.",
+            "en": "I have free time today. I love walking without checking the time.",
+            "note": "The person who enjoys the walk does the walking."
+          }
+        ],
+        "commonMistake": "Me alegra que estés aquí expresses pleasure about your presence. The subjunctive does not mean the speaker doubts you are there."
+      },
+      "items": [
+        {
+          "id": "subjunctive-emotion.1",
+          "fr": "Por fin estás aquí. Me alegra que puedas quedarte.",
+          "en": "You're finally here. I'm glad you can stay.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "Por fin estás aquí. Me alegra que puedas quedarte.",
+          "exEn": "You're finally here. I'm glad you can stay.",
+          "blank": "puedas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.2",
+          "fr": "A Marta le encanta nuestro grupo. Le gusta que la invitemos a comer.",
+          "en": "Marta loves our group. She likes us inviting her to eat.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "A Marta le encanta nuestro grupo. Le gusta que la invitemos a comer.",
+          "exEn": "Marta loves our group. She likes us inviting her to eat.",
+          "blank": "invitemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.3",
+          "fr": "Hoy tengo tiempo libre. Me encanta caminar sin mirar el reloj.",
+          "en": "I have free time today. I love walking without checking the time.",
+          "note": "The person who enjoys the walk does the walking.",
+          "ex": "Hoy tengo tiempo libre. Me encanta caminar sin mirar el reloj.",
+          "exEn": "I have free time today. I love walking without checking the time.",
+          "blank": "caminar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.4",
+          "fr": "Ustedes siempre me escuchan. Agradezco que me den tiempo para pensar.",
+          "en": "You all listen to me every time. I appreciate you giving me time to think.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "Ustedes siempre me escuchan. Agradezco que me den tiempo para pensar.",
+          "exEn": "You all listen to me every time. I appreciate you giving me time to think.",
+          "blank": "den",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.5",
+          "fr": "El juego terminó temprano. A los chicos les sorprende que ya sea hora de volver.",
+          "en": "The game ended early. The kids are surprised that it is already time to go back.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "El juego terminó temprano. A los chicos les sorprende que ya sea hora de volver.",
+          "exEn": "The game ended early. The kids are surprised that it is already time to go back.",
+          "blank": "sea",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.6",
+          "fr": "Ana trabaja de noche. Le molesta que la llamen por la mañana.",
+          "en": "Ana works nights. It bothers her when people call her in the morning.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "Ana trabaja de noche. Le molesta que la llamen por la mañana.",
+          "exEn": "Ana works nights. It bothers her when people call her in the morning.",
+          "blank": "llamen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.7",
+          "fr": "El camino es nuevo para ti. Me preocupa que no sepas volver.",
+          "en": "You don't know the route yet. I'm worried you won't know how to get back.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "El camino es nuevo para ti. Me preocupa que no sepas volver.",
+          "exEn": "You don't know the route yet. I'm worried you won't know how to get back.",
+          "blank": "sepas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.8",
+          "fr": "La puerta hace ruido. Siento que te despierte cuando salgo.",
+          "en": "The door makes noise. I'm sorry it wakes you when I leave.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "La puerta hace ruido. Siento que te despierte cuando salgo.",
+          "exEn": "The door makes noise. I'm sorry it wakes you when I leave.",
+          "blank": "despierte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.9",
+          "fr": "Mi hermano vive cerca. A mis padres les alegra que los visite a menudo.",
+          "en": "My brother lives nearby. My parents are happy that he visits them often.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "Mi hermano vive cerca. A mis padres les alegra que los visite a menudo.",
+          "exEn": "My brother lives nearby. My parents are happy that he visits them often.",
+          "blank": "visite",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-emotion.10",
+          "fr": "Tu idea ya tiene apoyo. Me encanta que la compartas con nosotros.",
+          "en": "Your idea already has support. I love that you're sharing it with us.",
+          "note": "Use que and the subjunctive when a feeling is a reaction to another person's action or a situation. The action can already be a fact. With the same person feeling and acting, an infinitive often expresses the connection directly.",
+          "ex": "Tu idea ya tiene apoyo. Me encanta que la compartas con nosotros.",
+          "exEn": "Your idea already has support. I love that you're sharing it with us.",
+          "blank": "compartas",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subjunctive-emotion.p1",
+          "fr": "Siempre oyen mi versión. Me alegra que hoy también ___ a Ana.",
+          "ask": "Which form of escuchar describes what pleases the speaker? «Siempre oyen mi versión. Me alegra que hoy también ___ a Ana.»",
+          "en": "escuchen",
+          "ex": "Siempre oyen mi versión. Me alegra que hoy también escuchen a Ana.",
+          "exEn": "They always hear my side. I'm glad they're listening to Ana today too.",
+          "options": [
+            "escuchan",
+            "escucha",
+            "escuchar"
+          ]
+        },
+        {
+          "id": "subjunctive-emotion.p2",
+          "fr": "Estoy lejos de casa. Me da pena que mi hermana no ___ conmigo.",
+          "ask": "Which form belongs after this expression of sadness? «Estoy lejos de casa. Me da pena que mi hermana no ___ conmigo.»",
+          "en": "esté",
+          "ex": "Estoy lejos de casa. Me da pena que mi hermana no esté conmigo.",
+          "exEn": "I'm far from home. I'm sad that my sister isn't with me.",
+          "options": [
+            "está",
+            "están",
+            "estar"
+          ]
+        },
+        {
+          "id": "subjunctive-emotion.p3",
+          "fr": "Cuando estoy solo, pongo música. Disfruto de ___ sin público.",
+          "ask": "Who does the singing? Choose the form after disfruto de. «Cuando estoy solo, pongo música. Disfruto de ___ sin público.»",
+          "en": "cantar",
+          "ex": "Cuando estoy solo, pongo música. Disfruto de cantar sin público.",
+          "exEn": "When I'm alone, I put on music. I enjoy singing without an audience.",
+          "options": [
+            "cante",
+            "canto",
+            "cantan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjunctive-doubt-denial",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "irregular-yo-forms",
+        "stem-changing-verbs"
+      ],
+      "teaching": {
+        "rule": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+        "examples": [
+          {
+            "fr": "Veo luz en su cuarto. Creo que Luis está en casa.",
+            "en": "I see light in his room. I think Luis is home.",
+            "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth."
+          },
+          {
+            "fr": "No hay luz ni ruido. No creo que Luis esté en casa.",
+            "en": "There is neither light nor noise. I don't think Luis is home.",
+            "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tengo el recibo en la mano. Sé que ya pagué la cuenta.",
+            "en": "I have the receipt in my hand. I know I already paid the bill.",
+            "note": "Sé que presents the payment as established."
+          }
+        ],
+        "commonMistake": "A positive opinion can take the indicative. The presence of que alone does not select the mood."
+      },
+      "items": [
+        {
+          "id": "subjunctive-doubt-denial.1",
+          "fr": "Veo luz en su cuarto. Creo que Luis está en casa.",
+          "en": "I see light in his room. I think Luis is home.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "Veo luz en su cuarto. Creo que Luis está en casa.",
+          "exEn": "I see light in his room. I think Luis is home.",
+          "blank": "está",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.2",
+          "fr": "No hay luz ni ruido. No creo que Luis esté en casa.",
+          "en": "There is neither light nor noise. I don't think Luis is home.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "No hay luz ni ruido. No creo que Luis esté en casa.",
+          "exEn": "There is neither light nor noise. I don't think Luis is home.",
+          "blank": "esté",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.3",
+          "fr": "Tengo el recibo en la mano. Sé que ya pagué la cuenta.",
+          "en": "I have the receipt in my hand. I know I already paid the bill.",
+          "note": "Sé que presents the payment as established.",
+          "ex": "Tengo el recibo en la mano. Sé que ya pagué la cuenta.",
+          "exEn": "I have the receipt in my hand. I know I already paid the bill.",
+          "blank": "pagué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.4",
+          "fr": "Faltan solo dos minutos. Dudo que el tren llegue a tiempo.",
+          "en": "There are only two minutes left. I doubt the train will arrive on time.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "Faltan solo dos minutos. Dudo que el tren llegue a tiempo.",
+          "exEn": "There are only two minutes left. I doubt the train will arrive on time.",
+          "blank": "llegue",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.5",
+          "fr": "Veo su nombre en la lista. Estoy segura de que viene con nosotros.",
+          "en": "I see her name on the list. I'm sure she is coming with us.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "Veo su nombre en la lista. Estoy segura de que viene con nosotros.",
+          "exEn": "I see her name on the list. I'm sure she is coming with us.",
+          "blank": "viene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.6",
+          "fr": "No conozco ese número. No estoy segura de que sea el de mi prima.",
+          "en": "I don't recognize that number. I'm not sure it's my cousin's.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "No conozco ese número. No estoy segura de que sea el de mi prima.",
+          "exEn": "I don't recognize that number. I'm not sure it's my cousin's.",
+          "blank": "sea",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.7",
+          "fr": "La tienda tiene dos puertas. Es verdad que las dos dan a la calle.",
+          "en": "The shop has two doors. It's true that both open onto the street.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "La tienda tiene dos puertas. Es verdad que las dos dan a la calle.",
+          "exEn": "The shop has two doors. It's true that both open onto the street.",
+          "blank": "dan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.8",
+          "fr": "Nadie tiene el papel. No es verdad que lo tengamos nosotros.",
+          "en": "Nobody has the paper. It's not true that we have it.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "Nadie tiene el papel. No es verdad que lo tengamos nosotros.",
+          "exEn": "Nobody has the paper. It's not true that we have it.",
+          "blank": "tengamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.9",
+          "fr": "Hay dos fechas en el mensaje. No pienso que la primera sirva para todos.",
+          "en": "There are two dates in the message. I don't think the first one works for everyone.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "Hay dos fechas en el mensaje. No pienso que la primera sirva para todos.",
+          "exEn": "There are two dates in the message. I don't think the first one works for everyone.",
+          "blank": "sirva",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-doubt-denial.10",
+          "fr": "Ya probamos las llaves. Sabemos que solo una abre esta puerta.",
+          "en": "We have already tried the keys. We know that only one opens this door.",
+          "note": "Creer que and estar seguro de que usually introduce an assertion with the indicative. Use the subjunctive in a neutral expression of doubt or denial, such as dudo que or no creo que. Distinguish the speaker's commitment to the claim from its actual truth.",
+          "ex": "Ya probamos las llaves. Sabemos que solo una abre esta puerta.",
+          "exEn": "We have already tried the keys. We know that only one opens this door.",
+          "blank": "abre",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subjunctive-doubt-denial.p1",
+          "fr": "La maestra acaba de confirmarlo. Estoy seguro de que la clase ___ a las nueve.",
+          "ask": "Choose the form for the speaker's affirmed certainty. «La maestra acaba de confirmarlo. Estoy seguro de que la clase ___ a las nueve.»",
+          "en": "empieza",
+          "ex": "La maestra acaba de confirmarlo. Estoy seguro de que la clase empieza a las nueve.",
+          "exEn": "The teacher just confirmed it. I'm sure class starts at nine.",
+          "options": [
+            "empiece",
+            "empiecen",
+            "empezar"
+          ]
+        },
+        {
+          "id": "subjunctive-doubt-denial.p2",
+          "fr": "Nadie ha probado el nuevo camino. Dudo que ___ más corto.",
+          "ask": "Choose the form for an unconfirmed claim after dudo que. «Nadie ha probado el nuevo camino. Dudo que ___ más corto.»",
+          "en": "sea",
+          "ex": "Nadie ha probado el nuevo camino. Dudo que sea más corto.",
+          "exEn": "Nobody has tried the new route. I doubt it is shorter.",
+          "options": [
+            "es",
+            "son",
+            "ser"
+          ]
+        },
+        {
+          "id": "subjunctive-doubt-denial.p3",
+          "fr": "No veo su firma. No creo que ellos ___ permiso todavía.",
+          "ask": "Choose the form for the speaker's neutral denial. «No veo su firma. No creo que ellos ___ permiso todavía.»",
+          "en": "tengan",
+          "ex": "No veo su firma. No creo que ellos tengan permiso todavía.",
+          "exEn": "I don't see their signature. I don't think they have permission yet.",
+          "options": [
+            "tienen",
+            "tener",
+            "tenga"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjunctive-impersonal",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "irregular-yo-forms",
+        "stem-changing-verbs"
+      ],
+      "teaching": {
+        "rule": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+        "examples": [
+          {
+            "fr": "Ya tenemos la fecha. Es importante que todos la anoten.",
+            "en": "We have the date now. It's important for everyone to write it down.",
+            "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative."
+          },
+          {
+            "fr": "Hay dos entradas. Es posible que una esté cerrada.",
+            "en": "There are two entrances. One may be closed.",
+            "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Aquí hay poco espacio. Es mejor esperar afuera.",
+            "en": "There isn't much space here. It's better to wait outside.",
+            "note": "The advice applies generally and does not introduce a new subject."
+          }
+        ],
+        "commonMistake": "Es importante que leas addresses a particular reader. Es importante leer gives a general recommendation."
+      },
+      "items": [
+        {
+          "id": "subjunctive-impersonal.1",
+          "fr": "Ya tenemos la fecha. Es importante que todos la anoten.",
+          "en": "We have the date now. It's important for everyone to write it down.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "Ya tenemos la fecha. Es importante que todos la anoten.",
+          "exEn": "We have the date now. It's important for everyone to write it down.",
+          "blank": "anoten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.2",
+          "fr": "Hay dos entradas. Es posible que una esté cerrada.",
+          "en": "There are two entrances. One may be closed.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "Hay dos entradas. Es posible que una esté cerrada.",
+          "exEn": "There are two entrances. One may be closed.",
+          "blank": "esté",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.3",
+          "fr": "Aquí hay poco espacio. Es mejor esperar afuera.",
+          "en": "There isn't much space here. It's better to wait outside.",
+          "note": "The advice applies generally and does not introduce a new subject.",
+          "ex": "Aquí hay poco espacio. Es mejor esperar afuera.",
+          "exEn": "There isn't much space here. It's better to wait outside.",
+          "blank": "esperar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.4",
+          "fr": "Ya veo las luces. Es evidente que la sala está abierta.",
+          "en": "I can see the lights now. It's clear that the room is open.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "Ya veo las luces. Es evidente que la sala está abierta.",
+          "exEn": "I can see the lights now. It's clear that the room is open.",
+          "blank": "está",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.5",
+          "fr": "El grupo quiere salir. Es necesario que primero contemos a los niños.",
+          "en": "The group wants to leave. We need to count the children first.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "El grupo quiere salir. Es necesario que primero contemos a los niños.",
+          "exEn": "The group wants to leave. We need to count the children first.",
+          "blank": "contemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.6",
+          "fr": "Hoy es domingo. Es normal que la calle tenga poco tráfico.",
+          "en": "Today's Sunday. It's normal for the street to have little traffic.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "Hoy es domingo. Es normal que la calle tenga poco tráfico.",
+          "exEn": "Today's Sunday. It's normal for the street to have little traffic.",
+          "blank": "tenga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.7",
+          "fr": "El reloj marca las once. Es cierto que el tren ya salió.",
+          "en": "The clock says eleven. It's true that the train has already left.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "El reloj marca las once. Es cierto que el tren ya salió.",
+          "exEn": "The clock says eleven. It's true that the train has already left.",
+          "blank": "salió",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.8",
+          "fr": "No tengo tus datos. Conviene que me digas tu nombre completo.",
+          "en": "I don't have your details. It would help if you told me your full name.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "No tengo tus datos. Conviene que me digas tu nombre completo.",
+          "exEn": "I don't have your details. It would help if you told me your full name.",
+          "blank": "digas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.9",
+          "fr": "El río está muy alto. Es mejor que ustedes crucen por el puente.",
+          "en": "The river is very high. It's better for you all to cross by the bridge.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "El río está muy alto. Es mejor que ustedes crucen por el puente.",
+          "exEn": "The river is very high. It's better for you all to cross by the bridge.",
+          "blank": "crucen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-impersonal.10",
+          "fr": "Los dos días nos sirven. Es probable que ellas elijan el viernes.",
+          "en": "Either day works for us. They'll probably choose Friday.",
+          "note": "After an expression of necessity, possibility or evaluation, use que with the subjunctive to name who should act. A general recommendation can use an infinitive. An affirmative expression of fact or certainty normally introduces the indicative.",
+          "ex": "Los dos días nos sirven. Es probable que ellas elijan el viernes.",
+          "exEn": "Either day works for us. They'll probably choose Friday.",
+          "blank": "elijan",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subjunctive-impersonal.p1",
+          "fr": "Ya llegó otra familia. Es necesario que nosotros ___ espacio.",
+          "ask": "Choose hacer for the specific group that needs to act. «Ya llegó otra familia. Es necesario que nosotros ___ espacio.»",
+          "en": "hagamos",
+          "ex": "Ya llegó otra familia. Es necesario que nosotros hagamos espacio.",
+          "exEn": "Another family has arrived. We need to make room.",
+          "options": [
+            "hacemos",
+            "hagan",
+            "hacer"
+          ]
+        },
+        {
+          "id": "subjunctive-impersonal.p2",
+          "fr": "Acabo de ver el dato. Es cierto que los precios ___ ayer.",
+          "ask": "Choose the completed fact the speaker affirms. «Acabo de ver el dato. Es cierto que los precios ___ ayer.»",
+          "en": "subieron",
+          "ex": "Acabo de ver el dato. Es cierto que los precios subieron ayer.",
+          "exEn": "I just saw the figure. It's true that prices went up yesterday.",
+          "options": [
+            "suban",
+            "suba",
+            "subir"
+          ]
+        },
+        {
+          "id": "subjunctive-impersonal.p3",
+          "fr": "Nadie en particular tiene esa tarea. Es importante ___ las instrucciones antes de empezar.",
+          "ask": "Choose the form for a general recommendation. «Nadie en particular tiene esa tarea. Es importante ___ las instrucciones antes de empezar.»",
+          "en": "leer",
+          "ex": "Nadie en particular tiene esa tarea. Es importante leer las instrucciones antes de empezar.",
+          "exEn": "Nobody in particular has that task. It's important to read the instructions before starting.",
+          "options": [
+            "lea",
+            "lees",
+            "leamos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjunctive-time-clauses",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "irregular-yo-forms",
+        "stem-changing-verbs",
+        "futuro-simple"
+      ],
+      "teaching": {
+        "rule": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+        "examples": [
+          {
+            "fr": "Aún estás en el tren. Llámame cuando llegues.",
+            "en": "You're still on the train. Call me when you arrive.",
+            "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past."
+          },
+          {
+            "fr": "Lo hago todos los días. Cuando llego a casa, dejo el teléfono en la mesa.",
+            "en": "I do it every day. When I get home, I leave my phone on the table.",
+            "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ayer nadie esperaba mi visita. Cuando llegué, todos estaban comiendo.",
+            "en": "Nobody was expecting my visit yesterday. When I arrived, everyone was eating.",
+            "note": "The arrival is a known event in the past."
+          }
+        ],
+        "commonMistake": "In a plan, cuando llegues describes a future arrival. A direct question such as ¿Cuándo llegarás? asks for the time and has a different structure."
+      },
+      "items": [
+        {
+          "id": "subjunctive-time-clauses.1",
+          "fr": "Aún estás en el tren. Llámame cuando llegues.",
+          "en": "You're still on the train. Call me when you arrive.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "Aún estás en el tren. Llámame cuando llegues.",
+          "exEn": "You're still on the train. Call me when you arrive.",
+          "blank": "llegues",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.2",
+          "fr": "Lo hago todos los días. Cuando llego a casa, dejo el teléfono en la mesa.",
+          "en": "I do it every day. When I get home, I leave my phone on the table.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "Lo hago todos los días. Cuando llego a casa, dejo el teléfono en la mesa.",
+          "exEn": "I do it every day. When I get home, I leave my phone on the table.",
+          "blank": "llego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.3",
+          "fr": "Ayer nadie esperaba mi visita. Cuando llegué, todos estaban comiendo.",
+          "en": "Nobody was expecting my visit yesterday. When I arrived, everyone was eating.",
+          "note": "The arrival is a known event in the past.",
+          "ex": "Ayer nadie esperaba mi visita. Cuando llegué, todos estaban comiendo.",
+          "exEn": "Nobody was expecting my visit yesterday. When I arrived, everyone was eating.",
+          "blank": "llegué",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.4",
+          "fr": "Todavía no sabemos nada. Te escribiré en cuanto tenga noticias.",
+          "en": "We don't know anything yet. I'll write to you as soon as I have news.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "Todavía no sabemos nada. Te escribiré en cuanto tenga noticias.",
+          "exEn": "We don't know anything yet. I'll write to you as soon as I have news.",
+          "blank": "tenga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.5",
+          "fr": "La tienda sigue abierta. Podemos entrar antes de que cierre.",
+          "en": "The shop is still open. We can go in before it closes.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "La tienda sigue abierta. Podemos entrar antes de que cierre.",
+          "exEn": "The shop is still open. We can go in before it closes.",
+          "blank": "cierre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.6",
+          "fr": "No decidas todavía. Espera hasta que los demás lean tu idea.",
+          "en": "Don't decide yet. Wait until the others read your idea.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "No decidas todavía. Espera hasta que los demás lean tu idea.",
+          "exEn": "Don't decide yet. Wait until the others read your idea.",
+          "blank": "lean",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.7",
+          "fr": "Es una costumbre del barrio. En cuanto sale el sol, se abre el mercado.",
+          "en": "It's a neighborhood custom. As soon as the sun comes up, the market opens.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "Es una costumbre del barrio. En cuanto sale el sol, se abre el mercado.",
+          "exEn": "It's a neighborhood custom. As soon as the sun comes up, the market opens.",
+          "blank": "sale",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.8",
+          "fr": "Falta poner la mesa. Comeremos después de que Ana traiga los platos.",
+          "en": "The table still needs setting. We'll eat after Ana brings the plates.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "Falta poner la mesa. Comeremos después de que Ana traiga los platos.",
+          "exEn": "The table still needs setting. We'll eat after Ana brings the plates.",
+          "blank": "traiga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.9",
+          "fr": "Mañana salimos temprano. Te dejaré una nota antes de que te levantes.",
+          "en": "We're leaving early tomorrow. I'll leave you a note before you get up.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "Mañana salimos temprano. Te dejaré una nota antes de que te levantes.",
+          "exEn": "We're leaving early tomorrow. I'll leave you a note before you get up.",
+          "blank": "levantes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "subjunctive-time-clauses.10",
+          "fr": "Me llamaron anoche. Contesté en cuanto vi el número.",
+          "en": "They called me last night. I answered as soon as I saw the number.",
+          "note": "After cuando, en cuanto or hasta que, use the present subjunctive for an event that is still ahead. Use the indicative for a repeated routine or something that happened. Antes de que introduces a subjunctive clause even when the main event is in the past.",
+          "ex": "Me llamaron anoche. Contesté en cuanto vi el número.",
+          "exEn": "They called me last night. I answered as soon as I saw the number.",
+          "blank": "vi",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "subjunctive-time-clauses.p1",
+          "fr": "El partido es mañana. En cuanto ___, volveremos a casa.",
+          "ask": "Which form fits an event that has yet to take place? «El partido es mañana. En cuanto ___, volveremos a casa.»",
+          "en": "termine",
+          "ex": "El partido es mañana. En cuanto termine, volveremos a casa.",
+          "exEn": "The game is tomorrow. As soon as it ends, we'll go home.",
+          "options": [
+            "termina",
+            "terminó",
+            "terminará"
+          ]
+        },
+        {
+          "id": "subjunctive-time-clauses.p2",
+          "fr": "Siempre ocurre lo mismo. Cuando ellos ___, el perro corre a saludarlos.",
+          "ask": "Choose the habitual present form. «Siempre ocurre lo mismo. Cuando ellos ___, el perro corre a saludarlos.»",
+          "en": "entran",
+          "ex": "Siempre ocurre lo mismo. Cuando ellos entran, el perro corre a saludarlos.",
+          "exEn": "The same thing always happens. When they come in, the dog runs to greet them.",
+          "options": [
+            "entren",
+            "entraron",
+            "entrarán"
+          ]
+        },
+        {
+          "id": "subjunctive-time-clauses.p3",
+          "fr": "La carta todavía no ha llegado. No saldré hasta que la ___.",
+          "ask": "Complete the future time clause about the speaker. «La carta todavía no ha llegado. No saldré hasta que la ___.»",
+          "en": "reciba",
+          "ex": "La carta todavía no ha llegado. No saldré hasta que la reciba.",
+          "exEn": "The letter hasn't arrived yet. I won't go out until I receive it.",
+          "options": [
+            "recibo",
+            "recibí",
+            "recibiré"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "para-que-purpose",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "irregular-yo-forms",
+        "stem-changing-verbs",
+        "por-para-basic"
+      ],
+      "teaching": {
+        "rule": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+        "examples": [
+          {
+            "fr": "No conozco el barrio. Salgo temprano para buscar la calle con calma.",
+            "en": "I don't know the neighborhood. I leave early so I can look for the street without rushing.",
+            "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open."
+          },
+          {
+            "fr": "Tú tampoco conoces la zona. Te mando un mapa para que encuentres la entrada.",
+            "en": "You don't know the area either. I'm sending you a map so you can find the entrance.",
+            "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Necesito pensar. Cierro la puerta para trabajar en silencio.",
+            "en": "I need to think. I close the door to work in silence.",
+            "note": "The speaker closes the door and does the work."
+          }
+        ],
+        "commonMistake": "Para que tú entiendas names the listener as the person who should understand. Para entender normally shares the main verb's subject."
+      },
+      "items": [
+        {
+          "id": "para-que-purpose.1",
+          "fr": "No conozco el barrio. Salgo temprano para buscar la calle con calma.",
+          "en": "I don't know the neighborhood. I leave early so I can look for the street without rushing.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "No conozco el barrio. Salgo temprano para buscar la calle con calma.",
+          "exEn": "I don't know the neighborhood. I leave early so I can look for the street without rushing.",
+          "blank": "buscar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.2",
+          "fr": "Tú tampoco conoces la zona. Te mando un mapa para que encuentres la entrada.",
+          "en": "You don't know the area either. I'm sending you a map so you can find the entrance.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "Tú tampoco conoces la zona. Te mando un mapa para que encuentres la entrada.",
+          "exEn": "You don't know the area either. I'm sending you a map so you can find the entrance.",
+          "blank": "encuentres",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.3",
+          "fr": "Necesito pensar. Cierro la puerta para trabajar en silencio.",
+          "en": "I need to think. I close the door to work in silence.",
+          "note": "The speaker closes the door and does the work.",
+          "ex": "Necesito pensar. Cierro la puerta para trabajar en silencio.",
+          "exEn": "I need to think. I close the door to work in silence.",
+          "blank": "trabajar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.4",
+          "fr": "Hay tres grupos. Escribimos sus nombres para que nadie se confunda.",
+          "en": "There are three groups. We write down their names so nobody gets confused.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "Hay tres grupos. Escribimos sus nombres para que nadie se confunda.",
+          "exEn": "There are three groups. We write down their names so nobody gets confused.",
+          "blank": "confunda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.5",
+          "fr": "Tu hija quiere ayudar. Acerco la mesa para que ella alcance las hojas.",
+          "en": "Your daughter wants to help. I move the table closer so she can reach the sheets of paper.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "Tu hija quiere ayudar. Acerco la mesa para que ella alcance las hojas.",
+          "exEn": "Your daughter wants to help. I move the table closer so she can reach the sheets of paper.",
+          "blank": "alcance",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.6",
+          "fr": "La clase empieza a las ocho. Pongo dos alarmas para llegar a tiempo.",
+          "en": "Class starts at eight. I set two alarms so I can be on time.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "La clase empieza a las ocho. Pongo dos alarmas para llegar a tiempo.",
+          "exEn": "Class starts at eight. I set two alarms so I can be on time.",
+          "blank": "llegar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.7",
+          "fr": "Los niños están dormidos. Hablamos bajo para que no se despierten.",
+          "en": "The children are asleep. We speak quietly so they won't wake up.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "Los niños están dormidos. Hablamos bajo para que no se despierten.",
+          "exEn": "The children are asleep. We speak quietly so they won't wake up.",
+          "blank": "despierten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.8",
+          "fr": "Todavía tengo dudas. He guardado el recibo para comprobar la fecha.",
+          "en": "I still have doubts. I've kept the receipt so I can check the date.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "Todavía tengo dudas. He guardado el recibo para comprobar la fecha.",
+          "exEn": "I still have doubts. I've kept the receipt so I can check the date.",
+          "blank": "comprobar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.9",
+          "fr": "Todos queremos participar. La maestra hace una pausa para que nosotros pensemos.",
+          "en": "We all want to take part. The teacher pauses so we can think.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "Todos queremos participar. La maestra hace una pausa para que nosotros pensemos.",
+          "exEn": "We all want to take part. The teacher pauses so we can think.",
+          "blank": "pensemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "para-que-purpose.10",
+          "fr": "Ana tiene las manos ocupadas. Le abro la puerta para que pase.",
+          "en": "Ana's hands are full. I open the door for her so she can go through.",
+          "note": "Use para and an infinitive when the person performing the first action also performs the intended action. To give another person's intended action, use para que and the subjunctive. This states the aim and leaves the outcome open.",
+          "ex": "Ana tiene las manos ocupadas. Le abro la puerta para que pase.",
+          "exEn": "Ana's hands are full. I open the door for her so she can go through.",
+          "blank": "pase",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "para-que-purpose.p1",
+          "fr": "Tú eliges el color. Te dejo aquí las muestras para que las ___ con luz natural.",
+          "ask": "Who needs to see the samples? Complete the purpose clause. «Tú eliges el color. Te dejo aquí las muestras para que las ___ con luz natural.»",
+          "en": "veas",
+          "ex": "Tú eliges el color. Te dejo aquí las muestras para que las veas con luz natural.",
+          "exEn": "You're choosing the color. I'll leave the samples here so you can see them in natural light.",
+          "options": [
+            "ves",
+            "ver",
+            "veo"
+          ]
+        },
+        {
+          "id": "para-que-purpose.p2",
+          "fr": "Voy a revisar mis notas. Me quedo después de clase para ___ mi respuesta.",
+          "ask": "Both actions belong to the speaker. Choose the form after para. «Voy a revisar mis notas. Me quedo después de clase para ___ mi respuesta.»",
+          "en": "preparar",
+          "ex": "Voy a revisar mis notas. Me quedo después de clase para preparar mi respuesta.",
+          "exEn": "I'm going to review my notes. I'm staying after class to prepare my answer.",
+          "options": [
+            "prepare",
+            "preparo",
+            "preparas"
+          ]
+        },
+        {
+          "id": "para-que-purpose.p3",
+          "fr": "La familia duerme arriba. Ponemos el teléfono en silencio para que no ___.",
+          "ask": "Choose the form describing the intended outcome. «La familia duerme arriba. Ponemos el teléfono en silencio para que no ___.»",
+          "en": "suene",
+          "ex": "La familia duerme arriba. Ponemos el teléfono en silencio para que no suene.",
+          "exEn": "The family sleeps upstairs. We silence the phone so it won't ring.",
+          "options": [
+            "suena",
+            "sonar",
+            "sonó"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negative-imperative",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "imperative-tu-usted",
+        "irregular-yo-forms",
+        "stem-changing-verbs",
+        "direct-object-pronouns"
+      ],
+      "teaching": {
+        "rule": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+        "examples": [
+          {
+            "fr": "El café está caliente. No lo tomes todavía.",
+            "en": "The coffee is hot. Don't drink it yet.",
+            "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain."
+          },
+          {
+            "fr": "Aquí tienes el sobre. Ábrelo cuando estés solo.",
+            "en": "Here's the envelope. Open it when you're alone.",
+            "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El paquete tiene otro nombre. No lo abras hasta hablar con Ana.",
+            "en": "The package has someone else's name on it. Don't open it until you talk to Ana.",
+            "note": "The negative command puts lo before abras."
+          }
+        ],
+        "commonMistake": "No lo abras keeps the short pronoun before the negative command. Ábrelo attaches it to the affirmative command and keeps the original stress."
+      },
+      "items": [
+        {
+          "id": "negative-imperative.1",
+          "fr": "El café está caliente. No lo tomes todavía.",
+          "en": "The coffee is hot. Don't drink it yet.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "El café está caliente. No lo tomes todavía.",
+          "exEn": "The coffee is hot. Don't drink it yet.",
+          "blank": "tomes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.2",
+          "fr": "Aquí tienes el sobre. Ábrelo cuando estés solo.",
+          "en": "Here's the envelope. Open it when you're alone.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "Aquí tienes el sobre. Ábrelo cuando estés solo.",
+          "exEn": "Here's the envelope. Open it when you're alone.",
+          "blank": "Ábrelo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.3",
+          "fr": "El paquete tiene otro nombre. No lo abras hasta hablar con Ana.",
+          "en": "The package has someone else's name on it. Don't open it until you talk to Ana.",
+          "note": "The negative command puts lo before abras.",
+          "ex": "El paquete tiene otro nombre. No lo abras hasta hablar con Ana.",
+          "exEn": "The package has someone else's name on it. Don't open it until you talk to Ana.",
+          "blank": "abras",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.4",
+          "fr": "Faltan diez minutos. No se vayan todavía, por favor.",
+          "en": "There are ten minutes left. Please don't leave yet.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "Faltan diez minutos. No se vayan todavía, por favor.",
+          "exEn": "There are ten minutes left. Please don't leave yet.",
+          "blank": "vayan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.5",
+          "fr": "Ya veo el número en la pantalla. No me lo repita, señora.",
+          "en": "I can see the number on the screen now. Please don't repeat it to me, ma'am.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "Ya veo el número en la pantalla. No me lo repita, señora.",
+          "exEn": "I can see the number on the screen now. Please don't repeat it to me, ma'am.",
+          "blank": "repita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.6",
+          "fr": "El niño está descansando. No lo despiertes para la foto.",
+          "en": "The boy is resting. Don't wake him for the photo.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "El niño está descansando. No lo despiertes para la foto.",
+          "exEn": "The boy is resting. Don't wake him for the photo.",
+          "blank": "despiertes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.7",
+          "fr": "Somos el último grupo. No dejemos basura aquí.",
+          "en": "We're the last group. Let's not leave any trash here.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "Somos el último grupo. No dejemos basura aquí.",
+          "exEn": "We're the last group. Let's not leave any trash here.",
+          "blank": "dejemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.8",
+          "fr": "El papel es importante. Guárdalo en tu bolsa para mañana.",
+          "en": "The paper is important. Put it away in your bag for tomorrow.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "El papel es importante. Guárdalo en tu bolsa para mañana.",
+          "exEn": "The paper is important. Put it away in your bag for tomorrow.",
+          "blank": "Guárdalo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.9",
+          "fr": "Nos queda tiempo. No nos preocupemos antes de saber qué pasó.",
+          "en": "We still have time. Let's not worry before we know what happened.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "Nos queda tiempo. No nos preocupemos antes de saber qué pasó.",
+          "exEn": "We still have time. Let's not worry before we know what happened.",
+          "blank": "preocupemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "negative-imperative.10",
+          "fr": "La pregunta es para Luis. No le digas la respuesta.",
+          "en": "The question is for Luis. Don't tell him the answer.",
+          "note": "Make a negative command with no and a present subjunctive form. Put object and reflexive pronouns between no and the verb. In an affirmative command pronouns attach to the end. A nosotros command can invite a whole group to act or to refrain.",
+          "ex": "La pregunta es para Luis. No le digas la respuesta.",
+          "exEn": "The question is for Luis. Don't tell him the answer.",
+          "blank": "digas",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "negative-imperative.p1",
+          "fr": "Tú tienes la única copia. No me la ___ por aquí.",
+          "ask": "Choose the negative tú command. «Tú tienes la única copia. No me la ___ por aquí.»",
+          "en": "mandes",
+          "ex": "Tú tienes la única copia. No me la mandes por aquí.",
+          "exEn": "You have the only copy. Don't send it to me this way.",
+          "options": [
+            "manda",
+            "mandas",
+            "mandar"
+          ]
+        },
+        {
+          "id": "negative-imperative.p2",
+          "fr": "Los demás no han terminado. No ___ sin ellos.",
+          "ask": "The speaker includes herself in this negative command. Which form fits? «Los demás no han terminado. No ___ sin ellos.»",
+          "en": "empecemos",
+          "ex": "Los demás no han terminado. No empecemos sin ellos.",
+          "exEn": "The others haven't finished. Let's not start without them.",
+          "options": [
+            "empezamos",
+            "empezar",
+            "empieza"
+          ]
+        },
+        {
+          "id": "negative-imperative.p3",
+          "fr": "Ese dato es privado. No ___ en el grupo, por favor.",
+          "ask": "Choose the negative command addressed to ustedes. «Ese dato es privado. No ___ en el grupo, por favor.»",
+          "en": "lo compartan",
+          "ex": "Ese dato es privado. No lo compartan en el grupo, por favor.",
+          "exEn": "That information is private. Please don't share it with the group.",
+          "options": [
+            "compártanlo",
+            "compartan lo",
+            "lo comparten"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "condicional-simple",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "futuro-simple"
+      ],
+      "teaching": {
+        "rule": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+        "examples": [
+          {
+            "fr": "Tengo dos ofertas y no sé cuál elegir. Yo en tu lugar pediría más tiempo.",
+            "en": "I have two offers and don't know which to choose. If I were you, I'd ask for more time.",
+            "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view."
+          },
+          {
+            "fr": "No alcanzo ese libro. ¿Podría usted bajarlo un momento?",
+            "en": "I can't reach that book. Could you take it down for a moment?",
+            "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ayer sí podía caminar hasta allí. Hoy, con esta lluvia, iría en auto.",
+            "en": "Yesterday I could walk there. Today, with this rain, I'd go by car.",
+            "note": "Iría imagines today's choice. Podía describes yesterday's ability."
+          }
+        ],
+        "commonMistake": "Podría abrir la ventana can be a polite request when addressed to usted. Podía abrirla normally describes past ability."
+      },
+      "items": [
+        {
+          "id": "condicional-simple.1",
+          "fr": "Tengo dos ofertas y no sé cuál elegir. Yo en tu lugar pediría más tiempo.",
+          "en": "I have two offers and don't know which to choose. If I were you, I'd ask for more time.",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "Tengo dos ofertas y no sé cuál elegir. Yo en tu lugar pediría más tiempo.",
+          "exEn": "I have two offers and don't know which to choose. If I were you, I'd ask for more time.",
+          "blank": "pediría",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.2",
+          "fr": "No alcanzo ese libro. ¿Podría usted bajarlo un momento?",
+          "en": "I can't reach that book. Could you take it down for a moment?",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "No alcanzo ese libro. ¿Podría usted bajarlo un momento?",
+          "exEn": "I can't reach that book. Could you take it down for a moment?",
+          "blank": "Podría",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.3",
+          "fr": "Ayer sí podía caminar hasta allí. Hoy, con esta lluvia, iría en auto.",
+          "en": "Yesterday I could walk there. Today, with this rain, I'd go by car.",
+          "note": "Iría imagines today's choice. Podía describes yesterday's ability.",
+          "ex": "Ayer sí podía caminar hasta allí. Hoy, con esta lluvia, iría en auto.",
+          "exEn": "Yesterday I could walk there. Today, with this rain, I'd go by car.",
+          "blank": "iría",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.4",
+          "fr": "El paso está cerrado. Sin ese problema, nosotros llegaríamos antes.",
+          "en": "The crossing is closed. Without that problem, we'd arrive earlier.",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "El paso está cerrado. Sin ese problema, nosotros llegaríamos antes.",
+          "exEn": "The crossing is closed. Without that problem, we'd arrive earlier.",
+          "blank": "llegaríamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.5",
+          "fr": "No conocemos tu plan. ¿Qué harías tú con una tarde libre?",
+          "en": "We don't know your plan. What would you do with a free afternoon?",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "No conocemos tu plan. ¿Qué harías tú con una tarde libre?",
+          "exEn": "We don't know your plan. What would you do with a free afternoon?",
+          "blank": "harías",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.6",
+          "fr": "Tengo un regalo para Ana. Me gustaría dárselo en persona.",
+          "en": "I have a present for Ana. I'd like to give it to her in person.",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "Tengo un regalo para Ana. Me gustaría dárselo en persona.",
+          "exEn": "I have a present for Ana. I'd like to give it to her in person.",
+          "blank": "gustaría",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.7",
+          "fr": "Luis está pensando en mudarse. Con un cuarto más, sus hijos tendrían espacio para jugar.",
+          "en": "Luis is thinking about moving. With one more room, his children would have space to play.",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "Luis está pensando en mudarse. Con un cuarto más, sus hijos tendrían espacio para jugar.",
+          "exEn": "Luis is thinking about moving. With one more room, his children would have space to play.",
+          "blank": "tendrían",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.8",
+          "fr": "Todavía no le escribiste. En tu lugar, yo le diría la verdad.",
+          "en": "You still haven't written to her. In your position, I'd tell her the truth.",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "Todavía no le escribiste. En tu lugar, yo le diría la verdad.",
+          "exEn": "You still haven't written to her. In your position, I'd tell her the truth.",
+          "blank": "diría",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.9",
+          "fr": "El viernes tenemos clase. Otro día saldríamos más temprano.",
+          "en": "We have class on Friday. On another day we'd leave earlier.",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "El viernes tenemos clase. Otro día saldríamos más temprano.",
+          "exEn": "We have class on Friday. On another day we'd leave earlier.",
+          "blank": "saldríamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condicional-simple.10",
+          "fr": "Veo que la puerta está cerrada. ¿Le molestaría abrirla un momento?",
+          "en": "I see the door is closed. Would you mind opening it for a moment?",
+          "note": "Add -ía, -ías, -íamos or another conditional ending to the infinitive. Some verbs use a shorter stem, including podr-, tendr-, har- and saldr-. Use the conditional to imagine a result, soften a request or give advice from another person's point of view.",
+          "ex": "Veo que la puerta está cerrada. ¿Le molestaría abrirla un momento?",
+          "exEn": "I see the door is closed. Would you mind opening it for a moment?",
+          "blank": "molestaría",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "condicional-simple.p1",
+          "fr": "El viaje cuesta demasiado. Con un precio más bajo, nosotros ___ los boletos.",
+          "ask": "Choose the conditional for the imagined purchase. «El viaje cuesta demasiado. Con un precio más bajo, nosotros ___ los boletos.»",
+          "en": "compraríamos",
+          "ex": "El viaje cuesta demasiado. Con un precio más bajo, nosotros compraríamos los boletos.",
+          "exEn": "The trip costs too much. At a lower price, we'd buy the tickets.",
+          "options": [
+            "compramos",
+            "comprábamos",
+            "compraremos"
+          ]
+        },
+        {
+          "id": "condicional-simple.p2",
+          "fr": "No es una orden. ¿Me ___ prestar tu libro, por favor?",
+          "ask": "Choose the conditional that softens this tú request. «No es una orden. ¿Me ___ prestar tu libro, por favor?»",
+          "en": "podrías",
+          "ex": "No es una orden. ¿Me podrías prestar tu libro, por favor?",
+          "exEn": "It isn't an order. Could you lend me your book, please?",
+          "options": [
+            "podrás",
+            "pudiste",
+            "podían"
+          ]
+        },
+        {
+          "id": "condicional-simple.p3",
+          "fr": "No quiero decidir por ti. Yo en tu lugar ___ una lista primero.",
+          "ask": "Choose the conditional of hacer to give advice. «No quiero decidir por ti. Yo en tu lugar ___ una lista primero.»",
+          "en": "haría",
+          "ex": "No quiero decidir por ti. Yo en tu lugar haría una lista primero.",
+          "exEn": "I don't want to decide for you. If I were you, I'd make a list first.",
+          "options": [
+            "hice",
+            "haré",
+            "hago"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluscuamperfecto",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "preterito-perfecto",
+        "imperfecto"
+      ],
+      "teaching": {
+        "rule": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+        "examples": [
+          {
+            "fr": "Llegué a la estación a las ocho. El primer tren ya había salido.",
+            "en": "I reached the station at eight. The first train had already left.",
+            "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear."
+          },
+          {
+            "fr": "Cuando nos llamaron, la cena estaba lista. Nosotros ya habíamos puesto la mesa.",
+            "en": "When they called us, dinner was ready. We had already set the table.",
+            "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ana abrió el sobre ayer. Su hermano lo había enviado el lunes.",
+            "en": "Ana opened the envelope yesterday. Her brother had sent it on Monday.",
+            "note": "The sending happened before the opening."
+          }
+        ],
+        "commonMistake": "Las cartas ya habían llegado uses habían for the plural subject. The participle llegado keeps its form."
+      },
+      "items": [
+        {
+          "id": "pluscuamperfecto.1",
+          "fr": "Llegué a la estación a las ocho. El primer tren ya había salido.",
+          "en": "I reached the station at eight. The first train had already left.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "Llegué a la estación a las ocho. El primer tren ya había salido.",
+          "exEn": "I reached the station at eight. The first train had already left.",
+          "blank": "había salido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.2",
+          "fr": "Cuando nos llamaron, la cena estaba lista. Nosotros ya habíamos puesto la mesa.",
+          "en": "When they called us, dinner was ready. We had already set the table.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "Cuando nos llamaron, la cena estaba lista. Nosotros ya habíamos puesto la mesa.",
+          "exEn": "When they called us, dinner was ready. We had already set the table.",
+          "blank": "habíamos puesto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.3",
+          "fr": "Ana abrió el sobre ayer. Su hermano lo había enviado el lunes.",
+          "en": "Ana opened the envelope yesterday. Her brother had sent it on Monday.",
+          "note": "The sending happened before the opening.",
+          "ex": "Ana abrió el sobre ayer. Su hermano lo había enviado el lunes.",
+          "exEn": "Ana opened the envelope yesterday. Her brother had sent it on Monday.",
+          "blank": "había enviado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.4",
+          "fr": "No reconociste la calle. Nunca habías pasado por ese barrio.",
+          "en": "You didn't recognize the street. You had never been through that neighborhood.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "No reconociste la calle. Nunca habías pasado por ese barrio.",
+          "exEn": "You didn't recognize the street. You had never been through that neighborhood.",
+          "blank": "habías pasado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.5",
+          "fr": "A las nueve todavía faltaban dos sillas. Las otras ya habían llegado.",
+          "en": "At nine we still needed two chairs. The others had already arrived.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "A las nueve todavía faltaban dos sillas. Las otras ya habían llegado.",
+          "exEn": "At nine we still needed two chairs. The others had already arrived.",
+          "blank": "habían llegado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.6",
+          "fr": "La puerta estaba abierta al volver. Yo la había dejado cerrada.",
+          "en": "The door was open when I got back. I had left it closed.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "La puerta estaba abierta al volver. Yo la había dejado cerrada.",
+          "exEn": "The door was open when I got back. I had left it closed.",
+          "blank": "había dejado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.7",
+          "fr": "Nos contaron el final en la fila. Todavía no habíamos visto la película.",
+          "en": "They told us the ending in line. We hadn't seen the film yet.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "Nos contaron el final en la fila. Todavía no habíamos visto la película.",
+          "exEn": "They told us the ending in line. We hadn't seen the film yet.",
+          "blank": "habíamos visto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.8",
+          "fr": "Encontré tus notas dentro del libro. Tú me las habías dado en clase.",
+          "en": "I found your notes inside the book. You had given them to me in class.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "Encontré tus notas dentro del libro. Tú me las habías dado en clase.",
+          "exEn": "I found your notes inside the book. You had given them to me in class.",
+          "blank": "habías dado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.9",
+          "fr": "Ayer volvió a mi casa. La última vez había venido en invierno.",
+          "en": "She came to my house again yesterday. The previous time she had come in winter.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "Ayer volvió a mi casa. La última vez había venido en invierno.",
+          "exEn": "She came to my house again yesterday. The previous time she had come in winter.",
+          "blank": "había venido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "pluscuamperfecto.10",
+          "fr": "Los niños pidieron más pan. Ya se habían comido todo lo que había en la mesa.",
+          "en": "The children asked for more bread. They had already eaten all the bread on the table.",
+          "note": "To look back from one past moment to an earlier action, use había, habías, habíamos or habían with a past participle. Only haber changes with the subject. Ya, todavía no and nunca can make the order of the two events clear.",
+          "ex": "Los niños pidieron más pan. Ya se habían comido todo lo que había en la mesa.",
+          "exEn": "The children asked for more bread. They had already eaten all the bread on the table.",
+          "blank": "habían comido",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "pluscuamperfecto.p1",
+          "fr": "Abrimos la tienda a las diez. Dos personas ya ___ fila antes de que abriéramos.",
+          "ask": "Choose the earlier action with the correct auxiliary and participle. «Abrimos la tienda a las diez. Dos personas ya ___ fila antes de que abriéramos.»",
+          "en": "habían hecho",
+          "ex": "Abrimos la tienda a las diez. Dos personas ya habían hecho fila antes de que abriéramos.",
+          "exEn": "We opened the shop at ten. Two people had already lined up before we opened.",
+          "options": [
+            "había hecho",
+            "habían hicieron",
+            "habían hechos"
+          ]
+        },
+        {
+          "id": "pluscuamperfecto.p2",
+          "fr": "No te pude llamar anoche. Yo ___ tu número unos días antes.",
+          "ask": "Which form fits the earlier action by yo? «No te pude llamar anoche. Yo ___ tu número unos días antes.»",
+          "en": "había perdido",
+          "ex": "No te pude llamar anoche. Yo había perdido tu número unos días antes.",
+          "exEn": "I couldn't call you last night. I had lost your number a few days earlier.",
+          "options": [
+            "habíamos perdido",
+            "habían perdido",
+            "había perdí"
+          ]
+        },
+        {
+          "id": "pluscuamperfecto.p3",
+          "fr": "Volvimos a mirar la foto. Nosotros ya la ___ el día anterior.",
+          "ask": "Choose the form of ver that fits nosotros and the earlier time. «Volvimos a mirar la foto. Nosotros ya la ___ el día anterior.»",
+          "en": "habíamos visto",
+          "ex": "Volvimos a mirar la foto. Nosotros ya la habíamos visto el día anterior.",
+          "exEn": "We looked at the photo again. We had already seen it the previous day.",
+          "options": [
+            "habían visto",
+            "habíamos vista",
+            "habíamos vimos"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -110,6 +110,7 @@ create table if not exists school.live_class_scores (
   student_id uuid not null references auth.users(id) on delete cascade,
   grant_id uuid not null references school.class_memberships(id) on delete cascade,
   points integer not null check (points >= 0),
+  scored_round_count integer not null default 0 check (scored_round_count >= 0),
   recognition_count integer not null check (recognition_count >= 0),
   participation_seconds integer not null check (participation_seconds >= 0),
   primary key (session_id, student_id)
@@ -416,9 +417,10 @@ begin
   if not found then return; end if;
 
   insert into school.live_class_scores as existing
-    (session_id, student_id, grant_id, points, recognition_count, participation_seconds)
+    (session_id, student_id, grant_id, points, scored_round_count, recognition_count, participation_seconds)
   select a.session_id, a.student_id, a.grant_id,
     case when a.option_id = v_key then 100 + a.speed_points else 0 end,
+    case when v_key is not null then 1 else 0 end,
     case when a.option_id = v_key and v_step->'recognition' = 'true'::jsonb then 1 else 0 end,
     a.participation_seconds
   from school.live_class_answers a
@@ -428,9 +430,13 @@ begin
     and (m.valid_until is null or m.valid_until > p_now)
   on conflict (session_id, student_id) do update set
     grant_id = excluded.grant_id,
-    points = existing.points + excluded.points,
-    recognition_count = existing.recognition_count + excluded.recognition_count,
-    participation_seconds = existing.participation_seconds + excluded.participation_seconds;
+    points = excluded.points + case when existing.grant_id = excluded.grant_id then existing.points else 0 end,
+    scored_round_count = excluded.scored_round_count
+      + case when existing.grant_id = excluded.grant_id then existing.scored_round_count else 0 end,
+    recognition_count = excluded.recognition_count
+      + case when existing.grant_id = excluded.grant_id then existing.recognition_count else 0 end,
+    participation_seconds = excluded.participation_seconds
+      + case when existing.grant_id = excluded.grant_id then existing.participation_seconds else 0 end;
   delete from school.live_class_answers where session_id = p_room.id and step_id = v_id and not accepted;
   update school.live_class_answers set first_issued_at = null, option_id = null, speed_points = null, participation_seconds = null
     where session_id = p_room.id and step_id = v_id;
@@ -445,7 +451,7 @@ create or replace function school.live_class_board(
       encode(sha256(convert_to(p_room.board_alias_salt::text || ':' || s.student_id::text, 'UTF8')), 'hex') as alias
     from school.live_class_scores s
     join school.class_memberships m on m.id = s.grant_id and m.class_id = p_room.class_id
-    where s.session_id = p_room.id and m.role = 'student' and m.revoked_at is null
+    where s.session_id = p_room.id and s.scored_round_count > 0 and m.role = 'student' and m.revoked_at is null
       and m.valid_from <= p_now and (m.valid_until is null or m.valid_until > p_now)
   ), individual as (
     select student_id, 'Player ' || substr(alias, 1, 8) as name, points,
@@ -473,7 +479,8 @@ declare
   v_hash bytea;
   v_room school.live_class_sessions := p_room;
 begin
-  if v_mode = 'off' or p_room.phase <> 'revealed' then return p_room; end if;
+  if v_mode = 'off' or p_room.phase <> 'revealed'
+    or p_room.steps->p_room.step_index->>'kind' not in ('quiz','exit') then return p_room; end if;
   if v_mode = 'individual' and exists (
     select from school.class_memberships m where m.class_id = p_room.class_id and m.role = 'student'
       and m.age_band is distinct from '18_plus' and m.age_band is distinct from '13_17'
@@ -481,7 +488,8 @@ begin
   ) then v_mode := 'teams'; end if;
   select sha256(convert_to(coalesce(jsonb_agg(jsonb_build_array(a.student_id,a.points) order by a.student_id),'[]')::text,'UTF8'))
     into v_hash from school.live_class_scores a join school.class_memberships m on m.id = a.grant_id
-    where a.session_id = p_room.id and m.class_id = p_room.class_id and m.role = 'student' and m.revoked_at is null
+    where a.session_id = p_room.id and a.scored_round_count > 0 and m.class_id = p_room.class_id
+      and m.role = 'student' and m.revoked_at is null
       and m.valid_from <= p_now and (m.valid_until is null or m.valid_until > p_now);
   if p_room.board_hash is distinct from v_hash or p_room.board <> v_mode then
     update school.live_class_sessions set board = v_mode, board_hash = v_hash,
@@ -528,7 +536,8 @@ begin
       end if;
     end if;
   end if;
-  if p_room.phase = 'revealed' and not p_room.step_unavailable and p_room.board <> 'off' then
+  if p_room.phase = 'revealed' and not p_room.step_unavailable and p_room.board <> 'off'
+     and v_step->>'kind' in ('quiz','exit') then
     select b.board,b.student_rank into v_board, v_rank
       from school.live_class_board(p_room, case when p_role = 'student' then p_actor end, p_now) b;
   end if;

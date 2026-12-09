@@ -203,11 +203,13 @@ begin
   end;
   state := school.live_class_dispatch('command',action,t+interval '5.501 seconds');
   perform pg_temp.live_assert(state#>>'{result,counts,a}' = '1' and state#>>'{result,counts,b}' = '1'
-    and not (state->'result' ? 'correctOptionID'),'poll aggregates distinct ungraded ballots only');
+    and not (state->'result' ? 'correctOptionID') and not (state ? 'board'),
+    'poll aggregates distinct ungraded ballots without disclosing a board');
   perform pg_temp.live_assert(not exists(select from school.live_class_answers a where a.session_id = room and a.option_id is not null),
     'raw ballot cleared upon finalization');
-  perform pg_temp.live_assert(not exists(select from school.live_class_scores s where s.session_id = room and (s.points > 0 or s.recognition_count > 0)),
-    'poll cannot award points or recognition');
+  perform pg_temp.live_assert(not exists(select from school.live_class_scores s where s.session_id = room
+    and (s.points > 0 or s.recognition_count > 0 or s.scored_round_count > 0)),
+    'poll cannot award points, recognition, or a leaderboard entry');
 
   state := school.live_class_dispatch('command',scoped || jsonb_build_object('action','advance','expectedSequence',8,'commandID',gen_random_uuid()),t+interval '6 seconds');
   state := school.live_class_dispatch('command',scoped || jsonb_build_object('action','open','expectedSequence',9,'commandID',gen_random_uuid()),t+interval '6 seconds');
@@ -252,6 +254,8 @@ begin
     raise exception 'revoked learner read past grant';
   exception when sqlstate 'OK403' then null;
   end;
+  insert into school.class_memberships (class_id,actor_id,role,age_band,valid_from)
+    values (room_a,alice,'student','18_plus',t+interval '11 seconds');
 
   perform pg_temp.live_actor(teacher,'aal2');
   sequence := seq_before + 1;
@@ -265,12 +269,18 @@ begin
       perform pg_temp.live_actor(bob);
       perform school.live_class_dispatch('submit',scoped || jsonb_build_object('stepID',state#>>'{step,id}','optionID','b'),
         t+interval '13 seconds');
+      if state#>>'{step,id}' = 'draft' then
+        perform pg_temp.live_actor(alice);
+        perform school.live_class_dispatch('submit',scoped || '{"stepID":"draft","optionID":"a"}',t+interval '13 seconds');
+      end if;
       perform pg_temp.live_actor(teacher,'aal2');
     end if;
   end loop;
   perform pg_temp.live_assert(state#>>'{step,kind}' = 'exit' and state->>'phase' = 'revealed','all three exit ticket steps run');
   perform pg_temp.live_assert((select s.recognition_count from school.live_class_scores s where s.session_id = room and s.student_id = bob) = 1,
     'teacher-approved draft and exit game points do not produce checked-item recognition');
+  perform pg_temp.live_assert((select s.points = 0 and s.recognition_count = 0 from school.live_class_scores s
+    where s.session_id = room and s.student_id = alice),'new grant cannot revive points from the revoked grant');
   cmd := gen_random_uuid();
   action := scoped || jsonb_build_object('action','end','expectedSequence',sequence,'commandID',cmd);
   state := school.live_class_dispatch('command',action,t+interval '15 seconds');

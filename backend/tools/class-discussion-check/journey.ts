@@ -1,3 +1,4 @@
+import { runSocialJourney } from "../class-social-check/journey.ts";
 import postgres from "npm:postgres@3.4.7";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { createDiscussionEndpoint } from "../../supabase/functions/class-discussion/runtime.ts";
@@ -93,9 +94,7 @@ async function createActor(name: string, staff = false) {
     const factor = await client.auth.mfa.enroll({ factorType: "totp" });
     if (factor.error || factor.data.type !== "totp") {
       throw new Error(
-        `Synthetic MFA enrollment failed: ${
-          factor.error?.code ?? "wrong_factor"
-        }`,
+        `Synthetic MFA enrollment failed: ${factor.error?.code ?? "wrong_factor"}`,
       );
     }
     const verified = await client.auth.mfa.challengeAndVerify({
@@ -152,20 +151,17 @@ try {
       values (${classId}, ${actorId}, ${role}, ${age})`;
   }
 
+  await runSocialJourney({ sql, classId: classA, otherClassId: classB, teacher, student: aStudent, outsider: bStudent });
+
   // Only the exact synthetic strings and class A item are cleared by this fixture.
-  let itemApproved = true;
+  await sql`insert into school.discussion_library_items(class_id,org_id,item_id,revision,title,language,allowed_uses)
+    values(${classA},${org},${classAItemId},'r1','Le paquet','fr',array['discussion'])`;
   let nextScan: ReturnType<typeof submissionGate> | undefined;
   let nextSubmission:
     | (ReturnType<typeof submissionGate> & { draftId: string })
     | undefined;
   const endpoint = createDiscussionEndpoint({
     allowDirect: true,
-    approvedItem: (_tx, post) =>
-      Promise.resolve(
-        itemApproved && post.itemId === classAItemId &&
-          post.classId === classA &&
-          post.orgId === org && post.authorId === aStudent.id,
-      ),
     scanner: {
       async checkText(classId, text) {
         if (classId === classA && text === reply && nextScan) {
@@ -174,9 +170,7 @@ try {
           gate.entered.resolve();
           await gate.release.promise;
         }
-        return classId === classA && (text === prompt || text === reply)
-          ? "clear"
-          : "uncertain";
+        return classId === classA && (text === prompt || text === reply) ? "clear" : "uncertain";
       },
     },
   });
@@ -223,14 +217,12 @@ try {
       equal(response.headers.get("cache-control"), "no-store");
       return { status: response.status, body: await response.json() };
     };
-    const loopback = (port: number) =>
-      `http://127.0.0.1:${port}/functions/v1/class-discussion`;
+    const loopback = (port: number) => `http://127.0.0.1:${port}/functions/v1/class-discussion`;
     const request = requestAt(loopback(server.addr.port));
     const withoutScanner = requestAt(
       defaultEndpoint ?? loopback(defaultServer!.addr.port),
     );
-    const submit = (draftId: string) =>
-      request(aStudent.token, classA, "submit", { draftId });
+    const submit = (draftId: string) => request(aStudent.token, classA, "submit", { draftId });
     const waitForRequest = async (
       gate: ReturnType<typeof submissionGate>,
       response: ReturnType<typeof submit>,
@@ -335,8 +327,7 @@ try {
       })).status,
       404,
     );
-    const [row] =
-      await sql`select author_id, org_id, class_id, thread_id, count(*) over ()::int as rows
+    const [row] = await sql`select author_id, org_id, class_id, thread_id, count(*) over ()::int as rows
       from school.discussion_posts where id = ${replyId}`;
     deepStrictEqual({ ...row }, {
       author_id: aStudent.id,
@@ -349,8 +340,7 @@ try {
       draftId: string,
       publishedIds: string[],
     ) => {
-      const [stored] =
-        await sql`select class_id, author_id, thread_id, payload->>'state' as state,
+      const [stored] = await sql`select class_id, author_id, thread_id, payload->>'state' as state,
         payload->>'publishedAt' as published_at from school.discussion_posts where id = ${draftId}`;
       deepStrictEqual({ ...stored }, {
         class_id: classA,
@@ -387,8 +377,7 @@ try {
       await withoutScanner(aStudent.token, classA, "react", reaction),
       reacted,
     );
-    const reactions =
-      await sql`select class_id, author_id, post_id, reaction from school.discussion_reactions where post_id = ${replyId}`;
+    const reactions = await sql`select class_id, author_id, post_id, reaction from school.discussion_reactions where post_id = ${replyId}`;
     deepStrictEqual(reactions.map((entry) => ({ ...entry })), [{
       class_id: classA,
       author_id: aStudent.id,
@@ -404,10 +393,8 @@ try {
     equal(pending.status, 201);
     equal(pending.body.post.grantId, undefined);
     const pendingId = pending.body.post.id;
-    const submitPending = () =>
-      withoutScanner(aStudent.token, classA, "submit", { draftId: pendingId });
-    const controls = (policy: Record<string, unknown>) =>
-      withoutScanner(teacher.token, classA, "controls", { policy });
+    const submitPending = () => withoutScanner(aStudent.token, classA, "submit", { draftId: pendingId });
+    const controls = (policy: Record<string, unknown>) => withoutScanner(teacher.token, classA, "controls", { policy });
     const disabled = await submitAcrossChange(pendingId, async () => {
       equal((await controls({ studentPosting: "off" })).status, 200);
     });
@@ -473,8 +460,7 @@ try {
       hidden.body.posts.map((post: { id: string }) => post.id).sort(),
       [promptId, replyId].sort(),
     );
-    const [heldRow] =
-      await sql`select author_id, org_id, class_id, thread_id, payload->>'state' as state,
+    const [heldRow] = await sql`select author_id, org_id, class_id, thread_id, payload->>'state' as state,
       payload->>'moderationReason' as reason from school.discussion_posts where id = ${pendingId}`;
     deepStrictEqual({ ...heldRow }, {
       author_id: aStudent.id,
@@ -512,8 +498,8 @@ try {
       (await withoutScanner(aStudent.token, classA, "compose", {
         kind: "post",
         reserveMedia: "video",
-      })).body.error,
-      "media_disabled",
+      })).status,
+      201,
     );
     equal(
       (await withoutScanner(aStudent.token, classA, "compose", {
@@ -557,7 +543,13 @@ try {
       "fr",
     );
 
-    const share = { kind: "share", itemId: classAItemId };
+    const share = { kind: "share", itemId: classAItemId, itemRevision: "r1" };
+    deepStrictEqual((await request(teacher.token, classA, "items")).body.items, [{
+      itemId: classAItemId,
+      revision: "r1",
+      title: "Le paquet",
+    }]);
+    equal((await request(teacher.token, classB, "items")).status, 404);
     await sql`insert into school.discussion_settings(class_id, policy)
       values (${classB}, ${sql.json({ studentsMayStart: true })})`;
     equal(
@@ -584,6 +576,7 @@ try {
     });
     equal(shared.status, 200);
     equal(shared.body.post.itemId, classAItemId);
+    equal(shared.body.post.itemTitle, "Le paquet");
     deepStrictEqual(
       (await request(bStudent.token, classB, "list")).body.posts,
       [],
@@ -596,11 +589,13 @@ try {
       author_id: aStudent.id,
       item_id: classAItemId,
     });
-    itemApproved = false;
+    await sql`update school.discussion_library_items set revision='r2' where class_id=${classA} and item_id=${classAItemId}`;
     const withdrawn = (await request(teacher.token, classA, "list")).body.posts
       .find((post: { id: string }) => post.id === shareId);
     equal(withdrawn.itemId, null);
+    equal(withdrawn.itemTitle, undefined);
 
+    const originalGrantId = (await request(aStudent.token, classA, "list")).body.grantId;
     const revoking = await request(aStudent.token, classA, "compose", {
       kind: "reply",
       parentId: promptId,
@@ -649,8 +644,67 @@ try {
       404,
     );
 
-    const publicTables =
-      await sql`select has_table_privilege('authenticated', 'school.discussion_posts', 'SELECT') as readable`;
+    const learner = await request(aStudent.token, classA, "list");
+    const grantId = learner.body.grantId;
+    equal(grantId !== originalGrantId, true);
+    equal((await request(aStudent.token, classA, "list", { expectedGrantId: originalGrantId })).status, 409);
+    equal(
+      (await request(aStudent.token, classA, "compose", { kind: "reply", parentId: promptId, text: reply, grantId: originalGrantId }))
+        .status,
+      409,
+    );
+    equal((await request(aStudent.token, classA, "list", { grantId: grantId, expectedGrantId: originalGrantId })).status, 400);
+    const actorName = "Professeur L.";
+    await sql`insert into school.discussion_identities(class_id,actor_id,display_name) values(${classA},${teacher.id},${actorName})`;
+    const announcement = { kind: "announcement", text: prompt, operationId: crypto.randomUUID() };
+    const compose = await request(teacher.token, classA, "compose", announcement);
+    equal(compose.status, 201);
+    const announcementId = compose.body.post.id;
+    equal((await request(teacher.token, classA, "compose", announcement)).body.post.id, announcementId);
+    equal((await request(teacher.token, classA, "compose", { ...announcement, text: reply })).status, 409);
+    equal((await request(teacher.token, classA, "submit", { draftId: announcementId })).status, 200);
+    equal((await request(aStudent.token, classA, "pin", { postId: announcementId, pinned: true })).status, 403);
+    equal((await request(teacher.token, classA, "pin", { postId: announcementId, pinned: true })).status, 200);
+    equal((await controls({ hideRepliesUntilResponse: true, slowModeSeconds: 60 })).status, 200);
+    const page = await request(aStudent.token, classA, "list", { limit: 1, expectedGrantId: grantId });
+    equal(page.body.posts[0].id, announcementId);
+    equal(page.body.posts[0].authorDisplayName, actorName);
+    equal(page.body.className, "Synthetic classroom");
+    const next = await request(aStudent.token, classA, "list", { limit: 10, cursor: page.body.nextCursor });
+    equal(next.status, 200);
+    equal(next.body.posts.some((p: { id: string }) => p.id === announcementId || p.id === replyId), false);
+    equal((await request(aStudent.token, classA, "react", { postId: replyId, reaction: "thanks" })).status, 404);
+    const reserved = await request(aStudent.token, classA, "compose", { kind: "reply", text: reply, parentId: promptId });
+    equal(await submit(reserved.body.post.id).then((r) => r.status), 200);
+    const unhidden = await request(aStudent.token, classA, "list");
+    equal(unhidden.body.posts.some((p: { id: string }) => p.id === replyId), true);
+    const again = await request(aStudent.token, classA, "compose", { kind: "reply", text: reply, parentId: promptId });
+    equal((await submit(again.body.post.id)).body.error, "slow_mode");
+    equal((await request(teacher.token, classA, "mute", { memberId: aStudent.id, duration: "day" })).body.muted, true);
+    equal((await submit(again.body.post.id)).body.error, "student_muted");
+    equal((await request(teacher.token, classA, "mute", { memberId: aStudent.id, duration: "off" })).body.muted, false);
+    const counts = () =>
+      request(aStudent.token, classA, "list").then((r) => r.body.posts.find((p: { id: string }) => p.id === replyId).reactionCounts);
+    equal(await counts(), null);
+    equal((await controls({ showStudentReactionCounts: true })).status, 200);
+    deepStrictEqual(await counts(), { like: 0, celebrate: 0, thanks: 1 });
+    equal((await request(aStudent.token, classA, "react", { postId: replyId, reaction: "like" })).status, 200);
+    equal((await request(aStudent.token, classA, "react", { postId: replyId, reaction: "like" })).status, 200);
+    deepStrictEqual(await counts(), { like: 1, celebrate: 0, thanks: 0 });
+    await sql`insert into school.discussion_school_policy(org_id,limits) values(${org},'{"showStudentReactionCounts":false,"allowedMedia":{"photo":false}}')`;
+    equal(await counts(), null);
+    await sql`update school.class_memberships set age_band='13_17' where id=${grantId}`;
+    const teenPolicy = (await request(aStudent.token, classA, "list")).body.policy;
+    equal(teenPolicy.allowedMedia.video, false);
+    equal(
+      (await request(aStudent.token, classA, "compose", { kind: "reply", parentId: promptId, reserveMedia: "video" })).body.error,
+      "media_disabled",
+    );
+    await sql`update school.class_memberships set age_band='under_13' where id=${grantId}`;
+    equal((await request(aStudent.token, classA, "list")).status, 404);
+    equal((await request(aStudent.token, classB, "list")).status, 200);
+
+    const publicTables = await sql`select has_table_privilege('authenticated', 'school.discussion_posts', 'SELECT') as readable`;
     equal(publicTables[0].readable, false);
     const deleted = await admin.auth.admin.deleteUser(aStudent.id);
     equal(deleted.error, null);
@@ -660,7 +714,7 @@ try {
     equal(remaining.count, 0);
 
     console.log(
-      "Class discussion journey passed: MFA, Class A prompt/reply/list/reaction/share, concurrent reply retry, cross-class refusal, in-flight off/lock/revocation refusals with unchanged draft and published feed, persisted no-scanner hold, teacher review cannot clear a missing scan, synthetic scanner clears the same reply, unavailable media/share refusal, scoped share revocation, feed closure and reopening, distinct immutable class languages, grant reissue, private table, account cleanup.",
+      "Class discussion journey passed: MFA, Class A prompt/reply/list/reaction/share, concurrent reply retry, cross-class refusal, in-flight off/lock/revocation refusals with unchanged draft and published feed, persisted no-scanner hold, teacher review cannot clear a missing scan, synthetic scanner clears the same reply, unavailable media/share refusal, scoped share revocation, feed closure and reopening, distinct immutable class languages, grant reissue, pin, keyset pagination, school identity, mute and slow mode, hidden prompt replies, grant-bound compose receipts, school reaction count limits, approved library revision, teen and under-13 policy, private table, account cleanup.",
     );
   } finally {
     await Promise.all([server.shutdown(), defaultServer?.shutdown()]);

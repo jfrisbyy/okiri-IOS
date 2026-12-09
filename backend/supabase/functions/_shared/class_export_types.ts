@@ -111,6 +111,12 @@ export interface ClassExportAttachment {
   sourceRevision?: string;
 }
 
+export interface ClassExportIncidentModeration {
+  onHold: boolean;
+  reports: { reason: "bullying" | "unsafe" | "privacy" | "other"; total: number; reviewed: number }[];
+  actions: { action: "approve" | "remove" | "report" | "delete"; at: string }[];
+}
+
 export interface ClassExportDiscussionRow extends ClassExportClassRecord {
   id: string;
   authorId: string;
@@ -119,6 +125,7 @@ export interface ClassExportDiscussionRow extends ClassExportClassRecord {
   parentId: string | null;
   status: "live" | "held" | "removed";
   incidentId?: string;
+  moderation?: ClassExportIncidentModeration;
   body: string | null;
   attachments: readonly ClassExportAttachment[];
 }

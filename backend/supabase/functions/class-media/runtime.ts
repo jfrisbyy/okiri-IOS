@@ -11,7 +11,14 @@ import {
 import { classMediaDeliveryResponse } from "../_shared/class_media_delivery.ts";
 import { classMediaStorage } from "../_shared/class_media_storage.ts";
 import { adminClient, callerUserId, isScheduler, requireSecret } from "../_shared/runtime.ts";
-import { approveClassMedia, mayViewClassMedia, resolveMediaOrigin, type VerifiedMediaActor } from "./authorization.ts";
+import {
+  approveClassMedia,
+  cancelClassMedia,
+  listClassMedia,
+  mayViewClassMedia,
+  resolveMediaOrigin,
+  type VerifiedMediaActor,
+} from "./authorization.ts";
 import { lockMediaClass, PgClassMediaRepository } from "./repository.ts";
 
 export const CLASS_MEDIA_BUCKET = "class-media-private";
@@ -132,13 +139,13 @@ export function createClassMediaService(
     storage,
     school,
     authorization: {
-      async origin(media, transaction) {
+      async origin(media, transaction, purpose) {
         if (!actor) return null;
         if (transaction) {
           // Viewers are authenticated separately. A different origin is checked against its
           // committed reservation grant for continuing roster authority, not to act as them.
           const origin = actor.accountId === media.accountId ? actor : { accountId: media.accountId, aal2: true };
-          return await resolveMediaOrigin(repository.database(transaction), origin, media, true);
+          return await resolveMediaOrigin(repository.database(transaction), origin, media, true, purpose);
         }
         if (actor.accountId !== media.accountId) return null;
         return await sql.begin(async (tx) => {
@@ -183,6 +190,13 @@ export function createClassMediaEndpoint(options: { school?: ClassMediaSchoolPro
       if (request.method === "POST") {
         const input = await control(request);
         if (input instanceof Response) return input;
+        if (input.action === "queue" || input.action === "mine") {
+          const { action, classId, cursor } = input;
+          if (!uuid(classId) || (cursor !== undefined && !uuid(cursor))) return response({ error: "invalid_request" }, 400);
+          const { sql } = connections();
+          const page = await sql.begin(async (tx) => await listClassMedia(tx, actor, classId, action, cursor, options.school));
+          return page ? response(page, 200) : response(null, 404);
+        }
         const scope = scopeOf(input.classId, input.threadId);
         if (!scope || (input.action !== "reserve" && !uuid(input.mediaId))) return response({ error: "invalid_request" }, 400);
         const { sql, storage } = connections();
@@ -200,8 +214,12 @@ export function createClassMediaEndpoint(options: { school?: ClassMediaSchoolPro
             return result(await service.finalize(actor.accountId, scope, input.mediaId as string), 200);
           case "attachment":
             return result(await service.attachment(actor.accountId, scope, input.mediaId as string), 200);
+          case "cancel":
+            return (await cancelClassMedia(repository, actor, scope, input.mediaId as string))
+              ? response({ status: "cancelled" }, 200)
+              : response(null, 404);
           case "approve":
-            return (await approveClassMedia(repository, actor, scope, input.mediaId as string))
+            return (await approveClassMedia(repository, actor, scope, input.mediaId as string, options.school))
               ? response({ status: "approved" }, 200)
               : response(null, 404);
           default:

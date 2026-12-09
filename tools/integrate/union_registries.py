@@ -100,23 +100,29 @@ def sections(text: str):
     return blocks
 
 
+def stage(path: Path, n: int):
+    """Full text of a conflicted file at stage n (2 = ours, 3 = theirs), or None."""
+    import subprocess
+    r = subprocess.run(["git", "show", f":{n}:{path.relative_to(ROOT)}"], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
 def resolve_toml() -> bool:
+    """Whole-file union: git's hunks often split a section header from its shared body, so work
+    from the two full sides (index stages 2 and 3) and append theirs' missing sections after ours."""
     t = TOML.read_text()
-
-    def fix(m):
-        out, seen = [], set()
-        for h, b in sections(m.group(1)) + sections(m.group(2)):
-            if h and h in seen:
-                continue
-            if h:
-                seen.add(h)
-            out.append(b if b.endswith("\n") else b + "\n")
-        return "".join(out)
-
-    t2 = HUNK.sub(fix, t)
-    if t2 != t:
-        TOML.write_text(t2)
-    return "<<<<<<<" not in t2
+    if "<<<<<<<" not in t:
+        return True
+    ours, theirs = stage(TOML, 2), stage(TOML, 3)
+    if ours is None or theirs is None:
+        return False
+    have = {h for h, _ in sections(ours)}
+    extra = [b for h, b in sections(theirs) if h and h not in have]
+    out = ours if ours.endswith("\n") else ours + "\n"
+    for b in extra:
+        out += ("\n" if not out.endswith("\n\n") else "") + b.strip("\n") + "\n"
+    TOML.write_text(out)
+    return True
 
 
 def check() -> int:

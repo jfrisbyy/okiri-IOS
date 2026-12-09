@@ -2,7 +2,7 @@
 
 The checked-in Edge entry is `backend/supabase/functions/class-discussion/index.ts`. The journey runs the same endpoint factory on a loopback HTTP server with a scanner fixture. It signs into local Supabase Auth as synthetic accounts, completes staff TOTP, and checks the persisted row and live S08/S10 grant decisions in Supabase PostgreSQL.
 
-Use a disposable Supabase project with TOTP enrollment and verification enabled. Load base migrations 0002, 0003, 0004 and 0007, then 0048 and 0050 from S08 at `9da8c1013c56924472624c730baf1d53ef3f6421`, 0049 and 0051 from S10 at `2b90014c76dad17fa475a896204446a895cdbfc1`, and this branch’s discussion and moderation migrations. Apply the migrations in numeric order in the disposable project.
+Use a disposable Supabase project with TOTP enrollment, TOTP verification and private Storage. Apply the migrations in the order used by `backend/tools/school-services-check/stack.sh`. The discussion check also runs the signed-in asynchronous poll, visible-send and messaging journey.
 
 Set `SUPABASE_URL`, `SUPABASE_DB_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `OKIRI_LOCAL_ANON_KEY` from this local project. Use `127.0.0.1` for both URLs. The runner creates random synthetic users and class records and removes them on completion.
 
@@ -37,6 +37,14 @@ Send JSON with `Content-Type: application/json` and `Authorization: Bearer <call
 
 A submission retry uses the original draft ID. The client should clear protected state whenever the active account or class changes and apply a response only when its originating account and class still match the active view. The server selects the account from the verified session and resolves current grants, class language and policy in the database. A replacement enrollment permits a fresh route and refuses replay of a draft bound to the revoked grant. The candidate ships with conservative text limits and holds submissions until an approved first-party scanner is supplied. Media, production rollout and cross-service export authorization have separate validation requirements.
 
+## Feed and teacher controls
+
+The list response includes `role`, `className`, `grantId`, the effective `policy`, published `posts`, the viewer's recent held/declined `ownPosts`, their own `blockedMemberIds` and `nextCursor`. Requests accept a current `expectedGrantId` or `grantId`. Refresh the selected class on a 409 grant replacement. Send the returned cursor to load the next page. Pages contain up to 50 entries, with pinned announcements first and descending creation time within each group. Each post has a school-provisioned display name or a class-specific pseudonym.
+
+A teacher can use `pin` with `postId` and `pinned`, or `mute` with a verified student `memberId` and a `day`, `term` or `off` duration. The `settings` action returns the teacher's configured policy and effective limits, including when the class feed is closed. The `controls` patch accepts `slowModeSeconds`, `hideRepliesUntilResponse`, `reactionsEnabled` and `showStudentReactionCounts` alongside the existing options. Submission retries retain the original draft ID. A fresh enrollment needs a new draft. The server releases hidden prompt replies after a published response from the current student grant.
+
+List authorized library references with `items`. Compose a share with the selected `itemId` and `itemRevision`. The server resolves the school's exact class audience, language, allowed use and current revision again on read. Use a stable `operationId` to retry a compose request after interruption. Approval is provisioned through `school.discussion_library_items`. School limits and school identities are supplied through `school.discussion_school_policy` and `school.discussion_identities`.
+
 ## Authenticated media sequence
 
 Use the same class session and origin thread throughout. For a new root, compose with
@@ -49,7 +57,7 @@ In approval mode, the authorized teacher approves that upload in the same class.
 Use `action:"finalize"` with the original IDs. A held response leaves the attachment unavailable.
 
 For a cleared root, submit its original discussion draft with the media ID.
-For a cleared reply, compose the reply with its media reference and submit the resulting draft.
+For a reply, compose the original draft with `kind:"reply"`, the published `parentId` and `reserveMedia`. Bind the media reservation to this draft and submit the original draft after finalization.
 After publication, the authorized viewer can use
 `GET /functions/v1/class-media?classId=<A>&threadId=<thread>&mediaId=<media>&variant=playback`
 with the signed-in session and optional `Range` header. The viewer receives bytes through the authenticated endpoint.

@@ -303,12 +303,15 @@ async function denyDirectStorage(
 
 try {
   ok(scheduler, "a synthetic cleanup secret is required for this local runner");
-  const [teacher, student, bStudent, other] = await Promise.all([
-    actor("teacher", true),
-    actor("student"),
-    actor("class-b"),
-    actor("other"),
-  ]);
+  const [teacher, student, bStudent, other, classmate, reviewer] = await Promise
+    .all([
+      actor("teacher", true),
+      actor("student"),
+      actor("class-b"),
+      actor("other"),
+      actor("a-classmate"),
+      actor("a-reviewer", true),
+    ]);
   await sql`insert into school.orgs (id, kind) values (${orgId}, 'school')`;
   for (const classId of [classA, classB]) {
     await sql`insert into public.classrooms (id, organization_id, name, target_language, target_level, grade, lifecycle_state, term_starts_at, term_ends_at)
@@ -318,7 +321,9 @@ try {
   for (
     const [classId, accountId, role, age] of [
       [classA, teacher.id, "teacher", null],
+      [classA, reviewer.id, "co_teacher", null],
       [classA, student.id, "student", "18_plus"],
+      [classA, classmate.id, "student", "18_plus"],
       [classB, student.id, "student", "18_plus"],
       [classB, bStudent.id, "student", "18_plus"],
     ]
@@ -419,10 +424,12 @@ try {
       classId: string,
       threadId: string,
       kind: "photo" | "video",
+      draftId?: string,
     ) => {
       const type = kind === "photo" ? "image/png" : "video/mp4";
       const bytes = kind === "photo" ? photo : video;
       const input = {
+        ...(draftId ? { draftId, operationId: crypto.randomUUID() } : {}),
         kind,
         contentType: type,
         byteLength: bytes.length,
@@ -435,6 +442,19 @@ try {
         await act(token, configured, "reserve", classId, threadId, { input }),
         201,
       );
+      if (draftId) {
+        const retried = await payload(
+          await act(token, configured, "reserve", classId, threadId, { input }),
+          201,
+        );
+        deepStrictEqual(retried, reserved);
+        await payload(
+          await act(token, configured, "reserve", classId, threadId, {
+            input: { ...input, description: "Different operation content" },
+          }),
+          409,
+        );
+      }
       const { mediaId } = reserved;
       ok(typeof mediaId === "string" && mediaId.length === 36);
       mediaIds.add(mediaId);
@@ -455,19 +475,12 @@ try {
       mediaId: string,
       endpoint = configured,
     ) => act(token, endpoint, "finalize", classA, threadId, { mediaId });
-    const acceptReply = async (threadId: string, mediaId: string) => {
-      const draft = await payload(
-        await discuss(student.token, classA, "compose", {
-          kind: "reply",
-          media: { id: mediaId, kind: "video" },
-          parentId: threadId,
-        }),
-        201,
-      );
+    const acceptReply = async (draftId: string, mediaId: string) => {
       equal(
         (await payload(
           await discuss(student.token, classA, "submit", {
-            draftId: draft.post.id,
+            draftId,
+            mediaId,
           }),
           202,
         )).post.state,
@@ -475,7 +488,7 @@ try {
       );
       const accepted = await payload(
         await discuss(teacher.token, classA, "publish", {
-          postId: draft.post.id,
+          postId: draftId,
         }),
         200,
       );
@@ -507,7 +520,46 @@ try {
     );
 
     const photoId = await reserve(student.token, classA, threadId, "photo");
-    const videoId = await reserve(student.token, classA, threadId, "video");
+    const responseDraft = await payload(
+      await discuss(student.token, classA, "compose", {
+        kind: "reply",
+        parentId: threadId,
+        reserveMedia: "video",
+      }),
+      201,
+    );
+    const responseId: string = responseDraft.post.id;
+    const videoId = await reserve(
+      student.token,
+      classA,
+      threadId,
+      "video",
+      responseId,
+    );
+    const page = (
+      token: string,
+      action: "mine" | "queue",
+      endpoint = configured,
+    ) => post(endpoint, token, { v: 1, classId: classA, action });
+    const myPage = await payload(await page(student.token, "mine"), 200);
+    equal(
+      myPage.items.find((r: { mediaId: string }) => r.mediaId === videoId)
+        ?.state,
+      "pending_scan",
+    );
+    for (const token of [student.token, teacher.base, bStudent.token]) {
+      await empty(await page(token, "queue"), 404);
+    }
+    deepStrictEqual(
+      (await payload(await page(teacher.token, "queue"), 200)).items,
+      [],
+    );
+    await empty(
+      await act(teacher.token, configured, "approve", classA, threadId, {
+        mediaId: videoId,
+      }),
+      404,
+    );
     await payload(
       await discuss(teacher.token, classA, "controls", {
         policy: { allowedMedia: { photo: false } },
@@ -573,8 +625,40 @@ try {
         .status,
       "held",
     );
-    await payload(
+    const queue = await payload(await page(teacher.token, "queue"), 200);
+    deepStrictEqual(queue.items, [{
+      mediaId: videoId,
+      draftId: responseId,
+      threadId,
+      kind: "video",
+      description,
+      state: "awaiting_approval",
+    }]);
+    equal(queue.nextCursor, null);
+    deepStrictEqual(
+      (await payload(await page(teacher.token, "queue", noScanner), 200)).items,
+      [],
+    );
+    await empty(
+      await act(teacher.token, noScanner, "approve", classA, threadId, {
+        mediaId: videoId,
+      }),
+      404,
+    );
+    checks = "hold";
+    deepStrictEqual(
+      (await payload(await page(teacher.token, "queue"), 200)).items,
+      [],
+    );
+    await empty(
       await act(teacher.token, configured, "approve", classA, threadId, {
+        mediaId: videoId,
+      }),
+      404,
+    );
+    checks = "clear";
+    await payload(
+      await act(reviewer.token, configured, "approve", classA, threadId, {
         mediaId: videoId,
       }),
       200,
@@ -624,7 +708,71 @@ try {
       await get(student.token, classA, threadId, videoId, "playback"),
       404,
     );
-    const replyId = await acceptReply(threadId, videoId);
+    const secondDraft = await payload(
+      await discuss(student.token, classA, "compose", {
+        kind: "reply",
+        parentId: threadId,
+        reserveMedia: "video",
+      }),
+      201,
+    );
+    await payload(
+      await discuss(student.token, classA, "submit", {
+        draftId: secondDraft.post.id,
+        mediaId: videoId,
+      }),
+      403,
+    );
+    await empty(
+      await get(
+        classmate.token,
+        classA,
+        threadId,
+        videoId,
+        "playback",
+        configured,
+        "bytes=0-11",
+      ),
+      404,
+    );
+    const replyId = await acceptReply(responseId, videoId);
+    await empty(
+      await act(student.token, configured, "cancel", classA, threadId, {
+        mediaId: videoId,
+      }),
+      404,
+    );
+    ok(
+      !(await payload(await page(student.token, "mine"), 200)).items.some((
+        r: { mediaId: string },
+      ) => r.mediaId === videoId),
+    );
+    const abandonedId = await reserve(
+      student.token,
+      classA,
+      threadId,
+      "video",
+      secondDraft.post.id,
+    );
+    await empty(
+      await act(teacher.token, configured, "cancel", classA, threadId, {
+        mediaId: abandonedId,
+      }),
+      404,
+    );
+    for (let retry = 0; retry < 2; retry++) {
+      equal(
+        (await payload(
+          await act(student.token, configured, "cancel", classA, threadId, {
+            mediaId: abandonedId,
+          }),
+          200,
+        )).status,
+        "cancelled",
+      );
+    }
+    await empty(await ready(student.token, threadId, abandonedId), 404);
+
     equal(
       (await payload(
         await discuss(student.token, classA, "submit", { draftId: replyId }),
@@ -690,6 +838,41 @@ try {
         playableSha,
       );
     }
+    const classmateRange = () =>
+      get(
+        classmate.token,
+        classA,
+        threadId,
+        videoId,
+        "playback",
+        configured,
+        "bytes=0-11",
+      );
+    const changePolicy = async (policy: Record<string, unknown>) =>
+      await payload(
+        await discuss(teacher.token, classA, "controls", { policy }),
+        200,
+      );
+    const rangeAllowed = async () => {
+      const res = await classmateRange();
+      equal(res.status, 206);
+      deepStrictEqual(
+        new Uint8Array(await res.arrayBuffer()),
+        playback.slice(0, 12),
+      );
+    };
+    await rangeAllowed();
+    await changePolicy({ hideRepliesUntilResponse: true });
+    await empty(await classmateRange(), 404);
+    await changePolicy({
+      hideRepliesUntilResponse: false,
+      closed: true,
+      closedRead: "teachers",
+    });
+    await empty(await classmateRange(), 404);
+    await changePolicy({ closedRead: "members" });
+    await rangeAllowed();
+    await changePolicy({ closed: false });
     const range = await get(
       teacher.token,
       classA,
@@ -910,6 +1093,13 @@ try {
     );
     await publishedWithoutMedia();
 
+    revokedReceipts.delete(committedScan);
+    await rangeAllowed();
+    await sql`update school.class_memberships set revoked_at=now() where class_id=${classA} and actor_id=${reviewer.id}`;
+    await empty(await classmateRange(), 404);
+    await sql`insert into school.class_memberships (class_id,actor_id,role) values (${classA},${reviewer.id},'co_teacher')`;
+    await empty(await classmateRange(), 404);
+
     await sql`update school.class_memberships set revoked_at = now() where class_id = ${classA} and actor_id = ${student.id}`;
     await empty(await ready(student.token, threadId, revoked), 404);
     await empty(
@@ -1047,7 +1237,7 @@ try {
     );
     ok(erased.error);
     console.log(
-      `class-media journey: source-only quarantine, absent/failed/stale/wrong-class/revoked receipts, video root+reply, one ready retry row, membership revocation, hold preservation and bounded Storage purge passed; playback bytes=${playback.length} sha256=${playableSha}`,
+      `class-media journey: grant-bound queue and recovery, exact draft and operation retries, cancellation, classmate Range and closed-class reads, source-only quarantine, absent/failed/stale/wrong-class/revoked receipts, video root+reply, one ready retry row, membership revocation, hold preservation and bounded Storage purge passed; playback bytes=${playback.length} sha256=${playableSha}`,
     );
   } finally {
     await server.shutdown();

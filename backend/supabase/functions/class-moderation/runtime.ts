@@ -4,6 +4,7 @@ import {
   discussionContributionError,
   type DiscussionPolicy,
   type DiscussionPost,
+  effectiveDiscussionPolicy,
 } from "../_shared/class_discussion.ts";
 import type { ClassMediaSchoolProcessor } from "../_shared/class_media.ts";
 import {
@@ -15,6 +16,7 @@ import {
   requiredClassModerationChecks,
 } from "../_shared/class_moderation.ts";
 import { adminClient, callerUserId, requireSecret } from "../_shared/runtime.ts";
+import { approvedDiscussionItem, isDiscussionMuted, readDiscussionLimits, viewerMaySeeReplies } from "../class-discussion/policy.ts";
 import { readyClassMediaForDiscussion } from "../class-media/authorization.ts";
 import { revokeClassMediaForPost } from "../class-media/repository.ts";
 import { createClassModerationHandler, moderationUuid } from "./handler.ts";
@@ -133,8 +135,10 @@ function record({ payload, reports, hold }: PostRow): ClassModerationRow {
     id,
     classId,
     authorId,
+    authorGrantId: payload.grantId,
     parentId,
     text,
+    description: payload.description,
     media,
     state: state === "published" ? "live" : state === "rejected" ? "removed" : "held",
     reason: moderationReason ?? (state === "published" ? "cleared" : state === "rejected" ? "check_rejected" : "check_unavailable"),
@@ -157,6 +161,7 @@ async function saveRecord(tx: Transaction, scope: ClassScope, row: ClassModerati
       'missingChecks', ${tx.json(row.missingChecks)},
       'retainReportedUntil', ${row.retainReportedUntil ?? null}::text,
       'text', ${row.text}::text,
+      'description', ${row.description ?? null}::text,
       'media', ${tx.json(row.media)},
       'publishedAt', case when ${state}::text = 'published' and p.payload->>'publishedAt' is null
         then to_jsonb(statement_timestamp()) else coalesce(p.payload->'publishedAt', 'null'::jsonb) end
@@ -173,21 +178,22 @@ async function saveRecord(tx: Transaction, scope: ClassScope, row: ClassModerati
   }
 }
 
-function moderatorTx(
+async function moderatorTx(
   tx: Transaction,
   options: ClassModerationRuntime,
   scope: ClassScope,
   accountId: string,
   grant: StoredGrant | undefined,
-): ClassModerationTx {
+): Promise<ClassModerationTx> {
   const classId = scope.id;
   const orgId = scope.organization_id;
   const role = grant?.role === "co_teacher" ? "coTeacher" : grant?.role ?? "other";
   const controls = { ...DEFAULT_DISCUSSION_POLICY, ...scope.policy };
+  const effective = effectiveDiscussionPolicy(controls, grant ? await readDiscussionLimits(tx, classId, orgId, grant.grant_id) : {});
   const canRead = !!grant &&
-    (!controls.closed || controls.closedRead === "members" || (controls.closedRead === "teachers" && role !== "student"));
+    (!effective.closed || effective.closedRead === "members" || (effective.closedRead === "teachers" && role !== "student"));
   return {
-    grant: { accountId, classId, memberId: accountId, role, canRead, canExport: false, canRetain: !grant },
+    grant: { accountId, classId, grantId: grant?.grant_id, memberId: accountId, role, canRead, canExport: false, canRetain: !grant },
     policy: {
       termEndsAt: scope.term_ends_at.toISOString(),
       feedDaysAfterTerm: scope.feed_days_after_term ?? undefined,
@@ -195,7 +201,12 @@ function moderatorTx(
     },
     async get(id) {
       const [post] = await posts(tx, scope, id);
-      return post ? record(post) : null;
+      if (!post) return null;
+      if (
+        role === "student" && post.payload.parentId && post.payload.authorId !== accountId && grant &&
+        !await viewerMaySeeReplies(tx, classId, post.payload.threadId, accountId, grant.grant_id)
+      ) return null;
+      return record(post);
     },
     async list() {
       return (await posts(tx, scope, undefined, !grant)).map(record);
@@ -219,11 +230,9 @@ function moderatorTx(
         parent = root.payload;
       }
       if (post.media && !await readyClassMediaForDiscussion(tx, post, options.mediaSchool)) return false;
-      if (post.itemId) return false; // No server-owned item resolver is wired to this runtime.
-      const limits = {
-        allowedMedia: { text: true, photo: !!options.mediaSchool, video: !!options.mediaSchool },
-        studentPosting: options.allowDirect === true ? "direct" as const : "approval" as const,
-      };
+      if (post.itemId && !await approvedDiscussionItem(tx, post)) return false;
+      if (author.role === "student" && await isDiscussionMuted(tx, classId, author.grant_id)) return false;
+      const limits = await readDiscussionLimits(tx, classId, orgId, author.grant_id);
       const error = discussionContributionError(
         { policy: controls, limits },
         post,
@@ -319,7 +328,7 @@ export function createModerationEndpoint(options: ClassModerationRuntime = {}) {
             where c.id = ${classId}
           `;
           if (!scope || (grant && scope.organization_id !== grant.org_id)) return null;
-          const result = await run(moderatorTx(tx, options, scope, accountId, grant));
+          const result = await run(await moderatorTx(tx, options, scope, accountId, grant));
           if (grant && Date.now() >= grant.valid_until.getTime()) throw new Error("Moderation grant expired");
           return result;
         });
@@ -328,6 +337,7 @@ export function createModerationEndpoint(options: ClassModerationRuntime = {}) {
         if (!retentionAuthorized(req)) return 0;
         return await serializable(db(), async (tx) => {
           if (!await lockClass(tx, classId)) return 0;
+          await tx`select school.purge_class_social(${classId}::uuid)`;
           async function prune(replies: boolean) {
             return (await tx`delete from school.discussion_posts p using public.classrooms c where p.class_id = ${classId}
               and c.id = p.class_id and c.organization_id = p.org_id

@@ -480,7 +480,29 @@ try {
     teacherId: teacher.id,
     learnerId: learner.id,
   });
+  const staffDirectory = (token: string) => client(anonKey, token).rpc("school_staff_workspace_directory");
+  const [authorized, withoutMFA, learnerDirectory] = await Promise.all([
+    staffDirectory(teacher.token),
+    staffDirectory(teacher.baseToken),
+    staffDirectory(learner.token),
+  ]);
+  for (const directory of [authorized, withoutMFA, learnerDirectory]) assert.equal(directory.error, null);
+  assert.ok(authorized.data.some((row: { class_id: string; grant_id: string; role: string }) =>
+    row.class_id === classes.classA && row.grant_id === classes.teacherGrant && row.role === "teacher"
+  ));
+  assert.deepEqual(withoutMFA.data, []);
+  assert.deepEqual(learnerDirectory.data, []);
+  console.log("Staff directory returned the current teacher class only at AAL2; a learner and AAL1 staff received no staff grants.");
   const enrollment = await enroll(classes, teacher, learner);
+  const adultSocial = async (token: string, classId: string, grant: string) => {
+    const result = await client(anonKey, token).rpc("school_adult_classroom_social_allowed", { p_class: classId, p_grant: grant });
+    assert.equal(result.error, null);
+    return result.data;
+  };
+  assert.equal(await adultSocial(teacher.token, classes.classA, classes.teacherGrant), true);
+  assert.equal(await adultSocial(teacher.baseToken, classes.classA, classes.teacherGrant), false);
+  assert.equal(await adultSocial(learner.token, classes.classA, enrollment.grant), true);
+  assert.equal(await adultSocial(learner.token, classes.classA, classes.learnerGrantB), false);
   await verifyExport(classes, teacher, learner, enrollment.grant);
   await enrollment.verifyArchive();
 } finally {

@@ -144,7 +144,16 @@ Deno.test("class moderation branches on first-party fixture outcomes and fails c
   assert.equal((await f.publish("approval", {}, "approval")).reason, "approval_required");
   assert.equal((await f.publish("uncertain", { text: "fixture: uncertain" })).reason, "check_uncertain");
   assert.equal((await f.publish("rejected", { media: { kind: "photo", id: "photo" } })).reason, "check_rejected");
-  const absent = await scanClassModeration(undefined, { classId: "A", text: "Hola", media: { kind: "video", id: "video" } });
+  assert.deepEqual(await scanClassModeration(syntheticScanner, { classId: "A", text: "Hola", description: "fixture: uncertain" }), {
+    outcome: "uncertain",
+    missingChecks: [],
+  });
+  const absent = await scanClassModeration(undefined, {
+    classId: "A",
+    text: "Hola",
+    description: "A second field",
+    media: { kind: "video", id: "video" },
+  });
   assert.deepEqual(absent, { outcome: "uncertain", missingChecks: ["text", "video", "speech"] });
   assert.deepEqual(
     await scanClassModeration({ checkVideo: () => Promise.reject(Error("offline")) }, {

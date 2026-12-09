@@ -2,6 +2,8 @@
 school_migrations=(
   0048_school_organizations 0049_classrooms 0050_school_roster 0051_classroom_assignments_activity
   0052_class_discussion 0056_classroom_join_codes 0057_classroom_gradebook_delegation 0058_classroom_join_enrollment
+  0059_native_classroom_directory 0060_class_discussion_controls 0062_class_social
+  0066_school_staff_workspace_directory 0068_class_media_review
 )
 
 apply_school_migrations() {

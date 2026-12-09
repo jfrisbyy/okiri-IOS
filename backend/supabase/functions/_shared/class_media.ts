@@ -19,6 +19,8 @@ const textEncoder = new TextEncoder();
 
 export type ClassMediaCaption = { startMs: number; endMs: number; text: string };
 export type ClassMediaInput = {
+  draftId?: string;
+  operationId?: string;
   kind: ClassMediaKind;
   contentType: string;
   byteLength: number;
@@ -41,6 +43,10 @@ type PrivateAsset = {
 };
 
 export interface ClassMediaReservation extends ClassMediaScope {
+  draftId?: string;
+  operationId?: string;
+  /** Latest clear processing receipt, private until final publication. */
+  reviewScanId?: string;
   mediaId: string;
   accountId: string;
   grantId: string;
@@ -70,14 +76,14 @@ export interface ClassMediaTransaction {
 }
 
 export interface ClassMediaRepository {
-  insert(row: ClassMediaReservation): Promise<void>;
+  insert(row: ClassMediaReservation): Promise<void | ClassMediaReservation>;
   // Lock one row through commit, including its private writes. Lock origin/policy reads in
   // this transaction when backed by the same database so a concurrent revocation orders with publish.
   transact<T>(mediaId: string, action: (tx: ClassMediaTransaction) => Promise<T>): Promise<T>;
   cleanupCandidates(now: number, limit: number): Promise<string[]>;
 }
 
-type ScopedMedia = ClassMediaScope & { mediaId: string; accountId: string; kind: ClassMediaKind };
+type ScopedMedia = ClassMediaScope & { draftId?: string; mediaId: string; accountId: string; kind: ClassMediaKind };
 type BoundMedia = ScopedMedia & { orgId: string; language: string; grantId: string };
 
 export type ClassMediaOrigin = {
@@ -91,7 +97,7 @@ export type ClassMediaOrigin = {
 };
 
 export interface ClassMediaAuthorization {
-  origin(media: ScopedMedia, tx?: ClassMediaTransaction): Promise<ClassMediaOrigin | null>;
+  origin(media: ScopedMedia, tx?: ClassMediaTransaction, purpose?: "delivery"): Promise<ClassMediaOrigin | null>;
   mayView(viewerId: string, media: BoundMedia, tx?: ClassMediaTransaction): Promise<boolean>;
 }
 
@@ -143,7 +149,7 @@ type Delivered = { status: "delivered"; bytes: Uint8Array; contentType: ContentT
 const denied = (): Failure => ({ status: "denied" });
 const held = (): Failure => ({ status: "held" });
 const rejected = (): Failure => ({ status: "rejected" });
-const validId = (id: string): boolean => /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id);
+const validId = (id: unknown): id is string => typeof id === "string" && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id);
 const key = (mediaId: string, variant: ClassMediaVariant | "source"): string => `class-media/${mediaId}/${variant}`;
 
 export async function classMediaSha256(bytes: Uint8Array): Promise<string> {
@@ -187,8 +193,8 @@ function sourceDuration(row: ClassMediaReservation, bytes: Uint8Array): number |
   return durationMs !== null && durationMs <= maxVideoMs && validCaptions(row.captions, durationMs) ? durationMs : null;
 }
 
-function mediaScope({ classId, threadId, mediaId, accountId, kind }: ScopedMedia): ScopedMedia {
-  return { classId, threadId, mediaId, accountId, kind };
+function mediaScope({ classId, threadId, mediaId, accountId, kind, draftId }: ScopedMedia): ScopedMedia {
+  return { classId, threadId, mediaId, accountId, kind, ...(draftId ? { draftId } : {}) };
 }
 
 function mediaOrigin(row: ClassMediaReservation): BoundMedia {
@@ -218,21 +224,21 @@ export class ClassMediaService {
     return this.deps.now?.() ?? Date.now();
   }
 
-  private async origin(media: ScopedMedia, tx?: ClassMediaTransaction) {
-    const gate = await this.deps.authorization?.origin(mediaScope(media), tx).catch(() => null);
+  private async origin(media: ScopedMedia, tx?: ClassMediaTransaction, purpose?: "delivery") {
+    const gate = await this.deps.authorization?.origin(mediaScope(media), tx, purpose).catch(() => null);
     if (!gate || gate.mayContribute !== true || gate.typeEnabled !== true || (gate.mode !== "direct" && gate.mode !== "approval")) {
       return null;
     }
     return plainText(gate.orgId, 128) && plainText(gate.language, 128) && plainText(gate.grantId, 128) ? gate : null;
   }
 
-  private async boundOrigin(row: ClassMediaReservation, tx?: ClassMediaTransaction) {
-    const gate = await this.origin(row, tx);
+  private async boundOrigin(row: ClassMediaReservation, tx?: ClassMediaTransaction, purpose?: "delivery") {
+    const gate = await this.origin(row, tx, purpose);
     return gate && gate.orgId === row.orgId && gate.language === row.language && gate.grantId === row.grantId ? gate : null;
   }
 
   private async mayView(viewerId: string, row: ClassMediaReservation, tx: ClassMediaTransaction): Promise<boolean> {
-    if (!viewerId || !await this.boundOrigin(row, tx)) return false;
+    if (!viewerId || !await this.boundOrigin(row, tx, "delivery")) return false;
     return await this.deps.authorization?.mayView(viewerId, mediaOrigin(row), tx).catch(() => false) === true;
   }
 
@@ -253,7 +259,11 @@ export class ClassMediaService {
     const captions = input.captions ?? [];
     if (input.kind === "video" && !validCaptions(captions, maxVideoMs)) return { status: "invalid" };
     if (input.kind === "photo" && (!Array.isArray(captions) || captions.length)) return { status: "invalid" };
+    if ((input.draftId !== undefined && !validId(input.draftId)) || (input.operationId !== undefined && !validId(input.operationId))) {
+      return { status: "invalid" };
+    }
     const origin = {
+      ...(input.draftId ? { draftId: input.draftId } : {}),
       classId: scope.classId,
       threadId: scope.threadId,
       mediaId: crypto.randomUUID(),
@@ -264,6 +274,7 @@ export class ClassMediaService {
     if (!gate) return denied();
     const row: ClassMediaReservation = {
       ...origin,
+      ...(input.operationId ? { operationId: input.operationId } : {}),
       orgId: gate.orgId,
       language: gate.language,
       grantId: gate.grantId,
@@ -273,7 +284,19 @@ export class ClassMediaService {
       expiresAt: this.now() + expiresInMs,
       state: "reserved",
     };
-    await this.deps.repository.insert(row);
+    const existing = await this.deps.repository.insert(row);
+    if (existing) {
+      const exact = existing.classId === row.classId && existing.threadId === row.threadId && existing.grantId === row.grantId &&
+        existing.accountId === row.accountId && existing.draftId === row.draftId && existing.kind === row.kind &&
+        existing.byteLength === row.byteLength && existing.description === row.description && existing.language === row.language &&
+        existing.captions.length === row.captions.length && existing.captions.every((cue, i) =>
+          cue.startMs === row.captions[i].startMs && cue.endMs === row.captions[i].endMs && cue.text === row.captions[i].text
+        );
+      if (!exact || existing.revokedAt !== undefined || existing.expiresAt <= this.now()) {
+        return { status: "conflict" };
+      }
+      return { status: "reserved", mediaId: existing.mediaId, expiresAt: existing.expiresAt };
+    }
     return { status: "reserved", mediaId: row.mediaId, expiresAt: row.expiresAt };
   }
 
@@ -325,6 +348,11 @@ export class ClassMediaService {
     tx: ClassMediaTransaction,
     school: ClassMediaSchoolProcessor,
   ): Promise<Ready | Failure> {
+    // A retry must replace a stale verdict. Only a new clear receipt can enter the staff queue.
+    if (row.reviewScanId) {
+      row = { ...row, reviewScanId: undefined };
+      await tx.save(row);
+    }
     const bytes = await this.deps.storage.get(key(row.mediaId, "source"), row.byteLength);
     if (!bytes) return held();
     if (!await this.boundOrigin(row, tx)) return denied();
@@ -346,7 +374,11 @@ export class ClassMediaService {
     const gate = await this.boundOrigin(row, tx);
     if (!gate || this.now() >= row.expiresAt) return denied();
     if (decision === "fail") return await this.reject(row, tx);
-    if (decision !== "clear" || (gate.mode === "approval" && gate.approved !== true)) return held();
+    if (decision !== "clear") return held();
+    if (gate.mode === "approval" && gate.approved !== true) {
+      await tx.save({ ...row, reviewScanId: result.scanId });
+      return held();
+    }
 
     const publication = await this.writeDerivatives(row, result, duration);
     if (!publication) return held();

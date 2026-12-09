@@ -195,3 +195,7 @@ verify_jwt = false
 # Live Class verifies user JWTs or a bounded display token at the endpoint.
 [functions.live-class]
 verify_jwt = false
+
+# Class social verifies the bearer and live class grant inside the handler.
+[functions.class-social]
+verify_jwt = false

@@ -3,7 +3,10 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { createClassExportEndpoint } from "../../supabase/functions/class-export/runtime.ts";
 import { createExportStorage } from "../../supabase/functions/class-export/storage.ts";
 import type { ClassExportJob } from "../../supabase/functions/_shared/class_export.ts";
+import { createModerationEndpoint } from "../../supabase/functions/class-moderation/runtime.ts";
 import assert from "node:assert/strict";
+import { createClassMediaEndpoint } from "../../supabase/functions/class-media/runtime.ts";
+import type { ClassMediaSchoolProcessor } from "../../supabase/functions/_shared/class_media.ts";
 
 function localEnv(name: string): string {
   const value = Deno.env.get(name);
@@ -169,6 +172,13 @@ const resumeUpload = Promise.withResolvers<void>();
 const artifacts = createExportStorage(url, serviceKey, () => new Date());
 const sweepSecret = id();
 Deno.env.set("CLASS_EXPORT_WORKER_SECRET", sweepSecret);
+const mediaSchool: ClassMediaSchoolProcessor | undefined = withScanner
+  ? {
+    process: () => Promise.resolve({ outcome: "hold" }),
+    check: ({ mediaId, scanId }) =>
+      Promise.resolve((mediaId === photo || mediaId === revokedPhoto) && scanId === "synthetic-clear" ? "clear" : "hold"),
+  }
+  : undefined;
 const endpoint = createClassExportEndpoint({
   artifacts: {
     ...artifacts,
@@ -181,21 +191,18 @@ const endpoint = createClassExportEndpoint({
     },
   },
   reportError: (error) => console.error(error),
-  mediaSchool: withScanner
-    ? {
-      check: ({ mediaId, scanId }) =>
-        Promise.resolve(
-          (mediaId === photo || mediaId === revokedPhoto) &&
-            scanId === "synthetic-clear"
-            ? "clear"
-            : "hold",
-        ),
-    }
-    : undefined,
+  mediaSchool,
 });
+const moderation = createModerationEndpoint();
+const media = createClassMediaEndpoint({ school: mediaSchool });
 const server = Deno.serve(
   { hostname: "127.0.0.1", port: 0, onListen() {} },
-  endpoint,
+  (req) => {
+    const path = new URL(req.url).pathname;
+    if (path.endsWith("/class-moderation")) return moderation(req);
+    if (path.endsWith("/class-media")) return media(req);
+    return endpoint(req);
+  },
 );
 const target = "http://127.0.0.1:" + server.addr.port +
   "/functions/v1/class-export";
@@ -272,11 +279,12 @@ try {
   const teacher = await createActor("export-teacher", true);
   const staff = await createActor("export-admin", true);
   const studentA = await createActor("export-student-a");
-  const studentB = await createActor("export-student-b");
+  const studentB = await createActor("export-student-b", true);
   const teacherGrant = id();
   const teacherGrantB = id();
   const mediaGrant = id();
   const incident = id();
+  const removalIncident = id();
   await sql`insert into school.orgs (id, kind) values (${org}, 'school')`;
   await sql`insert into school.org_memberships (org_id, actor_id, role) values (${org}, ${staff.id}, 'school_admin')`;
   for (const classId of [classA, classB]) {
@@ -324,6 +332,7 @@ try {
         language: "fr",
         text,
         state,
+        locked: false,
         grantId: grant,
         media: attachment ? { id: attachment, kind: "photo" } : null,
       })
@@ -384,6 +393,8 @@ try {
     "B-ONLY-SYNTHETIC",
   );
   if (withScanner) {
+    await sql`insert into school.discussion_settings (class_id, policy) values (${classA},
+      '{"allowedMedia":{"text":true,"photo":true,"video":false}}'::jsonb)`;
     await writePost(
       revokedPost,
       classA,
@@ -449,10 +460,13 @@ try {
       `;
     }
   }
-  await sql`insert into school.class_export_incident_posts (class_id, incident_id, post_id) values (${classA}, ${incident}, ${reply})`;
+  await sql`insert into school.class_export_incident_posts (class_id, incident_id, post_id)
+    values (${classA}, ${incident}, ${reply}), (${classA}, ${removalIncident}, ${prompt})`;
   await sql`insert into school.class_export_extra_grants (id, class_id, account_id, kind, resource_id, valid_until)
     values (${mediaGrant}, ${classA}, ${staff.id}, 'media', null, now() + interval '1 hour'),
-           (${id()}, ${classA}, ${teacher.id}, 'incident', ${incident}, now() + interval '1 hour')`;
+           (${id()}, ${classA}, ${teacher.id}, 'incident', ${incident}, now() + interval '1 hour'),
+           (${id()}, ${classA}, ${teacher.id}, 'incident', ${removalIncident}, now() + interval '1 hour'),
+           (${id()}, ${classA}, ${studentB.id}, 'incident', ${removalIncident}, now() + interval '1 hour')`;
 
   const common = {
     mode: "teacher",
@@ -555,6 +569,8 @@ try {
   assert.match(text, /Student A answer/);
   assert.doesNotMatch(text, /B-ONLY-SYNTHETIC|REDACTED-SYNTHETIC-BODY/);
   assert.doesNotMatch(text, new RegExp(revokedPhoto));
+  let mediaBundle: string | undefined;
+  let queuedMedia: string | undefined;
   if (fixtureImage) {
     const bundle = await queue(staff.token, {
       ...discussion,
@@ -582,22 +598,11 @@ try {
         expected.every((value, offset) => output[index + offset] === value)
       ),
     );
-    const queuedMedia = await queue(staff.token, {
+    mediaBundle = bundle;
+    queuedMedia = await queue(staff.token, {
       ...discussion,
       includeMedia: true,
     });
-    await sql`update school.class_media_reservations set revoked_at = clock_timestamp() where id = ${photo}`;
-    await jsonRequest(staff.token, classA, "download", 403, { jobId: bundle });
-    await sql`update school.class_export_extra_grants set revoked_at = clock_timestamp() where id = ${mediaGrant}`;
-    assert.equal(
-      (await jsonRequest(staff.token, classA, "generate", 200, {
-        jobId: queuedMedia,
-      })).state,
-      "revoked",
-    );
-    console.log(
-      "class-export HTTP: approved fixture media matched private PNG bytes, revoked upload withheld, media grant revoked before generation",
-    );
   }
 
   const isolated = await queue(staff.token, {
@@ -646,6 +651,64 @@ try {
   await jsonRequest(teacher.token, classA, "download", 409, {
     jobId: incidentJob,
   });
+
+  const removalScope = { ...discussion, mode: "incident", scope: { kind: "incident", incidentId: removalIncident } };
+  await jsonRequest(studentB.token, classA, "request", 403, { ...discussion, requestId: id() });
+  await jsonRequest(studentB.token, classA, "request", 403, { ...removalScope, requestId: id() });
+  const beforeRemoval = await queue(teacher.token, removalScope);
+  assert.equal((await jsonRequest(teacher.token, classA, "generate", 200, { jobId: beforeRemoval })).state, "ready");
+  const moderate = async (token: string, action: string, reason: string, status: number) => {
+    const result = await fetch(new URL("class-moderation", target), {
+      method: "POST",
+      headers: { ...auth(token), "content-type": "application/json" },
+      body: JSON.stringify({ v: 1, classId: classA, postId: prompt, action, reason }),
+    });
+    const body = await result.json();
+    assert.equal(result.status, status, JSON.stringify(body));
+    if (status === 200) assert.equal(body.result, true);
+  };
+  await moderate(studentB.token, "report", "privacy", 404);
+  await moderate(studentA.token, "report", "privacy", 200);
+  await moderate(studentA.token, "report", "privacy", 200);
+  const mediaUrl = new URL("class-media", target);
+  mediaUrl.search = new URLSearchParams({ classId: classA, threadId: prompt, mediaId: photo, variant: "display" }).toString();
+  if (fixtureImage) {
+    const preview = await fetch(mediaUrl, { headers: auth(studentA.token) });
+    assert.equal(preview.status, 200);
+    assert.deepEqual(new Uint8Array(await preview.arrayBuffer()), fixtureImage);
+    const foreign = await fetch(mediaUrl, { headers: auth(studentB.token) });
+    assert.equal(foreign.status, 404);
+    await foreign.body?.cancel();
+  }
+  await moderate(teacher.token, "remove", "privacy", 200);
+  await jsonRequest(teacher.token, classA, "download", 403, { jobId: beforeRemoval });
+  if (mediaBundle && queuedMedia) {
+    const preview = await fetch(mediaUrl, { headers: { ...auth(studentA.token), range: "bytes=0-7" } });
+    assert.equal(preview.status, 404);
+    assert.equal((await preview.arrayBuffer()).byteLength, 0);
+    await jsonRequest(staff.token, classA, "download", 403, { jobId: mediaBundle });
+    await sql`update school.class_export_extra_grants set revoked_at = clock_timestamp() where id = ${mediaGrant}`;
+    assert.equal((await jsonRequest(staff.token, classA, "generate", 200, { jobId: queuedMedia })).state, "revoked");
+    console.log("class-export HTTP: private PNG matched approved bytes, teacher removal blocked media Range and the old media ZIP, media grant revoked before generation");
+  }
+  await sql`insert into school.discussion_moderation_holds (class_id, post_id, reason)
+    values (${classA}, ${prompt}, 'synthetic private hold reason')`;
+
+  const afterRemoval = await queue(teacher.token, removalScope);
+  assert.equal((await jsonRequest(teacher.token, classA, "generate", 200, { jobId: afterRemoval })).state, "ready");
+  await sql`insert into school.discussion_retention_settings (class_id, moderation_days) values (${classA}, 0)`;
+  const retainedZip = await request(teacher.token, classA, "download", { jobId: afterRemoval });
+  assert.equal(retainedZip.status, 200);
+  const retainedText = new TextDecoder().decode(await retainedZip.arrayBuffer());
+  assert.match(retainedText, /"status":"removed","body":null,"attachments":\[\],"moderation":{"onHold":true/);
+  assert.match(retainedText, /"reports":\[{"reason":"privacy","total":1,"reviewed":1}\]/);
+  assert.match(retainedText, /"action":"report".*"action":"remove"/);
+  for (const value of [studentA.id, reply, photo, "second line", "synthetic private hold reason"]) {
+    assert.equal(retainedText.includes(value), false, value);
+  }
+  await sql`delete from school.discussion_moderation_holds where class_id = ${classA} and post_id = ${prompt}`;
+  await jsonRequest(teacher.token, classA, "download", 403, { jobId: afterRemoval });
+  console.log("class-export HTTP: moderation report/removal redacted incident content, kept anonymous report counts under hold, and stopped old ZIP delivery at removal and hold release");
 
   let lateDelegated: string | undefined;
   let readyDelegated: string | undefined;

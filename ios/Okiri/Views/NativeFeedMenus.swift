@@ -161,10 +161,6 @@ struct NativeFeedPicker: View {
                 if classroom == nil {
                     streamChoices
                     formatChoices
-                } else {
-                    Text("Class material appears when your classroom provides eligible content.")
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.feedForest)
                 }
                 Button {
                     onApply(classroom == nil ? draft : FeedSelection(), classroom)
@@ -198,7 +194,7 @@ struct NativeFeedPicker: View {
             NativeFeedChoice("Personal", symbol: "person", selected: classroom == nil) { classroom = nil }
             ForEach(classes.memberships) { membership in
                 NativeFeedChoice(membership.title, symbol: "graduationcap", selected: classroom == membership,
-                                 detail: membership.targetName) { classroom = membership }
+                                 detail: membership.isStaff ? "\(membership.targetName) · Staff" : membership.targetName) { classroom = membership }
             }
             switch classes {
             case .loading:

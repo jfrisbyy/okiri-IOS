@@ -5,3 +5,5 @@ First ten, 936288b3. Added bare Valencian names as alternatives for all eight th
 First pedagogy pass, 936288b3. The dialectal alternatives were covered by the accuracy fix. Both contrast items with expressed subjects are now study-only. The història question now competes with an elided article. The gender examples avoid incidental curt and apagar. A further frequency pass simplified supporting words including restaurant or school, clothing and animal contexts without grading audio skills.
 
 Skills 11–20, linguistic A at ec8f9e14. The work destination uses la feina. Negative feedback says the same thing as the affirmative gloss for the negated clause. The calendar contains only the actual meeting, and quina now selects between bags in a genuine question.
+
+Skills 11–20, pedagogy B at ec8f9e14. The location contrast under haver-hi, the plural location under irregular-present-core, and the actual-trip example in talking-about-plans are study-only. The quina bossa question replaced an exclamation. The remaining plan examples retain a forward time expression or the intention construction.

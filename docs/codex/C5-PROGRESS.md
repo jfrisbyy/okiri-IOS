@@ -19,10 +19,11 @@ The package-specific progress path and base take precedence over the repeated ge
 
 ## Next step
 
-Resolve the Catalan lexical register for groups already submitted, take the first 30 for separate review, and write skills 31–40.
+Write Catalan skills 41–50, continue contextual and quiz-field reviews, then complete the A1 set.
 
 ## Commit log
 
+- 81299b06 Author Catalan possessives, prepositions and everyday vocabulary
 - 2b179d2e Teach Catalan existential, modal, aspect and agreement patterns
 - ddab749a Pin nine curricula and draft ten Catalan Foundation skills
 - 5424c201 Open Wave 2 Foundation content acceptance ledger

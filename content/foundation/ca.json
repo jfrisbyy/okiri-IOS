@@ -1900,7 +1900,7 @@
           "alts": [
             "estan"
           ],
-          "testable": true,
+          "testable": false,
           "note": "The books are already identified."
         },
         {
@@ -2335,7 +2335,7 @@
           "alts": [
             "Estem"
           ],
-          "testable": true,
+          "testable": false,
           "note": "Estem can also be used for location."
         }
       ],
@@ -2614,7 +2614,7 @@
           "exEn": "I walk to school.",
           "blank": "a l’escola",
           "alts": [],
-          "testable": true,
+          "testable": false,
           "note": "Here the phrase after vaig is a destination."
         },
         {
@@ -5435,6 +5435,1803 @@
           ],
           "ex": "La neu del carrer és blanca.",
           "exEn": "The snow in the street is white."
+        }
+      ]
+    },
+    {
+      "id": "body-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use the article with a body part when the person is clear: em fa mal el cap. For more than one part use fan mal. La mà is feminine and has the plural les mans.",
+        "commonMistake": "In em rento les mans, em identifies the person. A separate possessive is unnecessary.",
+        "examples": [
+          {
+            "fr": "Em fa mal el cap.",
+            "en": "My head hurts.",
+            "note": "El cap is the head."
+          },
+          {
+            "fr": "Em fan mal els peus.",
+            "en": "My feet hurt.",
+            "note": "Two feet take fan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Em rento les mans.",
+            "en": "I wash my hands.",
+            "note": "The article accompanies the plural mans."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "body-vocab.1",
+          "fr": "Em fa mal el cap.",
+          "en": "My head hurts.",
+          "ex": "Em fa mal el cap.",
+          "exEn": "My head hurts.",
+          "blank": "el cap",
+          "alts": [],
+          "testable": true,
+          "note": "El cap is the head."
+        },
+        {
+          "id": "body-vocab.2",
+          "fr": "Em fan mal els peus.",
+          "en": "My feet hurt.",
+          "ex": "Em fan mal els peus.",
+          "exEn": "My feet hurt.",
+          "blank": "els peus",
+          "alts": [],
+          "testable": true,
+          "note": "Two feet take fan."
+        },
+        {
+          "id": "body-vocab.3",
+          "fr": "Em rento les mans.",
+          "en": "I wash my hands.",
+          "ex": "Em rento les mans.",
+          "exEn": "I wash my hands.",
+          "blank": "les mans",
+          "alts": [],
+          "testable": true,
+          "note": "The article accompanies the plural mans."
+        },
+        {
+          "id": "body-vocab.4",
+          "fr": "Obre la boca.",
+          "en": "Open your mouth.",
+          "ex": "Obre la boca.",
+          "exEn": "Open your mouth.",
+          "blank": "la boca",
+          "alts": [],
+          "testable": true,
+          "note": "Use the article with a body part when the person is clear: em fa mal el cap. For more than one part use fan mal. La mà is feminine and has the plural les mans."
+        },
+        {
+          "id": "body-vocab.5",
+          "fr": "Tanca els ulls.",
+          "en": "Close your eyes.",
+          "ex": "Tanca els ulls.",
+          "exEn": "Close your eyes.",
+          "blank": "els ulls",
+          "alts": [],
+          "testable": true,
+          "note": "Use the article with a body part when the person is clear: em fa mal el cap. For more than one part use fan mal. La mà is feminine and has the plural les mans."
+        },
+        {
+          "id": "body-vocab.6",
+          "fr": "Tinc el nas fred.",
+          "en": "My nose is cold.",
+          "ex": "Tinc el nas fred.",
+          "exEn": "My nose is cold.",
+          "blank": "el nas",
+          "alts": [],
+          "testable": true,
+          "note": "Use the article with a body part when the person is clear: em fa mal el cap. For more than one part use fan mal. La mà is feminine and has the plural les mans."
+        },
+        {
+          "id": "body-vocab.7",
+          "fr": "Mira el meu braç.",
+          "en": "Look at my arm.",
+          "ex": "Mira el meu braç.",
+          "exEn": "Look at my arm.",
+          "blank": "braç",
+          "alts": [],
+          "testable": true,
+          "note": "Use the article with a body part when the person is clear: em fa mal el cap. For more than one part use fan mal. La mà is feminine and has the plural les mans."
+        },
+        {
+          "id": "body-vocab.8",
+          "fr": "Li fa mal l’esquena.",
+          "en": "Her back hurts.",
+          "ex": "Li fa mal l’esquena.",
+          "exEn": "Her back hurts.",
+          "blank": "l’esquena",
+          "alts": [],
+          "testable": true,
+          "note": "Use the article with a body part when the person is clear: em fa mal el cap. For more than one part use fan mal. La mà is feminine and has the plural les mans."
+        },
+        {
+          "id": "body-vocab.9",
+          "fr": "Es toca la cara.",
+          "en": "He touches his face.",
+          "ex": "Es toca la cara.",
+          "exEn": "He touches his face.",
+          "blank": "la cara",
+          "alts": [],
+          "testable": true,
+          "note": "Use the article with a body part when the person is clear: em fa mal el cap. For more than one part use fan mal. La mà is feminine and has the plural les mans."
+        },
+        {
+          "id": "body-vocab.10",
+          "fr": "Té els dits llargs.",
+          "en": "She has long fingers.",
+          "ex": "Té els dits llargs.",
+          "exEn": "She has long fingers.",
+          "blank": "els dits",
+          "alts": [],
+          "testable": true,
+          "note": "Use the article with a body part when the person is clear: em fa mal el cap. For more than one part use fan mal. La mà is feminine and has the plural les mans."
+        }
+      ],
+      "probes": [
+        {
+          "id": "body-vocab.p1",
+          "fr": "M’he fet mal al ___. Ara no puc caminar bé. (foot)",
+          "en": "peu",
+          "options": [
+            "nas",
+            "cap",
+            "dit de la mà"
+          ],
+          "ex": "M’he fet mal al peu esquerre.",
+          "exEn": "I hurt my left foot."
+        },
+        {
+          "id": "body-vocab.p2",
+          "fr": "les orelles",
+          "en": "the ears",
+          "options": [
+            "the arms",
+            "the eyes",
+            "the hands"
+          ],
+          "ex": "Té les orelles fredes.",
+          "exEn": "His ears are cold."
+        },
+        {
+          "id": "body-vocab.p3",
+          "fr": "Li ___ mal les cames.",
+          "en": "fan",
+          "options": [
+            "fa",
+            "fas",
+            "faig"
+          ],
+          "ex": "A la Clara li fan mal les cames.",
+          "exEn": "Clara's legs hurt."
+        }
+      ]
+    },
+    {
+      "id": "clothing-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "A shop may label a camisa, samarreta, jaqueta or abric. Learn what each item is used for. Some pairs are normally plural in this context, such as pantalons, sabates and mitjons.",
+        "commonMistake": "A samarreta is a T-shirt. A camisa is a shirt, often a button-front one; they are different items in a shop.",
+        "examples": [
+          {
+            "fr": "Porto una camisa blanca.",
+            "en": "I'm wearing a white shirt.",
+            "note": "A camisa is a shirt."
+          },
+          {
+            "fr": "Busco una samarreta.",
+            "en": "I'm looking for a T-shirt.",
+            "note": "Samarreta is the T-shirt."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "On són les sabates?",
+            "en": "Where are the shoes?",
+            "note": "One shoe is una sabata."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "clothing-vocab.1",
+          "fr": "Porto una camisa blanca.",
+          "en": "I'm wearing a white shirt.",
+          "ex": "Porto una camisa blanca.",
+          "exEn": "I'm wearing a white shirt.",
+          "blank": "camisa",
+          "alts": [],
+          "testable": true,
+          "note": "A camisa is a shirt."
+        },
+        {
+          "id": "clothing-vocab.2",
+          "fr": "Busco una samarreta.",
+          "en": "I'm looking for a T-shirt.",
+          "ex": "Busco una samarreta.",
+          "exEn": "I'm looking for a T-shirt.",
+          "blank": "samarreta",
+          "alts": [],
+          "testable": true,
+          "note": "Samarreta is the T-shirt."
+        },
+        {
+          "id": "clothing-vocab.3",
+          "fr": "On són les sabates?",
+          "en": "Where are the shoes?",
+          "ex": "On són les sabates?",
+          "exEn": "Where are the shoes?",
+          "blank": "sabates",
+          "alts": [],
+          "testable": true,
+          "note": "One shoe is una sabata."
+        },
+        {
+          "id": "clothing-vocab.4",
+          "fr": "Em poso els pantalons.",
+          "en": "I put on my trousers.",
+          "ex": "Em poso els pantalons.",
+          "exEn": "I put on my trousers.",
+          "blank": "pantalons",
+          "alts": [],
+          "testable": true,
+          "note": "A shop may label a camisa, samarreta, jaqueta or abric. Learn what each item is used for. Some pairs are normally plural in this context, such as pantalons, sabates and mitjons."
+        },
+        {
+          "id": "clothing-vocab.5",
+          "fr": "Treu-te l’abric.",
+          "en": "Take off your coat.",
+          "ex": "Treu-te l’abric.",
+          "exEn": "Take off your coat.",
+          "blank": "l’abric",
+          "alts": [],
+          "testable": true,
+          "note": "A shop may label a camisa, samarreta, jaqueta or abric. Learn what each item is used for. Some pairs are normally plural in this context, such as pantalons, sabates and mitjons."
+        },
+        {
+          "id": "clothing-vocab.6",
+          "fr": "La jaqueta és blava.",
+          "en": "The jacket is blue.",
+          "ex": "La jaqueta és blava.",
+          "exEn": "The jacket is blue.",
+          "blank": "jaqueta",
+          "alts": [],
+          "testable": true,
+          "note": "A shop may label a camisa, samarreta, jaqueta or abric. Learn what each item is used for. Some pairs are normally plural in this context, such as pantalons, sabates and mitjons."
+        },
+        {
+          "id": "clothing-vocab.7",
+          "fr": "Té els mitjons nets.",
+          "en": "He has clean socks.",
+          "ex": "Té els mitjons nets.",
+          "exEn": "He has clean socks.",
+          "blank": "mitjons",
+          "alts": [],
+          "testable": true,
+          "note": "A shop may label a camisa, samarreta, jaqueta or abric. Learn what each item is used for. Some pairs are normally plural in this context, such as pantalons, sabates and mitjons."
+        },
+        {
+          "id": "clothing-vocab.8",
+          "fr": "Aquesta faldilla és nova.",
+          "en": "This skirt is new.",
+          "ex": "Aquesta faldilla és nova.",
+          "exEn": "This skirt is new.",
+          "blank": "faldilla",
+          "alts": [],
+          "testable": true,
+          "note": "A shop may label a camisa, samarreta, jaqueta or abric. Learn what each item is used for. Some pairs are normally plural in this context, such as pantalons, sabates and mitjons."
+        },
+        {
+          "id": "clothing-vocab.9",
+          "fr": "Vull un vestit verd.",
+          "en": "I'd like a green dress.",
+          "ex": "Vull un vestit verd.",
+          "exEn": "I'd like a green dress.",
+          "blank": "vestit",
+          "alts": [],
+          "testable": true,
+          "note": "A shop may label a camisa, samarreta, jaqueta or abric. Learn what each item is used for. Some pairs are normally plural in this context, such as pantalons, sabates and mitjons."
+        },
+        {
+          "id": "clothing-vocab.10",
+          "fr": "La gorra és al cotxe.",
+          "en": "The cap is in the car.",
+          "ex": "La gorra és al cotxe.",
+          "exEn": "The cap is in the car.",
+          "blank": "gorra",
+          "alts": [],
+          "testable": true,
+          "note": "A shop may label a camisa, samarreta, jaqueta or abric. Learn what each item is used for. Some pairs are normally plural in this context, such as pantalons, sabates and mitjons."
+        }
+      ],
+      "probes": [
+        {
+          "id": "clothing-vocab.p1",
+          "fr": "Què et poses als peus dins les sabates?",
+          "en": "els mitjons",
+          "options": [
+            "l’abric",
+            "la gorra",
+            "la jaqueta"
+          ],
+          "ex": "Em poso els mitjons abans de les sabates.",
+          "exEn": "I put on my socks before my shoes."
+        },
+        {
+          "id": "clothing-vocab.p2",
+          "fr": "un abric",
+          "en": "a coat",
+          "options": [
+            "a dress",
+            "a sock",
+            "a shirt"
+          ],
+          "ex": "Fa fred i agafo un abric.",
+          "exEn": "It's cold and I take a coat."
+        },
+        {
+          "id": "clothing-vocab.p3",
+          "fr": "una faldilla",
+          "en": "a skirt",
+          "options": [
+            "a cap",
+            "a T-shirt",
+            "a jacket"
+          ],
+          "ex": "La faldilla negra és per a la festa.",
+          "exEn": "The black skirt is for the party."
+        }
+      ]
+    },
+    {
+      "id": "weather-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use fa with fred, calor, sol or vent. Use plou and neva as verbs on their own. El cel està tapat describes the state of the sky. Season names give the time of the year.",
+        "commonMistake": "No extra fa is needed before plou or neva because these words already function as complete weather verbs.",
+        "examples": [
+          {
+            "fr": "Avui fa fred.",
+            "en": "It's cold today.",
+            "note": "Fred follows fa."
+          },
+          {
+            "fr": "Ara plou.",
+            "en": "It's raining now.",
+            "note": "Ploure is already a verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El cel està tapat.",
+            "en": "The sky is overcast.",
+            "note": "Està describes a state."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "weather-vocab.1",
+          "fr": "Avui fa fred.",
+          "en": "It's cold today.",
+          "ex": "Avui fa fred.",
+          "exEn": "It's cold today.",
+          "blank": "fa fred",
+          "alts": [],
+          "testable": true,
+          "note": "Fred follows fa."
+        },
+        {
+          "id": "weather-vocab.2",
+          "fr": "Ara plou.",
+          "en": "It's raining now.",
+          "ex": "Ara plou.",
+          "exEn": "It's raining now.",
+          "blank": "plou",
+          "alts": [],
+          "testable": true,
+          "note": "Ploure is already a verb."
+        },
+        {
+          "id": "weather-vocab.3",
+          "fr": "El cel està tapat.",
+          "en": "The sky is overcast.",
+          "ex": "El cel està tapat.",
+          "exEn": "The sky is overcast.",
+          "blank": "tapat",
+          "alts": [],
+          "testable": true,
+          "note": "Està describes a state."
+        },
+        {
+          "id": "weather-vocab.4",
+          "fr": "A l’estiu fa calor.",
+          "en": "It's hot in summer.",
+          "ex": "A l’estiu fa calor.",
+          "exEn": "It's hot in summer.",
+          "blank": "l’estiu",
+          "alts": [],
+          "testable": true,
+          "note": "Use fa with fred, calor, sol or vent. Use plou and neva as verbs on their own. El cel està tapat describes the state of the sky. Season names give the time of the year."
+        },
+        {
+          "id": "weather-vocab.5",
+          "fr": "A l’hivern neva aquí.",
+          "en": "It snows here in winter.",
+          "ex": "A l’hivern neva aquí.",
+          "exEn": "It snows here in winter.",
+          "blank": "l’hivern",
+          "alts": [],
+          "testable": true,
+          "note": "Use fa with fred, calor, sol or vent. Use plou and neva as verbs on their own. El cel està tapat describes the state of the sky. Season names give the time of the year."
+        },
+        {
+          "id": "weather-vocab.6",
+          "fr": "Fa molt de vent.",
+          "en": "It's very windy.",
+          "ex": "Fa molt de vent.",
+          "exEn": "It's very windy.",
+          "blank": "vent",
+          "alts": [],
+          "testable": true,
+          "note": "Use fa with fred, calor, sol or vent. Use plou and neva as verbs on their own. El cel està tapat describes the state of the sky. Season names give the time of the year."
+        },
+        {
+          "id": "weather-vocab.7",
+          "fr": "Aquest matí fa sol.",
+          "en": "It's sunny this morning.",
+          "ex": "Aquest matí fa sol.",
+          "exEn": "It's sunny this morning.",
+          "blank": "sol",
+          "alts": [],
+          "testable": true,
+          "note": "Use fa with fred, calor, sol or vent. Use plou and neva as verbs on their own. El cel està tapat describes the state of the sky. Season names give the time of the year."
+        },
+        {
+          "id": "weather-vocab.8",
+          "fr": "A la primavera hi ha flors.",
+          "en": "There are flowers in spring.",
+          "ex": "A la primavera hi ha flors.",
+          "exEn": "There are flowers in spring.",
+          "blank": "primavera",
+          "alts": [],
+          "testable": true,
+          "note": "Use fa with fred, calor, sol or vent. Use plou and neva as verbs on their own. El cel està tapat describes the state of the sky. Season names give the time of the year."
+        },
+        {
+          "id": "weather-vocab.9",
+          "fr": "A la tardor fa més fred.",
+          "en": "It gets colder in autumn.",
+          "ex": "A la tardor fa més fred.",
+          "exEn": "It gets colder in autumn.",
+          "blank": "tardor",
+          "alts": [],
+          "testable": true,
+          "note": "Use fa with fred, calor, sol or vent. Use plou and neva as verbs on their own. El cel està tapat describes the state of the sky. Season names give the time of the year."
+        },
+        {
+          "id": "weather-vocab.10",
+          "fr": "La pluja no para.",
+          "en": "The rain doesn't stop.",
+          "ex": "La pluja no para.",
+          "exEn": "The rain doesn't stop.",
+          "blank": "pluja",
+          "alts": [],
+          "testable": true,
+          "note": "Use fa with fred, calor, sol or vent. Use plou and neva as verbs on their own. El cel està tapat describes the state of the sky. Season names give the time of the year."
+        }
+      ],
+      "probes": [
+        {
+          "id": "weather-vocab.p1",
+          "fr": "Cau neu. Quin verb ho expressa?",
+          "en": "Neva.",
+          "options": [
+            "Plou.",
+            "Fa sol.",
+            "Fa vent."
+          ],
+          "ex": "Neva al poble.",
+          "exEn": "It's snowing in the village.",
+          "ask": "Which verb says snow is falling?"
+        },
+        {
+          "id": "weather-vocab.p2",
+          "fr": "A l’hivern",
+          "en": "in winter",
+          "options": [
+            "in summer",
+            "in spring",
+            "in autumn"
+          ],
+          "ex": "A l’hivern porto abric.",
+          "exEn": "In winter I wear a coat."
+        },
+        {
+          "id": "weather-vocab.p3",
+          "fr": "Avui ___ molta calor.",
+          "en": "fa",
+          "options": [
+            "plou",
+            "neva",
+            "són"
+          ],
+          "ex": "Aquesta tarda fa molta calor.",
+          "exEn": "It's very hot this afternoon."
+        }
+      ]
+    },
+    {
+      "id": "places-town-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Look for the kind of place as well as its name: a farmàcia sells medicine, a forn sells bread, and an estació is a transport station. Signs may use more than one language; identify the Catalan label.",
+        "commonMistake": "A llibreria sells books. A biblioteca normally lends them to readers.",
+        "examples": [
+          {
+            "fr": "Busco una farmàcia.",
+            "en": "I'm looking for a pharmacy.",
+            "note": "In a farmàcia you can ask for medicines."
+          },
+          {
+            "fr": "Compro pa al forn.",
+            "en": "I buy bread at the bakery.",
+            "note": "A bakery may be marked forn or forn de pa."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Torno el llibre a la biblioteca.",
+            "en": "I return the book to the library.",
+            "note": "Books can be borrowed here."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "places-town-vocab.1",
+          "fr": "Busco una farmàcia.",
+          "en": "I'm looking for a pharmacy.",
+          "ex": "Busco una farmàcia.",
+          "exEn": "I'm looking for a pharmacy.",
+          "blank": "farmàcia",
+          "alts": [],
+          "testable": true,
+          "note": "In a farmàcia you can ask for medicines."
+        },
+        {
+          "id": "places-town-vocab.2",
+          "fr": "Compro pa al forn.",
+          "en": "I buy bread at the bakery.",
+          "ex": "Compro pa al forn.",
+          "exEn": "I buy bread at the bakery.",
+          "blank": "forn",
+          "alts": [],
+          "testable": true,
+          "note": "A bakery may be marked forn or forn de pa."
+        },
+        {
+          "id": "places-town-vocab.3",
+          "fr": "Torno el llibre a la biblioteca.",
+          "en": "I return the book to the library.",
+          "ex": "Torno el llibre a la biblioteca.",
+          "exEn": "I return the book to the library.",
+          "blank": "biblioteca",
+          "alts": [],
+          "testable": true,
+          "note": "Books can be borrowed here."
+        },
+        {
+          "id": "places-town-vocab.4",
+          "fr": "L’estació és al centre.",
+          "en": "The station is in the center.",
+          "ex": "L’estació és al centre.",
+          "exEn": "The station is in the center.",
+          "blank": "L’estació",
+          "alts": [],
+          "testable": true,
+          "note": "Look for the kind of place as well as its name: a farmàcia sells medicine, a forn sells bread, and an estació is a transport station. Signs may use more than one language; identify the Catalan label."
+        },
+        {
+          "id": "places-town-vocab.5",
+          "fr": "La parada és aquí.",
+          "en": "The stop is here.",
+          "ex": "La parada és aquí.",
+          "exEn": "The stop is here.",
+          "blank": "parada",
+          "alts": [],
+          "testable": true,
+          "note": "Look for the kind of place as well as its name: a farmàcia sells medicine, a forn sells bread, and an estació is a transport station. Signs may use more than one language; identify the Catalan label."
+        },
+        {
+          "id": "places-town-vocab.6",
+          "fr": "Trobem la plaça.",
+          "en": "We find the square.",
+          "ex": "Trobem la plaça.",
+          "exEn": "We find the square.",
+          "blank": "plaça",
+          "alts": [],
+          "testable": true,
+          "note": "Look for the kind of place as well as its name: a farmàcia sells medicine, a forn sells bread, and an estació is a transport station. Signs may use more than one language; identify the Catalan label."
+        },
+        {
+          "id": "places-town-vocab.7",
+          "fr": "El banc obre demà.",
+          "en": "The bank opens tomorrow.",
+          "ex": "El banc obre demà.",
+          "exEn": "The bank opens tomorrow.",
+          "blank": "banc",
+          "alts": [],
+          "testable": true,
+          "note": "Look for the kind of place as well as its name: a farmàcia sells medicine, a forn sells bread, and an estació is a transport station. Signs may use more than one language; identify the Catalan label."
+        },
+        {
+          "id": "places-town-vocab.8",
+          "fr": "Entrem a la llibreria.",
+          "en": "We go into the bookshop.",
+          "ex": "Entrem a la llibreria.",
+          "exEn": "We go into the bookshop.",
+          "blank": "llibreria",
+          "alts": [],
+          "testable": true,
+          "note": "Look for the kind of place as well as its name: a farmàcia sells medicine, a forn sells bread, and an estació is a transport station. Signs may use more than one language; identify the Catalan label."
+        },
+        {
+          "id": "places-town-vocab.9",
+          "fr": "L’escola és davant de casa.",
+          "en": "The school is opposite the house.",
+          "ex": "L’escola és davant de casa.",
+          "exEn": "The school is opposite the house.",
+          "blank": "L’escola",
+          "alts": [],
+          "testable": true,
+          "note": "Look for the kind of place as well as its name: a farmàcia sells medicine, a forn sells bread, and an estació is a transport station. Signs may use more than one language; identify the Catalan label."
+        },
+        {
+          "id": "places-town-vocab.10",
+          "fr": "El mercat tanca aviat.",
+          "en": "The market closes early.",
+          "ex": "El mercat tanca aviat.",
+          "exEn": "The market closes early.",
+          "blank": "mercat",
+          "alts": [],
+          "testable": true,
+          "note": "Look for the kind of place as well as its name: a farmàcia sells medicine, a forn sells bread, and an estació is a transport station. Signs may use more than one language; identify the Catalan label."
+        }
+      ],
+      "probes": [
+        {
+          "id": "places-town-vocab.p1",
+          "fr": "On vas per comprar un medicament?",
+          "en": "a la farmàcia",
+          "options": [
+            "al forn",
+            "a l’escola",
+            "a l’estació"
+          ],
+          "ex": "Vaig a la farmàcia a buscar el medicament.",
+          "exEn": "I'm going to the pharmacy to get the medicine."
+        },
+        {
+          "id": "places-town-vocab.p2",
+          "fr": "Llibreria",
+          "en": "bookshop",
+          "options": [
+            "bus stop",
+            "bank",
+            "park"
+          ],
+          "ex": "A la llibreria hi ha llibres per comprar.",
+          "exEn": "There are books for sale in the bookshop."
+        },
+        {
+          "id": "places-town-vocab.p3",
+          "fr": "On esperes l’autobús?",
+          "en": "a la parada",
+          "options": [
+            "a la cuina",
+            "al forn",
+            "a la biblioteca"
+          ],
+          "ex": "Espero l’autobús a la parada.",
+          "exEn": "I wait for the bus at the stop."
+        }
+      ]
+    },
+    {
+      "id": "directions-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Ask for a location with on. Position words include davant, darrere, prop and lluny. A la dreta is on the right and a l’esquerra is on the left. Tot recte directs someone straight ahead.",
+        "commonMistake": "Dreta and esquerra depend on which way you are facing. Prop and lluny describe distance instead.",
+        "examples": [
+          {
+            "fr": "Gira a la dreta.",
+            "en": "Turn right.",
+            "note": "Dreta is the right side here."
+          },
+          {
+            "fr": "Tomba a l’esquerra.",
+            "en": "Turn left.",
+            "note": "Esquerra is the left side."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Continua tot recte.",
+            "en": "Continue straight ahead.",
+            "note": "No turn is required."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "directions-vocab.1",
+          "fr": "Gira a la dreta.",
+          "en": "Turn right.",
+          "ex": "Gira a la dreta.",
+          "exEn": "Turn right.",
+          "blank": "a la dreta",
+          "alts": [],
+          "testable": true,
+          "note": "Dreta is the right side here."
+        },
+        {
+          "id": "directions-vocab.2",
+          "fr": "Tomba a l’esquerra.",
+          "en": "Turn left.",
+          "ex": "Tomba a l’esquerra.",
+          "exEn": "Turn left.",
+          "blank": "a l’esquerra",
+          "alts": [],
+          "testable": true,
+          "note": "Esquerra is the left side."
+        },
+        {
+          "id": "directions-vocab.3",
+          "fr": "Continua tot recte.",
+          "en": "Continue straight ahead.",
+          "ex": "Continua tot recte.",
+          "exEn": "Continue straight ahead.",
+          "blank": "tot recte",
+          "alts": [],
+          "testable": true,
+          "note": "No turn is required."
+        },
+        {
+          "id": "directions-vocab.4",
+          "fr": "El banc és a prop.",
+          "en": "The bank is nearby.",
+          "ex": "El banc és a prop.",
+          "exEn": "The bank is nearby.",
+          "blank": "a prop",
+          "alts": [],
+          "testable": true,
+          "note": "Ask for a location with on. Position words include davant, darrere, prop and lluny. A la dreta is on the right and a l’esquerra is on the left. Tot recte directs someone straight ahead."
+        },
+        {
+          "id": "directions-vocab.5",
+          "fr": "L’estació és lluny.",
+          "en": "The station is far away.",
+          "ex": "L’estació és lluny.",
+          "exEn": "The station is far away.",
+          "blank": "lluny",
+          "alts": [],
+          "testable": true,
+          "note": "Ask for a location with on. Position words include davant, darrere, prop and lluny. A la dreta is on the right and a l’esquerra is on the left. Tot recte directs someone straight ahead."
+        },
+        {
+          "id": "directions-vocab.6",
+          "fr": "El cotxe és davant de casa.",
+          "en": "The car is in front of the house.",
+          "ex": "El cotxe és davant de casa.",
+          "exEn": "The car is in front of the house.",
+          "blank": "davant de",
+          "alts": [],
+          "testable": true,
+          "note": "Ask for a location with on. Position words include davant, darrere, prop and lluny. A la dreta is on the right and a l’esquerra is on the left. Tot recte directs someone straight ahead."
+        },
+        {
+          "id": "directions-vocab.7",
+          "fr": "El jardí és darrere la casa.",
+          "en": "The garden is behind the house.",
+          "ex": "El jardí és darrere la casa.",
+          "exEn": "The garden is behind the house.",
+          "blank": "darrere",
+          "alts": [],
+          "testable": true,
+          "note": "Ask for a location with on. Position words include davant, darrere, prop and lluny. A la dreta is on the right and a l’esquerra is on the left. Tot recte directs someone straight ahead."
+        },
+        {
+          "id": "directions-vocab.8",
+          "fr": "La clau és sobre la taula.",
+          "en": "The key is on the table.",
+          "ex": "La clau és sobre la taula.",
+          "exEn": "The key is on the table.",
+          "blank": "sobre",
+          "alts": [
+            "damunt"
+          ],
+          "testable": true,
+          "note": "Damunt has the same spatial sense."
+        },
+        {
+          "id": "directions-vocab.9",
+          "fr": "La bossa és sota la cadira.",
+          "en": "The bag is under the chair.",
+          "ex": "La bossa és sota la cadira.",
+          "exEn": "The bag is under the chair.",
+          "blank": "sota",
+          "alts": [],
+          "testable": true,
+          "note": "Ask for a location with on. Position words include davant, darrere, prop and lluny. A la dreta is on the right and a l’esquerra is on the left. Tot recte directs someone straight ahead."
+        },
+        {
+          "id": "directions-vocab.10",
+          "fr": "La porta és al final del carrer.",
+          "en": "The door is at the end of the street.",
+          "ex": "La porta és al final del carrer.",
+          "exEn": "The door is at the end of the street.",
+          "blank": "al final",
+          "alts": [],
+          "testable": true,
+          "note": "Ask for a location with on. Position words include davant, darrere, prop and lluny. A la dreta is on the right and a l’esquerra is on the left. Tot recte directs someone straight ahead."
+        }
+      ],
+      "probes": [
+        {
+          "id": "directions-vocab.p1",
+          "fr": "No giris. Continua ___.",
+          "en": "tot recte",
+          "options": [
+            "a la dreta",
+            "a l’esquerra",
+            "enrere"
+          ],
+          "ex": "Continua tot recte fins a la plaça.",
+          "exEn": "Go straight to the square."
+        },
+        {
+          "id": "directions-vocab.p2",
+          "fr": "La botiga és a l’esquerra.",
+          "en": "The shop is on the left.",
+          "options": [
+            "The shop is behind us.",
+            "The shop is far away.",
+            "The shop is on the right."
+          ],
+          "ex": "Mira la botiga a l’esquerra de la porta.",
+          "exEn": "Look at the shop to the left of the door."
+        },
+        {
+          "id": "directions-vocab.p3",
+          "fr": "El poble no és a prop. És ___.",
+          "en": "lluny",
+          "options": [
+            "dins",
+            "sobre",
+            "sota"
+          ],
+          "ex": "Aquell poble és molt lluny.",
+          "exEn": "That village is very far away."
+        }
+      ]
+    },
+    {
+      "id": "jobs-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Common jobs include mestre or mestra, metge or metgessa, and infermer or infermera. Learn the feminine form with the masculine one. Some titles, such as periodista, have the same form for different people.",
+        "commonMistake": "The ending is specific to the noun: metgessa goes with metge; do not give every job the same feminine suffix.",
+        "examples": [
+          {
+            "fr": "La mestra obre l’escola.",
+            "en": "The female teacher opens the school.",
+            "note": "Mestra is the feminine form."
+          },
+          {
+            "fr": "El metge parla amb mi.",
+            "en": "The male doctor speaks with me.",
+            "note": "Metge names a doctor."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La metgessa és aquí.",
+            "en": "The female doctor is here.",
+            "note": "The feminine is metgessa."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "jobs-vocab.1",
+          "fr": "La mestra obre l’escola.",
+          "en": "The female teacher opens the school.",
+          "ex": "La mestra obre l’escola.",
+          "exEn": "The female teacher opens the school.",
+          "blank": "mestra",
+          "alts": [],
+          "testable": true,
+          "note": "Mestra is the feminine form."
+        },
+        {
+          "id": "jobs-vocab.2",
+          "fr": "El metge parla amb mi.",
+          "en": "The male doctor speaks with me.",
+          "ex": "El metge parla amb mi.",
+          "exEn": "The male doctor speaks with me.",
+          "blank": "metge",
+          "alts": [],
+          "testable": true,
+          "note": "Metge names a doctor."
+        },
+        {
+          "id": "jobs-vocab.3",
+          "fr": "La metgessa és aquí.",
+          "en": "The female doctor is here.",
+          "ex": "La metgessa és aquí.",
+          "exEn": "The female doctor is here.",
+          "blank": "metgessa",
+          "alts": [],
+          "testable": true,
+          "note": "The feminine is metgessa."
+        },
+        {
+          "id": "jobs-vocab.4",
+          "fr": "L’infermer treballa de nit.",
+          "en": "The male nurse works at night.",
+          "ex": "L’infermer treballa de nit.",
+          "exEn": "The male nurse works at night.",
+          "blank": "L’infermer",
+          "alts": [],
+          "testable": true,
+          "note": "Common jobs include mestre or mestra, metge or metgessa, and infermer or infermera. Learn the feminine form with the masculine one. Some titles, such as periodista, have the same form for different people."
+        },
+        {
+          "id": "jobs-vocab.5",
+          "fr": "La infermera ajuda el pacient.",
+          "en": "The female nurse helps the patient.",
+          "ex": "La infermera ajuda el pacient.",
+          "exEn": "The female nurse helps the patient.",
+          "blank": "infermera",
+          "alts": [],
+          "testable": true,
+          "note": "Common jobs include mestre or mestra, metge or metgessa, and infermer or infermera. Learn the feminine form with the masculine one. Some titles, such as periodista, have the same form for different people."
+        },
+        {
+          "id": "jobs-vocab.6",
+          "fr": "La periodista fa preguntes.",
+          "en": "The female journalist asks questions.",
+          "ex": "La periodista fa preguntes.",
+          "exEn": "The female journalist asks questions.",
+          "blank": "periodista",
+          "alts": [],
+          "testable": true,
+          "note": "Common jobs include mestre or mestra, metge or metgessa, and infermer or infermera. Learn the feminine form with the masculine one. Some titles, such as periodista, have the same form for different people."
+        },
+        {
+          "id": "jobs-vocab.7",
+          "fr": "El cuiner fa el sopar.",
+          "en": "The male cook makes dinner.",
+          "ex": "El cuiner fa el sopar.",
+          "exEn": "The male cook makes dinner.",
+          "blank": "cuiner",
+          "alts": [],
+          "testable": true,
+          "note": "Common jobs include mestre or mestra, metge or metgessa, and infermer or infermera. Learn the feminine form with the masculine one. Some titles, such as periodista, have the same form for different people."
+        },
+        {
+          "id": "jobs-vocab.8",
+          "fr": "La cuinera prepara arròs.",
+          "en": "The female cook makes rice.",
+          "ex": "La cuinera prepara arròs.",
+          "exEn": "The female cook makes rice.",
+          "blank": "cuinera",
+          "alts": [],
+          "testable": true,
+          "note": "Common jobs include mestre or mestra, metge or metgessa, and infermer or infermera. Learn the feminine form with the masculine one. Some titles, such as periodista, have the same form for different people."
+        },
+        {
+          "id": "jobs-vocab.9",
+          "fr": "El conductor porta l’autobús.",
+          "en": "The driver drives the bus.",
+          "ex": "El conductor porta l’autobús.",
+          "exEn": "The driver drives the bus.",
+          "blank": "conductor",
+          "alts": [],
+          "testable": true,
+          "note": "Common jobs include mestre or mestra, metge or metgessa, and infermer or infermera. Learn the feminine form with the masculine one. Some titles, such as periodista, have the same form for different people."
+        },
+        {
+          "id": "jobs-vocab.10",
+          "fr": "La venedora obre la botiga.",
+          "en": "The saleswoman opens the shop.",
+          "ex": "La venedora obre la botiga.",
+          "exEn": "The saleswoman opens the shop.",
+          "blank": "venedora",
+          "alts": [],
+          "testable": true,
+          "note": "Common jobs include mestre or mestra, metge or metgessa, and infermer or infermera. Learn the feminine form with the masculine one. Some titles, such as periodista, have the same form for different people."
+        }
+      ],
+      "probes": [
+        {
+          "id": "jobs-vocab.p1",
+          "fr": "Qui treballa en una escola i fa classe?",
+          "en": "una mestra",
+          "options": [
+            "una metgessa",
+            "una cuinera",
+            "una conductora"
+          ],
+          "ex": "La mestra fa classe a l’escola.",
+          "exEn": "The teacher teaches at the school."
+        },
+        {
+          "id": "jobs-vocab.p2",
+          "fr": "Una dona que treballa de metge és ___.",
+          "en": "metgessa",
+          "options": [
+            "infermera",
+            "venedora",
+            "periodista"
+          ],
+          "ex": "La meva amiga és metgessa.",
+          "exEn": "My friend is a doctor."
+        },
+        {
+          "id": "jobs-vocab.p3",
+          "fr": "el periodista",
+          "en": "the male journalist",
+          "options": [
+            "the male driver",
+            "the female doctor",
+            "the male cook"
+          ],
+          "ex": "El periodista escriu la notícia.",
+          "exEn": "The journalist writes the news story."
+        }
+      ]
+    },
+    {
+      "id": "days-months-seasons",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Write weekday and month names with a lower-case initial except at the beginning of a sentence. Use de or d’ between the day number and the month. On calendars, dl., dt. and dc. distinguish Monday, Tuesday and Wednesday.",
+        "commonMistake": "Dt. means dimarts. Dc. means dimecres. The two abbreviations refer to different days.",
+        "examples": [
+          {
+            "fr": "Vinc dilluns.",
+            "en": "I'm coming on Monday.",
+            "note": "A weekday inside a sentence is lower-case."
+          },
+          {
+            "fr": "La festa és el sis d’abril.",
+            "en": "The party is on the sixth of April.",
+            "note": "Use d’ before the initial vowel."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Comencem el tres de maig.",
+            "en": "We start on the third of May.",
+            "note": "Keep de before the consonant m."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "days-months-seasons.1",
+          "fr": "Vinc dilluns.",
+          "en": "I'm coming on Monday.",
+          "ex": "Vinc dilluns.",
+          "exEn": "I'm coming on Monday.",
+          "blank": "dilluns",
+          "alts": [],
+          "testable": true,
+          "note": "A weekday inside a sentence is lower-case."
+        },
+        {
+          "id": "days-months-seasons.2",
+          "fr": "La festa és el sis d’abril.",
+          "en": "The party is on the sixth of April.",
+          "ex": "La festa és el sis d’abril.",
+          "exEn": "The party is on the sixth of April.",
+          "blank": "d’abril",
+          "alts": [],
+          "testable": true,
+          "note": "Use d’ before the initial vowel."
+        },
+        {
+          "id": "days-months-seasons.3",
+          "fr": "Comencem el tres de maig.",
+          "en": "We start on the third of May.",
+          "ex": "Comencem el tres de maig.",
+          "exEn": "We start on the third of May.",
+          "blank": "de maig",
+          "alts": [],
+          "testable": true,
+          "note": "Keep de before the consonant m."
+        },
+        {
+          "id": "days-months-seasons.4",
+          "fr": "El tren surt dimarts.",
+          "en": "The train leaves on Tuesday.",
+          "ex": "El tren surt dimarts.",
+          "exEn": "The train leaves on Tuesday.",
+          "blank": "dimarts",
+          "alts": [],
+          "testable": true,
+          "note": "Write weekday and month names with a lower-case initial except at the beginning of a sentence. Use de or d’ between the day number and the month. On calendars, dl., dt. and dc. distinguish Monday, Tuesday and Wednesday."
+        },
+        {
+          "id": "days-months-seasons.5",
+          "fr": "Ens veiem dimecres.",
+          "en": "We'll see each other on Wednesday.",
+          "ex": "Ens veiem dimecres.",
+          "exEn": "We'll see each other on Wednesday.",
+          "blank": "dimecres",
+          "alts": [],
+          "testable": true,
+          "note": "Write weekday and month names with a lower-case initial except at the beginning of a sentence. Use de or d’ between the day number and the month. On calendars, dl., dt. and dc. distinguish Monday, Tuesday and Wednesday."
+        },
+        {
+          "id": "days-months-seasons.6",
+          "fr": "El mercat obre dijous.",
+          "en": "The market opens on Thursday.",
+          "ex": "El mercat obre dijous.",
+          "exEn": "The market opens on Thursday.",
+          "blank": "dijous",
+          "alts": [],
+          "testable": true,
+          "note": "Write weekday and month names with a lower-case initial except at the beginning of a sentence. Use de or d’ between the day number and the month. On calendars, dl., dt. and dc. distinguish Monday, Tuesday and Wednesday."
+        },
+        {
+          "id": "days-months-seasons.7",
+          "fr": "Acabo divendres.",
+          "en": "I finish on Friday.",
+          "ex": "Acabo divendres.",
+          "exEn": "I finish on Friday.",
+          "blank": "divendres",
+          "alts": [],
+          "testable": true,
+          "note": "Write weekday and month names with a lower-case initial except at the beginning of a sentence. Use de or d’ between the day number and the month. On calendars, dl., dt. and dc. distinguish Monday, Tuesday and Wednesday."
+        },
+        {
+          "id": "days-months-seasons.8",
+          "fr": "Dissabte no treballo.",
+          "en": "I don't work on Saturday.",
+          "ex": "Dissabte no treballo.",
+          "exEn": "I don't work on Saturday.",
+          "blank": "Dissabte",
+          "alts": [],
+          "testable": true,
+          "note": "Write weekday and month names with a lower-case initial except at the beginning of a sentence. Use de or d’ between the day number and the month. On calendars, dl., dt. and dc. distinguish Monday, Tuesday and Wednesday."
+        },
+        {
+          "id": "days-months-seasons.9",
+          "fr": "Tornem diumenge.",
+          "en": "We're returning on Sunday.",
+          "ex": "Tornem diumenge.",
+          "exEn": "We're returning on Sunday.",
+          "blank": "diumenge",
+          "alts": [],
+          "testable": true,
+          "note": "Write weekday and month names with a lower-case initial except at the beginning of a sentence. Use de or d’ between the day number and the month. On calendars, dl., dt. and dc. distinguish Monday, Tuesday and Wednesday."
+        },
+        {
+          "id": "days-months-seasons.10",
+          "fr": "Al gener fa fred.",
+          "en": "It is cold in January.",
+          "ex": "Al gener fa fred.",
+          "exEn": "It is cold in January.",
+          "blank": "gener",
+          "alts": [],
+          "testable": true,
+          "note": "Write weekday and month names with a lower-case initial except at the beginning of a sentence. Use de or d’ between the day number and the month. On calendars, dl., dt. and dc. distinguish Monday, Tuesday and Wednesday."
+        }
+      ],
+      "probes": [
+        {
+          "id": "days-months-seasons.p1",
+          "fr": "dt.",
+          "en": "dimarts",
+          "options": [
+            "dilluns",
+            "dimecres",
+            "dijous"
+          ],
+          "ex": "El curs és dimarts.",
+          "exEn": "The course is on Tuesday.",
+          "ask": "Which weekday does «dt.» identify?"
+        },
+        {
+          "id": "days-months-seasons.p2",
+          "fr": "dc.",
+          "en": "dimecres",
+          "options": [
+            "diumenge",
+            "divendres",
+            "dimarts"
+          ],
+          "ex": "La visita és dimecres.",
+          "exEn": "The visit is on Wednesday.",
+          "ask": "Which weekday does «dc.» identify?"
+        },
+        {
+          "id": "days-months-seasons.p3",
+          "fr": "El set ___ agost.",
+          "en": "d’",
+          "options": [
+            "de la",
+            "del",
+            "dels"
+          ],
+          "ex": "Arribem el set d’agost.",
+          "exEn": "We arrive on the seventh of August.",
+          "ask": "Which link joins the day to August in «el set ___ agost»?"
+        }
+      ]
+    },
+    {
+      "id": "common-adjectives",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Describe people and things with pairs such as alt and baix, nou and vell, fàcil and difícil. Choose a specific contrast; a new object and a clean object express different properties.",
+        "commonMistake": "Fàcil and difícil change for plural but have the same masculine and feminine singular form.",
+        "examples": [
+          {
+            "fr": "La taula és alta.",
+            "en": "The table is tall.",
+            "note": "Alta describes height."
+          },
+          {
+            "fr": "El mur és baix.",
+            "en": "The wall is low.",
+            "note": "Baix contrasts with alt."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La pregunta és fàcil.",
+            "en": "The question is easy.",
+            "note": "Fàcil has the same singular form with a feminine noun."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "common-adjectives.1",
+          "fr": "La taula és alta.",
+          "en": "The table is tall.",
+          "ex": "La taula és alta.",
+          "exEn": "The table is tall.",
+          "blank": "alta",
+          "alts": [],
+          "testable": true,
+          "note": "Alta describes height."
+        },
+        {
+          "id": "common-adjectives.2",
+          "fr": "El mur és baix.",
+          "en": "The wall is low.",
+          "ex": "El mur és baix.",
+          "exEn": "The wall is low.",
+          "blank": "baix",
+          "alts": [],
+          "testable": true,
+          "note": "Baix contrasts with alt."
+        },
+        {
+          "id": "common-adjectives.3",
+          "fr": "La pregunta és fàcil.",
+          "en": "The question is easy.",
+          "ex": "La pregunta és fàcil.",
+          "exEn": "The question is easy.",
+          "blank": "fàcil",
+          "alts": [],
+          "testable": true,
+          "note": "Fàcil has the same singular form with a feminine noun."
+        },
+        {
+          "id": "common-adjectives.4",
+          "fr": "La resposta és difícil.",
+          "en": "The answer is difficult.",
+          "ex": "La resposta és difícil.",
+          "exEn": "The answer is difficult.",
+          "blank": "difícil",
+          "alts": [],
+          "testable": true,
+          "note": "Describe people and things with pairs such as alt and baix, nou and vell, fàcil and difícil. Choose a specific contrast; a new object and a clean object express different properties."
+        },
+        {
+          "id": "common-adjectives.5",
+          "fr": "Aquest llibre és nou.",
+          "en": "This book is new.",
+          "ex": "Aquest llibre és nou.",
+          "exEn": "This book is new.",
+          "blank": "nou",
+          "alts": [],
+          "testable": true,
+          "note": "Describe people and things with pairs such as alt and baix, nou and vell, fàcil and difícil. Choose a specific contrast; a new object and a clean object express different properties."
+        },
+        {
+          "id": "common-adjectives.6",
+          "fr": "La casa és vella.",
+          "en": "The house is old.",
+          "ex": "La casa és vella.",
+          "exEn": "The house is old.",
+          "blank": "vella",
+          "alts": [],
+          "testable": true,
+          "note": "Describe people and things with pairs such as alt and baix, nou and vell, fàcil and difícil. Choose a specific contrast; a new object and a clean object express different properties."
+        },
+        {
+          "id": "common-adjectives.7",
+          "fr": "Tinc les mans netes.",
+          "en": "My hands are clean.",
+          "ex": "Tinc les mans netes.",
+          "exEn": "My hands are clean.",
+          "blank": "netes",
+          "alts": [],
+          "testable": true,
+          "note": "Describe people and things with pairs such as alt and baix, nou and vell, fàcil and difícil. Choose a specific contrast; a new object and a clean object express different properties."
+        },
+        {
+          "id": "common-adjectives.8",
+          "fr": "El carrer és llarg.",
+          "en": "The street is long.",
+          "ex": "El carrer és llarg.",
+          "exEn": "The street is long.",
+          "blank": "llarg",
+          "alts": [],
+          "testable": true,
+          "note": "Describe people and things with pairs such as alt and baix, nou and vell, fàcil and difícil. Choose a specific contrast; a new object and a clean object express different properties."
+        },
+        {
+          "id": "common-adjectives.9",
+          "fr": "La carta és curta.",
+          "en": "The letter is short.",
+          "ex": "La carta és curta.",
+          "exEn": "The letter is short.",
+          "blank": "curta",
+          "alts": [],
+          "testable": true,
+          "note": "Describe people and things with pairs such as alt and baix, nou and vell, fàcil and difícil. Choose a specific contrast; a new object and a clean object express different properties."
+        },
+        {
+          "id": "common-adjectives.10",
+          "fr": "El tren va ple.",
+          "en": "The train is full.",
+          "ex": "El tren va ple.",
+          "exEn": "The train is full.",
+          "blank": "ple",
+          "alts": [],
+          "testable": true,
+          "note": "Describe people and things with pairs such as alt and baix, nou and vell, fàcil and difícil. Choose a specific contrast; a new object and a clean object express different properties."
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-adjectives.p1",
+          "fr": "El contrari de fàcil.",
+          "en": "difícil",
+          "options": [
+            "curt",
+            "alt",
+            "ple"
+          ],
+          "ex": "Aquest joc és difícil.",
+          "exEn": "This game is difficult.",
+          "ask": "Choose the opposite of «fàcil»."
+        },
+        {
+          "id": "common-adjectives.p2",
+          "fr": "La bossa no té res a dins. És ___.",
+          "en": "buida",
+          "options": [
+            "plena",
+            "llarga",
+            "nova"
+          ],
+          "ex": "La bossa és buida.",
+          "exEn": "The bag is empty."
+        },
+        {
+          "id": "common-adjectives.p3",
+          "fr": "net",
+          "en": "clean",
+          "options": [
+            "dirty",
+            "tall",
+            "old"
+          ],
+          "ex": "Aquest plat és net.",
+          "exEn": "This plate is clean."
+        }
+      ]
+    },
+    {
+      "id": "common-verbs",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Recognize an infinitive and the present form a speaker actually uses. For example veure becomes veig with jo, anar becomes vaig, and tenir becomes tinc. The ending can help identify the person.",
+        "commonMistake": "A form such as faig can be an entire present-tense verb. Do not treat it as the infinitive fer.",
+        "examples": [
+          {
+            "fr": "Veig el mar.",
+            "en": "I see the sea.",
+            "note": "Veig is part of veure."
+          },
+          {
+            "fr": "Tinc una idea.",
+            "en": "I have an idea.",
+            "note": "Tinc comes from tenir."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vaig amb la mare.",
+            "en": "I'm going with my mother.",
+            "note": "Vaig belongs to anar."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "common-verbs.1",
+          "fr": "Veig el mar.",
+          "en": "I see the sea.",
+          "ex": "Veig el mar.",
+          "exEn": "I see the sea.",
+          "blank": "Veig",
+          "alts": [],
+          "testable": true,
+          "note": "Veig is part of veure."
+        },
+        {
+          "id": "common-verbs.2",
+          "fr": "Tinc una idea.",
+          "en": "I have an idea.",
+          "ex": "Tinc una idea.",
+          "exEn": "I have an idea.",
+          "blank": "Tinc",
+          "alts": [],
+          "testable": true,
+          "note": "Tinc comes from tenir."
+        },
+        {
+          "id": "common-verbs.3",
+          "fr": "Vaig amb la mare.",
+          "en": "I'm going with my mother.",
+          "ex": "Vaig amb la mare.",
+          "exEn": "I'm going with my mother.",
+          "blank": "Vaig",
+          "alts": [],
+          "testable": true,
+          "note": "Vaig belongs to anar."
+        },
+        {
+          "id": "common-verbs.4",
+          "fr": "Llegeixo a la nit.",
+          "en": "I read at night.",
+          "ex": "Llegeixo a la nit.",
+          "exEn": "I read at night.",
+          "blank": "Llegeixo",
+          "alts": [
+            "Llig",
+            "Llegesc"
+          ],
+          "testable": true,
+          "note": "Other standard first-person forms include llig."
+        },
+        {
+          "id": "common-verbs.5",
+          "fr": "Escriu el seu nom.",
+          "en": "She writes her name.",
+          "ex": "Escriu el seu nom.",
+          "exEn": "She writes her name.",
+          "blank": "Escriu",
+          "alts": [],
+          "testable": true,
+          "note": "Recognize an infinitive and the present form a speaker actually uses. For example veure becomes veig with jo, anar becomes vaig, and tenir becomes tinc. The ending can help identify the person."
+        },
+        {
+          "id": "common-verbs.6",
+          "fr": "Fem una foto.",
+          "en": "We take a photo.",
+          "ex": "Fem una foto.",
+          "exEn": "We take a photo.",
+          "blank": "Fem",
+          "alts": [],
+          "testable": true,
+          "note": "Recognize an infinitive and the present form a speaker actually uses. For example veure becomes veig with jo, anar becomes vaig, and tenir becomes tinc. The ending can help identify the person."
+        },
+        {
+          "id": "common-verbs.7",
+          "fr": "Venen a veure’ns.",
+          "en": "They come to see us.",
+          "ex": "Venen a veure’ns.",
+          "exEn": "They come to see us.",
+          "blank": "Venen",
+          "alts": [],
+          "testable": true,
+          "note": "Recognize an infinitive and the present form a speaker actually uses. For example veure becomes veig with jo, anar becomes vaig, and tenir becomes tinc. The ending can help identify the person."
+        },
+        {
+          "id": "common-verbs.8",
+          "fr": "Prens el tren?",
+          "en": "Do you take the train?",
+          "ex": "Prens el tren?",
+          "exEn": "Do you take the train?",
+          "blank": "Prens",
+          "alts": [],
+          "testable": true,
+          "note": "Recognize an infinitive and the present form a speaker actually uses. For example veure becomes veig with jo, anar becomes vaig, and tenir becomes tinc. The ending can help identify the person."
+        },
+        {
+          "id": "common-verbs.9",
+          "fr": "Portem el menjar.",
+          "en": "We bring the food.",
+          "ex": "Portem el menjar.",
+          "exEn": "We bring the food.",
+          "blank": "Portem",
+          "alts": [],
+          "testable": true,
+          "note": "Recognize an infinitive and the present form a speaker actually uses. For example veure becomes veig with jo, anar becomes vaig, and tenir becomes tinc. The ending can help identify the person."
+        },
+        {
+          "id": "common-verbs.10",
+          "fr": "Obres la finestra.",
+          "en": "You open the window.",
+          "ex": "Obres la finestra.",
+          "exEn": "You open the window.",
+          "blank": "Obres",
+          "alts": [],
+          "testable": true,
+          "note": "Recognize an infinitive and the present form a speaker actually uses. For example veure becomes veig with jo, anar becomes vaig, and tenir becomes tinc. The ending can help identify the person."
+        }
+      ],
+      "probes": [
+        {
+          "id": "common-verbs.p1",
+          "fr": "Què fas?",
+          "en": "What are you doing?",
+          "options": [
+            "What do you have?",
+            "What do you want?",
+            "What can you see?"
+          ],
+          "ex": "Què fas avui a casa?",
+          "exEn": "What are you doing at home today?"
+        },
+        {
+          "id": "common-verbs.p2",
+          "fr": "Ell ___ la porta. (obrir)",
+          "en": "obre",
+          "options": [
+            "obro",
+            "obriu",
+            "obrim"
+          ],
+          "ex": "Ell obre la porta de l’hotel.",
+          "exEn": "He opens the hotel door."
+        },
+        {
+          "id": "common-verbs.p3",
+          "fr": "vinc",
+          "en": "venir",
+          "options": [
+            "veure",
+            "viure",
+            "voler"
+          ],
+          "ex": "Vinc de la plaça.",
+          "exEn": "I am coming from the square.",
+          "ask": "Which infinitive corresponds to «vinc»?"
+        }
+      ]
+    },
+    {
+      "id": "vowel-system",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "The Central reference distinguishes open and closed stressed e and o. A grave accent marks the open vowel in a stressed è or ò; an acute accent marks the closed vowel in é or ó. A word can have a stressed vowel without a written accent.",
+        "commonMistake": "Written vowels can guide study. Recognizing an accent on paper cannot establish how a learner hears or pronounces the vowel.",
+        "examples": [
+          {
+            "fr": "Un cafè, si us plau.",
+            "en": "A coffee, please.",
+            "note": "The grave accent marks open stressed è."
+          },
+          {
+            "fr": "Fa més fred avui.",
+            "en": "It's colder today.",
+            "note": "The acute accent marks closed stressed é."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Això és bo.",
+            "en": "This is good.",
+            "note": "The grave accent marks open stressed ò."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "vowel-system.1",
+          "fr": "Un cafè, si us plau.",
+          "en": "A coffee, please.",
+          "ex": "Un cafè, si us plau.",
+          "exEn": "A coffee, please.",
+          "blank": "cafè",
+          "alts": [],
+          "testable": false,
+          "note": "The grave accent marks open stressed è."
+        },
+        {
+          "id": "vowel-system.2",
+          "fr": "Fa més fred avui.",
+          "en": "It's colder today.",
+          "ex": "Fa més fred avui.",
+          "exEn": "It's colder today.",
+          "blank": "més",
+          "alts": [],
+          "testable": false,
+          "note": "The acute accent marks closed stressed é."
+        },
+        {
+          "id": "vowel-system.3",
+          "fr": "Això és bo.",
+          "en": "This is good.",
+          "ex": "Això és bo.",
+          "exEn": "This is good.",
+          "blank": "Això",
+          "alts": [],
+          "testable": false,
+          "note": "The grave accent marks open stressed ò."
+        },
+        {
+          "id": "vowel-system.4",
+          "fr": "Tinc una cançó al cap.",
+          "en": "I have a song in my head.",
+          "ex": "Tinc una cançó al cap.",
+          "exEn": "I have a song in my head.",
+          "blank": "cançó",
+          "alts": [],
+          "testable": false,
+          "note": "The Central reference distinguishes open and closed stressed e and o. A grave accent marks the open vowel in a stressed è or ò; an acute accent marks the closed vowel in é or ó. A word can have a stressed vowel without a written accent."
+        },
+        {
+          "id": "vowel-system.5",
+          "fr": "El cel és blau.",
+          "en": "The sky is blue.",
+          "ex": "El cel és blau.",
+          "exEn": "The sky is blue.",
+          "blank": "cel",
+          "alts": [],
+          "testable": false,
+          "note": "The Central reference distinguishes open and closed stressed e and o. A grave accent marks the open vowel in a stressed è or ò; an acute accent marks the closed vowel in é or ó. A word can have a stressed vowel without a written accent."
+        },
+        {
+          "id": "vowel-system.6",
+          "fr": "La flor és groga.",
+          "en": "The flower is yellow.",
+          "ex": "La flor és groga.",
+          "exEn": "The flower is yellow.",
+          "blank": "flor",
+          "alts": [],
+          "testable": false,
+          "note": "The Central reference distinguishes open and closed stressed e and o. A grave accent marks the open vowel in a stressed è or ò; an acute accent marks the closed vowel in é or ó. A word can have a stressed vowel without a written accent."
+        },
+        {
+          "id": "vowel-system.7",
+          "fr": "La mà és petita.",
+          "en": "The hand is small.",
+          "ex": "La mà és petita.",
+          "exEn": "The hand is small.",
+          "blank": "mà",
+          "alts": [],
+          "testable": false,
+          "note": "The Central reference distinguishes open and closed stressed e and o. A grave accent marks the open vowel in a stressed è or ò; an acute accent marks the closed vowel in é or ó. A word can have a stressed vowel without a written accent."
+        },
+        {
+          "id": "vowel-system.8",
+          "fr": "La vida és llarga.",
+          "en": "Life is long.",
+          "ex": "La vida és llarga.",
+          "exEn": "Life is long.",
+          "blank": "vida",
+          "alts": [],
+          "testable": false,
+          "note": "The Central reference distinguishes open and closed stressed e and o. A grave accent marks the open vowel in a stressed è or ò; an acute accent marks the closed vowel in é or ó. A word can have a stressed vowel without a written accent."
+        },
+        {
+          "id": "vowel-system.9",
+          "fr": "El número és meu.",
+          "en": "The number is mine.",
+          "ex": "El número és meu.",
+          "exEn": "The number is mine.",
+          "blank": "número",
+          "alts": [],
+          "testable": false,
+          "note": "The Central reference distinguishes open and closed stressed e and o. A grave accent marks the open vowel in a stressed è or ò; an acute accent marks the closed vowel in é or ó. A word can have a stressed vowel without a written accent."
+        },
+        {
+          "id": "vowel-system.10",
+          "fr": "Entenc per què ho diu.",
+          "en": "I understand why she says it.",
+          "ex": "Entenc per què ho diu.",
+          "exEn": "I understand why she says it.",
+          "blank": "què",
+          "alts": [],
+          "testable": false,
+          "note": "The Central reference distinguishes open and closed stressed e and o. A grave accent marks the open vowel in a stressed è or ò; an acute accent marks the closed vowel in é or ó. A word can have a stressed vowel without a written accent."
+        }
+      ],
+      "probes": [
+        {
+          "id": "vowel-system.p1",
+          "fr": "després",
+          "en": "a closed stressed e",
+          "options": [
+            "an open stressed e",
+            "an open stressed o",
+            "a stressed a"
+          ],
+          "ex": "Arribo després de tu.",
+          "exEn": "I arrive after you.",
+          "ask": "Which vowel does the written accent identify in «després»?",
+          "mode": "recognition"
+        },
+        {
+          "id": "vowel-system.p2",
+          "fr": "però",
+          "en": "an open stressed o",
+          "options": [
+            "a closed stressed o",
+            "an open stressed e",
+            "a stressed u"
+          ],
+          "ex": "Vull venir, però no puc.",
+          "exEn": "I want to come, but I can't.",
+          "ask": "Which stressed vowel does the written accent identify in «però»?",
+          "mode": "recognition"
+        },
+        {
+          "id": "vowel-system.p3",
+          "fr": "camió",
+          "en": "a closed stressed o",
+          "options": [
+            "an open stressed o",
+            "an open stressed e",
+            "a stressed i"
+          ],
+          "ex": "El camió és al carrer.",
+          "exEn": "The truck is in the street.",
+          "ask": "What does the acute accent mark in «camió»?",
+          "mode": "recognition"
         }
       ]
     }

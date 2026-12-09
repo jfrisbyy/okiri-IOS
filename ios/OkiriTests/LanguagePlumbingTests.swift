@@ -184,6 +184,22 @@ struct LanguagePlumbingTests {
         #expect(relaunched.feedTaste == old)
     }
 
+    @Test func frenchLegacyTasteDoesNotBecomeTheActiveSpanishTaste() throws {
+        let scratch = ScratchDefaults()
+        let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let legacy = taste(stretch: true, baseline: .B1)
+        scratch.defaults.set(try encoder().encode(legacy), forKey: "ff.feedTaste.v1")
+        scratch.defaults.set(try encoder().encode(LearnerLanguages(active: "es", others: ["fr"])),
+                             forKey: AppStore.learnerLanguagesKey)
+
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        #expect(store.currentTargetLanguage.code == "es")
+        #expect(store.feedTaste == FeedTaste())
+        #expect(store.allFeedTastes[TargetLanguageConfig.legacySaveLanguageCode] == legacy)
+        try #require(store.switchTargetLanguage(to: "fr", now: now))
+        #expect(store.feedTaste == legacy)
+    }
+
     @Test func anotherLanguagesTasteIsKeptAndNeverMixed() throws {
         let scratch = ScratchDefaults()
         let french = taste(stretch: true, baseline: .A2)
@@ -322,5 +338,71 @@ struct LanguagePlumbingTests {
         try #require(store.switchTargetLanguage(to: "fr", now: now))
         try #require(store.switchTargetLanguage(to: "es", now: now))
         #expect(store.declaredFeedInterestSeed(in: store.feedTasteScope(targetLanguageCode: "es")).isEmpty)
+    }
+
+    @Test func reliableSpanishPlaybackRetiresTheCopiedInterest() throws {
+        let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
+        let store = AppStore(persistence: nil, languageRegistry: [.french, es])
+        let tree = try FeedTopicTreeTests.shippedTree()
+        let music = try #require(tree.id(forSlug: "music"))
+        let french = store.feedTasteScope(targetLanguageCode: "fr")
+        store.setDeclaredFeedInterests([.sports], in: french, tree: tree)
+        try #require(store.switchTargetLanguage(to: "es", now: now))
+
+        let model = FeedModel(store: store, seed: 9)
+        model.tasteTree = tree
+        let spanish = model.followScope
+        #expect(store.declaredFeedInterestSeed(in: spanish) == [.sports])
+        for index in 0..<4 {
+            let id = "es-music-\(index)_"
+            var item = FeedItem(id: id, kind: .short, topic: .music, level: .A2, title: id,
+                                source: FeedSource(creator: "Spanish music fixture", platform: .youtube, url: nil),
+                                video: FeedVideo(videoId: id, durationSeconds: 20, isShort: true, thumbnailUrl: "",
+                                                 isTargetLanguageAudio: true, requiresTargetTranscript: false))
+            item.topics = [FeedTopicWeight(id: music, w: 1)]
+            let start = now.addingTimeInterval(Double(index * 30))
+            model.cardDidAppear(item, now: start)
+            model.cardDidDisappear(item, watchedSeconds: 20, now: start.addingTimeInterval(20))
+            if index == 0 { #expect(store.declaredFeedInterestSeed(in: spanish) == [.sports]) }
+        }
+        #expect(store.feedTaste.affinity(for: .music) > 0)
+        #expect(store.declaredFeedInterestSeed(in: spanish).isEmpty)
+        #expect(store.allFeedTastes["fr"] == FeedTaste())
+    }
+
+    @Test func qualifiedEventKeysAreIndependentAcrossLearnersWithBoundedTimes() throws {
+        let store = AppStore(persistence: nil)
+        let tree = try FeedTopicTreeTests.shippedTree()
+        let music = try #require(tree.id(forSlug: "music"))
+        store.beginSession(userId: "fixture-learner-a")
+        let first = store.feedTasteScope(targetLanguageCode: "fr")
+        func signal(scope: FeedTasteScope, occurredAt: Date, expiresAt: Date) -> ScopedFeedTasteSignal {
+            ScopedFeedTasteSignal(id: "music-hashtag-1", scope: scope, contentTargetLanguageCode: "fr",
+                                  isEligible: true, isQualified: true, occurredAt: occurredAt, expiresAt: expiresAt,
+                                  engagement: .hashtag(topics: [FeedTopicWeight(id: music, w: 1)]))
+        }
+        let expiry = now.addingTimeInterval(60)
+        let future = signal(scope: first, occurredAt: now.addingTimeInterval(1), expiresAt: expiry)
+        let tooLong = signal(scope: first, occurredAt: now, expiresAt: now.addingTimeInterval(86_401))
+        let nonFinite = signal(scope: first, occurredAt: Date(timeIntervalSinceReferenceDate: .infinity), expiresAt: expiry)
+        #expect(!store.receiveFeedTasteSignal(future, tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(tooLong, tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(nonFinite, tree: tree, now: now))
+
+        let accepted = signal(scope: first, occurredAt: now, expiresAt: expiry)
+        #expect(store.receiveFeedTasteSignal(accepted, tree: tree, now: now))
+        #expect(!store.receiveFeedTasteSignal(accepted, tree: tree, now: now))
+        #expect(store.feedTaste.affinity(for: .music) > 0)
+        #expect(store.beginSession(userId: "fixture-learner-b"))
+        #expect(store.feedTaste == FeedTaste())
+
+        let second = store.feedTasteScope(targetLanguageCode: "fr")
+        let wrongLearner = FeedTasteScope(learnerID: first.learnerID, targetLanguageCode: "fr", context: .personal,
+                                         activationID: second.activationID)
+        #expect(!store.receiveFeedTasteSignal(signal(scope: wrongLearner, occurredAt: now, expiresAt: expiry),
+                                             tree: tree, now: now))
+        #expect(store.receiveFeedTasteSignal(signal(scope: second, occurredAt: now, expiresAt: expiry),
+                                            tree: tree, now: now))
+        #expect(store.feedTaste.affinity(for: .music) > 0)
     }
 }

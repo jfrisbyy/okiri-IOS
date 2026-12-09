@@ -1474,18 +1474,13 @@ final class FeedModel {
     @discardableResult
     func follow(_ handle: FeedFollowHandle, on item: FeedItem? = nil, surface: FollowSurface = .card,
                 scope: FeedTasteScope? = nil, now: Date = Date()) -> FollowOutcome {
-        guard followScope.activationID == store.feedActivationID else { return .invalid }
-        let outcome: FollowOutcome
-        if let scope {
-            guard scope == followScope else { return .invalid }
-            outcome = store.follows.follow(handle, scope: scope, now: now)
-        } else {
-            outcome = store.follows.follow(handle, language: language.code, now: now)
-        }
+        let actionScope = scope ?? followScope
+        guard actionScope == followScope else { return .invalid }
+        let outcome = store.follows.follow(handle, scope: actionScope, now: now)
         guard outcome == .followed else { return outcome }
         if let item { checkImpression(item, now: now) }
         emit(TelemetryEvents.follow(true, kind: handle.kind.rawValue, ref: handle.ref, surface: surface.rawValue), now: now)
-        if let item, handle.kind != .topic { record(.followed, for: item, now: now) }
+        recordCreatorFollow(.followed, handle: handle, item: item, now: now)
         applyFollows()
         return outcome
     }
@@ -1494,16 +1489,18 @@ final class FeedModel {
     @discardableResult
     func unfollow(_ handle: FeedFollowHandle, on item: FeedItem? = nil, surface: FollowSurface = .card,
                   scope: FeedTasteScope? = nil, now: Date = Date()) -> Bool {
-        guard followScope.activationID == store.feedActivationID else { return false }
-        if let scope {
-            guard scope == followScope, store.follows.unfollow(handle, scope: scope, now: now) else { return false }
-        } else {
-            guard store.follows.unfollow(handle, language: language.code, now: now) else { return false }
-        }
+        let actionScope = scope ?? followScope
+        guard actionScope == followScope, store.follows.unfollow(handle, scope: actionScope, now: now) else { return false }
         emit(TelemetryEvents.follow(false, kind: handle.kind.rawValue, ref: handle.ref, surface: surface.rawValue), now: now)
-        if let item, handle.kind != .topic { record(.unfollowed, for: item, now: now) }
+        recordCreatorFollow(.unfollowed, handle: handle, item: item, now: now)
         applyFollows()
         return true
+    }
+
+    private func recordCreatorFollow(_ signal: FeedSignal, handle: FeedFollowHandle, item: FeedItem?, now: Date) {
+        guard let item, handle.kind != .topic,
+              followHandles(for: item).contains(where: { $0.id == handle.id }) else { return }
+        record(signal, for: item, now: now)
     }
 
     /// The answer to "Unfollow?": unfollow and turn the card down, or keep following (the

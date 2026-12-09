@@ -229,11 +229,14 @@ nonisolated struct FollowList: Codable, Hashable, Sendable {
         var theirs: [String: FollowEntry] = [:]
         for e in account where theirs[e.key].map({ e.wins(over: $0) }) ?? true { theirs[e.key] = e }
         for change in sent {
+            guard let current = entries[change.key] else { continue }
             if rejectedKeys.contains(change.key) {
-                unsynced.remove(change.key)
+                if !current.wins(over: change) || theirs[change.key].map({ !current.wins(over: $0) }) == true {
+                    unsynced.remove(change.key)
+                }
                 continue
             }
-            guard let held = theirs[change.key], let current = entries[change.key] else { continue }
+            guard let held = theirs[change.key] else { continue }
             if !change.wins(over: held) && !current.wins(over: held) { unsynced.remove(change.key) }
         }
         lastSyncedAt = now

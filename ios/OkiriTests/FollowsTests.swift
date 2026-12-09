@@ -122,6 +122,16 @@ struct FollowsTests {
         refused.follow(channel(chA), at: now)
         refused.applyAccount([], sent: refused.pendingChanges, rejectedKeys: [FollowList.key(.channel, chA)], at: now)
         #expect(refused.pendingChanges.isEmpty && refused.isFollowing(.channel, chA))
+
+        // Refusing the earlier follow must leave its newer tombstone pending.
+        var editedWhileWaiting = FollowList()
+        editedWhileWaiting.follow(channel(chA), at: now)
+        let submitted = editedWhileWaiting.pendingChanges
+        editedWhileWaiting.unfollow(.channel, chA, at: now.addingTimeInterval(1))
+        editedWhileWaiting.applyAccount([], sent: submitted, rejectedKeys: [FollowList.key(.channel, chA)],
+                                        at: now.addingTimeInterval(2))
+        #expect(editedWhileWaiting.pendingChanges.count == 1)
+        #expect(editedWhileWaiting.pendingChanges.first?.removed == true)
     }
 
     @Test func oldTombstonesAreDroppedOnceTheAccountHasThem() {
@@ -219,6 +229,25 @@ struct FollowsTests {
         #expect(b.isFollowing(channel(chA), language: "xx") && !b.isFollowing(channel(chA), language: "fr"))
         b.reset()
         #expect(defaults.data(forKey: FollowStore.defaultsKey) == nil)
+    }
+
+    @Test func aLateFollowReplyCannotRestoreAPreviousLearnersFollows() async throws {
+        let transport = HeldFollowReply()
+        let store = FollowStore(defaults: nil, transport: transport, isSignedIn: { true })
+        let oldRequest = Task { await store.sync(language: "fr", now: now) }
+        var requests = transport.requests.makeAsyncIterator()
+        let received = await requests.next()
+        let request = try #require(received)
+        #expect(request.language == "fr")
+
+        // Another learner now owns the same personal store and target.
+        store.reset()
+        let oldEntry = FollowEntry(kind: .topic, ref: String(basketball), label: "Basketball",
+                                   createdAt: now, updatedAt: now, removed: false)
+        await transport.complete(FollowSyncResponse(v: request.v, language: "fr", entries: [FollowSync.wire(oldEntry)],
+                                                   rejected: [], max: nil))
+        #expect(await oldRequest.value == false)
+        #expect(store.list(language: "fr").isEmpty)
     }
 
     @Test func theFollowSheetOffersTheLinkedChannelOrTheTopicsForAnotherLanguagesCreator() throws {
@@ -342,6 +371,23 @@ struct FollowsTests {
 
     // MARK: - Through the feed model (French and "xx")
 
+    @Test func followingALinkedCreatorDoesNotTeachTasteForTheOpeningCard() throws {
+        let store = EngineFixtures.store()
+        let model = FeedModel(store: store, seed: 9)
+        model.tasteTree = try tree()
+        let opening = video("old-source", creator: "original", channel: chA, nodes: [basketball])
+        let linked = channel(chB, "Linked")
+        let before = store.feedTaste
+        #expect(model.follow(linked, on: opening, now: now) == .followed)
+        #expect(model.isFollowing(linked))
+        #expect(store.feedTaste == before)
+        #expect(model.unfollow(linked, on: opening, now: now.addingTimeInterval(1)))
+        #expect(store.feedTaste == before)
+
+        #expect(model.follow(channel(chA), on: opening, now: now) == .followed)
+        #expect(store.feedTaste != before, "the opening card's own canonical creator writes local taste")
+    }
+
     @Test func followingGivesCrOneAndTheFloorAtOnceAndUnfollowTakesThemAway() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
@@ -412,6 +458,31 @@ struct FollowsTests {
             #expect(!model.isFollowing(channel(chA)) && !store.feedTaste.allows(a), "\(language.code)")
         }
     }
+}
+
+private actor HeldFollowReply: FollowSyncTransport {
+    nonisolated let requests: AsyncStream<FollowSyncRequest>
+    private let newRequest: AsyncStream<FollowSyncRequest>.Continuation
+    private var reply: CheckedContinuation<FollowSyncResponse?, Never>?
+
+    init() {
+        (requests, newRequest) = AsyncStream.makeStream(of: FollowSyncRequest.self)
+    }
+
+    func sync(_ request: FollowSyncRequest) async -> FollowSyncResponse? {
+        await withCheckedContinuation {
+            reply = $0
+            newRequest.yield(request)
+        }
+    }
+
+    func complete(_ response: FollowSyncResponse) {
+        reply?.resume(returning: response)
+        reply = nil
+        newRequest.finish()
+    }
+
+    func check(_ request: FollowCheckRequest) async -> FollowChannelCheck? { nil }
 }
 
 /// The account side of the `follows` function, in memory (the server's merge rule).

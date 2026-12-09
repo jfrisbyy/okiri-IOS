@@ -369,13 +369,20 @@ final class FollowStore {
         var l = list(language: code)   // the list may have changed while the request was out
         l.applyAccount(FollowSync.entries(reply.entries), sent: sent, rejectedKeys: FollowSync.rejectedKeys(reply), at: now)
         store(l.compacted(now: now), language: code)
+        if l.pendingChanges.contains(where: { pending in
+            sent.first(where: { $0.key == pending.key }).map { pending.wins(over: $0) } ?? true
+        }) {
+            schedulePush(language: code)
+        }
         return true
     }
 
     /// The follow sheet's question about a channel; nil without an answer.
     func check(channelId: String, language code: String) async -> FollowChannelCheck? {
-        guard isSignedIn(), let request = FollowSync.checkRequest(language: code, channelId: channelId),
-              let reply = await transport.check(request), reply.v == FollowSync.wireVersion,
+        guard isSignedIn(), let request = FollowSync.checkRequest(language: code, channelId: channelId) else { return nil }
+        let recordID = self.recordID
+        guard let reply = await transport.check(request), self.recordID == recordID, isSignedIn(),
+              reply.v == FollowSync.wireVersion,
               reply.language == code, reply.check.channelId == channelId else { return nil }
         return reply.check
     }

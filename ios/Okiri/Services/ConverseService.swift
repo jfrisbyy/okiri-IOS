@@ -323,7 +323,11 @@ final class ConverseReplyWorker<ID: Hashable> {
     @discardableResult
     func start(id: ID, request: ConverseDialogueRequest, canContinue: @escaping @MainActor () -> Bool) -> Task<Void, Never>? {
         guard !finished, !admitted.contains(id), canContinue() else { return nil }
-        if let previous = active?.id { cancel(previous) }
+        if let previous = active?.id {
+            cancel(previous)
+            // Stopping the adapter can synchronously close or replace this reply.
+            guard !finished, active == nil, !admitted.contains(id), canContinue() else { return nil }
+        }
         admitted.insert(id)
         active = ActiveReply(id: id, canContinue: canContinue)
         let task = Task { await consume(id, request: request) }
@@ -346,7 +350,7 @@ final class ConverseReplyWorker<ID: Hashable> {
 
     private func owns(_ id: ID) -> Bool {
         guard let reply = active, reply.id == id else { return false }
-        guard !Task.isCancelled, reply.canContinue() else {
+        guard reply.task?.isCancelled != true, reply.canContinue() else {
             cancel(id)
             return false
         }

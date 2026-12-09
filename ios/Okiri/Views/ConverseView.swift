@@ -339,9 +339,9 @@ private struct ConverseCallView: View {
                 dismiss()
             }
         }
-        .onChange(of: opening.audio.flatMap(authorizedLiveScope)) { _, _ in live?.checkScope() }
+        .onChange(of: opening.audio.flatMap(authorizedLiveScope)) { _, _ in reconcileLiveScope() }
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in
-            live?.checkScope()
+            reconcileLiveScope()
         }
         .onChange(of: live?.phase) { _, phase in
             if let captureTicket, phase != .connected(captureTicket) { cancelListening() }
@@ -826,6 +826,7 @@ private struct ConverseCallView: View {
         transcript = [greeting]
         if !tutorMuted { speak(scenario.greetingFrench, surface: .lessonLine) }
         if let audio = opening.audio, let scope = authorizedLiveScope(audio) {
+            audio.prepare?(opening.scope, opening.level)
             live = TalkLiveSession(scope: scope, currentScope: { authorizedLiveScope(audio) })
             connectLive()
         }
@@ -859,6 +860,12 @@ private struct ConverseCallView: View {
         replyTicket = nil
         tutorThinking = false
         opening.audio?.interruptReply?(ticket)
+    }
+
+    private func reconcileLiveScope() {
+        guard let live, !live.checkScope() else { return }
+        cancelListening()
+        if let replyTicket { interruptLiveReply(replyTicket) }
     }
 
     private func connectLive() {
@@ -1002,6 +1009,7 @@ private struct ConverseCallView: View {
             let outcome = result.outcome
             switch outcome {
             case .text(let text):
+                if ticket != nil { opening.audio?.acknowledgeCapture?(result.identity) }
                 let merge = DictationMerge.apply(heard: text, toDraft: draft)
                 switch merge {
                 case .send(let spoken):

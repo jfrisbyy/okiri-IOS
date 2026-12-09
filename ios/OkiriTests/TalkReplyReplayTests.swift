@@ -97,8 +97,11 @@ extension TalkSurfaceTests {
         _ = await staleAudio.next()
         worker.cancel(1)
 
+        defer { releaseStaleAudio?.resume() }
         let taskB = try #require(worker.start(id: 2, request: request(promptB), canContinue: { true }))
         await taskB.value
+        releaseStaleAudio?.resume()
+        releaseStaleAudio = nil
         await taskA.value
         repeatPlaybackStart?()
         #expect(worker.start(id: 2, request: request(promptB), canContinue: { true }) == nil)
@@ -112,5 +115,32 @@ extension TalkSurfaceTests {
         #expect(playedPrefixes == ["Voici votre thé.", answerB])
         #expect(committedIDs == [2])
         #expect(committedText == [answerB])
+    }
+
+    @Test func streamingReplyReplayFinishDuringStopClosesAdmission() async throws {
+        let scenario = try #require(ConverseScenario.all.first)
+        let history = [ChatTurn(role: .user, french: "Je voudrais un café.", english: "", correction: nil)]
+        let request = ConverseService.dialogueRequest(scenario: scenario, level: .A1, history: history, concepts: [])
+        var stopped: [Int] = []
+        weak var closingWorker: ConverseReplyWorker<Int>?
+        let worker = ConverseReplyWorker(
+            providers: ConverseReplyProviders(
+                dialogue: { _ in
+                    Issue.record("A generation reached dialogue after Finish")
+                    throw TalkServiceFailure.badResponse
+                },
+                synthesize: { _, _ in throw MediaServiceFailure.serviceError }
+            ),
+            playback: TalkReplyPlayback<Int>(play: { _, _ in .failed }, stop: { id in
+                stopped.append(id)
+                closingWorker?.finish()
+            }),
+            observe: { _ in Issue.record("A generation emitted an event after Finish") }
+        )
+        closingWorker = worker
+        let task = try #require(worker.start(id: 1, request: request, canContinue: { true }))
+        #expect(worker.start(id: 2, request: request, canContinue: { true }) == nil)
+        await task.value
+        #expect(stopped == [1])
     }
 }

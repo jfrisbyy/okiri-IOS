@@ -82,6 +82,8 @@ Services/TalkScreens.swift
 Services/TalkSupport.swift
 Services/SpeechCaptureScope.swift
 Services/TalkLiveSession.swift
+Services/TalkProviderAudio.swift
+Services/TalkCallReplay.swift
 Services/TranscriptService.swift
 Services/TranslationCache.swift
 Services/TranslationService.swift

@@ -34,6 +34,37 @@ import Testing
         }
     }
 
+    private struct JournalReplay: Decodable {
+        struct Step: Decodable {
+            let packet: String
+            let packetSequence: Int
+            let segmentId: String
+            let emittedRevision: Int?
+            let visibleText: String
+            let lastWordState: SpokenWordState
+            let nextAnalysisText: String?
+        }
+
+        let v: Int
+        let targetLanguage: String
+        let nativeLanguage: String
+        let syntheticLearnerId: String
+        let stream: SpeakRecognitionStream
+        let streamOffset: Double
+        let unknownLanguageTag: String
+        let steps: [Step]
+    }
+
+    private struct UnsupportedJournalReplay: Decodable {
+        let v: Int
+        let targetLanguage: String
+        let nativeLanguage: String
+        let sessionId: String
+        let configuredTable: SpeakRoutingTable
+        let expectedConfiguredSource: String
+        let expectedOfflineSource: String
+    }
+
     private func fixture() throws -> (Replay, [String: Data]) {
         let data = try #require(FeedContractFixtures.data("speak/recognition_replay_v1.json"))
         let replay = try JSONDecoder().decode(Replay.self, from: data)
@@ -178,5 +209,108 @@ import Testing
         #expect(!allowed)
         let reopened = recognition.open(replay.firstStream, offset: replay.streamOffset, currentScope: currentScope)
         #expect(!reopened)
+    }
+
+    @Test func continuousSpeakProjectsRevisionsAndOnlyOffersSettledSentences() throws {
+        let data = try #require(FeedContractFixtures.data("speak/recognition_journal_replay_v1.json"))
+        let replay = try JSONDecoder().decode(JournalReplay.self, from: data)
+        let root = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let packets = try #require(root["packets"] as? [String: Any])
+        #expect(replay.v == SpeakRecognitionEvent.contractVersion)
+
+        let table = SpeakRoutingTable(version: 1, agentLanguages: [], recognisers: ["fr": .liveTagged, "en": .liveTagged])
+        let plan = SpeakTranscriptPlan.journal(language: replay.targetLanguage, nativeLanguage: replay.nativeLanguage,
+                                               table: table, liveStreaming: true)
+        #expect(plan.source == .liveTagged)
+        let capture = SpeechCaptureScope(learner: .account(replay.syntheticLearnerId), origin: .speak("synthetic-journal"),
+                                         targetLanguage: plan.language, nativeLanguage: replay.nativeLanguage,
+                                         sessionID: replay.stream.sessionId)
+        let scope = TalkFrenchRecognition.Scope(identity: SpeechCaptureIdentity(scope: capture, generation: 1),
+                                                 activity: .journal,
+                                                 consent: ConsentRecord(version: Tuning.aiConsentVersion,
+                                                                        grantedAt: Date(timeIntervalSince1970: 0)))
+        var recognizer = try #require(TalkFrenchRecognition(scope: scope, recogniser: plan.decision.recogniser))
+        let opened = recognizer.open(replay.stream, offset: replay.streamOffset, currentScope: scope)
+        #expect(opened)
+
+        // Test-owned timeline projection. A revision replaces its existing segment at the same
+        // ordinal. Finalized word indices are the inputs to the ordinary incremental parser.
+        var segments: [SpeakRecognitionEvent] = []
+        var sentThrough = 0
+        for step in replay.steps {
+            let packet = try #require(packets[step.packet])
+            let bytes = try JSONSerialization.data(withJSONObject: packet)
+            let event = recognizer.receive(bytes, stream: replay.stream, segmentId: step.segmentId,
+                                           packetSequence: step.packetSequence, currentScope: scope)
+            #expect(event?.revision == step.emittedRevision)
+            if let event {
+                #expect(event.sessionId == capture.sessionID)
+                if let ordinal = segments.firstIndex(where: { $0.segmentId == event.segmentId }) {
+                    segments[ordinal] = event
+                } else {
+                    segments.append(event)
+                }
+            }
+            let transcript = journalTranscript(segments)
+            #expect(transcript.text == step.visibleText)
+            #expect(transcript.words.last?.state == step.lastWordState)
+            let downstream = SpanDetectionParser.incrementalRequests(
+                sessionId: capture.sessionID, language: capture.targetLanguage, nativeLanguage: capture.nativeLanguage,
+                words: transcript.words, sentences: transcript.sentences, sentThrough: sentThrough, sessionEnded: false
+            )
+            #expect(downstream.requests.allSatisfy { $0.sessionId == capture.sessionID })
+            #expect(downstream.requests.flatMap(\.words).map(\.w).joined(separator: " ") == (step.nextAnalysisText ?? ""))
+            sentThrough = downstream.sentThrough
+        }
+
+        let first = try #require(segments.first)
+        let unknown = try #require(first.words.first { $0.sourceLanguage == replay.unknownLanguageTag })
+        #expect(unknown.language == .unsure)
+        let transcript = journalTranscript(segments)
+        #expect(transcript.words.first?.start == replay.streamOffset)
+        #expect(transcript.words.first { $0.text == unknown.text }?.lang == .unsure)
+        #expect(transcript.words.map(\.index) == Array(transcript.words.indices))
+        #expect(sentThrough == first.words.count)
+        let closed = SpanDetectionParser.incrementalRequests(
+            sessionId: capture.sessionID, language: capture.targetLanguage, nativeLanguage: capture.nativeLanguage,
+            words: transcript.words, sentences: transcript.sentences, sentThrough: sentThrough, sessionEnded: true
+        )
+        #expect(closed.requests.flatMap(\.words).map(\.i) == Array(sentThrough..<transcript.words.count))
+        #expect(closed.sentThrough == transcript.words.count)
+        let reviewed = recognizer.finish(currentScope: scope)
+        #expect(reviewed == transcript.outcome)
+    }
+
+    @Test func continuousSpeakDoesNotOpenAnUnsupportedRoute() throws {
+        let replay = try FeedContractFixtures.decode(UnsupportedJournalReplay.self, "speak/recognition_unsupported_replay_v1.json")
+        #expect(replay.v == SpeakRecognitionEvent.contractVersion)
+        let configured = SpeakTranscriptPlan.journal(language: replay.targetLanguage, nativeLanguage: replay.nativeLanguage,
+                                                     table: replay.configuredTable, liveStreaming: true)
+        let offline = SpeakTranscriptPlan.journal(language: replay.targetLanguage, nativeLanguage: replay.nativeLanguage,
+                                                  table: .empty, liveStreaming: true)
+        #expect(configured.source.rawValue == replay.expectedConfiguredSource)
+        #expect(offline.source.rawValue == replay.expectedOfflineSource)
+        #expect(!configured.isAvailable)
+        #expect(offline.isAvailable)
+        for plan in [configured, offline] {
+            #expect(SpeakFrenchRecognitionAdapter(sessionId: replay.sessionId, targetLanguage: plan.language,
+                                                   nativeLanguage: replay.nativeLanguage,
+                                                   recogniser: plan.decision.recogniser) == nil)
+        }
+    }
+
+    private func journalTranscript(_ segments: [SpeakRecognitionEvent]) -> SpeakTranscriptResult {
+        var words: [SpokenWord] = []
+        var sentences: [SpeakWordRange] = []
+        for segment in segments {
+            let start = words.count
+            words += segment.words.enumerated().map { offset, word in
+                SpokenWord(index: start + offset, text: word.text, start: word.start, end: word.end,
+                           confidence: word.confidence, lang: word.language,
+                           state: segment.status == .final ? .final : .volatile)
+            }
+            if words.count > start { sentences.append(SpeakWordRange(start, words.count - 1)) }
+        }
+        return SpeakTranscriptResult(words: words, sentences: sentences, complete: segments.allSatisfy { $0.status == .final })
     }
 }

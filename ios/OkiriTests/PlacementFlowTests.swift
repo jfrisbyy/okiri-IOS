@@ -90,6 +90,50 @@ struct PlacementFlowTests {
 
     // MARK: D6 / B9 — the placement bank is built from content probes
 
+    @Test func qualifiedFoundationFilesKeepDuplicateConceptsAndProbeMissesInTheirTarget() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        func importFixture(_ target: FoundationContentTarget, prerequisite: String) throws -> URL {
+            let url = directory.appendingPathComponent("\(target.resourceName).json")
+            // Synthetic placeholders. The concept, probe and item IDs collide across files.
+            let content = """
+            {"version":1,"target":{"code":"\(target.code)","variety":"\(target.variety)"},"synthetic":true,"skills":[
+              {"id":"\(prerequisite)","category":"vocabulary","level":"A1","name":"Root","description":"Fixture"},
+              {"id":"shared","category":"grammar","level":"A2","name":"Second","description":"Fixture",
+               "prerequisites":["\(prerequisite)"],
+               "probes":[{"id":"shared-probe","fr":"tgt-\(target.code)","en":"right","options":["wrong"]}],
+               "items":[{"id":"shared-item","fr":"tgt-\(target.code)","en":"right","alts":["accepted"]}]}
+            ]}
+            """
+            try Data(content.utf8).write(to: url)
+            return url
+        }
+
+        let first = FoundationContentTarget(code: "xx", variety: "standard")
+        let second = FoundationContentTarget(code: "yy", variety: "standard")
+        let firstURL = try importFixture(first, prerequisite: "first-root")
+        let firstFile = try #require(try FoundationContentLoader.load(from: firstURL, target: first, allowSynthetic: true))
+        let secondURL = try importFixture(second, prerequisite: "second-root")
+        let secondFile = try #require(try FoundationContentLoader.load(from: secondURL, target: second, allowSynthetic: true))
+        #expect(try FoundationContentLoader.load(from: secondURL, target: first, allowSynthetic: true) == nil)
+        #expect(try FoundationContentLoader.load(from: secondURL, target: second) == nil)
+
+        for (file, target, prerequisite) in [(firstFile, first, "first-root"), (secondFile, second, "second-root")] {
+            let concepts = FoundationContentLoader.concepts(from: file)
+            #expect(concepts.first { $0.id == "shared" }?.prerequisites == [prerequisite])
+            #expect(concepts.contains { $0.id == prerequisite })
+            let bank = AssessmentService.contentBank(concepts: concepts) { FoundationContentLoader.probes(for: $0, in: file) }
+            #expect(bank.count == 1 && bank.first?.french == "tgt-\(target.code)")
+            #expect(FoundationContentLoader.probes(for: "shared", in: file).map(\.id) == ["shared-probe"])
+            #expect(FoundationContentLoader.probes(for: prerequisite, in: file).isEmpty)
+            let gap = try #require(FoundationContentLoader.gaps(from: file, now: now).first)
+            #expect(gap.id == "foundation-\(target.code):standard:shared-item")
+            #expect(gap.cefrLevel == .A2 && gap.acceptedAnswers == ["accepted"])
+        }
+    }
+
     @Test func placementBankComesFromShippedContentProbesWithHandItemsOnlyAsFallback() throws {
         guard let url = shippedContentURL() else {
             print("[PlacementFlowTests] FoundationContent.json not reachable from this host — skipping the shipped-bank check")

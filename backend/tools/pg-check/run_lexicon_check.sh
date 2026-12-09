@@ -60,6 +60,12 @@ build xx "$WORK/xx2" "$WORK/lexique_v2.tsv" "$WORK/flags"
 bash "$ROOT/backend/tools/lexicon/load_lexicon.sh" fr 1 "$WORK/fr1"
 bash "$ROOT/backend/tools/lexicon/load_lexicon.sh" xx 1 "$WORK/xx1"
 psql_run -c "create table public.check_ids as select language, lemma, id from public.lemmas;"
+# A same-version retry keeps ids; a build for a different target is rejected before loading.
+bash "$ROOT/backend/tools/lexicon/load_lexicon.sh" xx 1 "$WORK/xx1"
+if bash "$ROOT/backend/tools/lexicon/load_lexicon.sh" fr 1 "$WORK/xx1" >"$WORK/mismatch.log" 2>&1; then
+  echo "FAIL a build for another language was loaded"; exit 1
+fi
+grep -F "recorded language 'xx' does not match target 'fr'" "$WORK/mismatch.log"
 bash "$ROOT/backend/tools/lexicon/load_lexicon.sh" xx 2 "$WORK/xx2"
 # A failed load (an older version) changes nothing.
 if bash "$ROOT/backend/tools/lexicon/load_lexicon.sh" xx 1 "$WORK/xx1" 2>/dev/null; then

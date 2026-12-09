@@ -13,3 +13,21 @@ store mode stays off live, caption pulls continue; this session changes neither)
 - 2026-12-09 17:05 — Phase A running: 18+ everywhere (kit, terms, policy, in-app line), privacy-policy gaps,
   server-side training-consent check, speech-worker transcript retention, review notes and demo path, metadata
   without subscription claims, screenshot pipeline (GitHub Actions), privacy labels, submission checklist.
+- 2026-12-09 17:45 — Phase A landed on `claude/p24-store` (5 commits, pushed). Checks: iOS Linux harness 1,623/1,623;
+  backend node shim 656/656; speech worker pytest 83 passed; `web/test.mjs` 7/7; privacy manifest lint clean.
+  - 18+: in-app line at every account entry (`LegalLinks.ageStatement`, also added to `AccountPromptSheet`), terms §1,
+    policy §13, kit revision note. "Okiri Beta / thank you for testing" gone (plan reads "Okiri"); the delete sheet
+    no longer mentions subscriptions in an all-open build.
+  - Privacy policy: Perplexity web search, Rork caption fallback (conditional), newsletter vendor, transcripts deleted
+    within 24 h, training consent enforced on the server; no subscription wording in terms, policy, site.
+  - Server: `speak-transcribe` keeps audio for training only with a live `user_consents` row (needs a function
+    deploy, session 4). Speech worker clears results after delivery and prunes jobs at 24 h (needs a worker redeploy
+    and the additive `delivered_at` column in `speech_data.supabase.sql`).
+  - Submission sheet `docs/launch-kit/okiri-18-submission.md` (metadata, 18+ answers, review notes for guest + SIWA),
+    checklist `docs/launch-kit/submission-checklist.md`, `ios/tools/ipa_secret_scan.py`.
+  - Screenshot workflow `.github/workflows/ios-screenshots.yml`: first run was never picked up by a macOS runner
+    (GitHub capacity); re-running. Not yet compiled on a Mac.
+  - `web/company.json` gained a `newsletter_provider` key (owner fills it with the rest).
+- Landing note for session 1: touched non-hot shared files `OkiriApp.swift` (DEBUG-only seed), `AccountPromptSheet.swift`,
+  `ProfileView.swift` (comment only), `AccountDeletion.swift`, `Entitlement.swift`, `PaywallPolicy.swift`,
+  `LegalLinks.swift`, `_shared/config.ts` (two keys in `speak.transcribe`). No hot files.

@@ -2,18 +2,18 @@
 // These projections feed the existing backend language and starter registries.
 
 import type { CefrBand, LanguageConfig } from "./config.ts";
+import type { ActiveStarterMediaPack } from "./starter_transforms.ts";
 import active from "./active_target_packs.json" with { type: "json" };
 
-interface ActiveTargetPack {
+interface ActiveTargetPack extends ActiveStarterMediaPack {
   schemaVersion: number;
   contentVersion: number;
-  synthetic: boolean;
   target: {
     code: string;
     variety: string;
     registration: Omit<LanguageConfig, "code" | "allowedVarieties">;
     capabilities: { feed: boolean; lessonStarter: boolean; placement?: boolean };
-    refs: { conceptIds: string[]; probeIds?: string[] };
+    refs: ActiveStarterMediaPack["target"]["refs"] & { conceptIds: string[] };
     admission?: { surfaces?: { placement?: { status: string; evidence: string } } };
   };
   concepts: { id: string; level: CefrBand }[];
@@ -60,6 +60,12 @@ export function packedFeedLanguages(builtin: Record<string, LanguageConfig>): Re
 export function packedStarterName(language: string): string | undefined {
   const target = byCode.get(language)?.target;
   return target?.capabilities.lessonStarter ? target.registration.displayName : undefined;
+}
+
+/** Only the current reviewed export can supply starter media at read time. */
+export function packedStarterMediaTarget(language: string): ActiveStarterMediaPack | undefined {
+  const pack = byCode.get(language);
+  return active.schemaVersion === 1 && pack?.schemaVersion === 1 && pack.synthetic === false ? pack : undefined;
 }
 
 /** undefined delegates to legacy plans. null is a declared disabled capability. */

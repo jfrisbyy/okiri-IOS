@@ -46,6 +46,7 @@ original["concepts"][0]["teaching"] = {
     "examples": [example],
     "contrast": [copy.deepcopy(example), {"fr": "Saluton", "en": "Hello"}],
 }
+original["concepts"][0]["items"] = [{"id": "greetings-word-1", "fr": "Saluton", "en": "Hello"}]
 example_path = "$.concepts[0].teaching.examples[0].reviewedReading"
 contrast_path = "$.concepts[0].teaching.contrast[0].reviewedReading"
 cases = {
@@ -121,11 +122,18 @@ import sys
 from pathlib import Path
 
 work = Path(sys.argv[1])
-source = json.loads((work / "mutated/manifest.json").read_text())["concepts"][0]
-projected = json.loads((work / "FoundationContent.eo.standard.json").read_text())["skills"][0]
-assert projected["id"] == source["id"]
-assert projected["teaching"] == source["teaching"]
-print("Foundation projection preserves exact approved teaching and optional readings")
+source = json.loads((work / "mutated/manifest.json").read_text())
+projection = json.loads((work / "FoundationContent.eo.standard.json").read_text())
+report = json.loads((work / "foundation-report.json").read_text())
+assert report["errors"] == [] and report["unresolved"] == []
+assert projection["target"] == {"code": "eo", "variety": "standard"}
+assert projection["version"] == source["contentVersion"]
+assert [skill["id"] for skill in projection["skills"]] == source["target"]["refs"]["conceptIds"] == ["greetings"]
+projected = projection["skills"][0]
+assert [probe["id"] for probe in projected["probes"]] == source["target"]["refs"]["probeIds"] == ["greet-probe"]
+assert [item["id"] for item in projected["items"]] == ["greetings-word-1"]
+assert projected["teaching"] == source["concepts"][0]["teaching"]
+print("Foundation projection preserves eo/standard/1, greetings, greet-probe, greetings-word-1, and exact reviewed teaching")
 PY
 pack admission-profile "$store" eo "$work/profile.json" --allow-synthetic
 python3 - "$work/profile.json" "$registry" <<'PY'
@@ -201,6 +209,31 @@ manifest["target"]["admission"]["surfaces"]["placement"] = {
 path.write_text(json.dumps(manifest))
 PY
 pack stage "$store" "$work/mutated"
+# Fault-inject process exit after the active pointer and activation history are
+# written, with the transaction still open. Use a disposable importer copy.
+mkdir "$work/interrupted"
+cp "$tool/manifest.py" "$work/interrupted/"
+python3 - "$tool/import_pack.py" "$work/interrupted/import_pack.py" <<'PY'
+import sys
+from pathlib import Path
+
+source = Path(sys.argv[1]).read_text()
+line = '        connection.execute("INSERT OR IGNORE INTO activated_versions VALUES (?, ?)", (language, version))'
+assert source.count(line) == 1
+Path(sys.argv[2]).write_text(source.replace(line, line + "\n        os._exit(91)"))
+PY
+interruption_status=0
+python3 -B "$work/interrupted/import_pack.py" activate "$store" eo 2 || interruption_status=$?
+[[ "$interruption_status" == 91 ]]
+python3 - "$store" <<'PY'
+import sqlite3
+import sys
+
+conn = sqlite3.connect(sys.argv[1])
+assert conn.execute("SELECT language, version FROM active ORDER BY language").fetchall() == [("eo", 1), ("fr", 1)]
+assert conn.execute("SELECT version FROM activated_versions WHERE language = 'eo'").fetchall() == [(1,)]
+print("Interrupted activation left both active pointers and activation history intact")
+PY
 pack activate "$store" eo 2
 pack export "$store" "$work/placement-active-v2.json" --allow-synthetic
 pack rollback "$store" eo 1

@@ -46,11 +46,41 @@ The exact active revision must carry a placement declaration, probe and concept 
 
 Use the current activated export at the grading boundary. An installed copy identifies the historical content and may survive a withdrawal. Refresh the deployed registry on activation and withdrawal, and withhold pack grading whenever the current activation is unavailable. The decision qualifies the pack only. The grading consumer still checks the learner's authority and quiz identity.
 
+### Current starter media
+
+An optional `items[].media` bundles the reviewed item `evidence` and its revisioned `cues`. The importer binds the evidence to the same item and revision, canonical source and edition, exact asset SHA-256 and window, and top-level cue IDs and timing. Cue annotations use half-open UTF-16 bounds, reference a sense on the cue, and can reference reviewed examples of that sense's concept. Increment the item revision when changing any media evidence.
+
+List `caption_overlay`, `annotation`, and `return` separately when the editor approves them. Each audience must have an explicit `audienceGrants` entry with a UTC epoch-millisecond expiry or `null` for a grant without an expiry. Supply source and item rights evidence, creator and publisher credits, review, playback verification and regional limits. An overlay-only caption carries no annotation or return affordance. A return locator carries the exact asset, window and cue identity without caption text.
+
+Use `readActiveStarterMediaExcerpt` at the server-side read boundary with a verified audience. It checks the saved reference against the activated, reviewed registry and uses the server clock before returning any permitted use. A legacy item without media evidence, a synthetic artifact, a changed edition, an expired grant, or a withdrawal yields no excerpt. Recapture the locator when an approved edition changes.
+
 ## Isolated verification
 
 ```sh
 bash backend/tools/target-pack/verify.sh
 PG_IMAGE=postgres:17 bash backend/tools/target-pack/verify.sh --postgres
+node --experimental-strip-types --no-warnings backend/tools/target-pack/verify-media.mjs
 ```
 
 The replay uses synthetic French and Esperanto packs and a withdrawal. The Node Edge shim exercises the feed and lesson starter handlers against an isolated copy of the deployment bundle and a fake Supabase client. The optional Docker check uses the actual language migrations and generated registration transaction. The audio files are original CC0 300 ms PCM tones. Playback evidence covers decoding the synthetic fixture. Product content, an actual media feed, live speech providers and on-device app behavior require their own verification. Synthetic exports require the explicit `--allow-synthetic` flag.
+
+## Independent S06 verification
+
+The starting revision was `eab8d8c4bdc68c45e634d173a66e4fd24246bae9`. The checks below ran on Linux with Node 24.22.3, Python 3.12.14, and disposable Postgres 17. Deno 2.3.7 checked the touched Edge entry points with the frozen lockfile and ran nine focused media and starter cases. The existing Node CI suite passed 661 cases.
+
+| Action and input | Expected and observed result | Replay |
+| --- | --- | --- |
+| Project synthetic Esperanto v1 into Foundation and open a test-side quiz. Activate v2 with placement disabled, then activate the withdrawal. | The installed quiz keeps `eo/standard/1`. The current authority refuses that revision in v2 and after withdrawal. It also refuses a new v2 quiz, a wrong variety, unmeasured legacy placement, and actual synthetic artifacts. The simulated v1 authority accepts exactly one positive-control grade. Stale and disabled requests write zero credit. | `verify.sh` runs `placement_replay.mjs` against actual CLI exports. Grading is an in-process test caller. |
+| Contact the existing feed, starter, lesson track and pack-get handlers before activation, with active v1, and after withdrawal. | All four return 400, 200, then 400. The active lesson lookup stays scoped to its target and concept. French fallback and legacy Originals behavior remain available. | `verify.sh` calls the actual handlers with test Supabase ports. |
+| Stage a broken reference, wrong checksum, unsupported schema, missing review or invalid worked-example annotation. Restore the original inputs and repeat stage and activate. | The CLI returns the named field path for each invalid case. Corrected input stages and activates. Both exact repeats report that the operation already happened. Ordinary rollback returns to v1. Withdrawal prevents rollback to the playable revision. | `verify.sh` uses a temporary SQLite database. |
+| Interrupt activation of v2 after writing the pointer and history in the open transaction. Export the earlier Foundation pack and compare IDs. | The injected process exits with status 91. Reopening SQLite preserves both v1 pointers and leaves no v2 activation history. The Foundation CLI preserves `eo/standard/1`, `greetings`, `greet-probe` and `greetings-word-1`. | `verify.sh` uses a disposable fault-injected importer copy and the real Foundation CLI. |
+| Apply the generated SQL twice to a clean Postgres database. | The language row is registered once. `feed_ready` stays false and `lexicon_version` remains unset until their own inputs are available. | `PG_IMAGE=docker.io/library/postgres:17 bash backend/tools/target-pack/verify.sh --postgres`. |
+| Project `greet-cue` and `second-cue` on synthetic item `greet-item` through captions and the starter transform. Stage and export v1 with display permission and v2 with independent annotation and return permissions. Activate v3 withdrawal. | V1 stays display-only. On v2, both v1 locators are stale, and separate affordances work for the current exact revision until the audience expiry boundary. At expiry or after withdrawal both excerpts are withheld. Withdrawal also refuses asset export and rollback. Actual synthetic and missing-provenance exports fail the active media read. | `verify-media.mjs` uses the actual active reader with isolated, simulated review authority and calls the real SQLite CLI. |
+
+## Editorial intake for a real second pack
+
+The editor supplies the canonical target, variety, locale and direction, a new immutable content version, and the approved concept, probe and prompt IDs. Provide the exact cue text and reviewed answers, alternatives and examples. Use the same concept and example IDs in the cue associations and Foundation teaching. Attach reviewer identity and a durable decision reference. For a placement-ready claim, supply the qualified probe set and the version-specific placement observation.
+
+For media, supply the canonical source and edition, exact asset file and SHA-256, cue and time range, attribution, permitted audiences and each permitted use. Record the review and rights evidence and the validity of the grant. Keep unspecified uses withheld. Withdraw the item or source revision through a new active pack without reusing its retired evidence.
+
+The isolated replay launches the four service handlers and the test placement caller. It leaves real pack delivery and iOS curriculum selection gated. The editorial owner supplies the reviewed second pack and cleared item. After the product receives those inputs, verify that the exact approved cue opens through the native player and that placement, the first lesson, relaunch and withdrawal use the selected pack revision. Run those as candidate-device checks.

@@ -87,7 +87,7 @@ TABLES = {
 }
 OPTIONAL = {
     "sources": "seriesId",
-    "items": "review",
+    "items": "review media",
     "concepts": "review items teaching",
     "probes": "review example exampleTranslation",
     "prompts": "review ask",
@@ -298,6 +298,144 @@ def check_items(tables):
             fail("INVALID_FIELD", f"{path}.assetIds", "withdrawn item must not reference assets")
 
 
+def match(value, expected, path):
+    if type(value) is not type(expected) or value != expected:
+        fail("BROKEN_REFERENCE", path, "must match the enclosing pack revision")
+
+
+def media_window(window, path, duration):
+    record(window, path, "startMs endMs")
+    start = integer(window["startMs"], f"{path}.startMs", minimum=0)
+    end = integer(window["endMs"], f"{path}.endMs", minimum=start + 1, maximum=duration)
+    return start, end
+
+
+def media_countries(values, path, nullable=False):
+    if values is None and nullable:
+        return
+    for index, value in enumerate(array(values, path)):
+        entry_path = f"{path}[{index}]"
+        text(value, entry_path, r"[A-Z]{2}")
+        if value in ("XX", "T1"):
+            fail("INVALID_FIELD", entry_path, "requires a country code")
+
+
+def check_media_rights(rights, path):
+    record(rights, path, "status licence evidence uses storefrontBlocks audiences audienceGrants")
+    choice(rights["status"], f"{path}.status", ("cleared",))
+    for field in ("licence", "evidence"):
+        text(rights[field], f"{path}.{field}")
+    media_countries(rights["storefrontBlocks"], f"{path}.storefrontBlocks")
+    uses = array(rights["uses"], f"{path}.uses")
+    for index, use in enumerate(uses):
+        choice(use, f"{path}.uses[{index}]", ("embed", "caption_overlay", "excerpt", "annotation", "return"))
+    audiences = array(rights["audiences"], f"{path}.audiences")
+    for index, audience in enumerate(audiences):
+        text(audience, f"{path}.audiences[{index}]", ID)
+    if len(set(audiences)) != len(audiences) or len(set(uses)) != len(uses):
+        fail("DUPLICATE_REFERENCE", path, "media permissions and audiences must be distinct")
+    grants = record(rights["audienceGrants"], f"{path}.audienceGrants", " ".join(audiences))
+    for audience, expiry in grants.items():
+        if expiry is not None:
+            integer(expiry, f"{path}.audienceGrants.{audience}", maximum=2**53 - 1)
+
+
+def check_media_annotations(annotations, cue, path, tables):
+    # Decode UTF-16 code-unit boundaries without normalizing the original text.
+    boundaries = {0}
+    offset = 0
+    for char in cue["text"]:
+        offset += 2 if ord(char) > 0xFFFF else 1
+        boundaries.add(offset)
+    for index, annotation in enumerate(array(annotations, path)):
+        entry_path = f"{path}[{index}]"
+        record(annotation, entry_path, "start end senseId exampleProbeIds")
+        start = integer(annotation["start"], f"{entry_path}.start", minimum=0)
+        end = integer(annotation["end"], f"{entry_path}.end", minimum=start + 1, maximum=offset)
+        if start not in boundaries or end not in boundaries:
+            fail("INVALID_FIELD", entry_path, "annotation must use UTF-16 character boundaries")
+        sense = reference(annotation["senseId"], f"{entry_path}.senseId", "senses", tables)
+        match(sense["cueId"], cue["id"], f"{entry_path}.senseId")
+        for probe in references(annotation["exampleProbeIds"], f"{entry_path}.exampleProbeIds", "probes", tables):
+            if probe["conceptId"] != sense["conceptId"] or not (probe.get("example") and probe.get("exampleTranslation")):
+                fail("BROKEN_REFERENCE", f"{entry_path}.exampleProbeIds", "requires a reviewed example for this sense's concept")
+
+
+def check_item_media(bundle, item, path, tables, language):
+    if item["readiness"] != "playable":
+        fail("INVALID_FIELD", path, "withdrawn items cannot retain media evidence")
+    record(bundle, path, "evidence cues")
+    evidence_path = f"{path}.evidence"
+    media = record(bundle["evidence"], evidence_path,
+                   "itemId revision editionId targetLanguage sourceLanguage source creator publisher attribution review rights asset playback")
+    match(media["itemId"], item["id"], f"{evidence_path}.itemId")
+    match(media["revision"], item["revision"], f"{evidence_path}.revision")
+    match(media["targetLanguage"], language, f"{evidence_path}.targetLanguage")
+    text(media["editionId"], f"{evidence_path}.editionId")
+    text(media["sourceLanguage"], f"{evidence_path}.sourceLanguage", LANGUAGE)
+    text(media["attribution"], f"{evidence_path}.attribution")
+    source_path = f"{evidence_path}.source"
+    source = record(media["source"], source_path, "kind id canonicalUrl seriesId")
+    choice(source["kind"], f"{source_path}.kind", ("video", "news", "story", "official"))
+    match(source["id"], item["sourceId"], f"{source_path}.id")
+    match(source["seriesId"], tables["sources"][item["sourceId"]][0].get("seriesId"), f"{source_path}.seriesId")
+    text(source["canonicalUrl"], f"{source_path}.canonicalUrl", r"https://[^\s]+")
+    for field, roles in (("creator", ("creator",)), ("publisher", ("publisher", "outlet"))):
+        party_path = f"{evidence_path}.{field}"
+        party = record(media[field], party_path, "id role displayName")
+        text(party["id"], f"{party_path}.id")
+        text(party["displayName"], f"{party_path}.displayName")
+        choice(party["role"], f"{party_path}.role", roles)
+    review_path = f"{evidence_path}.review"
+    review = record(media["review"], review_path, "status evidence")
+    choice(review["status"], f"{review_path}.status", ("approved",))
+    text(review["evidence"], f"{review_path}.evidence")
+    check_media_rights(media["rights"], f"{evidence_path}.rights")
+    asset_path = f"{evidence_path}.asset"
+    asset = record(media["asset"], asset_path, "id provider providerId canonicalUrl sha256 window")
+    text(asset["provider"], f"{asset_path}.provider", ID)
+    text(asset["providerId"], f"{asset_path}.providerId")
+    text(asset["canonicalUrl"], f"{asset_path}.canonicalUrl", r"https://[^\s]+")
+    stored_asset = reference(asset["id"], f"{asset_path}.id", "assets", tables)
+    match(asset["sha256"], stored_asset["sha256"], f"{asset_path}.sha256")
+    if asset["id"] not in item["assetIds"] or not stored_asset["mediaType"].startswith(("audio/", "video/")):
+        fail("BROKEN_REFERENCE", f"{asset_path}.id", "requires media on this item")
+    playback_path = f"{evidence_path}.playback"
+    playback = record(media["playback"], playback_path, "status assetId providerId durationMs evidence region_allowed region_blocked")
+    choice(playback["status"], f"{playback_path}.status", ("verified",))
+    match(playback["assetId"], asset["id"], f"{playback_path}.assetId")
+    match(playback["providerId"], asset["providerId"], f"{playback_path}.providerId")
+    duration = integer(playback["durationMs"], f"{playback_path}.durationMs")
+    text(playback["evidence"], f"{playback_path}.evidence")
+    for field in ("region_allowed", "region_blocked"):
+        media_countries(playback[field], f"{playback_path}.{field}", nullable=True)
+    window_start, window_end = media_window(asset["window"], f"{asset_path}.window", duration)
+    ids = set()
+    cues = array(bundle["cues"], f"{path}.cues")
+    if not cues:
+        fail("INVALID_FIELD", f"{path}.cues", "requires reviewed cues")
+    for index, cue in enumerate(cues):
+        cue_path = f"{path}.cues[{index}]"
+        record(cue, cue_path, "id itemId itemRevision revision editionId assetId language text startMs endMs evidence annotations")
+        stored_cue = reference(cue["id"], f"{cue_path}.id", "cues", tables)
+        if cue["id"] in ids:
+            fail("DUPLICATE_REFERENCE", f"{cue_path}.id", "reviewed cue appears twice")
+        ids.add(cue["id"])
+        for field in ("itemId", "assetId", "startMs", "endMs"):
+            match(cue[field], stored_cue[field], f"{cue_path}.{field}")
+        match(cue["itemId"], item["id"], f"{cue_path}.itemId")
+        match(cue["assetId"], asset["id"], f"{cue_path}.assetId")
+        match(cue["itemRevision"], item["revision"], f"{cue_path}.itemRevision")
+        match(cue["editionId"], media["editionId"], f"{cue_path}.editionId")
+        match(cue["language"], language, f"{cue_path}.language")
+        integer(cue["revision"], f"{cue_path}.revision")
+        text(cue["text"], f"{cue_path}.text", r"[^\x00\ud800-\udfff]+")
+        text(cue["evidence"], f"{cue_path}.evidence")
+        if cue["startMs"] < window_start or cue["endMs"] > window_end:
+            fail("INVALID_FIELD", cue_path, "cue must be contained in the reviewed asset window")
+        check_media_annotations(cue["annotations"], cue, f"{cue_path}.annotations", tables)
+
+
 def check_teaching(teaching, path, language, concept_id):
     record(teaching, path, "", "rule examples contrast commonMistake")
     for field in ("rule", "commonMistake"):
@@ -442,6 +580,9 @@ def load_pack(directory):
     tables = index_tables(manifest)
     check_items(tables)
     check_content(tables, manifest["target"]["code"])
+    for item, path in tables["items"].values():
+        if "media" in item:
+            check_item_media(item["media"], item, f"{path}.media", tables, manifest["target"]["code"])
     check_capabilities(manifest, tables)
     if "admission" in manifest["target"]:
         validate_admission(manifest["target"])

@@ -239,6 +239,8 @@ checked against a contrastive grammar today).
   past habitual differently.
 - `false-friends`: many shared Latin-root words with different meanings.
 - `object-pronouns`, `pronoun-order`: object pronouns go before the verb in French.
+- `sound-spelling-patterns` (consonants; proposed `consonant-contrasts`, judgement call 4):
+  English aspirates /p t k/; French voiceless stops are unaspirated.
 
 ### Spanish (es)
 
@@ -253,6 +255,8 @@ checked against a contrastive grammar today).
   être auxiliary is new.
 - `silent-final-consonants`, `liaison`: Spanish spelling is close to phonemic.
 - `false-friends`, `noun-gender`: cognates with different gender or meaning.
+- `sound-spelling-patterns` (consonants; proposed `consonant-contrasts`, judgement call 4):
+  Spanish has no /v/ (*vous* and *boue* merge as [b]), no /z/ and no /ʒ/ (*je*, *jour*).
 
 ### Chinese, Simplified (zh-Hans)
 
@@ -267,6 +271,13 @@ checked against a contrastive grammar today).
   the phrase is new.
 - `sound-spelling-patterns`, `alphabet-and-spelling-aloud`: a Latin-script learner via Pinyin
   may carry Pinyin letter values over.
+- `sound-spelling-patterns` (consonants; proposed `consonant-contrasts`, judgement call 4):
+  Mandarin contrasts aspiration, not voicing, so French unaspirated /p t k/ and voiced /b d g/
+  are confused; /v/ often becomes [w].
+- `subject-pronouns`, `en-y-pronouns`, `object-pronouns`: Mandarin omits subjects and objects
+  recoverable from context; French requires the pronoun.
+- `passe-compose-avoir`: Mandarin 了 marks completion, not past tense, so the passé composé is
+  over- or under-used by analogy.
 
 ### Hindi (hi)
 
@@ -280,6 +291,13 @@ checked against a contrastive grammar today).
 - `nasal-vowels`: Hindi has nasal vowels, a helpful overlap, but different in quality.
 - `guttural-r`, `vowel-contrasts`: the Hindi r is a tap; front rounded vowels are new.
 - `definite-articles`, `partitive-articles`: Hindi has no articles.
+- `sound-spelling-patterns` (consonants; proposed `consonant-contrasts`, judgement call 4):
+  Hindi does not keep /v/ and /w/ apart, so French /v/–/w/ (*vous* against *oui*) is new.
+- `likes-and-dislikes`, `reversed-verbs-manquer-plaire`: Hindi expresses liking and missing with
+  a dative experiencer (*mujhe … pasand hai*), which helps with *plaire* and *manquer* but leads
+  to experiencer-as-object errors with *aimer*.
+- `past-participle-agreement`: Hindi perfective participles agree with the object under
+  ergative marking, so learners over-apply agreement after *avoir*.
 
 ### Portuguese, Brazil (pt-BR)
 
@@ -293,6 +311,9 @@ checked against a contrastive grammar today).
   with the passé composé; the compound past in Portuguese means something else.
 - `tu-vs-vous`: Brazilian você vs o senhor does not map to tu vs vous one to one.
 - `false-friends`: many close cognates with shifted meanings.
+- `sound-spelling-patterns`, `liaison` (consonants; proposed `consonant-contrasts`, judgement
+  call 4): Brazilian Portuguese palatalises /t d/ before /i/ (*petit*, *dire*, a liaison [t]
+  before *il*) and vocalises final /l/ (*il*, *sel*).
 
 ---
 
@@ -309,22 +330,57 @@ checked against a contrastive grammar today).
 3. **No universal domain is missing or late.** Every §3.3 domain has a French concept at or
    below its latest level; only `g-case-system` is `n/a` (no case on nouns). All 103 shared ids
    are present.
-4. **Proposed new Swift concepts, for the owner** (not added: ids are owned by the Swift file):
-   - `h-aspire` (pronunciation, A2 or B1): the h that blocks elision and liaison. Today it can
-     only live inside `elision` and `liaison-rules` [I].
-   - Front rounded vowel contrast at A1: `vowel-contrasts` (A2) holds the tu / tout pair, which
-     A1 words already need; re-levelling it to A1 is an option (D2 style move, id unchanged)
-     *(judgement)*.
+4. **Proposed new Swift concepts and one re-level, for the owner** (not added: ids, levels and
+   prerequisites are owned by the Swift file; after any change this file is regenerated, C1-fr)
+   [`reviews/fr.md` B1–B3]:
+   - `h-aspire` (pronunciation, **A1**, prerequisites `elision`, `liaison`): the h that blocks
+     elision and liaison. It must come with the A1 concepts it blocks, not at A2/B1 as first
+     proposed. Until then an explicit h aspiré item sits in the Teach and prove of `elision`
+     and `liaison` (notes), with the word list in phonology §Sound and spelling [I].
+   - `consonant-contrasts` (pronunciation, A1–A2): /b/–/v/, /s/–/z/, /ʃ/–/ʒ/, unaspirated
+     /p t k/ against /b d g/, /v/–/w/, the well-known difficulties of es, zh-Hans, hi, en and
+     pt-BR speakers (contrast notes above). Until then the errors are in the contrast notes and
+     in phonology `sound-spelling-patterns` (Common errors, Minimal pairs from JIPA key words)
+     [I].
+   - Re-level `vowel-contrasts` to **A1**, id unchanged (D2 move): /y/–/u/ is needed from the
+     first lesson (*tu*, *rue*, the letter *u*) and is the one vowel contrast transcript matching
+     can catch. Until then a Say-it practice slice for *tu*/*tout* sits in `subject-pronouns`
+     (notes) *(judgement)*.
 5. **Information structure filed as phrasing.** `cleft-and-dislocation` realises a grammar
    domain while filed as phrasing; dislocation is frequent in ordinary speech, so an A2 or B1
    recognition slice may be warranted *(judgement)*.
-6. **Word order.** `g-word-order-clauses` is realised by `pronoun-order` only. French is SVO in
-   main and subordinate clauses alike, so the order questions a learner meets are the clitic
-   cluster and inversion (`questions`, `stylistic-inversion`) [I].
+6. **Word order (closed).** `g-word-order-clauses` is realised by `pronoun-order`, `questions`
+   and `stylistic-inversion`: French is SVO in main and subordinate clauses alike, so the order
+   questions a learner meets are the clitic cluster and inversion [I]. Both ids were added to the
+   coverage row on 9 December 2026 (`reviews/fr.md` B25).
 7. **Beacco référentiels (D13).** None of the placements has been checked against them.
 8. **Recognition-only.** `passe-simple` and `literary-tenses` carry "recognition only"
    (`recognitionOnlyIds`); they count for level-up only after the owner's FE-21 exemption
    (STANDARD §2.1).
+9. **Missing prerequisites, for the owner** (`reviews/fr.md` B6): the notes' Form fields depend
+   on concepts that are not prerequisites. Proposed additions in `ConceptTaxonomy.swift`:
+   `subjunctive-intro` += `present-ir-re-verbs`, `il-faut-necessity`; `conditionnel-present` +=
+   `imparfait`; `plus-que-parfait` += `passe-compose-etre`. Then regenerate this file
+   *(judgement)*.
+10. **Prerequisites with no teaching dependency, for the owner** (`reviews/fr.md` B7). Proposed
+    replacements: `liaison` → `definite-articles`, `subject-pronouns` (instead of
+    `nasal-vowels`); `passe-simple` → `imparfait-vs-pc`, `present-ir-re-verbs` (instead of
+    `stylistic-inversion`); `adjective-position-meaning` → `adjective-placement` only (drop
+    `false-friends`); `everyday-connectors` → `present-er-verbs` (instead of
+    `greetings-politeness`) *(judgement)*.
+11. **`rare-and-literary-lexicon` recognition only?** (`reviews/fr.md` B8). The description says
+    it is recognised rather than produced, but it is not in `recognitionOnlyIds`, so it counts
+    for level-up with a recognition proof. Owner choice: add it to `recognitionOnlyIds` (FE-21)
+    and append "recognition only" here, or keep the interim productive slice the notes now
+    define (choosing the literary word for a register in a writing item). `french-varieties`
+    now has a productive proof (rewriting a variety word as its standard equivalent) and needs
+    no change *(judgement)*.
+12. **One model for *un*** (`reviews/fr.md` B17): lessons model /ɛ̃/ (D12), the Accent page
+    (`ResourcesData.swift`) shows /œ̃/. Owner picks one model; both stay accepted by the grader
+    meanwhile [V-doc ResourcesData.swift; I for the policy].
+13. **Coverage script into the repository** (`reviews/fr.md` B16): the [V computed] coverage
+    figures of `frequency/fr.md` came from a session scratch script; committing it (or the same
+    logic) under `ios/tools/frequency/` is outside the curriculum files and is the owner's call.
 
 ---
 
@@ -371,14 +427,14 @@ g-number | plurals | Plural mostly silent in speech; number is heard on the dete
 g-personal-reference | subject-pronouns, stressed-pronouns, on-pronoun | Obligatory subject pronouns (no pro-drop), stressed forms, on for we in speech [I]
 g-present-nonpast | present-er-verbs, present-ir-re-verbs | Regular -er first (A1), -ir and -re groups at A2
 g-core-irregular-verbs | present-irregular | être, avoir, aller, faire in the present [V-doc ConceptTaxonomy.swift]
-g-copula-existential | c-est-il-y-a | c'est and il y a; être for description and location
+g-copula-existential | c-est-il-y-a | c'est and il y a; être for description and location [I]
 g-possession | possessive-adjectives, avoir-expressions | Possessive determiners agree with the thing owned; avoir for have and for age, hunger and so on [I]
-g-negation-basic | negation | Two-part negation ne ... pas; dropped ne in speech is r-spoken-vs-written
-g-questions-basic | questions | Intonation, est-ce que and inversion questions
+g-negation-basic | negation | Two-part negation ne ... pas; dropped ne in speech is r-spoken-vs-written [V-doc ConceptTaxonomy.swift]
+g-questions-basic | questions | Intonation, est-ce que and inversion questions [V-doc ConceptTaxonomy.swift]
 g-modification-basic | adjective-agreement, adjective-placement, adjective-position-meaning | Agreement A1, placement A2, meaning change with position B2
 g-space-basic | basic-prepositions, contractions-au-du, countries-prepositions, prepositions-place-time, prepositions-nuance | Prepositions with article contractions; country prepositions by gender
-g-modality-basic | modal-verbs | pouvoir, vouloir, devoir + infinitive
-g-future-near | near-future | aller + infinitive
+g-modality-basic | modal-verbs | pouvoir, vouloir, devoir + infinitive [V-doc ConceptTaxonomy.swift]
+g-future-near | near-future | aller + infinitive [V-doc ConceptTaxonomy.swift]
 g-past-core | passe-compose-avoir, passe-compose-etre, past-participle-agreement | Passé composé with avoir and être; participle agreement at B1
 g-past-aspect | imparfait, imparfait-vs-pc | Imparfait of description at A2 (D2 move M9), narration contrast at B1
 g-future-simple | futur-simple | Synthetic future distinct from aller + infinitive
@@ -392,17 +448,17 @@ g-deixis | demonstrative-adjectives | Demonstrative determiners; demonstrative p
 g-quantity | quantity-expressions, de-after-negation | Quantity expressions with de, and de after negation
 g-relative-basic | relative-qui-que | qui and que
 g-necessity-obligation | il-faut-necessity, impersonal-expressions | il faut; other impersonal il constructions at B1
-g-word-order-clauses | pronoun-order | SVO in main and subordinate clauses alike; the French-specific order question is the clitic pronoun cluster [I]
+g-word-order-clauses | pronoun-order, questions, stylistic-inversion | SVO in main and subordinate clauses alike; the French-specific order questions are the clitic pronoun cluster and inversion [I]
 g-case-system | n/a | French nouns carry no case; pronoun case (je/me/moi, le/lui, qui/que) is in g-personal-reference, g-object-reference and g-relative-basic [I]
 g-conditional-hypothesis | conditionnel-present, si-clauses-present, si-clauses-imperfect, hypothesis-beyond-si | Conditional present and si + present / si + imparfait; other hypothesis markers at B2
 g-mood-intro | subjunctive-intro, subjunctive-after-emotion | Subjunctive after necessity and emotion
 g-anteriority-past | plus-que-parfait | Plus-que-parfait
 g-pronoun-system-extended | possessive-pronouns, demonstrative-pronouns, interrogative-pronouns, en-y-pronouns | Possessive, demonstrative, interrogative pronouns and the adverbial pronouns en and y
-g-relative-extended | relative-dont-ou, relative-lequel | dont and où at B1; lequel and its contracted forms at B2
+g-relative-extended | relative-dont-ou, relative-lequel | dont and où at B1; lequel and its contracted forms at B2 [V-doc ConceptTaxonomy.swift]
 g-nonfinite-basic | infinitive-complements, gerund-en-participle | Verb + infinitive patterns with and without à or de; the gerund en + -ant
 g-reported-speech-basic | reported-speech-present | Reporting with a present reporting verb, no tense shift
 g-negation-extended | negation-beyond-pas | jamais, rien, personne, plus, que and their positions
-g-passive | passive-voice, passive-alternatives | être + participle and the on / se alternatives
+g-passive | passive-voice, passive-alternatives | être + participle and the on / se alternatives [I]
 g-counterfactual-past | conditionnel-passe, si-clauses-past | Conditionnel passé and si + plus-que-parfait
 g-mood-full | subjunctive-after-conjunctions, subjunctive-past, subjunctive-vs-indicative, subjunctive-in-relative-clauses, subjunctive-after-superlative | Conjunction triggers, past subjunctive and mood choice at B2; relative-clause and superlative triggers at C1
 g-reported-speech-full | reported-speech, reported-questions | Tense shift, reported questions and reporting verbs
@@ -414,14 +470,14 @@ g-indefinites | indefinite-pronouns | Indefinite pronouns and determiners
 g-literary-forms | passe-simple, literary-tenses, written-narrative-tenses | Passé simple for recognition at B2 (D2 move M17), other literary tenses at C1, active written use at C2
 g-sequence-of-tenses | sequence-of-tenses | Tense and mood agreement across clauses
 g-formal-syntax | stylistic-inversion, absolute-participial-clauses, soutenu-negation, ne-expletif, impersonal-soutenu, literary-concession-and-hypothesis | Stylistic inversion at B2; formal negation, expletive ne and absolute participles at C1; literary concession at C2
-g-aspectual-periphrases | aspectual-periphrases | se mettre à, être sur le point de and similar
+g-aspectual-periphrases | aspectual-periphrases | se mettre à, être sur le point de and similar [V-doc ConceptTaxonomy.swift]
 g-nominal-style | nominal-style, nominalisation | Nominalisation at B2, nominal and verbless style at C2
-p-segmental-inventory | guttural-r, nasal-vowels, vowel-contrasts, e-muet | Uvular r, nasal vowels, front rounded vowels; schwa deletion at A2
+p-segmental-inventory | guttural-r, nasal-vowels, vowel-contrasts, e-muet | Uvular r, nasal vowels, front rounded vowels; schwa deletion at A2; consonant contrasts (b/v, s/z, ʃ/ʒ, unaspirated stops, v/w) have no concept yet, proposed `consonant-contrasts` (judgement call 4) [I]
 p-sound-spelling | sound-spelling-patterns, accent-marks, silent-final-consonants, written-homophones | Silent final letters, accents, letter groups; homophone spelling (a/à, ou/où) at B1
 p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet with accents and cedilla
 p-prosody-word | rhythm-and-stress | No lexical stress; prominence falls at the end of the rhythmic group [I]
 p-intonation | question-intonation, intonation | Question rise at A1, attitudinal intonation at B1
-p-connected-speech | elision, liaison, liaison-rules, spoken-reductions, linking-and-enchainement | Elision and compulsory liaison at A1; liaison rules B1; reductions and enchainement B2
+p-connected-speech | elision, liaison, liaison-rules, spoken-reductions, linking-and-enchainement | Elision and compulsory liaison at A1; liaison rules B1; reductions and enchainement B2, with enchaînement recognition starting at A1 inside `liaison` (notes) [V-doc ConceptTaxonomy.swift; I]
 p-varieties | regional-accents | Regional accents at C2 (D2 move M19; D12 keeps them out of the feed)
 r-address-system | tu-vs-vous | tu vs vous
 r-spoken-vs-written | dropped-ne-in-speech, spoken-vs-written-french | Dropped ne at A2, full contrast at B1

@@ -28,7 +28,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 - **Form:** Masculine *il* (plural *i*) before most consonants; *lo* (plural *gli*) before s plus consonant, z, gn, ps, pn, x, y and i plus vowel; *l'* (plural *gli*) before a vowel. Feminine *la* (plural *le*) before a consonant, *l'* before a vowel; the plural *le* is not elided in modern use. The choice depends on the **next word**, so an adjective in front can change it (*lo studente*, *il bravo studente*).
 - **Use:** Italian uses the article more than English: with general and abstract nouns, with possessives, with names of countries, with languages after most verbs, with titles in third-person reference (*il signor*), and with dates and times (*le tre*).
 - **Pitfalls:** en, zh-Hans and hi speakers omit the article with general nouns (no article in zh-Hans and hi). All learners pick *il* by gender alone (*il studente*, *i zii*, *i amici*) [I]. es speakers have only *el*, *la*, *los*, *las* and under-use *lo* and *gli*; fr speakers elide *le* plural on the model of *l'* [I].
-- **Teach and prove:** Rule-discovery card by initial sound, then choose-the-form across all seven forms, typed fill-blank, and transforms that put an adjective before the noun. One productive use: the correct article form typed or said before a noun whose initial sound is the deciding factor.
+- **Teach and prove:** Rule-discovery card by initial sound, then choose-the-form across all seven forms, typed fill-blank, and transforms that put an adjective before the noun. Article use (added 2026-12-09, review B7): article-or-no-article items (generic noun, country, language after a verb, title in third-person reference, time) and translate items from en, zh-Hans and hi where the article must be added. One productive use: the correct article form typed or said before a noun whose initial sound is the deciding factor, and, for use, an article correctly supplied or left out in a translate item.
 - **Sources:** Map row and en contrast note, `docs/curriculum/it.md` [V-doc]; Serianni ch. IV (article) [I]; Maiden & Robustelli (article forms) [I].
 
 ### `indefinite-article-forms`
@@ -97,7 +97,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `negation-non`
 - **Form:** *non* immediately before the finite verb, and before any unstressed object pronoun (*non lo*, *non mi*). *no* is the answer word and the tag; *sì* (with accent) is yes. *Non* comes before the auxiliary in compound tenses.
 - **Use:** Sentence negation. Negative words (*mai*, *niente*, *nessuno*) combine with *non* (`negative-concord`, A2).
-- **Pitfalls:** es speakers write *no* before the verb (*no capisco*) [I]. fr speakers add a second negator after the verb on the model of *ne … pas* [I]. en speakers place negation after an auxiliary or put it between pronoun and verb (*lo non*) [I].
+- **Pitfalls:** es speakers write *no* before the verb (*no capisco*) [I]. fr speakers add a second negator after the verb on the model of *ne … pas* [I]. en speakers place negation after an auxiliary or put it between pronoun and verb (*lo non*) [I]. zh-Hans (不 before the verb) and hi (*nahīṃ* before the verb) speakers transfer the position positively [I].
 - **Teach and prove:** Affirmative-to-negative transforms, word-order assembly items including a pronoun, Say-it. One productive use: a correctly placed *non* in a typed or spoken negative clause.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Maiden & Robustelli ch. 26 (negation) [I].
 
@@ -117,9 +117,9 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 
 ### `possessives-with-article`
 - **Form:** *mio*, *mia*, *miei*, *mie*; *tuo*, *tua*, *tuoi*, *tue*; *suo*, *sua*, *suoi*, *sue*; *nostro*; *vostro*; *loro* (invariable). They agree with the thing owned and normally take the article (*il mio*, *la sua*). Exception: no article with a singular, unmodified family noun (*mia madre*, *suo fratello*), but the article returns in the plural (*i miei fratelli*), with a modifier or altered form, with *loro* (*la loro madre*), and usually with *mamma* and *papà* [I].
-- **Use:** *Suo* means his, her, its and (capitalised or not) formal your; context decides. The article is dropped in vocatives and some set phrases (*a casa mia*).
+- **Use:** *Suo* means his, her, its and (capitalised or not) formal your; context decides. The article is dropped in vocatives and some set phrases (*a casa mia*). As pronouns the same forms stand alone with the article (*il mio*, *la tua*); after *essere* the article is usually dropped (*è mio*) unless the owner is contrasted [I] (added 2026-12-09, review B22).
 - **Pitfalls:** en speakers make *suo* agree with the owner (*sua* for "his" when the noun is masculine) [I]. es and fr speakers drop the article (*mio libro*) [I]. pt-BR speakers can use the article (positive transfer) but transfer it to family nouns [I]. hi speakers: Hindi possessives (*merā*, *merī*, *mere*) agree with the thing owned, a positive transfer for *suo*/*sua* [I]. Overgeneralising the family exception to the plural [I].
-- **Teach and prove:** Agreement drills by owned noun, choose article or none with family nouns, typed fill-blank, translate. One productive use: a possessive with correct agreement and correct article choice in a typed or spoken answer.
+- **Teach and prove:** Agreement drills by owned noun, choose article or none with family nouns, typed fill-blank, translate, and a whose-is-it item answered with a possessive pronoun. One productive use: a possessive with correct agreement and correct article choice in a typed or spoken answer.
 - **Sources:** Map row, `docs/curriculum/it.md` [V-doc]; Serianni ch. VII (possessives) [I].
 
 ### `simple-prepositions`
@@ -370,7 +370,7 @@ This file holds one grammar and usage entry per concept of the Italian map (`doc
 ### `tu-vs-lei`
 - **Form:** Informal *tu* with a second-person singular verb; formal *Lei* with a third-person singular verb whatever the addressee's gender (adjectives agree with the real gender: *stanco*/*stanca*). Object forms *La*, *Le*, possessive *Suo*; capital L in formal writing is optional and conventional. *Voi* is the plural of both; *Loro* as formal plural is rare. *Voi* as formal singular is old or southern regional [I].
 - **Use:** *Lei* with strangers, in shops and offices, with older people and superiors; *tu* among young people, friends, family, online. Switching is offered by the senior person.
-- **Pitfalls:** en speakers have no distinction [V-doc]. fr speakers use *voi* as the formal from *vous* [I]. pt-BR speakers know *você* with a third-person verb but it is informal, so they mix registers [I]. hi speakers transfer the idea (*āp*), not the grammar [V-doc]. es speakers transfer *usted* positively [I].
+- **Pitfalls:** en speakers have no distinction [V-doc]. fr speakers use *voi* as the formal from *vous* [I]. pt-BR speakers know *você* with a third-person verb but it is informal, so they mix registers [I]. hi speakers transfer the idea (*āp*), not the grammar [V-doc]. zh-Hans speakers know the T/V idea from 你 and 您, but not the third-person grammar of *Lei* [I]. es speakers transfer *usted* positively [I].
 - **Teach and prove:** Paired scenes formal and informal, choose-the-form, transform *tu* to *Lei*. One productive use: a verb and pronoun correctly in the *Lei* form addressed to a stranger in a scene.
 - **Sources:** Map row and hi contrast note, `docs/curriculum/it.md` [V-doc]; Maiden & Robustelli ch. 7 [I].
 

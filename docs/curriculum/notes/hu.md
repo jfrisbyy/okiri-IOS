@@ -774,6 +774,13 @@ morphemes, function words and single forms; there are no invented example senten
 - **Teach and prove:** Choose forms; typed dates and floors. One productive use = a correct ordinal or *-szor* form.
 - **Sources:** RO, numerals [I].
 
+### `verb-case-government`
+- **Form:** Verbs, adjectives and postpositions that govern a fixed case (Hungarian *vonzat*), learnt as verb plus case: *vár* + *-ra/-re*, *gondol* + *-ra/-re*, *emlékszik* + *-ra/-re*, *fél* + *-tól/-től*, *beszél* + *-ról/-ről*, *segít* + *-nak/-nek*, *találkozik* + *-val/-vel*, *érdeklődik* + *-ról/-ről* or the postposition *iránt*; adjectives such as *büszke* + *-ra/-re*, *kíváncsi* + *-ra/-re*; postpositions that need a case on their noun: *-hoz képest*, *-val szemben*, *-on kívül* [I]. The pointer-word form of the governed case (*arra*, *attól*, *arról*) comes in `pointer-words-azt-hogy` (B1) [I].
+- **Use:** The case is part of the word: it cannot be worked out from the English, Spanish or French preposition, so each verb is learnt with its case as one unit, the way a dictionary entry gives it [I].
+- **Pitfalls:** en speakers translate the preposition (*vár* + *-ért* for "wait for", by analogy with "for") [I]; es, pt-BR and fr speakers map *esperar*/*attendre* with a direct object onto *vár* + *-t* [I]; fr speakers carry *penser à* well to *gondol* + *-ra/-re* (a positive bridge) [I]; zh-Hans speakers, with coverbs instead of cases, leave the noun bare [I]; hi speakers carry the idea of a governed postposition (*se darnā* for fear) positively but pick the Hungarian case by the Hindi postposition [I].
+- **Teach and prove:** Verb-plus-case tiles (pick the case ending that the verb takes); typed fill-blank of the governed ending; translate items. One productive use = a governed case used correctly with a verb not drilled in the same lesson, in a typed answer.
+- **Sources:** RO, case chapters and verb lists [I]; KK, case government [I]; review B2 in `docs/curriculum/reviews/hu.md` [V-doc].
+
 ### `mixed-and-neutral-vowel-words`
 - **Form:** Some words with only *i*, *í*, *é* take back endings (*híd*, *ír*, *cél*); in mixed words a back vowel before neutral vowels usually wins (*papír*, *kávé*); some loans vary [I].
 - **Use:** Learnt with each word.

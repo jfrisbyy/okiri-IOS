@@ -20,6 +20,12 @@ writer's own knowledge, not verified. No native speaker has checked this file; [
 reviewed before they are treated as settled. Target-language material is limited to labels,
 morphemes, function words and single forms; there are no invented example sentences.
 
+**Review resolution, 2026-12-09** (`docs/curriculum/reviews/gl.md`). Findings of two independent AI
+reviews were applied here. Where an entry's Pitfalls name no issue for a native language (often
+hi or fr), no specific transfer issue is known for that group [I]; this is a statement, not an
+oversight. Frequency bands in vocabulary Forms follow `docs/curriculum/frequency/gl.md`
+§Lessons and feed [V-doc].
+
 ## A1
 
 ### `noun-gender`
@@ -37,18 +43,18 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Normas §11.1–§11.5 (formation of the plural) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors [I].
 
 ### `definite-articles`
-- **Form:** o, a, os, as. The variant lo, la, los, las is obligatory after por (polo, pola) and after the adverb u; after an infinitive or verb form ending in -r or -s, and after the pronouns nos, vos, lles, the norm allows writing the variant (with a hyphen) and says the lo/la pronunciation is the only recommended one even when the plain form is written.
+- **Form:** o, a, os, as. The variant lo, la, los, las is obligatory after por (polo, pola) and after the adverb u; after an infinitive or verb form ending in -r or -s, and after the pronouns nos, vos, lles, the norm allows writing the variant (with a hyphen) and says the lo/la pronunciation is the only recommended one even when the plain form is written. The norm also allows writing the variant (b) after the tonic nós and vós followed by a number (nó-los dous) and (c) after ambos, entrambos, todos, the preposition tras and the conjunction mais (tódolos, ámbalas, tralos, e mailo) [V, Normas §14.1.1]; these are recognition items, and tódolos and ámbolos are frequent in texts.
 - **Use:** The article is used much as in Spanish (with general nouns, days, body parts), and also before possessives (`possessives-with-article`) and, in speech, before first names (`article-before-names`, A2).
 - **Pitfalls:** Spanish speakers write el and la for o and a, and lo as a neuter article (Galician uses o for that). Portuguese speakers transfer o, a well. English speakers leave out the article with general nouns; Chinese and Hindi speakers omit it altogether. Learners who see the hyphenated lo, la forms in older texts may think they are required; they are optional in writing.
 - **Teach and prove:** Choose-the-article, typed fill-blank, and listening items where the lo/la form after -r or -s is heard. Production target: the plain forms o, a, os, as; the lo/la variant is recognition only except in polo and pola. One productive use: a correct article typed with a noun of known gender.
 - **Sources:** Normas §14.1.1 (forms and the lo, la variant) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; spoken frequency of the variant [I].
 
 ### `article-contractions`
-- **Form:** a + o = ao or ó, a + a = á, a + os = aos or ós, a + as = ás; con + article = co, coa, cos, coas; de = do, da, dos, das; en = no, na, nos, nas; por = polo, pola, polos, polas. With the indefinite: cun, cunha, cuns, cunhas; dun, dunha; nun, nunha. Written as one word. The preposition does not contract when it does not govern the noun (before the subject of an inflected infinitive).
+- **Form:** a + o = ao or ó, a + a = á, a + os = aos or ós, a + as = ás; con + article = co, coa, cos, coas; de = do, da, dos, das; en = no, na, nos, nas; por = polo, pola, polos, polas. With the indefinite: cun, cunha, cuns, cunhas; dun, dunha; nun, nunha. Written as one word. The preposition does not contract when it does not govern the noun (before the subject of an inflected infinitive). The comparative ca also meets the article: có, cá, cós, cás or ca o, ca a (taught in `comparatives-superlatives`; Normas §14.1.2.2) [V].
 - **Use:** Obligatory, in almost every sentence; town names with an article contract too (da Coruña, ao Carballiño). Both spellings ao and ó are accepted and both are pronounced as an open o.
 - **Pitfalls:** Spanish speakers write con el, con la, en el, en la, a la, de la (no contraction exists in Spanish for those) and confuse á (contraction) with a (preposition or article). Portuguese speakers write com o, com a, num, numa, pelo, pela. English, Chinese and Hindi speakers find the fused forms hard to segment when listening.
 - **Teach and prove:** Build-the-contraction tiles, choose-the-form, then typed fill-blank inside a phrase, and listening segmentation. One productive use: a correct contraction typed or said where the preposition and article are not both given.
-- **Sources:** Normas §14.1.2.1 and §14.2.2 (contractions with the definite and indefinite article) and §2.7.1 (á, ó, co, do, no in the diacritic list) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; `docs/curriculum/gl.md` §5 [V-doc].
+- **Sources:** Normas §14.1.2.1 and §14.2.2 (contractions with the definite and indefinite article) and §2.7.1 (á, ó, co, do, no in the diacritic list), §14.1.2.2 (có, cá) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; `docs/curriculum/gl.md` §5 [V-doc].
 
 ### `indefinite-articles`
 - **Form:** un, unha, uns, unhas; nh in unha is the velar nasal (`nh-velar-nasal`). Contractions cun, dun, nun and their forms (`article-contractions`). No article for an unqualified job, nationality or religion after ser.
@@ -65,11 +71,11 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Normas §15.1.1 (tonic series, courtesy forms, contigo, connosco) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `present-regular`
-- **Form:** Three conjugations: -ar (ando, andas, anda, andamos, andades, andan), -er (varro, varres, varre, varremos, varredes, varren), -ir (parto, partes, parte, partimos, partides, parten). The second person plural ends in -ades, -edes, -ides. In -er verbs with e or o in the stem, the stressed vowel is open in the second and third persons singular and the third plural (bebes, comes) and closed elsewhere (bebo, como); this is not written.
+- **Form:** Three conjugations: -ar (ando, andas, anda, andamos, andades, andan), -er (varro, varres, varre, varremos, varredes, varren), -ir (parto, partes, parte, partimos, partides, parten). The second person plural ends in -ades, -edes, -ides. In -er verbs with e or o in the stem, the stressed vowel is open in the second and third persons singular and the third plural (bebes, comes) and closed elsewhere (bebo, como); this is not written. Some -ir verbs alternate the stem vowel in the present (Normas §17.2.5.2) [V]: e to i where the root is stressed and in the whole present subjunctive (advertir: advirto, advirtes; also pedir, repetir, vestir); a triple pattern in servir, sentir, mentir, seguir (sirvo, serves, serve); and u to open o in the 2nd and 3rd singular and 3rd plural in fuxir, subir, cubrir, durmir, sufrir and others (fuxo, foxes, foxe, foxen; subo, sobes, sobe).
 - **Use:** Present facts, habits and, with a time word, the near future.
-- **Pitfalls:** Spanish speakers produce -áis, -éis, -ís for the vós form (Galician -ades, -edes, -ides) and Spanish stem changes (*quiero, *puedo, *duermo; Galician quero, podo, durmo). English, Chinese and Hindi speakers drop endings or overuse the infinitive. Everyone ignores the unwritten vowel opening; it is feedback, not a grading point.
-- **Teach and prove:** Paradigm tables for recognition, then choose-the-form and typed fill-blank by person, then Say-it. One productive use: a correctly inflected present form for a person other than the one shown.
-- **Sources:** Normas §17.1 (regular paradigms) and §17.2.5.1 (open and closed stem vowels in -er verbs) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the durmo form [I].
+- **Pitfalls:** Spanish speakers produce *sube for sobe and *siento for sinto [I], and -áis, -éis, -ís for the vós form (Galician -ades, -edes, -ides) and Spanish stem changes (*quiero, *puedo, *duermo; Galician quero, podo, durmo). English, Chinese and Hindi speakers drop endings or overuse the infinitive. Everyone ignores the unwritten vowel opening; it is feedback, not a grading point.
+- **Teach and prove:** Paradigm tables for recognition, then choose-the-form and typed fill-blank by person, then Say-it. Include at least one typed fill-blank on an alternating -ir verb (subir, sentir, servir). One productive use: a correctly inflected present form for a person other than the one shown.
+- **Sources:** Normas §17.1 (regular paradigms) §17.2.5.1 (open and closed stem vowels in -er verbs) and §17.2.5.2 (vowel alternation in -ir verbs: advertir, servir, fuxir) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the durmo form [I].
 
 ### `subject-pronoun-dropping`
 - **Form:** No new forms: the verb ending identifies the subject, so eu, ti and nós are normally absent.
@@ -79,11 +85,11 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Álvarez and Xove, *Gramática da lingua galega*, chapter on personal pronouns [I]; Brazilian usage [I].
 
 ### `irregular-present-frequent`
-- **Form:** ser: son, es, é, somos, sodes, son. estar: estou, estás, está, estamos, estades, están. ter: teño, tes, ten, temos, tendes or tedes, teñen. ir: vou, vas, vai, imos, ides, van. facer: fago, fas, fai, facemos, facedes, fan. dicir: digo, dis, di, dicimos, dicides, din. poder: podo, podes, pode. querer: quero, queres, quere. saber: sei, sabes, sabe. vir: veño, vés, vén, vimos, vindes or vides, veñen. dar: dou, dás, dá, damos, dades, dan.
+- **Form:** ser: son, es, é, somos, sodes, son. estar: estou, estás, está, estamos, estades, están. ter: teño, tes, ten, temos, tendes or tedes, teñen. ir: vou, vas, vai, imos, ides, van. facer: fago, fas, fai, facemos, facedes, fan. dicir: digo, dis, di, dicimos, dicides, din. poder: podo, podes, pode. querer: quero, queres, quere. saber: sei, sabes, sabe. vir: veño, vés, vén, vimos, vindes or vides, veñen. dar: dou, dás, dá, damos, dades, dan. ver: vexo, ves, ve, vemos, vedes, ven. poñer (also pór): poño, pos, pon, poñemos, poñedes, poñen. ver and poñer are far more frequent than dar (ver rank 94, vexo 339, ves 363, pon 692, poñer 779, against dou 1,328) [V computed 2026-12-09 from gl_full.txt, frequency/gl.md].
 - **Use:** These verbs carry most A1 sentences; taught in frequency order (ser, estar, ter, ir, facer first).
-- **Pitfalls:** Spanish speakers say *soy (Galician son, the same form as the third plural), *vamos for imos, *hago, *tengo, *vengo, *estoy. Portuguese speakers say sou, vamos, faço, tenho, venho. Learners confuse vén (comes) with ven (sees), and vimos (we come) with vimos (we saw).
+- **Pitfalls:** Spanish speakers say *soy (Galician son, the same form as the third plural), *vamos for imos, *hago, *tengo, *vengo, *estoy, *veo for vexo, *pongo for poño. Portuguese speakers say sou, vamos, faço, tenho, venho. Learners confuse vén (comes) with ven (sees), and vimos (we come) with vimos (we saw).
 - **Teach and prove:** One verb at a time, choose-the-form then typed fill-blank; a mixed review drill. One productive use: a correct irregular form typed or said for a person not shown.
-- **Sources:** Normas §17.3.4, §17.3.5, §17.3.7, §17.3.8, §17.3.10, §17.3.15, §17.3.18, §17.3.21, §17.3.23, §17.3.24, §17.3.28 (irregular paradigms) and §2.7.1 (vén, ven) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; frequency order [I, to be confirmed by the frequency plan].
+- **Sources:** Normas §17.3.4, §17.3.5, §17.3.7, §17.3.8, §17.3.10, §17.3.15, §17.3.18, §17.3.21, §17.3.23, §17.3.24, §17.3.28, §17.3.16 (poñer), §17.3.27 (ver) (irregular paradigms) and §2.7.1 (vén, ven) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; frequency order [I, to be confirmed by the frequency plan].
 
 ### `ser-vs-estar`
 - **Form:** ser (son, es, é) and estar (estou, estás, está).
@@ -149,28 +155,28 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Dative forms me, che, lle, nos, vos, lles: Normas §15.1.2 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the construction [I].
 
 ### `negation-non`
-- **Form:** non before the verb; nin (nor, not even), nunca, tampouco. After non an unstressed pronoun goes before the verb.
+- **Form:** non before the verb; nin (nor, not even), nunca, tampouco. After non an unstressed pronoun goes before the verb; at A1 this is taught as a chunk (non + pronoun + verb, as in the Normas example non o vexo), so that `likes-and-dislikes` can use it from the start; the full trigger list is A2 (`proclisis-triggers`).
 - **Use:** Plain negation; with nunca, nada, ninguén after the verb a non is required (double negation, A2 `indefinite-and-negative-words`).
 - **Pitfalls:** Spanish speakers write no; Portuguese speakers write não. Learners keep the enclitic after non (*non chámome) under the A1 enclisis rule. English speakers put the negator after an auxiliary.
-- **Teach and prove:** Transform affirmative to negative, then typed fill-blank, with pronoun movement once A2 begins. One productive use: a correct negative with non placed before the verb.
+- **Teach and prove:** Transform affirmative to negative, then typed fill-blank, with the pronoun-before-verb chunk from A1 (non + me + gusta-type items) and the wider pronoun movement at A2. One productive use: a correct negative with non placed before the verb.
 - **Sources:** non, nin, tampouco listed as negation adverbs: Normas §18.6; non o vexo as a pronoun-before-verb example: §15.1.2 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; placement rule [I].
 
 ### `question-words`
-- **Form:** que, quen, onde, cando, como, canto (canta, cantos, cantas), cal (cales), por que. No written accent on question words in direct or indirect questions, except to avoid ambiguity. Yes/no questions keep statement word order and use intonation.
+- **Form:** que, quen, onde, cando, como, canto (canta, cantos, cantas), cal (cales), por que. No written accent on question words in direct or indirect questions, except to avoid ambiguity. Yes/no questions keep statement word order and use intonation. After a question word an unstressed pronoun goes before the verb; at A1 this is taught as a chunk for asking someone's name (como plus pronoun plus verb), and the full trigger list is A2 (`proclisis-triggers`) [I].
 - **Use:** Asking for basic information; por que (why) is written in two words, porque (because) in one [I].
-- **Pitfalls:** Spanish and Portuguese speakers write qué, cómo, dónde, cuándo with accents; Spanish speakers write quién, dónde, cuánto, cuál. English speakers invert subject and verb or add do. Chinese speakers put the question word in the statement position, which is often fine in Galician.
+- **Pitfalls:** Spanish speakers write qué, cómo, dónde, cuándo, quién, cuál, cuánto with accents. Brazilian Portuguese speakers may write quê or porquê; Galician uses que and por que with no accent (Normas §2.7.4) [V]. Learners keep the pronoun after the verb after a question word [I]. English speakers invert subject and verb or add do. Chinese speakers put the question word in the statement position, which is often fine in Galician.
 - **Teach and prove:** Match question word to answer, choose-the-word, typed questions (accent-free graded). One productive use: a correctly formed question with the right question word and no inversion error.
-- **Sources:** Normas §2.7.4 (no accent on interrogatives) and §15.5 (que, quen, cal, canto) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; por que and porque [I].
+- **Sources:** Normas §2.7.4 (no accent on interrogatives) and §15.5 (que, quen, cal, canto) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; por que and porque [I]; learner errors by native language [I].
 
 ### `adjective-agreement`
-- **Form:** Adjectives agree in gender and number. -o/-a (novo, nova); -án/-á (irmán, irmá; alemán, alemá); -ón/-ona for augmentative or pejorative words (lambón, lambona) and -ón/-oa in some (campión, campioa; león, leoa); -és/-esa (portugués, portuguesa); -ín/-ina; some invariable (grande, común, ruín); bo/boa, mao/má. Most adjectives follow the noun.
+- **Form:** Adjectives agree in gender and number. -o/-a (novo, nova); -án/-á (irmán, irmá; alemán, alemá), but pejorative -án gives -ana (folgazán, folgazana; lacazán, lacazana; mentirán, mentirana); -ón gives -oa where -ón is not a suffix (campión, campioa; león, leoa; patrón, patroa) and -ona where it is an augmentative or pejorative suffix (lambón, lambona; abusón, abusona); -és/-esa (portugués, portuguesa); -ín/-ina; some invariable (grande, común, ruín); bo/boa, mao/má. Most adjectives follow the noun.
 - **Use:** Description from A1; a few common adjectives can precede the noun with a change of nuance [I].
-- **Pitfalls:** Spanish speakers produce -ana for -á (*alemana, *irmana) and buena for boa. Portuguese speakers write -ã (alemã, irmã). English and Chinese speakers forget agreement; Hindi speakers agree but with different genders.
+- **Pitfalls:** Spanish speakers produce -ana for -á in non-pejorative words (*alemana, *irmana; but folgazana and lacazana are correct, so the grader accepts -ana for pejorative -án words) and -ona for -oa (*leona, *campiona) and buena for boa. Portuguese speakers write -ã (alemã, irmã). English and Chinese speakers forget agreement; Hindi speakers agree but with different genders.
 - **Teach and prove:** Choose-the-form for gender and number, transform (change the noun), typed fill-blank. One productive use: an adjective typed with correct agreement for a noun of different gender or number from the prompt.
-- **Sources:** Normas §9.14, §9.16, §12.1–§12.3 (feminine of -án, -ón, -ín, -és, vowel-final words), §12.2 (má, boa via mao/má) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; placement before the noun [I].
+- **Sources:** Normas §9.14, §9.15 (pejorative -án / -ana), §9.16 (-ón / -oa, -ona), §12.1–§12.3 (feminine of -án, -ón, -ín, -és, vowel-final words), §12.2 (má, boa via mao/má) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; placement before the noun [I].
 
 ### `possessives-with-article`
-- **Form:** meu, miña, meus, miñas; teu, túa, teus, túas; seu, súa, seus, súas; noso, nosa; voso, vosa; usually after the article (o meu, a túa). A respect possessive mi is used with nai, pai and a few titles.
+- **Form:** meu, miña, meus, miñas; teu, túa, teus, túas; seu, súa, seus, súas; noso, nosa; voso, vosa; usually after the article (o meu, a túa). A respect possessive mi accompanies madre, padre, occasionally tío, and forms of address such as amo, señor (Normas §15.2) [V]; recognition only.
 - **Use:** The article is normal before a possessive in Galician; seu, súa is ambiguous between his, her, their and your (vostede), so del, dela, deles clarify.
 - **Pitfalls:** Spanish speakers leave out the article and use the short Spanish forms (*mi casa, *tu casa, *su casa). Brazilian Portuguese speakers often omit the article and write minha, tua. English speakers translate his/her by the owner's gender, while Galician agrees with the thing owned.
 - **Teach and prove:** Choose-the-form (agreement with the thing owned), typed fill-blank with article and possessive. One productive use: article plus correctly agreeing possessive typed or said.
@@ -198,10 +204,10 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** agora, aínda, xa, tamén in the adverb lists of Normas §18.2, §18.5 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; ranks from the frequency plan [V-doc: `docs/curriculum/gl.md` §3]; Spanish substitutions [I].
 
 ### `numbers-time`
-- **Form:** cero, un/unha, dous/dúas, tres … dez, once, doce, trece, catorce, quince, dezaseis, dezasete, dezaoito, dezanove, vinte, vinte e un/unha, trinta, corenta, cincuenta, sesenta, setenta, oitenta, noventa, cen, cento un, douscentos/duascentas and the agreeing hundreds, quiñentos, mil. Telling the time with ser and the article (as dúas, a unha), prices in euros, dates.
+- **Form:** cero, un/unha, dous/dúas, tres … dez, once, doce, trece, catorce, quince, dezaseis, dezasete, dezaoito, dezanove, vinte, vinte e un/unha, trinta, corenta, cincuenta, sesenta, setenta, oitenta, noventa, cen, cento un, douscentos/duascentas and the agreeing hundreds, quiñentos, mil. Telling the time with ser and the article (as dúas, a unha), prices in euros, dates. Ordinals 1st–10th: primeiro, segundo, terceiro, cuarto, quinto, sexto, sétimo, oitavo, noveno, décimo, agreeing in gender and number (primeira, segundas) (Normas §16.2) [V].
 - **Use:** Prices, times, ages, phone numbers and dates. In speech vinte e sete fuses the vowels into one open e.
 - **Pitfalls:** Spanish speakers say dos for both genders (Galician dous/dúas), doscientas, cuarenta, quinientos. Portuguese speakers say duas, quarenta. Everyone forgets the feminine of the hundreds with a feminine noun.
-- **Teach and prove:** Listening dictation of numbers, choose-the-form with gender, typed prices and times. One productive use: a number with correct gender agreement typed or said for a price or time.
+- **Teach and prove:** Listening dictation of numbers, choose-the-form with gender, typed prices and times, and one date or floor item with an agreeing ordinal. One productive use: a number with correct gender agreement typed or said for a price or time.
 - **Sources:** Normas §16.1 (cardinals, dous/dúas, the hundreds, vowel fusion in vinte e) and §16.2 (ordinals) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; time expressions [I].
 
 ### `family-vocab`
@@ -214,7 +220,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `food-drink-vocab`
 - **Form:** About 50 words, top 2,000: pan, auga, leite, viño, café, queixo, peixe, carne, ovo, mazá, polbo, empanada, marisco, caldo, almorzo, xantar, cea.
 - **Use:** Ordering, shopping, meals; Galician dishes and produce for local settings.
-- **Pitfalls:** Spanish speakers: o leite is masculine (la leche); almorzo is breakfast, xantar is lunch, cea is dinner, so Spanish almuerzo misleads; polbo (octopus) against Spanish pulpo. Portuguese speakers: almoço is lunch in Portuguese but almorzo is breakfast in Galician [I]. English speakers: ovo plural ovos with an open vowel.
+- **Pitfalls:** Spanish speakers: o leite is masculine (la leche); almorzo is breakfast, xantar is lunch, cea is dinner, so Spanish almuerzo misleads; polbo (octopus) against Spanish pulpo. Portuguese speakers: almoço is lunch in Portuguese but almorzo is breakfast in Galician [I].
 - **Teach and prove:** Picture flashcards, menu reading, typed recall with article. One productive use: a food word with correct article produced in an ordering scene.
 - **Sources:** mazá: Normas §2.2 example; auga: §2.7.2 example [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; meanings of almorzo, xantar, cea and the rest [I].
 
@@ -310,11 +316,11 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Normas §1.9 (values of x) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; Chinese transfer [I].
 
 ### `nh-velar-nasal`
-- **Form:** nh spells the velar nasal /ŋ/ between vowels in unha, algunha, ningunha. Final -n is also velar in most speakers (can, irmán).
+- **Form:** nh spells the velar nasal /ŋ/ between vowels in unha, algunha, ningunha. Word-final n is velar before a vowel or a pause (can, irmán, non); it is alveolar before the article or pronoun o, a, os, as after a verb form and after quen, alguén, ninguén, ben, non, tamén, sen, nin (Normas §1.6) [V].
 - **Use:** Very frequent (unha is the feminine article); the velar quality is a strong accent marker.
 - **Pitfalls:** Spanish speakers say [n] in una-like fashion. Portuguese speakers read nh as the palatal [ɲ] (as in Portuguese), which is ñ in Galician. English speakers have ng (a positive transfer) but put a g after it.
 - **Teach and prove:** Listening and Say-it with recogniser feedback; spelling items nh against ñ. Pronunciation is excluded from level-up.
-- **Sources:** Normas §1.7 (nh = velar nasal) and §1.5 (ñ = palatal nasal) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; final velar -n [I].
+- **Sources:** Normas §1.7 (nh = velar nasal) and §1.5 (ñ = palatal nasal) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; §1.6 (final n velar, alveolar exception) [V, read 2026-12-09 in the 2012 23rd edition, https://publicacions.academia.gal/index.php/rag/catalog/download/252/248/152?inline=1].
 
 ### `letter-sound-correspondences`
 - **Form:** h is silent (home, horta); ll is the palatal lateral (in standard pronunciation), ñ the palatal nasal; c and qu before e, i; g and gu before e, i; r and rr; b and v are the same sound; m before b and p only. j, k, w, y appear only in foreign words.
@@ -324,11 +330,11 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Normas §1.1, §1.3–§1.9 (b and v, g, h, ll and ñ, implosive n and m, nh, r and rr, x) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; the j, k, w, y statement [V-doc: `docs/languages/gl.md` §1, tagged I there].
 
 ### `theta-and-seseo`
-- **Form:** Standard z and c before e, i are /θ/ (th). In seseo areas (parts of the west and south-west [I]) they are /s/.
+- **Form:** Standard z and c before e, i are /θ/ (th). In seseo areas (western dialects: S1, p. 119 [V-doc: phonology/gl.md §Varieties, S1 read 2026-12-09]) they are /s/.
 - **Use:** The th sound is taught; seseo is accepted everywhere, never marked wrong.
 - **Pitfalls:** Latin American Spanish speakers, Portuguese, French, Hindi and Chinese speakers use /s/ (accepted). English speakers produce th easily.
 - **Teach and prove:** Listening to both variants; Say-it gives feedback only. Pronunciation is excluded from level-up; seseo is never scored as an error.
-- **Sources:** Map policy `docs/curriculum/gl.md` header and §4 [V-doc]; Regueira, *Dicionario de pronuncia* [I]; seseo areas [I].
+- **Sources:** Map policy `docs/curriculum/gl.md` header and §4 [V-doc]; Regueira, *Dicionario de pronuncia* [I]; seseo areas: Regueira 1996 (S1), p. 119 [V-doc: phonology/gl.md, S1 read 2026-12-09].
 
 ### `stress-and-written-accent`
 - **Form:** Acute accent only. Oxytones are accented when polysyllabic and ending in vowel, vowel + n, vowel + s or vowel + ns (café, irmán, algúns), but not when ending in a falling diphthong (papeis, cantou); paroxytones are accented when ending in other consonants (móbil, carácter); all proparoxytones are accented; stressed i, u in hiatus are accented (aínda, saír); diacritic accents separate pairs (é/e, dá/da, só/so, máis/mais, nós/nos, vén/ven, pór/por, cómpre/compre).
@@ -360,7 +366,7 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `likes-and-dislikes`
 - **Form:** gústame, gústanme, non me gusta, encántame, prefiro; agreeing with tamén (me too) and tampouco (me neither), and disagreeing with eu si, eu non.
-- **Use:** Small talk, preferences, reacting to clips.
+- **Use:** Small talk, preferences, reacting to clips. non me gusta relies on the A1 chunk of `negation-non` (pronoun before the verb after non), now a prerequisite.
 - **Pitfalls:** Spanish speakers say a mí también, *me gusta. Learners use tamén after a negative (tampouco is needed). English speakers make the person the subject.
 - **Teach and prove:** Choose the reply (tamén or tampouco), Say-it about preferences, scene target. One productive use: a like or dislike correctly formed and an agreement reply with tamén or tampouco.
 - **Sources:** tamén, tampouco: Normas §18.5, §18.6 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; CEFR shared id [V-doc: `can-do.md` §2]; usage [I].
@@ -417,18 +423,18 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Normas §17.3.4–§17.3.28 (irregular paradigms of dar, dicir, estar, facer, haber, ir, poder, poñer, querer, saber, ser, ter, traer, ver, vir) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `past-without-perfect`
-- **Form:** No new forms: the simple preterite. ter plus participle (with the participle agreeing with the object [I]) is not a past perfect but expresses a repeated or accumulated action.
+- **Form:** No new forms: the simple preterite. ter plus participle (with the participle agreeing with the object [I]) is not a past perfect but expresses a repeated or accumulated action. Participles: -ado for -ar verbs, -ido for -er and -ir verbs, agreeing in gender and number in ter plus participle and in the ser passive (`passive-and-impersonal-se`, B1); irregular feito (facer), dito (dicir), visto (ver), posto (pór), escrito (escribir), aberto (abrir), vido (vir) [I, to check against the Normas §17.3 paradigms before items grade them].
 - **Use:** Galician uses the preterite for actions just completed, today, already (xa), ever and not yet (aínda non), where English uses the present perfect and Spain Spanish uses he plus participle.
-- **Pitfalls:** Spanish speakers (Spain) say *hei comido or calque he comido; English speakers look for have plus participle; French speakers carry the passé composé; Brazilian Portuguese speakers already use the simple past (positive transfer) but may read tenho feito as a perfect.
-- **Teach and prove:** Translate items from English or Spanish perfects, error-spotting, choose between preterite and ter plus participle. One productive use: a preterite form chosen and produced for a today or already context.
+- **Pitfalls:** Spanish speakers (Spain) say *hei comido or calque he comido; English speakers look for have plus participle; French speakers carry the passé composé; Brazilian Portuguese speakers already use the simple past (positive transfer) but may read tenho feito as a perfect. Spanish speakers write Spanish participles (*hecho, *dicho, *puesto, *abierto) [I]; English, Chinese and Hindi speakers need the irregular list as items [I].
+- **Teach and prove:** Translate items from English or Spanish perfects, error-spotting, choose between preterite and ter plus participle. One transform item (infinitive to participle, irregular verbs included). One productive use: a preterite form chosen and produced for a today or already context.
 - **Sources:** Álvarez and Xove, *Gramática*, chapter on the verb (tense values) [I]; the Normas paradigms list no compound tenses (§17.1) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; `docs/curriculum/gl.md` A2 placement and §5 [V-doc].
 
 ### `imperfect`
 - **Form:** -ar: andaba, andabas, andaba, andabamos, andabades, andaban; -er and -ir: varría, partía, partiamos, partiades. The first and second persons plural have no written accent (andabamos, partiamos). Irregular: era (ser), ía (ir), tiña (ter), viña (vir), puña (pór).
 - **Use:** Description, habits in the past, background to events, polite softening (quería).
-- **Pitfalls:** Spanish speakers accent the plural (*andábamos, *partíamos) and use íbamos for iamos. Portuguese speakers write andávamos, partíamos. English speakers use used to or would and pick the preterite.
+- **Pitfalls:** Spanish speakers accent the plural (*andábamos, *partíamos) and use íbamos for iamos. Portuguese speakers write andávamos, partíamos. Spelling: the 1st and 2nd plural of verbs in -aer, -oer, -aír, -oír and -uír take a diaeresis (caïamos, saïamos, traïamos, oïamos, constituïamos) that keeps them apart from the present subjunctive (caiamos); learners leave it out (Normas ch. 5) [V]. Hindi speakers mark past habit with the habitual participle and may pick the preterite for habits [I]. Chinese speakers mark the past with time words only and drop the imperfect ending [I]. French speakers transfer the imparfait well, a positive transfer [I]. English speakers use used to or would and pick the preterite.
 - **Teach and prove:** Choose-the-form, typed fill-blank, describe a childhood picture. One productive use: a correct imperfect form for a habit or description.
-- **Sources:** Normas §17.1 (copretérito) and §17.3.10, §17.3.23, §17.3.24, §17.3.28 (ía, era, tiña, viña) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §17.1 (copretérito) and §17.3.10, §17.3.23, §17.3.24, §17.3.28 (ía, era, tiña, viña) and ch. 5 (diaeresis in caïamos, traïamos) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I].
 
 ### `preterite-vs-imperfect`
 - **Form:** The preterite (`preterite-regular`, `preterite-irregular`) against the imperfect (`imperfect`).
@@ -440,33 +446,33 @@ morphemes, function words and single forms; there are no invented example senten
 ### `direct-object-pronouns`
 - **Form:** me, te, o, a, nos, vos, os, as. Third person variants: o, a after most forms; lo, la after verb forms ending in -r or -s, which drop the consonant (collelo, cóllelo); no, na after a diphthong (faino, comeuna, deixouna). Placed after the verb in plain clauses (`clitic-enclisis`).
 - **Use:** Replacing a known object; obligatory in many answers.
-- **Pitfalls:** Spanish speakers put the pronoun first, use lo for o, and use le for a male person object (leísmo). Portuguese speakers write -lo with a hyphen and keep the -r (comprar-lo is wrong in both). Everyone misses the no form after diphthongs.
+- **Pitfalls:** Spanish speakers put the pronoun first, use lo for o, and use le for a male person object (leísmo). Portuguese speakers write -lo with a hyphen and keep the -r (comprar-lo is wrong in both). Everyone misses the no form after diphthongs. Spanish speakers add the personal a before a human direct object; it is much more restricted in standard Galician, and the grader accepts the bare object [I, to verify in Álvarez and Xove before items grade it]. Hindi speakers, used to verb-final order and object marking with ko, keep a full noun before the verb instead of a pronoun after it [I]. French speakers put the pronoun before the verb, as in French outside affirmative imperatives [I].
 - **Teach and prove:** Transform (replace the noun with a pronoun), choose-the-variant by verb ending, typed fill-blank. One productive use: a correct third person variant attached to a verb form.
-- **Sources:** Normas §15.1.2 (atonic series and o, lo, no variants) and §17.2.2 (assimilation of -r, -s) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
+- **Sources:** Normas §15.1.2 (atonic series and o, lo, no variants) and §17.2.2 (assimilation of -r, -s); personal a and learner errors by native language [I] [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `indirect-object-pronouns`
 - **Form:** me, che, lle, nos, vos, lles. che is to you (indirect); te is you (direct object). Placement as for other clitics.
 - **Use:** Recipients and people affected: giving, telling, liking (`gustar-type-verbs`).
-- **Pitfalls:** Spanish speakers use te for both functions; mixing te and che is also common in native speech and is recognised, never mocked, but the standard distinction is the production target. Portuguese speakers use te or lhe. English speakers use a preposition (to you).
+- **Pitfalls:** Spanish speakers use te for both functions; mixing te and che is also common in native speech and is recognised, never mocked, but the standard distinction is the production target. Portuguese speakers use te or lhe. English speakers use a preposition (to you). Hindi speakers mark the recipient with ko and use a full noun or a tonic pronoun instead of lle [I]. French speakers place lui, leur before the verb and have no te/che split [I].
 - **Teach and prove:** Choose che or te by verb (dar, dicir against ver, chamar), typed fill-blank. One productive use: che or te chosen and placed correctly.
-- **Sources:** Normas §15.1.2 (dative che, accusative te) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; native variation [V-doc: `docs/curriculum/gl.md` A2 placement note].
+- **Sources:** Normas §15.1.2 (dative che, accusative te) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; learner errors by native language [I]; native variation [V-doc: `docs/curriculum/gl.md` A2 placement note].
 
 ### `proclisis-triggers`
 - **Form:** The unstressed pronoun goes before the verb after: non and other negatives (nunca, ninguén, nada); question and exclamation words; subordinators and relatives (que, se, cando, porque); certain adverbs and quantifiers (xa, aínda, tamén, só, sempre, ben, mal, quizais, todos, alguén); and in wishes.
 - **Use:** The second half of the pronoun system; errors here mark a non-native quickly.
-- **Pitfalls:** Spanish speakers overgeneralise the A1 enclisis and say *non chámome; then, having learnt proclisis, put the pronoun first everywhere. Brazilian Portuguese speakers put it first everywhere. English and Chinese speakers need the list as chunks.
+- **Pitfalls:** Spanish speakers overgeneralise the A1 enclisis and say *non chámome; then, having learnt proclisis, put the pronoun first everywhere. Brazilian Portuguese speakers put it first everywhere. English and Chinese speakers need the list as chunks. Hindi speakers have no clitics and need both positions as chunks [I]. French speakers find proclisis after triggers natural but carry it into plain clauses too [I].
 - **Teach and prove:** Sort items (before or after?), transform (add non, add que), typed fill-blank. One productive use: a correct pronoun position after a trigger, in a sentence not seen before.
 - **Sources:** Examples non o vexo, mal o vexo: Normas §15.1.2 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; trigger list: Álvarez and Xove, *Gramática*, chapter on clitic placement [I].
 
 ### `reflexive-verbs`
 - **Form:** me, te, se, nos, vos, se with the verb: lavarse (lávome), erguerse, deitarse, chamarse, sentarse. The first plural drops -s before nos (lavámonos, vémonos).
 - **Use:** Daily routine, name, many change-of-state verbs.
-- **Pitfalls:** Spanish speakers put se first and say levantarse where erguerse is more Galician [I]; some verbs reflexive in Spanish are not in Galician and vice versa [I]. English speakers omit the reflexive.
+- **Pitfalls:** Spanish speakers put se first and say levantarse where erguerse is more Galician [I]; some verbs reflexive in Spanish are not in Galician and vice versa [I]. English speakers omit the reflexive. French speakers transfer the reflexive well but put the pronoun first [I]. Hindi speakers use apnā or khud and leave out the clitic [I]. Chinese speakers have no reflexive clitic and leave it out [I].
 - **Teach and prove:** Routine timeline, choose-the-form, typed fill-blank. One productive use: a reflexive verb correctly conjugated and placed.
 - **Sources:** Normas §15.1.2 (reflexive se) and §17.2.2 (loss of -s before nos) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; lexical choices [I].
 
 ### `imperative`
-- **Form:** ti: the third singular present (anda, varre, parte); vós: -ade, -ede, -ide (andade, varrede, partide); vostede and vostedes: present subjunctive (ande, anden). Irregular: sé, sede; vai, ide; fai, facede; di, dicide; ven, vinde; pon, poñede; ten, tende. Pronouns attach (dime, dálle, cómeo). Negative commands use the subjunctive with the pronoun before (`present-subjunctive`, B1).
+- **Form:** ti: the third singular present (anda, varre, parte); vós: -ade, -ede, -ide (andade, varrede, partide); vostede and vostedes: present subjunctive (ande, anden). Irregular: sé, sede; vai, ide; fai, facede; di, dicide; ven, vinde; pon, poñede; ten, tende. Pronouns attach (dime, dálle, cómeo). Negative commands use the subjunctive with the pronoun before (`present-subjunctive`, B1). At A2 the vostede and vostedes forms are taught as fixed chunks (póñame, desculpe), before their B1 concept.
 - **Use:** Instructions, recipes, directions, invitations.
 - **Pitfalls:** Spanish speakers use -ad, -ed, -id (Galician -ade, -ede, -ide) and haz, dime, ven; vamos as a command is Galician too. Portuguese speakers use -ai, -ei. Everyone forgets the vós form.
 - **Teach and prove:** Transform (statement to command), choose ti or vós or vostede form, Say-it in a directions scene. One productive use: a correct imperative with an attached pronoun.
@@ -481,10 +487,10 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `comparatives-superlatives`
 - **Form:** máis and menos plus adjective plus ca or que; tan plus adjective plus coma or como; synthetic mellor, peor, maior (also meirande), menor; relative superlative with the article (o máis); absolute -ísimo (altísimo), -bilísimo for -ble.
-- **Use:** Comparing, choosing, describing extremes; ca is the typical comparative word before a noun or pronoun [I].
+- **Use:** Comparing, choosing, describing extremes; ca is the typical comparative word before a noun or pronoun [I]. ca meets the article as có, cá, cós, cás, or written ca o, ca a (Normas §14.1.2.2) [V]; learners meet có and cá at once (see `article-contractions`).
 - **Pitfalls:** Spanish speakers use que only and como for tan comparisons; más without the accent. Portuguese speakers use do que. English speakers use máis bo for mellor.
 - **Teach and prove:** Compare two pictures, choose-the-form, typed fill-blank. One productive use: a correct comparative with máis or menos and ca or que, or a synthetic form.
-- **Sources:** Normas §13 (mellor, peor, maior, meirande, menor; -ísimo) and §20.12 (comparative ca, coma, como, que) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; distribution of ca and que [I].
+- **Sources:** Normas §13 (mellor, peor, maior, meirande, menor; -ísimo) §20.12 (comparative ca, coma, como, que) and §14.1.2.2 (có, cá) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; distribution of ca and que [I].
 
 ### `moito-vs-moi`
 - **Form:** moi (invariable adverb) before adjectives and adverbs; moito (adverb) after verbs; moito, moita, moitos, moitas before nouns.
@@ -517,7 +523,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `relative-que-onde`
 - **Form:** que (invariable relative for people and things), onde (place).
 - **Use:** Combining two clauses; describing people and places. After que the pronoun goes before the verb (`proclisis-triggers`).
-- **Pitfalls:** English speakers omit the relative (Galician never does). Spanish speakers write donde. Learners keep the pronoun after the verb after que.
+- **Pitfalls:** English speakers omit the relative (Galician never does). Spanish speakers write donde. Learners keep the pronoun after the verb after que. Hindi speakers use the correlative pattern (jo … vo) and may add a demonstrative or resumptive pronoun in the main clause [I]. French speakers transfer que well and need only learn that Galician que also covers the French qui [I].
 - **Teach and prove:** Combine two sentences, choose que or onde, typed fill-blank. One productive use: a relative clause with que or onde correctly formed.
 - **Sources:** Normas §15.5 (que as relative) and §20.9 (onde) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
@@ -532,7 +538,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Infinitive plus -ei, -ás, -á, -emos, -edes, -án (andarei, andarás); irregular stems: direi (dicir), farei (facer); others regular on the infinitive (terei, virei, poderei, quererei, saberei).
 - **Use:** More frequent in writing, news and promises than in speech, where ir plus infinitive is the spoken future; also probability in the present (A2 recognition).
 - **Pitfalls:** Spanish speakers use irregular Spanish stems (*tendrei, *podrei, *querrei, *sabrei, *vendrei); in Galician these are regular. Portuguese speakers use -ão, -ei.
-- **Teach and prove:** Recognition in news clips first, then choose-the-form and typed fill-blank. One productive use: a correct future form of a regular-stem verb that is irregular in Spanish.
+- **Teach and prove:** Recognition in news clips first; production only in written tasks (choose-the-form, typed fill-blank) after the recognition items are passed; spoken tasks never require it (map header, policy 4). One productive use: a correct future form of a regular-stem verb that is irregular in Spanish.
 - **Sources:** Normas §17.1 (future) and §17.3 (direi, farei; regular terei, poderei, quererei, saberei, virei) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; spoken frequency [I].
 
 ### `acabar-de-recent-past`
@@ -613,14 +619,14 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** can, cans: Normas §11.4; galiña: §12.4 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; field contents [I].
 
 ### `vowel-opening-in-forms`
-- **Form:** Unwritten changes between related forms: in -er verbs the stressed stem vowel is open in the second and third persons singular and third plural of the present indicative (bebes, comes with open vowels; bebo, como closed); in some nouns and adjectives the feminine or plural has an open vowel against a closed masculine singular (novo, nova; porco, porcos) [I for the nominal pairs].
+- **Form:** Unwritten changes between related forms: in -er verbs the stressed stem vowel is open in the second and third persons singular and third plural of the present indicative (bebes, comes with open vowels; bebo, como closed), and the imperative come is closed against the indicative open come (Normas §17.2.5.1) [V]. Noun and adjective pairs are left out until each is checked in Regueira's *Dicionario de pronuncia*; plural opening as in European Portuguese is not shown for standard Galician [I] (review 2026-12-09; the phonology file agrees).
 - **Use:** Native-like pronunciation; some pairs distinguish meaning (`open-vowel-minimal-pairs`).
 - **Pitfalls:** Spanish speakers keep one mid vowel; Portuguese speakers have similar alternations (a positive transfer) but different details.
 - **Teach and prove:** Listening discrimination and imitation with feedback; never scored. Pronunciation is excluded from level-up.
 - **Sources:** Normas §17.2.5.1 (open/closed alternation in -er verbs, with the verbs that do not alternate) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; Regueira, *Dicionario de pronuncia* [I].
 
 ### `linking-and-contractions-in-speech`
-- **Form:** Final -e of short words drops before a vowel (de América, este amigo heard as one unit); the article after -r or -s is heard as lo, la (vender a casa heard with la); vinte e sete fuses to one open e.
+- **Form:** Final -e of short words drops before a vowel (the Normas examples desde América, este amigo, heard as one unit); the article after -r or -s is heard as lo, la (vender a casa heard with la); vinte e sete fuses to one open e.
 - **Use:** Listening to natural speech; the norm recommends the lo/la pronunciation even when not written.
 - **Pitfalls:** All learners fail to segment the merged forms; Spanish speakers pronounce every vowel separately.
 - **Teach and prove:** Listening (how many words?), dictation from clips, imitation. Pronunciation is excluded from level-up.
@@ -670,7 +676,7 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `polite-requests`
 - **Form:** por favor; podería plus infinitive; gustaríame; quería (imperfect for softening); póñame (imperative with vostede).
-- **Use:** Polite requests to strangers and in service.
+- **Use:** Polite requests to strangers and in service. At A2 podería and gustaríame are taught as fixed chunks, before the conditional (`conditional`, B1).
 - **Pitfalls:** English speakers overuse por favor and translate could you literally. Spanish speakers say me gustaría (gustaríame), podría (podería).
 - **Teach and prove:** Transform direct to polite, scene target. One productive use: a request with podería, gustaríame or quería.
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; conditional of poder: Normas §17.3.15 (podería) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
@@ -722,7 +728,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `if-clauses`
 - **Form:** se plus present indicative plus present, future or imperative (real); se plus imperfect subjunctive plus conditional (unreal present or future). se is also the pronoun; context separates them. The norm lists many other conditional conjunctions (a non ser que, sempre que, con tal de que) [V].
 - **Use:** Real and hypothetical conditions; advice and polite suggestions.
-- **Pitfalls:** Spanish speakers use si (Galician se) and the -ra subjunctive (*se tivera for se tivese). English and French speakers put a conditional or future in the se clause. Portuguese speakers use se plus future subjunctive for real future conditions (Galician uses the present in speech; the future subjunctive is recognition only [I]).
+- **Pitfalls:** Spanish speakers use si (Galician se) and the -ra subjunctive (*se tivera for se tivese). English and French speakers put a conditional or future in the se clause. Hindi speakers (agar … to) may put the future in both clauses [I]. Portuguese speakers use se plus future subjunctive for real future conditions (Galician uses the present in speech; the future subjunctive is recognition only [I]).
 - **Teach and prove:** Match halves, choose the tense pair, typed fill-blank, Say-it (what would you do if...). One productive use: a correct unreal conditional with -se plus conditional.
 - **Sources:** Normas §20.5 (conditional conjunctions, se) and §17.1 (forms) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; tense pairings [I].
 
@@ -730,7 +736,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Third person plural preterite stem plus -ra: andara, andaras, andara, andaramos, andarades, andaran; varrera; partira; fora (ser and ir), tivera, fixera, dixera, estivera, puidera, quixera, soubera, viñera. No written accent on the first plural (andaramos).
 - **Use:** An event before another past event (had done), frequent in writing and narrative, less in speech, where the preterite often replaces it [I]. Reading target at B1.
 - **Pitfalls:** Spanish speakers read it as an imperfect subjunctive and produce it after se and quería que. Portuguese speakers know the form (positive transfer). English speakers expect had plus participle. Diacritic: fora (had been, had gone) against fóra (outside).
-- **Teach and prove:** Reading comprehension with timeline questions; choose-the-meaning items; recognition first, typed production later in narratives. One productive use: a -ra form used for a prior past event in a short narrative.
+- **Teach and prove:** Reading comprehension with timeline questions; choose-the-meaning items; recognition items first; production only in written narrative tasks after them; spoken tasks never require it (map header, policy 4). One productive use: a -ra form used for a prior past event in a short narrative.
 - **Sources:** Normas §17.1 (antepretérito) and §2.7.1 (fora against fóra) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101]; frequency in speech [I].
 
 ### `inflected-infinitive`
@@ -825,7 +831,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** concello, Xunta [V-doc: `docs/curriculum/gl.md` B1 table]; field contents [I].
 
 ### `false-friends`
-- **Form:** Pairs keyed by native language. es: largo (wide; long is longo), rato (mouse; a while is un anaco or un intre [I]), polvo (octopus is polbo; dust is po [I]), almorzo (breakfast). pt-BR: apelido (surname, not nickname), rapariga (girl, neutral in Galician), almorzo (breakfast, not lunch). en: actual (current), asistir (attend), librería (bookshop), constipado (with a cold), embarazada (pregnant). fr: restar (subtract), largo (wide, like large).
+- **Form:** Pairs keyed by native language. es: largo (wide; long is longo), rato (mouse; a while is un anaco or un intre [I]), polvo (octopus is polbo; dust is po [I]), almorzo (breakfast). pt-BR: apelido (surname, not nickname), rapariga (girl, neutral in Galician), almorzo (breakfast, not lunch). en: actual (current), asistir (attend), librería (bookshop), constipado (with a cold), embarazada (pregnant). fr: restar (subtract, not stay). Positive transfer for fr: largo (wide), like French large.
 - **Use:** Avoiding misunderstandings in reading and production.
 - **Pitfalls:** Each native group meets its own list; Spanish speakers have the largest number of near-identical forms.
 - **Teach and prove:** Choose-the-meaning items per native language, translation items. One productive use: the correct Galician word chosen where a false friend was tempting.
@@ -853,11 +859,11 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Normas §2.7.1 (diacritic list: óso/oso, póla/pola, bóla/bola, présa/presa) and §17.2.5.1 (cóme/come) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `gheada-awareness`
-- **Form:** In western and central areas, g (before a, o, u and in gu) is pronounced as a voiceless fricative similar to h or the Spanish j sound, instead of a stop or approximant [I].
+- **Form:** Chiefly in the western half of the Galician-speaking area (S1, pp. 119–120 [V-doc: phonology/gl.md §Varieties, S1 read 2026-12-09]), g (before a, o, u and in gu) is pronounced as a voiceless fricative similar to h or the Spanish j sound, instead of a stop or approximant [I].
 - **Use:** Recognised as a real, respected feature heard on radio and TV; never marked wrong and never produced as a target.
 - **Pitfalls:** Learners may think it is a mistake or a Spanish influence, or confuse it with the j sound in Spanish words. Lesson writers must not frame it as incorrect.
 - **Teach and prove:** Listening to speakers with and without gheada, matching. Recognition only; pronunciation is excluded from level-up.
-- **Sources:** Map policy `docs/curriculum/gl.md` header and §4 [V-doc]; areas and phonetics: Regueira, Galician phonetics descriptions [I].
+- **Sources:** Map policy `docs/curriculum/gl.md` header and §4 [V-doc]; areas and phonetics: Regueira 1996 (S1), pp. 119–120 [V-doc: phonology/gl.md, S1 read 2026-12-09]; the Normas digraph table gives gu as [g] (or [ħ]) [V, 2012 ed. §1].
 
 ### `spoken-fillers`
 - **Form:** pois, ben, a ver, é que, o caso é que, bueno (contact form, recognised), e logo.
@@ -871,7 +877,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Use:** Understanding natural speech; producing a few common ones.
 - **Pitfalls:** Learners translate Spanish or English idioms word for word; Spanish speakers assume the Spanish idiom exists in Galician.
 - **Teach and prove:** Clip-based recognition, choose-the-meaning, then a scene where the idiom fits. One productive use: an attested idiom used appropriately.
-- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; idiom list to be built from the clip pool with [V-att] tags at authoring time [I].
+- **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; idiom list to be built from the clip pool with [V-att] tags at authoring time [I]. Interim (review 2026-12-09): until the pool exists, idioms may be quoted only from one citable source chosen by the owner after its licence is read (candidates [I]: RAG dictionary phraseology entries, Galician Wiktionary, Galician Wikiquote); minimum seed 30 idioms at B1, each tagged [V-att: source, entry]. The concept is pending until that source is chosen (map §6, item 11).
 
 ### `sequencing-a-story`
 - **Form:** primeiro, despois, logo, entón, ao final, de súpeto, mentres; preterite for events, imperfect for background, pluperfect for earlier events.
@@ -895,7 +901,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** Normas §20.6 (causal: como, pois, porque, dado que, xa que) and §20.7 (consecutive: polo tanto, así que, de xeito que, xa que logo) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `complaints-and-problems`
-- **Form:** hai un problema con, non funciona, quería queixarme de, sería posible, desculpe pero; conditional for politeness.
+- **Form:** hai un problema con, non funciona, queixarse de, sería posible, desculpe pero; conditional for politeness.
 - **Use:** Explaining a problem in a shop, hotel or office and asking for a solution politely.
 - **Pitfalls:** English speakers are too indirect or too blunt by Galician norms [I]; Spanish speakers say quejarse (queixarse).
 - **Teach and prove:** Complaint scene target, choose the polite form. One productive use: a problem stated and a solution requested politely.
@@ -923,7 +929,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR shared id [V-doc: `can-do.md` §2]; chunks [I].
 
 ### `checking-understanding`
-- **Form:** como?, perdoa or perdoe, podes repetir, que queres dicir con, é dicir, entendín ben?
+- **Form:** como?, perdoa or perdoe, repetir (as a request), querer dicir, é dicir, entender (checking back with entendín)
 - **Use:** Asking for repetition and clarification, confirming.
 - **Pitfalls:** Spanish speakers say ¿cómo dices?, o sea; learners use ti with strangers.
 - **Teach and prove:** Scene with deliberately unclear input; choose the clarification. One productive use: a clarification request appropriate to the register.
@@ -945,9 +951,9 @@ morphemes, function words and single forms; there are no invented example senten
 
 ### `solidarity-pronoun`
 - **Form:** An extra second person dative che (or lle for vostede) attached to the verb that does not mark a participant but involves the listener emotionally; it combines with other clitics.
-- **Use:** Warm, emphatic everyday speech; recognition at B1, production from C1.
+- **Use:** Warm, emphatic everyday speech; recognition only (map, review 2026-12-09).
 - **Pitfalls:** Learners take it for a real object and mistranslate; Spanish speakers think it is an error. Using che with someone addressed as vostede is a register slip (lle is needed).
-- **Teach and prove:** Recognition in clips (is che an object here?). Recognition only at B1.
+- **Teach and prove:** Recognition in clips (is che an object here?). Recognition only.
 - **Sources:** Álvarez and Xove, *Gramática*, chapter on pronouns (dative of solidarity) [I]; map placement `docs/curriculum/gl.md` B1 note [V-doc].
 
 ## B2
@@ -981,7 +987,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** GLG Gramática, relatives [I]; Normas, relatives [I].
 
 ### `clitic-placement-advanced`
-- **Form:** Default enclisis (pronoun after the verb), proclisis after triggers (negation *non*, many adverbs such as *xa*, *tamén*, *aínda*, *só*, quantifiers, wh-words, subordinators) [I]. In verb groups the pronoun goes on the auxiliary or on the infinitive (*quero velo* / *quéroo ver*) and before the auxiliary when a trigger precedes [I]. With an infinitive after a preposition both positions occur; proclisis is common with the inflected infinitive (*para o faceres*) [I]. Allomorphs: *lo*/*la* after verb forms in *-r* and *-s* (*facelo*), *no*/*na* after forms ending in a diphthong (*deuno*) [I].
+- **Form:** Default enclisis (pronoun after the verb), proclisis after triggers (negation *non*, many adverbs such as *xa*, *tamén*, *aínda*, *só*, quantifiers, wh-words, subordinators) [I]. In verb groups the pronoun goes on the auxiliary or on the infinitive (pronoun on the infinitive or on the auxiliary) and before the auxiliary when a trigger precedes [I]. With an infinitive after a preposition both positions occur; proclisis is common with the inflected infinitive (proclisis with an inflected infinitive after *para*) [I]. Allomorphs: *lo*/*la* after verb forms in *-r* and *-s* (*facelo*), *no*/*na* after forms ending in a diphthong (*deuno*) [I].
 - **Use:** Placement is grammatical, not stylistic, in plain clauses; in longer groups the choice of host is free, with written texts preferring the pronoun on the auxiliary [I]. Fronted focus elements trigger proclisis [I].
 - **Pitfalls:** Spanish and French speakers put the pronoun before the conjugated verb in every plain clause (Spanish-style proclisis), the commonest error at all levels [I]. Brazilian Portuguese speakers do the same (Brazilian proclisis) [I]. Splitting the pronoun from the group or placing it after a gerund-auxiliary group wrongly is common for English, Chinese and Hindi speakers, who have no clitic model [I]. Learners forget the *-r* loss with *lo* (*facer* + *o* → *facelo*) [I].
 - **Teach and prove:** Choose the pronoun position in sentences with and without triggers; typed fill-blank of verb + pronoun with allomorphs; transform a positive group into a negative one (pronoun moves). One productive use = a verb group with the pronoun correctly placed and spelled, typed or said, in a context that needs a placement decision.
@@ -1018,7 +1024,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `clefts-and-dislocation`
 - **Form:** Clefts with *ser* + focus + relative: *quen* for people, *o que* / *a que* for things, *onde*, *cando*, *como* matching the focus [I]. *ser* agrees in tense with the main verb in careful style [I]. Dislocation: a fronted or postposed topic resumed by a clitic (object topic + *o*/*a*/*lle*) [I].
 - **Use:** Focus on one element (contrast, correction) and topic marking, both frequent in speech and in TV news [I]. The resumptive clitic makes the fronted object grammatical [I].
-- **Pitfalls:** Spanish and French speakers use *que* for every cleft type (*é aquí que*), which Galician norm treats as non-standard [I]. English speakers omit the resumptive pronoun after a fronted object [I]. Chinese speakers (topic-prominent) front topics easily but forget the clitic; Hindi speakers use focus particles (*hī*) and need the cleft frame [I].
+- **Pitfalls:** French speakers use *que* for every cleft type (*é aquí que*, from *c'est ici que*), which Galician norm treats as non-standard [I]; Spanish speakers mostly transfer the matching frame (*es aquí donde*), with at most a colloquial tendency to *que* [I]. English speakers omit the resumptive pronoun after a fronted object [I]. Chinese speakers (topic-prominent) front topics easily but forget the clitic; Hindi speakers use focus particles (*hī*) and need the cleft frame [I].
 - **Teach and prove:** Choose the correct relative for the focused element; transform a neutral clause into a cleft; spot the missing resumptive pronoun. One productive use = a cleft with matching relative or a dislocation with a correct resumptive clitic.
 - **Sources:** GLG Gramática, focus and topic structures [I]; map B2 table [V-doc map].
 
@@ -1058,11 +1064,11 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** docs/content-sources/by-language/romance.md §6.1 [V-doc]; brief §3.4 [V-doc]; RAG dictionary [I].
 
 ### `word-building`
-- **Form:** Suffixes *-iño*/*-iña* (diminutive, affective), *-ón*/*-ona* (augmentative), *-eiro*/*-eira* (agent, container, tree), *-ción*, *-mento*, *-dade*, *-ble* (with *-bel* allowed in the 2003 norms) [I]; prefixes *des-*, *re-*, *in-*/*im-*, *pre-*, *anti-* [I].
+- **Form:** Suffixes *-iño*/*-iña* (diminutive, affective), *-ón*/*-ona* (augmentative), *-eiro*/*-eira* (agent, container, tree), *-ción*, *-mento*, *-dade*, *-ble* (with *-bel* allowed: Normas §9.7) [V], *-aría* for the -ería suffix (Normas §9.20) [V]; prefixes *des-*, *re-*, *in-*/*im-*, *pre-*, *anti-* [I].
 - **Use:** Recognising unknown words and building transparent ones; *-iño* is very frequent and affective in speech [I].
 - **Pitfalls:** Spanish speakers use *-ito* and *-ero*; Galician *-iño*, *-eiro* [I]. Portuguese speakers use *-inho* (spelling *ñ* vs *nh*) [I]. English speakers miss the affective (not only small) meaning of *-iño* [I].
 - **Teach and prove:** Build the derived word from a base (typed); choose the meaning of an affix. One productive use = a correctly formed derived word in context.
-- **Sources:** GLG Gramática, word formation [I]; Normas 2003 (*-bel*) [I, to verify].
+- **Sources:** GLG Gramática, word formation [I]; Normas §9.7 (*-bel*), §9.20 (*-aría*) [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `fast-speech-reductions`
 - **Form:** Reduced *para* to *pra* and *para o* to *pro* in casual speech, vowel fusion at word boundaries, dropped final vowels, and shortened *está* in very casual speech [I]. Written contractions (*do*, *no*, *polo*, *co*, *cho*) are the base already taught [V-doc map A1–B1].
@@ -1096,7 +1102,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Invitations and build-ons as short labels: *e ti?*, *que opinas?*, *que pensades?* (plural *vós*), *como dicías*, *seguindo con iso* [I].
 - **Use:** Mediation in group talk; plural address to a group uses *vós* forms [I].
 - **Pitfalls:** Spanish and Latin-American-trained speakers use *ustedes* forms; everyday plural is *vós* [V-doc map §5 es]. English speakers ask too directly; Hindi speakers may over-formalise [I].
-- **Teach and prove:** Scene target: invite two characters to speak; choose the invitation for the context. One productive use = an appropriate invitation or build-on in a scene.
+- **Teach and prove:** Scene target: invite two characters to speak; choose-the-move item (which invitation fits). One productive use = a reply that contains at least one marker from the Form list, uses the *vós* plural for a group (or *vostede* where the scene requires it), and meets the LLM-rubric criterion "invites a named participant or builds on what they said".
 - **Sources:** CEFR shared id [V-doc can-do.md]; map §5 [V-doc map].
 
 ### `hedging-and-nuance`
@@ -1117,7 +1123,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** *non estou de acordo*, *en parte*, *si, pero*, *con todo*, *entendo*, with conditional softening (*diría*) and *mais* (but, formal) [I].
 - **Use:** Disagreeing without offence; Galician conversational style values indirectness (see `irony-and-understatement`) [I].
 - **Pitfalls:** *mais* (but) vs *máis* (more) is a diacritic pair [I]. Spanish speakers say *estar de acuerdo*; Galician *estar de acordo* [I]. English speakers are too blunt with a bare *non* [I].
-- **Teach and prove:** Scene target: disagree with a character's opinion; choose the softest acceptable reply. One productive use = a disagreement move judged polite and correct.
+- **Teach and prove:** Scene target: disagree with a character's opinion; choose the softest acceptable reply. One productive use = a reply that contains a Form marker of partial agreement or softening (*en parte*, *si, pero*, conditional), the scene's address form, and meets the LLM-rubric criterion "states the disagreement and a reason without a bare *non*".
 - **Sources:** CEFR shared id [V-doc can-do.md]; Normas, diacritic accents [I].
 
 ### `reformulating`
@@ -1128,7 +1134,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR shared id [V-doc can-do.md]; map B2 [V-doc map].
 
 ### `relaying-detailed-arguments`
-- **Form:** Reporting verbs *afirmar*, *sinalar*, *defender*, *argumentar*, *engadir*, *concluír*, with indirect speech tense shifts and *segundo* [I].
+- **Form:** Reporting verbs *afirmar*, *negar*, *sinalar*, *defender*, *argumentar*, *engadir*, *concluír*, *suxerir*, *recoñecer*, *asegurar*, *explicar*, with indirect speech tense shifts and *segundo* [I]; backshift of a reported preterite to the simple pluperfect (-ra form, `pluperfect-simple`) or to ter or haber plus participle [I]. This entry carries the B2 part of reported speech (coverage row g-reported-speech-full).
 - **Use:** Mediation: passing on the arguments of a complex text or clip in Galician [I].
 - **Pitfalls:** Tense backshift and *que* + subjunctive after reported requests; Spanish speakers use *según* spelling; English speakers repeat *dixo* only [I].
 - **Teach and prove:** Summarise a short text's arguments (typed); choose the reporting verb. One productive use = a relayed argument with a correct reporting verb and tense.
@@ -1149,7 +1155,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** CEFR shared id [V-doc can-do.md]; RAG dictionary [I].
 
 ### `professional-writing-register`
-- **Form:** Openings *Estimado/a*, *Prezado/a*; closings *Un cordial saúdo*, *Atentamente*; *Asunto*, *achegar* (attach, enclose), *en relación con*, *quedo á súa disposición*; *vostede*/*vostedes* forms [I].
+- **Form:** Openings *Estimado/a*, *Prezado/a*; closings *Un cordial saúdo*, *Atentamente*; *Asunto*, *achegar* (attach, enclose), *en relación con*, *disposición* (offering availability); *vostede*/*vostedes* forms [I].
 - **Use:** Work emails, reports and applications in Galician [I].
 - **Pitfalls:** Spanish speakers write *adjunto* and *saludo*; Galician *achego*/*adxunto*, *saúdo* [I]. English speakers use first names too early [I]. Hindi speakers over-formalise [I].
 - **Teach and prove:** Choose the opening and closing for a recipient; write a short work email. One productive use = a correctly framed professional message.
@@ -1197,7 +1203,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Use:** Recognising proverbs in conversation, media and literature, and using a few naturally [I].
 - **Pitfalls:** Spanish speakers assume a shared proverb has the Spanish form and wording [I]. English, Chinese and Hindi speakers translate word by word and miss the figurative meaning [I]. Brazilian Portuguese speakers recognise many cognate proverbs, a positive transfer [I].
 - **Teach and prove:** Match a cited proverb to its meaning; choose the situation it fits. Recognition first; one productive use = a cited proverb used in a fitting context.
-- **Sources:** Map C1 [V-doc map]; romance.md §6 on the oral tradition [V-doc]; a proverb collection to be named and cited before content uses one [I].
+- **Sources:** Map C1 [V-doc map]; romance.md §6 on the oral tradition [V-doc]; a proverb collection to be named and cited before content uses one [I]; interim source and licence as in `idioms` (owner decision, map §6 item 11), minimum seed 30 proverbs at C1.
 
 ### `synonym-precision`
 - **Form:** Near-synonym sets with register or meaning differences: *ollar* / *mirar* / *ver*; *acadar* / *conseguir* / *lograr*; *rapaz* / *neno*; *abondo* / *moito*; *xeito* / *maneira* / *modo* [I].
@@ -1207,9 +1213,9 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** RAG dictionary [I].
 
 ### `portuguese-continuum`
-- **Form:** Shared medieval Galician-Portuguese origin [I]. Spelling correspondences: Galician *ñ* / Portuguese *nh*, *ll* / *lh*, *z* or *c* / *ç*, *-ción* / *-ção*, *non* / *não* [I]. Words that differ: *grazas* / *obrigado*, *rapaza* / *rapariga* [I].
+- **Form:** Shared medieval Galician-Portuguese origin [I]. Spelling correspondences: Galician *ñ* / Portuguese *nh*, *ll* / *lh*, *z* or *c* / *ç*, *-ción* / *-ção*, *non* / *não* [I]. Words that differ: *grazas* / *obrigado* [I]. *rapariga* is shared: neutral (girl) in Galician and in Portugal [I].
 - **Use:** Reading Portuguese texts and understanding the shared history; presented neutrally [V-doc brief §6].
-- **Pitfalls:** Brazilian Portuguese speakers write Portuguese spellings, which the grader marks as spelling slips with the RAG form shown [V-doc brief §1]. *rapariga* is a neutral word for girl in Portugal but vulgar in Brazil [I]. Spanish speakers overestimate how much Portuguese they understand [I]. English, French, Chinese and Hindi speakers benefit from the correspondence table as a reading key [I].
+- **Pitfalls:** Brazilian Portuguese speakers write Portuguese spellings, which the grader marks as spelling slips with the RAG form shown [V-doc brief §1]. *rapariga* is a neutral word for girl in Galician and Portugal but vulgar in Brazil [I], so Brazilian speakers avoid it. Spanish speakers overestimate how much Portuguese they understand [I]. English, French, Chinese and Hindi speakers benefit from the correspondence table as a reading key [I].
 - **Teach and prove:** Read a short cited Portuguese text and answer in Galician; match spellings across the two norms. One productive use = a correct Galician equivalent produced for a Portuguese form.
 - **Sources:** Map C1 [V-doc map]; brief §1 and §6 [V-doc].
 
@@ -1223,15 +1229,15 @@ morphemes, function words and single forms; there are no invented example senten
 ### `debate-and-persuasion`
 - **Form:** Rebuttal and persuasion markers: *pola contra*, *en realidade*, *con todo*, *de feito*, *non obstante*, rhetorical questions, the conditional for concessions [I].
 - **Use:** Persuading and rebutting in a debate or opinion piece [I].
-- **Pitfalls:** Spanish speakers use *por el contrario* and *de hecho*; Galician *pola contra*, *de feito* [I]. Portuguese speakers write *de fato* [I]. English speakers rebut too directly for a Galician panel [I].
-- **Teach and prove:** Scene target: rebut a character's claim; choose the strongest rebuttal. One productive use = a correct rebuttal move with a Galician marker.
+- **Pitfalls:** Spanish speakers use *por el contrario* and *de hecho*; Galician *pola contra*, *de feito* [I]. Portuguese speakers write *de fato* [I]. English speakers rebut too directly for a Galician panel [I]. Pragmatic: Chinese and Hindi speakers may soften a rebuttal until it reads as agreement; French speakers may rebut with a rhetorical question the panel reads as sarcasm [I].
+- **Teach and prove:** Scene target: rebut a character's claim; choose the strongest rebuttal. One productive use = a reply that contains a Galician rebuttal marker from the Form list (not its Spanish form), and meets the LLM-rubric criterion "names the opposing claim and gives one reason against it".
 - **Sources:** CEFR shared id [V-doc can-do.md].
 
 ### `explaining-cultural-references`
 - **Form:** Reference labels: *morriña*, *retranca*, *Camiño de Santiago*, *queimada*, *magosto*, *Entroido*, *San Xoán*, *Día das Letras Galegas* (17 May) [V-doc romance.md §6.1 for the date; I otherwise].
 - **Use:** Explaining Galician references and customs to outsiders (mediation) [I].
 - **Pitfalls:** Over-romanticising or leaning on stereotypes (rain, never answering straight), which the brief tells Okiri to avoid [V-doc brief §6]. Spanish speakers assume Galician customs equal Spanish ones [I].
-- **Teach and prove:** Mediation task: explain a custom in Galician to an outsider character. One productive use = an accurate, respectful explanation.
+- **Teach and prove:** Mediation task: explain a custom in Galician to an outsider character; choose-the-explanation item. One productive use = a typed or spoken explanation that names the reference from the Form list, gives at least one factual element taken from the cited source, and meets the LLM-rubric criterion "no stereotype from the brief's avoid list".
 - **Sources:** Brief §6 [V-doc]; romance.md §6.1 [V-doc].
 
 ### `idiomatic-fluency`
@@ -1239,7 +1245,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Use:** Natural colloquial speech and informal writing [I].
 - **Pitfalls:** Spanish speakers substitute Spanish idioms in Galician spelling [I]. Learners overuse idioms in formal text [I]. Portuguese speakers know *às escondidas* and miss *ás agachadas* [I].
 - **Teach and prove:** Match idiom to meaning; Say-it in a scene. One productive use = an idiom used naturally in a fitting context.
-- **Sources:** RAG dictionary [I].
+- **Sources:** RAG dictionary [I]; every idiom checked in the interim source named in `idioms` before items use it (owner decision, map §6 item 11).
 
 ### `irony-and-understatement`
 - **Form:** *retranca*: ironic, ambiguous, non-committal humour [V-doc map C1]. Markers: answering a question with a question, *depende*, understatement, deadpan intonation [I].
@@ -1252,7 +1258,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** *volvendo ao tema*, *en resumo*, *imos ao seguinte*, open questions to the group with *vós* forms (*que pensades?*) [I].
 - **Use:** Guiding a group with open questions and summaries [I].
 - **Pitfalls:** Spanish speakers use *ustedes* forms where everyday plural address is *vós* [V-doc map §5]. English speakers interrupt too directly [I].
-- **Teach and prove:** Scene target: steer a group back to the topic and sum up. One productive use = a correct steering move.
+- **Teach and prove:** Scene target: steer a group back to the topic and sum up; choose-the-move item. One productive use = a reply that contains a Form marker (*volvendo ao tema*, *en resumo*), uses the address form the scene requires, and meets the LLM-rubric criterion "returns to the stated topic or restates the points so far".
 - **Sources:** CEFR shared id [V-doc can-do.md]; map §5 [V-doc map].
 
 ### `storytelling-and-anecdote`
@@ -1265,7 +1271,7 @@ morphemes, function words and single forms; there are no invented example senten
 ### `synthesis-of-sources`
 - **Form:** *segundo*, *de acordo con*, *mentres que*, *por unha banda… por outra*, reporting verbs [I].
 - **Use:** Combining several sources into one account [I].
-- **Pitfalls:** Spanish speakers write *según*; Galician *segundo* [I]. English speakers chain quotations without synthesis [I].
+- **Pitfalls:** Spanish speakers write *según*; Galician *segundo* [I]. English speakers chain quotations without synthesis [I]. Pragmatic: Chinese speakers may leave sources implicit through zero anaphora, and Hindi speakers may place the overall claim last; Galician academic synthesis states the overall point early and attributes each claim [I].
 - **Teach and prove:** Write a synthesis of two short cited texts. One productive use = a synthesis attributing both sources correctly.
 - **Sources:** CEFR shared id [V-doc can-do.md].
 
@@ -1366,15 +1372,15 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Spellings before the 1982 norms, as in Rosalía de Castro's *Cantares gallegos* (the title shows the older *ll* spelling, modern *galegos*) [V-doc romance.md §6.1]; apostrophes in contracted forms and Spanish-based spelling habits in nineteenth-century texts [I].
 - **Use:** Reading the Rexurdimento and early twentieth-century texts in original editions [I].
 - **Pitfalls:** Learners copy old spellings into graded writing; Spanish speakers find them easy to read and so do not notice the difference from the norm [I].
-- **Teach and prove:** Read a cited older passage and map forms to modern spelling (choose). Recognition only.
+- **Teach and prove:** Read a cited older passage and map forms to modern spelling (choose). Recognition only (register category since the review of 2026-12-09; not counted for level-up until FE-21).
 - **Sources:** romance.md §6.1 [V-doc]; history of the norms [I].
 
 ### `letters-and-diacritics-history`
-- **Form:** The RAG/ILG norms of 1982, revised in 1995 and 2003 [V-doc map header, itself V secondary]. Changes associated with 2003: *ao* as the contraction of *a* + *o*, *Galiza* accepted beside *Galicia*, *-bel* allowed beside *-ble*, *-aría* for names of shops [I, to verify against the Normas].
+- **Form:** The RAG/ILG norms of 1982, revised in 1995 and 2003 [V-doc map header, itself V secondary]. Double forms in the current norms: *-ble* or *-bel* (*amable* or *amábel*; plural *-bles* or *-beis*) (Normas §9.7) [V]; *-aría* preferred for the -ería suffix generally (*enxeñaría*, *cervexaría*, *panadaría*, *libraría*) (Normas §9.20) [V]; *Galiza* a legitimate Galician form beside *Galicia*, the official name (Normas §9.1) [V]; *ao* or *ó* as the contraction of *a* + *o* (Normas §14.1.2.1) [V]. Which of these were new in 2003 is [V, secondary: Cadernos de Lingua summary, map §7].
 - **Use:** Understanding why texts from different years spell differently and which forms are current [I].
-- **Pitfalls:** Learners mix forms from different norm versions; Spanish speakers favour *-ble* and *-ería*, Portuguese speakers *-vel* [I]. Not counted for level-up (pronunciation category) [V-doc map §1].
+- **Pitfalls:** Learners mix forms from different norm versions; Spanish speakers favour *-ble* and *-ería*, Portuguese speakers *-vel* [I]. Recognition only: not counted for level-up until the owner's FE-21 exemption (register category since the review of 2026-12-09) [V-doc map §1].
 - **Teach and prove:** Choose the current form; date a cited text by its spelling. Recognition first; typed spelling of current forms is checked elsewhere.
-- **Sources:** Map header and §7 [V-doc map]; Normas (2003) [I].
+- **Sources:** Map header and §7 [V-doc map]; Normas §9.1, §9.7, §9.20, §14.1.2.1 [V, read 2026-12-09, https://publicacions.academia.gal/index.php/rag/catalog/download/216/212/101].
 
 ### `allusion-and-wordplay`
 - **Form:** Allusions to Rosalía de Castro, Castelao, Eduardo Pondal (author of the anthem's words) [V-doc romance.md §6.1], the *Nunca Máis* movement after the 2002 *Prestige* oil spill [I], folk songs and proverbs.
@@ -1384,16 +1390,16 @@ morphemes, function words and single forms; there are no invented example senten
 - **Sources:** romance.md §6.1 [V-doc]; [I] for *Nunca Máis*.
 
 ### `building-consensus`
-- **Form:** *punto en común*, *chegar a un acordo*, *consenso*, *estamos de acordo en que*, summaries with *entón* and conditional proposals [I].
+- **Form:** *punto en común*, *chegar a un acordo*, *consenso*, *acordo* (*estar de acordo*), summaries with *entón* and conditional proposals [I].
 - **Use:** Guiding a complex discussion towards agreement [I].
-- **Pitfalls:** Spanish speakers write *acuerdo*; Galician *acordo* [I]. English speakers push for a decision too directly; Hindi and Chinese speakers may avoid stating disagreement openly [I].
-- **Teach and prove:** Scene target: bring two positions to agreement. One productive use = a consensus move judged correct and appropriate.
+- **Pitfalls:** Spanish speakers write *acuerdo*; Galician *acordo* [I]. English speakers push for a decision too directly; Hindi and Chinese speakers may avoid stating disagreement openly [I]. Pragmatic: French and Brazilian Portuguese speakers may state the compromise as their own position rather than as a summary of both sides [I].
+- **Teach and prove:** Scene target: bring two positions to agreement; choose-the-move item. One productive use = a reply that contains a Form marker, uses the scene's address form, and meets the LLM-rubric criterion "restates both positions and proposes a compromise".
 - **Sources:** CEFR shared id [V-doc can-do.md].
 
 ### `explaining-how-a-text-works`
 - **Form:** Analytical labels: *ton*, *rexistro*, *ironía*, *nesgo* (bias), *punto de vista*, *intención* [I].
 - **Use:** Explaining slant, register and irony in a text (mediation) [I].
-- **Pitfalls:** Learners summarise instead of analysing (all groups) [I]. Spanish speakers write *sesgo* for *nesgo* [I].
+- **Pitfalls:** Learners summarise instead of analysing (all groups) [I]. Spanish speakers write *sesgo* for *nesgo* [I]. Pragmatic: Hindi and Chinese speakers may avoid naming a text's bias directly, and French speakers may analyse style at the cost of slant [I].
 - **Teach and prove:** Analyse a cited text (typed answer); choose the best description of its slant. One productive use = a correct analytical point in Galician.
 - **Sources:** CEFR shared id [V-doc can-do.md].
 
@@ -1407,15 +1413,15 @@ morphemes, function words and single forms; there are no invented example senten
 ### `genre-conventions`
 - **Form:** Genre labels and structures: *informe*, *recensión*, *discurso*, *ensaio*, *artigo de opinión*, *carta ao director* [I].
 - **Use:** Writing and recognising the conventions of reports, reviews, speeches and essays [I].
-- **Pitfalls:** Transferring native-language conventions (all groups); Spanish speakers write *reseña* for *recensión* [I].
+- **Pitfalls:** Transferring native-language conventions (all groups); Spanish speakers write *reseña* for *recensión* [I]. Pragmatic: Hindi and Chinese speakers may open with long contextual framing where a Galician *informe* states its purpose first; English speakers write reviews more personally than a Galician *recensión* [I].
 - **Teach and prove:** Write a short text in a named genre; choose the conventional opening. One productive use = a text that follows the genre's structure.
 - **Sources:** CEFR shared id [V-doc can-do.md].
 
 ### `managing-online-friction`
-- **Form:** *desculpa*, *perdoa*, *mal entendido*, *non era a miña intención*, *tes razón* [I].
+- **Form:** *desculpa*, *perdoa*, *mal entendido*, *intención*, *razón* (*ter razón*) [I].
 - **Use:** Handling misunderstandings and emotional reactions online [I].
-- **Pitfalls:** Escalating with bare imperatives; English speakers' sarcasm misread [I]. Spanish speakers write *perdona* [I].
-- **Teach and prove:** Scene target: de-escalate a comment thread. One productive use = a de-escalating reply judged appropriate.
+- **Pitfalls:** Escalating with bare imperatives; English speakers' sarcasm misread [I]. Spanish speakers write *perdona* [I]. Pragmatic: English and Chinese speakers may use indirectness that reads as cold in Galician threads; Brazilian Portuguese speakers may use warmth markers (diminutives, emoji) where the thread is formal [I].
+- **Teach and prove:** Scene target: de-escalate a comment thread; choose-the-move item. One productive use = a reply that contains an apology or acknowledgement marker from the Form list, no bare imperative, the register of the thread (ti or vostede), and meets the LLM-rubric criterion "acknowledges the other person's point and lowers the tone".
 - **Sources:** CEFR shared id [V-doc can-do.md].
 
 ### `self-repair-and-restructuring`
@@ -1429,7 +1435,7 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Labels: *neofalantes* (new speakers), gheada, seseo, *castrapo* (a mixed variety term), Spanish-origin forms [I].
 - **Use:** Discussing what variation signals in Galicia, with respect [V-doc brief §6].
 - **Pitfalls:** Judging or mocking speakers, which Okiri never does [V-doc brief §6]. Spanish speakers may bring Spanish stereotypes of Galician speech [I].
-- **Teach and prove:** Discussion or mediation task about a cited source. One productive use = a balanced, respectful explanation.
+- **Teach and prove:** Discussion or mediation task about a cited source; choose-the-description item. One productive use = a reply that uses at least one Form label correctly, attributes the view to the source, and meets the LLM-rubric criterion "describes the variety without judging its speakers".
 - **Sources:** Brief §6 [V-doc].
 
 ### `institutional-and-diplomatic-register`
@@ -1443,5 +1449,5 @@ morphemes, function words and single forms; there are no invented example senten
 - **Form:** Diaspora references: Buenos Aires, Montevideo, Havana, Switzerland [I]; *morriña* [V-doc brief §6].
 - **Use:** Mediating between Galician-speaking and other communities, including the diaspora [I].
 - **Pitfalls:** Clichés about emigration and *morriña*, which the brief says to treat with warmth, not cliché [V-doc brief §6]. Spanish speakers in Argentina may know the use of *gallego* for any Spaniard [I].
-- **Teach and prove:** Mediation task between two characters. One productive use = an accurate, respectful mediation.
+- **Teach and prove:** Mediation task between two characters; choose-the-move item. One productive use = a reply that relays each side's point in the other's terms, uses the address form the scene requires, and meets the LLM-rubric criterion "accurate to both sides, no cliché about emigration or *morriña*".
 - **Sources:** Brief §6 [V-doc].

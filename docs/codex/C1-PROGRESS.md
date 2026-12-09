@@ -18,7 +18,7 @@
 - [x] ro — measured 13,642 lemmas and 27,958 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ro/BUILD-REPORT.md)
 - [x] en — measured 12,630 lemmas and 16,919 form–lemma rows. [Report](../../backend/tools/lexicon/languages/en/BUILD-REPORT.md)
 - [x] nb — measured 15,736 lemmas and 24,424 form–lemma rows. [Report](../../backend/tools/lexicon/languages/nb/BUILD-REPORT.md)
-- [ ] da source, grant, mapping, measurement.
+- [x] da — measured 10,072 lemmas and 14,616 form–lemma rows. [Report](../../backend/tools/lexicon/languages/da/BUILD-REPORT.md)
 - [ ] fi source, grant, mapping, measurement.
 - [ ] af source, grant, mapping, measurement.
 - [ ] hu source, grant, mapping, measurement.
@@ -57,7 +57,7 @@ Track the supplied roster by unique code (43 non-French plus French). Rank input
 
 ## Next step
 
-Publish checked report for da.
+Publish checked report for fi.
 
 ## Commits
 

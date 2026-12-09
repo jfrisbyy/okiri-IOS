@@ -59,12 +59,54 @@ try {
     }
   }
   await classrooms.waitFor({ timeout: 15000 });
-  await classrooms.selectOption(required("LIVE_BROWSER_CLASS_ID"));
+  const classID = required("LIVE_BROWSER_CLASS_ID");
+  await classrooms.selectOption(classID);
   const prompt = "Synthetic room poll";
-  await host.getByLabel("Prompt", { exact: true }).first().fill(prompt);
-  await host.getByLabel("Option 1", { exact: true }).first().fill("Blue");
-  await host.getByLabel("Option 2", { exact: true }).first().fill("Green");
+  const studentTokens = [process.env.LIVE_BROWSER_STUDENT_TOKEN_A, process.env.LIVE_BROWSER_STUDENT_TOKEN_B];
+  const full = studentTokens.every(Boolean);
+  const drafts = (kind) => host.locator(`.draft[data-kind="${kind}"]`);
+  const button = (name) => host.getByRole("button", { name, exact: true });
+  const poll = { kind: "poll", prompt };
+  const questions = [1, 2].map((index) => ({ kind: "quiz", prompt: `Synthetic quiz ${index}` }));
+  const exit = [1, 2, 3].map((index) => ({ kind: "exit", prompt: `Synthetic exit ${index}` }));
+  const card = { kind: "card" };
+  const steps = full ? [card, poll, ...questions, ...exit] : [poll];
+  if (full) {
+    await drafts("poll").getByRole("button", { name: "Remove step" }).click();
+    await button("Add shared card").click();
+    await drafts("card").getByLabel("Approved source ID").fill(required("LIVE_BROWSER_SOURCE_ID"));
+    await drafts("card").getByLabel("Source revision").fill(required("LIVE_BROWSER_SOURCE_REVISION"));
+    await button("Add poll").click();
+  }
+  for (const step of steps) {
+    if (step.kind === "card") continue;
+    if (step.kind === "quiz") await button("Add quiz question").click();
+    if (step.kind === "exit") await button("Add exit question").click();
+    const editor = drafts(step.kind).last();
+    await editor.getByLabel("Prompt", { exact: true }).fill(step.prompt);
+    await editor.getByLabel("Option 1", { exact: true }).fill("Blue");
+    await editor.getByLabel("Option 2", { exact: true }).fill("Green");
+    if (step.kind !== "poll") await editor.getByLabel("Teacher approved").check();
+  }
+  const started = host.waitForResponse((response) =>
+    response.url().endsWith("/teacher/live/api") && response.request().postDataJSON()?.operation === "start"
+  );
   await host.getByRole("button", { name: "Start live class", exact: true }).click();
+  const startResponse = await started;
+  assert.equal(startResponse.status(), 200, "Teacher starts the authored plan");
+  const { sessionID } = await startResponse.json();
+  async function learner(token, operation, fields = {}) {
+    const response = await context.request.post(required("LIVE_API_URL"), {
+      headers: { authorization: `Bearer ${token}`, apikey: required("LIVE_SUPABASE_PUBLIC_KEY") },
+      data: { operation, classID, sessionID, ...fields },
+    });
+    assert.equal(response.status(), 200, `Signed-in learner ${operation}`);
+    const result = await response.json();
+    assert.equal(result.role, "student");
+    assert.equal(result.sessionID, sessionID);
+    return result;
+  }
+  if (full) assert.equal((await learner(studentTokens[0], "snapshot")).phase, "lobby");
   await host.getByRole("button", { name: "Pair projector", exact: true }).click();
 
   const [display] = await Promise.all([
@@ -76,28 +118,68 @@ try {
   assert.equal(displayURL.search, "");
   assert.equal(displayURL.hash, "");
   assert.equal(await display.evaluate(() => window.opener === null), true);
-  const observed = display.locator("#display-prompt").filter({ hasText: prompt });
-  await host.getByRole("button", { name: "Open step", exact: true }).click();
-  await observed.waitFor({ timeout: 15000 });
   for (const label of ["End session", "Open step", "Pair projector", "Correct option"]) {
     assert.equal(await display.getByRole("button", { name: label, exact: true }).count(), 0);
   }
   assert.equal(await display.getByText(required("LIVE_BROWSER_EMAIL"), { exact: false }).count(), 0);
-  if (process.env.LIVE_BROWSER_CAPTURE_DIR) {
-    await mkdir(process.env.LIVE_BROWSER_CAPTURE_DIR, { recursive: true });
-    await display.screenshot({ path: `${process.env.LIVE_BROWSER_CAPTURE_DIR}/projector-poll.png` });
+  const captureDir = process.env.LIVE_BROWSER_CAPTURE_DIR;
+  if (captureDir) await mkdir(captureDir, { recursive: true });
+  const displayPrompt = display.locator("#display-prompt");
+  for (const [index, step] of steps.entries()) {
+    await button("Open step").click();
+    await button("Close step").waitFor();
+    let active;
+    if (full) {
+      active = await learner(studentTokens[0], "snapshot");
+      const late = await learner(studentTokens[1], "snapshot");
+      assert.equal(active.phase, "open");
+      assert.equal(late.step?.id, active.step?.id);
+      assert.equal(active.step?.kind, step.kind);
+      assert.equal(active.result, undefined);
+      assert.equal(active.step?.correctOptionID, undefined);
+      if (step.kind === "card") assert(active.step.caption, "The approved shared card has captions");
+    }
+    const text = step.prompt ?? active.step.prompt;
+    await displayPrompt.filter({ hasText: text }).waitFor({ timeout: 15000 });
+    assert.equal(await display.getByText("Correct answer", { exact: false }).count(), 0);
+    if (step.kind === "card") await display.getByText(active.step.caption, { exact: true }).waitFor();
+    if (captureDir) {
+      const name = `${String(index + 1).padStart(2, "0")}-${step.kind}`;
+      await display.screenshot({ path: `${captureDir}/projector-${name}.png` });
+      await host.screenshot({ path: `${captureDir}/staff-${name}.png`, mask: [host.locator("#display-code")] });
+    }
+    if (full && step.kind !== "card") {
+      for (const token of studentTokens) {
+        const ballot = await learner(token, "submit", { stepID: active.step.id, optionID: "option-1" });
+        assert.equal(ballot.submission?.status, "accepted");
+      }
+    }
+    await button("Close step").click();
+    if (step.kind !== "card") {
+      const reveal = button("Reveal results");
+      await reveal.waitFor();
+      // Receive through the authoritative close plus the 1.5-second grace window.
+      await new Promise((resolve) => setTimeout(resolve, 1600));
+      await reveal.click();
+      if (full) {
+        await display.getByText("2 responses", { exact: false }).waitFor({ timeout: 15000 });
+        const revealed = await learner(studentTokens[0], "snapshot");
+        assert.equal(revealed.phase, "revealed");
+        assert.equal(revealed.result.counts["option-1"], 2);
+      }
+    }
+    if (index + 1 < steps.length) await button("Next step").click();
   }
 
-  await host.getByRole("button", { name: "Close step", exact: true }).click();
-  const reveal = host.getByRole("button", { name: "Reveal results", exact: true });
-  await reveal.waitFor();
-  // Receive through the authoritative close plus the 1.5-second grace window.
-  await new Promise((resolve) => setTimeout(resolve, 1600));
-  await reveal.click();
   host.once("dialog", (dialog) => dialog.accept());
   await host.getByRole("button", { name: "End session", exact: true }).click();
-  await observed.waitFor({ state: "hidden", timeout: 15000 });
-  console.log("Chromium: staff password and TOTP, class selection, paired display, poll and end passed.");
+  await displayPrompt.filter({ hasText: steps.at(-1).prompt }).waitFor({ state: "hidden", timeout: 15000 });
+  if (full) {
+    assert.equal((await learner(studentTokens[0], "snapshot")).phase, "ended");
+    console.log("Chromium and two signed-in learners: shared card, poll, two quizzes, three exit questions and end passed.");
+  } else {
+    console.log("Chromium: staff password and TOTP, class selection, paired display, poll and end passed.");
+  }
 } finally {
   await browser.close();
 }

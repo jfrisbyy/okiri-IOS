@@ -65,6 +65,12 @@ nonisolated enum DayKey {
 @MainActor
 @Observable
 final class AppStore {
+    /// Optional policy hook for an authorized contextual host.
+    var maySaveContextualSelection: ((ContextualCaptureSelection, LibraryAccess) -> Bool)?
+    private var reviewedScriptSurfaces: [ReviewedScriptSurface] = []
+    private var managedReviewedScriptRoutes: [LibraryAccess: [ReviewedScriptRoute]] = [:]
+    @ObservationIgnored private var reviewedScriptLoads: [UUID: UUID] = [:]
+
     var gaps: [GapItem] = []
     var concepts: [Concept] = []
     var errors: [ErrorRecord] = []
@@ -880,13 +886,20 @@ final class AppStore {
     func tagConcept(for gapId: String) {
         guard let gap = gaps.first(where: { $0.id == gapId }), gap.conceptId == nil, !gap.isProbe else { return }
         let previous = tagChain
+        let access = personalLibraryAccess
         tagChain = Task { [weak self] in
             await previous?.value
             guard let self,
+                  access == self.personalLibraryAccess,
                   let current = self.gaps.first(where: { $0.id == gapId }),
                   current.conceptId == nil else { return }
-            let result = await self.conceptTagger(current, self.concepts, self.tagLexicon)
-            guard let result else { return }
+            let result: ConceptTagResult?
+            if current.contextualSelection != nil {
+                result = HeuristicTagger.tag(gap: current, concepts: self.concepts, lexicon: self.tagLexicon)
+            } else {
+                result = await self.conceptTagger(current, self.concepts, self.tagLexicon)
+            }
+            guard access == self.personalLibraryAccess, let result else { return }
             self.applyConceptTag(result, to: gapId)
         }
     }
@@ -2404,6 +2417,10 @@ final class AppStore {
     /// deliberate wipe (`resetProgress`) or another learner taking over the device
     /// removes them.
     private func resetAllState(discardCorruptBlobs: Bool) {
+        reviewedScriptSurfaces = []
+        managedReviewedScriptRoutes = [:]
+        reviewedScriptLoads = [:]
+        maySaveContextualSelection = nil
         saveTask?.cancel()
         saveTask = nil
         // A background encode of the OLD record must never land after the wipe.
@@ -3396,6 +3413,142 @@ extension AppStore {
 
     // MARK: Capture from a draft (E4 / E6 / E7)
 
+    /// The context of the caller opening its own on-device Library. Classroom
+    /// contexts have no access to the learner's private Library.
+    var personalLibraryAccess: LibraryAccess { libraryAccess(in: .personal) }
+
+    func libraryAccess(in scope: ContextualCaptureScope) -> LibraryAccess {
+        LibraryAccess(ownerID: lastSignedInUserId, guestRecordID: lastSignedInUserId == nil ? guestRecordId : nil,
+                      targetLanguageCode: activeLanguageCode, scope: scope)
+    }
+
+    private func isInPersonalLibrary(_ gap: GapItem) -> Bool {
+        LibraryCatalog.hasMet(gap)
+            && (gap.language ?? LanguageOffer.authoredContentLanguageCode) == activeLanguageCode
+    }
+
+    func openLibraryCard(_ reference: LibraryCardReference, access: LibraryAccess) -> GapItem? {
+        guard access == personalLibraryAccess, reference.access == access else { return nil }
+        return gaps.first { $0.id == reference.cardID && isInPersonalLibrary($0) }
+    }
+
+    /// Replace the item's current approved projection. A cleared or replaced
+    /// cue is checked again before an open sheet can show meaning or save.
+    func setReviewedScriptSurface(_ surface: ReviewedScriptSurface?, for route: ReviewedScriptRoute) {
+        let access = personalLibraryAccess
+        if managedReviewedScriptRoutes[access]?.contains(where: { $0.exactlyMatches(route) }) != true {
+            managedReviewedScriptRoutes[access, default: []].append(route)
+        }
+        reviewedScriptSurfaces.removeAll { $0.route.exactlyMatches(route) }
+        if let surface, surface.route.exactlyMatches(route), surface.access == personalLibraryAccess {
+            reviewedScriptSurfaces.append(surface)
+        }
+    }
+
+    func reviewedScriptSurface(for route: ReviewedScriptRoute) -> ReviewedScriptSurface? {
+        let access = personalLibraryAccess
+        return reviewedScriptSurfaces.first { $0.access == access && $0.route.exactlyMatches(route) }
+    }
+
+    func managesReviewedScriptRoute(_ route: ReviewedScriptRoute) -> Bool {
+        managedReviewedScriptRoutes[personalLibraryAccess]?.contains { $0.exactlyMatches(route) } == true
+    }
+
+    /// A return from the shared analysis endpoint may only enrich the same
+    /// registered authority, while the same account and pack remain current.
+    @discardableResult
+    func loadReviewedScriptSurface(
+        for route: ReviewedScriptRoute, onlyCue reference: ReviewedSourceAnalysis.Reference? = nil
+    ) async -> Bool {
+        guard var snapshot = reviewedScriptSurface(for: route), let pack = reviewedScriptPackVersion else { return false }
+        let indices = snapshot.cues.indices.filter {
+            reference == nil || snapshot.cues[$0].authority?.reference == reference
+        }
+        if reference != nil && indices.count != 1 { return false }
+        let surfaceID = snapshot.id
+        let loadID = UUID()
+        reviewedScriptLoads[surfaceID] = loadID
+        defer {
+            if reviewedScriptLoads[surfaceID] == loadID { reviewedScriptLoads[surfaceID] = nil }
+        }
+        for index in indices {
+            guard let authority = snapshot.cues[index].authority,
+                  authority.reference.packVersion.utf8.elementsEqual(pack.utf8) else { continue }
+            let analysis = await ReviewedSourceAnalysis.load(authority.reference)
+            guard !Task.isCancelled, reviewedScriptLoads[surfaceID] == loadID,
+                  reviewedScriptSurface(for: route)?.id == surfaceID,
+                  reviewedScriptPackVersion?.utf8.elementsEqual(pack.utf8) == true else { return false }
+            snapshot.cues[index].analysis = analysis.flatMap {
+                $0.matches(snapshot.cues[index].original, active: authority) ? $0 : nil
+            }
+        }
+        guard reviewedScriptLoads[surfaceID] == loadID,
+              let index = reviewedScriptSurfaces.firstIndex(where: { $0.id == surfaceID }),
+              reviewedScriptSurface(for: route)?.id == surfaceID else { return false }
+        reviewedScriptSurfaces[index] = snapshot
+        return true
+    }
+
+    var reviewedScriptPackVersion: String? {
+        currentTargetLanguage.profile?.packVersion
+    }
+
+    func reviewedScriptMeaning(for selection: ContextualCaptureSelection) -> ReviewedCaptureGloss? {
+        guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion else { return nil }
+        return reviewedScriptSurface(for: route)?.meaning(for: selection, activePack: pack)
+    }
+
+    func reviewedScriptReading(for selection: ContextualCaptureSelection) -> String? {
+        guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion else { return nil }
+        return reviewedScriptSurface(for: route)?.reading(for: selection, activePack: pack)
+    }
+
+    func canSaveContextualSelection(_ selection: ContextualCaptureSelection, access: LibraryAccess) -> Bool {
+        guard selection.isValid, access == libraryAccess(in: selection.scope),
+              selection.targetLanguageCode == activeLanguageCode else { return false }
+        if selection.reviewedRoute != nil || selection.spans.contains(where: { $0.reviewedReference != nil }) {
+            guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion,
+                  let surface = reviewedScriptSurface(for: route) else { return false }
+            return surface.allowsSave(selection, activePack: pack)
+        }
+        if case .classroom = selection.scope, access.ownerID == nil { return false }
+        return maySaveContextualSelection?(selection, access) == true
+    }
+
+    func reviewedContextualGloss(for selection: ContextualCaptureSelection, access: LibraryAccess?,
+                                 reviewed: ReviewedCaptureGloss?) -> ReviewedCaptureGloss? {
+        guard let access, canSaveContextualSelection(selection, access: access) else { return nil }
+        if selection.reviewedRoute != nil { return reviewedScriptMeaning(for: selection) }
+        guard let reviewed, reviewed.attests(selection) else { return nil }
+        return reviewed
+    }
+
+    func isCaptureSaved(_ draft: CaptureDraft) -> Bool {
+        if let selection = draft.contextualSelection {
+            guard let access = draft.captureAccess, canSaveContextualSelection(selection, access: access) else { return false }
+        }
+        return existingCard(matching: draft) != nil
+    }
+
+    private func existingCard(matching draft: CaptureDraft) -> GapItem? {
+        if let selection = draft.contextualSelection {
+            return savedContextualCard(selection: selection, sense: draft.reviewedGloss?.sense)
+        }
+        let key = Self.captureKey(draft.frenchWord)
+        // Legacy cards were keyed by headword within their personal target record.
+        return gaps.first { !$0.isProbe && $0.contextualSelection == nil && Self.captureKey($0.frenchWord) == key }
+    }
+
+    private func savedContextualCard(selection: ContextualCaptureSelection, sense: ReviewedSense?) -> GapItem? {
+        gaps.first { gap in
+            guard isInPersonalLibrary(gap), let original = gap.contextualSelection else { return false }
+            if let sense, let saved = gap.reviewedSense {
+                return sense.inventoryID == saved.inventoryID && sense.senseID == saved.senseID
+            }
+            return sense == nil && original.exactlyMatches(selection)
+        }
+    }
+
     /// Turn a capture draft into a scheduled, deduped gap. Category, level and
     /// difficulty come from `CaptureBuilder` (gloss detail + source level + the
     /// learner's level); `irtDifficulty` and the FSRS state from the store
@@ -3406,7 +3559,24 @@ extension AppStore {
     /// confidence); otherwise tagging is queued. Returns what happened so the
     /// surface can say "Saved" / "Already in your deck".
     @discardableResult
-    func capture(_ draft: CaptureDraft, currentCue: SourceTextCue? = nil, now: Date = Date()) -> CaptureOutcome {
+    func capture(_ requested: CaptureDraft, currentCue: SourceTextCue? = nil, now: Date = Date()) -> CaptureOutcome {
+        var draft = requested
+        if let selection = draft.contextualSelection {
+            guard let access = draft.captureAccess, canSaveContextualSelection(selection, access: access) else { return .rejected }
+            if selection.reviewedRoute != nil, let gloss = draft.reviewedGloss, gloss != reviewedScriptMeaning(for: selection) {
+                return .rejected
+            }
+            if let reviewed = draft.reviewedGloss {
+                guard let attested = CaptureBuilder.contextualDraft(selection: selection, access: access,
+                    sourceType: draft.sourceType, sourceTab: draft.sourceTab, lookup: .gloss(reviewed.gloss),
+                    reviewed: reviewed, sourceLevel: draft.sourceLevel, note: draft.note) else { return .rejected }
+                draft = attested
+            }
+            draft.frenchWord = selection.surfaceForm
+            draft.contextSentence = selection.spans.map(\.sourceText).joined(separator: "\n")
+        } else if draft.reviewedGloss != nil {
+            return .rejected
+        }
         if let span = draft.sourceSpan {
             // Use the host's current cue. A pending draft carries its old snapshot.
             guard let currentCue,
@@ -3433,12 +3603,12 @@ extension AppStore {
         // away in every format the scheduler can build for it, while still booking
         // FSRS progress and concept evidence — so it is never a card (read-8-2).
         guard !CaptureBuilder.isSelfGlossed(headword: word, meaning: draft.englishTranslation) else { return .rejected }
-        if draft.sourceSpan == nil, let existing = existingGap(forWord: word) {
+        if draft.sourceSpan == nil, let existing = existingCard(matching: draft) {
             // A form that two tenses spell the same way is ONE card in a deck
             // keyed by headword, so the conjugation tables ask for the second
             // reading to be folded into the card that already holds it (read-4-2)
             // rather than the page claiming the tense on screen is already saved.
-            if draft.mergeIntoExisting, let extended = extendCard(existing, with: draft) {
+            if draft.contextualSelection == nil, draft.mergeIntoExisting, let extended = extendCard(existing, with: draft) {
                 return .saved(extended)
             }
             return .duplicate(existing)
@@ -3453,7 +3623,7 @@ extension AppStore {
         let explanation = [draft.explanation.trimmingCharacters(in: .whitespacesAndNewlines),
                            note.isEmpty ? "" : "Note: \(note)"]
             .filter { !$0.isEmpty }.joined(separator: " · ")
-        let context = draft.sourceSpan == nil
+        let context = draft.sourceSpan == nil && draft.contextualSelection == nil
             ? draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines)
             : draft.contextSentence
         // The example is the gloss's own sentence, else the sentence the word was
@@ -3490,6 +3660,11 @@ extension AppStore {
         gap.needsTranslation = translation.isEmpty
         gap.isTestable = draft.isTestable
         if let span = draft.sourceSpan { gap.language = span.reference.targetLanguage }
+        if let selection = draft.contextualSelection {
+            gap.contextualSelection = selection
+            gap.language = selection.targetLanguageCode
+            gap.reviewedSense = draft.reviewedGloss?.sense
+        }
         let alternatives = (draft.acceptedAnswers ?? [])
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty && $0 != word }
@@ -3551,7 +3726,9 @@ extension AppStore {
     /// no longer pending — filled in, or dropped as self-glossed (below).
     @discardableResult
     func applyResolvedTranslation(gapId: String, gloss: WordGloss) -> Bool {
-        guard gloss.isUsable, let idx = gaps.firstIndex(where: { $0.id == gapId }) else { return false }
+        guard gloss.isUsable, let idx = gaps.firstIndex(where: {
+            $0.id == gapId && $0.contextualSelection == nil
+        }) else { return false }
         // The meaning came back as the headword itself ("situation" → "situation").
         // `capture` refuses such a draft outright and the save buttons grey out for
         // it (read-8-2), but a word saved offline is only glossed later — and a live
@@ -3615,7 +3792,7 @@ extension AppStore {
         guard !isResolvingTranslations else { return 0 }
         isResolvingTranslations = true
         defer { isResolvingTranslations = false }
-        let batch = pendingTranslations
+        let batch = pendingTranslations.filter { $0.contextualSelection == nil }
             .sorted { a, b in
                 let ta = translationAttempts[a.id] ?? 0, tb = translationAttempts[b.id] ?? 0
                 if ta != tb { return ta < tb }

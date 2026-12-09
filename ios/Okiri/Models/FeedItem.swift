@@ -245,6 +245,7 @@ nonisolated struct FeedVideo: Hashable, Sendable {
     /// A non-target-language video, allowed only as a clip once the transcript
     /// service yields captions in the feed language (`FeedModel.prepareClip`).
     let requiresTargetTranscript: Bool
+    var reviewedScriptLocator: ReviewedScriptMediaLocator? = nil
 
     /// The chosen window, once both ends are known.
     var clipWindow: ClipWindow? {

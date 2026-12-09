@@ -11,6 +11,8 @@
 //
 // Pure module: no Deno APIs at load time, so the unit tests import it freely.
 
+import { packedFeedLanguages } from "./target_pack.ts";
+
 export type CefrBand = "A1" | "A2" | "B1" | "B2" | "C1" | "C2";
 
 /** CEFR bands in order; the index + 1 is the `band_rank` stored in the database. */
@@ -22,29 +24,6 @@ export const CEFR_BANDS: readonly CefrBand[] = ["A1", "A2", "B1", "B2", "C1", "C
  * (tokeniser, elision, summary prompt) is its plug-in in `_shared/lang/<code>.ts`.
  * Nothing outside `CONFIG.languages` and `_shared/lang/` may name a language (FE-21).
  */
-/** Versioned script and pack inventory. The importer supplies measured surface evidence. */
-export interface TargetAdmissionProfile {
-  code: string;
-  displayName: string;
-  configVersion: string;
-  packVersion?: string;
-  provenance: "reviewed" | "synthetic";
-  textLanguageTag: string;
-  rightToLeft: boolean;
-  analyzerID?: string;
-  capabilities: string[];
-  surfaces: Partial<Record<TargetSurface, SurfaceEvidence>>;
-}
-
-export type TargetSurface =
-  | "placement" | "content" | "feed" | "sourceSelection" | "segmentation"
-  | "readings" | "imeTiles" | "grading" | "tracing" | "layout" | "review" | "speak";
-
-export interface SurfaceEvidence {
-  status: "ready" | "limited" | "blocked" | "unverified";
-  reason: string;
-}
-
 export interface LanguageConfig {
   /** ISO 639 code; the key of `CONFIG.languages`, the `language` column of every keyed table. */
   code: string;
@@ -66,7 +45,6 @@ export interface LanguageConfig {
   bandEdges: number[];
   /** The loaded lexicon's version, null until FE-5 loads one for this language. */
   lexiconVersion: number | null;
-  targetProfile?: TargetAdmissionProfile;
 }
 
 export const CONFIG = {
@@ -78,7 +56,7 @@ export const CONFIG = {
    */
   defaultLanguage: "fr",
   /** Every configured target language. French is the first configuration. */
-  languages: {
+  languages: packedFeedLanguages({
     fr: {
       code: "fr",
       displayName: "French",
@@ -91,7 +69,7 @@ export const CONFIG = {
       bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000],
       lexiconVersion: null,
     },
-  } as Record<string, LanguageConfig>,
+  }),
 
   // MARK: YouTube quota — 10,000 units a day per key, reset at midnight Pacific time.
   quota: {

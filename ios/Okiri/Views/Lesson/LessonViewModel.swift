@@ -30,6 +30,9 @@ final class LessonViewModel {
     private(set) var textAnswer = ""
     private(set) var hasMarkedAnswerText = false
     @ObservationIgnored weak var answerTextField: UITextField?
+    private var reviewedCheck: Task<Void, Never>?
+    private(set) var reviewedAnswerUnavailable = false
+    @ObservationIgnored private var answerRevision = UUID()
     private(set) var arranged: [String] = []
     /// The match round's right column, shuffled ONCE when the round loads (C4).
     private(set) var matchRights: [GapItem] = []
@@ -117,7 +120,7 @@ final class LessonViewModel {
     var canReveal: Bool { session.canReveal && !revealed }
 
     var canSubmit: Bool {
-        guard let q = current, !revealed, !session.isOver else { return false }
+        guard let q = current, !revealed, !session.isOver, reviewedCheck == nil else { return false }
         switch q.kind {
         case .multipleChoice, .trueFalse: return selectedOption != nil
         case .fillBlank, .translation:
@@ -133,6 +136,7 @@ final class LessonViewModel {
         if revealed {
             return session.isLast || session.isOver ? "Finish" : "Continue"
         }
+        if reviewedCheck != nil { return "Checking…" }
         return q.kind == .match ? "Match all to continue" : "Check"
     }
 
@@ -223,6 +227,7 @@ final class LessonViewModel {
     }
 
     private func loadQuestion() {
+        cancelReviewedCheck()
         selectedOption = nil
         textAnswer = ""
         hasMarkedAnswerText = false
@@ -252,8 +257,13 @@ final class LessonViewModel {
 
     func readAnswerField(_ field: UITextField, for questionID: UUID) {
         guard !revealed, answerTextField === field, current?.id == questionID else { return }
-        hasMarkedAnswerText = field.markedTextRange != nil
-        if !hasMarkedAnswerText { textAnswer = field.text ?? "" }
+        let marked = field.markedTextRange != nil
+        let committed = marked ? textAnswer : (field.text ?? "")
+        if marked != hasMarkedAnswerText || !committed.utf8.elementsEqual(textAnswer.utf8) {
+            cancelReviewedCheck()
+        }
+        hasMarkedAnswerText = marked
+        textAnswer = committed
     }
 
     /// Both letter keys and authored tiles insert at the native cursor. A tap
@@ -292,8 +302,13 @@ final class LessonViewModel {
         if q.kind.isTyped {
             guard let field = answerTextField else { return }
             readAnswerField(field, for: q.id)
-            guard canSubmit, let outcome = session.submitTyped(textAnswer, hasMarkedText: field.markedTextRange != nil,
-                                                                target: store.currentTargetLanguage) else { return }
+            guard canSubmit else { return }
+            if q.requiresReviewedSource {
+                checkReviewedAnswer(q, field: field, store: store)
+                return
+            }
+            guard let outcome = session.submitTyped(textAnswer, hasMarkedText: field.markedTextRange != nil,
+                                                    target: store.currentTargetLanguage) else { return }
             apply(outcome, store: store)
             return
         }
@@ -306,6 +321,40 @@ final class LessonViewModel {
         }
         guard let outcome = session.submit(answer) else { return }
         apply(outcome, store: store)
+    }
+
+    private func checkReviewedAnswer(_ question: LessonQuestion, field: UITextField, store: AppStore) {
+        guard let source = question.reviewedSource else {
+            reviewedAnswerUnavailable = true
+            return
+        }
+        reviewedAnswerUnavailable = false
+        let commit = ReviewedAnswerCommit(revision: answerRevision, text: textAnswer)
+        let account = store.lastSignedInUserId
+        let target = store.currentTargetLanguage
+        reviewedCheck = Task { [weak self, weak field] in
+            let fresh = await ReviewedSourceAnalysis.load(source.reference)
+            guard let self, self.answerRevision == commit.revision else { return }
+            self.reviewedCheck = nil
+            guard !Task.isCancelled, let field, self.answerTextField === field,
+                  self.current?.id == question.id, store.lastSignedInUserId == account,
+                  store.currentTargetLanguage == target,
+                  commit.matches(revision: self.answerRevision, text: field.text ?? "",
+                                 hasMarkedText: field.markedTextRange != nil) else { return }
+            guard let fresh, let outcome = self.session.submitTyped(commit.text, hasMarkedText: false, target: target,
+                                                                    reviewedAnalysis: fresh) else {
+                self.reviewedAnswerUnavailable = true
+                return
+            }
+            self.apply(outcome, store: store)
+        }
+    }
+
+    private func cancelReviewedCheck() {
+        reviewedAnswerUnavailable = false
+        answerRevision = UUID()
+        reviewedCheck?.cancel()
+        reviewedCheck = nil
     }
 
     /// "Show me" (C12): the answer is shown and a miss is recorded — never an error-log entry.
@@ -501,6 +550,7 @@ final class LessonViewModel {
 
     /// Drop every in-flight task (the cover is going away or the lesson is over).
     func cancelPending() {
+        cancelReviewedCheck()
         generation?.cancel()
         generation = nil
         explaining?.cancel()

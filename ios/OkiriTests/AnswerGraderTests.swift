@@ -227,6 +227,96 @@ struct AnswerGraderTests {
         #expect(session.summary.answered == 2)
     }
 
+    @Test func reviewedCommitRejectsMarkedCancelledAndStaleCallbacks() {
+        let revision = UUID()
+        let pending = ReviewedAnswerCommit(revision: revision, text: "고양이")
+        #expect(!pending.matches(revision: revision, text: "고양이", hasMarkedText: true))
+        #expect(!pending.matches(revision: UUID(), text: "", hasMarkedText: false))
+        #expect(!pending.matches(revision: UUID(), text: "고양이", hasMarkedText: false))
+        #expect(!pending.matches(revision: revision, text: "고양이".decomposedStringWithCanonicalMapping,
+                                 hasMarkedText: false))
+        #expect(pending.matches(revision: revision, text: "고양이", hasMarkedText: false))
+    }
+
+    @Test func reviewedGradingRequiresExactActiveCueAtCommittedInput() throws {
+        let ko = TargetLanguageConfig.synthetic("ko")
+        let reference = ReviewedSourceAnalysis.Reference(
+            targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item",
+            cueId: "cue-ko", textRevision: "cue-v1", variety: "synthetic-ko",
+            packVersion: "fixture-pack-v1", sourceEdition: "edition-v1"
+        )
+        let original = "고양이".decomposedStringWithCanonicalMapping
+        let analysis = ReviewedSourceAnalysis(
+            reference: reference, analyzerId: "fixture-reviewed-v1", offsetUnit: "utf16",
+            sourceText: original, words: [.init(start: 0, end: original.utf16.count, surface: original)],
+            reading: "goyangi", answers: .init(canonical: "고양이", accepted: ["냥이"])
+        )
+        let cue = SourceTextCue(reference: reference.cueReference, text: original)
+        #expect(analysis.word(atUTF16: 0, in: cue, active: analysis.authority)?.surface.utf8.elementsEqual(original.utf8) == true)
+        #expect(analysis.currentReading(in: cue, active: analysis.authority) == "goyangi")
+        let normalized = SourceTextCue(reference: reference.cueReference, text: "고양이")
+        #expect(analysis.currentReading(in: normalized, active: analysis.authority) == nil)
+
+        var card = gap(original, en: "cat", alts: ["거양이"])
+        card.language = ko.code
+        card.contextualSelection = .init(
+            scope: .personal, targetLanguageCode: "ko", itemID: reference.itemId, attributionID: nil,
+            spans: [.init(cueID: reference.cueId, revision: reference.textRevision, sourceText: original,
+                          range: 0..<original.count, timestamp: nil, reviewedReference: reference)]
+        )
+        var random = LessonRandom(seed: 1)
+        let question = try #require(LessonScheduler().question(for: card, kind: .translation,
+                                                               pool: [card], optionCount: 4, rng: &random))
+        #expect(question.kind == .translation)
+        #expect(question.correctAnswer.utf8.elementsEqual(original.utf8))
+        var session = typedSession(question)
+        #expect(session.submitTyped("냥이", hasMarkedText: true, target: ko, reviewedAnalysis: analysis) == nil)
+        #expect(session.submitTyped("", hasMarkedText: false, target: ko, reviewedAnalysis: analysis) == nil)
+        #expect(session.submitTyped("냥이", hasMarkedText: false, target: ko) == nil)
+
+        for identity in [
+            ReviewedSourceAnalysis.Reference(targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item",
+                cueId: "cue-ko", textRevision: "cue-v1", variety: "other", packVersion: "fixture-pack-v1", sourceEdition: "edition-v1"),
+            .init(targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item", cueId: "cue-ko",
+                textRevision: "cue-v2", variety: "synthetic-ko", packVersion: "fixture-pack-v1", sourceEdition: "edition-v1"),
+            .init(targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item", cueId: "cue-ko",
+                textRevision: "cue-v1", variety: "synthetic-ko", packVersion: "new-pack", sourceEdition: "edition-v1"),
+            .init(targetLanguage: "ko", sourceLanguage: "ko", itemId: "synthetic-item", cueId: "cue-ko",
+                textRevision: "cue-v1", variety: "synthetic-ko", packVersion: "fixture-pack-v1", sourceEdition: "edition-v2"),
+        ] {
+            let changed = ReviewedSourceAnalysis(reference: identity, analyzerId: analysis.analyzerId, offsetUnit: "utf16",
+                                                 sourceText: original, words: analysis.words, answers: analysis.answers)
+            #expect(session.submitTyped("냥이", hasMarkedText: false, target: ko, reviewedAnalysis: changed) == nil)
+        }
+        #expect(session.summary.answered == 0)
+        #expect(session.submitTyped("냥이", hasMarkedText: false, target: ko, reviewedAnalysis: analysis)?.correct == true)
+        #expect(session.submitTyped("냥이", hasMarkedText: false, target: ko, reviewedAnalysis: analysis) == nil)
+
+        var wrong = typedSession(question)
+        #expect(wrong.submitTyped("거양이", hasMarkedText: false, target: ko, reviewedAnalysis: analysis)?.correct == false)
+    }
+
+    @Test func reviewedRussianKeepsHardAndSoftSignsDistinct() {
+        let reference = ReviewedSourceAnalysis.Reference(
+            targetLanguage: "ru", sourceLanguage: "ru", itemId: "synthetic-item",
+            cueId: "cue-ru", textRevision: "cue-v1", variety: "synthetic-ru",
+            packVersion: "fixture-pack-v1", sourceEdition: "edition-v1"
+        )
+        let expected = "подъезд"
+        let source = SourceTextCue(reference: reference.cueReference, text: expected)
+        let analysis = ReviewedSourceAnalysis(
+            reference: reference, analyzerId: "fixture-reviewed-v1", offsetUnit: "utf16",
+            sourceText: expected, words: [.init(start: 0, end: expected.utf16.count, surface: expected, lemma: expected)],
+            answers: .init(canonical: expected, accepted: ["подъе\u{0301}зд"])
+        )
+        #expect(analysis.grade("подъе\u{0301}зд", expected: expected, target: .synthetic("ru"),
+                               cue: source, active: analysis.authority) == .correct)
+        #expect(analysis.grade("подьезд", expected: expected, target: .synthetic("ru"),
+                               cue: source, active: analysis.authority) == .incorrect)
+        #expect(analysis.grade(expected, expected: expected, target: .synthetic("xx"),
+                               cue: source, active: analysis.authority) == nil)
+    }
+
     @Test func russianStressAndYoFoldWithoutFoldingDistinctLetters() {
         var card = gap("ёлка")
         card.language = "ru"

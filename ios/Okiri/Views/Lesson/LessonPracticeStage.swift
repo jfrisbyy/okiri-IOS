@@ -97,6 +97,11 @@ struct LessonPracticeStage: View {
             LessonPrimaryButton(title: model.primaryButtonTitle, enabled: model.canSubmit) {
                 model.check(store: store)
             }
+            if model.reviewedAnswerUnavailable {
+                Text("This source is currently unavailable for grading.")
+                    .scaledFont(15, weight: .regular)
+                    .foregroundStyle(Theme.textSecondary)
+            }
             if model.canReveal {
                 Button {
                     Haptics.select()

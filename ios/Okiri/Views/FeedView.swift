@@ -827,7 +827,7 @@ private struct FeedSheetsModifier: ViewModifier {
                     .presentationDetents([.medium, .large])
             }
             .fullScreenCover(item: $watchRequest) { request in
-                WatchPlayerView(video: request.video, startAt: request.startAt,
+                WatchPlayerView(video: request.video, startAt: request.startAt, contextualItemID: request.cardId,
                                 onNextVideo: { onWatchNext(request.cardId) })
                     .environment(store)
             }

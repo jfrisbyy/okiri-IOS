@@ -337,6 +337,7 @@ nonisolated struct FeedV2Item: Codable, Hashable, Sendable {
     var nativeHeadline: String? = nil
     /// Wave 5 (optional): one short A1 target-language line under the native headline.
     var targetLine: String? = nil
+    var reviewedScriptLocator: ReviewedScriptMediaLocator? = nil
 
     /// The content kind, nil for a kind this build does not know (skip the item).
     var contentKind: FeedKind? {

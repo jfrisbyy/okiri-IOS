@@ -216,6 +216,8 @@ nonisolated struct GapItem: Codable, Identifiable, Hashable {
     /// content's; nil means the authored-content language (every card from before languages
     /// were recorded is one). The grader reads the language's rules from it (`GraderLanguageRules`).
     var language: String? = nil
+    var contextualSelection: ContextualCaptureSelection? = nil
+    var reviewedSense: ReviewedSense? = nil
 
     /// Explicit keys so the tolerant decoder below and the synthesized encoder agree.
     enum CodingKeys: String, CodingKey {
@@ -227,7 +229,7 @@ nonisolated struct GapItem: Codable, Identifiable, Hashable {
         case isProbe, blankForm, acceptedAnswers, isTestable, tagConfidence, needsTranslation
         case probeOptions, probePrompt, contentFingerprint, contentItemId
         case lemmaId, frequencyBand
-        case language
+        case language, contextualSelection, reviewedSense
     }
 
     /// The mastery badge (`Tuning.gapMasteryStreak` consecutive correct). A badge,
@@ -343,6 +345,8 @@ nonisolated extension GapItem {
         lemmaId = try? c.decodeIfPresent(Int.self, forKey: .lemmaId)
         frequencyBand = try? c.decodeIfPresent(Int.self, forKey: .frequencyBand)
         language = try? c.decodeIfPresent(String.self, forKey: .language)
+        contextualSelection = try c.decodeIfPresent(ContextualCaptureSelection.self, forKey: .contextualSelection)
+        reviewedSense = try c.decodeIfPresent(ReviewedSense.self, forKey: .reviewedSense)
     }
 }
 

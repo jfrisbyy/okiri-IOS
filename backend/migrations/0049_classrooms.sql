@@ -2,7 +2,7 @@
 -- deferred until that interface is pinned. Do not seed classroom fixtures here.
 begin;
 
-create table public.classrooms (
+create table if not exists public.classrooms (
   id uuid primary key,
   organization_id uuid not null,
   name text not null check (length(btrim(name)) between 1 and 160),
@@ -32,12 +32,12 @@ create table public.classrooms (
   )
 );
 
-create index classrooms_organization_idx on public.classrooms (organization_id, id);
+create index if not exists classrooms_organization_idx on public.classrooms (organization_id, id);
 alter table public.classrooms enable row level security;
 revoke all on public.classrooms from public, anon, authenticated, service_role;
 grant select, insert, update on public.classrooms to service_role;
 
-create function public.guard_classroom_update()
+create or replace function public.guard_classroom_update()
 returns trigger
 language plpgsql
 set search_path = ''
@@ -75,29 +75,37 @@ end;
 $$;
 
 revoke all on function public.guard_classroom_update() from public, anon, authenticated;
-create trigger classrooms_update_guard
+create or replace trigger classrooms_update_guard
   before update on public.classrooms
   for each row execute function public.guard_classroom_update();
 
 -- Replace 0048's empty lifecycle feed so current roster grants resolve against
 -- the exact class and version. For active classes, grant windows may begin no
 -- earlier than activation, including when activation was delayed into term.
-create or replace view school.roster_class_lifecycle as
-select id as class_id,
-       organization_id as org_id,
-       target_language,
-       case lifecycle_state
-         when 'active' then 'active'
-         when 'archived' then 'archived'
-         else 'reconciling'
-       end as status,
-       case when lifecycle_state = 'active'
-         then greatest(term_starts_at, lifecycle_effective_at)
-         else term_starts_at
-       end as term_start,
-       term_ends_at as term_end,
-       policy_revision::text
-from public.classrooms;
+-- 0050 owns the stricter roster projection after its class membership table
+-- exists. Replaying 0049 alone must preserve that projection.
+do $$
+begin
+  if to_regclass('school.class_memberships') is null then
+    create or replace view school.roster_class_lifecycle as
+    select id as class_id,
+           organization_id as org_id,
+           target_language,
+           case lifecycle_state
+             when 'active' then 'active'
+             when 'archived' then 'archived'
+             else 'reconciling'
+           end as status,
+           case when lifecycle_state = 'active'
+             then greatest(term_starts_at, lifecycle_effective_at)
+             else term_starts_at
+           end as term_start,
+           term_ends_at as term_end,
+           policy_revision::text
+    from public.classrooms;
+  end if;
+end;
+$$;
 
 revoke all on school.roster_class_lifecycle from public, anon, authenticated;
 grant select on school.roster_class_lifecycle to service_role;

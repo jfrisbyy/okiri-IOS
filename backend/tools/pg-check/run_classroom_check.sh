@@ -31,4 +31,18 @@ fi
 psql_run "$MIG/0049_classrooms.sql"
 psql_run "$HERE/classroom_fixtures.sql"
 psql_run "$HERE/classroom_check.sql"
+psql_run "$MIG/0049_classrooms.sql"
+docker exec -i "$NAME" psql -v ON_ERROR_STOP=1 -q -U postgres -d okiri <<'SQL'
+do $$
+begin
+  assert (select count(*) = 2 from public.classrooms), 'replay preserves classrooms';
+  assert (select lifecycle_state = 'archived' and policy_revision = 3
+          from public.classrooms where id = '10000000-0000-4000-8000-0000000000a1'),
+         'replay preserves the archive and its policy revision';
+  assert (select lifecycle_state = 'active' and policy_revision = 2 and not news_enabled
+          from public.classrooms where id = '10000000-0000-4000-8000-0000000000b1'),
+         'replay preserves the active class and its changed policy';
+end;
+$$;
+SQL
 echo "pg-check: classroom lifecycle, grade bounds and service-only grants OK"

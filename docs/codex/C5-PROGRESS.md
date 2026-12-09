@@ -19,10 +19,11 @@ The package-specific progress path and base take precedence over the repeated ge
 
 ## Next step
 
-Write Catalan skills 41–50, continue contextual and quiz-field reviews, then complete the A1 set.
+Complete the five remaining Catalan A1 skills and replenish review and frequency records for all authored groups.
 
 ## Commit log
 
+- 4c068d47 Teach Catalan everyday scenes and adjudicate first lexical groups
 - 81299b06 Author Catalan possessives, prepositions and everyday vocabulary
 - 2b179d2e Teach Catalan existential, modal, aspect and agreement patterns
 - ddab749a Pin nine curricula and draft ten Catalan Foundation skills

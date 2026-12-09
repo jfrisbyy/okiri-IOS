@@ -3630,7 +3630,7 @@
       "category": "grammar",
       "level": "A1",
       "teaching": {
-        "rule": "Put the article before a possessive and a noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard.",
+        "rule": "With a strong possessive, put the article before the possessive and its noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard.",
         "commonMistake": "La seva clau can be his key or her key. The a in seva matches the feminine noun clau, not the owner's gender.",
         "examples": [
           {
@@ -3710,7 +3710,7 @@
           "blank": "La nostra",
           "alts": [],
           "testable": true,
-          "note": "Put the article before a possessive and a noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
+          "note": "With a strong possessive, put the article before the possessive and its noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
         },
         {
           "id": "possessives-with-article.6",
@@ -3721,7 +3721,7 @@
           "blank": "El vostre",
           "alts": [],
           "testable": true,
-          "note": "Put the article before a possessive and a noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
+          "note": "With a strong possessive, put the article before the possessive and its noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
         },
         {
           "id": "possessives-with-article.7",
@@ -3745,7 +3745,7 @@
           "blank": "Els meus",
           "alts": [],
           "testable": true,
-          "note": "Put the article before a possessive and a noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
+          "note": "With a strong possessive, put the article before the possessive and its noun: el meu nom, la meva casa. The article and possessive agree with the thing owned. Valencian meua, teua and seua are also standard."
         },
         {
           "id": "possessives-with-article.9",
@@ -3782,8 +3782,8 @@
             "Els meus",
             "Les meves"
           ],
-          "ex": "El meu nom és Jordi.",
-          "exEn": "My name is Jordi."
+          "ex": "El meu nom és Biel.",
+          "exEn": "My name is Biel."
         },
         {
           "id": "possessives-with-article.p2",
@@ -3800,7 +3800,7 @@
         {
           "id": "possessives-with-article.p3",
           "fr": "La seua mare",
-          "en": "his or her mother",
+          "en": "his, her or their mother",
           "options": [
             "our mothers",
             "your fathers",
@@ -4147,7 +4147,7 @@
       "probes": [
         {
           "id": "basic-prepositions.p1",
-          "fr": "___ on vens? De casa.",
+          "fr": "___on vens? De casa.",
           "en": "D’",
           "options": [
             "Amb",
@@ -4629,9 +4629,9 @@
         },
         {
           "id": "numbers-time.6",
-          "fr": "Avui és tres de maig.",
+          "fr": "Avui és el tres de maig.",
           "en": "Today is the third of May.",
-          "ex": "Avui és tres de maig.",
+          "ex": "Avui és el tres de maig.",
           "exEn": "Today is the third of May.",
           "blank": "tres",
           "alts": [],
@@ -6485,7 +6485,7 @@
         },
         {
           "id": "jobs-vocab.p2",
-          "fr": "Una dona que treballa de metge és ___.",
+          "fr": "La Maria practica la medicina. És ___.",
           "en": "metgessa",
           "options": [
             "infermera",
@@ -6677,7 +6677,7 @@
         },
         {
           "id": "days-months-seasons.p3",
-          "fr": "El set ___ agost.",
+          "fr": "El set ___agost.",
           "en": "d’",
           "options": [
             "de la",
@@ -6686,7 +6686,7 @@
           ],
           "ex": "Arribem el set d’agost.",
           "exEn": "We arrive on the seventh of August.",
-          "ask": "Which link joins the day to August in «el set ___ agost»?"
+          "ask": "Which link joins the day to August in «el set ___agost»?"
         }
       ]
     },
@@ -7232,6 +7232,1836 @@
           "exEn": "The truck is in the street.",
           "ask": "What does the acute accent mark in «camió»?",
           "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "vowel-reduction",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In the Central reference, many unstressed written a and e sound like the neutral vowel [ə], and unstressed o often sounds like [u]. Valencian can keep the written vowels more distinct. Spelling stays the same across these reference pronunciations.",
+        "commonMistake": "Never change the printed Catalan word just to imitate reduction. A different accepted variety can sound different.",
+        "examples": [
+          {
+            "fr": "La casa té llum.",
+            "en": "The house has light.",
+            "note": "The final a in casa is unstressed."
+          },
+          {
+            "fr": "La mare entra.",
+            "en": "Mother comes in.",
+            "note": "The final e in mare is unstressed."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La porta és oberta.",
+            "en": "The door is open.",
+            "note": "Compare the unstressed final a with the stressed first syllable."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "vowel-reduction.1",
+          "fr": "La casa té llum.",
+          "en": "The house has light.",
+          "ex": "La casa té llum.",
+          "exEn": "The house has light.",
+          "blank": "casa",
+          "alts": [],
+          "testable": false,
+          "note": "The final a in casa is unstressed."
+        },
+        {
+          "id": "vowel-reduction.2",
+          "fr": "La mare entra.",
+          "en": "Mother comes in.",
+          "ex": "La mare entra.",
+          "exEn": "Mother comes in.",
+          "blank": "mare",
+          "alts": [],
+          "testable": false,
+          "note": "The final e in mare is unstressed."
+        },
+        {
+          "id": "vowel-reduction.3",
+          "fr": "La porta és oberta.",
+          "en": "The door is open.",
+          "ex": "La porta és oberta.",
+          "exEn": "The door is open.",
+          "blank": "porta",
+          "alts": [],
+          "testable": false,
+          "note": "Compare the unstressed final a with the stressed first syllable."
+        },
+        {
+          "id": "vowel-reduction.4",
+          "fr": "Comprarem un pa.",
+          "en": "We'll buy a loaf of bread.",
+          "ex": "Comprarem un pa.",
+          "exEn": "We'll buy a loaf of bread.",
+          "blank": "Comprarem",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central reference, many unstressed written a and e sound like the neutral vowel [ə], and unstressed o often sounds like [u]. Valencian can keep the written vowels more distinct. Spelling stays the same across these reference pronunciations."
+        },
+        {
+          "id": "vowel-reduction.5",
+          "fr": "El nen juga fora.",
+          "en": "The boy plays outside.",
+          "ex": "El nen juga fora.",
+          "exEn": "The boy plays outside.",
+          "blank": "juga",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central reference, many unstressed written a and e sound like the neutral vowel [ə], and unstressed o often sounds like [u]. Valencian can keep the written vowels more distinct. Spelling stays the same across these reference pronunciations."
+        },
+        {
+          "id": "vowel-reduction.6",
+          "fr": "Tinc una camisa nova.",
+          "en": "I have a new shirt.",
+          "ex": "Tinc una camisa nova.",
+          "exEn": "I have a new shirt.",
+          "blank": "camisa",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central reference, many unstressed written a and e sound like the neutral vowel [ə], and unstressed o often sounds like [u]. Valencian can keep the written vowels more distinct. Spelling stays the same across these reference pronunciations."
+        },
+        {
+          "id": "vowel-reduction.7",
+          "fr": "La taula és aquí.",
+          "en": "The table is here.",
+          "ex": "La taula és aquí.",
+          "exEn": "The table is here.",
+          "blank": "taula",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central reference, many unstressed written a and e sound like the neutral vowel [ə], and unstressed o often sounds like [u]. Valencian can keep the written vowels more distinct. Spelling stays the same across these reference pronunciations."
+        },
+        {
+          "id": "vowel-reduction.8",
+          "fr": "El pare mira el mar.",
+          "en": "Father looks at the sea.",
+          "ex": "El pare mira el mar.",
+          "exEn": "Father looks at the sea.",
+          "blank": "pare",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central reference, many unstressed written a and e sound like the neutral vowel [ə], and unstressed o often sounds like [u]. Valencian can keep the written vowels more distinct. Spelling stays the same across these reference pronunciations."
+        },
+        {
+          "id": "vowel-reduction.9",
+          "fr": "Escric a la mestra.",
+          "en": "I write to the teacher.",
+          "ex": "Escric a la mestra.",
+          "exEn": "I write to the teacher.",
+          "blank": "mestra",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central reference, many unstressed written a and e sound like the neutral vowel [ə], and unstressed o often sounds like [u]. Valencian can keep the written vowels more distinct. Spelling stays the same across these reference pronunciations."
+        },
+        {
+          "id": "vowel-reduction.10",
+          "fr": "Puc parlar ara.",
+          "en": "I can speak now.",
+          "ex": "Puc parlar ara.",
+          "exEn": "I can speak now.",
+          "blank": "parlar",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central reference, many unstressed written a and e sound like the neutral vowel [ə], and unstressed o often sounds like [u]. Valencian can keep the written vowels more distinct. Spelling stays the same across these reference pronunciations."
+        }
+      ],
+      "probes": [
+        {
+          "id": "vowel-reduction.p1",
+          "fr": "casa",
+          "en": "the final a",
+          "options": [
+            "the first a",
+            "both vowels equally",
+            "neither vowel"
+          ],
+          "ex": "La casa del pare és aquí.",
+          "exEn": "My father's house is here.",
+          "ask": "In Central «casa», which written vowel is unstressed and can sound like [ə]?",
+          "mode": "recognition"
+        },
+        {
+          "id": "vowel-reduction.p2",
+          "fr": "parlar",
+          "en": "the first a",
+          "options": [
+            "the second a",
+            "both are stressed",
+            "the final r"
+          ],
+          "ex": "Vol parlar amb la mare.",
+          "exEn": "She wants to speak to her mother.",
+          "ask": "Which vowel is unstressed in «parlar»?",
+          "mode": "recognition"
+        },
+        {
+          "id": "vowel-reduction.p3",
+          "fr": "porta",
+          "en": "Keep the same spelling.",
+          "options": [
+            "Change its final a to e.",
+            "Always insert an accent.",
+            "Remove its last vowel."
+          ],
+          "ex": "La porta de casa és gran.",
+          "exEn": "The door of the house is large.",
+          "ask": "A Valencian and a Central speaker say «porta» differently. How should the written word change?",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "letter-sound-correspondences",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns.",
+        "commonMistake": "A middle dot between two l letters distinguishes l·l from ll. A printed pattern is preparation for listening and dictation.",
+        "examples": [
+          {
+            "fr": "Té un any.",
+            "en": "She is one year old.",
+            "note": "Final ny is a single spelling unit."
+          },
+          {
+            "fr": "Veiem la lluna.",
+            "en": "We see the moon.",
+            "note": "Ll starts the word."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La pel·lícula ja comença.",
+            "en": "The film is starting.",
+            "note": "A middle dot separates these two l letters."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "letter-sound-correspondences.1",
+          "fr": "Té un any.",
+          "en": "She is one year old.",
+          "ex": "Té un any.",
+          "exEn": "She is one year old.",
+          "blank": "any",
+          "alts": [],
+          "testable": false,
+          "note": "Final ny is a single spelling unit."
+        },
+        {
+          "id": "letter-sound-correspondences.2",
+          "fr": "Veiem la lluna.",
+          "en": "We see the moon.",
+          "ex": "Veiem la lluna.",
+          "exEn": "We see the moon.",
+          "blank": "lluna",
+          "alts": [],
+          "testable": false,
+          "note": "Ll starts the word."
+        },
+        {
+          "id": "letter-sound-correspondences.3",
+          "fr": "La pel·lícula ja comença.",
+          "en": "The film is starting.",
+          "ex": "La pel·lícula ja comença.",
+          "exEn": "The film is starting.",
+          "blank": "pel·lícula",
+          "alts": [],
+          "testable": false,
+          "note": "A middle dot separates these two l letters."
+        },
+        {
+          "id": "letter-sound-correspondences.4",
+          "fr": "Aquest cotxe és del pare.",
+          "en": "This car belongs to my father.",
+          "ex": "Aquest cotxe és del pare.",
+          "exEn": "This car belongs to my father.",
+          "blank": "cotxe",
+          "alts": [],
+          "testable": false,
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+        },
+        {
+          "id": "letter-sound-correspondences.5",
+          "fr": "El peix és a la cuina.",
+          "en": "The fish is in the kitchen.",
+          "ex": "El peix és a la cuina.",
+          "exEn": "The fish is in the kitchen.",
+          "blank": "peix",
+          "alts": [],
+          "testable": false,
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+        },
+        {
+          "id": "letter-sound-correspondences.6",
+          "fr": "Vaig cap a casa.",
+          "en": "I'm heading home.",
+          "ex": "Vaig cap a casa.",
+          "exEn": "I'm heading home.",
+          "blank": "Vaig",
+          "alts": [],
+          "testable": false,
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+        },
+        {
+          "id": "letter-sound-correspondences.7",
+          "fr": "Qui ve demà?",
+          "en": "Who is coming tomorrow?",
+          "ex": "Qui ve demà?",
+          "exEn": "Who is coming tomorrow?",
+          "blank": "Qui",
+          "alts": [],
+          "testable": false,
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+        },
+        {
+          "id": "letter-sound-correspondences.8",
+          "fr": "Portem una guitarra.",
+          "en": "We're bringing a guitar.",
+          "ex": "Portem una guitarra.",
+          "exEn": "We're bringing a guitar.",
+          "blank": "guitarra",
+          "alts": [],
+          "testable": false,
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+        },
+        {
+          "id": "letter-sound-correspondences.9",
+          "fr": "La plaça és a prop.",
+          "en": "The square is nearby.",
+          "ex": "La plaça és a prop.",
+          "exEn": "The square is nearby.",
+          "blank": "plaça",
+          "alts": [],
+          "testable": false,
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+        },
+        {
+          "id": "letter-sound-correspondences.10",
+          "fr": "El joc ja ha començat.",
+          "en": "The game has already begun.",
+          "ex": "El joc ja ha començat.",
+          "exEn": "The game has already begun.",
+          "blank": "joc",
+          "alts": [],
+          "testable": false,
+          "note": "Read recurring Catalan letter groups as units. Ny commonly represents one palatal nasal, as in any. Ll in lluna differs from the written l·l in pel·lícula. Tx in cotxe and ix in peix represent different consonant patterns."
+        }
+      ],
+      "probes": [
+        {
+          "id": "letter-sound-correspondences.p1",
+          "fr": "muntanya",
+          "en": "ny",
+          "options": [
+            "tx",
+            "qu",
+            "l·l"
+          ],
+          "ex": "Veiem la muntanya des de casa.",
+          "exEn": "We see the mountain from home.",
+          "ask": "Which group in «muntanya» represents the palatal nasal?",
+          "mode": "recognition"
+        },
+        {
+          "id": "letter-sound-correspondences.p2",
+          "fr": "col·legi",
+          "en": "l·l",
+          "options": [
+            "ll",
+            "ny",
+            "gu"
+          ],
+          "ex": "Som davant del col·legi.",
+          "exEn": "We're in front of the school.",
+          "ask": "Which spelling occurs between the vowels in «col·legi»?",
+          "mode": "recognition"
+        },
+        {
+          "id": "letter-sound-correspondences.p3",
+          "fr": "dutxa",
+          "en": "tx",
+          "options": [
+            "ix",
+            "ny",
+            "ll"
+          ],
+          "ex": "La dutxa del bany és nova.",
+          "exEn": "The shower in the bathroom is new.",
+          "ask": "Which written group in «dutxa» corresponds to the group in «cotxe»?",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "s-z-voicing",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "In the Central model, single s between vowels is often voiced, while ss between vowels is voiceless. Compare casa with passa. Ç and c before e or i can also spell the voiceless sound. Regional patterns differ.",
+        "commonMistake": "A different pronunciation in an accepted variety is not an incorrect spelling. The written questions here examine the reference pattern.",
+        "examples": [
+          {
+            "fr": "La casa té dues portes.",
+            "en": "The house has two doors.",
+            "note": "A single s between vowels in casa models [z]."
+          },
+          {
+            "fr": "Passa per aquí.",
+            "en": "Come through here.",
+            "note": "Ss in passa models [s]."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "La peça és petita.",
+            "en": "The piece is small.",
+            "note": "Ç spells the voiceless consonant."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "s-z-voicing.1",
+          "fr": "La casa té dues portes.",
+          "en": "The house has two doors.",
+          "ex": "La casa té dues portes.",
+          "exEn": "The house has two doors.",
+          "blank": "casa",
+          "alts": [],
+          "testable": false,
+          "note": "A single s between vowels in casa models [z]."
+        },
+        {
+          "id": "s-z-voicing.2",
+          "fr": "Passa per aquí.",
+          "en": "Come through here.",
+          "ex": "Passa per aquí.",
+          "exEn": "Come through here.",
+          "blank": "Passa",
+          "alts": [],
+          "testable": false,
+          "note": "Ss in passa models [s]."
+        },
+        {
+          "id": "s-z-voicing.3",
+          "fr": "La peça és petita.",
+          "en": "The piece is small.",
+          "ex": "La peça és petita.",
+          "exEn": "The piece is small.",
+          "blank": "peça",
+          "alts": [],
+          "testable": false,
+          "note": "Ç spells the voiceless consonant."
+        },
+        {
+          "id": "s-z-voicing.4",
+          "fr": "La rosa és per a tu.",
+          "en": "The rose is for you.",
+          "ex": "La rosa és per a tu.",
+          "exEn": "The rose is for you.",
+          "blank": "rosa",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central model, single s between vowels is often voiced, while ss between vowels is voiceless. Compare casa with passa. Ç and c before e or i can also spell the voiceless sound. Regional patterns differ."
+        },
+        {
+          "id": "s-z-voicing.5",
+          "fr": "La bossa és meva.",
+          "en": "The bag is mine.",
+          "ex": "La bossa és meva.",
+          "exEn": "The bag is mine.",
+          "blank": "bossa",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central model, single s between vowels is often voiced, while ss between vowels is voiceless. Compare casa with passa. Ç and c before e or i can also spell the voiceless sound. Regional patterns differ."
+        },
+        {
+          "id": "s-z-voicing.6",
+          "fr": "Posa el got a la taula.",
+          "en": "Put the glass on the table.",
+          "ex": "Posa el got a la taula.",
+          "exEn": "Put the glass on the table.",
+          "blank": "Posa",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central model, single s between vowels is often voiced, while ss between vowels is voiceless. Compare casa with passa. Ç and c before e or i can also spell the voiceless sound. Regional patterns differ."
+        },
+        {
+          "id": "s-z-voicing.7",
+          "fr": "L’home pesa el pa.",
+          "en": "The man weighs the bread.",
+          "ex": "L’home pesa el pa.",
+          "exEn": "The man weighs the bread.",
+          "blank": "pesa",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central model, single s between vowels is often voiced, while ss between vowels is voiceless. Compare casa with passa. Ç and c before e or i can also spell the voiceless sound. Regional patterns differ."
+        },
+        {
+          "id": "s-z-voicing.8",
+          "fr": "El sol ja surt.",
+          "en": "The sun is coming up.",
+          "ex": "El sol ja surt.",
+          "exEn": "The sun is coming up.",
+          "blank": "sol",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central model, single s between vowels is often voiced, while ss between vowels is voiceless. Compare casa with passa. Ç and c before e or i can also spell the voiceless sound. Regional patterns differ."
+        },
+        {
+          "id": "s-z-voicing.9",
+          "fr": "Busca una tassa neta.",
+          "en": "Look for a clean cup.",
+          "ex": "Busca una tassa neta.",
+          "exEn": "Look for a clean cup.",
+          "blank": "tassa",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central model, single s between vowels is often voiced, while ss between vowels is voiceless. Compare casa with passa. Ç and c before e or i can also spell the voiceless sound. Regional patterns differ."
+        },
+        {
+          "id": "s-z-voicing.10",
+          "fr": "La zona és tranquil·la.",
+          "en": "The area is quiet.",
+          "ex": "La zona és tranquil·la.",
+          "exEn": "The area is quiet.",
+          "blank": "zona",
+          "alts": [],
+          "testable": false,
+          "note": "In the Central model, single s between vowels is often voiced, while ss between vowels is voiceless. Compare casa with passa. Ç and c before e or i can also spell the voiceless sound. Regional patterns differ."
+        }
+      ],
+      "probes": [
+        {
+          "id": "s-z-voicing.p1",
+          "fr": "casa, tassa",
+          "en": "casa",
+          "options": [
+            "tassa",
+            "both",
+            "neither"
+          ],
+          "ex": "Tornem a casa demà.",
+          "exEn": "We're returning home tomorrow.",
+          "ask": "In the Central reference, which of «casa» and «tassa» has a voiced s between vowels?",
+          "mode": "recognition"
+        },
+        {
+          "id": "s-z-voicing.p2",
+          "fr": "plaça",
+          "en": "voiceless [s]",
+          "options": [
+            "voiced [z]",
+            "a tap [ɾ]",
+            "a nasal [m]"
+          ],
+          "ex": "Ens trobem a la plaça.",
+          "exEn": "We meet in the square.",
+          "ask": "Which Central reference sound does ç represent in «plaça»?",
+          "mode": "recognition"
+        },
+        {
+          "id": "s-z-voicing.p3",
+          "fr": "onze",
+          "en": "z",
+          "options": [
+            "ss",
+            "ç",
+            "rr"
+          ],
+          "ex": "Són les onze.",
+          "exEn": "It's eleven o'clock.",
+          "ask": "Which printed letter represents the voiced sibilant in «onze»?",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "tap-and-trill-r",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "A single r between vowels often represents a tap. Double rr between vowels represents a trill, and an initial r normally belongs to the trill series. Many Central infinitives lose their final r in speech. Writing keeps it.",
+        "commonMistake": "The double spelling is used between vowels. An initial trill is normally written with one r. The written task cannot establish that you produce either sound.",
+        "examples": [
+          {
+            "fr": "El pare té una carta.",
+            "en": "Father has a letter.",
+            "note": "The middle r is a tap in the reference pattern."
+          },
+          {
+            "fr": "La terra és seca.",
+            "en": "The earth is dry.",
+            "note": "Intervocalic rr marks a trill."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "El riu baixa ple.",
+            "en": "The river is running high.",
+            "note": "A single initial r belongs to the trill series."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "tap-and-trill-r.1",
+          "fr": "El pare té una carta.",
+          "en": "Father has a letter.",
+          "ex": "El pare té una carta.",
+          "exEn": "Father has a letter.",
+          "blank": "pare",
+          "alts": [],
+          "testable": false,
+          "note": "The middle r is a tap in the reference pattern."
+        },
+        {
+          "id": "tap-and-trill-r.2",
+          "fr": "La terra és seca.",
+          "en": "The earth is dry.",
+          "ex": "La terra és seca.",
+          "exEn": "The earth is dry.",
+          "blank": "terra",
+          "alts": [],
+          "testable": false,
+          "note": "Intervocalic rr marks a trill."
+        },
+        {
+          "id": "tap-and-trill-r.3",
+          "fr": "El riu baixa ple.",
+          "en": "The river is running high.",
+          "ex": "El riu baixa ple.",
+          "exEn": "The river is running high.",
+          "blank": "riu",
+          "alts": [],
+          "testable": false,
+          "note": "A single initial r belongs to the trill series."
+        },
+        {
+          "id": "tap-and-trill-r.4",
+          "fr": "La cara és neta.",
+          "en": "The face is clean.",
+          "ex": "La cara és neta.",
+          "exEn": "The face is clean.",
+          "blank": "cara",
+          "alts": [],
+          "testable": false,
+          "note": "A single r between vowels often represents a tap. Double rr between vowels represents a trill, and an initial r normally belongs to the trill series. Many Central infinitives lose their final r in speech. Writing keeps it."
+        },
+        {
+          "id": "tap-and-trill-r.5",
+          "fr": "Té una torre petita.",
+          "en": "It has a small tower.",
+          "ex": "Té una torre petita.",
+          "exEn": "It has a small tower.",
+          "blank": "torre",
+          "alts": [],
+          "testable": false,
+          "note": "A single r between vowels often represents a tap. Double rr between vowels represents a trill, and an initial r normally belongs to the trill series. Many Central infinitives lose their final r in speech. Writing keeps it."
+        },
+        {
+          "id": "tap-and-trill-r.6",
+          "fr": "Mira la pera.",
+          "en": "Look at the pear.",
+          "ex": "Mira la pera.",
+          "exEn": "Look at the pear.",
+          "blank": "pera",
+          "alts": [],
+          "testable": false,
+          "note": "A single r between vowels often represents a tap. Double rr between vowels represents a trill, and an initial r normally belongs to the trill series. Many Central infinitives lose their final r in speech. Writing keeps it."
+        },
+        {
+          "id": "tap-and-trill-r.7",
+          "fr": "El carrer és estret.",
+          "en": "The street is narrow.",
+          "ex": "El carrer és estret.",
+          "exEn": "The street is narrow.",
+          "blank": "carrer",
+          "alts": [],
+          "testable": false,
+          "note": "A single r between vowels often represents a tap. Double rr between vowels represents a trill, and an initial r normally belongs to the trill series. Many Central infinitives lose their final r in speech. Writing keeps it."
+        },
+        {
+          "id": "tap-and-trill-r.8",
+          "fr": "Vull cantar una cançó.",
+          "en": "I want to sing a song.",
+          "ex": "Vull cantar una cançó.",
+          "exEn": "I want to sing a song.",
+          "blank": "cantar",
+          "alts": [],
+          "testable": false,
+          "note": "A single r between vowels often represents a tap. Double rr between vowels represents a trill, and an initial r normally belongs to the trill series. Many Central infinitives lose their final r in speech. Writing keeps it."
+        },
+        {
+          "id": "tap-and-trill-r.9",
+          "fr": "La roba és al llit.",
+          "en": "The clothes are on the bed.",
+          "ex": "La roba és al llit.",
+          "exEn": "The clothes are on the bed.",
+          "blank": "roba",
+          "alts": [],
+          "testable": false,
+          "note": "A single r between vowels often represents a tap. Double rr between vowels represents a trill, and an initial r normally belongs to the trill series. Many Central infinitives lose their final r in speech. Writing keeps it."
+        },
+        {
+          "id": "tap-and-trill-r.10",
+          "fr": "Ara puc venir.",
+          "en": "Now I can come.",
+          "ex": "Ara puc venir.",
+          "exEn": "Now I can come.",
+          "blank": "venir",
+          "alts": [],
+          "testable": false,
+          "note": "A single r between vowels often represents a tap. Double rr between vowels represents a trill, and an initial r normally belongs to the trill series. Many Central infinitives lose their final r in speech. Writing keeps it."
+        }
+      ],
+      "probes": [
+        {
+          "id": "tap-and-trill-r.p1",
+          "fr": "cara, carro",
+          "en": "carro",
+          "options": [
+            "cara",
+            "both",
+            "neither"
+          ],
+          "ex": "El carro és al carrer.",
+          "exEn": "The cart is in the street.",
+          "ask": "Which word in «cara, carro» contains an intervocalic trill?",
+          "mode": "recognition"
+        },
+        {
+          "id": "tap-and-trill-r.p2",
+          "fr": "arribar",
+          "en": "rr",
+          "options": [
+            "a",
+            "i",
+            "the final r"
+          ],
+          "ex": "Podem arribar aviat.",
+          "exEn": "We can arrive early.",
+          "ask": "Which spelling **inside** «arribar» represents the intervocalic trill?",
+          "mode": "recognition"
+        },
+        {
+          "id": "tap-and-trill-r.p3",
+          "fr": "dormir",
+          "en": "Keep the final r in writing.",
+          "options": [
+            "Spell it with rr instead.",
+            "Delete the r when writing.",
+            "Add an accent to the r."
+          ],
+          "ex": "Necessito dormir una mica.",
+          "exEn": "I need to sleep a little.",
+          "ask": "Many Central speakers leave the final r of «dormir» unpronounced. What happens to the written infinitive?",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "stress-and-written-accent",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Accent marks identify the stressed vowel. Grave à, è and ò contrast with acute é, í, ó and ú. Compare the pronoun ell with words such as també or demà that need a written accent. Certain short word pairs keep a distinctive accent, such as és and es.",
+        "commonMistake": "A familiar short word may still require a distinguishing mark. In és gran the accented és is a form of ser.",
+        "examples": [
+          {
+            "fr": "Demà vaig a casa.",
+            "en": "I'm going home tomorrow.",
+            "note": "A grave accent marks the stressed final a."
+          },
+          {
+            "fr": "Ella també ve.",
+            "en": "She's coming too.",
+            "note": "The final closed e takes an acute accent."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ell és alt.",
+            "en": "He is tall.",
+            "note": "This is the verb ser, rather than the weak pronoun es."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "stress-and-written-accent.1",
+          "fr": "Demà vaig a casa.",
+          "en": "I'm going home tomorrow.",
+          "ex": "Demà vaig a casa.",
+          "exEn": "I'm going home tomorrow.",
+          "blank": "Demà",
+          "alts": [],
+          "testable": true,
+          "note": "A grave accent marks the stressed final a."
+        },
+        {
+          "id": "stress-and-written-accent.2",
+          "fr": "Ella també ve.",
+          "en": "She's coming too.",
+          "ex": "Ella també ve.",
+          "exEn": "She's coming too.",
+          "blank": "també",
+          "alts": [],
+          "testable": true,
+          "note": "The final closed e takes an acute accent."
+        },
+        {
+          "id": "stress-and-written-accent.3",
+          "fr": "Ell és alt.",
+          "en": "He is tall.",
+          "ex": "Ell és alt.",
+          "exEn": "He is tall.",
+          "blank": "és",
+          "alts": [],
+          "testable": true,
+          "note": "This is the verb ser, rather than the weak pronoun es."
+        },
+        {
+          "id": "stress-and-written-accent.4",
+          "fr": "Prenc cafè al matí.",
+          "en": "I have coffee in the morning.",
+          "ex": "Prenc cafè al matí.",
+          "exEn": "I have coffee in the morning.",
+          "blank": "cafè",
+          "alts": [],
+          "testable": true,
+          "note": "Accent marks identify the stressed vowel. Grave à, è and ò contrast with acute é, í, ó and ú. Compare the pronoun ell with words such as també or demà that need a written accent. Certain short word pairs keep a distinctive accent, such as és and es."
+        },
+        {
+          "id": "stress-and-written-accent.5",
+          "fr": "Tinc el telèfon a la mà.",
+          "en": "I have the phone in my hand.",
+          "ex": "Tinc el telèfon a la mà.",
+          "exEn": "I have the phone in my hand.",
+          "blank": "telèfon",
+          "alts": [],
+          "testable": true,
+          "note": "Accent marks identify the stressed vowel. Grave à, è and ò contrast with acute é, í, ó and ú. Compare the pronoun ell with words such as també or demà that need a written accent. Certain short word pairs keep a distinctive accent, such as és and es."
+        },
+        {
+          "id": "stress-and-written-accent.6",
+          "fr": "La cançó és curta.",
+          "en": "The song is short.",
+          "ex": "La cançó és curta.",
+          "exEn": "The song is short.",
+          "blank": "cançó",
+          "alts": [],
+          "testable": true,
+          "note": "Accent marks identify the stressed vowel. Grave à, è and ò contrast with acute é, í, ó and ú. Compare the pronoun ell with words such as també or demà that need a written accent. Certain short word pairs keep a distinctive accent, such as és and es."
+        },
+        {
+          "id": "stress-and-written-accent.7",
+          "fr": "Què vols ara?",
+          "en": "What do you want now?",
+          "ex": "Què vols ara?",
+          "exEn": "What do you want now?",
+          "blank": "Què",
+          "alts": [],
+          "testable": true,
+          "note": "Accent marks identify the stressed vowel. Grave à, è and ò contrast with acute é, í, ó and ú. Compare the pronoun ell with words such as també or demà that need a written accent. Certain short word pairs keep a distinctive accent, such as és and es."
+        },
+        {
+          "id": "stress-and-written-accent.8",
+          "fr": "Només tinc un llibre.",
+          "en": "I only have one book.",
+          "ex": "Només tinc un llibre.",
+          "exEn": "I only have one book.",
+          "blank": "Només",
+          "alts": [],
+          "testable": true,
+          "note": "Accent marks identify the stressed vowel. Grave à, è and ò contrast with acute é, í, ó and ú. Compare the pronoun ell with words such as també or demà that need a written accent. Certain short word pairs keep a distinctive accent, such as és and es."
+        },
+        {
+          "id": "stress-and-written-accent.9",
+          "fr": "Necessito més temps.",
+          "en": "I need more time.",
+          "ex": "Necessito més temps.",
+          "exEn": "I need more time.",
+          "blank": "més",
+          "alts": [],
+          "testable": true,
+          "note": "Accent marks identify the stressed vowel. Grave à, è and ò contrast with acute é, í, ó and ú. Compare the pronoun ell with words such as també or demà that need a written accent. Certain short word pairs keep a distinctive accent, such as és and es."
+        },
+        {
+          "id": "stress-and-written-accent.10",
+          "fr": "Són amics meus.",
+          "en": "They're friends of mine.",
+          "ex": "Són amics meus.",
+          "exEn": "They're friends of mine.",
+          "blank": "Són",
+          "alts": [],
+          "testable": true,
+          "note": "Accent marks identify the stressed vowel. Grave à, è and ò contrast with acute é, í, ó and ú. Compare the pronoun ell with words such as també or demà that need a written accent. Certain short word pairs keep a distinctive accent, such as és and es."
+        }
+      ],
+      "probes": [
+        {
+          "id": "stress-and-written-accent.p1",
+          "fr": "Ella ___ de Girona. (ser)",
+          "en": "és",
+          "options": [
+            "es",
+            "em",
+            "et"
+          ],
+          "ex": "La mare és de Girona.",
+          "exEn": "My mother is from Girona."
+        },
+        {
+          "id": "stress-and-written-accent.p2",
+          "fr": "música",
+          "en": "the first syllable",
+          "options": [
+            "the second syllable",
+            "the last syllable",
+            "no syllable is stressed"
+          ],
+          "ex": "La música comença ara.",
+          "exEn": "The music starts now.",
+          "ask": "Which syllable carries the written stress in «música»?"
+        },
+        {
+          "id": "stress-and-written-accent.p3",
+          "fr": "camí",
+          "en": "final í",
+          "options": [
+            "initial a",
+            "both vowels",
+            "neither vowel"
+          ],
+          "ex": "El camí és llarg.",
+          "exEn": "The path is long.",
+          "ask": "Which vowel carries the written accent in «camí»?"
+        }
+      ]
+    },
+    {
+      "id": "alphabet-and-spelling-aloud",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use letter names to spell a word for someone. Distinguish c (ce) from ç (ce trencada), and the written middle dot in l·l from the digraph ll. A name or email can require the names of punctuation marks too.",
+        "commonMistake": "If someone asks for the spelling, giving the meaning of the word will not tell them which letters to type.",
+        "examples": [
+          {
+            "fr": "El nom comença amb ema.",
+            "en": "The name begins with M.",
+            "note": "Ema is the name of m."
+          },
+          {
+            "fr": "La primera lletra és una ce.",
+            "en": "The first letter is C.",
+            "note": "Ce is the name of c."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Escriu una ce trencada.",
+            "en": "Write a c-cedilla.",
+            "note": "The mark below c distinguishes ç."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "alphabet-and-spelling-aloud.1",
+          "fr": "El nom comença amb ema.",
+          "en": "The name begins with M.",
+          "ex": "El nom comença amb ema.",
+          "exEn": "The name begins with M.",
+          "blank": "ema",
+          "alts": [],
+          "testable": false,
+          "note": "Ema is the name of m."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.2",
+          "fr": "La primera lletra és una ce.",
+          "en": "The first letter is C.",
+          "ex": "La primera lletra és una ce.",
+          "exEn": "The first letter is C.",
+          "blank": "ce",
+          "alts": [],
+          "testable": false,
+          "note": "Ce is the name of c."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.3",
+          "fr": "Escriu una ce trencada.",
+          "en": "Write a c-cedilla.",
+          "ex": "Escriu una ce trencada.",
+          "exEn": "Write a c-cedilla.",
+          "blank": "ce trencada",
+          "alts": [],
+          "testable": false,
+          "note": "The mark below c distinguishes ç."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.4",
+          "fr": "El meu nom porta una erra.",
+          "en": "My name contains an R.",
+          "ex": "El meu nom porta una erra.",
+          "exEn": "My name contains an R.",
+          "blank": "erra",
+          "alts": [],
+          "testable": false,
+          "note": "Use letter names to spell a word for someone. Distinguish c (ce) from ç (ce trencada), and the written middle dot in l·l from the digraph ll. A name or email can require the names of punctuation marks too."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.5",
+          "fr": "Afegeix-hi un punt.",
+          "en": "Add a dot to it.",
+          "ex": "Afegeix-hi un punt.",
+          "exEn": "Add a dot to it.",
+          "blank": "punt",
+          "alts": [],
+          "testable": false,
+          "note": "Use letter names to spell a word for someone. Distinguish c (ce) from ç (ce trencada), and the written middle dot in l·l from the digraph ll. A name or email can require the names of punctuation marks too."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.6",
+          "fr": "El signe @ és una arrova.",
+          "en": "The @ sign is an at sign.",
+          "ex": "El signe @ és una arrova.",
+          "exEn": "The @ sign is an at sign.",
+          "blank": "arrova",
+          "alts": [],
+          "testable": false,
+          "note": "Use letter names to spell a word for someone. Distinguish c (ce) from ç (ce trencada), and the written middle dot in l·l from the digraph ll. A name or email can require the names of punctuation marks too."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.7",
+          "fr": "Comença amb una hac.",
+          "en": "It starts with an H.",
+          "ex": "Comença amb una hac.",
+          "exEn": "It starts with an H.",
+          "blank": "hac",
+          "alts": [],
+          "testable": false,
+          "note": "Use letter names to spell a word for someone. Distinguish c (ce) from ç (ce trencada), and the written middle dot in l·l from the digraph ll. A name or email can require the names of punctuation marks too."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.8",
+          "fr": "La darrera lletra és una ena.",
+          "en": "The last letter is N.",
+          "ex": "La darrera lletra és una ena.",
+          "exEn": "The last letter is N.",
+          "blank": "ena",
+          "alts": [],
+          "testable": false,
+          "note": "Use letter names to spell a word for someone. Distinguish c (ce) from ç (ce trencada), and the written middle dot in l·l from the digraph ll. A name or email can require the names of punctuation marks too."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.9",
+          "fr": "Hi ha un guionet.",
+          "en": "There is a hyphen.",
+          "ex": "Hi ha un guionet.",
+          "exEn": "There is a hyphen.",
+          "blank": "guionet",
+          "alts": [],
+          "testable": false,
+          "note": "Use letter names to spell a word for someone. Distinguish c (ce) from ç (ce trencada), and the written middle dot in l·l from the digraph ll. A name or email can require the names of punctuation marks too."
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.10",
+          "fr": "La o porta un accent agut.",
+          "en": "The O has an acute accent.",
+          "ex": "La o porta un accent agut.",
+          "exEn": "The O has an acute accent.",
+          "blank": "accent agut",
+          "alts": [],
+          "testable": false,
+          "note": "Use letter names to spell a word for someone. Distinguish c (ce) from ç (ce trencada), and the written middle dot in l·l from the digraph ll. A name or email can require the names of punctuation marks too."
+        }
+      ],
+      "probes": [
+        {
+          "id": "alphabet-and-spelling-aloud.p1",
+          "fr": "ç",
+          "en": "ce trencada",
+          "options": [
+            "ema",
+            "erra",
+            "hac"
+          ],
+          "ex": "La paraula plaça porta una ce trencada.",
+          "exEn": "The word plaça contains a c-cedilla.",
+          "ask": "What is the Catalan name of «ç»?",
+          "mode": "recognition"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p2",
+          "fr": "@",
+          "en": "arrova",
+          "options": [
+            "punt",
+            "guionet",
+            "coma"
+          ],
+          "ex": "Escriu una arrova abans del nom del servei.",
+          "exEn": "Type an at sign before the name of the service.",
+          "ask": "Which name identifies «@» in an email address?",
+          "mode": "recognition"
+        },
+        {
+          "id": "alphabet-and-spelling-aloud.p3",
+          "fr": "A-N-A",
+          "en": "a, ena, a",
+          "options": [
+            "a, ema, a",
+            "e, ena, e",
+            "a, erra, a"
+          ],
+          "ex": "El nom Ana s’escriu amb una ena.",
+          "exEn": "The name Ana is spelled with one N.",
+          "ask": "Which sequence of Catalan letter names spells «A-N-A»?",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "question-intonation",
+      "category": "pronunciation",
+      "level": "A1",
+      "teaching": {
+        "rule": "A yes/no question can keep the same word order as a statement. The listener uses melody and context, and a reader sees the question mark. Melodies differ by variety, so written punctuation alone supplies no evidence about how a voice sounds.",
+        "commonMistake": "Do not move the verb simply because a statement becomes a question. In ordinary writing, Vens and Vens? differ in punctuation.",
+        "examples": [
+          {
+            "fr": "Vens amb nosaltres?",
+            "en": "Are you coming with us?",
+            "note": "The speaker asks for confirmation."
+          },
+          {
+            "fr": "Vens amb nosaltres.",
+            "en": "You're coming with us.",
+            "note": "The same words make a statement."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Demà treballeu?",
+            "en": "Are you all working tomorrow?",
+            "note": "The words stay in statement order."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "question-intonation.1",
+          "fr": "Vens amb nosaltres?",
+          "en": "Are you coming with us?",
+          "ex": "Vens amb nosaltres?",
+          "exEn": "Are you coming with us?",
+          "blank": "Vens",
+          "alts": [],
+          "testable": false,
+          "note": "The speaker asks for confirmation."
+        },
+        {
+          "id": "question-intonation.2",
+          "fr": "Vens amb nosaltres.",
+          "en": "You're coming with us.",
+          "ex": "Vens amb nosaltres.",
+          "exEn": "You're coming with us.",
+          "blank": "Vens",
+          "alts": [],
+          "testable": false,
+          "note": "The same words make a statement."
+        },
+        {
+          "id": "question-intonation.3",
+          "fr": "Demà treballeu?",
+          "en": "Are you all working tomorrow?",
+          "ex": "Demà treballeu?",
+          "exEn": "Are you all working tomorrow?",
+          "blank": "treballeu",
+          "alts": [],
+          "testable": false,
+          "note": "The words stay in statement order."
+        },
+        {
+          "id": "question-intonation.4",
+          "fr": "Tens el llibre?",
+          "en": "Do you have the book?",
+          "ex": "Tens el llibre?",
+          "exEn": "Do you have the book?",
+          "blank": "Tens",
+          "alts": [],
+          "testable": false,
+          "note": "A yes/no question can keep the same word order as a statement. The listener uses melody and context, and a reader sees the question mark. Melodies differ by variety, so written punctuation alone supplies no evidence about how a voice sounds."
+        },
+        {
+          "id": "question-intonation.5",
+          "fr": "El tren arriba avui?",
+          "en": "Does the train arrive today?",
+          "ex": "El tren arriba avui?",
+          "exEn": "Does the train arrive today?",
+          "blank": "arriba",
+          "alts": [],
+          "testable": false,
+          "note": "A yes/no question can keep the same word order as a statement. The listener uses melody and context, and a reader sees the question mark. Melodies differ by variety, so written punctuation alone supplies no evidence about how a voice sounds."
+        },
+        {
+          "id": "question-intonation.6",
+          "fr": "Coneixeu la Marta?",
+          "en": "Do you all know Marta?",
+          "ex": "Coneixeu la Marta?",
+          "exEn": "Do you all know Marta?",
+          "blank": "Coneixeu",
+          "alts": [],
+          "testable": false,
+          "note": "A yes/no question can keep the same word order as a statement. The listener uses melody and context, and a reader sees the question mark. Melodies differ by variety, so written punctuation alone supplies no evidence about how a voice sounds."
+        },
+        {
+          "id": "question-intonation.7",
+          "fr": "Portes diners?",
+          "en": "Are you carrying money?",
+          "ex": "Portes diners?",
+          "exEn": "Are you carrying money?",
+          "blank": "Portes",
+          "alts": [],
+          "testable": false,
+          "note": "A yes/no question can keep the same word order as a statement. The listener uses melody and context, and a reader sees the question mark. Melodies differ by variety, so written punctuation alone supplies no evidence about how a voice sounds."
+        },
+        {
+          "id": "question-intonation.8",
+          "fr": "La porta és oberta?",
+          "en": "Is the door open?",
+          "ex": "La porta és oberta?",
+          "exEn": "Is the door open?",
+          "blank": "oberta",
+          "alts": [],
+          "testable": false,
+          "note": "A yes/no question can keep the same word order as a statement. The listener uses melody and context, and a reader sees the question mark. Melodies differ by variety, so written punctuation alone supplies no evidence about how a voice sounds."
+        },
+        {
+          "id": "question-intonation.9",
+          "fr": "Ho entens?",
+          "en": "Do you understand it?",
+          "ex": "Ho entens?",
+          "exEn": "Do you understand it?",
+          "blank": "entens",
+          "alts": [],
+          "testable": false,
+          "note": "A yes/no question can keep the same word order as a statement. The listener uses melody and context, and a reader sees the question mark. Melodies differ by variety, so written punctuation alone supplies no evidence about how a voice sounds."
+        },
+        {
+          "id": "question-intonation.10",
+          "fr": "Tornem ara?",
+          "en": "Shall we go back now?",
+          "ex": "Tornem ara?",
+          "exEn": "Shall we go back now?",
+          "blank": "Tornem",
+          "alts": [],
+          "testable": false,
+          "note": "A yes/no question can keep the same word order as a statement. The listener uses melody and context, and a reader sees the question mark. Melodies differ by variety, so written punctuation alone supplies no evidence about how a voice sounds."
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-intonation.p1",
+          "fr": "Ja hi som?",
+          "en": "a question asking for confirmation",
+          "options": [
+            "an order to leave",
+            "a statement of certainty",
+            "an instruction to write"
+          ],
+          "ex": "Ja hi som? Encara no.",
+          "exEn": "Are we there yet? Not yet.",
+          "ask": "How does the punctuation frame «Ja hi som?»?",
+          "mode": "recognition"
+        },
+        {
+          "id": "question-intonation.p2",
+          "fr": "Venen avui. Venen avui?",
+          "en": "The second asks for confirmation.",
+          "options": [
+            "The subject changes.",
+            "The first is a command.",
+            "The second changes to past tense."
+          ],
+          "ex": "Venen avui? Sí, venen avui.",
+          "exEn": "Are they coming today? Yes, they are.",
+          "ask": "Compare «Venen avui.» with «Venen avui?». What changes?",
+          "mode": "recognition"
+        },
+        {
+          "id": "question-intonation.p3",
+          "fr": "Tens temps?",
+          "en": "Tens temps.",
+          "options": [
+            "Tenies temps.",
+            "Tindràs temps.",
+            "Tenen temps."
+          ],
+          "ex": "Tens temps per parlar?",
+          "exEn": "Do you have time to talk?",
+          "ask": "Which statement preserves both the person and the tense of «Tens temps?»?",
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use em dic before your name, soc de before your place of origin, and visc a before your current home. Give your age with tinc and the number of years. A brief introduction can combine just two of these facts.",
+        "commonMistake": "Origin and current residence may differ. Visc a Girona need not mean that Girona is your birthplace.",
+        "examples": [
+          {
+            "fr": "Em dic Marta.",
+            "en": "My name is Marta.",
+            "note": "Em dic introduces my name."
+          },
+          {
+            "fr": "Soc de Lleida.",
+            "en": "I'm from Lleida.",
+            "note": "The old spelling sóc is also accepted."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ara visc a Girona.",
+            "en": "I now live in Girona.",
+            "note": "Visc gives my current home."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "introducing-yourself.1",
+          "fr": "Em dic Marta.",
+          "en": "My name is Marta.",
+          "ex": "Em dic Marta.",
+          "exEn": "My name is Marta.",
+          "blank": "Em dic",
+          "alts": [],
+          "testable": true,
+          "note": "Em dic introduces my name."
+        },
+        {
+          "id": "introducing-yourself.2",
+          "fr": "Soc de Lleida.",
+          "en": "I'm from Lleida.",
+          "ex": "Soc de Lleida.",
+          "exEn": "I'm from Lleida.",
+          "blank": "Soc de",
+          "alts": [
+            "Sóc de"
+          ],
+          "testable": true,
+          "note": "The old spelling sóc is also accepted."
+        },
+        {
+          "id": "introducing-yourself.3",
+          "fr": "Ara visc a Girona.",
+          "en": "I now live in Girona.",
+          "ex": "Ara visc a Girona.",
+          "exEn": "I now live in Girona.",
+          "blank": "visc",
+          "alts": [],
+          "testable": true,
+          "note": "Visc gives my current home."
+        },
+        {
+          "id": "introducing-yourself.4",
+          "fr": "Tinc deu anys.",
+          "en": "I'm ten years old.",
+          "ex": "Tinc deu anys.",
+          "exEn": "I'm ten years old.",
+          "blank": "Tinc",
+          "alts": [],
+          "testable": true,
+          "note": "Use em dic before your name, soc de before your place of origin, and visc a before your current home. Give your age with tinc and the number of years. A brief introduction can combine just two of these facts."
+        },
+        {
+          "id": "introducing-yourself.5",
+          "fr": "Parlo català i anglès.",
+          "en": "I speak Catalan and English.",
+          "ex": "Parlo català i anglès.",
+          "exEn": "I speak Catalan and English.",
+          "blank": "Parlo",
+          "alts": [
+            "Parle",
+            "Parl"
+          ],
+          "testable": true,
+          "note": "Standard regional forms can differ."
+        },
+        {
+          "id": "introducing-yourself.6",
+          "fr": "I tu, com et dius?",
+          "en": "And what's your name?",
+          "ex": "I tu, com et dius?",
+          "exEn": "And what's your name?",
+          "blank": "et dius",
+          "alts": [],
+          "testable": true,
+          "note": "Use em dic before your name, soc de before your place of origin, and visc a before your current home. Give your age with tinc and the number of years. A brief introduction can combine just two of these facts."
+        },
+        {
+          "id": "introducing-yourself.7",
+          "fr": "Aquesta és la meva germana.",
+          "en": "This is my sister.",
+          "ex": "Aquesta és la meva germana.",
+          "exEn": "This is my sister.",
+          "blank": "germana",
+          "alts": [],
+          "testable": true,
+          "note": "Use em dic before your name, soc de before your place of origin, and visc a before your current home. Give your age with tinc and the number of years. A brief introduction can combine just two of these facts."
+        },
+        {
+          "id": "introducing-yourself.8",
+          "fr": "Som de València.",
+          "en": "We're from Valencia.",
+          "ex": "Som de València.",
+          "exEn": "We're from Valencia.",
+          "blank": "Som de",
+          "alts": [],
+          "testable": true,
+          "note": "Use em dic before your name, soc de before your place of origin, and visc a before your current home. Give your age with tinc and the number of years. A brief introduction can combine just two of these facts."
+        },
+        {
+          "id": "introducing-yourself.9",
+          "fr": "El meu cognom és Vidal.",
+          "en": "My last name is Vidal.",
+          "ex": "El meu cognom és Vidal.",
+          "exEn": "My last name is Vidal.",
+          "blank": "cognom",
+          "alts": [],
+          "testable": true,
+          "note": "Use em dic before your name, soc de before your place of origin, and visc a before your current home. Give your age with tinc and the number of years. A brief introduction can combine just two of these facts."
+        },
+        {
+          "id": "introducing-yourself.10",
+          "fr": "Molt de gust, Anna.",
+          "en": "Nice to meet you, Anna.",
+          "ex": "Molt de gust, Anna.",
+          "exEn": "Nice to meet you, Anna.",
+          "blank": "Molt de gust",
+          "alts": [],
+          "testable": true,
+          "note": "Use em dic before your name, soc de before your place of origin, and visc a before your current home. Give your age with tinc and the number of years. A brief introduction can combine just two of these facts."
+        }
+      ],
+      "probes": [
+        {
+          "id": "introducing-yourself.p1",
+          "fr": "Em ___ Júlia. (my name is)",
+          "en": "dic",
+          "options": [
+            "dius",
+            "diu",
+            "diem"
+          ],
+          "ex": "Em dic Júlia i visc a Barcelona.",
+          "exEn": "My name is Júlia and I live in Barcelona."
+        },
+        {
+          "id": "introducing-yourself.p2",
+          "fr": "D’on ets?",
+          "en": "Soc de Girona.",
+          "options": [
+            "Tinc cinc anys.",
+            "Em dic Nil.",
+            "Parlo anglès."
+          ],
+          "ex": "Soc de Girona i ara visc a Lleida.",
+          "exEn": "I'm from Girona and now live in Lleida.",
+          "ask": "Which reply gives the information requested in «D’on ets?»?"
+        },
+        {
+          "id": "introducing-yourself.p3",
+          "fr": "On vius?",
+          "en": "A Barcelona.",
+          "options": [
+            "Dimarts.",
+            "Tinc vuit anys.",
+            "Em dic Pau."
+          ],
+          "ex": "Visc a Barcelona amb la família.",
+          "exEn": "I live in Barcelona with my family.",
+          "ask": "Which answer fits «On vius?»?"
+        }
+      ]
+    },
+    {
+      "id": "likes-and-dislikes",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast.",
+        "commonMistake": "After no m’agrada, tampoc agrees with a negative preference. També would fit an affirmative one.",
+        "examples": [
+          {
+            "fr": "M’agrada caminar pel poble.",
+            "en": "I like walking around the village.",
+            "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+          },
+          {
+            "fr": "No m’agrada esperar.",
+            "en": "I don't like waiting.",
+            "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "A mi tampoc m’agrada el fred.",
+            "en": "I don't like the cold either.",
+            "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "likes-and-dislikes.1",
+          "fr": "M’agrada caminar pel poble.",
+          "en": "I like walking around the village.",
+          "ex": "M’agrada caminar pel poble.",
+          "exEn": "I like walking around the village.",
+          "blank": "M’agrada",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        },
+        {
+          "id": "likes-and-dislikes.2",
+          "fr": "No m’agrada esperar.",
+          "en": "I don't like waiting.",
+          "ex": "No m’agrada esperar.",
+          "exEn": "I don't like waiting.",
+          "blank": "No m’agrada",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        },
+        {
+          "id": "likes-and-dislikes.3",
+          "fr": "A mi tampoc m’agrada el fred.",
+          "en": "I don't like the cold either.",
+          "ex": "A mi tampoc m’agrada el fred.",
+          "exEn": "I don't like the cold either.",
+          "blank": "tampoc",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        },
+        {
+          "id": "likes-and-dislikes.4",
+          "fr": "A mi també m’agrada llegir.",
+          "en": "I like reading too.",
+          "ex": "A mi també m’agrada llegir.",
+          "exEn": "I like reading too.",
+          "blank": "també",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        },
+        {
+          "id": "likes-and-dislikes.5",
+          "fr": "M’encanta aquesta música.",
+          "en": "I love this music.",
+          "ex": "M’encanta aquesta música.",
+          "exEn": "I love this music.",
+          "blank": "M’encanta",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        },
+        {
+          "id": "likes-and-dislikes.6",
+          "fr": "Prefereixo quedar-me aquí.",
+          "en": "I prefer to stay here.",
+          "ex": "Prefereixo quedar-me aquí.",
+          "exEn": "I prefer to stay here.",
+          "blank": "Prefereixo",
+          "alts": [
+            "Preferisc",
+            "Preferesc"
+          ],
+          "testable": true,
+          "note": "Valencian preferisc is also valid."
+        },
+        {
+          "id": "likes-and-dislikes.7",
+          "fr": "T’agrada el mar?",
+          "en": "Do you like the sea?",
+          "ex": "T’agrada el mar?",
+          "exEn": "Do you like the sea?",
+          "blank": "T’agrada",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        },
+        {
+          "id": "likes-and-dislikes.8",
+          "fr": "M’agraden els dies llargs.",
+          "en": "I like long days.",
+          "ex": "M’agraden els dies llargs.",
+          "exEn": "I like long days.",
+          "blank": "M’agraden",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        },
+        {
+          "id": "likes-and-dislikes.9",
+          "fr": "No vull anar al cinema.",
+          "en": "I don't want to go to the movies.",
+          "ex": "No vull anar al cinema.",
+          "exEn": "I don't want to go to the movies.",
+          "blank": "No vull",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        },
+        {
+          "id": "likes-and-dislikes.10",
+          "fr": "Jo sí que vull sortir.",
+          "en": "I do want to go out.",
+          "ex": "Jo sí que vull sortir.",
+          "exEn": "I do want to go out.",
+          "blank": "sí",
+          "alts": [],
+          "testable": true,
+          "note": "Name what you like after m’agrada or m’agraden. Use a mi també to share a positive preference, and a mi tampoc to share a negative one. A mi sí or a mi no makes a contrast."
+        }
+      ],
+      "probes": [
+        {
+          "id": "likes-and-dislikes.p1",
+          "fr": "No m’agrada el te. A mi ___. (I don't either)",
+          "en": "tampoc",
+          "options": [
+            "també",
+            "sí",
+            "sempre"
+          ],
+          "ex": "No m’agrada el te. A mi tampoc.",
+          "exEn": "I don't like tea. Neither do I."
+        },
+        {
+          "id": "likes-and-dislikes.p2",
+          "fr": "M’agrada ballar. A mi ___. (I do too)",
+          "en": "també",
+          "options": [
+            "tampoc",
+            "no",
+            "mai"
+          ],
+          "ex": "M’agrada ballar. A mi també.",
+          "exEn": "I like dancing. So do I."
+        },
+        {
+          "id": "likes-and-dislikes.p3",
+          "fr": "A mi no.",
+          "en": "I don't.",
+          "options": [
+            "I do too.",
+            "Neither do they.",
+            "All of us do."
+          ],
+          "ex": "T’agrada el cafè? A mi no.",
+          "exEn": "Do you like coffee? I don't.",
+          "ask": "In «T’agrada el cafè? A mi no», what does the final reply convey?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-transactions",
+      "category": "phrasing",
+      "level": "A1",
+      "teaching": {
+        "rule": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill.",
+        "commonMistake": "Use costa with one thing and costen with more than one. A payment method and an asking price call for different answers.",
+        "examples": [
+          {
+            "fr": "Voldria un cafè, si us plau.",
+            "en": "I'd like a coffee, please.",
+            "note": "A polite opening for an order."
+          },
+          {
+            "fr": "Quant costa aquest pa?",
+            "en": "How much does this loaf cost?",
+            "note": "One loaf takes costa."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quant costen les pomes?",
+            "en": "How much do the apples cost?",
+            "note": "The plural subject pomes takes costen."
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "everyday-transactions.1",
+          "fr": "Voldria un cafè, si us plau.",
+          "en": "I'd like a coffee, please.",
+          "ex": "Voldria un cafè, si us plau.",
+          "exEn": "I'd like a coffee, please.",
+          "blank": "Voldria",
+          "alts": [],
+          "testable": true,
+          "note": "A polite opening for an order."
+        },
+        {
+          "id": "everyday-transactions.2",
+          "fr": "Quant costa aquest pa?",
+          "en": "How much does this loaf cost?",
+          "ex": "Quant costa aquest pa?",
+          "exEn": "How much does this loaf cost?",
+          "blank": "costa",
+          "alts": [],
+          "testable": true,
+          "note": "One loaf takes costa."
+        },
+        {
+          "id": "everyday-transactions.3",
+          "fr": "Quant costen les pomes?",
+          "en": "How much do the apples cost?",
+          "ex": "Quant costen les pomes?",
+          "exEn": "How much do the apples cost?",
+          "blank": "costen",
+          "alts": [],
+          "testable": true,
+          "note": "The plural subject pomes takes costen."
+        },
+        {
+          "id": "everyday-transactions.4",
+          "fr": "Em posa un got d’aigua?",
+          "en": "Could you get me a glass of water?",
+          "ex": "Em posa un got d’aigua?",
+          "exEn": "Could you get me a glass of water?",
+          "blank": "Em posa",
+          "alts": [],
+          "testable": true,
+          "note": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill."
+        },
+        {
+          "id": "everyday-transactions.5",
+          "fr": "Puc pagar amb targeta?",
+          "en": "Can I pay by card?",
+          "ex": "Puc pagar amb targeta?",
+          "exEn": "Can I pay by card?",
+          "blank": "amb targeta",
+          "alts": [],
+          "testable": true,
+          "note": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill."
+        },
+        {
+          "id": "everyday-transactions.6",
+          "fr": "Pago en efectiu.",
+          "en": "I pay in cash.",
+          "ex": "Pago en efectiu.",
+          "exEn": "I pay in cash.",
+          "blank": "en efectiu",
+          "alts": [],
+          "testable": true,
+          "note": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill."
+        },
+        {
+          "id": "everyday-transactions.7",
+          "fr": "El compte, si us plau.",
+          "en": "The bill, please.",
+          "ex": "El compte, si us plau.",
+          "exEn": "The bill, please.",
+          "blank": "El compte",
+          "alts": [],
+          "testable": true,
+          "note": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill."
+        },
+        {
+          "id": "everyday-transactions.8",
+          "fr": "Només vull mig quilo.",
+          "en": "I only want half a kilo.",
+          "ex": "Només vull mig quilo.",
+          "exEn": "I only want half a kilo.",
+          "blank": "mig quilo",
+          "alts": [],
+          "testable": true,
+          "note": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill."
+        },
+        {
+          "id": "everyday-transactions.9",
+          "fr": "És per emportar.",
+          "en": "It's to take away.",
+          "ex": "És per emportar.",
+          "exEn": "It's to take away.",
+          "blank": "emportar",
+          "alts": [],
+          "testable": true,
+          "note": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill."
+        },
+        {
+          "id": "everyday-transactions.10",
+          "fr": "No cal res més.",
+          "en": "I don't need anything else.",
+          "ex": "No cal res més.",
+          "exEn": "I don't need anything else.",
+          "blank": "res més",
+          "alts": [],
+          "testable": true,
+          "note": "At a market or café, a short request can start with voldria or em posa. Ask quant costa for one item and quant costen for several. To pay, ask si puc pagar amb targeta or request the bill."
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-transactions.p1",
+          "fr": "Aquesta carta diu «Cafè: 2 €». Quant costa un cafè?",
+          "en": "Dos euros.",
+          "options": [
+            "Quatre euros.",
+            "Un euro.",
+            "Deu euros."
+          ],
+          "ex": "Un cafè costa dos euros.",
+          "exEn": "A coffee costs two euros.",
+          "ask": "The menu says «Cafè: 2 €». What is the price of one coffee?"
+        },
+        {
+          "id": "everyday-transactions.p2",
+          "fr": "El compte, si us plau.",
+          "en": "The bill, please.",
+          "options": [
+            "A table for two.",
+            "The door is closed.",
+            "A bag of bread."
+          ],
+          "ex": "Després del dinar demanem el compte.",
+          "exEn": "After lunch we ask for the bill."
+        },
+        {
+          "id": "everyday-transactions.p3",
+          "fr": "Puc pagar amb ___? (card)",
+          "en": "targeta",
+          "options": [
+            "hora",
+            "finestra",
+            "casa"
+          ],
+          "ex": "Puc pagar amb la meva targeta?",
+          "exEn": "Can I pay with my card?"
         }
       ]
     }

@@ -16,3 +16,14 @@
 - negation-no-pas.p2: “No la conec” is absolute, while feedback “No la conec gaire” means “I don’t know her well.” Make the example reinforce the keyed sense, e.g. “No la conec. És nova aquí.”
 - talking-about-plans.p3: the displayed “Ahir o demà?” sets up yesterday/tomorrow while dissabte specifies a weekday and no date is given. Use Dissabte parlem amb la mestra in the calendar alone.
 - question-words-and-que.10: Quina sort! is an exclamation. Mention it as a contrast or change it to a genuine question, such as Quina bossa vols? In an open spoken context Com es diu? can mean a person's name or how to say/name something. Any probe scoring a single gloss must contextualize it.
+
+# Catalan independent accuracy review, skills 21–40
+
+[I] Snapshot bdbeb30b. Read the training examples and 60 probe choices from possessives-with-article through vowel-system. The quoted lexical and agreement paradigms are consistent with the reference model. Written accent examples show spelling and give a named Central reference.
+
+- basic-prepositions.p1 and days-months-seasons.p3: the literal blanks “___ on” and “___ agost” yield “D’ on” and “d’ agost” after the correct substitution. Use “___on vens?” and “El set ___agost.” Verify the rendered cue and feedback use D’on and d’agost without a space. Preserve the apostrophe on the key.
+- possessives-with-article: “Put the article before a possessive and a noun” needs the strong possessive qualification. The same lesson includes Mon pare, an unstressed possessive used without an article, particularly with kinship nouns. Distinguish that example explicitly.
+- possessives-with-article.p1: the question’s person is Biel but the completed example substitutes Jordi. Use Biel in both, so feedback accurately displays the original completed statement.
+- possessives-with-article.p3: la seua mare can refer to a plural possessor or formal addressee in context as well. The displayed “his or her mother” is possible. Avoid teaching it as the only meaning; an explicit singular referent makes the choice exact.
+- jobs-vocab.p2: “una dona que treballa de metge” uses a masculine description to elicit metgessa. “La Maria és una dona que practica la medicina. És ___.” is clearer.
+- numbers-time.6: “Avui és tres de maig” is understandable. The ordinary learner model “Avui és el tres de maig” or “Avui som a tres de maig” makes the intended calendar construction clearer.

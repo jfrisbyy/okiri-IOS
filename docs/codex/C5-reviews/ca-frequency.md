@@ -1,6 +1,6 @@
 # Catalan authored vocabulary and frequency checks
 
-[V-computed] Pack SHA-256 `bdbeb30b28da4c27967fa25a7fff4da0b2f9e66d7d932fadd6f9af5bbebd2336` covers 40 skills. Real private C1 Catalan tables: lemmas SHA-256 `9b84fb3e9ad5a3e038184ac7479ebda70d9784cd8ef9340e26a98dddc54ba249`, forms SHA-256 `901e9400e80368a83b23140f557af173ee2af4529cb089fb72e92f208cad767b`. Raw skill/surface pairs: 1582. All available readings within cutoff 1144, mixed 172, all above 121, unmatched 145.
+[V-computed] Pack SHA-256 `ac971fed0278e4fd7b4ef834d7b23cfd6df0692f844b224365cb07548a3d2a6a` covers 50 skills. Real private C1 Catalan tables: lemmas SHA-256 `9b84fb3e9ad5a3e038184ac7479ebda70d9784cd8ef9340e26a98dddc54ba249`, forms SHA-256 `901e9400e80368a83b23140f557af173ee2af4529cb089fb72e92f208cad767b`. Raw skill/surface pairs: 1967. All available readings within cutoff 1411, mixed 207, all above 167, unmatched 182.
 
 [I] The register below covers the first ten mapped skills after incidental vocabulary simplification. Each decision refers to an occurrence in original text, not a source wordlist. Names specify a particular referent in the authored sentence. Contextual lemmas are linguistic judgments; band inclusion is checked against the aggregate C1 lemma rank at the level. The whole automated screen examines the worked and positive examples; mixed instructions, options and remaining groups need separate review.
 

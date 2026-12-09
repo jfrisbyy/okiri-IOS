@@ -250,6 +250,33 @@ struct FollowsTests {
         #expect(store.list(language: "fr").isEmpty)
     }
 
+    @Test func theAccountConfirmsAPreciseDeviceClockAndFastRetaps() async throws {
+        let account = StubFollowAccount()
+        var signedIn = false
+        let store = FollowStore(defaults: nil, transport: account, isSignedIn: { signedIn })
+        let precise = now.addingTimeInterval(0.123456)
+        let frenchTopic = FeedFollowHandle(kind: .topic, ref: String(basketball), label: "Basketball")
+        #expect(store.follow(frenchTopic, language: "fr", now: precise) == .followed)
+        let firstStamp = try #require(store.list(language: "fr").pendingChanges.first?.updatedAt)
+        #expect(firstStamp < precise, "rounds to the account's millisecond clock")
+        signedIn = true
+        #expect(await store.sync(language: "fr", now: precise))
+        #expect(store.list(language: "fr").pendingChanges.isEmpty)
+
+        signedIn = false
+        #expect(store.unfollow(frenchTopic, language: "fr", now: precise.addingTimeInterval(0.0001)))
+        let tombstoneStamp = try #require(store.list(language: "fr").pendingChanges.first?.updatedAt)
+        #expect(store.follow(frenchTopic, language: "fr", now: precise.addingTimeInterval(0.0002)) == .followed)
+        let refollowStamp = try #require(store.list(language: "fr").pendingChanges.first?.updatedAt)
+        #expect(firstStamp < tombstoneStamp && tombstoneStamp < refollowStamp)
+        signedIn = true
+        #expect(await store.sync(language: "fr", now: precise.addingTimeInterval(1)))
+        #expect(store.list(language: "fr").pendingChanges.isEmpty)
+        #expect(account.stored("fr").first?.updatedAt == refollowStamp)
+        #expect(account.stored("fr").first?.removed == false)
+        #expect(account.stored("xx").isEmpty)
+    }
+
     @Test func theFollowSheetOffersTheLinkedChannelOrTheTopicsForAnotherLanguagesCreator() throws {
         let tree = try tree()
         let handle = channel(chA, "Creator")

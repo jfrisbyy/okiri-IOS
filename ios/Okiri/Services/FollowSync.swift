@@ -131,15 +131,23 @@ nonisolated enum FollowSync {
     }
 
     static func iso(_ date: Date) -> String {
-        let f = ISO8601DateFormatter()
-        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        return f.string(from: date)
+        fractionalFormatter().string(from: date)
     }
 
     static func date(_ text: String) -> Date? {
-        let fraction = ISO8601DateFormatter()
-        fraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        return fraction.date(from: text) ?? ISO8601DateFormatter().date(from: text)
+        fractionalFormatter().date(from: text) ?? ISO8601DateFormatter().date(from: text)
+    }
+
+    /// The account clock has millisecond precision, as does the v1 wire.
+    static func canonicalTimestamp(_ date: Date) -> Date {
+        let formatter = fractionalFormatter()
+        return formatter.date(from: formatter.string(from: date)) ?? date
+    }
+
+    private static func fractionalFormatter() -> ISO8601DateFormatter {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
     }
 }
 
@@ -261,7 +269,8 @@ final class FollowStore {
         self.isSignedIn = isSignedIn
         self.allowsPersonalScope = allowsPersonalScope
         if let data = defaults?.data(forKey: Self.defaultsKey),
-           let decoded = try? JSONDecoder().decode(LanguageKeyed<FollowList>.self, from: data) {
+           var decoded = try? JSONDecoder().decode(LanguageKeyed<FollowList>.self, from: data) {
+            for code in decoded.languageCodes { decoded[code]?.normalizeStoredTimestamps() }
             lists = decoded
         } else {
             lists = LanguageKeyed()

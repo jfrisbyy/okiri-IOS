@@ -196,11 +196,22 @@ nonisolated struct FollowList: Codable, Hashable, Sendable {
     /// A change is always stamped after the one it replaces, so it wins the merge even
     /// when the clock reads the same instant.
     private static func after(_ previous: Date?, _ now: Date) -> Date {
-        guard let previous, previous >= now else { return now }
-        return previous.addingTimeInterval(0.001)
+        let stamp = FollowSync.canonicalTimestamp(now)
+        guard let previous, previous >= stamp else { return stamp }
+        return FollowSync.canonicalTimestamp(previous.addingTimeInterval(0.001))
     }
 
     // MARK: Merging (account sync)
+
+    /// Old device records predate the wire-clock normalization.
+    mutating func normalizeStoredTimestamps() {
+        entries = entries.mapValues { entry in
+            var normalized = entry
+            normalized.createdAt = FollowSync.canonicalTimestamp(entry.createdAt)
+            normalized.updatedAt = FollowSync.canonicalTimestamp(entry.updatedAt)
+            return normalized
+        }
+    }
 
     /// Merge another copy's entries: per follow the winning change (`wins(over:)`), the
     /// earliest `createdAt`, a non-empty label kept. Order-independent.

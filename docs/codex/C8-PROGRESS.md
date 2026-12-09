@@ -24,8 +24,10 @@ The C8 path rule and checklist name this tracker C8-PROGRESS.md. Each recorded r
 
 ## Next step
 
-Implement schema and boundary tests, then qualify sources and screen the first readers.
+Write the French A2 and B1 manuscripts, integrate reviewed Indonesian manuscripts, then cover the remaining eight languages.
 
 ## Commit log
+
+French A1: eight verified editions, newly authored retellings, two independent reads and lexical screen. JSON validator and boundary tests passed.
 
 Initial tracker. Use `git log --oneline origin/main..HEAD` for the corresponding commit hash.

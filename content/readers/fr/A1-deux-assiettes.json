@@ -1,0 +1,81 @@
+{
+  "id": "fr:A1:deux-assiettes",
+  "language": "fr",
+  "level": "A1",
+  "title": "Un drôle de dîner",
+  "source": {
+    "work": "Le Renard et la Cigogne",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_Renard_et_la_Cigogne",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rights_url": "https://www.gutenberg.org/ebooks/17941"
+  },
+  "paragraphs": [
+    "Le renard invite une cigogne à manger. Il pose deux assiettes sur la table. Dans chaque assiette, il y a un peu de soupe. Le renard mange vite. La cigogne essaie aussi. Son bec est long et fin. Il touche le fond de l’assiette. La soupe reste là. Le renard finit les deux assiettes.",
+    "Quelques jours plus tard, la cigogne prépare un repas chez elle. « Viens ce soir ! » dit-elle au renard. Il arrive le premier. Quelle bonne odeur ! Sur la table, il y a de la viande en petits morceaux. Mais elle est dans un grand vase avec une petite ouverture.",
+    "La cigogne met son bec dans le vase. Le renard approche le nez. Il essaie de tourner la tête. Impossible ! Il rentre chez lui le ventre vide. Cette fois, la cigogne mange et le renard la regarde."
+  ],
+  "glossary": [
+    {
+      "term": "cigogne",
+      "meaning_en": "stork"
+    },
+    {
+      "term": "bec",
+      "meaning_en": "beak"
+    },
+    {
+      "term": "vase",
+      "meaning_en": "tall vessel"
+    },
+    {
+      "term": "ouverture",
+      "meaning_en": "opening"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Que sert le renard ?",
+      "options": [
+        "De la soupe.",
+        "De la viande en morceaux.",
+        "Du fromage.",
+        "Du pain chaud."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Pourquoi la cigogne mange-t-elle mal chez le renard ?",
+      "options": [
+        "La soupe est trop chaude.",
+        "Son bec touche le fond de l’assiette.",
+        "Le renard oublie son assiette.",
+        "La table est trop haute."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Où est la viande ?",
+      "options": [
+        "Au fond d’une assiette.",
+        "Dans un sac.",
+        "Dans un vase.",
+        "Sous la table."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Comment le renard rentre-t-il chez lui ?",
+      "options": [
+        "Il emporte la viande.",
+        "Il porte le vase.",
+        "Il part avec la cigogne.",
+        "Il a encore faim."
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Comment prépares-tu une table où tout le monde peut manger facilement ?"
+}

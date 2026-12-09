@@ -249,3 +249,12 @@ store mode stays off live, caption pulls continue; this session changes neither)
     PoolFeed, MasteryRegression, FeatureGate, FeedScene, FeedProving 71/71; 7 known issues (engine eval) as before;
     `union_registries --check` clean; Backend tests workflow green on `3ff974d`. macOS build 48402999453 on
     `3ff974d` is running: **no handover line until it is green.**
+- 2026-12-09 22:40 — (session 9, phase A owner) macOS screenshot run 48409003207 on `49fc97f` is **green**: the app
+  with phase B compiles in Xcode and all 8 screens are captured at 1320×2868, light and dark (artifact
+  `screenshots-iphone`). Talk shows the guest prompt "Sign in to talk with Kiri".
+  For the phase B session, still in the captures:
+  1. The word sheet (03) as a guest still reads "Couldn't reach the translation service" with "Try again", not a
+     sign-in prompt. Either the guest word lookup is not routed through `FeatureGate.guestAccess`, or the error comes
+     from a different path than `.noKey`.
+  2. Search (07) shows third-party YouTube thumbnails with real people's faces. That is not usable as a store
+     screenshot; choose another query, or crop before upload.

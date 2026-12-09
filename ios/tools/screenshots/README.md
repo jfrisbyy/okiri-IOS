@@ -106,3 +106,9 @@ All 8 screens captured at 1320 × 2868 in both appearances, with no notes. Revie
 - **07-search** shows third-party YouTube thumbnails with real people. Prefer a capture without identifiable
   third-party faces or channel art in store screenshots.
 - The light run looks the same as dark: the app's theme does not follow the simulator appearance here.
+
+## Build note (9 Dec, 19:40)
+
+The run on `a344d1a` failed at "Build for testing" on hub code, not on the screenshot test:
+`NativeClassroomStaffVerification.swift:67,84` assigned to the caught `error`. Session 1 fixed it on
+`claude/p24-integrate` (`afb67e9`), and that fix is cherry-picked here so this workflow can compile phase B.

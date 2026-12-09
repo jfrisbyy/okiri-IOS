@@ -1,0 +1,617 @@
+# Engine v3: the smartest engine Okiri can launch with (design study, 9–10 Dec 2026)
+
+**Branch:** `claude/p24-engine-v3-study`. **This is a study.** No product code changed. The prototypes are in evaluation tooling only (`ios/tools/engine-eval/v3/`, `ios/OkiriTests/EngineEval/EvalLaunchFeedTests.swift`).
+
+**The owner's question.** Okiri launches in about a week with no users and no interaction history. What is the most intelligent recommendation-and-learning engine that can ship on day one, and how much smarter is it than today's?
+
+**The three states compared throughout:**
+
+| State | What it is | Where it was measured |
+|---|---|---|
+| **A** | `main` today (`a23d9e8`) | the real engine, Linux harness |
+| **B** | `main` + F2's phase B fixes (`claude/p24-engine` at `ea30013`) | the real engine, Linux harness |
+| **C** | B + the launch upgrades proposed here | a Python port of the engine (the "lab"), beside the lab's own A and B |
+
+<!--SUMMARY-->
+
+---
+
+## 1. Current state: how the engine works today
+
+### 1.1 The short version
+
+Okiri already has a real recommendation engine, not a placeholder. It is a multi-stage design in which **the server nominates and the phone decides**:
+
+1. **Server (Supabase `feed` function).** For each request it nominates about 150 candidates from nine sources, each on a quota: interest 35%, adjacent 10%, trending 10%, fresh 10%, explore 10%, search 5%, vocab 5%, discover 4%, news 15% (follows take 30% when the learner follows anything). It ranks only inside a source. It never scores across sources.
+2. **Phone (`FeedScorer`, `FeedRanker`, `FeedComposer`, `FeedModel`).** One value model scores every candidate for this learner. A composer fills each slot with the best candidate that keeps the variety rules. After **every swipe** the unlocked tail of the feed is put back in the pool and composed again with the new taste, session and flow state.
+3. **The learning side (`AppStore`, `MasteryRule`, `FSRS`, `AssessmentService`, `VocabularyModel`).** A placement test, a working level (θ), a per-concept mastery belief, a spaced-review scheduler per item, and a per-word vocabulary belief. The feed reads them to judge how comprehensible each item is and to choose learning cards.
+
+Everything personal is computed on the phone. The server sees up to 20 topic affinities, a few sampled numbers per domain, block lists and up to 20 "currently learning" word ids. The known-word set never leaves the device.
+
+### 1.2 Diagram
+
+```mermaid
+flowchart TD
+  subgraph Server["Server: Supabase (Postgres + edge functions)"]
+    ING["Ingest and enrich\nYouTube metadata, captions where allowed,\nnews rewrite, level heuristic (difficulty v2),\ntopic tags from channel defaults and categories,\nlexical profile from the lexicon (lemma ids + bands)"]
+    POOL[("Pool tables\nvideos, news, discover,\nitem_topics, item_stats")]
+    FEED["feed v2\n9 sources on quotas,\nband window, blocks, seen,\nwithin-source order only"]
+    EV[("events\n180 days")]
+    ROLL["hourly rollup\nitem_stats, channel_stats\n(smoothed rates, k = 20)"]
+    ING --> POOL --> FEED
+    EV --> ROLL --> POOL
+  end
+  subgraph Phone["Phone: per learner, on device"]
+    REQ["Request hints\n<= 20 topic affinities, Thompson sample per domain,\nblocked topics and creators, <= 20 learning lemma ids, level"]
+    SCORE["FeedScorer: value model V\nengagement predictions + Learning(u,i)\n+ freshness + load (85% rule)"]
+    COMP["FeedComposer: one slot at a time\nbest V that keeps the rules;\nexploration slots; learning-card slots"]
+    SCREEN["Card on screen"]
+    SIG["Signals\nwatch, fast skip, like, save, share,\nnot interested, word taps, answers"]
+    TASTE["Taste\ntopic nodes, creators, formats,\nsession layer, domain bandit, tolerance"]
+    LEARN["Learner model\nlevel (theta), concept mastery,\nFSRS per item, vocabulary per word"]
+    FLOW["Flow controller\n85% session success"]
+    REQ --> FEED
+    FEED -- "~150 candidates" --> SCORE --> COMP --> SCREEN --> SIG
+    SIG --> TASTE --> SCORE
+    SIG --> FLOW --> COMP
+    SIG --> LEARN --> SCORE
+    TASTE --> REQ
+    SIG -- "impression, exit, action" --> EV
+  end
+```
+
+### 1.3 Each stage, with the numbers that matter
+
+**Retrieval (server).** Tag overlap on a three-level topic tree (310 nodes), recency, and smoothed engagement rates. Hard filters: language, a band window of two levels below to one above, blocks, items already seen. A new learner (A1 or A2, first ~110 cards) gets the first-open mix: a hand-picked starter set (about 27 A1 and 28 A2 videos) for half the page, then trending, fresh, explore, discover and news.
+
+**Scoring (phone).** For learner *u* and item *i*:
+
+```
+V = 1.0·P(complete) + 0.5·P(like) + 1.5·P(save) + 2.0·P(share) − 0.8·P(fast skip) − 6.0·P(not interested)
+  + 1.0·Learning(u,i) + 0.3·Fresh(i) − 1.0·|P(hard) − budget|
+```
+
+- Each probability is a logistic: `logit(prior) + 2.0·taste + 0.8·creator + 0.5·format + 1.5·(2·fit − 1)`.
+- `prior` is the server's smoothed rate for the item at the learner's band, shrunk toward a constant per kind (complete: Shorts 0.45, clips 0.35, news 0.30) with weight `n / (n + 20)`.
+- `fit` is the comprehensibility of the item for this learner: expected known-word coverage against a window that depends on the support shown (subtitled beginners 80–95%, A2 88–97%, B1+ 92–98%).
+- `Learning = fit·(0.6 + 0.4·new words) + 0.3·[holds words being learned] + 0.3·core words`.
+- The load term aims the share of "hard" cards at a budget that moves with the session's success rate, toward 85%.
+- Every weight is in `Tuning.swift` and can be overridden from the server's `ranker_config`.
+
+**Ordering (phone).** The composer takes the highest-V candidate that keeps every rule, and relaxes rules in a fixed order when nothing qualifies. Rules: no creator twice within 4 cards (never relaxed); at most 2 in a row and 4 of 20 from one sub-topic; no domain above 40% of 12 cards; news at most 25%; at most 3 of one kind in a row; a level mix of about 70% comfort, 20% easy, 10% stretch. About 15% of slots are exploration slots. Learning cards take 15–20% of all cards by level.
+
+**Taste (phone).** Evidence per topic node (a sum and an impression count, 30-day half-life, half of each write goes to the parent). A session layer with a 10-card half-life counts 0.6. Separate creator and format affinities. A Beta bandit per domain feeds Thompson samples to the server's explore source.
+
+**Learning model (phone).** Placement: a 6–12 item adaptive test. Level: θ nudged by graded answers. Mastery: a Beta belief per concept with an earn line of 0.85 and proof on separate days. Review: an FSRS-style scheduler per item. Vocabulary: a prior per frequency band from the level, moved by evidence per word.
+
+**Logging.** A card that is at least 50% visible for 300 ms logs an impression with its source, the source's score and share, its position and whether the slot explored. Leaving it logs dwell, watched time and a fast-skip flag. Actions log separately. Events are kept 180 days.
+
+### 1.4 What is wrong or missing today
+
+**Accuracy defects (the audit of 9 December).** The engine misread the level, certified mastery on guesses, learned taste in a way that depended on event order and video length, and the server truncated pages. F2 is fixing these; state B is the result (§3, §4).
+
+**What a launch with no users exposes.** These are not bugs. They are the places where the design assumes data that will not exist on day one, or signals that nothing produces:
+
+| # | Gap at launch | Evidence |
+|---|---|---|
+| G1 | **The population priors are empty.** Trending, the interest order and every `P(complete)` prior rest on `item_stats`, which is all zeros with no users. Every item of a kind starts with the same prior, so quality is invisible. YouTube's view counts are stored but used by no pool source. | `backend/supabase/functions/_shared/feed_v2_select.ts` (smoothed completion, k = 20); `FeedScorer.priors` |
+| G2 | **Topic tags are coarse.** No classifier is wired. A video's topics come from its channel's default, its YouTube category and Wikipedia topics. Taste is learned on those tags. | backend map §2 (`item_topics` writers) |
+| G3 | **No content representation beyond three topic nodes.** No embeddings exist (migration 0006 is unapplied, `pgvector` is not installed). Two items are "similar" only if they share a node. | `backend/migrations/0006_optional_video_embeddings.sql` |
+| G4 | **The predictions are never checked against outcomes.** The six probabilities use hand-set coefficients that are the same for every learner. Nothing fits or calibrates them, per learner or overall. | `FeedScorer.predict` |
+| G5 | **Decision-time data is not logged.** The impression event has fields for the value, its terms, coverage and the reason; `FeedModel.recordImpression` never fills them. The slate served and the candidates not chosen are not logged anywhere. Ordinary slots are a deterministic best-first choice, so there is no selection probability to log. Item rows are deleted after 30 days, which breaks later joins. Impressions of official, discover and reverse items are rejected by the server's enum and dropped. | iOS map §4.3; backend map §4 |
+| G6 | **The level cannot correct itself inside Foundation.** The lesson loop serves A1 items to everyone, so there is no evidence about any other band. F2's own notes defer this to an owner decision (a "level check"). | `docs/engine-accuracy-audit.md` §6, deferred list |
+| G7 | **No single, scored prediction of "will the next answer be right".** There are three partial beliefs (concept Beta, item retrievability, θ). The 85% target needs one calibrated number. | iOS map §3 |
+| G8 | **In store mode, third-party video has no lexical profile.** App Store builds may not use scraped captions on YouTube video, so the comprehensibility model falls back to the item's level tag for most of the catalogue. | `docs/launch-handoff.md` (store mode); roadmap ENG-3 |
+| G9 | **Value is per card, not per minute.** A 60-second clip and a 15-second Short compete on the same scale, though one costs four times the learner's time. | `FeedScorer.value` |
+| G10 | **Three signals have no producer.** "Too hard / too easy", the subtitle toggle and line replay are handled by the engine but no view calls them. | iOS map §4.2 |
+| G11 | **The feed goldens read one seed.** One viewer's week moves the mean of six a long way, so a real change and noise look alike. | §4.1 |
+
+The launch catalogue is also small: 188 ready French videos, 113 news items and 12 Discover pieces on 9 December, with 3,808 videos waiting behind a daily caption quota. A ranker cannot be smarter than its supply; §5 keeps that in view.
+
+---
+
+## 2. The launch target (state C)
+
+### 2.1 The principle the measurements forced
+
+The brief listed many candidate upgrades. Each was prototyped as a switch in the lab and kept only if it moved a golden outside the noise (§4.3). The result is narrower than the list, and the reason is the most useful finding of the study:
+
+> **With no users, the scarce thing is knowledge about the content, not a cleverer taste model.** In the lab, handing the engine every viewer's true taste (a perfect taste model, which no algorithm can reach) improved the fit of the feed less than a realistic, noisy estimate of each item's quality did (§4.8). A learner gives the engine about 150 signals a week. The catalogue can be understood before anyone watches it.
+
+So state C puts its effort in four places:
+
+1. **Know the content before the first viewer** (content-derived priors, better tags, a similarity source).
+2. **Check the engine's own predictions against what happens**, per learner, on the phone (calibration, a level belief, one scored prediction of answer success).
+3. **Explore where the evidence points**, not where the engine has merely looked least.
+4. **Record every decision**, so that everything in the appendix can be built from real data.
+
+### 2.2 Diagram
+
+```mermaid
+flowchart TD
+  subgraph Before["Before any viewer (server, content only)"]
+    TAG["LLM tagger at ingest\ntopic nodes, level check, register"]
+    EMB["Content embedding per item\nmultilingual-e5-small, 384-d, pgvector"]
+    PRI["Content-derived prior per item\nYouTube stats within channel and age,\nLLM appeal score for Okiri's own items,\nas 12 pseudo-impressions"]
+  end
+  subgraph Server["Server"]
+    FEED["feed v2 + two changes\n(1) trending, fresh, interest order by the prior\nuntil real impressions outweigh it\n(2) new source `similar`: neighbours of liked items"]
+    LOG[("feed_serve_log\nitem_feature_snapshot")]
+    TRIAL["trial source for new originals\n(dormant until there are learners)"]
+  end
+  subgraph Phone["Phone (per learner, nothing new leaves it except events)"]
+    SCORE["Value model, unchanged in form\n+ per-learner calibration of P(complete)\n+ prior from the server now carries information"]
+    COMP["Composer, unchanged rules\n+ exploration slot draws a domain from its posterior\n+ ordinary slot: sampled from the top five, probability logged"]
+    TASTE["Taste, F2's rules (unchanged)"]
+    LEVEL["Level belief\ncold probes: 5 a day in week one, then 2,\nthen 1 every 4 days once settled"]
+    KT["One prediction of answer success\nper-concept tracing + ability prior + forgetting"]
+    DLOG["Decision record per impression\nfeatures, value terms, predictions,\npropensity, alternatives"]
+  end
+  TAG --> FEED
+  EMB --> FEED
+  PRI --> FEED
+  FEED --> SCORE --> COMP --> DLOG --> LOG
+  COMP --> TASTE --> SCORE
+  LEVEL --> SCORE
+  KT --> COMP
+  TRIAL -.-> FEED
+```
+
+### 2.3 Each component
+
+**C1. Decision logging.** §6 is the specification. It changes one behaviour: an ordinary slot becomes a draw from the five best rule-passing candidates, so that every choice has a known probability. The lab measured what that costs (§4.3, row `C-sampled_choice`).
+
+**C2. Content-derived priors: population priors without a population.** Every item gets a prior completion rate before anyone has seen it, entered as 12 pseudo-impressions so that the existing shrinkage (`n / (n + 20)` on the phone, `k = 20` on the server) hands over to real data by itself. Inputs, all of them content:
+- for YouTube video: views per day against the channel's own median and the like ratio, which are already stored (`view_count`) and used by no pool source;
+- for Okiri's own items (summaries, stories, lessons, originals): an LLM judge of learner appeal (clear speech, one idea, a hook in the first seconds, self-contained);
+- the seed tier of the channel or outlet.
+
+The server's trending, fresh and interest orders then sort by this prior instead of by a rate that is the same for every item. Nothing changes on the phone: `FeedItem.priors` is already read. How good the proxy is in reality is unknown; the lab assumes a correlation of 0.45 with true quality and §4.4 shows the result at 0.2 and 0.7.
+
+**C3. Per-learner calibration.** Four numbers per learner (a bias and one offset per kind) are added to the logit of `P(complete)` and nudged after every card by the prediction error, with a step that shrinks as evidence grows. This is the Monolith idea (learn from each event as it arrives) at the only scale available on day one: one learner, on their phone. It makes the engine's probabilities mean what they say for an impatient skipper as well as a completer, which the load term and the flow controller both depend on.
+
+**C4. Exploration by posterior.** F2 fixed exploration so that a slot goes to the least-seen domain. That is fair but blind: a domain skipped twice is "little seen" too. In C the slot draws each domain from its Beta posterior and takes the highest draw, so domains with a promising record are tried more and those with a poor one fade, while nothing is ever ruled out.
+
+**C5. A `similar` source from content embeddings.** One vector per item (multilingual-e5-small, 384 dimensions; Supabase's built-in `gte-small` is English-only, so the job runs offline and writes to `pgvector`). The server adds a source that returns the nearest neighbours of the items the learner liked or saved, on a tenth of the page taken from the interest quota. The lab found the gain small when topic tags are good and clear when they are poor (§4.4). A taste vector on the phone was also built and tested; it added nothing measurable and is **not** in C.
+
+**C6. A level belief (the level check).** The placement test's own model keeps running after placement: a belief over levels, fed only by cold answers (items not just taught). Five cold items a day in the first week, two a day afterwards, one every four days once the belief is settled; the level read changes only when another level holds 80% of the belief. This is the "level check" F2's notes ask the owner for. It reverses the earlier decision not to probe above A1 inside Foundation, so **it needs the owner's approval** (§5, decision D1).
+
+**C7. One scored prediction of answer success.** A per-concept tracer (known or not yet, with a learning step per practice) whose starting belief comes from the learner's level against the concept's band, and which fades with the days since the concept was last practised. It ships in shadow first: predict, log, score. Then the lesson composer and the learning-slot planner can aim at the 80–85% success rate with a number that has been checked.
+
+**C8. Better tags at ingest.** A tagger assigns up to three topic nodes per item from its title, description and (for Okiri's own items) text, replacing channel defaults. The lab measures what tag quality is worth (§4.4).
+
+**C9. Small things that make the rest true.** Wire the three signals no view produces (too hard / too easy, subtitle toggle, deliberate replay). Read the feed goldens over three seeds. Fix the dropped impressions for official, discover and reverse items.
+
+**C10. A trial pool for new originals (dormant).** A `trial` source with a small guaranteed share and a Beta prior taken from sibling items. With no users it does nothing; with the first few hundred it starts to sort new originals. No keep-or-drop call before about 40 impressions, and no ranking of two items against each other before about 100 each (§8).
+
+### 2.4 What was tested and left out
+
+| Idea | What the lab showed | Verdict |
+|---|---|---|
+| Taste vector on the phone (dense taste over embeddings, long-term and session) | no change in feed fit, even with a quarter of topic tags wrong and a third of taste cutting across topics; a small gain only in a world with 60% wrong tags | **not at launch**; revisit with logs |
+| Session-intent boost (session layer on the long-term scale, refetch when intent moves) | reacts faster to a like (domain share in the next 8 cards ×3.1 against ×2.4) but lowers the week's taste lift and leaks more "not interested" topics | **not at launch** |
+| Faster learning on a new topic node (an Elo-style gain that shrinks with evidence) | helped alone on B, and C was no worse without it: no consistent effect | **dropped** |
+| Adaptive first-session script | no gain in the first 20 cards | **dropped** |
+| Value per expected minute | no gain in words learned per 15 minutes | **dropped** |
+| Expected-words-per-minute term | +7% words per 15 minutes, inside the noise, with a small loss of fit | **not demonstrated**; revisit with logs |
+| Elo with a memory term as the answer predictor | the worst calibrated of six predictors | **replaced** by C7 |
+| Difficulty learned from behaviour for video with no lexical profile (a per-creator offset raised by fast skips of liked topics and by three-tap cards) | in store mode 17–18% of content was truly incomprehensible in every state, and the offset did not lower it (§4.4) | **dropped**; store mode needs a content-side answer (ENG-3) |
+| Duration-debiased watch signal (percentile within duration bucket) | F2's rule (attention over `min(window, 30 s)`) already removes the length effect the audit measured; the simulated viewer's partial watches carry no taste, so the lab cannot tell the two apart | **after launch**, from logged watch times (the buckets need a population) |
+| Interest picker at onboarding | not tested: the owner has already rejected it | unchanged |
+
+
+---
+
+## 3. Side by side: A, B and C, component by component
+
+| Component | A: `main` today | B: `main` + F2's phase B | C: B + launch upgrades |
+|---|---|---|---|
+| **Retrieval** (server) | 9 sources on quotas; tag overlap, recency, smoothed rates; ranks inside a source only | same (the backend half of phase B is already on `main`: pages keep every source's slots, dislikes and blocks honoured) | + `similar` source (neighbours of liked items, by content embedding); trending, fresh and interest order by the content prior until impressions outweigh it; dormant `trial` source |
+| **Content: topics** | channel defaults, YouTube category, Wikipedia topics; ≤ 3 nodes of a 310-node tree | same | LLM tagger at ingest, versioned |
+| **Content: level** | heuristic (`difficulty v2`: speech rate, rarity, sentence length); lexical profile where captions may be used | same | same (a behaviour-learned offset was tested and dropped, §2.4) |
+| **Content: representation** | none beyond topics | same | one 384-d embedding per item, server side |
+| **Content: quality before anyone watches** | none; every item of a kind starts equal | same | content-derived prior as 12 pseudo-impressions |
+| **Cold start** | no question at first open; starter set; scripted first 12 cards; unplaced learner read as **A2** | unplaced learner read as **A1** | same script; the pool behind it is ordered by the content prior; exploration by posterior from the first session |
+| **Signals: watch** | fraction of the whole window; an idle loop counts as a rewatch (about a like each) | attention over `min(window, 30 s)`; idle loops ignored; an early leave is a bandit failure | + deliberate replay as its own signal; `backgroundMs` so reading time stops counting an app in the background |
+| **Signals: explicit** | like, save, share, not interested; "too hard / too easy" and subtitle toggle handled but **no view produces them** | same | the three dead signals wired |
+| **Taste** | per-node evidence centred at write time (order-dependent); two "not interested" taps mute a domain for good | raw deltas centred when read; a mute needs three sub-topics inside 30 days and lapses | same |
+| **Session intent** | session layer, 10-card half-life, weight 0.6 | same | same (a stronger session layer was tested and left out, §2.4) |
+| **Scoring** | value model: 6 predictions + learning + freshness + load, hand-set weights, server-overridable | same; negative tolerance honoured | same form; `P(complete)` calibrated per learner on the phone; the server prior now carries information |
+| **Real-time learning on the phone** | taste, session and flow update after every swipe; the tail is recomposed | same | + calibration weights, level belief and the answer predictor also update per event |
+| **Re-ranking: variety** | creator spacing 4, topic run ≤ 2, ≤ 4 of 20 per sub-topic, domain ≤ 40%, kind run ≤ 3, news ≤ 25% | same | same (all variety goldens pass; no learned diversity model) |
+| **Re-ranking: exploration** | 15% of slots; while taste is cold a slot takes the best card by value under "Something new" | slot goes to the least-seen domain that is neither liked nor turned down | slot draws each domain from its posterior and takes the best draw |
+| **Learning-aware objective** | `Learning(u,i)`: fit × (0.6 + 0.4 new words) + words being learned + core words; load term toward 85% success | same | same (two per-minute variants tested and left out, §2.4) |
+| **Comprehensible input ("i+1")** | known-word coverage against a window by support tier; out-of-lexicon tokens dropped | elisions counted correctly; negative tolerance honoured | same |
+| **Placement** | staircase; a guessing beginner placed A2 about 12% of the time | a belief over levels with each item's guess rate; stops at a confidence margin | same |
+| **Level after placement** | θ nudges with a fixed point one band above the material served; ratchets up | symmetric rule that never promotes on easy material; **does not move inside Foundation** (no evidence there) | the placement belief keeps running on cold probes; moves in about 5 days, changes at most twice in 30 days when the learner is steady |
+| **Mastery** | Beta belief; guesses counted at face value; can be earned in one sitting | guess-corrected; 8 observations; proof on another sitting ≥ 12 h later | same |
+| **Spaced review** | FSRS-style; a repeat 60 s later multiplies stability by 1.69 | growth scaled by how far the item had faded (×1.00 for a 60 s repeat) | same |
+| **Prediction of answer success** | none that is scored | none that is scored | per-concept tracer with an ability prior and forgetting; logged with every answer; shadow first |
+| **Traffic-pool testing** | none | none | dormant `trial` source |
+| **Logging** | impression, exit, action; source and position; value, terms and coverage fields exist but are never filled; no slate; impressions of three sources dropped | same | decision record per impression (§6), serve log, feature snapshots, a probability on every slot |
+| **Experiments** | remote config and kill switches; no holdout, `arms` always empty | same | `arm` and versions travel on every decision; the holdout itself is roadmap ENG-4 |
+| **Multi-objective score** | engagement + learning, hand-set, server-overridable | same | same weights; the logs make them learnable (§8, first row) |
+| **Privacy** | known words never leave the phone; first-party events | same | every learner-specific upgrade runs on the phone; server upgrades read content only |
+
+
+---
+
+## 4. Measured scorecards
+
+### 4.1 How the measuring was done, and how far to trust it
+
+**Two tiers of evidence.**
+
+1. **The real engine.** The Linux harness (`ios/tools/linuxbuild/run.sh`, Swift 6.2 in Docker) compiled and ran the engine at both commits: A (`main`, `a23d9e8`) and B (`claude/p24-engine`, `ea30013`). Suites run: the audit's five EngineEval suites (46 goldens on A, 50 on B, which adds four rule-level level goldens), the FE-1 feed simulation gates, the backend evaluation (33 goldens, Deno 2.9.9), and the new launch suite written for this study (`EvalLaunchFeedTests`, 17 measures, three seeds per viewer).
+2. **The lab.** State C does not exist in Swift: this study changes no product code. So the upgrades were built into a Python port of the engine's decision path (`ios/tools/engine-eval/v3/`), where A, B and C run on the same simulated viewers and seeds. A difference between lab columns comes from the engine state. Absolute lab values differ from the real engine's.
+
+One C upgrade could be measured on the real engine without touching it, because it is data, not code: the content-derived prior travels in a field the engine already reads (`FeedItem.priors`). The test server double gained two modes for this (§4.3).
+
+**How close the lab is to the real engine.** Both measured the same goldens under the same condition (FE-1's world, a server that knows item quality):
+
+| Measure | Real engine A / B (3 seeds) | Lab A / B (8 seeds) | Reading |
+|---|---|---|---|
+| Cold start, first 20 cards (`V-cold-20`) | 0.44 / 0.46 | 0.54 / 0.54 | lab is easier |
+| Taste lift, days 3+ | 1.97 / 2.12 | 1.69 / 1.56 | same range |
+| Exploration lift | 1.20 / 1.40 | 1.16 / 0.83 | A agrees; lab B is lower |
+| Disliked domains, share over catalogue share | 0.28 / 0.24 | 0.49 / 0.46 | lab suppresses dislikes less |
+| Hidden interest found | 0.11 / 0.22 | 0.44 / 0.44 | lab finds it more often |
+| Cards completed | 0.70 / 0.72 | 0.71 / 0.69 | agree |
+| Domains per 12 cards | 5.5 / 5.7 | 6.3 / 6.6 | agree |
+| Words learned per 15 minutes | 5.7 / 5.9 | 3.5 / 3.9 | the real engine also teaches through packs and checks, which the lab leaves out |
+| Watch time in the comfort or stretch window | 0.84 / 0.84 | 0.79 / 0.80 | agree |
+
+The lab is in the right range on most measures and wrong in level on a few. It is used here for **differences between columns**, never for a claim about an absolute value on a phone.
+
+**Noise.** Over 18 viewer-runs on the real engine, one viewer-week's top-3 lift has a standard deviation of about 2 (1.93 on B, 2.14 on A), so the mean of six viewers carries a standard error of about 0.8. The audit's feed goldens read one seed: A scored 2.04 and B 2.72 on `F-taste-lift`, which is one standard error apart. Over three seeds the two are 1.97 and 2.12. **The feed-side difference between A and B is not resolved by the current goldens.** The lab tables below use 48 viewer-runs per state; even so, read a difference under about 0.15 in a lift, or 0.03 in a share, as no difference.
+
+### 4.2 The real engine on the audit's goldens: A and B
+
+<!--T1-->
+
+**Reading.**
+- **B fixes what it set out to fix.** Placement (A1 placed exactly: 0.47 → 0.93; B1: 0.63 → 0.97; a guessing beginner read as A1: 0.88 → 0.98), false mastery at true ability 0.5 (5.0% → 1.7%), same-sitting repeats (stability ×1.69 → ×1.00).
+- **Level is B's open problem, as its own notes say.** The three lesson-loop goldens fail, and `L-under-A2-by7` moved from pass to fail on purpose (it used to pass through the inflation the new rule removes). The traces show why it matters: on B the level read **never changed in 30 days for any of the 24 traced learners**, and 4 of 8 "steady" A2 learners sat one band off (two at B1, two at A1) for the whole month, because placement put them there. `L-steady-end` passes only because its bar is "within one band".
+- **Two feed goldens fail on both** (`F-taste-rising`, `F-hidden-interest`).
+- **For F2:** the FE-1 feed-simulation suite passes 13 of 13 on A and reports five issues on B: three pinned numbers in `BeginnerDifficultyTests` (lines 110, 117, 118) that need re-pinning, gate G2 (learning-share deviation 0.05) and gate G9 (taste recall from session 3: 10.1% on B against 12.6% on A).
+- **Backend:** 33 of 33 on both. The backend half of phase B is already on `main`.
+
+**State C on these goldens.** C changes nothing in placement, mastery or review, so those 32 goldens are B's by construction. The level goldens are the ones C targets (§4.6). The feed goldens are in §4.3 and §4.4.
+
+### 4.3 The real engine on the launch goldens
+
+The FE-1 simulation's server double sorts trending, fresh and interest by each item's **true** quality. That models a service that already has viewers. Three conditions were run:
+
+- **population**: the double as it is (knows quality);
+- **launch**: no population statistics; the server knows nothing about quality;
+- **+ content prior**: the server orders by a noisy proxy (correlation 0.45 with true quality) and sends it as the item's prior with 12 pseudo-impressions. This is upgrade C2, running through the real engine.
+
+<!--T2-->
+
+<!--T2READ-->
+
+### 4.4 The lab: A, B and C in the launch world
+
+The launch world: no population statistics; a quarter of items carry a sibling's topic tag; a third of what a viewer likes cuts across topics; a session mood; one Short in ten left looping. 5,000 items, six viewers, eight seeds, six simulated days of 24 content cards.
+
+<!--T3-->
+
+**Reading.**
+- **Cold start**: the first 20 cards go from 31% to 42% of the way from a random card to the best possible 20. All of that gain is the content prior (ablation below).
+- **Fit of the whole week** (`V-match`): 0.30 → 0.38, and the viewer's true taste for what is shown rises from 0.056 to 0.089. Completion rises from 63% to 66%.
+- **Exploration** finds liked content at 1.32 times the chance rate, from 0.95 (B's least-seen rule is no better than chance in this world; A's 1.28 comes from picking the best card by value, which is not exploring).
+- **Calibration**: the Brier score of `P(complete)` falls from 0.276 to 0.236. It still misses the 0.22 bar.
+- **Not improved by C**: adaptation to a session mood (`V-adapt-*` fail in every state), words learned per 15 minutes (flat), the "not interested" leak (0.06 on B and C against a 0.05 bar), the two audit feed goldens that already failed.
+- **Variety holds**: about six domains in any 12 cards, no creator above 7% of a week, no spacing breaks.
+
+**Ablation.** Each kept upgrade alone on B, and removed from C; then the six that were tested and left out.
+
+<!--T5-->
+
+<!--T5READ-->
+
+### 4.5 The lab under other conditions
+
+<!--T6-->
+
+**Reading.**
+- **Catalogue size decides more than the engine does.** At 300 items (close to the live French catalogue on 9 December) the worst-served viewer finds 42–47% of their week truly incomprehensible in every state, creator spacing breaks, and the feed fits the viewer worse than a random card from a large catalogue would. At 1,000 items it is still 22%. The engine's safeguards hold from about 2,000 items. **No upgrade in this study substitutes for supply.**
+- **Store mode** (no lexical profile on third-party video, a quarter of level tags one band off): 17–18% incomprehensible in every state. The behaviour-learned offset does not lower it. C's other upgrades still raise fit (0.21 → 0.28).
+- **Tag quality**: <!--TAGREAD-->
+- **How good the prior has to be**: <!--PROXYREAD-->
+- **In FE-1's own world with population statistics** (T4 below), where the server already knows quality, C's cold-start gain disappears, as it should; the gains that remain are calibration (0.241 → 0.211, inside the bar), exploration (0.83 → 1.36) and taste lift (1.56 → 2.02).
+
+<!--T4-->
+
+### 4.6 Time to the right level
+
+`levellab.py`: F2's ability rule ported line for line; 200 simulated learners per scenario; the answer model is deliberately not the rule's own curve. The **B** column of the lab reproduces what the real engine showed (no movement); the real engine's own values for B are 0.125, 0.0 and 0.0 on the first three rows.
+
+<!--T7-->
+
+- **`C-belief` is the proposal.** It meets the three audit goldens that B defers, reaches the right level in about five days from one or two bands off, and a steady learner's level changes at most twice in 30 days (0.3 times on average).
+- The two θ-nudging variants are faster in places but flap (up to six band changes for a steady learner), which is why the proposal is a belief with a switching threshold.
+- Cost: about 54 cold items in a learner's first 30 days (5 a day in week one, then about 1 a day).
+
+### 4.7 Predicting whether an answer will be right
+
+`ktlab.py`: 300 simulated learners, 300 answers each over 15 days. Every predictor works per learner, with no logs from anyone else. Lower log loss and Brier are better; ECE is the calibration error.
+
+<!--T8-->
+
+- **The first proposal was wrong and the lab said so.** An Elo-style ability score with a memory term is the worst calibrated of the six (ECE 0.11). It is listed as rejected.
+- **The hybrid** (per-concept tracing, a starting belief from ability against difficulty, forgetting) has the lowest log loss (0.520 against 0.578 for today's per-concept Beta and 0.571 for F2's guess-corrected one) and the best calibration (0.032).
+- **Other learners' logs add nothing here.** Calibrating concept difficulty on 30 to 1,000 other learners leaves log loss where it was (0.520 → 0.523). In this simulation the learner's own history carries the information. That is a property of the simulated world and one of the first things to re-check on real logs.
+
+### 4.8 Headroom: where can intelligence pay at launch?
+
+A diagnostic, not a state. B is handed things no engine can have, to see how much each is worth.
+
+<!--T9-->
+
+- A **perfect taste model in scoring** lifts fit from 0.30 to 0.33. Perfect taste in retrieval as well: 0.34.
+- A **realistic quality proxy** alone: 0.36.
+- All three: 0.43.
+
+Knowing the content is worth more than knowing the viewer, at this stage, in this model of viewers. And a taste model's value is capped by retrieval: the phone can only choose among the 150 candidates the server sent.
+
+### 4.9 What these numbers do not show
+
+- **No real learner has used any of this.** The viewers are a model ("the simulation encodes our assumptions", as the build plan puts it). The decision log of §6 is what replaces the model with evidence.
+- **C was not run in Swift.** Its numbers are the lab's, except the content prior (§4.3). Each backlog item names the Swift golden that will check it once built.
+- **The lab leaves out learning cards.** Words learned per 15 minutes in the lab counts only words picked up by tapping; the real engine's figure (5.7 to 5.9) includes packs and checks.
+- **A week is short.** Nothing here measures retention, month-two taste drift or long-run learning.
+- **The launch world's parameters are guesses**: a quarter of tags wrong, a third of taste across topics, a 0.45 correlation for the quality proxy. §4.5 moves each one.
+
+
+---
+
+## 5. Ranked backlog for state C
+
+Ranked by measured gain per hour, with launch risk as the tie-breaker. Effort is in AI-agent hours for build, tests and one review pass. "Hook" means a few lines in a hot file that the hot file's owner applies; everything else is new files, so sessions do not collide.
+
+**Owner decisions this backlog needs**
+
+| # | Decision | Default if no answer |
+|---|---|---|
+| D1 | Allow a level check: a few cold items a day at the learner's read level and one band above, inside Foundation too (reverses engine-10-1) | not built; the level stays where placement put it (B's behaviour: 4 of 8 steady learners sat one band off for 30 days in the harness) |
+| D2 | Keep de-identified training rows for 24 months; name "improving recommendations" in the privacy policy | 180 days only |
+| D3 | May YouTube statistics (views, likes) feed an item's prior? They are refreshed inside the 30-day window and only a derived number is kept | priors from the channel tier and the LLM judge only |
+| D4 | Fund the LLM tagger and judge (all LLM paths were down on 9 December: O-LLM1) | items 2 and 8 run on YouTube statistics and channel tiers only |
+
+**The backlog**
+
+| # | Item | Files | Hours | Depends on | Risks | Verified by | Owner (no collision with F2 or F7) |
+|---|---|---|---|---|---|---|---|
+| 1 | **Decision logging** (§6): `feed_decision`, filled value terms, propensity on every slot, serve log, feature snapshot, the three dropped sources | new `ios/Okiri/Services/FeedDecisionLog.swift`; catalogue entries in `Services/Telemetry.swift`; backend `functions/events` catalogue and `events_v2.json`, `functions/feed/index.ts` (serve log), migration `0071_feed_serve_log.sql`. Hook: `FeedModel.recordImpression` and the slot choice in `FeedComposer.nextChoice` | 12–16 | D2 for retention only | payload size; the sampled choice costs a little fit (§4.3); a privacy review of the new fields | contract test and replay test (§6.5); lab row `C-sampled_choice` | **Backend session** (server half); **a new engine-v3 session** (device half, new file); **F2** applies the two hooks |
+| 2 | **Content-derived priors** | backend only: `functions/enrich` (compute), `_shared/feed_v2_select.ts` and the candidate SQL (order by the prior through the existing smoothing), migration `0072_item_prior.sql` | 8–10 | D3, D4 | the proxy may correlate less with real appeal than assumed (§4.4 shows 0.2); popularity bias toward large channels (cap the term, keep it inside-channel) | Swift `EvalLaunchFeedTests` in its `prior` mode against `nopop`; lab `V-cold-20`, `V-match`; new backend goldens (monotone in inputs; real data outweighs the prior after 40 impressions) | **Backend session** |
+| 3 | **Level belief (level check)** | new `ios/Okiri/Services/LevelBelief.swift` (pure, reuses the placement belief in `AssessmentService`); probe supply from authored A2 and B1 items. Hook: lesson composition (`ConceptSelector`, `LessonSession`) and `AppStore.recordReview` | 10–12 | **D1** | a learner meets items above their level (5 a day in week one, framed as a quick check); authored probes stop at B1 | `EvalLevelDriftTests`: `L-over-down-by14`, `L-under-A2-by7`, `L-under-B1-by21` turn from known issues to asserted; `levellab.py` | **New engine-v3 session** writes the file and tests; **F2** wires the hooks |
+| 4 | **Per-learner calibration** | new `ios/Okiri/Services/FeedCalibration.swift`; state rides `FeedTaste`'s persistence. Hook: one term in `FeedScorer.predict`, one call in `FeedModel.cardDidDisappear` | 5–6 | none | learns only from cards it chose to show (bounded to ±2.5 logit, step shrinks); must reset with "Reset what it learned" | lab `V-calibration`; a Swift golden on the Brier score of `P(complete)` (the harness already records predictions in `SimDifficultyPrediction`) | **New engine-v3 session**; **F2** applies the hooks |
+| 5 | **Exploration by posterior** | `FeedComposer.nextChoice` (explore pass) | 2–3 | lands after F2's A5 fix, in the same lines | F2 changed this code this week; keep one owner | Swift `V-explore-lift`, `F3-hidden-interest`; lab | **F2** |
+| 6 | **Three-seed feed goldens and the launch goldens** | `ios/OkiriTests/EngineEval/EvalLaunchFeedTests.swift` (delivered on this branch), `EvalFeedTasteTests.swift` (read three seeds), `FeedSim/SimCandidateSource.swift` (the no-population and prior modes, delivered) | 1–2 | none | the suite adds about eight minutes to an eval run | itself | **Delivered here**; **F2** adopts |
+| 7 | **Wire the three dead signals** | the views that own the too-hard chip, the subtitle toggle and line replay call `FeedModel.difficultyAnswered`, `subtitlesToggled`, `replayedLine` (they exist) | 3–4 | none | UI space on the card | a telemetry contract test that the three events fire; the flow controller's "too hard" path gets its first real input (audit A7) | **F7** |
+| 8 | **LLM tagger at ingest** | backend `functions/enrich` and `_shared/llm.ts`; a hand-checked golden set of 100 items | 6–8 | D4 | LLM paths are down; in store mode only titles and descriptions of third-party video may be read | tagger accuracy on the golden set; lab tag-quality rows (§4.4) | **Backend or content session** |
+| 9 | **Answer predictor (shadow)** | new `ios/Okiri/Services/KnowledgeTrace.swift`; reads `Concept` and FSRS state; logs `predicted` on `learning_card_answer` (item 1) | 8–10, then 4 to use it in the planner | item 1 for the log field | a second belief beside mastery can confuse; shadow mode keeps it out of decisions until scored | `ktlab.py`; a new EngineEval suite scoring log loss and calibration error against `EvalLearner` | **New engine-v3 session**; the lessons session uses it later |
+| 10 | **`similar` source from embeddings** | migration `0073_item_embedding.sql` (`create extension vector`, `vector(384)`); offline job `backend/tools/embed/` (Python, multilingual-e5-small); `functions/feed` source and quota; request field `likedItemIds` (≤ 8) in `PoolFeedService` | 10–12 | text to embed: Okiri's own items fully, third-party video by title and description | small gain while tags are good (§4.4); a new extension on the live database; item ids of liked items travel in the request (seen ids already do) | backend golden (neighbours of a liked item are served; blocked items are not); lab `V-match`, `V-taste-mean` | **Backend session** |
+| 11 | **Trial pool for originals** (dormant) | backend `functions/feed` (`trial` source), `item_stats` stop rule | 5–6 | item 2 (prior from siblings) | none at launch; it does nothing until there are learners | backend goldens | **Backend session**, after launch |
+
+**Totals.** Items 1–7 (the launch set): 41–53 hours. Items 8–11: 33–40 hours. All eleven: 74–93 hours.
+
+**What to do if there is one day.** Items 2 and 6, then the server half of item 1. They need no hot file, no owner decision beyond D3, and no view.
+
+
+---
+
+## 6. The impression and event logging schema (so the data exists later)
+
+**Why this is launch work.** A learned ranker, a tuned weight, a calibrated prior and an honest A/B readout all need one thing: for every card shown, **what the engine knew, what it chose among, how likely that choice was, and what happened**. Today the first three are not recorded (gap G5). Events cannot be back-filled, so every week without this is a week of data that later models cannot use.
+
+### 6.1 Design rules
+
+1. **One decision record per card that makes an impression.** It is built when the slot is composed and sent when the card qualifies as seen. Outcomes join on `decisionId`.
+2. **Log what the engine believed, never the learner's raw knowledge.** Coverage estimates and band shares, yes. Known words, lemma ids, search text, transcripts: never (the existing `neverSent` list stays).
+3. **A selection probability on every slot.** A best-first choice has no probability to log, so nothing can be evaluated off-policy. Ordinary slots become a draw from the top five rule-passing candidates with `p ∝ exp(V / T)` at a temperature where the best card wins about nine times in ten; the probability is logged. The existing 0.05 jitter goes.
+4. **Features travel with the event.** Item rows are deleted after 30 days (YouTube terms), so a join made later finds nothing. The decision record carries the item's Okiri-derived features (level estimate, topic nodes, band shares, duration bucket). Nothing copied from YouTube's API is stored in it.
+5. **Versions on everything.** Engine build, `rankerConfigVersion`, experiment arm, embedding model id, tagger version, lexicon version.
+6. **No new third party.** Events go to Okiri's own `events` function and tables, as today. Okiri Kids sends none of this (§7).
+
+### 6.2 Device events
+
+Existing events stay. Fields marked **new** are added; fields marked **fill** exist in the catalogue today and are never populated.
+
+**`feed_decision`** (new; one per impression; sent with the `feed_card_view` it belongs to)
+
+| Field | Type | Notes |
+|---|---|---|
+| `decisionId` | uuid | join key for the exit, actions, taps and answers on this card |
+| `requestId`, `sessionId`, `position`, `sessionCardIndex` | | as today, plus the index of the card inside the session |
+| `policy` | `{build, rankerConfigVersion, arm, embedModel, taggerVersion, lexiconVersion}` | **new** |
+| `slotType` | content, explore, follow, learning, script | **fill**; `script` is new (first-session script) |
+| `propensity` | 0…1 | **new**: probability this card was chosen for this slot under rule 3; exploration slots log theirs as today |
+| `candidates` | int | eligible candidates when the slot was filled |
+| `alternatives` | up to 5 × `{itemId, v, p}` | **new**: the best candidates not chosen. Sent on a 20% sample of slots (`alternativesSampled: true`) to bound volume |
+| `item` | `{kind, level, levelIsEstimate, windowSec, ageDays, topics:[{node, w}], creatorKey, source, sourceScore, sourcePropensity, hasLex, tokens, bandShares[8], difficultyScore, wps}` | **new**: the feature snapshot of rule 4 |
+| `value` | number | **fill** |
+| `terms` | `{engagement, taste, learning, freshness, load, exploration}` | **fill** |
+| `pred` | `{complete, like, save, share, fastSkip, notInterested, hard}` | **new** |
+| `taste` | `{combined, longTerm, session, creator, format, evidence, nearBlocked}` | **new**; scalars only, never the taste table |
+| `comprehension` | `{coverage, fit, class, zone, unknownTypes, newWords}` | **fill** (coverage, class) and **new** (the rest) |
+| `learner` | `{band, tolerance, flowSuccess, loadBudget, easing, daysSinceInstall, tasteImpressions}` | **new**; coarse state only, numbers bucketed where exact values add nothing |
+| `reason` | enum | **fill**: the "why you're seeing this" reason |
+
+**`feed_card_exit`** (existing): add `decisionId`; **fill** `maxProgress` and `loops`; **new** `pauses`, `deliberateReplay` (a replay gesture, as opposed to an idle loop), `backgroundMs` (time the app was not frontmost, so news dwell stops counting it: audit A8).
+
+**`feed_card_action`**, **`word_tap`**, **`feed_difficulty`**, **`subtitle_toggle`**: add `decisionId`. The last two have no caller in any view today (gap G10); wiring them is backlog item 11.
+
+**`learning_card_answer`** (existing): add
+`predicted` (the engine's P(correct) before the answer, with `predictorVersion`), `independence` (cold, spaced, just taught, same sitting), `daysSinceLastPractice`, `itemBand`, `options` (for the guess rate), and a real `firstTry` (it is hard-coded `true` today).
+
+**`level_belief`** (new; at most one a day): the belief over levels after the day's cold answers `{A1…B2}`, the level read, and probes asked. Feeds the audit of the level check.
+
+### 6.3 Server tables
+
+```sql
+-- What each response contained. Written by `feed` (it writes nothing about a response today).
+create table feed_serve_log (
+  request_id     uuid primary key,
+  served_at      timestamptz not null default now(),
+  subject        text not null,          -- pseudonymous: user id for signed-in callers, install id otherwise
+  language       text not null,
+  level          text not null,
+  first_open_stage smallint,
+  hints          jsonb not null,         -- counts and top topic node ids as sent; never lemma ids
+  source_counts  jsonb not null,         -- planned and filled per source
+  items          jsonb not null,         -- [{id, source, score, propensity}] in served order
+  config_version int  not null,
+  arm            text
+);
+
+-- Okiri-derived item features that must outlive the 30-day item row.
+create table item_feature_snapshot (
+  item_id        text not null,
+  feature_version int not null,
+  kind           text not null,
+  level          text, level_is_estimate boolean,
+  topics         jsonb,                  -- [{node, w}] with tagger version
+  band_shares    real[],                 -- lexical profile summarised to 8 band shares
+  duration_bucket smallint,
+  embed_model    text,                   -- the model id; the vector lives in item_embedding
+  quality_prior  real,                   -- the content-derived prior (backlog item 2) and its inputs' version
+  created_at     timestamptz not null default now(),
+  primary key (item_id, feature_version)
+);
+
+-- The joined, de-identified training view (materialised nightly).
+-- decision ⋈ exit ⋈ actions ⋈ taps, keyed by a rotating pseudonym; no free text; no ids that
+-- resolve to a person outside this table.
+create materialized view feed_training_rows as ...;
+```
+
+`events` also needs two fixes found in this study: accept `source` values `official`, `discover` and `reverse` (their impressions are rejected and lost today), and index `(event_name, (props->>'decisionId'))`.
+
+### 6.4 Retention, volume and consent
+
+| | Proposal | Status |
+|---|---|---|
+| Raw events and `feed_serve_log` | 180 days (the existing proposal) | owner decision 12 in the build plan |
+| `feed_training_rows` | 24 months, de-identified, deleted with the account | **new owner decision** |
+| `item_stats`, `item_feature_snapshot` | kept (no personal data) | |
+| Volume | about 0.6 kB per decision after key shortening and the 20% alternatives sample; about 100 cards a day per active learner → 60 kB a day; 1,000 daily learners → 11 GB per 180 days | fits the Pro plan with paid storage; revisit at 10,000 |
+| Consent (Okiri, 18+) | first-party product-interaction data, already declared in the privacy labels. Using it to train ranking models for everyone should be named in the privacy policy; a "help improve recommendations" switch (on by default, honoured server-side like speech training consent) is the cautious form | **owner and store session** |
+| Okiri Kids | none of §6 applies; nothing is logged per card | §7 |
+
+### 6.5 How it is verified
+
+- A contract test: every `feed_card_view` in a simulated week has a `feed_decision` with all required fields, and `Σ p` over each sampled slot's chosen card and alternatives is ≤ 1.
+- A replay test: `CounterfactualReplay` (already in `ios/OkiriTests/FeedSim/`) re-scores a logged week under a second `RankerConfig` and its inverse-propensity estimate of the completion rate lands within the simulation's own confidence interval of the true rerun.
+- The cost of rule 3 is measured, not assumed: golden `V-cold-20` and `V-completion` with and without the sampled choice (§4.3 reports it).
+
+
+---
+
+## 7. Privacy: what runs where, and the Kids rules
+
+### 7.1 On the device versus on the server
+
+| Thing | Where it lives | Leaves the device as |
+|---|---|---|
+| Known-word set, per-word evidence | device only | never (unchanged) |
+| Taste table, session layer, creator and format affinities | device; mirrored to the learner's own account row | ≤ 20 topic affinities and a sample per domain in a request (unchanged) |
+| **Taste vector and session vector (new)** | device only | never. Item embeddings come *down* with the candidates; the dot product happens on the phone |
+| **Per-learner calibration weights (new)** | device; may ride the account mirror | never to any other party |
+| **Level belief (new)** | device | the level read, as today; the daily `level_belief` event if events are on |
+| Hybrid knowledge-tracing state (new) | device, beside the mastery state it extends | predicted probability on the answer event |
+| **Item embeddings (new)** | computed once per item, server side | content only; no learner data is involved in making them |
+| **Content-derived priors, LLM tags (new)** | server side, per item | content only |
+| Decision and outcome events (new fields) | Okiri's own `events` | pseudonymous, first party, no third party |
+| Population statistics (`item_stats`) | server | aggregates only; a rate is served only with ≥ 20 impressions behind it or shrunk to the prior |
+
+Two consequences worth stating plainly:
+
+- **Smarter does not mean more data leaves the phone.** Every learner-specific upgrade in state C (taste vector, calibration, level belief, knowledge tracing, the adaptive first session) runs on the device. The server-side upgrades are about content.
+- **Third parties see content, not people.** The LLM tagger (through OpenRouter) and any embedding job read item text: Okiri's own summaries, stories and lessons, and titles and descriptions of videos. They never receive a learner id, an event or a child's data. The embedding model is small enough to run in Okiri's own job (multilingual-e5-small, 118 M parameters), so embeddings need no vendor at all.
+
+### 7.2 Okiri Kids
+
+The rules already decided: a separate app; child data stays on the device in version 1; no third-party analytics, advertising or SDKs; never train on children's data, with or without consent; child speech is recognised on device or on Okiri's own server and deleted at once.
+
+Apple's wording, which these rules satisfy (App Store Review Guidelines, fetched 9 December 2026): 1.3, "Kids Category apps may not send personally identifiable information or device information to third parties. Apps in the Kids Category should not include third-party analytics or third-party advertising"; 5.1.4, apps "intended primarily for kids should not include third-party analytics or third-party advertising". The amended COPPA rule (in force since June 2025, full compliance date 22 April 2026) adds separate parental consent before any disclosure to a third party, a written retention policy and a written security programme.
+
+What the launch upgrades mean for Kids:
+
+| Upgrade | In Kids? | Why |
+|---|---|---|
+| Item embeddings, LLM tags, content-derived priors | **Yes** | content only; computed before any child opens the app; nothing about a child is sent anywhere |
+| Taste vector, calibration, level belief, knowledge tracing | **Yes, on device only** | the state never leaves the device; it is cleared with the profile |
+| Adaptive first session | **Yes** | on device |
+| Decision logging (§6) | **No** | Kids keeps its daily count aggregates and nothing per card |
+| Population statistics from Kids | **No** | no child event reaches `item_stats`. Kids content starts from content-derived priors and the adult app's aggregates for the same item, where the item exists in both |
+| Any model trained on logs | **Never on Kids data** | a model trained on adult logs may be *used* in Kids only as shipped weights, and only for content the Kids catalogue admits |
+| Server candidate requests | topic hints stay off | Kids has no search and no interest hints today; the Kids pool is small and curated, so the phone can rank the whole of it locally |
+
+One open point is not the engine's to settle: the Kids Category stops at age 11, while the handoff describes bands up to 17 (owner decision O-KID0). The engine design is the same either way, because nothing in it sends a child's data off the device.
+
+
+---
+
+## 8. Appendix: later, at scale
+
+These were considered for launch and **rejected because they need data Okiri will not have**. Each has the trigger at which it starts to pay. The triggers are estimates anchored to the cited sources, and each one should be re-checked against the logged data of §6 before any build.
+
+| Idea | What it needs | Trigger | Evidence for the trigger | What to do before then |
+|---|---|---|---|---|
+| **Learned weights for the value model** (logistic regression per action on logged decisions) | impressions with features, propensities and outcomes | **about 20,000 logged impressions** (roughly 200 learners for one week) for a pooled per-action model with a dozen features; per-band models at 100,000 | a dozen coefficients need a few thousand events per rare action; saves and shares run at 1–3% | ship §6 logging; keep hand-set weights overridable (`ranker_config`, already built) |
+| **Calibrated population priors per item** | ≥ 40 impressions per item before the item's own rate outweighs its prior | **about 300 daily learners** on a pool of 2,000 items | binomial: 40 impressions separate a 40% item from a 60% item with about 10% error; `n / (n + 20)` already implements the hand-over | content-derived priors (backlog 2) |
+| **Traffic-pool testing of new originals** (small audience first, widen on results) | enough new learners per day to give each new item about 100 impressions in its first days | **about 500 daily learners** for 10 new items a week | ranking two items with 80% power needs about 97 impressions each | the mechanism ships dormant: a `trial` source with a guaranteed slot share and a Beta prior from sibling items |
+| **Learned ranker** (gradient-boosted trees, then a multi-task network) | about 1 M logged impressions with stable features | **about 5,000 daily learners** (1 M impressions in two to three weeks) | the earlier design set the same threshold; NVIDIA's own demo at 100,000 synthetic rows scored AUC 0.50 for its ranker | logistic weights above |
+| **Two-tower retrieval** (learned learner and item towers, nearest-neighbour index) | a catalogue too big to score on the phone, and co-engagement to learn from | **pool above about 50,000 items and above about 10,000 daily learners** | the public two-tower examples train on 31 M transactions from 137,000 customers; at 5,000 items the phone already scores the whole candidate page in under 8 ms | content embeddings give the item side now; exact scan in Postgres needs no index below about 50,000 rows |
+| **Deep knowledge tracing** (DKT, SAKT, AKT) | about 1 M graded answers and on the order of 100 learners per frequently tested item | **tens of thousands of active learners per language** | Gervet et al. 2020: logistic and IRT-family models win below about 1 M interactions; deep models gain +0.007 to +0.029 AUC above it. pyKT: most newer models improve "only marginally" on DKT. Khajah et al. 2016: extended BKT is indistinguishable from DKT | the hybrid of backlog 7; log predictions with every answer so the benchmark exists |
+| **Per-learner FSRS parameter fitting** | about 1,000 reviews by one learner | **a learner's third or fourth month** | the FSRS benchmark: fitted parameters lower log loss from 0.362 to 0.340; guidance is to re-fit as reviews double | defaults; log predicted recall with each review |
+| **Real-time feature store and streaming training** (the Monolith pattern proper) | server-side models that must see an event within minutes | **when a server-side learned ranker exists and learners number in the hundreds of thousands** | Monolith's own ablation: updating online at all is the gain (+0.2 to +0.4 AUC points over batch); 30-minute against 5-hour sync adds 0.14 | the phone already updates per learner after every swipe, which is the same idea at no infrastructure cost |
+| **Collisionless embedding tables, parameter servers** | millions of ids | not on any Okiri horizon | Monolith's smallest experiment has 162,000 users | nothing |
+| **Item-to-item co-engagement** ("learners who finished this also finished…") | ≥ 5 co-viewers per pair, as the privacy design requires | **about 2,000 daily learners** | pair counts grow with the square of the audience | embeddings give content similarity now |
+| **Determinantal point processes for diversity** | a learned quality and similarity kernel | with the learned ranker | the YouTube paper trains its kernel on production logs | the hard rules pass every diversity golden today (§4) |
+| **A contextual bandit over source quotas** | reward per source per context | **about 1,000 daily learners** | each source needs hundreds of impressions per context to tell a 5-point difference | fixed quotas; log source and propensity (already done) |
+
+
+---
+
+## 9. Sources
+
+**Read for this study** (fetched 9 December 2026; where a page could not be fetched it is listed under "not read").
+
+Recommender architecture
+- Liu et al., "Monolith: Real Time Recommendation System With Collisionless Embedding Table", arXiv 2209.07663, https://arxiv.org/abs/2209.07663 and the repository https://github.com/bytedance/monolith. Used: the online-against-batch ablation (Table/figures on sync interval), the frequency filter for rare ids, the impression-to-action joiner.
+- rectik, https://github.com/LongBaoCoder2/rectik (README and layout).
+- NVIDIA Merlin, "Building and deploying a multi-stage recommender system", https://nvidia-merlin.github.io/Merlin/main/examples/Building-and-deploying-multi-stage-RecSys/01-Building-Recommender-Systems-with-Merlin.html, and "Recommender Systems, Not Just Recommender Models", https://developer.nvidia.com/blog/?p=61401. Used: the four stages (retrieval, filtering, scoring, ordering).
+- two-tower_recommendation, https://github.com/JF-Andrade/two-tower_recommendation (README).
+- The Hopsworks "TikTok-like recommender" course, https://github.com/decodingml/personalized-recommender-course; the article at https://www.theneuralmaze.com/p/how-to-build-production-ready-recommender; the PyCon DE 2024 talk abstract, https://pycon.de/archive/2024/talks/build-tiktok-s-personalized-real-time-recommendation-system-in-python-with-hopsworks/.
+- open-recommender, https://github.com/bjsi/open-recommender (README).
+
+Short-video signals
+- TikTok, "How TikTok recommends videos #ForYou", https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you. Used: strong and weak signals, the cold-start description, "generally won't show two videos in a row made with the same sound or by the same creator".
+- Reporting on the "TikTok Algo 101" document (Ben Smith, New York Times, 5 December 2021), read through secondary coverage because the original and The Verge's summary could not be fetched: https://www.techtimes.com/articles/269024/20211206/tiktok-algo-101-leaked-document-tiktok-secret-algorithm-tiktok.htm and https://www.inverse.com/input/culture/tiktok-internal-docs-reveal-just-how-simple-it-is-to-keep-you-addicted. Used: the goals (retention, time spent) and the published scoring formula, `Plike × Vlike + Pcomment × Vcomment + Eplaytime × Vplaytime + Pplay × Vplay`. Claims about diversity rules in that document are **not** used here, because the coverage read does not contain them.
+- Zhan et al., "Deconfounding Duration Bias in Watch-time Prediction for Video Recommendation" (D2Q), arXiv 2206.06003, https://arxiv.org/abs/2206.06003. Zhang et al., "Leveraging Watch-time Feedback for Short-Video Recommendations: A Causal Labeling Framework", arXiv 2306.17426, https://arxiv.org/abs/2306.17426.
+- Covington, Adams and Sargin, "Deep Neural Networks for YouTube Recommendations" (RecSys 2016), https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/45530.pdf.
+
+Knowledge tracing and memory
+- Liu et al., "pyKT: A Python Library to Benchmark Deep Learning based Knowledge Tracing Models", arXiv 2206.11460, https://arxiv.org/abs/2206.11460.
+- Gervet, Koedinger, Schneider and Mitchell, "When is Deep Learning the Best Approach to Knowledge Tracing?", JEDM 12(3), 2020, https://jedm.educationaldatamining.org/index.php/JEDM/article/download/451/123.
+- Khajah, Lindsey and Mozer, "How deep is knowledge tracing?", arXiv 1604.02416. Wilson et al., "Back to the basics: Bayesian extensions of IRT outperform neural networks for proficiency estimation", arXiv 1604.02336.
+- Badrinath, Wang and Pardos, "pyBKT", arXiv 2105.00385. van de Sande, "Properties of the Bayesian Knowledge Tracing Model", JEDM, https://jedm.educationaldatamining.org/index.php/JEDM/article/download/35/pdf_27.
+- Pelánek, "Applications of the Elo rating system in adaptive educational systems", Computers & Education 2016, https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf.
+- FSRS: https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm and the benchmark https://github.com/open-spaced-repetition/srs-benchmark.
+- Settles and Meeder, "A Trainable Spaced Repetition Model for Language Learning" (ACL 2016), https://aclanthology.org/P16-1174.pdf. Duolingo, "Learning how to help you learn: Introducing Birdbrain!", https://blog.duolingo.com/learning-how-to-help-you-learn-introducing-birdbrain/; IEEE Spectrum on Duolingo's AI, https://spectrum.ieee.org/duolingo.
+- Wilson, Shenhav, Straccia and Cohen, "The Eighty Five Percent Rule for optimal learning", Nature Communications 2019, read at https://pmc.ncbi.nlm.nih.gov/articles/PMC6831579. Schmitt, Jiang and Grabe, "The Percentage of Words Known in a Text and Reading Comprehension" (2011), https://www.lextutor.ca/cover/papers/schmitt_etal_2011.pdf.
+
+Embeddings, storage, platform rules
+- Supabase: https://supabase.com/docs/guides/functions/ai-models (the built-in `gte-small` "exclusively caters to English texts"), https://supabase.com/docs/guides/functions/limits, https://supabase.com/docs/guides/ai/vector-columns, https://supabase.com/docs/guides/ai/vector-indexes; pgvector, https://github.com/pgvector/pgvector.
+- Model cards: https://huggingface.co/thenlper/gte-small, https://huggingface.co/intfloat/multilingual-e5-small, https://huggingface.co/Xenova/multilingual-e5-small, https://huggingface.co/Alibaba-NLP/gte-multilingual-base, https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2.
+- Quantisation: https://huggingface.co/blog/embedding-quantization; Matryoshka: https://huggingface.co/blog/matryoshka.
+- Apple, App Store Review Guidelines 1.3 and 5.1.4, https://developer.apple.com/app-store/review/guidelines/. FTC, COPPA guidance, https://www.ftc.gov/business-guidance/resources/childrens-online-privacy-protection-rule-not-just-kids-sites; the 2025 amendments as summarised at https://www.lw.com/en/insights/2025/05/ftc-publishes-updates-to-coppa-rule.
+- Chapelle and Li, "An Empirical Evaluation of Thompson Sampling" (NeurIPS 2011), abstract, https://papers.nips.cc/paper/2011/hash/e53a0a2978c28872a4505bdb51db06dc-Abstract.html.
+
+**Not read, so not relied on:** the New York Times article itself and The Verge's summary (blocked); TikTok's support page on recommendations (empty without scripts); the Decoding ML lessons of the Hopsworks course (404); the pykt-toolkit repository itself (the paper was read instead); Corbett and Anderson 1995, Pavlik 2009, Klinkenberg 2011; Hu and Nation 2000, Laufer and Ravenhorst-Kalovski 2010 and van Zeeland and Schmitt 2013 (search snippets only, so the 95%/98% coverage figures are cited through Schmitt et al. 2011, which was read); Apple's `NLEmbedding` pages; the Federal Register text of the COPPA amendments; Wilhelm et al. 2018 on determinantal point processes (abstract through a secondary site). No reverse-engineered TikTok signing repository was used or opened.
+
+**Internal:** `docs/launch-handoff.md`, `docs/feed-engine-build-plan.md`, `docs/feed-recommender-design.md`, `docs/feed-algorithm-research.md`, `docs/curriculum-map.md`, `docs/vocabulary-frequency-plan.md`, `docs/speaking-engine-design.md`, `docs/first-open.md`, `docs/roadmap-full.md`, `docs/okiri-kids-spec.md`; on `claude/p24-engine`: `docs/engine-accuracy-audit.md`, `docs/engine-audit-2026-12-09/*.md`, `docs/plan-24h-status.md`.
+

@@ -1,0 +1,68 @@
+EVAL|levellab-B|L-over-down-by14|FAIL|0.0000|>= 0.8|level, B
+EVAL|levellab-B|L-under-A2-by7|FAIL|0.0000|>= 0.8|level, B
+EVAL|levellab-B|L-under-B1-by21|FAIL|0.0000|>= 0.8|level, B
+EVAL|levellab-B|V-level-days-over(A1 placed B1)|PASS|31.0000|report|level, B
+EVAL|levellab-B|V-level-days-under(B1 as beginner)|PASS|31.0000|report|level, B
+EVAL|levellab-B|V-level-days-over1(A2 placed B1)|PASS|31.0000|report|level, B
+EVAL|levellab-B|V-level-days-under1(A2 placed A1)|PASS|31.0000|report|level, B
+EVAL|levellab-B|V-level-false(steady A2: max band changes)|PASS|0.0000|<= 2|level, B
+EVAL|levellab-B|V-level-steady-end(within one band)|PASS|1.0000|>= 1|level, B
+EVAL|levellab-B|V-level-steady-exact(reads A2 at day 30)|PASS|1.0000|report|level, B
+EVAL|levellab-B|V-level-steady-mean-changes|PASS|0.0000|report|level, B
+EVAL|levellab-B|V-level-probes(30 days, steady learner, mean)|PASS|0.0000|report|level, B
+EVAL|levellab-B|V-level-probes(30 days, over-placed learner, mean)|PASS|0.0000|report|level, B
+EVAL|levellab-C-check|L-over-down-by14|FAIL|0.7850|>= 0.8|level, C-check
+EVAL|levellab-C-check|L-under-A2-by7|PASS|0.9950|>= 0.8|level, C-check
+EVAL|levellab-C-check|L-under-B1-by21|PASS|0.9750|>= 0.8|level, C-check
+EVAL|levellab-C-check|V-level-days-over(A1 placed B1)|PASS|31.0000|report|level, C-check
+EVAL|levellab-C-check|V-level-days-under(B1 as beginner)|PASS|10.0000|report|level, C-check
+EVAL|levellab-C-check|V-level-days-over1(A2 placed B1)|PASS|18.0000|report|level, C-check
+EVAL|levellab-C-check|V-level-days-under1(A2 placed A1)|PASS|5.0000|report|level, C-check
+EVAL|levellab-C-check|V-level-false(steady A2: max band changes)|FAIL|4.0000|<= 2|level, C-check
+EVAL|levellab-C-check|V-level-steady-end(within one band)|PASS|1.0000|>= 1|level, C-check
+EVAL|levellab-C-check|V-level-steady-exact(reads A2 at day 30)|PASS|0.8350|report|level, C-check
+EVAL|levellab-C-check|V-level-steady-mean-changes|PASS|0.4450|report|level, C-check
+EVAL|levellab-C-check|V-level-probes(30 days, steady learner, mean)|PASS|90.0000|report|level, C-check
+EVAL|levellab-C-check|V-level-probes(30 days, over-placed learner, mean)|PASS|90.0000|report|level, C-check
+EVAL|levellab-C-check+K|L-over-down-by14|PASS|0.9650|>= 0.8|level, C-check+K
+EVAL|levellab-C-check+K|L-under-A2-by7|PASS|1.0000|>= 0.8|level, C-check+K
+EVAL|levellab-C-check+K|L-under-B1-by21|PASS|0.9450|>= 0.8|level, C-check+K
+EVAL|levellab-C-check+K|V-level-days-over(A1 placed B1)|PASS|9.5000|report|level, C-check+K
+EVAL|levellab-C-check+K|V-level-days-under(B1 as beginner)|PASS|6.0000|report|level, C-check+K
+EVAL|levellab-C-check+K|V-level-days-over1(A2 placed B1)|PASS|2.0000|report|level, C-check+K
+EVAL|levellab-C-check+K|V-level-days-under1(A2 placed A1)|PASS|3.0000|report|level, C-check+K
+EVAL|levellab-C-check+K|V-level-false(steady A2: max band changes)|FAIL|6.0000|<= 2|level, C-check+K
+EVAL|levellab-C-check+K|V-level-steady-end(within one band)|PASS|1.0000|>= 1|level, C-check+K
+EVAL|levellab-C-check+K|V-level-steady-exact(reads A2 at day 30)|PASS|0.7950|report|level, C-check+K
+EVAL|levellab-C-check+K|V-level-steady-mean-changes|PASS|1.2450|report|level, C-check+K
+EVAL|levellab-C-check+K|V-level-probes(30 days, steady learner, mean)|PASS|90.0000|report|level, C-check+K
+EVAL|levellab-C-check+K|V-level-probes(30 days, over-placed learner, mean)|PASS|90.0000|report|level, C-check+K
+EVAL|levellab-C-belief|L-over-down-by14|PASS|0.9850|>= 0.8|level, C-belief
+EVAL|levellab-C-belief|L-under-A2-by7|PASS|0.9100|>= 0.8|level, C-belief
+EVAL|levellab-C-belief|L-under-B1-by21|PASS|0.9450|>= 0.8|level, C-belief
+EVAL|levellab-C-belief|V-level-days-over(A1 placed B1)|PASS|5.0000|report|level, C-belief
+EVAL|levellab-C-belief|V-level-days-under(B1 as beginner)|PASS|5.0000|report|level, C-belief
+EVAL|levellab-C-belief|V-level-days-over1(A2 placed B1)|PASS|5.0000|report|level, C-belief
+EVAL|levellab-C-belief|V-level-days-under1(A2 placed A1)|PASS|4.0000|report|level, C-belief
+EVAL|levellab-C-belief|V-level-false(steady A2: max band changes)|PASS|2.0000|<= 2|level, C-belief
+EVAL|levellab-C-belief|V-level-steady-end(within one band)|PASS|1.0000|>= 1|level, C-belief
+EVAL|levellab-C-belief|V-level-steady-exact(reads A2 at day 30)|PASS|0.9600|report|level, C-belief
+EVAL|levellab-C-belief|V-level-steady-mean-changes|PASS|0.3400|report|level, C-belief
+EVAL|levellab-C-belief|V-level-probes(30 days, steady learner, mean)|PASS|54.1100|report|level, C-belief
+EVAL|levellab-C-belief|V-level-probes(30 days, over-placed learner, mean)|PASS|55.7000|report|level, C-belief
+
+| Golden | Bar | B | C-check | C-check+K | C-belief |
+|---|---|---|---|---|---|
+| L-over-down-by14 | >= 0.8 | **0.00** | **0.79** | 0.96 | 0.98 |
+| L-under-A2-by7 | >= 0.8 | **0.00** | 0.99 | 1.00 | 0.91 |
+| L-under-B1-by21 | >= 0.8 | **0.00** | 0.97 | 0.94 | 0.94 |
+| V-level-days-over(A1 placed B1) | report | 31.00 | 31.00 | 9.50 | 5.00 |
+| V-level-days-under(B1 as beginner) | report | 31.00 | 10.00 | 6.00 | 5.00 |
+| V-level-days-over1(A2 placed B1) | report | 31.00 | 18.00 | 2.00 | 5.00 |
+| V-level-days-under1(A2 placed A1) | report | 31.00 | 5.00 | 3.00 | 4.00 |
+| V-level-false(steady A2: max band changes) | <= 2 | 0.00 | **4.00** | **6.00** | 2.00 |
+| V-level-steady-end(within one band) | >= 1 | 1.00 | 1.00 | 1.00 | 1.00 |
+| V-level-steady-exact(reads A2 at day 30) | report | 1.00 | 0.83 | 0.80 | 0.96 |
+| V-level-steady-mean-changes | report | 0.00 | 0.45 | 1.25 | 0.34 |
+| V-level-probes(30 days, steady learner, mean) | report | 0.00 | 90.00 | 90.00 | 54.11 |
+| V-level-probes(30 days, over-placed learner, mean) | report | 0.00 | 90.00 | 90.00 | 55.70 |

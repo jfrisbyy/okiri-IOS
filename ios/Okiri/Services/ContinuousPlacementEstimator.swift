@@ -25,14 +25,7 @@ nonisolated struct ContinuousPlacementSignal: Equatable, Sendable {
 /// An approximate working estimate. Its bands use the existing engine scale until
 /// language- and skill-specific anchor cuts are calibrated.
 nonisolated struct ContinuousPlacementEstimate: Sendable {
-    private static let priorSD = 1.5
-    private static let priorCorrelation = 0.6
-    private static let variancePerDay = 0.004
-    private static let varianceMinimum = 1e-9
     private static let secondsPerDay = 86_400.0
-    private static let floorProbability = 0.7
-    private static let commitProbability = 0.75
-    private static let calibrationDays = 7.0
 
     private let working: Gaussian
     // Correlation informs the working profile, but only grammar and vocabulary
@@ -87,11 +80,11 @@ nonisolated struct ContinuousPlacementEstimate: Sendable {
     }
 
     /// Returns the proposed starting band once the model has enough evidence or
-    /// seven days have elapsed. A caller may retain a band it already committed.
+    /// the calibration days have elapsed. A caller may retain a band it already committed.
     func startingBand(now: Date, beganAt: Date) -> CEFRLevel? {
         let elapsed = now.timeIntervalSince(beganAt)
         guard elapsed.isFinite, elapsed >= 0 else { return nil }
-        let atDeadline = elapsed >= Self.calibrationDays * Self.secondsPerDay
+        let atDeadline = elapsed >= Tuning.continuousPlacementCalibrationDays * Self.secondsPerDay
         var floor = floor
         floor.advance(to: now)
         let grammar = floor.belief(for: .grammar)
@@ -105,7 +98,8 @@ nonisolated struct ContinuousPlacementEstimate: Sendable {
         let grammarSurvival = boundaries.map { Self.survival($0, under: grammar) }
         let vocabularySurvival = boundaries.map { Self.survival($0, under: vocabulary) }
         let conservativeBand = bands.indices.last {
-            grammarSurvival[$0] >= Self.floorProbability && vocabularySurvival[$0] >= Self.floorProbability
+            grammarSurvival[$0] >= Tuning.continuousPlacementFloorProbability
+                && vocabularySurvival[$0] >= Tuning.continuousPlacementFloorProbability
         } ?? bands.startIndex
         if atDeadline { return bands[conservativeBand] }
 
@@ -114,7 +108,7 @@ nonisolated struct ContinuousPlacementEstimate: Sendable {
             Self.jointSurvival(cut, grammar: grammar, vocabulary: vocabulary, correlation: correlation)
         } + [0]
         let modalProbability = bands.indices.map { jointSurvival[$0] - jointSurvival[$0 + 1] }.max() ?? 0
-        return modalProbability >= Self.commitProbability ? bands[conservativeBand] : nil
+        return modalProbability >= Tuning.continuousPlacementCommitProbability ? bands[conservativeBand] : nil
     }
 
     private static func validWeight(_ weight: Double) -> Bool {
@@ -157,17 +151,29 @@ nonisolated struct ContinuousPlacementEstimate: Sendable {
 
         init(skills: [ContinuousPlacementSkill]) {
             self.skills = skills
-            means = Array(repeating: Tuning.placementTheta(for: .A1), count: skills.count)
-            let variance = priorSD * priorSD
+            means = Array(repeating: Self.priorMean, count: skills.count)
+            let variance = Self.priorVariance
             covariance = skills.indices.map { row in
-                skills.indices.map { column in row == column ? variance : variance * priorCorrelation }
+                skills.indices.map { column in
+                    row == column ? variance : variance * Tuning.continuousPlacementPriorCorrelation
+                }
             }
             counts = Array(repeating: 0, count: skills.count)
         }
 
+        private static var priorMean: Double { Tuning.placementTheta(for: Tuning.continuousPlacementPriorLevel) }
+        private static var priorVariance: Double {
+            Tuning.continuousPlacementPriorSD * Tuning.continuousPlacementPriorSD
+        }
+
         func belief(for skill: ContinuousPlacementSkill) -> ContinuousPlacementBelief {
-            // Each caller uses a skill in this Gaussian's configured dimensions.
-            let index = skills.firstIndex(of: skill)!
+            // Each caller uses a skill in this Gaussian's configured dimensions; any
+            // other skill reads as the untouched prior rather than trapping.
+            guard let index = skills.firstIndex(of: skill) else {
+                return ContinuousPlacementBelief(
+                    mean: Self.priorMean, standardError: sqrt(Self.priorVariance), observationCount: 0
+                )
+            }
             return ContinuousPlacementBelief(
                 mean: means[index], standardError: sqrt(covariance[index][index]), observationCount: counts[index]
             )
@@ -179,7 +185,7 @@ nonisolated struct ContinuousPlacementEstimate: Sendable {
             guard day.isFinite else { return }
             if let lastDay {
                 guard day > lastDay else { return }
-                let drift = variancePerDay * (day - lastDay)
+                let drift = Tuning.continuousPlacementVariancePerDay * (day - lastDay)
                 for index in skills.indices { covariance[index][index] += drift }
             }
             lastDay = day
@@ -254,7 +260,7 @@ nonisolated struct ContinuousPlacementEstimate: Sendable {
         let shift = firstMoment / mass
         let variance = secondMoment / mass - shift * shift
         guard shift.isFinite, variance.isFinite else { return nil }
-        return (shift, max(varianceMinimum, variance))
+        return (shift, max(Tuning.continuousPlacementVarianceMinimum, variance))
     }
 
     private static func normalCDF(_ z: Double) -> Double {
@@ -277,8 +283,9 @@ nonisolated struct ContinuousPlacementEstimate: Sendable {
 
         // Plackett's identity integrates the bivariate normal density over
         // correlation, starting from the independent marginals at zero.
-        let slices = 24
-        let step = min(0.999, max(-0.999, correlation)) / Double(slices)
+        let slices = Tuning.continuousPlacementJointSurvivalSlices
+        let clamp = Tuning.continuousPlacementCorrelationClamp
+        let step = min(clamp, max(-clamp, correlation)) / Double(slices)
         func density(_ rho: Double) -> Double {
             let scale = sqrt(1 - rho * rho)
             let conditionalZ = (vocabularyZ - rho * grammarZ) / scale

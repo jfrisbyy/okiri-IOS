@@ -76,7 +76,7 @@ where noted):
   (`final-consonant-voicing`).
 - **Aspiration.** /p t k/ are aspirated before (stressed) vowels; /l r w j/ are partly devoiced
   after them; aspiration is "usually blocked if /s/ precedes the plosive" [V S2]. S1's narrow
-  transcription shows [tʰ], [kʰ] in GA [V S1].
+  transcription shows [tʰ], [kʰ] in GA [V S1]. Taught in `aspirated-voiceless-stops` (A2).
 - **Glottal stop.** Syllable-final /p t k tʃ/ are often preglottalised, and /t/ may be replaced
   by [ʔ], "particularly before a syllabic nasal" (*button*) [V S2]. GA has [ʔ] for /t/ before
   syllabic [n̩] too [I: Wells 1982].

@@ -79,8 +79,7 @@ the concept tables: **EGP**, **EVP**, **CI** (Core Inventory), **H&F** (Hawkins 
 2006), **Biber et al.** (1999), **Coxhead** (2000), **Kachru**, **Quirk et al.**, **Pullum &
 Huddleston** (2002), **§3.4** (`launch-languages.md` first-pass list), **CEFR** (a
 communicative target from the Companion Volume, [I] where the descriptor was not read), **can-do
-§2** (a shared id, [V-doc: `can-do.md` §2]). Source cells reading "CEFR; can-do §2" carry those
-two tags. Recognition-only concepts end their description with "recognition only" (STANDARD §2.1)
+§2** (a shared id, [V-doc: `can-do.md` §2]). Source cells give these tags inline. Recognition-only concepts end their description with "recognition only" (STANDARD §2.1)
 and count for level-up only after the owner's FE-21 exemption.
 
 ---
@@ -184,11 +183,11 @@ ticket office; a simple online form with American date order.
 | `word-stress` | pronunciation | One strongly stressed syllable per word, reduced vowels elsewhere, and the usual patterns of two-syllable words | — | Celce; LFC [I] |
 | `s-ending-pronunciation` | pronunciation | The three pronunciations of *-s* (s, z, an extra syllable) on plurals, the third person and *'s* | `plural-s-and-irregular-plurals`, `third-person-s` | Celce; §3.4 [I] |
 | `spelling-sound-mismatch` | pronunciation | The commonest spelling patterns and their sounds, silent letters, and letter groups with more than one pronunciation | `alphabet-and-spelling-aloud` | Celce; §3.4 [I] |
-| `introducing-yourself` | phrasing | Name, age with *be*, nationality, where you live, job with *a/an* and languages spoken: the central A1 exchange | `be-forms`, `have-for-possession`, `articles-a-an-the`, `greetings-politeness` | CEFR; can-do §2 |
-| `likes-and-dislikes` | phrasing | Saying what you like, love or hate (with a noun or *-ing*), with no article for things in general, and asking about others' tastes | `present-simple`, `zero-article-generic`, `do-support-questions-negation` | CEFR; can-do §2 |
-| `everyday-transactions` | phrasing | Asking for things, prices and quantities in a shop, café or ticket office with fixed polite frames | `numbers-time`, `can-ability`, `countable-uncountable-some-any` | CEFR; can-do §2 |
-| `simple-online-posts` | phrasing | Posting a short greeting or statement, reacting to a post, and filling in an online form with personal details | `introducing-yourself`, `likes-and-dislikes` | CEFR; can-do §2 |
-| `relaying-simple-information` | phrasing | Passing on a name, time, price or place taken from a sign, a notice or another person | `numbers-time`, `there-is-there-are`, `prepositions-of-place` | CEFR; can-do §2 |
+| `introducing-yourself` | phrasing | Name, age with *be*, nationality, where you live, job with *a/an* and languages spoken: the central A1 exchange | `be-forms`, `have-for-possession`, `articles-a-an-the`, `greetings-politeness` | CEFR [I]; can-do §2 [V-doc] |
+| `likes-and-dislikes` | phrasing | Saying what you like, love or hate (with a noun or *-ing*), with no article for things in general, and asking about others' tastes | `present-simple`, `zero-article-generic`, `do-support-questions-negation` | CEFR [I]; can-do §2 [V-doc] |
+| `everyday-transactions` | phrasing | Asking for things, prices and quantities in a shop, café or ticket office with fixed polite frames | `numbers-time`, `can-ability`, `countable-uncountable-some-any` | CEFR [I]; can-do §2 [V-doc] |
+| `simple-online-posts` | phrasing | Posting a short greeting or statement, reacting to a post, and filling in an online form with personal details | `introducing-yourself`, `likes-and-dislikes` | CEFR [I]; can-do §2 [V-doc] |
+| `relaying-simple-information` | phrasing | Passing on a name, time, price or place taken from a sign, a notice or another person | `numbers-time`, `there-is-there-are`, `prepositions-of-place` | CEFR [I]; can-do §2 [V-doc] |
 | `greetings-politeness` | register | Greetings and goodbyes by time of day, the four core politeness words, and the expected reply to thanks and to apologies | — | CEFR; CI [I] |
 | `titles-and-first-names` | register | English has one *you*: politeness comes from titles with surnames, first-name use and softening words, not from a pronoun choice | `greetings-politeness` | PEU; LE hi, fr, es, pt [I] |
 
@@ -260,11 +259,11 @@ Serves `cando.a2.*` (`can-do.md` §1, A2).
 | `sibilants-and-affricates` | pronunciation | The s-z, s-sh, sh-ch and j-y contrasts, and a voiced z kept distinct from s | `s-ending-pronunciation` | LE es, pt, hi, zh; LFC [I] |
 | `final-consonant-voicing` | pronunciation | Voiced vs voiceless final consonants, and the longer vowel before a voiced one that carries much of the difference | `consonant-clusters-no-added-vowel` | Celce; LE es, pt, zh; LFC [I] |
 | `aspirated-voiceless-stops` | pronunciation | Aspirated *p*, *t*, *k* at the start of a word or stressed syllable, kept apart from *b*, *d*, *g*, and no aspiration after *s* | `word-stress` | LFC (core); LE es, pt, fr [I] |
-| `everyday-connectors` | phrasing | Joining simple sentences with the core coordinators and *because*, *so*, *then*, *when* | `svo-word-order` | CEFR; can-do §2 |
-| `invitations-and-arrangements` | phrasing | Inviting, accepting, declining with a reason, suggesting, and fixing a time and place | `would-like-and-could`, `future-arrangements-present-continuous`, `will-future-offers-decisions` | CEFR; can-do §2 |
-| `online-transactions` | phrasing | Booking, ordering, account forms and simple delivery problems | `everyday-transactions`, `would-like-and-could` | CEFR; can-do §2 |
-| `relaying-the-main-point` | phrasing | Passing on the main point of a short text, message or announcement in simple sentences | `relaying-simple-information`, `past-simple-be-and-regular` | CEFR; can-do §2 |
-| `group-task-language` | phrasing | Asking what others think, making suggestions and agreeing the next step on a simple practical task | `would-like-and-could`, `obligation-and-advice-modals` | CEFR; can-do §2 |
+| `everyday-connectors` | phrasing | Joining simple sentences with the core coordinators and *because*, *so*, *then*, *when* | `svo-word-order` | CEFR [I]; can-do §2 [V-doc] |
+| `invitations-and-arrangements` | phrasing | Inviting, accepting, declining with a reason, suggesting, and fixing a time and place | `would-like-and-could`, `future-arrangements-present-continuous`, `will-future-offers-decisions` | CEFR [I]; can-do §2 [V-doc] |
+| `online-transactions` | phrasing | Booking, ordering, account forms and simple delivery problems | `everyday-transactions`, `would-like-and-could` | CEFR [I]; can-do §2 [V-doc] |
+| `relaying-the-main-point` | phrasing | Passing on the main point of a short text, message or announcement in simple sentences | `relaying-simple-information`, `past-simple-be-and-regular` | CEFR [I]; can-do §2 [V-doc] |
+| `group-task-language` | phrasing | Asking what others think, making suggestions and agreeing the next step on a simple practical task | `would-like-and-could`, `obligation-and-advice-modals` | CEFR [I]; can-do §2 [V-doc] |
 | `polite-requests` | register | Softening a request with a modal question frame and *please*, and why a bare imperative can sound abrupt in English | `would-like-and-could`, `greetings-politeness` | PEU; LE hi, zh [I] |
 | `informal-messages` | register | Short informal notes, texts and thank-you messages: openings, closings, contractions and common abbreviations | `everyday-connectors` | CEFR; CI [I] |
 
@@ -336,17 +335,17 @@ Serves `cando.b1.*` (`can-do.md` §1, B1).
 | `linking-and-connected-speech` | pronunciation | Consonant-to-vowel linking, linking *r* and the glides that join vowels | `sentence-stress-and-rhythm` | Celce; Roach [I] |
 | `intonation-questions-lists-tags` | pronunciation | Falls on question-word questions and statements, rises on yes/no questions and lists, and rising vs falling tags | `question-tags`, `sentence-stress-and-rhythm` | Celce; Roach [I] |
 | `compound-and-phrasal-verb-stress` | pronunciation | First-element stress in compound nouns, particle stress in phrasal verbs, and noun-verb stress pairs | `word-stress`, `common-phrasal-verbs` | Celce; Roach [I] |
-| `spoken-fillers` | phrasing | Hesitation sounds and the common discourse markers used to hold the floor and soften | — | CEFR; can-do §2 |
-| `idioms` | phrasing | The most frequent everyday idioms, learned as wholes and recognised in speech | — | EVP B1; can-do §2 |
-| `sequencing-a-story` | phrasing | Telling a story or a plot in order with sequencing words and a mix of past forms | `past-continuous`, `past-perfect` | CEFR; can-do §2 |
-| `expressing-opinion` | phrasing | Giving and asking for opinions, agreeing and disagreeing, with a brief reason | `everyday-connectors` | CEFR; can-do §2 |
-| `cause-and-consequence` | phrasing | Reasons and results with the common causal connectors and result clauses | `everyday-connectors`, `so-such-too-enough` | CEFR; can-do §2 |
-| `complaints-and-problems` | phrasing | Explaining a problem, complaining politely and asking for a solution | `polite-requests`, `present-perfect-vs-past-simple` | CEFR; can-do §2 |
-| `hopes-plans-ambitions` | phrasing | Talking about hopes, plans and ambitions with the right future form and verb pattern | `future-forms-compared`, `gerunds-and-infinitives-extended` | CEFR; can-do §2 |
-| `online-comments-and-replies` | phrasing | Commenting on posts about experiences and feelings, replying, and asking for or giving a clarification | `informal-messages`, `expressing-opinion` | CEFR; can-do §2 |
-| `summarising-a-short-text` | phrasing | Passing on the information in a clear, well-structured text in your own words | `relaying-the-main-point`, `reported-statements` | CEFR; can-do §2 |
-| `checking-understanding` | phrasing | Repeating back, confirming and asking for clarification | `question-tags`, `indirect-questions` | CEFR; can-do §2 |
-| `informal-go-between` | phrasing | Relaying the main sense of what one person says to another, face to face or in a group chat | `reported-statements`, `reported-questions-requests` | CEFR; can-do §2 |
+| `spoken-fillers` | phrasing | Hesitation sounds and the common discourse markers used to hold the floor and soften | — | CEFR [I]; can-do §2 [V-doc] |
+| `idioms` | phrasing | The most frequent everyday idioms, learned as wholes and recognised in speech | — | EVP B1 [I]; can-do §2 [V-doc] |
+| `sequencing-a-story` | phrasing | Telling a story or a plot in order with sequencing words and a mix of past forms | `past-continuous`, `past-perfect` | CEFR [I]; can-do §2 [V-doc] |
+| `expressing-opinion` | phrasing | Giving and asking for opinions, agreeing and disagreeing, with a brief reason | `everyday-connectors` | CEFR [I]; can-do §2 [V-doc] |
+| `cause-and-consequence` | phrasing | Reasons and results with the common causal connectors and result clauses | `everyday-connectors`, `so-such-too-enough` | CEFR [I]; can-do §2 [V-doc] |
+| `complaints-and-problems` | phrasing | Explaining a problem, complaining politely and asking for a solution | `polite-requests`, `present-perfect-vs-past-simple` | CEFR [I]; can-do §2 [V-doc] |
+| `hopes-plans-ambitions` | phrasing | Talking about hopes, plans and ambitions with the right future form and verb pattern | `future-forms-compared`, `gerunds-and-infinitives-extended` | CEFR [I]; can-do §2 [V-doc] |
+| `online-comments-and-replies` | phrasing | Commenting on posts about experiences and feelings, replying, and asking for or giving a clarification | `informal-messages`, `expressing-opinion` | CEFR [I]; can-do §2 [V-doc] |
+| `summarising-a-short-text` | phrasing | Passing on the information in a clear, well-structured text in your own words | `relaying-the-main-point`, `reported-statements` | CEFR [I]; can-do §2 [V-doc] |
+| `checking-understanding` | phrasing | Repeating back, confirming and asking for clarification | `question-tags`, `indirect-questions` | CEFR [I]; can-do §2 [V-doc] |
+| `informal-go-between` | phrasing | Relaying the main sense of what one person says to another, face to face or in a group chat | `reported-statements`, `reported-questions-requests` | CEFR [I]; can-do §2 [V-doc] |
 | `formal-register` | register | Formal letters and emails: openings, closings, no contractions, fuller forms, and American vs British letter conventions | `polite-requests` | CEFR; CI [I] |
 | `indirectness-and-softening` | register | Hedged refusals, past tense and modals as distance, and understatement as the default politeness strategy in English | `polite-requests`, `modals-of-deduction-present` | PEU; LE hi, zh, es [I] |
 
@@ -406,15 +405,15 @@ Serves `cando.b2.*` (`can-do.md` §1, B2).
 | `contrastive-and-emphatic-stress` | pronunciation | Moving the main stress to signal contrast, correction and new information | `sentence-stress-and-rhythm` | Celce; LFC (nuclear stress core) [I] |
 | `stress-shift-in-word-families` | pronunciation | How stress moves with suffixes, and the vowel changes that follow | `word-stress`, `word-building` | Celce; Roach [I] |
 | `elision-and-assimilation` | pronunciation | Dropped and changed consonants at word boundaries, and the glottal stop, for listening first | `linking-and-connected-speech` | Celce; Roach [I] |
-| `argument-connectors` | phrasing | Adding, contrasting and concluding in an argued text, with the punctuation each connector takes | `cause-and-consequence` | CEFR; can-do §2 |
-| `concession-and-opposition` | phrasing | Conceding and contrasting with the concessive conjunctions and prepositions, kept apart by what follows them | `argument-connectors` | CEFR; can-do §2 |
-| `facilitating-a-discussion` | phrasing | Inviting reactions, building on others' ideas and keeping a group discussion moving | `expressing-opinion` | CEFR; can-do §2 |
-| `hedging-and-nuance` | phrasing | Hedging claims with modals, adverbs and tentative verbs | `modals-of-deduction-present`, `indirectness-and-softening` | CEFR; can-do §2 |
-| `online-collaboration` | phrasing | Linking contributions in a thread, handling misunderstandings and supporting a group's work | `online-comments-and-replies` | CEFR; can-do §2 |
-| `polite-disagreement` | phrasing | Disagreeing and defending a view without sounding blunt, as English expects | `expressing-opinion`, `indirectness-and-softening` | CEFR; can-do §2 |
-| `reformulating` | phrasing | Rephrasing, clarifying and correcting yourself mid-sentence | `checking-understanding` | CEFR; can-do §2 |
-| `relaying-detailed-arguments` | phrasing | Passing on the detail and the stance of arguments from complex texts in your field | `summarising-a-short-text`, `reporting-verbs` | CEFR; can-do §2 |
-| `structuring-an-argument` | phrasing | Essay and report structure: thesis, paragraphs with topic sentences, advantages and disadvantages, conclusion | `argument-connectors` | CEFR; can-do §2 |
+| `argument-connectors` | phrasing | Adding, contrasting and concluding in an argued text, with the punctuation each connector takes | `cause-and-consequence` | CEFR [I]; can-do §2 [V-doc] |
+| `concession-and-opposition` | phrasing | Conceding and contrasting with the concessive conjunctions and prepositions, kept apart by what follows them | `argument-connectors` | CEFR [I]; can-do §2 [V-doc] |
+| `facilitating-a-discussion` | phrasing | Inviting reactions, building on others' ideas and keeping a group discussion moving | `expressing-opinion` | CEFR [I]; can-do §2 [V-doc] |
+| `hedging-and-nuance` | phrasing | Hedging claims with modals, adverbs and tentative verbs | `modals-of-deduction-present`, `indirectness-and-softening` | CEFR [I]; can-do §2 [V-doc] |
+| `online-collaboration` | phrasing | Linking contributions in a thread, handling misunderstandings and supporting a group's work | `online-comments-and-replies` | CEFR [I]; can-do §2 [V-doc] |
+| `polite-disagreement` | phrasing | Disagreeing and defending a view without sounding blunt, as English expects | `expressing-opinion`, `indirectness-and-softening` | CEFR [I]; can-do §2 [V-doc] |
+| `reformulating` | phrasing | Rephrasing, clarifying and correcting yourself mid-sentence | `checking-understanding` | CEFR [I]; can-do §2 [V-doc] |
+| `relaying-detailed-arguments` | phrasing | Passing on the detail and the stance of arguments from complex texts in your field | `summarising-a-short-text`, `reporting-verbs` | CEFR [I]; can-do §2 [V-doc] |
+| `structuring-an-argument` | phrasing | Essay and report structure: thesis, paragraphs with topic sentences, advantages and disadvantages, conclusion | `argument-connectors` | CEFR [I]; can-do §2 [V-doc] |
 | `verb-noun-collocations` | phrasing | Which light verb goes with which noun (the make-do-take-have split) and other strong collocations | `common-verbs` | EVP; LE all five [I] |
 | `professional-writing-register` | register | Workplace emails and reports: directness, brevity and the plain-English norms of American and British business writing | `formal-register` | CEFR; CI [I] |
 | `phrasal-vs-latinate-register` | register | Choosing between a phrasal verb and its single Latinate equivalent by formality | `phrasal-verbs-by-particle`, `formal-register` | PEU; LE es, pt, fr [I] |
@@ -457,19 +456,19 @@ Serves `cando.c1.*` (`can-do.md` §1, C1).
 | `expressive-intonation` | pronunciation | Fall-rise and other tones for reservation, surprise, irony and implied meaning | `intonation-questions-lists-tags`, `contrastive-and-emphatic-stress` | Celce; Wells 2006 [I] |
 | `fast-speech-reduction` | pronunciation | The reduced forms of fast casual American and British speech, recognised and optionally produced | `elision-and-assimilation` | Celce; Roach [I] |
 | `major-varieties-recognition` | pronunciation | Recognising General American, Southern British and the main features of other major varieties, Indian English included | `rhotic-r-and-flap-t` | Wells 1982 [I] |
-| `debate-and-persuasion` | phrasing | Persuading, rebutting and conceding strategically in debate | `structuring-an-argument`, `polite-disagreement` | CEFR; can-do §2 |
-| `explaining-cultural-references` | phrasing | Explaining a reference, a custom or an implication to someone who does not share it | `proverbs-and-references` | CEFR; can-do §2 |
-| `idiomatic-fluency` | phrasing | Using idioms and fixed expressions naturally, and getting round a gap with circumlocution | `idioms`, `phrasal-verbs-idiomatic` | CEFR; can-do §2 |
-| `irony-and-understatement` | phrasing | Recognising and using irony, sarcasm and understatement, which carry much of English humour and politeness | `expressive-intonation`, `indirectness-and-softening` | CEFR; can-do §2 |
-| `steering-a-discussion` | phrasing | Guiding a group with open questions, summarising and weighing viewpoints | `facilitating-a-discussion` | CEFR; can-do §2 |
-| `storytelling-and-anecdote` | phrasing | Telling an engaging anecdote with timing, the narrative present and a rounded ending | `sequencing-a-story`, `cleft-sentences` | CEFR; can-do §2 |
-| `synthesis-of-sources` | phrasing | Combining several sources into one coherent account | `relaying-detailed-arguments` | CEFR; can-do §2 |
-| `wordplay-and-humour` | phrasing | Puns, double meanings and the humour of headlines and comedy | `idiomatic-fluency` | CEFR; can-do §2 |
-| `written-cohesion` | phrasing | Reference, substitution, lexical chains and paragraphing across a long text | `argument-connectors`, `ellipsis-and-substitution` | CEFR; can-do §2 |
-| `register-switching` | register | Moving between formal, neutral and informal English in speech and writing | `formal-register`, `phrasal-vs-latinate-register` | CEFR; can-do §2 |
-| `online-tone-and-register` | register | Adapting tone across platforms and resolving misunderstandings in writing | `register-switching` | CEFR; can-do §2 |
-| `strong-language-awareness` | register | Swearing, slurs and taboo words: how strong each is in American and British use; recognition only | `colloquial-and-slang-vocab` | CEFR; can-do §2 |
-| `literary-and-journalistic-register` | register | Recognising the style of literary prose, broadsheet journalism and headlines; recognition only | `complex-noun-phrases` | CEFR; can-do §2 |
+| `debate-and-persuasion` | phrasing | Persuading, rebutting and conceding strategically in debate | `structuring-an-argument`, `polite-disagreement` | CEFR [I]; can-do §2 [V-doc] |
+| `explaining-cultural-references` | phrasing | Explaining a reference, a custom or an implication to someone who does not share it | `proverbs-and-references` | CEFR [I]; can-do §2 [V-doc] |
+| `idiomatic-fluency` | phrasing | Using idioms and fixed expressions naturally, and getting round a gap with circumlocution | `idioms`, `phrasal-verbs-idiomatic` | CEFR [I]; can-do §2 [V-doc] |
+| `irony-and-understatement` | phrasing | Recognising and using irony, sarcasm and understatement, which carry much of English humour and politeness | `expressive-intonation`, `indirectness-and-softening` | CEFR [I]; can-do §2 [V-doc] |
+| `steering-a-discussion` | phrasing | Guiding a group with open questions, summarising and weighing viewpoints | `facilitating-a-discussion` | CEFR [I]; can-do §2 [V-doc] |
+| `storytelling-and-anecdote` | phrasing | Telling an engaging anecdote with timing, the narrative present and a rounded ending | `sequencing-a-story`, `cleft-sentences` | CEFR [I]; can-do §2 [V-doc] |
+| `synthesis-of-sources` | phrasing | Combining several sources into one coherent account | `relaying-detailed-arguments` | CEFR [I]; can-do §2 [V-doc] |
+| `wordplay-and-humour` | phrasing | Puns, double meanings and the humour of headlines and comedy | `idiomatic-fluency` | CEFR [I]; can-do §2 [V-doc] |
+| `written-cohesion` | phrasing | Reference, substitution, lexical chains and paragraphing across a long text | `argument-connectors`, `ellipsis-and-substitution` | CEFR [I]; can-do §2 [V-doc] |
+| `register-switching` | register | Moving between formal, neutral and informal English in speech and writing | `formal-register`, `phrasal-vs-latinate-register` | CEFR [I]; can-do §2 [V-doc] |
+| `online-tone-and-register` | register | Adapting tone across platforms and resolving misunderstandings in writing | `register-switching` | CEFR [I]; can-do §2 [V-doc] |
+| `strong-language-awareness` | register | Swearing, slurs and taboo words: how strong each is in American and British use; recognition only | `colloquial-and-slang-vocab` | CEFR [I]; can-do §2 [V-doc] |
+| `literary-and-journalistic-register` | register | Recognising the style of literary prose, broadsheet journalism and headlines; recognition only | `complex-noun-phrases` | CEFR [I]; can-do §2 [V-doc] |
 | `world-englishes-awareness` | register | English as a lingua franca and as a national language (Indian, Nigerian, Singaporean English): legitimate norms, not errors; recognition only | `major-varieties-recognition` | Kachru; Jenkins [I] |
 
 **Placement.** C1 grammar is about style and information structure, not new tenses: inversion,
@@ -501,16 +500,16 @@ Serves `cando.c2.*` (`can-do.md` §1, C2).
 | `rare-and-literary-lexicon` | vocabulary | Low-frequency, literary and specialised vocabulary for reading literary works | `academic-lexicon` | EVP C2 [I] |
 | `prosody-for-precision` | pronunciation | Full control of stress, tone and pausing to make fine distinctions of meaning | `expressive-intonation` | Celce; Wells 2006 [I] |
 | `regional-accents` | pronunciation | Following regional and social accents across the English-speaking world after brief exposure | `major-varieties-recognition` | Wells 1982 [I] |
-| `allusion-and-wordplay` | phrasing | Following and using allusion, punning and literary reference | `wordplay-and-humour`, `proverbs-and-references` | CEFR; can-do §2 |
-| `building-consensus` | phrasing | Guiding discussion of complex topics towards agreement | `steering-a-discussion` | CEFR; can-do §2 |
-| `explaining-how-a-text-works` | phrasing | Explaining slant, register, understatement and irony in a text | `synthesis-of-sources`, `irony-and-understatement` | CEFR; can-do §2 |
-| `fine-modification` | phrasing | Precise intensifying, downtoning and qualifying of claims | `hedging-and-nuance` | CEFR; can-do §2 |
-| `genre-conventions` | phrasing | The conventions of reports, reviews, complex letters and articles, used for effect | `written-cohesion` | CEFR; can-do §2 |
-| `managing-online-friction` | phrasing | Anticipating and defusing misunderstanding and emotional reactions in writing | `online-tone-and-register` | CEFR; can-do §2 |
-| `self-repair-and-restructuring` | phrasing | Restructuring around a difficulty so smoothly that others hardly notice | `reformulating` | CEFR; can-do §2 |
-| `social-meaning-of-variation` | register | What accent, dialect and variety choices signal in the English-speaking world, Indian English and code-mixing included; recognition only | `world-englishes-awareness`, `regional-accents` | CEFR; can-do §2; Kachru [I] |
-| `institutional-and-diplomatic-register` | register | Official, legal-adjacent and diplomatic English | `register-switching` | CEFR; can-do §2 |
-| `cross-cultural-mediation` | register | Mediating between people of different communities and expectations | `explaining-cultural-references` | CEFR; can-do §2 |
+| `allusion-and-wordplay` | phrasing | Following and using allusion, punning and literary reference | `wordplay-and-humour`, `proverbs-and-references` | CEFR [I]; can-do §2 [V-doc] |
+| `building-consensus` | phrasing | Guiding discussion of complex topics towards agreement | `steering-a-discussion` | CEFR [I]; can-do §2 [V-doc] |
+| `explaining-how-a-text-works` | phrasing | Explaining slant, register, understatement and irony in a text | `synthesis-of-sources`, `irony-and-understatement` | CEFR [I]; can-do §2 [V-doc] |
+| `fine-modification` | phrasing | Precise intensifying, downtoning and qualifying of claims | `hedging-and-nuance` | CEFR [I]; can-do §2 [V-doc] |
+| `genre-conventions` | phrasing | The conventions of reports, reviews, complex letters and articles, used for effect | `written-cohesion` | CEFR [I]; can-do §2 [V-doc] |
+| `managing-online-friction` | phrasing | Anticipating and defusing misunderstanding and emotional reactions in writing | `online-tone-and-register` | CEFR [I]; can-do §2 [V-doc] |
+| `self-repair-and-restructuring` | phrasing | Restructuring around a difficulty so smoothly that others hardly notice | `reformulating` | CEFR [I]; can-do §2 [V-doc] |
+| `social-meaning-of-variation` | register | What accent, dialect and variety choices signal in the English-speaking world, Indian English and code-mixing included; recognition only | `world-englishes-awareness`, `regional-accents` | CEFR [I]; can-do §2 [V-doc]; Kachru [I] |
+| `institutional-and-diplomatic-register` | register | Official, legal-adjacent and diplomatic English | `register-switching` | CEFR [I]; can-do §2 [V-doc] |
+| `cross-cultural-mediation` | register | Mediating between people of different communities and expectations | `explaining-cultural-references` | CEFR [I]; can-do §2 [V-doc] |
 
 **Placement.** C2 uses the shared communicative ids at their default level. Its three grammar
 concepts are recognition and choice, not new structures: literary and archaic forms, marked

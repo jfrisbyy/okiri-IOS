@@ -223,6 +223,13 @@ sorting, spot-the-error, ranking and pitch display item types.
 - **Teach and prove:** Choose-the-form (*a*/*some*/*any*, singular/plural), typed fill-blank, scene target (shopping list). One productive use = an uncountable noun used without plural or *a*/*an*, or a correct *some*/*any* choice, in a free answer.
 - **Sources:** EGP, A1 countable and uncountable nouns, *some* and *any* [I]; PEU, entries on countable and uncountable nouns [I]; contrast notes fr and zh-Hans in `docs/curriculum/en.md` §5 [V-doc].
 
+
+### `capitals-and-punctuation`
+- **Form:** Capitals for *I*, names, nationalities and languages (*English*, *Brazilian*), days and months, titles and the first word of a sentence. The apostrophe for possession and contraction only, never for plurals, and not in *its* (possessive). Quotation marks: GA double quotes with commas and periods inside; BrE often single quotes. Numbers: decimal point, thousands comma. No space before *?*, *!*, *:* or *;*.
+- **Use:** Writing forms, messages and texts that look correct.
+- **Pitfalls:** es, pt-BR and fr writers use lower case for days, months, languages and nationalities. es writers add opening *¿* and *¡*. fr writers space before *?*, *!*, *:*, *;* and use guillemets. es, pt-BR and fr writers use the decimal comma. hi (Devanagari) and zh-Hans have no case, so capitals are skipped in typing; zh-Hans writers may use full-width punctuation.
+- **Teach and prove:** Proofread-and-fix transform items, typed answers graded for capitals and apostrophes with separate feedback. One productive use = a typed answer with all capitals and apostrophes correct.
+- **Sources:** Re-levelled A2 → A1 in review (`reviews/en.md`), since A1 proofs grade capitals. PEU, entries on capital letters, apostrophes and punctuation [I]; LE, Spanish, Portuguese and French chapters [I].
 ### `everyday-vocab`
 - **Form:** The highest-frequency words of a first conversation and a classroom: *yes*, *no*, *please*, *thank you*/*thanks*, *sorry*, *excuse me*, *hello*, *bye*, and classroom words (*repeat*, *slowly*, *spell*, *mean*, *understand*). Top of the frequency list; inside the first 500 lemmas of any general list [I].
 - **Use:** Opening, keeping and closing simple exchanges; asking for help with the language.
@@ -575,13 +582,20 @@ sorting, spot-the-error, ranking and pitch display item types.
 - **Teach and prove:** Transform (answer → question), choose-the-form, Say-it. One productive use = a wh-question with an end preposition in a free answer.
 - **Sources:** PEU, entry on prepositions at the end of clauses [I]; LE, Spanish, Portuguese and French chapters [I].
 
-### `capitals-and-punctuation`
-- **Form:** Capitals for *I*, names, nationalities and languages (*English*, *Brazilian*), days and months, titles and the first word of a sentence. The apostrophe for possession and contraction only, never for plurals, and not in *its* (possessive). Quotation marks: GA double quotes with commas and periods inside; BrE often single quotes. Numbers: decimal point, thousands comma. No space before *?*, *!*, *:* or *;*.
-- **Use:** Writing forms, messages and texts that look correct.
-- **Pitfalls:** es, pt-BR and fr writers use lower case for days, months, languages and nationalities. es writers add opening *¿* and *¡*. fr writers space before *?*, *!*, *:*, *;* and use guillemets. es, pt-BR and fr writers use the decimal comma. hi (Devanagari) and zh-Hans have no case, so capitals are skipped in typing; zh-Hans writers may use full-width punctuation.
-- **Teach and prove:** Proofread-and-fix transform items, typed answers graded for capitals and apostrophes with separate feedback. One productive use = a typed answer with all capitals and apostrophes correct.
-- **Sources:** PEU, entries on capital letters, apostrophes and punctuation [I]; LE, Spanish, Portuguese and French chapters [I].
 
+### `noun-modifiers-and-compounds`
+- **Form:** Noun + noun: the head noun comes last and the modifier noun is normally singular (labels: *bus stop*, *phone number*, *train station*, *shoe shop*; the modifier stays singular even when the meaning is plural). Spelling open, hyphenated or closed by word (*bus stop*, *birthday*). The choice between noun + noun (a type or a habitual link), *'s* (a person or animal owner, `possessive-s`) and an *of* phrase (a part, an amount, or a long modifier).
+- **Use:** Naming everyday things, places and documents from A1–A2 vocabulary onwards; the C1 written extension (long pre-modified noun phrases) is `complex-noun-phrases`.
+- **Pitfalls:** es, pt-BR and fr speakers reverse the order or use of-chains from noun + *de* + noun (*station of train*), and pluralise the modifier noun (*shoes shop*) [I: Swan & Smith 2001]. zh-Hans speakers put the modifier first, as English does, but may add *'s* or *of* (from *de*) [I]. hi speakers may use *of* phrases from *kā*/*kī*/*ke* [I]. All groups overuse *'s* with things.
+- **Teach and prove:** Choose-the-form (noun + noun vs *'s* vs *of*), transform (an *of* phrase into a compound), typed fill-blank. One productive use = a correctly ordered noun + noun compound with a singular modifier in a typed answer, not cued by the item.
+- **Sources:** PEU, entries on noun + noun and *'s* vs *of* [I]; LE, Spanish, Portuguese and French chapters [I]; map row `noun-modifiers-and-compounds` and §5 [V-doc]. Added 2026-12-09 after review B (`reviews/en.md`).
+
+### `two-object-verbs`
+- **Form:** Verb + person + thing (*give*, *send*, *show*, *bring*, *buy*, *tell*, *teach*, *lend*, *offer*) or verb + thing + *to*/*for* + person (*to* for transfer, *for* for benefit: *buy*, *make*, *get* take *for*). A pronoun thing goes before *to*/*for* + person (the *give it to* pattern). Verbs that take only *to* + person: *explain*, *say*, *describe*, *suggest*, *mention*, *report* (no bare indirect object).
+- **Use:** Everyday transactions (giving, sending, showing, buying for someone) from A2; the *to*/*for* order puts a long or new person phrase at the end.
+- **Pitfalls:** es, pt-BR and fr speakers transfer the clitic before the verb and its bare indirect object to *explain*, *say*, *suggest* (the *explain me* / *say me* error, from *me explica*, *me diz*, *m'explique*) [I: Swan & Smith 2001]. zh-Hans speakers may calque *gěi* as *give* + person after the verb in the wrong slot, or use *to* with every verb [I]. hi speakers map the *ko* postposition onto *to* with verbs that take a bare person object (*tell to him*) [I]. All groups put a pronoun thing at the end (*give him it* is marginal; *give it to him* is the safe form).
+- **Teach and prove:** Choose-the-form (person + thing vs *to*/*for* + person), transform (switch the order; replace the thing with *it*), scene target (hand over and send things in a shop or office). One productive use = a two-object verb with the right order and preposition, or *explain*/*say* + *to* + person, in a typed or scene answer.
+- **Sources:** PEU, entries on verbs with two objects and on *explain*, *say*, *suggest* [I]; LE, Spanish, Portuguese, French, Chinese and South Asian chapters [I]; map rows `two-object-verbs`, `reporting-verbs` and §5 [V-doc]. Added 2026-12-09 after review B (`reviews/en.md`).
 ### `shopping-money-vocab`
 - **Form:** *price*, *cash*, *card*, *receipt*, *change*, *discount*, *sale*, *refund*, *return*, *size*, *try on*, *fitting room* (GA)/*changing room* (BrE), *cashier*, *check* (GA) / *bill* (BrE) for a restaurant; *money* uncountable. EVP A2 [I].
 - **Use:** Buying, paying, returning goods.
@@ -694,6 +708,13 @@ sorting, spot-the-error, ranking and pitch display item types.
 - **Teach and prove:** Minimal-pair choose, Say-it as practice. Proof: a hear-and-choose item (which word: *bet* or *bed*), scored exactly; an isolated-word Say-it counts when the other member of the pair appears in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
 - **Sources:** Celce [I]; LE, Spanish, Portuguese and Chinese chapters [I]; LFC [I].
 
+
+### `aspirated-voiceless-stops`
+- **Form:** *p*, *t*, *k* with a puff of air at the start of a word or stressed syllable (*pin*, *tie*, *come*), none after *s* (*spin*, *stay*, *sky*); *b*, *d*, *g* weakly voiced. Single-word pairs: *pin*/*bin*, *tie*/*die*, *come*/*gum* (`phonology/en.md`).
+- **Use:** Aspiration, more than voicing, keeps *p t k* apart from *b d g* for English listeners; the LFC lists word-initial aspiration as core [V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98].
+- **Pitfalls:** es, pt-BR and fr speakers use unaspirated *p t k*, heard as *b d g* [I: Swan & Smith 2001]. zh-Hans speakers know aspiration from Mandarin but may hear English *b d g* as the unaspirated series [I]. hi speakers have phonemic aspiration and produce it easily; retroflex *t* is an Indian English feature, accepted [I].
+- **Teach and prove:** Minimal-pair listening (choose), Say-it with a paper-strip card as practice. Proof: a hear-and-choose item (*pin* or *bin*), or an isolated-word minimal-pair Say-it where the other real word shows in the transcript. Under D8: practice only (pronunciation concepts do not count for level-up); productive scoring of this feature waits for phone-level (GOP) scoring (`phonology/en.md`, Scoring).
+- **Sources:** `phonology/en.md` `aspirated-voiceless-stops` (S1, S2 [V]) [V-doc]; LFC status [V, secondary: Wikipedia "Lingua Franca Core", read 2026-12-09, citing Jenkins 2002 pp. 96–98]; LE [I]. Added 2026-12-09 after review B (`reviews/en.md`).
 ### `everyday-connectors`
 - **Form:** *and*, *but*, *or*, *because*, *so*, *then*, *when*, *also*; *because* + clause vs *because of* + noun.
 - **Use:** Joining simple sentences into short narratives and explanations.

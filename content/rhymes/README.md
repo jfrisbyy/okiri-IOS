@@ -17,3 +17,5 @@ Catalogue kind `riddle` identifies a question/answer piece. The current video ty
 
 Catalogue kind `game_verse` denotes a documented traditional recitation or verse-matching game. For Japanese karuta the current records preserve classical period romanization and the authors traditionally credited in the historical anthology. Modern script teaching requires a separately verified script source.
 [V-doc] The social-rhyme script accepts `poem`, `counting_rhyme` and `nursery_rhyme`. Catalogue records use those kinds for historical couplets and folk stanzas, counting-out recitations and fingerplays. The dossier retains the narrower form. Traditional sayings use the catalogue kind `proverb`.
+
+A present catalogue with an empty `items` array means the intake found zero verified pieces for that target. Nigerian Pidgin uses this representation. The coverage report records the exact evidence still needed.

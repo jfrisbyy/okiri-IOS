@@ -1,6 +1,6 @@
 # C4 · Public-domain cultural catalogue
 
-[V] December 9, 2026. 682 individually checked dossiers across 43 targets. 41 of 44 meet the 15-piece minimum. The four inherited catalogues retain their previous entries; only newly verified dossiers appear in these counts.
+[V] December 9, 2026. 684 individually checked dossiers across 43 targets. 41 of 44 meet the 15-piece minimum. The four inherited catalogues retain their previous entries; only newly verified dossiers appear in these counts.
 
 | Target | Kept | Rights fail | Unsure | Other editorial omissions | Sources and gaps |
 |---|---:|---:|---:|---:|---|
@@ -13,7 +13,7 @@
 | sv | 15 | 0 | 0 | 0 | [Edition 1](https://runeberg.org/dsordspr/0017.html) · [Dossiers](../../content/rhymes/sv/) |
 | pl | 15 | 0 | 0 | 0 | [Edition 1](https://pl.wikisource.org/w/index.php?oldid=3247716) · [Dossiers](../../content/rhymes/pl/) |
 | tr | 18 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/apracticalgramm00wellgoog/page/n291.jpg) · [Dossiers](../../content/rhymes/tr/) |
-| id | 4 | 0 | 0 | 1 | [Edition 1](https://files.eric.ed.gov/fulltext/ED189839.pdf#page=81) · [Dossiers](../../content/rhymes/id/) · [Review and source limitations](C4-rejected.md#id) |
+| id | 6 | 0 | 5 | 1 | [Edition 1](https://files.eric.ed.gov/fulltext/ED189839.pdf#page=81) · [Edition 2](https://archive.org/download/ERIC_ED024955/page/n1193.jpg) · [Dossiers](../../content/rhymes/id/) · [Review and source limitations](C4-rejected.md#id) |
 | ca | 17 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/ramelletsdeprov00ppgoog/page/n97.jpg) · [Dossiers](../../content/rhymes/ca/) |
 | gl | 17 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/cancioneropopula02prez/page/154.jpg) · [Dossiers](../../content/rhymes/gl/) |
 | ro | 16 | 0 | 0 | 0 | [Edition 1](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n18.jpg) · [Dossiers](../../content/rhymes/ro/) |

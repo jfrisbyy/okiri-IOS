@@ -180,10 +180,14 @@ final class OkiriUITests: XCTestCase {
         XCTAssertTrue(back.waitForExistence(timeout: 10), app.debugDescription)
         back.tap()
         XCTAssertTrue(profile.waitForExistence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(moment.isHittable, "Profile did not restore the opened moment. \(app.debugDescription)")
+        let momentVisible = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: moment)
+        XCTAssertEqual(XCTWaiter.wait(for: [momentVisible], timeout: 10), .completed,
+                       "Profile did not restore the opened moment. \(app.debugDescription)")
         app.buttons["Close"].firstMatch.tap()
         XCTAssertTrue(target.waitForExistence(timeout: 10), app.debugDescription)
-        XCTAssertTrue(target.isHittable, "Search did not retain the creator's position. \(app.debugDescription)")
+        let targetVisible = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: target)
+        XCTAssertEqual(XCTWaiter.wait(for: [targetVisible], timeout: 10), .completed,
+                       "Search did not retain the creator's position. \(app.debugDescription)")
         XCTAssertEqual(field.value as? String, "Fixture Creator catalogue")
     }
 

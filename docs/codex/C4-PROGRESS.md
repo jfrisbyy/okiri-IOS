@@ -44,7 +44,7 @@
 [ ] 40. pcm — verify 15–30 eligible pieces.
 [ ] 41. so — verify 15–30 eligible pieces.
 [x] 42. tw — 18 independently checked pieces.
-[ ] 43. kea — verify 15–30 eligible pieces.
+[x] 43. kea — 18 independently checked pieces.
 [x] 44. ha — 15 independently checked pieces.
 [ ] 45. am — verify 15–30 eligible pieces.
 [ ] 46. zu — verify 15–30 eligible pieces.

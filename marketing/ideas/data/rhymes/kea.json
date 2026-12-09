@@ -1,0 +1,457 @@
+{
+ "_doc": "Edition-checked Rhymes & tales texts. See content/rhymes/ for the original, gloss, rights basis, and suitability.",
+ "lang": "kea",
+ "items": [
+  {
+   "id": "dry-and-green",
+   "kind": "riddle",
+   "title": "Segit’ b’ra verdigit, verdigit b’ra segit’",
+   "title_en": "Dry and Green",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/221.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 221, riddle 38, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/dry-and-green.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "five-in-knee-length-clothes",
+   "kind": "riddle",
+   "title": "’M tem cinc’ filh’ — sês bistimenta é ’té doelh’",
+   "title_en": "Five in Knee-Length Clothes",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/225.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 225, riddle 59a, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/five-in-knee-length-clothes.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "four-comparisons",
+   "kind": "riddle",
+   "title": "Verdi cuma palh’,",
+   "title_en": "Four Comparisons",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/218.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 218, riddle 17, locality marker F. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/four-comparisons.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "no-seasoning",
+   "kind": "riddle",
+   "title": "Comida belh’ câ meste temprâ",
+   "title_en": "No Seasoning",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/221.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 221, riddle 32, locality marker F. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/no-seasoning.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "off-to-the-dance",
+   "kind": "riddle",
+   "title": "’M ba balh’ — tud’ qui ri cu mi ’m bem cu êle, quêle qui câ ri ’m largal lá tud’",
+   "title_en": "Off to the Dance",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/223.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 223, riddle 49a, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/off-to-the-dance.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "red-as-sealing-wax",
+   "kind": "riddle",
+   "title": "Rodond’ cuma bóla, brumelh’ cuma lacri’, comprid’ cuma lança",
+   "title_en": "Red as Sealing Wax",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/219.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 219, riddle 20, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/red-as-sealing-wax.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "rich-in-the-middle",
+   "kind": "riddle",
+   "title": "Probi na pé, probi na cabeç’, rico na mei’",
+   "title_en": "Rich in the Middle",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/221.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 221, riddle 40, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/rich-in-the-middle.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "round-as-a-ball",
+   "kind": "riddle",
+   "title": "Rodond’ com’ uma bóla, ’margos com’ fél e doce com’ mel’",
+   "title_en": "Round as a Ball",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/218.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 218, riddle 16, locality marker S.A. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/round-as-a-ball.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "sweet-and-bitter",
+   "kind": "riddle",
+   "title": "Cru, doce; cosid’, ’malgos",
+   "title_en": "Sweet and Bitter",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/222.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 222, riddle 45, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery",
+    "caffeine reference"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/sweet-and-bitter.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-black-necktie",
+   "kind": "riddle",
+   "title": "Um home’ gravata pret’",
+   "title_en": "The Black Necktie",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/219.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 219, riddle 19, locality marker S.N. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/the-black-necktie.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-high-castles",
+   "kind": "riddle",
+   "title": "Altos castelos, verdes i amarelos",
+   "title_en": "The High Castles",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/218.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 218, riddle 13, locality marker S.A. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/the-high-castles.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-king-s-little-gourd",
+   "kind": "riddle",
+   "title": "Bulisin’ di ’Nhô’ Rei sim boca",
+   "title_en": "The King's Little Gourd",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/226.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 226, riddle 69, locality marker F. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/the-king-s-little-gourd.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-purple-cloak",
+   "kind": "riddle",
+   "title": "’Nha capote (capotinh’) roux’ baix’ di chon",
+   "title_en": "The Purple Cloak",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/220.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 220, riddle 25, locality marker F., B. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/the-purple-cloak.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "the-white-mane",
+   "kind": "riddle",
+   "title": "’Nha cabal’ pret’, sê coma, branc’",
+   "title_en": "The White Mane",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/222.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 222, riddle 41, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/the-white-mane.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "under-the-ground",
+   "kind": "riddle",
+   "title": "’Nha fulinha anda di chon",
+   "title_en": "Under the Ground",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/220.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 220, riddle 30, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/under-the-ground.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "whistling-uphill",
+   "kind": "riddle",
+   "title": "Subi cutel’ ’sobiâ cachôrr’",
+   "title_en": "Whistling Uphill",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/225.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 225, riddle 61, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/whistling-uphill.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "white-on-the-hillside",
+   "kind": "riddle",
+   "title": "’Nha bac’ branc’ ’marrad’ n’um lade’ra?",
+   "title_en": "White on the Hillside",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/221.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 221, riddle 35, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/white-on-the-hillside.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  },
+  {
+   "id": "without-you",
+   "kind": "riddle",
+   "title": "Nhâ só ’m câ mestê nhâ,",
+   "title_en": "Without You",
+   "author": "Traditional; collected by Elsie Clews Parsons",
+   "source": {
+    "url": "https://archive.org/download/folklorefromcape02pars/page/224.jpg",
+    "edition": "Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.",
+    "license": "Public-domain historical text; US scope. See the per-piece evidence and rights record.",
+    "verified": true,
+    "verified_on": "2026-12-09",
+    "how": "Independent check of the original text at Printed page 224, riddle 55, locality marker F. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution."
+   },
+   "melody": null,
+   "performance": "recited",
+   "level": "B1",
+   "sensitivity": [
+    "historical island transcription",
+    "spoken delivery"
+   ],
+   "note_en": "Riddle. Read the exact text and literal gloss in content/rhymes/kea/without-you.md. B1 is a provisional reading estimate.",
+   "status": "candidate",
+   "text_checked": true
+  }
+ ]
+}

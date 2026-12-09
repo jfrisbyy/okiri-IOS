@@ -1,0 +1,1804 @@
+{
+  "version": 1,
+  "language": "ru",
+  "direction": "ltr",
+  "system": "ISO 9:1995 System A",
+  "source_refs": [
+    {
+      "id": "phonology",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/phonology/ru.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "inventory",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/6de1b649fbaa1d088a27574445ab88c152522212/docs/curriculum/ru.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    },
+    {
+      "id": "allowed-words",
+      "url": "https://github.com/jfrisbyy/okiri-IOS/blob/c3899f8e5461f4815db8bd620e2f5190768e7d2d/backend/tools/lexicon/languages/ru/BUILD-REPORT.md",
+      "checked": "2026-12-09",
+      "tag": "[V-doc]"
+    }
+  ],
+  "units": [
+    {
+      "id": "ru-01",
+      "title": "Decode a familiar first word",
+      "symbols": [
+        {
+          "id": "ru-0430",
+          "forms": [
+            "а",
+            "А"
+          ],
+          "name": "а",
+          "romanisation": "a",
+          "system": "ISO 9:1995 System A",
+          "ipa": "a",
+          "hint": "A stressed open vowel as in papa. Unstressed а can reduce.",
+          "examples": [
+            {
+              "word": "как",
+              "meaning": "how",
+              "reading": "kak",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "как",
+                "rank": 15
+              }
+            },
+            {
+              "word": "она",
+              "meaning": "she",
+              "reading": "ona",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "она",
+                "rank": 17
+              }
+            }
+          ],
+          "learner_reading": "a",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-043c",
+          "forms": [
+            "м",
+            "М"
+          ],
+          "name": "эм",
+          "romanisation": "m",
+          "system": "ISO 9:1995 System A",
+          "ipa": "m",
+          "hint": "Close both lips for m. The consonant can also be soft.",
+          "examples": [
+            {
+              "word": "мы",
+              "meaning": "we",
+              "reading": "my",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "мы",
+                "rank": 10
+              }
+            },
+            {
+              "word": "мой",
+              "meaning": "my",
+              "reading": "moy",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "мой",
+                "rank": 31
+              }
+            }
+          ],
+          "learner_reading": "m",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-043e",
+          "forms": [
+            "о",
+            "О"
+          ],
+          "name": "о",
+          "romanisation": "o",
+          "system": "ISO 9:1995 System A",
+          "ipa": "o",
+          "hint": "A rounded vowel when stressed. Unstressed о often sounds a-like.",
+          "examples": [
+            {
+              "word": "он",
+              "meaning": "he",
+              "reading": "on",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "он",
+                "rank": 9
+              }
+            },
+            {
+              "word": "это",
+              "meaning": "this",
+              "reading": "eto",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "это",
+                "rank": 8
+              }
+            }
+          ],
+          "learner_reading": "o",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0442",
+          "forms": [
+            "т",
+            "Т"
+          ],
+          "name": "тэ",
+          "romanisation": "t",
+          "system": "ISO 9:1995 System A",
+          "ipa": "t",
+          "hint": "Touch the tongue near the upper teeth for t. It can be soft.",
+          "examples": [
+            {
+              "word": "ты",
+              "meaning": "you",
+              "reading": "ty",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ты",
+                "rank": 3
+              }
+            },
+            {
+              "word": "эти",
+              "meaning": "these",
+              "reading": "eti",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "эти",
+                "rank": 13
+              }
+            }
+          ],
+          "learner_reading": "t",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-043a",
+          "forms": [
+            "к",
+            "К"
+          ],
+          "name": "ка",
+          "romanisation": "k",
+          "system": "ISO 9:1995 System A",
+          "ipa": "k",
+          "hint": "Start with the k of skate. Following front vowels affect the consonant.",
+          "examples": [
+            {
+              "word": "так",
+              "meaning": "so",
+              "reading": "tak",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "так",
+                "rank": 23
+              }
+            },
+            {
+              "word": "кто",
+              "meaning": "who",
+              "reading": "kto",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "кто",
+                "rank": 50
+              }
+            }
+          ],
+          "learner_reading": "k",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-043d",
+          "forms": [
+            "н",
+            "Н"
+          ],
+          "name": "эн",
+          "romanisation": "n",
+          "system": "ISO 9:1995 System A",
+          "ipa": "n",
+          "hint": "Use the tongue near the upper teeth for n. A following softening letter changes it.",
+          "examples": [
+            {
+              "word": "нет",
+              "meaning": "no",
+              "reading": "net",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "нет",
+                "rank": 20
+              }
+            },
+            {
+              "word": "они",
+              "meaning": "they",
+              "reading": "oni",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "они",
+                "rank": 24
+              }
+            }
+          ],
+          "learner_reading": "n",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0430",
+          "prompt": "What broad vowel sound does stressed а represent?",
+          "answer": "a"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0430",
+          "prompt": "Which Russian vowel represents stressed open /a/ and may reduce when unstressed?",
+          "answer": "а"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-043c",
+          "prompt": "What broad sound or position-dependent sounds can м represent?",
+          "answer": "m"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-043c",
+          "prompt": "Which letter can represent m here? Close both lips for m. The consonant can also be soft.",
+          "answer": "м"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-043e",
+          "prompt": "What broad vowel sound does stressed о represent?",
+          "answer": "o"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-043e",
+          "prompt": "Which Russian vowel has a round /o/ when stressed and often sounds a-like when unstressed?",
+          "answer": "о"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0442",
+          "prompt": "What broad sound or position-dependent sounds can т represent?",
+          "answer": "t"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0442",
+          "prompt": "Which letter can represent t here? Touch the tongue near the upper teeth for t. It can be soft.",
+          "answer": "т"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-043a",
+          "prompt": "What broad sound or position-dependent sounds can к represent?",
+          "answer": "k"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-043a",
+          "prompt": "Which letter can represent k here? Start with the k of skate. Following front vowels affect the consonant.",
+          "answer": "к"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-043d",
+          "prompt": "What broad sound or position-dependent sounds can н represent?",
+          "answer": "n"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-043d",
+          "prompt": "Which letter can represent n here? Use the tongue near the upper teeth for n. A following softening letter changes it.",
+          "answer": "н"
+        }
+      ],
+      "reading": {
+        "text": "мама",
+        "tokens": [
+          {
+            "id": "ru-043c",
+            "form": "м"
+          },
+          {
+            "id": "ru-0430",
+            "form": "а"
+          },
+          {
+            "id": "ru-043c",
+            "form": "м"
+          },
+          {
+            "id": "ru-0430",
+            "form": "а"
+          }
+        ],
+        "reading": "mama",
+        "meaning": "mum"
+      }
+    },
+    {
+      "id": "ru-02",
+      "title": "Hearing and reading short words",
+      "symbols": [
+        {
+          "id": "ru-0438",
+          "forms": [
+            "и",
+            "И"
+          ],
+          "name": "и",
+          "romanisation": "i",
+          "system": "ISO 9:1995 System A",
+          "ipa": "i",
+          "hint": "A front vowel close to ee, normally after a soft consonant.",
+          "examples": [
+            {
+              "word": "дни",
+              "meaning": "days",
+              "reading": "dni",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "дни",
+                "rank": 80
+              }
+            },
+            {
+              "word": "мир",
+              "meaning": "world",
+              "reading": "mir",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "мир",
+                "rank": 161
+              }
+            }
+          ],
+          "learner_reading": "i",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0441",
+          "forms": [
+            "с",
+            "С"
+          ],
+          "name": "эс",
+          "romanisation": "s",
+          "system": "ISO 9:1995 System A",
+          "ipa": "s",
+          "hint": "A hiss like s. The soft counterpart also exists.",
+          "examples": [
+            {
+              "word": "всё",
+              "meaning": "everything",
+              "reading": "vsyo",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "всё",
+                "rank": 18
+              }
+            },
+            {
+              "word": "сам",
+              "meaning": "himself",
+              "reading": "sam",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "сам",
+                "rank": 117
+              }
+            }
+          ],
+          "learner_reading": "s",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-043f",
+          "forms": [
+            "п",
+            "П"
+          ],
+          "name": "пэ",
+          "romanisation": "p",
+          "system": "ISO 9:1995 System A",
+          "ipa": "p",
+          "hint": "Bring both lips together. Release with little English-style puff.",
+          "examples": [
+            {
+              "word": "пора",
+              "meaning": "time to",
+              "reading": "pora",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "пора",
+                "rank": 244
+              }
+            },
+            {
+              "word": "парк",
+              "meaning": "park",
+              "reading": "park",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "парк",
+                "rank": 775
+              }
+            }
+          ],
+          "learner_reading": "p",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0440",
+          "forms": [
+            "р",
+            "Р"
+          ],
+          "name": "эр",
+          "romanisation": "r",
+          "system": "ISO 9:1995 System A",
+          "ipa": "r",
+          "hint": "Use the tongue tip for a tap or trill, including when the consonant is soft.",
+          "examples": [
+            {
+              "word": "рот",
+              "meaning": "mouth",
+              "reading": "rot",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "рот",
+                "rank": 927
+              }
+            },
+            {
+              "word": "рука",
+              "meaning": "hand or arm",
+              "reading": "ruka",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "рука",
+                "rank": 136
+              }
+            }
+          ],
+          "learner_reading": "r",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0443",
+          "forms": [
+            "у",
+            "У"
+          ],
+          "name": "у",
+          "romanisation": "u",
+          "system": "ISO 9:1995 System A",
+          "ipa": "u",
+          "hint": "Round your lips for oo. It can begin a word. After consonants it often contrasts with ю; standard чу and щу keep the consonant soft.",
+          "examples": [
+            {
+              "word": "уже",
+              "meaning": "already",
+              "reading": "uzhe",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "уже",
+                "rank": 65
+              }
+            },
+            {
+              "word": "улица",
+              "meaning": "street",
+              "reading": "ulitsa",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "улица",
+                "rank": 355
+              }
+            }
+          ],
+          "learner_reading": "u",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-043b",
+          "forms": [
+            "л",
+            "Л"
+          ],
+          "name": "эль",
+          "romanisation": "l",
+          "system": "ISO 9:1995 System A",
+          "ipa": "l",
+          "hint": "The hard l is dark; the soft counterpart raises the tongue toward the hard palate.",
+          "examples": [
+            {
+              "word": "лес",
+              "meaning": "forest",
+              "reading": "les",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "лес",
+                "rank": 656
+              }
+            },
+            {
+              "word": "зал",
+              "meaning": "hall",
+              "reading": "zal",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "зал",
+                "rank": 901
+              }
+            }
+          ],
+          "learner_reading": "l",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0438",
+          "prompt": "What broad vowel sound does stressed и represent?",
+          "answer": "i"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0438",
+          "prompt": "Which letter can represent i here? A front vowel close to ee, normally after a soft consonant.",
+          "answer": "и"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0441",
+          "prompt": "What broad sound or position-dependent sounds can с represent?",
+          "answer": "s"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0441",
+          "prompt": "Which letter can represent s here? A hiss like s. The soft counterpart also exists.",
+          "answer": "с"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-043f",
+          "prompt": "What broad sound or position-dependent sounds can п represent?",
+          "answer": "p"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-043f",
+          "prompt": "Which letter can represent p here? Bring both lips together. Release with little English-style puff.",
+          "answer": "п"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0440",
+          "prompt": "What broad sound or position-dependent sounds can р represent?",
+          "answer": "r"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0440",
+          "prompt": "Which letter can represent r here? Use the tongue tip for a tap or trill, including when the consonant is soft.",
+          "answer": "р"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0443",
+          "prompt": "What broad vowel sound does stressed у represent?",
+          "answer": "u"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0443",
+          "prompt": "Which single Russian vowel letter represents stressed /u/ with rounded lips and no initial y glide?",
+          "answer": "у"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-043b",
+          "prompt": "What broad sound or position-dependent sounds can л represent?",
+          "answer": "l"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-043b",
+          "prompt": "Which letter can represent l here? The hard l is dark; the soft counterpart raises the tongue toward the hard palate.",
+          "answer": "л"
+        }
+      ],
+      "reading": {
+        "text": "мир",
+        "tokens": [
+          {
+            "id": "ru-043c",
+            "form": "м"
+          },
+          {
+            "id": "ru-0438",
+            "form": "и"
+          },
+          {
+            "id": "ru-0440",
+            "form": "р"
+          }
+        ],
+        "reading": "mir",
+        "meaning": "world"
+      }
+    },
+    {
+      "id": "ru-03",
+      "title": "Voicing and the back vowel",
+      "symbols": [
+        {
+          "id": "ru-0434",
+          "forms": [
+            "д",
+            "Д"
+          ],
+          "name": "дэ",
+          "romanisation": "d",
+          "system": "ISO 9:1995 System A",
+          "ipa": "d",
+          "hint": "A voiced dental stop. It can devoice at the end of a word.",
+          "examples": [
+            {
+              "word": "дом",
+              "meaning": "house",
+              "reading": "dom",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "дом",
+                "rank": 103
+              }
+            },
+            {
+              "word": "два",
+              "meaning": "two",
+              "reading": "dva",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "два",
+                "rank": 116
+              }
+            }
+          ],
+          "learner_reading": "d",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0432",
+          "forms": [
+            "в",
+            "В"
+          ],
+          "name": "вэ",
+          "romanisation": "v",
+          "system": "ISO 9:1995 System A",
+          "ipa": "v",
+          "hint": "Upper teeth touch the lower lip. Word-final в can sound like ф.",
+          "examples": [
+            {
+              "word": "вы",
+              "meaning": "you",
+              "reading": "vy",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "вы",
+                "rank": 11
+              }
+            },
+            {
+              "word": "вот",
+              "meaning": "here is",
+              "reading": "vot",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "вот",
+                "rank": 55
+              }
+            }
+          ],
+          "learner_reading": "v",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0431",
+          "forms": [
+            "б",
+            "Б"
+          ],
+          "name": "бэ",
+          "romanisation": "b",
+          "system": "ISO 9:1995 System A",
+          "ipa": "b",
+          "hint": "A voiced stop with both lips. Its word-final sound can be voiceless.",
+          "examples": [
+            {
+              "word": "брат",
+              "meaning": "brother",
+              "reading": "brat",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "брат",
+                "rank": 194
+              }
+            },
+            {
+              "word": "банк",
+              "meaning": "bank",
+              "reading": "bank",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "банк",
+                "rank": 731
+              }
+            }
+          ],
+          "learner_reading": "b",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-044b",
+          "forms": [
+            "ы",
+            "Ы"
+          ],
+          "name": "ы",
+          "romanisation": "y",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ɨ",
+          "hint": "Keep the tongue farther back than for и, with the lips unrounded.",
+          "examples": [
+            {
+              "word": "сын",
+              "meaning": "son",
+              "reading": "syn",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "сын",
+                "rank": 183
+              }
+            },
+            {
+              "word": "язык",
+              "meaning": "tongue",
+              "reading": "yazyk",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "язык",
+                "rank": 540
+              }
+            }
+          ],
+          "learner_reading": "y",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0434",
+          "prompt": "What broad sound or position-dependent sounds can д represent?",
+          "answer": "d"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0434",
+          "prompt": "Which letter can represent d here? A voiced dental stop. It can devoice at the end of a word.",
+          "answer": "д"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0432",
+          "prompt": "What broad sound or position-dependent sounds can в represent?",
+          "answer": "v"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0432",
+          "prompt": "Which Russian consonant has a /v/ value, made with the lower lip against the upper teeth?",
+          "answer": "в"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0431",
+          "prompt": "What broad sound or position-dependent sounds can б represent?",
+          "answer": "b"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0431",
+          "prompt": "Which letter can represent b here? A voiced stop with both lips. Its word-final sound can be voiceless.",
+          "answer": "б"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-044b",
+          "prompt": "What broad vowel sound does stressed ы represent?",
+          "answer": "ɨ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-044b",
+          "prompt": "Which letter can represent ɨ here? Keep the tongue farther back than for и, with the lips unrounded.",
+          "answer": "ы"
+        }
+      ],
+      "reading": {
+        "text": "дом",
+        "tokens": [
+          {
+            "id": "ru-0434",
+            "form": "д"
+          },
+          {
+            "id": "ru-043e",
+            "form": "о"
+          },
+          {
+            "id": "ru-043c",
+            "form": "м"
+          }
+        ],
+        "reading": "dom",
+        "meaning": "house"
+      }
+    },
+    {
+      "id": "ru-04",
+      "title": "Iotated vowels and a glide",
+      "symbols": [
+        {
+          "id": "ru-0435",
+          "forms": [
+            "е",
+            "Е"
+          ],
+          "name": "е",
+          "romanisation": "e",
+          "system": "ISO 9:1995 System A",
+          "ipa": "je ~ e",
+          "hint": "Initially often y plus e; after a paired consonant it normally marks softness and e.",
+          "examples": [
+            {
+              "word": "ещё",
+              "meaning": "still",
+              "reading": "yeshchyo",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "ещё",
+                "rank": 40
+              }
+            },
+            {
+              "word": "век",
+              "meaning": "century",
+              "reading": "vek",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "век",
+                "rank": 900
+              }
+            }
+          ],
+          "learner_reading": "ye",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-044f",
+          "forms": [
+            "я",
+            "Я"
+          ],
+          "name": "я",
+          "romanisation": "â",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ja ~ a",
+          "hint": "Initially ya; after a paired consonant usually softness plus a.",
+          "examples": [
+            {
+              "word": "я",
+              "meaning": "I",
+              "reading": "ya",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "я",
+                "rank": 1
+              }
+            },
+            {
+              "word": "моя",
+              "meaning": "my",
+              "reading": "moya",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "моя",
+                "rank": 31
+              }
+            }
+          ],
+          "learner_reading": "ya",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0439",
+          "forms": [
+            "й",
+            "Й"
+          ],
+          "name": "и краткое",
+          "romanisation": "j",
+          "system": "ISO 9:1995 System A",
+          "ipa": "j",
+          "hint": "A glide like y in yes; it cannot carry the syllable stress.",
+          "examples": [
+            {
+              "word": "чай",
+              "meaning": "tea",
+              "reading": "chay",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "чай",
+                "rank": 827
+              }
+            },
+            {
+              "word": "чей",
+              "meaning": "whose",
+              "reading": "chey",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "чей",
+                "rank": 1152
+              }
+            }
+          ],
+          "learner_reading": "y",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0433",
+          "forms": [
+            "г",
+            "Г"
+          ],
+          "name": "гэ",
+          "romanisation": "g",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ɡ",
+          "hint": "A hard g as in go; it has soft and devoiced counterparts.",
+          "examples": [
+            {
+              "word": "юг",
+              "meaning": "south",
+              "reading": "yug",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "юг",
+                "rank": 1294
+              }
+            },
+            {
+              "word": "шаг",
+              "meaning": "step",
+              "reading": "shag",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "шаг",
+                "rank": 631
+              }
+            }
+          ],
+          "learner_reading": "g",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0437",
+          "forms": [
+            "з",
+            "З"
+          ],
+          "name": "зэ",
+          "romanisation": "z",
+          "system": "ISO 9:1995 System A",
+          "ipa": "z",
+          "hint": "A voiced hiss; a following consonant or word end can affect voicing.",
+          "examples": [
+            {
+              "word": "глаз",
+              "meaning": "eye",
+              "reading": "glaz",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "глаз",
+                "rank": 256
+              }
+            },
+            {
+              "word": "знак",
+              "meaning": "sign",
+              "reading": "znak",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "знак",
+                "rank": 760
+              }
+            }
+          ],
+          "learner_reading": "z",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0435",
+          "prompt": "What broad sound or position-dependent sounds can е represent?",
+          "answer": "je ~ e"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0435",
+          "prompt": "Which letter can represent je ~ e here? Initially often y plus e; after a paired consonant it normally marks softness and e.",
+          "answer": "е"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-044f",
+          "prompt": "What broad sound or position-dependent sounds can я represent?",
+          "answer": "ja ~ a"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-044f",
+          "prompt": "Which letter can represent ja ~ a here? Initially ya; after a paired consonant usually softness plus a.",
+          "answer": "я"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0439",
+          "prompt": "What broad sound or position-dependent sounds can й represent?",
+          "answer": "j"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0439",
+          "prompt": "Which letter can represent j here? A glide like y in yes; it cannot carry the syllable stress.",
+          "answer": "й"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0433",
+          "prompt": "What broad sound or position-dependent sounds can г represent?",
+          "answer": "ɡ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0433",
+          "prompt": "Which letter can represent ɡ here? A hard g as in go; it has soft and devoiced counterparts.",
+          "answer": "г"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0437",
+          "prompt": "What broad sound or position-dependent sounds can з represent?",
+          "answer": "z"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0437",
+          "prompt": "Which letter can represent z here? A voiced hiss; a following consonant or word end can affect voicing.",
+          "answer": "з"
+        }
+      ],
+      "reading": {
+        "text": "мой",
+        "tokens": [
+          {
+            "id": "ru-043c",
+            "form": "м"
+          },
+          {
+            "id": "ru-043e",
+            "form": "о"
+          },
+          {
+            "id": "ru-0439",
+            "form": "й"
+          }
+        ],
+        "reading": "moy",
+        "meaning": "my"
+      }
+    },
+    {
+      "id": "ru-05",
+      "title": "Hushing and back consonants",
+      "symbols": [
+        {
+          "id": "ru-0436",
+          "forms": [
+            "ж",
+            "Ж"
+          ],
+          "name": "жэ",
+          "romanisation": "ž",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ʐ",
+          "hint": "A voiced hard hushing sound, farther back than English zh.",
+          "examples": [
+            {
+              "word": "жить",
+              "meaning": "to live",
+              "reading": "zhitʹ",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "жить",
+                "rank": 189
+              }
+            },
+            {
+              "word": "жена",
+              "meaning": "wife",
+              "reading": "zhena",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "жена",
+                "rank": 220
+              }
+            }
+          ],
+          "learner_reading": "zh",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0448",
+          "forms": [
+            "ш",
+            "Ш"
+          ],
+          "name": "ша",
+          "romanisation": "š",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ʂ",
+          "hint": "A hard voiceless hushing sound, with the tongue farther back than English sh.",
+          "examples": [
+            {
+              "word": "школа",
+              "meaning": "school",
+              "reading": "shkola",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "школа",
+                "rank": 226
+              }
+            },
+            {
+              "word": "шесть",
+              "meaning": "six",
+              "reading": "shestʹ",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "шесть",
+                "rank": 460
+              }
+            }
+          ],
+          "learner_reading": "sh",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0447",
+          "forms": [
+            "ч",
+            "Ч"
+          ],
+          "name": "че",
+          "romanisation": "č",
+          "system": "ISO 9:1995 System A",
+          "ipa": "tɕ",
+          "hint": "A single soft ch-like affricate.",
+          "examples": [
+            {
+              "word": "час",
+              "meaning": "hour",
+              "reading": "chas",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "час",
+                "rank": 192
+              }
+            },
+            {
+              "word": "ключ",
+              "meaning": "key",
+              "reading": "klyuch",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ключ",
+                "rank": 425
+              }
+            }
+          ],
+          "learner_reading": "ch",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0445",
+          "forms": [
+            "х",
+            "Х"
+          ],
+          "name": "ха",
+          "romanisation": "h",
+          "system": "ISO 9:1995 System A",
+          "ipa": "x",
+          "hint": "Air rubs through a narrow gap at the back of the tongue, as in Scottish loch.",
+          "examples": [
+            {
+              "word": "ход",
+              "meaning": "move",
+              "reading": "khod",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "ход",
+                "rank": 786
+              }
+            },
+            {
+              "word": "трёх",
+              "meaning": "of three",
+              "reading": "tryokh",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "трёх",
+                "rank": 182
+              }
+            }
+          ],
+          "learner_reading": "kh",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-044e",
+          "forms": [
+            "ю",
+            "Ю"
+          ],
+          "name": "ю",
+          "romanisation": "û",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ju ~ u",
+          "hint": "Initially yu; after a paired consonant usually softness plus u.",
+          "examples": [
+            {
+              "word": "люди",
+              "meaning": "people",
+              "reading": "lyudi",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "люди",
+                "rank": 54
+              }
+            },
+            {
+              "word": "юг",
+              "meaning": "south",
+              "reading": "yug",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "юг",
+                "rank": 1294
+              }
+            }
+          ],
+          "learner_reading": "yu",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0436",
+          "prompt": "What broad sound or position-dependent sounds can ж represent?",
+          "answer": "ʐ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0436",
+          "prompt": "Which letter can represent ʐ here? A voiced hard hushing sound, farther back than English zh.",
+          "answer": "ж"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0448",
+          "prompt": "What broad sound or position-dependent sounds can ш represent?",
+          "answer": "ʂ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0448",
+          "prompt": "Which letter can represent ʂ here? A hard voiceless hushing sound, with the tongue farther back than English sh.",
+          "answer": "ш"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0447",
+          "prompt": "What broad sound or position-dependent sounds can ч represent?",
+          "answer": "tɕ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0447",
+          "prompt": "Which letter can represent tɕ here? A single soft ch-like affricate.",
+          "answer": "ч"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0445",
+          "prompt": "What broad sound or position-dependent sounds can х represent?",
+          "answer": "x"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0445",
+          "prompt": "Which letter can represent x here? Air rubs through a narrow gap at the back of the tongue, as in Scottish loch.",
+          "answer": "х"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-044e",
+          "prompt": "What broad sound or position-dependent sounds can ю represent?",
+          "answer": "ju ~ u"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-044e",
+          "prompt": "Which letter can represent ju ~ u here? Initially yu; after a paired consonant usually softness plus u.",
+          "answer": "ю"
+        }
+      ],
+      "reading": {
+        "text": "школа",
+        "tokens": [
+          {
+            "id": "ru-0448",
+            "form": "ш"
+          },
+          {
+            "id": "ru-043a",
+            "form": "к"
+          },
+          {
+            "id": "ru-043e",
+            "form": "о"
+          },
+          {
+            "id": "ru-043b",
+            "form": "л"
+          },
+          {
+            "id": "ru-0430",
+            "form": "а"
+          }
+        ],
+        "reading": "shkola",
+        "meaning": "school"
+      }
+    },
+    {
+      "id": "ru-06",
+      "title": "Less common spellings and silent signs",
+      "symbols": [
+        {
+          "id": "ru-0451",
+          "forms": [
+            "ё",
+            "Ё"
+          ],
+          "name": "ё",
+          "romanisation": "ë",
+          "system": "ISO 9:1995 System A",
+          "ipa": "jo ~ o",
+          "hint": "Initially yo; after a paired consonant generally softness plus stressed o. Retain the dots.",
+          "examples": [
+            {
+              "word": "моё",
+              "meaning": "mine",
+              "reading": "moyo",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "моё",
+                "rank": 31
+              }
+            },
+            {
+              "word": "съёмки",
+              "meaning": "filming",
+              "reading": "sʺyomki",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "съёмки",
+                "rank": 1984
+              }
+            }
+          ],
+          "learner_reading": "yo",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0444",
+          "forms": [
+            "ф",
+            "Ф"
+          ],
+          "name": "эф",
+          "romanisation": "f",
+          "system": "ISO 9:1995 System A",
+          "ipa": "f",
+          "hint": "An f sound with the lower lip against the upper teeth.",
+          "examples": [
+            {
+              "word": "факт",
+              "meaning": "fact",
+              "reading": "fakt",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "факт",
+                "rank": 671
+              }
+            },
+            {
+              "word": "фото",
+              "meaning": "photo",
+              "reading": "foto",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "фото",
+                "rank": 674
+              }
+            }
+          ],
+          "learner_reading": "f",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0446",
+          "forms": [
+            "ц",
+            "Ц"
+          ],
+          "name": "цэ",
+          "romanisation": "c",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ts",
+          "hint": "A single hard ts affricate, like the end of cats spoken together.",
+          "examples": [
+            {
+              "word": "отец",
+              "meaning": "father",
+              "reading": "otets",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "отец",
+                "rank": 112
+              }
+            },
+            {
+              "word": "лицо",
+              "meaning": "face",
+              "reading": "litso",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "лицо",
+                "rank": 286
+              }
+            }
+          ],
+          "learner_reading": "ts",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-0449",
+          "forms": [
+            "щ",
+            "Щ"
+          ],
+          "name": "ща",
+          "romanisation": "ŝ",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ɕː",
+          "hint": "A long soft hushing sound; avoid reading it as a simple hard ш.",
+          "examples": [
+            {
+              "word": "ища",
+              "meaning": "while searching",
+              "reading": "ishcha",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "ища",
+                "rank": 370
+              }
+            },
+            {
+              "word": "вещь",
+              "meaning": "thing",
+              "reading": "veshchʹ",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "вещь",
+                "rank": 239
+              }
+            }
+          ],
+          "learner_reading": "shch",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-044d",
+          "forms": [
+            "э",
+            "Э"
+          ],
+          "name": "э",
+          "romanisation": "è",
+          "system": "ISO 9:1995 System A",
+          "ipa": "ɛ",
+          "hint": "An open e sound without an initial y glide.",
+          "examples": [
+            {
+              "word": "этот",
+              "meaning": "this",
+              "reading": "etot",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "этот",
+                "rank": 13
+              }
+            },
+            {
+              "word": "этого",
+              "meaning": "of this",
+              "reading": "etogo",
+              "evidence": {
+                "source": "c1-form",
+                "entry": "этого",
+                "rank": 8
+              }
+            }
+          ],
+          "learner_reading": "e",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-044c",
+          "forms": [
+            "ь",
+            "Ь"
+          ],
+          "name": "мягкий знак",
+          "romanisation": "ʹ",
+          "system": "ISO 9:1995 System A",
+          "ipa": "∅",
+          "hint": "No independent vowel. It can mark a consonant as soft or separate it from a following iotated vowel.",
+          "examples": [
+            {
+              "word": "день",
+              "meaning": "day",
+              "reading": "denʹ",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "день",
+                "rank": 80
+              }
+            },
+            {
+              "word": "мать",
+              "meaning": "mother",
+              "reading": "matʹ",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "мать",
+                "rank": 181
+              }
+            }
+          ],
+          "learner_reading": "ʹ",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        },
+        {
+          "id": "ru-044a",
+          "forms": [
+            "ъ",
+            "Ъ"
+          ],
+          "name": "твёрдый знак",
+          "romanisation": "ʺ",
+          "system": "ISO 9:1995 System A",
+          "ipa": "∅",
+          "hint": "A silent separator, often after a prefix before е, ё, ю or я. It is not an independent vowel.",
+          "examples": [
+            {
+              "word": "объект",
+              "meaning": "object",
+              "reading": "obʺyekt",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "объект",
+                "rank": 1275
+              }
+            },
+            {
+              "word": "объяснить",
+              "meaning": "to explain",
+              "reading": "obʺyasnitʹ",
+              "evidence": {
+                "source": "c1-lemma",
+                "entry": "объяснить",
+                "rank": 627
+              }
+            }
+          ],
+          "learner_reading": "ʺ",
+          "learner_system": "Okiri learner romanisation (BGN/PCGN-style)"
+        }
+      ],
+      "drills": [
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0451",
+          "prompt": "What broad sound or position-dependent sounds can ё represent?",
+          "answer": "jo ~ o"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0451",
+          "prompt": "Which letter can represent jo ~ o here? Initially yo; after a paired consonant generally softness plus stressed o. Retain the dots.",
+          "answer": "ё"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0444",
+          "prompt": "What broad sound or position-dependent sounds can ф represent?",
+          "answer": "f"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0444",
+          "prompt": "Which letter can represent f here? An f sound with the lower lip against the upper teeth.",
+          "answer": "ф"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0446",
+          "prompt": "What broad sound or position-dependent sounds can ц represent?",
+          "answer": "ts"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0446",
+          "prompt": "Which letter can represent ts here? A single hard ts affricate, like the end of cats spoken together.",
+          "answer": "ц"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-0449",
+          "prompt": "What broad sound or position-dependent sounds can щ represent?",
+          "answer": "ɕː"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-0449",
+          "prompt": "Which letter can represent ɕː here? A long soft hushing sound; avoid reading it as a simple hard ш.",
+          "answer": "щ"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-044d",
+          "prompt": "What broad vowel sound does stressed э represent?",
+          "answer": "ɛ"
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-044d",
+          "prompt": "Which letter can represent ɛ here? An open e sound without an initial y glide.",
+          "answer": "э"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-044c",
+          "prompt": "Does ь represent an independent sound?",
+          "answer": "No independent sound."
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-044c",
+          "prompt": "Which silent sign has this job? No independent vowel. It can mark a consonant as soft or separate it from a following iotated vowel.",
+          "answer": "ь"
+        },
+        {
+          "kind": "symbol-to-sound",
+          "symbol": "ru-044a",
+          "prompt": "Does ъ represent an independent sound?",
+          "answer": "No independent sound."
+        },
+        {
+          "kind": "sound-to-symbol",
+          "symbol": "ru-044a",
+          "prompt": "Which silent sign has this job? A silent separator, often after a prefix before е, ё, ю or я. It is not an independent vowel.",
+          "answer": "ъ"
+        }
+      ],
+      "reading": {
+        "text": "эти люди",
+        "tokens": [
+          {
+            "id": "ru-044d",
+            "form": "э"
+          },
+          {
+            "id": "ru-0442",
+            "form": "т"
+          },
+          {
+            "id": "ru-0438",
+            "form": "и"
+          },
+          {
+            "id": "ru-043b",
+            "form": "л"
+          },
+          {
+            "id": "ru-044e",
+            "form": "ю"
+          },
+          {
+            "id": "ru-0434",
+            "form": "д"
+          },
+          {
+            "id": "ru-0438",
+            "form": "и"
+          }
+        ],
+        "reading": "eti lyudi",
+        "meaning": "these people"
+      }
+    }
+  ],
+  "reading_system": "Okiri learner romanisation (BGN/PCGN-style)",
+  "learner_note": "The Latin reading is a spelling aid. It does not mark stress, vowel reduction or final devoicing. For example, final г in юг and з in глаз are voiceless in isolation."
+}

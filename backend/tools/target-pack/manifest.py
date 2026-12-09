@@ -88,7 +88,7 @@ TABLES = {
 OPTIONAL = {
     "sources": "seriesId",
     "items": "review",
-    "concepts": "review items",
+    "concepts": "review items teaching",
     "probes": "review example exampleTranslation",
     "prompts": "review ask",
 }
@@ -298,7 +298,36 @@ def check_items(tables):
             fail("INVALID_FIELD", f"{path}.assetIds", "withdrawn item must not reference assets")
 
 
-def check_content(tables):
+def check_teaching(teaching, path, language, concept_id):
+    record(teaching, path, "", "rule examples contrast commonMistake")
+    for field in ("rule", "commonMistake"):
+        if teaching.get(field) is not None:
+            text(teaching[field], f"{path}.{field}")
+    for field in ("examples", "contrast"):
+        if teaching.get(field) is None:
+            continue
+        group_path = f"{path}.{field}"
+        for index, example in enumerate(array(teaching[field], group_path)):
+            example_path = f"{group_path}[{index}]"
+            record(example, example_path, "fr en", "note reviewedReading")
+            source = text(example["fr"], f"{example_path}.fr")
+            text(example["en"], f"{example_path}.en")
+            if example.get("note") is not None:
+                text(example["note"], f"{example_path}.note")
+            if example.get("reviewedReading") is None:
+                continue
+            aid_path = f"{example_path}.reviewedReading"
+            aid = record(example["reviewedReading"], aid_path, "targetLanguageCode conceptId sourceText reading")
+            if text(aid["targetLanguageCode"], f"{aid_path}.targetLanguageCode", LANGUAGE) != language:
+                fail("BROKEN_REFERENCE", f"{aid_path}.targetLanguageCode", "reading must belong to this pack's target")
+            if text(aid["conceptId"], f"{aid_path}.conceptId", ID) != concept_id:
+                fail("BROKEN_REFERENCE", f"{aid_path}.conceptId", "reading must belong to the enclosing concept")
+            if text(aid["sourceText"], f"{aid_path}.sourceText") != source:
+                fail("INVALID_FIELD", f"{aid_path}.sourceText", "reading must preserve the exact worked example text")
+            text(aid["reading"], f"{aid_path}.reading")
+
+
+def check_content(tables, language):
     for row, path in tables["concepts"].values():
         choice(row["level"], f"{path}.level", CEFR)
         choice(row["category"], f"{path}.category", ("vocabulary", "grammar", "pronunciation", "phrasing", "register"))
@@ -308,6 +337,8 @@ def check_content(tables):
         check_review(row.get("review"), f"{path}.review", "approved")
         if "items" in row:
             array(row["items"], f"{path}.items")
+        if row.get("teaching") is not None:
+            check_teaching(row["teaching"], f"{path}.teaching", language, row["id"])
     for row, path in tables["cues"].values():
         item = reference(row["itemId"], f"{path}.itemId", "items", tables)
         asset = reference(row["assetId"], f"{path}.assetId", "assets", tables)
@@ -410,7 +441,7 @@ def load_pack(directory):
     validate_target(manifest["target"])
     tables = index_tables(manifest)
     check_items(tables)
-    check_content(tables)
+    check_content(tables, manifest["target"]["code"])
     check_capabilities(manifest, tables)
     if "admission" in manifest["target"]:
         validate_admission(manifest["target"])

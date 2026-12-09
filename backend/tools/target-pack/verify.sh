@@ -17,25 +17,44 @@ store="$work/target-packs.sqlite"
 node --experimental-strip-types --no-warnings "$tool/replay.mjs" "$work/edge" before
 cp -R "$tool/fixtures/eo-v1" "$work/mutated"
 python3 - "$work/mutated" <<'PY'
+import copy
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 directory = Path(sys.argv[1])
 path = directory / "manifest.json"
 original = json.loads(path.read_text())
+example = {
+    "fr": "Saluton, cafe\u0301",
+    "en": "Synthetic example",
+    "reviewedReading": {
+        "targetLanguageCode": "eo", "conceptId": "greetings",
+        "sourceText": "Saluton, cafe\u0301", "reading": "Synthetic reading",
+    },
+}
+original["concepts"][0]["teaching"] = {
+    "rule": "Synthetic teaching fixture",
+    "examples": [example],
+    "contrast": [copy.deepcopy(example), {"fr": "Saluton", "en": "Hello"}],
+}
+example_path = "$.concepts[0].teaching.examples[0].reviewedReading"
+contrast_path = "$.concepts[0].teaching.contrast[0].reviewedReading"
 cases = {
     "reference": {"code": "BROKEN_REFERENCE", "path": "$.probes[0].conceptId"},
     "schema": {"code": "UNSUPPORTED_SCHEMA", "path": "$.schemaVersion"},
     "checksum": {"code": "CHECKSUM_MISMATCH", "path": "$.assets[0].sha256"},
     "review": {"code": "MISSING_REVIEW", "path": "$.items[0].review"},
     "admission": {"code": "UNSUPPORTED_CAPABILITY", "path": "$.target.admission.surfaces.feed.status"},
+    "reading-target": {"code": "BROKEN_REFERENCE", "path": f"{example_path}.targetLanguageCode"},
+    "reading-concept": {"code": "BROKEN_REFERENCE", "path": f"{contrast_path}.conceptId"},
+    "reading-source": {"code": "INVALID_FIELD", "path": f"{example_path}.sourceText"},
+    "reading-empty": {"code": "INVALID_FIELD", "path": f"{example_path}.reading"},
 }
 for name, expected in cases.items():
-    import copy
-    import subprocess
-
     manifest = copy.deepcopy(original)
+    teaching = manifest["concepts"][0]["teaching"]
     if name == "reference":
         manifest["probes"][0]["conceptId"] = "unknown"
     elif name == "schema":
@@ -51,6 +70,17 @@ for name, expected in cases.items():
                 "status": "ready", "reason": "Synthetic contradictory claim", "evidence": "fixture:probe"
             }},
         }
+    elif name == "reading-target":
+        teaching["examples"][0]["reviewedReading"]["targetLanguageCode"] = "fr"
+    elif name == "reading-concept":
+        other_concept = {key: value for key, value in manifest["concepts"][0].items() if key != "teaching"}
+        other_concept["id"] = "another-concept"
+        manifest["concepts"].append(other_concept)
+        teaching["contrast"][0]["reviewedReading"]["conceptId"] = "another-concept"
+    elif name == "reading-source":
+        teaching["examples"][0]["reviewedReading"]["sourceText"] = "Saluton, café"
+    elif name == "reading-empty":
+        teaching["examples"][0]["reviewedReading"]["reading"] = " "
     path.write_text(json.dumps(manifest))
     cli = Path.cwd() / "backend/tools/target-pack/import_pack.py"
     result = subprocess.run(
@@ -75,6 +105,20 @@ fi
 rg -F SYNTHETIC_EXPORT "$work/error"
 pack export "$store" "$registry" --allow-synthetic
 node --experimental-strip-types --no-warnings "$tool/replay.mjs" "$work/edge" active
+python3 -B ios/tools/content-staging/import_foundation_pack.py \
+  "$registry" eo standard "$work" --allow-synthetic > "$work/foundation-report.json"
+python3 - "$work" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+work = Path(sys.argv[1])
+source = json.loads((work / "mutated/manifest.json").read_text())["concepts"][0]
+projected = json.loads((work / "FoundationContent.eo.standard.json").read_text())["skills"][0]
+assert projected["id"] == source["id"]
+assert projected["teaching"] == source["teaching"]
+print("Foundation projection preserves exact approved teaching and optional readings")
+PY
 pack admission-profile "$store" eo "$work/profile.json" --allow-synthetic
 python3 - "$work/profile.json" "$registry" <<'PY'
 import json

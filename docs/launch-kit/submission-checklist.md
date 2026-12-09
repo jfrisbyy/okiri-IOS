@@ -19,7 +19,7 @@ Legend: ✅ done · 🟡 done on `claude/p24-store`, waiting to land/deploy · �
 | A9 | Age-rating answers (18+ override) | 🟡 9 Dec | Submission sheet §3 |
 | A10 | Review notes and demo path without email login (guest + SIWA) | 🟡 9 Dec | Submission sheet §5 |
 | A11 | No "Okiri Beta / thank you for testing" copy | 🟡 9 Dec | `PaywallPolicy.planLine`, `EntitlementPlan.displayName` read "Okiri" |
-| A12 | Screenshot pipeline (6.9" iPhone, light + dark) | ⏳ | `.github/workflows/ios-screenshots.yml`, `OkiriUITests/AppStoreScreenshotTests.swift` |
+| A12 | Screenshot pipeline (6.9" iPhone, light + dark) | ✅ 9 Dec | Run 48361722690: 8 screens × 2 at 1320×2868. Fix-ups and review notes in `ios/tools/screenshots/README.md` |
 | A13 | Binary secret scan tool | 🟡 9 Dec | `ios/tools/ipa_secret_scan.py` (self-test passes; flags the leaked `expo/dist` keys) |
 | A14 | Guests get a sign-in call to action, not "not available in this build" (Talk, Speak, Kiri, scenes, glosses, caption translate) | ⛔ Phase B | Waits for "R6 landed" (hot files) |
 | A15 | Guest feed fallback: retry feed v2, then a bundled starter set | ⛔ Phase B | Waits for "R6 landed" |

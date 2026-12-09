@@ -31,3 +31,7 @@ store mode stays off live, caption pulls continue; this session changes neither)
 - Landing note for session 1: touched non-hot shared files `OkiriApp.swift` (DEBUG-only seed), `AccountPromptSheet.swift`,
   `ProfileView.swift` (comment only), `AccountDeletion.swift`, `Entitlement.swift`, `PaywallPolicy.swift`,
   `LegalLinks.swift`, `_shared/config.ts` (two keys in `speak.transcribe`). No hot files.
+- 2026-12-09 18:20 — Screenshot pipeline verified on a GitHub macOS runner (run 48361722690): it compiles, and all 8
+  screens were captured at 1320×2868. Known gaps: the word sheet shows the translation error (no LLM for guests),
+  and search shows third-party thumbnails. The lesson capture was fixed and is re-running on push. Phase A is done.
+  Waiting for "R6 landed" (hub ready was posted on `claude/p24-integrate`) before Phase B.

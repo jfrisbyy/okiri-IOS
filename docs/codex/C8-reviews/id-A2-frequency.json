@@ -1,0 +1,140 @@
+{
+  "language": "id",
+  "cutoffs": {
+    "A1": 1000,
+    "A2": 2000,
+    "B1": 3000
+  },
+  "tables": {
+    "lemmas.tsv": "45f4c607cbdfd03c21cb368d5b86e7aeda5474103c7c725cfa69b6204346138b",
+    "forms.tsv": "3e4665fea6060c8d62d647d48a55a6c9ab7a3c33cb3522863fe5c16b8d7078b2"
+  },
+  "readers": [
+    {
+      "id": "id:A2:dua-meja-makan",
+      "sha256": "7a661ef9b2f3b5fc7cdcf0e5f81e624c496dd0610a2c94e4ec89149b5b09629e",
+      "story": {
+        "all_above": 2,
+        "all_in_band": 111,
+        "mixed": 3,
+        "unmatched": 11
+      },
+      "assessment": {
+        "all_above": 1,
+        "all_in_band": 72,
+        "mixed": 1,
+        "unmatched": 3
+      }
+    },
+    {
+      "id": "id:A2:ekor-yang-hilang",
+      "sha256": "def0531222b2e552daa5483e9b849425f2e1d122c7bc1b5a88ae13a471afdf4d",
+      "story": {
+        "all_above": 1,
+        "all_in_band": 120,
+        "mixed": 2,
+        "unmatched": 9
+      },
+      "assessment": {
+        "all_above": 1,
+        "all_in_band": 67,
+        "mixed": 1,
+        "unmatched": 3
+      }
+    },
+    {
+      "id": "id:A2:jejak-di-pasir",
+      "sha256": "51f5821e1197fa46d2fda89d1499952dfdd48cdbda9b4f7585bcb5b1034eb761",
+      "story": {
+        "all_above": 3,
+        "all_in_band": 100,
+        "mixed": 2,
+        "unmatched": 18
+      },
+      "assessment": {
+        "all_above": 2,
+        "all_in_band": 59,
+        "mixed": 3,
+        "unmatched": 4
+      }
+    },
+    {
+      "id": "id:A2:musik-di-tepi-air",
+      "sha256": "1764aa92f104dfc479b0ac81c9bbe70d6d4056bbc85c9de082ba526214bbeee3",
+      "story": {
+        "all_above": 4,
+        "all_in_band": 103,
+        "mixed": 2,
+        "unmatched": 7
+      },
+      "assessment": {
+        "all_above": 3,
+        "all_in_band": 64,
+        "mixed": 2,
+        "unmatched": 3
+      }
+    },
+    {
+      "id": "id:A2:siapa-membawa-lonceng",
+      "sha256": "d9f9a80b6130324769db4f0830742d67b6be89ab4e8e851d3f98960f70205f5e",
+      "story": {
+        "all_above": 1,
+        "all_in_band": 103,
+        "mixed": 1,
+        "unmatched": 12
+      },
+      "assessment": {
+        "all_above": 2,
+        "all_in_band": 69,
+        "mixed": 3,
+        "unmatched": 5
+      }
+    },
+    {
+      "id": "id:A2:suara-di-empat-sudut",
+      "sha256": "d148a0e326a29a5c9c8f0169d5373fdd867b7c167ec7083609f369ee2c9fbe7b",
+      "story": {
+        "all_above": 2,
+        "all_in_band": 108,
+        "mixed": 2,
+        "unmatched": 13
+      },
+      "assessment": {
+        "all_above": 2,
+        "all_in_band": 47,
+        "mixed": 1,
+        "unmatched": 5
+      }
+    },
+    {
+      "id": "id:A2:tamu-di-depan-pintu",
+      "sha256": "5a041536c227872289f5d6f5a9eab5a5d598ec96370b5b5ae518b052fe84298b",
+      "story": {
+        "all_above": 1,
+        "all_in_band": 104,
+        "mixed": 2,
+        "unmatched": 11
+      },
+      "assessment": {
+        "all_in_band": 68,
+        "mixed": 1,
+        "unmatched": 3
+      }
+    },
+    {
+      "id": "id:A2:tanda-di-leher",
+      "sha256": "b434b53095adc405783e035bf7b56bc624180cceb26482a8bcc7d14fc74f70f6",
+      "story": {
+        "all_above": 1,
+        "all_in_band": 101,
+        "mixed": 4,
+        "unmatched": 18
+      },
+      "assessment": {
+        "all_in_band": 63,
+        "mixed": 2,
+        "unmatched": 5
+      }
+    }
+  ]
+}

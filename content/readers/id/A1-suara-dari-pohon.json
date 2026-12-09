@@ -1,0 +1,85 @@
+{
+  "id": "id:A1:suara-dari-pohon",
+  "language": "id",
+  "level": "A1",
+  "title": "Suara dari pohon",
+  "source": {
+    "work": "Kettu ja korppi",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=KETTU%20JA%20KORPPI",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Burung gagak duduk di atas pohon. Ada makanan di paruhnya. Di bawah pohon seekor rubah berhenti. Ia melihat makanan itu. Rubah tidak bisa mengambilnya dari tanah. Ia juga tidak punya sayap untuk terbang ke atas. Jadi ia mulai bicara.",
+    "“Bagus sekali bulumu!” kata Rubah. Burung itu melihat ke bawah. Rubah tersenyum dan berkata lagi, “Aku bisa melihat bulumu, tetapi aku belum pernah mendengar suaramu. Apa suaramu juga bagus?” Burung itu ingin agar Rubah mendengar suaranya. Ia lupa bahwa ada makanan di paruhnya, lalu membuka mulut.",
+    "Makanan jatuh tepat di depan kaki Rubah. Sekarang Rubah tidak bicara lagi. Ia makan. Burung gagak melihatnya dari atas pohon. Tadi ia ingin didengar, tetapi ternyata yang menarik bagi Rubah hanya makanannya. Sekarang suara Burung terdengar jelas. Makanannya sudah habis."
+  ],
+  "glossary": [
+    {
+      "term": "gagak",
+      "meaning_en": "crow"
+    },
+    {
+      "term": "paruhnya",
+      "meaning_en": "its beak"
+    },
+    {
+      "term": "rubah",
+      "meaning_en": "fox"
+    },
+    {
+      "term": "bulumu",
+      "meaning_en": "your feathers"
+    },
+    {
+      "term": "sayap",
+      "meaning_en": "wings"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Pada awal cerita, di mana makanan berada?",
+      "options": [
+        "Di bawah kaki Rubah",
+        "Di dalam rumah",
+        "Di paruh Gagak",
+        "Di ujung jalan"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Mengapa Rubah bicara kepada Gagak?",
+      "options": [
+        "Ia mencari jalan pulang.",
+        "Ia ingin belajar terbang.",
+        "Ia takut pada pohon.",
+        "Ia ingin Gagak membuka paruh."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Hal apa yang ingin ditunjukkan Gagak?",
+      "options": [
+        "Suaranya",
+        "Kakinya",
+        "Rumahnya",
+        "Makanannya"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Siapa yang akhirnya makan?",
+      "options": [
+        "Gagak",
+        "Rubah",
+        "Keduanya bersama",
+        "Burung kecil lain"
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Apa yang kamu katakan kepada Gagak setelah makanan itu jatuh?"
+}

@@ -35,9 +35,13 @@ struct ReaderView: View {
                 kicker: piece.category.label,
                 standfirst: piece.subtitle,
                 masthead: ReaderCopy.libraryMasthead,
-                creditLabel: ReaderCopy.libraryCredit,
+                creditLabel: piece.isGradedReader ? ReaderCopy.gradedReaderCredit : ReaderCopy.libraryCredit,
+                // Codex integration (C8): a graded reader prints its source credit and links the source edition.
+                creditLine: piece.sourceCredit,
                 regionLabel: piece.region.label,
                 regionEmoji: piece.region.flag,
+                sourceUrl: piece.sourceURL,
+                sourceName: piece.sourceName,
                 readingMinutes: piece.minutes
             ),
             contextualSource: contextualSource,
@@ -51,6 +55,7 @@ struct ReaderView: View {
 enum ReaderCopy {
     static let libraryMasthead = "Okiri Library"
     static let libraryCredit = "Curated reading"
+    static let gradedReaderCredit = "Okiri retelling"
 }
 
 // MARK: - News article reader

@@ -1,0 +1,142 @@
+{
+  "language": "fr",
+  "cutoffs": {
+    "A1": 1000,
+    "A2": 2000,
+    "B1": 3000
+  },
+  "tables": {
+    "lemmas.tsv": "4c97528f37a796a998e3bab43370af3b510612403cc9999f13b353e9da12c32c",
+    "forms.tsv": "e32d4d9a64cc940b976e24062d9504eec331b0bf4706a47e35ff9c28679d32a7"
+  },
+  "readers": [
+    {
+      "id": "fr:A1:collier",
+      "sha256": "c096e321e4442a52f192d16b99b324e0eca0a2cc8547616b9d6e1360c4b6b8ea",
+      "story": {
+        "all_above": 10,
+        "all_in_band": 70,
+        "mixed": 5,
+        "unmatched": 5
+      },
+      "assessment": {
+        "all_above": 10,
+        "all_in_band": 55,
+        "mixed": 6,
+        "unmatched": 4
+      }
+    },
+    {
+      "id": "fr:A1:deux-assiettes",
+      "sha256": "77ab61ac7dfece47d489d97b3344a95e95b999cb41c29a910d509b781d677255",
+      "story": {
+        "all_above": 13,
+        "all_in_band": 59,
+        "mixed": 9,
+        "unmatched": 2
+      },
+      "assessment": {
+        "all_above": 11,
+        "all_in_band": 33,
+        "mixed": 8,
+        "unmatched": 5
+      }
+    },
+    {
+      "id": "fr:A1:deux-rats",
+      "sha256": "058c90df9ce2324ab98d50f56bf4f972524beea6b46d391cc2d2c718aa97fc98",
+      "story": {
+        "all_above": 6,
+        "all_in_band": 71,
+        "mixed": 11,
+        "unmatched": 1
+      },
+      "assessment": {
+        "all_above": 8,
+        "all_in_band": 36,
+        "mixed": 8,
+        "unmatched": 2
+      }
+    },
+    {
+      "id": "fr:A1:fromage",
+      "sha256": "95e058061f36019591d718cf020fc8df5433c71c68f3ffe65f19bf1238448ab4",
+      "story": {
+        "all_above": 12,
+        "all_in_band": 61,
+        "mixed": 12,
+        "unmatched": 2
+      },
+      "assessment": {
+        "all_above": 10,
+        "all_in_band": 44,
+        "mixed": 4,
+        "unmatched": 3
+      }
+    },
+    {
+      "id": "fr:A1:hiver",
+      "sha256": "8ad7c604f317f97be369dc807de7fcbccad8e4add6f09384c58ee114cfa36d2b",
+      "story": {
+        "all_above": 11,
+        "all_in_band": 59,
+        "mixed": 9,
+        "unmatched": 1
+      },
+      "assessment": {
+        "all_above": 9,
+        "all_in_band": 38,
+        "mixed": 6,
+        "unmatched": 3
+      }
+    },
+    {
+      "id": "fr:A1:miel",
+      "sha256": "d4c43ed25520361d316652e2b8d10ef19a0c7e4e9a5956dfb698b50121be0bf3",
+      "story": {
+        "all_above": 10,
+        "all_in_band": 66,
+        "mixed": 11,
+        "unmatched": 1
+      },
+      "assessment": {
+        "all_above": 15,
+        "all_in_band": 43,
+        "mixed": 5,
+        "unmatched": 4
+      }
+    },
+    {
+      "id": "fr:A1:perle",
+      "sha256": "53204a072cef6f13f09c3520857f04378b31996a5cbf0e2e9cff6a0d9e3aeb55",
+      "story": {
+        "all_above": 13,
+        "all_in_band": 64,
+        "mixed": 10,
+        "unmatched": 4
+      },
+      "assessment": {
+        "all_above": 9,
+        "all_in_band": 39,
+        "mixed": 8,
+        "unmatched": 2
+      }
+    },
+    {
+      "id": "fr:A1:roseau",
+      "sha256": "e56352bd8551f8066edd20cadfffba84f6c23ce3e109ae558e0a2502e2b04755",
+      "story": {
+        "all_above": 13,
+        "all_in_band": 60,
+        "mixed": 11,
+        "unmatched": 3
+      },
+      "assessment": {
+        "all_above": 8,
+        "all_in_band": 47,
+        "mixed": 7,
+        "unmatched": 4
+      }
+    }
+  ]
+}

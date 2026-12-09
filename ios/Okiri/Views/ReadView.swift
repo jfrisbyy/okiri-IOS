@@ -709,7 +709,10 @@ private struct LibraryView: View {
 
     /// The shelf the gate allows, in level order — before the learner's own
     /// filters, so it is also what the filter menus may offer.
-    private var shelf: [ReadingPiece] { ReadingShelf.pieces(for: level, readiness: readiness) }
+    private var shelf: [ReadingPiece] {
+        // Codex integration (C8): the active language's own pieces and graded readers, nothing of another language.
+        ReadingShelf.pieces(for: level, readiness: readiness, from: ReadingLibrary.pieces(for: store.activeLanguageCode))
+    }
 
     /// The shelf after the learner's own filters.
     private var pieces: [ReadingPiece] {

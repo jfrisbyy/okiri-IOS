@@ -1,0 +1,90 @@
+{
+  "id": "id:A2:ekor-yang-hilang",
+  "language": "id",
+  "level": "A2",
+  "title": "Usul Rubah di depan teman-temannya",
+  "source": {
+    "work": "Hännätön kettu",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=H%C3%84NN%C3%84T%C3%96N%20KETTU",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Seekor rubah pernah terkena perangkap. Ia berhasil menyelamatkan diri, tetapi ekornya tertinggal di sana. Setelah kembali ke hutan, ia memikirkan bagaimana teman-temannya akan melihat dirinya. Semua rubah lain punya ekor. Ia tahu ia tetap bisa makan dan berjalan seperti biasa. Namun ia malu membayangkan dirinya berdiri di antara teman-teman dengan ekor mereka yang panjang.",
+    "Rubah lalu mendapat ide. Ia meminta ketua kelompok rubah mengadakan pertemuan. Ketika semua sudah berkumpul, ia berdiri dan berbicara seperti orang yang sudah lama memikirkan sebuah masalah besar. Menurutnya, ekor tidak banyak gunanya bagi rubah mana pun. Kalau semua rubah mau melepaskan ekor mereka, katanya, kehidupan mereka akan menjadi lebih mudah.",
+    "Beberapa rubah melihat ekor mereka masing-masing. Sebagian lagi memperhatikan rubah yang sedang berbicara. Ia terus menjelaskan pendapatnya sampai akhirnya tidak ada lagi yang ingin ia tambahkan. Saat itu seekor rubah lain mengangkat suara. Ia tidak bertanya bagaimana mereka harus melepaskan ekor. Ia juga tidak bertanya kapan mereka harus mulai.",
+    "“Aku hanya ingin tahu untuk siapa usul ini,” katanya. “Apakah usul ini akan membuat hidup kami lebih mudah? Atau apakah kamu sendiri akan merasa lebih nyaman kalau kami semua terlihat seperti kamu?” Kini para rubah punya dua hal untuk dipikirkan. Mereka sudah mendengar alasan yang disampaikan dalam pertemuan. Mereka juga dapat melihat siapa yang akan mendapat keuntungan pertama jika usul itu diterima."
+  ],
+  "glossary": [
+    {
+      "term": "rubah",
+      "meaning_en": "fox"
+    },
+    {
+      "term": "ekor",
+      "meaning_en": "tail"
+    },
+    {
+      "term": "perangkap",
+      "meaning_en": "trap"
+    },
+    {
+      "term": "malu",
+      "meaning_en": "embarrassed"
+    },
+    {
+      "term": "usul",
+      "meaning_en": "proposal"
+    },
+    {
+      "term": "keuntungan",
+      "meaning_en": "benefit"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Bagaimana rubah itu kehilangan ekornya?",
+      "options": [
+        "Saat berlari ke pertemuan",
+        "Saat menyelamatkan diri dari perangkap",
+        "Saat mencoba membantu ketua",
+        "Saat berenang di sungai"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Mengapa ia mula-mula tidak ingin dilihat teman-temannya?",
+      "options": [
+        "Ia takut diminta menjadi ketua.",
+        "Ia sedang membawa makanan.",
+        "Ia malu karena terlihat berbeda.",
+        "Ia terlambat datang ke hutan."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Apa usulnya dalam pertemuan?",
+      "options": [
+        "Semua rubah meninggalkan hutan.",
+        "Ketua mengganti waktu pertemuan.",
+        "Teman-teman mencari perangkap baru.",
+        "Semua rubah melepaskan ekor."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang dipertanyakan rubah lain?",
+      "options": [
+        "Siapa sebenarnya yang mendapat manfaat dari usul itu",
+        "Berapa panjang ekor ketua kelompok",
+        "Di mana kelompok itu bisa pindah",
+        "Siapa yang terlambat hadir"
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Apa yang bisa kamu katakan kepada rubah itu? Kamu tidak perlu setuju dengan usulnya."
+}

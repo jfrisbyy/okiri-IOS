@@ -1,0 +1,90 @@
+{
+  "id": "id:A2:siapa-membawa-lonceng",
+  "language": "id",
+  "level": "A2",
+  "title": "Siapa yang akan membawa lonceng?",
+  "source": {
+    "work": "Hiirien kokous",
+    "author": "Aesop, traditionally attributed; Werner Anttila, translator of the source edition",
+    "edition": "Aisopoksen satuja, Arvi A. Karisto, Hämeenlinna, 1927 · named fable",
+    "year": 1927,
+    "url": "https://www.gutenberg.org/cache/epub/74326/pg74326.txt#:~:text=HIIRIEN%20KOKOUS",
+    "rights": "The title leaf dates this Finnish edition to 1927 and credits Werner Anttila. The C3 catalogue records his death in 1954, identifies ancient Aesop, and states “PD-US (Gutenberg)”. The author wrote this Indonesian version from the identified fable; the edition is a Greek-tradition source, not Indonesian folklore. The catalogue flags Spain and Mexico.",
+    "rights_url": "https://www.gutenberg.org/ebooks/74326"
+  },
+  "paragraphs": [
+    "Tikus-tikus menutup pintu rapat-rapat. Hari itu mereka ingin membicarakan seekor kucing. Kucing itu tidak perlu berlari untuk menangkap mereka. Cukup dengan berjalan pelan, ia bisa sampai di dekat mereka sebelum ada yang sempat melihatnya. Satu demi satu, para tikus berbicara tentang cara menjaga rumah dan keluarga mereka.",
+    "Seekor tikus muda berdiri. “Masalah kita bukan karena kita tidak bisa berlari,” katanya. “Masalahnya, kita tidak tahu kapan kita harus mulai berlari.” Ia punya rencana. Kalau ada lonceng kecil di leher Kucing, lonceng itu akan berbunyi setiap kali Kucing bergerak. Semua tikus akan mendengarnya. Bahkan tikus yang sedang makan membelakangi pintu akan punya cukup waktu untuk berlari masuk ke lubangnya.",
+    "Semua menyukai rencana itu. Mereka mulai berbicara tentang betapa bagusnya ide tikus muda. Ada yang ingin namanya ditulis supaya anak-anak mereka juga tahu siapa yang membuat keluarga tikus aman. Tikus muda belum sempat duduk ketika seekor tikus tua meminta kesempatan bicara.",
+    "“Aku juga ingin mendengar Kucing dari jauh,” katanya. “Sekarang aku ingin mendengar nama tikus yang bersedia membawa lonceng dan memasangnya di leher Kucing.” Ia menunggu jawaban. Ruangan yang sejak tadi penuh suara menjadi sepi. Banyak yang ingin menikmati bunyi lonceng itu dari rumah masing-masing. Tetapi untuk memasangnya, satu tikus harus mendekati Kucing sebelum lonceng itu bisa berbunyi."
+  ],
+  "glossary": [
+    {
+      "term": "tikus",
+      "meaning_en": "mouse"
+    },
+    {
+      "term": "lonceng",
+      "meaning_en": "small bell"
+    },
+    {
+      "term": "leher",
+      "meaning_en": "neck"
+    },
+    {
+      "term": "lubangnya",
+      "meaning_en": "its hole"
+    },
+    {
+      "term": "membelakangi",
+      "meaning_en": "to have one's back to"
+    },
+    {
+      "term": "bersedia",
+      "meaning_en": "to be willing"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Apa yang membuat Kucing berbahaya bagi para tikus?",
+      "options": [
+        "Ia bisa mendekat tanpa terdengar.",
+        "Ia bisa masuk ke lubang mereka.",
+        "Ia datang hanya pada malam hari.",
+        "Ia selalu membawa kucing lain."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Untuk apa tikus muda mengusulkan lonceng?",
+      "options": [
+        "Sebagai tanda bahwa pintu sudah dikunci",
+        "Sebagai tanda bahwa Kucing bergerak",
+        "Sebagai alat untuk memanggil tikus tua",
+        "Sebagai hadiah untuk keluarga tikus"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Apa yang ingin dilakukan beberapa tikus sebelum rencana dijalankan?",
+      "options": [
+        "Mengganti pintu rumah",
+        "Memindahkan semua keluarga",
+        "Menulis nama pemberi ide",
+        "Mencari kucing lain"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Apa yang belum dijawab oleh rencana itu?",
+      "options": [
+        "Di rumah siapa mereka bertemu",
+        "Bagaimana mencari jalan pulang",
+        "Siapa yang mendengar usul pertama",
+        "Siapa yang akan memasang lonceng"
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Pernahkah kamu mendengar ide bagus yang ternyata sulit dilakukan? Di bagian mana sulitnya?"
+}

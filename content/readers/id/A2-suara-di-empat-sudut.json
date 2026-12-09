@@ -1,0 +1,90 @@
+{
+  "id": "id:A2:suara-di-empat-sudut",
+  "language": "id",
+  "level": "A2",
+  "title": "Suara di empat sudut",
+  "source": {
+    "work": "Der Zwerghirsch und der Einsiedlerkrebs (episode 18), first circuit",
+    "author": "Traditional tale; collected or retold by Paul Hambruch",
+    "edition": "Malaiische Märchen aus Madagaskar und Insulinde, 1922 · printed p. 61",
+    "year": 1922,
+    "url": "https://archive.org/details/malaiischemarchen/page/n92/mode/1up",
+    "rights": "The Archive metadata marks this edition “http://creativecommons.org/publicdomain/mark/1.0/”. The Indiana University digitization identifies the 1922 edition and its compiler Paul Hambruch (1882–1933). The adaptation is original Indonesian prose. The rights determination covers the period text in the United States.",
+    "rights_url": "https://archive.org/metadata/malaiischemarchen"
+  },
+  "paragraphs": [
+    "Bisakah seekor kelomang mengalahkan Kancil dalam lomba lari? Hewan-hewan datang ke pantai untuk menyaksikannya sendiri. Di atas pasir mereka membuat lintasan dengan empat sudut. Di setiap sudut ada satu tiang. Kancil yakin bahwa ia akan menang. Seekor kelomang membawa rumahnya sendiri ke mana-mana. Bagaimana mungkin hewan kecil itu berlari lebih cepat daripada Kancil?",
+    "Ketika Kancil berbicara dengan teman-temannya, Kelomang memilih tiga teman yang ukuran dan warnanya hampir sama dengan dirinya. Ia meminta mereka bersembunyi di pasir dekat tiga tiang. Ia sendiri akan tetap berada dekat tiang yang keempat, tempat lomba dimulai. Para penonton berdiri agak jauh. Mereka tidak dapat melihat apa yang terjadi di dekat tiap tiang.",
+    "“Aturannya mudah,” kata Kelomang kepada Kancil. “Setiap kali sampai di tiang, panggil aku. Kalau tidak ada jawaban, berarti kamu sudah mendahului aku.” Begitu lomba dimulai, Kancil berlari sekuat tenaga. Sesampainya di tiang pertama, ia memanggil Kelomang. “Aku di sini!” terdengar jawaban dari pasir.",
+    "Hal yang sama terjadi di sudut kedua dan ketiga. Kancil berlari semakin cepat karena ia ingin sampai lebih dulu di tiang terakhir. Di sana Kelomang yang pertama sudah menunggu, tepat di tempat mereka mulai tadi. Dari jauh, semua yang melihat Kancil berlari mengira mereka juga sudah melihat Kelomang menang. Padahal siapa pun yang ingin tahu seluruh ceritanya harus melihat keempat sudut itu sekaligus."
+  ],
+  "glossary": [
+    {
+      "term": "kelomang",
+      "meaning_en": "hermit crab"
+    },
+    {
+      "term": "kancil",
+      "meaning_en": "mouse-deer"
+    },
+    {
+      "term": "lintasan",
+      "meaning_en": "race course"
+    },
+    {
+      "term": "tiang",
+      "meaning_en": "post marking a corner"
+    },
+    {
+      "term": "sudut",
+      "meaning_en": "corner"
+    },
+    {
+      "term": "pasir",
+      "meaning_en": "sand"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Di mana hewan-hewan menonton lomba?",
+      "options": [
+        "Di pantai",
+        "Di kebun",
+        "Di jalan desa",
+        "Di tepi hutan"
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Berapa teman yang membantu Kelomang?",
+      "options": [
+        "Dua",
+        "Tiga",
+        "Empat",
+        "Satu"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Apa yang harus dilakukan Kancil saat tiba di tiang?",
+      "options": [
+        "Menggali pasir",
+        "Menunggu penonton",
+        "Memanggil Kelomang",
+        "Membalik tiang"
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Mengapa Kelomang yang pertama sudah ada di tiang terakhir?",
+      "options": [
+        "Kancil membawanya di punggung.",
+        "Ia mengambil jalan melalui laut.",
+        "Temannya memindahkan tiang terakhir.",
+        "Ia tetap di tempat lomba dimulai."
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Apa yang mungkin terlihat berbeda jika ada satu penonton di setiap sudut?"
+}

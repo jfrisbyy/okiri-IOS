@@ -50,6 +50,7 @@ Services/FeedScenes.swift
 Services/FeedSourceService.swift
 Services/FoundationContentLoader.swift
 Services/LanguageCurriculum.swift
+Services/GradedReaderLibrary.swift
 Services/FoundationSeeder.swift
 Services/HeuristicTagger.swift
 Services/HomeCopy.swift

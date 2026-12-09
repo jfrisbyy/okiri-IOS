@@ -1,0 +1,81 @@
+{
+  "id": "fr:A1:fromage",
+  "language": "fr",
+  "level": "A1",
+  "title": "Un fromage pour une chanson",
+  "source": {
+    "work": "Le Corbeau et le Renard",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_Corbeau_et_le_Renard",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rights_url": "https://www.gutenberg.org/ebooks/17941"
+  },
+  "paragraphs": [
+    "Un corbeau trouve un fromage. Il monte dans un arbre avec son déjeuner. En bas, un renard passe. Il ne voit pas bien le fromage, mais il le sent. Il regarde la branche. Comment faire descendre ce bon repas ? Il ne sait pas monter dans l’arbre.",
+    "« Bonjour ! dit le renard. Quel bel oiseau ! J’aime beaucoup tes plumes. Et ta voix ? Est-ce que tu chantes aussi bien que tu es beau ? » Le corbeau regarde à droite, puis à gauche. Personne ne parle des autres oiseaux. Ces mots sont pour lui ! Il veut montrer sa belle voix.",
+    "Il ouvre grand le bec. Le fromage tombe. Le renard le prend et commence à manger. En haut, le corbeau ferme le bec. Il a encore toutes ses plumes. Son déjeuner, lui, est en bas."
+  ],
+  "glossary": [
+    {
+      "term": "corbeau",
+      "meaning_en": "crow"
+    },
+    {
+      "term": "renard",
+      "meaning_en": "fox"
+    },
+    {
+      "term": "bec",
+      "meaning_en": "beak"
+    },
+    {
+      "term": "plumes",
+      "meaning_en": "feathers"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Où est le corbeau quand le renard lui parle ?",
+      "options": [
+        "Sur une table.",
+        "Dans un arbre.",
+        "Derrière une porte.",
+        "Près d’une rivière."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Comment le renard découvre-t-il le fromage ?",
+      "options": [
+        "Il touche la branche.",
+        "Il écoute le corbeau chanter.",
+        "Il le sent.",
+        "Il voit le fromage tomber."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Pourquoi le corbeau ouvre-t-il le bec ?",
+      "options": [
+        "Il veut donner son déjeuner.",
+        "Il veut appeler un autre oiseau.",
+        "Il veut parler de ses plumes.",
+        "Il veut faire entendre sa voix."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Qui mange le fromage ?",
+      "options": [
+        "Le renard.",
+        "Le corbeau.",
+        "Un autre oiseau.",
+        "Les deux amis ensemble."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Quelles paroles gentilles te font plaisir ?"
+}

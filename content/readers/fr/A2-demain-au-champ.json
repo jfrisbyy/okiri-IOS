@@ -1,0 +1,86 @@
+{
+  "id": "fr:A2:demain-au-champ",
+  "language": "fr",
+  "level": "A2",
+  "title": "Il reviendra demain",
+  "source": {
+    "work": "The Lark and her Young Ones",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Lark%20and%20her%20Young%20Ones.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rights_url": "https://www.gutenberg.org/ebooks/18732"
+  },
+  "paragraphs": [
+    "Au milieu d’un champ de blé, une alouette a fait son nid. Ses petits ont grandi entre les longues tiges. Ils connaissent déjà le bruit des pas de leur mère et celui de la pluie. Un matin, ils entendent des pas beaucoup plus lourds. Leur mère est partie chercher à manger. Ils regardent à travers le blé sans faire de bruit.",
+    "C’est le propriétaire du champ. Il prend un peu de blé dans sa main et dit : « Il est temps de commencer la récolte. Je vais demander à mes voisins de venir m’aider. » Le plus jeune des oiseaux retient chaque mot. Le soir, quand sa mère arrive, il demande : « Où allons-nous dormir cette nuit ? » Sa mère écoute son histoire. « Ici, répond-elle. Nous avons encore un peu de temps. »",
+    "Pendant plusieurs jours, personne ne vient. Les petits finissent presque par oublier la visite. Puis les mêmes pas reviennent. Cette fois, le propriétaire regarde le champ en silence avant de parler. « Demain, je viendrai moi-même couper le blé. »",
+    "Le petit répète ces mots à sa mère. Elle regarde le ciel puis se lève. « Préparez-vous. Cette nuit, nous dormirons ailleurs. » Un autre petit demande pourquoi ils doivent partir maintenant. « La première fois, il attendait ses voisins. Aujourd’hui, il a choisi ce qu’il va faire lui-même. » Avant la nuit, le nid est vide."
+  ],
+  "glossary": [
+    {
+      "term": "alouette",
+      "meaning_en": "lark, a bird that nests on the ground"
+    },
+    {
+      "term": "blé",
+      "meaning_en": "wheat"
+    },
+    {
+      "term": "nid",
+      "meaning_en": "nest"
+    },
+    {
+      "term": "tiges",
+      "meaning_en": "stalks"
+    },
+    {
+      "term": "récolte",
+      "meaning_en": "harvest"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Où se cache la famille ?",
+      "options": [
+        "Sous un pont.",
+        "Dans la maison du voisin.",
+        "En haut d’un arbre.",
+        "Au milieu du blé."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Pourquoi leur mère n’a-t-elle pas entendu le propriétaire elle-même ?",
+      "options": [
+        "Elle était partie chercher à manger.",
+        "Elle dormait près du propriétaire.",
+        "Elle avait perdu son chemin.",
+        "Elle connaissait déjà le visiteur."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Quel est le premier projet du propriétaire ?",
+      "options": [
+        "Laisser le blé aux oiseaux.",
+        "Demander de l’aide aux voisins.",
+        "Venir avec ses enfants.",
+        "Couper le blé tout seul."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Qu’est-ce qui décide la mère à partir ?",
+      "options": [
+        "Les voisins arrivent dans le champ.",
+        "Le blé est déjà coupé.",
+        "Le propriétaire compte désormais faire le travail lui-même.",
+        "La pluie entre dans le nid."
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Quand est-il plus facile de commencer un travail soi-même que d’attendre quelqu’un ?"
+}

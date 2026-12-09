@@ -1,0 +1,85 @@
+{
+  "id": "fr:A1:perle",
+  "language": "fr",
+  "level": "A1",
+  "title": "De quoi a-t-on besoin ?",
+  "source": {
+    "work": "Le coq et la perle",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_coq_et_la_perle",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rights_url": "https://www.gutenberg.org/ebooks/17941"
+  },
+  "paragraphs": [
+    "Un coq cherche son petit déjeuner. Avec ses pattes, il remue la terre. Quelque chose de rond brille à ses pieds. Est-ce un grain ? Le coq regarde de plus près. Non, c’est une perle ! Il la prend et va voir un homme qui connaît les pierres. « Elle est peut-être très belle, dit le coq. Mais avec un petit grain, je peux manger. »",
+    "Dans la même histoire, un homme reçoit un vieux livre. Il tourne les pages. Il voit des lignes et des lignes de mots. D’autres personnes aiment lire ces mots. Lui, il pense surtout à ce qu’il peut acheter. Il porte le livre chez un libraire.",
+    "Le coq avec sa perle, l’homme avec son livre : chacun a quelque chose de précieux dans les mains ou dans le bec. Pourtant, chacun veut repartir avec autre chose."
+  ],
+  "glossary": [
+    {
+      "term": "coq",
+      "meaning_en": "rooster"
+    },
+    {
+      "term": "grain",
+      "meaning_en": "grain of cereal"
+    },
+    {
+      "term": "perle",
+      "meaning_en": "pearl"
+    },
+    {
+      "term": "libraire",
+      "meaning_en": "bookseller"
+    },
+    {
+      "term": "précieux",
+      "meaning_en": "valuable"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Que cherche le coq au début ?",
+      "options": [
+        "De quoi manger.",
+        "Une belle pierre.",
+        "Un vieux livre.",
+        "Un autre coq."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Que trouve le coq dans la terre ?",
+      "options": [
+        "Un livre.",
+        "Une perle.",
+        "Une pièce.",
+        "Un grain de riz."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "À qui l’homme apporte-t-il le livre ?",
+      "options": [
+        "À un jardinier.",
+        "Au coq.",
+        "À un libraire.",
+        "À un voisin qui garde des pierres."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Que veulent le coq et l’homme ?",
+      "options": [
+        "Ils aiment tous les deux les livres.",
+        "Ils cherchent tous les deux une perle.",
+        "Ils veulent tous les deux lire les mêmes mots.",
+        "Autre chose que leur perle ou leur livre."
+      ],
+      "answer": 3
+    }
+  ],
+  "discussion": "Quel objet tout simple a beaucoup de valeur pour toi ?"
+}

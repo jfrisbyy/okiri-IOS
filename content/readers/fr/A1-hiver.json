@@ -1,0 +1,85 @@
+{
+  "id": "fr:A1:hiver",
+  "language": "fr",
+  "level": "A1",
+  "title": "À la porte de la fourmi",
+  "source": {
+    "work": "La Cigale et la Fourmi",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#La_Cigale_et_la_Fourmi",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rights_url": "https://www.gutenberg.org/ebooks/17941"
+  },
+  "paragraphs": [
+    "Tout l’été, la cigale chante dans le jardin. Le matin, elle chante au soleil. Le soir, elle chante encore pour les animaux qui passent. Sa voisine, la fourmi, rentre des grains dans sa maison.",
+    "Un jour, le vent devient froid. La cigale cherche à manger. Elle regarde sous une feuille, puis sous une autre. Elle ne trouve rien. Elle va chez sa voisine. « Tu as des grains chez toi. Est-ce que tu peux me prêter quelques grains ? Au printemps, je te rends les grains. »",
+    "La fourmi reste à sa porte. Elle demande à la cigale comment elle passe ses journées en été. « Je chante pour tout le monde ! » répond la cigale. La fourmi écoute, puis dit simplement : « Alors, maintenant, tu peux danser. » Elle garde ses grains. Dehors, le vent souffle toujours."
+  ],
+  "glossary": [
+    {
+      "term": "cigale",
+      "meaning_en": "cicada"
+    },
+    {
+      "term": "fourmi",
+      "meaning_en": "ant"
+    },
+    {
+      "term": "grains",
+      "meaning_en": "grains of food"
+    },
+    {
+      "term": "prêter",
+      "meaning_en": "to lend"
+    },
+    {
+      "term": "souffle",
+      "meaning_en": "blows"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Que fait la cigale pendant l’été ?",
+      "options": [
+        "Elle rentre des grains.",
+        "Elle danse à la porte.",
+        "Elle chante.",
+        "Elle cherche une maison."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Que trouve-t-elle sous les feuilles quand il fait froid ?",
+      "options": [
+        "Quelques grains.",
+        "Une fourmi.",
+        "Un peu de pain.",
+        "Rien à manger."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Que promet la cigale ?",
+      "options": [
+        "De rendre les grains.",
+        "De revenir chaque soir pour chanter.",
+        "De fermer la porte.",
+        "De travailler dans la maison."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Que fait finalement la fourmi de ses grains ?",
+      "options": [
+        "Elle les met dehors.",
+        "Elle les garde.",
+        "Elle les donne aux voisins.",
+        "Elle les porte dans le jardin."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "À la place de la fourmi, que réponds-tu à ta voisine ?"
+}

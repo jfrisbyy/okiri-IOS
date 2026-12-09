@@ -1,0 +1,81 @@
+{
+  "id": "id:A1:bulan-dan-ular",
+  "language": "id",
+  "level": "A1",
+  "title": "Bulan memberi jawaban",
+  "source": {
+    "work": "Hala na godang, Toba legend in Nieuwe maan",
+    "author": "Traditional tale; recorded by C. M. Pleyte",
+    "edition": "Bataksche vertellingen, Amsterdam, 1894 · printed p. 76",
+    "year": 1894,
+    "url": "https://archive.org/details/batakschevertel00tuukgoog/page/n94/mode/1up",
+    "rights": "The digitization metadata says “NOT_IN_COPYRIGHT”. The digitized 1894 edition identifies compiler Cornelis Marinus Pleyte (1863–1917). Original Indonesian retelling of the indicated episode. US text evidence only.",
+    "rights_url": "https://archive.org/metadata/batakschevertel00tuukgoog"
+  },
+  "paragraphs": [
+    "Seorang laki-laki menjaga hewan di dekat hutan. Tiba-tiba hujan turun. Ia berlari ke bawah pohon yang besar. Di sana ada seekor ular. Di dekat badan ular ada beberapa telur. Laki-laki itu takut. Ia mengambil batu dan melemparkannya. Telur-telur itu pecah. Ular melihat telurnya. Sekarang ia marah dan mulai mengejar laki-laki itu.",
+    "Laki-laki itu lari sampai ke ujung dunia. Ia melihat bulan di atas dan minta tolong. Ular juga naik. Bulan mendengar mereka satu per satu. Laki-laki itu memang takut, tetapi telur itu sudah pecah. Ular masih ingin mengambil laki-laki itu.",
+    "“Aku punya jalan lain,” kata Bulan kepada Ular. “Ambil aku saja. Kamu boleh kembali setiap bulan.” Ular setuju. Laki-laki itu bisa pulang. Dalam cerita ini, setiap kali Ular datang, Bulan hilang dari langit. Orang melihat langit yang gelap, lalu menunggu cahaya bulan kembali."
+  ],
+  "glossary": [
+    {
+      "term": "ular",
+      "meaning_en": "snake"
+    },
+    {
+      "term": "telur",
+      "meaning_en": "egg"
+    },
+    {
+      "term": "pecah",
+      "meaning_en": "broken"
+    },
+    {
+      "term": "mengejar",
+      "meaning_en": "chase"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Mengapa laki-laki itu pergi ke bawah pohon?",
+      "options": [
+        "Ia mencari bulan.",
+        "Ia ingin mengambil telur.",
+        "Hewannya tidur di sana.",
+        "Hujan turun."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Apa yang terjadi saat ia melempar batu?",
+      "options": [
+        "Telur pecah.",
+        "Pohon jatuh.",
+        "Bulan hilang.",
+        "Ular pulang."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Siapa yang mendengarkan cerita laki-laki itu dan cerita Ular?",
+      "options": [
+        "Penjaga lain",
+        "Bulan",
+        "Seorang anak",
+        "Seekor burung"
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Dalam cerita, kapan bulan hilang?",
+      "options": [
+        "Ketika penjaga tidur",
+        "Ketika pohon tumbuh",
+        "Ketika ular datang kembali",
+        "Ketika telur baru muncul"
+      ],
+      "answer": 2
+    }
+  ],
+  "discussion": "Kalau dua teman datang membawa masalah, siapa yang kamu dengarkan lebih dulu?"
+}

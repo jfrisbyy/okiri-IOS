@@ -1,0 +1,81 @@
+{
+  "id": "fr:A1:deux-rats",
+  "language": "fr",
+  "level": "A1",
+  "title": "Deux places à table",
+  "source": {
+    "work": "Le Rat de ville et le Rat des champs",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_Rat_de_ville_et_le_Rat_des_champs",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rights_url": "https://www.gutenberg.org/ebooks/17941"
+  },
+  "paragraphs": [
+    "Un rat de la ville invite un rat de la campagne. « Ce soir, tu manges chez moi. Tu vas voir, il y a de bonnes choses ! » Dans la grande maison, personne ne reste à table. Les gens sont dans une autre pièce. Sur un beau tapis, les deux amis trouvent des restes du repas. Le rat de la campagne ouvre de grands yeux.",
+    "Les deux rats commencent à manger. Tout à coup, un bruit vient de la porte. Le rat de la ville court dans un trou. Son ami le suit. Ils attendent en silence. Derrière la porte, le bruit s’arrête enfin.",
+    "« Viens, dit le rat de la ville. Nous pouvons finir le repas. » Son ami secoue la tête. Chez lui, le dîner est simple. Mais il peut le manger du début à la fin sans courir se cacher. « Demain, viens manger chez moi ! »"
+  ],
+  "glossary": [
+    {
+      "term": "campagne",
+      "meaning_en": "countryside"
+    },
+    {
+      "term": "restes",
+      "meaning_en": "leftovers"
+    },
+    {
+      "term": "trou",
+      "meaning_en": "hole"
+    },
+    {
+      "term": "se cacher",
+      "meaning_en": "to hide"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Qui lance la première invitation ?",
+      "options": [
+        "Le rat de la campagne.",
+        "Le rat de la ville.",
+        "Un habitant de la maison.",
+        "Un autre invité."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Qu’est-ce qui interrompt le repas ?",
+      "options": [
+        "Une voix dans le trou.",
+        "Une assiette vide.",
+        "Un bruit à la porte.",
+        "Un tapis qui tombe."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Où vont les deux amis quand ils ont peur ?",
+      "options": [
+        "Dans une autre maison.",
+        "Sous une assiette.",
+        "À la campagne.",
+        "Dans un trou."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Qu’est-ce que le rat de la campagne préfère ?",
+      "options": [
+        "Un repas simple et calme.",
+        "Un repas dans une grande maison.",
+        "Un beau tapis de la ville.",
+        "Un dîner derrière la porte."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Quel endroit aimes-tu pour manger tranquillement ?"
+}

@@ -1,0 +1,85 @@
+{
+  "id": "fr:A1:collier",
+  "language": "fr",
+  "level": "A1",
+  "title": "La marque au cou",
+  "source": {
+    "work": "Le Loup et le Chien",
+    "author": "Jean de La Fontaine",
+    "edition": "Fables choisies, mises en vers, Livre I (Paris, 1668). Text witness: Project Gutenberg 17941, Fables de La Fontaine, Tome Premier.",
+    "year": 1668,
+    "url": "https://www.gutenberg.org/cache/epub/17941/pg17941-images.html#Le_Loup_et_le_Chien",
+    "rights": "Jean de La Fontaine died in 1695. Book I appeared with the first collection in 1668. The catalogue marks the electronic French text “Public domain in the USA.” Only the story is retold. No contemporary adaptation, image or audio is reproduced.",
+    "rights_url": "https://www.gutenberg.org/ebooks/17941"
+  },
+  "paragraphs": [
+    "Un loup marche dans la forêt. Il a faim. Sur le chemin, il voit un gros chien. Le chien a des pattes fortes. Ses poils brillent au soleil. « Où trouves-tu à manger ? » demande le loup. Le chien habite chez des gens. Ils lui donnent de la viande et du pain. Il garde leur maison. « Viens avec moi. Tu peux faire comme moi. »",
+    "Le loup pense déjà à son prochain repas. Les deux animaux avancent ensemble. Puis le loup voit une marque sur le cou du chien. À cet endroit, il n’y a presque plus de poils. « Qu’est-ce que tu as au cou ? »",
+    "Le chien explique que son maître l’attache parfois. Alors il ne peut pas aller où il veut. Le loup s’arrête. La viande et le pain lui font encore envie. Mais il tourne le dos à la maison et rentre seul dans la forêt."
+  ],
+  "glossary": [
+    {
+      "term": "loup",
+      "meaning_en": "wolf"
+    },
+    {
+      "term": "marque",
+      "meaning_en": "mark"
+    },
+    {
+      "term": "cou",
+      "meaning_en": "neck"
+    },
+    {
+      "term": "l’attache",
+      "meaning_en": "ties him up"
+    },
+    {
+      "term": "poils",
+      "meaning_en": "fur"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Quel travail fait le chien ?",
+      "options": [
+        "Il cherche du pain dans la forêt.",
+        "Il apporte de l’eau.",
+        "Il garde une maison.",
+        "Il conduit le loup chez lui chaque jour."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Que propose le chien au loup ?",
+      "options": [
+        "De courir seul dans la forêt.",
+        "De vendre de la viande.",
+        "De trouver un autre maître ensemble.",
+        "De venir vivre comme lui."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Qu’est-ce que le loup remarque sur le chien ?",
+      "options": [
+        "Une marque au cou.",
+        "Une blessure à la patte.",
+        "Un morceau de pain dans la bouche.",
+        "De la terre sur le dos."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "Pourquoi le loup fait-il demi-tour ?",
+      "options": [
+        "Il n’aime plus la viande.",
+        "Il veut pouvoir aller où il veut.",
+        "Il veut dormir près de la maison.",
+        "Il a peur des pattes du chien."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Qu’est-ce qui te plaît quand tu peux choisir ton chemin ?"
+}

@@ -13,7 +13,7 @@ window.OKIRI_HQ_CONFIG = Object.freeze({
   /** Label in the header, so a staging copy can never be mistaken for production. */
   ENVIRONMENT: "production",
 
-  /** Where the email sign-in link lands (must be listed under Auth → URL configuration → Redirect URLs). */
+  /** HQ's path on the site (used for in-page links; there is no email-link sign-in). */
   REDIRECT_PATH: "/hq/",
 
   /** Sign out after this many minutes without a click, key press, scroll or touch. */

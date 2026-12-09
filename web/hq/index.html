@@ -39,7 +39,6 @@
       <label>Email <input type="email" id="in-email" autocomplete="username" required></label>
       <label>Password <input type="password" id="in-password" autocomplete="current-password"></label>
       <button type="submit" class="btn btn-primary">Sign in</button>
-      <button type="button" class="btn" id="btn-magic">Email me a sign-in link</button>
       <p class="msg" id="signin-msg" role="status"></p>
     </form>
   </section>
@@ -59,6 +58,20 @@
       <p class="msg" id="mfa-msg" role="status"></p>
     </form>
     <button type="button" class="btn btn-quiet" id="btn-signout-mfa">Sign out</button>
+  </section>
+
+  <section class="screen auth" id="screen-pin" hidden>
+    <h1>One more step: pin your authenticator</h1>
+    <p>Your authenticator is set up, but HQ only trusts the one authenticator the owner pins in the database, so a
+      factor someone else might add to this account can never open HQ. In the Supabase SQL editor, check the factor
+      below is the one you just added (the only one, created a moment ago), then pin it:</p>
+    <pre class="code">select id, friendly_name, created_at from auth.mfa_factors
+ where user_id = (select user_id from public.hq_admins where note = 'owner')
+   and status = 'verified';
+
+update public.hq_admins set factor_id = '&lt;that id&gt;' where note = 'owner';</pre>
+    <p class="muted small">Then reload this page.</p>
+    <button type="button" class="btn" id="btn-signout-pin">Sign out</button>
   </section>
 
   <section class="screen auth" id="screen-denied" hidden>

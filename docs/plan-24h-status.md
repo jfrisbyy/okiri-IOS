@@ -4,11 +4,18 @@
 
 - 9 Dec: started. Base: `origin/main` a3355e0. Production was read with SELECT only.
 - 9 Dec: migration 0080, its pg-check, the `hq-logs` function and `web/hq/` built and tested. WIP pushed.
+- 9 Dec: independent security review. It found no path for a non-admin. Four hardening items were fixed:
+  - the factor is pinned and the live session is checked, so sign-out and revocation take effect at once;
+  - the session is kept per tab and the email-link sign-in was removed;
+  - job stats are masked;
+  - log-sample redaction was widened.
+
+  One item is left to the owner: a separate `hq.okiri.app` origin.
 - 9 Dec: **handover ready** (below).
 
 ## Handover: Okiri HQ v1
 
-**What:** an owner-only dashboard at `okiri.app/hq/`. It needs Supabase Auth, an `hq_admins` row and TOTP MFA (aal2). It shows:
+**What:** an owner-only dashboard at `okiri.app/hq/`. It needs Supabase Auth, an `hq_admins` row with a pinned TOTP factor, and a live aal2 session raised by that factor. It shows:
 - users and activity;
 - usage;
 - LLM, TTS, Supadata and YouTube spend against the caps;
@@ -23,11 +30,11 @@ There is exactly one write path: `hq_set_config`. It is owner-only, typed, needs
 
 | Check | Result |
 |---|---|
-| `bash backend/tools/pg-check/run_hq_check.sh` | OK (chain 0002→0080, re-apply, coverage clean, about 60 assertions) |
+| `bash backend/tools/pg-check/run_hq_check.sh` | OK (chain 0002→0080, re-apply, coverage clean, 84 assertions) |
 | Node shim, all backend tests | 663 passed, 0 failed (652 existing + 11 new) |
 | `deno check` (2.5.6) on the new TS files | clean |
 | `node web/test.mjs` | 9/9 |
-| `node web/hq/test/smoke.mjs` (headless Chromium, fake Supabase) | 10/10 |
+| `node web/hq/test/smoke.mjs` (headless Chromium, fake Supabase) | 11/11 |
 | RPC query fragments, read-only, on production | run; numbers match the audit |
 
 The iOS harness was not run: no Swift changed.
@@ -51,18 +58,20 @@ The iOS harness was not run: no Swift changed.
 - Nothing else is needed. The page is static and ships with the okiri.app Cloudflare Pages build.
 
 **For the owner (after deploy):**
-1. In the SQL editor, run:
-   ```sql
-   insert into public.hq_admins (user_id, note) select id, 'owner' from auth.users where email = '<your email>';
-   ```
-2. In Auth, add the redirect URL `https://okiri.app/hq/` and check that TOTP MFA is enabled.
-3. Optional: set the Edge Function secret `HQ_MANAGEMENT_TOKEN` (a Supabase personal access token) to turn on the Function errors panel.
-4. Sign in at `/hq/`. The first sign-in enrols the authenticator.
+Full steps are in `docs/okiri-hq.md` under "To go live".
+1. Create a dedicated HQ email + password user and check that TOTP MFA is on.
+2. Add its `hq_admins` row with one SQL line.
+3. Sign in at `/hq/` and enrol the authenticator.
+4. Pin that factor with one SQL line, then reload.
+5. Optional: set the Edge Function secret `HQ_MANAGEMENT_TOKEN` (a Supabase personal access token) to turn on the Function errors panel.
 
 Store mode stays **off** until the owner flips it in HQ (plan Revision 1).
 
 **Known limits and next steps:**
 - The `hq-logs` Management API log SQL (`function_edge_logs` / `function_logs` field paths) follows Supabase's documented schema, but it could not be run here. If the panel shows "management api 400" after deploy, adjust `countsSql` / `samplesSql` in `_shared/hq_logs.ts`. Nothing else depends on it.
+- **Recommended (owner, small):** serve HQ from its own origin, `hq.okiri.app`, as a second Cloudflare Pages project pointing at `web/hq`.
+  - Then change `HQ_LOGS_CONFIG.allowedOrigin` to match.
+  - Per-tab `sessionStorage` already keeps other tabs from reading the HQ session. A separate origin also isolates HQ from any script on the main site's pages in the same tab.
 - Budgets and prices in `web/hq/config.js` mirror code constants in `config.ts` and `costs-and-pricing.md`. Keep them in step until the caps become remote config.
 - Not in v1 (launch-handoff §11):
   - revenue from App Store Connect;

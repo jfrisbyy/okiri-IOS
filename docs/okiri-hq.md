@@ -17,7 +17,10 @@ On live data, the Health tab today immediately shows the audit's open problems. 
 
 ## How it is protected
 
-- **Who gets in:** HQ requires a user with a non-revoked row in `public.hq_admins` **and** a session that passed TOTP MFA (JWT `aal = 'aal2'`). Anonymous Supabase users are refused even if they have a row.
+- **Who gets in:** HQ requires a user with a non-revoked row in `public.hq_admins` that has a **pinned TOTP factor**, **and** a request whose session still exists in `auth.sessions`, is `aal2`, and was raised to aal2 by that pinned factor. Anonymous Supabase users are refused even if they have a row.
+  - A factor someone else adds to the account (for example from a stolen app session before the owner enrolled) never counts.
+  - Sign-out, factor removal and revocation end access on the next request, not when the 1-hour access token expires.
+  - The page keeps its session in per-tab `sessionStorage`, so another okiri.app page cannot read the HQ refresh token. There is no email-link sign-in, only password plus TOTP.
   - The rule lives in one place: `hq_is_admin()` in migration 0080.
   - Every RPC and the `hq-logs` function ask it. The `hq-logs` function asks it as the caller, never with the service role.
 - **Who can add an admin:** rows are added only in the SQL editor. `hq_admins` and `hq_audit_log` have RLS on and no grants to `anon` or `authenticated`.
@@ -43,12 +46,12 @@ On live data, the Health tab today immediately shows the audit's open problems. 
 | Path | What |
 |---|---|
 | `backend/migrations/0080_okiri_hq.sql` | Tables, `hq_is_admin`, `hq_whoami`, the read RPCs and `hq_set_config`. Additive and idempotent. |
-| `backend/tools/pg-check/run_hq_check.sh`, `hq_check.sql`, `hq_stubs.sql` | The whole migration chain plus 0080 applied twice on Postgres 17. About 60 assertions cover the admin rule, privileges, every RPC's shape, the write rules and the audit trail. |
+| `backend/tools/pg-check/run_hq_check.sh`, `hq_check.sql`, `hq_stubs.sql` | The whole migration chain plus 0080 applied twice on Postgres 17. 84 assertions cover the admin rule, privileges, every RPC's shape, the write rules and the audit trail. |
 | `backend/supabase/functions/hq-logs/`, `_shared/hq_logs.ts`, `_shared/hq_logs_store.ts` | Edge Function errors from the Management API log store. |
 | `_shared/config.ts` (`HQ_LOGS_CONFIG`) | Its constants. |
-| `backend/supabase/functions/tests/hq_logs_test.ts` | 11 unit tests. |
+| `backend/supabase/functions/tests/hq_logs_test.ts` | 11 unit tests (redaction covers emails, JWTs, bearer tokens, provider and Supabase keys, secret query parameters, IPs and uuids). |
 | `web/hq/` | The page: `index.html`, `hq.js`, `hq.css`, `config.js` (URL, publishable key, cost constants with sources), `vendor/`. |
-| `web/hq/test/smoke.mjs`, `fixtures.json` | A headless Chromium walk-through against a fake Supabase, 10 checks. |
+| `web/hq/test/smoke.mjs`, `fixtures.json` | A headless Chromium walk-through against a fake Supabase, 11 checks. |
 | `web/build.mjs`, `web/test.mjs` | Copy `web/hq` to `dist/hq`; the `/hq/*` header block; `robots.txt` disallow. 3 new build tests. |
 
 ## To go live (in order)
@@ -61,24 +64,28 @@ On live data, the Health tab today immediately shows the audit's open problems. 
    Every function authorises in code. The publishable key is not a JWT the gateway accepts.
 2. **Session 4** applies `0080_okiri_hq.sql` and deploys `hq-logs`.
 3. **Owner:**
-   1. In the SQL editor, add your admin row:
+   1. Create a dedicated email + password user for HQ (Auth → Users → Add user). Don't use your app account.
+   2. Check that TOTP MFA is enabled in Auth.
+   3. In the SQL editor, list it:
       ```sql
-      insert into public.hq_admins (user_id, note) select id, 'owner' from auth.users where email = '<your email>';
+      insert into public.hq_admins (user_id, note) select id, 'owner' from auth.users where email = '<hq email>';
       ```
-      Production has one auth user today.
-   2. Under Auth → URL configuration → Redirect URLs, add `https://okiri.app/hq/` (for the email link).
-   3. Check that TOTP MFA is enabled.
-   4. Optional, to get the Function errors panel: create a Supabase personal access token and set it as the Edge Function secret `HQ_MANAGEMENT_TOKEN`. Without it the panel says "Not connected" and nothing else is affected.
-4. **The okiri.app deploy** (Cloudflare Pages, `node web/build.mjs`) publishes `/hq/` with the site. The first sign-in enrols the authenticator.
+   4. Sign in at `/hq/` straight away and enrol your authenticator. HQ then shows the pin step.
+   5. In the SQL editor, check there is exactly one verified factor, created a moment ago, and pin it (HQ shows the same SQL). Then reload HQ:
+      ```sql
+      update public.hq_admins set factor_id = '<that id>' where note = 'owner';
+      ```
+   6. Optional, to get the Function errors panel: create a Supabase personal access token and set it as the Edge Function secret `HQ_MANAGEMENT_TOKEN`. Without it the panel says "Not connected" and nothing else is affected.
+4. **The okiri.app deploy** (Cloudflare Pages, `node web/build.mjs`) publishes `/hq/` with the site.
 
 ## Checks run (9 Dec)
 
-- `bash backend/tools/pg-check/run_hq_check.sh`: **pg-check: 0080 Okiri HQ OK** (full chain 0002 → 0080, re-apply, coverage clean).
+- `bash backend/tools/pg-check/run_hq_check.sh`: **pg-check: 0080 Okiri HQ OK** (full chain 0002 → 0080, re-apply, coverage clean, 84 assertions, including the pinned factor, the live session, a session raised by another factor, `not_after`, and masked stats).
 - The main query fragments (accounts, active users, cron and ingest aggregation, lessons, lexicon, captions, counters) were run read-only against production: they run, and the live numbers match the audit.
 - `node backend/tools/node-test-shim/run.mjs backend/supabase/functions/tests`: **663 passed, 0 failed**. That is the 652 already on main plus 11 new.
 - `deno check` (2.5.6) on the 4 new TypeScript files: clean.
 - `node web/test.mjs`: 9/9.
-- `node web/hq/test/smoke.mjs`: 10/10.
+- `node web/hq/test/smoke.mjs`: 11/11.
 
 ## After v1 (from §11, not built yet)
 

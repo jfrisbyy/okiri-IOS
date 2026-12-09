@@ -21,7 +21,10 @@
   const DAY_CHOICES = [7, 14, 30, 90];
 
   const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce", storageKey: "okiri-hq-auth" },
+    // sessionStorage, not localStorage: the session lives only in this tab, so a script on another okiri.app page
+    // (another tab) cannot read the HQ refresh token. Closing the tab ends the session on this device.
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce",
+            storageKey: "okiri-hq-auth", storage: window.sessionStorage },
   });
 
   const state = {
@@ -137,7 +140,7 @@
   // ── Screens ────────────────────────────────────────────────────────────────────────────────────────────────
   function showScreen(name) {
     state.screen = name;
-    for (const id of ["loading", "signin", "mfa", "denied", "app"]) $(`screen-${id}`).hidden = id !== name;
+    for (const id of ["loading", "signin", "mfa", "pin", "denied", "app"]) $(`screen-${id}`).hidden = id !== name;
     $("top-actions").hidden = name !== "app";
   }
   function setMsg(id, text, kind) {
@@ -180,6 +183,7 @@
     if (!who || !who.signed_in) return showSignIn();
     if (!who.listed) { wipeData(); return showScreen("denied"); }
     if (who.aal !== "aal2") return startMfa();
+    if (!who.factor_pinned) { wipeData(); return showScreen("pin"); }
     if (!who.admin) { wipeData(); return showScreen("denied"); }
     enterApp(session);
   }
@@ -197,7 +201,7 @@
     const email = $("in-email").value.trim();
     const password = $("in-password").value;
     if (!email) return setMsg("signin-msg", "Enter your email.", "error");
-    if (!password) return setMsg("signin-msg", "Enter your password, or use the email link.", "error");
+    if (!password) return setMsg("signin-msg", "Enter your password.", "error");
     setMsg("signin-msg", "Signing in…");
     const { error } = await sb.auth.signInWithPassword({ email, password });
     $("in-password").value = "";
@@ -206,18 +210,6 @@
     route();
   });
 
-  $("btn-magic").addEventListener("click", async () => {
-    const email = $("in-email").value.trim();
-    if (!email) return setMsg("signin-msg", "Enter your email first.", "error");
-    setMsg("signin-msg", "Sending…");
-    const { error } = await sb.auth.signInWithOtp({
-      email,
-      options: { shouldCreateUser: false, emailRedirectTo: location.origin + CFG.REDIRECT_PATH },
-    });
-    // The same answer whether or not the address has an account (an unknown address is refused, never created).
-    if (error && error.status === 429) return setMsg("signin-msg", "Too many requests. Wait a minute and try again.", "error");
-    setMsg("signin-msg", "If this address has an HQ account, a sign-in link is on its way. Open it in this browser.", "ok");
-  });
 
   // ── MFA ────────────────────────────────────────────────────────────────────────────────────────────────────
   async function startMfa() {
@@ -261,7 +253,7 @@
     route();
   });
 
-  for (const id of ["btn-signout", "btn-signout-mfa", "btn-signout-denied"]) $(id).addEventListener("click", () => signOut());
+  for (const id of ["btn-signout", "btn-signout-mfa", "btn-signout-pin", "btn-signout-denied"]) $(id).addEventListener("click", () => signOut());
 
   // ── Idle sign-out ──────────────────────────────────────────────────────────────────────────────────────────
   let lastActivity = Date.now();
@@ -916,18 +908,11 @@
   });
 
   (async () => {
-    // Errors from an email link arrive in the URL (expired or already used).
-    const params = new URLSearchParams(location.search);
-    const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
-    const linkError = params.get("error_description") || hashParams.get("error_description");
     const stale = storedActivity();
-    const { data } = await sb.auth.getSession(); // also completes an email-link (PKCE) sign-in
-    const freshLink = params.has("code") || hashParams.has("access_token");
-    if (freshLink || linkError) history.replaceState(null, "", CFG.REDIRECT_PATH);
-    if (data && data.session && !freshLink && stale && Date.now() - stale > IDLE_MS) {
+    const { data } = await sb.auth.getSession();
+    if (data && data.session && stale && Date.now() - stale > IDLE_MS) {
       return signOut(`Signed out after ${CFG.IDLE_SIGN_OUT_MINUTES} minutes without activity.`);
     }
-    if (linkError && !(data && data.session)) return showSignIn(`The sign-in link didn't work: ${linkError}`, "error");
     markActivity(true);
     route();
   })();

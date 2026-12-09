@@ -27,13 +27,15 @@ exception when others then
 end $$;
 
 -- Acts as a Supabase caller: the JWT claims PostgREST would set.
-create or replace function pg_temp.as_user(p_sub text, p_aal text, p_anon boolean default false) returns void
+-- The session id defaults to the user's main session (the sub with 1 in front instead of 0).
+create or replace function pg_temp.as_user(p_sub text, p_aal text, p_anon boolean default false, p_session text default null)
+returns void
 language plpgsql as $$
 begin
   perform set_config('request.jwt.claim.sub', coalesce(p_sub, ''), false);
   perform set_config('request.jwt.claims',
     case when p_sub is null then '' else jsonb_build_object('sub', p_sub, 'aal', p_aal, 'is_anonymous', p_anon,
-                                                            'role', 'authenticated')::text end, false);
+      'role', 'authenticated', 'session_id', coalesce(p_session, '1' || substr(p_sub, 2)))::text end, false);
 end $$;
 
 -- Synthetic accounts: an owner (admin), a revoked admin, a learner, an anonymous user.
@@ -42,10 +44,27 @@ insert into auth.users (id, email, created_at, last_sign_in_at, is_anonymous) va
   ('00000000-0000-0000-0000-00000000000b', 'former@example.test', now() - interval '3 days', null, false),
   ('00000000-0000-0000-0000-00000000000c', 'learner@example.test', now() - interval '2 hours', now(), false),
   ('00000000-0000-0000-0000-00000000000d', null, now(), now(), true);
-insert into public.hq_admins (user_id, note) values ('00000000-0000-0000-0000-00000000000a', 'owner');
-insert into public.hq_admins (user_id, note, revoked_at) values ('00000000-0000-0000-0000-00000000000b', 'former', now());
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000000e', 'pending@example.test');
+-- Factors: f1 is the owner's pinned authenticator; f2 another factor on the same account (say an attacker's).
+insert into public.hq_admins (user_id, note, factor_id) values
+  ('00000000-0000-0000-0000-00000000000a', 'owner', 'f0000000-0000-0000-0000-000000000001');
+insert into public.hq_admins (user_id, note, factor_id, revoked_at) values
+  ('00000000-0000-0000-0000-00000000000b', 'former', 'f0000000-0000-0000-0000-00000000000b', now());
 -- The anonymous account is listed too, to prove an anonymous session is refused even with a row.
-insert into public.hq_admins (user_id, note) values ('00000000-0000-0000-0000-00000000000d', 'anon test');
+insert into public.hq_admins (user_id, note, factor_id) values
+  ('00000000-0000-0000-0000-00000000000d', 'anon test', 'f0000000-0000-0000-0000-00000000000d');
+-- Listed but no factor pinned yet ("pending").
+insert into public.hq_admins (user_id, note) values ('00000000-0000-0000-0000-00000000000e', 'pending');
+-- Sessions (main session id = the user id with a leading 1).
+insert into auth.sessions (id, user_id, factor_id, aal, not_after) values
+  ('10000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000a', 'f0000000-0000-0000-0000-000000000001', 'aal2', null),
+  ('20000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000a', 'f0000000-0000-0000-0000-000000000002', 'aal2', null),
+  ('30000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000a', 'f0000000-0000-0000-0000-000000000001', 'aal2', now() - interval '1 minute'),
+  ('40000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000a', null, 'aal1', null),
+  ('10000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-00000000000b', 'f0000000-0000-0000-0000-00000000000b', 'aal2', null),
+  ('10000000-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-00000000000c', 'f0000000-0000-0000-0000-00000000000c', 'aal2', null),
+  ('10000000-0000-0000-0000-00000000000d', '00000000-0000-0000-0000-00000000000d', 'f0000000-0000-0000-0000-00000000000d', 'aal2', null),
+  ('10000000-0000-0000-0000-00000000000e', '00000000-0000-0000-0000-00000000000e', 'f0000000-0000-0000-0000-00000000000e', 'aal2', null);
 
 -- Some activity.
 insert into public.events (user_id, install_id, session_id, event_name, client_ts, received_at)
@@ -61,7 +80,8 @@ insert into public.ingest_runs (job, started_at, finished_at, status, stats) val
   ('news_ingest', now() - interval '2 hours', null, null, '{}'),
   ('news_ingest', now() - interval '1 hour', now() - interval '59 minutes', 'ok', '{"n":1}'),
   ('enrich', now() - interval '10 minutes', now() - interval '9 minutes', 'partial', '{}'),
-  ('pack_pregen', now() - interval '3 hours', now() - interval '3 hours', 'error', '{"failed":24}');
+  ('pack_pregen', now() - interval '3 hours', now() - interval '3 hours', 'error',
+   jsonb_build_object('failed', 24, 'error', 'openrouter 402 for someone@example.test at https://api.example.test/v1?key=abc&x=1 key sk-or-v1-0123456789abcdef0123 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl'));
 insert into cron.job (jobname, schedule, command) values ('hq-check-job', '7 * * * *', 'select 1');
 insert into cron.job_run_details (jobid, status, start_time)
 select jobid, 'succeeded', now() - interval '1 hour' from cron.job where jobname = 'hq-check-job';
@@ -104,8 +124,24 @@ select pg_temp.expect_error('learner: write refused',
   $q$select public.hq_set_config('store_mode', 'true'::jsonb, 'test')$q$, '42501');
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000d', 'aal2', true);
 select pg_temp.expect('anonymous session with a row: not admin', public.hq_is_admin(), false);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000e', 'aal2');
+select pg_temp.expect('pending admin (no pinned factor): not admin', public.hq_is_admin(), false);
+select pg_temp.expect('pending admin: whoami listed', (public.hq_whoami() ->> 'listed')::boolean, true);
+select pg_temp.expect('pending admin: whoami factor not pinned', (public.hq_whoami() ->> 'factor_pinned')::boolean, false);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2', false, '20000000-0000-0000-0000-00000000000a');
+select pg_temp.expect('owner session raised by another factor: not admin', public.hq_is_admin(), false);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2', false, '30000000-0000-0000-0000-00000000000a');
+select pg_temp.expect('owner session past not_after: not admin', public.hq_is_admin(), false);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2', false, '40000000-0000-0000-0000-00000000000a');
+select pg_temp.expect('aal2 JWT on a session that is aal1 in auth.sessions: not admin', public.hq_is_admin(), false);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2', false, '10000000-0000-0000-0000-00000000000c');
+select pg_temp.expect('owner JWT naming another user''s session: not admin', public.hq_is_admin(), false);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2', false, 'not-a-uuid');
+select pg_temp.expect('malformed session id: not admin (no error)', public.hq_is_admin(), false);
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2', false, '90000000-0000-0000-0000-00000000000a');
+select pg_temp.expect('signed-out (deleted) session: not admin', public.hq_is_admin(), false);
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2');
-select pg_temp.expect('owner at aal2: admin', public.hq_is_admin(), true);
+select pg_temp.expect('owner at aal2 on the pinned factor''s live session: admin', public.hq_is_admin(), true);
 select pg_temp.expect('owner at aal2: whoami admin', (public.hq_whoami() ->> 'admin')::boolean, true);
 select pg_temp.expect_error('owner cannot read hq_admins directly', 'select count(*) from public.hq_admins', '42501');
 select pg_temp.expect_error('owner cannot insert audit rows directly',
@@ -118,7 +154,7 @@ reset role;
 -- ── Reads (as the owner at aal2) ────────────────────────────────────────────────────────────────────────────
 set role authenticated;
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'aal2');
-select pg_temp.expect('overview: 4 accounts', (public.hq_overview() -> 'accounts' ->> 'total')::int, 4);
+select pg_temp.expect('overview: 5 accounts', (public.hq_overview() -> 'accounts' ->> 'total')::int, 5);
 select pg_temp.expect('overview: 1 anonymous', (public.hq_overview() -> 'accounts' ->> 'anonymous')::int, 1);
 select pg_temp.expect('overview: dau counts installs and users', (public.hq_overview() -> 'active' ->> 'dau')::int, 6);
 select pg_temp.expect('overview: first opens', (public.hq_overview() -> 'first_opens' ->> 'd1')::int, 1);
@@ -138,6 +174,12 @@ select pg_temp.expect('jobs: pack_pregen failure counted',
   (select (j ->> 'failed')::int from jsonb_array_elements(public.hq_jobs(24, 30) -> 'ingest_jobs') j where j ->> 'job' = 'pack_pregen'), 1);
 select pg_temp.expect('jobs: enrich partial counted',
   (select (j ->> 'partial')::int from jsonb_array_elements(public.hq_jobs(24, 30) -> 'ingest_jobs') j where j ->> 'job' = 'enrich'), 1);
+select pg_temp.expect('jobs: stats made safe',
+  (select r -> 'stats' ->> 'error' from jsonb_array_elements(public.hq_jobs(24, 30) -> 'recent_runs') r where r ->> 'job' = 'pack_pregen'),
+  'openrouter 402 for [email] at https://api.example.test/v1?[query] key [key] [jwt]');
+select pg_temp.expect('jobs: long strings cut', length(public.hq_safe_stats(to_jsonb(repeat('x', 500))) #>> '{}'), 160);
+select pg_temp.expect('jobs: numbers kept', public.hq_safe_stats('{"n": 3, "ok": true, "a": [1, "b"]}'::jsonb),
+  '{"n": 3, "ok": true, "a": [1, "b"]}'::jsonb);
 select pg_temp.expect('jobs: recent non-ok runs listed', jsonb_array_length(public.hq_jobs(24, 30) -> 'recent_runs'), 3);
 select pg_temp.expect('jobs: cron read',
   (select (c ->> 'succeeded')::int from jsonb_array_elements(public.hq_jobs(24, 30) -> 'cron') c where c ->> 'jobname' = 'hq-check-job'), 1);

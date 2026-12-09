@@ -74,7 +74,7 @@ function session(aal) {
   };
 }
 const fake = {
-  aal: "aal1", listed: true, factors: [], logsConnected: true, failJobs: false, staleWrite: false, lostAdmin: false,
+  aal: "aal1", listed: true, pinned: true, factors: [], logsConnected: true, failJobs: false, staleWrite: false, lostAdmin: false,
   writes: [], rpcCalls: [],
   user() {
     return { id: "00000000-0000-4000-8000-000000000001", aud: "authenticated", role: "authenticated", email: "owner@example.com",
@@ -120,8 +120,8 @@ async function supabaseRoute(route) {
   if ((m = p.match(/^\/rest\/v1\/rpc\/(hq_[a-z_]+)$/))) {
     const fn = m[1];
     fake.rpcCalls.push({ fn, body });
-    const admin = fake.aal === "aal2" && fake.listed && !fake.lostAdmin;
-    if (fn === "hq_whoami") return reply(route, 200, { signed_in: true, aal: fake.lostAdmin ? "aal1" : fake.aal, listed: fake.listed, admin });
+    const admin = fake.aal === "aal2" && fake.listed && fake.pinned && !fake.lostAdmin;
+    if (fn === "hq_whoami") return reply(route, 200, { signed_in: true, aal: fake.lostAdmin ? "aal1" : fake.aal, listed: fake.listed, factor_pinned: fake.listed && fake.pinned, admin });
     if (!admin) return reply(route, 403, pgError("42501", "hq: not authorised"));
     if (fn === "hq_jobs" && fake.failJobs) { fake.lostAdmin = true; return reply(route, 403, pgError("42501", "hq: not authorised")); }
     if (fn === "hq_set_config") {
@@ -168,7 +168,8 @@ try {
   const resp = await page.goto(`${ORIGIN}/hq/`);
   assert(resp.headers()["content-security-policy"]?.includes("connect-src https://ubclvjqvddglcsvgxlaz.supabase.co"), "CSP header served");
   await page.waitForSelector("#screen-signin:not([hidden])");
-  assert(await page.isVisible("#in-email") && await page.isVisible("#in-password") && await page.isVisible("#btn-magic"), "sign-in form fields");
+  assert(await page.isVisible("#in-email") && await page.isVisible("#in-password"), "sign-in form fields");
+  assert(!(await page.$("#btn-magic")), "no email-link sign-in (its PKCE verifier cannot live in a per-tab store)");
   assert(!(await page.content()).match(/sign ?up/i), "no sign-up offered");
   await page.screenshot({ path: path.join(SHOTS, "01-signin.png") });
   assert(problems.length === 0, problems.join("\n"));
@@ -273,7 +274,7 @@ try {
   // 8. Sign out.
   await page.click("#btn-signout-mfa");
   await page.waitForSelector("#screen-signin:not([hidden])");
-  assert(await page.evaluate(() => !Object.keys(localStorage).some((k) => k.startsWith("okiri-hq-auth") && localStorage.getItem(k))), "session removed");
+  assert(await page.evaluate(() => ![localStorage, sessionStorage].some((st) => Object.keys(st).some((k) => k.startsWith("okiri-hq-auth") && st.getItem(k)))), "session removed");
   pass("sign out clears the session");
 
   // 9. Phone width.
@@ -313,6 +314,32 @@ try {
   assert((await op.textContent("#screen-denied")).includes("This account is not an HQ admin"), "denied text");
   await other.close();
   pass("an account without an hq_admins row sees only 'not an HQ admin' and a sign-out button");
+
+  // 11. A listed account whose authenticator is not pinned yet gets the pin instructions, never data; once pinned, a
+  //     reload in the same tab (the session is in sessionStorage) opens the dashboard. Nothing in localStorage.
+  fake.aal = "aal1"; fake.listed = true; fake.pinned = false;
+  fake.factors = [{ id: "f-totp-1", factor_type: "totp", friendly_name: "Okiri HQ", status: "verified", created_at: new Date().toISOString(), updated_at: new Date().toISOString() }];
+  const pinCtx = await browser.newContext();
+  await pinCtx.route(`${SUPABASE}/**`, supabaseRoute);
+  const pin = await pinCtx.newPage();
+  await pin.goto(`${ORIGIN}/hq/`);
+  await pin.fill("#in-email", "owner@example.com");
+  await pin.fill("#in-password", "pw");
+  await pin.click("#form-signin button[type=submit]");
+  await pin.waitForSelector("#mfa-challenge-text:not([hidden])");
+  await pin.fill("#in-code", "123456");
+  await pin.click("#form-mfa button[type=submit]");
+  await pin.waitForSelector("#screen-pin:not([hidden])");
+  assert((await pin.textContent("#screen-pin")).includes("update public.hq_admins set factor_id"), "pin SQL shown");
+  assert(await pin.isHidden("#screen-app"), "no dashboard before the factor is pinned");
+  assert(await pin.evaluate(() => Object.keys(sessionStorage).some((k) => k.startsWith("okiri-hq-auth"))), "session in sessionStorage");
+  assert(await pin.evaluate(() => !Object.keys(localStorage).some((k) => k.startsWith("okiri-hq-auth"))), "no session in localStorage");
+  await pin.screenshot({ path: path.join(SHOTS, "11-pin.png") });
+  fake.pinned = true;
+  await pin.reload();
+  await pin.waitForSelector("#panel-overview .tiles");
+  await pinCtx.close();
+  pass("unpinned authenticator: pin instructions only; after pinning, a reload in the same tab opens HQ; session per tab");
 
   assert(problems.length === 0, problems.join("\n"));
   await context.close();

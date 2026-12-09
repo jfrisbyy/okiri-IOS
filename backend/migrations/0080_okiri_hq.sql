@@ -4,18 +4,29 @@
 --
 -- Additive and idempotent (re-applies cleanly; no existing table, row, policy or grant is changed).
 --
---   • hq_admins: who may open HQ. One row per owner account, added by hand in the SQL editor (never from the app):
---       insert into public.hq_admins (user_id, note)
---       select id, 'owner' from auth.users where email = '<owner email>';
---     revoked_at set = no longer an admin (rows are never deleted, so the audit trail keeps its actors).
+--   • hq_admins: who may open HQ. One row per owner account, added by hand in the SQL editor (never from the app),
+--     in two steps so nobody else's authenticator can ever count:
+--       1. insert into public.hq_admins (user_id, note)
+--          select id, 'owner' from auth.users where email = '<owner email>';
+--          (the row is "pending": HQ only offers TOTP enrolment, never data)
+--       2. after enrolling the authenticator at /hq/, pin THAT factor (check it is the only one, created just now):
+--          select id, friendly_name, created_at from auth.mfa_factors
+--           where user_id = (select user_id from public.hq_admins where note = 'owner') and status = 'verified';
+--          update public.hq_admins set factor_id = '<that id>' where note = 'owner';
+--     revoked_at set = no longer an admin, effective on the next request (rows are never deleted, so the audit trail
+--     keeps its actors).
 --   • hq_audit_log: every HQ write, in the same transaction as the write (who, when, MFA level, old and new value,
 --     reason). Append-only: nobody but the service role can touch it, and the service role only reads it.
---   • hq_is_admin(): true only for an hq_admins user whose session passed MFA (JWT aal = 'aal2').
+--   • hq_is_admin(): true only for an hq_admins user whose CURRENT session (auth.sessions, still alive) passed MFA
+--     (aal2) with the PINNED factor. Signing out, removing the factor or revoking the row ends access at once, not
+--     when the access token expires.
 --   • Read RPCs (hq_overview, hq_usage, hq_spend, hq_content, hq_jobs, hq_config): SECURITY DEFINER, callable by
 --     `authenticated` only, each refusing anyone hq_is_admin() rejects. They return aggregates only: counts, sums
 --     and job rows. No email, no learner text, no user ids leave the database through them.
 --   • The one write path, hq_set_config(key, value, reason, expected_updated_at): an existing remote_config key
 --     only, the value's type must match the key (store_mode a boolean, …), optimistic concurrency, audited.
+--   • hq_safe_stats(jsonb): job stats with strings cut to 160 characters and secrets, emails and URL query
+--     strings masked (ingest_runs.stats can carry raw provider error text).
 --
 -- No learner or install data is stored (hq_admins holds the owner's own user id), so account deletion is unchanged;
 -- an admin's own deletion cascades their hq_admins row, and their audit rows keep the uuid (actor_id has no FK).
@@ -23,10 +34,12 @@
 -- ── Tables ────────────────────────────────────────────────────────────────────────────────────────────────────
 create table if not exists public.hq_admins (
   user_id    uuid primary key references auth.users (id) on delete cascade,
+  factor_id  uuid,
   note       text check (note is null or length(note) <= 200),
   added_at   timestamptz not null default now(),
   revoked_at timestamptz
 );
+alter table public.hq_admins add column if not exists factor_id uuid;
 alter table public.hq_admins enable row level security;
 revoke all on public.hq_admins from anon, authenticated;
 grant select, insert, update on public.hq_admins to service_role;
@@ -56,10 +69,24 @@ language plpgsql stable security definer
 set search_path = public, pg_temp
 as $$
 begin
-  return auth.uid() is not null
-     and coalesce(auth.jwt() ->> 'aal', '') = 'aal2'
-     and coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) = false
-     and exists (select 1 from public.hq_admins a where a.user_id = auth.uid() and a.revoked_at is null);
+  if auth.uid() is null
+     or coalesce(auth.jwt() ->> 'aal', '') <> 'aal2'
+     or coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false)
+     or coalesce(auth.jwt() ->> 'session_id', '') !~ '^[0-9a-fA-F-]{36}$' then
+    return false;
+  end if;
+  -- The session must still exist (not signed out), be aal2, and have been raised to aal2 by the pinned factor.
+  return exists (
+    select 1
+      from public.hq_admins a
+      join auth.sessions s on s.user_id = a.user_id
+     where a.user_id = auth.uid()
+       and a.revoked_at is null
+       and a.factor_id is not null
+       and s.id = (auth.jwt() ->> 'session_id')::uuid
+       and s.aal::text = 'aal2'
+       and s.factor_id = a.factor_id
+       and (s.not_after is null or s.not_after > now()));
 end $$;
 
 create or replace function public.hq_require_admin()
@@ -85,6 +112,8 @@ begin
     'signed_in', auth.uid() is not null,
     'aal', auth.jwt() ->> 'aal',
     'listed', exists (select 1 from public.hq_admins a where a.user_id = auth.uid() and a.revoked_at is null),
+    'factor_pinned', exists (select 1 from public.hq_admins a
+                              where a.user_id = auth.uid() and a.revoked_at is null and a.factor_id is not null),
     'admin', public.hq_is_admin());
 end $$;
 
@@ -260,6 +289,45 @@ begin
   return r;
 end $$;
 
+-- ── Job stats made safe to show ───────────────────────────────────────────────────────────────────────────────
+-- Numbers, booleans and nulls pass; strings are masked (emails, JWTs, bearer tokens, provider keys, URL query
+-- strings) and cut to 160 characters; nested objects and arrays are walked (depth 4, then dropped).
+create or replace function public.hq_safe_stats(p jsonb, p_depth integer default 0)
+returns jsonb
+language plpgsql immutable
+set search_path = public, pg_temp
+as $$
+declare
+  t text := jsonb_typeof(p);
+  s text;
+  r jsonb;
+begin
+  if p is null or t in ('number', 'boolean', 'null') then
+    return p;
+  end if;
+  if p_depth >= 4 then
+    return to_jsonb('…'::text);
+  end if;
+  if t = 'string' then
+    s := p #>> '{}';
+    s := regexp_replace(s, '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[email]', 'g');
+    s := regexp_replace(s, 'eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+', '[jwt]', 'g');
+    s := regexp_replace(s, '(?i)bearer\s+[A-Za-z0-9._~+/=-]+', 'Bearer [token]', 'g');
+    s := regexp_replace(s, '\m(sk|pk|rk|sb|sbp|xi|AIza)[_-]?[A-Za-z0-9_-]{16,}', '[key]', 'g');
+    s := regexp_replace(s, '\?[A-Za-z0-9_.-]+=[^\s"'']*', '?[query]', 'g');
+    if length(s) > 160 then s := left(s, 159) || '…'; end if;
+    return to_jsonb(s);
+  end if;
+  if t = 'array' then
+    select coalesce(jsonb_agg(public.hq_safe_stats(e, p_depth + 1)), '[]'::jsonb) into r
+      from (select e from jsonb_array_elements(p) e limit 50) x;
+    return r;
+  end if;
+  select coalesce(jsonb_object_agg(k, public.hq_safe_stats(v, p_depth + 1)), '{}'::jsonb) into r
+    from jsonb_each(p) as x(k, v);
+  return r;
+end $$;
+
 -- ── Job health: ingest_runs, pg_cron, pg_net responses ────────────────────────────────────────────────────────
 -- A run with no finished_at that started over p_stuck_minutes ago is "stuck" (a function that threw before closing
 -- its row). cron and net are read through dynamic SQL so the migration applies where they are absent.
@@ -290,12 +358,12 @@ begin
                                   and j.finished_at is null and j.started_at < now() - stuck) as stuck,
                max(j.started_at) as last_started_at,
                (array_agg(j.status order by j.started_at desc))[1] as last_status,
-               (array_agg(j.stats order by j.started_at desc))[1] as last_stats
+               public.hq_safe_stats((array_agg(j.stats order by j.started_at desc))[1]) as last_stats
         from public.ingest_runs j group by j.job) x),
     'recent_runs', (select coalesce(jsonb_agg(x order by x.started_at desc), '[]'::jsonb) from (
         select j.id, j.job, j.language, j.started_at, j.finished_at, j.status,
                case when j.finished_at is null and j.started_at < now() - stuck then true else false end as stuck,
-               j.stats
+               public.hq_safe_stats(j.stats) as stats
         from public.ingest_runs j
         where j.started_at > now() - make_interval(hours => h)
           and (j.status is distinct from 'ok' or j.finished_at is null)
@@ -439,7 +507,7 @@ begin
   foreach f in array array[
     'public.hq_is_admin()', 'public.hq_require_admin()', 'public.hq_whoami()', 'public.hq_overview()',
     'public.hq_usage(integer)', 'public.hq_spend(integer)', 'public.hq_content()', 'public.hq_jobs(integer, integer)',
-    'public.hq_config()', 'public.hq_set_config(text, jsonb, text, timestamptz)']
+    'public.hq_config()', 'public.hq_set_config(text, jsonb, text, timestamptz)', 'public.hq_safe_stats(jsonb, integer)']
   loop
     execute format('revoke all on function %s from public, anon', f);
     execute format('grant execute on function %s to authenticated, service_role', f);

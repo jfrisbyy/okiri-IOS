@@ -175,9 +175,15 @@ const REDACTIONS: Array<[RegExp, string]> = [
   [/eyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]*/g, "[jwt]"],
   [/\b(?:sbp|sb_secret|sb_publishable)_[A-Za-z0-9_-]+/g, "[key]"],
   [/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g, "[email]"],
+  // Provider keys: OpenAI/OpenRouter/Anthropic-style sk-…, Google AIza…, ElevenLabs/Supadata/other long key=values.
+  [/\b(?:sk|pk|rk|xi)[-_][A-Za-z0-9_-]{16,}/g, "[key]"],
+  [/\bAIza[A-Za-z0-9_-]{20,}/g, "[key]"],
+  [/([?&](?:key|api_key|apikey|token|access_token|secret|signature|sig)=)[^&\s"']+/gi, "$1[redacted]"],
+  [/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, "[ip]"],
+  [/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, "[uuid]"],
 ];
 
-/** Text with emails, JWTs, bearer tokens, Supabase keys and the given secrets removed, whitespace collapsed, cut to `max`. */
+/** Text with emails, JWTs, bearer tokens, provider and Supabase keys, secret query parameters, IPs, uuids and the given secrets removed, whitespace collapsed, cut to `max`. */
 export function redact(text: unknown, max: number, secrets: readonly string[] = []): string {
   let s = typeof text === "string" ? text : text === null || text === undefined ? "" : String(text);
   for (const secret of secrets) if (secret && secret.length >= 8) s = s.split(secret).join("[secret]");

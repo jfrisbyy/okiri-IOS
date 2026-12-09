@@ -253,6 +253,10 @@ Deno.test("hq-logs: redaction removes emails, JWTs, bearer tokens, keys and secr
   assertEquals(redact(`key sb_secret_AbC123 and ${TOKEN}`, 200), "key [key] and [key]");
   assertEquals(redact("my-own-secret-value leaked", 200, ["my-own-secret-value"]), "[secret] leaked");
   assertEquals(redact("multi\n  line\ttext", 200), "multi line text");
+  const sk = ["sk", "or", "v1", "0123456789abcdef0123456789"].join("-");
+  assertEquals(redact(`openrouter ${sk} 402`, 200), "openrouter [key] 402");
+  assertEquals(redact("GET https://api.example.test/v1?key=abc123&lang=fr", 200), "GET https://api.example.test/v1?key=[redacted]&lang=fr");
+  assertEquals(redact("from 203.0.113.7 user 3f2b1c9e-1234-4abc-8def-0123456789ab", 200), "from [ip] user [uuid]");
   const long = redact("a".repeat(500), 200);
   assertEquals(long.length, 200);
   assert(long.endsWith("…"));

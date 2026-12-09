@@ -57,8 +57,8 @@ Use the public-domain-only text rule for material committed to the repository. S
 
 ## Next step
 
-Independently check the Polish and Hungarian candidate sets, inspect the Romero/Ballesteros Brazilian and Galician texts, and complete the numbered Czech and Russian source investigation recorded in C4-rejected.md.
+Check the 1898 Romanian riddles, the 1891 Pahang Malay issue, the named 19th-century Catalan proverb anthology, and outstanding language-specific source leads in C4-rejected.md.
 
 ## Commit log
 
-The branch history records every checkpoint. Run `git log --oneline -- docs/codex/C4-PROGRESS.md` to map each coverage increment to its SHA. First publications: d108aba (tracker), 514c18a (schema), feeec15 (eight languages), 11e1810 (Tagalog), b55f0b4 (Hausa/Haitian), 686a03e (Swahili), bca4176 (Asante Twi), d624d93 (Swedish).
+The branch history records every checkpoint. Run `git log --oneline -- docs/codex/C4-PROGRESS.md` to map each coverage increment to its SHA. First publications: d108aba (tracker), 514c18a (schema), feeec15 (eight languages), 11e1810 (Tagalog), b55f0b4 (Hausa/Haitian), 686a03e (Swahili), bca4176 (Asante Twi), d624d93 (Swedish), 980eb6a (Cape Verdean), fc699ca (isiZulu), 3c29084 (Amharic), 9883f37 (Finnish), ed5c633 (Hungarian), 8400bfe (Polish), c87d4e1 (Brazilian Portuguese), 3c48ceb (Galician), bfc6f61 (Chinese), 48ffec8 (Czech), 260d650 (Russian) and 3cad098 (Slovak).

@@ -419,7 +419,7 @@ struct FollowsTests {
         let scratch = ScratchDefaults()
         let spanish = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
         let languages = [TargetLanguageConfig.french, spanish]
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: languages)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: languages, allowsSyntheticLanguages: true)
         let tree = try tree()
         let fixture = try #require(FeedContractFixtures.data("feed_v2_response.json"))
         let transport = ScopedFixtureFeedTransport(fixture: fixture)
@@ -457,7 +457,7 @@ struct FollowsTests {
         #expect(firstSpanishWire.follows == FeedV2Follows())
         #expect(firstSpanish.follow(tennisHandle, scope: firstSpanish.followScope, now: now) == .followed)
 
-        let restarted = AppStore(persistence: scratch.defaults, languageRegistry: languages)
+        let restarted = AppStore(persistence: scratch.defaults, languageRegistry: languages, allowsSyntheticLanguages: true)
         let restartedSpanish = FeedModel(store: restarted, sources: sources, seed: 9)
         restartedSpanish.tasteTree = tree
         await restartedSpanish.refresh(now: now)
@@ -481,7 +481,7 @@ struct FollowsTests {
     @Test func followingGivesCrOneAndTheFloorAtOnceAndUnfollowTakesThemAway() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
-            let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+            let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
             try #require(store.switchTargetLanguage(to: language.code, now: now))
             store.probeContent = EngineFixtures.syntheticProbes
             let a = video("fm-a", creator: "ca", channel: chA, nodes: [tennis])
@@ -525,7 +525,7 @@ struct FollowsTests {
     @Test func notInterestedOnAFollowedCreatorAsksUnfollowFirst() async throws {
         let tree = try tree()
         for language in TargetLanguageConfig.testRuns {
-            let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+            let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
             try #require(store.switchTargetLanguage(to: language.code, now: now))
             store.probeContent = EngineFixtures.syntheticProbes
             let a = video("ni-a", creator: "ca", channel: chA, nodes: [tennis])

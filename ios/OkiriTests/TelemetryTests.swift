@@ -426,7 +426,7 @@ struct TelemetryTests {
     }
 
     private func teachingStore(language: TargetLanguageConfig) throws -> AppStore {
-        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         try #require(s.switchTargetLanguage(to: language.code, now: t0))
         s.probeContent = EngineFixtures.syntheticProbes
         s.foundationContent = EngineFixtures.syntheticContent(for: ["present-er-verbs"], itemsEach: 6)

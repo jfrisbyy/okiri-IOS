@@ -312,7 +312,7 @@ struct PlaybackAvailabilityTests {
     @Test func delayedFrenchFetchAndCaptionsCannotReachTheNewFrenchReturnOrEitherCache() async throws {
         let scratch = ScratchDefaults()
         let spanish = TargetLanguageConfig.synthetic("es")
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, spanish])
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, spanish], allowsSyntheticLanguages: true)
         let sharedFrench = short("shared", title: "old-fr")
         let sharedSpanish = short("shared", title: "fresh-es")
         let sharedFrenchReturn = short("shared", title: "new-fr")

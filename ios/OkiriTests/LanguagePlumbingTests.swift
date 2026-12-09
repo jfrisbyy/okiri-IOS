@@ -192,7 +192,7 @@ struct LanguagePlumbingTests {
         scratch.defaults.set(try encoder().encode(LearnerLanguages(active: "es", others: ["fr"])),
                              forKey: AppStore.learnerLanguagesKey)
 
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es], allowsSyntheticLanguages: true)
         #expect(store.currentTargetLanguage.code == "es")
         #expect(store.feedTaste == FeedTaste())
         #expect(store.allFeedTastes[TargetLanguageConfig.legacySaveLanguageCode] == legacy)
@@ -238,7 +238,7 @@ struct LanguagePlumbingTests {
     @Test func scopedBasketballReplayLeavesSpanishSchoolAndPlaybackFailureNeutral() throws {
         let scratch = ScratchDefaults()
         let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es], allowsSyntheticLanguages: true)
         let tree = try FeedTopicTreeTests.shippedTree()
         let basketball = try #require(tree.id(forSlug: "basketball"))
         let frenchScope = store.feedTasteScope(targetLanguageCode: "fr")
@@ -294,13 +294,13 @@ struct LanguagePlumbingTests {
         #expect(!store.receiveFeedTasteSignal(accepted, tree: tree, now: now))
         let frenchTaste = store.feedTaste
 
-        let immediatelyRelaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let immediatelyRelaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es], allowsSyntheticLanguages: true)
         let freshScope = immediatelyRelaunched.feedTasteScope(targetLanguageCode: "fr")
         #expect(immediatelyRelaunched.feedTaste == frenchTaste)
         #expect(!immediatelyRelaunched.receiveFeedTasteSignal(search(accepted.id, scope: freshScope), tree: tree, now: now))
         #expect(store.hasPendingWrite)
         store.flush()
-        let flushed = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let flushed = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es], allowsSyntheticLanguages: true)
         #expect(flushed.feedTaste == frenchTaste)
 
         try #require(store.switchTargetLanguage(to: "es", now: now))
@@ -316,7 +316,7 @@ struct LanguagePlumbingTests {
         #expect(store.feedTaste == frenchTaste)
         #expect(store.followList.isFollowing(topic))
 
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es], allowsSyntheticLanguages: true)
         let renewed = relaunched.feedTasteScope(targetLanguageCode: "fr")
         #expect(relaunched.feedTaste == frenchTaste)
         #expect(!relaunched.receiveFeedTasteSignal(search(accepted.id, scope: renewed), tree: tree, now: now))
@@ -327,7 +327,7 @@ struct LanguagePlumbingTests {
         let scratch = ScratchDefaults()
         let spanish = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
         let languages = [TargetLanguageConfig.french, spanish]
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: languages)
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: languages, allowsSyntheticLanguages: true)
         let tree = try FeedTopicTreeTests.shippedTree()
         let basketball = try #require(tree.id(forSlug: "basketball"))
         let tennis = try #require(tree.id(forSlug: "tennis"))
@@ -368,7 +368,7 @@ struct LanguagePlumbingTests {
         #expect(firstSpanish.item(id: sharedMediaID) != nil)
         #expect(store.receiveFeedTasteSignal(steering(firstSpanish.followScope, topic: tennis), tree: tree, now: started))
 
-        let restarted = AppStore(persistence: scratch.defaults, languageRegistry: languages)
+        let restarted = AppStore(persistence: scratch.defaults, languageRegistry: languages, allowsSyntheticLanguages: true)
         let restartedSpanish = feed(restarted)
         #expect(restartedSpanish.language.code == "es")
         #expect(!restarted.receiveFeedTasteSignal(steering(restartedSpanish.followScope, topic: tennis), tree: tree, now: started))
@@ -450,7 +450,7 @@ struct LanguagePlumbingTests {
     @Test func declaredBroadInterestsCopyOnceAndLoseToTargetSettings() throws {
         let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
         let de = TargetLanguageConfig.synthetic("de", capabilities: Set(LanguageReadiness.feedReadyRequirements))
-        let store = AppStore(persistence: nil, languageRegistry: [.french, es, de])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, es, de], allowsSyntheticLanguages: true)
         let tree = try FeedTopicTreeTests.shippedTree()
         let french = store.feedTasteScope(targetLanguageCode: "fr")
         let parkedFrenchModel = FeedModel(store: store)
@@ -501,7 +501,7 @@ struct LanguagePlumbingTests {
 
     @Test func reliableSpanishPlaybackRetiresTheCopiedInterest() throws {
         let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
-        let store = AppStore(persistence: nil, languageRegistry: [.french, es])
+        let store = AppStore(persistence: nil, languageRegistry: [.french, es], allowsSyntheticLanguages: true)
         let tree = try FeedTopicTreeTests.shippedTree()
         let music = try #require(tree.id(forSlug: "music"))
         let french = store.feedTasteScope(targetLanguageCode: "fr")
@@ -533,7 +533,7 @@ struct LanguagePlumbingTests {
         let scratch = ScratchDefaults()
         let es = TargetLanguageConfig.synthetic("es", capabilities: Set(LanguageReadiness.feedReadyRequirements))
         let tree = try FeedTopicTreeTests.shippedTree()
-        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let store = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es], allowsSyntheticLanguages: true)
         store.beginSession(userId: "wiped-learner")
         let french = store.feedTasteScope(targetLanguageCode: "fr")
         store.setDeclaredFeedInterests([.sports], in: french, tree: tree)
@@ -541,7 +541,7 @@ struct LanguagePlumbingTests {
         #expect(store.declaredFeedInterestSeed(in: store.feedTasteScope(targetLanguageCode: "es")) == [.sports])
 
         store.clearForSignOut()
-        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es])
+        let relaunched = AppStore(persistence: scratch.defaults, languageRegistry: [.french, es], allowsSyntheticLanguages: true)
         relaunched.beginSession(userId: "wiped-learner")
         #expect(relaunched.currentTargetLanguage == es)
         #expect(relaunched.declaredFeedInterestSeed(in: relaunched.feedTasteScope(targetLanguageCode: "es")).isEmpty)

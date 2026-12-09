@@ -213,7 +213,7 @@ struct FeedProvingTests {
 
     @Test func staleRecallCannotGradeACollidingGapOrANewVisitToFrench() async throws {
         let skill = "present-er-verbs"
-        let s = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
+        let s = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")], allowsSyntheticLanguages: true)
         s.foundationContent = EngineFixtures.syntheticContent(for: [skill], itemsEach: 6)
         s.gaps = s.foundationContent(now)
         s.recordConceptAnswer(conceptId: skill, correct: true, evidence: [.recognition], now: now.addingTimeInterval(-day))

@@ -155,7 +155,7 @@ struct MultiLanguageTests {
 
     @Test func comprehensionReadsOnlyTheCurrentTargetEvidenceAndTheParkedTargetsLevel() throws {
         let spanish = TargetLanguageConfig.synthetic("es", capabilities: [.lexicon])
-        let s = AppStore(persistence: nil, languageRegistry: [.french, spanish])
+        let s = AppStore(persistence: nil, languageRegistry: [.french, spanish], allowsSyntheticLanguages: true)
         let lemma = 4_242
         let band = 6
         let frenchFeed = FeedModel(store: s, language: .french)

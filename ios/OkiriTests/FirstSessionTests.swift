@@ -84,7 +84,7 @@ struct FirstSessionTests {
 
     @Test(arguments: TargetLanguageConfig.testRuns)
     func theFirstSessionAsksTheStarterSetAndHoldsLearningBack(_ language: TargetLanguageConfig) async throws {
-        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns)
+        let store = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
         store.probeContent = EngineFixtures.syntheticProbes
         try #require(store.switchTargetLanguage(to: language.code, now: EngineFixtures.now))
         let source = SimCandidateSource(catalogue: SimWorld.catalogue(for: language), mode: .v2Quotas, dayZero: EngineFixtures.now)

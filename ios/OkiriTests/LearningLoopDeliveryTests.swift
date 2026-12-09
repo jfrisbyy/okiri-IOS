@@ -42,7 +42,7 @@ struct LearningLoopDeliveryTests {
         let later = originalDay + 3 * EngineFixtures.day
         let key: SpeakArchiveKey
         do {
-            let store = AppStore(persistence: defaults, languageRegistry: registry)
+            let store = AppStore(persistence: defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
             _ = store.beginSession(userId: "delivery-learner")
             store.speakPackInventory = { $0 == "fr" ? french : spanish }
             store.calendar.timeZone = try #require(TimeZone(secondsFromGMT: -7 * 3600))
@@ -78,7 +78,7 @@ struct LearningLoopDeliveryTests {
             store.flush()
         }
 
-        let reopened = AppStore(persistence: defaults, languageRegistry: registry)
+        let reopened = AppStore(persistence: defaults, languageRegistry: registry, allowsSyntheticLanguages: true)
         let retained = SpeakArchive(root: folder)
         let original = try #require(try await retained.entry(for: key)?.evidenceOrigin)
         #expect(original.occurredAt == originalDay)

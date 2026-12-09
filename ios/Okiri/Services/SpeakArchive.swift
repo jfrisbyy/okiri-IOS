@@ -33,10 +33,13 @@ nonisolated protocol SpeakArchiveBackup: Sendable {
 actor SpeakArchive {
     static let shared = SpeakArchive()
 
+    typealias AnalysisTransport = @Sendable (SpeakSession, String, SpeakAnalysisEvidence, @Sendable () async -> Bool) async -> SpeakAnalysis?
+
     enum ArchiveError: Error {
         case invalidScope
         case deleted
         case starLimit
+        case missingStagedRecording
     }
 
     private struct Record: Codable {
@@ -45,6 +48,7 @@ actor SpeakArchive {
     }
 
     private let root: URL
+    private let analyze: AnalysisTransport
     private let files = FileManager.default
     private var backingUp: Set<SpeakArchiveKey> = []
     private var analyzing: Set<SpeakArchiveKey> = []
@@ -55,8 +59,11 @@ actor SpeakArchive {
         return support.appendingPathComponent("Speaking", isDirectory: true)
     }
 
-    init(root: URL = SpeakArchive.defaultDirectory) {
+    init(root: URL = SpeakArchive.defaultDirectory, analyze: @escaping AnalysisTransport = { session, account, evidence, authorized in
+        await SpeakAnalysisClient.analyze(session: session, accountID: account, evidence: evidence, isAuthorized: authorized)
+    }) {
         self.root = root
+        self.analyze = analyze
     }
 
     /// The caller relinquishes temporary audio separately, after a successful copy or cancellation.
@@ -80,19 +87,19 @@ actor SpeakArchive {
                                       recording: recordingURL == nil ? nil : .original, analysisEvidence: analysisEvidence)
         let folder = directory(key)
         try prepare(folder)
-        let original = audioURL(key, .original)
-        if let recordingURL {
-            // Replace an orphan left by an interrupted write. The record is committed last.
-            try removeIfPresent(original)
-            try files.copyItem(at: recordingURL, to: original)
-            try protectAudio(at: original)
-        }
         do {
-            try write(Record(entry: entry), key)
+            if let recordingURL {
+                let staging = stagedAudio(in: folder)
+                try files.copyItem(at: recordingURL, to: staging)
+                try protectAudio(at: staging)
+            }
+            try write(Record(entry: entry), to: stagedRecord(in: folder))
         } catch {
-            try? removeIfPresent(original)
+            // A close is recoverable only after both its inputs are sealed.
+            try? discardProvisional(in: folder)
             throw error
         }
+        try publishStagedClose(in: folder)
         return entry
     }
 
@@ -143,18 +150,27 @@ actor SpeakArchive {
     /// separately rechecks current account and processing consent before dispatch.
     @discardableResult
     func retryAnalysis(key: SpeakArchiveKey, generation: Int, accountID: String,
-                       isAuthorized: @Sendable () async -> Bool) async throws -> SpeakArchiveEntry? {
-        guard key.ownerID == "account:\(accountID.lowercased())", !analyzing.contains(key),
-              let entry = try entry(for: key), entry.generation == generation,
-              entry.recap.state == .shell || entry.recap.state == .analysisFailed,
-              !entry.session.words.isEmpty else { return nil }
+                       isAuthorized: @escaping @Sendable () async -> Bool) async throws -> SpeakArchiveEntry? {
+        guard let account = UUID(uuidString: accountID), key.ownerID == "account:\(account.uuidString.lowercased())",
+              !analyzing.contains(key), let entry = try analysisCandidate(key: key, generation: generation) else { return nil }
         analyzing.insert(key)
         defer { analyzing.remove(key) }
+        let authorized: @Sendable () async -> Bool = { [weak self] in
+            guard !Task.isCancelled, await isAuthorized(), let self else { return false }
+            return (try? await self.analysisCandidate(key: key, generation: generation)) != nil
+        }
+        guard await authorized() else { return nil }
         let evidence = entry.analysisEvidence ?? .empty
-        guard let analysis = await SpeakAnalysisClient.analyze(session: entry.session, accountID: accountID,
-                                                               evidence: evidence, isAuthorized: isAuthorized),
-              await isAuthorized(), !Task.isCancelled else { return nil }
+        guard let analysis = await analyze(entry.session, accountID, evidence, authorized),
+              await authorized() else { return nil }
         return try applyAnalysis(key: key, generation: generation, analysis: analysis, allowsIncomplete: true)
+    }
+
+    private func analysisCandidate(key: SpeakArchiveKey, generation: Int) throws -> SpeakArchiveEntry? {
+        guard let entry = try entry(for: key), entry.generation == generation,
+              entry.recap.state == .shell || entry.recap.state == .analysisFailed,
+              !entry.session.words.isEmpty else { return nil }
+        return entry
     }
 
     @discardableResult
@@ -203,10 +219,12 @@ actor SpeakArchive {
     /// This operation commits the tombstone before removing content. In-flight analysis
     /// and backup retries can neither read the deleted transcript nor recreate its record.
     func delete(key: SpeakArchiveKey) throws {
-        let attempted = try read(key)?.backupAttempted ?? false
-        try write(Record(entry: nil, backupAttempted: attempted), key)
-        try removeIfPresent(audioURL(key, .original))
-        try removeIfPresent(audioURL(key, .highlight))
+        guard valid(key) else { throw ArchiveError.invalidScope }
+        let folder = directory(key)
+        let recorded = try committedRecord(in: folder)
+        if let entry = recorded?.entry, entry.key != key { throw ArchiveError.invalidScope }
+        try write(Record(entry: nil, backupAttempted: recorded?.backupAttempted ?? false), key)
+        try clearUnreferencedFiles(in: folder, retaining: nil)
     }
 
     func deleteAll(ownerID: String) throws {
@@ -216,8 +234,7 @@ actor SpeakArchive {
                 if let key = try read(at: sessionDirectory)?.entry?.key, key.ownerID == ownerID {
                     try delete(key: key)
                 } else {
-                    try removeIfPresent(sessionDirectory.appendingPathComponent("original.m4a"))
-                    try removeIfPresent(sessionDirectory.appendingPathComponent("highlight.m4a"))
+                    try clearUnreferencedFiles(in: sessionDirectory, retaining: nil)
                 }
             }
         }
@@ -309,8 +326,16 @@ actor SpeakArchive {
     }
 
     private func audioURL(_ key: SpeakArchiveKey, _ kind: SpeakArchiveEntry.Recording) -> URL {
-        directory(key).appendingPathComponent(kind.rawValue).appendingPathExtension("m4a")
+        audioURL(in: directory(key), kind)
     }
+
+    private func audioURL(in folder: URL, _ kind: SpeakArchiveEntry.Recording) -> URL {
+        folder.appendingPathComponent(kind.rawValue).appendingPathExtension("m4a")
+    }
+
+    private func stagedAudio(in folder: URL) -> URL { folder.appendingPathComponent(".closing.m4a") }
+    private func stagedRecord(in folder: URL) -> URL { folder.appendingPathComponent(".closing.json") }
+    private func recordURL(in folder: URL) -> URL { folder.appendingPathComponent("entry.json") }
 
     private func children(at folder: URL) throws -> [URL] {
         guard files.fileExists(atPath: folder.path) else { return [] }
@@ -319,21 +344,79 @@ actor SpeakArchive {
 
     private func read(_ key: SpeakArchiveKey) throws -> Record? {
         guard valid(key) else { throw ArchiveError.invalidScope }
-        let record = try read(at: directory(key))
-        if let entry = record?.entry, entry.key != key { throw ArchiveError.invalidScope }
-        return record
+        return try read(at: directory(key))
     }
 
     private func read(at folder: URL) throws -> Record? {
-        let url = folder.appendingPathComponent("entry.json")
+        if let record = try committedRecord(in: folder) {
+            try clearUnreferencedFiles(in: folder, retaining: record.entry?.recording)
+            return record
+        }
+        if files.fileExists(atPath: stagedRecord(in: folder).path) {
+            do {
+                return try publishStagedClose(in: folder)
+            } catch ArchiveError.missingStagedRecording {
+                return nil
+            } catch is DecodingError {
+                // A damaged staging receipt never becomes a visible entry.
+            } catch ArchiveError.invalidScope {
+                // A receipt staged at the wrong scope is not part of this archive.
+            }
+        }
+        // A crash before the close metadata was sealed must leave no visible or
+        // retained recording. This also covers originals orphaned by older builds.
+        try clearUnreferencedFiles(in: folder, retaining: nil)
+        return nil
+    }
+
+    private func committedRecord(in folder: URL) throws -> Record? {
+        let url = recordURL(in: folder)
         guard files.fileExists(atPath: url.path) else { return nil }
+        return try decodedRecord(at: url, in: folder)
+    }
+
+    private func decodedRecord(at url: URL, in folder: URL) throws -> Record {
         let record = try JSONDecoder().decode(Record.self, from: Data(contentsOf: url))
-        // A previous process may have committed the tombstone before removing audio.
-        if record.entry == nil {
-            try removeIfPresent(folder.appendingPathComponent("original.m4a"))
-            try removeIfPresent(folder.appendingPathComponent("highlight.m4a"))
+        if let entry = record.entry {
+            guard valid(entry.key), directory(entry.key).standardizedFileURL.path == folder.standardizedFileURL.path,
+                  entry.session.id == entry.key.sessionID, entry.session.language == entry.key.language,
+                  entry.session.activity == .journal, entry.session.endedAt != nil else { throw ArchiveError.invalidScope }
         }
         return record
+    }
+
+    @discardableResult
+    private func publishStagedClose(in folder: URL) throws -> Record {
+        let staging = stagedRecord(in: folder)
+        let record = try decodedRecord(at: staging, in: folder)
+        guard let entry = record.entry, entry.recording != .highlight else { throw ArchiveError.invalidScope }
+        if entry.recording == .original {
+            let source = stagedAudio(in: folder)
+            let original = audioURL(in: folder, .original)
+            if files.fileExists(atPath: source.path) {
+                try files.moveItem(at: source, to: original)
+            } else if !files.fileExists(atPath: original.path) {
+                // Neither step contains the original. Leave this close hidden
+                // and clear its marker so a legitimate retry can still finish.
+                try discardProvisional(in: folder)
+                throw ArchiveError.missingStagedRecording
+            }
+        }
+        // The single visibility boundary. Recovery repeats only the steps whose
+        // final filenames are missing. Both moves are on the same volume.
+        try files.moveItem(at: staging, to: recordURL(in: folder))
+        return record
+    }
+
+    private func discardProvisional(in folder: URL) throws {
+        try removeIfPresent(stagedRecord(in: folder))
+        try removeIfPresent(stagedAudio(in: folder))
+    }
+
+    private func clearUnreferencedFiles(in folder: URL, retaining recording: SpeakArchiveEntry.Recording?) throws {
+        try discardProvisional(in: folder)
+        if recording != .original { try removeIfPresent(audioURL(in: folder, .original)) }
+        if recording != .highlight { try removeIfPresent(audioURL(in: folder, .highlight)) }
     }
 
     private func prepare(_ folder: URL) throws {
@@ -356,7 +439,10 @@ actor SpeakArchive {
         guard valid(key) else { throw ArchiveError.invalidScope }
         let folder = directory(key)
         try prepare(folder)
-        let file = folder.appendingPathComponent("entry.json")
+        try write(record, to: recordURL(in: folder))
+    }
+
+    private func write(_ record: Record, to file: URL) throws {
         #if os(iOS)
         try JSONEncoder().encode(record).write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         #else

@@ -121,6 +121,42 @@ struct SpeakJournalEvidenceTests {
         #expect(plan.ledger.phraseTargets.isEmpty)
     }
 
+    @Test func reopenedPersonalEvidenceRejectsRevocationAndAssignmentChangesBeforeBooking() async throws {
+        let store = EngineFixtures.store(concepts: [EngineFixtures.concept("c-a")], gaps: [])
+        let consent = ConsentRecord(version: 1, grantedAt: Date(timeIntervalSince1970: 0))
+        let personal = SpeakJournalContext(ownerID: store.speakJournalContext.ownerID, targetLanguage: "fr",
+                                           nativeLanguage: "en", level: .A2, processingConsent: consent, trainingConsent: nil)
+        let sessionID = "closed-fixture"
+        var session = SpeakFixtures.spoken("je vais hardware store puis à la quincaillerie", id: sessionID)
+        session.endedAt = session.startedAt + 120
+        session.bridges = [ShownBridge(range: SpeakWordRange(2, 3), span: "hardware store", fragment: phrase,
+                                       replaceBefore: 0, lemmaIds: [7], shownAt: 1.7)]
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let key = SpeakArchiveKey(ownerID: personal.ownerID, language: "fr", sessionID: sessionID)
+        let evidence = SpeakAnalysisEvidence(concepts: [], matches: [match(SpeakWordRange(5, 7))])
+        try await SpeakArchive(root: root).finish(key: key, generation: 1, session: session, recordingURL: nil,
+                                                 analysisPending: false, analysisEvidence: evidence)
+        let archive = SpeakArchive(root: root)
+        let retained = try #require(await archive.entry(for: key))
+        var school = personal
+        school.assignmentContextID = "assignment-fixture"
+        let revoked = SpeakJournalContext(ownerID: personal.ownerID, targetLanguage: "fr", nativeLanguage: "en",
+                                          level: .A2, processingConsent: nil, trainingConsent: nil)
+        let other = SpeakJournalContext(ownerID: "guest:other", targetLanguage: "fr", nativeLanguage: "en",
+                                        level: .A2, processingConsent: consent, trainingConsent: nil)
+        for current in [revoked, school, other] {
+            store.recordJournalEvidence(retained, authorizedBy: personal, current: current)
+        }
+        #expect(store.speakEvidenceLedger(language: "fr") == SpeakEvidenceLedger())
+        #expect(try await archive.entries(ownerID: other.ownerID, language: "fr").isEmpty)
+
+        store.recordJournalEvidence(retained, authorizedBy: personal, current: personal)
+        store.recordJournalEvidence(retained, authorizedBy: personal, current: personal)
+        #expect(store.speakEvidenceLedger(language: "fr").phraseTargets.map(\.timesNeeded) == [1])
+        #expect(store.concept("c-a")?.proof.productiveDays.isEmpty == true)
+    }
+
     private func origin(for session: SpeakSession) -> SpeakJournalEvidenceOrigin {
         SpeakJournalEvidenceOrigin(ownerID: owner, sessionID: session.id, generation: 1,
                                    targetLanguage: session.language, nativeLanguage: session.nativeLanguage,

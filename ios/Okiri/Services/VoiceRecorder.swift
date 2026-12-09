@@ -36,8 +36,22 @@ final class VoiceRecorder {
     private var fileURL: URL?
     /// Wave 4: the plan for the next recording's transcript (`prepareTranscript`), and the
     /// chunked capture while a `chunked`-tier session records (one journal transcript path).
-    @ObservationIgnored private var pendingTranscript: (plan: SpeakTranscriptPlan, sessionId: String, consent: String)?
+    private struct TranscriptPreparation {
+        let plan: SpeakTranscriptPlan
+        let sessionID: String
+        let consent: String
+        let onRecognition: ((SpeakJournalRecognitionPacket) -> Void)?
+    }
+
+    @ObservationIgnored private var pendingTranscript: TranscriptPreparation?
     @ObservationIgnored private var chunked: SpeakChunkedCapture?
+    @ObservationIgnored private var drainingChunked: SpeakChunkedCapture?
+    @ObservationIgnored private var drainingFileURL: URL?
+    @ObservationIgnored private var recognition: ((SpeakJournalRecognitionPacket) -> Void)?
+    @ObservationIgnored private var captureGeneration = 0
+    #if DEBUG
+    @ObservationIgnored private var replayTask: Task<Void, Never>?
+    #endif
     private var countdown: Task<Void, Never>?
     private var interruptionObserver: NSObjectProtocol?
 
@@ -70,17 +84,22 @@ final class VoiceRecorder {
     }
 
     /// Begins recording to a temporary file, stopping itself after `maxSeconds`.
-    func start(maxSeconds: Int) async -> Result<Void, StartFailure> {
-        guard !isRecording else { return .failure(.alreadyRecording) }
+    func start(maxSeconds: Int, isAuthorized: () -> Bool = { true }) async -> Result<Void, StartFailure> {
+        guard !isRecording, !isTranscribing else { return .failure(.alreadyRecording) }
         let state = availability
         guard state.isReady || state == .permissionDenied else { return .failure(.unavailable(state)) }
-        guard await requestPermission() else { return .failure(.unavailable(.permissionDenied)) }
+        captureGeneration &+= 1
+        let generation = captureGeneration
+        let permitted = await requestPermission()
+        guard !Task.isCancelled, generation == captureGeneration, isAuthorized() else { return .failure(.alreadyRecording) }
+        guard permitted else { return .failure(.unavailable(.permissionDenied)) }
 
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker])
             try session.setActive(true)
         } catch {
+            restorePlaybackSession()
             return .failure(.audioSessionFailed)
         }
 
@@ -96,24 +115,59 @@ final class VoiceRecorder {
         do {
             let rec = try AVAudioRecorder(url: url, settings: settings)
             rec.prepareToRecord()
-            guard rec.record() else { return .failure(.audioSessionFailed) }
+            guard rec.record() else {
+                try? FileManager.default.removeItem(at: url)
+                restorePlaybackSession()
+                return .failure(.audioSessionFailed)
+            }
             // From here until the recorder stops, nothing may switch the shared
             // session back to playback (talkmedia-10-8).
             NaturalVoice.shared.beginCapture(by: self)
             recorder = rec
             fileURL = url
             startChunkedCapture(recorder: rec, url: url, settings: settings)
-            isRecording = true
-            stoppedAtCap = false
-            interruptedSeconds = nil
-            capSeconds = max(1, maxSeconds)
-            secondsLeft = capSeconds
             observeInterruptions()
-            startCountdown()
+            markRecordingStarted(maxSeconds: maxSeconds)
             return .success(())
         } catch {
+            try? FileManager.default.removeItem(at: url)
+            restorePlaybackSession()
             return .failure(.audioSessionFailed)
         }
+    }
+
+    private func markRecordingStarted(maxSeconds: Int) {
+        isRecording = true
+        stoppedAtCap = false
+        interruptedSeconds = nil
+        capSeconds = max(1, maxSeconds)
+        secondsLeft = capSeconds
+        startCountdown()
+    }
+
+    #if DEBUG
+    func startRecognitionReplay(maxSeconds: Int, packets: [SpeakJournalRecognitionPacket]) -> Result<Void, StartFailure> {
+        guard !isRecording, !isTranscribing else { return .failure(.alreadyRecording) }
+        captureGeneration &+= 1
+        recognition = pendingTranscript?.onRecognition
+        pendingTranscript = nil
+        markRecordingStarted(maxSeconds: maxSeconds)
+        replayTask = Task { [weak self] in
+            for packet in packets {
+                try? await Task.sleep(for: .milliseconds(550))
+                guard !Task.isCancelled, let self, isRecording else { return }
+                receiveRecognition(packet)
+            }
+        }
+        return .success(())
+    }
+    #endif
+
+    /// Live recognizers send capture-stamped packets here. Closing or cancelling
+    /// removes the consumer, and the journal verifies the packet's pinned scope.
+    func receiveRecognition(_ packet: SpeakJournalRecognitionPacket) {
+        guard isRecording || isTranscribing else { return }
+        recognition?(packet)
     }
 
     /// Ticks `secondsLeft` once a second and stops the recorder at the cap.
@@ -176,10 +230,19 @@ final class VoiceRecorder {
         countdown?.cancel()
         countdown = nil
         stopObservingInterruptions()
+        let hadMicrophone = recorder != nil
         recorder?.stop()
         recorder = nil
         isRecording = false
         secondsLeft = 0
+        #if DEBUG
+        replayTask?.cancel()
+        replayTask = nil
+        #endif
+        if hadMicrophone { restorePlaybackSession() }
+    }
+
+    private func restorePlaybackSession() {
         let session = AVAudioSession.sharedInstance()
         try? session.setActive(false, options: [.notifyOthersOnDeactivation])
         // Leave the process-wide session as we found it: recording swapped it to
@@ -189,24 +252,40 @@ final class VoiceRecorder {
     }
 
     /// Stops recording (if still running) and transcribes the clip.
-    func stopAndTranscribe(language: String? = nil) async -> TranscriptionOutcome {
+    func stopAndTranscribe(language: String? = nil, useCapturedTranscript: Bool = false) async -> TranscriptionOutcome {
         if isRecording { stopRecorder() }
         stoppedAtCap = false
+        guard !isTranscribing else { return .nothingHeard }
+        let generation = captureGeneration
+        defer {
+            if generation == captureGeneration {
+                drainingChunked = nil
+                drainingFileURL = nil
+                recognition = nil
+                isTranscribing = false
+            }
+        }
         if let capture = chunked {
             // The chunked tier: the chunks are already up; "done" and the last words.
             chunked = nil
+            drainingChunked = capture
             fileURL = nil
             isTranscribing = true
             let result = await capture.finish()
-            isTranscribing = false
+            guard generation == captureGeneration, !Task.isCancelled else { return .nothingHeard }
             return result.outcome
         }
         guard let url = fileURL else { return .nothingHeard }
         fileURL = nil
+        drainingFileURL = url
         isTranscribing = true
+        defer { try? FileManager.default.removeItem(at: url) }
+        if useCapturedTranscript, let journal = SpeakJournalTranscription.active {
+            if journal.isAuthorized(), !Task.isCancelled { journal.retainRecording(url) }
+            return .nothingHeard
+        }
         let outcome = await SpeechToText.transcribe(fileURL: url, language: language)
-        isTranscribing = false
-        try? FileManager.default.removeItem(at: url)
+        guard generation == captureGeneration, !Task.isCancelled else { return .nothingHeard }
         return outcome
     }
 
@@ -214,8 +293,10 @@ final class VoiceRecorder {
     /// table, `SpeakTranscriptPlan.journal`). A `chunked` plan uploads chunks while the
     /// learner speaks (`SpeakChunkedCapture`); any other plan keeps the one-file path.
     /// Used by the next `start` only.
-    func prepareTranscript(_ plan: SpeakTranscriptPlan?, sessionId: String = UUID().uuidString, consent: String = "none") {
-        pendingTranscript = plan.map { ($0, sessionId, consent) }
+    func prepareTranscript(_ plan: SpeakTranscriptPlan?, sessionId: String = UUID().uuidString, consent: String = "none",
+                           onRecognition: ((SpeakJournalRecognitionPacket) -> Void)? = nil) {
+        pendingTranscript = plan.map { TranscriptPreparation(plan: $0, sessionID: sessionId, consent: consent,
+                                                            onRecognition: onRecognition) }
     }
 
     private func startChunkedCapture(recorder rec: AVAudioRecorder, url: URL, settings: [String: Any]) {
@@ -223,8 +304,9 @@ final class VoiceRecorder {
         chunked = nil
         let prepared = pendingTranscript
         pendingTranscript = nil
+        recognition = prepared?.onRecognition
         guard let pending = prepared, pending.plan.source == .chunked else { return }
-        let capture = SpeakChunkedCapture(plan: pending.plan, sessionId: pending.sessionId, consent: pending.consent,
+        let capture = SpeakChunkedCapture(plan: pending.plan, sessionId: pending.sessionID, consent: pending.consent,
                                           settings: settings, recorder: rec, fileURL: url) { [weak self] rolled, rolledURL in
             self?.recorder = rolled
             self?.fileURL = rolledURL
@@ -235,8 +317,16 @@ final class VoiceRecorder {
 
     /// Cancels recording without transcribing.
     func cancel() {
+        captureGeneration &+= 1
+        pendingTranscript = nil
+        recognition = nil
         chunked?.cancel()
         chunked = nil
+        drainingChunked?.cancel()
+        drainingChunked = nil
+        if let drainingFileURL { try? FileManager.default.removeItem(at: drainingFileURL) }
+        drainingFileURL = nil
+        isTranscribing = false
         stopRecorder()
         stoppedAtCap = false
         interruptedSeconds = nil

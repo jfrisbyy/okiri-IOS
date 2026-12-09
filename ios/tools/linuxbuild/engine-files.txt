@@ -187,6 +187,8 @@ Services/FeedModel+SourcePage.swift # wave 5 source pages: FeedModel's query, op
 Services/VoiceRouting.swift           # task #41 TTS routing: router, shared-line key, SHA-256
 State/AppStore+VoiceRouting.swift     # task #41 the learner context the voice router reads
 Services/SpeakJournal.swift          # personal speech journal lifecycle
+Services/SpeakJournalRecognitionAdapter.swift # scoped live recognition packet adapter
+Services/SpeakJournalReplay.swift    # debug-only synthetic recognition replay
 Services/SpeakTranscriptTimeline.swift # incremental transcript from capture and chunks
 Services/SpeakAssistClient.swift       # scoped segment and bridge requests
 Services/SpeakHintScheduler.swift      # disposition and actual display acknowledgement

@@ -44,6 +44,125 @@ struct SpeakJournalTests {
         #expect(journal.isCurrent(spanish, context: spanish.context))
     }
 
+    #if DEBUG
+    @Test func providerReplayShowsPriorSentenceHintWhileNextSentenceContinues() async throws {
+        let clock = ReplayClock()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let pending = PendingBridge()
+        defer { pending.resolve() }
+        var detections: [SpanDetectionRequest] = []
+        let assist = SpeakJournalAssist(segment: { request, _, authorized in
+            guard authorized() else { return nil }
+            detections.append(request)
+            return SpanDetectionResponse(spans: [], sessionId: request.sessionId, generation: request.generation,
+                                         revision: request.revision, range: request.range)
+        }, bridge: { request, _, _ in
+            clock.requests.append(request)
+            return await pending.request(request)
+        })
+        let archive = SpeakArchive(root: root)
+        let journal = SpeakJournal(assist: assist, archive: archive, now: { clock.now }, localLanguageID: { nil })
+        let french = context(consent: ConsentRecord(version: 1, grantedAt: clock.now))
+        let prompt = SpeakingPrompt(id: "fixture-feed", text: "Raconte ta journée.", challenge: "", vocabularyFocus: [])
+        let scope = try #require(journal.begin(context: french, prompt: prompt, now: clock.now))
+        let table = SpeakJournalReplay.table
+        let plan = SpeakTranscriptPlan.journal(language: "fr", nativeLanguage: "en", table: table, liveStreaming: true)
+        journal.configure(scope, plan: plan, table: table, isAuthorized: { true })
+        let packets = SpeakJournalReplay.packets(for: scope)
+        journal.receive(packets[0], from: scope)
+        journal.receive(packets[1], from: scope)
+        await Task.yield()
+        #expect(clock.requests.isEmpty)
+        #expect(detections.isEmpty)
+
+        clock.now += 1.7
+        journal.receive(packets[2], from: scope)
+        journal.receive(packets[3], from: scope)
+        try await waitUntil { pending.pending != nil }
+        let bridge = try #require(clock.requests.first)
+        #expect(bridge.sessionId == scope.sessionID)
+        #expect(bridge.generation == scope.generation)
+        #expect(bridge.span == "hardware store")
+        #expect(bridge.before == "Hier je suis allé au")
+        #expect(bridge.after == "pour réparer.")
+        #expect(bridge.range == SpeakWordRange(5, 6))
+
+        clock.now += 1.1
+        journal.receive(packets[4], from: scope)
+        pending.resolve()
+        try await waitUntil { journal.liveHint != nil }
+        #expect(journal.displayLatencies.isEmpty)
+        let live = try #require(journal.liveHint)
+        #expect(live.text == SpeakJournalReplay.hint)
+        let receipt = try #require(journal.markHintDisplayed(live))
+        #expect(abs(receipt.shownAt - 2.8) < 0.001)
+        #expect(abs(receipt.spanEndToDisplay - 1.6) < 0.001)
+        #expect(journal.markHintDisplayed(live) == nil)
+        #expect(journal.beginFinish(scope))
+        #expect(await journal.finish(scope, outcome: .nothingHeard, reason: .swipe, currentContext: { french }))
+
+        let entry = try #require(await SpeakArchive(root: root).entry(for: scope.archiveKey))
+        #expect(entry.session.activity == .journal)
+        #expect(entry.session.promptId == prompt.id)
+        #expect(entry.session.words.map(\.text).joined(separator: " ") == "Hier je suis allé au hardware store pour réparer. Ensuite je rentre.")
+        #expect(entry.session.words.last?.lang == .unsure)
+        #expect(entry.session.sentences == [SpeakWordRange(0, 8), SpeakWordRange(9, 11)])
+        #expect(entry.session.bridges.map(\.fragment) == [SpeakJournalReplay.hint])
+        #expect(entry.session.bridges.first?.shownAt == receipt.shownAt)
+        #expect(clock.requests.count == 1)
+        #expect(detections.map { $0.words.map(\.w).joined(separator: " ") } == [
+            "Hier je suis allé au hardware store pour réparer.", SpeakJournalReplay.continued,
+        ])
+    }
+
+    @Test(arguments: [false, true])
+    func provisionalRecognitionFallsBackOrCancelsWithoutLeavingLocalAudio(_ cancelled: Bool) async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let source = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let audio = Data([5, 1, 4])
+        try audio.write(to: source)
+        defer {
+            try? FileManager.default.removeItem(at: root)
+            try? FileManager.default.removeItem(at: source)
+        }
+        let assist = SpeakJournalAssist(segment: { _, _, _ in nil }, bridge: { _, _, _ in
+            Issue.record("Provisional words must not trigger assistance")
+            throw CancellationError()
+        })
+        let archive = SpeakArchive(root: root)
+        let journal = SpeakJournal(assist: assist, archive: archive, localLanguageID: { nil })
+        let french = context(consent: ConsentRecord(version: 1, grantedAt: Date()))
+        let scope = try #require(journal.begin(context: french, prompt: nil))
+        let table = SpeakJournalReplay.table
+        #expect(SpeakTranscriptPlan.journal(language: "fr", nativeLanguage: "en", table: table, liveStreaming: false).source == .afterSession)
+        journal.configure(scope, plan: .journal(language: "fr", nativeLanguage: "en", table: table, liveStreaming: true),
+                          table: table, isAuthorized: { true })
+        journal.receive(try #require(SpeakJournalReplay.packets(for: scope).first), from: scope)
+        #expect(!journal.hasSettledRecognition(scope))
+        #expect(journal.beginFinish(scope))
+        let outcome = await journal.transcribe(scope) {
+            SpeakJournalTranscription.active?.retainRecording(source)
+            return .text("Je rentre maintenant.")
+        }
+        let provisional = FileManager.default.temporaryDirectory.appendingPathComponent("journal-\(scope.sessionID).m4a")
+        #expect(FileManager.default.fileExists(atPath: provisional.path))
+        if cancelled { journal.cancel() }
+        let finished = await journal.finish(scope, outcome: outcome, reason: .swipe, currentContext: { french })
+        #expect(finished == !cancelled)
+        #expect(!FileManager.default.fileExists(atPath: provisional.path))
+        if cancelled {
+            #expect(try await archive.entry(for: scope.archiveKey) == nil)
+        } else {
+            let entry = try #require(await archive.entry(for: scope.archiveKey))
+            #expect(entry.session.words.map(\.text) == ["Je", "rentre", "maintenant."])
+            #expect(entry.session.bridges.isEmpty)
+            let recording = try #require(await archive.recordingURL(for: scope.archiveKey))
+            #expect(try Data(contentsOf: recording) == audio)
+        }
+    }
+    #endif
+
     @Test func liveMixedLanguageReplayClosesAndReopensUnderOriginalScope() async throws {
         let date = ReplayClock()
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

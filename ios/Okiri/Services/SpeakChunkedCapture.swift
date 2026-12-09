@@ -129,7 +129,10 @@ final class SpeakChunkedCapture {
         guard let next = try? AVAudioRecorder(url: url, settings: settings) else { return }
         next.isMeteringEnabled = true
         next.prepareToRecord()
-        guard next.record() else { return }
+        guard next.record() else {
+            try? FileManager.default.removeItem(at: url)
+            return
+        }
         let finished = recorder
         let finishedURL = fileURL
         finished.stop()

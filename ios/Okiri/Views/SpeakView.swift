@@ -46,6 +46,9 @@ struct SpeakView: View {
     /// The app leaving the foreground stops microphone capture (no background
     /// audio mode), so the recording has to stop with it (talkmedia-4-3).
     @Environment(\.scenePhase) private var scenePhase
+    #if DEBUG
+    @Environment(\.speakJournalReplay) private var recognitionReplay
+    #endif
     /// The mic and its ring are chrome: they grow with the text size, capped.
     @ScaledMetric(relativeTo: .title) private var chromeScaleRaw: CGFloat = 1
     @State private var mode: Mode
@@ -54,7 +57,7 @@ struct SpeakView: View {
     @State private var promptIndex: Int
     @State private var suppliedPrompt: SpeakingPrompt?
     @State private var recorder = VoiceRecorder()
-    @State private var journal = SpeakJournal()
+    @State private var deviceJournal = SpeakJournal()
     @State private var startTask: Task<Void, Never>?
     @State private var spokenText = ""
     @State private var micNotice: String? = nil
@@ -100,10 +103,33 @@ struct SpeakView: View {
         suppliedPrompt ?? category.prompts[min(promptIndex, category.prompts.count - 1)]
     }
     private var targetLanguageLabel: String { store.currentLanguagePair.target.label }
-    private var micState: MicAvailability { recorder.availability }
+    private var journal: SpeakJournal {
+        #if DEBUG
+        if let recognitionReplay { return recognitionReplay.journal }
+        #endif
+        return deviceJournal
+    }
+    private var journalContext: SpeakJournalContext {
+        Self.currentJournalContext(store, usesReplay: usesRecognitionReplay)
+    }
+    private static func currentJournalContext(_ store: AppStore, usesReplay: Bool) -> SpeakJournalContext {
+        let context = store.speakJournalContext
+        #if DEBUG
+        if usesReplay { return SpeakJournalReplayConfiguration.context(from: context) }
+        #endif
+        return context
+    }
+    private var usesRecognitionReplay: Bool {
+        #if DEBUG
+        return recognitionReplay != nil
+        #else
+        return false
+        #endif
+    }
+    private var micState: MicAvailability { usesRecognitionReplay ? .ready : recorder.availability }
     private var feedbackAvailable: Bool { SpeakFeedbackService.hasKey }
     private var canShowJournalReview: Bool {
-        journal.scope?.context.hasSameAuthorization(as: store.speakJournalContext) == true
+        journal.scope?.context.hasSameAuthorization(as: journalContext) == true
     }
     private var journalRecap: SpeakRecap? { canShowJournalReview ? journal.recap : nil }
     private var archiveSaveFailed: Bool { canShowJournalReview && journal.archiveSaveFailed }
@@ -137,7 +163,7 @@ struct SpeakView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         // Wave 4: keep the speak-route table fresh, so the mic tap reads it without waiting.
-        .task { _ = await SpeakRouteClient.shared.table() }
+        .task { if !usesRecognitionReplay { _ = await SpeakRouteClient.shared.table() } }
         .onDisappear {
             NaturalVoice.shared.stop()
             clearRound()
@@ -160,7 +186,7 @@ struct SpeakView: View {
                 recorder.noteInterrupted()
             }
         }
-        .onChange(of: store.speakJournalContext) { previous, current in
+        .onChange(of: journalContext) { previous, current in
             guard !previous.hasSameAuthorization(as: current) else { return }
             clearRound()
             if previous.ownerID != current.ownerID || previous.targetLanguage != current.targetLanguage {
@@ -175,9 +201,8 @@ struct SpeakView: View {
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)
             .receive(on: RunLoop.main)) { _ in
             // PrivacyStore's consent values are persisted rather than observable.
-            let current = store.speakJournalContext
-            if (journal.scope.map { !$0.context.hasSameAuthorization(as: current) } ?? false)
-                || (lastRequest.map { !$0.context.hasSameAuthorization(as: current) } ?? false) {
+            if (journal.scope.map { !$0.context.hasSameAuthorization(as: journalContext) } ?? false)
+                || (lastRequest.map { !$0.context.hasSameAuthorization(as: store.speakJournalContext) } ?? false) {
                 clearRound()
             }
         }
@@ -218,7 +243,6 @@ struct SpeakView: View {
     private func cancelVoiceRound() {
         if journal.scope != nil || recorder.isRecording {
             journal.cancel()
-            recorder.prepareTranscript(nil)
             recorder.cancel()
         }
         startTask?.cancel()
@@ -699,6 +723,7 @@ struct SpeakView: View {
             Text(spokenText).scaledFont(19, weight: .medium).foregroundStyle(Theme.text)
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("speak-journal-transcript")
         }
         .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1054,7 +1079,7 @@ struct SpeakView: View {
         Haptics.tap()
         clearRound()
         NaturalVoice.shared.stop()
-        let context = store.speakJournalContext
+        let context = journalContext
         guard context.processingConsent != nil else {
             AIConsentCenter.shared.consentNeeded()
             return
@@ -1064,9 +1089,10 @@ struct SpeakView: View {
         let cap = mode == .free ? SpeakRecordingCap.seconds(forMinutes: selectedDuration) : Tuning.speakGuidedRecordingSeconds
         startTask = Task {
             defer { if round == roundToken { startTask = nil } }
-            let table = await SpeakRouteClient.shared.cachedTable()
-            guard !Task.isCancelled, journal.isCurrent(scope, context: store.speakJournalContext) else { return }
-            let plan = SpeakTranscriptPlan.journal(language: context.targetLanguage, nativeLanguage: context.nativeLanguage, table: table)
+            let table = await recordingTable()
+            guard !Task.isCancelled, journal.isCurrent(scope, context: journalContext) else { return }
+            let plan = SpeakTranscriptPlan.journal(language: context.targetLanguage, nativeLanguage: context.nativeLanguage,
+                                                   table: table, liveStreaming: usesRecognitionReplay || Tuning.speakLiveStreamingAvailable)
             guard plan.isAvailable else {
                 journal.cancel()
                 micNotice = SpeakTranscriptCopy.unavailable
@@ -1074,21 +1100,24 @@ struct SpeakView: View {
             }
             // Resolve the permission prompt before handing scope to the recorder.
             // A pending permission response can outlive the view that requested it.
-            let permitted = await recorder.requestPermission()
-            guard !Task.isCancelled, journal.isCurrent(scope, context: store.speakJournalContext) else { return }
+            let permitted = usesRecognitionReplay ? true : await recorder.requestPermission()
+            guard !Task.isCancelled, journal.isCurrent(scope, context: journalContext) else { return }
             guard permitted else {
                 journal.cancel()
                 showSettingsAlert = true
                 return
             }
             let store = store
+            let usesReplay = usesRecognitionReplay
             journal.configure(scope, plan: plan, table: table, vocabulary: store.vocabularySnapshot(), isAuthorized: {
-                context.hasSameAuthorization(as: store.speakJournalContext)
+                context.hasSameAuthorization(as: Self.currentJournalContext(store, usesReplay: usesReplay))
             })
             // The worker's consent field controls retention for training.
-            recorder.prepareTranscript(plan, sessionId: scope.sessionID, consent: "none")
-            let result = await recorder.start(maxSeconds: cap)
-            guard !Task.isCancelled, journal.isCurrent(scope, context: store.speakJournalContext) else { return }
+            recorder.prepareTranscript(plan, sessionId: scope.sessionID, consent: "none") { [weak journal = journal] packet in
+                journal?.receive(packet, from: scope)
+            }
+            let result = await startCapture(scope, maxSeconds: cap)
+            guard !Task.isCancelled, journal.isCurrent(scope, context: journalContext) else { return }
             if case .failure(let failure) = result {
                 journal.cancel()
                 recorder.prepareTranscript(nil)
@@ -1102,10 +1131,26 @@ struct SpeakView: View {
         }
     }
 
+    private func recordingTable() async -> SpeakRoutingTable {
+        #if DEBUG
+        if usesRecognitionReplay { return SpeakJournalReplay.table }
+        #endif
+        return await SpeakRouteClient.shared.cachedTable()
+    }
+
+    private func startCapture(_ scope: SpeakJournalScope, maxSeconds: Int) async -> Result<Void, VoiceRecorder.StartFailure> {
+        #if DEBUG
+        if usesRecognitionReplay {
+            return recorder.startRecognitionReplay(maxSeconds: maxSeconds, packets: SpeakJournalReplay.packets(for: scope))
+        }
+        #endif
+        return await recorder.start(maxSeconds: maxSeconds) { journal.isCurrent(scope, context: journalContext) }
+    }
+
     /// Pick up the manual, cap or interruption stop and settle the same journal once.
     private func finishRecording(reason: SpeakEndReason) {
         guard let scope = journal.scope else { return }
-        guard journal.isCurrent(scope, context: store.speakJournalContext) else {
+        guard journal.isCurrent(scope, context: journalContext) else {
             clearRound()
             return
         }
@@ -1113,18 +1158,19 @@ struct SpeakView: View {
         let round = roundToken
         transcribeTask = Task {
             let outcome = await journal.transcribe(scope) {
-                await recorder.stopAndTranscribe(language: SpeakRouting.normalised(scope.context.targetLanguage))
+                await recorder.stopAndTranscribe(language: SpeakRouting.normalised(scope.context.targetLanguage),
+                                                 useCapturedTranscript: journal.hasSettledRecognition(scope))
             }
             guard !Task.isCancelled, round == roundToken else { return }
-            let finished = await journal.finish(scope, outcome: outcome, reason: reason, store: store)
+            let finished = await journal.finish(scope, outcome: outcome, reason: reason, currentContext: { journalContext }, store: store)
             guard !Task.isCancelled, round == roundToken else { return }
             transcribeTask = nil
-            guard finished, scope.context.hasSameAuthorization(as: store.speakJournalContext) else { return }
+            guard finished, scope.context.hasSameAuthorization(as: journalContext) else { return }
             let fallbackText: String?
             if case .text(let text) = outcome { fallbackText = text } else { fallbackText = nil }
             if let text = journal.finalizedText ?? fallbackText {
                 withAnimation(Theme.motion(.spring(response: 0.4, dampingFraction: 0.85), reduceMotion: reduceMotion)) { spokenText = text }
-                if journalRecap == nil, store.activeLanguageHasAuthoredContent {
+                if !usesRecognitionReplay, journalRecap == nil, store.activeLanguageHasAuthoredContent {
                     runFeedback(for: text, prompt: scope.prompt?.text ?? "", context: scope.context)
                 }
             } else {
@@ -1215,7 +1261,7 @@ struct SpeakView: View {
                 SpeakWaveform(color: Theme.errorText)
                     .padding(.horizontal, Layout.gutter * 2)
                 if let scope = journal.scope, let hint = journal.liveHint,
-                   scope.context.hasSameAuthorization(as: store.speakJournalContext) {
+                   scope.context.hasSameAuthorization(as: journalContext) {
                     Text(hint.text)
                         .scaledFont(20, weight: .semibold)
                         .foregroundStyle(Theme.text)
@@ -1223,8 +1269,9 @@ struct SpeakView: View {
                         .lineLimit(2)
                         .padding(.horizontal, Layout.gutter)
                         .id(hint.id)
+                        .accessibilityIdentifier("speak-journal-hint")
                         .onAppear {
-                            if recorder.isRecording, journal.isCurrent(scope, context: store.speakJournalContext) {
+                            if recorder.isRecording, journal.isCurrent(scope, context: journalContext) {
                                 journal.markHintDisplayed(hint)
                             }
                         }
@@ -1245,6 +1292,7 @@ struct SpeakView: View {
                     .foregroundStyle(Theme.textSecondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, Layout.gutter)
+                    .accessibilityIdentifier("speak-journal-disclosure")
             }
         }
         .padding(.top, Space.md)
@@ -1287,6 +1335,7 @@ struct SpeakView: View {
         .disabled(!usable || busy)
         .pressable()
         .accessibilityLabel(micTitle)
+        .accessibilityIdentifier("speak-journal-mic")
         .accessibilityHint(usable ? "" : state.message(typedAlternative: typedAlternative))
     }
 }

@@ -27,6 +27,8 @@ struct OkiriApp: App {
                     .environment(store)
             } else if let replay = SpeakArchiveReplayLaunchView.options {
                 SpeakArchiveReplayLaunchView(options: replay).environment(auth)
+            } else if let entry = SpeakJournalReplayLaunchView.entry {
+                SpeakJournalReplayLaunchView(entry: entry).environment(auth)
             } else if ProcessInfo.processInfo.arguments.contains("-test-watch-catalogue") {
                 WatchView(onClose: {}).environment(store)
             } else {

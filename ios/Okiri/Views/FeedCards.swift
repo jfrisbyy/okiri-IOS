@@ -847,6 +847,18 @@ struct FeedQuickCheckCard: View {
 
 /// A bundled speaking prompt: the French large, the challenge in English, the
 /// words to use, and a mic that opens Speak with it.
+struct FeedSpeakPromptPresentation: ViewModifier {
+    let store: AppStore
+    @Binding var prompt: SpeakingPrompt?
+
+    func body(content: Content) -> some View {
+        content.fullScreenCover(item: $prompt) { selected in
+            SpeakView(onClose: { prompt = nil }, initialPrompt: selected)
+                .environment(store)
+        }
+    }
+}
+
 struct FeedSpeakPromptCard: View {
     let item: FeedItem
     let insets: FeedChromeInsets

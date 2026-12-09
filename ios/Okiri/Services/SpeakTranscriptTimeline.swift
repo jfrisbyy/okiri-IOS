@@ -10,6 +10,8 @@ nonisolated struct SpeakTimelineEvent: Hashable, Sendable {
     let sentences: [SpeakWordRange]
     let isFinal: Bool
     var gap = false
+    /// A streaming provider may finalize words before the sentence ends.
+    var preservesFinalPrefix = false
 }
 
 /// Identity and timing of a sentence at the revision that completed it.
@@ -102,21 +104,22 @@ nonisolated struct SpeakTranscriptTimeline: Sendable {
         guard event.words.count >= priorCount else { return nil }
         var words = event.words
         var completions = previous?.completions ?? []
-        var settledCount = priorCount
+        var completedCount = completions.last.map { $0.range.last + 1 } ?? 0
         let candidateRanges = event.sentences.sorted { $0.first < $1.first }
         for range in candidateRanges {
-            guard range.first >= settledCount, words.indices.contains(range.last) else { continue }
-            guard event.isFinal || (settledCount...range.last).allSatisfy({ words[$0].state == .final }) else { break }
+            guard range.first >= completedCount, words.indices.contains(range.last) else { continue }
+            guard event.isFinal || (completedCount...range.last).allSatisfy({ words[$0].state == .final }) else { break }
             completions.append(SpeakTimelineCompletedSpan(sequence: event.sequence, revision: event.revision,
                                                          range: range, end: words[range.last].end))
-            settledCount = range.last + 1
+            completedCount = range.last + 1
         }
-        if event.isFinal, candidateRanges.isEmpty, settledCount < words.count {
-            let range = SpeakWordRange(settledCount, words.count - 1)
+        if event.isFinal, candidateRanges.isEmpty, completedCount < words.count {
+            let range = SpeakWordRange(completedCount, words.count - 1)
             completions.append(SpeakTimelineCompletedSpan(sequence: event.sequence, revision: event.revision,
                                                          range: range, end: words[range.last].end))
         }
-        if event.isFinal { settledCount = words.count }
+        let providerFinalCount = event.preservesFinalPrefix ? words.prefix(while: { $0.state == .final }).count : 0
+        let settledCount = event.isFinal ? words.count : max(priorCount, completedCount, providerFinalCount)
         for index in words.indices {
             if index < priorCount, let previous {
                 let prior = previous.event.words[index]
@@ -127,7 +130,8 @@ nonisolated struct SpeakTranscriptTimeline: Sendable {
             }
         }
         let normalized = SpeakTimelineEvent(sequence: event.sequence, revision: event.revision, words: words,
-                                            sentences: event.sentences, isFinal: event.isFinal, gap: event.gap)
+                                            sentences: event.sentences, isFinal: event.isFinal, gap: event.gap,
+                                            preservesFinalPrefix: event.preservesFinalPrefix)
         return Segment(event: normalized, settledCount: settledCount, completions: completions)
     }
 
@@ -141,6 +145,16 @@ nonisolated struct SpeakTranscriptTimeline: Sendable {
             let shifted = SpeakWordRange(base + span.range.first, base + span.range.last)
             snapshot.completedSpans.append(SpeakTimelineCompletedSpan(sequence: span.sequence, revision: span.revision,
                                                                       range: shifted, end: span.end))
+        }
+        if closing, segment.event.preservesFinalPrefix {
+            let first = segment.completions.last.map { $0.range.last + 1 } ?? 0
+            let last = segment.settledCount - 1
+            if first <= last {
+                snapshot.completedSpans.append(SpeakTimelineCompletedSpan(
+                    sequence: segment.event.sequence, revision: segment.event.revision,
+                    range: SpeakWordRange(base + first, base + last), end: segment.event.words[last].end
+                ))
+            }
         }
         if segment.event.gap { snapshot.gaps.append(segment.event.sequence) }
     }

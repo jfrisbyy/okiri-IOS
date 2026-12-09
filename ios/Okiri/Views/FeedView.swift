@@ -837,10 +837,7 @@ private struct FeedSheetsModifier: ViewModifier {
                 }
                 .environment(store)
             }
-            .fullScreenCover(item: $speakPrompt) { prompt in
-                SpeakView(onClose: { speakPrompt = nil }, initialPrompt: prompt)
-                    .environment(store)
-            }
+            .modifier(FeedSpeakPromptPresentation(store: store, prompt: $speakPrompt))
             .sheet(item: $shadowingRequest) { request in
                 FeedShadowingSheet(request: request)
                     .environment(store)

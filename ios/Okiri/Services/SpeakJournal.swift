@@ -38,6 +38,8 @@ nonisolated struct SpeakJournalScope: Hashable {
     let prompt: SpeakingPrompt?
     let startedAt: Date
 
+    var activity: SpeakActivity { .journal }
+
     var archiveKey: SpeakArchiveKey {
         SpeakArchiveKey(ownerID: context.ownerID, language: context.targetLanguage, sessionID: sessionID)
     }
@@ -162,6 +164,7 @@ final class SpeakJournal {
     @ObservationIgnored private var fallbackRecording: URL?
     @ObservationIgnored private var plan: SpeakTranscriptPlan?
     @ObservationIgnored private var timeline = SpeakTranscriptTimeline()
+    @ObservationIgnored private var recognition: SpeakJournalRecognitionAdapter?
     @ObservationIgnored private var detector: IncrementalSpanDetection?
     @ObservationIgnored private var detectionTasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var sourceLanguages: Set<String> = []
@@ -211,6 +214,13 @@ final class SpeakJournal {
         authorization = isAuthorized
         recordedAt = now()
         sourceLanguages = Set(table.recognisers.filter { $0.value == .liveTagged }.map(\.key))
+        if plan.source == .liveTagged || plan.source == .liveTarget {
+            recognition = SpeakJournalRecognitionAdapter(sessionID: origin.sessionID, generation: origin.generation,
+                                                         targetLanguage: origin.context.targetLanguage,
+                                                         nativeLanguage: origin.context.nativeLanguage,
+                                                         sourceLanguages: sourceLanguages,
+                                                         tagsAreEvidence: plan.source == .liveTagged)
+        }
         detector = IncrementalSpanDetection(sessionId: origin.sessionID, language: origin.context.targetLanguage,
                                             nativeLanguage: origin.context.nativeLanguage, generation: origin.generation,
                                             sourceLanguages: sourceLanguages)
@@ -245,6 +255,12 @@ final class SpeakJournal {
         guard permitsEvents(from: origin), phase == .recording || phase == .finishing,
               let snapshot = timeline.apply(event) else { return }
         process(snapshot, origin: origin)
+    }
+
+    func receive(_ packet: SpeakJournalRecognitionPacket, from origin: SpeakJournalScope) {
+        guard permitsEvents(from: origin), phase == .recording || phase == .finishing,
+              let event = recognition?.receive(packet) else { return }
+        receive(event, from: origin)
     }
 
     private func receive(_ result: SpeakTranscriptResult, from origin: SpeakJournalScope) {
@@ -293,6 +309,9 @@ final class SpeakJournal {
         guard phase == .recording || phase == .finishing, let scheduler else { return }
         let spans = CodeSwitchSegmenter.hintCandidates(words: snapshot.words, options: segmentOptions(origin: origin, ended: false),
                                                       languageID: nil, detected: detector?.known ?? [])
+            .filter { span in
+                snapshot.sentences.contains { $0.contains(span.range.first) && $0.contains(span.range.last) }
+            }
         let eligible = Dictionary(uniqueKeysWithValues: spans.map { ($0.range, $0) })
         hintRevision &+= 1
         for (range, previous) in offered where eligible[range] != previous {
@@ -360,6 +379,10 @@ final class SpeakJournal {
         return true
     }
 
+    func hasSettledRecognition(_ origin: SpeakJournalScope) -> Bool {
+        recognition != nil && permitsEvents(from: origin) && timeline.snapshot.words.contains { $0.state == .final }
+    }
+
     func transcribe(_ origin: SpeakJournalScope,
                     using capture: () async -> TranscriptionOutcome) async -> TranscriptionOutcome {
         guard scope == origin, phase == .finishing else { return .nothingHeard }
@@ -403,7 +426,8 @@ final class SpeakJournal {
     func finish(_ origin: SpeakJournalScope, outcome: TranscriptionOutcome, reason: SpeakEndReason,
                 currentContext: () -> SpeakJournalContext, store: AppStore? = nil) async -> Bool {
         guard scope == origin, phase == .finishing, permitsEvents(from: origin) else { return false }
-        if timeline.snapshot.words.isEmpty, case let .text(text) = outcome {
+        if !timeline.snapshot.words.contains(where: { $0.state == .final }), case let .text(text) = outcome {
+            timeline = SpeakTranscriptTimeline()
             _ = timeline.apply(.fromText(text))
         }
         let final = timeline.finish()
@@ -442,7 +466,7 @@ final class SpeakJournal {
         let end = endedAt ?? now()
         let session = SpeakSession(id: origin.sessionID, language: origin.context.targetLanguage,
                                    nativeLanguage: origin.context.nativeLanguage, level: origin.context.level,
-                                   promptId: origin.prompt?.id, mode: .speech, activity: .journal,
+                                   promptId: origin.prompt?.id, mode: .speech, activity: origin.activity,
                                    route: plan?.decision.route ?? .ownPipeline, startedAt: start, endedAt: end, endedBy: reason,
                                    words: CodeSwitchSegmenter.retagged(final.words, spans: spans), sentences: final.sentences,
                                    spans: spans, bridges: shownBridges, audioSeconds: max(0, end.timeIntervalSince(start)))
@@ -538,6 +562,7 @@ final class SpeakJournal {
         authorization = nil
         plan = nil
         timeline = SpeakTranscriptTimeline()
+        recognition = nil
         detector = nil
         sourceLanguages = []
         vocabulary = nil

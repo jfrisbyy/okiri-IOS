@@ -124,16 +124,11 @@ struct PlacementFlowTests {
     @Test func placementAnswersCountOnlyOnceAndOnlyForTheTestBank() throws {
         let store = contentStore()
         var engine = store.makePlacementTest(seed: 1)
-        var another = store.makePlacementTest(seed: 2)
-        var foreign = try #require(another.next())
-        // Hand-bank items can share IDs across tests; use a probe unique to another bank.
-        while !foreign.isProbe {
-            another.record(foreign, correct: true)
-            foreign = try #require(another.next())
-        }
+        let foreign = question(1, .vocabulary, "everyday-vocab", 0)
         engine.record(foreign, correct: true)
         #expect(engine.asked.isEmpty)
-        let first = try #require(engine.next())
+        let next = engine.next()
+        let first = try #require(next)
         engine.record(first, correct: true)
         engine.record(first, correct: false)
         #expect(engine.asked.count == 1 && engine.correctCount == 1 && engine.missed.isEmpty)

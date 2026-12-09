@@ -150,6 +150,7 @@ export function parseNewsSearch(
     const c = canonicalUrl(u);
     if (c) cited.add(c);
   }
+  const sourceTitles = new Map((res.searchResults ?? []).map(r => [canonicalUrl(r.url), r.title] as const));
   const hits: NewsHit[] = [];
   const problems: HitProblem[] = [];
   const maxAge = CONFIG.originals.newsMaxAgeDays * 86_400_000;
@@ -164,7 +165,8 @@ export function parseNewsSearch(
       continue;
     }
     // Never invent: the story's own page must be one the search cited.
-    if (!cited.has(canonical)) {
+    const sourceTitle = sourceTitles.get(canonical);
+    if (!cited.has(canonical) || (sourceTitle && !matchesSourceTitle(headline, sourceTitle))) {
       problems.push("uncited");
       continue;
     }
@@ -213,6 +215,18 @@ export function parseNewsSearch(
     if (hits.length >= cfg.storiesPerSearch) break;
   }
   return { hits, problems };
+}
+
+/** Compare the source-language headline to the title returned for the same search URL. */
+function matchesSourceTitle(headline: string, source: string): boolean {
+  const words = (s: string) => s.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const a = words(headline), b = words(source);
+  if (!a.length || !b.length) return false;
+  const plainA = a.join(" "), plainB = b.join(" ");
+  if (plainB.includes(plainA) || plainA.includes(plainB) && b.length >= 3) return true;
+  const significant = new Set(a.filter(word => word.length > 2));
+  const matching = new Set(b.filter(word => significant.has(word)));
+  return matching.size >= 2 && matching.size >= significant.size * 0.55;
 }
 
 /** The search's own image for a story's page, credited to the outlet; null when none fits. */

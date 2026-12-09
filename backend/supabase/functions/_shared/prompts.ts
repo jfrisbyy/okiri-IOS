@@ -177,7 +177,7 @@ export function newsSearchPrompt(desk: NewsSearchDesk, stories: number, minFacts
   return {
     system:
       "You are a careful news researcher with web access. Find real, distinct news stories published in the last 24 hours. " +
-      "For each story give the URL of the article itself from your search results (never invent a URL, a source, a quote or a fact), " +
+      "For each story use the exact source-language headline and URL from the same individual search result (never invent a URL, a source, a quote or a fact), " +
       "the name of the publication, its publication time (ISO 8601), the ISO 3166 alpha-2 codes of the countries it concerns, " +
       `the ISO 639-1 code of the article's language, up to 3 topic ids from this list only: ${CONFIG.newsTagging.topics.join(", ")}, ` +
       `and ${minFacts}-${maxFacts} short factual notes in your own words (no quotations, nothing the article does not support). ` +

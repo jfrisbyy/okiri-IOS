@@ -193,3 +193,12 @@ Deno.test("wave 2: the story's own publication date is kept, and an undated stor
 Deno.test("another article on the same outlet cannot supply this story's photo", () => {
   assertEquals(resultImage([{ imageUrl: "https://cdn.example.com/photo.jpg", originUrl: "https://publisher.test/other", width: 1200, height: 800 }], "https://publisher.test/story", "Publisher"), null);
 });
+
+Deno.test("a cited URL whose search title describes a different story is rejected", () => {
+  const hit = story(1);
+  const data = { text: JSON.stringify({ stories: [hit] }), citations: [hit.url],
+    searchResults: [{ url: hit.url, title: "Election results from a different country", date: null }] };
+  assertEquals(parseNewsSearch(data, INTL, NOW).hits.length, 0);
+  data.searchResults[0].title = hit.headline + " | Harbour Times";
+  assertEquals(parseNewsSearch(data, INTL, NOW).hits.length, 1);
+});

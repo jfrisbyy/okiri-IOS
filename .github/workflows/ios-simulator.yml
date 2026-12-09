@@ -8,37 +8,55 @@ on:
       suite:
         description: Simulator tests to run
         type: choice
-        options: [baseline, discovery]
+        options: [baseline, discovery, discovery-ui]
         default: baseline
+      discovery_sha:
+        description: Exact S12 commit for discovery-ui
+        type: string
 permissions:
   contents: read
 jobs:
   simulator:
     runs-on: macos-26
     timeout-minutes: 35
+    env:
+      TEST_SUITE: ${{ inputs.suite }}
+      DISCOVERY_UI_TEST: testSmartSearchOpensCreatorProfilePlaysItemAndReturns
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Verify and check out pinned discovery commit
-        if: github.event_name == 'workflow_dispatch' && inputs.suite == 'discovery'
+        if: github.event_name == 'workflow_dispatch' && (inputs.suite == 'discovery' || inputs.suite == 'discovery-ui')
         env:
           DISCOVERY_COMMIT: 4bec30efeb4c3901b11cceaf3a5b4179259e2093
           DISCOVERY_REF: refs/heads/codex/okiri-20261208/s12
+          REQUESTED_DISCOVERY_COMMIT: ${{ inputs.discovery_sha }}
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$TEST_SUITE" == discovery-ui ]]; then
+            if [[ ! "$REQUESTED_DISCOVERY_COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+              echo 'Discovery UI requires a 40-character lowercase commit SHA' >&2
+              exit 1
+            fi
+            DISCOVERY_COMMIT=$REQUESTED_DISCOVERY_COMMIT
+          fi
           git fetch --no-tags origin "$DISCOVERY_REF"
           git merge-base --is-ancestor "$DISCOVERY_COMMIT" FETCH_HEAD
           git checkout --detach "$DISCOVERY_COMMIT"
           test "$(git rev-parse HEAD)" = "$DISCOVERY_COMMIT"
+          if [[ "$TEST_SUITE" == discovery-ui ]] &&
+             ! git grep -q -E "func[[:space:]]+$DISCOVERY_UI_TEST[[:space:]]*\(" HEAD -- ios/OkiriUITests; then
+            echo "Missing Discovery UI test: $DISCOVERY_UI_TEST" >&2
+            exit 1
+          fi
       - name: Build Okiri and run selected simulator tests
-        env:
-          TEST_SUITE: ${{ inputs.suite }}
         shell: bash
         run: |
           set -euo pipefail
-          case "${TEST_SUITE:-baseline}" in
+          suite=${TEST_SUITE:-baseline}
+          case "$suite" in
             baseline)
               tests=(
                 -only-testing:OkiriTests/StoreModeTests
@@ -47,7 +65,7 @@ jobs:
                 -only-testing:OkiriUITests/OkiriUITests/testArticleCanScrollBackToHeadlineFromFooter
               )
               ;;
-            discovery)
+            discovery|discovery-ui)
               tests=(
                 -only-testing:OkiriTests/SmartSearchRankingTests
                 -only-testing:OkiriTests/SmartSearchModelTests
@@ -59,9 +77,22 @@ jobs:
               exit 1
               ;;
           esac
+          if [[ "$suite" == discovery-ui ]]; then
+            tests+=("-only-testing:OkiriUITests/OkiriUITests/$DISCOVERY_UI_TEST")
+          fi
           printf 'Product SHA %s\n' "$(git rev-parse HEAD)"
           printf 'Test filter %s\n' "${tests[@]}"
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,group in sorted(d.items(), reverse=True) if ".iOS-" in r for x in group if x["name"].startswith("iPhone")))')
-          xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri \
-            -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO \
-            -parallel-testing-enabled NO "${tests[@]}"
+          build=(xcodebuild test -project ios/Okiri.xcodeproj -scheme Okiri
+            -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO
+            -parallel-testing-enabled NO "${tests[@]}")
+          if [[ "$suite" == discovery-ui ]]; then
+            log="$RUNNER_TEMP/okiri-discovery-ui.log"
+            "${build[@]}" | tee "$log"
+            if ! grep -Fq "Test Case '-[OkiriUITests.OkiriUITests $DISCOVERY_UI_TEST]' passed (" "$log"; then
+              echo "Discovery UI test did not report a passing result: $DISCOVERY_UI_TEST" >&2
+              exit 1
+            fi
+          else
+            "${build[@]}"
+          fi

@@ -1,7 +1,7 @@
 import { register } from "node:module";
 import { pathToFileURL } from "node:url";
 register("./hooks.mjs", import.meta.url);
-const F = "/home/user/okiri-IOS/backend/supabase/functions";
+const F = new URL("../../supabase/functions", import.meta.url).pathname;
 const fake = await import("./fake_supabase.mjs");
 const env = { SUPABASE_URL: "https://x.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "svc", YOUTUBE_API_KEY: "yt-key", SUPADATA_API_KEY: "sd-key", CLIP_POOL_CRON_SECRET: "cron-secret" };
 let handler;
@@ -133,7 +133,12 @@ body = await res.json();
 const st = body.result;
 check(res.status === 200 && st.charts === 9 && st.channelsPolled === 1 && st.searches === 1, `ingest: charts, channel, search ran (${JSON.stringify(st)})`);
 check(st.admitted === 3 + 0 && st.rejected === 1, "ingest: between-band chart video rejected, others admitted");
-check(st.allowance === 6690 && st.channelsDiscovered === 1, "ingest: allowance net of today's ledger; new channel proposed");
+// The expected allowance comes from config (quota.ts + the source pages' reserve), not a literal that goes stale.
+const { allowance: ingestAllowance } = await import(pathToFileURL(`${F}/_shared/quota.ts`).href);
+const { sourcePageReserveLeft } = await import(pathToFileURL(`${F}/_shared/source_page.ts`).href);
+const ledgerToday = { chart: 10 }; // the quota_ledger rows the resolver above serves
+const expectedAllowance = ingestAllowance("ingest", ledgerToday) - sourcePageReserveLeft(ledgerToday);
+check(st.allowance === expectedAllowance && st.channelsDiscovered === 1, `ingest: allowance net of today's ledger (${st.allowance} vs ${expectedAllowance}); new channel proposed`);
 const kinds = Object.fromEntries(ledger.map((l) => [l.p_kind, l.p_units]));
 check(kinds.chart === 9 && kinds.channel_uploads === 1 && kinds.search_bank === 100 && kinds.video_details === 1 && kinds.channel_details === 1, `ingest: ledger ${JSON.stringify(kinds)}`);
 check(updates.at(-1).status === "ok", "ingest: run logged");
@@ -185,6 +190,8 @@ check(body.result.videosRefreshed === 1 && body.result.videosDeleted === 1, `ref
     return null;
   };
   // Not loaded (CONFIG names no version): every form answers null.
+  const configuredFr = CONFIG.languages.fr.lexiconVersion;
+  CONFIG.languages.fr.lexiconVersion = null;
   fake.setRpcResolver((name, args) => lexRpc(name, args) ?? { data: null, error: null });
   res = await handlers.lexicon(new Request("https://f/lexicon", { method: "POST", body: JSON.stringify({ forms: ["alpha"] }) }));
   body = await res.json();
@@ -223,7 +230,7 @@ check(body.result.videosRefreshed === 1 && body.result.videosDeleted === 1, `ref
     check(body.result.lexBackfilled === 1 && backfilled && backfilled.lexicon_version === 1 && !("clip_start" in backfilled),
       `enrich: backfill re-profiles a ready item without re-cutting it (${JSON.stringify(body.result)})`);
   } finally {
-    CONFIG.languages.fr.lexiconVersion = null;
+    CONFIG.languages.fr.lexiconVersion = configuredFr;
   }
 }
 

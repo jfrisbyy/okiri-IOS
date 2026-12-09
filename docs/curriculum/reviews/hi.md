@@ -35,7 +35,7 @@ linguistic correction below except A2 rests on [I], with Reviewer A and the reso
 
 **Result after resolution:** the map still has **226 concepts** (A1 71, A2 47, B1 42, B2 29, C1
 21, C2 16; 192 counted for level-up). None was added, re-levelled, renamed or removed. There
-are 20 re-descriptions and 7 prerequisite edges added. The notes have 226 blocks.
+are 19 re-descriptions and 7 prerequisite edges added. The notes have 226 blocks.
 `python3 docs/curriculum/validate.py docs/curriculum/hi.md` reports OK.
 
 ---

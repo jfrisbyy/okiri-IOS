@@ -100,6 +100,38 @@ def test_caption_upload_job_and_store(client):
     assert clip["captions"][0]["model_licence"] == "CC-BY-NC-4.0"
 
 
+def test_caption_result_is_delivered_once_then_nulled(client):
+    r = client.post("/v1/captions/jobs/upload", files={"file": ("chunk.m4a", wav(), "audio/wav")},
+                    data={"lang": "ln", "source_kind": "learner_speech", "consent_scope": "none"})
+    jid = r.json()["job_id"]
+    job = wait_job(client, jid)
+    assert job["status"] == "done" and job["result"]["segments"] and job["delivered"] is True
+    again = client.get(f"/v1/captions/jobs/{jid}").json()
+    assert again["status"] == "done" and again["result"] is None and again["input"] == {}
+    assert again["delivered"] is True
+
+
+def test_old_job_rows_are_pruned(client):
+    r = client.post("/v1/captions/jobs/upload", files={"file": ("a.wav", wav(), "audio/wav")},
+                    data={"lang": "ln"})
+    jid = r.json()["job_id"]
+    wait_job(client, jid)
+    st = client.app.state
+    hours = st.cfg.store.job_retention_hours
+    # Not yet old: the forced sweep keeps it.
+    assert st.prune_jobs(force=True) == 0
+    assert client.get(f"/v1/captions/jobs/{jid}").status_code == 200
+    # Older than the retention: gone, whatever its state.
+    import okiri_speech.api as api_mod
+    real = api_mod.time.time
+    try:
+        api_mod.time.time = lambda: real() + hours * 3600 + 60
+        assert st.prune_jobs(force=True) == 1
+    finally:
+        api_mod.time.time = real
+    assert client.get(f"/v1/captions/jobs/{jid}").status_code == 404
+
+
 def test_store_needs_licence(client):
     r = client.post("/v1/captions/jobs/upload", files={"file": ("a.wav", wav(), "audio/wav")},
                     data={"lang": "ln", "store": "true"})

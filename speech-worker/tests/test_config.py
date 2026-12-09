@@ -48,3 +48,11 @@ def test_config_file_from_env(tmp_path):
     cfg = load_config(env={"OKIRI_SPEECH_CONFIG": str(p)})
     assert cfg.asr.base_model == "my/model"
     assert cfg.segmenting.max_window_s == 30.0  # defaults fill the rest
+
+
+def test_job_retention_defaults_to_24h_and_cannot_exceed_it():
+    cfg = load_config(env={})
+    assert cfg.store.job_retention_hours == 24.0
+    assert cfg.store.job_prune_interval_s > 0
+    with pytest.raises(ConfigError, match="job_retention_hours"):
+        load_config(env={"OKIRI_SPEECH__STORE__JOB_RETENTION_HOURS": "48"})

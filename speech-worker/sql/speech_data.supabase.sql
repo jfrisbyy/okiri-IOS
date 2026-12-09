@@ -112,6 +112,12 @@ alter table speech.clips enable row level security;
 alter table speech.captions enable row level security;
 alter table speech.corrections enable row level security;
 alter table speech.provenance_events enable row level security;
+-- Privacy (additive): a finished job's result is nulled when first delivered
+-- (delivered_at), and every job row is deleted 24 hours after created_at
+-- (store.job_retention_hours; Store.prune_jobs does both locally).
+alter table speech.jobs add column if not exists delivered_at timestamptz;
+create index if not exists jobs_created on speech.jobs (created_at);
+
 alter table speech.jobs enable row level security;
 revoke all on schema speech from anon, authenticated;
 revoke all on all tables in schema speech from anon, authenticated;

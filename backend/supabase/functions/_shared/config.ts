@@ -1322,6 +1322,11 @@ export const CONFIG = {
       workerTokenEnv: "OKIRI_SPEECH_TOKEN",
       /** Licence recorded on a learner's clip the worker keeps (only with the learner's training consent). */
       learnerClipLicence: "okiri-learner-consent-v1",
+      /** The `user_consents` kind that lets the worker keep a learner's chunk for training (opt-in, 18+, granted
+       *  through the consent function). The body's `consent=training` counts only with a live row of it. */
+      trainingConsentKind: "audio_training",
+      /** Rows below this consent-text version no longer count. */
+      trainingConsentMinVersion: 1,
     },
     /** The two speaking modes (pass 3, "two different speaking modes"), mirrored by SpeakCallModeRules on the phone. */
     modes: {

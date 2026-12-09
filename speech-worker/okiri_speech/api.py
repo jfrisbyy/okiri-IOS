@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import secrets
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 
@@ -62,13 +63,33 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
     app = FastAPI(title="Okiri speech worker", version=__version__)
     pool = ThreadPoolExecutor(max_workers=cfg.service.job_workers, thread_name_prefix="caption")
     store_lock = threading.Lock()
-    state: dict = {"store": store}
+    state: dict = {"store": store, "pruned_at": 0.0}
 
     def get_store() -> Store:
         with store_lock:
             if state["store"] is None:
                 state["store"] = Store.from_config(cfg)
             return state["store"]
+
+    def prune_jobs(force: bool = False) -> int:
+        """Deletes job rows past store.job_retention_hours; at most once per interval unless forced."""
+        now = time.time()
+        with store_lock:
+            if not force and now - state["pruned_at"] < cfg.store.job_prune_interval_s:
+                return 0
+            state["pruned_at"] = now
+        try:
+            return get_store().prune_jobs(cfg.store.job_retention_hours * 3600, now=now)
+        except Exception:  # never fail a request over the sweep; the timer retries
+            return 0
+
+    stop = threading.Event()
+
+    def prune_loop() -> None:
+        while not stop.wait(cfg.store.job_prune_interval_s):
+            prune_jobs()
+
+    threading.Thread(target=prune_loop, name="job-prune", daemon=True).start()
 
     def auth(authorization: str = Header(default="")) -> None:
         token = os.environ.get(cfg.service.auth_token_env, "")
@@ -160,6 +181,7 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
             validate_url(body.audio_url, cfg.service)
         except AudioError as e:
             raise HTTPException(400, str(e)) from None
+        prune_jobs()
         jid = get_store().create_job("caption", body.lang, {k: v for k, v in req.items()})
         pool.submit(run_caption_job, jid, None, req)
         return {"job_id": jid, "status": "queued"}
@@ -175,13 +197,16 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
                    source_ref=source_ref, licence=licence, consent_scope=consent_scope)
         _validate_job(req)
         data = await read_upload(file)
+        prune_jobs()
         jid = get_store().create_job("caption", lang, {**req, "filename": file.filename})
         pool.submit(run_caption_job, jid, data, req)
         return {"job_id": jid, "status": "queued"}
 
     @app.get("/v1/captions/jobs/{job_id}", dependencies=[Depends(auth)])
     def caption_job_status(job_id: str):
-        job = get_store().get_job(job_id)
+        # A finished job's result is handed over once, then nulled (Store.deliver_job).
+        prune_jobs()
+        job = get_store().deliver_job(job_id)
         if not job:
             raise HTTPException(404, "no such job")
         return job
@@ -319,6 +344,8 @@ def create_app(cfg: Config | None = None, engine: Engine | None = None,
         return {"deleted": True}
 
     app.state.engine = engine
+    app.state.prune_jobs = prune_jobs
+    app.state.stop_prune = stop
     app.state.cfg = cfg
     return app
 

@@ -2179,6 +2179,9 @@ export const RELIABILITY_CONFIG = {
     unsettledLlmCallsPerHour: 10,
     /** Provider failures (provider_events "failed") in the last hour above this count → alert. */
     providerFailuresPerHour: 20,
+    /** Free account endpoints the smoke reads (no generation, no spend). */
+    openRouterKeyUrl: "https://openrouter.ai/api/v1/key",
+    elevenLabsSubscriptionUrl: "https://api.elevenlabs.io/v1/user/subscription",
     /** Upstream request timeout for each check. */
     timeoutMs: 8_000,
     /** Functions the smoke calls without auth and expects 200 from (GET). */

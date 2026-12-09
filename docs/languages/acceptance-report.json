@@ -4,6 +4,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "shipped",
+  "evidence": {
+   "grade": "B",
+   "share": 0.269,
+   "verified": 181,
+   "unverified": 491,
+   "doc": 549,
+   "computed": 28,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "9",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -66,6 +77,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.202,
+   "verified": 401,
+   "unverified": 1586,
+   "doc": 362,
+   "computed": 31,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "4"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -130,6 +152,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.163,
+   "verified": 170,
+   "unverified": 876,
+   "doc": 357,
+   "computed": 26,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "14",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -194,6 +227,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.191,
+   "verified": 280,
+   "unverified": 1184,
+   "doc": 419,
+   "computed": 27,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "10",
+   "sources_unreachable": "3"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -258,6 +302,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.167,
+   "verified": 273,
+   "unverified": 1363,
+   "doc": 258,
+   "computed": 16,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "9",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -322,6 +377,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "B",
+   "share": 0.28,
+   "verified": 361,
+   "unverified": 926,
+   "doc": 269,
+   "computed": 20,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "10",
+   "sources_unreachable": "0"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -388,6 +454,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.105,
+   "verified": 128,
+   "unverified": 1088,
+   "doc": 306,
+   "computed": 34,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "13",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -452,6 +529,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.15,
+   "verified": 167,
+   "unverified": 948,
+   "doc": 287,
+   "computed": 31,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "18",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -516,6 +604,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.197,
+   "verified": 355,
+   "unverified": 1443,
+   "doc": 353,
+   "computed": 27,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "21",
+   "sources_unreachable": "0"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -580,6 +679,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.158,
+   "verified": 257,
+   "unverified": 1368,
+   "doc": 341,
+   "computed": 33,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "22",
+   "sources_unreachable": "4"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -644,6 +754,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.123,
+   "verified": 248,
+   "unverified": 1764,
+   "doc": 190,
+   "computed": 15,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "21",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -708,6 +829,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.179,
+   "verified": 293,
+   "unverified": 1340,
+   "doc": 235,
+   "computed": 22,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "17",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -772,6 +904,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.179,
+   "verified": 261,
+   "unverified": 1198,
+   "doc": 245,
+   "computed": 28,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -820,10 +963,8 @@
     "messages": []
    },
    "R6": {
-    "ok": false,
-    "messages": [
-     "seeds: 2 channels (need 3), 7 outlets (need 2)"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R7": {
     "ok": false,
@@ -838,6 +979,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.197,
+   "verified": 274,
+   "unverified": 1114,
+   "doc": 289,
+   "computed": 28,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "11",
+   "sources_unreachable": "5"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -902,6 +1054,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.191,
+   "verified": 257,
+   "unverified": 1089,
+   "doc": 221,
+   "computed": 0,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "1"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -968,6 +1131,17 @@
   "curriculum": true,
   "runtime": false,
   "wired": "gated",
+  "evidence": {
+   "grade": "C",
+   "share": 0.127,
+   "verified": 250,
+   "unverified": 1715,
+   "doc": 262,
+   "computed": 37,
+   "evidence_pass": "2026-12-09",
+   "sources_fetched": "16",
+   "sources_unreachable": "2"
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1032,6 +1206,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.175,
+   "verified": 40,
+   "unverified": 189,
+   "doc": 7,
+   "computed": 13,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1111,6 +1296,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.115,
+   "verified": 24,
+   "unverified": 185,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1190,6 +1386,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.071,
+   "verified": 13,
+   "unverified": 170,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1271,6 +1478,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.099,
+   "verified": 20,
+   "unverified": 182,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1352,6 +1570,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.155,
+   "verified": 30,
+   "unverified": 163,
+   "doc": 0,
+   "computed": 11,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1431,6 +1660,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.079,
+   "verified": 13,
+   "unverified": 152,
+   "doc": 0,
+   "computed": 10,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1512,6 +1752,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.092,
+   "verified": 22,
+   "unverified": 216,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1591,6 +1842,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.027,
+   "verified": 10,
+   "unverified": 361,
+   "doc": 0,
+   "computed": 22,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1670,6 +1932,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.022,
+   "verified": 7,
+   "unverified": 305,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1751,6 +2024,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.349,
+   "verified": 111,
+   "unverified": 207,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1832,6 +2116,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.075,
+   "verified": 17,
+   "unverified": 211,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1911,6 +2206,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.012,
+   "verified": 3,
+   "unverified": 257,
+   "doc": 1,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -1992,6 +2298,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.3,
+   "verified": 71,
+   "unverified": 166,
+   "doc": 7,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2071,6 +2388,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.092,
+   "verified": 17,
+   "unverified": 168,
+   "doc": 3,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2152,6 +2480,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.06,
+   "verified": 11,
+   "unverified": 173,
+   "doc": 2,
+   "computed": 5,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2231,6 +2570,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.045,
+   "verified": 14,
+   "unverified": 300,
+   "doc": 1,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2310,6 +2660,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.198,
+   "verified": 68,
+   "unverified": 276,
+   "doc": 1,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2391,6 +2752,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.11,
+   "verified": 11,
+   "unverified": 89,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2470,6 +2842,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.0,
+   "verified": 0,
+   "unverified": 0,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2549,6 +2932,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.09,
+   "verified": 16,
+   "unverified": 161,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2630,6 +3024,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.712,
+   "verified": 205,
+   "unverified": 83,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2711,6 +3116,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.771,
+   "verified": 226,
+   "unverified": 67,
+   "doc": 2,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2796,6 +3212,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "D",
+   "share": 0.192,
+   "verified": 63,
+   "unverified": 265,
+   "doc": 1,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2875,6 +3302,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.361,
+   "verified": 138,
+   "unverified": 244,
+   "doc": 5,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -2958,6 +3396,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.792,
+   "verified": 255,
+   "unverified": 67,
+   "doc": 3,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -3043,6 +3492,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.429,
+   "verified": 142,
+   "unverified": 189,
+   "doc": 1,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -3122,6 +3582,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.277,
+   "verified": 53,
+   "unverified": 138,
+   "doc": 0,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,
@@ -3203,6 +3674,17 @@
   "curriculum": false,
   "runtime": false,
   "wired": "-",
+  "evidence": {
+   "grade": "C",
+   "share": 0.317,
+   "verified": 110,
+   "unverified": 237,
+   "doc": 3,
+   "computed": 0,
+   "evidence_pass": "",
+   "sources_fetched": "",
+   "sources_unreachable": ""
+  },
   "checks": {
    "C1": {
     "ok": true,

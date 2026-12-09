@@ -4,6 +4,7 @@
 |---|---|---|
 | 2026-12-09 | 7 | **STANDARD posted:** `docs/languages/STANDARD.md` (curriculum template, completeness checklist, readiness gate and acceptance suite). Suite: `python3 ios/tools/languages/acceptance.py` (tests: `python3 -m unittest ios/tools/languages/test_acceptance.py`). Session 8: pull `docs/languages/STANDARD.md` and `ios/tools/languages/` from this branch. Baseline report: `docs/languages/acceptance-report.md` (0 of 44 pass the curriculum gate; C1 passes for 43, fr needs `docs/curriculum/fr.md`). |
 | 2026-12-09 | 7 | **All 16 languages pass the curriculum gate** (fr, es, pt-BR, it, ca, gl, ro, de, nl, en, sv, nb, da, fi, af, hu). 15 wired behind the gate (fr already shipped). Handover below. |
+| 2026-12-09 (later) | 7 | **Evidence passes done for all 44 languages** (roadmap §10.2 item 5): one Sonnet reviewer per language fetched the cited sources and upgraded or corrected tags; 591 sources fetched, 81 unreachable, 863 tags upgraded, 141 claims corrected, every language still passes C1–C6. Evidence grade now printed next to C6 (`E`, STANDARD §4.1). langs-b languages were done on `claude/p24-langs-b` (its status file has the lines). `fr_map.py` generates `fr.md` from the Swift taxonomy. Licence set gains ODC-By-1.0, KOGL-1, CC-BY-2.5-ZA (session 8's request). R6 da closed (DR P3). gl/af R5 routes: edits listed for the integrator in `docs/languages/runtime-gate-edits.md`. HANDOVER below. |
 
 ## Handover: session 7 (languages A), `claude/p24-langs-a`
 
@@ -63,3 +64,54 @@
   reviewers caught and fixed several false [V] tags; others may remain.
 - The readiness briefs (`docs/languages/<code>.md`) now carry a pointer to the new files; their older counts and
   source choices are superseded where they disagree.
+
+
+## HANDOVER: session 7, part 2 (evidence passes), `claude/p24-langs-a`, 9 December 2026 ~20:30 UTC
+
+**HANDOVER** fr is the reference: `ios/tools/languages/fr_map.py` checks `docs/curriculum/fr.md` against `ConceptTaxonomy.swift`
+(234 concepts, identical) and `--write` regenerates the implementation list; the Swift file is never written. The six
+proposed taxonomy changes stay owner decisions, recorded in `fr.md` §Judgement calls 4, 9, 10, 11, 12 (add `h-aspire` at A1
+and `consonant-contrasts`; re-level `vowel-contrasts` to A1; add three prerequisites; replace four prerequisite sets;
+`rare-and-literary-lexicon` recognition-only or not; one model vowel for *un*). None applied.
+
+**HANDOVER** Evidence passes (STANDARD §2.6 "The evidence pass", brief in `docs/languages/evidence-pass-brief.md`): for each
+of the 44 languages a separate Sonnet reviewer fetched the sources the four content files cite, upgraded `[I]` only where the
+fetched text supports the claim, corrected what the source contradicts, and logged everything in `reviews/<code>.md`
+(gate keys `evidence_*`, section "Evidence pass (sources fetched)"). Totals: 591 sources fetched, 81 unreachable (mostly
+anti-bot pages: Leipzig, GIEC, englishprofile.org, VISK, rm.coe.int CEFR PDF; paywalled JIPA scans), 863 tags upgraded,
+141 claims corrected. Each language's row still passes C1–C6; `python3 -m unittest ios/tools/languages/test_acceptance.py` is
+green (12 tests).
+
+**HANDOVER** Evidence grade E (informative, next to C6 in the report; A ≥ 50 % of external tags verified with a pass
+recorded, B ≥ 25 %, C pass recorded or ≥ 25 %, D neither). Languages A: fr B (27 %), gl B (28 %), the other 14 C (10–20 %).
+Languages B (on `claude/p24-langs-b`): jam A (66 %), pcm A (64 %), kea A (52 %); zh, tw, ha, am, zu B (29–36 %); the rest C.
+The ten the roadmap names: ln C 12 %, ht C 13 %, jam A, pcm A, kea A, tw B, so C 13 %, ha B, am B, zu B. No D remains: every
+language has at least one primary source read. Why most are C: the notes files cite reference grammars (GIEC, ANS, GBLR,
+NGLE, Serianni, Profile deutsch, VISK, Doke) that have no online text, and learner-error and scoring claims that no source
+states; those stay `[I]` honestly.
+
+**HANDOVER** Corrections worth the owner's eye (full lists in each `reviews/<code>.md` "Evidence pass" table and the
+disagreement logs): es, 18 concepts whose PCIC level differs from the map (kept by judgement, listed in `es.md` call 1);
+pl, 12 placements that differ from Dz.U. 2016 poz. 405 (kept, logged row 15); kea Santiago affricates are palatal plosives
+per APiCS (which realisation to teach is open); ht AKA history (2017 first resolution, 2023 second resolution); el vowel
+heights and prenasalisation; nl ANS is the 3rd edition online; ru pymorphy3 dictionary data is CC BY-SA 3.0, not MIT;
+pt-BR SUBTLEX-PT-BR is CC BY-NC-ND; ceb primary restored to FineWeb-2 under ODC-By-1.0 (Common Crawl terms still an owner
+question); sw stays on Wikipedia pending a rebuild if FineWeb-2 is wanted; tw tone count (2 vs 3) is owner item 17.
+
+**HANDOVER** Runtime gate: `backend/seed/content_seeds/channels.json` has DR P3 as the third Danish channel (R6 da passes;
+candidates and what was actually read are in `docs/languages/runtime-gate-edits.md`). gl and af speech routes: every cloud
+provider and the MMS/Omnilingual worker list both; the one-hunk `config.ts` edit (`recognisers: gl, af: "chunked"`,
+`version: 3`, plus the `routing_v1.json` fixture) is written out for the integrator in the same file. Not done here because
+`config.ts` is hot. R3 (lexicon) and R7 (proving content) stay with Codex packages C1 and C2.
+
+**HANDOVER** STANDARD changes announced for both branches: §2.1 (fr generator), §2.4 (licence set + ODC-By-1.0, KOGL-1,
+CC-BY-2.5-ZA, texts read 9 Dec), §2.6 (evidence pass), §4.1 (grade E), §6 change log. `docs/languages/STANDARD.md` and
+`ios/tools/languages/acceptance.py` are byte-identical on both branches; `docs/languages/acceptance-report.*` on each branch
+reflects that branch's files (langs-b languages show C2–C6 FAIL here only because their five files live on the other branch;
+after both land, one `--write` run gives 44 of 44 on the curriculum gate).
+
+**HANDOVER** Caveats: every pass is AI-only; WebFetch returns a model summary of a page, so a reviewer upgraded a tag only
+where that summary (or a locally read PDF) stated the claim, and the report tables record which. Some reviewers reformatted
+existing `[V]` tags into the full `[V source, URL, read date]` form (counted separately from upgrades). Several
+"WIP checkpoint (unverified)" commits exist on both branches from the hook's commit rule while agents were mid-edit; the
+final per-language commits and the report supersede them.

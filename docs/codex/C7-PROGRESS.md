@@ -6,7 +6,7 @@
 - [ ] 4. Japanese.
 - [ ] 5. Korean.
 - [x] 6. Russian.
-- [ ] 7. Greek.
+- [x] 7. Greek. 24 letters, 48 verified examples, four cumulative readings and two resolved reviews.
 - [ ] 8. Arabic.
 - [ ] 9. Hindi.
 - [BLOCKED] 10. Simplified Chinese. 150 measured characters, 63 romanisation/tone symbols and two resolved reviews. Thirteen characters have only one distinct word among the eligible 2,000. Reproduce with the private lexicon and --strict; per-symbol causes in zh/SOURCE.md.
@@ -20,7 +20,7 @@ The package permits C7-prefixed documents only, so the generic C1 progress filen
 
 ## Next step
 
-Finish the Greek reviews and author the Korean, Hindi, Arabic and Ethiopic primers while Japanese is in preparation.
+Complete the Korean reviews and author the Hindi, Arabic and Ethiopic primers while Japanese is in preparation.
 
 ## Commit log
 
@@ -31,3 +31,5 @@ Finish the Greek reviews and author the Korean, Hindi, Arabic and Ethiopic prime
 b84fe4f added private rank and sequence verification. Russian now has two independent review receipts with all actionable findings resolved.
 
 5e1133e published the Russian primer. The Mandarin checkpoint preserves the measured top 150 and the remaining distinct-word holds.
+
+a83cce1 published the measured Mandarin draft and exceptions. Greek now passes strict attestation and taught-before-use validation.

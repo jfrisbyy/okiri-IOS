@@ -38,6 +38,18 @@ final class ScriptTeachingPresentation {
     var milestoneComplete: Bool { isCurrent && status.complete }
     var status: ScriptTeachingStatus { engine.status(progress: progress, masteredConceptIDs: masteredConceptIDs()) }
 
+    var unavailablePracticeAssets: [String] {
+        let items = engine.pack.items
+        var notices: [String] = []
+        if items.contains(where: { $0.audio != nil && engine.open($0) == nil }) {
+            notices.append("Some listening exercises need their reviewed audio files.")
+        }
+        if items.contains(where: { $0.kind == .trace && engine.traceGlyph(for: $0) == nil }) {
+            notices.append("Some tracing exercises need their reviewed stroke guides.")
+        }
+        return notices
+    }
+
     func nextPractice() -> ScriptTeachingItem? {
         guard isCurrent else { return nil }
         return engine.nextPractice(progress: progress, masteredConceptIDs: masteredConceptIDs())
@@ -211,6 +223,9 @@ struct ScriptTeachingLearnPanel: View {
                         .font(.callout)
                         .foregroundStyle(Theme.textSecondary)
                         .accessibilityIdentifier("script-teaching.learn.milestone")
+                    ForEach(presentation.unavailablePracticeAssets, id: \.self) { notice in
+                        ScriptTeachingUnavailable(notice)
+                    }
                     if let item = next {
                         Button {
                             selection = ScriptTeachingSheet(item: item, presentation: presentation)

@@ -25,6 +25,8 @@ Run `OkiriUITests/ScriptTeachingUITests/testScriptTeachingFeedAndLearn` and `Oki
 
 ## Release evidence
 
+The focused Linux run passed 86 tests across the script-teaching, tracing, language, mastery, vocabulary and feed-composer suites. The Linux harness exercises the application services and excludes SwiftUI rendering.
+
 | Gate | Runner and observation |
 | --- | --- |
 | Feed and shared practice | Debian 13 x86-64, Swift 6.2.4. The `ScriptTeachingFeedTests` normal `FeedModel.load` entry inserted `ko.blocks.a.letter` after three eligible clips. Hiding Mini lessons or removing the offer kept clips available. An aided response withheld the next letter group. An independent result and intervening clips made the next group eligible. |

@@ -256,3 +256,61 @@ review are why the verdict is not a plain PASS.
 10. **O10 (D13).** Unverified [I] claims: clause–demonstrative reading, the 3 + neutral sandhi list, 差点儿没, 又…又 polarity, regional kinship terms, the taboo list (stereotyping risk).
 11. **O11.** Migrate to the format in `docs/languages/STANDARD.md` (session 7). This review was checked against the interim `notes/README.md` format.
 12. **O12.** There is no native review, and none is promised. Every Chinese label in the map and the notes, including the resolver's additions, is [I]. Both reviewers and the resolver were AI.
+
+## Post-migration check (reviewer C)
+
+**Who and what.** A third independent AI pass (workflow reviewer C, 9 December 2026; lens:
+linguistic accuracy and evidence honesty), run after the migration and given the five zh files,
+`docs/languages/STANDARD.md` and the sources named below. It checked **only** the material listed
+under "Post-review changes (migration)" (log D17, map judgement call 23). No native speaker was
+involved; every Chinese label stays [I] unless tagged otherwise.
+
+**What was opened today [V].** The raw wikitext of the Wikipedia article "Standard Chinese
+phonology" (consonant and final tables, tone section, syllable reduction, the j q x note); the
+CC BY-SA 4.0 legal code at the frequency file's `licence_url` (HTTP 200; grant to "reproduce and
+Share the Licensed Material, in whole or in part; and produce, reproduce, and Share Adapted
+Material"; no "NonCommercial" string; "No downstream restrictions"; attribution "in any
+reasonable manner requested by the Licensor"); the wordfreq and FrequencyWords READMEs (licence
+sentences as quoted in the file); the PyPI JSON for wordfreq 3.1.1 (the wheel sha256 matches the
+pin) and the FrequencyWords `zh_cn_50k.txt` file (sha256, 50,000 lines and 565,895 bytes match
+the pin) [V computed].
+
+**Checked and found right (no change).** The IPA consonant, vowel and tone tables against the
+article (ian/üan [ɛn], ong/iong [ʊŋ], tone 3 214 with low 21 before other tones, the high-vowel
+drop in 豆腐-type syllables); the frequency gate (the primary did **not** change at the
+migration: the interim notes §4 already named the wordfreq blend; the licence and
+`commercial_use: yes` claims are accurate, and the counsel questions stay logged in D15); the
+coverage block (every named concept exists, the stated levels match the implementation list,
+`n/a` for case is true); the other minimal-pair lines; all 122 new vocabulary, phrasing and
+register Pitfalls and all 36 pronunciation Use fields were read, and a sample of grammar Pitfalls
+and Sources lines (tags honest: map cells [V-doc], reference grammars "not opened" [I]). No
+invented target-language sentence was found; the replacements below are single words, labels or
+placeholders.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| C1 | phonology | `script-pinyin-initials` | minor | Minimal pairs mixed tones: chī/cī/qī was glossed with 次 cì, and shī/sī/xī with 四 sì, so neither triple was a same-tone set of real words. Replaced by 出/粗/区 (chū/cū/qū) and 诗/丝/西 (shī/sī/xī) [I]. | applied |
+| C2 | phonology | `sibilant-series-zh-z-j` | minor | shí/sí/xí: sí is not a common standard syllable and 四 is sì, so it was not a minimal set. Replaced by 诗/丝/西 [I]. | applied |
+| C3 | phonology | `mandarin-vowels-u-umlaut-e` | minor | qù/cù (去/醋) differs in initial and vowel ([tɕʰy] against [tsʰu]); hé/huó (和/活) differs in medial and nucleus. Neither is a minimal pair for the vowel taught. qù/cù removed; hé/huó replaced by hé/hú (和/湖, e against u) [I]. | applied |
+| C4 | phonology | `taiwan-and-southern-accent-recognition` | minor | 吃/次 (chī/cì) differs in tone, so the zh/z merger does not make it homophonous. Replaced by 知/资 (zhī/zī) [I]. | applied |
+| C5 | phonology | Varieties (Beijing features) | minor | "palatalised j q x" was imprecise: the cited article says j q x are realised as palatalised dentals [tsʲ tsʰʲ sʲ], reported especially among children and women and officially substandard. Reworded to the source [V, secondary]. | applied |
+| C6 | notes | `script-first-characters` Pitfalls | minor | Garbled list "千 and 干 and 十 and 千"; now 千/干 and 十/千. | applied |
+| C7 | notes | `everyday-vocab` Pitfalls | minor | The positive-transfer claim for pt-BR named only the es and fr verbs; conhecer added [I]. | applied |
+| C8 | notes | `food-drink-vocab` Pitfalls | major | Wrong native-language claim: es and pt-BR say tomar for soup, not 'eat'; and the 吃药 clause called the correct form an error. Now en and fr expect 'eat'; 吃药 is avoided as odd though it is the everyday form [I]. | applied |
+| C9 | notes | `colors-vocab` Pitfalls | major | False error claim: a colour modifier before a noun does not need 的 (红衣服 and 红色衣服 are normal). The trap is 的 left out when the colour is a predicate after 是 (是 + 红色的) [I]. | applied |
+| C10 | notes | `weather-vocab` Pitfalls | minor | "晴 and 阴 read as adjectives needing 很" was unclear and doubtful; now: used like ordinary adjectives with 很 where 晴天/阴天 and 天晴了 are the usual forms [I]. | applied |
+| C11 | notes | `places-town-vocab` Pitfalls | major | Over-general rule: place-type nouns such as 学校 and 银行 take 在 without a localizer; the entry implied every common noun needs one. Narrowed [I]. | applied |
+| C12 | notes | `jobs-vocab` Pitfalls | major | 一个 in 是 + job was called an error; it is grammatical and common in speech. Now an en transfer (es, fr and pt-BR use no article there), with bare 是 + job as the neutral form [I]. | applied |
+| C13 | notes | `introducing-yourself` Pitfalls | major | Same as C12 for 是 + nationality. Reworded the same way [I]. | applied |
+| C14 | notes | `likes-and-dislikes` Pitfalls | major | False error claims: 喜欢吃 alone is natural, and 很 before 喜欢 is optional. Replaced by the real trap, a verb-object word cut to its verb (喜欢唱 for 喜欢唱歌, 喜欢跳 for 喜欢跳舞) [I]. | applied |
+| C15 | notes | `leisure-sports-vocab` Pitfalls | minor | "看电影 against 看电视 measure words" named no trap; now measure words for films (部) and episodes (集) [I]. | applied |
+| C16 | notes | `feelings-vocab` Pitfalls | minor | "生气 as a verb taking 对 + person" described the form, not the error; now 生气 given a direct object where 对 + person + 生气 or 生 + person + 的气 is used [I]. | applied |
+| C17 | notes | `big-numbers-wan-yi` Pitfalls | major | Wrong native-language claim: Hindi does not group digits by three above a thousand (lakh and crore, 1,00,000). hi taken out of the group-by-three list and noted as a different mismatch [I]. | applied |
+| C18 | notes | `everyday-connectors` Pitfalls | major | False claim, contradicting `concession-and-opposition`: 虽然 is normally paired with 但是/可是. The trap is the reverse (但是 left out by en speakers) [I]. | applied |
+| C19 | notes | `traditional-characters-recognition` Pitfalls | minor | 门/門 is a regular component simplification, not one "not derivable by rule"; replaced by 头/頭 [I]. | applied |
+| C20 | notes | `complaints-and-problems` Pitfalls | minor | "被 overused for every problem" was muddled (被 is the adversative passive, so problems are where it fits). Now: 被 put on every passive meaning where a notional passive with no marker is natural (`bei-passive`) [I]. | applied |
+| C21 | frequency | Targets and bands (band edges) | minor | The extra edge at 300 was justified as matching the A1 character target, a different unit (characters, not word ranks). Reworded: the configs take seven edges (the French config's A1 split and the edge-count test [V-doc]); 300 is a pacing choice *(judgement)*. Edges unchanged. | applied |
+| C22 | map, reviews | judgement call 23; log D17 | minor | The owner row that asked for this check is done: D17 set to `resolved` and call 23 marked resolved, pointing here. No new owner item, so nothing is added to "Judgement calls to verify". | applied |
+
+**Gate counts.** The gate block counts reviewers A and B and is unchanged (the suite does not
+require reviewer C's rows to be counted); `open: 0` holds.

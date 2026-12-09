@@ -1784,8 +1784,8 @@
         "rule": "In the present tense, some verbs change a vowel in their stem when that vowel carries the stress. Compare quiero and queremos, puedo and podemos, or pido and pedimos. The nosotros form normally keeps the infinitive's stem vowel.",
         "examples": [
           {
-            "fr": "Quiero pan.",
-            "en": "I want bread.",
+            "fr": "Quiero agua.",
+            "en": "I want water.",
             "note": "Querer changes e to ie in the stressed yo form."
           },
           {
@@ -1844,11 +1844,11 @@
       "items": [
         {
           "id": "stem-changing-verbs.1",
-          "fr": "Quiero pan.",
-          "en": "I want bread.",
+          "fr": "Quiero agua.",
+          "en": "I want water.",
           "note": "Querer changes e to ie in the stressed yo form.",
-          "ex": "Quiero pan.",
-          "exEn": "I want bread.",
+          "ex": "Quiero agua.",
+          "exEn": "I want water.",
           "blank": "Quiero",
           "alts": [],
           "testable": true
@@ -1943,11 +1943,11 @@
         },
         {
           "id": "stem-changing-verbs.10",
-          "fr": "Pedimos dos platos.",
-          "en": "We order two dishes.",
+          "fr": "Pedimos más tiempo.",
+          "en": "We ask for more time.",
           "note": "The nosotros form of pedir keeps e in the stem.",
-          "ex": "Pedimos dos platos.",
-          "exEn": "We order two dishes.",
+          "ex": "Pedimos más tiempo.",
+          "exEn": "We ask for more time.",
           "blank": "Pedimos",
           "alts": [],
           "testable": true
@@ -2066,11 +2066,11 @@
         },
         {
           "id": "irregular-yo-forms.5",
-          "fr": "Traigo el pan.",
-          "en": "I bring the bread.",
+          "fr": "Traigo el dinero.",
+          "en": "I bring the money.",
           "note": "Traer has the yo form traigo.",
-          "ex": "Traigo el pan.",
-          "exEn": "I bring the bread.",
+          "ex": "Traigo el dinero.",
+          "exEn": "I bring the money.",
           "blank": "Traigo",
           "alts": [],
           "testable": true
@@ -2152,8 +2152,8 @@
         ],
         "contrast": [
           {
-            "fr": "Sé nadar.",
-            "en": "I know how to swim.",
+            "fr": "Sé leer.",
+            "en": "I know how to read.",
             "note": "Saber with an infinitive expresses a learned skill."
           }
         ],
@@ -2222,12 +2222,12 @@
         },
         {
           "id": "querer-poder-infinitive.3",
-          "fr": "Sé nadar.",
-          "en": "I know how to swim.",
+          "fr": "Sé leer.",
+          "en": "I know how to read.",
           "note": "Saber with an infinitive expresses a learned skill.",
-          "ex": "Sé nadar.",
-          "exEn": "I know how to swim.",
-          "blank": "nadar",
+          "ex": "Sé leer.",
+          "exEn": "I know how to read.",
+          "blank": "leer",
           "alts": [],
           "testable": true
         },
@@ -2288,12 +2288,12 @@
         },
         {
           "id": "querer-poder-infinitive.9",
-          "fr": "Queremos cocinar.",
-          "en": "We want to cook.",
+          "fr": "Queremos aprender.",
+          "en": "We want to learn.",
           "note": "Mark the plural subject on queremos.",
-          "ex": "Queremos cocinar.",
-          "exEn": "We want to cook.",
-          "blank": "cocinar",
+          "ex": "Queremos aprender.",
+          "exEn": "We want to learn.",
+          "blank": "aprender",
           "alts": [],
           "testable": true
         },
@@ -2330,8 +2330,8 @@
         ],
         "contrast": [
           {
-            "fr": "Vamos al mercado.",
-            "en": "We're going to the market.",
+            "fr": "Vamos a la escuela.",
+            "en": "We're going to school.",
             "note": "This is movement toward a place, rather than ir a plus an action."
           }
         ],
@@ -2400,12 +2400,12 @@
         },
         {
           "id": "ir-a-future.3",
-          "fr": "Vamos al mercado.",
-          "en": "We're going to the market.",
+          "fr": "Vamos a la escuela.",
+          "en": "We're going to school.",
           "note": "This is movement toward a place, rather than ir a plus an action.",
-          "ex": "Vamos al mercado.",
-          "exEn": "We're going to the market.",
-          "blank": "al mercado",
+          "ex": "Vamos a la escuela.",
+          "exEn": "We're going to school.",
+          "blank": "a la escuela",
           "alts": [],
           "testable": true
         },
@@ -2518,10 +2518,10 @@
       "probes": [
         {
           "id": "estar-gerund-progressive.p1",
-          "fr": "Ahora ella ___ cocinando.",
+          "fr": "Ahora ella ___ hablando.",
           "en": "está",
-          "ex": "Ahora ella está cocinando.",
-          "exEn": "She's cooking now.",
+          "ex": "Ahora ella está hablando.",
+          "exEn": "She's speaking now.",
           "options": [
             "están",
             "estoy",
@@ -2679,9 +2679,9 @@
             "note": "Té is singular."
           },
           {
-            "fr": "Me gustan las peras.",
-            "en": "I like pears.",
-            "note": "Peras is plural, so use gustan."
+            "fr": "Me gustan las casas.",
+            "en": "I like houses.",
+            "note": "Casas is plural, so use gustan."
           }
         ],
         "contrast": [
@@ -2745,11 +2745,11 @@
         },
         {
           "id": "gustar-type-verbs.2",
-          "fr": "Me gustan las peras.",
-          "en": "I like pears.",
-          "note": "Peras is plural, so use gustan.",
-          "ex": "Me gustan las peras.",
-          "exEn": "I like pears.",
+          "fr": "Me gustan las casas.",
+          "en": "I like houses.",
+          "note": "Casas is plural, so use gustan.",
+          "ex": "Me gustan las casas.",
+          "exEn": "I like houses.",
           "blank": "gustan",
           "alts": [],
           "testable": true
@@ -2778,22 +2778,22 @@
         },
         {
           "id": "gustar-type-verbs.5",
-          "fr": "A Luis le gusta nadar.",
-          "en": "Luis likes swimming.",
+          "fr": "A Luis le gusta leer.",
+          "en": "Luis likes reading.",
           "note": "Le identifies the person who enjoys the activity.",
-          "ex": "A Luis le gusta nadar.",
-          "exEn": "Luis likes swimming.",
+          "ex": "A Luis le gusta leer.",
+          "exEn": "Luis likes reading.",
           "blank": "le",
           "alts": [],
           "testable": true
         },
         {
           "id": "gustar-type-verbs.6",
-          "fr": "Les gustan los parques.",
-          "en": "They like parks.",
-          "note": "Parques controls the plural verb.",
-          "ex": "Les gustan los parques.",
-          "exEn": "They like parks.",
+          "fr": "Les gustan los juegos.",
+          "en": "They like games.",
+          "note": "Juegos controls the plural verb.",
+          "ex": "Les gustan los juegos.",
+          "exEn": "They like games.",
           "blank": "gustan",
           "alts": [],
           "testable": true
@@ -2811,11 +2811,11 @@
         },
         {
           "id": "gustar-type-verbs.8",
-          "fr": "Nos encantan estas flores.",
-          "en": "We love these flowers.",
+          "fr": "Nos encantan estas canciones.",
+          "en": "We love these songs.",
           "note": "Encantar follows the same pattern as gustar.",
-          "ex": "Nos encantan estas flores.",
-          "exEn": "We love these flowers.",
+          "ex": "Nos encantan estas canciones.",
+          "exEn": "We love these songs.",
           "blank": "encantan",
           "alts": [],
           "testable": true
@@ -3053,10 +3053,10 @@
       "probes": [
         {
           "id": "question-words.p1",
-          "fr": "¿___ está mi bolso? (where)",
+          "fr": "¿___ está mi hijo? (where)",
           "en": "Dónde",
-          "ex": "¿Dónde está mi bolso?",
-          "exEn": "Where is my bag?",
+          "ex": "¿Dónde está mi hijo?",
+          "exEn": "Where is my son?",
           "options": [
             "Cuándo",
             "Quién",
@@ -3157,11 +3157,11 @@
         },
         {
           "id": "question-words.7",
-          "fr": "¿Cuántas sillas hay?",
-          "en": "How many chairs are there?",
-          "note": "Cuántas agrees with feminine plural sillas.",
-          "ex": "¿Cuántas sillas hay?",
-          "exEn": "How many chairs are there?",
+          "fr": "¿Cuántas personas hay?",
+          "en": "How many people are there?",
+          "note": "Cuántas agrees with feminine plural personas.",
+          "ex": "¿Cuántas personas hay?",
+          "exEn": "How many people are there?",
           "blank": "Cuántas",
           "alts": [],
           "testable": true

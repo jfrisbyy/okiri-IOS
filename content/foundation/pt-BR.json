@@ -14831,13 +14831,13 @@
         },
         {
           "id": "feelings-vocab.p3",
-          "fr": "A Bia está preocupada com a viagem.",
-          "ask": "Which word means worried? «A Bia está preocupada com a viagem.»",
+          "fr": "A Bia pode perder a viagem.",
+          "ask": "Bia worries that she might miss her trip. Which adjective conveys this feeling? «A Bia pode perder a viagem.»",
           "en": "preocupada",
           "options": [
-            "viagem",
-            "está",
-            "com"
+            "feliz",
+            "animada",
+            "aliviada"
           ],
           "ex": "Ela parecia preocupada antes de sair.",
           "exEn": "She seemed worried before leaving."
@@ -15461,11 +15461,11 @@
         },
         {
           "id": "open-closed-e-o.5",
-          "fr": "Só tenho um pé livre.",
-          "en": "I have only one free foot.",
+          "fr": "Meu pé esquerdo dói.",
+          "en": "My left foot hurts.",
           "note": "Stressed e and o can have an open or closed quality. In written words such as avó and avô, the acute and circumflex distinguish them. Not every contrast is marked: the stressed o of singular ovo and plural ovos changes quality in the reference variety.",
-          "ex": "Só tenho um pé livre.",
-          "exEn": "I have only one free foot.",
+          "ex": "Meu pé esquerdo dói.",
+          "exEn": "My left foot hurts.",
           "blank": "pé",
           "alts": [],
           "testable": false
@@ -15856,10 +15856,10 @@
         },
         {
           "id": "coda-s-variation.8",
-          "fr": "Os pés ficaram frios.",
+          "fr": "Nossos pés ficaram frios.",
           "en": "Our feet got cold.",
           "note": "At the end of a syllable, s can sound s-like or sh-like depending on the Brazilian variety. A following voiced sound can affect voicing, too. These differences occur even when people use the same spelling and mean the same thing.",
-          "ex": "Os pés ficaram frios.",
+          "ex": "Nossos pés ficaram frios.",
           "exEn": "Our feet got cold.",
           "blank": "pés",
           "alts": [],
@@ -16209,7 +16209,7 @@
           "id": "epenthetic-vowel-br.7",
           "fr": "O clube tem uma piscina.",
           "en": "The club has a swimming pool.",
-          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
+          "note": "In clube the final vowel has a written e. It contrasts with an inserted vowel in a cluster.",
           "ex": "O clube tem uma piscina.",
           "exEn": "The club has a swimming pool.",
           "blank": "clube",
@@ -16218,12 +16218,12 @@
         },
         {
           "id": "epenthetic-vowel-br.8",
-          "fr": "Assinei um contrato hoje.",
-          "en": "I signed a contract today.",
-          "note": "Some Brazilian speakers add a short i-like vowel inside a difficult consonant cluster or after a final consonant in a loanword. For example, a vowel may be heard between d and v in advogado. Standard spelling does not add that i.",
-          "ex": "Assinei um contrato hoje.",
-          "exEn": "I signed a contract today.",
-          "blank": "contrato",
+          "fr": "Tenho outra opção.",
+          "en": "I have another option.",
+          "note": "Some speakers use a short vowel inside the difficult consonant sequence, while others do not.",
+          "ex": "Tenho outra opção.",
+          "exEn": "I have another option.",
+          "blank": "opção",
           "alts": [],
           "testable": false
         },

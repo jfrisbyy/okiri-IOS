@@ -1,0 +1,1846 @@
+{
+  "version": 2,
+  "language": "sv",
+  "skills": [
+    {
+      "id": "noun-gender-en-ett",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+        "examples": [
+          {
+            "fr": "Det är en bok.",
+            "en": "It is a book.",
+            "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves."
+          },
+          {
+            "fr": "Vi ser ett hus.",
+            "en": "We see a house.",
+            "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Här står en stol.",
+            "en": "There is a chair here.",
+            "note": "Stol is a common-gender word even though it names an object."
+          }
+        ],
+        "commonMistake": "Do not assume things take ett and people take en. En stol and ett bord are both objects."
+      },
+      "items": [
+        {
+          "id": "noun-gender-en-ett.1",
+          "fr": "Det är en bok.",
+          "en": "It is a book.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Det är en bok.",
+          "exEn": "It is a book.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.2",
+          "fr": "Vi ser ett hus.",
+          "en": "We see a house.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Vi ser ett hus.",
+          "exEn": "We see a house.",
+          "blank": "ett",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.3",
+          "fr": "Här står en stol.",
+          "en": "There is a chair here.",
+          "note": "Stol is a common-gender word even though it names an object.",
+          "ex": "Här står en stol.",
+          "exEn": "There is a chair here.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.4",
+          "fr": "Jag har ett barn.",
+          "en": "I have a child.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Jag har ett barn.",
+          "exEn": "I have a child.",
+          "blank": "ett",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.5",
+          "fr": "Han köper en bil.",
+          "en": "He buys a car.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Han köper en bil.",
+          "exEn": "He buys a car.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.6",
+          "fr": "Det ligger ett brev här.",
+          "en": "There is a letter here.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Det ligger ett brev här.",
+          "exEn": "There is a letter here.",
+          "blank": "ett",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.7",
+          "fr": "Jag söker en vän.",
+          "en": "I am looking for a friend.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Jag söker en vän.",
+          "exEn": "I am looking for a friend.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.8",
+          "fr": "Hon vill ha ett glas.",
+          "en": "She would like a glass.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Hon vill ha ett glas.",
+          "exEn": "She would like a glass.",
+          "blank": "ett",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.9",
+          "fr": "Där går en hund.",
+          "en": "There goes a dog.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Där går en hund.",
+          "exEn": "There goes a dog.",
+          "blank": "en",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-gender-en-ett.10",
+          "fr": "Vi behöver ett rum.",
+          "en": "We need a room.",
+          "note": "Learn a Swedish noun with its article. Common-gender nouns take en, while neuter nouns take ett. Meaning and spelling rarely give a beginner a reliable answer by themselves.",
+          "ex": "Vi behöver ett rum.",
+          "exEn": "We need a room.",
+          "blank": "ett",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-gender-en-ett.p1",
+          "fr": "Jag har ___ barn.",
+          "en": "ett",
+          "ex": "Jag har ett barn.",
+          "exEn": "I have a child.",
+          "options": [
+            "en",
+            "de",
+            "den"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I have a child.”: Jag har ___ barn."
+        },
+        {
+          "id": "noun-gender-en-ett.p2",
+          "fr": "Jag söker ___ vän.",
+          "en": "en",
+          "ex": "Jag söker en vän.",
+          "exEn": "I am looking for a friend.",
+          "options": [
+            "ett",
+            "det",
+            "de"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I am looking for a friend.”: Jag söker ___ vän."
+        },
+        {
+          "id": "noun-gender-en-ett.p3",
+          "fr": "På kontoret finns ___ bord.",
+          "en": "ett",
+          "ex": "På kontoret finns ett bord.",
+          "exEn": "There is a table at the office.",
+          "options": [
+            "en",
+            "de",
+            "den"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “There is a table at the office.”: På kontoret finns ___ bord."
+        }
+      ]
+    },
+    {
+      "id": "definite-suffix",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+        "examples": [
+          {
+            "fr": "En bil stannar. Bilen är blå.",
+            "en": "A car stops. The car is blue.",
+            "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too."
+          },
+          {
+            "fr": "Ett hus säljs. Huset är vitt.",
+            "en": "A house is for sale. The house is white.",
+            "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Här är flickorna på bilden.",
+            "en": "Here are the girls in the picture.",
+            "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too."
+          }
+        ],
+        "commonMistake": "Do not put an English-style separate article before a plain definite noun as a default. Bilen ordinarily means the car all by itself."
+      },
+      "items": [
+        {
+          "id": "definite-suffix.1",
+          "fr": "En bil stannar. Bilen är blå.",
+          "en": "A car stops. The car is blue.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "En bil stannar. Bilen är blå.",
+          "exEn": "A car stops. The car is blue.",
+          "blank": "Bilen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.2",
+          "fr": "Ett hus säljs. Huset är vitt.",
+          "en": "A house is for sale. The house is white.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Ett hus säljs. Huset är vitt.",
+          "exEn": "A house is for sale. The house is white.",
+          "blank": "Huset",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.3",
+          "fr": "Här är flickorna på bilden.",
+          "en": "Here are the girls in the picture.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Här är flickorna på bilden.",
+          "exEn": "Here are the girls in the picture.",
+          "blank": "flickorna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.4",
+          "fr": "Stäng dörren, tack.",
+          "en": "Close the door, please.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Stäng dörren, tack.",
+          "exEn": "Close the door, please.",
+          "blank": "dörren",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.5",
+          "fr": "Ställ fram glaset.",
+          "en": "Put out the glass.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Ställ fram glaset.",
+          "exEn": "Put out the glass.",
+          "blank": "glaset",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.6",
+          "fr": "Jag hör barnen ute.",
+          "en": "I hear the children outside.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Jag hör barnen ute.",
+          "exEn": "I hear the children outside.",
+          "blank": "barnen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.7",
+          "fr": "Var ligger äpplena?",
+          "en": "Where are the apples?",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Var ligger äpplena?",
+          "exEn": "Where are the apples?",
+          "blank": "äpplena",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.8",
+          "fr": "Öppna brevet nu.",
+          "en": "Open the letter now.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Öppna brevet nu.",
+          "exEn": "Open the letter now.",
+          "blank": "brevet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.9",
+          "fr": "Skorna står i hallen.",
+          "en": "The shoes are in the hallway.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Skorna står i hallen.",
+          "exEn": "The shoes are in the hallway.",
+          "blank": "Skorna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "definite-suffix.10",
+          "fr": "Ta med boken hem.",
+          "en": "Take the book home.",
+          "note": "To name a known noun, Swedish often puts “the” on the end. Compare en bil → bilen and ett hus → huset. An unstressed final vowel may leave just -n or -t to add. Learn the definite plural with the noun too.",
+          "ex": "Ta med boken hem.",
+          "exEn": "Take the book home.",
+          "blank": "boken",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "definite-suffix.p1",
+          "fr": "Stäng ___, tack.",
+          "en": "dörren",
+          "ex": "Stäng dörren, tack.",
+          "exEn": "Close the door, please.",
+          "options": [
+            "dörr",
+            "dörrar",
+            "dörrarna"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Close the door, please.”: Stäng ___, tack."
+        },
+        {
+          "id": "definite-suffix.p2",
+          "fr": "Jag hör barnen ute.",
+          "en": "the children",
+          "ex": "Jag hör barnen ute.",
+          "exEn": "I hear the children outside.",
+          "options": [
+            "one child",
+            "a parent",
+            "some friends"
+          ],
+          "mode": "recognition",
+          "ask": "Jag hör barnen ute. — Which people does this point to?"
+        },
+        {
+          "id": "definite-suffix.p3",
+          "fr": "en bro → ___",
+          "en": "bron",
+          "ex": "Jag väntar vid bron.",
+          "exEn": "I am waiting by the bridge.",
+          "options": [
+            "bro",
+            "broar",
+            "broarna"
+          ],
+          "mode": "recognition",
+          "ask": "en bro → ___ — Which means “the bridge”, singular?"
+        }
+      ]
+    },
+    {
+      "id": "noun-plurals",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+        "examples": [
+          {
+            "fr": "Mia har två flickor.",
+            "en": "Mia has two girls.",
+            "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker."
+          },
+          {
+            "fr": "Vi behöver fler stolar.",
+            "en": "We need more chairs.",
+            "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Där ligger tre hus.",
+            "en": "There are three houses over there.",
+            "note": "Hus keeps the same form in the indefinite plural."
+          }
+        ],
+        "commonMistake": "Adding -s to each noun as in English will usually give the wrong Swedish form. Two houses is två hus."
+      },
+      "items": [
+        {
+          "id": "noun-plurals.1",
+          "fr": "Mia har två flickor.",
+          "en": "Mia has two girls.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "Mia har två flickor.",
+          "exEn": "Mia has two girls.",
+          "blank": "flickor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.2",
+          "fr": "Vi behöver fler stolar.",
+          "en": "We need more chairs.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "Vi behöver fler stolar.",
+          "exEn": "We need more chairs.",
+          "blank": "stolar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.3",
+          "fr": "Där ligger tre hus.",
+          "en": "There are three houses over there.",
+          "note": "Hus keeps the same form in the indefinite plural.",
+          "ex": "Där ligger tre hus.",
+          "exEn": "There are three houses over there.",
+          "blank": "hus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.4",
+          "fr": "I lådan finns fyra äpplen.",
+          "en": "The box contains four apples.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "I lådan finns fyra äpplen.",
+          "exEn": "The box contains four apples.",
+          "blank": "äpplen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.5",
+          "fr": "Jag läser många böcker.",
+          "en": "I read many books.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "Jag läser många böcker.",
+          "exEn": "I read many books.",
+          "blank": "böcker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.6",
+          "fr": "Två städer ligger vid sjön.",
+          "en": "Two cities lie beside the lake.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "Två städer ligger vid sjön.",
+          "exEn": "Two cities lie beside the lake.",
+          "blank": "städer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.7",
+          "fr": "Han har tre systrar.",
+          "en": "He has three sisters.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "Han har tre systrar.",
+          "exEn": "He has three sisters.",
+          "blank": "systrar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.8",
+          "fr": "Vi väntar på två bussar.",
+          "en": "We are waiting for two buses.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "Vi väntar på två bussar.",
+          "exEn": "We are waiting for two buses.",
+          "blank": "bussar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.9",
+          "fr": "De köper nya skor.",
+          "en": "They are buying new shoes.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "De köper nya skor.",
+          "exEn": "They are buying new shoes.",
+          "blank": "skor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "noun-plurals.10",
+          "fr": "Flera barn springer ut.",
+          "en": "Several children run outside.",
+          "note": "Learn a noun with its plural. Swedish uses several common patterns, including -or, -ar, -er, -n and no new ending. Some familiar words change their vowel as well, like en bok → böcker.",
+          "ex": "Flera barn springer ut.",
+          "exEn": "Several children run outside.",
+          "blank": "barn",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "noun-plurals.p1",
+          "fr": "I lådan finns fyra ___.",
+          "en": "äpplen",
+          "ex": "I lådan finns fyra äpplen.",
+          "exEn": "The box contains four apples.",
+          "options": [
+            "äpple",
+            "äpplet",
+            "äpplena"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “The box contains four apples.”: I lådan finns fyra ___."
+        },
+        {
+          "id": "noun-plurals.p2",
+          "fr": "Jag läser många ___.",
+          "en": "böcker",
+          "ex": "Jag läser många böcker.",
+          "exEn": "I read many books.",
+          "options": [
+            "bok",
+            "boken",
+            "böckerna"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I read many books.”: Jag läser många ___."
+        },
+        {
+          "id": "noun-plurals.p3",
+          "fr": "Lägg två ___ på bordet.",
+          "en": "bilder",
+          "ex": "Lägg två bilder på bordet.",
+          "exEn": "Put two pictures on the table.",
+          "options": [
+            "bild",
+            "bilden",
+            "bilderna"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Put two pictures on the table.”: Lägg två ___ på bordet."
+        }
+      ]
+    },
+    {
+      "id": "personal-pronouns",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+        "examples": [
+          {
+            "fr": "Jag bor nära skolan.",
+            "en": "I live near the school.",
+            "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech."
+          },
+          {
+            "fr": "Vi börjar klockan åtta.",
+            "en": "We start at eight.",
+            "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Min stol är här. Den är ledig.",
+            "en": "My chair is here. It is free.",
+            "note": "Den refers back to en stol."
+          }
+        ],
+        "commonMistake": "Do not decide that dom must mean one person. Written de can refer to several people or several things."
+      },
+      "items": [
+        {
+          "id": "personal-pronouns.1",
+          "fr": "Jag bor nära skolan.",
+          "en": "I live near the school.",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "Jag bor nära skolan.",
+          "exEn": "I live near the school.",
+          "blank": "Jag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.2",
+          "fr": "Vi börjar klockan åtta.",
+          "en": "We start at eight.",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "Vi börjar klockan åtta.",
+          "exEn": "We start at eight.",
+          "blank": "Vi",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.3",
+          "fr": "Min stol är här. Den är ledig.",
+          "en": "My chair is here. It is free.",
+          "note": "Den refers back to en stol.",
+          "ex": "Min stol är här. Den är ledig.",
+          "exEn": "My chair is here. It is free.",
+          "blank": "Den",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.4",
+          "fr": "Var är barnet? Det sover.",
+          "en": "Where is the child? It is sleeping.",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "Var är barnet? Det sover.",
+          "exEn": "Where is the child? It is sleeping.",
+          "blank": "Det",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.5",
+          "fr": "Du kan komma i morgon.",
+          "en": "You can come tomorrow.",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "Du kan komma i morgon.",
+          "exEn": "You can come tomorrow.",
+          "blank": "Du",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.6",
+          "fr": "Lina sjunger. Hon är glad.",
+          "en": "Lina is singing. She is happy.",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "Lina sjunger. Hon är glad.",
+          "exEn": "Lina is singing. She is happy.",
+          "blank": "Hon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.7",
+          "fr": "Min farbror är här. Han lagar mat.",
+          "en": "My uncle is here. He is cooking.",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "Min farbror är här. Han lagar mat.",
+          "exEn": "My uncle is here. He is cooking.",
+          "blank": "Han",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.8",
+          "fr": "Hej barn, vill ni följa med?",
+          "en": "Hi children, would you like to come along?",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "Hej barn, vill ni följa med?",
+          "exEn": "Hi children, would you like to come along?",
+          "blank": "ni",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.9",
+          "fr": "En elev väntar. Hen har en fråga.",
+          "en": "A student is waiting. They have a question.",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "En elev väntar. Hen har en fråga.",
+          "exEn": "A student is waiting. They have a question.",
+          "blank": "Hen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "personal-pronouns.10",
+          "fr": "Mina vänner är här. De hälsar.",
+          "en": "My friends are here. They say hello.",
+          "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
+          "ex": "Mina vänner är här. De hälsar.",
+          "exEn": "My friends are here. They say hello.",
+          "blank": "De",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "personal-pronouns.p1",
+          "fr": "Min stol är här. Den är ledig.",
+          "en": "the chair",
+          "ex": "Min stol är här. Den är ledig.",
+          "exEn": "My chair is here. It is free.",
+          "options": [
+            "the school",
+            "the speaker",
+            "the chairs"
+          ],
+          "mode": "recognition",
+          "ask": "Min stol är här. Den är ledig. — What does den refer to?"
+        },
+        {
+          "id": "personal-pronouns.p2",
+          "fr": "En elev väntar. Hen har en fråga.",
+          "en": "It refers to one student without specifying gender.",
+          "ex": "En elev väntar. Hen har en fråga.",
+          "exEn": "A student is waiting. They have a question.",
+          "options": [
+            "It identifies two friends.",
+            "It means the speaker.",
+            "It identifies a chair."
+          ],
+          "mode": "recognition",
+          "ask": "En elev väntar. Hen har en fråga. — What can you tell from the pronoun hen here?"
+        },
+        {
+          "id": "personal-pronouns.p3",
+          "fr": "Barnen vinkar. De vill följa med.",
+          "en": "de",
+          "ex": "Barnen vinkar. De vill följa med.",
+          "exEn": "The children are waving. They want to come along.",
+          "options": [
+            "du",
+            "den",
+            "det"
+          ],
+          "mode": "recognition",
+          "ask": "Barnen vinkar. De vill följa med. — You hear dom in the second sentence. Which written subject is intended?"
+        }
+      ]
+    },
+    {
+      "id": "present-tense-r",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+        "examples": [
+          {
+            "fr": "Jag jobbar hemma idag.",
+            "en": "I work at home today.",
+            "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually."
+          },
+          {
+            "fr": "Vi läser brevet tillsammans.",
+            "en": "We read the letter together.",
+            "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Barnen bor nära mig.",
+            "en": "The children live near me.",
+            "note": "The form bor does not change with a plural subject."
+          }
+        ],
+        "commonMistake": "Jag läser and vi läser have the same verb. Do not add a separate ending when just the subject changes."
+      },
+      "items": [
+        {
+          "id": "present-tense-r.1",
+          "fr": "Jag jobbar hemma idag.",
+          "en": "I work at home today.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "Jag jobbar hemma idag.",
+          "exEn": "I work at home today.",
+          "blank": "jobbar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.2",
+          "fr": "Vi läser brevet tillsammans.",
+          "en": "We read the letter together.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "Vi läser brevet tillsammans.",
+          "exEn": "We read the letter together.",
+          "blank": "läser",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.3",
+          "fr": "Barnen bor nära mig.",
+          "en": "The children live near me.",
+          "note": "The form bor does not change with a plural subject.",
+          "ex": "Barnen bor nära mig.",
+          "exEn": "The children live near me.",
+          "blank": "bor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.4",
+          "fr": "Du skriver tydligt.",
+          "en": "You write clearly.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "Du skriver tydligt.",
+          "exEn": "You write clearly.",
+          "blank": "skriver",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.5",
+          "fr": "Han talar svenska.",
+          "en": "He speaks Swedish.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "Han talar svenska.",
+          "exEn": "He speaks Swedish.",
+          "blank": "talar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.6",
+          "fr": "Ni stänger butiken sent.",
+          "en": "You all close the shop late.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "Ni stänger butiken sent.",
+          "exEn": "You all close the shop late.",
+          "blank": "stänger",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.7",
+          "fr": "Jag vet var hon är.",
+          "en": "I know where she is.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "Jag vet var hon är.",
+          "exEn": "I know where she is.",
+          "blank": "vet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.8",
+          "fr": "Hon kan redan läsa.",
+          "en": "She can already read.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "Hon kan redan läsa.",
+          "exEn": "She can already read.",
+          "blank": "kan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.9",
+          "fr": "Vi vill ha vatten.",
+          "en": "We want water.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "Vi vill ha vatten.",
+          "exEn": "We want water.",
+          "blank": "vill",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "present-tense-r.10",
+          "fr": "De ska resa snart.",
+          "en": "They are going to travel soon.",
+          "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
+          "ex": "De ska resa snart.",
+          "exEn": "They are going to travel soon.",
+          "blank": "ska",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "present-tense-r.p1",
+          "fr": "Vi ___ brevet tillsammans.",
+          "en": "läser",
+          "ex": "Vi läser brevet tillsammans.",
+          "exEn": "We read the letter together.",
+          "options": [
+            "läsa",
+            "läste",
+            "läst"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “We read the letter together.”: Vi ___ brevet tillsammans."
+        },
+        {
+          "id": "present-tense-r.p2",
+          "fr": "Du ___ tydligt.",
+          "en": "skriver",
+          "ex": "Du skriver tydligt.",
+          "exEn": "You write clearly.",
+          "options": [
+            "skriva",
+            "skrev",
+            "skrivit"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “You write clearly.”: Du ___ tydligt."
+        },
+        {
+          "id": "present-tense-r.p3",
+          "fr": "Olle och jag ___ på söndag.",
+          "en": "ringer",
+          "ex": "Olle och jag ringer på söndag.",
+          "exEn": "Olle and I will call on Sunday.",
+          "options": [
+            "ringa",
+            "ringde",
+            "ringt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Olle and I will call on Sunday.”: Olle och jag ___ på söndag."
+        }
+      ]
+    },
+    {
+      "id": "vara-and-ha",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+        "examples": [
+          {
+            "fr": "Jag är lärare.",
+            "en": "I am a teacher.",
+            "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är."
+          },
+          {
+            "fr": "Hon har en cykel.",
+            "en": "She has a bicycle.",
+            "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Min bror är arton år.",
+            "en": "My brother is eighteen years old.",
+            "note": "The age uses är."
+          }
+        ],
+        "commonMistake": "For “I am twenty” say jag är tjugo år. Har is used in a possession such as jag har en cykel."
+      },
+      "items": [
+        {
+          "id": "vara-and-ha.1",
+          "fr": "Jag är lärare.",
+          "en": "I am a teacher.",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "Jag är lärare.",
+          "exEn": "I am a teacher.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.2",
+          "fr": "Hon har en cykel.",
+          "en": "She has a bicycle.",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "Hon har en cykel.",
+          "exEn": "She has a bicycle.",
+          "blank": "har",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.3",
+          "fr": "Min bror är arton år.",
+          "en": "My brother is eighteen years old.",
+          "note": "The age uses är.",
+          "ex": "Min bror är arton år.",
+          "exEn": "My brother is eighteen years old.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.4",
+          "fr": "Vi är hungriga efter resan.",
+          "en": "We are hungry after the trip.",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "Vi är hungriga efter resan.",
+          "exEn": "We are hungry after the trip.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.5",
+          "fr": "Jag har två systrar.",
+          "en": "I have two sisters.",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "Jag har två systrar.",
+          "exEn": "I have two sisters.",
+          "blank": "har",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.6",
+          "fr": "Är du från Malmö?",
+          "en": "Are you from Malmö?",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "Är du från Malmö?",
+          "exEn": "Are you from Malmö?",
+          "blank": "Är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.7",
+          "fr": "De har en fråga till dig.",
+          "en": "They have a question for you.",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "De har en fråga till dig.",
+          "exEn": "They have a question for you.",
+          "blank": "har",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.8",
+          "fr": "Han är törstig i dag.",
+          "en": "He is thirsty today.",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "Han är törstig i dag.",
+          "exEn": "He is thirsty today.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.9",
+          "fr": "Vi har tid före lunch.",
+          "en": "We have time before lunch.",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "Vi har tid före lunch.",
+          "exEn": "We have time before lunch.",
+          "blank": "har",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "vara-and-ha.10",
+          "fr": "Barnet är trött.",
+          "en": "The child is tired.",
+          "note": "Är describes an identity, job or state, while har expresses possession. Age is normally expressed with är plus the number of years. Hunger and thirst commonly use the adjectives hungrig and törstig with är.",
+          "ex": "Barnet är trött.",
+          "exEn": "The child is tired.",
+          "blank": "är",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "vara-and-ha.p1",
+          "fr": "Min bror ___ arton år.",
+          "en": "är",
+          "ex": "Min bror är arton år.",
+          "exEn": "My brother is eighteen years old.",
+          "options": [
+            "har",
+            "haft",
+            "ha"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “My brother is eighteen years old.”: Min bror ___ arton år."
+        },
+        {
+          "id": "vara-and-ha.p2",
+          "fr": "De ___ en fråga till dig.",
+          "en": "har",
+          "ex": "De har en fråga till dig.",
+          "exEn": "They have a question for you.",
+          "options": [
+            "är",
+            "vara",
+            "varit"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “They have a question for you.”: De ___ en fråga till dig."
+        },
+        {
+          "id": "vara-and-ha.p3",
+          "fr": "Elsa ___ nyckeln till dörren.",
+          "en": "har",
+          "ex": "Elsa har nyckeln till dörren.",
+          "exEn": "Elsa has the key to the door.",
+          "options": [
+            "är",
+            "vara",
+            "varit"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Elsa has the key to the door.”: Elsa ___ nyckeln till dörren."
+        }
+      ]
+    },
+    {
+      "id": "verb-second-word-order",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+        "examples": [
+          {
+            "fr": "I dag jobbar jag hemma.",
+            "en": "Today I work at home.",
+            "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb."
+          },
+          {
+            "fr": "Efter maten ringer vi pappa.",
+            "en": "After the meal we call Dad.",
+            "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag ringer pappa efter maten.",
+            "en": "I call Dad after the meal.",
+            "note": "When the subject starts the clause, it goes before the verb."
+          }
+        ],
+        "commonMistake": "The rule counts units, not words. In På måndag kommer jag, the two-word time phrase occupies the first position."
+      },
+      "items": [
+        {
+          "id": "verb-second-word-order.1",
+          "fr": "I dag jobbar jag hemma.",
+          "en": "Today I work at home.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "I dag jobbar jag hemma.",
+          "exEn": "Today I work at home.",
+          "blank": "jobbar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.2",
+          "fr": "Efter maten ringer vi pappa.",
+          "en": "After the meal we call Dad.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "Efter maten ringer vi pappa.",
+          "exEn": "After the meal we call Dad.",
+          "blank": "ringer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.3",
+          "fr": "Jag ringer pappa efter maten.",
+          "en": "I call Dad after the meal.",
+          "note": "When the subject starts the clause, it goes before the verb.",
+          "ex": "Jag ringer pappa efter maten.",
+          "exEn": "I call Dad after the meal.",
+          "blank": "ringer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.4",
+          "fr": "Där står min väska.",
+          "en": "My bag is over there.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "Där står min väska.",
+          "exEn": "My bag is over there.",
+          "blank": "står",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.5",
+          "fr": "På söndag kommer mina vänner.",
+          "en": "My friends are coming on Sunday.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "På söndag kommer mina vänner.",
+          "exEn": "My friends are coming on Sunday.",
+          "blank": "kommer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.6",
+          "fr": "Nu läser hon brevet.",
+          "en": "Now she reads the letter.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "Nu läser hon brevet.",
+          "exEn": "Now she reads the letter.",
+          "blank": "läser",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.7",
+          "fr": "I parken leker barnen.",
+          "en": "The children play in the park.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "I parken leker barnen.",
+          "exEn": "The children play in the park.",
+          "blank": "leker",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.8",
+          "fr": "Den boken vill jag läsa.",
+          "en": "I want to read that book.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "Den boken vill jag läsa.",
+          "exEn": "I want to read that book.",
+          "blank": "vill",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.9",
+          "fr": "Varje kväll går han hem.",
+          "en": "He goes home every evening.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "Varje kväll går han hem.",
+          "exEn": "He goes home every evening.",
+          "blank": "går",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "verb-second-word-order.10",
+          "fr": "Klockan tre slutar skolan.",
+          "en": "School finishes at three.",
+          "note": "In an ordinary statement the finite verb normally follows the first constituent. That first part can be a subject or a whole time or place phrase. When something else goes first, the subject usually moves after the finite verb.",
+          "ex": "Klockan tre slutar skolan.",
+          "exEn": "School finishes at three.",
+          "blank": "slutar",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "verb-second-word-order.p1",
+          "fr": "i dag • jag • jobba hemma",
+          "en": "jobbar jag hemma",
+          "ex": "I dag jobbar jag hemma.",
+          "exEn": "Today I work at home.",
+          "options": [
+            "jag jobbar hemma",
+            "jag hemma jobbar",
+            "hemma jag jobbar"
+          ],
+          "mode": "recognition",
+          "ask": "i dag • jag • jobba hemma — Start with I dag. Which words complete the statement?"
+        },
+        {
+          "id": "verb-second-word-order.p2",
+          "fr": "I parken • barnen • leka",
+          "en": "I parken leker barnen.",
+          "ex": "I parken leker barnen.",
+          "exEn": "The children play in the park.",
+          "options": [
+            "I parken barnen leker.",
+            "I barnen parken leker.",
+            "Barnen i leker parken."
+          ],
+          "mode": "recognition",
+          "ask": "I parken • barnen • leka — Which complete statement starts with the place?"
+        },
+        {
+          "id": "verb-second-word-order.p3",
+          "fr": "Efter jobbet • Bo • ta bussen",
+          "en": "Efter jobbet tar Bo bussen.",
+          "ex": "Efter jobbet tar Bo bussen.",
+          "exEn": "After work Bo takes the bus.",
+          "options": [
+            "Efter jobbet Bo tar bussen.",
+            "Efter jobbet Bo bussen tar.",
+            "Efter jobbet bussen Bo tar."
+          ],
+          "mode": "recognition",
+          "ask": "Efter jobbet • Bo • ta bussen — Which statement starts with the time phrase?"
+        }
+      ]
+    },
+    {
+      "id": "questions-and-inversion",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+        "examples": [
+          {
+            "fr": "Kommer du snart?",
+            "en": "Are you coming soon?",
+            "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going."
+          },
+          {
+            "fr": "Var ligger stationen?",
+            "en": "Where is the station?",
+            "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vart går ni nu?",
+            "en": "Where are you going now?",
+            "note": "Vart asks for the destination."
+          }
+        ],
+        "commonMistake": "When the question word itself is the subject, there is no second subject to invert. Compare Vem kommer? with När kommer du?"
+      },
+      "items": [
+        {
+          "id": "questions-and-inversion.1",
+          "fr": "Kommer du snart?",
+          "en": "Are you coming soon?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "Kommer du snart?",
+          "exEn": "Are you coming soon?",
+          "blank": "Kommer",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.2",
+          "fr": "Var ligger stationen?",
+          "en": "Where is the station?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "Var ligger stationen?",
+          "exEn": "Where is the station?",
+          "blank": "Var",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.3",
+          "fr": "Vart går ni nu?",
+          "en": "Where are you going now?",
+          "note": "Vart asks for the destination.",
+          "ex": "Vart går ni nu?",
+          "exEn": "Where are you going now?",
+          "blank": "Vart",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.4",
+          "fr": "När börjar filmen?",
+          "en": "When does the film start?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "När börjar filmen?",
+          "exEn": "When does the film start?",
+          "blank": "När",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.5",
+          "fr": "Vem bor i huset?",
+          "en": "Who lives in the house?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "Vem bor i huset?",
+          "exEn": "Who lives in the house?",
+          "blank": "Vem",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.6",
+          "fr": "Hur mår din mor?",
+          "en": "How is your mother?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "Hur mår din mor?",
+          "exEn": "How is your mother?",
+          "blank": "Hur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.7",
+          "fr": "Vill ni ha kaffe?",
+          "en": "Would you like coffee?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "Vill ni ha kaffe?",
+          "exEn": "Would you like coffee?",
+          "blank": "Vill",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.8",
+          "fr": "Vad kostar biljetten?",
+          "en": "What does the ticket cost?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "Vad kostar biljetten?",
+          "exEn": "What does the ticket cost?",
+          "blank": "Vad",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.9",
+          "fr": "Vilken buss går till torget?",
+          "en": "Which bus goes to the square?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "Vilken buss går till torget?",
+          "exEn": "Which bus goes to the square?",
+          "blank": "Vilken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "questions-and-inversion.10",
+          "fr": "Varför är du ledsen?",
+          "en": "Why are you sad?",
+          "note": "For a yes-or-no question, put the finite verb before the subject. A question introduced by när or var normally places the finite verb after that question word. Var asks about a location and vart asks where someone is going.",
+          "ex": "Varför är du ledsen?",
+          "exEn": "Why are you sad?",
+          "blank": "Varför",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "questions-and-inversion.p1",
+          "fr": "Du vill veta var stationen ligger.",
+          "en": "Var ligger stationen?",
+          "ex": "Var ligger stationen?",
+          "exEn": "Where is the station?",
+          "options": [
+            "När öppnar stationen?",
+            "Vad heter stationen?",
+            "Vem äger stationen?"
+          ],
+          "mode": "recognition",
+          "ask": "Du vill veta var stationen ligger. — Which question asks where it is?"
+        },
+        {
+          "id": "questions-and-inversion.p2",
+          "fr": "Gruppen är på väg någonstans.",
+          "en": "Vart går ni?",
+          "ex": "Vart går ni nu?",
+          "exEn": "Where are you going now?",
+          "options": [
+            "När går ni?",
+            "Hur många går?",
+            "Vem går först?"
+          ],
+          "mode": "recognition",
+          "ask": "Gruppen är på väg någonstans. — Which question asks for their destination?"
+        },
+        {
+          "id": "questions-and-inversion.p3",
+          "fr": "Vem kommer i kväll?",
+          "en": "the identity of the visitor",
+          "ex": "Vem kommer i kväll?",
+          "exEn": "Who is coming tonight?",
+          "options": [
+            "the time of night",
+            "the price of the visit",
+            "the address"
+          ],
+          "mode": "recognition",
+          "ask": "Vem kommer i kväll? — What information is missing?"
+        }
+      ]
+    },
+    {
+      "id": "inte-placement",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+        "examples": [
+          {
+            "fr": "Jag arbetar inte idag.",
+            "en": "I am not working today.",
+            "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte."
+          },
+          {
+            "fr": "Hon kan inte stanna.",
+            "en": "She cannot stay.",
+            "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag ser dig inte.",
+            "en": "I do not see you.",
+            "note": "The short object dig comes before inte here."
+          }
+        ],
+        "commonMistake": "With a modal, put inte before the infinitive: jag kan inte se dig. Do not transplant the order from jag ser dig inte."
+      },
+      "items": [
+        {
+          "id": "inte-placement.1",
+          "fr": "Jag arbetar inte idag.",
+          "en": "I am not working today.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "Jag arbetar inte idag.",
+          "exEn": "I am not working today.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.2",
+          "fr": "Hon kan inte stanna.",
+          "en": "She cannot stay.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "Hon kan inte stanna.",
+          "exEn": "She cannot stay.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.3",
+          "fr": "Jag ser dig inte.",
+          "en": "I do not see you.",
+          "note": "The short object dig comes before inte here.",
+          "ex": "Jag ser dig inte.",
+          "exEn": "I do not see you.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.4",
+          "fr": "I kväll går vi inte ut.",
+          "en": "Tonight we are not going out.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "I kväll går vi inte ut.",
+          "exEn": "Tonight we are not going out.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.5",
+          "fr": "Barnet vill inte äta.",
+          "en": "The child does not want to eat.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "Barnet vill inte äta.",
+          "exEn": "The child does not want to eat.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.6",
+          "fr": "Vi känner honom inte.",
+          "en": "We do not know him.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "Vi känner honom inte.",
+          "exEn": "We do not know him.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.7",
+          "fr": "Nu har jag inte tid.",
+          "en": "I do not have time now.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "Nu har jag inte tid.",
+          "exEn": "I do not have time now.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.8",
+          "fr": "Han bor inte här längre.",
+          "en": "He no longer lives here.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "Han bor inte här längre.",
+          "exEn": "He no longer lives here.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.9",
+          "fr": "Nej, det gör jag inte.",
+          "en": "No, I do not.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "Nej, det gör jag inte.",
+          "exEn": "No, I do not.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "inte-placement.10",
+          "fr": "Jag har inte läst brevet.",
+          "en": "I have not read the letter.",
+          "note": "In a main clause, inte normally follows the finite verb, or the subject after inversion. Short unstressed object pronouns can precede inte when there is no following nonfinite verb, as in jag ser dig inte.",
+          "ex": "Jag har inte läst brevet.",
+          "exEn": "I have not read the letter.",
+          "blank": "inte",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "inte-placement.p1",
+          "fr": "Jag arbetar i dag.",
+          "en": "Jag arbetar inte i dag.",
+          "ex": "Jag arbetar inte idag.",
+          "exEn": "I am not working today.",
+          "options": [
+            "Jag inte arbetar i dag.",
+            "Jag arbetar i inte dag.",
+            "Arbetar jag inte i dag?"
+          ],
+          "mode": "recognition",
+          "ask": "Jag arbetar i dag. — Which is the neutral negative statement?"
+        },
+        {
+          "id": "inte-placement.p2",
+          "fr": "dig • jag • ser • inte",
+          "en": "Jag ser dig inte.",
+          "ex": "Jag ser dig inte.",
+          "exEn": "I do not see you.",
+          "options": [
+            "Jag dig inte ser.",
+            "Jag inte ser dig.",
+            "Ser du inte mig?"
+          ],
+          "mode": "recognition",
+          "ask": "dig • jag • ser • inte — Which is a neutral statement meaning “I don't see you”?"
+        },
+        {
+          "id": "inte-placement.p3",
+          "fr": "I morgon kan vi komma.",
+          "en": "I morgon kan vi inte komma.",
+          "ex": "I morgon kan vi inte komma.",
+          "exEn": "We cannot come tomorrow.",
+          "options": [
+            "I morgon vi inte kan komma.",
+            "I morgon är vi inte där.",
+            "I morgon kan de inte komma."
+          ],
+          "mode": "recognition",
+          "ask": "I morgon kan vi komma. — Which preserves the subject and makes the statement negative?"
+        }
+      ]
+    },
+    {
+      "id": "ja-nej-jo",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+        "examples": [
+          {
+            "fr": "Kommer du? Ja, jag kommer.",
+            "en": "Are you coming? Yes, I am.",
+            "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all."
+          },
+          {
+            "fr": "Är du trött? Nej, jag är pigg.",
+            "en": "Are you tired? No, I feel alert.",
+            "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Har du inte tid? Jo, jag har tid.",
+            "en": "Do you not have time? Yes, I do.",
+            "note": "Jo contradicts the assumption that there is no time."
+          }
+        ],
+        "commonMistake": "Do not answer a negative question by mechanically translating English yes. Decide whether the reply confirms or overturns the negative."
+      },
+      "items": [
+        {
+          "id": "ja-nej-jo.1",
+          "fr": "Kommer du? Ja, jag kommer.",
+          "en": "Are you coming? Yes, I am.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Kommer du? Ja, jag kommer.",
+          "exEn": "Are you coming? Yes, I am.",
+          "blank": "Ja",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.2",
+          "fr": "Är du trött? Nej, jag är pigg.",
+          "en": "Are you tired? No, I feel alert.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Är du trött? Nej, jag är pigg.",
+          "exEn": "Are you tired? No, I feel alert.",
+          "blank": "Nej",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.3",
+          "fr": "Har du inte tid? Jo, jag har tid.",
+          "en": "Do you not have time? Yes, I do.",
+          "note": "Jo contradicts the assumption that there is no time.",
+          "ex": "Har du inte tid? Jo, jag har tid.",
+          "exEn": "Do you not have time? Yes, I do.",
+          "blank": "Jo",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.4",
+          "fr": "Vill du gå nu? Ja, gärna.",
+          "en": "Would you like to leave now? Yes, gladly.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Vill du gå nu? Ja, gärna.",
+          "exEn": "Would you like to leave now? Yes, gladly.",
+          "blank": "Ja",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.5",
+          "fr": "Äter du inte fisk? Nej, aldrig.",
+          "en": "Do you not eat fish? No, never.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Äter du inte fisk? Nej, aldrig.",
+          "exEn": "Do you not eat fish? No, never.",
+          "blank": "Nej",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.6",
+          "fr": "Kan du inte cykla? Jo, det kan jag.",
+          "en": "Can't you ride a bike? Yes, I can.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Kan du inte cykla? Jo, det kan jag.",
+          "exEn": "Can't you ride a bike? Yes, I can.",
+          "blank": "Jo",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.7",
+          "fr": "Jobbar ni hemma? Nej, på kontoret.",
+          "en": "Do you work at home? No, at the office.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Jobbar ni hemma? Nej, på kontoret.",
+          "exEn": "Do you work at home? No, at the office.",
+          "blank": "Nej",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.8",
+          "fr": "Går du inte dit? Jo, på fredag.",
+          "en": "Aren't you going there? Yes, on Friday.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Går du inte dit? Jo, på fredag.",
+          "exEn": "Aren't you going there? Yes, on Friday.",
+          "blank": "Jo",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.9",
+          "fr": "Ska vi ta tåget? Ja, det tycker jag.",
+          "en": "Shall we take the train? Yes, I think so.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Ska vi ta tåget? Ja, det tycker jag.",
+          "exEn": "Shall we take the train? Yes, I think so.",
+          "blank": "Ja",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ja-nej-jo.10",
+          "fr": "Är inte Eva här? Nej, hon är hemma.",
+          "en": "Isn't Eva here? No, she is at home.",
+          "note": "Answer an ordinary yes-or-no question with ja to confirm and nej to deny. A Swedish jo can contradict a negative assumption: to Kommer du inte?, jo means you are coming after all.",
+          "ex": "Är inte Eva här? Nej, hon är hemma.",
+          "exEn": "Isn't Eva here? No, she is at home.",
+          "blank": "Nej",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "ja-nej-jo.p1",
+          "fr": "Har du inte tid? Jo, jag har tid.",
+          "en": "They do have time.",
+          "ex": "Har du inte tid? Jo, jag har tid.",
+          "exEn": "Do you not have time? Yes, I do.",
+          "options": [
+            "They have no time.",
+            "They ask what time it is.",
+            "They are unsure."
+          ],
+          "mode": "recognition",
+          "ask": "Har du inte tid? Jo, jag har tid. — What does the speaker confirm?"
+        },
+        {
+          "id": "ja-nej-jo.p2",
+          "fr": "Äter du inte fisk? Nej, aldrig.",
+          "en": "No, never.",
+          "ex": "Äter du inte fisk? Nej, aldrig.",
+          "exEn": "Do you not eat fish? No, never.",
+          "options": [
+            "Yes, every day.",
+            "Only on Fridays.",
+            "They do not say."
+          ],
+          "mode": "recognition",
+          "ask": "Äter du inte fisk? Nej, aldrig. — Does the person eat fish?"
+        },
+        {
+          "id": "ja-nej-jo.p3",
+          "fr": "Har du inte en nyckel? ___, här är den.",
+          "en": "Jo",
+          "ex": "Har du inte en nyckel? Jo, här är den.",
+          "exEn": "Don't you have a key? Yes, here it is.",
+          "options": [
+            "Nej",
+            "Kanske senare",
+            "Inte alls"
+          ],
+          "mode": "recognition",
+          "ask": "Har du inte en nyckel? ___, här är den. — Which response explicitly overturns the negative assumption?"
+        }
+      ]
+    }
+  ]
+}

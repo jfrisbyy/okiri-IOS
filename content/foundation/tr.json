@@ -18401,6 +18401,1846 @@
           "ask": "Which main point should you pass on? Kapıda “bugün kapalı” yazıyor."
         }
       ]
+    },
+    {
+      "id": "group-task-language",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "In a group task, ask others for an opinion, suggest a shared next step and agree on who does what. Sen ne dersin? invites one person's view. Ben yazayım offers to take one part yourself.",
+        "examples": [
+          {
+            "fr": "Sen ne dersin, Ece?",
+            "en": "What do you think, Ece?",
+            "note": "Invite an opinion."
+          },
+          {
+            "fr": "Önce soruyu okuyalım.",
+            "en": "Let's read the question first.",
+            "note": "A shared first step."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ben cevapları yazayım.",
+            "en": "Let me write the answers.",
+            "note": "The speaker volunteers."
+          }
+        ],
+        "commonMistake": "Distinguish an offer by one person from a suggestion for the group. Ben bakayım means let me check. Birlikte bakalım includes everyone."
+      },
+      "items": [
+        {
+          "id": "group-task-language.1",
+          "fr": "Sen ne dersin, Ece?",
+          "en": "What do you think, Ece?",
+          "ex": "Sen ne dersin, Ece?",
+          "exEn": "What do you think, Ece?",
+          "blank": "Sen ne dersin",
+          "note": "Invite an opinion.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.2",
+          "fr": "Önce soruyu okuyalım.",
+          "en": "Let's read the question first.",
+          "ex": "Önce soruyu okuyalım.",
+          "exEn": "Let's read the question first.",
+          "blank": "okuyalım",
+          "note": "A shared first step.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.3",
+          "fr": "Ben cevapları yazayım.",
+          "en": "Let me write the answers.",
+          "ex": "Ben cevapları yazayım.",
+          "exEn": "Let me write the answers.",
+          "blank": "yazayım",
+          "note": "The speaker volunteers.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.4",
+          "fr": "Katılıyorum, iyi fikir.",
+          "en": "I agree, it is a good idea.",
+          "ex": "Katılıyorum, iyi fikir.",
+          "exEn": "I agree, it is a good idea.",
+          "blank": "Katılıyorum",
+          "note": "Acknowledge another person's suggestion.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.5",
+          "fr": "Bu konuda ne düşünüyorsunuz?",
+          "en": "What do you all think about this?",
+          "ex": "Bu konuda ne düşünüyorsunuz?",
+          "exEn": "What do you all think about this?",
+          "blank": "düşünüyorsunuz",
+          "note": "Ask the wider group.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.6",
+          "fr": "Birlikte seçelim.",
+          "en": "Let's choose together.",
+          "ex": "Birlikte seçelim.",
+          "exEn": "Let's choose together.",
+          "blank": "seçelim",
+          "note": "The ending includes everyone.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.7",
+          "fr": "Sıra sende, Can.",
+          "en": "It's your turn, Can.",
+          "ex": "Sıra sende, Can.",
+          "exEn": "It's your turn, Can.",
+          "blank": "Sıra sende",
+          "note": "Pass the turn to someone.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.8",
+          "fr": "Bunu kim anlatacak?",
+          "en": "Who will explain this?",
+          "ex": "Bunu kim anlatacak?",
+          "exEn": "Who will explain this?",
+          "blank": "anlatacak",
+          "note": "Assign a role.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.9",
+          "fr": "Bir daha kontrol edelim.",
+          "en": "Let's check once more.",
+          "ex": "Bir daha kontrol edelim.",
+          "exEn": "Let's check once more.",
+          "blank": "kontrol edelim",
+          "note": "Propose a final review.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "group-task-language.10",
+          "fr": "Aynı fikirdeyim.",
+          "en": "I share that opinion.",
+          "ex": "Aynı fikirdeyim.",
+          "exEn": "I share that opinion.",
+          "blank": "Aynı fikirdeyim",
+          "note": "A phrase for agreement.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "group-task-language.p1",
+          "fr": "Ben okuyayım.",
+          "en": "Let me read.",
+          "options": [
+            "Let's all read.",
+            "You must read.",
+            "They have read."
+          ],
+          "ex": "Ben okuyayım, sen yaz.",
+          "exEn": "Let me read and you write.",
+          "mode": "recognition",
+          "ask": "Who volunteers to read? Ben okuyayım."
+        },
+        {
+          "id": "group-task-language.p2",
+          "fr": "Sen ne dersin?",
+          "en": "What do you think?",
+          "options": [
+            "Where did you go?",
+            "Who finished first?",
+            "May I leave?"
+          ],
+          "ex": "Sen ne dersin, Ali?",
+          "exEn": "What do you think, Ali?",
+          "mode": "recognition",
+          "ask": "What is the speaker inviting? Sen ne dersin?"
+        },
+        {
+          "id": "group-task-language.p3",
+          "fr": "Birlikte bakalım.",
+          "en": "Let's look together.",
+          "options": [
+            "I already looked.",
+            "You have to leave.",
+            "They should wait."
+          ],
+          "ex": "Birlikte bakalım.",
+          "exEn": "Let's look together.",
+          "mode": "recognition",
+          "ask": "Which next step is suggested? Birlikte bakalım."
+        }
+      ]
+    },
+    {
+      "id": "telling-what-you-did",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Tell a sequence with the simple past and time words. Önce starts the first event and sonra moves on. Keep the person ending consistent unless you change who performed an action.",
+        "examples": [
+          {
+            "fr": "Dün erken kalktım.",
+            "en": "I got up early yesterday.",
+            "note": "First-person simple past."
+          },
+          {
+            "fr": "Önce kahve içtim.",
+            "en": "First I drank coffee.",
+            "note": "Önce starts the sequence."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sonra annemi aradım.",
+            "en": "Then I called my mother.",
+            "note": "Sonra moves to the next event."
+          }
+        ],
+        "commonMistake": "The sequence is easier to follow when you say which event came first. Dün tells when, while önce and sonra put the events in order."
+      },
+      "items": [
+        {
+          "id": "telling-what-you-did.1",
+          "fr": "Dün erken kalktım.",
+          "en": "I got up early yesterday.",
+          "ex": "Dün erken kalktım.",
+          "exEn": "I got up early yesterday.",
+          "blank": "kalktım",
+          "note": "First-person simple past.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.2",
+          "fr": "Önce kahve içtim.",
+          "en": "First I drank coffee.",
+          "ex": "Önce kahve içtim.",
+          "exEn": "First I drank coffee.",
+          "blank": "içtim",
+          "note": "Önce starts the sequence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.3",
+          "fr": "Sonra annemi aradım.",
+          "en": "Then I called my mother.",
+          "ex": "Sonra annemi aradım.",
+          "exEn": "Then I called my mother.",
+          "blank": "aradım",
+          "note": "Sonra moves to the next event.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.4",
+          "fr": "Öğleden sonra çarşıya gittik.",
+          "en": "We went to the shops in the afternoon.",
+          "ex": "Öğleden sonra çarşıya gittik.",
+          "exEn": "We went to the shops in the afternoon.",
+          "blank": "gittik",
+          "note": "The ending identifies we.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.5",
+          "fr": "Akşam arkadaşlarımla buluştum.",
+          "en": "I met my friends in the evening.",
+          "ex": "Akşam arkadaşlarımla buluştum.",
+          "exEn": "I met my friends in the evening.",
+          "blank": "buluştum",
+          "note": "The time phrase places the event.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.6",
+          "fr": "Birlikte yemek yedik.",
+          "en": "We ate together.",
+          "ex": "Birlikte yemek yedik.",
+          "exEn": "We ate together.",
+          "blank": "yedik",
+          "note": "The subject now includes the group.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.7",
+          "fr": "Eve geç döndüm.",
+          "en": "I returned home late.",
+          "ex": "Eve geç döndüm.",
+          "exEn": "I returned home late.",
+          "blank": "döndüm",
+          "note": "The first person is singular again.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.8",
+          "fr": "Gece biraz kitap okudum.",
+          "en": "I read a little at night.",
+          "ex": "Gece biraz kitap okudum.",
+          "exEn": "I read a little at night.",
+          "blank": "okudum",
+          "note": "Okudum is completed past.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.9",
+          "fr": "Sonunda uyudum.",
+          "en": "Finally I fell asleep.",
+          "ex": "Sonunda uyudum.",
+          "exEn": "Finally I fell asleep.",
+          "blank": "uyudum",
+          "note": "Sonunda marks the end.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "telling-what-you-did.10",
+          "fr": "Dün seni iki kez aradık.",
+          "en": "We called you twice yesterday.",
+          "ex": "Dün seni iki kez aradık.",
+          "exEn": "We called you twice yesterday.",
+          "blank": "aradık",
+          "note": "The ending marks a completed group action.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "telling-what-you-did.p1",
+          "fr": "Önce yedim, sonra çıktım.",
+          "en": "I ate first and then went out.",
+          "options": [
+            "I went out first and then ate.",
+            "I am about to eat.",
+            "I never went out."
+          ],
+          "ex": "Önce yedim, sonra çıktım.",
+          "exEn": "I ate first and then went out.",
+          "mode": "recognition",
+          "ask": "Which order is reported? Önce yedim, sonra çıktım."
+        },
+        {
+          "id": "telling-what-you-did.p2",
+          "fr": "Dün biz eve erken ___.",
+          "en": "döndük",
+          "options": [
+            "döndüm",
+            "döndün",
+            "döneceğiz"
+          ],
+          "ex": "Dün biz eve erken döndük.",
+          "exEn": "We returned home early yesterday.",
+          "mode": "recognition",
+          "ask": "Choose the finished action for we. Dün biz eve erken ___."
+        },
+        {
+          "id": "telling-what-you-did.p3",
+          "fr": "Sonunda eve geldim.",
+          "en": "Finally I came home.",
+          "options": [
+            "First I went out.",
+            "I will be home later.",
+            "We stayed home all day."
+          ],
+          "ex": "Sonunda eve geldim.",
+          "exEn": "Finally I came home.",
+          "mode": "recognition",
+          "ask": "Where does this event sit in the account? Sonunda eve geldim."
+        }
+      ]
+    },
+    {
+      "id": "situational-formulas",
+      "level": "A2",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Choose a formula for what the other person is experiencing. Geçmiş olsun expresses care after illness or trouble. Elinize sağlık thanks someone for their work, often a meal. Başınız sağ olsun expresses condolences.",
+        "examples": [
+          {
+            "fr": "Yemek çok güzel, elinize sağlık.",
+            "en": "The food is lovely. Thank you for making it.",
+            "note": "The guest appreciates the cook's work."
+          },
+          {
+            "fr": "Geçmiş olsun, nasılsınız?",
+            "en": "I hope you feel better. How are you?",
+            "note": "A wish after illness."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Başınız sağ olsun.",
+            "en": "My condolences.",
+            "note": "Use this when someone has suffered a bereavement."
+          }
+        ],
+        "commonMistake": "Afiyet olsun is said around eating. Elinize sağlık is something a guest can say to the person who prepared the food."
+      },
+      "items": [
+        {
+          "id": "situational-formulas.1",
+          "fr": "Yemek çok güzel, elinize sağlık.",
+          "en": "The food is lovely. Thank you for making it.",
+          "ex": "Yemek çok güzel, elinize sağlık.",
+          "exEn": "The food is lovely. Thank you for making it.",
+          "blank": "elinize sağlık",
+          "note": "The guest appreciates the cook's work.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.2",
+          "fr": "Geçmiş olsun, nasılsınız?",
+          "en": "I hope you feel better. How are you?",
+          "ex": "Geçmiş olsun, nasılsınız?",
+          "exEn": "I hope you feel better. How are you?",
+          "blank": "Geçmiş olsun",
+          "note": "A wish after illness.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.3",
+          "fr": "Başınız sağ olsun.",
+          "en": "My condolences.",
+          "ex": "Başınız sağ olsun.",
+          "exEn": "My condolences.",
+          "blank": "Başınız sağ olsun",
+          "note": "Use this when someone has suffered a bereavement.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.4",
+          "fr": "Yeni eviniz hayırlı olsun.",
+          "en": "Best wishes for your new home.",
+          "ex": "Yeni eviniz hayırlı olsun.",
+          "exEn": "Best wishes for your new home.",
+          "blank": "hayırlı olsun",
+          "note": "The formula welcomes a new possession or occasion.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.5",
+          "fr": "Çalışanlara kolay gelsin dedim.",
+          "en": "I wished the people working an easy time.",
+          "ex": "Çalışanlara kolay gelsin dedim.",
+          "exEn": "I wished the people working an easy time.",
+          "blank": "kolay gelsin",
+          "note": "Kolay gelsin acknowledges their work.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.6",
+          "fr": "Herkese afiyet olsun.",
+          "en": "Enjoy your meal, everyone.",
+          "ex": "Herkese afiyet olsun.",
+          "exEn": "Enjoy your meal, everyone.",
+          "blank": "afiyet olsun",
+          "note": "Say this to people eating.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.7",
+          "fr": "Gözünüz aydın, bebek doğmuş.",
+          "en": "Congratulations, I heard the baby was born.",
+          "ex": "Gözünüz aydın, bebek doğmuş.",
+          "exEn": "Congratulations, I heard the baby was born.",
+          "blank": "Gözünüz aydın",
+          "note": "A formula for happy news.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.8",
+          "fr": "İyi yolculuklar, kendine dikkat et.",
+          "en": "Have a good trip and take care.",
+          "ex": "İyi yolculuklar, kendine dikkat et.",
+          "exEn": "Have a good trip and take care.",
+          "blank": "İyi yolculuklar",
+          "note": "This suits someone departing.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.9",
+          "fr": "İyi geceler, yarın görüşürüz.",
+          "en": "Good night, see you tomorrow.",
+          "ex": "İyi geceler, yarın görüşürüz.",
+          "exEn": "Good night, see you tomorrow.",
+          "blank": "İyi geceler",
+          "note": "Use it when parting at night.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "situational-formulas.10",
+          "fr": "Hoşça kal, sonra ararım.",
+          "en": "Goodbye, I will call later.",
+          "ex": "Hoşça kal, sonra ararım.",
+          "exEn": "Goodbye, I will call later.",
+          "blank": "Hoşça kal",
+          "note": "A familiar farewell from the leaving person.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "situational-formulas.p1",
+          "fr": "Arkadaşının yakını vefat etti.",
+          "en": "Başın sağ olsun.",
+          "options": [
+            "Afiyet olsun.",
+            "Güle güle kullan.",
+            "Kolay gelsin."
+          ],
+          "ex": "Başın sağ olsun, yanındayım.",
+          "exEn": "My condolences. I am here for you.",
+          "mode": "recognition",
+          "ask": "Choose the appropriate condolence for a friend. Arkadaşının yakını vefat etti."
+        },
+        {
+          "id": "situational-formulas.p2",
+          "fr": "Ev sahibi yemek hazırladı.",
+          "en": "Elinize sağlık.",
+          "options": [
+            "Geçmiş olsun.",
+            "İyi yolculuklar.",
+            "Başınız sağ olsun."
+          ],
+          "ex": "Çok güzeldi, elinize sağlık.",
+          "exEn": "It was lovely. Thank you for making it.",
+          "mode": "recognition",
+          "ask": "What might a guest say after the meal? Ev sahibi yemek hazırladı."
+        },
+        {
+          "id": "situational-formulas.p3",
+          "fr": "Yeni bir dükkân açtım.",
+          "en": "Hayırlı olsun.",
+          "options": [
+            "Başın sağ olsun.",
+            "Hoş bulduk.",
+            "Geçmiş olsun."
+          ],
+          "ex": "Yeni dükkânın hayırlı olsun.",
+          "exEn": "Best wishes for your new shop.",
+          "mode": "recognition",
+          "ask": "Which response fits this news? Yeni bir dükkân açtım."
+        }
+      ]
+    },
+    {
+      "id": "polite-requests",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "For a polite request, use -abilir misiniz or a question such as açar mısınız. Rica etsem can soften an opening. For a small interruption, match kusura bakma or kusura bakmayın to the listener.",
+        "examples": [
+          {
+            "fr": "Bana yardımcı olabilir misiniz?",
+            "en": "Could you help me?",
+            "note": "Polite request."
+          },
+          {
+            "fr": "Pencereyi açar mısınız?",
+            "en": "Would you open the window?",
+            "note": "The aorist question softens the request."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kusura bakma, geç kaldım.",
+            "en": "Sorry I'm late, to a friend.",
+            "note": "The familiar form fits sen."
+          }
+        ],
+        "commonMistake": "Affedersiniz gets someone's attention and özür dilerim apologizes. Follow an apology with the appropriate sen or siz form when needed."
+      },
+      "items": [
+        {
+          "id": "polite-requests.1",
+          "fr": "Bana yardımcı olabilir misiniz?",
+          "en": "Could you help me?",
+          "ex": "Bana yardımcı olabilir misiniz?",
+          "exEn": "Could you help me?",
+          "blank": "olabilir misiniz",
+          "note": "Polite request.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.2",
+          "fr": "Pencereyi açar mısınız?",
+          "en": "Would you open the window?",
+          "ex": "Pencereyi açar mısınız?",
+          "exEn": "Would you open the window?",
+          "blank": "açar mısınız",
+          "note": "The aorist question softens the request.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.3",
+          "fr": "Kusura bakma, geç kaldım.",
+          "en": "Sorry I'm late, to a friend.",
+          "ex": "Kusura bakma, geç kaldım.",
+          "exEn": "Sorry I'm late, to a friend.",
+          "blank": "Kusura bakma",
+          "note": "The familiar form fits sen.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.4",
+          "fr": "Kusura bakmayın, bir şey soracağım.",
+          "en": "Excuse me, I would like to ask something.",
+          "ex": "Kusura bakmayın, bir şey soracağım.",
+          "exEn": "Excuse me, I would like to ask something.",
+          "blank": "Kusura bakmayın",
+          "note": "The polite form fits siz.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.5",
+          "fr": "Özür dilerim, yanlış söyledim.",
+          "en": "I apologize, I said it incorrectly.",
+          "ex": "Özür dilerim, yanlış söyledim.",
+          "exEn": "I apologize, I said it incorrectly.",
+          "blank": "Özür dilerim",
+          "note": "An explicit apology.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.6",
+          "fr": "Rica etsem, biraz bekler misiniz?",
+          "en": "Could I ask you to wait a little?",
+          "ex": "Rica etsem, biraz bekler misiniz?",
+          "exEn": "Could I ask you to wait a little?",
+          "blank": "Rica etsem",
+          "note": "Rica etsem softens the request.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.7",
+          "fr": "Tekrar söyler misiniz?",
+          "en": "Would you say that again?",
+          "ex": "Tekrar söyler misiniz?",
+          "exEn": "Would you say that again?",
+          "blank": "söyler misiniz",
+          "note": "Polite request for repetition.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.8",
+          "fr": "Önemli değil, buyurun.",
+          "en": "It's all right, go ahead.",
+          "ex": "Önemli değil, buyurun.",
+          "exEn": "It's all right, go ahead.",
+          "blank": "Önemli değil",
+          "note": "A reassuring reply to an apology.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.9",
+          "fr": "Sorun değil, bekleyebilirim.",
+          "en": "No problem, I can wait.",
+          "ex": "Sorun değil, bekleyebilirim.",
+          "exEn": "No problem, I can wait.",
+          "blank": "Sorun değil",
+          "note": "Sorun değil reassures the other person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "polite-requests.10",
+          "fr": "Affedersiniz, burası boş mu?",
+          "en": "Excuse me, is this spot empty?",
+          "ex": "Affedersiniz, burası boş mu?",
+          "exEn": "Excuse me, is this spot empty?",
+          "blank": "Affedersiniz",
+          "note": "Get attention politely before asking.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "polite-requests.p1",
+          "fr": "Bir yabancıya: Kapıyı ___?",
+          "en": "açar mısınız",
+          "options": [
+            "açtım",
+            "açalım mı",
+            "açtı mı"
+          ],
+          "ex": "Kapıyı açar mısınız?",
+          "exEn": "Would you open the door?",
+          "mode": "recognition",
+          "ask": "Choose the polite request to a stranger. Bir yabancıya: Kapıyı ___?"
+        },
+        {
+          "id": "polite-requests.p2",
+          "fr": "Yakın arkadaşına küçük bir hata için: ___.",
+          "en": "Kusura bakma",
+          "options": [
+            "Başın sağ olsun",
+            "Afiyet olsun",
+            "Hoş bulduk"
+          ],
+          "ex": "Kusura bakma, unuttum.",
+          "exEn": "Sorry, I forgot.",
+          "mode": "recognition",
+          "ask": "Choose the familiar apology. Yakın arkadaşına küçük bir hata için: ___."
+        },
+        {
+          "id": "polite-requests.p3",
+          "fr": "Özür dilerim.",
+          "en": "Önemli değil.",
+          "options": [
+            "İyi yolculuklar.",
+            "Afiyet olsun.",
+            "Hoş geldiniz."
+          ],
+          "ex": "Önemli değil, herkes hata yapar.",
+          "exEn": "It's all right, everyone makes mistakes.",
+          "mode": "recognition",
+          "ask": "Choose the reassuring reply. Özür dilerim."
+        }
+      ]
+    },
+    {
+      "id": "informal-messages",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "In chats between friends, you may see slm for selam, tmm for tamam and nbr for ne haber. Recognize the intended message from context. In an ordinary email or assignment, write the full standard words.",
+        "examples": [
+          {
+            "fr": "Mesajda “slm” yazmış.",
+            "en": "It turns out they wrote “hi” in the message.",
+            "note": "Slm abbreviates selam."
+          },
+          {
+            "fr": "Deniz “tmm” diye cevap verdi.",
+            "en": "Deniz replied “okay.”",
+            "note": "Tmm abbreviates tamam."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Can “nbr” diye sordu.",
+            "en": "Can asked “what's up?”",
+            "note": "Nbr abbreviates ne haber."
+          }
+        ],
+        "commonMistake": "A short chat spelling can hide a Turkish letter or a vowel. Understand it without treating the shorthand as the required standard spelling."
+      },
+      "items": [
+        {
+          "id": "informal-messages.1",
+          "fr": "Mesajda “slm” yazmış.",
+          "en": "It turns out they wrote “hi” in the message.",
+          "ex": "Mesajda “slm” yazmış.",
+          "exEn": "It turns out they wrote “hi” in the message.",
+          "blank": "slm",
+          "note": "Slm abbreviates selam.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.2",
+          "fr": "Deniz “tmm” diye cevap verdi.",
+          "en": "Deniz replied “okay.”",
+          "ex": "Deniz “tmm” diye cevap verdi.",
+          "exEn": "Deniz replied “okay.”",
+          "blank": "tmm",
+          "note": "Tmm abbreviates tamam.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.3",
+          "fr": "Can “nbr” diye sordu.",
+          "en": "Can asked “what's up?”",
+          "ex": "Can “nbr” diye sordu.",
+          "exEn": "Can asked “what's up?”",
+          "blank": "nbr",
+          "note": "Nbr abbreviates ne haber.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.4",
+          "fr": "Selam, birazdan geliyorum.",
+          "en": "Hi, I am coming shortly.",
+          "ex": "Selam, birazdan geliyorum.",
+          "exEn": "Hi, I am coming shortly.",
+          "blank": "Selam",
+          "note": "A complete standard greeting still suits chat.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.5",
+          "fr": "Tamam, orada görüşürüz.",
+          "en": "Okay, see you there.",
+          "ex": "Tamam, orada görüşürüz.",
+          "exEn": "Okay, see you there.",
+          "blank": "Tamam",
+          "note": "Standard spelling of the acknowledgment.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.6",
+          "fr": "Ne haber, nasılsın?",
+          "en": "What's up, how are you?",
+          "ex": "Ne haber, nasılsın?",
+          "exEn": "What's up, how are you?",
+          "blank": "Ne haber",
+          "note": "The full greeting behind nbr.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.7",
+          "fr": "Sonra yazarım, dersteyim.",
+          "en": "I'll write later, I am in class.",
+          "ex": "Sonra yazarım, dersteyim.",
+          "exEn": "I'll write later, I am in class.",
+          "blank": "Sonra",
+          "note": "A short friendly message.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.8",
+          "fr": "Yoldayım, az kaldı.",
+          "en": "I am on my way, almost there.",
+          "ex": "Yoldayım, az kaldı.",
+          "exEn": "I am on my way, almost there.",
+          "blank": "Yoldayım",
+          "note": "A quick update.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.9",
+          "fr": "Sağ ol, çok işime yaradı.",
+          "en": "Thanks, that was really useful.",
+          "ex": "Sağ ol, çok işime yaradı.",
+          "exEn": "Thanks, that was really useful.",
+          "blank": "Sağ ol",
+          "note": "The familiar thanks is two words.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "informal-messages.10",
+          "fr": "Görüşürüz, sana haber veririm.",
+          "en": "See you, I will let you know.",
+          "ex": "Görüşürüz, sana haber veririm.",
+          "exEn": "See you, I will let you know.",
+          "blank": "Görüşürüz",
+          "note": "Use Turkish letters in the full spelling.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "informal-messages.p1",
+          "fr": "tmm",
+          "en": "Tamam.",
+          "options": [
+            "Teşekkürler.",
+            "Tatil mi?",
+            "Tanıştık mı?"
+          ],
+          "ex": "Tamam, gelirim.",
+          "exEn": "Okay, I will come.",
+          "mode": "recognition",
+          "ask": "Which standard word matches the chat abbreviation? tmm"
+        },
+        {
+          "id": "informal-messages.p2",
+          "fr": "nbr",
+          "en": "Ne haber?",
+          "options": [
+            "Nasıl biri?",
+            "Nereye baktın?",
+            "Ne zaman?"
+          ],
+          "ex": "Ne haber, Ece?",
+          "exEn": "What's up, Ece?",
+          "mode": "recognition",
+          "ask": "Expand the friendly greeting. nbr"
+        },
+        {
+          "id": "informal-messages.p3",
+          "fr": "slm",
+          "en": "Selam.",
+          "options": [
+            "Salı.",
+            "Tamam.",
+            "Sağ ol."
+          ],
+          "ex": "Selam, buradayım.",
+          "exEn": "Hi, I am here.",
+          "mode": "recognition",
+          "ask": "What does this opening mean? slm"
+        }
+      ]
+    },
+    {
+      "id": "fictive-kin-address",
+      "level": "A2",
+      "category": "register",
+      "teaching": {
+        "rule": "In some casual settings speakers use a family word to address someone who is not a relative. Abi and abla can signal familiarity or respect. Age, relationship and local custom matter. A neutral form such as affedersiniz is a good option with strangers.",
+        "examples": [
+          {
+            "fr": "Abi, bir çay alabilir miyim?",
+            "en": "Can I have a tea, abi?",
+            "note": "Abi can address a familiar older man here."
+          },
+          {
+            "fr": "Abla, sıra sende.",
+            "en": "It's your turn, abla.",
+            "note": "Abla can address a familiar older woman."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Affedersiniz, sıra sizde mi?",
+            "en": "Excuse me, is it your turn?",
+            "note": "A neutral option with an unfamiliar adult."
+          }
+        ],
+        "commonMistake": "Someone called abi in a shop need not be a brother. Kin terms can feel too familiar in formal situations, so pay attention to the relationship."
+      },
+      "items": [
+        {
+          "id": "fictive-kin-address.1",
+          "fr": "Abi, bir çay alabilir miyim?",
+          "en": "Can I have a tea, abi?",
+          "ex": "Abi, bir çay alabilir miyim?",
+          "exEn": "Can I have a tea, abi?",
+          "blank": "Abi",
+          "note": "Abi can address a familiar older man here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.2",
+          "fr": "Abla, sıra sende.",
+          "en": "It's your turn, abla.",
+          "ex": "Abla, sıra sende.",
+          "exEn": "It's your turn, abla.",
+          "blank": "Abla",
+          "note": "Abla can address a familiar older woman.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.3",
+          "fr": "Affedersiniz, sıra sizde mi?",
+          "en": "Excuse me, is it your turn?",
+          "ex": "Affedersiniz, sıra sizde mi?",
+          "exEn": "Excuse me, is it your turn?",
+          "blank": "Affedersiniz",
+          "note": "A neutral option with an unfamiliar adult.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.4",
+          "fr": "Kerem abi bize yardım etti.",
+          "en": "Kerem abi helped us.",
+          "ex": "Kerem abi bize yardım etti.",
+          "exEn": "Kerem abi helped us.",
+          "blank": "abi",
+          "note": "A given name plus abi can mark familiar respect.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.5",
+          "fr": "Selin abla birazdan gelir.",
+          "en": "Selin abla will come soon.",
+          "ex": "Selin abla birazdan gelir.",
+          "exEn": "Selin abla will come soon.",
+          "blank": "abla",
+          "note": "The address term need not imply a relative.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.6",
+          "fr": "Hocam, bir soru sorabilir miyim?",
+          "en": "May I ask a question, teacher?",
+          "ex": "Hocam, bir soru sorabilir miyim?",
+          "exEn": "May I ask a question, teacher?",
+          "blank": "Hocam",
+          "note": "Hocam is a common respectful address for a teacher.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.7",
+          "fr": "Kardeşim, iyi misin?",
+          "en": "Are you all right, my friend?",
+          "ex": "Kardeşim, iyi misin?",
+          "exEn": "Are you all right, my friend?",
+          "blank": "Kardeşim",
+          "note": "This familiar use depends on tone and relationship.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.8",
+          "fr": "Ali amca kapıda bekliyor.",
+          "en": "Ali amca is waiting at the door.",
+          "ex": "Ali amca kapıda bekliyor.",
+          "exEn": "Ali amca is waiting at the door.",
+          "blank": "amca",
+          "note": "Amca can be a familiar term for an older man.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.9",
+          "fr": "Ayşe teyze bizi çağırdı.",
+          "en": "Ayşe teyze invited us over.",
+          "ex": "Ayşe teyze bizi çağırdı.",
+          "exEn": "Ayşe teyze invited us over.",
+          "blank": "teyze",
+          "note": "Teyze can be a familiar address for an older woman.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "fictive-kin-address.10",
+          "fr": "Beyefendi, çantanız burada.",
+          "en": "Sir, your bag is here.",
+          "ex": "Beyefendi, çantanız burada.",
+          "exEn": "Sir, your bag is here.",
+          "blank": "Beyefendi",
+          "note": "A more formal address.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "fictive-kin-address.p1",
+          "fr": "Mahallede komşuya “Ali amca” deniyor.",
+          "en": "A familiar respectful address for an older man.",
+          "options": [
+            "Proof he is the speaker's father.",
+            "A title reserved for teachers.",
+            "A term for a young child."
+          ],
+          "ex": "Ali amca komşumuz.",
+          "exEn": "Ali amca is our neighbor.",
+          "mode": "recognition",
+          "ask": "What can this address express? Mahallede komşuya “Ali amca” deniyor."
+        },
+        {
+          "id": "fictive-kin-address.p2",
+          "fr": "Öğretmene sesleniyorsun.",
+          "en": "Hocam",
+          "options": [
+            "Anneciğim",
+            "Kızım",
+            "Oğlum"
+          ],
+          "ex": "Hocam, sizi dinliyorum.",
+          "exEn": "Teacher, I am listening.",
+          "mode": "recognition",
+          "ask": "Choose the conventional respectful address. Öğretmene sesleniyorsun."
+        },
+        {
+          "id": "fictive-kin-address.p3",
+          "fr": "Hiç tanımadığın birine resmî bir ortamda sesleniyorsun.",
+          "en": "Affedersiniz.",
+          "options": [
+            "Abi!",
+            "Kardeşim!",
+            "Teyze!"
+          ],
+          "ex": "Affedersiniz, yardım eder misiniz?",
+          "exEn": "Excuse me, would you help me?",
+          "mode": "recognition",
+          "ask": "Choose the least familiar opening. Hiç tanımadığın birine resmî bir ortamda sesleniyorsun."
+        }
+      ]
+    },
+    {
+      "id": "olmak-as-be",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For a plain present description the person ending can attach directly to the noun, as in doktorum. Use olmak when you need an infinitive, a future form or a change of state, as in doktor olacağım.",
+        "examples": [
+          {
+            "fr": "Ben şimdi öğrenciyim.",
+            "en": "I am a student now.",
+            "note": "No separate verb is needed in this present description."
+          },
+          {
+            "fr": "Bir gün doktor olacağım.",
+            "en": "One day I will become a doctor.",
+            "note": "Future olmak links the role to the speaker."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Öğretmen olmak istiyor.",
+            "en": "This person wants to become a teacher.",
+            "note": "Olmak is the infinitive."
+          }
+        ],
+        "commonMistake": "Distinguish who someone already is from who they will become. Öğretmenim means I am a teacher; öğretmen olacağım means I will become one."
+      },
+      "items": [
+        {
+          "id": "olmak-as-be.1",
+          "fr": "Ben şimdi öğrenciyim.",
+          "en": "I am a student now.",
+          "ex": "Ben şimdi öğrenciyim.",
+          "exEn": "I am a student now.",
+          "blank": "öğrenciyim",
+          "note": "No separate verb is needed in this present description.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.2",
+          "fr": "Bir gün doktor olacağım.",
+          "en": "One day I will become a doctor.",
+          "ex": "Bir gün doktor olacağım.",
+          "exEn": "One day I will become a doctor.",
+          "blank": "olacağım",
+          "note": "Future olmak links the role to the speaker.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.3",
+          "fr": "Öğretmen olmak istiyor.",
+          "en": "This person wants to become a teacher.",
+          "ex": "Öğretmen olmak istiyor.",
+          "exEn": "This person wants to become a teacher.",
+          "blank": "olmak",
+          "note": "Olmak is the infinitive.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.4",
+          "fr": "Yarın hava soğuk olacak.",
+          "en": "The weather will be cold tomorrow.",
+          "ex": "Yarın hava soğuk olacak.",
+          "exEn": "The weather will be cold tomorrow.",
+          "blank": "olacak",
+          "note": "The future description needs olacak.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.5",
+          "fr": "Lütfen sakin olun.",
+          "en": "Please be calm.",
+          "ex": "Lütfen sakin olun.",
+          "exEn": "Please be calm.",
+          "blank": "olun",
+          "note": "The polite imperative of olmak.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.6",
+          "fr": "Dakik olmalıyız.",
+          "en": "We should be punctual.",
+          "ex": "Dakik olmalıyız.",
+          "exEn": "We should be punctual.",
+          "blank": "olmalıyız",
+          "note": "The necessity ending attaches to ol-.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.7",
+          "fr": "Burada bir toplantı olacak.",
+          "en": "There will be a meeting here.",
+          "ex": "Burada bir toplantı olacak.",
+          "exEn": "There will be a meeting here.",
+          "blank": "olacak",
+          "note": "Olacak can express future existence.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.8",
+          "fr": "Zamanla daha iyi oldu.",
+          "en": "It got better with time.",
+          "ex": "Zamanla daha iyi oldu.",
+          "exEn": "It got better with time.",
+          "blank": "oldu",
+          "note": "Oldu describes change.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.9",
+          "fr": "Hazır olabilir misin?",
+          "en": "Can you be ready?",
+          "ex": "Hazır olabilir misin?",
+          "exEn": "Can you be ready?",
+          "blank": "olabilir misin",
+          "note": "Olmak supports the ability form.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "olmak-as-be.10",
+          "fr": "Meğer yer varmış.",
+          "en": "It turns out there was room.",
+          "ex": "Meğer yer varmış.",
+          "exEn": "It turns out there was room.",
+          "blank": "varmış",
+          "note": "Reported existence uses varmış.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "olmak-as-be.p1",
+          "fr": "Gelecekte hemşire ___. (ben)",
+          "en": "olacağım",
+          "options": [
+            "olacaksın",
+            "olacaklar",
+            "olacağız"
+          ],
+          "ex": "Gelecekte hemşire olacağım.",
+          "exEn": "I will become a nurse in the future.",
+          "mode": "recognition",
+          "ask": "Choose the future for I. Gelecekte hemşire ___. (ben)"
+        },
+        {
+          "id": "olmak-as-be.p2",
+          "fr": "İyi bir dinleyici ___ istiyorum.",
+          "en": "olmak",
+          "options": [
+            "oldum",
+            "oluyor",
+            "oldun"
+          ],
+          "ex": "İyi bir dinleyici olmak istiyorum.",
+          "exEn": "I want to be a good listener.",
+          "mode": "recognition",
+          "ask": "Choose the infinitive. İyi bir dinleyici ___ istiyorum."
+        },
+        {
+          "id": "olmak-as-be.p3",
+          "fr": "Yarın toplantı olacak.",
+          "en": "There will be a meeting tomorrow.",
+          "options": [
+            "There was a meeting yesterday.",
+            "There is no meeting.",
+            "I want a meeting."
+          ],
+          "ex": "Yarın toplantı olacak.",
+          "exEn": "There will be a meeting tomorrow.",
+          "mode": "recognition",
+          "ask": "What time does the existence statement describe? Yarın toplantı olacak."
+        }
+      ]
+    },
+    {
+      "id": "third-person-imperative-sin",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use -sın, -sin, -sun or -sün when the requested action is for someone else to carry out. Gelsin means let that person come. For several people, use a form such as gelsinler.",
+        "examples": [
+          {
+            "fr": "Ece gelsin.",
+            "en": "Let Ece come.",
+            "note": "The instruction concerns a third person."
+          },
+          {
+            "fr": "Çocuklar içeri girsinler.",
+            "en": "Let the children come inside.",
+            "note": "The ending explicitly marks plural actors."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Sen burada kal.",
+            "en": "You stay here.",
+            "note": "The bare stem directly addresses one listener."
+          }
+        ],
+        "commonMistake": "Compare Gel, directed to the listener, and Gelsin, a wish or instruction about a third person. Observe the different register of formal signs and casual urging."
+      },
+      "items": [
+        {
+          "id": "third-person-imperative-sin.1",
+          "fr": "Ece gelsin.",
+          "en": "Let Ece come.",
+          "ex": "Ece gelsin.",
+          "exEn": "Let Ece come.",
+          "blank": "gelsin",
+          "note": "The instruction concerns a third person.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.2",
+          "fr": "Çocuklar içeri girsinler.",
+          "en": "Let the children come inside.",
+          "ex": "Çocuklar içeri girsinler.",
+          "exEn": "Let the children come inside.",
+          "blank": "girsinler",
+          "note": "The ending explicitly marks plural actors.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.3",
+          "fr": "Sen burada kal.",
+          "en": "You stay here.",
+          "ex": "Sen burada kal.",
+          "exEn": "You stay here.",
+          "blank": "kal",
+          "note": "The bare stem directly addresses one listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.4",
+          "fr": "Ali biraz dinlensin.",
+          "en": "Let Ali rest a little.",
+          "ex": "Ali biraz dinlensin.",
+          "exEn": "Let Ali rest a little.",
+          "blank": "dinlensin",
+          "note": "The desired action is Ali's.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.5",
+          "fr": "Kimse kapıyı açmasın.",
+          "en": "Nobody should open the door.",
+          "ex": "Kimse kapıyı açmasın.",
+          "exEn": "Nobody should open the door.",
+          "blank": "açmasın",
+          "note": "The negative comes before -sın.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.6",
+          "fr": "Onlar önden gitsinler.",
+          "en": "Let them go ahead.",
+          "ex": "Onlar önden gitsinler.",
+          "exEn": "Let them go ahead.",
+          "blank": "gitsinler",
+          "note": "The action is for them.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.7",
+          "fr": "Önce annem konuşsun.",
+          "en": "Let my mother speak first.",
+          "ex": "Önce annem konuşsun.",
+          "exEn": "Let my mother speak first.",
+          "blank": "konuşsun",
+          "note": "-sun follows konuş-.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.8",
+          "fr": "Baksana, ne buldum!",
+          "en": "Look what I found!",
+          "ex": "Baksana, ne buldum!",
+          "exEn": "Look what I found!",
+          "blank": "Baksana",
+          "note": "Casual baksana urges a familiar listener.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.9",
+          "fr": "Lütfen buraya yazınız.",
+          "en": "Please write here.",
+          "ex": "Lütfen buraya yazınız.",
+          "exEn": "Please write here.",
+          "blank": "yazınız",
+          "note": "A formal written instruction.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "third-person-imperative-sin.10",
+          "fr": "Kapıyı kapatmayınız.",
+          "en": "Please do not close the door.",
+          "ex": "Kapıyı kapatmayınız.",
+          "exEn": "Please do not close the door.",
+          "blank": "kapatmayınız",
+          "note": "A formal written prohibition.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "third-person-imperative-sin.p1",
+          "fr": "Ali burada ___. (let him wait)",
+          "en": "beklesin",
+          "options": [
+            "bekle",
+            "bekleyeyim",
+            "bekledik"
+          ],
+          "ex": "Ali burada beklesin.",
+          "exEn": "Let Ali wait here.",
+          "mode": "recognition",
+          "ask": "Choose the instruction about Ali. Ali burada ___. (let him wait)"
+        },
+        {
+          "id": "third-person-imperative-sin.p2",
+          "fr": "Onlar da ___. (let them hear)",
+          "en": "duysunlar",
+          "options": [
+            "duydum",
+            "duyalım",
+            "duyuyorsun"
+          ],
+          "ex": "Onlar da duysunlar.",
+          "exEn": "Let them hear too.",
+          "mode": "recognition",
+          "ask": "Choose the plural third-person form. Onlar da ___. (let them hear)"
+        },
+        {
+          "id": "third-person-imperative-sin.p3",
+          "fr": "Sigara içmeyiniz.",
+          "en": "Please do not smoke.",
+          "options": [
+            "They are smoking.",
+            "Shall we smoke?",
+            "I did not smoke."
+          ],
+          "ex": "Burada sigara içmeyiniz.",
+          "exEn": "Please do not smoke here.",
+          "mode": "recognition",
+          "ask": "What does this formal sign say? Sigara içmeyiniz."
+        }
+      ]
+    },
+    {
+      "id": "duration-dir-and-dan-beri",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Attach -dır or one of its variants to a length of time for an ongoing duration. Use -dan beri with the point where the action began. Üç gündür and pazartesiden beri answer different time questions.",
+        "examples": [
+          {
+            "fr": "Üç gündür buradayım.",
+            "en": "I have been here for three days.",
+            "note": "The phrase gives the elapsed duration."
+          },
+          {
+            "fr": "Pazartesiden beri çalışıyorum.",
+            "en": "I have been working since Monday.",
+            "note": "Beri follows the starting day."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "İki saat önce geldim.",
+            "en": "I arrived two hours ago.",
+            "note": "Önce locates a completed event."
+          }
+        ],
+        "commonMistake": "Compare iki saat önce, two hours ago, with iki saattir, for two hours. Only the second says the duration continues up to now in this context."
+      },
+      "items": [
+        {
+          "id": "duration-dir-and-dan-beri.1",
+          "fr": "Üç gündür buradayım.",
+          "en": "I have been here for three days.",
+          "ex": "Üç gündür buradayım.",
+          "exEn": "I have been here for three days.",
+          "blank": "Üç gündür",
+          "note": "The phrase gives the elapsed duration.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.2",
+          "fr": "Pazartesiden beri çalışıyorum.",
+          "en": "I have been working since Monday.",
+          "ex": "Pazartesiden beri çalışıyorum.",
+          "exEn": "I have been working since Monday.",
+          "blank": "Pazartesiden beri",
+          "note": "Beri follows the starting day.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.3",
+          "fr": "İki saat önce geldim.",
+          "en": "I arrived two hours ago.",
+          "ex": "İki saat önce geldim.",
+          "exEn": "I arrived two hours ago.",
+          "blank": "İki saat önce",
+          "note": "Önce locates a completed event.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.4",
+          "fr": "Bir yıldır bu şehirde yaşıyor.",
+          "en": "This person has lived in this city for a year.",
+          "ex": "Bir yıldır bu şehirde yaşıyor.",
+          "exEn": "This person has lived in this city for a year.",
+          "blank": "Bir yıldır",
+          "note": "-dır marks the continuing period.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.5",
+          "fr": "Sabahtan beri seni arıyorum.",
+          "en": "I have been trying to reach you since morning.",
+          "ex": "Sabahtan beri seni arıyorum.",
+          "exEn": "I have been trying to reach you since morning.",
+          "blank": "Sabahtan beri",
+          "note": "Sabah gives the starting point.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.6",
+          "fr": "Yarım saattir bekliyoruz.",
+          "en": "We have been waiting for half an hour.",
+          "ex": "Yarım saattir bekliyoruz.",
+          "exEn": "We have been waiting for half an hour.",
+          "blank": "Yarım saattir",
+          "note": "Saat gives -tir after t.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.7",
+          "fr": "Dünden beri yağmur yağıyor.",
+          "en": "It has been raining since yesterday.",
+          "ex": "Dünden beri yağmur yağıyor.",
+          "exEn": "It has been raining since yesterday.",
+          "blank": "Dünden beri",
+          "note": "Dün takes -den before beri.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.8",
+          "fr": "Biraz sonra döneceğim.",
+          "en": "I will return in a little while.",
+          "ex": "Biraz sonra döneceğim.",
+          "exEn": "I will return in a little while.",
+          "blank": "Biraz sonra",
+          "note": "Sonra points forward here.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.9",
+          "fr": "Haftalardır görüşmedik.",
+          "en": "We have not seen each other for weeks.",
+          "ex": "Haftalardır görüşmedik.",
+          "exEn": "We have not seen each other for weeks.",
+          "blank": "Haftalardır",
+          "note": "Weeks make up the duration.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "duration-dir-and-dan-beri.10",
+          "fr": "Geçen aydan beri aynı evdeyiz.",
+          "en": "We have been in the same house since last month.",
+          "ex": "Geçen aydan beri aynı evdeyiz.",
+          "exEn": "We have been in the same house since last month.",
+          "blank": "Geçen aydan beri",
+          "note": "The month is a starting point.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "duration-dir-and-dan-beri.p1",
+          "fr": "Üç gündür buradayım.",
+          "en": "I have been here for three days.",
+          "options": [
+            "I left three days ago.",
+            "I will come in three days.",
+            "I come every three days."
+          ],
+          "ex": "Üç gündür buradayım.",
+          "exEn": "I have been here for three days.",
+          "mode": "recognition",
+          "ask": "What time relation is expressed? Üç gündür buradayım."
+        },
+        {
+          "id": "duration-dir-and-dan-beri.p2",
+          "fr": "Saat ikiden ___ bekliyorum.",
+          "en": "beri",
+          "options": [
+            "sonra mı",
+            "önce mi",
+            "kadar mı"
+          ],
+          "ex": "Saat ikiden beri bekliyorum.",
+          "exEn": "I have been waiting since two o'clock.",
+          "mode": "recognition",
+          "ask": "Choose the word for an ongoing action from a starting time. Saat ikiden ___ bekliyorum."
+        },
+        {
+          "id": "duration-dir-and-dan-beri.p3",
+          "fr": "İki saat önce çıktım.",
+          "en": "I went out two hours ago.",
+          "options": [
+            "I have been waiting for two hours.",
+            "I will go out in two hours.",
+            "I go out twice an hour."
+          ],
+          "ex": "İki saat önce çıktım.",
+          "exEn": "I went out two hours ago.",
+          "mode": "recognition",
+          "ask": "When did this completed action happen? İki saat önce çıktım."
+        }
+      ]
+    },
+    {
+      "id": "ordinals-distributives-tane",
+      "level": "A2",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Ordinals indicate position, as in ikinci, second. Distributives specify how many each person or group gets, as in ikişer, two each. Tane counts pieces. Yüzde introduces a percentage.",
+        "examples": [
+          {
+            "fr": "İkinci katta oturuyorum.",
+            "en": "I live on the second floor.",
+            "note": "İkinci gives order."
+          },
+          {
+            "fr": "Herkese ikişer elma verdik.",
+            "en": "We gave everyone two apples each.",
+            "note": "İkişer distributes them."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Üç tane bardak aldım.",
+            "en": "I bought three glasses.",
+            "note": "Tane counts individual pieces."
+          }
+        ],
+        "commonMistake": "İki tane names two in total, while ikişer can give two to each recipient. Buçuk follows a number and yarım can stand before the unit."
+      },
+      "items": [
+        {
+          "id": "ordinals-distributives-tane.1",
+          "fr": "İkinci katta oturuyorum.",
+          "en": "I live on the second floor.",
+          "ex": "İkinci katta oturuyorum.",
+          "exEn": "I live on the second floor.",
+          "blank": "İkinci",
+          "note": "İkinci gives order.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.2",
+          "fr": "Herkese ikişer elma verdik.",
+          "en": "We gave everyone two apples each.",
+          "ex": "Herkese ikişer elma verdik.",
+          "exEn": "We gave everyone two apples each.",
+          "blank": "ikişer",
+          "note": "İkişer distributes them.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.3",
+          "fr": "Üç tane bardak aldım.",
+          "en": "I bought three glasses.",
+          "ex": "Üç tane bardak aldım.",
+          "exEn": "I bought three glasses.",
+          "blank": "tane",
+          "note": "Tane counts individual pieces.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.4",
+          "fr": "Birinci sırada Ece var.",
+          "en": "Ece is in first place.",
+          "ex": "Birinci sırada Ece var.",
+          "exEn": "Ece is in first place.",
+          "blank": "Birinci",
+          "note": "Birinci is an ordinal.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.5",
+          "fr": "Bize birer kalem verdi.",
+          "en": "This person gave each of us one pen.",
+          "ex": "Bize birer kalem verdi.",
+          "exEn": "This person gave each of us one pen.",
+          "blank": "birer",
+          "note": "Birer means one each.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.6",
+          "fr": "Üçüncü kapı açık.",
+          "en": "The third door is open.",
+          "ex": "Üçüncü kapı açık.",
+          "exEn": "The third door is open.",
+          "blank": "Üçüncü",
+          "note": "Üçüncü identifies position.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.7",
+          "fr": "Yarım kilo pirinç istiyorum.",
+          "en": "I want half a kilo of rice.",
+          "ex": "Yarım kilo pirinç istiyorum.",
+          "exEn": "I want half a kilo of rice.",
+          "blank": "Yarım",
+          "note": "Yarım precedes the unit.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.8",
+          "fr": "İki buçuk saat sürdü.",
+          "en": "It lasted two and a half hours.",
+          "ex": "İki buçuk saat sürdü.",
+          "exEn": "It lasted two and a half hours.",
+          "blank": "buçuk",
+          "note": "Buçuk follows the number two.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.9",
+          "fr": "Yüzde on indirim var.",
+          "en": "There is a ten percent discount.",
+          "ex": "Yüzde on indirim var.",
+          "exEn": "There is a ten percent discount.",
+          "blank": "Yüzde on",
+          "note": "Yüzde comes before the number.",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "ordinals-distributives-tane.10",
+          "fr": "Çocuklar üçer kişilik gruplara ayrıldı.",
+          "en": "The children split into groups of three.",
+          "ex": "Çocuklar üçer kişilik gruplara ayrıldı.",
+          "exEn": "The children split into groups of three.",
+          "blank": "üçer",
+          "note": "Üçer assigns three to each group.",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "ordinals-distributives-tane.p1",
+          "fr": "Herkese ikişer bilet.",
+          "en": "Two tickets per person.",
+          "options": [
+            "Two tickets altogether.",
+            "The second ticket.",
+            "Half a ticket each."
+          ],
+          "ex": "Herkese ikişer bilet verdik.",
+          "exEn": "We gave two tickets to each person.",
+          "mode": "recognition",
+          "ask": "How are the tickets distributed? Herkese ikişer bilet."
+        },
+        {
+          "id": "ordinals-distributives-tane.p2",
+          "fr": "Dördüncü gün.",
+          "en": "The fourth day.",
+          "options": [
+            "Four days each.",
+            "Forty days.",
+            "Half a day."
+          ],
+          "ex": "Dördüncü gün döndük.",
+          "exEn": "We came back on the fourth day.",
+          "mode": "recognition",
+          "ask": "Which position is named? Dördüncü gün."
+        },
+        {
+          "id": "ordinals-distributives-tane.p3",
+          "fr": "Yüzde yirmi.",
+          "en": "Twenty percent.",
+          "options": [
+            "Twenty each.",
+            "Twenty-first.",
+            "Two and a half."
+          ],
+          "ex": "Fiyat yüzde yirmi arttı.",
+          "exEn": "The price increased by twenty percent.",
+          "mode": "recognition",
+          "ask": "What amount does the phrase mean? Yüzde yirmi."
+        }
+      ]
     }
   ]
 }

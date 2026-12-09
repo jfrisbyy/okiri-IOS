@@ -547,7 +547,7 @@ struct AssessmentView: View {
     private func check(_ q: AssessmentQuestion) {
         guard let selected else { return }
         let correct = selected == q.correctAnswer
-        engine.record(q, correct: correct)
+        guard store.recordPlacementAnswer(q, correct: correct, in: &engine) else { leave(); return }
         if correct { Haptics.success() }
         else { Haptics.error() }
         withAnimation(Theme.motion(.spring(response: 0.35, dampingFraction: 0.8), reduceMotion: reduceMotion)) { revealed = true }

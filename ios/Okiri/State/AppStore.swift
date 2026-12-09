@@ -179,6 +179,8 @@ final class AppStore {
     var journeyStartedAt: Date? = nil
     /// Where probe content comes from (B13): the bundled content by default;
     /// tests inject synthetic probes here. Not observable state.
+    /// Optional current authority for placement. An installed provider can deny eligibility.
+    @ObservationIgnored var placementInventory: ((String) -> PlacementInput?)?
     @ObservationIgnored var probeContent: (String) -> [FoundationProbeContent] = { FoundationContentLoader.probes(for: $0) }
 
     /// Cloud backup coordinator. Set once the learner is signed in; nil otherwise.
@@ -2614,9 +2616,30 @@ final class AppStore {
     /// Seeded concepts keep their Foundation gaps too: they are the items the
     /// verification check-ins ride on, and what gets taught if a seed fails.
     func applyPlacement(_ result: PlacementResult, isFirstRun: Bool, now: Date = Date()) {
-        guard result.targetLanguageCode == activeLanguageCode,
-              result.isDeclaredBeginner || (canTakePlacementTest && result.askedCount > 0) else { return }
+        guard result.targetLanguageCode == activeLanguageCode else { return }
         if let activation = result.activation, !isCurrentActivation(activation) { return }
+        let scopedInput = placementInventory == nil ? nil : authorizedPlacementInput()
+        if let identity = result.packIdentity {
+            guard identity == (scopedInput?.identity ?? (placementInventory == nil ? bundledPlacementIdentity : nil)) else { return }
+        } else {
+            guard placementInventory == nil, bundledPlacementIdentity != nil else { return }
+        }
+        guard result.isDeclaredBeginner || result.askedCount > 0 else { return }
+        let scopedConceptIDs = scopedInput.map { Set($0.concepts.map(\.id)) }
+        if let scopedInput {
+            for authored in scopedInput.concepts {
+                if let index = concepts.firstIndex(where: { $0.id == authored.id }) {
+                    concepts[index].name = authored.name
+                    concepts[index].category = authored.category
+                    concepts[index].cefrLevel = authored.cefrLevel
+                    concepts[index].prerequisites = authored.prerequisites
+                    concepts[index].description = authored.description
+                    concepts[index].productive = authored.productive
+                } else {
+                    concepts.append(authored)
+                }
+            }
+        }
         // A7: a "first run" is only a first run while nothing has placed this
         // learner yet. If a reconcile applied an account snapshot that already
         // completed placement (another device) while the first-run assessment was
@@ -2645,12 +2668,14 @@ final class AppStore {
         // for the check-ins that confirm or reject the guess, and a concept with no
         // material is never ranked, targeted or announced (store-6-2).
         let seeds = result.masteredConceptIds.filter { cid in
-            !missedConcepts.contains(cid)
-                && (ConceptTaxonomy.baseConceptIds.contains(cid) || isTeachable(cid, now: now))
+            !missedConcepts.contains(cid) && (scopedConceptIDs?.contains(cid) ?? true)
+                && (scopedInput.map { $0.baseConceptIds.contains(cid) || !($0.items[cid] ?? []).isEmpty }
+                    ?? (ConceptTaxonomy.baseConceptIds.contains(cid) || isTeachable(cid, now: now)))
         }
         let mastered = Set(seeds)
         for cid in seeds { seedMastered(cid, now: now) }
-        for cid in result.inferredConceptIds where !missedConcepts.contains(cid) && !mastered.contains(cid) {
+        for cid in result.inferredConceptIds
+            where !missedConcepts.contains(cid) && !mastered.contains(cid) && (scopedConceptIDs?.contains(cid) ?? true) {
             seedInferred(cid, now: now)
         }
 
@@ -2672,11 +2697,18 @@ final class AppStore {
             // day one shows `Tuning.foundationSeedBatch` items as due, not the whole
             // curriculum. An item the placement already captured as missed, or the
             // guest already holds, is not seeded a second time.
-            if isInFoundation {
-                seeded.append(contentsOf: foundationSlice(
-                    conceptIds: FoundationSeeder.firstRunConceptIds(seededMastered: seeds),
-                    excludedHeadwords: keptHeadwords.union(seeded.map { FoundationSeeder.headwordKey($0.frenchWord) }),
-                    existingIds: Set(kept.map { $0.id } + seeded.map { $0.id }), now: now))
+            let excluded = keptHeadwords.union(seeded.map { FoundationSeeder.headwordKey($0.frenchWord) })
+            let existing = Set((kept + seeded).map(\.id))
+            if let scopedInput {
+                let ids = scopedInput.concepts.map(\.id).filter {
+                    mastered.contains($0) || (isInFoundation && scopedInput.baseConceptIds.contains($0))
+                }
+                let slice = FoundationSeeder.slice(from: scopedInput.reviewGaps(now: now), conceptIds: ids,
+                                                  excludedHeadwords: excluded, existingIds: existing)
+                seeded += FoundationSeeder.staggered(slice, batch: Tuning.foundationSeedBatch, now: now, calendar: calendar)
+            } else if isInFoundation {
+                seeded += foundationSlice(conceptIds: FoundationSeeder.firstRunConceptIds(seededMastered: seeds),
+                                          excludedHeadwords: excluded, existingIds: existing, now: now)
             }
             gaps = kept + seeded
             journeyStartedAt = min(journeyStartedAt ?? now, now)
@@ -2707,11 +2739,16 @@ final class AppStore {
             // pulled an ordinarily practised skill (alpha ≈ 7.7, the ceiling of an
             // unbroken weight-1 streak) out of mastery, while the screen promised that
             // practice outweighs one bad answer. The next graded check-in decides.
-            for cid in result.missedConceptIds {
+            for cid in result.missedConceptIds where scopedConceptIDs?.contains(cid) ?? true {
                 guard let idx = concepts.firstIndex(where: { $0.id == cid }) else { continue }
                 let wasMastered = concepts[idx].state == .mastered
                 let isSeedGuess = wasMastered && concepts[idx].isProvisional
-                recordConceptAnswer(conceptId: cid, correct: false, isCheckIn: isSeedGuess, now: now)
+                if scopedInput == nil {
+                    recordConceptAnswer(conceptId: cid, correct: false, isCheckIn: isSeedGuess, now: now)
+                } else {
+                    concepts[idx].applyMasteryAnswer(correct: false, weight: 1, isCheckIn: isSeedGuess,
+                                                     untested: false, evidence: [], at: now, dayKey: dayKey(now))
+                }
                 if wasMastered && concepts[idx].state == .mastered { concepts[idx].nextCheckInAt = now }
                 // Bring its material forward — the same dose a first placement seeds
                 // for a missed probe (`Tuning.placementMissSeedItems`), earliest
@@ -2734,7 +2771,7 @@ final class AppStore {
         hasCompletedAssessment = true
         // A learner whose reading is open gets the A2 bridge slice (D4) — a
         // straight-to-reading placement never ends with zero gaps and no-op buttons.
-        seedBridgeContentIfNeeded(now: now)
+        if scopedInput == nil { seedBridgeContentIfNeeded(now: now) }
         // No `refreshUnlocks()` here (B8): placement seeds are provisional and never
         // count toward coverage, so the first check-in that verifies one is the first
         // bookkeeping point that can record an open modality.
@@ -4221,23 +4258,66 @@ extension AppStore {
         !isGuest && !hasCompletedAssessment && loadError == nil
     }
 
-    /// Placement requires questions supplied for the active personal target.
-    /// The bundled hand bank and probes currently cover one target.
-    var canTakePlacementTest: Bool { activeLanguageHasAuthoredContent }
-
-    /// Build a scoped assessment from this target's questions. Feed it answers,
-    /// then hand its `result()` to `applyPlacementTest(_:)`.
-    func makePlacementTest(seed: UInt64? = nil) -> PlacementEngine {
-        let code = activeLanguageCode
-        let bank = canTakePlacementTest
-            ? AssessmentService.placementBank(concepts: concepts, targetLanguageCode: code, probes: probeContent)
-            : []
-        return PlacementEngine(bank: bank, seed: seed, targetLanguageCode: code, activation: learnerActivation)
+    private var bundledPlacementIdentity: PlacementPackIdentity? {
+        guard activeLanguageHasAuthoredContent else { return nil }
+        // These assets are shipped together and cannot change during the running build.
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "local"
+        return PlacementPackIdentity(languageCode: activeLanguageCode, variety: "standard-european",
+                                     revision: "bundled-foundation-\(build)")
     }
 
-    /// Apply a finished placement test: a first placement, or a retake that only
-    /// adds evidence (`applyPlacement`).
+    private func authorizedPlacementInput() -> PlacementInput? {
+        guard let config = languageConfig(code: activeLanguageCode),
+              let input = placementInventory?(activeLanguageCode),
+              input.identity.languageCode == activeLanguageCode,
+              !input.identity.variety.isEmpty, !input.identity.revision.isEmpty,
+              config.allowedVarieties.isEmpty || config.allowedVarieties.contains(input.identity.variety)
+        else { return nil }
+        return input
+    }
+
+    private var currentPlacementPackIdentity: PlacementPackIdentity? {
+        if placementInventory != nil { return authorizedPlacementInput()?.identity }
+        return bundledPlacementIdentity
+    }
+
+    private func currentPlacementInput() -> PlacementInput? {
+        if placementInventory != nil { return authorizedPlacementInput() }
+        guard let identity = bundledPlacementIdentity else { return nil }
+        let taxonomy = ConceptTaxonomy.seed()
+        let probes = taxonomy.reduce(into: [String: [FoundationProbeContent]]()) { $0[$1.id] = probeContent($1.id) }
+        let items = taxonomy.reduce(into: [String: [FoundationItemContent]]()) { $0[$1.id] = FoundationContentLoader.items(for: $1.id) }
+        return PlacementInput(identity: identity, concepts: taxonomy, baseConceptIds: ConceptTaxonomy.baseConceptIds,
+                              probes: probes, items: items, usesBundledFallback: true)
+    }
+
+    var canTakePlacementTest: Bool { currentPlacementPackIdentity != nil }
+
+    func makePlacementTest(seed: UInt64? = nil) -> PlacementEngine {
+        let input = currentPlacementInput()
+        let bank = input.map { snapshot in
+            AssessmentService.placementBank(concepts: snapshot.concepts,
+                                            targetLanguageCode: snapshot.identity.languageCode,
+                                            includeBundledFallback: snapshot.usesBundledFallback,
+                                            probes: { (snapshot.probes[$0] ?? []).filter(\.isUsable) })
+        } ?? []
+        return PlacementEngine(bank: bank, seed: seed, targetLanguageCode: activeLanguageCode,
+                               activation: learnerActivation, input: input)
+    }
+
+    @discardableResult
+    func recordPlacementAnswer(_ question: AssessmentQuestion, correct: Bool, in engine: inout PlacementEngine) -> Bool {
+        guard let activation = engine.activation, isCurrentActivation(activation),
+              let identity = engine.packIdentity, identity == currentPlacementPackIdentity else { return false }
+        let count = engine.asked.count
+        engine.record(question, correct: correct)
+        return engine.asked.count > count
+    }
+
+    /// Apply a finished placement only while the captured activation and pack are eligible.
     func applyPlacementTest(_ result: PlacementResult, now: Date = Date()) {
+        guard let activation = result.activation, isCurrentActivation(activation),
+              result.isDeclaredBeginner || result.packIdentity != nil else { return }
         applyPlacement(result, isFirstRun: !hasCompletedAssessment, now: now)
     }
 
@@ -4246,7 +4326,7 @@ extension AppStore {
     /// lesson answers. A learner already placed keeps their placement.
     func placeAsDeclaredBeginner(now: Date = Date()) {
         guard !hasCompletedAssessment else { return }
-        var engine = PlacementEngine(bank: [], targetLanguageCode: activeLanguageCode, activation: learnerActivation)
+        var engine = makePlacementTest()
         engine.declareBeginner()
         applyPlacement(engine.result(), isFirstRun: true, now: now)
     }

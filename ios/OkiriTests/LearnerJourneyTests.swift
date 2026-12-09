@@ -83,6 +83,12 @@ struct LearnerJourneyTests {
         #expect(MasteryRule.needs(oneDay) == [.anotherDay])
         independent.recordConceptCheck(conceptId: recognition, format: .multipleChoice, correct: true, now: later)
 
+        let assistedBeforeRelaunch = assisted.personalConceptHistory(conceptId: grammar, language: "fr", now: later)
+        let independentBeforeRelaunch = independent.personalConceptHistory(conceptId: grammar, language: "fr", now: later)
+        #expect(assistedBeforeRelaunch?.owedProof == [.recall, .productive, .anotherDay])
+        #expect(independentBeforeRelaunch?.owedProof.isEmpty == true)
+        #expect(independentBeforeRelaunch?.dueOpportunityAt != nil)
+
         assisted.save(pushToCloud: false)
         assisted.flush()
         independent.save(pushToCloud: false)
@@ -107,6 +113,11 @@ struct LearnerJourneyTests {
         let readyForReview = try #require(restoredB.personalConceptHistory(conceptId: grammar, language: "fr", now: later))
         #expect(stillPracticing.owedProof == [.recall, .productive, .anotherDay])
         #expect(readyForReview.owedProof.isEmpty && readyForReview.dueOpportunityAt != nil)
+        #expect(stillPracticing == assistedBeforeRelaunch)
+        #expect(readyForReview.readiness == independentBeforeRelaunch?.readiness)
+        let beforeDue = try #require(independentBeforeRelaunch?.dueOpportunityAt)
+        let restoredDue = try #require(readyForReview.dueOpportunityAt)
+        #expect(abs(restoredDue.timeIntervalSince(beforeDue)) <= 1)
     }
 
     @Test func replayUsesTheOriginWhileAnOldActivationStaysInvalid() throws {

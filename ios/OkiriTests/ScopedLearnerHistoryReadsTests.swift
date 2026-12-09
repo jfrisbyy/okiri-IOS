@@ -2,7 +2,8 @@ import Foundation
 import Testing
 @testable import Okiri
 
-extension MultiLanguageTests {
+@MainActor
+struct ScopedLearnerHistoryReadsTests {
     @Test func scopedHistoryKeepsSameConceptSeparateAcrossSwitchesAndRelaunch() throws {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]
@@ -89,9 +90,7 @@ extension MultiLanguageTests {
         #expect(legacy.readiness == .learning && legacy.lastQualifyingSignalAt == nil)
         #expect(legacy.owedProof == MasteryRule.needs(store.concepts[index]))
     }
-}
 
-extension ProfileAndProfilingTests {
     @Test func scopedKiriReadsRespectConsentRevocationForgettingAndActivation() throws {
         let scratch = ScratchDefaults()
         let registry: [TargetLanguageConfig] = [.french, .synthetic("es")]

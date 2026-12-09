@@ -55,6 +55,7 @@ struct AccountPromptSheet: View {
             Button(OnboardingCopy.accountNotNow) { close() }
                 .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
                 .accessibilityHint("Closes this and keeps your progress on this device")
+            LegalAgreementFooter()   // the 18+ statement and agreement line at every account ask
         }
         .padding(Layout.padding)
     }

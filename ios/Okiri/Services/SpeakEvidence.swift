@@ -41,12 +41,50 @@ nonisolated enum SpeakEvidenceScope: Codable, Hashable, Sendable {
     case classroom(String)
 }
 
+/// Immutable teaching inventory that supplied the journal's target forms.
+nonisolated struct SpeakEvidencePack: Codable, Hashable, Sendable {
+    let languageCode: String
+    let variety: String
+    let revision: String
+
+    // Revisions are opaque catalogue IDs. Swift normally considers canonically
+    // equivalent spellings equal, while the source catalogue compares their bytes.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.languageCode == rhs.languageCode && lhs.variety.utf8.elementsEqual(rhs.variety.utf8)
+            && lhs.revision.utf8.elementsEqual(rhs.revision.utf8)
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(languageCode)
+        hasher.combine(Data(variety.utf8))
+        hasher.combine(Data(revision.utf8))
+    }
+}
+
+/// Local references only. Spoken words, cue contents and learner text stay in the private journal.
+nonisolated struct SpeakEvidenceCardMatch: Codable, Hashable, Sendable {
+    struct Locator: Codable, Hashable, Sendable {
+        let cueID: String
+        let revision: String
+        let range: Range<Int>
+    }
+    let gapID: String
+    let inventoryID: String
+    let senseID: String
+    let itemID: String
+    let cues: [Locator]
+    let conceptId: String
+    let range: SpeakWordRange
+}
+
 /// Serializable alongside an offline request. This binding contains no transcript or audio.
 nonisolated struct SpeakEvidenceOrigin: Codable, Hashable, Sendable {
     let learner: SpeakEvidenceLearner
     let scope: SpeakEvidenceScope
     let languageCode: String
     let eventId: String
+    let pack: SpeakEvidencePack?
+    let libraryMatches: [SpeakEvidenceCardMatch]?
     // Store as a number so local or queue date encoders cannot drop subsecond precision.
     private let originalTime: TimeInterval
     let dayKey: String
@@ -55,11 +93,14 @@ nonisolated struct SpeakEvidenceOrigin: Codable, Hashable, Sendable {
     var occurredAt: Date { Date(timeIntervalSinceReferenceDate: originalTime) }
 
     init(learner: SpeakEvidenceLearner, scope: SpeakEvidenceScope, languageCode: String,
-         eventId: String, occurredAt: Date, dayKey: String, source: SpeakActivity) {
+         eventId: String, occurredAt: Date, dayKey: String, source: SpeakActivity, pack: SpeakEvidencePack? = nil,
+         libraryMatches: [SpeakEvidenceCardMatch]? = nil) {
         self.learner = learner
         self.scope = scope
         self.languageCode = Self.normalized(languageCode)
         self.eventId = eventId
+        self.pack = pack
+        self.libraryMatches = libraryMatches
         self.originalTime = occurredAt.timeIntervalSinceReferenceDate
         self.dayKey = dayKey
         self.source = source
@@ -70,15 +111,21 @@ nonisolated struct SpeakEvidenceOrigin: Codable, Hashable, Sendable {
     }
 
     func identifiesSameEvent(as other: Self) -> Bool {
-        learner == other.learner && scope == other.scope && languageCode == other.languageCode && eventId == other.eventId
+        learner == other.learner && scope == other.scope && languageCode == other.languageCode
+            && pack == other.pack && eventId == other.eventId
     }
 
     /// The personal planner ledger is already partitioned by language.
     var plannerSessionId: String {
+        let key: String
         switch learner {
-        case .account(let id): return "account:\(id.utf8.count):\(id)\(eventId)"
-        case .guest(let id): return "guest:\(id.utf8.count):\(id)\(eventId)"
+        case .account(let id): key = "account:\(id.utf8.count):\(id)\(eventId)"
+        case .guest(let id): key = "guest:\(id.utf8.count):\(id)\(eventId)"
         }
+        guard let pack else { return key }
+        let variety = Data(pack.variety.utf8).base64EncodedString()
+        let revision = Data(pack.revision.utf8).base64EncodedString()
+        return "pack:\(variety):\(revision):\(key)"
     }
 }
 
@@ -209,6 +256,7 @@ nonisolated struct SpeakEvidenceDecision: Codable, Hashable, Sendable {
     let correct: Bool
     let weight: Double
     let reason: Reason
+    var creditedRanges: [SpeakWordRange]? = nil
 
     var bookingKey: String { (correct ? "c:" : "m:") + conceptId }
 }
@@ -218,6 +266,12 @@ nonisolated struct SpeakEvidenceReceipt: Codable, Equatable, Sendable {
     let origin: SpeakEvidenceOrigin
     var decisions: [SpeakEvidenceDecision]
     var blockedMatches: [SpeakMatchOutcome]? = nil
+
+    var independentLibraryMatches: [SpeakEvidenceCardMatch] {
+        (origin.libraryMatches ?? []).filter { link in
+            decisions.contains { $0.correct && $0.conceptId == link.conceptId && $0.creditedRanges?.contains(link.range) == true }
+        }
+    }
 }
 
 nonisolated enum SpeakEvidenceBookingStatus: Hashable, Sendable {
@@ -429,6 +483,22 @@ nonisolated enum SpeakEvidencePlanner {
 // MARK: - Store
 
 extension AppStore {
+    /// The bundled French taxonomy ships with the build. A pack-aware host may
+    /// instead supply an immutable eligible edition, or withdraw it by returning nil.
+    var activeSpeakEvidencePack: SpeakEvidencePack? {
+        guard let config = languageConfig(code: activeLanguageCode) else { return nil }
+        if let speakPackInventory {
+            guard let pack = speakPackInventory(activeLanguageCode),
+                  pack.languageCode == activeLanguageCode, !pack.variety.isEmpty, !pack.revision.isEmpty,
+                  config.allowedVarieties.isEmpty || config.allowedVarieties.contains(pack.variety) else { return nil }
+            return pack
+        }
+        guard activeLanguageHasAuthoredContent else { return nil }
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "local"
+        return SpeakEvidencePack(languageCode: activeLanguageCode, variety: "standard-european",
+                                 revision: "bundled-foundation-\(build)")
+    }
+
     /// What the guards need about every concept: level, category, proven mastery, teachable.
     func speakConceptInfo(now: Date = Date()) -> [String: SpeakConceptInfo] {
         let teachable = teachableConceptIds(now: now)
@@ -488,6 +558,7 @@ extension AppStore {
         guard origin.scope == .personal, loadError == nil, isLearning(origin.languageCode),
               let config = languageConfig(code: origin.languageCode),
               let scopedConcepts = speakEvidenceConcepts(for: origin.languageCode) else { return stopped(.held) }
+        if let pack = origin.pack, pack != activeSpeakEvidencePack { return stopped(.held) }
         let previous = speakEvidenceReceipt(for: origin)
         guard previous.map({ $0.origin == origin }) ?? true else { return stopped(.rejected) }
 
@@ -503,6 +574,19 @@ extension AppStore {
         var plan = SpeakEvidencePlanner.plan(session: session, analysis: analysis, matches: matches, context: context,
                                              ledger: ledger, plannerSessionId: origin.plannerSessionId,
                                              blockedMatches: blocked, now: origin.occurredAt)
+        if let links = origin.libraryMatches {
+            // A concept credit can cover several occurrences, including an incorrect or
+            // hinted use elsewhere in the same session. Keep only the linked, credited spans.
+            let incorrect = Set((analysis?.uses ?? []).filter { $0.verdict == .incorrect }.map(\.m))
+            let credited = zip(matches, plan.matches).filter { match, outcome in outcome.counts && !incorrect.contains(match.m) }
+            for index in plan.decisions.indices where plan.decisions[index].correct {
+                let id = plan.decisions[index].conceptId
+                let ranges = links.filter { link in
+                    link.conceptId == id && credited.contains { $0.0.conceptId == id && $0.0.range == link.range }
+                }.map(\.range)
+                if !ranges.isEmpty { plan.decisions[index].creditedRanges = ranges }
+            }
+        }
         let previouslyBooked = Set(previous?.decisions.map(\.bookingKey) ?? [])
         plan.decisions.removeAll { previouslyBooked.contains($0.bookingKey) }
         if plan.countsActivity { recordSpeakLearningActivity(origin) }

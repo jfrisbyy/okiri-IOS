@@ -1,0 +1,68 @@
+name: Apple build gate
+# Roadmap §10.2 change 1: a real Xcode compile before every `main` fast-forward. The Linux harness
+# compiles no SwiftUI view and Rork builds from `main`, so session 1 waits for this to be green on the
+# exact commit of `claude/p24-integrate` it is about to fast-forward. It compiles the app, the unit
+# tests and the UI tests (`build-for-testing`) three ways: Okiri as shipped, Okiri with the dark school
+# workspaces switched on, and Okiri Kids. It runs no tests: `native-ui-candidate.yml` does that.
+on:
+  push:
+    branches: [main, 'integration/**', claude/p24-integrate]
+    paths: ['ios/**', '.github/workflows/apple-build-gate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apple-build-gate-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: okiri
+            scheme: Okiri
+            conditions: ''
+          - name: okiri-school-workspaces
+            scheme: Okiri
+            conditions: OKIRI_SCHOOL_WORKSPACES
+          - name: okiri-kids
+            scheme: OkiriKids
+            conditions: ''
+    name: ${{ matrix.name }}
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build for testing
+        env:
+          SCHEME: ${{ matrix.scheme }}
+          EXTRA_CONDITIONS: ${{ matrix.conditions }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          printf 'Product SHA %s, scheme %s, extra conditions "%s"\n' "$(git rev-parse HEAD)" "$SCHEME" "$EXTRA_CONDITIONS"
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r,group in sorted(d.items(), reverse=True) if ".iOS-" in r for x in group if x["name"].startswith("iPhone")))')
+          build=(xcodebuild build-for-testing -project ios/Okiri.xcodeproj -scheme "$SCHEME"
+            -destination "platform=iOS Simulator,id=$device" CODE_SIGNING_ALLOWED=NO)
+          if [ -n "$EXTRA_CONDITIONS" ]; then
+            # Appended to each target's own conditions (DEBUG, OKIRI_KIDS), as revert 7465b98 had them.
+            build+=("SWIFT_ACTIVE_COMPILATION_CONDITIONS=\$(inherited) $EXTRA_CONDITIONS")
+          fi
+          "${build[@]}" > build.log 2>&1 && code=0 || code=$?
+          grep -E "error:|warning: unre|\*\* (TEST )?BUILD" build.log | sort -u | head -200 || true
+          if [ "$code" -ne 0 ]; then
+            grep -E "error:" build.log | sort -u | head -16 | while IFS= read -r line; do
+              echo "::error title=Apple build gate (${{ matrix.name }})::${line:0:900}"
+            done
+          fi
+          exit "$code"
+      - name: Upload the build log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: apple-build-gate-${{ matrix.name }}-${{ github.sha }}
+          path: build.log

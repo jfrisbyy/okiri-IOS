@@ -1,0 +1,120 @@
+name: iOS App Store screenshots
+# Captures the App Store screenshots (ios/OkiriUITests/AppStoreScreenshotTests.swift) on a
+# 6.9" iPhone simulator, in light and dark appearance, and uploads them as PNG artifacts.
+# How to run and fetch them: ios/tools/screenshots/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      ipad:
+        description: 'Also capture on a 13" iPad simulator'
+        type: boolean
+        default: false
+  push:
+    branches: [claude/p24-store]
+    paths:
+      - 'ios/OkiriUITests/AppStoreScreenshotTests.swift'
+      - 'ios/Okiri/OkiriApp.swift'
+      - 'ios/tools/screenshots/**'
+      - '.github/workflows/ios-screenshots.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ios-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # The iPad entry runs only when a manual run asks for it (input `ipad`).
+        device: ${{ fromJSON(inputs.ipad && '["iphone","ipad"]' || '["iphone"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pick and boot the simulator
+        id: sim
+        shell: bash
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          # iPhone: 6.9" (17 Pro Max, else 16 Pro Max). iPad: 13" (Pro, else Air). Newest iOS runtime first.
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, os, sys
+          prefs = {
+              "iphone": ["iPhone 17 Pro Max", "iPhone 16 Pro Max"],
+              "ipad": ["iPad Pro 13-inch", "iPad Air 13-inch"],
+          }[os.environ["DEVICE"]]
+          groups = sorted(json.load(sys.stdin)["devices"].items(), reverse=True)
+          for want in prefs:
+              for runtime, devices in groups:
+                  if ".iOS-" not in runtime:
+                      continue
+                  for d in devices:
+                      if d["name"] == want or d["name"].startswith(want + " ("):
+                          print(d["udid"], d["name"], runtime, sep="\t", file=sys.stderr)
+                          print(d["udid"])
+                          sys.exit(0)
+          sys.exit("no simulator for " + os.environ["DEVICE"])
+          ')
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$udid" || true
+          xcrun simctl bootstatus "$udid" -b
+      - name: Build for testing
+        shell: bash
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          set -euo pipefail
+          xcodebuild build-for-testing -project ios/Okiri.xcodeproj -scheme Okiri -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO
+      - name: Capture light and dark
+        shell: bash
+        env:
+          UDID: ${{ steps.sim.outputs.udid }}
+          DEVICE: ${{ matrix.device }}
+        run: |
+          set -euo pipefail
+          mkdir -p out results
+          status=0
+          for appearance in light dark; do
+            xcrun simctl ui "$UDID" appearance "$appearance"
+            # The Apple-clean status bar: 9:41, full battery and signal.
+            xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi \
+              --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 \
+              --batteryState charged --batteryLevel 100
+            bundle="results/$DEVICE-$appearance.xcresult"
+            xcodebuild test-without-building -project ios/Okiri.xcodeproj -scheme Okiri -configuration Debug \
+              -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO \
+              -parallel-testing-enabled NO -only-testing:OkiriUITests/AppStoreScreenshotTests \
+              -resultBundlePath "$bundle" || status=1
+            python3 ios/tools/screenshots/export_attachments.py "$bundle" "out/$DEVICE/$appearance" || status=1
+          done
+          xcrun simctl status_bar "$UDID" clear || true
+          find out -name '*.png' | sort
+          python3 - <<'PY'
+          import glob, struct
+          for path in sorted(glob.glob("out/**/*.png", recursive=True)):
+              with open(path, "rb") as f:
+                  w, h = struct.unpack(">II", f.read(24)[16:24])
+              print(f"{w}x{h}  {path}")
+          PY
+          exit $status
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-${{ matrix.device }}
+          path: out/
+          if-no-files-found: warn
+      - name: Upload result bundles
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcresult-${{ matrix.device }}
+          path: results/
+          if-no-files-found: ignore

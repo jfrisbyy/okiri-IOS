@@ -24,6 +24,18 @@ enum EngineFixtures {
         return s
     }
 
+    /// An in-memory store whose ACTIVE target is `language`, as the product has it whenever a
+    /// feed for that language is on screen. Feed taste, follows, news mix and asks are scoped to
+    /// the active learner activation, so a feed model built for another language reads and
+    /// writes nothing; tests that loop over `testRuns` must select the language first.
+    static func store(selecting language: TargetLanguageConfig, now: Date = now) -> AppStore {
+        let s = AppStore(persistence: nil, languageRegistry: TargetLanguageConfig.testRuns, allowsSyntheticLanguages: true)
+        let switched = s.switchTargetLanguage(to: language.code, now: now)
+        precondition(switched, "the test registry offers \(language.code)")
+        s.probeContent = syntheticProbes
+        return s
+    }
+
     /// Prove a concept under the mastery rule (D6) through the store's evidence entry
     /// point: on `start` and the next day, two correct recognition answers and one
     /// correct typed answer (recall and a productive use) — six tested answers at

@@ -64,7 +64,7 @@ struct NativeClassroomStaffVerification: View {
             factorID = factors.first?.id
         } catch is CancellationError {
         } catch {
-            error = "Authenticator access could not be checked. Close and try again."
+            self.error = "Authenticator access could not be checked. Close and try again."
         }
     }
 
@@ -81,7 +81,7 @@ struct NativeClassroomStaffVerification: View {
             onVerified()
         } catch is CancellationError {
         } catch {
-            error = "Verification failed. Enter a current code from your authenticator."
+            self.error = "Verification failed. Enter a current code from your authenticator."
         }
     }
 }

@@ -1,6 +1,5 @@
 import AVFoundation
 import Foundation
-import SwiftUI
 
 extension TalkCallAudio {
     /// The native entry uses the same scoped transport as the local test host.
@@ -202,16 +201,5 @@ private final class TalkClipDelegate: NSObject, AVAudioPlayerDelegate {
 
     nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
         Task { @MainActor in complete(false) }
-    }
-}
-
-private struct TalkCallAudioKey: EnvironmentKey {
-    static let defaultValue: TalkCallAudio? = nil
-}
-
-extension EnvironmentValues {
-    var talkCallAudio: TalkCallAudio? {
-        get { self[TalkCallAudioKey.self] }
-        set { self[TalkCallAudioKey.self] = newValue }
     }
 }

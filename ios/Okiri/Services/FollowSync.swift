@@ -279,6 +279,7 @@ final class FollowStore {
     @ObservationIgnored private let transport: any FollowSyncTransport
     @ObservationIgnored private let isSignedIn: () -> Bool
     @ObservationIgnored private let accountID: () -> String?
+    @ObservationIgnored private let allowsPersonalScope: (FeedTasteScope) -> Bool
     @ObservationIgnored private var recordID = UUID()
     @ObservationIgnored private var inFlight: [String: UUID] = [:]
     @ObservationIgnored private var pushTasks: [String: Task<Void, Never>] = [:]
@@ -286,11 +287,13 @@ final class FollowStore {
     @ObservationIgnored var debounceSeconds: Double = Tuning.followSyncDebounceSeconds
 
     init(defaults: UserDefaults?, transport: any FollowSyncTransport = SupabaseFollowSyncTransport(),
-         isSignedIn: @escaping () -> Bool, accountID: @escaping () -> String? = { nil }) {
+         isSignedIn: @escaping () -> Bool, accountID: @escaping () -> String? = { nil },
+         allowsPersonalScope: @escaping (FeedTasteScope) -> Bool = { _ in false }) {
         self.defaults = defaults
         self.transport = transport
         self.isSignedIn = isSignedIn
         self.accountID = accountID
+        self.allowsPersonalScope = allowsPersonalScope
         if let data = defaults?.data(forKey: Self.defaultsKey),
            var decoded = try? JSONDecoder().decode(LanguageKeyed<FollowList>.self, from: data) {
             for code in decoded.languageCodes { decoded[code]?.normalizeStoredTimestamps() }
@@ -304,11 +307,28 @@ final class FollowStore {
 
     func list(language code: String) -> FollowList { lists[code] ?? FollowList() }
 
+    func list(scope: FeedTasteScope) -> FollowList {
+        guard scope.context == .personal, allowsPersonalScope(scope) else { return .empty }
+        return list(language: scope.targetLanguageCode)
+    }
+
     func isFollowing(_ handle: FeedFollowHandle, language code: String) -> Bool {
         list(language: code).isFollowing(handle)
     }
 
     // MARK: Changing
+
+    @discardableResult
+    func follow(_ handle: FeedFollowHandle, scope: FeedTasteScope, now: Date = Date()) -> FollowOutcome {
+        guard scope.context == .personal, allowsPersonalScope(scope) else { return .invalid }
+        return follow(handle, language: scope.targetLanguageCode, now: now)
+    }
+
+    @discardableResult
+    func unfollow(_ handle: FeedFollowHandle, scope: FeedTasteScope, now: Date = Date()) -> Bool {
+        guard scope.context == .personal, allowsPersonalScope(scope) else { return false }
+        return unfollow(handle, language: scope.targetLanguageCode, now: now)
+    }
 
     @discardableResult
     func follow(_ handle: FeedFollowHandle, language code: String, now: Date = Date()) -> FollowOutcome {

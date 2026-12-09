@@ -181,12 +181,19 @@ nonisolated enum ConceptTargets {
 
 extension AppStore {
     /// The planner's concept targets for one recompose (`ConceptTargets.build`). Proven
-    /// gaps: errors in the last `Tuning.feedLVProvenGapWindowDays` days per concept, plus
-    /// `extraGapSignals` (the speaking engine's "how do I say" concept signals, once it
-    /// books them; an input only).
+    /// gaps include recent errors and explicitly assisted uses from the active pack.
+    /// An assisted use changes learning-card priority without supplying mastery proof.
     func feedConceptTargets(now: Date = Date(), extraGapSignals: [String: Double] = [:]) -> [String: ConceptTarget] {
         let since = now.addingTimeInterval(-Double(max(0, Tuning.feedLVProvenGapWindowDays)) * 86_400)
         var signals = extraGapSignals
+        let today = dayKey(now)
+        // Several guarded occurrences or repeated delivery add one signal per event and skill.
+        var counted: [String: Set<SpeakEvidenceOrigin>] = [:]
+        for need in pendingSpeakPractice(at: now) where need.origin.occurredAt >= since {
+            if counted[need.conceptID, default: []].insert(need.origin).inserted {
+                signals[need.conceptID, default: 0] += 1
+            }
+        }
         for record in errors where record.occurredAt >= since && record.occurredAt <= now {
             guard let conceptId = record.conceptId ?? gaps.first(where: { $0.id == record.gapId })?.conceptId else { continue }
             signals[conceptId, default: 0] += 1
@@ -205,6 +212,6 @@ extension AppStore {
                                gapSignals: signals[concept.id] ?? 0,
                                productive: concept.productive)
         }
-        return ConceptTargets.build(inputs, learnerLevel: learnerLevel, today: dayKey(now))
+        return ConceptTargets.build(inputs, learnerLevel: learnerLevel, today: today)
     }
 }

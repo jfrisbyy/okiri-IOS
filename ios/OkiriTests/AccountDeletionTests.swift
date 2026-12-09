@@ -36,11 +36,17 @@ struct AccountDeletionTests {
     private let install = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
 
     @Test func theSubscriptionNoteShowsUnlessTheLearnerSurelyHasNone() {
-        #expect(AccountDeletionFlow(isGuest: false, usesSignInWithApple: false, hasStoreSubscription: true).showsSubscriptionNote)
-        #expect(AccountDeletionFlow(isGuest: false, usesSignInWithApple: false, hasStoreSubscription: nil).showsSubscriptionNote,
+        #expect(AccountDeletionFlow(isGuest: false, usesSignInWithApple: false, hasStoreSubscription: true, storeSellsSubscriptions: true).showsSubscriptionNote)
+        #expect(AccountDeletionFlow(isGuest: false, usesSignInWithApple: false, hasStoreSubscription: nil, storeSellsSubscriptions: true).showsSubscriptionNote,
                 "the device cannot tell yet: say it")
-        #expect(!AccountDeletionFlow(isGuest: false, usesSignInWithApple: false, hasStoreSubscription: false).showsSubscriptionNote)
-        #expect(!AccountDeletionFlow(isGuest: true, usesSignInWithApple: false, hasStoreSubscription: nil).showsSubscriptionNote)
+        #expect(!AccountDeletionFlow(isGuest: false, usesSignInWithApple: false, hasStoreSubscription: false, storeSellsSubscriptions: true).showsSubscriptionNote)
+        #expect(!AccountDeletionFlow(isGuest: true, usesSignInWithApple: false, hasStoreSubscription: nil, storeSellsSubscriptions: true).showsSubscriptionNote)
+    }
+
+    @Test func anAllOpenBuildNeverMentionsASubscription() {
+        #expect(!AccountDeletionFlow(isGuest: false, usesSignInWithApple: false, hasStoreSubscription: nil, storeSellsSubscriptions: false).showsSubscriptionNote)
+        #expect(!AccountDeletionFlow(isGuest: false, usesSignInWithApple: true, hasStoreSubscription: true, storeSellsSubscriptions: false).showsSubscriptionNote)
+        #expect(AccountDeletionFlow(isGuest: false, usesSignInWithApple: false, hasStoreSubscription: nil).storeSellsSubscriptions == !Tuning.paywallAllOpen)
     }
 
     @Test func oneConfirmationThenTheServerThenTheWipe() async {

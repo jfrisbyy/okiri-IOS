@@ -177,11 +177,19 @@ nonisolated struct FeedScorer: Sendable {
         legacyTaste = context.taste
         taste = inputs.taste
         tree = inputs.tree
-        snapshot = inputs.vocabulary ?? (needsVocabulary
-            ? VocabularySnapshot.prior(config: context.language, level: context.level)
-            : VocabularySnapshot(languageCode: context.language.code, day: 0, level: context.level, bandKnown: [0],
-                                 trackedKnown: [:], proven: [], learningLemmaIds: []))
-        comprehension = inputs.comprehension ?? Comprehensibility.context(config: context.language, level: context.level)
+        if let scopedContext = inputs.comprehension, scopedContext.languageCode == language.code {
+            comprehension = scopedContext
+        } else {
+            comprehension = Comprehensibility.context(config: language, level: level)
+        }
+        if let vocabulary = inputs.vocabulary, vocabulary.languageCode == language.code {
+            snapshot = vocabulary
+        } else if needsVocabulary {
+            snapshot = VocabularySnapshot.prior(config: language, level: comprehension.level)
+        } else {
+            snapshot = VocabularySnapshot(languageCode: language.code, day: 0, level: comprehension.level, bandKnown: [0],
+                                          trackedKnown: [:], proven: [], learningLemmaIds: [])
+        }
         profiles = inputs.profiles
         config = inputs.config
         loadBudget = Self.loadBudget(flowSuccess: inputs.flowSuccess, config: inputs.config)
@@ -245,8 +253,9 @@ nonisolated struct FeedScorer: Sendable {
 
     /// The item's lexical profile: its own, else the recompose's map.
     func lex(for item: FeedItem) -> FeedLexProfile? {
-        if let own = item.lex, own.isWellFormed { return own }
-        return profiles[item.id]
+        if let own = item.lex, !own.lemmaIds.isEmpty, own.isWellFormed { return own }
+        guard let supplied = profiles[item.id], !supplied.lemmaIds.isEmpty, supplied.isWellFormed else { return nil }
+        return supplied
     }
 
     /// The load: expected unknown word types in the item (Σ 1 − P(known) over its
@@ -368,7 +377,8 @@ nonisolated struct FeedScorer: Sendable {
     /// explore candidate.
     func value(_ item: FeedItem, explorationSlot: Bool = false) -> FeedValue {
         let c = config
-        let cached = comprehensionCache?.entry(item.id)
+        let suppliedProfile = profiles[item.id]
+        let cached = comprehensionCache?.entry(item, target: language.code, suppliedProfile: suppliedProfile)
         let comp = cached?.comprehension ?? assess(item)
         let t = tasteScore(item)
         var predictions = predict(item, taste: t, fit: comp.fit)
@@ -378,7 +388,8 @@ nonisolated struct FeedScorer: Sendable {
         } else {
             let lexProfile = comp.coverage == nil ? nil : lex(for: item)
             unknownTypes = lexProfile.map { Self.expectedUnknownTypes(lex: $0, snapshot: snapshot, title: item.title) }
-            comprehensionCache?.store(item.id, comprehension: comp, unknownTypes: unknownTypes)
+            comprehensionCache?.store(item, target: language.code, suppliedProfile: suppliedProfile,
+                                      comprehension: comp, unknownTypes: unknownTypes)
         }
         predictions.hard = hardProbability(load: unknownTypes)
         let engaged = engagement(predictions)
@@ -478,8 +489,9 @@ nonisolated struct FeedValueZoneEstimator: FeedZoneEstimating {
 
     func zone(for item: FeedItem) -> FeedSlotZone? {
         guard item.kind.isContent else { return nil }
-        let lex = (item.lex?.isWellFormed ?? false) ? item.lex : profiles[item.id]
-        if let lex, let c = Comprehensibility.coverage(lex: lex, snapshot: snapshot, title: item.title) {
+        if snapshot.languageCode == language.code, context.languageCode == language.code,
+           let c = Comprehensibility.coverage(lex: item.lex, snapshot: snapshot, title: item.title)
+                ?? Comprehensibility.coverage(lex: profiles[item.id], snapshot: snapshot, title: item.title) {
             return FeedSlotZone(FeedScorer.zone(coverage: c, context: context, language: language))
         }
         return fallback.zone(for: item)
@@ -502,11 +514,18 @@ nonisolated enum FeedNewsBucket: String, Hashable, Sendable, CaseIterable {
 /// cache. Main-actor use only (the feed model's compose path); `@unchecked Sendable` so the
 /// scorer value type can carry the reference.
 nonisolated final class FeedComprehensionCache: @unchecked Sendable {
+    private struct Key: Hashable {
+        let target: String
+        let itemID: String
+    }
+
     struct Entry {
+        let ownProfile: FeedLexProfile?
+        let suppliedProfile: FeedLexProfile?
         let comprehension: ItemComprehension
         let unknownTypes: Double?
     }
-    private var entries: [String: Entry] = [:]
+    private var entries: [Key: Entry] = [:]
     private var featureEntries: [String: TasteItemFeatures] = [:]
 
     init() {}
@@ -515,10 +534,16 @@ nonisolated final class FeedComprehensionCache: @unchecked Sendable {
 
     func storeFeatures(_ id: String, _ features: TasteItemFeatures) { featureEntries[id] = features }
 
-    func entry(_ id: String) -> Entry? { entries[id] }
+    func entry(_ item: FeedItem, target: String, suppliedProfile: FeedLexProfile?) -> Entry? {
+        guard let entry = entries[Key(target: target, itemID: item.id)],
+              entry.ownProfile == item.lex, entry.suppliedProfile == suppliedProfile else { return nil }
+        return entry
+    }
 
-    func store(_ id: String, comprehension: ItemComprehension, unknownTypes: Double?) {
-        entries[id] = Entry(comprehension: comprehension, unknownTypes: unknownTypes)
+    func store(_ item: FeedItem, target: String, suppliedProfile: FeedLexProfile?,
+               comprehension: ItemComprehension, unknownTypes: Double?) {
+        entries[Key(target: target, itemID: item.id)] = Entry(ownProfile: item.lex, suppliedProfile: suppliedProfile,
+                                                              comprehension: comprehension, unknownTypes: unknownTypes)
     }
 
     var count: Int { entries.count }

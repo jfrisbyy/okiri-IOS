@@ -45,6 +45,8 @@ nonisolated struct FeedSourceRequest: Hashable, Sendable {
     var kinds: Set<FeedKind>? = nil
 
     func includes(_ kind: FeedKind) -> Bool { kinds?.contains(kind) ?? true }
+    var poolScope: PoolFeedScope? = nil
+    var poolEligibility: PoolFeedEligibility? = nil
 }
 
 /// What one source fetch found.
@@ -63,6 +65,8 @@ nonisolated struct FeedSourceBatch: Sendable {
     /// FE-8: why the pool did not answer when the fallback did; nil when it did answer
     /// or was not asked by a stub.
     var poolFailure: PoolFetchFailure? = nil
+    /// The language used to validate and compose a live or curated fallback page.
+    var fallbackLanguageCode: String? = nil
 
     /// True when a curated fallback stands in for a live source.
     var isFallback: Bool { videoFailure != nil || newsFailure != nil }
@@ -154,6 +158,7 @@ nonisolated enum FeedSourceService {
         }
 
         var batch = FeedSourceBatch()
+        batch.fallbackLanguageCode = language.code
         batch.shortsSearchesUsed = queries.count
         var chartFailures: [MediaServiceFailure] = []
         var anyChartAnswered = false
@@ -193,6 +198,7 @@ nonisolated enum FeedSourceService {
     /// which answers with its own curated stories when it has no key either.
     private static func fallbackBatch(_ request: FeedSourceRequest) async -> FeedSourceBatch {
         var batch = FeedSourceBatch()
+        batch.fallbackLanguageCode = request.language.code
         let allowsVideo = request.includes(.short) || request.includes(.clip)
         if allowsVideo { batch.videoFailure = .noKey }
         var all: [FeedItem] = allowsVideo && request.page == 0 ? curatedVideoItems(language: request.language) : []
@@ -245,7 +251,7 @@ nonisolated enum FeedSourceService {
             return nil
         }
         let topic = FeedTopic(youTubeCategoryId: video.categoryId) ?? fallbackTopic ?? .entertainment
-        return FeedItem(
+        var item = FeedItem(
             id: "yt:\(video.videoId)",
             kind: kind,
             topic: topic,
@@ -262,6 +268,8 @@ nonisolated enum FeedSourceService {
                 requiresTargetTranscript: kind == .clip && !targetAudio
             )
         )
+        item.channelId = video.channelId
+        return item
     }
 
     /// Feed cards for news articles.

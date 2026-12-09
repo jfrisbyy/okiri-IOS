@@ -920,6 +920,47 @@ export function buildResponse(
   };
 }
 
+/** Validate the candidate before it takes a slot and again at the response boundary. */
+export function candidateRejection(req: FeedV2Request, plan: PlannedRequest): (item: FeedV2Item) => string | null {
+  const excluded = new Set(req.exclude);
+  const creators = new Set(req.blocked.creators);
+  const topics = new Set(plan.params.blockedTopics);
+  const allowedOrigins = new Set<string>([...POOL_SOURCES, "news", "official", "discover", "reverse"]);
+  return (item) => item.language !== req.language ? "wrong-language"
+    : !allowedOrigins.has(item.origin.source) ? "invalid-origin"
+    : !req.kinds.includes(item.kind as ContentKind) ? "wrong-kind"
+    : excluded.has(item.id) ? "excluded-item"
+    : [item.channelId, item.news?.sourceOutlet.id, item.official?.followRef].some((id) => id && creators.has(id)) ? "blocked-creator"
+    : item.topics.some(({ id }) => topics.has(id)) ? "blocked-topic"
+    : null;
+}
+
+/** Apply request exclusions again after the extra sources have been merged. */
+export function finalizeFeedPage(
+  req: FeedV2Request,
+  plan: PlannedRequest,
+  response: FeedV2Response,
+): { response: FeedV2Response; rejected: Record<string, number> } {
+  const rejection = candidateRejection(req, plan);
+  const rejected: Record<string, number> = {};
+  const items = response.items.filter((item) => {
+    const reason = rejection(item);
+    if (reason) rejected[reason] = (rejected[reason] ?? 0) + 1;
+    return reason === null;
+  });
+  if (items.length === response.items.length) return { response, rejected };
+  const countsBySource: FeedV2Response["countsBySource"] = {};
+  for (const { origin } of items) countsBySource[origin.source] = (countsBySource[origin.source] ?? 0) + 1;
+  return {
+    response: {
+      ...response,
+      countsBySource,
+      items: items.map((item) => ({ ...item, origin: { ...item.origin, propensity: round(countsBySource[item.origin.source]! / items.length) } })),
+    },
+    rejected,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Merges after assembly (official, discover, reverse)
 

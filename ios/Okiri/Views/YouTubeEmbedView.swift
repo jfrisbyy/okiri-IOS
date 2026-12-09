@@ -559,6 +559,15 @@ final class YouTubePlayerPool {
         }
     }
 
+    /// A new feed generation must never receive a previous iframe's callbacks.
+    func resetFeedControllers() {
+        releaseAll()
+        for player in players { player.tearDown() }
+        players = []
+        slots = []
+        warmUp()
+    }
+
     /// Every card lets go (a refresh): players stay warm, empty.
     func releaseAll() {
         lastWants = []

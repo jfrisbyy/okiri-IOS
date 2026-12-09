@@ -30,59 +30,78 @@ struct ContextualCaptureText: View {
             }
 
             ForEach(source.cues) { cue in
-                HStack(alignment: .top, spacing: 10) {
-                    if let onSeek, let timestamp = cue.timestamp, timestamp < Double(Int.max) {
-                        Button { onSeek(cue) } label: {
-                            Text(Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond)))
-                                .font(.caption.monospacedDigit())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Play from \(Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond)))")
-                    }
-                    Group {
-                        if source.reviewedRoute != nil {
-                            ReviewedScriptParagraph(cue: cue, revisionIdentity: source.revisionIdentity,
-                                                    foreground: foreground, onHold: onHold) { first, last in
-                                finish(from: .init(cueID: cue.id, index: first),
-                                       through: .init(cueID: cue.id, index: last))
-                            }
-                        } else {
-                            FlowLayout(spacing: 0, lineSpacing: 6) {
-                                ForEach(cue.tokenRanges.indices, id: \.self) { index in
-                                    let range = cue.tokenRanges[index]
-                                    let previousEnd = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
-                                    if previousEnd < range.lowerBound,
-                                       let gap = cue.span(previousEnd..<range.lowerBound).selectedText {
-                                        Text(gap).font(font)
-                                    }
-                                    if let text = cue.span(range).selectedText {
-                                        tokenButton(text, cue: cue, index: index)
-                                    }
-                                }
-                                if let end = cue.tokenRanges.last?.upperBound, end < cue.text.count,
-                                   let trailing = cue.span(end..<cue.text.count).selectedText {
-                                    Text(trailing).font(font)
-                                }
-                            }
-                        }
-                    }
-                    .foregroundStyle(foreground)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(.vertical, 5)
-                .background(cue.id == activeCueID ? Theme.primary.opacity(0.12) : Color.clear,
-                            in: RoundedRectangle(cornerRadius: 5))
-                .id(cue.id)
+                cueRow(cue)
             }
         }
         .coordinateSpace(.named("contextual-capture-text"))
         .onPreferenceChange(ContextualCaptureFrames.self) { value in
             Task { @MainActor in frames = value }
         }
-        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: updateSelection),
-                 including: source.reviewedRoute == nil ? .all : .subviews)
+        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, isEnabled: source.reviewedRoute == nil,
+                                   action: updateSelection))
         .onChange(of: source) { _, _ in clearSelection() }
         .onChange(of: source.revisionIdentity) { _, _ in clearSelection() }
+    }
+
+    // The row is split into small builders: as one closure the Xcode type checker gave up on it
+    // ("unable to type-check this expression in reasonable time", macOS build gate, 9 Dec).
+    private func cueRow(_ cue: ContextualCaptureSource.Cue) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            seekButton(cue)
+            cueText(cue)
+                .foregroundStyle(foreground)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.vertical, 5)
+        .background(cue.id == activeCueID ? Theme.primary.opacity(0.12) : Color.clear,
+                    in: RoundedRectangle(cornerRadius: 5))
+        .id(cue.id)
+    }
+
+    @ViewBuilder
+    private func seekButton(_ cue: ContextualCaptureSource.Cue) -> some View {
+        if let onSeek, let timestamp = cue.timestamp, timestamp < Double(Int.max) {
+            let time = Duration.seconds(timestamp).formatted(.time(pattern: .minuteSecond))
+            Button { onSeek(cue) } label: {
+                Text(time)
+                    .font(.caption.monospacedDigit())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Play from \(time)")
+        }
+    }
+
+    @ViewBuilder
+    private func cueText(_ cue: ContextualCaptureSource.Cue) -> some View {
+        if source.reviewedRoute != nil {
+            ReviewedScriptParagraph(cue: cue, revisionIdentity: source.revisionIdentity,
+                                    foreground: foreground, onHold: onHold) { first, last in
+                finish(from: .init(cueID: cue.id, index: first),
+                       through: .init(cueID: cue.id, index: last))
+            }
+        } else {
+            plainTokens(cue)
+        }
+    }
+
+    private func plainTokens(_ cue: ContextualCaptureSource.Cue) -> some View {
+        FlowLayout(spacing: 0, lineSpacing: 6) {
+            ForEach(cue.tokenRanges.indices, id: \.self) { index in
+                let range = cue.tokenRanges[index]
+                let previousEnd = index == 0 ? 0 : cue.tokenRanges[index - 1].upperBound
+                if previousEnd < range.lowerBound,
+                   let gap = cue.span(previousEnd..<range.lowerBound).selectedText {
+                    Text(gap).font(font)
+                }
+                if let text = cue.span(range).selectedText {
+                    tokenButton(text, cue: cue, index: index)
+                }
+            }
+            if let end = cue.tokenRanges.last?.upperBound, end < cue.text.count,
+               let trailing = cue.span(end..<cue.text.count).selectedText {
+                Text(trailing).font(font)
+            }
+        }
     }
 
     private func tokenButton(_ text: String, cue: ContextualCaptureSource.Cue, index: Int) -> some View {

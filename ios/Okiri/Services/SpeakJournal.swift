@@ -8,7 +8,7 @@ import Observation
 
 /// The personal record allowed to own this entry. An assignment may supply a
 /// prompt and a cancellation boundary, but never owns the resulting journal.
-nonisolated struct SpeakJournalContext: Hashable, Sendable {
+nonisolated struct SpeakJournalContext: Codable, Hashable, Sendable {
     let ownerID: String
     let targetLanguage: String
     let nativeLanguage: String
@@ -17,19 +17,31 @@ nonisolated struct SpeakJournalContext: Hashable, Sendable {
     let trainingConsent: ConsentRecord?
     var assignmentContextID: String? = nil
     var activation: LearnerActivation? = nil
+    var pack: SpeakEvidencePack? = nil
+    /// Use the original calendar even if a late analysis returns in another time zone.
+    var bookingCalendar: Calendar? = nil
+
+    /// `activation` is an in-memory token (a new epoch every launch), so it is never archived:
+    /// a context read back from the archive has none, and a replay is re-authorized by owner,
+    /// target, consent and pack against the current context instead.
+    private enum CodingKeys: String, CodingKey {
+        case ownerID, targetLanguage, nativeLanguage, level, processingConsent, trainingConsent
+        case assignmentContextID, pack, bookingCalendar
+    }
 
     var accountID: String? {
         ownerID.hasPrefix("account:") ? String(ownerID.dropFirst("account:".count)) : nil
     }
 
     func hasSameAuthorization(as other: Self) -> Bool {
-        ownerID == other.ownerID
+        let sameActivation = activation == nil || other.activation == nil || activation == other.activation
+        return ownerID == other.ownerID
             && targetLanguage == other.targetLanguage
             && nativeLanguage == other.nativeLanguage
             && processingConsent == other.processingConsent
             && trainingConsent == other.trainingConsent
             && assignmentContextID == other.assignmentContextID
-            && activation == other.activation
+            && sameActivation
     }
 }
 
@@ -114,7 +126,7 @@ extension AppStore {
             level: learnerLevel,
             processingConsent: consent.hasCurrentAIConsent ? consent.aiConsent : nil,
             trainingConsent: consent.trainingConsent,
-            activation: learnerActivation
+            activation: learnerActivation, pack: activeSpeakEvidencePack, bookingCalendar: calendar
         )
     }
 
@@ -130,17 +142,104 @@ extension AppStore {
         return SpeakAnalysisEvidence(concepts: request.concepts, matches: request.matches)
     }
 
+    /// Bound while the authorized private entry is being closed, before any
+    /// analysis or delivery. The archive carries this value through a restart.
+    func journalBookingOrigin(for session: SpeakSession, context: SpeakJournalContext,
+                              matches: [SpeakMatch]? = nil) -> SpeakEvidenceOrigin? {
+        guard loadError == nil, !session.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              session.startedAt.timeIntervalSinceReferenceDate.isFinite,
+              context.ownerID == speakJournalContext.ownerID, context.processingConsent != nil,
+              context.assignmentContextID == nil, context.targetLanguage == session.language,
+              session.activity == .journal, session.nativeLanguage == context.nativeLanguage,
+              let pack = context.pack, pack.languageCode == session.language else { return nil }
+        let links = pack == activeSpeakEvidencePack
+            ? libraryLinks(for: session, matches: matches ?? speakMatches(for: session, now: session.startedAt)) : []
+        return SpeakEvidenceOrigin(learner: speakEvidenceLearner, scope: .personal, languageCode: session.language,
+                                   eventId: session.id, occurredAt: session.startedAt,
+                                   dayKey: DayKey.key(for: session.startedAt, calendar: context.bookingCalendar ?? calendar),
+                                   source: session.activity, pack: pack, libraryMatches: links.isEmpty ? nil : links)
+    }
+
+    private func libraryLinks(for session: SpeakSession, matches: [SpeakMatch]) -> [SpeakEvidenceCardMatch] {
+        // Exact words (including accents) and concept must agree. Two saved senses of
+        // the same expression cannot be distinguished from recognition alone.
+        func words(_ text: String) -> [String] {
+            text.lowercased().split(whereSeparator: \.isWhitespace)
+                .map { $0.trimmingCharacters(in: .punctuationCharacters) }.filter { !$0.isEmpty }
+        }
+        let access = personalLibraryAccess
+        let reviewed = gaps.filter { $0.contextualSelection?.scope == .personal && $0.reviewedSense != nil }
+        return matches.compactMap { match in
+            guard match.range.first >= 0, match.range.last < session.words.count else { return nil }
+            let heard = words(session.text(in: match.range))
+            guard !heard.isEmpty, heard == words(match.form) else { return nil }
+            let cards = reviewed.filter { $0.conceptId == match.conceptId && words($0.frenchWord) == heard }
+            guard cards.count == 1, let card = cards.first,
+                  let sense = card.reviewedSense, let selection = card.contextualSelection,
+                  canSaveContextualSelection(selection, access: access) else { return nil }
+            let cues = selection.spans.map { SpeakEvidenceCardMatch.Locator(cueID: $0.cueID, revision: $0.revision, range: $0.range) }
+            return SpeakEvidenceCardMatch(gapID: card.id, inventoryID: sense.inventoryID, senseID: sense.senseID,
+                                          itemID: selection.itemID, cues: cues, conceptId: match.conceptId, range: match.range)
+        }
+    }
+
+    func eligibleJournalCard(for link: SpeakEvidenceCardMatch) -> GapItem? {
+        let access = personalLibraryAccess
+        guard let card = openLibraryCard(.init(cardID: link.gapID, access: access), access: access),
+              card.conceptId == link.conceptId, let sense = card.reviewedSense,
+              sense.inventoryID.utf8.elementsEqual(link.inventoryID.utf8), sense.senseID.utf8.elementsEqual(link.senseID.utf8),
+              let selection = card.contextualSelection, selection.itemID.utf8.elementsEqual(link.itemID.utf8),
+              selection.spans.count == link.cues.count,
+              zip(selection.spans, link.cues).allSatisfy({ span, locator in
+                  span.cueID.utf8.elementsEqual(locator.cueID.utf8) && span.revision.utf8.elementsEqual(locator.revision.utf8)
+                      && span.range == locator.range
+              }), canSaveContextualSelection(selection, access: access) else { return nil }
+        return card
+    }
+
+    @discardableResult
     func recordJournalEvidence(_ entry: SpeakArchiveEntry, authorizedBy original: SpeakJournalContext,
-                               current: SpeakJournalContext) {
-        guard original.processingConsent != nil, current.hasSameAuthorization(as: original),
-              entry.key.ownerID == original.ownerID, entry.key.language == original.targetLanguage else { return }
+                               current: SpeakJournalContext) -> SpeakJournalEvidenceAdapter.Outcome {
+        // No reviewed pack was active at close, so no origin was bound: book now under the
+        // original authorization against the current record (the hub's path).
+        if entry.evidenceOrigin == nil {
+            guard original.processingConsent != nil, current.hasSameAuthorization(as: original),
+                  entry.key.ownerID == original.ownerID, entry.key.language == original.targetLanguage else { return .discarded }
+            let session = entry.session
+            let evidence = SpeakJournalEvidenceOrigin(ownerID: entry.key.ownerID, sessionID: entry.key.sessionID,
+                                                      generation: entry.generation, targetLanguage: entry.key.language,
+                                                      nativeLanguage: original.nativeLanguage, startedAt: session.startedAt)
+            return SpeakJournalEvidenceAdapter.recordClosed(session: session, origin: evidence, currentOwnerID: current.ownerID,
+                                                            store: self, analysis: entry.analysis,
+                                                            sentMatches: entry.analysisEvidence?.matches)
+        }
+        guard original.processingConsent != nil, original.assignmentContextID == nil,
+              let sealed = entry.evidenceAuthorization, sealed.hasSameAuthorization(as: original), sealed.pack == original.pack,
+              let booking = entry.evidenceOrigin, booking.pack != nil, booking.pack == original.pack,
+              booking.occurredAt == entry.session.startedAt, booking.scope == .personal,
+              entry.key.ownerID == original.ownerID, entry.key.language == original.targetLanguage,
+              current.ownerID == original.ownerID, current.ownerID == speakJournalContext.ownerID,
+              current.processingConsent == original.processingConsent,
+              current.trainingConsent == original.trainingConsent else { return .discarded }
+        guard entry.recap.state != .shell, current.hasSameAuthorization(as: original), current.pack == original.pack,
+              booking.pack == activeSpeakEvidencePack else { return .deferred }
         let session = entry.session
         let evidence = SpeakJournalEvidenceOrigin(ownerID: entry.key.ownerID, sessionID: entry.key.sessionID,
                                                   generation: entry.generation, targetLanguage: entry.key.language,
                                                   nativeLanguage: original.nativeLanguage, startedAt: session.startedAt)
-        _ = SpeakJournalEvidenceAdapter.recordClosed(session: session, origin: evidence, currentOwnerID: current.ownerID,
-                                                     store: self, analysis: entry.analysis,
-                                                     sentMatches: entry.analysisEvidence?.matches)
+        return SpeakJournalEvidenceAdapter.recordClosed(session: session, origin: evidence, booking: booking,
+                                                        currentOwnerID: current.ownerID, store: self,
+                                                        analysis: entry.analysis, sentMatches: entry.analysisEvidence?.matches)
+    }
+
+    /// Reauthorize after the archive read, as the workspace or owner may have changed.
+    func replayJournalEvidence(_ key: SpeakArchiveKey, in archive: SpeakArchive,
+                               currentContext: () -> SpeakJournalContext) async throws -> SpeakJournalEvidenceAdapter.Outcome {
+        let current = currentContext()
+        guard current.ownerID == key.ownerID, current.processingConsent != nil else { return .discarded }
+        guard current.assignmentContextID == nil, current.targetLanguage == key.language else { return .deferred }
+        guard let entry = try await archive.entry(for: key), let original = entry.evidenceAuthorization else { return .discarded }
+        return recordJournalEvidence(entry, authorizedBy: original, current: currentContext())
     }
 }
 
@@ -427,7 +526,7 @@ final class SpeakJournal {
     }
 
     func finish(_ origin: SpeakJournalScope, outcome: TranscriptionOutcome, reason: SpeakEndReason,
-                currentContext: () -> SpeakJournalContext, store: AppStore? = nil) async -> Bool {
+                currentContext: @escaping () -> SpeakJournalContext, store: AppStore? = nil) async -> Bool {
         guard scope == origin, phase == .finishing, permitsEvents(from: origin) else { return false }
         if !timeline.snapshot.words.contains(where: { $0.state == .final }), case let .text(text) = outcome {
             timeline = SpeakTranscriptTimeline()
@@ -478,10 +577,13 @@ final class SpeakJournal {
         let canAnalyze = store != nil && origin.context.accountID != nil
             && (session.audioSeconds ?? 0) >= Tuning.speakMinSecondsForRecap
             && session.words.filter { $0.state == .final }.count >= Tuning.speakMinTargetWordsForRecap
-        let evidence = canAnalyze ? store?.speakJournalAnalysisEvidence(for: session, now: end) : nil
+        let evidence = origin.context.pack == store?.activeSpeakEvidencePack
+            ? store?.speakJournalAnalysisEvidence(for: session, now: end) : nil
+        let booking = store?.journalBookingOrigin(for: session, context: origin.context, matches: evidence?.matches)
         do {
             let entry = try await archive.finish(key: origin.archiveKey, generation: origin.generation, session: session,
-                                                 recordingURL: recording, analysisPending: canAnalyze, analysisEvidence: evidence)
+                                                 recordingURL: recording, analysisPending: canAnalyze, analysisEvidence: evidence,
+                                                 evidenceOrigin: booking, evidenceAuthorization: booking == nil ? nil : origin.context)
             if scope == origin {
                 savedEntry = true
                 recap = entry.recap
@@ -491,7 +593,7 @@ final class SpeakJournal {
             }
             if let store {
                 if entry.recap.state == .shell {
-                    analyze(entry, origin: origin, store: store)
+                    analyze(entry, origin: origin, store: store, currentContext: currentContext)
                 } else {
                     store.recordJournalEvidence(entry, authorizedBy: origin.context, current: currentContext())
                 }
@@ -517,15 +619,15 @@ final class SpeakJournal {
         }
     }
 
-    private func analyze(_ entry: SpeakArchiveEntry, origin: SpeakJournalScope, store: AppStore) {
+    private func analyze(_ entry: SpeakArchiveEntry, origin: SpeakJournalScope, store: AppStore,
+                         currentContext: @escaping @MainActor () -> SpeakJournalContext) {
         guard let account = origin.context.accountID else { return }
         let archive = self.archive
         // Closing created a private entry. A valid reply can update that entry
         // after the view left, with a fresh owner/consent and existence check.
         Task { [weak self, weak store] in
-            let authorized: @Sendable () async -> Bool = { [weak store] in
-                guard let store else { return false }
-                let current = await store.speakJournalContext
+            let authorized: @Sendable () async -> Bool = {
+                let current = await currentContext()
                 return current.ownerID == origin.context.ownerID
                     && current.processingConsent == origin.context.processingConsent
                     && current.assignmentContextID == origin.context.assignmentContextID
@@ -535,13 +637,13 @@ final class SpeakJournal {
                                                                accountID: account, isAuthorized: authorized) {
                 if self?.permitsEvents(from: origin) == true { self?.recap = updated.recap }
                 if let store {
-                    store.recordJournalEvidence(updated, authorizedBy: origin.context, current: store.speakJournalContext)
+                    store.recordJournalEvidence(updated, authorizedBy: origin.context, current: currentContext())
                 }
             } else if await authorized(),
                       let updated = try? await archive.markAnalysisIncomplete(key: entry.key, generation: entry.generation) {
                 if self?.permitsEvents(from: origin) == true { self?.recap = updated.recap }
                 if let store {
-                    store.recordJournalEvidence(updated, authorizedBy: origin.context, current: store.speakJournalContext)
+                    store.recordJournalEvidence(updated, authorizedBy: origin.context, current: currentContext())
                 }
             }
         }

@@ -5,7 +5,8 @@
 import { assert, assertAlmostEquals, assertEquals } from "jsr:@std/assert@1.0.13";
 import { CONFIG } from "../_shared/config.ts";
 import {
-  bandForRank, bandForScore, bandRank, estimateDifficulty, letterCount, meanSentenceWords, normalise, segmentsInWindow, speechRate, tokens,
+  bandForRank, bandForScore, bandRank, estimateDifficulty, letterCount, meanSentenceWords, normalise, segmentsInWindow, speakingSeconds, speechRate,
+  tokens, wordLetters,
 } from "../_shared/difficulty.ts";
 import type { TranscriptSegment } from "../_shared/types.ts";
 
@@ -88,4 +89,43 @@ Deno.test("band cut points and ranks", () => {
 Deno.test("segments in a window are those starting inside it", () => {
   const segs = lines(10, 5, () => "Alpha w.");
   assertEquals(segmentsInWindow(segs, 10, 20).map((s) => s.start), [10, 15]);
+});
+
+// Audit, 9 December 2026 (docs/lesson-quality-report-tagging.md). Placeholder language "xx".
+
+Deno.test("an elided clitic does not make a word long", () => {
+  // "x'" + an eight-letter word is still an eight-letter word; a real nine-letter word stays long.
+  assertEquals(wordLetters("x'abcdefgh"), 8);
+  assertEquals(wordLetters("x\u2019abcdefgh"), 8);
+  assertEquals(wordLetters("abcdefghi"), 9);
+  assertEquals(wordLetters("abcd'efgh"), 4);
+  const elided = estimateDifficulty(lines(20, 5, () => "Alpha x'abcdefgh w w w w w w w w."));
+  const plain = estimateDifficulty(lines(20, 5, () => "Alpha abcdefgh w w w w w w w w."));
+  assertEquals(elided.rareShare, plain.rareShare, "the clitic changes nothing");
+  assertEquals(elided.rareShare, 0);
+});
+
+Deno.test("speaking time is the union of the lines' intervals", () => {
+  assertEquals(speakingSeconds([]), 0);
+  // Overlapping rolling captions count once; a gap between lines does not count.
+  assertEquals(speakingSeconds([
+    { text: "a", start: 0, duration: 4 },
+    { text: "b", start: 2, duration: 4 },
+    { text: "c", start: 20, duration: 5 },
+  ]), 11);
+});
+
+Deno.test("sparse speech is rated over the time the lines cover, not the silent span", () => {
+  // 10 lines of 10 words, each 4 s long, one every 20 s: 100 words, 184 s span, 40 s of speech.
+  const sparse = Array.from({ length: 10 }, (_, i) => ({ text: "Alpha w w w w w w w w w.", start: i * 20, duration: 4 }));
+  assertAlmostEquals(speechRate(sparse, 100)!, 100 / 40, 1e-9);
+  // Dense speech keeps the span rate (pauses inside normal speech are part of it).
+  const dense = Array.from({ length: 10 }, (_, i) => ({ text: "Alpha w w w w w w w w w.", start: i * 5, duration: 4 }));
+  assertAlmostEquals(speechRate(dense, 100)!, 100 / 49, 1e-9);
+  // The share is a parameter: 0 always keeps the span.
+  assertAlmostEquals(speechRate(sparse, 100, 0)!, 100 / 184, 1e-9);
+  // The estimate uses it: sparse fast speech is no longer the easiest band.
+  const d = estimateDifficulty(sparse);
+  assertAlmostEquals(d.speechRate!, 2.5, 1e-9);
+  assert(d.version >= 2);
 });

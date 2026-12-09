@@ -102,13 +102,19 @@ nonisolated enum PoolTimeout {
 
 // MARK: - Circuit
 
+/// Local identity of a feed activation. It is not sent on the v2 wire.
+nonisolated struct PoolFeedScope: Hashable, Sendable {
+    let languageCode: String
+    var activationID: UUID? = nil
+}
+
 /// After a failure the pool rests for `retryAfter` seconds and the fallback answers
-/// at once; one success closes it again. Shared by every feed model in the app.
+/// at once; one success closes it again for the same feed activation.
 nonisolated final class PoolFeedCircuit: @unchecked Sendable {
     static let shared = PoolFeedCircuit()
 
     private let lock = NSLock()
-    private var openUntil: Date? = nil
+    private var openUntil: [PoolFeedScope: Date] = [:]
     let retryAfter: Double
 
     init(retryAfter: Double = Tuning.feedPoolRetryAfterSeconds) {
@@ -116,21 +122,20 @@ nonisolated final class PoolFeedCircuit: @unchecked Sendable {
     }
 
     /// Whether the pool may be asked now.
-    func allows(_ now: Date) -> Bool {
+    func allows(_ now: Date, scope: PoolFeedScope) -> Bool {
         lock.lock(); defer { lock.unlock() }
-        guard let until = openUntil else { return true }
-        if now >= until { openUntil = nil; return true }
-        return false
+        openUntil = openUntil.filter { $0.value > now }
+        return openUntil[scope] == nil
     }
 
-    func failed(at now: Date) {
+    func failed(at now: Date, scope: PoolFeedScope) {
         lock.lock(); defer { lock.unlock() }
-        openUntil = now.addingTimeInterval(retryAfter)
+        openUntil[scope] = now.addingTimeInterval(retryAfter)
     }
 
-    func succeeded() {
+    func succeeded(scope: PoolFeedScope) {
         lock.lock(); defer { lock.unlock() }
-        openUntil = nil
+        openUntil.removeValue(forKey: scope)
     }
 }
 
@@ -169,7 +174,9 @@ nonisolated enum PoolFeedDecoding {
         var items: [FeedItem] = []
         var dropped = response.undecodableItemCount
         for wire in response.items {
-            if let item = item(from: wire, language: language, tree: tree), seen.insert(item.id).inserted {
+            if let origin = wire.origin.candidateSource, origin != .packs,
+               wire.origin.score.isFinite, (0...1).contains(wire.origin.propensity),
+               let item = item(from: wire, language: language, tree: tree), seen.insert(item.id).inserted {
                 items.append(item)
             } else {
                 dropped += 1
@@ -416,7 +423,7 @@ nonisolated enum PoolFeedRequests {
     }
 
     static func isItemId(_ id: String) -> Bool {
-        guard !id.isEmpty, id.utf8.count <= 128 else { return false }
+        guard !id.isEmpty, id.utf8.count <= Tuning.feedMaxIdentifierBytes else { return false }
         return id.unicodeScalars.allSatisfy { s in
             ("A"..."Z").contains(s) || ("a"..."z").contains(s) || ("0"..."9").contains(s)
                 || s == ":" || s == "." || s == "_" || s == "-"
@@ -447,6 +454,12 @@ nonisolated enum PoolFeedRequests {
 
 // MARK: - Pool first, then the current path
 
+/// The host's scoped local eligibility, shared by pool items and the fallback.
+nonisolated struct PoolFeedEligibility: Hashable, Sendable {
+    let taste: FeedTaste
+    let excludedIds: Set<String>
+}
+
 nonisolated enum PoolFeedService {
     /// The live fetch: the pool, then the direct path or the curated stand-ins.
     static let live: @Sendable (FeedSourceRequest) async -> FeedSourceBatch = poolFirst(
@@ -466,43 +479,74 @@ nonisolated enum PoolFeedService {
                           curated: @escaping @Sendable (FeedSourceRequest) async -> FeedSourceBatch,
                           clock: @escaping @Sendable () -> Date = { Date() }) -> @Sendable (FeedSourceRequest) async -> FeedSourceBatch {
         { request in
+            let scope = request.poolScope ?? PoolFeedScope(languageCode: request.language.code)
+            let wire = request.pool?.language == scope.languageCode ? request.pool : nil
+            guard scope.languageCode == request.language.code else {
+                return FeedSourceBatch(poolFailure: .invalidResponse)
+            }
             @Sendable func fallback(_ failure: PoolFetchFailure) async -> FeedSourceBatch {
                 var batch = directFallback ? await direct(directRequest(request)) : await curated(request)
+                guard batch.fallbackLanguageCode == scope.languageCode else { return FeedSourceBatch(poolFailure: failure) }
+                batch.items = eligible(batch.items, wire: wire, local: request.poolEligibility, tree: tree, fallback: true)
                 batch.poolFailure = failure
                 return batch
             }
-            guard enabled, var wire = request.pool else { return await fallback(.disabled) }
-            guard circuit.allows(clock()) else { return await fallback(.skipped) }
-            var answer = await transport.fetch(wire)
+            guard enabled, var activeWire = wire else { return await fallback(request.pool == nil || !enabled ? .disabled : .invalidResponse) }
+            guard circuit.allows(clock(), scope: scope) else { return await fallback(.skipped) }
+            var answer = await transport.fetch(activeWire)
             // FE-15: a starter set not curated yet answers empty; ask once more as an ordinary
             // request instead of resting the pool on a learner's very first page.
-            if wire.starter, case .response(let response) = answer,
-               PoolFeedDecoding.page(response, request: wire, language: request.language, tree: tree)?.items.isEmpty ?? false {
-                wire.starter = false
-                wire.starterStage = nil
-                answer = await transport.fetch(wire)
+            if activeWire.starter, case .response(let response) = answer,
+               PoolFeedDecoding.page(response, request: activeWire, language: request.language, tree: tree)?.items.isEmpty ?? false {
+                activeWire.starter = false
+                activeWire.starterStage = nil
+                answer = await transport.fetch(activeWire)
             }
             switch answer {
             case .failed(let failure):
-                circuit.failed(at: clock())
+                circuit.failed(at: clock(), scope: scope)
                 return await fallback(failure)
             case .response(let response):
-                guard let page = PoolFeedDecoding.page(response, request: wire, language: request.language, tree: tree) else {
-                    circuit.failed(at: clock())
+                guard let page = PoolFeedDecoding.page(response, request: activeWire, language: request.language, tree: tree) else {
+                    circuit.failed(at: clock(), scope: scope)
                     return await fallback(.invalidResponse)
                 }
-                guard !page.items.isEmpty else {
+                let items = eligible(page.items, wire: activeWire, local: request.poolEligibility, tree: tree)
+                guard !items.isEmpty else {
                     // A first page with nothing: the pool is not stocked for this learner yet.
                     // A later empty page only means it ran dry; the current path tops it up.
-                    if request.page == 0 { circuit.failed(at: clock()) }
+                    if request.page == 0 { circuit.failed(at: clock(), scope: scope) }
                     return await fallback(.emptyFirstPage)
                 }
-                circuit.succeeded()
+                circuit.succeeded(scope: scope)
                 var batch = FeedSourceBatch()
-                batch.items = page.items
-                batch.pool = page.info
+                batch.items = items
+                let retainedBySource = Dictionary(grouping: items.compactMap { $0.origin?.source }, by: { $0 }).mapValues(\.count)
+                batch.pool = PoolPageInfo(requestId: page.info.requestId, countsBySource: retainedBySource,
+                                          rankerConfigVersion: page.info.rankerConfigVersion, lexiconVersion: page.info.lexiconVersion,
+                                          droppedItems: page.info.droppedItems + page.items.count - items.count)
                 return batch
             }
+        }
+    }
+
+    private static func eligible(_ items: [FeedItem], wire: FeedV2Request?, local: PoolFeedEligibility?,
+                                 tree: FeedTopicTree, fallback: Bool = false) -> [FeedItem] {
+        let excluded = Set(wire?.exclude ?? []).union(local?.excludedIds ?? [])
+        let creators = Set(wire?.blocked.creators ?? [])
+        let hasChannelBlock = creators.contains { $0.hasPrefix("UC") && $0.utf8.count == 24 }
+        let topics = Set(wire?.blocked.topics ?? [])
+        return items.filter { item in
+            guard !excluded.contains(item.id), local?.taste.hasSeen(item.id) != true,
+                  local?.taste.allows(item) != false else { return false }
+            if let wire, !wire.kinds.contains(item.kind) { return false }
+            if fallback && item.kind.isVideo && hasChannelBlock && item.channelId == nil { return false }
+            let articleURL = item.article?.url
+            let outlet = item.newsCredit?.outletId ?? articleURL.flatMap { URL(string: $0)?.host }
+            let refs = [item.channelId, outlet, item.official?.followRef]
+            guard !refs.compactMap({ $0 }).contains(where: creators.contains) else { return false }
+            let itemTopics = item.topics.map(\.id) + [tree.level1Node(for: item.topic)].compactMap { $0 }
+            return !itemTopics.contains { id in topics.contains(id) || tree.ancestors(of: id).contains(where: topics.contains) }
         }
     }
 
@@ -528,7 +572,7 @@ extension AppStore {
     /// learning lemmas are sent only for the store's own target language (the
     /// vocabulary model is that language's).
     func poolFeedInputs(language: FeedLanguage, requestId: String, held: [String], now: Date = Date()) -> PoolFeedInputs {
-        let taste = feedTaste
+        let taste = allFeedTastes[language.code] ?? FeedTaste()
         let lemmas = currentTargetLanguage.code == language.code ? learningLemmaIds(now: now) : []
         return PoolFeedInputs(
             requestId: requestId,
@@ -545,7 +589,8 @@ extension AppStore {
             countryCode: Locale.current.region?.identifier,
             seed: PoolFeedRequests.seed(from: requestId),
             newsPrefs: newsPreferences.preferences(language: language.code),   // FE-14
-            searchTopics: SearchHistoryStore().activeTopicIds(now: now)
+            // The legacy search history has no account or target identity.
+            searchTopics: []
         )
     }
 }

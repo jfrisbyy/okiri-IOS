@@ -151,7 +151,8 @@ struct PrivacyConsentTests {
 
     @Test func theAgreementLineLinksTermsPrivacyYouTubeAndGoogle() {
         let line = LegalLinks.agreementMarkdown
-        #expect(line.hasPrefix("By continuing you agree"))
+        #expect(line.hasPrefix("Okiri is for adults 18 and over. By continuing you confirm you're 18 or older and agree"))
+        #expect(LegalLinks.agreementSpoken.hasPrefix(LegalLinks.ageStatement))
         for url in [Tuning.legalTermsURL, Tuning.legalPrivacyPolicyURL, Tuning.legalYouTubeTermsURL, Tuning.legalGooglePrivacyURL] {
             #expect(line.contains("(\(url))"), "\(url) is linked")
         }

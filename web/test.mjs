@@ -30,6 +30,7 @@ function filledCompany() {
     privacy_email: "privacy@okiri.app",
     governing_law: "the State of Texas, USA",
     effective_date: "1 January 2027",
+    newsletter_provider: "Buttondown",
     testflight_url: "https://testflight.apple.com/join/TESTTEST",
   });
   const file = path.join(tmp("company"), "company.json");

@@ -49,11 +49,12 @@ enum SpeakJournalEvidenceAdapter {
     }
 
     /// The caller supplies a retained, finalized journal and verifies its generation and
-    /// authorization. The legacy store can book only while the original profile is active.
+    /// authorization. A retained close can be replayed in its original pack.
     /// Only actually rendered hints belong in the session's bridges.
     static func recordClosed(
         session: SpeakSession,
         origin: SpeakJournalEvidenceOrigin,
+        booking bound: SpeakEvidenceOrigin? = nil,
         currentOwnerID: String,
         store: AppStore,
         analysis: SpeakAnalysis? = nil,
@@ -65,6 +66,21 @@ enum SpeakJournalEvidenceAdapter {
               session.activity == .journal, session.mode == .speech,
               let endedAt = session.endedAt, endedAt >= origin.startedAt else { return .discarded }
         guard store.activeLanguageCode == origin.targetLanguage else { return .deferred }
+        let booking: SpeakEvidenceOrigin
+        if let bound {
+            // Bound at close (learning loop): it must still be this learner's personal journal in the
+            // same reviewed pack.
+            guard let pack = bound.pack else { return .discarded }
+            guard pack == store.activeSpeakEvidencePack else { return .deferred }
+            booking = bound
+        } else {
+            // Without an origin bound at close, book against the store as it is now (the hub's path).
+            guard let current = store.speakEvidenceOrigin(for: session) else { return .deferred }
+            booking = current
+        }
+        guard booking.learner == store.speakEvidenceLearner, booking.eventId == session.id,
+              booking.occurredAt == session.startedAt, booking.scope == .personal, booking.source == .journal,
+              booking.languageCode == origin.targetLanguage else { return .discarded }
 
         var evidenceSession = session
         let duration = endedAt.timeIntervalSince(origin.startedAt)
@@ -118,8 +134,9 @@ enum SpeakJournalEvidenceAdapter {
         }
         confirmed.switches = Array(needs.prefix(max(0, Tuning.speakAnalysisMaxSwitches)))
 
-        guard let bookingOrigin = store.speakEvidenceOrigin(for: evidenceSession) else { return .deferred }
-        let plan = store.recordSpeakSession(evidenceSession, origin: bookingOrigin, analysis: confirmed, matches: matches)
+        // The booking origin was bound when the private entry closed (learning loop), so a late
+        // analysis still books on the original day, pack and library links.
+        let plan = store.recordSpeakSession(evidenceSession, origin: booking, analysis: confirmed, matches: matches)
         guard plan.bookingStatus != .held else { return .deferred }
         guard plan.bookingStatus != .rejected else { return .discarded }
         guard !plan.tooShort else { return .applied(plan: plan, observations: []) }
@@ -143,21 +160,18 @@ enum SpeakJournalEvidenceAdapter {
             )
         }
 
-        var unaidedSession = evidenceSession
-        unaidedSession.bridges = []
-        let unaidedContext = SpeechGuardContext(session: unaidedSession, key: context.key,
-                                                learnerLevel: session.level, concepts: info)
-        let uses = matches.compactMap { match -> SpeakJournalObservation? in
-            guard SpeechEvidenceGuard.matchCounts(match, unaidedContext, quality: plan.quality) else { return nil }
-            let bridge = evidenceSession.bridges.last { bridge in
-                var assistedSession = unaidedSession
-                assistedSession.bridges = [bridge]
-                return SpeechEvidenceGuard.isAssisted(match.range, in: assistedSession)
-            }
-            if let bridge {
+        let uses = zip(matches, plan.matches).compactMap { match, result -> SpeakJournalObservation? in
+            if result.failed == [.g11Assisted] {
+                let bridge = evidenceSession.bridges.last { bridge in
+                    var withHint = evidenceSession
+                    withHint.bridges = [bridge]
+                    return SpeechEvidenceGuard.isAssisted(match.range, in: withHint)
+                }
+                guard let bridge else { return nil }
                 return observation(.assistedUse, .concept(match.conceptId), match.range, bridge: bridge)
             }
-            guard !confirmed.uses.contains(where: { $0.m == match.m && $0.verdict == .incorrect }) else { return nil }
+            guard result.counts, !confirmed.uses.contains(where: { $0.m == match.m && $0.verdict == .incorrect })
+            else { return nil }
             return observation(.independentUse, .concept(match.conceptId), match.range, bridge: nil)
         }
         let practiceNeeds = confirmed.switches.compactMap { item -> SpeakJournalObservation? in

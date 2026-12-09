@@ -43,6 +43,66 @@
 
 import Foundation
 
+/// Captured when an engagement starts. The activation changes even when the
+/// learner switches away from this target and later returns.
+nonisolated struct FeedTasteScope: Hashable, Sendable {
+    nonisolated enum Context: Hashable, Sendable {
+        case personal
+        case school(classID: String)
+    }
+
+    let learnerID: String
+    let targetLanguageCode: String
+    let context: Context
+    let activationID: UUID
+}
+
+/// A catalogue engagement qualified by the producer. Contains no query text,
+/// search result impressions, or inferred interests.
+nonisolated struct ScopedFeedTasteSignal: Sendable {
+    nonisolated enum Engagement: Sendable {
+        case searchResult(topics: [FeedTopicWeight])
+        case hashtag(topics: [FeedTopicWeight])
+        case sourceOpen(item: FeedItem)
+    }
+
+    let id: String
+    let scope: FeedTasteScope
+    let contentTargetLanguageCode: String
+    let isEligible: Bool
+    let isQualified: Bool
+    let occurredAt: Date
+    let expiresAt: Date
+    let engagement: Engagement
+}
+
+/// Device-local settings copied from an explicit declaration when starting
+/// another personal target. Kept outside the learned taste and account mirror.
+nonisolated struct DeclaredFeedInterests: Codable, Sendable {
+    private static let broadTopics: Set<FeedTopic> = [
+        .music, .entertainment, .comedy, .film, .gaming, .sports, .travel, .science, .technology,
+    ]
+
+    private(set) var declaration: Set<FeedTopic> = []
+    private(set) var targetSeeds: [String: Set<FeedTopic>] = [:]
+
+    static func availableTopics(in tree: FeedTopicTree) -> [FeedTopic] {
+        FeedTopic.allCases.filter { topic in
+            guard broadTopics.contains(topic), let node = tree.level1Node(for: topic) else { return false }
+            return tree.isTaste(node) && !tree.isSensitive(node)
+        }
+    }
+
+    mutating func declare(_ topics: Set<FeedTopic>, tree: FeedTopicTree) {
+        declaration = topics.intersection(Self.availableTopics(in: tree))
+    }
+
+    mutating func startTarget(_ code: String) {
+        guard targetSeeds[code] == nil else { return }
+        targetSeeds[code] = declaration
+    }
+}
+
 /// One thing the learner did with a card.
 nonisolated enum FeedSignal: Hashable, Sendable {
     /// Left a video card having watched this fraction (0…1) of its window.
@@ -82,11 +142,20 @@ nonisolated enum FeedSignal: Hashable, Sendable {
     /// What leaving a card says: a fast skip of any content card under
     /// `Tuning.feedFastSkipSeconds`, otherwise the fraction of a video card's
     /// window watched; nothing for practice cards or a news card read normally.
-    static func onExit(item: FeedItem, dwellSeconds: Double, watchedSeconds: Double?) -> FeedSignal? {
+    static func onExit(item: FeedItem, dwellSeconds: Double, watchedSeconds: Double?,
+                       usefulFrameConfirmed: Bool = false) -> FeedSignal? {
         guard item.kind.isContent else { return nil }
+        // A video left without playback evidence cannot distinguish waiting for a
+        // frame from disinterest.
+        if item.kind.isVideo && !usefulFrameConfirmed && !hasPlayback(watchedSeconds) { return nil }
         if dwellSeconds < Tuning.feedFastSkipSeconds { return .skippedFast }
-        guard item.kind.isVideo, let watchedSeconds, item.playWindow != nil else { return nil }
+        guard item.kind.isVideo, hasPlayback(watchedSeconds), let watchedSeconds, item.playWindow != nil else { return nil }
         return .watched(fraction: item.attentionFraction(seconds: watchedSeconds))
+    }
+
+    static func hasPlayback(_ watchedSeconds: Double?) -> Bool {
+        guard let watchedSeconds else { return false }
+        return watchedSeconds.isFinite && watchedSeconds > 0
     }
 
     /// FE-9: what a news card read normally says (dwell, not a skip): nil below
@@ -331,6 +400,8 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     var hiddenKinds: Set<FeedKind> = []
     /// "Stretch me": rank a level above the learner's best instead of at it.
     var stretch: Bool = false
+    /// Even a choice that matches a default is a personal target's own preference.
+    private(set) var hasExplicitFeedPreference = false
     /// Card ids recently shown, oldest first, capped at `Tuning.feedSeenCap`.
     private(set) var recentlySeen: [String] = []
     /// Card ids the learner liked, oldest first, capped at `Tuning.feedLikedCap`.
@@ -376,12 +447,22 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     /// This learner's usual dwell per content kind (watched or read fraction, a fast
     /// skip as 0), exponentially weighted; nil = `feedTasteWatchedNeutralFraction`.
     private(set) var dwellBaseline: [FeedKind: Double] = [:]
+    /// Stable IDs travel with the same target's accumulated evidence.
+    private var qualifiedEventIDs: Set<String> = []
 
     init() {}
 
     // MARK: Reading
 
     func affinity(for topic: FeedTopic) -> Double { topicAffinity[topic] ?? 0 }
+
+    var allowsDeclaredInterestTieBreak: Bool {
+        !hasExplicitFeedPreference && hiddenKinds.isEmpty && !stretch
+            && notInterestedTopics.isEmpty && notInterestedCreators.isEmpty
+            && (engagementTotals?.weight ?? 0) < 3
+    }
+
+    mutating func markExplicitFeedPreference() { hasExplicitFeedPreference = true }
 
     func hasSeen(_ id: String) -> Bool { recentlySeen.contains(id) }
 
@@ -509,6 +590,39 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     }
 
     // MARK: Learning
+
+    @discardableResult
+    mutating func recordQualified(_ signal: ScopedFeedTasteSignal, tree: FeedTopicTree, now: Date) -> Bool {
+        guard signal.isEligible, signal.isQualified,
+              signal.contentTargetLanguageCode == signal.scope.targetLanguageCode,
+              !signal.id.isEmpty, signal.id.utf8.count <= Tuning.feedMaxIdentifierBytes,
+              [now, signal.occurredAt, signal.expiresAt].allSatisfy({ $0.timeIntervalSinceReferenceDate.isFinite }),
+              signal.occurredAt <= now, now < signal.expiresAt,
+              signal.expiresAt.timeIntervalSince(signal.occurredAt) <= Tuning.feedTasteSignalMaxLifetime else {
+            return false
+        }
+        let key: String
+        switch signal.engagement {
+        case .searchResult: key = "search:\(signal.id)"
+        case .hashtag: key = "hashtag:\(signal.id)"
+        case .sourceOpen: key = "source:\(signal.id)"
+        }
+        guard !qualifiedEventIDs.contains(key) else { return false }
+        switch signal.engagement {
+        case .searchResult(let topics), .hashtag(let topics):
+            guard !topics.isEmpty, topics.count <= Tuning.searchTasteMaxNodes,
+                  Set(topics.map(\.id)).count == topics.count,
+                  topics.allSatisfy({ tree.isTaste($0.id) && $0.w.isFinite && $0.w > 0 }),
+                  abs(topics.reduce(0) { $0 + $1.w } - 1) < 1e-6 else { return false }
+            learnSearch(topics, delta: Tuning.feedSearchTasteDelta, tree: tree, now: signal.occurredAt)
+        case .sourceOpen(let item):
+            guard item.kind.isContent, item.topic != .learning, allows(item) else { return false }
+            record(.openedSource, item: item, features: TasteItemFeatures(item: item, tree: tree),
+                   tree: tree, now: signal.occurredAt)
+        }
+        qualifiedEventIDs.insert(key)
+        return true
+    }
 
     /// Apply one signal to the level-1 view (the bars, today's ranker) and the
     /// liked list. Practice cards (quick checks, speaking prompts) are not a
@@ -723,6 +837,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         }
         out.nodeEvidence = nodeEvidence.merging(other.nodeEvidence) { mine, theirs in theirs.at > mine.at ? theirs : mine }
         out.kindTotals = kindTotals.merging(other.kindTotals) { mine, theirs in theirs.at > mine.at ? theirs : mine }
+        out.qualifiedEventIDs.formUnion(other.qualifiedEventIDs)
         out.creatorAffinity = newer(creatorAffinity, other.creatorAffinity)
         out.formatAffinity = newer(formatAffinity, other.formatAffinity)
         out.artistAffinity = newer(artistAffinity, other.artistAffinity)
@@ -846,7 +961,7 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         case levelBaseline
         case nodeEvidence, kindTotals, creatorAffinity, formatAffinity, artistAffinity, musicEngagement, engagementTotals
         case domainBandit, difficultyTolerance, toleranceAt, notInterestedMarks, dwellBaseline, nodeKinds
-        case unplayableVideoIds
+        case unplayableVideoIds, qualifiedEventIDs, hasExplicitFeedPreference
     }
 
     init(from decoder: Decoder) throws {
@@ -862,9 +977,11 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         let rawKinds = (try? c.decodeIfPresent([String].self, forKey: .hiddenKinds)) ?? []
         hiddenKinds = Set(rawKinds.compactMap { FeedKind(rawValue: $0) }.filter { $0.isHideable })
         stretch = (try? c.decodeIfPresent(Bool.self, forKey: .stretch)) ?? false
+        hasExplicitFeedPreference = (try? c.decodeIfPresent(Bool.self, forKey: .hasExplicitFeedPreference)) ?? false
         recentlySeen = Array(((try? c.decodeIfPresent([String].self, forKey: .recentlySeen)) ?? []).suffix(Tuning.feedSeenCap))
         likedIds = Array(((try? c.decodeIfPresent([String].self, forKey: .likedIds)) ?? []).suffix(Tuning.feedLikedCap))
         unplayableVideoIds = Array(((try? c.decodeIfPresent([String].self, forKey: .unplayableVideoIds)) ?? []).suffix(Tuning.feedUnplayableCap))
+        qualifiedEventIDs = Set((try? c.decodeIfPresent([String].self, forKey: .qualifiedEventIDs)) ?? [])
         let rawTopics = (try? c.decodeIfPresent([String].self, forKey: .notInterestedTopics)) ?? []
         notInterestedTopics = Set(rawTopics.compactMap { FeedTopic(rawValue: $0) })
         notInterestedCreators = Set((try? c.decodeIfPresent([String].self, forKey: .notInterestedCreators)) ?? [])
@@ -935,9 +1052,11 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
         try c.encode(rawAffinity, forKey: .topicAffinity)
         try c.encode(hiddenKinds.map { $0.rawValue }.sorted(), forKey: .hiddenKinds)
         try c.encode(stretch, forKey: .stretch)
+        if hasExplicitFeedPreference { try c.encode(true, forKey: .hasExplicitFeedPreference) }
         try c.encode(recentlySeen, forKey: .recentlySeen)
         try c.encode(likedIds, forKey: .likedIds)
         if !unplayableVideoIds.isEmpty { try c.encode(unplayableVideoIds, forKey: .unplayableVideoIds) }
+        if !qualifiedEventIDs.isEmpty { try c.encode(qualifiedEventIDs.sorted(), forKey: .qualifiedEventIDs) }
         try c.encode(notInterestedTopics.map { $0.rawValue }.sorted(), forKey: .notInterestedTopics)
         try c.encode(notInterestedCreators.sorted(), forKey: .notInterestedCreators)
         try c.encodeIfPresent(levelBaseline?.rawValue, forKey: .levelBaseline)

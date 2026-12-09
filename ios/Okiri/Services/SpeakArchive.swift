@@ -22,6 +22,8 @@ nonisolated struct SpeakArchiveEntry: Codable, Hashable, Sendable {
     var recording: Recording?
     var starred = false
     var analysisEvidence: SpeakAnalysisEvidence? = nil
+    var evidenceOrigin: SpeakEvidenceOrigin? = nil
+    var evidenceAuthorization: SpeakJournalContext? = nil
 }
 
 /// A client that supports owner-scoped idempotent writes and terminal deletions.
@@ -70,7 +72,9 @@ actor SpeakArchive {
     /// A repeated finish returns the original close without replacing its transcript or recording.
     @discardableResult
     func finish(key: SpeakArchiveKey, generation: Int, session: SpeakSession, recordingURL: URL?,
-                analysisPending: Bool, analysisEvidence: SpeakAnalysisEvidence? = nil) throws -> SpeakArchiveEntry {
+                analysisPending: Bool, analysisEvidence: SpeakAnalysisEvidence? = nil,
+                evidenceOrigin: SpeakEvidenceOrigin? = nil,
+                evidenceAuthorization: SpeakJournalContext? = nil) throws -> SpeakArchiveEntry {
         guard valid(key),
               session.id == key.sessionID, session.language == key.language,
               session.activity == .journal, session.endedAt != nil else { throw ArchiveError.invalidScope }
@@ -84,7 +88,8 @@ actor SpeakArchive {
         let state: SpeakRecapState = quality.lowQuality ? .lowQuality : (analysisPending ? .shell : .analysisFailed)
         let entry = SpeakArchiveEntry(key: key, generation: generation, session: session,
                                       recap: SpeakArchiveRecap.make(session: session, state: state),
-                                      recording: recordingURL == nil ? nil : .original, analysisEvidence: analysisEvidence)
+                                      recording: recordingURL == nil ? nil : .original, analysisEvidence: analysisEvidence,
+                                      evidenceOrigin: evidenceOrigin, evidenceAuthorization: evidenceAuthorization)
         let folder = directory(key)
         try prepare(folder)
         do {
@@ -251,7 +256,12 @@ actor SpeakArchive {
         guard await isAuthorized(key), !Task.isCancelled,
               var record = try read(key), let entry = record.entry, entry.generation == generation else { return false }
 
-        let metadata = try JSONEncoder().encode(entry)
+        // Personal backup carries the entry itself. Local progress references and
+        // the device's authorization snapshot have no restore or sync consumer.
+        var backup = entry
+        backup.evidenceOrigin = nil
+        backup.evidenceAuthorization = nil
+        let metadata = try JSONEncoder().encode(backup)
         let audio = try entry.recording.map { try Data(contentsOf: audioURL(key, $0)) }
         record.backupAttempted = true
         try write(record, key)

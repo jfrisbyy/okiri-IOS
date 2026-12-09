@@ -88,6 +88,33 @@ struct FeedScorerTests {
 
     // MARK: Properties
 
+    @Test func aLateProfileReplacesTheCachedLevelFallbackOnlyWithinItsTarget() {
+        let french = TargetLanguageConfig.french
+        let spanish = TargetLanguageConfig.synthetic("es", capabilities: [.lexicon])
+        let cache = FeedComprehensionCache()
+        var inputs = FeedScoringInputs(vocabulary: snapshot(french))
+        inputs.comprehensionCache = cache
+        let frenchContext = FeedRankContext(level: .A2, taste: FeedTaste(), now: now, watchingUnlocked: true, language: french)
+        let spanishContext = FeedRankContext(level: .A2, taste: FeedTaste(), now: now, watchingUnlocked: true, language: spanish)
+        let bare = item("shared-id", level: .A2)
+        let fallback = FeedScorer(context: frenchContext, inputs: inputs).value(bare).comprehension
+        #expect(fallback.coverage == nil && fallback.fit == Tuning.feedNoLexFitDiscount)
+
+        let profile = lex(known: 86, unknown: 14)
+        inputs.profiles[bare.id] = profile
+        let withProfile = FeedScorer(context: frenchContext, inputs: inputs).value(bare).comprehension
+        #expect(withProfile.coverage != nil)
+
+        let spanishPrior = VocabularySnapshot.prior(config: spanish, level: .A2)
+        let expected = Comprehensibility.coverage(lex: profile, snapshot: spanishPrior, title: bare.title)
+        let spanishValue = FeedScorer(context: spanishContext, inputs: inputs).value(bare).comprehension
+        #expect(spanishValue.coverage == expected)
+        #expect(spanishValue.coverage != withProfile.coverage)
+
+        inputs.profiles = [:]
+        #expect(FeedScorer(context: frenchContext, inputs: inputs).value(bare).comprehension == fallback)
+    }
+
     @Test(arguments: TargetLanguageConfig.testRuns)
     func valueRisesWithTasteAndWithTheServersPriors(_ language: TargetLanguageConfig) {
         var rng = SeededGenerator(seed: 10)

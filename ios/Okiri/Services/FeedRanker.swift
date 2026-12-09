@@ -173,6 +173,7 @@ nonisolated struct FeedRankContext: Sendable {
     /// Context signals (wave 4): added to a content card's value per kind (this learner's habits
     /// in this context, the connection, a moving vehicle). Empty = neutral.
     var kindBias: [FeedKind: Double] = [:]
+    var declaredInterests: Set<FeedTopic> = []
 }
 
 /// What composition carries from one page to the next, so spacing and insert
@@ -422,12 +423,13 @@ nonisolated struct FeedRanker {
             return false
         }
 
-        func append(_ ranked: Ranked, exploration: Bool = false) {
+        func append(_ ranked: Ranked, slotPropensity: Double? = nil) {
             var item = ranked.item
+            let exploration = slotPropensity != nil
             // FE-11: an exploration slot says so honestly (the value read on the slot).
             let reason = exploration ? scorer.value(item, explorationSlot: true).reason : ranked.score.reason
             item.why = reason.line(language: context.language, kind: item.kind)
-            FeedComposer.book(ranked, exploration: exploration, into: &state)
+            FeedComposer.book(ranked, exploration: exploration, slotPropensity: slotPropensity, into: &state)
             marks[item.id] = state.recentMarks.last
             out.append(item)
             contentCount += 1
@@ -556,44 +558,52 @@ nonisolated struct FeedRanker {
         // FE-22: the follow share (`FollowShare`) picks which candidates a slot looks at
         // first; every rule above still decides among them.
         var followShare = follows
-        var slotExplores = false
+        let scripted = context.scriptRank?.isEmpty == false
+        let declaredInterests = scripted ? [] : context.declaredInterests
         // FE-11: a recomposed tail follows the locked cards; when the last of them is a content
         // card, a learning card that is due may open the tail (else it would be pushed back on
         // every swipe and never reach the learner).
         if afterContent && state.contentCards > 0 { insertAfterContent() }
-        func nextUnseen() -> Int? {
-            slotExplores = FeedComposer.isExplorationSlot(state, context: composerContext)
-            let explore = slotExplores
+        func nextUnseen() -> FeedComposerChoice? {
+            let explore = FeedComposer.isExplorationSlot(state, context: composerContext)
+            var selectedPropensity: Double?
             func pick(_ positions: [Int]) -> Int? {
                 guard !positions.isEmpty else { return nil }
                 let subset = positions.count == unseen.count ? unseen : positions.map { unseen[$0] }
                 let wanted = composerContext.bored && explore ? FeedSlotZone.comfort : wantedZone()
-                return FeedComposer.nextIndex(in: subset, state: state, wanted: wanted, context: composerContext,
+                guard let choice = FeedComposer.nextChoice(in: subset, state: state, wanted: wanted, context: composerContext,
                                               exploration: explore, lastResort: emptyFeed() || unseenCannotSpace,
                                               slotsLeft: limit - contentCount, zoneFirm: slotBias == .ease,
-                                              exempt: { follows?.isFollowed($0) ?? false })
-                    .map { positions.count == unseen.count ? $0 : positions[$0] }
+                                              declaredInterests: declaredInterests, scripted: scripted,
+                                              exempt: { follows?.isFollowed($0) ?? false }) else { return nil }
+                selectedPropensity = choice.slotPropensity
+                return positions[choice.index]
             }
-            guard let share = followShare else { return pick(Array(unseen.indices)) }
-            return share.choose(among: unseen.map(\.item), pick: pick)
+            let index: Int?
+            if let share = followShare {
+                index = share.choose(among: unseen.map(\.item), pick: pick)
+            } else {
+                index = pick(Array(unseen.indices))
+            }
+            return index.map { FeedComposerChoice(index: $0, slotPropensity: selectedPropensity) }
         }
-        while contentCount < limit, let index = nextUnseen() {
-            let next = unseen.remove(at: index)
+        while contentCount < limit, let choice = nextUnseen() {
+            let next = unseen.remove(at: choice.index)
             followShare?.placed(next.item)
-            append(next, exploration: slotExplores && next.facts.explorable)
+            append(next, slotPropensity: choice.slotPropensity)
         }
         let floor = min(limit, Tuning.feedMinimumContentCards)
         // FE-10: what the learner would not understand comes back only to avoid a
         // short page, before anything already seen.
         while contentCount < floor,
-              let index = FeedComposer.nextIndex(in: ineligible, state: state, wanted: wantedZone(), context: composerContext,
+              let choice = FeedComposer.nextChoice(in: ineligible, state: state, wanted: wantedZone(), context: composerContext,
                                                  lastResort: emptyFeed() || unseenCannotSpace) {
-            append(ineligible.remove(at: index))
+            append(ineligible.remove(at: choice.index))
         }
         while contentCount < floor,
-              let index = FeedComposer.nextIndex(in: seen, state: state, wanted: wantedZone(), context: composerContext,
+              let choice = FeedComposer.nextChoice(in: seen, state: state, wanted: wantedZone(), context: composerContext,
                                                  lastResort: emptyFeed()) {
-            append(seen.remove(at: index))
+            append(seen.remove(at: choice.index))
         }
         return FeedComposition(items: out, cadence: state, marks: marks)
     }

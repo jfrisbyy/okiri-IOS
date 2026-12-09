@@ -15,6 +15,7 @@ evidence_sources_fetched: 10
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 3
 evidence_claims_corrected: 2
+q2_check: 5 sampled, 0 errors, upgrades stand
 ```
 
 # Czech (cs): reviews and disagreement log
@@ -399,3 +400,15 @@ Connected speech, *ý*/*í* for *é* in Common Czech sound changes.
 | 2 | map | Reference descriptions, RP-TP | "Since 1 September 2021 the permanent-residence exam is at A2 [V, Ministry of the Interior]" | A2 stays [V Čeština pro cizince portal]; the date 1 September 2021 is [I] (downgrade: neither fetched page states it) | cestina-pro-cizince.cz/trvaly-pobyt/en/, mvcr.cz page |
 
 No row of the disagreement log was contradicted; no new log row was needed.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 0 errors, upgrades stand.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (14 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-cs-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `cs.md:114` | [V Internetová jazyková příručka, prirucka.ujc.cas.cz, read … | hold | prirucka.ujc.cas.cz: Ústav pro jazyk český AV ČR; chapter 'Výslovnost' |
+| 1 | `cs.md:133` | [V Čeština pro cizince, cestina-pro-cizince.cz/trvaly-pobyt/… | hold | cestina-pro-cizince.cz/trvaly-pobyt/en: A2 exam for permanent residence; links Government Regulation 31/2016 |
+| 5 | `cs.md:582` | [V Routledge product page, routledge.com/9780415576628, read… | hold | Routledge page: 5,000 most frequently used words |
+| 7 | `cs.md:630` | [V Azure Speech language support, learn.microsoft.com/en-us/… | hold | Azure language-support page: pronunciation-assessment table lists 33 locales, cs-CZ not among them ('English to 32 more languages') |
+| 12 | `frequency/cs.md:52` | [V Routledge product page, routledge.com/9780415576628, read… | hold | Routledge page: based on a 100 million word corpus |

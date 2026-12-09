@@ -39,6 +39,7 @@ student=10000000-0000-4000-8000-000000000001
 grant_a=10000000-0000-4000-8000-0000000000a7
 grant_b=10000000-0000-4000-8000-0000000000b7
 assignment=10000000-0000-4000-8000-0000000000aa
+group=10000000-0000-4000-8000-0000000000ab
 operation=10000000-0000-4000-8000-000000000002
 evidence=10000000-0000-4000-8000-000000000003
 item=micro:synthetic-agreement
@@ -53,8 +54,9 @@ insert into auth.users (id) values ('$student');
 insert into school.class_memberships (id, class_id, actor_id, role, age_band, valid_from) values
   ('$grant_a', '$A', '$student', 'student', '18_plus', now() - interval '1 day'),
   ('$grant_b', '$B', '$student', 'student', '18_plus', now() - interval '1 day');
+insert into public.classroom_assignment_group_members values ('$A', '$group', '$grant_a');
 insert into public.classroom_assignments values
-  ('$assignment', '$A', 'class', null, 'item', '$item',
+  ('$assignment', '$A', 'group', '$group', 'item', '$item',
    now() - interval '12 hours', now() + interval '12 hours', now() + interval '12 hours',
    'all_at_once', false, null);
 SQL
@@ -66,7 +68,7 @@ begin;
 select public.persist_classroom_activity(
   '$1', '$student', '$2', '18_plus', '$3', '$4', $5, 'fr', '$item', 'interpretive',
   true, true, $6, false, 90, now() - interval '1 minute',
-  (select policy_revision from public.classrooms where id = '$1')
+  ${9:-(select policy_revision from public.classrooms where id = '$1')}
 ) ->> '$7';
 select pg_sleep($8);
 commit;
@@ -104,7 +106,43 @@ retry="$(request "$A" "$grant_a" "$operation" "$evidence" "'$assignment'" 1 acti
 [[ "$(sql -c "select not has_table_privilege('authenticated','public.classroom_activity_ledger','SELECT') and
   not has_function_privilege('authenticated','public.persist_classroom_activity(uuid,uuid,uuid,text,uuid,uuid,uuid,text,text,text,boolean,boolean,numeric,boolean,integer,timestamptz,bigint)','EXECUTE')")" == t ]]
 
-sql -c "update school.class_memberships set revoked_at = now() where id = '$grant_a';"
+old_revision="$(sql -c "select policy_revision from public.classrooms where id = '$A'")"
+sql -c "update public.classrooms set news_enabled = true where id = '$A';"
+[[ "$(request "$A" "$grant_a" "$operation" "$evidence" "'$assignment'" 1 status 0 "$old_revision")" == denied ]]
+[[ "$(request "$A" "$grant_a" "$operation" "$evidence" "'$assignment'" 1 status 0)" == duplicate ]]
+
+sql -c "delete from public.classroom_assignment_group_members where class_id = '$A' and group_id = '$group';"
+[[ "$(request "$A" "$grant_a" "$operation" "$evidence" "'$assignment'" 1 status 0)" == denied ]]
+sql -c "insert into public.classroom_assignment_group_members values ('$A', '$group', '$grant_a');"
+
+if [[ "${CLASSROOM_ACTIVITY_HTTP:-0}" == 1 ]]; then
+  "${DENO_BIN:-deno}" run --check --allow-net=127.0.0.1 --allow-run=docker "$BACKEND/tools/classroom-check/run_activity_http.ts" "$NAME"
+fi
+
+# A replay that races a revocation must wait for the grant lock and then
+# recheck it. This request started while the former grant was still visible.
+sql > "$RESULTS/revoke" <<SQL &
+begin;
+update school.class_memberships set revoked_at = now() where id = '$grant_a' returning 'revoked';
+select pg_sleep(5);
+commit;
+SQL
+revoker=$!
+for _ in $(seq 1 100); do
+  if [[ -s "$RESULTS/revoke" ]]; then break; fi
+  sleep 0.05
+done
+[[ "$(head -n 1 "$RESULTS/revoke")" == revoked ]]
+request "$A" "$grant_a" "$operation" "$evidence" "'$assignment'" 1 status 0 > "$RESULTS/racing-replay" &
+replayer=$!
+for _ in $(seq 1 30); do
+  observed_lock="$(sql -c "select exists (select from pg_stat_activity where wait_event_type = 'Lock' and query like 'select public.persist_classroom_activity(%');")"
+  if [[ "$observed_lock" == t ]]; then break; fi
+  sleep 0.1
+done
+wait "$revoker"
+wait "$replayer"
+[[ "$observed_lock" == t && "$(head -n 1 "$RESULTS/racing-replay")" == denied ]]
 [[ "$(request "$A" "$grant_a" "$operation" "$evidence" "'$assignment'" 1 status 0)" == denied ]]
 replacement=10000000-0000-4000-8000-0000000000a8
 sql -c "insert into school.class_memberships (id, class_id, actor_id, role, age_band, valid_from)
@@ -114,4 +152,4 @@ sql -c "insert into school.class_memberships (id, class_id, actor_id, role, age_
 sql -c "update public.classrooms set lifecycle_state = 'archiving' where id = '$A';"
 [[ "$(request "$A" "$replacement" "$operation" "$evidence" "'$assignment'" 1 status 0)" == denied ]]
 [[ "$(sql -c "select class_id from school.roster_grants('$student',false,now())")" == "$B" ]]
-echo "pg-check: concurrent and restarted class activity, current grant, first grade, and origin isolation OK"
+echo "pg-check: concurrent and restarted class activity, group and policy revisions, concurrent revocation, first grade, and origin isolation OK"

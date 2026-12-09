@@ -54,8 +54,8 @@ The cases exercise class creation, a prerequisite-aware group assignment, French
 Fetch the S08 branch as above. Each check reads the pinned 0048 and 0050 migrations from Git and applies S10 0049 and 0051 in a disposable database.
 
 ```sh
-bash backend/tools/pg-check/run_classroom_activity_check.sh
+CLASSROOM_ACTIVITY_HTTP=1 bash backend/tools/pg-check/run_classroom_activity_check.sh
 bash backend/tools/pg-check/run_classroom_progress_check.sh
 ```
 
-The activity check covers roster-authorized group assignment writes, concurrent credit, a PostgreSQL restart and replay with the original first grade, and policy and grant denial. The progress check covers the shared persisted rollups and S08's authenticated staff read/export audit. The date-filtered service and S11's CSV job can use the ordered typed dataset in `_shared/classroom_progress.ts` with a verified session and committed audit.
+The activity check covers roster-authorized group assignment writes, concurrent credit, a PostgreSQL restart and replay with the original first grade, stale policy and group denial, and an overlapping grant revocation. Set `CLASSROOM_ACTIVITY_HTTP=1` to exercise the composed HTTP handler using a fixture login and synthetic item evidence with the real S08 grant and S10 ledger RPCs. The HTTP subcheck restarts the handler between submissions. The progress check covers the shared persisted rollups and S08's authenticated staff read/export audit. The date-filtered service and S11's CSV job can use the ordered typed dataset in `_shared/classroom_progress.ts` with a verified session and committed audit.

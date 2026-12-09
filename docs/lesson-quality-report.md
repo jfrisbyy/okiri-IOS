@@ -139,4 +139,27 @@ Each repair only moves a string the model wrote or drops something the rules wou
 
 ## 7. Content → concept and level tagging
 
-See `docs/lesson-quality-report-tagging.md` (the tagging audit). Its summary is merged here when it lands.
+The full audit, with production numbers, is in `docs/lesson-quality-report-tagging.md`. It was done by a subagent with read-only SQL.
+
+- **No video, news item or Discover item carries a concept tag**, by design in v1 (`docs/feed-engine-build-plan.md`). Content reaches a concept only when a learner saves a word from it: the device's `ConceptTagger` / `HeuristicTagger` tags the saved word.
+  - Its 48 trigger ids and 14 part-of-speech ids all exist in the 234-id French taxonomy.
+  - The tagger is French-only.
+  - There are no production rows to measure yet, because `gap_items` and `lesson_library` are empty.
+  - The lesson side now refuses unmapped ids (`unknown_concept`), so a wrong id can no longer reach generation.
+- **Levels are heuristic and unmeasured.**
+  - **Videos:** of 188 ready French videos, 151 have a band, all from the long-word proxy, because no video has a lexicon profile while `lexiconVersion` is null (session 4 has since set it to 1 on the trunk). **37 (20%) have no band**, and both the SQL pool filter and the device score let unrated videos beat rated ones one band away.
+  - **News and Discover level versions:** 139 exist (A1 60, A2 79, none at B1 or above), none lexicon-profiled.
+    - 47% of the A1 versions break the A1 sentence-length limit, which is only a soft check.
+    - A1 and A2 versions cannot be told apart on long-word share.
+    - One A1 version keeps an English word in the French text.
+- **Fixed** (`_shared/difficulty.ts`, `difficulty.version` 1 → 2, 3 new tests):
+  - Elided clitics no longer make a common word count as "long".
+  - Silence between caption lines no longer reads as slow speech; for example, a cooking video rated A1 at 0.43 words/s.
+  - Existing rows keep their band until they are re-enriched.
+- **Left for other owners:**
+  - The unrated-video handling (backend pool and feed score). It was not changed because it would move the feed simulation results, so it goes to session 5 (engine).
+  - A hard level check for A1/A2 level versions (sentence length, lexicon coverage, off-language words).
+  - Re-calibrating the band cut points once lexicon profiles exist.
+  - Captions that are on-screen text rather than speech.
+  - A concept tagger for languages other than French.
+  - From the lesson evaluation: a comprehension check should not be generated when its source's band profile sits well above the need's level (finding 4 above).

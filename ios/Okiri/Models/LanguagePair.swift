@@ -90,6 +90,10 @@ nonisolated struct LanguagePair: Codable, Hashable, Sendable {
         self.targetCode = targetCode
     }
 
+    init(native: AppLanguage, target: AppLanguage) {
+        self.init(native: native, targetCode: target.code)
+    }
+
     private enum CodingKeys: String, CodingKey { case native, target }
 
     init(from decoder: Decoder) throws {

@@ -14,6 +14,11 @@ reviewer_c: workflow reviewerC:ht 2026-12-09 (AI, post-migration check: linguist
 findings_c: 14
 applied_c: 13
 owner_c: 1
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 14
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 12
+evidence_claims_corrected: 7
 ```
 
 # Haitian Creole (ht, Kreyòl ayisyen): reviews and disagreement log
@@ -192,6 +197,7 @@ change. Every owner row is also a judgement call in the map (`docs/curriculum/ht
 | O10 | Spoken inventories (interim notes §5 item 10) | Not raised | Not raised | Particles, fillers and idioms need inventories from corrected captions; none invented | No captions counted yet (map judgement call 23) | owner |
 | O11 | Feed-path evidence and items before the clip pool (former open items 4 and 5) | Not raised | B3, B7 | See L6 and L10 | Same owner decisions (map judgement calls 14 and 16) | owner |
 | O12 | Frequency primary (migration) | Not raised | B1 (ODC-By obligations of a bundled FineWeb-2 table) | Changed at the migration: VOA Kreyòl (public domain) is the primary, CMU a companion, FineWeb-2 a server-side cross-check | STANDARD §2.4 does not list ODC-By 1.0 among allowed primary licences; the VOA licence was read 2026-12-09; the owner may add ODC-By and restore the interim choice (map judgement call 24) | owner |
+| E1 | AKA orthography resolutions (evidence pass) | Not raised | Not raised | The map's "2017 spelling proposals, which most writers have not adopted" is replaced by the AKA First Resolution (June 2017, re-endorsing the 1979–80 system) and Second Resolution (Sept 2023, priority); `standard-orthography-in-writing` keeps its id and level | The AKA Second Resolution PDF (akademikreyol.net) states both resolutions; adoption by writers is in no source read and stays an owner question under O8 | resolved |
 
 ## Post-review changes (migration)
 
@@ -307,3 +313,44 @@ none is removed; that request is now done. One new owner item: C9 (map judgement
 17 owner rows, no blocker, no pending concept. After reviewer C's post-migration check: still no open row;
 18 owner items (the 17 log rows plus C9). The map validates with 197 concepts; the
 notes have 197 entries, one per id, in map order.
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (AI; fetched sources read, nothing upgraded without a passage). Counts above: 14 sources fetched (the Leipzig tarball counts as fetched, its licence page as the one unreachable), 12 `[I]` tags upgraded to `[V]`, 7 claims corrected, 1 `[V]` downgraded to `[I]`, and 43 existing `[V]` tags rewritten into the full form `[V <source>, <URL or host>, read 2026-12-09]` (no change of content).
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | APiCS Online, Haitian Creole (contribution 49) | https://apics-online.info/contributions/49 | fetched 2026-12-09 (WebFetch); contributor Fattier, CC BY 4.0, segment charts, no feature values on the page | 3 | 0 | 0 |
+| 2 | APiCS CLDF (values, codes, parameters, languages) | https://github.com/cldf-datasets/apics (raw cldf/values.csv, codes.csv) | fetched 2026-12-09 (curl); row 49-122-2 = code 122-2 "Present in a limited way"; feature 122 text | 2 | 0 (existing [V] retagged) | 0 |
+| 3 | Wikipedia, Haitian Creole (rendered page and raw wikitext) | https://en.wikipedia.org/wiki/Haitian_Creole | fetched 2026-12-09; 32-symbol table, grave-accent rule, *oun*, *ui*, Articles (five determiner shapes, *yo*, Capois possessive), tense-marker table, 1979 standardisation | about 36 | 7 (plus 38 retagged to the full format) | 1 (*a* "plain" future) |
+| 4 | Wikipedia, Akademi Kreyòl Ayisyen | https://en.wikipedia.org/wiki/Akademi_Krey%C3%B2l_Ayisyen | fetched 2026-12-09; formation 4 December 2014; 2017 criticism of the first resolution; no statement on adoption | 3 | 0 | 1 (adoption claim, with row 5) |
+| 5 | AKA Dezyèm Rezolisyon sou Òtograf (September 2023), linked from akademikreyol.net | https://assets.zyrosite.com/A0xVkRMJGJsZ9qOx/dezyem-rezolisyon-a2tograf_ofisyel-aka-YNqrZp6qpbTlBo2e.pdf (page: https://akademikreyol.net/) | fetched 2026-12-09 (curl, 20-page PDF, read in full); First Resolution June 2017; Second Resolution adopted January 2023; Law of 7 April 2014; Law of 18 September 1979; circular of 31 January 1980; 24 letters, 32 graphemes; /ɥ/ written *u*; oral and nasal vowel tables; letter names | 8 | 4 | 4 |
+| 6 | VOA Copyright Statement | https://www.voanews.com/p/5338.html | fetched 2026-12-09; public domain for material produced exclusively by VOA; credit line; AFP/AP/Reuters excluded; `licence_checked` stands | 2 | 0 (retagged) | 0 |
+| 7 | VOA Kreyòl front page | https://www.voanouvel.com/ | fetched 2026-12-09; article id pattern /a/<id>.html confirmed; the 2026-12-09 timestamps equal the fetch time | 2 | 0 | 1 downgraded to [I] |
+| 8 | CMU Haitian Creole data (COPYING, landing page, two text files) | http://www.speech.cs.cmu.edu/haitian/COPYING | fetched 2026-12-09 (curl; WebFetch gave 503); conditions 1, 2, 3, 5 as cited; 13,517 and 1,619 lines; IPN 1979 orthography stated on the landing page | 3 | 0 (retagged) | 0 |
+| 9 | UD Haitian Creole Autogramm README | https://raw.githubusercontent.com/UniversalDependencies/UD_Haitian_Creole-Autogramm/master/README.md | fetched 2026-12-09; CC BY-SA 4.0; 144 sentences; Cap Haïtien dialect; manual lemmas | 3 | 0 (retagged) | 0 |
+| 10 | UD Haitian Creole Adolphe README | https://raw.githubusercontent.com/UniversalDependencies/UD_Haitian_Creole-Adolphe/master/README.md | fetched 2026-12-09; CC BY-SA 4.0; 3,314 sentences; one Bible-related source | 3 | 0 (retagged) | 0 |
+| 11 | FineWeb-2 dataset card | https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/main/README.md | fetched 2026-12-09; `license: odc-by`, ODC-By v1.0 plus Common Crawl terms; `hat_Latn` config exists | 2 | 0 (retagged) | 0 |
+| 12 | ODC-By 1.0 licence text | https://opendatacommons.org/licenses/by/1-0/ | fetched 2026-12-09; §4.3 Produced Work notice wording as quoted in the frequency file | 1 | 0 | 0 |
+| 13 | Common Crawl Terms of Use | https://commoncrawl.org/terms-of-use | fetched 2026-12-09; "CC strongly recommends … legal counsel" and the respect-copyright sentence as quoted | 1 | 0 (retagged) | 0 |
+| 14 | Leipzig Wortschatz `hat_community_2017` (tarball) | https://downloads.wortschatz-leipzig.de/corpora/hat_community_2017.tar.gz | fetched 2026-12-09 (curl, 3.4 MB; 23,384 sentences); contains no licence file; licence still not verified | 1 | 0 | 0 |
+| 15 | Leipzig licence page and corpus API | https://wortschatz-leipzig.de/en/download/hat ; https://api.wortschatz-leipzig.de/ws/corpora/availableCorpora | unreachable: the download page returns a 4 KB script shell and the API list has no `hat` corpus; licence `CC BY 4.0` stays "not verified" | 0 | 0 | 0 |
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology/ht.md | Sound and spelling (AKA) | AKA put forward "spelling proposals" in 2017, "tracked, not adopted" [V, secondary in the map] | AKA First Resolution June 2017 re-endorsed the 1979–80 system; Second Resolution (adopted Jan 2023, dated Sept 2023) refines it and has priority; adoption by writers [I] | AKA Second Resolution, Introduction |
+| 2 | phonology/ht.md | Inventory (*ui*) | /ɥi/ "maybe only" in the word for "eight"; spelled *ui* | AKA 2023 lists /ɥ/ in *uit*, *kuit*, *pwodui*, *sue* (some with /w/ variants) and writes it *u* (named "ui"); the 1979 list (Wikipedia) has *ui* | AKA Second Resolution §1.7–1.8; Wikipedia |
+| 3 | notes/ht.md | `future-a`-type entries (two lines) | Wikipedia gives *a* as "the plain future" | Wikipedia table: *a* is "future" ("some limitations on use"); "plain" is not in the source, kept only as [I] | Wikipedia, Verbs, tense-marker table |
+| 4 | notes/ht.md + ht.md + phonology/ht.md | `standard-orthography-in-writing`, Sources | AKA "2017 spelling proposals" [V, secondary] | AKA First Resolution (June 2017, re-endorsing the 1979–80 system) and Second Resolution (Sept 2023, priority); text of the concept id unchanged | AKA Second Resolution, Introduction |
+| 5 | notes/ht.md | `official-1979-spelling` Form | *ui* ([ɥi], perhaps only in "eight") | AKA 2023: /ɥ/ written *u*, examples *uit*, *kuit*, *pwodui*, *sue*; Wikipedia's "maybe only" kept for the 1979 list | AKA Second Resolution §1.7 |
+| 6 | ht.md | Orthography policy | AKA "put forward spelling adjustments in 2017 [V, secondary], which most writers have not adopted [V, secondary]" | AKA published the First Resolution in June 2017 (re-endorsing the 1979–80 system) and a Second Resolution in 2023; "most writers have not adopted" is in no fetched source, so it is [I] | AKA Second Resolution, Introduction; Wikipedia AKA (no adoption statement) |
+| 7 | frequency/ht.md | Sources table, VOA Kreyòl | front page dated 2026-12-09 [V] | [I]: the 2026-12-09 timestamps on www.voanouvel.com are the render time of the fetch, not article dates | https://www.voanouvel.com/ (fetched 2026-12-09) |
+
+### Not resolved by the sources
+
+- APiCS contribution 49 lists a front rounded vowel *y* and nasal *ĩ*, *ũ* in its segment chart; the legend that says whether they are major or marginal did not come through in the fetched text. `no-front-rounded-vowels` concerns the spelling and is left as written; the (verify) on "other marginal high nasal vowels" stays.
+- The APiCS page shows no values for the TMA, copula, plural, possession, reduplication or reflexive features; every `APiCS 49 [I]` source cell in the map and notes stays `[I]`.
+- Reference grammars (V15, L98, VD07, S&J10, DeGraff, FSI) were not reachable at one obvious URL; their `[I]` tags stand. The Leipzig licence stays unverified.
+- Wikipedia's 32-symbol list has the digraph *ui*; the AKA 2023 list has 24 letters and 32 graphemes with *u* in its place. Okiri keeps the 1979 list for production (judgement call 7); the difference is now recorded in `phonology/ht.md`.

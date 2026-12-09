@@ -12,6 +12,11 @@ rejected: 0
 owner_findings: 0
 owner_rows: 13
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 15
+evidence_sources_unreachable: 1
+evidence_tags_upgraded: 11
+evidence_claims_corrected: 2
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/ar.md`
@@ -114,6 +119,7 @@ The interim log's "open" items were each turned into an owner row in the migrati
 | D13 | Sun letters, map against notes (A4) | The map's list was incomplete | (not raised) | 14 letters plus Cairo ج everywhere | Correct [I] | resolved |
 | D14 | `msa-reading-aloud-pausal` and wasla (A1, A8) | A line on wasla in the pausal concept | (not raised) | Added; no new prerequisite needed | `script-reading-fluency` already requires the wasla concept | resolved |
 | D15 | Frequency claims and placements (A3 and generally) | "kaan + ha- is the most frequent result frame" [I] | (not raised) | Applied as [I] | No reference or corpus was opened (OW6) | resolved |
+| D16 | Inventory table against its source (evidence pass) | (not raised) | (not raised) | ع moved from the voiced fricative row to the approximant row as [ʕ̞]; JIPA citation corrected to Thelwall and Sa'adeddin 1990, pp. 37–39, with its DOI | The file said "letters as in the source table"; the Wikipedia table lists ʕ̞ as an approximant, and the Cambridge page gives 37–39 | resolved |
 | OW1 | README index drift (B9) | (not raised) | `docs/curriculum/README.md` row for ar is stale (211) | Not changed (outside this pass) | Its owner updates ar to 238 (A1 78, A2 52, B1 40, B2 30, C1 22, C2 16; 198 counted for level-up) | owner |
 | OW2 | Frequency plan and its legal checks (B5, D6) | (not raised) | Speech first; fallbacks | Per-track plan in `frequency/ar.md` | Owner confirms the plan; a lawyer confirms counts from Common Crawl text and server-side GPL-2.0 calima use; a person reads Leipzig's usage page; the `arz_Arab` dialect-ID threshold is set from a hand-checked sample; MASC chain of title for counts | owner |
 | OW3 | Removed prerequisites (D7) | One removal | Two removals | Three removed | Owner confirms removal is acceptable | owner |
@@ -214,3 +220,50 @@ for this check, is now `resolved` (map judgement call 24 marked resolved). The g
 (reviewers A and B) are unchanged; `owner_rows: 13` counts the OW rows of the log, one of which
 (OW12) is now resolved; `open: 0`. No id was renamed or deleted; no Arabic sentence was added
 (only single forms and labels).
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 2026-12-09 (one reviewer, AI only, fetched with WebFetch). No Arabic text was
+added; no concept id, gate key (other than the evidence keys above) or count was changed.
+`licence_checked` in `frequency/ar.md` was already `2026-12-09 [V]` from the migration read and
+the licence texts were re-read in this pass, so it is unchanged. A source whose page I read
+only in part is marked.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Wikipedia, Standard Arabic phonology | https://en.wikipedia.org/wiki/Standard_Arabic_phonology | fetched 2026-12-09 (first 100,000 of 125,740 characters; the rest is navigation) | consonant table, vowels, aspiration, ج and ظ in Egypt, a-retraction, emphasis spread, stress, "final heavy syllable of a root is stressed" | 0 (already [V, secondary]) | 1 (ع row) |
+| 2 | Wikipedia, Egyptian Arabic phonology | https://en.wikipedia.org/wiki/Egyptian_Arabic_phonology | fetched (first 100,000 of 113,794 characters); earlier 429 gone | reflexes of q, ج, θ, ð, ðˤ; eː oː origin; marginal p v ʒ, emphatic r l m b; long vowels and stress | 4 (Cairene correspondences ×2, marginal consonants, eː oː row) + 1 (length bullet) | 0 |
+| 3 | JIPA Arabic illustration, Cambridge page | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/arabic/D54098F7BBE7821861A80617B872FA24 | fetched (metadata only; article text behind access) | authors, volume, issue, pages, DOI | 0 | 1 (pages 37–39, co-author named) |
+| 4 | PHOIBLE inventory 2157 (Thelwall and Sa'adeddin 1990) | https://phoible.org/inventories/view/2157 | fetched | that it is the JIPA-based inventory; its list is a pooled superset, so not used to check phonemes | 0 | 0 |
+| 5 | Unicode Arabic chart U+0600–06FF (Unicode 18.0.0) | https://www.unicode.org/charts/PDF/U0600.pdf | fetched (PDF saved and read locally; WebFetch's text summary failed, so read with pdftotext) | Arabic-Indic digits 0660–0669, tatweel, superscript alef, harakat, hamza letters | 3 (digits source tags in map, notes, phonology) | 0 |
+| 6 | UAX #9 Bidirectional Algorithm v18.0.0 rev 52 | https://www.unicode.org/reports/tr9/ | fetched (first 100,000 of 134,798 characters) | Arabic-Indic digits are class AN; numbers keep left-to-right order inside right-to-left text | 3 (UAX 9 source tags in map, notes, phonology) | 0 |
+| 7 | CC BY 4.0 legal code | https://creativecommons.org/licenses/by/4.0/legalcode.en | fetched | §2(a)(1), §3(a)(1)(A)(B), §4, no NC or ND term | 0 (already [V]) | 0 |
+| 8 | MASC dataset card | https://huggingface.co/datasets/pain/MASC | fetched | licence cc-by-4.0, 1,000 h, 700+ channels, multi-dialect. The rendered page shows no gating prompt and a leftover template title | 0 (already [V]) | 0 |
+| 9 | MASC raw README | https://huggingface.co/datasets/pain/MASC/raw/main/README.md | fetched | licence field, `extra_gated_prompt` wording | 0 | 0 |
+| 10 | MASC API record | https://huggingface.co/api/datasets/pain/MASC | fetched | sha 99bfbcb3…, lastModified 2023-06-12, gated false, licence tag | 0 (version pin already [V]) | 0 |
+| 11 | ODC-By 1.0 | https://opendatacommons.org/licenses/by/1-0/ | fetched | commercial use (§3.1), no share-alike, §4.2, §4.3 | 0 (already [V]) | 0 |
+| 12 | FineWeb-2 API record | https://huggingface.co/api/datasets/HuggingFaceFW/fineweb-2 | fetched (first 100,000 of 848,600 characters) | licence odc-by, lastModified 2025-10-27, gated false | 0 (already [V]) | 0 |
+| 13 | Common Crawl Terms of Use | https://commoncrawl.org/terms-of-use | fetched | no open licence named for the dataset; crawled content under owners' terms; indemnification mentions AI use | 0 | 0 |
+| 14 | Leipzig API description | https://api.wortschatz-leipzig.de/ws/v3/api-docs | fetched | licence field "CC BY 4.0"; the usage page is only linked and still unread | 0 (already [V, interim read]) | 0 |
+| 15 | Lisaan Masry | https://www.lisaanmasry.org | fetched | page is "Egyptian Arabic Dictionary", no licence, no spelling or level policy | 0 (existence only, unchanged) | 0 |
+| 16 | JIPA page guessed before the search (invented hash) | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/abs/arabic/B0F5FC0C26E1E0D0C5B5F5D5F7A3F2B1 | unreachable: HTTP 500 (a wrong guessed URL; #3 is the working page for the same article) | none | 0 | 0 |
+
+Not fetched and left [I]: Watson 2002, Woidich 2006, Ryding 2005, Hinds and Badawi 1986,
+Abdel-Massih et al., Badawi 1973, Ferguson 1959, ACTFL guidelines (no URL cited, books or paywalled),
+the Unicode shaping chapter, the Leipzig usage page. No ArabicLex, Buckwalter or wordfreq page
+is the frequency plan's primary source (MASC is), so no licence page of those was needed; wordfreq
+and FrequencyWords stay as the file's earlier [V, interim read]. No CEFR-style Arabic inventory is
+cited by the files (map line "No CEFR reference description for Arabic was found [I]" stays).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | `phonology/ar.md` | Inventory, MSA consonants table | ع listed as a voiced pharyngeal fricative [ʕ] | ع listed as the approximant [ʕ̞] (source table row "Approximant") | Wikipedia, Standard Arabic phonology (#1) |
+| 2 | `phonology/ar.md` | gate `inventory_source`, Sources | Thelwall 1990, JIPA 20(2): 37–41 | Thelwall and Sa'adeddin 1990, JIPA 20(2): 37–39, doi 10.1017/S0025100300004266 | Cambridge page (#3), PHOIBLE (#4) |
+
+No existing [V] tag was downgraded: every [V] that cites a source fetched here (Wikipedia
+SAP stress sentence, CC BY 4.0 clauses, ODC-By §4.2 and §4.3, MASC card, API records, FineWeb-2
+licence) was found in the page text. One caution recorded, not a downgrade: the MASC card page
+as rendered shows no gating prompt, but the raw README front matter does, which is what the
+frequency file cites.

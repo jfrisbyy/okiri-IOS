@@ -1,7 +1,7 @@
 ```gate
 language: sw
 variety: standard Swahili (Kiswahili sanifu, Tanzanian-based, TUKI and BAKITA norms); Kenyan usage accepted in grading and labelled
-inventory_source: Contini-Morava 1997, "Swahili Phonology", in Kaye (ed.), Phonologies of Asia and Africa 2, 841–860, and Mohamed 2001 p. 4 [I, not read], as reproduced in the English Wikipedia article "Swahili", Phonology section, read 2026-12-09 [V, secondary]; map §4 [V-doc docs/curriculum/sw.md]
+inventory_source: Contini-Morava 1997, "Swahili Phonology", in Kaye (ed.), Phonologies of Asia and Africa 2, 841–860, and Mohamed 2001 p. 4 [I, not read], as reproduced in the English Wikipedia article "Swahili", Phonology section, read 2026-12-09 [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09]; map §4 [V-doc docs/curriculum/sw.md]
 pronunciation_concepts: 18
 ```
 
@@ -16,20 +16,20 @@ phonetician or native speaker checked it.
 **Evidence.** All claims are [I] unless tagged. One thing was checked in the migration: the
 inventory tables below were compared with the English Wikipedia article "Swahili", section
 Phonology (https://en.wikipedia.org/w/index.php?title=Swahili&action=raw, read 9 December 2026)
-[V, secondary]. That article cites Contini-Morava 1997 and Mohamed 2001 p. 4 for its consonant
+[V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09]. That article cites Contini-Morava 1997 and Mohamed 2001 p. 4 for its consonant
 table and Lodhi 2003 for aspiration; none of those three was opened [I]. No JIPA "Illustration of
 the IPA" for Swahili was consulted.
 
 ## Inventory
 
-**Vowels** (source: the Wikipedia Phonology section above [V, secondary], agreeing with map §4
+**Vowels** (source: the Wikipedia Phonology section above [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09], agreeing with map §4
 [V-doc]). Five vowels, no length contrast (a double vowel is two syllables), no reduction in
 unstressed position (`five-vowels`, `vowel-sequences-and-glides`). The secondary source writes
 them /ɑ ɛ i ɔ u/; this file uses the broad /a e i o u/ of the map. The "no reduction" claim
 follows Contini-Morava 1997 as the secondary source reports it; the same article also reports
 Polomé 1967 describing laxer unstressed allophones and a possible [ə] for word-final a, and
 calls doubled vowels long vowels (not phonemic) from a lost l; the teaching target here stays
-full vowels and a double vowel counted as two syllables for stress [V, secondary; Polomé not read].
+full vowels and a double vowel counted as two syllables for stress [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09; Polomé not read].
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -38,7 +38,7 @@ full vowels and a double vowel counted as two syllables for stress [V, secondary
 | Open | | a [ɑ] | |
 
 **Consonants** (source: the Wikipedia Phonology section above, which cites Contini-Morava 1997
-and Mohamed 2001 p. 4 [V, secondary]; spelling in angle brackets where it differs from IPA;
+and Mohamed 2001 p. 4 [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09]; spelling in angle brackets where it differs from IPA;
 parentheses mark the Arabic-loan fricatives and the non-contrastive aspirates).
 
 | | Labial | Dental | Alveolar | Palatal (post-alveolar) | Velar | Glottal |
@@ -57,11 +57,11 @@ parentheses mark the Arabic-loan fricatives and the non-contrastive aspirates).
 Notes on the table:
 - The secondary source marks the prenasalised stops with a devoicing diacritic; not adopted here
   (it is not in the map and was not checked against a primary source) [I].
-- Implosive realisation of b, d, j, g: listed by the secondary source as variants [V, secondary];
+- Implosive realisation of b, d, j, g: listed by the secondary source as variants [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09];
   the map (§4, §6 item 6) keeps it out of graded content; the card accepts both.
 - Aspiration: the secondary source says some dialects may have aspirated phonemes, unmarked in
   the spelling, voiceless /pʰ tʰ tʃʰ kʰ/ and also breathy voiced /bʱ dʱ dʒʱ ɡʱ/ (citing Lodhi 2003)
-  [V, secondary; the breathy voiced set is not in the table above]; not taught, not contrastive in the standard
+  [V English Wikipedia "Swahili", en.wikipedia.org/wiki/Swahili, read 2026-12-09; the breathy voiced set is not in the table above]; not taught, not contrastive in the standard
   as taught here [I].
 - Syllabic nasals: m (and n) as a syllable before a consonant in the class 1, 3 and 18 prefixes
   and the class 9/10 nasal before a monosyllabic stem (the mtu, mbwa and nchi types), stressed in
@@ -75,8 +75,7 @@ attitude.
 
 - Near-phonemic Latin spelling with no diacritics; stress is not written [I].
 - Digraphs: ch, sh, ny, ng', dh, th, gh, kh; q and x are not used in native words, c only in ch
-  (`alphabet-and-spelling-aloud`) [I; the absence of q and x also stated by the secondary
-  source above, V].
+  (`alphabet-and-spelling-aloud`) [I].
 - ng' (the velar nasal) versus ng (the prenasalised stop): the apostrophe is meaningful. In one
   FineWeb-2 shard it arrived as U+0027 (2,190 tokens), U+2019 (2,442) and U+02BC (1); the
   grader must normalise all three [V computed, old notes §4.4, now `frequency/sw.md` Checks].

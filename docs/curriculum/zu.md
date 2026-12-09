@@ -787,6 +787,7 @@ row of `docs/curriculum/reviews/zu.md`):**
 ## Sources
 
 **Checked today (8 December 2026):**
+- Wikipedia, "Zulu language" (phonology, orthography, varieties; secondary source), https://en.wikipedia.org/wiki/Zulu_language, read 2026-12-09 in the evidence pass (raw wikitext) (evidence pass; see `reviews/zu.md`)
 - **FLEURS `zu_za`** transcripts (train, dev and test TSVs, text only; 4,066 rows, 1,970 unique
   sentence ids, about 20.3 h of audio by the sample counts) [M]:
   https://huggingface.co/datasets/google/fleurs/tree/main/data/zu_za

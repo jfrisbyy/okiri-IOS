@@ -1731,6 +1731,7 @@ writing].
 
 Opened on 9 December 2026 by the author [V] (the licence pages again in the migration, see `frequency/zu.md`):
 - SADiLaR search API: https://repo.sadilar.org/server/api/discover/search/objects?query=NCHLT%20isiZulu
+- Wikipedia, "Zulu language" (phonology, orthography, varieties; secondary source), https://en.wikipedia.org/wiki/Zulu_language, read 2026-12-09 in the evidence pass (raw wikitext)
 - NCHLT isiZulu Text Corpora: https://hdl.handle.net/20.500.12185/321 (record page
   https://repo.sadilar.org/handle/20.500.12185/321; file via
   https://repo.sadilar.org/server/api/core/bitstreams/ef1ff6be-caad-4280-aa51-9bf30bccda91/content)

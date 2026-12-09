@@ -11,6 +11,11 @@ applied: 28
 rejected: 0
 owner: 1
 open: 0
+evidence_pass: 2026-12-09
+evidence_sources_fetched: 17
+evidence_sources_unreachable: 3
+evidence_tags_upgraded: 10
+evidence_claims_corrected: 5
 ```
 
 **Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/hr.md` (the map)
@@ -134,6 +139,7 @@ records a rejection. Status is `resolved` or `owner`; none is open.
 | O7 | Counts elsewhere | No position | No position | `docs/curriculum/README.md` and `docs/languages/hr.md` still say 211 concepts (now 232) | Files outside this task; map judgement call 16 | owner |
 | O8 | TTS pitch accent | No position | No position | No native listener; AI listening checks plus vendor comparison stand in | Accepted risk pending the owner; map judgement call 17 | owner |
 | O9 | `adverbs-from-adjectives` (migration) | Not reviewed | Not reviewed | Added in the migration for the `g-adverbs` domain (STANDARD §3.3); checked by the post-migration reviewer C (row C1 below): forms, prerequisites and A2 placement hold, no change | Reviewer C did the check this row asked for; the forms stay [I] (HG not opened); map judgement call 18 marked resolved | resolved |
+| E1 | Stress "never final" and the proclitic shift (evidence pass) | Distribution taken from memory [I] | No position | Changed to "generally" and "rarely final" in the map, notes and phonology; the proclitic shift is kept as a recognition-only item and flagged as almost absent from Croatian idioms in the cited source | Wikipedia Serbo-Croatian phonology (tabulating Landau et al. 1999), read 2026-12-09: "rarely on the last syllable", falling tone "generally" on monosyllables and first syllables, proclitic shift "almost absent from Croatian Neo-Shtokavian idioms"; no concept id or level changed | resolved |
 
 ## Resolution table (interim, kept)
 
@@ -298,3 +304,52 @@ All remain [I] (AI reader from memory).
 **Counts.** 11 rows: 8 changes applied, 3 checks with no change; 0 rejected, 0 owner, 0 open. No id
 renamed, deleted or re-levelled; no example sentence added. Changed blocks carry "corrected in the
 post-migration check" in their tag. The gate block counts cover reviewers A and B and are unchanged.
+
+## Evidence pass (sources fetched)
+
+Evidence pass of 9 December 2026 (STANDARD §2.6). Tags were upgraded only where the passage was read; a
+fetched page that did not state a claim left the tag at `[I]`. The Croatian Handbook illustration
+(Landau et al. 1999) has no open copy, so its inventory is still checked through the Wikipedia page
+that tabulates it.
+
+| # | source | URL | result | claims checked | upgraded | corrected |
+|---|---|---|---|---|---|---|
+| 1 | Serbo-Croatian phonology (tabulates Landau, Lončarić, Horga & Škarić 1999) | https://en.wikipedia.org/wiki/Serbo-Croatian_phonology | fetched 2026-12-09 (three reads) | vowels and length, 25 consonants and IPA rows, allophones, *ije* dispute, pitch accent, syllabic *r*, *v* as sonorant, proclitic shift, Zagreb | 4 | 4 |
+| 2 | JIPA "Croatian" illustration, Landau et al. 1995, JIPA 25(2) 83–86 | https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/croatian/D65245886856A1E7DF49CB97A76C652E | unreachable: landing page only, full text behind access; no abstract | 0 | 0 | 0 |
+| 3 | Landau et al. 1999, *Handbook of the IPA*, pp. 66–69 | no open URL found (Cambridge University Press, ISBN 978-0-521-65236-0) | unreachable: print book, no open copy | 0 | 0 | 0 |
+| 4 | Hrvatski pravopis, home | https://pravopis.hr | fetched 2026-12-09 | publisher IHJJ, sections Pravila, Rječnik, Pojmovnik; no edition named on the page | 0 | 0 |
+| 5 | Hrvatski pravopis §2 Slova | https://pravopis.hr/slova/ | fetched 2026-12-09 | 27 single letters and 3 digraphs (*dž*, *lj*, *nj*) = 30; Latin script | 4 | 0 |
+| 6 | Hrvatski pravopis §3.2.1 Jednačenje po zvučnosti | https://pravopis.hr/pravilo/jednacenje-po-zvucnosti/6/ | fetched 2026-12-09 (two reads) | voicing assimilation and its listed unwritten cases; *sladak*/*slatka* not on the page | 1 | 0 |
+| 7 | Hrvatski pravopis §3.3 Ije/je/e | https://pravopis.hr/pravilo/ije-je-e/9/ | fetched 2026-12-09 | long syllable *ije*, short *je*; *re*, *lj*, *nj*, *dje-* patterns not on the page | 1 | 0 |
+| 8 | Hrvatski pravopis §3.1.4 *đ*, §3.1.2 *ć*, §3.1 index | https://pravopis.hr/pravilo/glas-dj/4/ ; https://pravopis.hr/pravilo/glas-c/2/ ; https://pravopis.hr/pravila/ | fetched 2026-12-09 | *dj*/*đ* typing rule and *č*/*ć* pronunciation: not stated on those pages | 0 | 0 |
+| 9 | Hrvatski pravopis §8.7 Zarez | https://pravopis.hr/pravilo/zarez/60/ | fetched 2026-12-09 | existing `[V]` comma claims confirmed | 0 | 0 |
+| 10 | FrequencyWords README | https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/README.md | fetched 2026-12-09 | "MIT License for code", "CC-by-sa-4.0 for content", 2018 lists from OpenSubtitles2018; existing `[V]` confirmed | 0 | 0 |
+| 11 | CC BY-SA 4.0 legal code | https://creativecommons.org/licenses/by-sa/4.0/legalcode.en | fetched 2026-12-09 | no NonCommercial or NoDerivatives term; ShareAlike §3(b); existing `[V]` confirmed | 0 | 0 |
+| 12 | Croaticum home | https://croaticum.ffzg.unizg.hr | fetched 2026-12-09 | only A1.HR and A2.HR online courses named; no level contents, no CEFR text; placements stay `[I]` | 0 | 0 |
+| 13 | Croaticum language tests | https://croaticum.ffzg.unizg.hr?page_id=1062 | fetched 2026-12-09 | tests follow CEFR levels, five sections; no per-level content; placements stay `[I]` | 0 | 0 |
+| 14 | ParlaSpeech-HR 2.0 | https://www.clarin.si/repository/xmlui/handle/11356/1914 | fetched 2026-12-09 | 3,061 h, 922,679 segments, CC BY-SA 4.0; existing `[V]` confirmed | 0 | 0 |
+| 15 | UD_Croatian-SET licence and treebank page | https://raw.githubusercontent.com/UniversalDependencies/UD_Croatian-SET/master/LICENSE.txt ; https://universaldependencies.org/treebanks/hr_set/index.html | fetched 2026-12-09 | CC BY-SA 4.0; existing `[V]` confirmed | 0 | 0 |
+| 16 | CLASSLA LICENSE | https://raw.githubusercontent.com/clarinsi/classla/master/LICENSE | fetched 2026-12-09 | Apache-2.0 for code confirmed; the model licence is not in this file, stays `[I]` | 0 | 0 |
+| 17 | wordfreq README | https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md | fetched 2026-12-09 | shared hr/bs/sr list, data CC BY-SA 4.0, "unlikely to be updated again"; existing `[V]` confirmed | 0 | 0 |
+| 18 | Croatian Wikipedia statistics; FrequencyWords `content/2018/hr` listing | https://hr.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics ; https://github.com/hermitdave/FrequencyWords/tree/master/content/2018/hr | fetched 2026-12-09 | article count is a live figure (237,195 today against the dated 237,154 of 8 December), no correction; `hr_50k.txt`, `hr_full.txt`, `hr_ignored.txt` present | 0 | 0 |
+| 19 | Zakon o hrvatskom jeziku, Narodne novine 14/2024 | https://narodne-novine.nn.hr/clanci/sluzbeni/2024_02_14_252.html | unreachable: HTTP 503 twice; existing `[V]` (read 8 December) left as is | 0 | 0 | 0 |
+
+Counts in the gate block: 17 fetched (rows 1, 4–18), 3 unreachable (rows 2, 3, 19). Tags upgraded: 10
+places, each counted once: the letter count (4: map row, notes block, two places in `phonology/hr.md`),
+the accent distribution (4: Prosody, `stress-placement` and `pitch-accent-recognition` in phonology, the
+notes `pitch-accent-recognition` line), voicing assimilation (1) and the *ije*/*je* spelling rule (1).
+
+### Corrections and downgrades
+
+| # | file | concept or section | before | after | source |
+|---|---|---|---|---|---|
+| 1 | phonology/hr.md | gate `inventory_source`, Inventory (three places) | Landau et al. 1999, pp. 66–68; allophones pp. 67–68 | pp. 66–69 | Wikipedia Serbo-Croatian phonology (References), read 2026-12-09 |
+| 2 | phonology/hr.md | Pitch accent | "most speakers in Croatia do not distinguish short rising from short falling" | "most speakers in Serbia and Croatia" | same page |
+| 3 | phonology/hr.md | Inventory, vowels | schwa "the glide around syllabic *r*" | schwa is allophonic; the glide around syllabic *r* is of indeterminate quality and not identified with any phoneme | same page |
+| 4 | hr.md (map rows `stress-placement`), notes/hr.md, phonology/hr.md | `stress-placement`, `pitch-accent-recognition`, Prosody | stress "never" on the last syllable; falling accents "only", rising "never on the last" `[I]` | "rarely" and "generally", tagged `[V]` | same page: "rarely on the last syllable", falling tone "generally" on monosyllables and first syllables |
+| 5 | phonology/hr.md | Prosody, `proclitic-stress-shift` | the shift follows from the accent distribution (stated as fact) | the shift is "almost absent from Croatian Neo-Shtokavian idioms" in the source; kept as recognition-only, never scored | same page |
+
+No existing `[V]` tag was downgraded. No concept id, level or gate-block count was changed. Not
+resolved: the Handbook itself (Landau et al. 1999) and the JIPA 1995 illustration were not read, so the
+phoneme tables stay `[V, secondary]`; the *Hrvatski B1* description and the Croaticum level contents
+stay unread, so level placements stay `[I]`; the CLASSLA model licence stays `[I]`.

@@ -336,3 +336,10 @@ content is written [I unless tagged].
   lateral letters highlighted with place icons; the penultimate syllable and syllabic m marked;
   tone as a high/low contour from reference audio (dictionary acute on the citation form, card
   only), labelled "not scored"; the native-language warnings of the concept notes.
+
+---
+
+## Sources
+
+- Wikipedia, "Zulu language" (phonology, orthography, varieties; secondary source), https://en.wikipedia.org/wiki/Zulu_language, read 2026-12-09 in the evidence pass (raw wikitext).
+- PHOIBLE 2.0, Zulu (SPA 147), https://phoible.org/inventories/view/147 (cited by the Wikipedia vowel paragraph; fetched 2026-12-09 but its segment table did not render, so nothing here rests on it).

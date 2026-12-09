@@ -17,6 +17,7 @@ evidence_sources_fetched: 17
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 9
 evidence_claims_corrected: 0
+q2_check: 5 sampled, 1 errors, re-checked in full
 ```
 
 **What was reviewed.** `docs/curriculum/am.md` (the map) and `docs/curriculum/notes/am.md` (the
@@ -396,3 +397,24 @@ The upgrade count is 9 tags (3 + 2 + 1 + 1 + 1 + 1 from rows 1, 2, 6, 8, 15, 16)
 |---|---|---|---|---|---|
 
 No claim was contradicted by a fetched source.
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 1 errors, re-checked in full.** Claims upgraded by the evidence pass were listed by diff of the four content files between `d0240afd` and the branch head (11 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-am-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 2 | `phonology/am.md:61` | [V PHOIBLE SPA 131, phoible.org/inventories/view/131, read 2… | hold | U1200.pdf: 1288 ETHIOPIC SYLLABLE XWA; PHOIBLE 131 lists hʷ |
+| 4 | `phonology/am.md:90` | [V, secondary; ጸ/ፀ as one tsʼ written in two series: Wikiped… | hold | Amharic raw syllabary: ጸ and ፀ rows both [sʼ] ~ [t͡sʼ] |
+| 6 | `phonology/am.md:450` | [V Wikipedia Amharic, en.wikipedia.org/wiki/Amharic, read 20… | hold | raw reference list: Hayward & Hayward 1999, Handbook, pp. 44–51 |
+| 7 | `phonology/am.md:451` | [V]… | hold | generic |
+| 10 | `frequency/am.md:117` | [V GPL-3.0 text, gnu.org/licenses/gpl-3.0.en.html, read 2026… | unverified | github.com/hltdi/HornMorpho page returns 403 through the session proxy; GPL-3.0 confirmed from the raw setup.py header and the GPL text (section 0 quote found), but 'version 5.3.6 listed on the repository page' could not be verified: retagged [I] |
+
+Full re-check of the remaining 6 upgrades (gate failed on the sample): 1 further error(s).
+
+| # | file:line | result | note |
+|---|---|---|---|
+| 9 | `frequency/am.md:117` | unverified | as [10] |
+
+Corrections applied (claims reworded to what the source states or the unsupported part retagged `[I]`):
+- frequency/am.md HornMorpho: GPL-3.0 [V setup.py header]; 'version 5.3.6 listed on the repository page' [I, page unreachable]

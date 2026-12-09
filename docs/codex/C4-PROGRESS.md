@@ -57,8 +57,8 @@ Use the public-domain-only text rule for material committed to the repository. S
 
 ## Next step
 
-Document the schema and open source editions for review.
+Check every unresolved source in C4-REPORT.md against its named edition; next high-yield tranches include Brazilian/Slavic texts and Cape Verdean riddles.
 
 ## Commit log
 
-The branch history records the progress commits.
+The branch history records every checkpoint. Run `git log --oneline -- docs/codex/C4-PROGRESS.md` to map each coverage increment to its SHA. First publications: d108aba (tracker), 514c18a (schema), feeec15 (eight languages), 11e1810 (Tagalog), b55f0b4 (Hausa/Haitian), 686a03e (Swahili), bca4176 (Asante Twi), d624d93 (Swedish).

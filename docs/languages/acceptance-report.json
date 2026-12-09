@@ -1,45 +1,33 @@
 [
  {
   "code": "fr",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "shipped",
   "checks": {
    "C1": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/fr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no map"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/fr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/fr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/fr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/fr.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": true,
@@ -75,7 +63,7 @@
  },
  {
   "code": "es",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
   "wired": "-",
   "checks": {
@@ -84,35 +72,24 @@
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/es.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/es.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/es.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/es.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
     "ok": false,
@@ -154,56 +131,41 @@
  },
  {
   "code": "pt-BR",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/pt-BR.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/pt-BR.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/pt-BR.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/pt-BR.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code pt"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry pt"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -233,56 +195,41 @@
  },
  {
   "code": "it",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/it.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/it.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/it.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/it.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code it"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry it"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -312,56 +259,41 @@
  },
  {
   "code": "ca",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ca.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ca.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ca.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ca.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code ca"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry ca"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -391,56 +323,41 @@
  },
  {
   "code": "gl",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/gl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/gl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/gl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/gl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code gl"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry gl"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -472,56 +389,41 @@
  },
  {
   "code": "ro",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/ro.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/ro.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/ro.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/ro.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code ro"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry ro"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -551,56 +453,41 @@
  },
  {
   "code": "de",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/de.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/de.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/de.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/de.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code de"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry de"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -630,56 +517,41 @@
  },
  {
   "code": "nl",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/nl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/nl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/nl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/nl.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code nl"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry nl"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -709,56 +581,41 @@
  },
  {
   "code": "en",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/en.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/en.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/en.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/en.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code en"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry en"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -788,56 +645,41 @@
  },
  {
   "code": "sv",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/sv.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/sv.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/sv.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/sv.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code sv"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry sv"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -867,56 +709,41 @@
  },
  {
   "code": "nb",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/nb.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/nb.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/nb.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/nb.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code nb"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry nb"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -946,56 +773,41 @@
  },
  {
   "code": "da",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/da.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/da.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/da.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/da.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code da"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry da"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -1027,56 +839,41 @@
  },
  {
   "code": "fi",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/fi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/fi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/fi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/fi.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code fi"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry fi"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -1106,56 +903,41 @@
  },
  {
   "code": "af",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/af.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/af.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/af.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/af.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code af"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry af"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,
@@ -1187,56 +969,41 @@
  },
  {
   "code": "hu",
-  "curriculum": false,
+  "curriculum": true,
   "runtime": false,
-  "wired": "-",
+  "wired": "gated",
   "checks": {
    "C1": {
     "ok": true,
     "messages": []
    },
    "C2": {
-    "ok": false,
-    "messages": [
-     "no '## Completeness checklist' section",
-     "no ```coverage block"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C3": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/notes/hu.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C4": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/phonology/hu.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C5": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/frequency/hu.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "C6": {
-    "ok": false,
-    "messages": [
-     "missing docs/curriculum/reviews/hu.md"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R1": {
-    "ok": false,
-    "messages": [
-     "no TargetLanguageConfig with code hu"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R2": {
-    "ok": false,
-    "messages": [
-     "no CONFIG.languages / CONFIG.gatedLanguages entry hu"
-    ]
+    "ok": true,
+    "messages": []
    },
    "R3": {
     "ok": false,

@@ -323,7 +323,7 @@ bandEdges: [500, 1_000, 2_000, 3_000, 5_000, 8_000, 12_000]
 Seven ascending edges, eight bands, as `bandEdgesProblems` and the languages test require
 [V-doc `lexicon.ts`, `languages_test.ts`]. When Spanish is wired, the same edges go into **both**
 `TargetLanguageConfig` (device; the French edges are mirrored there, `TargetLanguageConfig.swift`
-[V-doc via reviewer A, `reviews/es.md`]) and `CONFIG.gatedLanguages` / `CONFIG.languages` on the
+[V-doc `ios/Okiri/Models/TargetLanguageConfig.swift`, `bandEdges` property]) and `CONFIG.gatedLanguages` / `CONFIG.languages` on the
 server; the acceptance suite's R2 check compares the two. Band 1 = ranks 1–500, band 8 = beyond 12,000. Bands
 use the **coverage rank**; teaching order uses the **teaching rank** (coverage rank with the
 reviewed holds, flags and variety pairs of §Build), as in `vocabulary-frequency-plan.md` §3.6

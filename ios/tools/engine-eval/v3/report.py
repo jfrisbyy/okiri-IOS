@@ -99,7 +99,7 @@ def main():
             if not x:
                 return "–"
             return x["value"] if x["result"] == "PASS" else f"**{x['value']}**"
-        print(f"| {i} | {r['golden']} | {v(L2A or LA, i)} | {v(L2B or LB, i)} | {v(L2A, i + '-nopop')} | {v(L2B, i + '-nopop')} | "
+        print(f"| {i} | {r['golden']} | {v(LA, i)} | {v(LB, i)} | {v(L2A, i + '-nopop')} | {v(L2B, i + '-nopop')} | "
               f"{v(L2A, i + '-prior')} | {v(L2B, i + '-prior')} | {r['desc']} |")
 
     for title, name, cols, rename, only in [

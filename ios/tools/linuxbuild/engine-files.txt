@@ -94,6 +94,7 @@ Services/TelemetryTransport.swift  # FE-2 the events Edge Function call
 Models/FeedTopicTree.swift          # FE-4 topic hierarchy (tree, spread, node affinities)
 Models/ComprehensionContract.swift  # FE-6 comprehension types the scorer, composer and planner consume
 Services/VocabularyModel.swift      # FE-6 on-device vocabulary model (lemma evidence, proof, estimate)
+Services/BeginnerCoverageEvidence.swift
 Services/Comprehensibility.swift    # FE-6 coverage, f(c), zones, learning value, pre-teach
 Services/ConceptTargets.swift       # FE-12 concept targets (level-implied unknowns, proven gaps, missing proof)
 Services/LearningSlotPlanner.swift  # FE-12 learning-slot planner (LV(k), candidates, pick)

@@ -190,8 +190,20 @@ final class FeedModel {
     /// Appendix G); tests may switch it. The cards' own `lex` is kept either way, so
     /// subtitle taps resolve lemmas whatever this says.
     @ObservationIgnored var fillsLexProfiles: Bool = Tuning.feedLexZonesEnabled
-    /// FE-10: the value model's coefficients (`Tuning`, until FE-19 hands over the
-    /// server's validated `ranker_config` override).
+    /// The paired evaluator can record observations on control without applying them.
+    @ObservationIgnored var beginnerDifficultyPolicy: BeginnerDifficultyPolicy = .control
+    @ObservationIgnored var recordsBeginnerEvidence = false
+    @ObservationIgnored private(set) var beginnerCoverageEvidence = BeginnerCoverageEvidence()
+    @ObservationIgnored private var latestBeginnerAnswer: Date?
+    @ObservationIgnored private var coverageNeedsRefresh = false
+    @ObservationIgnored private var rawPageBasis: ComprehensionBasis?
+
+    var unadjustedPageVocabulary: VocabularySnapshot? {
+        guard rawPageBasis?.scope == comprehensionScope else { return nil }
+        return rawPageBasis?.snapshot
+    }
+
+    /// FE-10 value coefficients, including a validated server override when available.
     @ObservationIgnored var rankerConfig: RankerConfig = .tuning
     /// FE-10: the clock of the last compose (the zone estimate reads the same day's snapshot).
     @ObservationIgnored private var lastComposedAt: Date? = nil
@@ -685,13 +697,58 @@ final class FeedModel {
     /// vocabulary snapshot and comprehension context (the same ones the zone estimate
     /// reads), the pool cards' lexical profiles, and the coefficients.
     func scoringInputs(now: Date) -> FeedScoringInputs {
-        let basis = comprehensionBasis(now: now)
+        let raw = comprehensionBasis(now: now)
+        if beginnerDifficultyPolicy == .gradedCoverage || recordsBeginnerEvidence { rawPageBasis = raw }
+        let basis = rankingBasis(raw, now: now)
+        coverageNeedsRefresh = false
         composeBasis = basis
         comprehensionCache = FeedComprehensionCache()   // FE-11: a new basis, a new cache
         return FeedScoringInputs(taste: tasteSnapshot(now: now), tree: tasteTree, vocabulary: basis.snapshot,
                                  comprehension: basis.context, profiles: lexProfiles, config: rankerConfig,
                                  flowSuccess: flowState.successes + flowState.failures >= max(1, Tuning.feedFlowMinOutcomes)
                                     ? flowState.sessionSuccessRate : nil)
+    }
+
+    private var eligibleForBeginnerCoverage: Bool {
+        readsActiveLearningTarget && language.code == "fr" && store.isCurrentPersonalTasteScope(followScope)
+            && store.vocabularyPriorLevel == .A1 && store.isInFoundation
+            && !store.concepts.contains(where: \.isProvisional)
+    }
+
+    func experimentalCoverageSnapshot(_ snapshot: VocabularySnapshot, now: Date) -> VocabularySnapshot {
+        guard beginnerCoverageEvidence.count >= 2, snapshot.languageCode == language.code,
+              eligibleForBeginnerCoverage, let latestBeginnerAnswer, latestBeginnerAnswer <= now else { return snapshot }
+        return beginnerCoverageEvidence.adjusted(snapshot)
+    }
+
+    private func rankingBasis(_ raw: ComprehensionBasis, now: Date) -> ComprehensionBasis {
+        guard beginnerDifficultyPolicy == .gradedCoverage else { return raw }
+        return ComprehensionBasis(scope: raw.scope, snapshot: experimentalCoverageSnapshot(raw.snapshot, now: now),
+                                  context: raw.context)
+    }
+
+    /// Called before the ordinary answer writes (and therefore before today's history changes).
+    /// Only an earlier-day, stamped word reviewed without a cue can contribute.
+    private func observeBeginnerReview(_ item: FeedItem, gapId: String, correct: Bool,
+                                       format: AnswerFormat, now: Date) {
+        guard beginnerDifficultyPolicy == .gradedCoverage || recordsBeginnerEvidence,
+              eligibleForBeginnerCoverage, let appeared = appearedAt[item.id], appeared <= now,
+              items.indices.contains(currentIndex), items[currentIndex] == item,
+              PackReview.isReviewCard(item) || MicroPackFlow.isPackWordCheck(item),
+              let gap = store.gaps.first(where: { $0.id == gapId }), gap.id.hasPrefix("lib-"),
+              (gap.language ?? "fr") == language.code, let lemma = gap.lemmaId, let band = gap.frequencyBand,
+              let lex = item.lex, lex.isWellFormed, let i = lex.lemmaIds.firstIndex(of: lemma), lex.bands[i] == band
+        else { return }
+        let day = store.vocabularyDay(now)
+        guard store.vocabularyDay(gap.createdAt) < day,
+              store.vocabularyModel.record(for: lemma).map({ $0.lastEvidenceDay < day }) ?? true else { return }
+        let before = beginnerCoverageEvidence.count
+        beginnerCoverageEvidence.observe(.graded(lemmaId: lemma, band: band, correct: correct,
+                                                  kinds: Tuning.masteryEvidence(for: format), day: day))
+        if beginnerCoverageEvidence.count > before {
+            latestBeginnerAnswer = max(latestBeginnerAnswer ?? now, now)
+            coverageNeedsRefresh = beginnerCoverageEvidence.support(for: band, on: day) == .paired || coverageNeedsRefresh
+        }
     }
 
     private var comprehensionScope: ComprehensionScope {
@@ -1626,6 +1683,9 @@ final class FeedModel {
               check.options.indices.contains(optionIndex) else { return nil }
         quickCheckChoices[item.id] = optionIndex
         let correct = check.isCorrect(optionIndex)
+        if check.conceptId == nil {
+            observeBeginnerReview(item, gapId: check.gapId, correct: correct, format: .multipleChoice, now: now)
+        }
         recordFlow(.answer(correct: correct), onScreen: items.firstIndex { $0.id == item.id })
         recordLearningAnswer(item, correct: correct, format: .multipleChoice, conceptId: check.conceptId, now: now)
         if let conceptId = check.conceptId {
@@ -1652,6 +1712,9 @@ final class FeedModel {
               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
         let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
+        if prompt.kind == .translation, prompt.hint == nil, verdict.isExact || verdict == .incorrect {
+            observeBeginnerReview(item, gapId: gap.id, correct: verdict.isExact, format: prompt.kind.answerFormat, now: now)
+        }
         recallCheckAnswers[item.id] = FeedTypedAnswer(text: text, verdict: verdict)
         recordFlow(.answer(correct: verdict.countsAsCorrect), onScreen: items.firstIndex { $0.id == item.id })
         recordLearningAnswer(item, correct: verdict.countsAsCorrect, format: prompt.kind.answerFormat,
@@ -1735,6 +1798,9 @@ final class FeedModel {
               microLessonChoices[item.id]?[itemIndex] == nil else { return nil }
         microLessonChoices[item.id, default: [:]][itemIndex] = optionIndex
         let correct = question.isCorrect(optionIndex)
+        if question.kind == .multipleChoice {
+            observeBeginnerReview(item, gapId: question.gapId, correct: correct, format: .multipleChoice, now: now)
+        }
         if !PackReview.isReviewCard(item) { recordFlow(.answer(correct: correct), onScreen: items.firstIndex { $0.id == item.id }) }   // FE-15: a review card is one flow outcome
         recordLearningAnswer(item, correct: correct, format: question.kind.answerFormat, conceptId: lesson.conceptId, now: now)
         store.recordAnswer(gapId: question.gapId, correct: correct, format: question.kind.answerFormat,
@@ -1761,6 +1827,9 @@ final class FeedModel {
               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               let gap = store.gaps.first(where: { $0.id == prompt.gapId }) else { return nil }
         let verdict = FeedProving.grade(text, prompt: prompt, gap: gap)
+        if prompt.kind == .translation, prompt.hint == nil, verdict.isExact || verdict == .incorrect {
+            observeBeginnerReview(item, gapId: gap.id, correct: verdict.isExact, format: prompt.kind.answerFormat, now: now)
+        }
         microLessonTyped[item.id, default: [:]][itemIndex] = FeedTypedAnswer(text: text, verdict: verdict)
         if !PackReview.isReviewCard(item) { recordFlow(.answer(correct: verdict.countsAsCorrect), onScreen: items.firstIndex { $0.id == item.id }) }   // FE-15
         recordLearningAnswer(item, correct: verdict.countsAsCorrect, format: prompt.kind.answerFormat,
@@ -2082,6 +2151,12 @@ extension FeedModel {
     /// The scorer's inputs for a recompose: a fresh taste snapshot (the swipe just taught
     /// it), the last compose's vocabulary basis (answers move it; a page refreshes it).
     private func recomposeScoringInputs(now: Date) -> FeedScoringInputs {
+        if beginnerDifficultyPolicy == .gradedCoverage, coverageNeedsRefresh,
+           let rawPageBasis, rawPageBasis.scope == comprehensionScope {
+            composeBasis = rankingBasis(rawPageBasis, now: now)
+            comprehensionCache = FeedComprehensionCache()
+            coverageNeedsRefresh = false
+        }
         guard let basis = currentComprehensionBasis else { return scoringInputs(now: now) }
         var inputs = FeedScoringInputs(taste: tasteSnapshot(now: now), tree: tasteTree, vocabulary: basis.snapshot,
                                        comprehension: basis.context, profiles: lexProfiles, config: rankerConfig,

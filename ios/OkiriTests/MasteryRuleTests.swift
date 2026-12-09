@@ -65,6 +65,8 @@ struct MasteryRuleTests {
 
     @Test func masteredNeedsTheEstimateNoSeedAndTheProof() {
         var concept = EngineFixtures.mastered("c1", category: .vocabulary)
+        // The engine's belief needs `minObservations`; the earn line asks for more.
+        concept.observationCount = Tuning.masteryEarnMinObservations - 1
         #expect(concept.state == .mastered && !concept.isProvenMastered, "believed is not proven")
         #expect(MasteryRule.needs(concept) == [.estimate, .recognition, .recall, .anotherDay],
                 "the engine believes it, but the earn line wants \(Tuning.masteryEarnMinObservations) answered observations, not \(concept.observationCount)")

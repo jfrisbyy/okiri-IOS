@@ -562,7 +562,7 @@ struct ReadCaptureTests {
 
     @Test func captureDerivesLevelAndDifficultyFromSourceAndLearner() {
         let s = quietStore()
-        #expect(s.learnerLevel == .A2, "fresh store sits at the default A2 band")
+        #expect(s.learnerLevel == .A1, "a fresh, unplaced store reads A1 (engine audit C6)")
         guard case .saved(let hard) = s.capture(CaptureDraft(frenchWord: "reprise", englishTranslation: "recovery", sourceType: .reading, sourceTab: "read", sourceLevel: .B2), now: now) else {
             Issue.record("expected a save"); return
         }
@@ -575,9 +575,9 @@ struct ReadCaptureTests {
         guard case .saved(let own) = s.capture(CaptureDraft(frenchWord: "merci", englishTranslation: "thanks", sourceType: .reading, sourceTab: "read"), now: now) else {
             Issue.record("expected a save"); return
         }
-        #expect(own.cefrLevel == .A2, "no source level → the learner's own")
+        #expect(own.cefrLevel == .A1, "no source level → the learner's own")
         #expect(own.difficulty == .okay)
-        #expect(own.irtDifficulty == Tuning.irtDifficulty(for: .A2))
+        #expect(own.irtDifficulty == Tuning.irtDifficulty(for: .A1))
     }
 
     @Test func captureDedupesOnHeadwordAndRejectsEmpty() {

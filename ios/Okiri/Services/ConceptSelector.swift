@@ -643,9 +643,7 @@ struct ConceptSelector {
         //    of a mastered concept returns only as a check-in; its never-answered
         //    items are still teachable). Eligibility applies here too: prerequisite-
         //    blocked material never rides in through the review pool (audit §5.7).
-        let review = store.schedulableGaps(at: now)
-            .filter(isReviewCandidate)
-            .sorted(by: Self.reviewOrder(now: now))
+        let review = Self.reviewOrder(store.schedulableGaps(at: now).filter(isReviewCandidate), now: now)
         //    The reserved review slots go FIRST to never-answered items of mastered
         //    concepts (engine-4-1). Review is the only path such an item has: a mastered
         //    concept is never a target, and its check-in rides on a practised gap. Under
@@ -921,20 +919,17 @@ struct ConceptSelector {
         }
     }
 
-    /// The interleaved-review order (engine audit B13). First the practised items
-    /// that are actually due, LOWEST recall first: a card due ten days ago on a
-    /// 30-day stability (recall 0.87) no longer goes ahead of one due three days ago
-    /// on 0.6 days (0.65). Then never-answered items, oldest first: new material beats
-    /// a review taken early, which strengthens almost nothing (`FSRS.spacingCredit`).
-    /// Last the practised items due later inside the window, soonest first.
-    nonisolated static func reviewOrder(now: Date) -> (GapItem, GapItem) -> Bool {
-        let weakest = weakestFirst(now: now), soonest = mostOverdueFirst(now: now)
-        func group(_ g: GapItem) -> Int { g.isNew ? 1 : g.nextReviewAt <= now ? 0 : 2 }
-        return { a, b in
-            let ga = group(a), gb = group(b)
-            if ga != gb { return ga < gb }
-            return ga == 0 ? weakest(a, b) : soonest(a, b)
-        }
+    /// The interleaved-review order (engine audit B13): by due date as before, except
+    /// that the PRACTISED items already due are taken lowest recall first among
+    /// themselves. A card due ten days ago on a 30-day stability (recall 0.87) no
+    /// longer goes ahead of one due three days ago on 0.6 days (0.65). Never-answered
+    /// items keep the places their due date gives them: ordering them after every
+    /// overdue review stranded them in the 60-day run (engine-4-1).
+    nonisolated static func reviewOrder(_ gaps: [GapItem], now: Date) -> [GapItem] {
+        let byDate = gaps.sorted(by: mostOverdueFirst(now: now))
+        func isPractisedDue(_ g: GapItem) -> Bool { !g.isNew && g.nextReviewAt <= now }
+        var weakest = byDate.filter(isPractisedDue).sorted(by: weakestFirst(now: now)).makeIterator()
+        return byDate.map { isPractisedDue($0) ? (weakest.next() ?? $0) : $0 }
     }
 
     /// Soonest / most overdue due date first; ties by weakest, then id.

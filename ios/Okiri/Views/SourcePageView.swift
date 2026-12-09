@@ -20,6 +20,14 @@ struct SourcePageRequest: Identifiable {
     /// The card it was opened from (its clip offers "Keep watching from here").
     let opening: FeedItem?
     let origin: SourcePageOrigin
+    var scope: SourcePageScope = .personal
+    /// The host may revalidate the exact source item before opening a previewed or scoped destination.
+    var revalidate: (@MainActor (SourcePageDestination) async -> Bool)? = nil
+}
+
+enum SourcePageDestination {
+    case video(videoId: String, startAt: Double?)
+    case article(FeedItem)
 }
 
 /// Presents a source's page over a screen.
@@ -30,7 +38,8 @@ struct SourcePagePresentation: ViewModifier {
 
     func body(content: Content) -> some View {
         content.fullScreenCover(item: $request) { r in
-            SourcePageView(request: r, model: model, onClose: { request = nil })
+            SourcePageView(request: r, model: model, isPresented: { request?.id == r.id },
+                           onClose: { request = nil })
                 .environment(store)
         }
     }
@@ -80,42 +89,76 @@ struct SourcePageView: View {
     let request: SourcePageRequest
     let model: FeedModel
     var sources: any SourcePageSources = LiveSourcePageSources()
+    var isPresented: () -> Bool = { true }
     let onClose: () -> Void
 
     @Environment(AppStore.self) private var store
     @State private var phase: Phase = .loading
-    @State private var loadingMore = false
+    @State private var appendPhase: AppendPhase = .idle
+    @State private var activeContext: Context?
+    @State private var visibleSection: String?
+    @State private var generation = UUID()
+    @State private var closed = false
     @State private var watch: SourceWatchRequest?
     @State private var article: SourceArticleRequest?
     @State private var rewrites = NewsRewriteClient()
     @State private var preparing: String?
-    @State private var notice: String?
+    @State private var openingContent = false
+    @State private var itemUnavailable = false
     @State private var opened = false
 
     private enum Phase {
         case loading
         case page(SourcePageModel)
-        case message(String)
+        case message(String, retry: Bool)
+    }
+
+    private enum AppendPhase {
+        case idle
+        case loading
+        case failed(SourcePageQuery)
+        case refresh
+    }
+
+    private struct Context: Hashable {
+        let requestID: UUID
+        let query: SourcePageQuery
+        let targetLanguage: String
+        let allowsReverse: Bool
+    }
+
+    private var context: Context {
+        var query = model.sourcePageQuery(for: request.ref)
+        query.pageVersion = SourcePageWire.incrementalVersion
+        query.scope = request.scope
+        return Context(requestID: request.id, query: query, targetLanguage: store.currentTargetLanguage.code,
+                       allowsReverse: model.sourcePageAllowsReverse)
     }
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Theme.background.ignoresSafeArea()
-                content
+                if activeContext == context { content }
+                else { loadingIndicator("Loading the page") }
             }
             .navigationTitle(request.ref.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(action: onClose) {
+                    Button(action: close) {
                         Image(systemName: "xmark")
                     }
                     .accessibilityLabel("Close")
                 }
             }
         }
-        .task { await load() }
+        .task(id: context) { [context] in await load(context) }
+        .alert("Item unavailable", isPresented: $itemUnavailable) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text("This item can’t be opened right now. Pick another item or try again later.")
+        }
         .fullScreenCover(item: $watch) { w in
             WatchPlayerView(video: w.video, startAt: w.startAt)
                 .environment(store)
@@ -132,10 +175,8 @@ struct SourcePageView: View {
     private var content: some View {
         switch phase {
         case .loading:
-            ProgressView()
-                .tint(Theme.text)
-                .accessibilityLabel("Loading the page")
-        case .message(let text):
+            loadingIndicator("Loading the page")
+        case .message(let text, let retry):
             VStack(spacing: Space.md) {
                 Image(systemName: "rectangle.stack.badge.minus")
                     .font(.system(size: 34, weight: .semibold))
@@ -144,6 +185,12 @@ struct SourcePageView: View {
                     .scaledFont(16, weight: .semibold)
                     .foregroundStyle(Theme.textSecondary)
                     .multilineTextAlignment(.center)
+                if retry {
+                    Button("Try again") {
+                        Task { await load(context) }
+                    }
+                    .buttonStyle(GlassCapsuleButtonStyle())
+                }
             }
             .padding(Space.xl)
         case .page(let page):
@@ -151,16 +198,18 @@ struct SourcePageView: View {
                 LazyVStack(alignment: .leading, spacing: Space.section) {
                     header(page)
                     if let resume = page.resume { resumeCard(resume, page: page) }
-                    if let text = notice ?? page.notice { noticeText(text) }
+                    if let text = page.notice { noticeText(text) }
                     ForEach(page.sections) { section in
                         sectionView(section, page: page)
+                            .id(section.id)
                     }
-                    if page.canLoadMore { moreRow(page) }
-                    if page.isEmpty { noticeText("Nothing from this source is ready at your level yet.") }
+                    moreRow(page)
                 }
+                .scrollTargetLayout()
                 .padding(.horizontal, Space.lg)
                 .padding(.bottom, Space.section)
             }
+            .scrollPosition(id: $visibleSection)
         }
     }
 
@@ -168,7 +217,7 @@ struct SourcePageView: View {
 
     private func header(_ page: SourcePageModel) -> some View {
         let h = page.header
-        let following = model.isFollowingSource(page)
+        let following = page.eligibleFollowHandle != nil && model.isFollowingSource(page)
         return VStack(alignment: .leading, spacing: Space.md) {
             HStack(alignment: .center, spacing: Space.md) {
                 avatar(h)
@@ -196,14 +245,16 @@ struct SourcePageView: View {
             HStack(spacing: Space.sm) {
                 if let level = h.levelText { chip(level, symbol: "chart.bar.fill") }
                 Spacer(minLength: 0)
-                Button {
-                    Haptics.select()
-                    model.toggleFollowSource(page, opening: request.opening)
-                } label: {
-                    Text(following ? "Following" : "Follow")
+                if page.eligibleFollowHandle != nil {
+                    Button {
+                        Haptics.select()
+                        model.toggleFollowSource(page, opening: request.opening)
+                    } label: {
+                        Text(following ? "Following" : "Follow")
+                    }
+                    .buttonStyle(GlassCapsuleButtonStyle(tint: followTint(following)))
+                    .accessibilityLabel(following ? "Unfollow \(h.name)" : "Follow \(h.name)")
                 }
-                .buttonStyle(GlassCapsuleButtonStyle(tint: followTint(following)))
-                .accessibilityLabel(following ? "Unfollow \(h.name)" : "Follow \(h.name)")
             }
             if let description = h.description {
                 Text(description)
@@ -495,94 +546,241 @@ struct SourcePageView: View {
             .accessibilityHidden(true)
     }
 
+    private func loadingIndicator(_ label: String) -> some View {
+        ProgressView()
+            .tint(Theme.text)
+            .accessibilityLabel(label)
+    }
+
+    @ViewBuilder
     private func moreRow(_ page: SourcePageModel) -> some View {
-        HStack {
-            Spacer()
-            if loadingMore {
-                ProgressView().tint(Theme.text)
-            } else {
-                Button("Show more") {
-                    Task { await loadMore(page) }
-                }
-                .buttonStyle(GlassCapsuleButtonStyle())
+        switch appendPhase {
+        case .loading:
+            loadingIndicator("Loading more")
+                .frame(maxWidth: .infinity)
+        case .failed(let query):
+            moreButton("Try again", message: "Couldn't load more items.", query: query)
+        case .refresh:
+            VStack(spacing: Space.sm) {
+                noticeText("This listing has changed. Refresh to see the current items.")
+                Button("Refresh list") { Task { await load(context) } }
+                    .buttonStyle(GlassCapsuleButtonStyle())
             }
-            Spacer()
+            .frame(maxWidth: .infinity)
+        case .idle:
+            let next = page.continuation.nextQuery(from: context.query)
+            switch page.continuation {
+            case .legacyMore, .more:
+                if let next { moreButton("Show more", query: next) }
+            case .unavailable:
+                if let next { moreButton("Try again", message: "Some items are temporarily unavailable.", query: next) }
+            case .end:
+                if page.sections.isEmpty, page.notice == nil {
+                    noticeText("No published items are available at this level.")
+                } else if !page.sections.isEmpty, page.notice == nil {
+                    noticeText("End of list")
+                }
+            }
         }
-        .onAppear {
-            Task { await loadMore(page) }
+    }
+
+    private func moreButton(_ title: String, message: String? = nil, query: SourcePageQuery) -> some View {
+        VStack(alignment: .center, spacing: Space.sm) {
+            if let message { noticeText(message) }
+            Button(title) {
+                Task { await loadMore(query) }
+            }
+            .buttonStyle(GlassCapsuleButtonStyle())
         }
+        .frame(maxWidth: .infinity)
     }
 
     // MARK: Actions
 
-    private func load() async {
-        guard case .loading = phase else { return }
-        let query = model.sourcePageQuery(for: request.ref)
-        let fetch = await sources.page(query, installId: model.sourcePageInstallId)
-        var layout: SourcePageLayout? = nil
+    private func close() {
+        closed = true
+        onClose()
+    }
+
+    private func isCurrent(_ requested: Context, generation: UUID) -> Bool {
+        !Task.isCancelled && !closed && isPresented() && activeContext == requested
+            && context == requested && self.generation == generation
+    }
+
+    private func load(_ requested: Context) async {
+        guard !Task.isCancelled, !closed, isPresented(), requested == context else { return }
+        let generation = UUID()
+        self.generation = generation
+        activeContext = requested
+        visibleSection = nil
+        phase = .loading
+        appendPhase = .idle
+        preparing = nil
+        openingContent = false
+        itemUnavailable = false
+        watch = nil
+        article = nil
+        guard requested.query.languageCode == requested.targetLanguage else {
+            phase = .message("Reopen the source to see items in your current language.", retry: false)
+            return
+        }
+        let fetch = await sources.page(requested.query, installId: model.sourcePageInstallId)
+        guard isCurrent(requested, generation: generation) else { return }
+        var layout: SourcePageLayout?
         var resumed = false
         switch fetch {
         case .page(let wire):
-            if let page = SourcePageModel.build(ref: request.ref, wire: wire, language: model.language,
-                                                learnerLevel: model.sourcePageLevel, opening: request.opening,
-                                                allowsReverse: model.sourcePageAllowsReverse) {
+            if let page = buildPage(wire, in: requested) {
                 phase = .page(page)
                 layout = page.layout
                 resumed = page.resume != nil
             } else {
-                phase = .message("This page can't be shown in this version of Okiri.")
+                phase = .message("This page can't be shown right now.", retry: true)
             }
         case .noPage:
-            phase = .message("This source has no page in Okiri.")
+            phase = .message("This source page isn't available here.", retry: false)
+        case .invalidCursor:
+            phase = .message("This listing has changed. Try again to see the current items.", retry: true)
         case .limited:
-            phase = .message("Too many pages opened for now. Try again in a minute.")
+            phase = .message("Too many pages opened for now. Try again in a minute.", retry: true)
         case .unavailable:
-            phase = .message("This page isn't available right now. Check your connection and try again.")
+            phase = .message("This page isn't available right now. Check your connection and try again.", retry: true)
         }
         guard !opened else { return }
         opened = true
         model.openedSourcePage(request.ref, from: request.opening, origin: request.origin, layout: layout, resumed: resumed)
     }
 
-    private func loadMore(_ page: SourcePageModel) async {
-        guard !loadingMore, page.canLoadMore else { return }
-        loadingMore = true
-        let fetch = await sources.page(model.sourcePageQuery(for: request.ref, more: true), installId: model.sourcePageInstallId)
-        loadingMore = false
-        guard case .page(let wire) = fetch,
-              let next = SourcePageModel.build(ref: request.ref, wire: wire, language: model.language,
-                                               learnerLevel: model.sourcePageLevel, opening: request.opening,
-                                               allowsReverse: model.sourcePageAllowsReverse),
-              case .page(let current) = phase else { return }
+    private func buildPage(_ wire: SourcePageWire, in requested: Context) -> SourcePageModel? {
+        SourcePageModel.build(ref: requested.query.ref, wire: wire, language: model.language,
+                              learnerLevel: requested.query.level, opening: request.opening,
+                              allowsReverse: requested.allowsReverse, scope: requested.query.scope)
+    }
+
+    private func loadMore(_ query: SourcePageQuery) async {
+        let requested = context
+        let generation = self.generation
+        guard isCurrent(requested, generation: generation), case .page(let current) = phase else { return }
+        switch appendPhase {
+        case .idle:
+            guard query == current.continuation.nextQuery(from: requested.query) else { return }
+        case .failed(let retry):
+            guard query == retry else { return }
+        case .loading, .refresh:
+            return
+        }
+        appendPhase = .loading
+        let fetch = await sources.page(query, installId: model.sourcePageInstallId)
+        guard isCurrent(requested, generation: generation) else { return }
+        switch fetch {
+        case .noPage:
+            phase = .message("This source page isn't available here.", retry: false)
+            appendPhase = .idle
+            return
+        case .invalidCursor:
+            appendPhase = .refresh
+            return
+        default:
+            break
+        }
+        guard case .page(let wire) = fetch, let next = buildPage(wire, in: requested) else {
+            appendPhase = .failed(query)
+            return
+        }
+        if query.cursor != nil, next.continuation == .unavailable(nil) {
+            appendPhase = .refresh
+            return
+        }
         phase = .page(current.appending(next))
+        appendPhase = .idle
+    }
+
+    private var mayOpenContent: Bool {
+        if case .refresh = appendPhase { return false }
+        return request.scope == .personal || request.revalidate != nil
+    }
+
+    private func isEligible(_ destination: SourcePageDestination, entry: SourcePageEntryCheck, in requested: Context,
+                            generation: UUID) async -> Bool {
+        if let revalidate = request.revalidate, !(await revalidate(destination)) { return false }
+        guard isCurrent(requested, generation: generation), mayOpenContent, case .page(let page) = phase else {
+            return false
+        }
+        if requested.query.scope == .personal, page.usesIncrementalContract {
+            return await sources.entryAvailable(entry, on: requested.query, installId: model.sourcePageInstallId)
+        }
+        return true
     }
 
     private func play(_ target: SourcePlayTarget) {
+        let requested = context
+        let generation = self.generation
+        guard !openingContent, mayOpenContent, isCurrent(requested, generation: generation) else { return }
         Haptics.tap()
-        notice = nil
-        guard target.needsFirstPlay, let channel = target.channelId else {
-            watch = SourceWatchRequest(video: target.video, startAt: target.startAt)
-            return
-        }
-        preparing = target.video.videoId
+        openingContent = true
+        let videoID = target.video.videoId
         Task {
-            let outcome = await sources.firstPlay(videoId: target.video.videoId, channelId: channel,
-                                                  languageCode: model.language.code, installId: model.sourcePageInstallId)
-            preparing = nil
-            if outcome.mayPlay {
-                watch = SourceWatchRequest(video: target.video, startAt: target.startAt)
-            } else {
-                notice = "This video can't be played in Okiri."
+            guard isCurrent(requested, generation: generation) else { return }
+            defer { if isCurrent(requested, generation: generation) { openingContent = false } }
+            guard !store.feedTaste.isUnplayable(videoId: videoID) else {
+                itemUnavailable = true
+                return
             }
+            let eligible = await isEligible(.video(videoId: videoID, startAt: target.startAt),
+                                            entry: target.entryCheck, in: requested, generation: generation)
+            guard isCurrent(requested, generation: generation), mayOpenContent else { return }
+            guard eligible else {
+                itemUnavailable = true
+                return
+            }
+            if target.needsFirstPlay {
+                guard requested.query.scope == .personal, let channel = target.channelId else {
+                    itemUnavailable = true
+                    return
+                }
+                preparing = videoID
+                let outcome = await sources.firstPlay(videoId: videoID, channelId: channel,
+                                                      languageCode: requested.query.languageCode,
+                                                      installId: model.sourcePageInstallId)
+                guard isCurrent(requested, generation: generation) else { return }
+                preparing = nil
+                guard outcome.mayPlay else {
+                    itemUnavailable = true
+                    return
+                }
+            }
+            guard mayOpenContent, !store.feedTaste.isUnplayable(videoId: videoID) else {
+                itemUnavailable = true
+                return
+            }
+            watch = SourceWatchRequest(video: target.video, startAt: target.startAt)
         }
     }
 
     private func openArticle(_ item: FeedItem) {
-        guard item.article != nil else { return }
+        let requested = context
+        let generation = self.generation
+        guard item.article != nil, !openingContent, mayOpenContent, isCurrent(requested, generation: generation) else { return }
         Haptics.tap()
+        openingContent = true
         Task {
-            if let readable = await rewrites.readableArticle(for: item, store: store, language: model.language) {
+            guard isCurrent(requested, generation: generation) else { return }
+            defer { if isCurrent(requested, generation: generation) { openingContent = false } }
+            let eligible = await isEligible(.article(item), entry: .article(id: item.id),
+                                            in: requested, generation: generation)
+            guard isCurrent(requested, generation: generation), mayOpenContent else { return }
+            guard eligible else {
+                itemUnavailable = true
+                return
+            }
+            let readable = requested.query.scope == .personal
+                ? await rewrites.readableArticle(for: item, store: store, language: model.language)
+                : item.article
+            guard isCurrent(requested, generation: generation), mayOpenContent else { return }
+            if let readable {
                 article = SourceArticleRequest(item: item, article: readable)
+            } else {
+                itemUnavailable = true
             }
         }
     }

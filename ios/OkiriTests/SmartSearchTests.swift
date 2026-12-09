@@ -554,8 +554,11 @@ private actor DelayedSearchSources: SmartSearchSources {
     func originals(topicIds: [Int]) async -> [SmartSearchResult] { [] }
 
     func waitForVideo(_ key: String) async -> Bool {
-        for _ in 0..<6000 {
+        // Counted, and each pass hops through the main actor that drives the model, so a loaded
+        // full run slows the loop instead of exhausting it.
+        for _ in 0..<2000 {
             if videoCalls[key] != nil { return true }
+            await MainActor.run {}
             try? await Task.sleep(for: .milliseconds(5))
         }
         return false
@@ -596,8 +599,8 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     func delayClassBPage() { holdClassBPage = true }
 
     func waitForClassBPage() async throws -> Bool {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(120))
-        while heldClassBPage == nil, ContinuousClock.now < deadline {
+        for _ in 0..<1000 where heldClassBPage == nil {
+            await MainActor.run {}
             try await Task.sleep(for: .milliseconds(10))
         }
         return heldClassBPage != nil
@@ -612,8 +615,11 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     func delaySourceOpen() { pauseSourceOpen = true }
 
     func waitForSourceOpen() async -> Bool {
-        for _ in 0..<6000 {
+        // Counted, and each pass hops through the main actor that drives the model, so a loaded
+        // full run slows the loop instead of exhausting it.
+        for _ in 0..<2000 {
             if pausedSourceOpen != nil { return true }
+            await MainActor.run {}
             try? await Task.sleep(for: .milliseconds(5))
         }
         return false

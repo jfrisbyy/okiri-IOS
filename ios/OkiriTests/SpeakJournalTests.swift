@@ -426,9 +426,9 @@ struct SpeakJournalTests {
     }
 
     private func waitUntil(_ condition: () -> Bool) async throws {
-        let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: .seconds(120))
-        while !condition() && clock.now < deadline { try await Task.sleep(for: .milliseconds(1)) }
+        // Counted, not timed: every pass needs the main actor, so a loaded full run (long main-actor
+        // simulations in other suites) slows the loop down instead of exhausting a wall-clock deadline.
+        for _ in 0..<4000 where !condition() { try await Task.sleep(for: .milliseconds(1)) }
         try #require(condition())
     }
 

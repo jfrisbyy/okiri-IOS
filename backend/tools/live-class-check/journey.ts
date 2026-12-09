@@ -663,9 +663,21 @@ async function journey() {
     if (runner) {
       const webTeacher = await account(true);
       await addClass(browserClass, webTeacher.id);
+      const browserSettings: Record<string, string> = {};
+      for (
+        const name of [
+          "LIVE_PLAYWRIGHT_MODULE",
+          "LIVE_CHROMIUM",
+          "LIVE_BROWSER_CAPTURE_DIR",
+        ]
+      ) {
+        const value = Deno.env.get(name);
+        if (value) browserSettings[name] = value;
+      }
       const result = await new Deno.Command(runner, {
         clearEnv: true,
         env: {
+          ...browserSettings,
           PATH: env("PATH"),
           LIVE_BROWSER_EMAIL: webTeacher.email,
           LIVE_BROWSER_PASSWORD: webTeacher.password,

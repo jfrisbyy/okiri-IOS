@@ -1,0 +1,86 @@
+{
+  "id": "fr:A2:un-conseil-en-foret",
+  "language": "fr",
+  "level": "A2",
+  "title": "Une conversation avec un ours ?",
+  "source": {
+    "work": "The Bear and the Two Travelers",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Bear%20and%20the%20Two%20Travelers.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rights_url": "https://www.gutenberg.org/ebooks/18732"
+  },
+  "paragraphs": [
+    "Ils sont deux à partir ce matin-là. Deux amis, deux sacs, la même route à travers la forêt. Tantôt l’un marche devant, tantôt l’autre. Ils se racontent leurs voyages et chacun se dit qu’il est agréable d’avoir quelqu’un à qui parler si loin des maisons.",
+    "Au détour du chemin, un ours apparaît. Sans rien dire, le premier voyageur grimpe dans un arbre. Il se cache derrière les feuilles et regarde en bas. Son ami est encore sur le chemin. Il n’a plus le temps de monter. Alors, dans cette histoire, il se couche par terre et reste complètement immobile. L’ours s’approche de son visage. Depuis son arbre, l’autre voyageur croit presque voir le museau de l’animal toucher l’oreille de son ami.",
+    "Un long moment passe. Puis l’ours s’éloigne entre les arbres. Quand le chemin est de nouveau vide, le voyageur descend et retrouve son ami qui se relève. Il voudrait reprendre leur conversation comme si rien ne s’était passé. Il lui demande en riant : « On aurait dit que cet ours te parlait. Quel secret t’a-t-il confié ? »",
+    "Son ami prend son sac et enlève les feuilles de sa veste. « Rien qu’un conseil, répond-il. Avant de partir en voyage avec quelqu’un, demande-toi s’il restera avec toi quand tu auras besoin de lui. » Cette fois, le premier voyageur ne trouve rien à répondre."
+  ],
+  "glossary": [
+    {
+      "term": "au détour du chemin",
+      "meaning_en": "around a bend in the path"
+    },
+    {
+      "term": "grimpe",
+      "meaning_en": "climbs"
+    },
+    {
+      "term": "immobile",
+      "meaning_en": "still"
+    },
+    {
+      "term": "museau",
+      "meaning_en": "snout"
+    },
+    {
+      "term": "confié",
+      "meaning_en": "shared in confidence"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Que font les amis avant de voir l’ours ?",
+      "options": [
+        "Ils se reposent dans un arbre.",
+        "Ils cherchent un troisième voyageur.",
+        "Ils marchent et se parlent.",
+        "Ils construisent une maison."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Où le premier voyageur se cache-t-il ?",
+      "options": [
+        "Derrière une porte.",
+        "Sous un pont.",
+        "Dans un sac.",
+        "Dans un arbre."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Pourquoi demande-t-il si l’ours a parlé ?",
+      "options": [
+        "Il a vu le museau de l’ours près de l’oreille de son ami.",
+        "Il a entendu une voix humaine dans l’arbre.",
+        "Son ami lui a déjà raconté le secret.",
+        "L’ours s’est retourné pour lui parler."
+      ],
+      "answer": 0
+    },
+    {
+      "prompt": "À qui le conseil de la fin s’adresse-t-il aussi ?",
+      "options": [
+        "À un enfant resté au village.",
+        "À l’ami qui s’est mis à l’abri tout seul.",
+        "Au propriétaire de la forêt.",
+        "À un nouveau voyageur qui les rejoint."
+      ],
+      "answer": 1
+    }
+  ],
+  "discussion": "Qu’est-ce qu’un ami peut faire pour toi dans un moment difficile ?"
+}

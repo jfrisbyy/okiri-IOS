@@ -24,9 +24,11 @@ The C8 path rule and checklist name this tracker C8-PROGRESS.md. Each recorded r
 
 ## Next step
 
-Write the French A2 and B1 manuscripts, integrate reviewed Indonesian manuscripts, then cover the remaining eight languages.
+Complete French and Indonesian B1 manuscripts and review the Indonesian A2 batch; then cover the remaining eight languages.
 
 ## Commit log
+
+French A2: eight independently reviewed 1884 Aesopic retellings, 32 comprehension questions and private lexical screen. Indonesian A1: eight retellings from three verified editions.
 
 French A1: eight verified editions, newly authored retellings, two independent reads and lexical screen. JSON validator and boundary tests passed.
 

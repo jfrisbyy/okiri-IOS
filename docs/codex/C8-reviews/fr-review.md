@@ -35,3 +35,42 @@ Read all eight full retellings, glossary pairs, discussion questions, 32 quiz st
 All eight entries were revised or retained following both independent reads. The crow location now refers to the fox speaking, the dogs’ coat and wish for freedom use ordinary words, and the stork’s second dinner names its participants. The rat glossary now says “hole”; the grain gloss names its cereal sense. The ant explicitly lends grain and the cicada promises to return it. The bee, reed and crow discussion prompts were simplified, and the comparison at the end of the pearl story now names both characters. Meaning and keys were rechecked after the edits.
 
 [V] The companion fr-A1-frequency.json records frequency counts and SHA-256 of each final manuscript and the private C1 Lexique inputs. The story and the questions were screened separately. Contractions, split clitics, inflected forms and words with several possible lemmas can remain outside a unique lookup. [I] Rare but plot-essential terms such as *bec*, *roseau*, *cigogne*, *collier*, *miel* and *perle* are supported by local actions or glosses. This does not establish comprehension for a particular reader. Regenerate with `python3 content/readers/tools/screen_frequency.py content/readers/fr PRIVATE_FR_TABLES --level A1`.
+
+# French A2 independent language and source review
+
+[I] Read the eight French A2 narratives, their question keys and source attributions on 9 December 2026. [V] Checked the named sections in the edition cited in the source register, Project Gutenberg 18732. The fox really does select the racecourse in this edition; preserve that difference from some well-known variants. The sun story explicitly ends with a bath in the stream; the milkmaid's head movement, and the exceptional crop in the vineyard, also occur in this edition.
+
+- Le voyageur garde son manteau: the title asserts the first half's outcome and sounds like the final outcome. “Le manteau du voyageur” keeps the garment central and makes a better accurate title across the whole story.
+- Les fils cherchent partout: “Il a poussé sur les branches” is understandable, but for a vineyard “sur les pieds de vigne” or “Ce trésor, c’est le raisin qu’ils ont récolté grâce à leur travail” is more idiomatic. Keep the evidence that no literal metal was found.
+- Combien vaut un pot de lait ?: “Il y a un instant, elle avait des œufs, des poulets et une robe” states possession and then contradicts it in the next sentence. Say “Un instant plus tôt, elle s’imaginait déjà avec des œufs, des poulets et une robe.” This preserves the explicit perspective distinction at A2.
+- L'alouette: the keyed reason for *Pourquoi les petits racontent-ils la visite à leur mère ?* is *Elle était partie chercher à manger*. Ask “Pourquoi la mère n’a-t-elle pas entendu elle-même les paroles du propriétaire ?” for a precise causal connection.
+- The bear scene explicitly limits the stillness to this story and presents conversation as an ironic invention. Preserve both in the written adaptation. The source distinctions for crops, animals and clothing should remain attached to this particular edition rather than automatically transferred to a different modern retelling.
+
+# Independent French A2 pedagogy read
+
+[I] Read all eight complete retellings, their glossary and discussion lines, then tested the 32 stems against all 128 options. Answer positions below are zero-based. Accurate keys throughout. The corpus uses simple chronological narrative plus a manageable number of story-specific nouns with glosses; the later plus-que-parfait and conditionnel on the page can be read receptively. Each discussion has a different, answerable purpose.
+
+- demain-au-champ 3/0/1/2. Q2 reports an absence as a reason, which does not quite explain the chicks' motivation. Ask « Pourquoi leur mère n’a-t-elle pas entendu le propriétaire elle-même ? » to make the sole key directly answer the question.
+- la-course-du-renard 2/3/0/1. Supported grasp of the route, different speeds and rest; the closing discussion transfers a clear choice of pace.
+- le-manteau 1/2/3/0. The two reactions to wind/heat make this an accessible comparison. The discussion « … un projet que tu avais défendu » is appreciably more abstract than the story. « Quand quelqu’un veut te faire changer d’avis, qu’est-ce qui t’aide à l’écouter ? » makes the contrast personal and more concrete.
+- le-tresor-de-la-vigne 3/0/1/2. In Q3 « Avec quoi rentrent-ils ? » does not give a grammatical continuation for « Les mains vides ». Change to « Après leur première recherche, qu’ont-ils trouvé ? » / « Rien. »; the three object distractors still fit.
+- les-projets-du-lait 1/2/3/0. The 4th key is correct, but only it answers *Combien*; the other three are whole declarative sentences rather than counts. Ask « Qu’a-t-elle vraiment fait vendre quand le pot tombe ? » only if all options are changed accordingly; simpler « Laquelle de ces phrases est vraie quand le pot tombe ? » and key « Elle n’a encore réalisé aucun de ses projets. »
+- qui-a-fait-la-statue 3/0/1/2. Valid factual and inference questions. Q1 could use « Quel sujet les amène à se disputer ? » because the characters explicitly also discuss weather at the start, though no distractor claims this.
+- trois-avis-au-moulin 1/2/3/0. The order is explicit in each episode; contrast father, son, both, then neither. The last question and discussion test different abilities.
+- un-conseil-en-foret 2/3/0/1. Q3 deliberately remains in the visitor's perception; the animal never speaks to either traveler. The story explicitly places the scene in the fable. The open prompt is suitably personal.
+
+[V] Input hashes (in filename order):
+2d8a2a7d057b7ff0897ff7d3a1940aead121311a4ec1febe43f643a72ae80288  /tmp/w2-c8/writers/fr/A2-demain-au-champ.json
+5b0fd7d5e09255cb4c29d6ad7e3b72aff87fc032a414094ec667163bb78ff2a8  /tmp/w2-c8/writers/fr/A2-la-course-du-renard.json
+8ce80980dfbb8a8dfa881480aa21a6a239c6b78da52ce955c4ebe0ffcc6af6d8  /tmp/w2-c8/writers/fr/A2-le-manteau.json
+2ac81486b931920de5fc9c99da2ea978753f4ca27a206047f684fe2a85e68ead  /tmp/w2-c8/writers/fr/A2-le-tresor-de-la-vigne.json
+95b0065e009e54668effcc3135558cdc921505bd56d19c50ea406a5502bfb999  /tmp/w2-c8/writers/fr/A2-les-projets-du-lait.json
+ad8dedb68601154ec8e5c9c8f574243161d17580e0d9ca2f7c9b415358077f22  /tmp/w2-c8/writers/fr/A2-qui-a-fait-la-statue.json
+160b6e701e5c5f98feb52a1fa929269d32ef7c9a9db109fc8a53da5eef03868a  /tmp/w2-c8/writers/fr/A2-trois-avis-au-moulin.json
+c2ff6282ca240e7457391d67b044c606b3ab5fef6788b8dc62508ccbe5e41333  /tmp/w2-c8/writers/fr/A2-un-conseil-en-foret.json
+
+### French A2 decisions
+
+All A/B findings were incorporated. The lark question now asks why the mother did not hear the owner, the traveler's title leaves the outcome open, and the milkmaid distinguishes her hopes from what she owns. The wind discussion is concrete. The vineyard asks what the search turned up and identifies the eventual crop. Every alternative in the last milk question now has the same grammatical status, and the statue question pinpoints the disagreement. The fox was retained as race organizer, the bath remains in the sun story, and the bear's alleged conversation is a joke inside the historical fable. The 1884 imprint names the publisher but does not name Townsend on its title page; the verified citation uses the printed title without an editor assignment.
+
+The A2 frequency JSON links the private-table hashes to the submitted corpus. Multiple lemmas and missing inflected surfaces did not automatically exclude a story word. The glossary or immediate explanation supports rare objects, actions and animals such as *museau*, *alouette*, *meunier*, *récolte* and *grappes*. [I] The scope is reading with a glossary; a frequency lookup alone cannot determine whether each learner will understand these events.

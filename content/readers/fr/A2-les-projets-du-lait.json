@@ -1,0 +1,86 @@
+{
+  "id": "fr:A2:les-projets-du-lait",
+  "language": "fr",
+  "level": "A2",
+  "title": "Combien vaut un pot de lait ?",
+  "source": {
+    "work": "The Milkmaid and her Pot of Milk",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Milkmaid%20and%20her%20Pot%20of%20Milk.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rights_url": "https://www.gutenberg.org/ebooks/18732"
+  },
+  "paragraphs": [
+    "Une jeune femme quitte la maison avec un pot de lait sur la tête. Elle marche d’un pas régulier pour ne rien perdre en route. Le chemin est assez long pour penser à autre chose. « Si je vends bien ce lait, dit-elle tout bas, qu’est-ce que je pourrai acheter avec l’argent ? »",
+    "Elle imagine un panier rempli d’œufs. Elle n’a pas besoin de les compter un par un pour savoir qu’il y en a beaucoup. Bien sûr, tous ne donneront pas un poussin. Mais même si quelques œufs se cassent, il restera assez de poulets à vendre. Elle choisit déjà le meilleur moment pour les porter au marché. Avec l’argent des poulets, elle pourra enfin acheter du tissu et se faire une belle robe.",
+    "Le chemin, lui, n’a pas changé. Pourtant, dans sa tête, la jeune femme est déjà à une fête. Plusieurs jeunes hommes viennent l’inviter. Elle imagine leurs visages quand elle leur dira non. Elle redresse le dos et fait, sans y penser, un petit mouvement de la tête.",
+    "Le bruit du pot qui se casse la ramène sur le chemin. À ses pieds, le lait coule entre les morceaux. Un instant plus tôt, elle s’imaginait déjà avec des œufs, des poulets et une robe. En fait, elle n’avait encore que ce pot. Elle n’a même pas eu le temps de vendre le lait."
+  ],
+  "glossary": [
+    {
+      "term": "poussin",
+      "meaning_en": "chick"
+    },
+    {
+      "term": "poulets",
+      "meaning_en": "chickens"
+    },
+    {
+      "term": "tissu",
+      "meaning_en": "fabric"
+    },
+    {
+      "term": "redresse le dos",
+      "meaning_en": "straightens her back"
+    },
+    {
+      "term": "morceaux",
+      "meaning_en": "broken pieces"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Au début, que transporte la jeune femme ?",
+      "options": [
+        "Des œufs.",
+        "Du lait.",
+        "Du tissu.",
+        "Des poulets."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Qu’espère-t-elle acheter avec l’argent des poulets ?",
+      "options": [
+        "Un autre pot de lait.",
+        "Une table pour le marché.",
+        "De quoi faire une robe.",
+        "Un deuxième panier."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Quel mouvement fait tomber le pot ?",
+      "options": [
+        "Elle court derrière un poussin.",
+        "Elle se baisse pour ramasser un œuf.",
+        "Elle se retourne pour saluer le vendeur.",
+        "Elle bouge la tête en pensant à la fête."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Laquelle de ces phrases est vraie quand le pot tombe ?",
+      "options": [
+        "Elle n’a encore réalisé aucun de ses projets.",
+        "Elle a déjà vendu le lait.",
+        "Elle a déjà acheté des œufs.",
+        "Elle a déjà choisi son tissu au magasin."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Quel projet aimerais-tu réaliser en plusieurs petites étapes ?"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "fr:A2:trois-avis-au-moulin",
+  "language": "fr",
+  "level": "A2",
+  "title": "Les avis du chemin",
+  "source": {
+    "work": "The Miller, his Son and their Ass",
+    "author": "Traditional fable attributed to Aesop",
+    "edition": "Æsop’s Fables: A New Revised Version from Original Sources. New York, Frank F. Lovell & Company; copyright imprint R. Worthington, 1884. Project Gutenberg 18732.",
+    "year": 1884,
+    "url": "https://www.gutenberg.org/cache/epub/18732/pg18732.txt#:~:text=The%20Miller%2C%20his%20Son%20and%20their%20Ass.",
+    "rights": "Traditional Aesopic plot. The US edition gives a copyright imprint dated 1884, and Project Gutenberg labels the volume “Public domain in the USA.” This newly written retelling uses the plot only.",
+    "rights_url": "https://www.gutenberg.org/ebooks/18732"
+  },
+  "paragraphs": [
+    "Un meunier part à la foire avec son fils et son âne. Tous les trois avancent tranquillement. Un groupe de jeunes filles les regarde passer. « Pourquoi marcher quand on a un âne ? » demande l’une d’elles. Le meunier trouve la remarque assez juste et aide son fils à monter sur le dos de l’animal.",
+    "Plus loin, des hommes âgés les arrêtent. Ils trouvent triste de voir un père à pied pendant que son fils se laisse porter. Sans discuter, le père prend la place du garçon. Ils viennent à peine de repartir que d’autres voyageurs protestent : « Regardez ce pauvre enfant ! Il n’arrive pas à suivre son père. » Le meunier tend la main à son fils, qui monte derrière lui. Cette fois, pense-t-il, personne ne trouvera rien à dire.",
+    "À l’entrée de la ville, un homme les regarde avec surprise. Est-ce vraiment leur âne ? À deux, ils sont si lourds que ce serait plutôt à eux de porter l’animal. Le père et son fils descendent. Ils essaient de porter l’âne sur une longue barre de bois. Sur un pont, les gens se mettent à rire. L’âne prend peur, remue les jambes et tombe dans la rivière.",
+    "Le père et son fils rentrent à pied, sans leur âne. À chaque rencontre, ils avaient essayé de faire plaisir à une nouvelle personne. À aucun moment ils ne s’étaient demandé si le conseil convenait à leur propre voyage."
+  ],
+  "glossary": [
+    {
+      "term": "meunier",
+      "meaning_en": "miller"
+    },
+    {
+      "term": "foire",
+      "meaning_en": "fair or market"
+    },
+    {
+      "term": "âne",
+      "meaning_en": "donkey"
+    },
+    {
+      "term": "se laisse porter",
+      "meaning_en": "lets himself be carried"
+    },
+    {
+      "term": "barre",
+      "meaning_en": "pole"
+    },
+    {
+      "term": "convenait",
+      "meaning_en": "was suited"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Qui monte sur l’âne en premier ?",
+      "options": [
+        "Le père.",
+        "Le fils.",
+        "Une jeune fille.",
+        "Un homme de la ville."
+      ],
+      "answer": 1
+    },
+    {
+      "prompt": "Pourquoi le fils monte-t-il ensuite derrière son père ?",
+      "options": [
+        "Il doit guider l’âne jusqu’au moulin.",
+        "La route est fermée devant eux.",
+        "Des voyageurs disent que l’enfant a du mal à suivre.",
+        "Les jeunes filles lui demandent de chanter."
+      ],
+      "answer": 2
+    },
+    {
+      "prompt": "Que font les passants sur le pont ?",
+      "options": [
+        "Ils portent les sacs du père.",
+        "Ils ferment la route.",
+        "Ils donnent une barre au garçon.",
+        "Ils rient en voyant l’âne porté."
+      ],
+      "answer": 3
+    },
+    {
+      "prompt": "Qu’est-ce qui a conduit le père et son fils à porter leur âne ?",
+      "options": [
+        "Ils ont voulu suivre chaque nouveau conseil.",
+        "Ils savaient que l’âne avait mal à la patte.",
+        "Ils avaient perdu le chemin de la foire.",
+        "Ils devaient traverser une route sans pont."
+      ],
+      "answer": 0
+    }
+  ],
+  "discussion": "Comment décides-tu quel conseil suivre quand deux personnes ne sont pas d’accord ?"
+}

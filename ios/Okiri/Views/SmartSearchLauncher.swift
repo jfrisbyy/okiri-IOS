@@ -72,6 +72,9 @@ nonisolated private struct SourceSearchFixture: SmartSearchSources, SmartSearchT
     private let publisher = SmartSearchCatalogueHit(kind: .source, title: "Le Phare",
                                                       target: .source(kind: "news", id: "le-phare.example"),
                                                       follow: nil)
+    private let creator = SmartSearchCatalogueHit(kind: .source, title: "Fixture Creator",
+                                                    target: .source(kind: "video", id: "UCabcdefghijklmnopqrstuv"),
+                                                    follow: nil)
     private let article = SmartSearchCatalogueHit(kind: .publisherItem, title: "Fixture interview",
                                                     target: .publisherItem(id: "74bced75-21a3-4a7c-ba07-f4a27d7c2223"),
                                                     follow: nil)
@@ -85,20 +88,26 @@ nonisolated private struct SourceSearchFixture: SmartSearchSources, SmartSearchT
 
     func catalogue(query: SmartSearchTypedQuery, languageCode: String, scope: SmartSearchCatalogueScope,
                    installId: String) async -> SmartSearchCatalogueResponse? {
-        guard query == .text("Le Phare catalogue"), languageCode == "fr", scope == .personal else { return nil }
+        guard languageCode == "fr", scope == .personal else { return nil }
+        let selected: SmartSearchCatalogueHit
+        switch query {
+        case .text("Le Phare catalogue"): selected = publisher
+        case .text("Fixture Creator catalogue"): selected = creator
+        default: return nil
+        }
         let otherPublishers = (1...15).map { number in
             SmartSearchCatalogueHit(kind: .source, title: "Fixture publisher \(number)",
                                     target: .source(kind: "news", id: "publisher-\(number).example"), follow: nil)
         }
         return SmartSearchCatalogueResponse(v: 1, language: languageCode, scope: scope, queryKind: query.kind,
-                                            status: .matched, hits: otherPublishers + [publisher])
+                                            status: .matched, hits: otherPublishers + [selected])
     }
 
     func catalogueTarget(_ target: SmartSearchCatalogueTarget, purpose: SmartSearchCataloguePurpose,
                          languageCode: String, scope: SmartSearchCatalogueScope,
                          installId: String) async -> SmartSearchCatalogueResponse? {
         guard purpose == .open, languageCode == "fr", scope == .personal,
-              let hit = [publisher, article].first(where: { $0.target == target }) else { return nil }
+              let hit = [publisher, creator, article].first(where: { $0.target == target }) else { return nil }
         return SmartSearchCatalogueResponse(v: 1, language: languageCode, scope: scope, queryKind: nil,
                                             status: .matched, hits: [hit])
     }

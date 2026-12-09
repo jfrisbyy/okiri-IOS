@@ -2148,3 +2148,44 @@ export const PRIVACY_CONFIG = {
     unplayableReportsDays: 30,
   },
 } as const;
+
+// MARK: - Reliability layer (launch-roadmap §4; 24-hour push, session 4). Edit only inside this block.
+
+export const RELIABILITY_CONFIG = {
+  /** A secret NAME's standby key lives in NAME + this suffix (same provider account), e.g. OPENROUTER_API_KEY_STANDBY. */
+  standbySuffix: "_STANDBY",
+  /** Statuses another key or provider may fix (plus every 5xx and network failures). 400/404/413/422 never fail over. */
+  failoverStatuses: [401, 402, 403, 408, 429] as number[],
+  /** Statuses that mean the owner must act (bad or revoked key, credits exhausted): an ops alert at once. */
+  alertStatuses: [401, 402] as number[],
+  /** Per-isolate circuit breaker: a slot that failed this many times in a row is tried last for `cooldownMs`. */
+  breaker: { openAfterFailures: 3, cooldownMs: 120_000 },
+  /**
+   * Second-provider LLM fallbacks for the backend jobs (not llm-proxy), tried after every OpenRouter key.
+   * OpenAI-compatible chat-completions endpoints. EMPTY until the owner picks a vendor: privacy policy §6 allows only
+   * providers that neither keep nor train on prompts, so a fallback needs a zero-retention agreement first.
+   * Entry shape: { name, baseUrl, secret, models: { writer, judge, research? } } — a task whose model is missing skips it.
+   */
+  llmFallbacks: [] as { name: string; baseUrl: string; secret: string; models: { writer: string; judge: string; research?: string } }[],
+  /** The hourly health smoke (health_smoke function, migration 0037). */
+  health: {
+    /** Alert when the OpenRouter key's remaining credit (USD) falls below this. */
+    openRouterMinCreditUsd: 2,
+    /** Alert when ElevenLabs characters left this billing period fall below this. */
+    elevenLabsMinCharacters: 50_000,
+    /** An ingest_runs row still open (status null) after this many minutes is a crashed run. */
+    openRunMinutes: 90,
+    /** LLM calls reserved but never settled in one hour above this count (and above half the hour's calls) → alert. */
+    unsettledLlmCallsPerHour: 10,
+    /** Provider failures (provider_events "failed") in the last hour above this count → alert. */
+    providerFailuresPerHour: 20,
+    /** Upstream request timeout for each check. */
+    timeoutMs: 8_000,
+    /** Functions the smoke calls without auth and expects 200 from (GET). */
+    publicProbes: ["remote-config"] as string[],
+    /** Retention: provider_events and health_checks rows older than this many days are pruned (0037's cron). */
+    retentionDays: 14,
+  },
+  /** Optional owner alert webhook (any URL that accepts a JSON POST, e.g. a Slack or email relay). Secret name. */
+  alertWebhookSecret: "OPS_ALERT_WEBHOOK_URL",
+};

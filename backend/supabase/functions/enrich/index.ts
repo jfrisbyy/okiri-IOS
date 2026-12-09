@@ -28,6 +28,7 @@ import { choose, fallbackWindow } from "../_shared/clip_finder.ts";
 import { bandRank, estimateDifficulty, segmentsInWindow, tokens } from "../_shared/difficulty.ts";
 import { utcDay } from "../_shared/quota.ts";
 import { adminClient, config, deadline, finishRun, preflight, recordSpend, runScheduled, sleep, spentToday, startRun } from "../_shared/runtime.ts";
+import { errorMessage } from "../_shared/run_log.ts";
 import type { Db } from "../_shared/runtime.ts";
 import { fetchNativeTranscript } from "../_shared/supadata.ts";
 import type { SupadataClient } from "../_shared/supadata.ts";
@@ -225,6 +226,11 @@ async function enrich(lang: LanguageConfig): Promise<Record<string, unknown>> {
       if (backfill.removed) stats.removed = Number(stats.removed) + backfill.removed;
       if (backfill.partial) status = "partial";
     }
+  } catch (e) {
+    // R3: a run that throws closes its row as 'error', the message in stats.
+    status = "error";
+    stats.error = errorMessage(e);
+    throw e;
   } finally {
     stats.credits = credits;
     await recordSpend(db, day, "supadata", { transcript: credits }, { transcript: Number(stats.processed) });

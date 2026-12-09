@@ -27,6 +27,7 @@ import type { QueryBankRow } from "../_shared/query_rotation.ts";
 import {
   adminClient, config, deadline, finishRun, preflight, recordSpend, requireSecret, runScheduled, spentToday, startRun,
 } from "../_shared/runtime.ts";
+import { errorMessage } from "../_shared/run_log.ts";
 import type { Db } from "../_shared/runtime.ts";
 import { admitAndStore, knownVideoIds, loadChannelSets } from "../_shared/pool_store.ts";
 import type { AdmitInput } from "../_shared/pool_store.ts";
@@ -257,11 +258,14 @@ async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
     if (!stopped) {
       stats.channelsDiscovered = await discoverChannels(db, yt, stored.admitted, channelSets.known, cfg, lang.code, nowIso, spend, () => !stopped && timeLeft() > 0);
     }
+  } catch (e) {
+    stats.error = errorMessage(e); // R3: a run that throws closes its row as 'error', the message in stats.
+    throw e;
   } finally {
     stats.stoppedByQuota = stopped;
     stats.unitsSpent = budget.spent;
     await recordSpend(db, day, "youtube", budget.tally(), calls);
-    await finishRun(db, runId, stopped ? "partial" : "ok", stats);
+    await finishRun(db, runId, stats.error !== undefined ? "error" : stopped ? "partial" : "ok", stats);
   }
   return stats;
 }

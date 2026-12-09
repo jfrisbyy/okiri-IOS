@@ -3,10 +3,12 @@
 import { CONFIG } from "./config.ts";
 import { adminClient, callerUserId } from "./runtime.ts";
 import type { ProxyDeps } from "./proxy.ts";
+import { installReliabilitySink } from "./reliability_runtime.ts";
 import { storeModeCaptionsGuard } from "./remote_config_store.ts";
 
 export function proxyDeps(): ProxyDeps {
   const db = adminClient();
+  installReliabilitySink(db); // reliability layer: provider events and 401/402 alerts
   return {
     userId: (req) => callerUserId(req, db),
     async consume(userId, service, windowStartIso, windowSeconds, cap) {

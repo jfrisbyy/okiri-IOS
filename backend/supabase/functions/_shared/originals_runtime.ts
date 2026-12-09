@@ -17,7 +17,10 @@ import { CachedStockProvider, PexelsProvider, UnsplashProvider } from "./stock_i
 import type { StockImageProvider } from "./stock_images.ts";
 import { requireSecret } from "./runtime.ts";
 import type { Db } from "./runtime.ts";
-import { CONFIG } from "./config.ts";
+import { CONFIG, RELIABILITY_CONFIG } from "./config.ts";
+import { FailoverLlm, keyChain } from "./reliability.ts";
+import type { NamedLlm } from "./reliability.ts";
+import { installReliabilitySink } from "./reliability_runtime.ts";
 import { utcDayOf } from "./text_utils.ts";
 import { languageConfig } from "./languages.ts";
 import { languagePlugin } from "./lang/index.ts";
@@ -25,8 +28,27 @@ import { lexicalProfile, lexicalRules, lookupForms, textTokens, toWireLex } from
 import { LexiconCache, lexiconReady } from "./lexicon_store.ts";
 import type { LexProfiler } from "./rewrite_service.ts";
 
+/**
+ * The backend jobs' LLM: every OpenRouter key (primary, then OPENROUTER_API_KEY_STANDBY), then any configured
+ * fallback provider (RELIABILITY_CONFIG.llmFallbacks, empty until the owner picks one), behind FailoverLlm.
+ * Throws like requireSecret when no OpenRouter key is set at all.
+ */
 export function rawLlm(): LlmClient {
-  return new OpenRouterClient(requireSecret("OPENROUTER_API_KEY"), Deno.env.get("OKIRI_PUBLIC_URL")?.trim() || "https://okiri.app");
+  const referer = Deno.env.get("OKIRI_PUBLIC_URL")?.trim() || "https://okiri.app";
+  const env = (n: string) => Deno.env.get(n);
+  const keys = keyChain(env, "OPENROUTER_API_KEY");
+  if (!keys.length) requireSecret("OPENROUTER_API_KEY");
+  const clients: NamedLlm[] = keys.map((k) => ({ provider: "openrouter", slot: k.slot, client: new OpenRouterClient(k.key, referer) }));
+  for (const f of RELIABILITY_CONFIG.llmFallbacks) {
+    for (const k of keyChain(env, f.secret)) {
+      clients.push({
+        provider: f.name, slot: k.slot,
+        client: new OpenRouterClient(k.key, referer, fetch, null, { baseUrl: f.baseUrl, openRouterExtras: false, models: f.models }),
+      });
+    }
+  }
+  installReliabilitySink();
+  return clients.length === 1 ? clients[0].client : new FailoverLlm(clients);
 }
 
 export function meteredLlm(db: Db, now: () => Date): { llm: MeteredLlm; caps: SupabaseCaps } {

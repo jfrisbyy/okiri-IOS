@@ -24,6 +24,7 @@
 
 import { allowance, QuotaBudget, quotaDay } from "../_shared/quota.ts";
 import { adminClient, config, deadline, finishRun, preflight, recordSpend, requireSecret, runScheduled, spentToday, startRun } from "../_shared/runtime.ts";
+import { errorMessage } from "../_shared/run_log.ts";
 import type { Db } from "../_shared/runtime.ts";
 import { batches, channelRow, channelsByIds, refreshColumns, stillAllowed, videosByIds } from "../_shared/youtube.ts";
 import type { YouTubeClient } from "../_shared/youtube.ts";
@@ -57,6 +58,7 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
   };
   let calls = 0;
   let stopped = false;
+  let failed: string | null = null;
 
   try {
     // 1. Videos.
@@ -158,10 +160,13 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
     const usageBefore = new Date(now.getTime() - cfg.refresh.searchUsageRetentionDays * DAY_MS).toISOString().slice(0, 10);
     const { count: usage } = await db.from("search_usage").delete({ count: "exact" }).lt("day", usageBefore);
     stats.searchUsagePurged = usage ?? 0;
+  } catch (e) {
+    failed = errorMessage(e); // R3: a run that throws closes its row as 'error', the message in stats.
+    throw e;
   } finally {
     stats.stoppedByQuota = stopped;
     await recordSpend(db, day, "youtube", budget.tally(), { refresh: calls });
-    await finishRun(db, runId, stopped ? "partial" : "ok", stats);
+    await finishRun(db, runId, failed !== null ? "error" : stopped ? "partial" : "ok", failed !== null ? { ...stats, error: failed } : stats);
   }
   return stats;
 }

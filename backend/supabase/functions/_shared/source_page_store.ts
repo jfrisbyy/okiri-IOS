@@ -1,7 +1,8 @@
 // source_page_store.ts — the `source` function's real ports (Deno only; not imported by the unit tests).
 //
 // Reads: `channels`, `videos`, `source_videos` / `source_news_items` / `source_upload_exclusions`
-// (migration 0031), `official_candidates` (0023), `discover_candidates_v2` (0029). Writes: the
+// (migration 0031), `official_candidates` (0023), `discover_candidates_v2` (0029), and source
+// catalogue keyset RPCs (0036). Writes: the
 // on-demand cache `source_pages` (0031), the pool on a first play (`upsert_pool_videos`, 0026) and
 // `videos.first_played_at` (0031). Spend: `try_reserve_youtube_units` (kind `source_page`, 0002),
 // `consume_daily_counter` (0011), `consume_anon_allowance` (0027). Secrets: YOUTUBE_API_KEY (optional:
@@ -77,20 +78,19 @@ export function sourcePageDeps(): SourcePageDeps {
       return (data as ChannelInfo | null) ?? null;
     },
     async poolVideos(p) {
-      const rows = (await rpc<SourceVideoRow[] | null>("source_videos", { p })) ?? [];
-      if (rows.length === 0) return rows;
+      const rows = (await rpc<SourceVideoRow[] | null>(p.catalogue === true ? "source_video_catalogue" : "source_videos", { p })) ?? [];
+      // The catalogue RPC applies visibility and availability before selecting the window.
+      if (p.catalogue === true || rows.length === 0) return rows;
       const ids = rows.map((row) => row.id);
       const [publicRows, excluded] = await Promise.all([
-        db.from("videos").select("id, region_allowed, region_blocked")
+        db.from("videos").select("id")
           .eq("visibility", "all").or("privacy_status.is.null,privacy_status.eq.public")
           .in("pool_status", ["ready", "candidate"]).in("id", ids),
         uploadExclusions(ids, typeof p.country === "string" ? p.country : null),
       ]);
       if (publicRows.error) throw new Error(`source visibility read failed: ${publicRows.error.message}`);
-      const needsUnrestricted = p.strictRegion === true && !p.country;
-      const publicIds = new Set(publicRows.data.filter((row) => !needsUnrestricted ||
-        (row.region_allowed === null && !row.region_blocked?.length)).map((row) => row.id));
-      return { rows: rows.filter((row) => publicIds.has(row.id) && !excluded.has(row.id)), hitLimit: rows.length >= Number(p.limit) };
+      const publicIds = new Set(publicRows.data.map((row) => row.id));
+      return rows.filter((row) => publicIds.has(row.id) && !excluded.has(row.id));
     },
     async exclusions(ids, country) {
       if (ids.length === 0) return new Set();
@@ -103,9 +103,11 @@ export function sourcePageDeps(): SourcePageDeps {
       for (const row of known.data) excluded.add(row.id);
       return excluded;
     },
-    newsItems: async (p) => (await rpc<NewsCandidateRow[] | null>("source_news_items", { p })) ?? [],
-    officialItems: async (p) => (await rpc<OfficialCandidateRow[] | null>("official_candidates", { p })) ?? [],
-    discoverItems: async (p) => (await rpc<DiscoverCandidateRow[] | null>("discover_candidates_v2", { p })) ?? [],
+    newsItems: async (p) => (await rpc<NewsCandidateRow[] | null>(p.catalogue === true ? "source_news_catalogue" : "source_news_items", { p })) ?? [],
+    officialItems: async (p) =>
+      (await rpc<OfficialCandidateRow[] | null>(p.catalogue === true ? "source_official_catalogue" : "official_candidates", { p })) ?? [],
+    discoverItems: async (p) =>
+      (await rpc<DiscoverCandidateRow[] | null>(p.catalogue === true ? "source_article_catalogue" : "discover_candidates_v2", { p })) ?? [],
     async queueVersions(language, level, ids) {
       const { error } = await db.rpc("queue_level_versions", { p_language: language, p_level: level, p_original_ids: ids });
       if (error) console.error(`queue_level_versions failed: ${error.message}`);

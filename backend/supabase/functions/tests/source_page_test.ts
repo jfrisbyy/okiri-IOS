@@ -91,6 +91,25 @@ interface Fake {
   limiter: MemoryLimiter;
 }
 
+function fixtureCatalogue<T extends { published_at: string | null }>(
+  rows: T[], p: Record<string, unknown>, wireId: (row: T) => string, prefix = "",
+): T[] {
+  if (p.catalogue !== true) return rows;
+  const after = p.after as { id: string; publishedAt: string | null } | undefined;
+  const when = (value: string | null) => value === null ? "" : value;
+  return rows.filter((row) => (!p.entryId || p.entryId === wireId(row)) && (!after ||
+    when(row.published_at) < when(after.publishedAt) ||
+    (when(row.published_at) === when(after.publishedAt) && prefix + wireId(row) > after.id)))
+    .sort((a, b) => when(b.published_at).localeCompare(when(a.published_at)) || wireId(a).localeCompare(wireId(b)))
+    .slice(0, Number(p.limit));
+}
+
+function fixtureArticles<T extends NewsCandidateRow | DiscoverCandidateRow>(rows: T[], p: Record<string, unknown>): T[] {
+  const candidates = p.catalogue === true ? rows.filter((row) =>
+    Boolean(row.version_headline && row.version_paragraphs?.length) !== (p.pending === true)) : rows;
+  return fixtureCatalogue(candidates, p, (row) => `news:${row.original_id}:${p.language}:${p.level}`, "article:");
+}
+
 function fake(cfg: Config, over: Partial<{
   channel: ChannelInfo | null; pool: SourceVideoRow[]; cache: SourcePageCacheRow | null; uploads: YTVideoItem[];
   reserve: boolean; inPool: string[]; excluded: string[]; news: NewsCandidateRow[]; official: OfficialCandidateRow[];
@@ -105,11 +124,11 @@ function fake(cfg: Config, over: Partial<{
     tree: TOPIC_TREE,
     now: () => NOW,
     channel: () => Promise.resolve(over.channel === undefined ? { status: "approved", language: "fr", title: "Channel", subscriber_count: 1234, description: null } : over.channel),
-    poolVideos: () => Promise.resolve(over.pool ?? []),
+    poolVideos: (p) => Promise.resolve(fixtureCatalogue(over.pool ?? [], p, (row) => row.id)),
     exclusions: (ids) => Promise.resolve(new Set(ids.filter((id) => (over.excluded ?? []).includes(id)))),
-    newsItems: () => Promise.resolve(over.news ?? []),
-    officialItems: () => Promise.resolve(over.official ?? []),
-    discoverItems: () => Promise.resolve(over.discover ?? []),
+    newsItems: (p) => Promise.resolve(fixtureArticles(over.news ?? [], p)),
+    officialItems: (p) => Promise.resolve(fixtureCatalogue(over.official ?? [], p, (row) => row.video_id, "episode:")),
+    discoverItems: (p) => Promise.resolve(fixtureArticles(over.discover ?? [], p)),
     queueVersions: (_l, _lv, ids) => {
       f.queued.push(ids);
       return Promise.resolve();
@@ -173,6 +192,32 @@ function freshCache(items: YTVideoItem[], fetchedAt = "2026-12-08T06:00:00Z", ne
 }
 
 const channelV2 = `kind=video&id=${CH}&lang=fr&pageVersion=2`;
+
+Deno.test("source v2: a capped store walks tied and null-dated pool rows before proven provider exhaustion", async () => {
+  const sameTime = "2026-12-07T10:00:00.000002Z";
+  const f = fake(CONFIG, {
+    pool: [poolRow(3, "fr", { published_at: null }), poolRow(2, "fr", { published_at: sameTime }),
+      poolRow(1, "fr", { published_at: sameTime })],
+    cache: freshCache([], undefined, null), youtube: false,
+  });
+  const reads: Record<string, unknown>[] = [];
+  const read = f.deps.poolVideos;
+  f.deps.poolVideos = (p) => {
+    reads.push(p);
+    return read(p);
+  };
+  f.deps.page = { ...SOURCE_PAGE_CONFIG, latestCount: 1, maxPoolVideos: 2 };
+  const first = await page(await handleSourcePage(get(channelV2), f.deps));
+  assert(first.pagination?.state === "more");
+  const second = await page(await handleSourcePage(get(`${channelV2}&cursor=${first.pagination.cursor}`), f.deps));
+  assert(second.pagination?.state === "more");
+  const third = await page(await handleSourcePage(get(`${channelV2}&cursor=${second.pagination.cursor}`), f.deps));
+  assertEquals([first, second, third].flatMap((payload) => payload.episodes.map((episode) => episode.videoId)), [vid(1), vid(2), vid(3)]);
+  assertEquals(third.pagination, { state: "end" });
+  assertEquals(reads.map((params) => [params.limit, params.after]), [
+    [2, undefined], [2, { id: vid(1), publishedAt: sameTime }], [2, { id: vid(2), publishedAt: sameTime }],
+  ]);
+});
 
 Deno.test("source v2: overlapping provider pages produce a retryable scoped delta and preserve both chapters", async () => {
   const f = fake(configWithXx(), {

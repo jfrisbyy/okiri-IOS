@@ -62,7 +62,7 @@ export interface SourcePageDeps {
   // Reads (each throws when the read fails).
   channel(id: string): Promise<ChannelInfo | null>;
   /** The channel's pool videos in the language (and reverse videos with ready subtitles in it), `source_videos`. */
-  poolVideos(p: Record<string, unknown>): Promise<SourceVideoRow[] | { rows: SourceVideoRow[]; hitLimit: boolean }>;
+  poolVideos(p: Record<string, unknown>): Promise<SourceVideoRow[]>;
   /** Of `ids`, those rejected by the pool or reported unplayable (`source_upload_exclusions`). */
   exclusions(ids: string[], country: string | null): Promise<Set<string>>;
   /** An outlet's stories with their level version (`source_news_items`). */
@@ -232,11 +232,11 @@ async function getPage(req: Request, deps: SourcePageDeps): Promise<Response> {
         page = await channelPage(request, deps, who, now, paging, entry);
         break;
       case "news":
-        page = await outletPage(request, deps, entry ? undefined : paging, !!entry);
+        page = await outletPage(request, deps, paging, entry);
         break;
       case "story":
       case "official":
-        page = await officialPage(request, deps, entry ? undefined : paging, !!entry);
+        page = await officialPage(request, deps, paging, entry);
         break;
     }
     if (entry) {
@@ -259,39 +259,56 @@ async function getPage(req: Request, deps: SourcePageDeps): Promise<Response> {
   }
 }
 
+type PageProfile = Omit<SourceProfile, "covers" | "levelRange">;
+
 interface CatalogueEntry {
   id: string;
   publishedAt: string | null;
 }
 
+interface CatalogueItem extends CatalogueEntry {
+  episode?: SourceEpisode;
+  article?: FeedV2Item;
+}
+
 function catalogueOrder(a: CatalogueEntry, b: CatalogueEntry): number {
-  const date = (entry: CatalogueEntry) => entry.publishedAt === null ? -Infinity : Date.parse(entry.publishedAt);
+  // Date.parse truncates to milliseconds. PostgreSQL can distinguish rows below that precision.
+  const date = (entry: CatalogueEntry) => entry.publishedAt === null ? -Infinity : Date.parse(entry.publishedAt) * 1000 +
+    Number((/\.(\d+)/.exec(entry.publishedAt)?.[1] ?? "").padEnd(6, "0").slice(3, 6));
   const left = date(a);
   const right = date(b);
   return (left === right ? 0 : right - left) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 
-function catalogueWindow<T extends CatalogueEntry>(entries: T[], paging: PagingContext, size: number): T[] {
-  const after = paging.position;
-  const unique = new Map(entries.map((entry) => [entry.id, entry]));
-  return [...unique.values()].filter((entry) => after?.kind !== "catalogue" ||
-    (entry.id !== after.id && catalogueOrder(entry, after) > 0)).sort(catalogueOrder).slice(0, size + 1);
+function catalogueAfter(paging: PagingContext): CatalogueEntry | undefined {
+  const position = paging.position;
+  return position?.kind === "catalogue" ? { id: position.id, publishedAt: position.publishedAt } : undefined;
+}
+
+async function readCatalogueWindow<T>(
+  read: (params: Record<string, unknown>) => Promise<T[]>, params: Record<string, unknown>,
+  size: number, cap: number, key: (row: T) => CatalogueEntry,
+): Promise<T[]> {
+  if (size < 1) return [];
+  const limit = Math.min(size + 1, cap);
+  const rows = await read({ ...params, limit });
+  if (limit !== size || rows.length !== limit) return rows;
+  // At a cap equal to the requested page size, probe beyond the last row for lookahead.
+  return [...rows, ...await read({ ...params, limit: 1, after: key(rows[limit - 1]) })];
 }
 
 async function pageCatalogue(
-  request: SourcePageRequest, page: SourcePageResponse, paging: PagingContext, cfg: SourcePageConfig, complete: boolean,
+  request: SourcePageRequest, profile: PageProfile, items: CatalogueItem[], paging: PagingContext,
+  cfg: SourcePageConfig, size: number, complete: boolean,
 ): Promise<SourcePageResponse> {
-  const items = catalogueWindow([
-    ...page.episodes.map((episode) => ({ id: `episode:${episode.videoId}`, publishedAt: episode.publishedAt, episode, article: undefined })),
-    ...page.articles.map((article) => ({ id: `article:${article.id}`, publishedAt: article.publishedAt, episode: undefined, article })),
-  ], paging, cfg.latestCount);
-  const last = items[cfg.latestCount - 1];
-  const pagination = items.length > cfg.latestCount
+  items.sort(catalogueOrder);
+  const last = items[size - 1];
+  const pagination = items.length > size
     ? await paging.next({ kind: "catalogue", id: last.id, publishedAt: last.publishedAt })
     : complete ? { state: "end" } as const : paging.unavailable;
-  const shown = items.slice(0, cfg.latestCount);
-  return { ...buildPage(request, page.profile, shown.flatMap((i) => i.episode ? [i.episode] : []),
-    shown.flatMap((i) => i.article ? [i.article] : []), page.uploads, pagination.state === "more", cfg), pagination };
+  const shown = items.slice(0, size);
+  return { ...buildPage(request, profile, shown.flatMap((i) => i.episode ? [i.episode] : []),
+    shown.flatMap((i) => i.article ? [i.article] : []), "none", pagination.state === "more", cfg), pagination };
 }
 
 /** The pool row as `toFeedItemV2` reads it (no lex or engagement on a page: they are the feed's). */
@@ -321,16 +338,24 @@ async function channelPage(
   const channel = await deps.channel(request.id);
   // "Rejected" means blocked by the owner: no page.
   if (channel?.status === "rejected") return null;
-  const poolRead = await deps.poolVideos({
+  const poolParams = {
     channelId: request.id, language: request.language, native: request.native, country: request.country,
-    limit: p.maxPoolVideos, unplayableMinInstalls: deps.cfg.availability.reportMinInstalls,
+    unplayableMinInstalls: deps.cfg.availability.reportMinInstalls,
     unplayableDays: deps.cfg.availability.reportWindowDays, unplayableGlobalCodes: [...deps.cfg.availability.globalCodes],
     unplayableCountryCodes: [...deps.cfg.availability.countryCodes], metadataDays: deps.cfg.feedV2.metadataMaxAgeDays,
     variants: request.level === "A1" || request.level === "A2" ? ["simple", "natural"] : ["natural", "simple"],
-    strictRegion: !!paging,
-  });
-  const poolRows = Array.isArray(poolRead) ? poolRead : poolRead.rows;
-  const hitPoolLimit = Array.isArray(poolRead) ? poolRows.length >= p.maxPoolVideos : poolRead.hitLimit;
+  };
+  const cap = Math.min(p.maxPoolVideos, 400);
+  const size = Math.min(p.latestCount, cap);
+  let poolRows: SourceVideoRow[] = [];
+  if (entry) {
+    poolRows = await deps.poolVideos({ ...poolParams, catalogue: true, entryId: entry.id, limit: cap });
+  } else if (!paging) {
+    poolRows = await deps.poolVideos({ ...poolParams, limit: p.maxPoolVideos });
+  } else if (paging.position?.kind !== "uploads") {
+    poolRows = await readCatalogueWindow(deps.poolVideos, { ...poolParams, catalogue: true, after: catalogueAfter(paging) },
+      size, cap, (row) => ({ id: row.id, publishedAt: row.published_at }));
+  }
   const pool = poolEpisodes(poolRows, request, deps);
 
   if (entry) {
@@ -349,7 +374,7 @@ async function channelPage(
   }
   // On demand: the uploads list (cached 24 h, refreshed on open when stale, more on scroll).
   let cache = await deps.cached(request.id);
-  if (paging) return await pagedChannel(request, deps, who, now, paging, channel, poolRows, pool, hitPoolLimit, cache);
+  if (paging) return await pagedChannel(request, deps, who, now, paging, channel, poolRows, pool, size, cache);
   let uploadsState: SourcePageResponse["uploads"] = cache ? "stale" : "unavailable";
   const plan = fetchPlan(cache, request.more, now, p);
   if (plan.kind === "none") {
@@ -385,7 +410,7 @@ function catalogueRegionAllows(request: SourcePageRequest, row: { region_allowed
   return request.country !== null || (row.region_allowed === null && !row.region_blocked?.length);
 }
 
-function channelProfile(cache: SourcePageCacheRow | null, channel: ChannelInfo | null, poolRows: SourceVideoRow[]): Omit<SourceProfile, "covers" | "levelRange"> {
+function channelProfile(cache: SourcePageCacheRow | null, channel: ChannelInfo | null, poolRows: SourceVideoRow[]): PageProfile {
   const profile = cache?.profile;
   return {
     name: profile?.title ?? channel?.title ?? poolRows.find((r) => r.channel_title)?.channel_title ?? "",
@@ -397,22 +422,23 @@ function channelProfile(cache: SourcePageCacheRow | null, channel: ChannelInfo |
 
 async function pagedChannel(
   request: SourcePageRequest, deps: SourcePageDeps, who: { install: string | null; ip: string | null }, now: Date,
-  paging: PagingContext, channel: ChannelInfo | null, poolRows: SourceVideoRow[], pool: SourceEpisode[], hitPoolLimit: boolean,
+  paging: PagingContext, channel: ChannelInfo | null, poolRows: SourceVideoRow[], pool: SourceEpisode[], size: number,
   cache: SourcePageCacheRow | null,
 ): Promise<SourcePageResponse | null> {
   const cfg = deps.page;
   const position = paging.position?.kind === "uploads" ? paging.position : null;
-  const entries = position ? [] : catalogueWindow(mergeEpisodes(pool, []).map((episode) => ({
+  const entries = mergeEpisodes(pool, []).map((episode) => ({
     id: episode.videoId, publishedAt: episode.publishedAt, episode,
-  })), paging, cfg.latestCount);
-  const episodes = entries.slice(0, cfg.latestCount).map((entry) => entry.episode);
+  })).sort(catalogueOrder);
+  const episodes = entries.slice(0, size).map((entry) => entry.episode);
   let uploads: SourcePageResponse["uploads"] = isFresh(cache, now, cfg.cacheHours) ? "fresh" : cache ? "stale" : "unavailable";
   const response = (pagination: SourcePagination) => ({
     ...buildPage(request, channelProfile(cache, channel, poolRows), episodes, [], uploads, pagination.state === "more", cfg),
     pagination,
   });
-  if (entries.length > cfg.latestCount) {
-    const { id, publishedAt } = entries[cfg.latestCount - 1];
+  if (size < 1) return response(paging.unavailable);
+  if (entries.length > size) {
+    const { id, publishedAt } = entries[size - 1];
     return response(await paging.next({ kind: "catalogue", id, publishedAt }));
   }
   if (position && (position.revision !== cache?.fetched_at || uploads !== "fresh")) {
@@ -446,7 +472,7 @@ async function pagedChannel(
   const poolIds = new Set(pool.map((episode) => episode.videoId));
   const seen = new Set(cache.uploads.slice(0, offset).map((item) => item.id));
   for (const item of candidates) {
-    if (episodes.length >= cfg.latestCount) break;
+    if (episodes.length >= size) break;
     offset++;
     if (seen.has(item.id)) continue;
     seen.add(item.id);
@@ -461,7 +487,7 @@ async function pagedChannel(
   if (cachedContinuation || (providerContinuation && canFetch)) {
     return response(await paging.next({ kind: "uploads", revision: cache.fetched_at, offset }));
   }
-  const incomplete = Boolean(cache.next_page_token) || hitPoolLimit;
+  const incomplete = Boolean(cache.next_page_token);
   return response(incomplete ? paging.unavailable : { state: "end" });
 }
 
@@ -527,63 +553,131 @@ async function fetchUploads(
   return row;
 }
 
+type ArticleRow = NewsCandidateRow | DiscoverCandidateRow;
+
+function articleKey(row: ArticleRow, request: SourcePageRequest): CatalogueEntry {
+  return { id: `article:news:${row.original_id}:${request.language}:${request.level}`, publishedAt: row.published_at };
+}
+
+async function pendingVersions<T extends ArticleRow>(
+  read: (params: Record<string, unknown>) => Promise<T[]>, params: Record<string, unknown>,
+  request: SourcePageRequest, deps: SourcePageDeps, cap: number,
+): Promise<T[]> {
+  const queueLimit = deps.cfg.levelVersions.maxQueuePerRequest;
+  const rows = await read({ ...params, catalogue: true, pending: true, limit: Math.min(cap, Math.max(1, queueLimit)) });
+  const ids = rows.slice(0, queueLimit).map((row) => row.original_id);
+  if (ids.length > 0) await deps.queueVersions(request.language, request.level, ids);
+  return rows;
+}
+
 async function outletPage(
-  request: SourcePageRequest, deps: SourcePageDeps, paging?: PagingContext, lookup = false,
+  request: SourcePageRequest, deps: SourcePageDeps, paging?: PagingContext, entry?: EntryRequest,
 ): Promise<SourcePageResponse | null> {
-  const limit = request.paging ? 100 : deps.page.maxArticles;
-  const rows = await deps.newsItems({ outletId: request.id, language: request.language, level: request.level, limit });
-  const articles = rows
-    .map((r) => pageItem(newsItemV2(deps.tree, r, 1, request.language, request.level, deps.cfg.stats, deps.cfg.feedV2), r.source_score))
-    .filter((i): i is FeedV2Item => i !== null);
-  const missing = rows.filter((r) => !r.version_headline).map((r) => r.original_id).slice(0, deps.cfg.levelVersions.maxQueuePerRequest);
-  if (!lookup && missing.length > 0) await deps.queueVersions(request.language, request.level, missing);
-  const name = rows.find((r) => r.outlet_name)?.outlet_name?.trim() ?? "";
-  if (rows.length === 0 || name === "") return null;
-  const page = buildPage(request, { name, pictureUrl: null, platform: "news", followerCount: null, description: null },
-    [], articles, "none", false, deps.page);
-  return paging ? await pageCatalogue(request, page, paging, deps.page, rows.length < limit && missing.length === 0) : page;
+  if (entry?.kind === "episode") return null;
+  const cfg = deps.page;
+  const params = { outletId: request.id, language: request.language, level: request.level };
+  const article = (row: NewsCandidateRow) =>
+    pageItem(newsItemV2(deps.tree, row, 1, request.language, request.level, deps.cfg.stats, deps.cfg.feedV2), row.source_score) ?? undefined;
+  const profile = (name: string): PageProfile => ({ name, pictureUrl: null, platform: "news", followerCount: null, description: null });
+  if (!paging) {
+    const rows = await deps.newsItems({ ...params, limit: cfg.maxArticles });
+    const missing = rows.filter((row) => !row.version_headline).map((row) => row.original_id).slice(0, deps.cfg.levelVersions.maxQueuePerRequest);
+    if (missing.length > 0) await deps.queueVersions(request.language, request.level, missing);
+    const name = rows.find((row) => row.outlet_name)?.outlet_name?.trim();
+    if (!name) return null;
+    const articles = rows.map(article).filter((item): item is FeedV2Item => item !== undefined);
+    return buildPage(request, profile(name), [], articles, "none", false, cfg);
+  }
+  if (entry) {
+    const [row] = await deps.newsItems({ ...params, catalogue: true, entryId: entry.id, limit: 1 });
+    const item = row && article(row);
+    return item ? buildPage(request, profile(row.outlet_name ?? request.id), [], [item], "none", false, cfg) : null;
+  }
+  const cap = Math.min(cfg.maxArticles, 100);
+  const size = Math.min(cfg.latestCount, cap);
+  const key = (row: NewsCandidateRow) => articleKey(row, request);
+  const [rows, pending] = await Promise.all([
+    readCatalogueWindow(deps.newsItems, { ...params, catalogue: true, after: catalogueAfter(paging) }, size, cap, key),
+    pendingVersions(deps.newsItems, params, request, deps, cap),
+  ]);
+  const name = (rows.find((row) => row.outlet_name) ?? pending.find((row) => row.outlet_name))?.outlet_name?.trim();
+  if (!name && !paging.position) return null;
+  return await pageCatalogue(request, profile(name ?? request.id),
+    rows.map((row) => ({ ...key(row), article: article(row) })), paging, cfg, size, pending.length === 0);
+}
+
+function officialEpisode(row: OfficialCandidateRow, request: SourcePageRequest, deps: SourcePageDeps): SourceEpisode | undefined {
+  const item = pageItem(officialItemV2(deps.tree, row, 1, request.language));
+  if (!item || !item.video) return undefined;
+  return {
+    videoId: row.video_id, title: item.title, thumbnailUrl: item.video.thumbnailUrl, durationSeconds: row.duration_seconds,
+    isShort: row.is_short, publishedAt: row.published_at, viewCount: null, level: (row.level as CefrBand | null) ?? null,
+    levelIsEstimate: false, levelPending: false, inPool: true, reverse: false, topic: item.topic, moments: [], item,
+  };
 }
 
 async function officialPage(
-  request: SourcePageRequest, deps: SourcePageDeps, paging?: PagingContext, lookup = false,
+  request: SourcePageRequest, deps: SourcePageDeps, paging?: PagingContext, entry?: EntryRequest,
 ): Promise<SourcePageResponse | null> {
+  const cfg = deps.page;
   const account = accountOf(request.id);
   if (!account) return null;
-  const limit = request.paging ? 200 : deps.page.maxOfficialItems;
-  const officialRows = await deps.officialItems({
+  const profile: PageProfile = {
+    name: OFFICIAL_CONFIG.accounts[account]?.name ?? "Okiri", pictureUrl: null, platform: "okiri", followerCount: null, description: null,
+  };
+  const videoParams = {
     language: request.language, levels: ["A1", "A2", "B1", "B2", "C1", "C2"], kinds: ["short", "clip"], accounts: [account],
-    followed: [], rights: [...OFFICIAL_CONFIG.inAppRightsTiers], exclude: [], userId: null, seenDays: 0, limit,
-  });
-  const episodes: SourceEpisode[] = officialRows.flatMap((r) => {
-    const item = pageItem(officialItemV2(deps.tree, r, 1, request.language));
-    if (!item || !item.video) return [];
-    const level = (r.level as CefrBand | null) ?? null;
-    return [{
-      videoId: r.video_id, title: item.title, thumbnailUrl: item.video.thumbnailUrl, durationSeconds: r.duration_seconds,
-      isShort: r.is_short, publishedAt: r.published_at, viewCount: null, level, levelIsEstimate: false, levelPending: false,
-      inPool: true, reverse: false, topic: item.topic, moments: [], item,
-    }];
-  });
-  // Okiri's own pieces: discover (okiri.app) or stories (stories.okiri.app) at the learner's level.
+    followed: [], rights: [...OFFICIAL_CONFIG.inAppRightsTiers], exclude: [], userId: null, seenDays: 0,
+  };
   const pieceKind = account === "okiri" ? "discover" : account === "stories" ? "story" : null;
-  let articles: FeedV2Item[] = [];
-  let complete = officialRows.length < limit;
-  if (pieceKind) {
-    const pieceLimit = request.paging ? 200 : deps.page.maxArticles;
-    const rows = await deps.discoverItems({
-      language: request.language, level: request.level, kinds: [pieceKind], userId: null, exclude: [], interestTopics: [],
-      blockedTopics: [], seenDays: 0, seed: 0, limit: pieceLimit,
-    });
-    articles = rows.map((r) => pageItem(discoverItemV2(deps.tree, r, 1, request.language, request.level, deps.cfg.stats), r.source_score))
-      .filter((i): i is FeedV2Item => i !== null);
-    const missing = rows.filter((r) => !r.version_headline).map((r) => r.original_id).slice(0, deps.cfg.levelVersions.maxQueuePerRequest);
-    complete = complete && rows.length < pieceLimit && missing.length === 0;
-    if (!lookup && missing.length > 0) await deps.queueVersions(request.language, request.level, missing);
+  const articleParams = {
+    language: request.language, level: request.level, kinds: pieceKind ? [pieceKind] : [], userId: null, exclude: [], interestTopics: [],
+    blockedTopics: [], seenDays: 0, seed: 0,
+  };
+  const episode = (row: OfficialCandidateRow) => officialEpisode(row, request, deps);
+  const article = (row: DiscoverCandidateRow) =>
+    pageItem(discoverItemV2(deps.tree, row, 1, request.language, request.level, deps.cfg.stats), row.source_score) ?? undefined;
+
+  if (!paging) {
+    const rows = await deps.officialItems({ ...videoParams, limit: cfg.maxOfficialItems });
+    const episodes = rows.map(episode).filter((item): item is SourceEpisode => item !== undefined);
+    let articles: FeedV2Item[] = [];
+    if (pieceKind) {
+      const pieces = await deps.discoverItems({ ...articleParams, limit: cfg.maxArticles });
+      articles = pieces.map(article).filter((item): item is FeedV2Item => item !== undefined);
+      const missing = pieces.filter((row) => !row.version_headline).map((row) => row.original_id).slice(0, deps.cfg.levelVersions.maxQueuePerRequest);
+      if (missing.length > 0) await deps.queueVersions(request.language, request.level, missing);
+    }
+    return buildPage(request, profile, mergeEpisodes(episodes, []), articles, "none", false, cfg);
   }
-  const name = OFFICIAL_CONFIG.accounts[account]?.name ?? "Okiri";
-  const page = buildPage(request, { name, pictureUrl: null, platform: "okiri", followerCount: null, description: null },
-    mergeEpisodes(episodes, []), articles, "none", false, deps.page);
-  return paging ? await pageCatalogue(request, page, paging, deps.page, complete) : page;
+
+  if (entry?.kind === "episode") {
+    const [row] = await deps.officialItems({ ...videoParams, catalogue: true, entryId: entry.id, limit: 1 });
+    const item = row && episode(row);
+    return item ? buildPage(request, profile, [item], [], "none", false, cfg) : null;
+  }
+  if (entry?.kind === "article") {
+    if (!pieceKind) return null;
+    const [row] = await deps.discoverItems({ ...articleParams, catalogue: true, entryId: entry.id, limit: 1 });
+    const item = row && article(row);
+    return item ? buildPage(request, profile, [], [item], "none", false, cfg) : null;
+  }
+
+  const officialCap = Math.min(cfg.maxOfficialItems, 200);
+  const articleCap = Math.min(cfg.maxArticles, 200);
+  const size = Math.min(cfg.latestCount, officialCap, pieceKind ? articleCap : Infinity);
+  const after = catalogueAfter(paging);
+  const videoKey = (row: OfficialCandidateRow) => ({ id: `episode:${row.video_id}`, publishedAt: row.published_at });
+  const pieceKey = (row: DiscoverCandidateRow) => articleKey(row, request);
+  const [videos, pieces, pending] = await Promise.all([
+    readCatalogueWindow(deps.officialItems, { ...videoParams, catalogue: true, after }, size, officialCap, videoKey),
+    pieceKind ? readCatalogueWindow(deps.discoverItems, { ...articleParams, catalogue: true, after }, size, articleCap, pieceKey) : [],
+    pieceKind ? pendingVersions(deps.discoverItems, articleParams, request, deps, articleCap) : [],
+  ]);
+  return await pageCatalogue(request, profile, [
+    ...videos.map((row) => ({ ...videoKey(row), episode: episode(row) })),
+    ...pieces.map((row) => ({ ...pieceKey(row), article: article(row) })),
+  ], paging, cfg, size, pending.length === 0);
 }
 
 // MARK: - POST (first play)

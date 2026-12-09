@@ -52,7 +52,7 @@ import type { CandidateRow } from "../_shared/feed_select.ts";
 import { adminClient, callerUserId, config, json, preflight } from "../_shared/runtime.ts";
 import type { Db } from "../_shared/runtime.ts";
 import { languageConfig, resolveLanguage } from "../_shared/languages.ts";
-import { buildResponse, demandTopics, parseFeedRequestV2, planRequest } from "../_shared/feed_v2_select.ts";
+import { buildResponse, demandTopics, finalizeFeedPage, parseFeedRequestV2, planRequest } from "../_shared/feed_v2_select.ts";
 import type { NewsCandidateRow, PoolCandidateRow } from "../_shared/feed_v2_select.ts";
 import { TOPIC_TREE } from "../_shared/topics.ts";
 import type { Config } from "../_shared/config.ts";
@@ -97,7 +97,7 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   ]);
   if (pool.error) {
     console.error(`feed_candidates_v2 failed: ${pool.error.message}`);
-    return json({ error: "pool unavailable" }, 503);
+    return json({ error: "pool unavailable" }, 503, { "cache-control": "private, no-store", "x-okiri-feed-empty-reason": "source-unavailable" });
   }
   if (news.error) console.error(`news_candidates_v2 failed: ${news.error.message}`); // the page is served without news
   if (discover.error) console.error(`discover_candidates_v2 failed: ${discover.error.message}`); // served without discover
@@ -115,7 +115,15 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   const withOfficial = withOfficialItems(TOPIC_TREE, built.response, await officialRows(db, request, userId), request);
   const withDiscover = withDiscoverItems(TOPIC_TREE, withOfficial, discoverRows, request, plan.quotas);
   // Wave 5 (reverse videos): native-audio videos with checked target subtitles, on their own share (a failure serves the page without them).
-  const response = withReverseItems(withDiscover, await reverseRows(db, request, plan.quotas, userId, poolParams, cfg), request, plan.quotas);
+  const merged = withReverseItems(withDiscover, await reverseRows(db, request, plan.quotas, userId, poolParams, cfg), request, plan.quotas);
+  const { response, rejected } = finalizeFeedPage(request, plan, merged);
+  const headers: Record<string, string> = { "cache-control": "private, no-store" };
+  if (response.items.length === 0) {
+    headers["x-okiri-feed-empty-reason"] = Object.keys(rejected).length > 0 ? "excluded-candidates"
+      : news.error || discover.error ? "source-unavailable"
+      : missingVersions.length > 0 ? "versions-pending"
+      : "no-eligible-supply";
+  }
   const sideEffects: PromiseLike<unknown>[] = [];
   if (missingVersions.length > 0) {
     sideEffects.push(db.rpc("queue_level_versions", {
@@ -134,7 +142,7 @@ async function feedV2(req: Request, input: Record<string, unknown>, cfg: Config)
   }
   // Wave 5 (the headline sandwich): stored native headlines and A1 target lines for the page's articles (a read failure serves none).
   const lines = await readHeadlineLines(db, articleIds(response), [request.language, request.nativeLanguage]);
-  return json(withHeadlineLines(response, lines, request.nativeLanguage), 200, { "cache-control": "private, no-store" });
+  return json(withHeadlineLines(response, lines, request.nativeLanguage), 200, headers);
 }
 
 /**

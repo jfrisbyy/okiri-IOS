@@ -160,7 +160,9 @@ export function headImage(html: string, pageUrl: string): HeadImage | null {
     if (!raw) continue;
     try {
       const candidate = new URL(raw, pageUrl);
-      if (candidate.protocol === "https:" && !genericNewsImage(candidate.href)) { url = candidate.href; break; }
+      if (genericNewsImage(candidate.href)) continue;
+      if (candidate.protocol === "https:") { url = candidate.href; break; }
+      url ??= candidate.href;
     } catch { continue; }
   }
   if (!url) return null;

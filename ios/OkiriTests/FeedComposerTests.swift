@@ -284,6 +284,90 @@ struct FeedRecomposeTests {
         #expect(!store.feedTaste.allows(first))
     }
 
+    @Test func backscrollAndRapidFeedbackLeaveTheShownPrefixInPlace() async throws {
+        let (model, _, _) = model(.french)
+        let now = EngineFixtures.now
+        await model.load(now: now)
+        let first = try #require(model.items.first { $0.kind.isContent })
+        let laterIndex = try #require(model.items.indices.last { $0 < 12 && model.items[$0].kind.isContent })
+        let locked = model.items.prefix(laterIndex + 1).map(\.id)
+        model.cardDidAppear(model.items[laterIndex], now: now)
+        model.cardDidAppear(first, now: now.addingTimeInterval(1))
+        model.toggleLike(first, now: now.addingTimeInterval(1.1))
+        model.notInterested(first, now: now.addingTimeInterval(1.2))
+        model.cardDidDisappear(first, watchedSeconds: 0.5, now: now.addingTimeInterval(1.3))
+
+        #expect(!model.recomposeMillis.isEmpty)
+        #expect(model.items.prefix(locked.count).map(\.id) == locked)
+        #expect(Set(model.items.map(\.id)).count == model.items.count)
+    }
+
+    @Test func exactReturnAndDuePracticeFollowTheSelectedTarget() async throws {
+        let now = EngineFixtures.now
+        let dayTwo = now.addingTimeInterval(EngineFixtures.day)
+        let spanish = TargetLanguageConfig.synthetic("es")
+        let store = AppStore(persistence: nil, languageRegistry: [.french, spanish])
+        let conceptID = "present-er-verbs"
+        store.foundationContent = EngineFixtures.syntheticContent(for: [conceptID], itemsEach: 6)
+        store.gaps = store.foundationContent(now)
+        store.recordConceptCheck(conceptId: conceptID, format: .multipleChoice, correct: true, now: now)
+        let clip = FeedItem(id: "clip:shared-id", kind: .clip, topic: .travel, level: .A1, title: "synthetic clip",
+                            source: FeedSource(creator: "synthetic creator", platform: .youtube, url: nil),
+                            video: FeedVideo(videoId: "fixture-video", durationSeconds: 60, isShort: false,
+                                             thumbnailUrl: "", isTargetLanguageAudio: false, requiresTargetTranscript: true))
+        let sources = FeedSources(fetch: { request in
+            var batch = FeedSourceBatch()
+            batch.items = (0..<(Tuning.feedPageSize * 2)).map { index in
+                FeedItem(id: "news:fixture-\(request.page)-\(index)", kind: .news, topic: .news, level: .A1, title: "fixture",
+                         source: FeedSource(creator: "fixture-\(index)", platform: .news, url: nil))
+            }
+            batch.items.append(clip)
+            return batch
+        }, transcript: { _ in .noCaptions })
+        store.feedTaste.markSeen(clip.id)
+        let frenchActivation = store.feedActivationID
+        let original = FeedModel(store: store, sources: sources, seed: 25)
+        original.pendingExactReturn = { _ in
+            FeedExactReturn(activationID: frenchActivation, targetLanguage: "fr", itemID: clip.id)
+        }
+        await original.load(now: dayTwo)
+        #expect(original.items.first(where: { $0.kind.isContent })?.id == clip.id)
+        #expect(original.items.contains { $0.quickCheck?.recall?.conceptId == conceptID })
+
+        #expect(store.switchTargetLanguage(to: spanish.code, now: dayTwo))
+        #expect(!store.feedTaste.hasSeen(clip.id))
+        let baseline = FeedModel(store: store, sources: sources, seed: 25)
+        await baseline.load(now: dayTwo)
+        let switched = FeedModel(store: store, sources: sources, seed: 25)
+        let wrongTarget = FeedExactReturn(activationID: store.feedActivationID, targetLanguage: "fr", itemID: clip.id)
+        switched.pendingExactReturn = { _ in wrongTarget }
+        await switched.load(now: dayTwo)
+        #expect(switched.items.map(\.id) == baseline.items.map(\.id))
+        #expect(!switched.items.contains { $0.quickCheck?.recall?.conceptId == conceptID })
+
+        #expect(store.switchTargetLanguage(to: "fr", now: dayTwo))
+        let restored = FeedModel(store: store, sources: sources, seed: 25)
+        restored.remoteConfig = {
+            var config = RemoteConfig.defaults
+            config.storeMode = false
+            return config
+        }
+        let current = FeedExactReturn(activationID: store.feedActivationID, targetLanguage: "fr", itemID: clip.id)
+        restored.pendingExactReturn = { _ in current }
+        await restored.load(now: dayTwo)
+        #expect(restored.items.first(where: { $0.kind.isContent })?.id == clip.id)
+        #expect(restored.items.contains { $0.proving?.requirement == .recall && $0.proving?.conceptId == conceptID })
+
+        let concepts = store.concepts
+        let gaps = store.gaps
+        let taste = store.feedTaste
+        await restored.prepareClip(for: clip)
+        #expect(restored.preparation[clip.id] == .unavailable)
+        #expect(!restored.canMountPlayer(for: clip))
+        #expect(restored.pendingExactReturn(dayTwo)?.itemID == clip.id)
+        #expect(store.concepts == concepts && store.gaps == gaps && store.feedTaste == taste)
+    }
+
     @Test func theMediaShareHoldsAfterEveryRecompose() async throws {
         let (model, _, _) = model(.french)
         var t = EngineFixtures.now

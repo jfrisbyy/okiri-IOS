@@ -211,6 +211,45 @@ struct FeedProvingTests {
         #expect(s.concept(cid)?.proof.has(.recall) == true && s.concept(cid)?.proof.has(.productive) == true)
     }
 
+    @Test func assistedRecognitionLeavesDayTwoRecallOwedAndIndependentRecallClearsIt() async throws {
+        let conceptID = "present-er-verbs"
+        let assisted = store([conceptID])
+        let independent = store([conceptID])
+        let dayTwo = now.addingTimeInterval(day)
+        for history in [assisted, independent] {
+            history.recordConceptCheck(conceptId: conceptID, format: .multipleChoice, correct: true, now: now)
+        }
+        var rng = LessonRandom(seed: 17)
+        let dayOne = assisted.feedProvingTargets(now: now)
+        #expect(assisted.feedRecallChecks(targets: dayOne, now: now, rng: &rng).isEmpty)
+        #expect(assisted.feedConceptTargets(now: dayTwo)[conceptID]?.servableEvidence.contains(.recall) == true)
+
+        let sources = stubSources(prefix: "same-catalogue")
+        let model = FeedModel(store: assisted, sources: sources, seed: 17)
+        await model.load(now: dayTwo)
+        let recall = try #require(model.items.first { $0.quickCheck?.recall?.conceptId == conceptID })
+        #expect(recall.proving?.requirement == .recall)
+
+        let independentAttempt = FeedModel(store: independent, sources: sources, seed: 17)
+        await independentAttempt.load(now: dayTwo)
+        let independentRecall = try #require(independentAttempt.items.first { $0.quickCheck?.recall?.conceptId == conceptID })
+        let prompt = try #require(independentRecall.quickCheck?.recall)
+        #expect(independentAttempt.answerRecallCheck(independentRecall, typed: prompt.answer, now: dayTwo) == .correct)
+        #expect(independent.feedConceptTargets(now: dayTwo)[conceptID]?.servableEvidence.contains(.recall) != true)
+        let answered = FeedModel(store: independent, sources: sources, seed: 17)
+        await answered.load(now: dayTwo)
+        #expect(!answered.items.contains { $0.proving?.requirement == .recall && $0.proving?.conceptId == conceptID })
+
+        let watchOnly = FeedModel(store: assisted, sources: sources, seed: 17)
+        for kind in [FeedKind.quickCheck, .microLesson, .talkScene, .textScene, .speakPrompt] {
+            watchOnly.setHidden(kind, true)
+        }
+        await watchOnly.load(now: dayTwo)
+        #expect(watchOnly.items.contains { $0.kind.isContent })
+        #expect(!watchOnly.items.contains(where: FeedFlow.isLearning))
+        #expect(assisted.feedConceptTargets(now: dayTwo)[conceptID]?.servableEvidence.contains(.recall) == true)
+    }
+
     // MARK: - Say it
 
     @Test func aSayItLineIsAnAuthoredSentenceWithItsTargetForms() throws {

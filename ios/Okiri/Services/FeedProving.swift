@@ -44,6 +44,8 @@ nonisolated struct FeedProvingCandidate: Hashable, Sendable {
     let provedOnlyToday: Bool
     /// The rule counted it mastered once and it slipped since: a refresher.
     var wasProven: Bool = false
+    /// Whether the prerequisite recognition happened before today's review window.
+    var recallAllowedToday: Bool = true
 }
 
 /// A concept the feed works to prove, and the requirement its cards serve.
@@ -54,6 +56,7 @@ nonisolated struct FeedProvingTarget: Hashable, Sendable {
     let needs: [MasteryRequirement]
     /// A concept proven once that slipped back to learning: its cards are refreshers.
     var isRefresher: Bool = false
+    var recallAllowedToday: Bool = true
 
     var tag: FeedProvingTag { FeedProvingTag(conceptId: conceptId, requirement: requirement) }
 }
@@ -103,7 +106,7 @@ nonisolated enum FeedProving {
             }
             .prefix(limit)
             .map { FeedProvingTarget(conceptId: $0.0.conceptId, requirement: $0.1, needs: $0.0.needs,
-                                     isRefresher: $0.0.wasProven) }
+                                     isRefresher: $0.0.wasProven, recallAllowedToday: $0.0.recallAllowedToday) }
     }
 
     // MARK: Typed recall
@@ -239,7 +242,8 @@ extension AppStore {
             return FeedProvingCandidate(conceptId: concept.id, level: concept.cefrLevel, needs: needs,
                                         mastery: concept.mastery,
                                         provedOnlyToday: !days.isEmpty && days == [today],
-                                        wasProven: concept.provenAt != nil)
+                                        wasProven: concept.provenAt != nil,
+                                        recallAllowedToday: concept.proof.days(.recognition).contains { $0 < today })
         }
     }
 
@@ -254,10 +258,11 @@ extension AppStore {
     func feedRecallChecks(targets: [FeedProvingTarget], limit: Int = Tuning.feedRecallCheckPoolSize,
                           now: Date = Date(), language: FeedLanguage = .default,
                           rng: inout LessonRandom) -> [FeedItem] {
-        guard limit > 0 else { return [] }
+        guard limit > 0, currentTargetLanguage.code == language.code else { return [] }
         let day = dayKey(now)
-        var queues: [(FeedProvingTarget, [GapItem])] = targets.map { target in
-            (target, FeedPractice.microCandidates(gaps(forConcept: target.conceptId), conceptId: target.conceptId, now: now))
+        var queues: [(FeedProvingTarget, [GapItem])] = targets.compactMap { target in
+            guard target.recallAllowedToday || !target.needs.contains(.recall) else { return nil }
+            return (target, FeedPractice.microCandidates(gaps(forConcept: target.conceptId), conceptId: target.conceptId, now: now))
         }
         var out: [FeedItem] = []
         var progressed = true
@@ -286,7 +291,7 @@ extension AppStore {
     /// ranker never prefers them as proving cards and nothing they do is scored.
     func feedSayItCards(targets: [FeedProvingTarget], limit: Int = Tuning.feedSayItPoolSize,
                         now: Date = Date(), language: FeedLanguage = .default) -> [FeedItem] {
-        guard limit > 0 else { return [] }
+        guard limit > 0, currentTargetLanguage.code == language.code else { return [] }
         let day = dayKey(now)
         var out: [FeedItem] = []
         for target in targets where out.count < limit {

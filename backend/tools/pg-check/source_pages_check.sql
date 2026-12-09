@@ -168,6 +168,14 @@ select pg_temp.expect('keyset: an exhausted null boundary has no rows',
 select pg_temp.expect('keyset: exact entry can recheck outside the first capped read',
   (select id from public.source_video_catalogue(pg_temp.params('fr', '{"catalogue":true,"limit":1,"entryId":"en_rev__001"}'))),
   'en_rev__001');
+insert into public.rejected_videos (id, reason) values ('fr_ok_00001', 'fixture withdrawal after first page');
+select pg_temp.expect('keyset: continuation uses current eligibility after withdrawal',
+  (select array_agg(id) from public.source_video_catalogue(pg_temp.params('fr',
+    '{"catalogue":true,"limit":2,"after":{"id":"fr_cand_001","publishedAt":"2026-11-30T12:00:00.000001Z"}}'))),
+  array['en_rev__001']);
+select pg_temp.expect('keyset: previously eligible item cannot reopen after withdrawal',
+  (select count(*) from public.source_video_catalogue(pg_temp.params('fr', '{"catalogue":true,"limit":1,"entryId":"fr_ok_00001"}'))),
+  0::bigint);
 select pg_temp.expect('keyset: publisher ready selection precedes the read cap',
   (select original_id from public.source_news_catalogue('{"catalogue":true,"outletId":"outlet.example","language":"fr","level":"B1","limit":1}')),
   '00000000-0000-4000-8000-000000000001');

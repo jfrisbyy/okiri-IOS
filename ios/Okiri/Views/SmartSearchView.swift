@@ -163,8 +163,7 @@ private struct SmartSearchScreen: View {
             } else if model.currentContext?.resource == .personal {
                 let generation = model.generation
                 SmartSearchHistoryList(model: model, generation: generation, onPick: { entry in
-                    fieldFocused = false
-                    model.pickHistory(entry, generation: generation)
+                    if model.pickHistory(entry, generation: generation) { fieldFocused = false }
                 })
             }
         case .loading:
@@ -191,7 +190,7 @@ private struct SmartSearchScreen: View {
         withAnimation(.easeOut(duration: Tuning.smartSearchExpandSeconds)) { shown = true }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: UInt64(Tuning.smartSearchExpandSeconds * 1_000_000_000))
-            if !closing { fieldFocused = true }
+            if !closing, model.phase == .history { fieldFocused = true }
         }
     }
 
@@ -382,7 +381,9 @@ private struct SmartSearchTextField: View {
         HStack(spacing: Space.xs) {
             SmartSearchDraftField(text: model.text, focused: $fieldFocused,
                                   onEdit: { model.edit($0, isComposing: $1) },
-                                  onSubmit: { model.submit() })
+                                  onSubmit: {
+                                      if model.submit() { fieldFocused = false }
+                                  })
             if !model.text.isEmpty {
                 Button {
                     model.edit("", isComposing: false)

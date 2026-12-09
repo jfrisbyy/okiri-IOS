@@ -220,9 +220,10 @@ Deno.test("source v2: a capped store walks tied and null-dated pool rows before 
 });
 
 Deno.test("source v2: overlapping provider pages produce a retryable scoped delta and preserve both chapters", async () => {
+  const withdrawn: string[] = [];
   const f = fake(configWithXx(), {
     pool: [poolRow(1, "fr", { clip_start: 12, clip_end: 37 }), poolRow(1, "fr", { clip_start: 49, clip_end: 95 })],
-    cache: freshCache([upload(1), upload(2)]), uploads: [upload(1), upload(2), upload(3), upload(4)], excluded: [vid(4)],
+    cache: freshCache([upload(1), upload(2)]), uploads: [upload(1), upload(2), upload(3), upload(4)], excluded: withdrawn,
   });
   let viewer = "viewer-A";
   f.deps.viewer = () => Promise.resolve(viewer);
@@ -249,12 +250,17 @@ Deno.test("source v2: overlapping provider pages produce a retryable scoped delt
   const unavailable = await page(await handleSourcePage(get(nextURL), f.deps));
   assertEquals(unavailable.episodes, []);
   assertEquals(unavailable.pagination, { state: "unavailable", cursor: token });
+  withdrawn.push(vid(4));
   f.deps.youtube = provider;
   const next = await page(await handleSourcePage(get(nextURL), f.deps));
   assertEquals(next.episodes.map((episode) => episode.videoId), [vid(3)]);
   assertEquals(next.pagination, { state: "end" });
   const repeat = await page(await handleSourcePage(get(nextURL), f.deps));
   assertEquals(repeat, next);
+  const cachedEntry = get(`${channelV2}&entryId=episode:${vid(2)}`);
+  assertEquals((await handleSourcePage(cachedEntry, f.deps)).status, 200);
+  withdrawn.push(vid(2));
+  assertEquals((await handleSourcePage(cachedEntry, f.deps)).status, 404);
   assertEquals(f.ytCalls.length, 2, "one provider page and one details call");
 });
 

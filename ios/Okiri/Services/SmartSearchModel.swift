@@ -202,9 +202,11 @@ final class SmartSearchModel {
     // MARK: Searching
 
     /// Search what the field holds (or `query`, a tapped recent search).
-    func submit(_ query: String? = nil, now: Date? = nil) {
+    /// Returns whether the submitted query was accepted, including reuse of a current search.
+    @discardableResult
+    func submit(_ query: String? = nil, now: Date? = nil) -> Bool {
         synchronizeContext()
-        guard !isClosed, query != nil || !isComposing, let context = currentContext else { return }
+        guard !isClosed, query != nil || !isComposing, let context = currentContext else { return false }
         draftTask?.cancel()
         draftTask = nil
         if let query {
@@ -212,12 +214,13 @@ final class SmartSearchModel {
             isComposing = false
         }
         let clean = cleanedQuery
-        guard clean.count >= Tuning.smartSearchMinQueryChars else { return }
+        guard clean.count >= Tuning.smartSearchMinQueryChars else { return false }
         if explicitlySubmitted, request?.context == context, page?.query == clean,
            !catalogueOnly || (catalogueState != .unavailable && catalogueState != .forbidden) {
-            return
+            return true
         }
         beginSearch(clean, context: context, explicitly: true, now: now ?? clock())
+        return true
     }
 
     /// Only a committed draft can request suggestions. Ordinary drafts stay on the device.
@@ -629,10 +632,10 @@ final class SmartSearchModel {
 
     // MARK: History
 
-    func pickHistory(_ entry: SearchHistoryEntry, generation: Int) {
+    func pickHistory(_ entry: SearchHistoryEntry, generation: Int) -> Bool {
         synchronizeContext()
-        guard self.generation == generation, recent.contains(entry) else { return }
-        submit(entry.query)
+        guard self.generation == generation, recent.contains(entry) else { return false }
+        return submit(entry.query)
     }
 
     func removeHistory(_ entry: SearchHistoryEntry) {

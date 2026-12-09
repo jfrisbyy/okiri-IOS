@@ -267,3 +267,36 @@ If it conflicts, re-apply these three changes by hand.
   the FeedView edit minimal.
 - **A device test of the layout** is still needed: these views were only parsed on Linux. Check
   the icon-to-field match against the ring and avatar sizes on a real device in both text sizes.
+
+## Discovery acceptance on S12
+
+Starting revision `3c0d00814ba6542103fabf04c24100539e7cba89`. Use this checkout's
+synthetic `typed_catalogue_v1.json`, source fixtures and normal controller entry points.
+
+| Check | Expected and observed locally |
+| --- | --- |
+| Submit from the Search field | A committed query starts a request. Repeating an accepted query keeps the same request. Short, composing and unavailable input leave submission unaccepted. `SmartSearchModelTests` exercises these cases. The UIKit field checks marked text before submitting and dismisses focus only on acceptance. |
+| Creator catalogue | The injected normal launcher uses creator `UCabcdefghijklmnopqrstuv`. The source model reads two episodes, adds one unique episode on continuation, handles a repeated page, and resolves a full episode plus distinct 12- and 49-second windows on that same video. Exact eligibility denies the expired episode and first play can refuse the upload. |
+| Source store and service | Disposable PostgreSQL 17 applied and replayed `0036_source_catalogue_paging.sql`, including a replay with populated tables. A withdrawal between reads removed the lookahead item and denied its exact lookup. Deno and local PostgREST read a two-page creator with a controlled provider response, preserved the cursor on a temporary failure, suppressed the duplicate and withdrawn item, then ended. The eligible singleton returned one item and an explicit end. The publisher and official listings also crossed the store cap. |
+| Typed catalogue and attribution | The fixture maps `#éCOUTE` to topic `1104` and leaves an unknown spelling empty. The two `Écoute catalogue` sources preserve the publisher domain and the distinct story identity. `canonicalPersonalTagOpensItsItemAndFollowsThroughRelaunch` exercises navigation state, one French Follow and one Unfollow under repeated actions, and isolation from the second target. |
+| Scope and service failure | The search model drops delayed results across target changes and after revocation of an outstanding Class B page. Class A empty, Class B timeout and a revoked preview/open remain class-scoped. The model and handler keep service unavailability distinct from a legitimate empty result. |
+| Guest request and authority | This checkout has no `typed-search` gateway stanza. The native Deno test mounts the real `typed-search/index.ts` handler and returns fixture PostgREST responses. A fresh guest gets the eligible public `C#` video with `private, no-store`. Claimed classroom access is forbidden and a forged principal is rejected before any store read. Injected authority separately checks expiry, open, and a late class response after revocation as the second target succeeds. A 503 store fixture surfaces unavailable and the request succeeds again after recovery. |
+
+Reproduce with `ios/tools/linuxbuild/run.sh --filter 'SmartSearch|SourcePage'`,
+`PG_IMAGE=docker.io/library/postgres:17 bash backend/tools/pg-check/run_source_pages_check.sh`,
+and `deno test --allow-read tests/source_page_test.ts tests/official_accounts_test.ts tests/typed_search_test.ts`
+from `backend/supabase/functions`. The Linux engine harness passed 78 tests in 11 suites on
+Swift 6.2.4. Native Deno ran the focused tests with a local `node:assert` import mapping for
+the inaccessible JSR assertion package. Use the repository's Node test shim for its full
+backend suite. The mounted edge test specifically runs in Deno.
+
+Xcode and an iOS simulator were unavailable on the Linux runner. The selectors
+`OkiriUITests/OkiriUITests/testSmartSearchOpensCreatorProfilePlaysItemAndReturns` and
+`OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack` start at the ordinary Search button
+in the DEBUG fixture shell. Each expects the keyboard to close before the offscreen result
+is scrolled into view. The creator selector requests a 0:49 start and checks the profile
+and Search scroll positions on Back. The publisher selector opens the fixture interview
+and checks the retained result and query on Back. An iOS run of these selectors, provider
+playback with approved media, an approved live story-series identity, and admission through a
+registered gateway with production authority are separate checks.
+The owner's original one-item report still lacks an identifiable source and viewing context.

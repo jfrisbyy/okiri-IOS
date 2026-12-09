@@ -86,7 +86,10 @@ final class OkiriUITests: XCTestCase {
         let field = app.textFields["Search"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10), app.debugDescription)
         field.tap()
+        let keyboard = app.keyboards.firstMatch
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 10), app.debugDescription)
         field.typeText("Le Phare catalogue\n")
+        assertSearchKeyboardDismisses(keyboard)
 
         let result = app.buttons["smart-search-source-news:le-phare.example"].firstMatch
         let results = app.scrollViews["smart-search-results"].firstMatch
@@ -136,7 +139,10 @@ final class OkiriUITests: XCTestCase {
         let field = app.textFields["Search"].firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 10), app.debugDescription)
         field.tap()
+        let keyboard = app.keyboards.firstMatch
+        XCTAssertTrue(keyboard.waitForExistence(timeout: 10), app.debugDescription)
         field.typeText("Fixture Creator catalogue\n")
+        assertSearchKeyboardDismisses(keyboard)
 
         let results = app.scrollViews["smart-search-results"].firstMatch
         let target = app.buttons["smart-search-source-video:UCabcdefghijklmnopqrstuv"].firstMatch
@@ -189,6 +195,13 @@ final class OkiriUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [targetVisible], timeout: 10), .completed,
                        "Search did not retain the creator's position. \(app.debugDescription)")
         XCTAssertEqual(field.value as? String, "Fixture Creator catalogue")
+    }
+
+    @MainActor
+    private func assertSearchKeyboardDismisses(_ keyboard: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        let dismissed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: keyboard)
+        XCTAssertEqual(XCTWaiter.wait(for: [dismissed], timeout: 10), .completed,
+                       "An accepted Search should dismiss the keyboard.", file: file, line: line)
     }
 
     @MainActor

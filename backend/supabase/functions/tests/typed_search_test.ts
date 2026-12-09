@@ -59,10 +59,10 @@ function runner(initialAccess: VerifiedAccess | null) {
       return Promise.resolve(catalogue(context.language));
     },
   };
-  const run = (body: CatalogueRequest) => {
+  const run = (body: CatalogueRequest, request = httpRequest) => {
     const parsed = parseCatalogueRequest(body, languages);
     assert(parsed);
-    return searchCatalogue(httpRequest, parsed, deps);
+    return searchCatalogue(request, parsed, deps);
   };
   return {
     calls,
@@ -127,6 +127,73 @@ Deno.test("typed catalogue: class failures cannot downgrade to personal or anoth
   deps.authorize = undefined;
   assertEquals((await run({ ...base, scope })).status, "forbidden");
   assertEquals(calls.classroom + calls.personal, 0);
+});
+
+Deno.test("typed catalogue: an expired or unresolved session cannot read or open classroom material", async () => {
+  const scope = { kind: "class", id: "B" } as const;
+  const verified = { scope, language: "fr", principalId: "synthetic-learner" };
+  const { deps, calls, run } = runner(verified);
+  const expiresAt = 1_000;
+  let now = expiresAt - 1;
+  deps.authorize = (request) =>
+    Promise.resolve(
+      request.headers.get("authorization") === "Bearer classroom-fixture" && now < expiresAt ? verified : null,
+    );
+  const credential = new Request(httpRequest.url, { method: "POST", headers: { authorization: "Bearer classroom-fixture" } });
+  const search = { v: 1, language: "fr", scope, query: { kind: "hashtag", value: "#éCOUTE" } } as const;
+  assertEquals((await run(search, credential)).status, "matched");
+  assertEquals(calls.classroom, 1);
+  now = expiresAt;
+  const target = { kind: "topic", id: 1104 } as const;
+  for (
+    const response of [
+      await run(search, credential),
+      await run({ v: 1, language: "fr", scope, target, purpose: "open" }, credential),
+      await run(search),
+    ]
+  ) {
+    assertEquals(response.status, "forbidden");
+    assertEquals(response.hits, []);
+  }
+  assertEquals(calls.classroom, 1);
+  assertEquals(calls.personal, 0);
+});
+
+Deno.test("typed catalogue: reject an in-flight class page after revocation and a target switch", async () => {
+  const scope = { kind: "class", id: "B" } as const;
+  let current: VerifiedAccess = { scope, language: "fr", principalId: "synthetic-learner" };
+  const { deps, calls, run } = runner(current);
+  deps.timeoutMs = 2_000;
+  const readStarted = Promise.withResolvers<void>();
+  const resumeRead = Promise.withResolvers<void>();
+  deps.authorize = () => Promise.resolve(current);
+  deps.classroom = async () => {
+    calls.classroom++;
+    const beforeRevocation = catalogue("fr");
+    readStarted.resolve();
+    await resumeRead.promise;
+    return beforeRevocation;
+  };
+  const previous = run({ v: 1, scope, language: "fr", query: { kind: "hashtag", value: "#éCOUTE" } });
+  assertEquals(await Promise.race([readStarted.promise.then(() => "reading"), previous.then(() => "finished")]), "reading");
+  try {
+    current = { scope: { kind: "personal" }, language: "xx", principalId: "synthetic-learner" };
+    const secondTarget = fixture.cases.find((entry) => entry.name === "Second target plain vocabulary");
+    assert(secondTarget?.response);
+    assertEquals(await run(secondTarget.request), secondTarget.response);
+  } finally {
+    resumeRead.resolve();
+  }
+  assertEquals(await previous, {
+    v: 1,
+    language: "fr",
+    scope,
+    queryKind: "hashtag",
+    status: "forbidden",
+    hits: [],
+  });
+  assertEquals(calls.classroom, 1);
+  assertEquals(calls.personal, 1);
 });
 
 Deno.test("typed catalogue: preview and deep-open resolve only current eligible targets", async () => {
@@ -283,3 +350,97 @@ Deno.test("typed public publishers: canonical source and original require curren
   canServeArticle = false;
   assertEquals((await run({ ...base, target: source, purpose: "open" })).status, "empty");
 });
+
+// Mount the production entry point without a gateway or external database. The
+// Node shim supplies a different database client, so this case uses native Deno.
+if (typeof Deno.serve === "function") {
+  Deno.test("typed-search edge: guest request, class denial, and empty or unavailable transport", async () => {
+    const originalServe = Deno.serve;
+    const originalEnv = Deno.env.get;
+    const originalFetch = globalThis.fetch;
+    let mounted: ((request: Request) => Response | Promise<Response>) | undefined;
+    let state: "eligible" | "empty" | "unavailable" = "eligible";
+    const reads: string[] = [];
+    const database = "https://typed-search-store.example";
+    const video = { id: "aaaaaaaaaaa", title: "C# fixture video", channel_id: null, channel_title: null };
+    try {
+      Object.assign(Deno, {
+        serve: (handler: typeof mounted) => {
+          mounted = handler;
+        },
+      });
+      Deno.env.get = (name) => {
+        if (name === "SUPABASE_URL") return database;
+        if (name === "SUPABASE_SERVICE_ROLE_KEY") return "synthetic-local-service-role";
+        return undefined;
+      };
+      globalThis.fetch = (input, init) => {
+        const request = new Request(input, init);
+        const url = new URL(request.url);
+        reads.push(url.pathname);
+        assertEquals(url.origin, database);
+        assertEquals(request.headers.get("authorization"), "Bearer synthetic-local-service-role");
+        assert(
+          ["/rest/v1/rpc/feed_v2_eligible", "/rest/v1/news_sources", "/rest/v1/originals", "/rest/v1/rejected_videos"].includes(
+            url.pathname,
+          ),
+        );
+        if (state === "unavailable") return Promise.resolve(Response.json({ message: "Fixture store offline" }, { status: 503 }));
+        return Promise.resolve(Response.json(state === "eligible" && url.pathname.endsWith("/feed_v2_eligible") ? [video] : []));
+      };
+      await import("../typed-search/index.ts");
+      const handle = mounted;
+      assert(handle);
+      const base = { v: 1, language: "fr", scope: { kind: "personal" }, query: { kind: "text", value: "C#" } } as const;
+      const post = async (body: unknown, credential = "sb_publishable_fixture") => {
+        const response = await handle(
+          new Request("https://functions.example/functions/v1/typed-search", {
+            method: "POST",
+            headers: { "content-type": "application/json", apikey: "sb_publishable_fixture", authorization: "Bearer " + credential },
+            body: JSON.stringify(body),
+          }),
+        );
+        assertEquals(response.headers.get("cache-control"), "private, no-store");
+        return { status: response.status, body: await response.json() };
+      };
+      const eligible = await post(base);
+      assertEquals(eligible, {
+        status: 200,
+        body: {
+          v: 1,
+          language: "fr",
+          scope: base.scope,
+          queryKind: "text",
+          status: "matched",
+          hits: [{ kind: "video", title: video.title, target: { kind: "video", id: video.id } }],
+        },
+      });
+      assert(reads.includes("/rest/v1/rpc/feed_v2_eligible"));
+      const priorReads = reads.length;
+      const restricted = { ...base, scope: { kind: "class", id: "B" } };
+      assertEquals(await post(restricted, "expired-class-session"), {
+        status: 200,
+        body: { v: 1, language: "fr", scope: restricted.scope, queryKind: "text", status: "forbidden", hits: [] },
+      });
+      assertEquals((await post({ ...restricted, principalId: "forged" })).status, 400);
+      assertEquals((await post({ ...base, query: { kind: "hashtag", value: "#éCOUTE" } })).body.status, "unsupported");
+      assertEquals(reads.length, priorReads);
+      state = "empty";
+      const empty = await post(base);
+      assertEquals(empty.status, 200);
+      assertEquals(empty.body.status, "empty");
+      assertEquals(empty.body.hits, []);
+      state = "unavailable";
+      const failed = await post(base);
+      assertEquals(failed.status, 200);
+      assertEquals(failed.body.status, "unavailable");
+      assertEquals(failed.body.hits, []);
+      state = "eligible";
+      assertEquals(await post(base), eligible);
+    } finally {
+      Object.assign(Deno, { serve: originalServe });
+      Deno.env.get = originalEnv;
+      globalThis.fetch = originalFetch;
+    }
+  });
+}

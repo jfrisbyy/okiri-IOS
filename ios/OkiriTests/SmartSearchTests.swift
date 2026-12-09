@@ -571,6 +571,8 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
     private var classBState = "Class B class-only catalogue"
     private var pauseSourceOpen = false
     private var pausedSourceOpen: CheckedContinuation<Void, Never>?
+    private var holdClassBPage = false
+    private var heldClassBPage: CheckedContinuation<Void, Never>?
     private var publisherEntryAvailable = true
     private(set) var legacyCalls = 0
     private(set) var searchCalls: [SmartSearchCatalogueScope] = []
@@ -590,6 +592,22 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
 
     func changeClassBState(to name: String) { classBState = name }
     func withdrawPublisherEntry() { publisherEntryAvailable = false }
+
+    func delayClassBPage() { holdClassBPage = true }
+
+    func waitForClassBPage() async throws -> Bool {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+        while heldClassBPage == nil, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        return heldClassBPage != nil
+    }
+
+    func releaseClassBPage() {
+        holdClassBPage = false
+        heldClassBPage?.resume()
+        heldClassBPage = nil
+    }
 
     func delaySourceOpen() { pauseSourceOpen = true }
 
@@ -647,7 +665,12 @@ private actor CatalogueSourcesSpy: SmartSearchSources, SmartSearchTypedSources {
         switch scope {
         case .personal: return cases[languageCode == "fr" ? "French NFC and case" : "Second target has its own catalogue"]
         case .class("A"): return cases["Class A empty"]
-        case .class("B"): return classBState == "Class B timeout" ? nil : cases[classBState]
+        case .class("B"):
+            let response = cases[classBState]
+            if holdClassBPage {
+                await withCheckedContinuation { heldClassBPage = $0 }
+            }
+            return response
         default: return nil
         }
     }
@@ -753,7 +776,9 @@ struct SmartSearchModelTests {
     @Test func aTooShortQueryDoesNothing() throws {
         let model = SmartSearchModel(store: AppStore(persistence: nil), sources: StubSources(),
                                      historyStore: SearchHistoryStore(defaults: SS.defaults()), tree: try SS.tree())
-        model.submit(" a ")
+        model.edit(" a ", isComposing: false)
+        #expect(!model.submit())
+        #expect(model.text == " a ")
         #expect(model.phase == .history)
         #expect(model.recent.isEmpty)
     }
@@ -829,8 +854,11 @@ struct SmartSearchModelTests {
         let store = AppStore(persistence: defaults, languageRegistry: TargetLanguageConfig.testRuns)
         let model = SmartSearchModel(store: store, sources: spy, historyStore: SearchHistoryStore(defaults: defaults),
                                      tree: try SS.tree())
-        model.submit("#e\u{301}COUTE")
-        model.submit()
+        model.edit("#e\u{301}COUTE", isComposing: false)
+        #expect(model.submit())
+        let submittedGeneration = model.generation
+        #expect(model.submit())
+        #expect(model.generation == submittedGeneration)
         await settle(model)
         let tag = try #require(model.catalogueHits.first)
         #expect(tag.target == .topic(id: 1104))
@@ -845,6 +873,12 @@ struct SmartSearchModelTests {
         #expect(model.catalogueHits == results)
         #expect(model.generation == generation)
         await model.setFollowing(true, hit: topic.hit, generation: generation)
+        await model.setFollowing(true, hit: topic.hit, generation: generation)
+        let follows = store.telemetry.pendingEvents.filter { $0.name == "follow" }
+        #expect(follows.count == 1)
+        #expect(follows.first?.properties["ref"] == .string("1104"))
+        #expect(follows.first?.properties["targetLanguage"] == .string("fr"))
+        #expect(follows.first?.properties["surface"] == .string("search"))
         #expect(model.isFollowing(tag, generation: generation))
         model.dismissCatalogueTopic()
         #expect(model.catalogueHits == results)
@@ -863,6 +897,11 @@ struct SmartSearchModelTests {
         let reopened = try #require(next.catalogueHits.first)
         #expect(await next.resolveCatalogue(reopened, generation: next.generation)?.target == tag.target)
         await next.setFollowing(false, hit: reopened, generation: next.generation)
+        await next.setFollowing(false, hit: reopened, generation: next.generation)
+        let unfollows = relaunched.telemetry.pendingEvents.filter { $0.name == "unfollow" }
+        #expect(unfollows.count == 1)
+        #expect(unfollows.first?.properties["ref"] == .string("1104"))
+        #expect(unfollows.first?.properties["targetLanguage"] == .string("fr"))
         #expect(relaunched.follows.list(language: "fr").followedTopics.isEmpty)
     }
 
@@ -998,7 +1037,8 @@ struct SmartSearchModelTests {
         let model = SmartSearchModel(store: store, sources: spy, historyStore: history, tree: try SS.tree(),
                                      receiveFeedback: { feedback.append($0); return true })
         model.edit("#éCOUTE", isComposing: true)
-        model.submit()
+        #expect(!model.submit())
+        #expect(model.text == "#éCOUTE")
         try await Task.sleep(for: .milliseconds(350))
         #expect(await spy.searchCalls.isEmpty)
         #expect(model.recent.isEmpty)
@@ -1017,5 +1057,33 @@ struct SmartSearchModelTests {
         #expect(await spy.searchCalls == [.personal])
         #expect(feedback.isEmpty)
         #expect(history.scoped(to: guestFrench).load().entries.isEmpty)
+    }
+
+    @Test func revokedClassDropsAnOutstandingPageAndRejectsSubmission() async throws {
+        let spy = try catalogueSpy()
+        let store = AppStore(persistence: nil)
+        _ = store.beginSession(userId: "synthetic-member")
+        let history = SearchHistoryStore(defaults: SS.defaults())
+        var resource = SmartSearchModel.Resource.classCatalogue(id: "B")
+        let model = SmartSearchModel(store: store, sources: spy, historyStore: history, tree: try SS.tree(),
+                                     account: { .signedIn("synthetic-member") }, resource: { resource })
+        await spy.delayClassBPage()
+        defer { Task { await spy.releaseClassBPage() } }
+        try #require(model.submit("#éCOUTE"))
+        try #require(try await spy.waitForClassBPage())
+
+        resource = .unavailable
+        model.synchronizeContext()
+        model.edit("#éCOUTE", isComposing: false)
+        #expect(!model.submit())
+        await spy.releaseClassBPage()
+        for _ in 0..<10 { await Task.yield() }
+
+        #expect(model.scopedSearchUnavailable)
+        #expect(model.catalogueHits.isEmpty)
+        #expect(model.catalogueTopic == nil)
+        #expect(model.recent.isEmpty)
+        #expect(await spy.searchCalls == [.class(id: "B")])
+        #expect(await spy.legacyCalls == 0)
     }
 }

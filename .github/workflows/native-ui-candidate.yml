@@ -34,6 +34,8 @@ jobs:
             -only-testing:OkiriTests/PlaybackAvailabilityTests \
             -only-testing:OkiriTests/WorkspaceContextTests \
             -only-testing:OkiriTests/ContextualLibraryFlowTests \
+            -only-testing:OkiriTests/LibraryMediaReturnTests \
+            -only-testing:OkiriTests/FeedSelectionTests \
             -only-testing:OkiriUITests/NativeHomeUITests \
             -only-testing:OkiriUITests/OkiriUITests/testSmartSearchOpensCreatorProfilePlaysItemAndReturns \
             -only-testing:OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack \
@@ -63,8 +65,17 @@ jobs:
         shell: bash
         run: |
           if [ -d native-ui.xcresult ]; then
-            xcrun xcresulttool get test-results summary --path native-ui.xcresult > native-ui-summary.json
-            xcrun xcresulttool export attachments --path native-ui.xcresult --output-path native-ui-attachments
+            if xcrun xcresulttool get test-results summary --path native-ui.xcresult > native-ui-summary.json; then
+              python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("native-ui-summary.json").read_text())
+          keys = ("totalTestCount", "passedTests", "failedTests", "skippedTests", "result")
+          print("::notice title=Okiri XCTest results::" + json.dumps({k: data[k] for k in keys if k in data}))
+          PYTHON
+              xcrun xcresulttool export attachments --path native-ui.xcresult --output-path native-ui-attachments
+            fi
           fi
       - uses: actions/upload-artifact@v4
         if: always()

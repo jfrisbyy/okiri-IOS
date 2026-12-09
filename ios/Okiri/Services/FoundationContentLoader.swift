@@ -259,8 +259,10 @@ nonisolated enum FoundationContentLoader {
     private static let targetFiles: [FoundationContentTarget: FoundationContentFile] = {
         let urls = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? []
         var files: [FoundationContentTarget: FoundationContentFile] = [:]
-        for url in urls where url.lastPathComponent?.hasPrefix("FoundationContent.") == true {
-            guard let content = try? load(from: url as URL),
+        for resource in urls {
+            let url = resource as URL
+            guard url.lastPathComponent.hasPrefix("FoundationContent."),
+                  let content = try? load(from: url),
                   let target = content.target, content.synthetic == false,
                   url.lastPathComponent == "\(target.resourceName).json" else { continue }
             files[target] = content

@@ -12,51 +12,27 @@ Unverified entries are bibliographic leads. No inferred title or OCR fragment is
 
 ## id
 
-[V] The 1863 Javanese proverbs found in the targeted catalogue search cannot be relabeled Indonesian. [Javanese edition](https://archive.org/details/jstor-25733884)
+[V] The nominally Indonesian 1900 Padang volume Kitab Sariboe Pantoen contains distinctly Minangkabau forms in its numbered poems (e.g. the verbs for sleep and see and the local syntactic markers), although the digital catalogue gives id. The 1899 Batavia school reader’s own preface identifies a translation into Malay from Sundanese and says individual poems were replaced; it is not a secure source for anonymous Indonesian rhymes. [Padang collection](https://archive.org/details/Kitab_sariboe_pantoen) · [School reader preface](https://archive.org/details/kitabpembatjaanb00tiem)
 
 [V] The bounded second catalogue search returned 4 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28Minangkabau+OR+Maleische+OR+Javaansche+OR+Maleische%29+AND+title%3A%28spreekwoorden+OR+pantoens+OR+pantoen+OR+gezegden+OR+pantoen%29%29+AND+date%3A%5B1700+TO+1930%5D&output=json&rows=35). [EEN VERZAMELING VAN JAVAANSCHE SPREEKWOORDEN EN SPREEKWOORDELIJKE UITDRUKKINGEN. (Vervolg van blz. 2](https://archive.org/details/jstor-25733884) · [EENIGE MALEISCHE SPREEKWOORDEN EN SPREEKWIJZEN](https://archive.org/details/jstor-25735830) · [EEN VERZAMELING VAN JAVAANSCHE SPREEKWOORDEN EN SPREEKWOORDELIJKE UITDRUKKINGEN](https://archive.org/details/jstor-25733880)
 
 [V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The generic Pantun search returns Malay and modern web materials. The Indonesian locale and dated original need separate proof. [Wikisource lead](https://id.wikisource.org/wiki/Sastra_Lisan_Minangkabau/Kata_Pengantar)
 
-## ca
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Maspons i Labrós’s 1871 original is available in the target language. Several opened tales feature violence; inspect the whole piece before choosing an excerpt. [Gutenberg candidate](https://www.gutenberg.org/ebooks/75409)
-
-## ro
-
-[V] An additional edition is Artur Gorovei’s _Cimiliturile românilor_ (1898). OCR confuses ŏ/é-type print forms with digits and mangles the additional diacritics. Verify the specifically numbered original riddle and answer against print. [1898 edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Anton Pann’s 1847 collection is identified. The online transcription uses normalized spelling. Match words to an identified eligible print edition. [Archive candidate](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Wikisource lead](https://ro.wikisource.org/wiki/Povestea_vorbei)
-
-## nb
-
-[V] National origin has been established for the Asbjørnsen/Moe 1850 collection. Its mid-19th-century written forms are historically distinct from a contemporary Bokmål presentation. Check and label the exact item and period form before admission. [1850 collection](https://archive.org/details/norskefolkeeven00asbjgoog)
-
-[V] The bounded second catalogue search returned 2 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28Norske+Folkeeventyr+OR+norske+folkeeventyr%29+AND+creator%3A%28Asbj%C3%B8rnsen+OR+Moe%29%29+AND+date%3A%5B1800+TO+1930%5D&output=json&rows=35). [Norske Folkeeventyr, saml. og fortalte af P.C. Asbjørnsen og J. Moe. 2en forøgede Udg. Halvdeel 1](https://archive.org/details/norskefolkeeven00asbjgoog) · [Norske folkeeventyr](https://archive.org/details/b24868450)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Aasen’s collection is principally Landsmål/dialect; target is Bokmål. A heading saying only “Norwegian” or a collection in English cannot clear the variety. [Archive candidate](https://archive.org/details/norskeordsprog00aasegoog) · [Gutenberg candidate](https://www.gutenberg.org/ebooks/64189)
-
 ## af
+
+[V] The 1906 Afrikaanse gedigte is a collection of pieces contributed over three decades. Its subject sections include political and national mobilization, adult loss and graphic historical material. Several authors are signatures or pseudonyms. A surviving credit for an individual age-appropriate complete rhyme is required. [1906 collection](https://archive.org/details/afrikaansegedigt00afri)
 
 [V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The Afrikaans poetry search yielded multiple anthologies; separate original Afrikaans from translated verse and verify the contributor/date for each piece. [Gutenberg candidate](https://www.gutenberg.org/ebooks/16543)
 
-## hr
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Brlić-Mažuranić’s 1916 collection is indexed. Some tales are longer or feature frightening content; select age-appropriate, self-contained original passages from a supported edition. [Archive candidate](https://archive.org/details/slavnomu_puku_dalmatinskomu_1861-mate_ivicevic) · [Wikisource lead](https://hr.wikisource.org/wiki/Pri%C4%8De_iz_davnine)
-
 ## el
+
+[V] Politis volume VI is the second part of the Paradoseis, chiefly scholarly notes rather than the original requested Paroimiai collection. [Actual title leaf](https://archive.org/download/meletaiperitoubi06poli/page/n8.jpg)
 
 [V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The 1927 Chambry edition is Ancient Greek. The source describes Modern Greek renderings as user-written unless otherwise indicated. A current Modern Greek text needs a separately eligible edition. [Wikisource lead](https://el.wikisource.org/wiki/%CE%91%CE%B9%CF%83%CF%8E%CF%80%CE%BF%CF%85_%CE%9C%CF%8D%CE%B8%CE%BF%CE%B9)
 
-## ja
-
-[V] The catalogue has a 1914 _Hyakunin isshu_ volume. Its digitization metadata records “Permission Granted to Digitize Item”. Check the rights of the exact historical words, each hand/annotator, and retain only verified, suitable wording. [1914 catalogue](https://archive.org/details/hyakuninisshuiss00ozakuoft)
-
-[V] The bounded second catalogue search returned 15 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28%22Hyakunin+Isshu%22+OR+%22Hyakunin-isshu%22+OR+%22%E5%8F%A4%E4%BB%8A%E5%92%8C%E6%AD%8C%E9%9B%86%22+OR+%22%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96%22+OR+%22japanese+proverbs%22%29%29+AND+date%3A%5B1700+TO+1930%5D&output=json&rows=35). [Poem by Minamoto no Muneyuki Ason, from the series One Hundred Poems Explained by the Nurse (Hyakuni](https://archive.org/details/mma_poem_by_minamoto_no_muneyuki_ason_from_the_series_one_hundred_poems_explain_56979) · [Poem by Akazome Emon, from the series One Hundred Poems Explained by the Nurse (Hyakunin isshu uba g](https://archive.org/details/mma_poem_by_akazome_emon_from_the_series_one_hundred_poems_explained_by_the_nur_55609) · [Poem by Dainagon Tsunenobu (Minamoto no Tsunenobu, Katsura no Dainagon), from the series One Hundred](https://archive.org/details/mma_poem_by_dainagon_tsunenobu_minamoto_no_tsunenobu_katsura_no_dainagon_fro_56973)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. The Ogura Hyakunin Isshu index is identifiable; secure the precise printed text witness for each historical poem and capture a literal gloss. English fairy-tale editions do not attest original Japanese wording. [Gutenberg candidate](https://www.gutenberg.org/ebooks/4018) · [Wikisource lead](https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96)
-
 ## ko
+
+[V] The 1895 Korean Repository prints English renditions. The 1896 Landis column does print individual sayings in historical Hangul. The digital text does not preserve that script and the print pages were obtained for checking. [1896 original](https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n459.jpg)
 
 [V] The bounded second catalogue search returned 0 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28korean+OR+koreanische+OR+cor%C3%A9ens+OR+korea+AND+language%29+AND+title%3A%28folk+OR+proverbs+OR+songs+OR+riddles+OR+tales+OR+sprichw%C3%B6rter+OR+folklore%29%29+AND+date%3A%5B1750+TO+1930%5D&output=json&rows=35).
 
@@ -68,21 +44,9 @@ Unverified entries are bibliographic leads. No inferred title or OCR fragment is
 
 ## ar
 
+[V] The introduction to the 1875 Burckhardt volume explicitly identifies Cairo and the Delta; the edition is not Modern Standard Arabic. The 1806 Clarendon Arabic print of maxims attributed to Ali has a separate Arabic page with original vowel marks; the Library of Congress records no known restrictions. [Cairo edition](https://archive.org/details/arabicproverbsor00burc_0) · [Classical collection](https://archive.org/details/sententialiebnab00alii)
+
 [V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Burckhardt describes Egyptian usage; its retrieved OCR omits Arabic script. A second Kalila wa Dimna edition is 1937. Verify a pre-1931 original print witness and target variety. [Archive candidate](https://archive.org/details/arabicproverbso00burcgoog) · [Wikisource lead](https://ar.wikisource.org/wiki/%D9%83%D9%84%D9%8A%D9%84%D8%A9_%D9%88%D8%AF%D9%85%D9%86%D8%A9)
-
-## ms
-
-[V] The bounded second catalogue search returned 0 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=title%3A%28Dictionary+Malay+English+OR+Malay+Proverb+OR+Malay+sayings+OR+Pantun+Melayu%29+AND+date%3A%5B1750+TO+1930%5D&output=json&rows=35).
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. A historical Malay proverbs scan found in the archive carries an explicit non-commercial mark on the digital object. Use an independently sourced eligible witness. [Archive candidate](https://archive.org/details/alsoperhaps00swetrich) · [Wikisource lead](https://ms.wikisource.org/wiki/Pantun)
-
-## vi
-
-[V] The Hưng Nguyên materials have an ambiguous dual catalogue date, 1930/1996, with source text and edition roles requiring separation. [Catalogue](https://archive.org/details/ARC.HOANG.51)
-
-[V] The bounded second catalogue search returned 1 matching records on 2026-12-09. [Search and date range](https://archive.org/advancedsearch.php?q=%28title%3A%28%22t%E1%BB%A5c+ng%E1%BB%AF%22+OR+%22tuc+ngu%22+OR+%22ca+dao%22+OR+%22proverbes+annamites%22+OR+%22devinettes+annamites%22+OR+%22chansons+populaires+annamites%22%29%29+AND+date%3A%5B1750+TO+1930%5D&output=json&rows=35). [Ca dao Hưng Nguyên](https://archive.org/details/ARC.HOANG.51)
-
-[V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Wikisource returned a scholarly discussion of Vietnamese folk songs in the initial query. Locate a dated primary edition for each item. [Archive candidate](https://archive.org/details/phep-giang-tam-ngay) · [Wikisource lead](https://vi.wikisource.org/wiki/T%E1%BB%A5c_ng%E1%BB%AF%2C_phong_dao_v%C3%A0_%C4%91%E1%BB%8Ba_v%E1%BB%8B_c%E1%BB%A7a_n%C3%B3_trong_v%C4%83n_h%E1%BB%8Dc)
 
 ## ceb
 
@@ -110,6 +74,6 @@ Unverified entries are bibliographic leads. No inferred title or OCR fragment is
 
 ## so
 
-[V] One named candidate was submitted and ruled **UNSURE**. Schleicher/Reinisch, _Somali-Texte_, 1900, p. 87, fable II.6, “Der rabe und der fuchs”. The scope and rights of the edition were established. The independently opened scan did not establish unambiguous transcription of the dotted medial sign in the fourth paragraph or all vowel accent combinations. No wording was admitted. [Page 87](https://archive.org/download/somalitexte00schlgoog/page/n110.jpg)
+[V] Kirk’s 1905 A Grammar of the Somali Language, Prose I–X, includes poisoning, beheading, forcing spouses, animal death or demeaning disability imagery in the inspected short stories. The songs introduced at pp. 170–171 include fighting, courtship or romance. His introduction explicitly notes uncertainty about words and nonliteral renderings. The isolated lines explaining alliteration and pacing are not complete traditional watering chants. [1905 grammar](https://archive.org/details/grammarofsomalil00kirkuoft)
 
 [V-doc] Local source guidance: docs/content-sources/by-language/. [V] Bibliographic query run on 2026-12-09. Schleicher’s printed Somali collection is identified, with old spelling and a mixture of genres. Verify eligible child-friendly passages and an exact gloss. [Archive candidate](https://archive.org/details/somalitexte00schlgoog) · [Gutenberg candidate](https://www.gutenberg.org/ebooks/48598)

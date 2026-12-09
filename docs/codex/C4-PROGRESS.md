@@ -57,7 +57,7 @@ Use the public-domain-only text rule for material committed to the repository. S
 
 ## Next step
 
-Check the 1898 Romanian riddles, the 1891 Pahang Malay issue, the named 19th-century Catalan proverb anthology, and outstanding language-specific source leads in C4-rejected.md.
+Check the 1896 Korean proverbs, original 1806 Arabic maxims, 1831 Modern Greek and 1880 Turkish sources, and the remaining language-specific gates in C4-rejected.md.
 
 ## Commit log
 

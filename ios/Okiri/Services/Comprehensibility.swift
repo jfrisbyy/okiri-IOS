@@ -54,7 +54,8 @@ nonisolated enum Comprehensibility {
                         tolerance: Double = 0, coreBand: Int? = nil) -> ComprehensionContext {
         let tier = support ?? config.support(for: level)?.subtitles ?? .dual
         let t = clampTolerance(tolerance)
-        return ComprehensionContext(level: level, support: tier, window: shifted(window(for: tier, config: config), tolerance: t),
+        return ComprehensionContext(languageCode: config.code, level: level, support: tier,
+                                    window: shifted(window(for: tier, config: config), tolerance: t),
                                     tolerance: t, coreBandOverride: coreBand)
     }
 
@@ -198,7 +199,8 @@ nonisolated enum Comprehensibility {
     /// `feedUnknownLevelFit` with no band), no class or zone, no vocabulary value.
     static func assess(lex: FeedLexProfile?, itemLevel: CEFRLevel?, title: String? = nil,
                        snapshot: VocabularySnapshot, context: ComprehensionContext) -> ItemComprehension {
-        guard let lex, let c = coverage(lex: lex, snapshot: snapshot, title: title) else {
+        guard snapshot.languageCode == context.languageCode, let lex,
+              let c = coverage(lex: lex, snapshot: snapshot, title: title) else {
             let fit = itemLevel == nil
                 ? Tuning.feedUnknownLevelFit
                 : Tuning.feedNoLexFitDiscount * levelFit(itemLevel: itemLevel, learnerLevel: context.level)

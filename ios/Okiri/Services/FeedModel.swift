@@ -67,6 +67,17 @@ nonisolated enum FeedPreparation: Hashable, Sendable {
 final class FeedModel {
     let language: FeedLanguage
 
+    private struct ComprehensionScope: Equatable {
+        let target: String
+        let activation: UUID
+    }
+
+    private struct ComprehensionBasis {
+        let scope: ComprehensionScope
+        let snapshot: VocabularySnapshot
+        let context: ComprehensionContext
+    }
+
     /// The composed feed, in display order.
     private(set) var items: [FeedItem] = []
     /// True while a page of candidates is being fetched.
@@ -163,7 +174,7 @@ final class FeedModel {
     @ObservationIgnored private var lastComposedAt: Date? = nil
     /// FE-10: the vocabulary snapshot and comprehension context of the last compose: one per
     /// recompose (FE-6's contract), read by the scorer and by every zone estimate until the next.
-    @ObservationIgnored private var composeBasis: (snapshot: VocabularySnapshot, context: ComprehensionContext)? = nil
+    @ObservationIgnored private var composeBasis: ComprehensionBasis? = nil
     /// FE-8: the last fetch was answered by the shared pool (refetch below
     /// `Tuning.feedCandidateRefetchBelow` instead of a page).
     @ObservationIgnored private(set) var lastFetchUsedPool = false
@@ -467,7 +478,7 @@ final class FeedModel {
     private func composePage(now: Date) {
         applyFollows()   // FE-22: taste reads the follows as they stand
         mergeMicroPacks(now: now)   // FE-13: pack cards ready on the shelf join the learning pool
-        var context = FeedRankContext(level: store.learnerLevel, taste: store.feedTaste, now: now,
+        var context = FeedRankContext(level: comprehensionLevel, taste: comprehensionTaste, now: now,
                                       watchingUnlocked: isWatchingUnlocked, language: language)
         lastComposedAt = now
         context.scoring = scoringInputs(now: now)   // FE-10: one taste and one vocabulary snapshot per compose
@@ -567,18 +578,42 @@ final class FeedModel {
                                     ? flowState.sessionSuccessRate : nil)
     }
 
-    /// FE-10: the vocabulary snapshot and comprehension context of this feed's language:
-    /// the store's model when the feed is in the store's current language, else that
-    /// language's level prior (a feed in another language never reads this one's words).
-    /// The window is shifted by the difficulty tolerance τ taste v2 learns (FE-9).
-    private func comprehensionBasis(now: Date) -> (snapshot: VocabularySnapshot, context: ComprehensionContext) {
-        let tolerance = store.feedTaste.difficultyTolerance
-        guard store.currentTargetLanguage.code == language.code else {
-            let level = store.vocabularyPriorLevel
-            return (VocabularySnapshot.prior(config: language, level: level, day: store.vocabularyDay(now)),
-                    Comprehensibility.context(config: language, level: level, tolerance: tolerance))
+    private var comprehensionScope: ComprehensionScope {
+        ComprehensionScope(target: language.code, activation: store.feedActivationID)
+    }
+
+    private var currentComprehensionBasis: ComprehensionBasis? {
+        guard let composeBasis, composeBasis.scope == comprehensionScope else { return nil }
+        return composeBasis
+    }
+
+    private var isActiveComprehensionTarget: Bool { store.currentTargetLanguage.code == language.code }
+
+    private var parkedComprehensionLevel: CEFRLevel? {
+        guard let record = store.parkedLanguageRecord(language.code), record.hasCompletedAssessment else { return nil }
+        return record.latchedLevel.flatMap(CEFRLevel.init(rawValue:)) ?? CEFRLevel(rawValue: record.assessedLevel)
+    }
+
+    private var comprehensionLevel: CEFRLevel {
+        isActiveComprehensionTarget ? store.learnerLevel : (parkedComprehensionLevel ?? .A1)
+    }
+
+    private var comprehensionTaste: FeedTaste {
+        isActiveComprehensionTarget ? store.feedTaste : FeedTaste()
+    }
+
+    /// Read personal vocabulary and tolerance from the active target. For a parked or
+    /// unopened target, start with its level prior and default support.
+    private func comprehensionBasis(now: Date) -> ComprehensionBasis {
+        let scope = comprehensionScope
+        if isActiveComprehensionTarget {
+            return ComprehensionBasis(scope: scope, snapshot: store.vocabularySnapshot(now: now),
+                                      context: store.comprehensionContext(tolerance: store.feedTaste.difficultyTolerance))
         }
-        return (store.vocabularySnapshot(now: now), store.comprehensionContext(tolerance: tolerance))
+        let level = parkedComprehensionLevel
+        return ComprehensionBasis(scope: scope,
+                                  snapshot: VocabularySnapshot.prior(config: language, level: level, day: store.vocabularyDay(now)),
+                                  context: Comprehensibility.context(config: language, level: level))
     }
 
     /// FE-10: the comprehension zone the flow controller sees for a card (for measurement).
@@ -590,9 +625,9 @@ final class FeedModel {
     /// items with a lexical profile (one snapshot per call), else the level stub.
     private var zones: any FeedZoneEstimating {
         if let zoneEstimator { return zoneEstimator }
-        let fallback = FeedLevelZoneEstimator(level: store.learnerLevel)
+        let fallback = FeedLevelZoneEstimator(level: comprehensionLevel)
         guard !lexProfiles.isEmpty else { return fallback }
-        let basis = composeBasis ?? comprehensionBasis(now: lastComposedAt ?? Date())   // FE-10: the scorer's basis
+        let basis = currentComprehensionBasis ?? comprehensionBasis(now: lastComposedAt ?? Date())
         return FeedValueZoneEstimator(snapshot: basis.snapshot, context: basis.context, language: language,
                                       profiles: lexProfiles, fallback: fallback)
     }
@@ -611,7 +646,7 @@ final class FeedModel {
         let level = store.learnerLevel
         let targets = cached ?? (language.readiness.offersConceptCards ? store.feedConceptTargets(now: now) : [:])
         // FE-13: the core-word term reads FE-6's snapshot of this compose (unproven share of a pack's lemmas).
-        let snapshot = composeBasis?.snapshot
+        let snapshot = currentComprehensionBasis?.snapshot
         return FeedSlotPlan.make(level: level, flow: flowState, context: context(at: now), zones: zones,
                                  targets: targets,
                                  profile: LearningPlannerProfile(level: level, goalTopics: profileGoalTopics(now: now),   // FE-17
@@ -1712,7 +1747,7 @@ extension FeedModel {
             }
         }
         rebuildCadence()
-        var context = FeedRankContext(level: store.learnerLevel, taste: store.feedTaste, now: now,
+        var context = FeedRankContext(level: comprehensionLevel, taste: comprehensionTaste, now: now,
                                       watchingUnlocked: isWatchingUnlocked, language: language)
         let inputs: FeedComposeInputs
         if composeInputsStale || swipesSinceInputs >= max(1, Tuning.feedRecomposeInputsEveryCards) || composeInputs == nil {
@@ -1739,7 +1774,8 @@ extension FeedModel {
     /// estimate thinks gets items in their real comfort window. Selection only: no word is
     /// marked known, and a missing tap is never proof.
     fileprivate func calibrateFromTaps(_ item: FeedItem, signal: FeedSignal?, watchedSeconds: Double?, now: Date) {
-        guard Tuning.feedTapCalibrationEnabled, signal != .skippedFast, let basis = composeBasis,
+        guard Tuning.feedTapCalibrationEnabled, isActiveComprehensionTarget, signal != .skippedFast,
+              let basis = currentComprehensionBasis,
               let lex = item.lex ?? lexProfiles[item.id], lex.isWellFormed else { return }
         let fraction: Double
         if item.kind.isVideo {
@@ -1763,7 +1799,7 @@ extension FeedModel {
     /// The scorer's inputs for a recompose: a fresh taste snapshot (the swipe just taught
     /// it), the last compose's vocabulary basis (answers move it; a page refreshes it).
     private func recomposeScoringInputs(now: Date) -> FeedScoringInputs {
-        guard let basis = composeBasis else { return scoringInputs(now: now) }
+        guard let basis = currentComprehensionBasis else { return scoringInputs(now: now) }
         var inputs = FeedScoringInputs(taste: tasteSnapshot(now: now), tree: tasteTree, vocabulary: basis.snapshot,
                                        comprehension: basis.context, profiles: lexProfiles, config: rankerConfig,
                                        flowSuccess: flowState.successes + flowState.failures >= max(1, Tuning.feedFlowMinOutcomes)

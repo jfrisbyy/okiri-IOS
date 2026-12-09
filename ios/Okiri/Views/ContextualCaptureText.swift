@@ -37,8 +37,8 @@ struct ContextualCaptureText: View {
         .onPreferenceChange(ContextualCaptureFrames.self) { value in
             Task { @MainActor in frames = value }
         }
-        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, action: updateSelection),
-                 including: source.reviewedRoute == nil ? .all : .subviews)
+        .gesture(ReaderPhrasePress(cancelsTouchesInView: true, isEnabled: source.reviewedRoute == nil,
+                                   action: updateSelection))
         .onChange(of: source) { _, _ in clearSelection() }
         .onChange(of: source.revisionIdentity) { _, _ in clearSelection() }
     }

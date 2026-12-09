@@ -214,6 +214,9 @@ private enum ReaderLayout {
 /// scrolling to the reader. A stationary press can then drag across nearby words.
 struct ReaderPhrasePress: UIGestureRecognizerRepresentable {
     var cancelsTouchesInView = false
+    /// False leaves the recogniser installed but inert, so only the subviews' own gestures run
+    /// (what `GestureMask.subviews` does for a SwiftUI gesture; a representable takes no mask).
+    var isEnabled = true
     let action: (UIGestureRecognizer.State, CGPoint) -> Void
 
     func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
@@ -221,7 +224,12 @@ struct ReaderPhrasePress: UIGestureRecognizerRepresentable {
         press.minimumPressDuration = Tuning.readerPhraseHoldSeconds
         press.allowableMovement = 8
         press.cancelsTouchesInView = cancelsTouchesInView
+        press.isEnabled = isEnabled
         return press
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        recognizer.isEnabled = isEnabled
     }
 
     func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {

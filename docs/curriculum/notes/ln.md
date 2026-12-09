@@ -125,14 +125,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** every noun is stored with its pair; the plural is a prefix swap, not a suffix. In Kinshasa, agreement beyond the plural is light, so the class matters mostly for forming the plural.
 - **Pitfalls:** en, es, pt-BR, fr: adding a plural suffix or leaving the singular prefix on; fr: hunting for gender; zh-Hans, hi: dropping the plural where context gives number.
 - **Teach and prove:** two pairs at a time with frequent nouns (people first); sg/pl recall, sort-by-prefix, listening for the plural. Mastery: correct plurals on unseen nouns of a regular pair, and no plural forced on class 9/10.
-- **Sources:** Map §6 row: M20 ch. 3; APiCS F22, F23, F25; ex. 60-32–40 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 3; APiCS F22, F23, F25; ex. 60-32–40 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `subject-markers`
 - **Form:** one prefix per person and number on every verb (na-, o-, a-, to-, bo-, ba- in the frequency build's analysis [V-doc `lingala-frequency.md` §1.3]); a distinct third-person prefix for inanimate subjects (e-) [V-doc map].
 - **Use:** the prefix is the subject; a free pronoun is added only for emphasis or contrast.
 - **Pitfalls:** en, fr, pt-BR: adding a free pronoun every time; all: using the animate prefix for things (the animacy split, not he/she).
 - **Teach and prove:** persons with one form (-í) first; transformation drills (change the subject), "who did it" listening. Mastery: correct prefix, including animate/inanimate, in short free answers.
-- **Sources:** Map §6 row: APiCS F13, F62; ex. 60-21; M20 ch. 6 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Build and spelling facts: `docs/lingala-frequency.md` [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F13, F62; ex. 60-21; M20 ch. 6 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Build and spelling facts: `docs/lingala-frequency.md` [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `independent-pronouns`
 - **Form:** one free pronoun for each of the six persons, plus the inanimate third-person *yango* (rank 7 in balanced v2 [V computed]); the third person thus splits animate and inanimate. Short forms of "I" and "it" in fast speech [V-doc map, WAXAL count].
@@ -146,7 +146,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** the dictionary form, and the form after "want to", "go to", auxiliaries and the prohibitive.
 - **Pitfalls:** all: confusing the infinitive ko- with the future marker -ko- (different slot: before the root after a subject prefix); en: dropping ko- after "want".
 - **Teach and prove:** every verb is introduced in the infinitive; recognise ko- in two positions (start of word vs after the subject prefix). Mastery: correct infinitive after "want", "go" and "must" in gap fills.
-- **Sources:** Map §6 row: APiCS F43; ex. 60-39, 60-139; M20 ch. 6 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Build and spelling facts: `docs/lingala-frequency.md` [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F43; ex. 60-39, 60-139; M20 ch. 6 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Build and spelling facts: `docs/lingala-frequency.md` [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `copula-to-be`
 - **Form:** one verb "be" (citation form with -zal-), contracted short forms with -za in everyday speech; the short third-person inanimate form outnumbers the full one about 3:1 in the map's WAXAL sample [V-doc map].
@@ -202,7 +202,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** "of", and descriptions (a colour, the sex of an animal, a material).
 - **Pitfalls:** en: possessor-first order; fr: fine order but expects agreement in formal texts; all: using ya for pronoun possessors (see `possessive-na-pronoun`).
 - **Teach and prove:** "X of Y" chunks with family and objects. Mastery: correct order in description tasks.
-- **Sources:** Map §6 row: M20 ch. 5; APiCS F2, F38, F117; ex. 60-2, 60-52, 60-166–169; invariance: APiCS examples with nouns of several classes (ex. 60-166; the F28 and F42 comments) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 5; APiCS F2, F38, F117; ex. 60-2, 60-52, 60-166–169; invariance: APiCS examples with nouns of several classes (ex. 60-166; the F28 and F42 comments) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `possessive-na-pronoun`
 - **Form:** noun + na + independent pronoun (443 vs 5 against ya + pronoun in the map's WAXAL sample [V-doc map]); ya + pronoun for stand-alone "mine" and for contrast before the noun.
@@ -230,7 +230,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** the all-purpose link; direction comes from the verb, not the preposition.
 - **Pitfalls:** en, fr, es, pt-BR: joining clauses with na; all: looking for separate into/out of; reading: in unmarked informal text the 1sg subject prefix na- is often written detached, so it looks like the preposition na; it is resolved by position (directly before a verb root) [I].
 - **Teach and prove:** meaning-from-context tasks (with / at / and); a "never between clauses" contrast item. Mastery: na used for its noun-level functions, not clause linking.
-- **Sources:** Map §6 row: M20 ch. 5; APiCS F70–72, F79–83; ex. 60-97–102, 60-110–120 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 5; APiCS F70–72, F79–83; ex. 60-97–102, 60-110–120 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `no-articles-specific-reference`
 - **Form:** no articles; "one" or "other" after the noun for "a certain" [V-doc map].
@@ -244,7 +244,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** instructions, invitations to eat or sit, directions.
 - **Pitfalls:** all: using the bare imperative to elders (politeness is `polite-requests`, A2); fr: tu/vous imperative logic.
 - **Teach and prove:** classroom and taxi commands; singular vs plural. Mastery: correct number; softened form with an elder.
-- **Sources:** Map §6 row: APiCS ex. 60-76; FSI; plural and softening (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS ex. 60-76; FSI; plural and softening (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `locative-relational-nouns`
 - **Form:** na + relational noun + ya + noun for inside, on top of, under, in front of, behind, beside (kati, likoló, nsé, liboso, sima, pembeni: ranks 15, 37, 451, 22, 188, 260 in balanced v2); place adverbs awa, wana, kuna (ranks 27, 17, 70) [V computed]. Added today.
@@ -255,13 +255,13 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 
 ### `yes-no-answers-and-tags`
 - **Form:** the yes words (iyo and ee, [I]); in balanced v2 ee is rank 831 (perhaps as an interjection; its meaning there is unverified) and iyo is absent from the top 1,000 [V computed, corrected at the resolver pass]; té as "no", echo questions, and té? as a tag [I]. Added today.
-- **Use:** answering and confirming; the tag invites agreement. Whether a negative question is answered by polarity or by agreement is unverified (§5).
+- **Use:** answering and confirming; the tag invites agreement. Whether a negative question is answered by polarity or by agreement is unverified (Open questions, below).
 - **Pitfalls:** zh-Hans: answering by repeating the verb only; en: overusing the tag; all: confusing té the negator with the tag in listening.
 - **Teach and prove:** audio exchanges only, from attested sources; recognition before production. Interim attested sources until conversational captions are counted: the FSI *Lingala Basic Course* dialogues (US government work, public domain in the US [I], by analogy with FSI Swahili in `african-creole.md` §2.2 [V-doc]) and the CC BY 4.0 African Storybook Lingala books (`african-creole.md` §2.2 [V-doc]). Mastery: answers yes/no questions (typed recall of the answer word in a frame) and recognises the tag. Lesson path only today (audio). Not in the reading-unlock base set until items exist (map §13 companion item 3).
 - **Sources:** Map §6 row: Added 9 Dec 2026 (session 8). (judgement, [I]): of the yes words, ee is rank 831 in balanced v2 (possibly as an interjection; its meaning there is unverified) and iyo is absent from the top 1,000 [V computed, corrected at the resolver pass] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Source survey: `docs/content-sources/by-language/african-creole.md` §2 [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `everyday-vocab`
-- **Form:** core nouns and function words of daily life: people, things, here/there, all/some. Size and band: about 300 lemmas from ranks 1–500 of the radio-free ranking (§4.2), stem-grouped (§4.6). Frequent function words in this band whose grammar comes later (yango 7, ete 18, ndé 28, soki 35, kaka 69 [V computed]) are glossed as chunks here; their grammar is proved in their own concepts.
+- **Form:** core nouns and function words of daily life: people, things, here/there, all/some. Size and band: about 300 lemmas from ranks 1–500 of the radio-free ranking (`frequency/ln.md`, Sources), stem-grouped (`frequency/ln.md`, Targets and bands). Frequent function words in this band whose grammar comes later (yango 7, ete 18, ndé 28, soki 35, kaka 69 [V computed]) are glossed as chunks here; their grammar is proved in their own concepts.
 - **Use:** Naming people and things around you, pointing (here/there) and quantifying (all/some) in the first market, taxi and family exchanges [I].
 - **Pitfalls:** All: learning a noun without its class pair, so the plural cannot be formed; treating the A1-band function words (yango, ete, ndé, soki, kaka) as content words to translate one-to-one [I]. Entry data that guards against these traps: class pair (nouns), tone pattern from audio (not typed), French-loan flag, variant spellings (pe/mpe, o/u).
 - **Teach and prove:** frequency order within the concept; listening recognition first, recall second. Mastery: profile V per lemma; the concept is mastered at 90% recognition and 70% typed recall over a sample of the band, on two days *(judgement on the thresholds)*.
@@ -331,7 +331,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Sources:** Map §6 row: *lobí*, *lelo*: [I], named at the resolver pass (Reviewer A6); *lelo* is rank 100 in balanced v2 [V computed]. (judgement): widely taught, but not found in a source read here, and not attestable in the WAXAL sample, whose picture descriptions carry no time reference [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `common-verbs`
-- **Form:** the most frequent verbs, in the infinitive; polysemous ones (hear/smell) [V-doc map]. Size and band: about 80 verbs from the radio-free ranking's stems (§4.2, §4.6).
+- **Form:** the most frequent verbs, in the infinitive; polysemous ones (hear/smell) [V-doc map]. Size and band: about 80 verbs from the radio-free ranking's stems (`frequency/ln.md`, Sources and Targets and bands).
 - **Use:** The verbs every early exchange needs, met first in the infinitive [I].
 - **Pitfalls:** All: treating an extended verb as unrelated to its base, or a polysemous verb (hear/smell) as two verbs [V-doc map §6; I for the error]. Entry data that guards against these traps: infinitive, tone of root [I], extensions listed as linked lemmas.
 - **Teach and prove:** verb + -í and -zo- chunks; picture actions. Mastery: recognises the top 80 verbs in audio and produces 50.
@@ -345,7 +345,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Sources:** Map §6 row: APiCS F40; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `clothing-vocab`
-- **Form:** clothes, cloth (the pagne), shoes, colours of clothing; many items are French loans with ba- (robe 170, pantalon 111, chemise 93 in the spoken build) [V-doc `lingala-frequency.md` §3.1]. Added today. Size and band: about 25 items; over-ranked in WAXAL (picture prompts), so order by the radio-free ranking with its prompt-skew flags (§4.2).
+- **Form:** clothes, cloth (the pagne), shoes, colours of clothing; many items are French loans with ba- (robe 170, pantalon 111, chemise 93 in the spoken build) [V-doc `lingala-frequency.md` §3.1]. Added today. Size and band: about 25 items; over-ranked in WAXAL (picture prompts), so order by the radio-free ranking with its prompt-skew flags (`frequency/ln.md`, Sources).
 - **Use:** Buying clothes and cloth, describing what people wear [I].
 - **Pitfalls:** fr: French plural on loans instead of ba-; all: missing that one native word family covers both cloth and clothes [V computed for the rank; I for the error]. Entry data that guards against these traps: native vs loan, ba- plural, the elamba (cloth, clothes) family (rank 549) [V computed].
 - **Teach and prove:** dress-the-person pictures; links to `arts-culture-vocab` (sape) at B2. Mastery: describes what someone is wearing.
@@ -355,15 +355,15 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Form:** high vs low on every syllable; falls and rises are H+L and L+H on one syllable, never a third level (APiCS F120 [V-doc map]).
 - **Use:** Tone distinguishes words and grammatical forms on every syllable; everyday writing does not show it, so it is learnt by ear (map §1) [V-doc map].
 - **Pitfalls:** en, es, pt-BR: hearing pitch as stress or intonation and ignoring it; fr: final-syllable prominence overriding tone; zh-Hans: imposing Mandarin contours on a two-level system; hi: tone is new [I].
-- **Teach and prove:** hear-and-choose (two recordings), contour imitation. Mastery: 80% on two-way tone discrimination items, on two days (profile P). **Release gate:** it is a prerequisite of `subjunctive-hortative` and `question-intonation`, so 40 concepts wait on it (A1 2, A2 5, B1 5, B2 9, C1 10, C2 9; Reviewer B4, re-computed at the resolver pass from the implementation list [V computed]). No ln A2 content ships until this concept has native-audio items on the lesson path; relaxing the edge is an owner decision (§5). Minimal-pair families: two-syllable patterns HH, HL, LH, LL first. Scoring: transcript-only today: tone cannot be scored, because ASR output and everyday spelling carry no tone. Pitch-contour view against native audio, no score (map §10.2). Full pronunciation entry: `docs/curriculum/phonology/ln.md`.
-- **Sources:** Map §6 row: APiCS F120; M20 ch. 2 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
+- **Teach and prove:** hear-and-choose (two recordings), contour imitation. Mastery: 80% on two-way tone discrimination items, on two days (profile P). **Release gate:** it is a prerequisite of `subjunctive-hortative` and `question-intonation`, so 40 concepts wait on it (A1 2, A2 5, B1 5, B2 9, C1 10, C2 9; Reviewer B4, re-computed at the resolver pass from the implementation list [V computed]). No ln A2 content ships until this concept has native-audio items on the lesson path; relaxing the edge is an owner decision (Open questions, below). Minimal-pair families: two-syllable patterns HH, HL, LH, LL first. Scoring: transcript-only today: tone cannot be scored, because ASR output and everyday spelling carry no tone. Pitch-contour view against native audio, no score (map §10.2). Full pronunciation entry: `docs/curriculum/phonology/ln.md`.
+- **Sources:** Map §6 row: APiCS F120; M20 ch. 2 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `lexical-tone-pairs`
 - **Form:** words that differ only in tone, from the attested pairs (APiCS ex. 60-171–175 [V-doc map]).
 - **Use:** Telling apart words spelt alike that differ only in tone (APiCS ex. 60-171–175) [V-doc map].
 - **Pitfalls:** All non-tonal natives (en, fr, es, pt-BR, hi): treating the pair as one word and relying on context; zh-Hans: mapping the pair onto Mandarin contours [I].
 - **Teach and prove:** pick-the-picture from audio. Mastery: correct on the attested pairs. Minimal-pair families: noun pairs, then verb roots. Scoring: audio choice only; never typed (map §12). Full pronunciation entry: `docs/curriculum/phonology/ln.md`.
-- **Sources:** Map §6 row: APiCS F120; ex. 60-171–175 (the pairs to use); M20 ch. 2 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F120; ex. 60-171–175 (the pairs to use); M20 ch. 2 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `vowels-and-open-syllables`
 - **Form:** five pure vowels, no nasal vowels, no schwa, no length; CV syllables, no codas (APiCS [V-doc map]).
@@ -424,7 +424,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `relaying-simple-information`
 - **Form:** Frame by label: "he/she says" + the item; numbers in French accepted.
 - **Use:** passing on a price, time, name or place from a sign or a person, often heard in French.
-- **Pitfalls:** Register limits and the slips they guard against: none at this level.
+- **Pitfalls:** All: translating the message word for word instead of passing on the price, time or place; dropping the French number the listener expects [I]. Register limits: none at this level.
 - **Teach and prove:** listen-and-pass-on tasks. Mastery: relays one item correctly.
 - **Sources:** Map §6 row: CEFR (as French D9). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -433,7 +433,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** greetings by time and relation, asking after health and family, thanks, leave-taking.
 - **Pitfalls:** Register limits and the slips they guard against: extended greeting with elders; short forms among peers; French greetings common in town.
 - **Teach and prove:** audio from captions; sequencing tasks. Mastery: a full greeting exchange with an older person.
-- **Sources:** Map §6 row: FSI; CEFR [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: FSI; CEFR [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `respectful-address`
 - **Form:** Frame by label: kin titles (mother, father, elder, uncle) as address terms; French titles in offices.
@@ -447,7 +447,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** hearing French words, numbers and phrases inside Lingala; loans are 3.3% of running words but sit in 44% of WAXAL utterances [V-doc `lingala-frequency.md` §3.1].
 - **Pitfalls:** Register limits and the slips they guard against: French share varies with speaker and setting (map §8).
 - **Teach and prove:** recognition; French-native learners get the loans as known items. Mastery: understands Lingala speech with French insertions at A1 topics.
-- **Sources:** Map §6 row: M20 ch. 10; APiCS F326, F333–335; Bok88; M&B98; lingala-pilot §7.3 [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Build and spelling facts: `docs/lingala-frequency.md` [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 10; APiCS F326, F333–335; Bok88; M&B98; lingala-pilot §7.3 [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Build and spelling facts: `docs/lingala-frequency.md` [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
 
 ---
 
@@ -460,7 +460,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** completed past events, as against -í, which foregrounds the present result.
 - **Pitfalls:** fr: mapping -í/-ákí to passé composé/passé simple; en: -ákí for "have done"; all: forgetting that extensions come before -ákí.
 - **Teach and prove:** "yesterday" narratives vs "it is done now" contrasts. Mastery: correct -ákí vs -í choice in 8 of 10 contexts.
-- **Sources:** Map §6 row: APiCS F45, F51; ex. 60-1, 60-22, 60-60, 60-70; B&M09; M95 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F45, F51; ex. 60-1, 60-22, 60-60, 60-70; B&M09; M95 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `habitual-aka`
 - **Form:** -aka ending; 362 habitual forms in the map's WAXAL sample, 74 of them "they call it …" [V-doc map].
@@ -516,14 +516,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** identifying people and things.
 - **Pitfalls:** en: "who/which" calques; zh-Hans, hi: prenominal relatives.
 - **Teach and prove:** "the one who …" picture identification. Mastery: subject and object relatives in descriptions.
-- **Sources:** Map §6 row: M20 ch. 5; APiCS F7, F92–94; ex. 60-8, 60-129–134 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 5; APiCS F7, F92–94; ex. 60-8, 60-129–134 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `comparison-surpass`
 - **Form:** the verb "surpass" as main verb or as infinitive after the adjective (APiCS F42 [V-doc map]).
 - **Use:** comparing people, prices, places.
 - **Pitfalls:** fr, es, pt-BR, en: "more … than" calques.
 - **Teach and prove:** compare-two-pictures. Mastery: comparative sentences with both patterns recognised.
-- **Sources:** Map §6 row: M20 ch. 7; APiCS F41, F42; ex. 60-55–57 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 7; APiCS F41, F42; ex. 60-55–57 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `ability-and-obligation`
 - **Form:** two "can" verbs (circumstantial, also "may" and permission; know-how); "must" with impersonal "it is necessary" + subjunctive; French faut in speech [V-doc map].
@@ -540,25 +540,25 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Sources:** Map §6 row: APiCS F87, F88; ex. 60-121, 60-123, 60-125 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `applicative-el`
-- **Form:** -el- extension. In Kinshasa spelling the extensions show one shape; dictionaries and formal (seven-vowel) text show harmony variants with ɛ/ɔ after open-vowel roots (-ɛl-/-el- type). The grader folds ɛ→e and ɔ→o, so the variants are recognition only [I; to check against Meeuwis 2020 ch. 6, §5].
+- **Form:** -el- extension. In Kinshasa spelling the extensions show one shape; dictionaries and formal (seven-vowel) text show harmony variants with ɛ/ɔ after open-vowel roots (-ɛl-/-el- type). The grader folds ɛ→e and ɔ→o, so the variants are recognition only [I; to check against Meeuwis 2020 ch. 6; Open questions, below].
 - **Use:** for/to someone, at a place, for a purpose.
 - **Pitfalls:** en, fr: adding a preposition instead of the extension.
 - **Teach and prove:** verb pairs base/applicative with pictures. Mastery: recognises and forms applicatives of taught verbs.
-- **Sources:** Map §6 row: M20 ch. 6; APiCS F69, F91; ex. 60-127, 60-128 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 6; APiCS F69, F91; ex. 60-127, 60-128 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `causative-is`
 - **Form:** -is- extension; many lexicalised causatives [V-doc map]. Harmony variants with ɛ/ɔ in dictionaries and formal text, recognition only, as in `applicative-el` [I].
 - **Use:** make or let someone do; drifted meanings learnt as words.
 - **Pitfalls:** fr: faire + infinitive calque; all: over-generalising to lexicalised verbs.
 - **Teach and prove:** base/causative pairs. Mastery: forms causatives of taught verbs.
-- **Sources:** Map §6 row: M20 ch. 6; APiCS ex. 60-80, 60-95; lexicalised causatives: WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 6; APiCS ex. 60-80, 60-95; lexicalised causatives: WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `reciprocal-an`
 - **Form:** -an- extension.
 - **Use:** "each other"; same form as the neuter at B1.
 - **Pitfalls:** fr: se + verb; en: "each other" phrase.
 - **Teach and prove:** pictures of mutual action. Mastery: reciprocal on five verbs.
-- **Sources:** Map §6 row: M20 ch. 6; APiCS F89; ex. 60-124 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 6; APiCS F89; ex. 60-124 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `indefinites-and-negation`
 - **Form:** generic noun + "one" for someone/something; with té for nobody/nothing; nanu … té "not yet" (7 of 12 nanu with té nearby in the map's sample [V-doc map]); "never", "no longer" *(judgement)*.
@@ -579,7 +579,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** everyday objects, jobs, technology.
 - **Pitfalls:** fr: French article and plural kept; en: English loans substituted.
 - **Teach and prove:** loan recognition and plural formation. Mastery: loans used with Lingala morphology.
-- **Sources:** Map §6 row: M20 ch. 10; Bok88; WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 10; Bok88; WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `degree-words`
 - **Form:** degree words after the adjective; mwâ "a bit" before it and before nouns (187 tokens in the map's sample [V-doc map]).
@@ -677,7 +677,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** Tone alone separates the subjunctive from the unmarked form, and the complementiser te from the negator té (APiCS ex. 60-173, 60-135) [V-doc map §10.2].
 - **Pitfalls:** All: relying on spelling to tell the subjunctive from the unmarked form; en, fr: hearing the prefix tone as emphasis; all: reading te as the negator [I].
 - **Teach and prove:** "which meaning?" listening on attested pairs. Mastery: 75% over the three attested families, on two days (profile P); this carries the subjunctive's audio evidence. Minimal-pair families: prefix-tone-only (subjunctive / unmarked); prefix-and-final-tone (subjunctive / -í on vowel-final roots); te / té. Scoring: audio choice only; the scene judge never scores tone (`lingala-pilot.md` §8.2 [V-doc]). Full pronunciation entry: `docs/curriculum/phonology/ln.md`.
-- **Sources:** Map §6 row: APiCS F120; ex. 60-173; M20 ch. 2 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. APiCS examples 60-173 and 60-135 re-read at apics-online.info on 9 Dec 2026 [V]. Grading rules: `docs/lingala-pilot.md` §8 [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F120; ex. 60-173; M20 ch. 2 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. APiCS examples 60-173 and 60-135 re-read at apics-online.info on 9 Dec 2026 [V]. Grading rules: `docs/lingala-pilot.md` §8 [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `french-sounds-in-loanwords`
 - **Form:** r (trilled or uvular), sh, zh in loans and names; adapted vs French-like pronunciation (APiCS F333 [V-doc map]).
@@ -698,7 +698,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** joining short clauses: and, or, but, because, so, then, when; juxtaposition or pé, never na (APiCS F72 [V-doc map]). "Or" (to, rank 21 [V computed]) named in today's re-description.
 - **Pitfalls:** Register limits and the slips they guard against: French connectors are unmarked in speech; Lingala ones in formal text.
 - **Teach and prove:** join-the-sentences tasks with an explicit na trap. Mastery: 5 connectors in a short text, no na between clauses.
-- **Sources:** Map §6 row: M20 ch. 8; APiCS F72; ex. 60-102, 60-103; French connectors: WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 8; APiCS F72; ex. 60-102, 60-103; French connectors: WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `invitations-and-arrangements`
 - **Form:** Frame by label: subjunctive "let's" → time/place → accept/decline with reason.
@@ -724,14 +724,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `relaying-the-main-point`
 - **Form:** Frame by label: "they said that" + main point.
 - **Use:** passing on the gist of a short text or announcement, including one heard in French.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: relaying details instead of the main point; switching to French for the whole message [I]. Register limits: none.
 - **Teach and prove:** listen-summarise-in-one-line. Mastery: main point relayed accurately.
 - **Sources:** Map §6 row: CEFR (as French D9). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `group-task-language`
 - **Form:** Frame by label: "what do you think?" → suggestion with subjunctive → agreement.
 - **Use:** asking opinions, suggesting, agreeing in a shared task.
-- **Pitfalls:** Register limits and the slips they guard against: deference to older group members.
+- **Pitfalls:** All: bare imperatives to group members who are older [I]. Register limits: deference to older group members.
 - **Teach and prove:** group-chat simulation. Mastery: three moves in a shared task.
 - **Sources:** Map §6 row: CEFR (as French D9). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -747,14 +747,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** texting: spelling variation, abbreviations, French mixed in.
 - **Pitfalls:** Register limits and the slips they guard against: chat spelling is not used in formal writing. **Words to avoid:** a short note on the strong words learners will meet in chats and in rumba and street-talk feed clips from A2, for recognition and avoidance only (attested items, never taught for use); the A2 feed policy carries the same note *(judgement)*.
 - **Teach and prove:** read real-style messages (attested only); write a reply. Mastery: profile F; a reply that answers the message's question with a correct subject prefix and té placement (matcher-checked), on two days.
-- **Sources:** Map §6 row: M20 ch. 2 (orthographic variation); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 2 (orthographic variation); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `spoken-contractions`
 - **Form:** Frame by label: short form ↔ full form pairs.
 - **Use:** the short copula, -zo-, short pronouns, short "and/also" (735 vs 46) and "because" (52 vs 7) in the map's sample [V-doc map].
 - **Pitfalls:** Register limits and the slips they guard against: full forms in formal register (B1).
 - **Teach and prove:** match short to full; dictation from fast audio. Mastery: understands contracted speech at A2 topics.
-- **Sources:** Map §6 row: WAXAL sample [M]; M20 ch. 2 (contractions written or not) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: WAXAL sample [M]; M20 ch. 2 (contractions written or not) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `vocatives-clicks-and-interjections`
 - **Form:** Frame by label: audio only.
@@ -774,21 +774,21 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** promoting the patient; less frequent in speech than `impersonal-they` [I].
 - **Pitfalls:** en, fr, es: "be + participle" calques; all: forgetting na for the agent.
 - **Teach and prove:** active/passive pairs from news captions. Mastery: forms passives of taught verbs; understands agent na.
-- **Sources:** Map §6 row: M20 ch. 6; APiCS F90; ex. 60-4, 60-126 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 6; APiCS F90; ex. 60-4, 60-126 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `agentless-neuter`
 - **Form:** -an- with neuter meaning, same shape as the reciprocal [V-doc map].
 - **Use:** "be known", "be visible": affected subject, no agent possible.
 - **Pitfalls:** all: reading every -an- as "each other".
 - **Teach and prove:** disambiguation items (reciprocal or neuter?). Mastery: 80% on disambiguation.
-- **Sources:** Map §6 row: APiCS F90 (comment); M20 ch. 6; WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F90 (comment); M20 ch. 6; WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `impersonal-they`
 - **Form:** active verb with the third-person plural subject prefix for "people in general" [V-doc map].
 - **Use:** the everyday alternative to the passive; also hearsay "they say".
 - **Pitfalls:** en, fr: forcing a passive; fr: "on" mapped to a pronoun.
 - **Teach and prove:** rewrite passives as "they" forms. Mastery: uses "they" for unknown agents.
-- **Sources:** Map §6 row: APiCS F90 (comment); M20 ch. 6 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F90 (comment); M20 ch. 6 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `reversive-ol`
 - **Form:** -ol- pairs learnt lexically (open/close and similar; 11 tokens of a reversive "open" in the map's sample [V-doc map]); -ɔl- spellings in dictionaries and formal text, recognition only (`applicative-el`) [I].
@@ -802,14 +802,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** "get oneself …-ed", "do for someone each other" type meanings.
 - **Pitfalls:** all: wrong order; en, fr: adding prepositions as well.
 - **Teach and prove:** build-the-verb tasks with known roots. Mastery: correct order on taught combinations.
-- **Sources:** Map §6 row: M20 ch. 6 ("single or combined root extensions"); APiCS F90, F42 (comments) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 6 ("single or combined root extensions"); APiCS F90, F42 (comments) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `focus-nde`
 - **Form:** highlighter ndé after the focused phrase (rank 28 in balanced v2 [V computed]; 161 in the map's sample [V-doc map]); a focused object moves to the front, a focused subject stays.
 - **Use:** contrast and correction ("it is X that …").
 - **Pitfalls:** en, fr: clefts calqued word for word; all: placing ndé before the phrase.
 - **Teach and prove:** "who/what exactly?" answer tasks. Mastery: focus on subject and object correctly placed.
-- **Sources:** Map §6 row: M20 ch. 9; APiCS F104; ex. 60-149, 60-150; *ndé*: WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 9; APiCS F104; ex. 60-149, 60-150; *ndé*: WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `additive-focus-pe`
 - **Form:** pé (mpe in full; ranks 6 and 11 [V computed]) before or after the focused word; subject focus needs a pronoun subject [V-doc map].
@@ -823,42 +823,42 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** real and hypothetical conditions.
 - **Pitfalls:** fr, es: tense-sequence rules imported; en: will in the if-clause.
 - **Teach and prove:** plan-with-conditions tasks. Mastery: real conditions produced; hypothetical recognised.
-- **Sources:** Map §6 row: M20 ch. 8; *sókí*: WAXAL sample [M]; hypothetical forms (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 8; *sókí*: WAXAL sample [M]; hypothetical forms (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `that-clauses-and-reported-speech`
 - **Form:** complementiser in a short form te (APiCS ex. 60-135 [V, re-read today]) and a full form ete (rank 18 [V computed]), or none; direct quotation common; no backshift [V-doc map]. Only the short te is homographic with the negator té, and the two differ by tone, not spelling (map §10.2, `grammatical-tone`); unaccented te is rank 8 in balanced v2 and pools both [V computed].
 - **Use:** reporting speech, thought, knowledge; "seem" via "think".
 - **Pitfalls:** en, fr: backshifting tenses; all: reading the short complementiser te as the negator in unmarked text (a clause-initial te after a verb of saying is "that"; a clause-final té is "not") *(judgement)*.
 - **Teach and prove:** report-what-she-said tasks. Mastery: reports a statement without backshift.
-- **Sources:** Map §6 row: M20 ch. 8; APiCS F63, F95–98; ex. 60-103, 60-135–144 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. APiCS examples 60-173 and 60-135 re-read at apics-online.info on 9 Dec 2026 [V]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 8; APiCS F63, F95–98; ex. 60-103, 60-135–144 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. APiCS examples 60-173 and 60-135 re-read at apics-online.info on 9 Dec 2026 [V]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `time-and-purpose-clauses`
 - **Form:** when, before, after, until; "so that" + subjunctive [V-doc map]; mpo/mpona (ranks 24, 19 [V computed]) for purpose and cause [I].
 - **Use:** sequencing and purpose.
 - **Pitfalls:** fr: pour que with indicative; all: infinitive where subjunctive is needed.
 - **Teach and prove:** timeline and purpose tasks. Mastery: purpose with subjunctive.
-- **Sources:** Map §6 row: M20 ch. 8; APiCS F28 (comment: purpose), F99; the time-clause forms (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 8; APiCS F28 (comment: purpose), F99; the time-clause forms (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Frequency ranks: `ios/tools/frequency/ln/data/balanced_v2_top1000_forms.tsv` [V computed, 9 Dec 2026]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `imminence-and-volition`
 - **Form:** constructions for "about to", "nearly", overlapping with "want" (Meeuwis 1997, not read [V-doc map]).
 - **Use:** something is on the point of happening.
 - **Pitfalls:** all: reading "want" literally for inanimate subjects.
 - **Teach and prove:** recognition from captions, then choose-and-type the construction in "about to" frames. Mastery: profile G; recognition of imminence readings plus typed recall and one productive use in a frame where only "about to" fits.
-- **Sources:** Map §6 row: M97 (title and APiCS bibliography only); the forms (judgement until M97 is read) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M97 (title and APiCS bibliography only); the forms (judgement until M97 is read) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `noun-derivation-and-class-shifts`
 - **Form:** class prefixes deriving agent, abstract and instrument nouns from verbs; class shifts that change meaning [V-doc map].
 - **Use:** vocabulary expansion; abstract nouns of news.
 - **Pitfalls:** all: wrong prefix for the derived type.
 - **Teach and prove:** verb → noun derivation with known roots. Mastery: profile G; recognition (meaning of derived nouns), typed recall of the derived noun from a known verb, and one productive use, all only for derived forms attested in the frequency list or captions.
-- **Sources:** Map §6 row: M20 ch. 3 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 3 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `french-verbs-in-lingala`
 - **Form:** French verbs inside Lingala verb frames (Lingala prefixes and tense/aspect) [V-doc map].
 - **Use:** technical and modern actions.
 - **Pitfalls:** fr: conjugating in French; en: English verbs substituted.
 - **Teach and prove:** recognition then production with attested verbs only. Mastery: profile G; recognises French verbs in Lingala frames and types one attested French verb with the right Lingala prefix and tense in a frame.
-- **Sources:** Map §6 row: M20 ch. 10; Bok88; APiCS F334 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 10; Bok88; APiCS F334 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `iconic-reduplication`
 - **Form:** repeated word or root for intensity or repetition; only iconic uses (APiCS [V-doc map]).
@@ -935,7 +935,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** Tones change or hold across word boundaries in phrases (Meeuwis 2020 ch. 2, topic only) [V-doc map].
 - **Pitfalls:** All: carrying citation tones rigidly into phrases; zh-Hans: applying Mandarin sandhi habits [I].
 - **Teach and prove:** shadowing of attested phrases, then audio discrimination. Mastery: 75% on phrase-pair discrimination, on two days (profile P); carries cando.b1.phonology's scored evidence. Minimal-pair families: phrase pairs from captions. Scoring: audio choice on attested phrase pairs (pick the phrase you heard, or "same or different tone?"); shadowing with contour view is practice, not scored. Full pronunciation entry: `docs/curriculum/phonology/ln.md`.
-- **Sources:** Map §6 row: M20 ch. 2 (tone spreading and stability) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 2 (tone spreading and stability) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `expressing-opinion`
 - **Form:** Frame by label: "think that" + clause; "what do you think?".
@@ -947,7 +947,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `sequencing-a-story`
 - **Form:** Frame by label: -ákí events + time links (then, after, when).
 - **Use:** telling events in order.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** en, fr: carrying over 'then … then' sequencers where Lingala chains clauses or uses juxtaposition; all: switching tense form at random [I]. Register limits: none.
 - **Teach and prove:** picture-story telling. Mastery: 6-event story in order.
 - **Sources:** Map §6 row: CEFR. No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -982,7 +982,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `summarising-a-short-text`
 - **Form:** Frame by label: reported speech + main points.
 - **Use:** passing on information from a clear text.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: copying the source's sentences instead of summarising; adding the learner's own opinion [I]. Register limits: none.
 - **Teach and prove:** summarise a story card. Mastery: accurate 3-point summary.
 - **Sources:** Map §6 row: CEFR (as French D9). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1019,14 +1019,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** how written Lingala varies: spelling variants, no tone marks, contractions written or not.
 - **Pitfalls:** Register limits and the slips they guard against: formal print uses fuller forms.
 - **Teach and prove:** match variants. Mastery: reads variants without stalling.
-- **Sources:** Map §6 row: M20 ch. 2 (orthography); language-expansion §3.1 [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Build and spelling facts: `docs/lingala-frequency.md` [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 2 (orthography); language-expansion §3.1 [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Build and spelling facts: `docs/lingala-frequency.md` [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `code-switching-norms`
 - **Form:** Frame by label: numbers, times, technical words unmarked; whole French clauses marked (map §8).
 - **Use:** when French insertion is natural, marked or signals social position.
 - **Pitfalls:** Register limits and the slips they guard against: rural, church and elder settings want less French.
 - **Teach and prove:** "natural or marked?" judgements. Mastery: 80% agreement with map §8 rules.
-- **Sources:** Map §6 row: M&B94; M&B98; APiCS F333–335 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M&B94; M&B98; APiCS F333–335 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ---
 
@@ -1039,21 +1039,21 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** "she LENT it (not gave)".
 - **Pitfalls:** en, fr: stress or a cleft instead; all: doubling in a time clause.
 - **Teach and prove:** contrast-correction items with attested audio. Mastery: recognises and produces doubling for contrast.
-- **Sources:** Map §6 row: M20 ch. 9; APiCS F99, F105; ex. 60-151 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 9; APiCS F99, F105; ex. 60-151 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `clefts-and-highlighters`
 - **Form:** subject and object clefts; "it is … that" built on the inanimate pronoun + ndé; choice of highlighter [V-doc map].
 - **Use:** strong focus in argument and news.
 - **Pitfalls:** fr: c'est … que calqued with the wrong pronoun; all: overuse.
 - **Teach and prove:** choose-the-highlighter tasks. Mastery: appropriate cleft in argument.
-- **Sources:** Map §6 row: APiCS F104; M20 ch. 9; the pronoun + *ndé* pattern: WAXAL sample [M]; the choice between highlighters (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F104; M20 ch. 9; the pronoun + *ndé* pattern: WAXAL sample [M]; the choice between highlighters (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `topic-fronting`
 - **Form:** topic fronted with a resumptive pronoun; contrastive pronoun-first possessive [V-doc map].
 - **Use:** organising talk by topic, distinct from focus.
 - **Pitfalls:** all: confusing topic with focus; dropping the resumptive.
 - **Teach and prove:** topic vs focus judgement items. Mastery: correct choice in 8 of 10.
-- **Sources:** Map §6 row: APiCS F2, F37 (contrastive order); fronting with a resumptive pronoun (judgement; check M20 ch. 9) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F2, F37 (contrastive order); fronting with a resumptive pronoun (judgement; check M20 ch. 9) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `advanced-relative-clauses`
 - **Form:** relatives on instruments, places, times (resumptive na + pronoun, or applicative verb); headless relatives; nested relatives [V-doc map].
@@ -1067,7 +1067,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** regret, speculation, concession.
 - **Pitfalls:** fr, es: conditional mood looked for.
 - **Teach and prove:** recognition from captions first. Mastery: understands past-unreal conditions; produces "even if".
-- **Sources:** Map §6 row: M20 ch. 8 (to check); *ata*: WAXAL sample [M]; the forms (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 8 (to check); *ata*: WAXAL sample [M]; the forms (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `reported-questions-and-commands`
 - **Form:** indirect questions with sókí or a question word; reported commands with subjunctive [V-doc map].
@@ -1081,7 +1081,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** beneficiary as subject, and other complex valency.
 - **Pitfalls:** all: unattested orders.
 - **Teach and prove:** decompose-the-verb tasks, then build-the-verb. Mastery: profile G; analyses stacked verbs in news text, types the stacked form of a taught verb from its parts, and uses one attested stacked form in a frame (only attested orders and forms).
-- **Sources:** Map §6 row: M20 ch. 6; APiCS F90 (comment); the specific combinations (judgement; to check with the segmenter on WAXAL and captions) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 6; APiCS F90 (comment); the specific combinations (judgement; to check with the segmenter on WAXAL and captions) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `aspect-choice-present`
 - **Form:** -í vs -aka vs progressive for present reference [V-doc map].
@@ -1095,7 +1095,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** finer time reference in narrative.
 - **Pitfalls:** all: forcing English/French tense distinctions.
 - **Teach and prove:** recognition from captions. Mastery: recognition; needs the FE-21 exemption (map §12).
-- **Sources:** Map §6 row: M95, M01 (not read); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M95, M01 (not read); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `unmarked-verb-form`
 - **Form:** no tense marker; signals an unconditional future (APiCS [V-doc map]).
@@ -1116,17 +1116,17 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** argument and headlines.
 - **Pitfalls:** en: gerund calques with -ing logic.
 - **Teach and prove:** nominalise-the-sentence. Mastery: infinitive used as a noun.
-- **Sources:** Map §6 row: M20 ch. 3 and ch. 6 (expected); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 3 and ch. 6 (expected); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `formal-morphology-recognition`
 - **Form:** class concord on adjectives, connectives and demonstratives; -ko- for present (APiCS F328 [V-doc map]). Recognition only.
 - **Use:** understanding news and church Lingala.
 - **Pitfalls:** all: reading -ko- as future in formal text.
 - **Teach and prove:** formal-text comprehension. Mastery: comprehension; needs the FE-21 exemption.
-- **Sources:** Map §6 row: APiCS F315, F328; the concord forms: G&C88 (not read; judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F315, F328; the concord forms: G&C88 (not read; judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `news-and-media-vocab`
-- **Form:** bulletin vocabulary: politics, security, health campaigns, economy, sport results. Size and band: about 150 items from the web and FLEURS columns (radio-free, §4.2) until the radio is re-transcribed with a commercially licensed model; news-skew flags from `lingala-frequency.md` §8.5 [V-doc].
+- **Form:** bulletin vocabulary: politics, security, health campaigns, economy, sport results. Size and band: about 150 items from the web and FLEURS columns (radio-free, `frequency/ln.md` Sources) until the radio is re-transcribed with a commercially licensed model; news-skew flags from `lingala-frequency.md` §8.5 [V-doc].
 - **Use:** Following bulletins on politics, security, health campaigns, the economy and sport [I].
 - **Pitfalls:** All: missing French terms said with Lingala morphology; mistaking news-register words for everyday ones [I]. Entry data that guards against these traps: news-skew flag, French loan flag.
 - **Teach and prove:** bulletin comprehension. Mastery: follows a bulletin item.
@@ -1151,7 +1151,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** Guessing and forming words from a root and a class prefix, and the diminutive mwâ [V-doc map §6; I].
 - **Pitfalls:** All: over-generalising class shifts to roots that do not take them; using mwâ as an adjective after the noun [I]. Entry data that guards against these traps: root links in the lexicon.
 - **Teach and prove:** guess-the-meaning items. Mastery: 70% correct guesses.
-- **Sources:** Map §6 row: M20 ch. 3; APiCS F8; WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 3; APiCS F8; WAXAL sample [M] [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `lexicalised-extensions`
 - **Form:** extended verbs with drifted meaning, learnt as their own lemmas linked to the base [V-doc map §9 counting rule]. Size and band: about 60 items.
@@ -1168,7 +1168,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Sources:** Map §6 row: (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `science-environment-vocab`
-- **Form:** public-health campaigns, river and forest, floods and erosion, climate, basic science; mostly French in a Lingala frame. Added today. Size and band: about 60 items from the news-skew forms of the web and FLEURS columns (radio-free, §4.2) [V-doc `lingala-frequency.md` §8.5 for the flags].
+- **Form:** public-health campaigns, river and forest, floods and erosion, climate, basic science; mostly French in a Lingala frame. Added today. Size and band: about 60 items from the news-skew forms of the web and FLEURS columns (radio-free, `frequency/ln.md` Sources) [V-doc `lingala-frequency.md` §8.5 for the flags].
 - **Use:** Following public-health campaigns and talk about the river, forest, floods and climate [I].
 - **Pitfalls:** All: inventing Lingala coinages; only attested coinages are taught [I]. Entry data that guards against these traps: loan flag; Lingala coinages only where attested.
 - **Teach and prove:** health-campaign and environment news items. Mastery: follows a health-campaign announcement.
@@ -1233,14 +1233,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `narrating-with-tense-shifts`
 - **Form:** Frame by label: foreground/background marking.
 - **Use:** keeping a story's time frame with past, habitual, progressive and -í; quoting speech directly.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: forcing English or French tense sequence onto Lingala narrative; overusing -ákí where the -í form or the unmarked form is natural [I]. Register limits: none.
 - **Teach and prove:** retell a story from audio. Mastery: consistent time frame.
 - **Sources:** Map §6 row: B&M09; APiCS F95; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `reformulating`
 - **Form:** Frame by label: "I mean", "in other words".
 - **Use:** saying something again in other words.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: repeating the same words louder instead of rephrasing; switching wholly to French [I]. Register limits: none.
 - **Teach and prove:** paraphrase tasks. Mastery: two paraphrases of one idea.
 - **Sources:** Map §6 row: CEFR. No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1275,14 +1275,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `relaying-detailed-arguments`
 - **Form:** Frame by label: reported speech + argument connectors.
 - **Use:** passing on detailed arguments of a longer text or talk.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: losing the argument's structure (claim, reason, concession) when relaying; adding one's own view [I]. Register limits: none.
 - **Teach and prove:** relay tasks. Mastery: accurate relay of three arguments.
 - **Sources:** Map §6 row: CEFR (as French D9). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `facilitating-a-discussion`
 - **Form:** Frame by label: invitation → summary → question.
 - **Use:** inviting reactions, building on ideas, keeping disagreement civil.
-- **Pitfalls:** Register limits and the slips they guard against: deference to elders.
+- **Pitfalls:** All: calling on elders by first name or cutting them off [I]. Register limits: deference to elders.
 - **Teach and prove:** group simulation. Mastery: facilitates a 5-turn discussion.
 - **Sources:** Map §6 row: CEFR (as French D9). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1324,9 +1324,9 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `code-switching-in-practice`
 - **Form:** Frame by label: setting × topic grid.
 - **Use:** when French is unmarked (numbers, technical, school, discourse words) and when it is marked (whole French clauses with elders, in rural or church settings) [V-doc map].
-- **Pitfalls:** Register limits and the slips they guard against: map §8.
+- **Pitfalls:** en: avoiding French altogether, which sounds unnatural in Kinshasa; fr: switching whole clauses to French where a single insertion is the norm (map §8) [I]. Register limits: map §8.
 - **Teach and prove:** scenario judgements. Mastery: 80% agreement with map §8.
-- **Sources:** Map §6 row: M&B94; M&B98; Bok88; APiCS F333–335; the specific settings (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M&B94; M&B98; Bok88; APiCS F333–335; the specific settings (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `respect-and-indirectness`
 - **Form:** Frame by label: titles, subjunctive, indirect formulas.
@@ -1353,7 +1353,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** steering emphasis across extended speech.
 - **Pitfalls:** all: overusing ndé.
 - **Teach and prove:** rewrite-for-emphasis tasks. Mastery: appropriate emphasis choices.
-- **Sources:** Map §6 row: M20 ch. 9; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M20 ch. 9; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `formal-concord-production`
 - **Form:** formal class concord and -ko- for present in prepared text.
@@ -1388,7 +1388,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** Recognising street and youth slang in vlogs, comedy and songs [I].
 - **Pitfalls:** All: using slang that has dated or that is offensive; using it with elders [I]. Entry data that guards against these traps: first-attested date, source language, offensiveness flag.
 - **Teach and prove:** recognition. Mastery: recognition; recognition-only list (map §12).
-- **Sources:** Map §6 row: K&M04; Nas15 (recalled citations, not read); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: K&M04; Nas15 (recalled citations, not read); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `lingala-varieties-lexicon`
 - **Form:** lexical differences between Kinshasa, Brazzaville and north-western Lingala. Size and band: attested pairs only.
@@ -1442,14 +1442,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `oral-storytelling-conventions`
 - **Form:** Frame by label: formulas (attested only; none recorded yet [V-doc `african-creole.md` §2.2a]).
 - **Use:** telling a tale the Kinshasa way: openings, closings, participation, voices.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: telling a tale with written-narrative habits (no audience calls, no formulaic opening and closing); only attested formulas are taught (map §12) [I]. Register limits: none.
 - **Teach and prove:** retelling of an attested tale. Mastery: profile O; structural moves (an opening formula, a narrative past, the audience-response turn and a closing formula, each only in its attested form) found by the checker, on two days. The experimental label stays; it is not evidence.
 - **Sources:** Map §6 row: (judgement). No reference read covers it; description and placement are [I]. Source survey: `docs/content-sources/by-language/african-creole.md` §2 [V-doc]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `debate-and-persuasion`
 - **Form:** Frame by label: structure + concession + rebuttal.
 - **Use:** arguing at length, rebutting, persuading.
-- **Pitfalls:** Register limits and the slips they guard against: respect norms persist.
+- **Pitfalls:** All: rebutting an older speaker head-on without the softeners of `respect-and-indirectness` [I]. Register limits: respect norms persist.
 - **Teach and prove:** debate simulation. Mastery: profile O (claim, reason, concession, rebuttal moves; target connectors matched); AI judges check structure and target forms only, never Lingala quality.
 - **Sources:** Map §6 row: CEFR; (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1484,28 +1484,28 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `synthesis-of-sources`
 - **Form:** Frame by label: attribution + synthesis.
 - **Use:** combining Lingala and French sources into one Lingala account.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: listing sources one by one instead of synthesising; mixing in unattested formal-register forms [I]. Register limits: none.
 - **Teach and prove:** two-source summary. Mastery: profile O.
 - **Sources:** Map §6 row: CEFR (as French D9); (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `steering-a-discussion`
 - **Form:** Frame by label: summary → proposal.
 - **Use:** weighing viewpoints, summarising, steering to a conclusion.
-- **Pitfalls:** Register limits and the slips they guard against: deference.
+- **Pitfalls:** All: steering too directly where status calls for deference [I]. Register limits: deference.
 - **Teach and prove:** group simulation. Mastery: profile O.
 - **Sources:** Map §6 row: CEFR (as French D9). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `explaining-cultural-references`
 - **Form:** Frame by label: reference → literal → meaning → context.
 - **Use:** explaining a proverb, song reference or custom to an outsider.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: explaining a reference from the learner's own culture's frame; asserting meanings of proverbs or songs that are not attested [I]. Register limits: none.
 - **Teach and prove:** explain-to-a-friend tasks. Mastery: accurate explanation.
 - **Sources:** Map §6 row: CEFR (as French D9); (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `register-switching`
 - **Form:** Frame by label: marker sets per register.
 - **Use:** moving between street, neutral and formal Lingala in one conversation.
-- **Pitfalls:** Register limits and the slips they guard against: map §8.
+- **Pitfalls:** All: switching register mid-turn without a cue, or carrying street forms into formal settings (map §8) [I]. Register limits: map §8.
 - **Teach and prove:** audience-change role-play. Mastery: profile O.
 - **Sources:** Map §6 row: (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1514,14 +1514,14 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 - **Use:** Indoubil, Langila, Yabacrâne: origins, users, processes. Recognition only; sources recalled, not read [V-doc map §14].
 - **Pitfalls:** Register limits and the slips they guard against: never produced.
 - **Teach and prove:** recognition. Mastery: recognition.
-- **Sources:** Map §6 row: K&M04; Nas14; Nas15; Ses90 (recalled citations, none read); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: K&M04; Nas14; Nas15; Ses90 (recalled citations, none read); (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `code-switching-as-strategy`
 - **Form:** Frame by label: switch functions.
 - **Use:** switching to French for authority, quotation, precision, distance; back to Lingala for solidarity and humour.
-- **Pitfalls:** Register limits and the slips they guard against: map §8.
+- **Pitfalls:** All: using French to sound authoritative where it distances the listener (map §8) [I]. Register limits: map §8.
 - **Teach and prove:** "why did they switch?" items. Mastery: 80% correct.
-- **Sources:** Map §6 row: M&B94; M&B98; Bok88; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M&B94; M&B98; Bok88; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `strong-language-awareness`
 - **Form:** Frame by label: strength scale.
@@ -1533,7 +1533,7 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `online-tone-and-register`
 - **Form:** Frame by label: tone cues.
 - **Use:** spelling choices, mixing, reading tone online.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: carrying spoken bluntness into public posts; misreading teasing as hostility [I]. Register limits: none.
 - **Teach and prove:** tone judgement on messages. Mastery: 80% correct.
 - **Sources:** Map §6 row: (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1588,28 +1588,28 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `allusion-and-wordplay`
 - **Form:** Frame by label: none fixed; attested only.
 - **Use:** twisted proverbs, allusions to songs, sermons, politics.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: building allusions or puns on unattested forms; missing that a line alludes to a song or proverb [I]. Register limits: none.
 - **Teach and prove:** explain-the-allusion. Mastery: profile O.
 - **Sources:** Map §6 row: (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `fine-modification`
 - **Form:** Frame by label: hedges + degree words.
 - **Use:** degree, limitation, modal nuance to pin down claims.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: stacking French intensifiers where Lingala degree words or ideophones are used [I]. Register limits: none.
 - **Teach and prove:** refine-the-claim. Mastery: profile O.
 - **Sources:** Map §6 row: (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `self-repair-and-restructuring`
 - **Form:** Frame by label: repair markers.
 - **Use:** backtracking and rebuilding a sentence smoothly.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: abandoning the sentence or switching to French instead of repairing in Lingala [I]. Register limits: none.
 - **Teach and prove:** spontaneous speaking with interruptions. Mastery: profile O.
 - **Sources:** Map §6 row: CEFR; (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `genre-conventions`
 - **Form:** Frame by label: genre templates.
 - **Use:** sermon, bulletin, mourning speech, song dedication, theatre scene.
-- **Pitfalls:** Register limits and the slips they guard against: sacred genres handled respectfully.
+- **Pitfalls:** All: mixing genre markers (sermon, news, tale) in one text [I]. Register limits: sacred genres handled respectfully.
 - **Teach and prove:** produce a non-professional genre. Mastery: profile O.
 - **Sources:** Map §6 row: (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
@@ -1623,58 +1623,58 @@ format (g) and Talk/Text scene cards (`curriculum-map.md` §3 item 0).
 ### `explaining-how-a-text-works`
 - **Form:** Frame by label: analysis frame.
 - **Use:** slant, register, understatement and irony in a report, sermon or speech.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: describing content instead of how the text achieves its effect [I]. Register limits: none.
 - **Teach and prove:** text analysis. Mastery: profile O.
 - **Sources:** Map §6 row: CEFR (as French D9); (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `building-consensus`
 - **Form:** Frame by label: linking and weighing contributions.
 - **Use:** guiding complex discussion to agreement.
-- **Pitfalls:** Register limits and the slips they guard against: deference.
+- **Pitfalls:** All: pressing for agreement without the deference that age and status expect [I]. Register limits: deference.
 - **Teach and prove:** group simulation. Mastery: profile O.
 - **Sources:** Map §6 row: CEFR (as French D9). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `managing-online-friction`
 - **Form:** Frame by label: de-escalation moves.
 - **Use:** defusing misunderstandings and emotional reactions online.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: escalating with street or strong language in public threads (`strong-language-awareness`) [I]. Register limits: none.
 - **Teach and prove:** thread simulation. Mastery: profile O.
 - **Sources:** Map §6 row: CEFR (as French D9); (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `social-meaning-of-variation`
 - **Form:** Frame by label: variable × meaning grid.
 - **Use:** what French share, contractions, vowel quality and slang signal (APiCS F333 [V-doc map]).
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: treating French-like phonology or north-western forms as simply 'better' or 'wrong' rather than socially marked (APiCS F333–335 [V-doc map]) [I for the error]. Register limits: none.
 - **Teach and prove:** speaker-profile analysis. Mastery: profile O.
-- **Sources:** Map §6 row: APiCS F333–335; M&B98 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: APiCS F333–335; M&B98 [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `institutional-and-diplomatic-register`
 - **Form:** Frame by label: institutional formulas.
 - **Use:** official statements, communiqués, formal addresses, euphemism.
-- **Pitfalls:** Register limits and the slips they guard against: formal concord.
+- **Pitfalls:** All: using street or contracted forms in institutional text; inventing formal coinages [I]. Register limits: formal concord.
 - **Teach and prove:** draft a communiqué. Mastery: profile O.
 - **Sources:** Map §6 row: (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `cross-cultural-mediation`
 - **Form:** Frame by label: cultural explanation + reformulation.
 - **Use:** mediating between Lingala speakers and another community.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: explaining from one side's frame only; omitting the respect forms the Lingala side expects [I]. Register limits: none.
 - **Teach and prove:** mediation simulation. Mastery: profile O.
 - **Sources:** Map §6 row: CEFR (as French D9); (judgement). No reference read covers it; description and placement are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `mediating-between-varieties`
 - **Form:** Frame by label: variety correspondences.
 - **Use:** between Kinshasa, Brazzaville, north-western and formal written Lingala.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: 'correcting' one variety into another instead of mediating between them [I]. Register limits: none.
 - **Teach and prove:** variety-to-variety relay. Mastery: profile O.
 - **Sources:** Map §6 row: APiCS F327–332; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]. Untagged grammar, usage and error claims above are [I] (header).
 
 ### `code-switching-native-control`
 - **Form:** Frame by label: map §8.
 - **Use:** matching French amount and kind to listener and setting; knowing when not to switch.
-- **Pitfalls:** Register limits and the slips they guard against: none.
+- **Pitfalls:** All: inserting French where the setting (church, elders, rural listeners) wants little of it, or avoiding it where Kinshasa peers expect it (map §8) [I]. Register limits: none.
 - **Teach and prove:** scenario production judged against map §8. Mastery: profile O; experimental label (not evidence). ---
-- **Sources:** Map §6 row: M&B98; APiCS F333–335; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; Meeuwis 2020/1995/1997/2001, Meeuwis & Blommaert, Bokamba, Guthrie & Carrington, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
+- **Sources:** Map §6 row: M&B98; APiCS F333–335; (judgement) [V-doc `docs/curriculum/ln.md` §6; APiCS read for the map through the CLDF export on 7 Dec 2026, WAXAL counts measured for the map]; the parts marked (judgement) are [I]; the keys M20, M95, M97, M01, M&B, Bok88, G&C88, FSI and the youth-language studies are named, not read [V-doc map §2.1]. Untagged grammar, usage and error claims above are [I] (header).
 
 ---
 

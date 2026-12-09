@@ -725,7 +725,29 @@ Notes on concepts, not new concepts; keyed to ids.
 
 ## Completeness checklist
 
-COVINTRO
+Added 9 December 2026 at the migration to `docs/languages/STANDARD.md` (§3.4). It replaces the
+interim completeness table that was §1 of `docs/curriculum/notes/ht.md` (G1–G30, P1–P6, V1–V4,
+R1–R4, S1–S3) and its list of language-specific concepts; every concept named there is carried
+into a row below. Every universal domain of STANDARD §3.3 has a row. All 103 shared ids of
+`can-do.md` §2 are in the map (two moved to A2, see the summary), so there are no `shared:` rows.
+`late:` marks `g-relative-basic`, the one domain whose first concept sits above the domain's
+latest level. `g-case-system` and `g-mood-full` are `n/a`. Every other domain has a concept, so
+**no concept was added** at the migration. The domain assignments are the migration's own
+*(judgement)*; the reviewers saw the interim table, not this block (`reviews/ht.md`,
+post-review changes).
+
+**Interim notes carried over.** Kreyòl is not pro-drop: subjects are expressed [I] (old G3).
+Politeness has no T/V pronoun split and no honorific morphology [I]; it lives in titles, kin terms
+and formulas (old G29). **Not applicable to Kreyòl:** tone, noun classes, classifiers, case,
+gender, evidentials, honorific morphology, subjunctive [I]. **Reading aids and fading** (old S3):
+accents are spelling, not aids, so they never fade; the one aid is expanding short forms (*m*,
+*w*, *l*, *n*, *y*, *t*, *k*) to full forms: inline at A1, on tap at A2–B1, off from B2
+(`short-forms-in-speech`) *(judgement)*. **Recognition-only ids** (descriptions end "recognition
+only"): `kreyol-french-diglossia`, `informal-messages`, `spoken-fillers`,
+`community-and-belief-vocab`, `regional-variety-recognition`, `code-switching-awareness`,
+`ideophones-and-expressives`, `strong-language-awareness`, `rare-and-literary-lexicon`,
+`regional-accents`, and the two grammar ids that need the FE-21 exemption,
+`sentence-final-particles` and `literary-and-older-forms-recognition-ht`.
 
 ```coverage
 # key | concept ids | note
@@ -794,7 +816,18 @@ r-informal-and-youth | informal-messages, online-tone-and-register, strong-langu
 v-variety-and-borrowing | code-switching-awareness, regional-variety-recognition, technology-internet-vocab, diaspora-and-remittances-vocab, agglutinated-article-nouns | French and English insertions, regional words, English loans in technology, French-derived nouns with agglutinated articles
 v-confusable-verbs | serial-verbs-motion, verb-short-and-long-forms, false-friends | Kreyòl has one "know" verb (konnen) [I]; bring, take and leave are serial motion verbs; French-derived verbs with shifted meanings in false-friends
 v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, professional-writing-register, institutional-and-diplomatic-register | Administrative life is often in French; Kreyòl equivalents (B1) and institutional register (C2)
-SPECIFIC
+specific | bare-verb-reading, anterior-te, progressive-ap, near-future-pral, future-va, conditional-ta, habitual-konn, completive-fin-sot, tma-combinations, tma-full-system, counterfactual-and-irrealis | The TMA system (interim notes, language-specific list); also in the tense domains above
+specific | postposed-determiner-la, determiner-allomorphs, plural-yo, nasal-assimilation, agglutinated-article-nouns | The postposed determiner and its shapes
+specific | zero-copula, se-identity, ye-clause-final | The copula split
+specific | pronouns-and-short-forms, short-forms-in-speech, verb-short-and-long-forms | Short forms of pronouns, markers and verbs
+specific | serial-verbs-motion, serial-verbs-arguments, aspectual-verbs | Serial verbs
+specific | se-ki-cleft, predicate-cleft, stylistic-syntax | Focus by clefting and doubling
+specific | reduplication-ht, ideophones-and-expressives | Reduplication and ideophones (interim G26); ideophones recognition only
+specific | kreyol-french-diglossia, code-switching-awareness, diglossia-in-practice, diaspora-and-remittances-vocab | Diglossia with French and the diaspora (interim R3, V4)
+specific | proverbs-and-references, indirectness-and-pwen, community-and-belief-vocab | Proverbs, pwen and culture-bound vocabulary (interim V4, R4); community-and-belief-vocab recognition only
+specific | sentence-final-particles, spoken-fillers | Discourse particles (interim G27): final particles and tags (B1, recognition only, FE-21 exemption) and clause-initial markers
+specific | reference-and-ellipsis-ht, written-cohesion | Ellipsis, cohesion and reference (interim G28): no universal domain
+specific | concessive-clauses, time-clauses-le, degree-and-intensifiers | Adverbial subordination (interim G18): concession, time and result clauses; no universal domain beyond the conditional
 ```
 
 ---

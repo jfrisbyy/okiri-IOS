@@ -67,6 +67,17 @@ still 238 concepts (215 counted).
   the six-case count names the nominative; the Ortak Metin and TYS added as reference
   inventories [I].
 
+**Revision (9 Dec 2026, migration to `docs/languages/STANDARD.md`).** The four companion
+files were moved to the standard's five-file layout: `notes/tr.md` (one entry per concept),
+`phonology/tr.md`, `frequency/tr.md` and `reviews/tr.md`. The old completeness table (notes §1)
+became the `## Completeness checklist` below. **Added 2 concepts** because a universal domain had
+none: `pluperfect-misti` (B1 grammar, domain `g-anteriority-past`) and `confusable-verbs` (B1
+vocabulary, domain `v-confusable-verbs`). **Re-described:** `epistemic-modality` (adds *-mış
+olacak*, domain `g-future-anteriority`). Counts: 240 concepts, 217 counted for level-up. No id
+renamed, removed or re-levelled. These changes were made after the two reviews and are listed in
+`reviews/tr.md`, "Post-review changes (migration)". The open items of the interim review are now
+owner rows in `reviews/tr.md` and judgement calls 13–24 below.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label. Nothing in this map is labelled beta. Routing, sources
 and the build checklist are in `docs/languages/tr.md`.
@@ -182,13 +193,13 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 32 | 24 | 23 | 14 | 4 | 3 | 100 |
-| Vocabulary | 15 | 9 | 6 | 7 | 4 | 2 | 43 |
+| Grammar | 32 | 24 | 24 | 14 | 4 | 3 | 101 |
+| Vocabulary | 15 | 9 | 7 | 7 | 4 | 2 | 44 |
 | Pronunciation | 10 | 4 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 7 | 12 | 10 | 9 | 7 | 50 |
 | Register | 3 | 3 | 3 | 3 | 7 | 3 | 22 |
-| **All concepts** | 65 | 47 | 47 | 36 | 26 | 17 | 238 |
-| **Counted for level-up** (excluding pronunciation, D8) | 55 | 43 | 44 | 34 | 24 | 15 | 215 |
+| **All concepts** | 65 | 47 | 49 | 36 | 26 | 17 | 240 |
+| **Counted for level-up** (excluding pronunciation, D8) | 55 | 43 | 46 | 34 | 24 | 15 | 217 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -196,7 +207,7 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers, as French D5)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Turkish, very slow, strong visuals, both subtitles; children's series | Slow learner series, street interviews with subtitles, slow news podcasts | Vlogs, explainers and news at moderate speed | Normal-speed news, talk shows, podcasts, most TV series | Fast colloquial speech, stand-up, slang, regional speech | Anything, including literary readings and dense debate |
 
-**Total:** 238 concepts (215 counted for level-up); 103 of the ids are the shared ids of `can-do.md` §2 (all of them)
+**Total:** 240 concepts (217 counted for level-up); 103 of the ids are the shared ids of `can-do.md` §2 (all of them)
 and the rest are Turkish-specific. Nothing is authored yet.
 
 **Why the shape differs.** Turkish front-loads morphology, as Hungarian and Finnish do, but the
@@ -402,9 +413,9 @@ share of everyday verbs are noun-plus-*etmek* pairs whose noun governs a case [I
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (47)**
-- Grammar (23): `conditional-sa`, `unreal-conditional`, `subject-relative-an`, `object-relative-dik`, `nominal-complements-dik-ma`, `converbs-ip-arak`, `temporal-clauses`, `reason-clauses`, `passive-il-in`, `causative`, `reflexive-reciprocal`, `evidential-imis`, `ki-adjective-suffix`, `ki-conjunction-and-diye`, `future-in-past-acakti`, `possibility-abilir-and-dir`, `post-verbal-elements`, `reduplication`, `indefinite-pronouns`, `paired-conjunctions`, `focus-particles-bile-de-ise`, `diminutives-cik`, `indirect-questions`.
-- Vocabulary (6): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`.
+**Concepts (49)**
+- Grammar (24): `conditional-sa`, `unreal-conditional`, `subject-relative-an`, `object-relative-dik`, `nominal-complements-dik-ma`, `converbs-ip-arak`, `temporal-clauses`, `reason-clauses`, `passive-il-in`, `causative`, `reflexive-reciprocal`, `evidential-imis`, `ki-adjective-suffix`, `ki-conjunction-and-diye`, `future-in-past-acakti`, `possibility-abilir-and-dir`, `post-verbal-elements`, `reduplication`, `indefinite-pronouns`, `paired-conjunctions`, `focus-particles-bile-de-ise`, `diminutives-cik`, `indirect-questions`, `pluperfect-misti`.
+- Vocabulary (7): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `everyday-slang-and-loans`, `confusable-verbs`.
 - Pronunciation (3): `connected-speech-reductions`, `intonation-patterns`, `loanword-pronunciation`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (3): `formal-register`, `spoken-vs-written-turkish`, `indirect-politeness`.
@@ -458,6 +469,8 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `focus-particles-bile-de-ise` | grammar | de/da for also and even, bile for even, sadece, yalnız and ancak for only, and ise or -sa for a contrasting topic (ben ise); where each sits and what it puts in focus | `coordinating-conjunctions`, `sov-word-order` | GK [I]; Kornfilt [I] |
 | `diminutives-cik` | grammar | -cık/-cik and -cağız for small, dear or pitiable (kedicik, küçücük), -cığım in address (annecim), and the stem k dropped before them | `productive-suffixes-ci-li-siz-lik`, `consonant-softening` | GK [I] |
 | `indirect-questions` | grammar | Questions inside a sentence as nominal clauses: a question word with -dığını or -acağını (ne zaman geleceğini), and -ıp -madığını for whether (gelip gelmediğini) | `nominal-complements-dik-ma`, `question-words` | GK [I] |
+| `pluperfect-misti` | grammar | -mış plus the past copula -tı/-dı (gelmiştim, görmüştük) for the past before the past in narratives and explanations; added in the migration to STANDARD.md for domain g-anteriority-past | `reported-past-mis`, `copula-past-ydi` | GK [I]; LG [I] |
+| `confusable-verbs` | vocabulary | Verb pairs learners confuse, each learnt with its case frame: knowing a fact or a skill versus knowing a person or place (bilmek, tanımak), bringing versus taking (getirmek, götürmek), and leaving a place versus leaving something behind or letting (ayrılmak with -dan, bırakmak); added in the migration for domain v-confusable-verbs | `common-verbs`, `case-governing-verbs` | GK [I]; CEFR |
 
 **Placement.** B1 is the participle band: Turkish builds relative clauses
 (`subject-relative-an`, `object-relative-dik`), *that*-clauses (`nominal-complements-dik-ma`)
@@ -490,7 +503,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `concessive-clauses` | grammar | -sa da, -masına rağmen, her ne kadar ... -sa da, and -dığı halde | `conditional-sa`, `nominal-complements-dik-ma` | GK [I] |
 | `reported-speech-in-news` | grammar | -dığını söyledi, -dığı belirtildi, iddia edildi, and -mış to keep distance from a claim | `ki-conjunction-and-diye`, `evidential-imis` | GK [I] |
 | `stacked-voice` | grammar | Voice endings stacked in one verb (yaptırıldı), and double causatives | `causative`, `passive-il-in` | GK [I] |
-| `epistemic-modality` | grammar | Stacked mood and aspect: gelmiş olmalı, gelmiş olabilir, gelmiş olsaydı, -mış gibi | `possibility-abilir-and-dir`, `evidential-imis` | GK [I] |
+| `epistemic-modality` | grammar | Stacked mood and aspect: gelmiş olmalı, gelmiş olabilir, gelmiş olsaydı, -mış gibi, and -mış olacak for will have done (gelmiş olacağım) and, in speech, for must have done | `possibility-abilir-and-dir`, `evidential-imis` | GK [I] |
 | `marked-word-order` | grammar | Inverted sentences (devrik cümle) in writing, songs and poetry, and orders that mark topic and contrast | `post-verbal-elements` | GK [I]; Kornfilt [I] |
 | `participle-case-chains` | grammar | -dığı and -acağı with case endings and postpositions (geldiğinde, söylediğine göre, -dığı kadarıyla) | `object-relative-dik`, `spatial-nouns-ust-alt` | GK [I] |
 | `news-and-media-vocab` | vocabulary | The vocabulary of news, broadcasting and the press | `everyday-admin-vocab` | CEFR |
@@ -990,7 +1003,7 @@ holidays-and-religious-expressions | Holidays and everyday religious formulas | 
 double-consonants | Double consonants | pronunciation | A2 | eight-vowels, alphabet-and-spelling-aloud | cando.a2.phonology, cando.a2.reading | A doubled letter is a held consonant (anne, elli, dikkat): said longer, never simplified, and spelt as heard
 ```
 
-### B1 (47 concepts)
+### B1 (49 concepts)
 
 ```concepts
 conditional-sa | If: -sa/-se and ise | grammar | B1 | aorist-ir-ar, copula-past-ydi | cando.b1.grammar | The aorist or another tense plus -sa/-se for real conditions (gelirsen, istersen); bare -sa on the stem (gelsen) for hypotheses, wishes and suggestions; ise or -ysa after nouns (evdeysen)
@@ -1040,6 +1053,8 @@ paired-conjunctions | hem … hem, ne … ne, ya … ya | grammar | B1 | coordin
 focus-particles-bile-de-ise | Focus words: de, bile, sadece, ise | grammar | B1 | coordinating-conjunctions, sov-word-order | cando.b1.grammar, cando.b1.listening | de/da for also and even, bile for even, sadece, yalnız and ancak for only, and ise or -sa for a contrasting topic (ben ise); where each sits and what it puts in focus
 diminutives-cik | Diminutives and endearments: -cık, -cağız | grammar | B1 | productive-suffixes-ci-li-siz-lik, consonant-softening | cando.b1.grammar, cando.b1.vocabulary | -cık/-cik and -cağız for small, dear or pitiable (kedicik, küçücük), -cığım in address (annecim), and the stem k dropped before them
 indirect-questions | Indirect questions: whether, who, when | grammar | B1 | nominal-complements-dik-ma, question-words | cando.b1.grammar, cando.b1.mediation | Questions inside a sentence as nominal clauses: a question word with -dığını or -acağını (ne zaman geleceğini), and -ıp -madığını for whether (gelip gelmediğini)
+pluperfect-misti | Had done: -mıştı | grammar | B1 | reported-past-mis, copula-past-ydi | cando.b1.grammar, cando.b1.speaking | -mış plus the past copula -tı/-dı (gelmiştim, görmüştük) for the past before the past in narratives and explanations
+confusable-verbs | Verbs that learners confuse | vocabulary | B1 | common-verbs, case-governing-verbs | cando.b1.vocabulary | Verb pairs learners confuse, each learnt with its case frame: knowing a fact or a skill versus knowing a person or place (bilmek, tanımak), bringing versus taking (getirmek, götürmek), and leaving a place versus leaving something behind or letting (ayrılmak with -dan, bırakmak)
 ```
 
 ### B2 (36 concepts)
@@ -1054,7 +1069,7 @@ advanced-converbs | -dıkça, -casına, -maksızın | grammar | B2 | temporal-cl
 concessive-clauses | Although: -sa da, -masına rağmen | grammar | B2 | conditional-sa, nominal-complements-dik-ma | cando.b2.grammar | -sa da, -masına rağmen, her ne kadar ... -sa da, and -dığı halde
 reported-speech-in-news | Reporting in news style | grammar | B2 | ki-conjunction-and-diye, evidential-imis | cando.b2.grammar, cando.b2.mediation | -dığını söyledi, -dığı belirtildi, iddia edildi, and -mış to keep distance from a claim
 stacked-voice | Causative plus passive | grammar | B2 | causative, passive-il-in | cando.b2.grammar | Voice endings stacked in one verb (yaptırıldı), and double causatives
-epistemic-modality | Must have, might have, as if | grammar | B2 | possibility-abilir-and-dir, evidential-imis | cando.b2.grammar | Stacked mood and aspect: gelmiş olmalı, gelmiş olabilir, gelmiş olsaydı, -mış gibi
+epistemic-modality | Must have, might have, as if | grammar | B2 | possibility-abilir-and-dir, evidential-imis | cando.b2.grammar | Stacked mood and aspect: gelmiş olmalı, gelmiş olabilir, gelmiş olsaydı, -mış gibi, and -mış olacak for will have done (gelmiş olacağım) and, in speech, for must have done
 marked-word-order | Marked and inverted word order | grammar | B2 | post-verbal-elements | cando.b2.grammar, cando.b2.reading | Inverted sentences (devrik cümle) in writing, songs and poetry, and orders that mark topic and contrast
 participle-case-chains | Participles with case endings | grammar | B2 | object-relative-dik, spatial-nouns-ust-alt | cando.b2.grammar, cando.b2.reading | -dığı and -acağı with case endings and postpositions (geldiğinde, söylediğine göre, -dığı kadarıyla)
 news-and-media-vocab | News and media | vocabulary | B2 | everyday-admin-vocab | cando.b2.vocabulary, cando.b2.listening | The vocabulary of news, broadcasting and the press

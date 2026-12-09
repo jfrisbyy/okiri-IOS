@@ -157,3 +157,6 @@ verify_jwt = false
 
 [functions.pack_pregen]
 verify_jwt = false
+
+[functions.classroom-join]
+verify_jwt = false

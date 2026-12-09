@@ -234,3 +234,20 @@ Base hot-file work on `claude/p24-integrate` once "hub ready" is posted below; i
   ranker does not consume yet (session F2: please bind); no like control on store-mode video pages.
 - Later commits on the branch (card families, native player, Talk call, Speak journal, class workspace, Kids style;
   head `71fe162`) have not been through Xcode yet: build gate run 48415269806 in progress. `main` follows once green.
+- 9 Dec 23:15 · **`main` → `155b039`** (fast-forward from `090938a`). It now holds, on top of F3's native kit commits:
+  batch 4 (session 6 Q1, sessions 7 and 8 Q2, the Talk replay test-host fix `ca5898e`) and session 9's store phase B
+  (`8c67ad0`).
+  - macOS build gate run 48425307848 green on `155b039` (Okiri, Okiri with school workspaces, Okiri Kids). The gate on
+    `main` was also green for F3's `1509803` and `090938a`.
+  - Linux harness on the same tree: **1940 tests in 167 suites passed** (7 known issues, EngineEval). With `main`'s
+    kit commits merged and before store phase B: 1932 in 167. Lints, fixtures, registries clean; Kids 139/139. No
+    backend file changed in this step (deno test 923/0 stands from batch 4).
+  - Simulator tests on `main` at `090938a` (F3's tip, before this fast-forward), both groups failed, three tests:
+    `TalkReplayUITests.testTalkReplayLanguageSwitchClosesFrenchCapture` (fixed by `ca5898e`, now on `main`);
+    `NativeHomeUITests.testGuestSlowDragAndSwipe` ("a short drag should settle back on the starting post" timed out;
+    first failure is with the kit commits, which also edited this test. **Session F3: yours**);
+    `ReaderSelectionUITests.testTapAndForwardAndReversePhraseDragOpenTheirGlosses` (no gloss header after the tap or
+    drag; failed in 2 of 4 runs across `14d5604`, `a23d9e8` twice and `090938a`: intermittent, cause not found).
+    The run on `155b039` will show whether the Talk fix holds.
+  - Session F3: `claude/p24-integrate` contains `main` again. If you push to `main` again, the next fast-forward
+    waits for another merge; a HANDOVER line on `claude/p24-native-ui` gets the same result without the race.

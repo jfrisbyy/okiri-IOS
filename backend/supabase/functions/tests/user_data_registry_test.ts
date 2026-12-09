@@ -31,6 +31,7 @@ const EXPLICIT = [
 
 const SCHOOL_SCOPE = {
   "school.org_memberships.actor_id": "authorization; revoke with organization membership or remove with login",
+  "school.enrollment_receipts.actor_id": "redemption receipt; remove with login",
   "school.class_memberships.actor_id": "authorization; revoke with class membership or remove with login",
   "school.support_class_grants.actor_id": "authorization; revoke with support grant or remove with login",
   "school.data_access_log.actor_id": "school audit; retain under the school's DPA and legal holds",

@@ -2,7 +2,6 @@
 set -euo pipefail
 
 repo=$(git rev-parse --show-toplevel)
-consumer=${1:-fa490c5944e6ff08c8557364df0c9eb9d2aeb485}
 scratch=$(mktemp -d)
 name="okiri-family-check-${scratch##*.}"
 
@@ -46,13 +45,11 @@ if ! curl --fail --silent "$auth_origin/health" >/dev/null; then
   exit 1
 fi
 
-git -C "$repo" archive "$consumer" backend/supabase/functions/_shared |
-  tar -xf - -C "$scratch"
 export DENO_DIR="${DENO_DIR:-$scratch/deno}"
+export npm_config_cache="${npm_config_cache:-$scratch/npm}"
 export LOCAL_FAMILY_AUTH="$auth_origin"
 export LOCAL_FAMILY_MAIN="postgres://postgres:disposable_family_checks@$(docker port "$name-main" 5432/tcp)/postgres"
 export LOCAL_FAMILY_KIDS="postgres://postgres:disposable_family_checks@$(docker port "$name-kids" 5432/tcp)/postgres"
-export LOCAL_FAMILY_CONSUMER_ROOT="$scratch/backend/supabase/functions/_shared"
-printf 'Family producer %s\nKids consumer %s\n' "$(git -C "$repo" rev-parse HEAD)" "$(git -C "$repo" rev-parse "$consumer")"
+printf 'Family checkout %s\n' "$(git -C "$repo" rev-parse HEAD)"
 npx --yes --package=deno@2.9.6 deno run --check --no-config '--allow-env=LOCAL_FAMILY_*,PG*' \
-  --allow-read="$LOCAL_FAMILY_CONSUMER_ROOT" --allow-net=127.0.0.1 "$repo/backend/tools/family-local-check/check.ts"
+  --allow-net=127.0.0.1 "$repo/backend/tools/family-local-check/check.ts"

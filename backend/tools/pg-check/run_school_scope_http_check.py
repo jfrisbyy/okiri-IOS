@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the published school-scope Edge entry point with real local Auth and PostgREST."""
+"""Run this checkout’s school-scope Edge entry point with real local Auth and PostgREST."""
 
 import argparse
 import base64
@@ -19,8 +19,11 @@ import threading
 import time
 import urllib.error
 import urllib.request
+import uuid
 
 ROOT = Path(__file__).resolve().parents[3]
+FIXTURE = Path(__file__).with_name("school_classroom_local_fixture.sql")
+SCHOOL = "25000000-0000-4000-8000-000000000001"
 CLASS_A = "10000000-0000-4000-8000-0000000000a1"
 CLASS_B = "10000000-0000-4000-8000-0000000000b1"
 IMAGE_AUTH = "supabase/gotrue:v2.177.0"
@@ -29,10 +32,6 @@ IMAGE_REST = "postgrest/postgrest:v12.2.12"
 
 def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
-
-
-def git_show(ref, path):
-    return run("git", "-C", str(ROOT), "show", f"{ref}:{path}", capture_output=True, text=True).stdout
 
 
 def request(url, data=None, token=None, headers=None):
@@ -62,7 +61,7 @@ def expect(name, condition):
 
 
 @contextmanager
-def services(roster_ref, classroom_ref):
+def services():
     prefix = f"okiri-school-scope-{secrets.token_hex(4)}"
     db, auth, rest = (f"{prefix}-{service}" for service in ("db", "auth", "rest"))
     password = secrets.token_hex(16)
@@ -115,15 +114,13 @@ alter default privileges in schema public grant all on sequences to service_role
                 return False
 
         wait_for(auth_ready, "Supabase Auth")
-        migrations = [
-            *((roster_ref, migration) for migration in (
-                "0002_clip_pool_schema", "0003_clip_pool_rls", "0004_measurement_events", "0007_languages", "0048_school_organizations",
-            )),
-            (classroom_ref, "0049_classrooms"), (roster_ref, "0050_school_roster"),
-            (classroom_ref, "0051_classroom_assignments_activity"),
-        ]
-        for ref, migration in migrations:
-            psql(git_show(ref, f"backend/migrations/{migration}.sql"))
+        migrations = ROOT / "backend/migrations"
+        for name in (
+            "0002_clip_pool_schema", "0003_clip_pool_rls", "0004_measurement_events", "0007_languages", "0048_school_organizations",
+        ):
+            psql((migrations / f"{name}.sql").read_text())
+        psql(FIXTURE.read_text())
+        psql((migrations / "0050_school_roster.sql").read_text())
         start(rest, IMAGE_REST, {
             "PGRST_DB_URI": f"postgres://authenticator:{password}@database:5432/postgres", "PGRST_DB_ANON_ROLE": "anon",
             "PGRST_JWT_SECRET": jwt_secret, "PGRST_DB_TX_END": "commit-allow-override",
@@ -174,7 +171,7 @@ def edge_server(auth, rest, root, deno):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
-    functions = root / "backend/supabase/functions"
+    functions = ROOT / "backend/supabase/functions"
     wrapper = root / "edge.ts"
     wrapper.write_text(f'''const serve = Deno.serve;
 Deno.serve = ((handler) => serve({{ hostname: "127.0.0.1", port: {port} }}, handler)) as typeof Deno.serve;
@@ -210,20 +207,22 @@ def claims(token):
 def signed_in_fixtures(auth, psql):
     accounts = {}
     ids = {}
-    for actor in ("teacher", "student", "b_student", "teen"):
-        status, session, _ = request(f"{auth}/signup", {"email": f"{actor}@example.test", "password": secrets.token_urlsafe(24)})
+    for actor in ("teacher", "student", "b_student", "teen", "parent"):
+        credentials = {"email": f"{actor}@example.test", "password": secrets.token_urlsafe(24)}
+        if actor == "parent":
+            credentials["data"] = {"role": "parent", "childId": ids["student"], "ageTier": "18_plus"}
+        status, session, _ = request(f"{auth}/signup", credentials)
         expect(f"created local {actor} session", status == 200 and session.get("access_token"))
         accounts[actor] = session["access_token"]
         ids[actor] = claims(accounts[actor])["sub"]
-    school = "25000000-0000-4000-8000-000000000001"
-    receipts = psql(f"""
+    psql(f"""
 begin;
-insert into school.orgs (id, kind) values ('{school}', 'school');
+insert into school.orgs (id, kind) values ('{SCHOOL}', 'school');
 insert into public.classrooms (id, organization_id, name, target_language, target_level, grade, term_starts_at, term_ends_at,
   lifecycle_state, lifecycle_effective_at)
-values ('{CLASS_A}', '{school}', 'Synthetic French A', 'fr', 'A1', 'higher_ed', now() - interval '2 days',
+values ('{CLASS_A}', '{SCHOOL}', 'Synthetic French A', 'fr', 'A1', 'higher_ed', now() - interval '2 days',
         now() + interval '2 days', 'active', now() - interval '2 days'),
-       ('{CLASS_B}', '{school}', 'Synthetic French B', 'fr', 'A1', 'higher_ed', now() - interval '2 days',
+       ('{CLASS_B}', '{SCHOOL}', 'Synthetic French B', 'fr', 'A1', 'higher_ed', now() - interval '2 days',
         now() + interval '2 days', 'active', now() - interval '2 days');
 insert into school.class_memberships (class_id, actor_id, role, age_band, valid_from)
 values ('{CLASS_A}', '{ids['teacher']}', 'teacher', null, now() - interval '2 days'),
@@ -231,38 +230,32 @@ values ('{CLASS_A}', '{ids['teacher']}', 'teacher', null, now() - interval '2 da
        ('{CLASS_B}', '{ids['student']}', 'student', '18_plus', now() - interval '2 days'),
        ('{CLASS_B}', '{ids['b_student']}', 'student', '18_plus', now() - interval '2 days'),
        ('{CLASS_A}', '{ids['teen']}', 'student', '13_17', now() - interval '2 days');
-set local role service_role;
-select public.persist_classroom_activity(
-  class_id, actor_id, id, age_band, gen_random_uuid(), gen_random_uuid(), null, 'fr', 'synthetic-item', 'presentational',
-  true, false, null, false, case when class_id = '{CLASS_A}' then 80 else 400 end, now() - interval '1 day', 1
-) ->> 'status'
-from school.class_memberships where actor_id = '{ids['student']}';
-reset role;
+insert into school.local_test_class_rollups (origin_class_id, subject_id, target_language, active_seconds)
+values ('{CLASS_A}', '{ids['student']}', 'fr', 80), ('{CLASS_B}', '{ids['student']}', 'fr', 400);
 insert into public.events(user_id, install_id, session_id, event_name, properties, client_ts)
 values ('{ids['student']}', gen_random_uuid(), 'personal-speak', 'speak_session_complete',
   '{{"targetLanguage":"fr","activeSeconds":9999}}', now());
 commit;
 """)
-    expect("the classroom activity writer credited each exact class", receipts.splitlines() == ["credited", "credited"])
     return accounts, ids
 
 
-def verify_totp(auth, token):
+def verify_totp(auth, token, actor):
     status, factor, _ = request(f"{auth}/factors", {"factor_type": "totp", "friendly_name": "Synthetic test"}, token)
-    expect("teacher enrolled TOTP in local Supabase Auth", status == 200)
+    expect(f"{actor} enrolled TOTP in local Supabase Auth", status == 200)
     path = f"{auth}/factors/{factor['id']}"
     status, challenge, _ = request(f"{path}/challenge", {}, token)
-    expect("local Supabase Auth issued a TOTP challenge", status == 200)
+    expect(f"local Supabase Auth issued a TOTP challenge for {actor}", status == 200)
     secret = factor["totp"]["secret"]
     key = base64.b32decode(secret + "=" * (-len(secret) % 8))
     digest = hmac.new(key, struct.pack(">Q", int(time.time()) // 30), hashlib.sha1).digest()
     offset = digest[-1] & 0xf
     code = f"{(struct.unpack('>I', digest[offset:offset + 4])[0] & 0x7fffffff) % 1_000_000:06}"
     status, upgraded, _ = request(f"{path}/verify", {"challenge_id": challenge["id"], "code": code}, token)
-    expect("local Supabase Auth accepted the TOTP challenge", status == 200)
+    expect(f"local Supabase Auth accepted the {actor} TOTP challenge", status == 200)
     token = upgraded["access_token"]
     proof = claims(token)
-    expect("Supabase Auth issued an AAL2 JWT with a TOTP method", proof["aal"] == "aal2" and
+    expect(f"Supabase Auth issued an AAL2 JWT with a TOTP method for {actor}", proof["aal"] == "aal2" and
            any(method["method"] == "totp" for method in proof["amr"]))
     return token
 
@@ -271,8 +264,9 @@ def check(endpoint, auth, rest, psql, accounts, ids):
     resolve = {"v": 1, "action": "resolve", "workspaceId": CLASS_A, "targetLanguage": "fr"}
     view = {**resolve, "action": "read", "subjectId": ids["student"], "reason": "instruction"}
     export = {**view, "action": "export", "reason": "gradebook"}
+    self_view = {**view, "reason": "self_progress"}
     personal = {**resolve, "workspaceId": "personal"}
-    teacher, student, teen = (accounts[actor] for actor in ("teacher", "student", "teen"))
+    teacher, student, teen, parent = (accounts[actor] for actor in ("teacher", "student", "teen", "parent"))
     status, result, _ = request(endpoint, resolve)
     expect("unsigned route returns 401", status == 401 and result["error"] == "authentication_required")
     status, result, _ = request(endpoint, personal, student)
@@ -294,15 +288,35 @@ union all select '{ids['teen']}'::uuid, '13_17', 'synthetic-teen-1';""")
     expect("B-only learner sees class A denial", status == 403 and result["error"] == "scope_denied")
     status, result, _ = request(endpoint, {**resolve, "requireAdult": True}, teen)
     expect("university teen cannot open the adult route", status == 403 and result["error"] == "adult_required")
+    status, result, _ = request(endpoint, {**personal, "requireAdult": True}, teen)
+    expect("trusted teen age cannot open adult Personal", status == 403 and result["error"] == "adult_required")
+    parent_claims = claims(parent)["user_metadata"]
+    expect("the parent token carries only self-asserted family and age metadata", parent_claims["childId"] == ids["student"] and
+           parent_claims["role"] == "parent" and parent_claims["ageTier"] == "18_plus")
+    status, result, _ = request(endpoint, {**personal, "requireAdult": True}, parent)
+    expect("parent metadata cannot satisfy adult Personal assurance", status == 403 and result["error"] == "adult_required")
+    parent = verify_totp(auth, parent, "parent")
+    for attempted_read in (view, self_view):
+        status, result, _ = request(endpoint, attempted_read, parent)
+        expect(f"parent MFA and relationship claim cannot grant a school {attempted_read['reason']} read",
+               status == 403 and result == {"v": 1, "error": "scope_denied"})
+    status, result, _ = request(endpoint, self_view, student)
+    expect("student can read their own French class A record", status == 200 and result["effectiveRole"] == "student" and
+           result["classId"] == CLASS_A and result["summaries"][0]["activity"][0]["activeSeconds"] == 80)
+    rows = psql(f"""select count(*) from school.data_access_log where actor_id = '{ids['student']}'
+      and subject_id = actor_id and school_id = '{SCHOOL}' and class_id = '{CLASS_A}' and target_language = 'fr'
+      and action = 'read' and reason = 'self_progress' and accessed_at is not null;""")
+    expect("student self-read committed the exact actor, subject and purpose", rows == "1")
     status, result, _ = request(endpoint, view, teacher)
     expect("teacher cannot view records at AAL1", status == 403 and result["error"] == "scope_denied")
-    teacher = verify_totp(auth, teacher)
+    teacher = verify_totp(auth, teacher, "teacher")
     view_status, view_body, view_headers = request(endpoint, view, teacher)
     export_status, export_body, _ = request(endpoint, export, teacher)
     expect("AAL2 record view returns class A 80 seconds; excludes B 400 and Personal 9,999 seconds", view_status == 200 and
            view_headers["cache-control"] == "no-store" and view_body["summaries"][0]["activity"][0]["activeSeconds"] == 80)
     expect("fresh TOTP gradebook export returns the same scoped rollup", export_status == 200 and export_body["summaries"] == view_body["summaries"])
-    audit_where = f"actor_id = '{ids['teacher']}' and subject_id = '{ids['student']}' and class_id = '{CLASS_A}' and target_language = 'fr'"
+    audit_where = (f"actor_id = '{ids['teacher']}' and subject_id = '{ids['student']}' and school_id = '{SCHOOL}' "
+                   f"and class_id = '{CLASS_A}' and target_language = 'fr' and accessed_at is not null")
     rows = psql(f"select action || ':' || reason from school.data_access_log where {audit_where} order by action;")
     expect("two committed audit rows tie actor, student, French A and purpose together", rows.splitlines() == ["export:gradebook", "read:instruction"])
     status, result, _ = request(f"{rest}/rpc/school_student_record", {
@@ -317,29 +331,73 @@ for each row execute function school.fixture_fail_audit();
     for action in (view, export):
         status, result, _ = request(endpoint, action, teacher)
         expect(f"audit fault returns 503 before {action['action']} disclosure", status == 503 and result == {"v": 1, "error": "audit_unavailable"})
-    expect("faulted calls committed no additional audit rows", psql("select count(*) from school.data_access_log;") == "2")
+    expect("faulted calls and denied requests committed no additional audit rows", psql("select count(*) from school.data_access_log;") == "3")
     psql(f"""drop trigger fixture_fail_audit on school.data_access_log;
 update school.class_memberships set revoked_at = clock_timestamp() where class_id = '{CLASS_A}' and actor_id = '{ids['teacher']}';""")
     status, result, _ = request(endpoint, export, teacher)
     expect("export retry loses authority when the teacher's class A grant is revoked", status == 403 and result["error"] == "scope_denied")
 
 
+
+def check_enrollment(endpoint, rest, psql, account, actor):
+    resolve = {"v": 1, "action": "resolve", "workspaceId": CLASS_A, "targetLanguage": "fr"}
+    b_scope = {**resolve, "workspaceId": CLASS_B}
+    status, result, _ = request(endpoint, b_scope, account)
+    expect("initial B-only grant resolves before A enrollment", status == 200 and result["classId"] == CLASS_B and result["grantId"])
+    b_grant = result["grantId"]
+
+    def enroll(operation):
+        return psql(f"""begin;
+set local role service_role;
+select school.enroll_student('{CLASS_A}', '{SCHOOL}', 'fr', '{actor}', '{operation}', '18_plus');
+commit;""")
+
+    def grant_allows(grant_id):
+        status, result, _ = request(f"{rest}/rpc/school_class_grant", {
+            "p_grant": grant_id, "p_class": CLASS_A, "p_target": "fr", "p_role": "student", "p_action": "use_workspace",
+        }, account)
+        if status != 200 or not isinstance(result, bool):
+            raise AssertionError(f"Authenticated grant recheck returned HTTP {status}")
+        return result
+
+    expect("only the service role can execute enrollment", psql("""select
+        has_function_privilege('service_role', 'school.enroll_student(uuid,uuid,text,uuid,uuid,text)', 'EXECUTE')
+        and not has_function_privilege('authenticated', 'school.enroll_student(uuid,uuid,text,uuid,uuid,text)', 'EXECUTE')
+        and not has_function_privilege('anon', 'school.enroll_student(uuid,uuid,text,uuid,uuid,text)', 'EXECUTE');""") == "t")
+    initial_operation = uuid.uuid4()
+    old_grant = enroll(initial_operation)
+    status, result, _ = request(endpoint, resolve, account)
+    expect("service enrollment opens exact French A for the formerly B-only learner", status == 200 and old_grant and
+           result["classId"] == CLASS_A and result["schoolId"] == SCHOOL and result["grantId"] == old_grant and
+           result["targetLanguage"] == "fr" and result["effectiveRole"] == "student")
+    expect("replaying the enrollment operation keeps the same grant", enroll(initial_operation) == old_grant)
+    expect("the first A grant can authorize its own operation", grant_allows(old_grant))
+    psql(f"update school.class_memberships set revoked_at = clock_timestamp() where id = '{old_grant}';")
+    expect("the revoked enrollment receipt still returns only its original grant", enroll(initial_operation) == old_grant)
+    status, result, _ = request(endpoint, resolve, account)
+    expect("revoked A cannot restore the protected route", status == 403 and result["error"] == "scope_denied")
+    status, result, _ = request(endpoint, b_scope, account)
+    expect("revoking A leaves the original B grant available", status == 200 and result["grantId"] == b_grant)
+    new_grant = enroll(uuid.uuid4())
+    status, result, _ = request(endpoint, resolve, account)
+    expect("re-enrolling opens French A with a new grant ID", status == 200 and new_grant and new_grant != old_grant and
+           result["grantId"] == new_grant and result["targetLanguage"] == "fr")
+    expect("re-enrollment cannot authorize a queued A operation with its old grant", not grant_allows(old_grant))
+    expect("the new A grant authorizes a fresh operation", grant_allows(new_grant))
+    status, result, _ = request(endpoint, b_scope, account)
+    expect("re-enrollment leaves the original B grant available", status == 200 and result["grantId"] == b_grant)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--roster-ref", default="9da8c1013c56924472624c730baf1d53ef3f6421")
-    parser.add_argument("--classroom-ref", default="2b90014c76dad17fa475a896204446a895cdbfc1")
     parser.add_argument("--deno", default="deno")
     args = parser.parse_args()
-    for ref in (args.roster_ref, args.classroom_ref):
-        run("git", "-C", str(ROOT), "rev-parse", "--verify", f"{ref}^{{commit}}")
     with tempfile.TemporaryDirectory(prefix="okiri-school-scope-") as scratch:
-        root = Path(scratch)
-        tree = run("git", "-C", str(ROOT), "archive", args.roster_ref, "backend/supabase/functions", capture_output=True).stdout
-        run("tar", "-xf", "-", "-C", str(root), input=tree)
-        with services(args.roster_ref, args.classroom_ref) as (auth, rest, psql):
+        with services() as (auth, rest, psql):
             accounts, ids = signed_in_fixtures(auth, psql)
-            with edge_server(auth, rest, root, args.deno) as endpoint:
+            with edge_server(auth, rest, Path(scratch), args.deno) as endpoint:
                 check(endpoint, auth, rest, psql, accounts, ids)
+                check_enrollment(endpoint, rest, psql, accounts["b_student"], ids["b_student"])
 
 
 if __name__ == "__main__":

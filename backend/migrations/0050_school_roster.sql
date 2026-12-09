@@ -91,6 +91,113 @@ drop trigger if exists keep_roster_grant_identity on school.class_memberships;
 create trigger keep_roster_grant_identity before update on school.class_memberships
 for each row execute function school.keep_roster_grant_identity();
 
+-- Keep the receipt when a grant is revoked. An old operation can return its
+-- original ID without creating an enrollment or making that ID authoritative.
+create table if not exists school.enrollment_receipts (
+  actor_id uuid not null references auth.users (id) on delete cascade,
+  operation_id uuid not null,
+  class_id uuid not null,
+  school_id uuid not null,
+  target_language text not null,
+  age_band text not null,
+  grant_id uuid not null,
+  primary key (actor_id, operation_id)
+);
+alter table school.enrollment_receipts enable row level security;
+revoke all on school.enrollment_receipts from public, anon, authenticated, service_role;
+
+-- The verified redemption service derives the actor, accepted code scope and
+-- eligible age band. Call this within the same transaction as code redemption.
+create or replace function school.enroll_student(
+  p_class uuid, p_school uuid, p_target text, p_actor uuid, p_operation uuid, p_age_band text
+) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_receipt school.enrollment_receipts%rowtype;
+  v_class record;
+  v_now timestamptz;
+  v_grant uuid;
+  v_age_band text;
+begin
+  if p_class is null or p_school is null or p_actor is null or p_operation is null
+      or p_target is null or p_target !~ '^[a-z]{2,3}$' then
+    raise exception using errcode = 'OK400', message = 'invalid_enrollment';
+  end if;
+  if p_age_band is null or p_age_band not in ('13_17', '18_plus') then
+    raise exception using errcode = 'OK403', message = 'enrollment_denied';
+  end if;
+  if to_regclass('public.classrooms') is null then
+    raise exception using errcode = 'OK503', message = 'enrollment_unavailable';
+  end if;
+
+  -- Archive updates this physical row. Read lifecycle and time after the lock
+  -- is acquired, including when the transaction began before archive.
+  select c.organization_id, c.target_language, c.grade, c.lifecycle_state,
+         c.lifecycle_effective_at, c.term_starts_at, c.term_ends_at
+    into v_class
+    from public.classrooms c where c.id = p_class for update;
+  if not found then
+    raise exception using errcode = 'OK403', message = 'enrollment_denied';
+  end if;
+
+  select * into v_receipt from school.enrollment_receipts r
+    where r.actor_id = p_actor and r.operation_id = p_operation;
+  if found then
+    if (v_receipt.class_id, v_receipt.school_id, v_receipt.target_language, v_receipt.age_band)
+        is distinct from (p_class, p_school, p_target, p_age_band) then
+      raise exception using errcode = 'OK409', message = 'enrollment_operation_conflict';
+    end if;
+    return v_receipt.grant_id;
+  end if;
+
+  v_now := clock_timestamp();
+  if not coalesce(
+      v_class.organization_id = p_school and v_class.target_language = p_target
+      and v_class.grade in ('higher_ed', 'adult_programme') and v_class.lifecycle_state = 'active'
+      and isfinite(v_class.term_starts_at) and isfinite(v_class.term_ends_at)
+      and v_class.term_starts_at <= v_now and v_class.lifecycle_effective_at <= v_now
+      and v_now < v_class.term_ends_at, false) then
+    raise exception using errcode = 'OK403', message = 'enrollment_denied';
+  end if;
+
+  perform 1 from school.orgs o where o.id = p_school and o.kind = 'school' for share;
+  if not found then
+    raise exception using errcode = 'OK403', message = 'enrollment_denied';
+  end if;
+  perform 1 from auth.users u where u.id = p_actor for key share;
+  if not found then
+    raise exception using errcode = 'OK403', message = 'enrollment_denied';
+  end if;
+
+  select m.id, m.age_band into v_grant, v_age_band from school.class_memberships m
+    where m.actor_id = p_actor and m.class_id = p_class and m.role = 'student'
+      and m.revoked_at is null and m.valid_from <= v_now
+      and (m.valid_until is null or v_now < m.valid_until)
+    order by m.id limit 1 for update;
+  if found then
+    if v_age_band is distinct from p_age_band then
+      raise exception using errcode = 'OK403', message = 'enrollment_denied';
+    end if;
+  else
+    insert into school.class_memberships (class_id, actor_id, role, age_band, valid_from)
+      values (p_class, p_actor, 'student', p_age_band, v_now) returning id into v_grant;
+  end if;
+
+  insert into school.enrollment_receipts (actor_id, operation_id, class_id, school_id, target_language, age_band, grant_id)
+    values (p_actor, p_operation, p_class, p_school, p_target, p_age_band, v_grant)
+    on conflict (actor_id, operation_id) do nothing;
+  if not found then
+    -- A mismatched same-actor operation raced under another class lock.
+    -- Raising rolls back any new grant made by this call.
+    raise exception using errcode = 'OK409', message = 'enrollment_operation_conflict';
+  end if;
+  return v_grant;
+end;
+$$;
+revoke all on function school.enroll_student(uuid, uuid, text, uuid, uuid, text)
+  from public, anon, authenticated;
+grant execute on function school.enroll_student(uuid, uuid, text, uuid, uuid, text) to service_role;
+
 -- Only trusted roster writers issue substitute grants. The selector and action
 -- checks independently clip the grant to the live class term.
 create or replace function school.issue_substitute_grant(

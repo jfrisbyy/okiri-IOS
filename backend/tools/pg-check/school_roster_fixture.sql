@@ -8,6 +8,21 @@ end;
 $$;
 grant usage on schema roster_test to authenticated;
 
+set role service_role;
+do $$
+begin
+  perform school.enroll_student(
+    '30000000-0000-0000-0000-000000000001',
+    '20000000-0000-0000-0000-000000000002',
+    'fr', '10000000-0000-0000-0000-000000000001',
+    '45000000-0000-0000-0000-000000000001', '18_plus'
+  );
+  raise exception 'enrollment unexpectedly available without a classroom relation';
+exception when sqlstate 'OK503' then null;
+end;
+$$;
+reset role;
+
 insert into auth.users (id) values
   ('10000000-0000-0000-0000-000000000001'), -- adult student, teacher and school admin
   ('10000000-0000-0000-0000-000000000002'), -- only enrolled in French B

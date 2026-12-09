@@ -56,13 +56,14 @@ await kidsAdmin`
     family_id uuid,
     child_ref uuid,
     settings jsonb not null,
+    daily_minutes integer not null default 15,
     minutes integer not null default 0,
     primary key (family_id, child_ref),
     foreign key (family_id, child_ref) references public.consent_local_check (family_id, child_ref)
   )
 `;
 await kidsAdmin`grant select, update on public.consent_local_check to family_kids_check`;
-await kidsAdmin`grant select, insert, delete on public.profile_local_check to family_kids_check`;
+await kidsAdmin`grant select, insert, delete, update (daily_minutes) on public.profile_local_check to family_kids_check`;
 
 mainUrl.username = "family_main_check";
 mainUrl.password = "disposable_main_worker";
@@ -79,9 +80,6 @@ const deviceToken = crypto.randomUUID();
 const deviceLinkKey = await crypto.subtle.generateKey({ name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
 const adultEmail = "synthetic-family-parent@example.com";
 const adultPassword = "disposable-password-2627";
-const consumerRoot = setting("LOCAL_FAMILY_CONSUMER_ROOT");
-const { KidsParentControlsService } = await import(`file://${consumerRoot}/kids_parent_controls.ts`);
-const { handleKidsRequest } = await import(`file://${consumerRoot}/kids_service.ts`);
 
 function authRequest(path: string, body: unknown) {
   return fetch(`${authOrigin}${path}`, {
@@ -281,31 +279,51 @@ function start(failActivation = false, failPurge = false) {
         }
       },
     });
-    let summary: Record<string, number> | null = null;
-    const parents = new KidsParentControlsService({
-      async resolve(token: string, scope: { workspaceId: string; profileId: string }) {
-        const grant = await authority.resolve(token, scope);
-        if (!grant) return null;
-        const minutes = await readMinutes({
-          familyId: grant.workspaceId,
-          childRef: grant.profileId,
-          parentUserId: grant.actorId,
-          role: "parent",
-        });
-        if (minutes === null) return null;
-        summary = { minutesToday: minutes, daysActiveThisWeek: 1, wordsProven: 1, phrasesProven: 0, songsLearned: 0, storiesFinished: 0 };
-        return grant;
-      },
-    }, {
-      read: () => null,
-      compareAndSet: () => false,
-      summary: () => summary,
+    if (path !== "/kids") return Response.json({ error: "unknown_route" }, { status: 404 });
+    // This test-only boundary consumes S08 authority and persists scoped settings and records in Kids.
+    if (req.method !== "POST") return Response.json({ error: "method_not_allowed" }, { status: 405 });
+    const token = req.headers.get("authorization")?.match(/^Bearer (\S+)$/i)?.[1];
+    if (!token) return Response.json({ error: "sign_in_required" }, { status: 401 });
+    const body = await req.json().catch(() => null);
+    const scope = body?.scope;
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    if (
+      !scope || typeof scope.workspaceId !== "string" || typeof scope.profileId !== "string" ||
+      !uuid.test(scope.workspaceId) || !uuid.test(scope.profileId)
+    ) {
+      return Response.json({ error: "invalid_scope" }, { status: 400 });
+    }
+    const action = body.action;
+    if (action !== "parent_summary" && action !== "parent_settings" && action !== "parent_update") {
+      return Response.json({ error: "invalid_action" }, { status: 400 });
+    }
+    const dailyMinutes = body.dailyMinutes;
+    if (action === "parent_update" && (!Number.isInteger(dailyMinutes) || dailyMinutes < 0 || dailyMinutes > 120)) {
+      return Response.json({ error: "invalid_settings" }, { status: 400 });
+    }
+    const forbidden = () => Response.json({ error: "forbidden" }, { status: 403 });
+    const grant = await authority.resolve(token, scope);
+    if (!grant) return forbidden();
+    const record = await kids.begin(async (tx) => {
+      if (!await consentFor(tx).hasFamilyConsent(grant.profileId, grant.workspaceId, grant.actorId)) return null;
+      if (action === "parent_update") {
+        const [updated] = await tx`
+          update public.profile_local_check set daily_minutes = ${dailyMinutes}
+          where family_id = ${grant.workspaceId} and child_ref = ${grant.profileId}
+          returning daily_minutes
+        `;
+        return updated ? { settings: { dailyMinutes: updated.daily_minutes } } : null;
+      }
+      const [stored] = await tx`
+        select minutes, daily_minutes from public.profile_local_check
+        where family_id = ${grant.workspaceId} and child_ref = ${grant.profileId}
+      `;
+      if (!stored) return null;
+      return action === "parent_summary"
+        ? { summary: { minutesToday: stored.minutes } }
+        : { settings: { dailyMinutes: stored.daily_minutes } };
     });
-    return handleKidsRequest(req, {
-      parents,
-      authorizeChild: () => Promise.resolve(null),
-      catalogue: null,
-    });
+    return record && await authority.resolve(token, scope) ? Response.json(record) : forbidden();
   });
 }
 
@@ -338,7 +356,14 @@ try {
   const family = (action: string, input = {}) => ({ v: 1, action, role: parentRole, familyId, ...input });
   const profile = (nickname: string) => ({ nickname, avatar: "fox", band: "7-9", languages: ["fr"] });
   const provision = (childRef: string, nickname: string) => family("provision_child", { childRef, profile: profile(nickname) });
-  const aggregate = (profileId: string, workspaceId = familyId) => ({ action: "parent_summary", scope: { workspaceId, profileId } });
+  const kidsRequest = (action: string, profileId: string, input = {}, workspaceId = familyId) => ({
+    action,
+    scope: { workspaceId, profileId },
+    ...input,
+  });
+  const aggregate = (profileId: string, workspaceId = familyId) => kidsRequest("parent_summary", profileId, {}, workspaceId);
+  const settings = (profileId: string) => kidsRequest("parent_settings", profileId);
+  const setDailyMinutes = (profileId: string, dailyMinutes: number) => kidsRequest("parent_update", profileId, { dailyMinutes });
 
   assert.equal((await post("/family", family("create"), "invalid-token")).status, 401);
   assert.equal((await post("/family", family("create"))).status, 200);
@@ -364,11 +389,24 @@ try {
     };
     await kidsAdmin`
       insert into public.consent_local_check (family_id, child_ref, parent_user_id, child_state, confirmation_proof, device_gate_proof)
-      values (${familyId}, ${childRef}, ${user.id}, ${JSON.stringify(state)}::text::jsonb, ${confirmation}, ${gate})
+      values (${familyId}, ${childRef}, ${user.id}, ${JSON.stringify(state)}::text::jsonb, ${
+      childRef === first ? null : confirmation
+    }, ${gate})
     `;
     const consent = consentFor();
     assert.equal(await consent.hasFamilyConsent(childRef, familyId, user.id), false);
-    if (childRef === first) assert.equal((await post("/family", provision(first, "Maple"))).status, 403);
+    if (childRef === first) {
+      const confirm = { proofId: confirmation, noticeVersion: FAMILY_CONSENT_NOTICE.parental_consent };
+      assert.deepEqual(await post("/kids-consent", consentRequest("confirm_parent", first, confirm)), {
+        status: 403,
+        body: { v: 1, error: "confirmation_required" },
+      });
+      assert.equal((await post("/family", provision(first, "Maple"))).status, 403);
+      const [familyRow] = await main`select state from public.family_local_check where id = ${familyId}`;
+      assert.deepEqual((familyRow.state as Family).children, []);
+      assert.equal((await kids`select child_ref from public.profile_local_check`).length, 0);
+      await kidsAdmin`update public.consent_local_check set confirmation_proof = ${confirmation} where child_ref = ${first}`;
+    }
     const confirmed = await post(
       "/kids-consent",
       consentRequest("confirm_parent", childRef, {
@@ -389,6 +427,8 @@ try {
   assert.deepEqual((pending.state as Family).children.map(({ state }) => state), ["active", "pending"]);
   assert.equal((await kids`select child_ref from public.profile_local_check`).length, 2);
   assert.equal((await post("/kids", aggregate(second))).status, 403);
+  assert.equal((await post("/kids", settings(second))).status, 403);
+  assert.equal((await post("/kids", setDailyMinutes(second, 25))).status, 403);
   const deniedPairing = { status: 403, body: { v: 1, error: "scope_not_found" } };
   assert.deepEqual(await post("/kids-consent", consentRequest("issue_device_link", second)), deniedPairing);
   assert.deepEqual(
@@ -443,8 +483,13 @@ try {
     seen.push(response.body.summary.minutesToday);
   }
   assert.deepEqual(seen, [11, 23, 11]);
+  assert.deepEqual(await post("/kids", setDailyMinutes(first, 12)), { status: 200, body: { settings: { dailyMinutes: 12 } } });
+  assert.deepEqual(await post("/kids", settings(second)), { status: 200, body: { settings: { dailyMinutes: 15 } } });
+  assert.deepEqual(await post("/kids", setDailyMinutes(second, 24)), { status: 200, body: { settings: { dailyMinutes: 24 } } });
+  assert.deepEqual(await post("/kids", settings(first)), { status: 200, body: { settings: { dailyMinutes: 12 } } });
   assert.equal((await post("/family", family("child_summary", { childRef: first, role: "teacher" }))).status, 403);
   assert.equal((await post("/kids", aggregate(first), bearer, "teacher")).status, 403);
+  assert.equal((await post("/kids", setDailyMinutes(first, 99), bearer, "teacher")).status, 403);
   assert.equal((await post("/kids", aggregate(first, crypto.randomUUID()))).status, 403);
   // Mint valid pairing credentials while the seat is still active.
   const freshGate = crypto.randomUUID();
@@ -468,16 +513,32 @@ try {
   assert.deepEqual(await post("/kids-consent", consentRequest("issue_device_link", first)), deniedPairing);
   assert.deepEqual(await post("/kids-consent", pairing, deviceToken), deniedPairing);
   assert.equal((await post("/kids", aggregate(first))).status, 403);
+  assert.equal((await post("/kids", settings(first))).status, 403);
+  assert.equal((await post("/kids", setDailyMinutes(first, 99))).status, 403);
   assert.equal((await post("/kids", aggregate(second))).body.summary.minutesToday, 23);
+  assert.equal((await post("/kids", settings(second))).body.settings.dailyMinutes, 24);
 
+  await server.shutdown();
+  server = start();
+  assert.equal((await post("/kids", aggregate(first))).status, 403);
+  assert.equal((await post("/kids", settings(first))).status, 403);
   const removed = await post("/family", removal);
   assert.equal(removed.status, 200);
   assert.equal(removed.body.status, "deleted");
   assert.equal(await consentFor().hasFamilyConsent(first, familyId, user.id), false);
-  assert.equal((await kids`select child_ref from public.profile_local_check`).length, 1);
+  const remaining = await kids`select child_ref, daily_minutes, minutes from public.profile_local_check`;
+  assert.deepEqual([...remaining], [
+    { child_ref: second, daily_minutes: 24, minutes: 23 },
+  ]);
+  assert.equal((await post("/kids", aggregate(first))).status, 403);
+  assert.equal((await post("/kids", settings(first))).status, 403);
+  assert.equal((await post("/kids", setDailyMinutes(first, 99))).status, 403);
+  assert.deepEqual(await post("/kids-consent", pairing, deviceToken), deniedPairing);
+  assert.equal((await post("/kids", aggregate(second))).body.summary.minutesToday, 23);
+  assert.equal((await post("/kids", settings(second))).body.settings.dailyMinutes, 24);
   assert.equal((await post("/family", provision(first, "Maple"))).body.error, "child_ref_retired");
   console.log(
-    "PASS GoTrue login, separate authenticated Postgres stores, Kids consent before profile creation, Main interruption/restart/replay at capacity, scoped bindings on one device, S09 summaries 11/23/11, teacher and wrong-workspace denial, pending/removing pairing denial and scoped removal replay",
+    "PASS GoTrue and separate authenticated Postgres stores, absent-proof denial without writes, interrupted provisioning and retry at capacity, same-device sibling records 11/23/11 and settings 12/24, teacher and wrong-workspace denial, pairing/settings/records denial during removal and after restart/retry",
   );
 } finally {
   await server?.shutdown();

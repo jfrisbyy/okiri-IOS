@@ -108,11 +108,33 @@ Run `bash backend/tools/pg-check/run_school_audit_check.sh` for the PostgreSQL 1
 
 ## Integration and rollback
 
-For signed-in HTTP verification against disposable GoTrue, PostgREST and PostgreSQL, run `python3 backend/tools/pg-check/run_school_scope_http_check.py --deno /path/to/deno`. The runner uses synthetic accounts, real local sign-in and TOTP, the published Edge entry point, and S10’s persisted rollups. Use `--roster-ref` and `--classroom-ref` to record a specific pair of commits.
+### Enrollment from a verified redemption
 
-The S10 join-code action needs to redeem against the same class lock as archive and create a fresh enrollment grant. Its current-route acceptance check should redeem a synthetic A code, verify the new grant ID, refuse the old queued A grant, preserve B, and reject a redemption while A is reconciling.
+Call `school.enroll_student(p_class uuid, p_school uuid, p_target text, p_actor uuid, p_operation uuid, p_age_band text) → uuid` as `service_role`, in the transaction that verifies and spends a join code. The redemption service supplies the verified account ID, the code’s exact class, school and target, the original operation UUID, and the trusted age band. Use `13_17` or `18_plus` for this adult-app classroom boundary. The checkout contains a provisional, test-only caller for this transaction. A hosted join-code route, verified code storage and the provider of eligibility and age evidence belong to their respective production owners.
 
-Session 10’s `0049_classrooms.sql` goes between 0048 and 0050. For the combined database check, apply Session 10’s branch in a disposable integration worktree and run `bash backend/tools/pg-check/run_school_classroom_bridge_check.sh`. The roster-only fixture can run with `bash backend/tools/pg-check/run_school_roster_check.sh`. Run `PG_IMAGE=postgres:17 bash backend/tools/pg-check/run_privacy_check.sh` for the separate Personal deletion and school audit retention check.
+The function locks the physical classroom row used by archive updates. First-time issuance requires an active higher-education or adult-programme class within its term, a valid school and an exact target. An already active matching enrollment remains the sole grant for its scope. The receipt binds actor and operation to class, school, target, age decision and grant ID. An exact retry returns the original ID, including after revocation or archive. A fresh operation after revocation issues a different ID. Authenticate and authorize each protected use with the captured grant, and treat the returned receipt as proof that the operation committed. Account deletion cascades to receipts and login grants. School record audits follow school retention.
+
+| SQLSTATE | Result |
+| --- | --- |
+| `OK400` | Invalid enrollment inputs |
+| `OK403` | Enrollment denied for the supplied scope, lifecycle, eligibility or actor |
+| `OK409` | Actor and operation were already bound to different inputs |
+| `OK503` | Classroom lifecycle relation unavailable |
+| `42501` | Caller lacks permission |
+
+### Independent acceptance receipt
+
+Run from the S08 checkout containing these changes. Both Python runners use the same disposable classroom schema from `backend/tools/pg-check/school_classroom_local_fixture.sql`; the real 0050 projection resolves that schema and performs the checks.
+
+| Runner | Exercised behavior and result |
+| --- | --- |
+| `python3 backend/tools/pg-check/run_school_enrollment_check.py` | PostgreSQL 17 service-role transaction. The synthetic French learner starts with B. Unprivileged, mismatched, underage, expired and K–12 inputs denied. A rollback left no enrollment or receipt. Concurrent A duplicates waited on the classroom lock and returned one grant after commit. Revoking A and issuing a fresh operation changed the grant ID, denied the old A write and preserved B. Archive won the row lock, denied new issuance and preserved the replay receipt. Login deletion removed grants and receipts. |
+| `bash backend/tools/pg-check/run_school_roster_check.sh` | The roster-only PostgreSQL fixture confirmed unavailable enrollment before the classroom relation, scope and role boundaries, and stale grant denial across restart and re-enrollment. |
+| `python3 backend/tools/pg-check/run_school_scope_http_check.py --deno /path/to/deno` | Disposable GoTrue sign-in and TOTP, PostgREST and the normal Deno Edge handler. Uses synthetic classroom rows, rollups and age decisions. Student and teacher disclosure wrote scoped subject audits. An asserted family relationship and age claim could not grant school-record access. |
+| `backend/tools/family-local-check/run.sh` | GoTrue sign-in and the actual family and consent handlers against separate disposable Main and Kids PostgreSQL stores. Missing proof and pending or removing seats denied protected requests. Provisioning and unlink retries survived a restarted handler. Only the selected child was removed. The permitted parent retained the sibling's consent, scoped settings and aggregate records through a local Kids boundary fixture. |
+| `node --experimental-strip-types --no-warnings backend/tools/node-test-shim/run.mjs backend/supabase/functions/tests` | Branch-local TypeScript suite, including consent, provisioning, retryable revocation, school-scope request validation and scoped deletion coverage. |
+
+For hosted acceptance, repeat redemption and archive through the deployed classroom route with an approved eligibility provider. Use a trusted Personal age source for adult-route verification. For Kids, bind approved Main and Kids persistence and verified parental confirmation delivery, then link and revoke on a native device. The local family path supplies synthetic proof and device credentials. School-record parent requests remain subject to the school’s authorized inspection or report workflow.
 
 Session 9’s parent controls resolve through `KidsParentAuthority`. Map the requested workspace to the Main family ID and resolve the opaque child reference to its profile inside Kids. Verify current Main parent authority and Kids consent for that same pair before issuing a `kids-home` grant. The adapter needs a version that changes across unlock, unlink, and regrant, and trusted effective and expiry times. The family handler currently uses injected stores. See [family handler and cleanup](../backend/supabase/functions/family/README.md) for request examples and pending runtime dependencies.
 

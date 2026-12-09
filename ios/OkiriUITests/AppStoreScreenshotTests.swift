@@ -19,6 +19,7 @@
 //  the rest of the set.
 //
 
+import Foundation
 import XCTest
 
 final class AppStoreScreenshotTests: XCTestCase {

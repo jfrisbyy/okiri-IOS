@@ -1,5 +1,7 @@
 /** Server-only family operations. The Main store holds adult relationships and opaque child references. */
 
+import { type KidsParentProgressSummary, normalizeKidsSummary } from "../_shared/kids_parent_controls.ts";
+
 export interface FamilyActor {
   userId: string;
   role: "parent" | "adult" | "teacher";
@@ -19,11 +21,8 @@ export interface ChildProfile {
   languages: readonly string[];
 }
 
-export interface ChildSummary {
-  minutes: number;
-  sessions: number;
-  itemsProven: number;
-}
+/** One parent-summary contract: s09's KidsParentProgressSummary (counts only). */
+export type ChildSummary = KidsParentProgressSummary;
 
 type ChildSeat = {
   childRef: string;
@@ -261,8 +260,10 @@ export async function readChildSummary(actor: FamilyActor, familyId: string, chi
   const summary = await deps.kids.summary(scope);
   if (!summary) throw new FamilyError("forbidden");
   await requireActiveChild(scope, deps.main);
-  const { minutes, sessions, itemsProven } = summary;
-  return { minutes, sessions, itemsProven };
+  // Only the contract's counts leave, whatever else the store returned.
+  const counts = normalizeKidsSummary(summary);
+  if (!counts) throw new FamilyError("retry");
+  return counts;
 }
 
 /** Deny the child scope and journal the opaque cleanup pointer in one Main write. */

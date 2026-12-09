@@ -28,7 +28,7 @@ export function familyParentAuthority(deps: ParentAuthorityDeps) {
         effectiveAt: grant.effectiveAt,
         actorId: session.userId,
         role: "parent" as const,
-        channel: "kids-home" as const,
+        channel: "kids_home" as const,
         status: "active" as const,
         consent: "granted" as const,
         expiresAt: session.expiresAt,

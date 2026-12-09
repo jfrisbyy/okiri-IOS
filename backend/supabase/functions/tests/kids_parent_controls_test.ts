@@ -28,7 +28,7 @@ function fixture() {
       ...scope,
       actorId: "synthetic-parent",
       role: "parent",
-      channel: "kids-home",
+      channel: "kids_home",
       status: "active",
       consent: "granted",
       ageBand,
@@ -42,15 +42,15 @@ function fixture() {
 
   const youngGrant = addGrant(younger, "4-6");
   addGrant(older, "10-12");
-  addGrant(classScope, "4-6").channel = "kids-class";
+  addGrant(classScope, "4-6").channel = "kids_class";
   const snapshots = new Map<string, KidsParentControlsSnapshot>();
   const youngerSummary: KidsParentProgressSummary = {
     minutesToday: 9,
     daysActiveThisWeek: 3,
     wordsProven: 12,
-    phrasesProven: 4,
     songsLearned: 1,
     storiesFinished: 2,
+    minutesByDay: [{ day: "2026-12-08", minutes: 6 }, { day: "2026-12-09", minutes: 9 }],
   };
   const olderSummary = { ...youngerSummary, minutesToday: 17, songsLearned: 3 };
   const summaries = new Map([
@@ -58,16 +58,17 @@ function fixture() {
     [key(older), { ...olderSummary, childFreeText: "synthetic private field" }],
   ]);
   const store: KidsParentControlsStore = {
-    read(scope) {
-      return snapshots.get(key(scope)) ?? null;
+    async read(scope) {
+      return await snapshots.get(key(scope)) ?? null;
     },
-    compareAndSet(scope, expectedVersion, next) {
+    async compareAndSet(scope, expectedVersion, next) {
+      await Promise.resolve(); // a real store yields
       if ((snapshots.get(key(scope))?.version ?? 0) !== expectedVersion) return false;
       snapshots.set(key(scope), next);
       return true;
     },
-    summary(scope) {
-      return summaries.get(key(scope)) ?? null;
+    async summary(scope) {
+      return await summaries.get(key(scope)) ?? null;
     },
   };
   let now = Date.parse(editedAt);

@@ -1,5 +1,6 @@
 import { deepEqual, equal, ok } from "node:assert/strict";
 import {
+  KIDS_MAX_PLAYBACK_MS,
   KIDS_OFFLINE_LEASE_MS,
   KidsDevice,
   type KidsDeviceItem,
@@ -124,11 +125,14 @@ Deno.test("siblings keep separate clocks across offline switch-back, local midni
   equal(admitted(relaunched.open(newLanguage, rhyme, midnight + 50_000)).endsAt, midnight + 100_000);
 });
 
-Deno.test("lease ends at the exact 15-minute bound or any earlier dependency expiry", () => {
+Deno.test("lease ends at the exact weekly offline bound or any earlier dependency expiry", () => {
   const base = snapshot(older);
   base.controls.settings.dailyMinutes = null;
   base.controls.settings.quietHours = null;
   const limit = start + KIDS_OFFLINE_LEASE_MS;
+  equal(KIDS_OFFLINE_LEASE_MS, 7 * 24 * 60 * minute);
+  // A weekly pack: every dependency outlives the offline lease.
+  base.grantExpiresAt = base.policyExpiresAt = base.pack.expiresAt = limit + minute;
   const assetEnd = start + minute;
   base.pack.items = base.pack.items.map((item) => item.id === rhyme.itemId ? { ...item, expiresAt: assetEnd } : item);
   const device = new KidsDevice({ now: start });
@@ -138,6 +142,8 @@ Deno.test("lease ends at the exact 15-minute bound or any earlier dependency exp
   device.goOffline(start);
   equal(admitted(device.open(view, rhyme, assetEnd - 1)).endsAt, assetEnd);
   deepEqual(device.open(view, rhyme, assetEnd), { allowed: false, reason: "item_expired" });
+  // One playback is capped (KIDS_MAX_PLAYBACK_MS) and never outlives the lease.
+  equal(admitted(device.open(view, story, assetEnd + minute)).endsAt, assetEnd + minute + KIDS_MAX_PLAYBACK_MS);
   equal(admitted(device.open(view, story, limit - 1)).endsAt, limit);
   deepEqual(device.open(view, story, limit), { allowed: false, reason: "lease_expired" });
 

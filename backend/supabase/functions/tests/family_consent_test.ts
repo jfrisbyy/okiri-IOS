@@ -334,7 +334,7 @@ Deno.test("family parent authority requires a current seat, the redeemed link an
     actorId: PARENT,
     ageBand: "13-17",
     role: "parent",
-    channel: "kids-home",
+    channel: "kids_home",
     consent: "granted",
     status: "active",
     effectiveAt: START,

@@ -28,8 +28,9 @@ and 409 `child_ref_retired` requires a new reference and consent for a new child
 S9 can pass the authenticated actor, family ID, and selected child reference to
 `authorizeFamilyChild` for a current decision. Kids operations recheck consent while reading or
 writing. The summary request takes the same family ID and child reference with
-`action: "child_summary"`. It returns only the requested child's minutes, sessions, and proven
-item count. Use the selected reference on each request when switching siblings.
+`action: "child_summary"`. It returns only the requested child's `summary`, in the one parent-summary
+contract (`KidsParentProgressSummary`, `_shared/kids_parent_controls.ts`): minutes today, days active
+this week, words proven, songs learned, stories finished and minutes by day. Use the selected reference on each request when switching siblings.
 
 For Kids family consent withdrawal, send `action: "remove_child"` with `v: 1`, `role: "parent"`,
 and the exact `familyId` and `childRef`. The linked parent can withdraw. Main atomically denies

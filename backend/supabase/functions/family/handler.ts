@@ -91,7 +91,7 @@ export async function handleFamily(req: Request, deps: FamilyHandlerDeps): Promi
       }
       case "child_summary":
         if (!isOpaqueId(childRef)) return error(400, "invalid_request");
-        return reply(200, { familyId, childRef, role: "parent", aggregate: await readChildSummary(actor, familyId, childRef, deps) });
+        return reply(200, { familyId, childRef, role: "parent", summary: await readChildSummary(actor, familyId, childRef, deps) });
       case "remove_child": {
         if (!isOpaqueId(childRef)) return error(400, "invalid_request");
         const status = await withdrawKidsConsent(actor, familyId, childRef, deps);

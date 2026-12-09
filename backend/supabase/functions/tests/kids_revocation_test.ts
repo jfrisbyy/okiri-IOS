@@ -228,7 +228,7 @@ Deno.test("the parent route resumes a real consent withdrawal with device and sc
           return grant?.workspaceId === scope.familyId && grant.parentUserId === scope.parentUserId;
         },
         async summary(scope) {
-          return await this.hasConsent(scope) && f.kidsRecords.has(scope.childRef) ? { minutes: 6, sessions: 1, itemsProven: 2 } : null;
+          return await this.hasConsent(scope) && f.kidsRecords.has(scope.childRef) ? { minutesToday: 6, daysActiveThisWeek: 1, wordsProven: 2, songsLearned: 0, storiesFinished: 0, minutesByDay: [] } : null;
         },
         async purgeRevokedChild(scope) {
           const decision = await consent.withdrawFamily(scope.childRef, scope.familyId, parent.userId);

@@ -58,9 +58,12 @@ function fixture(childSeatLimit = 2) {
         if (!consents.has(consentKey(scope)) || retired.has(route(scope)) || !profiles.has(route(scope))) return Promise.resolve(null);
         routes.push(route(scope));
         return Promise.resolve({
-          minutes: scope.childRef === firstChild ? 11 : 23,
-          itemsProven: scope.childRef === firstChild ? 2 : 7,
-          sessions: 1,
+          minutesToday: scope.childRef === firstChild ? 11 : 23,
+          daysActiveThisWeek: 1,
+          wordsProven: scope.childRef === firstChild ? 2 : 7,
+          songsLearned: 0,
+          storiesFinished: 0,
+          minutesByDay: [],
           nickname: profiles.get(route(scope))!.nickname,
         });
       },
@@ -126,10 +129,17 @@ Deno.test("family retries an interrupted Kids/Main write at capacity and routes 
     { childRef: secondChild, parentUserId: parent.userId, state: "active" },
   ]);
 
-  for (const [childRef, minutes, itemsProven] of [[firstChild, 11, 2], [secondChild, 23, 7], [firstChild, 11, 2]] as const) {
+  for (const [childRef, minutesToday, wordsProven] of [[firstChild, 11, 2], [secondChild, 23, 7], [firstChild, 11, 2]] as const) {
     assert.deepEqual(await f.post({ action: "child_summary", childRef }), {
       status: 200,
-      body: { v: 1, familyId, childRef, role: "parent", aggregate: { minutes, sessions: 1, itemsProven } },
+      body: { v: 1, familyId, childRef, role: "parent", summary: {
+        minutesToday,
+        daysActiveThisWeek: 1,
+        wordsProven,
+        songsLearned: 0,
+        storiesFinished: 0,
+        minutesByDay: [],
+      } },
     });
   }
   assert.equal(f.routes[0], f.routes[2]);

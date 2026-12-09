@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   simulator:
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +37,8 @@ jobs:
             -only-testing:OkiriTests/LibraryMediaReturnTests \
             -only-testing:OkiriTests/FeedSelectionTests \
             -only-testing:OkiriUITests/NativeHomeUITests \
+            -only-testing:OkiriUITests/OkiriUITests/testGuestOpensLiveWatchCatalogueAndReturns \
+            -only-testing:OkiriUITests/OkiriUITests/testArticleCanScrollBackToHeadlineFromFooter \
             -only-testing:OkiriUITests/OkiriUITests/testSmartSearchOpensCreatorProfilePlaysItemAndReturns \
             -only-testing:OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack \
             -only-testing:OkiriUITests/NativeClipPlayerUITests \

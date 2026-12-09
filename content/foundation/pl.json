@@ -144,7 +144,7 @@
       "probes": [
         {
           "id": "noun-gender-and-endings.p1",
-          "ask": "Which demonstrative agrees with miasto (city)?",
+          "ask": "Which demonstrative agrees with miasto (city)? ___ miasto",
           "fr": "___ miasto",
           "en": "to",
           "options": [
@@ -157,7 +157,7 @@
         },
         {
           "id": "noun-gender-and-endings.p2",
-          "ask": "Which word agrees with kolega (male friend)?",
+          "ask": "Which word agrees with kolega (male friend)? ___ kolega",
           "fr": "___ kolega",
           "en": "ten",
           "options": [
@@ -519,7 +519,7 @@
         },
         {
           "id": "personal-pronouns-and-drop.p2",
-          "ask": "Which pronoun refers back to only Kasia and Ewa?",
+          "ask": "Which pronoun refers back to only Kasia and Ewa? Kasia i Ewa już są. ___ czekają.",
           "fr": "Kasia i Ewa już są. ___ czekają.",
           "en": "One",
           "options": [
@@ -687,7 +687,7 @@
       "probes": [
         {
           "id": "byc-present.p1",
-          "ask": "Complete the sentence spoken by two friends about themselves.",
+          "ask": "Complete the sentence spoken by two friends about themselves. My ___ gotowi.",
           "fr": "My ___ gotowi.",
           "en": "jesteśmy",
           "options": [
@@ -700,7 +700,7 @@
         },
         {
           "id": "byc-present.p2",
-          "ask": "Ask several friends if they are at home.",
+          "ask": "Ask several friends if they are at home. Czy ___ w domu?",
           "fr": "Czy ___ w domu?",
           "en": "jesteście",
           "options": [
@@ -713,7 +713,7 @@
         },
         {
           "id": "byc-present.p3",
-          "ask": "How do you say the water is absent?",
+          "ask": "How do you say the water is absent? Tu ___ wody.",
           "fr": "Tu ___ wody.",
           "en": "nie ma",
           "options": [
@@ -868,7 +868,7 @@
       "probes": [
         {
           "id": "to-jest-and-instrumental-chunks.p1",
-          "ask": "Introduce the man: “This is a teacher.”",
+          "ask": "Introduce the man: “This is a teacher.” To jest ___.",
           "fr": "To jest ___.",
           "en": "nauczyciel",
           "options": [
@@ -881,7 +881,7 @@
         },
         {
           "id": "to-jest-and-instrumental-chunks.p2",
-          "ask": "Anna states her job. Complete “I am a doctor.”",
+          "ask": "Anna states her job. Complete “I am a doctor.” Jestem ___.",
           "fr": "Jestem ___.",
           "en": "lekarką",
           "options": [
@@ -1049,7 +1049,7 @@
       "probes": [
         {
           "id": "present-conjugation-types.p1",
-          "ask": "Switch from “I read” to “you read.”",
+          "ask": "Switch from “I read” to “you read.” Ja czytam, ty ___.",
           "fr": "Ja czytam, ty ___.",
           "en": "czytasz",
           "options": [
@@ -1062,7 +1062,7 @@
         },
         {
           "id": "present-conjugation-types.p2",
-          "ask": "Which I form pairs with robisz?",
+          "ask": "Which I form pairs with robisz? Ty robisz, ja ___.",
           "fr": "Ty robisz, ja ___.",
           "en": "robię",
           "options": [
@@ -1075,7 +1075,7 @@
         },
         {
           "id": "present-conjugation-types.p3",
-          "ask": "Which form completes a question to one friend using pisać?",
+          "ask": "Which form completes a question to one friend using pisać? Czy ty ___ list?",
           "fr": "Czy ty ___ list?",
           "en": "piszesz",
           "options": [
@@ -1230,7 +1230,7 @@
       "probes": [
         {
           "id": "negation-nie-and-double.p1",
-          "ask": "Complete the full negative sentence “Nobody is sleeping.”",
+          "ask": "Complete the full negative sentence “Nobody is sleeping.” Nikt ___ śpi.",
           "fr": "Nikt ___ śpi.",
           "en": "nie",
           "options": [
@@ -1243,7 +1243,7 @@
         },
         {
           "id": "negation-nie-and-double.p2",
-          "ask": "Choose the word for “never” in this sentence.",
+          "ask": "Choose the word for “never” in this sentence. ___ nie jem rano.",
           "fr": "___ nie jem rano.",
           "en": "Nigdy",
           "options": [
@@ -1592,7 +1592,7 @@
       "probes": [
         {
           "id": "nominative-plural-basic.p1",
-          "ask": "Complete “These windows are white.”",
+          "ask": "Complete “These windows are white.” Te ___ są białe.",
           "fr": "Te ___ są białe.",
           "en": "okna",
           "options": [
@@ -1618,7 +1618,7 @@
         },
         {
           "id": "nominative-plural-basic.p3",
-          "ask": "Which plural belongs with klucz?",
+          "ask": "Which plural belongs with klucz? jeden klucz → dwa ___",
           "fr": "jeden klucz → dwa ___",
           "en": "klucze",
           "options": [
@@ -1773,7 +1773,7 @@
       "probes": [
         {
           "id": "accusative-singular.p1",
-          "ask": "Complete “I see a female friend.”",
+          "ask": "Complete “I see a female friend.” Widzę ___. (koleżanka)",
           "fr": "Widzę ___. (koleżanka)",
           "en": "koleżankę",
           "options": [
@@ -1786,7 +1786,7 @@
         },
         {
           "id": "accusative-singular.p2",
-          "ask": "Which ordinary object form completes “I have a computer”?",
+          "ask": "Which ordinary object form completes “I have a computer”? Mam ___. (komputer)",
           "fr": "Mam ___. (komputer)",
           "en": "komputer",
           "options": [
@@ -1799,7 +1799,7 @@
         },
         {
           "id": "accusative-singular.p3",
-          "ask": "Complete “I like this cat.”",
+          "ask": "Complete “I like this cat.” Lubię tego ___. (kot)",
           "fr": "Lubię tego ___. (kot)",
           "en": "kota",
           "options": [
@@ -1809,6 +1809,1816 @@
           ],
           "ex": "Lubię tego kota.",
           "exEn": "I like this cat."
+        }
+      ]
+    },
+    {
+      "id": "genitive-of-negation",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When an ordinary affirmative verb takes a direct object, negating it commonly changes the object to the genitive. Learn useful pairs in context, such as mam czas and nie mam czasu. Nie ma also takes a genitive noun for something absent.",
+        "examples": [
+          {
+            "fr": "Mam sok.",
+            "en": "I have juice.",
+            "note": "The affirmative object is sok."
+          },
+          {
+            "fr": "Nie mam soku.",
+            "en": "I have no juice.",
+            "note": "Negation gives soku."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Nie ma soku.",
+            "en": "There is no juice.",
+            "note": "The same form follows the absence expression."
+          }
+        ],
+        "commonMistake": "Do not simply keep the positive object ending: mam pracę, but nie mam pracy."
+      },
+      "items": [
+        {
+          "id": "genitive-of-negation.1",
+          "fr": "Nie mam czasu.",
+          "en": "I have no time.",
+          "ex": "Nie mam czasu.",
+          "exEn": "I have no time.",
+          "note": "Czas changes to czasu.",
+          "blank": "czasu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.2",
+          "fr": "Nie widzę domu.",
+          "en": "I do not see the house.",
+          "ex": "Nie widzę domu.",
+          "exEn": "I do not see the house.",
+          "note": "The direct object changes from dom to domu.",
+          "blank": "domu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.3",
+          "fr": "Nie piję mleka.",
+          "en": "I do not drink milk.",
+          "ex": "Nie piję mleka.",
+          "exEn": "I do not drink milk.",
+          "note": "Mleko becomes mleka.",
+          "blank": "mleka",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.4",
+          "fr": "Nie mam pracy.",
+          "en": "I do not have a job.",
+          "ex": "Nie mam pracy.",
+          "exEn": "I do not have a job.",
+          "note": "Pracę in the corresponding positive sentence changes to pracy.",
+          "blank": "pracy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.5",
+          "fr": "Nie znam tego miasta.",
+          "en": "I do not know this city.",
+          "ex": "Nie znam tego miasta.",
+          "exEn": "I do not know this city.",
+          "note": "Miasto changes to miasta.",
+          "blank": "miasta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.6",
+          "fr": "Nie lubię kawy.",
+          "en": "I do not like coffee.",
+          "ex": "Nie lubię kawy.",
+          "exEn": "I do not like coffee.",
+          "note": "Kawę changes to kawy with negation.",
+          "blank": "kawy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.7",
+          "fr": "Nie ma tu wody.",
+          "en": "There is no water here.",
+          "ex": "Nie ma tu wody.",
+          "exEn": "There is no water here.",
+          "note": "Nie ma takes wody.",
+          "blank": "wody",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.8",
+          "fr": "Nie kupuję chleba.",
+          "en": "I am not buying bread.",
+          "ex": "Nie kupuję chleba.",
+          "exEn": "I am not buying bread.",
+          "note": "Chleb becomes chleba.",
+          "blank": "chleba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.9",
+          "fr": "Nie widzę go.",
+          "en": "I do not see him.",
+          "ex": "Nie widzę go.",
+          "exEn": "I do not see him.",
+          "note": "The short object pronoun is go here.",
+          "blank": "go",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-of-negation.10",
+          "fr": "Nie mam biletu.",
+          "en": "I do not have a ticket.",
+          "ex": "Nie mam biletu.",
+          "exEn": "I do not have a ticket.",
+          "note": "Bilet becomes biletu.",
+          "blank": "biletu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "genitive-of-negation.p1",
+          "ask": "Turn Mam mapę into “I do not have a map.” Nie mam ___.",
+          "fr": "Nie mam ___.",
+          "en": "mapy",
+          "options": [
+            "mapę",
+            "mapa",
+            "mapą"
+          ],
+          "ex": "Nie mam mapy.",
+          "exEn": "I do not have a map."
+        },
+        {
+          "id": "genitive-of-negation.p2",
+          "ask": "Say that the milk is gone. Nie ma ___. (mleko)",
+          "fr": "Nie ma ___. (mleko)",
+          "en": "mleka",
+          "options": [
+            "mleko",
+            "mlekiem",
+            "mleku"
+          ],
+          "ex": "Nie ma mleka.",
+          "exEn": "There is no milk."
+        },
+        {
+          "id": "genitive-of-negation.p3",
+          "ask": "Which object form follows nie kupuję in “I am not buying juice”? Nie kupuję ___.",
+          "fr": "Nie kupuję ___.",
+          "en": "soku",
+          "options": [
+            "sok",
+            "sokiem",
+            "sokowi"
+          ],
+          "ex": "Nie kupuję soku.",
+          "exEn": "I am not buying juice."
+        }
+      ]
+    },
+    {
+      "id": "adjective-agreement-basic",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Match the adjective to the noun. In the basic singular form compare nowy dom, nowa praca and nowe auto. In the feminine direct object, adjective -a becomes -ą while noun -a commonly becomes -ę.",
+        "examples": [
+          {
+            "fr": "Nowy telefon działa.",
+            "en": "The new phone works.",
+            "note": "Telefon takes masculine nowy."
+          },
+          {
+            "fr": "Nowa mapa jest tutaj.",
+            "en": "The new map is here.",
+            "note": "Mapa takes feminine nowa."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mam nową mapę.",
+            "en": "I have a new map.",
+            "note": "Nową mapę is a feminine direct object."
+          }
+        ],
+        "commonMistake": "The letters in a feminine object are different: dobrą kawę, not dobrę kawę."
+      },
+      "items": [
+        {
+          "id": "adjective-agreement-basic.1",
+          "fr": "To dobry plan.",
+          "en": "It is a good plan.",
+          "ex": "To dobry plan.",
+          "exEn": "It is a good plan.",
+          "note": "Plan is masculine.",
+          "blank": "dobry",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.2",
+          "fr": "To dobra cena.",
+          "en": "It is a good price.",
+          "ex": "To dobra cena.",
+          "exEn": "It is a good price.",
+          "note": "Cena is feminine.",
+          "blank": "dobra",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.3",
+          "fr": "To dobre pytanie.",
+          "en": "It is a good question.",
+          "ex": "To dobre pytanie.",
+          "exEn": "It is a good question.",
+          "note": "Pytanie is neuter.",
+          "blank": "dobre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.4",
+          "fr": "Mam małą torbę.",
+          "en": "I have a small bag.",
+          "ex": "Mam małą torbę.",
+          "exEn": "I have a small bag.",
+          "note": "The feminine object takes małą.",
+          "blank": "małą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.5",
+          "fr": "Kupuję zimną wodę.",
+          "en": "I am buying cold water.",
+          "ex": "Kupuję zimną wodę.",
+          "exEn": "I am buying cold water.",
+          "note": "Zimną agrees with wodę.",
+          "blank": "zimną",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.6",
+          "fr": "Tu jest ciepłe mleko.",
+          "en": "The warm milk is here.",
+          "ex": "Tu jest ciepłe mleko.",
+          "exEn": "The warm milk is here.",
+          "note": "Mleko is neuter.",
+          "blank": "ciepłe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.7",
+          "fr": "Ten sklep jest nowy.",
+          "en": "This shop is new.",
+          "ex": "Ten sklep jest nowy.",
+          "exEn": "This shop is new.",
+          "note": "Sklep takes the masculine form.",
+          "blank": "nowy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.8",
+          "fr": "Ta ulica jest długa.",
+          "en": "This street is long.",
+          "ex": "Ta ulica jest długa.",
+          "exEn": "This street is long.",
+          "note": "Ulica takes the feminine form.",
+          "blank": "długa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.9",
+          "fr": "Widzę duże okno.",
+          "en": "I see a large window.",
+          "ex": "Widzę duże okno.",
+          "exEn": "I see a large window.",
+          "note": "A neuter object keeps duże.",
+          "blank": "duże",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "adjective-agreement-basic.10",
+          "fr": "To polski film.",
+          "en": "It is a Polish film.",
+          "ex": "To polski film.",
+          "exEn": "It is a Polish film.",
+          "note": "The masculine form after k ends in -i.",
+          "blank": "polski",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "adjective-agreement-basic.p1",
+          "ask": "Which form of nowy goes with mieszkanie? ___ mieszkanie",
+          "fr": "___ mieszkanie",
+          "en": "nowe",
+          "options": [
+            "nowy",
+            "nowa",
+            "nową"
+          ],
+          "ex": "To nowe mieszkanie.",
+          "exEn": "It is a new apartment."
+        },
+        {
+          "id": "adjective-agreement-basic.p2",
+          "ask": "Complete “I am taking a small bag.” Biorę ___ torbę.",
+          "fr": "Biorę ___ torbę.",
+          "en": "małą",
+          "options": [
+            "mała",
+            "małe",
+            "mały"
+          ],
+          "ex": "Biorę małą torbę.",
+          "exEn": "I am taking a small bag."
+        },
+        {
+          "id": "adjective-agreement-basic.p3",
+          "ask": "Complete “The tea is good.” Herbata jest ___.",
+          "fr": "Herbata jest ___.",
+          "en": "dobra",
+          "options": [
+            "dobry",
+            "dobre",
+            "dobrą"
+          ],
+          "ex": "Herbata jest dobra.",
+          "exEn": "The tea is good."
+        }
+      ]
+    },
+    {
+      "id": "possessives-moj-twoj",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Mój and twój agree with the thing owned, as do nasz and wasz. Compare mój telefon, moja torba and moje okno. Jego, jej and ich tell you whose it is and keep the same form when the owned thing changes.",
+        "examples": [
+          {
+            "fr": "To mój klucz.",
+            "en": "This is my key.",
+            "note": "Klucz takes mój."
+          },
+          {
+            "fr": "To moja praca.",
+            "en": "This is my job.",
+            "note": "Praca takes moja."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Znam jej brata.",
+            "en": "I know her brother.",
+            "note": "Jej stays the same before an object."
+          }
+        ],
+        "commonMistake": "In jej brat, jej tells you whose brother he is. It stays jej even though brat is masculine."
+      },
+      "items": [
+        {
+          "id": "possessives-moj-twoj.1",
+          "fr": "Gdzie jest mój bilet?",
+          "en": "Where is my ticket?",
+          "ex": "Gdzie jest mój bilet?",
+          "exEn": "Where is my ticket?",
+          "note": "Bilet is masculine.",
+          "blank": "mój",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.2",
+          "fr": "To jest moja książka.",
+          "en": "This is my book.",
+          "ex": "To jest moja książka.",
+          "exEn": "This is my book.",
+          "note": "Książka is feminine.",
+          "blank": "moja",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.3",
+          "fr": "Moje dziecko już czyta.",
+          "en": "My child already reads.",
+          "ex": "Moje dziecko już czyta.",
+          "exEn": "My child already reads.",
+          "note": "Dziecko is neuter.",
+          "blank": "Moje",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.4",
+          "fr": "Widzę twoją siostrę.",
+          "en": "I see your sister.",
+          "ex": "Widzę twoją siostrę.",
+          "exEn": "I see your sister.",
+          "note": "Twoją agrees with the feminine direct object.",
+          "blank": "twoją",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.5",
+          "fr": "Czy to twój rower?",
+          "en": "Is this your bike?",
+          "ex": "Czy to twój rower?",
+          "exEn": "Is this your bike?",
+          "note": "Rower is masculine.",
+          "blank": "twój",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.6",
+          "fr": "To nasza mama.",
+          "en": "This is our mother.",
+          "ex": "To nasza mama.",
+          "exEn": "This is our mother.",
+          "note": "Mama takes nasza.",
+          "blank": "nasza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.7",
+          "fr": "Czy to wasze auto?",
+          "en": "Is this your group's car?",
+          "ex": "Czy to wasze auto?",
+          "exEn": "Is this your group's car?",
+          "note": "Wasze agrees with auto.",
+          "blank": "wasze",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.8",
+          "fr": "Oto jego córka.",
+          "en": "Here is his daughter.",
+          "ex": "Oto jego córka.",
+          "exEn": "Here is his daughter.",
+          "note": "Jego names the male owner.",
+          "blank": "jego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.9",
+          "fr": "To jej pies.",
+          "en": "This is her dog.",
+          "ex": "To jej pies.",
+          "exEn": "This is her dog.",
+          "note": "Jej names the female owner.",
+          "blank": "jej",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "possessives-moj-twoj.10",
+          "fr": "Znam ich syna.",
+          "en": "I know their son.",
+          "ex": "Znam ich syna.",
+          "exEn": "I know their son.",
+          "note": "Ich refers to the plural owners.",
+          "blank": "ich",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "possessives-moj-twoj.p1",
+          "ask": "Which form of mój fits “my room”? ___ pokój",
+          "fr": "___ pokój",
+          "en": "mój",
+          "options": [
+            "moja",
+            "moje",
+            "moją"
+          ],
+          "ex": "To mój pokój.",
+          "exEn": "It is my room."
+        },
+        {
+          "id": "possessives-moj-twoj.p2",
+          "ask": "Say “I have your map” to one friend. Mam ___ mapę.",
+          "fr": "Mam ___ mapę.",
+          "en": "twoją",
+          "options": [
+            "twoja",
+            "twój",
+            "twoje"
+          ],
+          "ex": "Mam twoją mapę.",
+          "exEn": "I have your map."
+        },
+        {
+          "id": "possessives-moj-twoj.p3",
+          "ask": "The key belongs to Anna. Complete “This is her key.” To ___ klucz.",
+          "fr": "To ___ klucz.",
+          "en": "jej",
+          "options": [
+            "jego",
+            "ich",
+            "nasz"
+          ],
+          "ex": "To jej klucz.",
+          "exEn": "This is her key."
+        }
+      ]
+    },
+    {
+      "id": "demonstratives-ten-ta-to",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For this or that before a singular noun, match ten, ta or to to its gender. To contrast something farther away, use tamten, tamta or tamto. In to jest, to can instead introduce what you are identifying.",
+        "examples": [
+          {
+            "fr": "Ten pan czeka.",
+            "en": "This gentleman is waiting.",
+            "note": "Pan takes ten."
+          },
+          {
+            "fr": "Tamta pani pracuje.",
+            "en": "That lady over there works.",
+            "note": "Tamta contrasts a more distant female person."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "To jest pani Anna.",
+            "en": "This is Ms Anna.",
+            "note": "To jest can introduce a person regardless of gender."
+          }
+        ],
+        "commonMistake": "To in to jest mapa points out what something is. Immediately before the noun mapa use ta, as in ta mapa."
+      },
+      "items": [
+        {
+          "id": "demonstratives-ten-ta-to.1",
+          "fr": "Ten sklep jest blisko.",
+          "en": "This shop is nearby.",
+          "ex": "Ten sklep jest blisko.",
+          "exEn": "This shop is nearby.",
+          "note": "Sklep is masculine.",
+          "blank": "Ten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.2",
+          "fr": "Ta pani tu mieszka.",
+          "en": "This lady lives here.",
+          "ex": "Ta pani tu mieszka.",
+          "exEn": "This lady lives here.",
+          "note": "Pani takes ta.",
+          "blank": "Ta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.3",
+          "fr": "To pytanie jest łatwe.",
+          "en": "This question is easy.",
+          "ex": "To pytanie jest łatwe.",
+          "exEn": "This question is easy.",
+          "note": "Pytanie is neuter.",
+          "blank": "To",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.4",
+          "fr": "Tamten dom stoi nad wodą.",
+          "en": "That house over there stands by the water.",
+          "ex": "Tamten dom stoi nad wodą.",
+          "exEn": "That house over there stands by the water.",
+          "note": "Tamten distinguishes the more distant house.",
+          "blank": "Tamten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.5",
+          "fr": "Tamta droga jest długa.",
+          "en": "That road over there is long.",
+          "ex": "Tamta droga jest długa.",
+          "exEn": "That road over there is long.",
+          "note": "Droga is feminine.",
+          "blank": "Tamta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.6",
+          "fr": "Tamto okno jest otwarte.",
+          "en": "That window over there is open.",
+          "ex": "Tamto okno jest otwarte.",
+          "exEn": "That window over there is open.",
+          "note": "Okno takes tamto.",
+          "blank": "Tamto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.7",
+          "fr": "To jest mój brat.",
+          "en": "This is my brother.",
+          "ex": "To jest mój brat.",
+          "exEn": "This is my brother.",
+          "note": "This is the identifying phrase to jest.",
+          "blank": "To",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.8",
+          "fr": "Czy ta torba jest twoja?",
+          "en": "Is this bag yours?",
+          "ex": "Czy ta torba jest twoja?",
+          "exEn": "Is this bag yours?",
+          "note": "Torba takes ta.",
+          "blank": "ta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.9",
+          "fr": "Czy ten zegar działa?",
+          "en": "Does this clock work?",
+          "ex": "Czy ten zegar działa?",
+          "exEn": "Does this clock work?",
+          "note": "Zegar takes ten.",
+          "blank": "ten",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "demonstratives-ten-ta-to.10",
+          "fr": "Czy to miejsce jest wolne?",
+          "en": "Is this seat free?",
+          "ex": "Czy to miejsce jest wolne?",
+          "exEn": "Is this seat free?",
+          "note": "Miejsce takes to.",
+          "blank": "to",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "demonstratives-ten-ta-to.p1",
+          "ask": "Point out a particular chair using the form for “this”. ___ krzesło",
+          "fr": "___ krzesło",
+          "en": "to",
+          "options": [
+            "ta",
+            "ten",
+            "tamta"
+          ],
+          "ex": "To krzesło jest wolne.",
+          "exEn": "This chair is free."
+        },
+        {
+          "id": "demonstratives-ten-ta-to.p2",
+          "ask": "Which demonstrative means “that street over there”? ___ ulica",
+          "fr": "___ ulica",
+          "en": "tamta",
+          "options": [
+            "tamten",
+            "tamto",
+            "ten"
+          ],
+          "ex": "Tamta ulica jest krótka.",
+          "exEn": "That street over there is short."
+        },
+        {
+          "id": "demonstratives-ten-ta-to.p3",
+          "ask": "Introduce your mother with “This is my mother.” ___ jest moja mama.",
+          "fr": "___ jest moja mama.",
+          "en": "To",
+          "options": [
+            "Ten",
+            "Tamten",
+            "Te"
+          ],
+          "ex": "To jest moja mama.",
+          "exEn": "This is my mother."
+        }
+      ]
+    },
+    {
+      "id": "yes-no-questions-czy",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Start a neutral written yes/no question with czy. An unchanged statement can also be a question when spoken with questioning intonation. Use tak or nie to answer. Final prawda? asks for confirmation.",
+        "examples": [
+          {
+            "fr": "Czy to twój bilet?",
+            "en": "Is this your ticket?",
+            "note": "Czy introduces a yes/no question."
+          },
+          {
+            "fr": "To twój bilet?",
+            "en": "Is that your ticket?",
+            "note": "Intonation can do the same work in speech."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Masz bilet, prawda?",
+            "en": "You have a ticket, right?",
+            "note": "Prawda asks for confirmation."
+          }
+        ],
+        "commonMistake": "Czy marks a question expecting yes or no. It does not ask for a place, person or number."
+      },
+      "items": [
+        {
+          "id": "yes-no-questions-czy.1",
+          "fr": "Czy masz chwilę?",
+          "en": "Do you have a moment?",
+          "ex": "Czy masz chwilę?",
+          "exEn": "Do you have a moment?",
+          "note": "Czy introduces the question.",
+          "blank": "Czy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.2",
+          "fr": "Czy to nasz dom?",
+          "en": "Is this our house?",
+          "ex": "Czy to nasz dom?",
+          "exEn": "Is this our house?",
+          "note": "Czy introduces a yes/no question.",
+          "blank": "Czy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.3",
+          "fr": "Czy lubisz herbatę?",
+          "en": "Do you like tea?",
+          "ex": "Czy lubisz herbatę?",
+          "exEn": "Do you like tea?",
+          "note": "The listener can answer yes or no.",
+          "blank": "Czy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.4",
+          "fr": "Masz dziś czas, prawda?",
+          "en": "You have time today, right?",
+          "ex": "Masz dziś czas, prawda?",
+          "exEn": "You have time today, right?",
+          "note": "Prawda seeks agreement.",
+          "blank": "prawda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.5",
+          "fr": "Byłeś tam, prawda?",
+          "en": "You were there, right?",
+          "ex": "Byłeś tam, prawda?",
+          "exEn": "You were there, right?",
+          "note": "Prawda follows a statement.",
+          "blank": "prawda",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.6",
+          "fr": "Czy ona pracuje jutro?",
+          "en": "Is she working tomorrow?",
+          "ex": "Czy ona pracuje jutro?",
+          "exEn": "Is she working tomorrow?",
+          "note": "The word order can otherwise stay ordinary.",
+          "blank": "Czy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.7",
+          "fr": "Czy tu można usiąść?",
+          "en": "May one sit here?",
+          "ex": "Czy tu można usiąść?",
+          "exEn": "May one sit here?",
+          "note": "Czy introduces a question about permission.",
+          "blank": "Czy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.8",
+          "fr": "Czy oni już jedzą?",
+          "en": "Are they already eating?",
+          "ex": "Czy oni już jedzą?",
+          "exEn": "Are they already eating?",
+          "note": "Czy comes before the ordinary sentence.",
+          "blank": "Czy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.9",
+          "fr": "Czy pociąg już jest?",
+          "en": "Is the train here yet?",
+          "ex": "Czy pociąg już jest?",
+          "exEn": "Is the train here yet?",
+          "note": "The question concerns a yes/no fact.",
+          "blank": "Czy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "yes-no-questions-czy.10",
+          "fr": "Czy to dla mnie?",
+          "en": "Is this for me?",
+          "ex": "Czy to dla mnie?",
+          "exEn": "Is this for me?",
+          "note": "The short phrase becomes a yes/no question.",
+          "blank": "Czy",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "yes-no-questions-czy.p1",
+          "ask": "Which opening turns Masz klucz into a neutral written yes/no question? ___ masz klucz?",
+          "fr": "___ masz klucz?",
+          "en": "Czy",
+          "options": [
+            "Gdzie",
+            "Kiedy",
+            "Kto"
+          ],
+          "ex": "Czy masz klucz?",
+          "exEn": "Do you have the key?"
+        },
+        {
+          "id": "yes-no-questions-czy.p2",
+          "ask": "You think they live here and seek confirmation. Which ending fits? Mieszkacie tu, ___?",
+          "fr": "Mieszkacie tu, ___?",
+          "en": "prawda",
+          "options": [
+            "gdzie",
+            "kiedy",
+            "dokąd"
+          ],
+          "ex": "Mieszkacie tu, prawda?",
+          "exEn": "You live here, right?"
+        },
+        {
+          "id": "yes-no-questions-czy.p3",
+          "ask": "Which is a direct positive answer to Czy lubisz sok?",
+          "fr": "Czy lubisz sok?",
+          "en": "Tak.",
+          "options": [
+            "Kiedy?",
+            "Kto?",
+            "Nie."
+          ],
+          "ex": "Tak, lubię.",
+          "exEn": "Yes, I do."
+        }
+      ]
+    },
+    {
+      "id": "question-words",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Choose the question word for the missing information. Gdzie asks where, skąd asks from where, dokąd asks where to and kiedy asks when. Czyj asks whose, jaki asks what kind, and ile asks how many or how much.",
+        "examples": [
+          {
+            "fr": "Skąd jedziesz?",
+            "en": "Where are you coming from?",
+            "note": "Skąd asks about the starting point."
+          },
+          {
+            "fr": "Dokąd jedziesz?",
+            "en": "Where are you going to?",
+            "note": "Dokąd asks about the destination."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Kiedy jedziesz?",
+            "en": "When are you going?",
+            "note": "Kiedy requests a time."
+          }
+        ],
+        "commonMistake": "Choose skąd for an origin and dokąd for a destination. They ask about opposite ends of a trip."
+      },
+      "items": [
+        {
+          "id": "question-words.1",
+          "fr": "Gdzie jest szkoła?",
+          "en": "Where is the school?",
+          "ex": "Gdzie jest szkoła?",
+          "exEn": "Where is the school?",
+          "note": "Gdzie asks for location.",
+          "blank": "Gdzie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.2",
+          "fr": "Skąd jesteś?",
+          "en": "Where are you from?",
+          "ex": "Skąd jesteś?",
+          "exEn": "Where are you from?",
+          "note": "Skąd asks for origin.",
+          "blank": "Skąd",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.3",
+          "fr": "Dokąd teraz idziesz?",
+          "en": "Where are you heading now?",
+          "ex": "Dokąd teraz idziesz?",
+          "exEn": "Where are you heading now?",
+          "note": "Dokąd asks where to.",
+          "blank": "Dokąd",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.4",
+          "fr": "Kiedy wraca tata?",
+          "en": "When is Dad coming back?",
+          "ex": "Kiedy wraca tata?",
+          "exEn": "When is Dad coming back?",
+          "note": "Kiedy asks when.",
+          "blank": "Kiedy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.5",
+          "fr": "Jak masz na imię?",
+          "en": "What is your first name?",
+          "ex": "Jak masz na imię?",
+          "exEn": "What is your first name?",
+          "note": "Learn the whole question with jak.",
+          "blank": "Jak",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.6",
+          "fr": "Ile to kosztuje?",
+          "en": "How much does it cost?",
+          "ex": "Ile to kosztuje?",
+          "exEn": "How much does it cost?",
+          "note": "Ile asks about an amount.",
+          "blank": "Ile",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.7",
+          "fr": "Dlaczego płaczesz?",
+          "en": "Why are you crying?",
+          "ex": "Dlaczego płaczesz?",
+          "exEn": "Why are you crying?",
+          "note": "Dlaczego asks for a reason.",
+          "blank": "Dlaczego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.8",
+          "fr": "Czyj to telefon?",
+          "en": "Whose phone is this?",
+          "ex": "Czyj to telefon?",
+          "exEn": "Whose phone is this?",
+          "note": "Czyj asks who owns it.",
+          "blank": "Czyj",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.9",
+          "fr": "Który autobus jedzie do centrum?",
+          "en": "Which bus goes to the centre?",
+          "ex": "Który autobus jedzie do centrum?",
+          "exEn": "Which bus goes to the centre?",
+          "note": "Który asks for a choice among buses.",
+          "blank": "Który",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "question-words.10",
+          "fr": "Jaki jest ten film?",
+          "en": "What is this film like?",
+          "ex": "Jaki jest ten film?",
+          "exEn": "What is this film like?",
+          "note": "Jaki asks for a description.",
+          "blank": "Jaki",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "question-words.p1",
+          "ask": "The answer is Z Polski, “from Poland.” Which question fits? ___ jesteś?",
+          "fr": "___ jesteś?",
+          "en": "Skąd",
+          "options": [
+            "Kiedy",
+            "Czyj",
+            "Dokąd"
+          ],
+          "ex": "Skąd jesteś?",
+          "exEn": "Where are you from?"
+        },
+        {
+          "id": "question-words.p2",
+          "ask": "Ask the price. ___ kosztuje bilet?",
+          "fr": "___ kosztuje bilet?",
+          "en": "Ile",
+          "options": [
+            "Kto",
+            "Gdzie",
+            "Jaki"
+          ],
+          "ex": "Ile kosztuje bilet?",
+          "exEn": "How much does the ticket cost?"
+        },
+        {
+          "id": "question-words.p3",
+          "ask": "You expect a person's name as the owner. Complete “Whose keys are these?” ___ to klucze?",
+          "fr": "___ to klucze?",
+          "en": "Czyje",
+          "options": [
+            "Kiedy",
+            "Dokąd",
+            "Czemu"
+          ],
+          "ex": "Czyje to klucze?",
+          "exEn": "Whose keys are these?"
+        }
+      ]
+    },
+    {
+      "id": "locative-basic",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "For a fixed location learn the whole phrase with w or na. Common patterns include w domu, w pracy, w szkole and na poczcie. The ending may change, and Polish determines which preposition goes with each place.",
+        "examples": [
+          {
+            "fr": "Jestem w pracy.",
+            "en": "I am at work.",
+            "note": "The location phrase is w pracy."
+          },
+          {
+            "fr": "Ona jest na poczcie.",
+            "en": "She is at the post office.",
+            "note": "Poczta takes na in this phrase."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Czekamy w domu.",
+            "en": "We are waiting at home.",
+            "note": "Dom becomes domu here."
+          }
+        ],
+        "commonMistake": "Do not keep the basic form after w in a location phrase. Say w Polsce for “in Poland.”"
+      },
+      "items": [
+        {
+          "id": "locative-basic.1",
+          "fr": "Mieszkam w Polsce.",
+          "en": "I live in Poland.",
+          "ex": "Mieszkam w Polsce.",
+          "exEn": "I live in Poland.",
+          "note": "Polska becomes Polsce.",
+          "blank": "Polsce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.2",
+          "fr": "Pracuję w sklepie.",
+          "en": "I work in a shop.",
+          "ex": "Pracuję w sklepie.",
+          "exEn": "I work in a shop.",
+          "note": "Sklep becomes sklepie.",
+          "blank": "sklepie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.3",
+          "fr": "Jesteś w domu?",
+          "en": "Are you at home?",
+          "ex": "Jesteś w domu?",
+          "exEn": "Are you at home?",
+          "note": "The location phrase is w domu.",
+          "blank": "domu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.4",
+          "fr": "Jemy w szkole.",
+          "en": "We eat at school.",
+          "ex": "Jemy w szkole.",
+          "exEn": "We eat at school.",
+          "note": "Szkoła becomes szkole.",
+          "blank": "szkole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.5",
+          "fr": "Spotykamy się na poczcie.",
+          "en": "We meet at the post office.",
+          "ex": "Spotykamy się na poczcie.",
+          "exEn": "We meet at the post office.",
+          "note": "Learn the whole phrase na poczcie.",
+          "blank": "poczcie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.6",
+          "fr": "Siostra jest na uczelni.",
+          "en": "My sister is at university.",
+          "ex": "Siostra jest na uczelni.",
+          "exEn": "My sister is at university.",
+          "note": "Uczelnia commonly uses na in this phrase.",
+          "blank": "uczelni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.7",
+          "fr": "Marek siedzi w parku.",
+          "en": "Marek is sitting in the park.",
+          "ex": "Marek siedzi w parku.",
+          "exEn": "Marek is sitting in the park.",
+          "note": "Park becomes parku.",
+          "blank": "parku",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.8",
+          "fr": "Woda jest w kuchni.",
+          "en": "The water is in the kitchen.",
+          "ex": "Woda jest w kuchni.",
+          "exEn": "The water is in the kitchen.",
+          "note": "Kuchnia becomes kuchni.",
+          "blank": "kuchni",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.9",
+          "fr": "Książka leży na stole.",
+          "en": "The book lies on the table.",
+          "ex": "Książka leży na stole.",
+          "exEn": "The book lies on the table.",
+          "note": "Stół becomes stole.",
+          "blank": "stole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "locative-basic.10",
+          "fr": "Czekam na dworcu.",
+          "en": "I am waiting at the station.",
+          "ex": "Czekam na dworcu.",
+          "exEn": "I am waiting at the station.",
+          "note": "Dworzec becomes dworcu after na.",
+          "blank": "dworcu",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "locative-basic.p1",
+          "ask": "Complete “She works in Poland.” Pracuje w ___.",
+          "fr": "Pracuje w ___.",
+          "en": "Polsce",
+          "options": [
+            "Polska",
+            "Polskę",
+            "Polską"
+          ],
+          "ex": "Pracuje w Polsce.",
+          "exEn": "She works in Poland."
+        },
+        {
+          "id": "locative-basic.p2",
+          "ask": "Which phrase says where he is, at the post office? On jest ___.",
+          "fr": "On jest ___.",
+          "en": "na poczcie",
+          "options": [
+            "na pocztę",
+            "do poczty",
+            "pocztą"
+          ],
+          "ex": "On jest na poczcie.",
+          "exEn": "He is at the post office."
+        },
+        {
+          "id": "locative-basic.p3",
+          "ask": "Complete the fixed location “at home.” Zostaję ___.",
+          "fr": "Zostaję ___.",
+          "en": "w domu",
+          "options": [
+            "do domu",
+            "domem",
+            "dom"
+          ],
+          "ex": "Zostaję w domu.",
+          "exEn": "I am staying at home."
+        }
+      ]
+    },
+    {
+      "id": "motion-to-places",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "When you give a destination, learn do with a genitive form, as in do szkoły, or na with an object form, as in na pocztę. Contrast the destination with where you already are.",
+        "examples": [
+          {
+            "fr": "Idzie do pracy.",
+            "en": "She is going to work.",
+            "note": "The destination is do pracy."
+          },
+          {
+            "fr": "Idzie na pocztę.",
+            "en": "She is going to the post office.",
+            "note": "After na, the destination form is pocztę."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jest na poczcie.",
+            "en": "She is at the post office.",
+            "note": "The fixed location uses poczcie."
+          }
+        ],
+        "commonMistake": "Use do domu for going home and w domu for being at home. They answer different questions."
+      },
+      "items": [
+        {
+          "id": "motion-to-places.1",
+          "fr": "Wracamy do domu.",
+          "en": "We are returning home.",
+          "ex": "Wracamy do domu.",
+          "exEn": "We are returning home.",
+          "note": "Home as a destination is do domu.",
+          "blank": "domu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.2",
+          "fr": "Idę do szkoły.",
+          "en": "I am going to school.",
+          "ex": "Idę do szkoły.",
+          "exEn": "I am going to school.",
+          "note": "Szkoła becomes szkoły after do.",
+          "blank": "szkoły",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.3",
+          "fr": "Jadę do pracy.",
+          "en": "I am going to work by transport.",
+          "ex": "Jadę do pracy.",
+          "exEn": "I am going to work by transport.",
+          "note": "The destination phrase is do pracy.",
+          "blank": "pracy",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.4",
+          "fr": "Chodzę do sklepu.",
+          "en": "I go to the shop regularly.",
+          "ex": "Chodzę do sklepu.",
+          "exEn": "I go to the shop regularly.",
+          "note": "Sklep takes sklepu after do.",
+          "blank": "sklepu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.5",
+          "fr": "Jadę do Polski.",
+          "en": "I am travelling to Poland.",
+          "ex": "Jadę do Polski.",
+          "exEn": "I am travelling to Poland.",
+          "note": "Polska becomes Polski.",
+          "blank": "Polski",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.6",
+          "fr": "Idę na pocztę.",
+          "en": "I am walking to the post office.",
+          "ex": "Idę na pocztę.",
+          "exEn": "I am walking to the post office.",
+          "note": "The destination takes pocztę.",
+          "blank": "pocztę",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.7",
+          "fr": "Jedziemy na dworzec.",
+          "en": "We are going to the station.",
+          "ex": "Jedziemy na dworzec.",
+          "exEn": "We are going to the station.",
+          "note": "Use na dworzec for this destination.",
+          "blank": "dworzec",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.8",
+          "fr": "Idziemy na lekcję.",
+          "en": "We are going to a lesson.",
+          "ex": "Idziemy na lekcję.",
+          "exEn": "We are going to a lesson.",
+          "note": "Lekcja takes the object form lekcję.",
+          "blank": "lekcję",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.9",
+          "fr": "Wracam do miasta.",
+          "en": "I am returning to the city.",
+          "ex": "Wracam do miasta.",
+          "exEn": "I am returning to the city.",
+          "note": "Miasto becomes miasta after do.",
+          "blank": "miasta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "motion-to-places.10",
+          "fr": "Idę do parku.",
+          "en": "I am going to the park.",
+          "ex": "Idę do parku.",
+          "exEn": "I am going to the park.",
+          "note": "Do parku gives the destination.",
+          "blank": "parku",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "motion-to-places.p1",
+          "ask": "They are going home. Supply the destination phrase. Oni idą ___.",
+          "fr": "Oni idą ___.",
+          "en": "do domu",
+          "options": [
+            "w domu",
+            "domem",
+            "dom"
+          ],
+          "ex": "Oni idą do domu.",
+          "exEn": "They are going home."
+        },
+        {
+          "id": "motion-to-places.p2",
+          "ask": "Supply the destination form of poczta. Idziemy na ___.",
+          "fr": "Idziemy na ___.",
+          "en": "pocztę",
+          "options": [
+            "poczcie",
+            "pocztą",
+            "poczt"
+          ],
+          "ex": "Idziemy na pocztę.",
+          "exEn": "We are going to the post office."
+        },
+        {
+          "id": "motion-to-places.p3",
+          "ask": "Choose the form of szkoła after do. Wracam do ___.",
+          "fr": "Wracam do ___.",
+          "en": "szkoły",
+          "options": [
+            "szkołę",
+            "szkołą",
+            "szkole"
+          ],
+          "ex": "Wracam do szkoły.",
+          "exEn": "I am going back to school."
+        }
+      ]
+    },
+    {
+      "id": "genitive-after-quantities",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Learn quantity phrases as units. Dużo, mało, trochę and ile take a genitive form. With ordinary counted nouns like apples, compare dwa jabłka with pięć jabłek. In twenty-two through twenty-four the two-to-four pattern returns.",
+        "examples": [
+          {
+            "fr": "dwa złote",
+            "en": "two złoty",
+            "note": "Two takes the złote form."
+          },
+          {
+            "fr": "pięć złotych",
+            "en": "five złoty",
+            "note": "Five takes złotych."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "dwadzieścia dwa złote",
+            "en": "twenty-two złoty",
+            "note": "The ending two in twenty-two restores złote."
+          }
+        ],
+        "commonMistake": "Do not copy the ending from dwa bilety into pięć biletów. The number changes the noun form."
+      },
+      "items": [
+        {
+          "id": "genitive-after-quantities.1",
+          "fr": "Mam dużo czasu.",
+          "en": "I have plenty of time.",
+          "ex": "Mam dużo czasu.",
+          "exEn": "I have plenty of time.",
+          "note": "Dużo takes the genitive czasu.",
+          "blank": "czasu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.2",
+          "fr": "Daj mi trochę wody.",
+          "en": "Give me a little water.",
+          "ex": "Daj mi trochę wody.",
+          "exEn": "Give me a little water.",
+          "note": "Trochę takes wody.",
+          "blank": "wody",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.3",
+          "fr": "Tu jest mało ludzi.",
+          "en": "There are few people here.",
+          "ex": "Tu jest mało ludzi.",
+          "exEn": "There are few people here.",
+          "note": "Mało takes ludzi.",
+          "blank": "ludzi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.4",
+          "fr": "Ile masz biletów?",
+          "en": "How many tickets do you have?",
+          "ex": "Ile masz biletów?",
+          "exEn": "How many tickets do you have?",
+          "note": "Ile takes the plural genitive biletów.",
+          "blank": "biletów",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.5",
+          "fr": "Poproszę pięć jabłek.",
+          "en": "I would like five apples.",
+          "ex": "Poproszę pięć jabłek.",
+          "exEn": "I would like five apples.",
+          "note": "Jabłko has plural genitive jabłek.",
+          "blank": "jabłek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.6",
+          "fr": "To kosztuje sześć złotych.",
+          "en": "It costs six złoty.",
+          "ex": "To kosztuje sześć złotych.",
+          "exEn": "It costs six złoty.",
+          "note": "After six use złotych.",
+          "blank": "złotych",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.7",
+          "fr": "Kupuję dwa bilety.",
+          "en": "I am buying two tickets.",
+          "ex": "Kupuję dwa bilety.",
+          "exEn": "I am buying two tickets.",
+          "note": "Dwa takes bilety.",
+          "blank": "bilety",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.8",
+          "fr": "Mam cztery książki.",
+          "en": "I have four books.",
+          "ex": "Mam cztery książki.",
+          "exEn": "I have four books.",
+          "note": "Cztery takes książki.",
+          "blank": "książki",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.9",
+          "fr": "Mam pięć książek.",
+          "en": "I have five books.",
+          "ex": "Mam pięć książek.",
+          "exEn": "I have five books.",
+          "note": "Pięć changes the form to książek.",
+          "blank": "książek",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "genitive-after-quantities.10",
+          "fr": "Bilet kosztuje dwadzieścia trzy złote.",
+          "en": "The ticket costs twenty-three złoty.",
+          "ex": "Bilet kosztuje dwadzieścia trzy złote.",
+          "exEn": "The ticket costs twenty-three złoty.",
+          "note": "Twenty-three follows the three pattern.",
+          "blank": "złote",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "genitive-after-quantities.p1",
+          "ask": "Complete “a little milk.” trochę ___",
+          "fr": "trochę ___",
+          "en": "mleka",
+          "options": [
+            "mleko",
+            "mlekiem",
+            "mleku"
+          ],
+          "ex": "Poproszę trochę mleka.",
+          "exEn": "I would like a little milk."
+        },
+        {
+          "id": "genitive-after-quantities.p2",
+          "ask": "Choose the form after five. pięć ___ (bilet)",
+          "fr": "pięć ___ (bilet)",
+          "en": "biletów",
+          "options": [
+            "bilety",
+            "biletami",
+            "bilet"
+          ],
+          "ex": "Mam pięć biletów.",
+          "exEn": "I have five tickets."
+        },
+        {
+          "id": "genitive-after-quantities.p3",
+          "ask": "Choose the form for twenty-four złoty. dwadzieścia cztery ___",
+          "fr": "dwadzieścia cztery ___",
+          "en": "złote",
+          "options": [
+            "złotych",
+            "złotym",
+            "złotego"
+          ],
+          "ex": "To dwadzieścia cztery złote.",
+          "exEn": "That is twenty-four złoty."
+        }
+      ]
+    },
+    {
+      "id": "instrumental-z",
+      "level": "A1",
+      "category": "grammar",
+      "teaching": {
+        "rule": "Use z with the instrumental to say who comes along or what is added. Learn the whole phrase: z bratem, z mamą, z mlekiem. With the speaker the usual phrase is ze mną; with one familiar listener it is z tobą.",
+        "examples": [
+          {
+            "fr": "Idę z mamą.",
+            "en": "I am going with Mum.",
+            "note": "Mama becomes mamą."
+          },
+          {
+            "fr": "Kawa z mlekiem.",
+            "en": "Coffee with milk.",
+            "note": "Mleko becomes mlekiem."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Chodź ze mną.",
+            "en": "Come with me.",
+            "note": "Use the whole phrase ze mną."
+          }
+        ],
+        "commonMistake": "To mean “with me,” say ze mną. Do not keep the subject pronoun ja after z."
+      },
+      "items": [
+        {
+          "id": "instrumental-z.1",
+          "fr": "Wracam z tatą.",
+          "en": "I am returning with Dad.",
+          "ex": "Wracam z tatą.",
+          "exEn": "I am returning with Dad.",
+          "note": "Tata takes the ending -ą.",
+          "blank": "tatą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.2",
+          "fr": "Jadę z siostrą.",
+          "en": "I am travelling with my sister.",
+          "ex": "Jadę z siostrą.",
+          "exEn": "I am travelling with my sister.",
+          "note": "Siostra becomes siostrą.",
+          "blank": "siostrą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.3",
+          "fr": "Idziemy z kolegą.",
+          "en": "We are going with a male friend.",
+          "ex": "Idziemy z kolegą.",
+          "exEn": "We are going with a male friend.",
+          "note": "Kolega becomes kolegą.",
+          "blank": "kolegą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.4",
+          "fr": "Rozmawiam z bratem.",
+          "en": "I am talking with my brother.",
+          "ex": "Rozmawiam z bratem.",
+          "exEn": "I am talking with my brother.",
+          "note": "Brat becomes bratem.",
+          "blank": "bratem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.5",
+          "fr": "Poproszę wodę z sokiem.",
+          "en": "I would like water with juice.",
+          "ex": "Poproszę wodę z sokiem.",
+          "exEn": "I would like water with juice.",
+          "note": "Sok becomes sokiem.",
+          "blank": "sokiem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.6",
+          "fr": "Piję herbatę z cukrem.",
+          "en": "I drink tea with sugar.",
+          "ex": "Piję herbatę z cukrem.",
+          "exEn": "I drink tea with sugar.",
+          "note": "Cukier becomes cukrem.",
+          "blank": "cukrem",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.7",
+          "fr": "Chcesz iść ze mną?",
+          "en": "Do you want to go with me?",
+          "ex": "Chcesz iść ze mną?",
+          "exEn": "Do you want to go with me?",
+          "note": "The fixed pronoun phrase is ze mną.",
+          "blank": "mną",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.8",
+          "fr": "Idę z tobą.",
+          "en": "I am going with you.",
+          "ex": "Idę z tobą.",
+          "exEn": "I am going with you.",
+          "note": "The singular pronoun form is tobą.",
+          "blank": "tobą",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.9",
+          "fr": "Ona mieszka z nim.",
+          "en": "She lives with him.",
+          "ex": "Ona mieszka z nim.",
+          "exEn": "She lives with him.",
+          "note": "On becomes nim after z.",
+          "blank": "nim",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "instrumental-z.10",
+          "fr": "On mieszka z nią.",
+          "en": "He lives with her.",
+          "ex": "On mieszka z nią.",
+          "exEn": "He lives with her.",
+          "note": "Ona becomes nią after z.",
+          "blank": "nią",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "instrumental-z.p1",
+          "ask": "Say “with my mum” using mama. z moją ___",
+          "fr": "z moją ___",
+          "en": "mamą",
+          "options": [
+            "mamę",
+            "mamie",
+            "mama"
+          ],
+          "ex": "Idę z moją mamą.",
+          "exEn": "I am going with my mum."
+        },
+        {
+          "id": "instrumental-z.p2",
+          "ask": "A friend asks who should go. Say “with me.” Chodź ___.",
+          "fr": "Chodź ___.",
+          "en": "ze mną",
+          "options": [
+            "z ja",
+            "z mnie",
+            "z mój"
+          ],
+          "ex": "Chodź ze mną.",
+          "exEn": "Come with me."
+        },
+        {
+          "id": "instrumental-z.p3",
+          "ask": "Name the addition in “tea with milk.” herbata z ___",
+          "fr": "herbata z ___",
+          "en": "mlekiem",
+          "options": [
+            "mleko",
+            "mleka",
+            "mleku"
+          ],
+          "ex": "To herbata z mlekiem.",
+          "exEn": "It is tea with milk."
         }
       ]
     }

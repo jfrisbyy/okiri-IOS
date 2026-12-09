@@ -14698,42 +14698,42 @@
       "probes": [
         {
           "id": "health-vocab.p1",
-          "fr": "Der Husten ist noch da.",
-          "en": "The cough is still there.",
-          "ex": "Der Husten ist noch da.",
-          "exEn": "The cough is still there.",
+          "fr": "Mira hat Fieber.",
+          "en": "Mira has a fever.",
+          "ex": "Mira hat Fieber.",
+          "exEn": "Mira has a fever.",
+          "mode": "recognition",
           "options": [
-            "Do you have a prescription?",
-            "My teeth hurt.",
-            "He is staying in bed today."
-          ],
-          "mode": "recognition"
+            "Mira has a cough.",
+            "Mira has a sore throat.",
+            "Mira has a toothache."
+          ]
         },
         {
           "id": "health-vocab.p2",
-          "fr": "Er bleibt heute im Bett.",
-          "en": "He is staying in bed today.",
-          "ex": "Er bleibt heute im Bett.",
-          "exEn": "He is staying in bed today.",
+          "fr": "Ben braucht ein Rezept.",
+          "en": "Ben needs a prescription.",
+          "ex": "Ben braucht ein Rezept.",
+          "exEn": "Ben needs a prescription.",
+          "mode": "recognition",
           "options": [
-            "I need an appointment with the doctor.",
-            "My throat hurts.",
-            "I have a cold."
-          ],
-          "mode": "recognition"
+            "Ben needs a bandage.",
+            "Ben needs an appointment.",
+            "Ben needs a thermometer."
+          ]
         },
         {
           "id": "health-vocab.p3",
-          "fr": "Der Verband ist trocken.",
-          "en": "The bandage is dry.",
-          "ex": "Der Verband ist trocken.",
-          "exEn": "The bandage is dry.",
+          "fr": "Mir tun die Zähne weh.",
+          "en": "My teeth hurt.",
+          "ex": "Mir tun die Zähne weh.",
+          "exEn": "My teeth hurt.",
+          "mode": "recognition",
           "options": [
-            "The cough is still there.",
-            "The doctor measures my blood pressure.",
-            "She has a fever."
-          ],
-          "mode": "recognition"
+            "My feet hurt.",
+            "My shoulders hurt.",
+            "My eyes hurt."
+          ]
         }
       ]
     },
@@ -14879,42 +14879,42 @@
       "probes": [
         {
           "id": "daily-routine-vocab.p1",
-          "fr": "Wir frühstücken in der Küche.",
-          "en": "We have breakfast in the kitchen.",
-          "ex": "Wir frühstücken in der Küche.",
-          "exEn": "We have breakfast in the kitchen.",
+          "fr": "Eva räumt nachmittags auf.",
+          "en": "Eva tidies up in the afternoon.",
+          "ex": "Eva räumt nachmittags auf.",
+          "exEn": "Eva tidies up in the afternoon.",
+          "mode": "recognition",
           "options": [
-            "I brush my teeth in the morning.",
-            "I wash the dishes in the evening.",
-            "She takes a shower before work."
-          ],
-          "mode": "recognition"
+            "Eva takes a shower in the afternoon.",
+            "Eva takes a break in the afternoon.",
+            "Eva falls asleep in the afternoon."
+          ]
         },
         {
           "id": "daily-routine-vocab.p2",
-          "fr": "Sie duscht vor der Arbeit.",
-          "en": "She takes a shower before work.",
-          "ex": "Sie duscht vor der Arbeit.",
-          "exEn": "She takes a shower before work.",
+          "fr": "Lena zieht sich an.",
+          "en": "Lena gets dressed.",
+          "ex": "Lena zieht sich an.",
+          "exEn": "Lena gets dressed.",
+          "mode": "recognition",
           "options": [
-            "I tidy up after the meal.",
-            "My alarm goes off at seven.",
-            "I take a break after lunch."
-          ],
-          "mode": "recognition"
+            "Lena gets undressed.",
+            "Lena washes her hair.",
+            "Lena brushes her teeth."
+          ]
         },
         {
           "id": "daily-routine-vocab.p3",
-          "fr": "Ich schlafe um zehn ein.",
-          "en": "I fall asleep at ten.",
-          "ex": "Ich schlafe um zehn ein.",
-          "exEn": "I fall asleep at ten.",
+          "fr": "Tom schläft um zehn ein.",
+          "en": "Tom falls asleep at ten.",
+          "ex": "Tom schläft um zehn ein.",
+          "exEn": "Tom falls asleep at ten.",
+          "mode": "recognition",
           "options": [
-            "We have breakfast in the kitchen.",
-            "I pick up the children in the afternoon.",
-            "I get dressed after showering."
-          ],
-          "mode": "recognition"
+            "Tom wakes up at ten.",
+            "Tom eats breakfast at ten.",
+            "Tom gets dressed at ten."
+          ]
         }
       ]
     },
@@ -15969,31 +15969,31 @@
       "probes": [
         {
           "id": "glottal-stop-onsets.p1",
-          "fr": "Das ___ ist fertig.",
-          "en": "Ei",
-          "ex": "Das Spiegelei ist fertig.",
-          "exEn": "The fried egg is ready.",
-          "options": [
-            "Spiegel",
-            "Spiel",
-            "Leiter"
-          ],
+          "fr": "das Ei",
+          "en": "a brief closure before the initial vowel",
+          "ex": "Das Ei ist frisch.",
+          "exEn": "The egg is fresh.",
           "mode": "recognition",
-          "ask": "Which word begins the second part of Spiegelei?"
+          "options": [
+            "a compulsory extra n before the vowel",
+            "a compulsory long h after the vowel",
+            "an extra full syllable between the words"
+          ],
+          "ask": "When the stressed noun Ei begins after das, which onset may you hear?"
         },
         {
           "id": "glottal-stop-onsets.p2",
-          "fr": "Bitte ___ Sie das Schild.",
-          "en": "after be and before achten",
-          "ex": "Bitte beachten Sie das Schild.",
-          "exEn": "Please pay attention to the sign.",
-          "options": [
-            "between ach and ten only",
-            "between b and eachten",
-            "after beach and before ten"
-          ],
+          "fr": "beachten",
+          "en": "before the stressed vowel of achten",
+          "ex": "Bitte beachten Sie die Tür.",
+          "exEn": "Please pay attention to the door.",
           "mode": "recognition",
-          "ask": "Where is the stem boundary in beachten?"
+          "options": [
+            "before the final n",
+            "between ch and t only",
+            "before the b as a replacement for b"
+          ],
+          "ask": "In careful pronunciation of beachten, where can a fresh glottal onset mark a stem boundary?"
         },
         {
           "id": "glottal-stop-onsets.p3",
@@ -16153,31 +16153,31 @@
       "probes": [
         {
           "id": "schwa-and-reduced-endings.p1",
-          "fr": "Die ___ ist leer.",
-          "en": "-e",
-          "ex": "Die Tasse ist leer.",
-          "exEn": "The cup is empty.",
-          "options": [
-            "-en",
-            "-er",
-            "-el"
-          ],
+          "fr": "Kanne",
+          "en": "as a weak central vowel",
+          "ex": "Die Kanne ist neu.",
+          "exEn": "The jug is new.",
           "mode": "recognition",
-          "ask": "Which ending is written in singular Tasse?"
+          "options": [
+            "as a stressed long ee sound",
+            "as a diphthong like au",
+            "as a rolled r"
+          ],
+          "ask": "How is the unstressed final e of Kanne commonly pronounced?"
         },
         {
           "id": "schwa-and-reduced-endings.p2",
-          "fr": "Auf dem Tisch stehen ___.",
-          "en": "Tassen",
-          "ex": "Auf dem Tisch stehen Tassen.",
-          "exEn": "There are cups on the table.",
-          "options": [
-            "Tasse",
-            "Taster",
-            "Tafel"
-          ],
+          "fr": "warten",
+          "en": "The vowel can drop and n can carry the syllable.",
+          "ex": "Die Gäste warten.",
+          "exEn": "The guests are waiting.",
           "mode": "recognition",
-          "ask": "Which form has the plural ending -en?"
+          "options": [
+            "The ending always sounds like stressed ein.",
+            "The n becomes a separate full word.",
+            "The written ending changes to -er."
+          ],
+          "ask": "In a reduced pronunciation of warten, what can happen to the ending -en?"
         },
         {
           "id": "schwa-and-reduced-endings.p3",
@@ -16715,45 +16715,45 @@
       "probes": [
         {
           "id": "aspirated-fortis-plosives.p1",
-          "fr": "Die ___ ist besetzt.",
-          "en": "Kasse and Gasse",
-          "ex": "Die Kasse ist besetzt.",
-          "exEn": "The checkout is occupied.",
-          "options": [
-            "Kasse and Tasse",
-            "Tank and Dank",
-            "Paar and Bar"
-          ],
+          "fr": "Kasse",
+          "en": "a short puff of air",
+          "ex": "Tina bezahlt an der Kasse.",
+          "exEn": "Tina pays at the checkout.",
           "mode": "recognition",
-          "ask": "Which written pair contrasts a checkout and an alley?"
+          "options": [
+            "a second full vowel",
+            "a separate s sound",
+            "a rolled r"
+          ],
+          "ask": "In the pronunciation model with aspirated fortis stops, what commonly follows the initial k in stressed Kasse?"
         },
         {
           "id": "aspirated-fortis-plosives.p2",
-          "fr": "Ein ___ Schuhe kostet viel.",
-          "en": "p",
-          "ex": "Ein Paar Schuhe kostet viel.",
-          "exEn": "A pair of shoes costs a lot.",
-          "options": [
-            "b",
-            "t",
-            "g"
-          ],
+          "fr": "Paar – Bar",
+          "en": "the p in Paar",
+          "ex": "Das ist ein Paar Schuhe.",
+          "exEn": "That is a pair of shoes.",
           "mode": "recognition",
-          "ask": "Which initial sound belongs to the word for a pair in Paar Schuhe?"
+          "options": [
+            "the b in Bar",
+            "the r at the end of both words",
+            "the long vowel in both words"
+          ],
+          "ask": "Compare stressed Paar and Bar in the same speaker's carefully articulated German Standard German. Which onset typically has the stronger puff of air?"
         },
         {
           "id": "aspirated-fortis-plosives.p3",
-          "fr": "Vielen ___ noch einmal.",
-          "en": "Tank and Dank",
-          "ex": "Vielen Dank noch einmal.",
-          "exEn": "Thank you very much once again.",
-          "options": [
-            "Tasse and Kasse",
-            "Tag and Teig",
-            "Dach and Ding"
-          ],
+          "fr": "Tank",
+          "en": "It can be an accepted pronunciation of the same word.",
+          "ex": "Der Tank ist jetzt voll.",
+          "exEn": "The tank is full now.",
           "mode": "recognition",
-          "ask": "Which pair contrasts the initial consonants of tank and thanks?"
+          "options": [
+            "The word must mean Dank.",
+            "The speaker has necessarily omitted a vowel.",
+            "The word now has a different spelling."
+          ],
+          "ask": "How should you interpret a standard regional pronunciation with weaker aspiration in Tank?"
         }
       ]
     },

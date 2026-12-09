@@ -24,3 +24,5 @@ On the a0355c9 pedagogy increment, places-town-vocab.p1 now asks where the medic
 Frequency supplement at a0355c9: replaced incidental madera in ser-vs-estar.7 with amigos. Corpus uncertainty and unresolved high-ranked incidental forms remain open for the batch.
 
 At da9bb7b, greetings-politeness.p3 and tu-usted-ustedes.p2 now state the intended meaning to close plausible alternatives. The notice in relaying-simple-information.p3 measures locating a stated detail. Question-intonation uses print only; auditory and speech evidence remain open.
+
+At 231bf1e the three background/event probes now compare past forms for the same person and verb; their cues specify background versus a bounded event. The variety probe now asks learners to match a Spanish perfect with an equivalent Latin American simple-past report. The written sample establishes recognition; device audio and reviewed word-band coverage remain open.

@@ -1838,6 +1838,1843 @@
           "ask": "Complete the Dutch sentence for “We don't have children.”: Wij hebben ___ kinderen."
         }
       ]
+    },
+    {
+      "id": "plurals-en-and-s",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+        "examples": [
+          {
+            "fr": "Er staan twee ramen open.",
+            "en": "Two windows are open.",
+            "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately."
+          },
+          {
+            "fr": "De katten slapen.",
+            "en": "The cats are sleeping.",
+            "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De auto's staan buiten.",
+            "en": "The cars are outside.",
+            "note": "The apostrophe preserves the long o."
+          }
+        ],
+        "commonMistake": "Do not simply add en to the written singular. Compare kat → katten and raam → ramen."
+      },
+      "items": [
+        {
+          "id": "plurals-en-and-s.1",
+          "fr": "Er staan twee ramen open.",
+          "en": "Two windows are open.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "Er staan twee ramen open.",
+          "exEn": "Two windows are open.",
+          "blank": "ramen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.2",
+          "fr": "De katten slapen.",
+          "en": "The cats are sleeping.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "De katten slapen.",
+          "exEn": "The cats are sleeping.",
+          "blank": "katten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.3",
+          "fr": "De auto's staan buiten.",
+          "en": "The cars are outside.",
+          "note": "The apostrophe preserves the long o.",
+          "ex": "De auto's staan buiten.",
+          "exEn": "The cars are outside.",
+          "blank": "auto's",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.4",
+          "fr": "Er liggen drie boeken.",
+          "en": "There are three books.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "Er liggen drie boeken.",
+          "exEn": "There are three books.",
+          "blank": "boeken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.5",
+          "fr": "De tafels zijn rond.",
+          "en": "The tables are round.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "De tafels zijn rond.",
+          "exEn": "The tables are round.",
+          "blank": "tafels",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.6",
+          "fr": "De brieven zijn voor mij.",
+          "en": "The letters are for me.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "De brieven zijn voor mij.",
+          "exEn": "The letters are for me.",
+          "blank": "brieven",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.7",
+          "fr": "Alle huizen zijn wit.",
+          "en": "All the houses are white.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "Alle huizen zijn wit.",
+          "exEn": "All the houses are white.",
+          "blank": "huizen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.8",
+          "fr": "Mijn zussen lachen.",
+          "en": "My sisters are laughing.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "Mijn zussen lachen.",
+          "exEn": "My sisters are laughing.",
+          "blank": "zussen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.9",
+          "fr": "Twee kinderen rennen.",
+          "en": "Two children are running.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "Twee kinderen rennen.",
+          "exEn": "Two children are running.",
+          "blank": "kinderen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "plurals-en-and-s.10",
+          "fr": "De appels zijn groen.",
+          "en": "The apples are green.",
+          "note": "Many Dutch plurals take -en, with spelling changes to preserve the vowel, or -s. After a final vowel, an apostrophe can preserve the long vowel before -s, as in auto's. Learn irregular forms such as kind → kinderen separately.",
+          "ex": "De appels zijn groen.",
+          "exEn": "The apples are green.",
+          "blank": "appels",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "plurals-en-and-s.p1",
+          "fr": "De ___ staan buiten.",
+          "en": "auto's",
+          "ex": "De auto's staan buiten.",
+          "exEn": "The cars are outside.",
+          "options": [
+            "autoen",
+            "autonnes",
+            "auters"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The cars are outside.”: De ___ staan buiten."
+        },
+        {
+          "id": "plurals-en-and-s.p2",
+          "fr": "Mijn ___ lachen.",
+          "en": "zussen",
+          "ex": "Mijn zussen lachen.",
+          "exEn": "My sisters are laughing.",
+          "options": [
+            "zusen",
+            "zuss",
+            "zust"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “My sisters are laughing.”: Mijn ___ lachen."
+        },
+        {
+          "id": "plurals-en-and-s.p3",
+          "fr": "Onze ___ zijn thuis.",
+          "en": "buren",
+          "ex": "Onze buren zijn thuis.",
+          "exEn": "Our neighbors are home.",
+          "options": [
+            "buuren",
+            "buursen",
+            "buurens"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Our neighbors are home.”: Onze ___ zijn thuis."
+        }
+      ]
+    },
+    {
+      "id": "diminutive-je",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+        "examples": [
+          {
+            "fr": "Het huisje staat leeg.",
+            "en": "The little house is empty.",
+            "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly."
+          },
+          {
+            "fr": "Het tafeltje is laag.",
+            "en": "The little table is low.",
+            "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mag ik een kopje thee?",
+            "en": "May I have a cup of tea?",
+            "note": "Here the diminutive is ordinary in a request."
+          }
+        ],
+        "commonMistake": "Do not automatically choose de just because the original noun takes it. De tafel becomes het tafeltje."
+      },
+      "items": [
+        {
+          "id": "diminutive-je.1",
+          "fr": "Het huisje staat leeg.",
+          "en": "The little house is empty.",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Het huisje staat leeg.",
+          "exEn": "The little house is empty.",
+          "blank": "huisje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.2",
+          "fr": "Het tafeltje is laag.",
+          "en": "The little table is low.",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Het tafeltje is laag.",
+          "exEn": "The little table is low.",
+          "blank": "tafeltje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.3",
+          "fr": "Mag ik een kopje thee?",
+          "en": "May I have a cup of tea?",
+          "note": "Here the diminutive is ordinary in a request.",
+          "ex": "Mag ik een kopje thee?",
+          "exEn": "May I have a cup of tea?",
+          "blank": "kopje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.4",
+          "fr": "Er staat een boompje buiten.",
+          "en": "There is a small tree outside.",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Er staat een boompje buiten.",
+          "exEn": "There is a small tree outside.",
+          "blank": "boompje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.5",
+          "fr": "Mijn ringetje is kwijt.",
+          "en": "My little ring is missing.",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Mijn ringetje is kwijt.",
+          "exEn": "My little ring is missing.",
+          "blank": "ringetje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.6",
+          "fr": "Het koninkje draagt een kroon.",
+          "en": "The little king is wearing a crown.",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Het koninkje draagt een kroon.",
+          "exEn": "The little king is wearing a crown.",
+          "blank": "koninkje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.7",
+          "fr": "Heb je een minuutje?",
+          "en": "Do you have a minute?",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Heb je een minuutje?",
+          "exEn": "Do you have a minute?",
+          "blank": "minuutje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.8",
+          "fr": "Dat stoeltje is voor jou.",
+          "en": "That little chair is for you.",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Dat stoeltje is voor jou.",
+          "exEn": "That little chair is for you.",
+          "blank": "stoeltje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.9",
+          "fr": "Ze stuurt een kaartje.",
+          "en": "She sends a little card.",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Ze stuurt een kaartje.",
+          "exEn": "She sends a little card.",
+          "blank": "kaartje",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "diminutive-je.10",
+          "fr": "Hier ligt een boekje.",
+          "en": "There is a small book here.",
+          "note": "A diminutive has an ending such as -je, -tje, -pje, -etje or -kje. Every singular diminutive takes het. A diminutive may describe a small object or make a request sound friendly.",
+          "ex": "Hier ligt een boekje.",
+          "exEn": "There is a small book here.",
+          "blank": "boekje",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "diminutive-je.p1",
+          "fr": "de tafel → ___ tafeltje",
+          "en": "het",
+          "ex": "Het tafeltje is laag.",
+          "exEn": "The little table is low.",
+          "options": [
+            "de",
+            "die",
+            "deze"
+          ],
+          "mode": "recognition",
+          "ask": "Which definite article goes with the singular diminutive?"
+        },
+        {
+          "id": "diminutive-je.p2",
+          "fr": "Heb je een minuutje?",
+          "en": "Do you have a minute?",
+          "ex": "Heb je een minuutje?",
+          "exEn": "Do you have a minute?",
+          "options": [
+            "Do you have an hour?",
+            "Do you have the time of day?",
+            "Do you have a whole day?"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "diminutive-je.p3",
+          "fr": "Waar is ___ belletje?",
+          "en": "het",
+          "ex": "Waar is het belletje?",
+          "exEn": "Where is the little bell?",
+          "options": [
+            "de",
+            "die",
+            "onze"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Where is the little bell?”: Waar is ___ belletje?"
+        }
+      ]
+    },
+    {
+      "id": "possessives-and-reduced-forms",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+        "examples": [
+          {
+            "fr": "Ons huis is oud.",
+            "en": "Our house is old.",
+            "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your."
+          },
+          {
+            "fr": "Onze deur klemt.",
+            "en": "Our door sticks.",
+            "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Onze huizen zijn klein.",
+            "en": "Our houses are small.",
+            "note": "All plurals take onze."
+          }
+        ],
+        "commonMistake": "Choose ons or onze by the possessed noun. Compare ons huis with onze deur and onze huizen."
+      },
+      "items": [
+        {
+          "id": "possessives-and-reduced-forms.1",
+          "fr": "Ons huis is oud.",
+          "en": "Our house is old.",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "Ons huis is oud.",
+          "exEn": "Our house is old.",
+          "blank": "Ons",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.2",
+          "fr": "Onze deur klemt.",
+          "en": "Our door sticks.",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "Onze deur klemt.",
+          "exEn": "Our door sticks.",
+          "blank": "Onze",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.3",
+          "fr": "Onze huizen zijn klein.",
+          "en": "Our houses are small.",
+          "note": "All plurals take onze.",
+          "ex": "Onze huizen zijn klein.",
+          "exEn": "Our houses are small.",
+          "blank": "Onze",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.4",
+          "fr": "Is dit jouw sleutel?",
+          "en": "Is this your key?",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "Is dit jouw sleutel?",
+          "exEn": "Is this your key?",
+          "blank": "jouw",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.5",
+          "fr": "Waar is uw jas, mevrouw?",
+          "en": "Where is your coat, ma'am?",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "Waar is uw jas, mevrouw?",
+          "exEn": "Where is your coat, ma'am?",
+          "blank": "uw",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.6",
+          "fr": "Sam zoekt zijn bril.",
+          "en": "Sam is looking for his glasses.",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "Sam zoekt zijn bril.",
+          "exEn": "Sam is looking for his glasses.",
+          "blank": "zijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.7",
+          "fr": "Sara pakt haar tas.",
+          "en": "Sara picks up her bag.",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "Sara pakt haar tas.",
+          "exEn": "Sara picks up her bag.",
+          "blank": "haar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.8",
+          "fr": "De buren wassen hun auto.",
+          "en": "The neighbors wash their car.",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "De buren wassen hun auto.",
+          "exEn": "The neighbors wash their car.",
+          "blank": "hun",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.9",
+          "fr": "Ik zoek mijn pen.",
+          "en": "I am looking for my pen.",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "Ik zoek mijn pen.",
+          "exEn": "I am looking for my pen.",
+          "blank": "mijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "possessives-and-reduced-forms.10",
+          "fr": "Pak je fiets maar.",
+          "en": "Go ahead and get your bike.",
+          "note": "A possessive points to the owner. Mijn, jouw, zijn, haar, jullie and hun do not change for a de-word or a het-word. For our, choose ons with a singular het-word and onze with a de-word or plural. In speech, je can mean your.",
+          "ex": "Pak je fiets maar.",
+          "exEn": "Go ahead and get your bike.",
+          "blank": "je",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "possessives-and-reduced-forms.p1",
+          "fr": "___ deur klemt.",
+          "en": "Onze",
+          "ex": "Onze deur klemt.",
+          "exEn": "Our door sticks.",
+          "options": [
+            "Ons",
+            "Wij",
+            "We"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Our door sticks.”: ___ deur klemt."
+        },
+        {
+          "id": "possessives-and-reduced-forms.p2",
+          "fr": "___ huizen zijn klein.",
+          "en": "Onze",
+          "ex": "Onze huizen zijn klein.",
+          "exEn": "Our houses are small.",
+          "options": [
+            "Ons",
+            "We",
+            "Wij"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Our houses are small.”: ___ huizen zijn klein."
+        },
+        {
+          "id": "possessives-and-reduced-forms.p3",
+          "fr": "___ kind speelt hier.",
+          "en": "Ons",
+          "ex": "Ons kind speelt hier.",
+          "exEn": "Our child plays here.",
+          "options": [
+            "Onze",
+            "Wij",
+            "We"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Our child plays here.”: ___ kind speelt hier."
+        }
+      ]
+    },
+    {
+      "id": "separable-verbs",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+        "examples": [
+          {
+            "fr": "Ik sta vroeg op.",
+            "en": "I get up early.",
+            "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning."
+          },
+          {
+            "fr": "We doen de lamp aan.",
+            "en": "We switch on the light.",
+            "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Anna belt me terug.",
+            "en": "Anna calls me back.",
+            "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning."
+          }
+        ],
+        "commonMistake": "Do not forget the particle of an activity. Ik sta describes standing; ik sta op means I'm getting up."
+      },
+      "items": [
+        {
+          "id": "separable-verbs.1",
+          "fr": "Ik sta vroeg op.",
+          "en": "I get up early.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "Ik sta vroeg op.",
+          "exEn": "I get up early.",
+          "blank": "op",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.2",
+          "fr": "We doen de lamp aan.",
+          "en": "We switch on the light.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "We doen de lamp aan.",
+          "exEn": "We switch on the light.",
+          "blank": "aan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.3",
+          "fr": "Anna belt me terug.",
+          "en": "Anna calls me back.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "Anna belt me terug.",
+          "exEn": "Anna calls me back.",
+          "blank": "terug",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.4",
+          "fr": "Hij trekt zijn schoenen uit.",
+          "en": "He takes off his shoes.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "Hij trekt zijn schoenen uit.",
+          "exEn": "He takes off his shoes.",
+          "blank": "uit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.5",
+          "fr": "De trein komt om zes uur aan.",
+          "en": "The train arrives at six o'clock.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "De trein komt om zes uur aan.",
+          "exEn": "The train arrives at six o'clock.",
+          "blank": "aan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.6",
+          "fr": "Doe het raam dicht.",
+          "en": "Close the window.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "Doe het raam dicht.",
+          "exEn": "Close the window.",
+          "blank": "dicht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.7",
+          "fr": "Ik haal je morgen op.",
+          "en": "I'll pick you up tomorrow.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "Ik haal je morgen op.",
+          "exEn": "I'll pick you up tomorrow.",
+          "blank": "op",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.8",
+          "fr": "Neem je een tas mee?",
+          "en": "Are you bringing a bag along?",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "Neem je een tas mee?",
+          "exEn": "Are you bringing a bag along?",
+          "blank": "mee",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.9",
+          "fr": "We ruimen de keuken op.",
+          "en": "We tidy the kitchen.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "We ruimen de keuken op.",
+          "exEn": "We tidy the kitchen.",
+          "blank": "op",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "separable-verbs.10",
+          "fr": "De kinderen stappen in.",
+          "en": "The children get in.",
+          "note": "Separable verbs have a stressed particle that goes at the end of an ordinary main clause. The remaining verb takes the person ending: opstaan becomes ik sta op. The particle is part of the meaning.",
+          "ex": "De kinderen stappen in.",
+          "exEn": "The children get in.",
+          "blank": "in",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "separable-verbs.p1",
+          "fr": "Anna belt me ___.",
+          "en": "terug",
+          "ex": "Anna belt me terug.",
+          "exEn": "Anna calls me back.",
+          "options": [
+            "in",
+            "op",
+            "aan"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Anna calls me back.”: Anna belt me ___."
+        },
+        {
+          "id": "separable-verbs.p2",
+          "fr": "Neem je een tas ___?",
+          "en": "mee",
+          "ex": "Neem je een tas mee?",
+          "exEn": "Are you bringing a bag along?",
+          "options": [
+            "terug",
+            "uit",
+            "af"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Are you bringing a bag along?”: Neem je een tas ___?"
+        },
+        {
+          "id": "separable-verbs.p3",
+          "fr": "Hij zet de radio ___.",
+          "en": "uit",
+          "ex": "Hij zet de radio uit.",
+          "exEn": "He switches off the radio.",
+          "options": [
+            "aan",
+            "op",
+            "neer"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “He switches off the radio.”: Hij zet de radio ___."
+        }
+      ]
+    },
+    {
+      "id": "modal-verbs-final-infinitive",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+        "examples": [
+          {
+            "fr": "Ik kan goed zwemmen.",
+            "en": "I can swim well.",
+            "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility."
+          },
+          {
+            "fr": "Zij moet nu gaan.",
+            "en": "She has to leave now.",
+            "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mag ik hier zitten?",
+            "en": "May I sit here?",
+            "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility."
+          }
+        ],
+        "commonMistake": "Do not add te between a basic modal and its infinitive: Ik kan zwemmen is complete."
+      },
+      "items": [
+        {
+          "id": "modal-verbs-final-infinitive.1",
+          "fr": "Ik kan goed zwemmen.",
+          "en": "I can swim well.",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Ik kan goed zwemmen.",
+          "exEn": "I can swim well.",
+          "blank": "zwemmen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.2",
+          "fr": "Zij moet nu gaan.",
+          "en": "She has to leave now.",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Zij moet nu gaan.",
+          "exEn": "She has to leave now.",
+          "blank": "gaan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.3",
+          "fr": "Mag ik hier zitten?",
+          "en": "May I sit here?",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Mag ik hier zitten?",
+          "exEn": "May I sit here?",
+          "blank": "zitten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.4",
+          "fr": "Wij willen koffie drinken.",
+          "en": "We want to drink coffee.",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Wij willen koffie drinken.",
+          "exEn": "We want to drink coffee.",
+          "blank": "drinken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.5",
+          "fr": "Kun je morgen komen?",
+          "en": "Can you come tomorrow?",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Kun je morgen komen?",
+          "exEn": "Can you come tomorrow?",
+          "blank": "komen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.6",
+          "fr": "Hij mag niet rijden.",
+          "en": "He isn't allowed to drive.",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Hij mag niet rijden.",
+          "exEn": "He isn't allowed to drive.",
+          "blank": "rijden",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.7",
+          "fr": "Jullie moeten eerst betalen.",
+          "en": "You all have to pay first.",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Jullie moeten eerst betalen.",
+          "exEn": "You all have to pay first.",
+          "blank": "betalen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.8",
+          "fr": "Ik wil dit boek lezen.",
+          "en": "I want to read this book.",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Ik wil dit boek lezen.",
+          "exEn": "I want to read this book.",
+          "blank": "lezen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.9",
+          "fr": "Mogen we hier wachten?",
+          "en": "May we wait here?",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "Mogen we hier wachten?",
+          "exEn": "May we wait here?",
+          "blank": "wachten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "modal-verbs-final-infinitive.10",
+          "fr": "De kinderen kunnen fietsen.",
+          "en": "The children can ride bikes.",
+          "note": "A modal such as kunnen, mogen, moeten or willen is conjugated. Put the verb describing the activity in the infinitive at the end. Mag asks permission, while kan often asks about ability or possibility.",
+          "ex": "De kinderen kunnen fietsen.",
+          "exEn": "The children can ride bikes.",
+          "blank": "fietsen",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "modal-verbs-final-infinitive.p1",
+          "fr": "Wij willen koffie ___.",
+          "en": "drinken",
+          "ex": "Wij willen koffie drinken.",
+          "exEn": "We want to drink coffee.",
+          "options": [
+            "drinkt",
+            "gedronken",
+            "dronken"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We want to drink coffee.”: Wij willen koffie ___."
+        },
+        {
+          "id": "modal-verbs-final-infinitive.p2",
+          "fr": "Ik wil dit boek ___.",
+          "en": "lezen",
+          "ex": "Ik wil dit boek lezen.",
+          "exEn": "I want to read this book.",
+          "options": [
+            "lees",
+            "leest",
+            "gelezen"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I want to read this book.”: Ik wil dit boek ___."
+        },
+        {
+          "id": "modal-verbs-final-infinitive.p3",
+          "fr": "Bas wil thuis ___.",
+          "en": "blijven",
+          "ex": "Bas wil thuis blijven.",
+          "exEn": "Bas wants to stay home.",
+          "options": [
+            "blijft",
+            "bleef",
+            "gebleven"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Bas wants to stay home.”: Bas wil thuis ___."
+        }
+      ]
+    },
+    {
+      "id": "gaan-future",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+        "examples": [
+          {
+            "fr": "Ik ga straks koken.",
+            "en": "I'm going to cook in a little while.",
+            "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan."
+          },
+          {
+            "fr": "We gaan morgen verhuizen.",
+            "en": "We're going to move tomorrow.",
+            "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik ga naar huis.",
+            "en": "I'm going home.",
+            "note": "Here gaan itself describes movement."
+          }
+        ],
+        "commonMistake": "Gaan can also mean go by itself. Check whether there is a second verb naming the intended activity."
+      },
+      "items": [
+        {
+          "id": "gaan-future.1",
+          "fr": "Ik ga straks koken.",
+          "en": "I'm going to cook in a little while.",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "Ik ga straks koken.",
+          "exEn": "I'm going to cook in a little while.",
+          "blank": "koken",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.2",
+          "fr": "We gaan morgen verhuizen.",
+          "en": "We're going to move tomorrow.",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "We gaan morgen verhuizen.",
+          "exEn": "We're going to move tomorrow.",
+          "blank": "verhuizen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.3",
+          "fr": "Ik ga naar huis.",
+          "en": "I'm going home.",
+          "note": "Here gaan itself describes movement.",
+          "ex": "Ik ga naar huis.",
+          "exEn": "I'm going home.",
+          "blank": "ga",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.4",
+          "fr": "Ze gaat een brief schrijven.",
+          "en": "She is going to write a letter.",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "Ze gaat een brief schrijven.",
+          "exEn": "She is going to write a letter.",
+          "blank": "gaat",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.5",
+          "fr": "Jullie gaan buiten eten.",
+          "en": "You're all going to eat outside.",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "Jullie gaan buiten eten.",
+          "exEn": "You're all going to eat outside.",
+          "blank": "eten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.6",
+          "fr": "Vanavond werk ik thuis.",
+          "en": "Tonight I'm working at home.",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "Vanavond werk ik thuis.",
+          "exEn": "Tonight I'm working at home.",
+          "blank": "werk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.7",
+          "fr": "Morgen begint de cursus.",
+          "en": "The course starts tomorrow.",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "Morgen begint de cursus.",
+          "exEn": "The course starts tomorrow.",
+          "blank": "begint",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.8",
+          "fr": "Ga je een kaart sturen?",
+          "en": "Are you going to send a card?",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "Ga je een kaart sturen?",
+          "exEn": "Are you going to send a card?",
+          "blank": "sturen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.9",
+          "fr": "De kinderen gaan een hut bouwen.",
+          "en": "The children are going to build a hut.",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "De kinderen gaan een hut bouwen.",
+          "exEn": "The children are going to build a hut.",
+          "blank": "bouwen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gaan-future.10",
+          "fr": "Na de les gaan we sporten.",
+          "en": "After class we are going to exercise.",
+          "note": "Use a form of gaan followed by an infinitive to describe what somebody is going to do. A present tense with a time phrase is another common way to describe a future plan.",
+          "ex": "Na de les gaan we sporten.",
+          "exEn": "After class we are going to exercise.",
+          "blank": "sporten",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "gaan-future.p1",
+          "fr": "Ik ga straks ___.",
+          "en": "koken",
+          "ex": "Ik ga straks koken.",
+          "exEn": "I'm going to cook in a little while.",
+          "options": [
+            "kook",
+            "kookt",
+            "gekookt"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “I'm going to cook in a little while.”: Ik ga straks ___."
+        },
+        {
+          "id": "gaan-future.p2",
+          "fr": "Ga je een kaart ___?",
+          "en": "sturen",
+          "ex": "Ga je een kaart sturen?",
+          "exEn": "Are you going to send a card?",
+          "options": [
+            "stuurt",
+            "stuur",
+            "gestuurd"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Are you going to send a card?”: Ga je een kaart ___?"
+        },
+        {
+          "id": "gaan-future.p3",
+          "fr": "Mila gaat het raam ___.",
+          "en": "sluiten",
+          "ex": "Mila gaat het raam sluiten.",
+          "exEn": "Mila is going to close the window.",
+          "options": [
+            "sluit",
+            "sloot",
+            "gesloten"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Mila is going to close the window.”: Mila gaat het raam ___."
+        }
+      ]
+    },
+    {
+      "id": "graag-and-houden-van",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+        "examples": [
+          {
+            "fr": "Ik lees graag.",
+            "en": "I enjoy reading.",
+            "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order."
+          },
+          {
+            "fr": "Wij houden van muziek.",
+            "en": "We love music.",
+            "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik wil graag thee.",
+            "en": "I'd like tea.",
+            "note": "This expresses what the speaker wants now."
+          }
+        ],
+        "commonMistake": "Ik drink graag thee is a preference. Ik wil graag thee is a request or a present wish."
+      },
+      "items": [
+        {
+          "id": "graag-and-houden-van.1",
+          "fr": "Ik lees graag.",
+          "en": "I enjoy reading.",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "Ik lees graag.",
+          "exEn": "I enjoy reading.",
+          "blank": "graag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.2",
+          "fr": "Wij houden van muziek.",
+          "en": "We love music.",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "Wij houden van muziek.",
+          "exEn": "We love music.",
+          "blank": "van",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.3",
+          "fr": "Ik wil graag thee.",
+          "en": "I'd like tea.",
+          "note": "This expresses what the speaker wants now.",
+          "ex": "Ik wil graag thee.",
+          "exEn": "I'd like tea.",
+          "blank": "graag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.4",
+          "fr": "Hij vindt koken leuk.",
+          "en": "He enjoys cooking.",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "Hij vindt koken leuk.",
+          "exEn": "He enjoys cooking.",
+          "blank": "leuk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.5",
+          "fr": "Ik loop liever naar huis.",
+          "en": "I would rather walk home.",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "Ik loop liever naar huis.",
+          "exEn": "I would rather walk home.",
+          "blank": "liever",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.6",
+          "fr": "Houd je van kaas?",
+          "en": "Do you like cheese?",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "Houd je van kaas?",
+          "exEn": "Do you like cheese?",
+          "blank": "kaas",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.7",
+          "fr": "Ze gaat niet graag alleen.",
+          "en": "She doesn't like going alone.",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "Ze gaat niet graag alleen.",
+          "exEn": "She doesn't like going alone.",
+          "blank": "graag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.8",
+          "fr": "Ik vind die film leuk.",
+          "en": "I like that movie.",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "Ik vind die film leuk.",
+          "exEn": "I like that movie.",
+          "blank": "leuk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.9",
+          "fr": "We eten het liefst buiten.",
+          "en": "We like eating outside best.",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "We eten het liefst buiten.",
+          "exEn": "We like eating outside best.",
+          "blank": "liefst",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "graag-and-houden-van.10",
+          "fr": "Ik hou van de zee.",
+          "en": "I love the sea.",
+          "note": "Put graag with a verb when you enjoy the activity. Houden van expresses liking a person, thing or activity. Leuk vinden means to find something enjoyable. Ik wil graag normally introduces a wish or order.",
+          "ex": "Ik hou van de zee.",
+          "exEn": "I love the sea.",
+          "blank": "van",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "graag-and-houden-van.p1",
+          "fr": "Wij houden ___ muziek.",
+          "en": "van",
+          "ex": "Wij houden van muziek.",
+          "exEn": "We love music.",
+          "options": [
+            "aan",
+            "naar",
+            "bij"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “We love music.”: Wij houden ___ muziek."
+        },
+        {
+          "id": "graag-and-houden-van.p2",
+          "fr": "We eten het liefst buiten.",
+          "en": "We like eating outside best.",
+          "ex": "We eten het liefst buiten.",
+          "exEn": "We like eating outside best.",
+          "options": [
+            "We never eat outside.",
+            "We have to eat outside.",
+            "We are eating outside today."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "graag-and-houden-van.p3",
+          "fr": "Sam drinkt graag melk.",
+          "en": "Sam likes drinking milk.",
+          "ex": "Sam drinkt graag melk.",
+          "exEn": "Sam likes drinking milk.",
+          "options": [
+            "Sam is ordering milk now.",
+            "Sam needs to buy milk.",
+            "Sam never drinks milk."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "imperative",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+        "examples": [
+          {
+            "fr": "Kom even binnen!",
+            "en": "Come inside for a moment!",
+            "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt."
+          },
+          {
+            "fr": "Ga maar zitten.",
+            "en": "Go ahead and sit down.",
+            "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Doe de deur dicht.",
+            "en": "Close the door.",
+            "note": "The particle stays at the end."
+          }
+        ],
+        "commonMistake": "Do not add a plural -en simply because several friends are listening. Kom binnen! can address a whole group."
+      },
+      "items": [
+        {
+          "id": "imperative.1",
+          "fr": "Kom even binnen!",
+          "en": "Come inside for a moment!",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Kom even binnen!",
+          "exEn": "Come inside for a moment!",
+          "blank": "Kom",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.2",
+          "fr": "Ga maar zitten.",
+          "en": "Go ahead and sit down.",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Ga maar zitten.",
+          "exEn": "Go ahead and sit down.",
+          "blank": "Ga",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.3",
+          "fr": "Doe de deur dicht.",
+          "en": "Close the door.",
+          "note": "The particle stays at the end.",
+          "ex": "Doe de deur dicht.",
+          "exEn": "Close the door.",
+          "blank": "Doe",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.4",
+          "fr": "Pak een stoel.",
+          "en": "Take a chair.",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Pak een stoel.",
+          "exEn": "Take a chair.",
+          "blank": "Pak",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.5",
+          "fr": "Lees dit even.",
+          "en": "Read this for a moment.",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Lees dit even.",
+          "exEn": "Read this for a moment.",
+          "blank": "Lees",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.6",
+          "fr": "Wacht hier op me.",
+          "en": "Wait for me here.",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Wacht hier op me.",
+          "exEn": "Wait for me here.",
+          "blank": "Wacht",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.7",
+          "fr": "Wees voorzichtig!",
+          "en": "Be careful!",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Wees voorzichtig!",
+          "exEn": "Be careful!",
+          "blank": "Wees",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.8",
+          "fr": "Neem je jas mee.",
+          "en": "Take your coat along.",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Neem je jas mee.",
+          "exEn": "Take your coat along.",
+          "blank": "Neem",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.9",
+          "fr": "Loop maar door.",
+          "en": "Go ahead and keep walking.",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Loop maar door.",
+          "exEn": "Go ahead and keep walking.",
+          "blank": "Loop",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "imperative.10",
+          "fr": "Kijk naar het bord.",
+          "en": "Look at the board.",
+          "note": "A familiar instruction generally uses the verb stem without a subject. This same form can address one or several people. A separable particle stays at the end. Even and maar can make a request sound less abrupt.",
+          "ex": "Kijk naar het bord.",
+          "exEn": "Look at the board.",
+          "blank": "Kijk",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperative.p1",
+          "fr": "___ een stoel.",
+          "en": "Pak",
+          "ex": "Pak een stoel.",
+          "exEn": "Take a chair.",
+          "options": [
+            "Pakken",
+            "Gepakt",
+            "Pakte"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Take a chair.”: ___ een stoel."
+        },
+        {
+          "id": "imperative.p2",
+          "fr": "___ voorzichtig!",
+          "en": "Wees",
+          "ex": "Wees voorzichtig!",
+          "exEn": "Be careful!",
+          "options": [
+            "Bent",
+            "Zijn",
+            "Geweest"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Be careful!”: ___ voorzichtig!"
+        },
+        {
+          "id": "imperative.p3",
+          "fr": "___ mij de sleutel, alsjeblieft.",
+          "en": "Geef",
+          "ex": "Geef mij de sleutel, alsjeblieft.",
+          "exEn": "Give me the key, please.",
+          "options": [
+            "Gegeven",
+            "Gaf",
+            "Gaven"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Give me the key, please.”: ___ mij de sleutel, alsjeblieft."
+        }
+      ]
+    },
+    {
+      "id": "basic-prepositions",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+        "examples": [
+          {
+            "fr": "Ik kom om negen uur.",
+            "en": "I'm coming at nine o'clock.",
+            "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in."
+          },
+          {
+            "fr": "De les is op maandag.",
+            "en": "Class is on Monday.",
+            "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ik eet bij mijn zus.",
+            "en": "I eat at my sister's place.",
+            "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in."
+          }
+        ],
+        "commonMistake": "Use bij to locate yourself at a person's home or workplace. Use naar to say where you are heading."
+      },
+      "items": [
+        {
+          "id": "basic-prepositions.1",
+          "fr": "Ik kom om negen uur.",
+          "en": "I'm coming at nine o'clock.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "Ik kom om negen uur.",
+          "exEn": "I'm coming at nine o'clock.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.2",
+          "fr": "De les is op maandag.",
+          "en": "Class is on Monday.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "De les is op maandag.",
+          "exEn": "Class is on Monday.",
+          "blank": "op",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.3",
+          "fr": "Ik eet bij mijn zus.",
+          "en": "I eat at my sister's place.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "Ik eet bij mijn zus.",
+          "exEn": "I eat at my sister's place.",
+          "blank": "bij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.4",
+          "fr": "We lopen naar het station.",
+          "en": "We walk to the station.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "We lopen naar het station.",
+          "exEn": "We walk to the station.",
+          "blank": "naar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.5",
+          "fr": "Zij komt uit Spanje.",
+          "en": "She comes from Spain.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "Zij komt uit Spanje.",
+          "exEn": "She comes from Spain.",
+          "blank": "uit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.6",
+          "fr": "Hij fietst met zijn zoon.",
+          "en": "He cycles with his son.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "Hij fietst met zijn zoon.",
+          "exEn": "He cycles with his son.",
+          "blank": "met",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.7",
+          "fr": "De tas staat in de keuken.",
+          "en": "The bag is in the kitchen.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "De tas staat in de keuken.",
+          "exEn": "The bag is in the kitchen.",
+          "blank": "in",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.8",
+          "fr": "Het boek is voor jou.",
+          "en": "The book is for you.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "Het boek is voor jou.",
+          "exEn": "The book is for you.",
+          "blank": "voor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.9",
+          "fr": "We lopen het park in.",
+          "en": "We walk into the park.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "We lopen het park in.",
+          "exEn": "We walk into the park.",
+          "blank": "in",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "basic-prepositions.10",
+          "fr": "Ik ga naar hem toe.",
+          "en": "I'm going over to him.",
+          "note": "Use om for a clock time, op with a weekday, naar for many destinations and bij for being at someone's place. A preposition or particle can also follow a noun to mark direction, as in het park in.",
+          "ex": "Ik ga naar hem toe.",
+          "exEn": "I'm going over to him.",
+          "blank": "toe",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "basic-prepositions.p1",
+          "fr": "De les is ___ maandag.",
+          "en": "op",
+          "ex": "De les is op maandag.",
+          "exEn": "Class is on Monday.",
+          "options": [
+            "om",
+            "naar",
+            "met"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Class is on Monday.”: De les is ___ maandag."
+        },
+        {
+          "id": "basic-prepositions.p2",
+          "fr": "Zij komt ___ Spanje.",
+          "en": "uit",
+          "ex": "Zij komt uit Spanje.",
+          "exEn": "She comes from Spain.",
+          "options": [
+            "naar",
+            "bij",
+            "om"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “She comes from Spain.”: Zij komt ___ Spanje."
+        },
+        {
+          "id": "basic-prepositions.p3",
+          "fr": "De film begint ___ half acht.",
+          "en": "om",
+          "ex": "De film begint om half acht.",
+          "exEn": "The movie starts at half past seven.",
+          "options": [
+            "op",
+            "naar",
+            "bij"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “The movie starts at half past seven.”: De film begint ___ half acht."
+        }
+      ]
+    },
+    {
+      "id": "er-is-er-zijn",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+        "examples": [
+          {
+            "fr": "Er is een probleem.",
+            "en": "There is a problem.",
+            "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically."
+          },
+          {
+            "fr": "Er zijn twee bedden.",
+            "en": "There are two beds.",
+            "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Is er nog koffie?",
+            "en": "Is there any coffee left?",
+            "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically."
+          }
+        ],
+        "commonMistake": "Do not keep singular is for several things. Er zijn twee kamers has the plural verb zijn."
+      },
+      "items": [
+        {
+          "id": "er-is-er-zijn.1",
+          "fr": "Er is een probleem.",
+          "en": "There is a problem.",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Er is een probleem.",
+          "exEn": "There is a problem.",
+          "blank": "is",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.2",
+          "fr": "Er zijn twee bedden.",
+          "en": "There are two beds.",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Er zijn twee bedden.",
+          "exEn": "There are two beds.",
+          "blank": "zijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.3",
+          "fr": "Is er nog koffie?",
+          "en": "Is there any coffee left?",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Is er nog koffie?",
+          "exEn": "Is there any coffee left?",
+          "blank": "Is",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.4",
+          "fr": "Er is hier geen winkel.",
+          "en": "There is no shop here.",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Er is hier geen winkel.",
+          "exEn": "There is no shop here.",
+          "blank": "is",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.5",
+          "fr": "Er zijn genoeg stoelen.",
+          "en": "There are enough chairs.",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Er zijn genoeg stoelen.",
+          "exEn": "There are enough chairs.",
+          "blank": "zijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.6",
+          "fr": "Zijn er vragen?",
+          "en": "Are there any questions?",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Zijn er vragen?",
+          "exEn": "Are there any questions?",
+          "blank": "Zijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.7",
+          "fr": "Er is een plek vrij.",
+          "en": "A place is available.",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Er is een plek vrij.",
+          "exEn": "A place is available.",
+          "blank": "vrij",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.8",
+          "fr": "Er is weinig tijd.",
+          "en": "There is little time.",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Er is weinig tijd.",
+          "exEn": "There is little time.",
+          "blank": "is",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.9",
+          "fr": "Er zijn drie ramen open.",
+          "en": "There are three windows open.",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Er zijn drie ramen open.",
+          "exEn": "There are three windows open.",
+          "blank": "zijn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "er-is-er-zijn.10",
+          "fr": "Hoeveel mensen zijn er?",
+          "en": "How many people are there?",
+          "note": "Introduce something that exists with er is plus a singular noun or er zijn plus a plural. A place or time can come at the front: Hier is er ... is possible, and Hier staat een fiets names what is there more specifically.",
+          "ex": "Hoeveel mensen zijn er?",
+          "exEn": "How many people are there?",
+          "blank": "zijn",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "er-is-er-zijn.p1",
+          "fr": "Er ___ hier geen winkel.",
+          "en": "is",
+          "ex": "Er is hier geen winkel.",
+          "exEn": "There is no shop here.",
+          "options": [
+            "zijn",
+            "heb",
+            "heeft"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “There is no shop here.”: Er ___ hier geen winkel."
+        },
+        {
+          "id": "er-is-er-zijn.p2",
+          "fr": "___ er vragen?",
+          "en": "Zijn",
+          "ex": "Zijn er vragen?",
+          "exEn": "Are there any questions?",
+          "options": [
+            "Is",
+            "Heeft",
+            "Heb"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “Are there any questions?”: ___ er vragen?"
+        },
+        {
+          "id": "er-is-er-zijn.p3",
+          "fr": "Er ___ nog vier broodjes.",
+          "en": "zijn",
+          "ex": "Er zijn nog vier broodjes.",
+          "exEn": "There are four rolls left.",
+          "options": [
+            "is",
+            "heeft",
+            "ben"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Dutch sentence for “There are four rolls left.”: Er ___ nog vier broodjes."
+        }
+      ]
     }
   ]
 }

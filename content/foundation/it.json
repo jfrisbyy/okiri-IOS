@@ -4139,9 +4139,9 @@
           "ex": "Scusi, posso passare?",
           "exEn": "Excuse me, can I get through?",
           "options": [
-            "Grazie mille.",
-            "A domani.",
-            "Forse."
+            "Scusa.",
+            "Ciao!",
+            "A domani."
           ],
           "mode": "recognition",
           "ask": "A stranger on a train is blocking the door. Which opening uses formal address?"
@@ -4875,7 +4875,7 @@
             "in garage"
           ],
           "mode": "recognition",
-          "ask": "In quale stanza si prepara normalmente la cena?"
+          "ask": "In which room do you usually cook dinner?"
         },
         {
           "id": "home-vocab.p2",
@@ -8208,6 +8208,1292 @@
           ],
           "mode": "recognition",
           "ask": "Which written feature distinguishes the r in mare from the r in birra?"
+        }
+      ]
+    },
+    {
+      "id": "introducing-yourself",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "To introduce yourself, give a name with mi chiamo, an age with ho ... anni, and a home city with abito a or sono di. Use piacere when you meet the other person. A follow-up question such as E tu? invites them to speak.",
+        "examples": [
+          {
+            "fr": "Mi chiamo Nora.",
+            "en": "My name is Nora.",
+            "note": "Mi chiamo gives the speaker's name."
+          },
+          {
+            "fr": "Sono di Lecce.",
+            "en": "I'm from Lecce.",
+            "note": "Di introduces the home city."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Abito a Torino.",
+            "en": "I live in Turin.",
+            "note": "A introduces the city where you live now."
+          }
+        ],
+        "commonMistake": "Mi chiamo Anna is a complete introduction. Avoid adding sono before mi chiamo."
+      },
+      "items": [
+        {
+          "id": "introducing-yourself.1",
+          "fr": "Mi chiamo Nora.",
+          "en": "My name is Nora.",
+          "note": "Mi chiamo gives the speaker's name.",
+          "ex": "Mi chiamo Nora.",
+          "exEn": "My name is Nora.",
+          "blank": "Mi chiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.2",
+          "fr": "Sono di Lecce.",
+          "en": "I'm from Lecce.",
+          "note": "Di introduces the home city.",
+          "ex": "Sono di Lecce.",
+          "exEn": "I'm from Lecce.",
+          "blank": "Sono di",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.3",
+          "fr": "Abito a Torino.",
+          "en": "I live in Turin.",
+          "note": "A introduces the city where you live now.",
+          "ex": "Abito a Torino.",
+          "exEn": "I live in Turin.",
+          "blank": "Abito a",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.4",
+          "fr": "Ho diciotto anni.",
+          "en": "I'm eighteen years old.",
+          "note": "Use avere to state an age.",
+          "ex": "Ho diciotto anni.",
+          "exEn": "I'm eighteen years old.",
+          "blank": "Ho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.5",
+          "fr": "Piacere, sono Dario.",
+          "en": "Nice to meet you; I'm Dario.",
+          "note": "Piacere is used on meeting someone.",
+          "ex": "Piacere, sono Dario.",
+          "exEn": "Nice to meet you; I'm Dario.",
+          "blank": "Piacere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.6",
+          "fr": "E tu, come ti chiami?",
+          "en": "And you, what's your name?",
+          "note": "E tu hands the turn to one familiar listener.",
+          "ex": "E tu, come ti chiami?",
+          "exEn": "And you, what's your name?",
+          "blank": "E tu",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.7",
+          "fr": "Studio italiano da un mese.",
+          "en": "I've been studying Italian for a month.",
+          "note": "The present can describe a current activity.",
+          "ex": "Studio italiano da un mese.",
+          "exEn": "I've been studying Italian for a month.",
+          "blank": "Studio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.8",
+          "fr": "Lavoro in un bar.",
+          "en": "I work in a café.",
+          "note": "A job is a useful detail in a brief introduction.",
+          "ex": "Lavoro in un bar.",
+          "exEn": "I work in a café.",
+          "blank": "Lavoro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.9",
+          "fr": "Sono una studentessa.",
+          "en": "I'm a student (female speaker).",
+          "note": "Sono identifies the speaker.",
+          "ex": "Sono una studentessa.",
+          "exEn": "I'm a student (female speaker).",
+          "blank": "Sono",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "introducing-yourself.10",
+          "fr": "Parlo un po’ di francese.",
+          "en": "I speak a little French.",
+          "note": "Un po’ expresses a limited amount.",
+          "ex": "Parlo un po’ di francese.",
+          "exEn": "I speak a little French.",
+          "blank": "Parlo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "introducing-yourself.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Mi chiamo Ada.",
+          "ex": "Mi chiamo Ada.",
+          "exEn": "My name is Ada.",
+          "options": [
+            "Ho vent’anni.",
+            "Sono di Bari.",
+            "Vivo a Roma."
+          ],
+          "mode": "recognition",
+          "ask": "Come ti chiami? Which reply gives your name?"
+        },
+        {
+          "id": "introducing-yourself.p2",
+          "fr": "Scegli la risposta.",
+          "en": "Abito a Pisa.",
+          "ex": "Abito a Pisa da marzo.",
+          "exEn": "I've lived in Pisa since March.",
+          "options": [
+            "Mi chiamo Lia.",
+            "Ho nove anni.",
+            "Studio inglese."
+          ],
+          "mode": "recognition",
+          "ask": "Quale frase dice dove abiti adesso?"
+        },
+        {
+          "id": "introducing-yourself.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Piacere, Marco.",
+          "ex": "Piacere, Marco.",
+          "exEn": "Nice to meet you, I'm Marco.",
+          "options": [
+            "A che ora parte?",
+            "Il conto, grazie.",
+            "Costa due euro."
+          ],
+          "mode": "recognition",
+          "ask": "A new acquaintance says “Piacere, sono Anna.” Which response fits?"
+        }
+      ]
+    },
+    {
+      "id": "likes-and-dislikes",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Say what you enjoy with mi piace or mi piacciono, add molto for emphasis, or put non before mi to express dislike. Use preferisco to choose between alternatives. To continue the exchange, ask a friend E a te?",
+        "examples": [
+          {
+            "fr": "Mi piace molto leggere.",
+            "en": "I really enjoy reading.",
+            "note": "Molto strengthens piace."
+          },
+          {
+            "fr": "Non mi piace il rumore.",
+            "en": "I don't like noise.",
+            "note": "Non belongs before mi."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Preferisco il tè al caffè.",
+            "en": "I prefer tea to coffee.",
+            "note": "The choice after a is the less preferred alternative here."
+          }
+        ],
+        "commonMistake": "Mi piace molto means I like it a lot. Non mi piace molto often softens a negative opinion, so it need not express a strong dislike."
+      },
+      "items": [
+        {
+          "id": "likes-and-dislikes.1",
+          "fr": "Mi piace molto leggere.",
+          "en": "I really enjoy reading.",
+          "note": "Molto strengthens piace.",
+          "ex": "Mi piace molto leggere.",
+          "exEn": "I really enjoy reading.",
+          "blank": "molto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.2",
+          "fr": "Non mi piace il rumore.",
+          "en": "I don't like noise.",
+          "note": "Non belongs before mi.",
+          "ex": "Non mi piace il rumore.",
+          "exEn": "I don't like noise.",
+          "blank": "Non mi piace",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.3",
+          "fr": "Preferisco il tè al caffè.",
+          "en": "I prefer tea to coffee.",
+          "note": "The choice after a is the less preferred alternative here.",
+          "ex": "Preferisco il tè al caffè.",
+          "exEn": "I prefer tea to coffee.",
+          "blank": "Preferisco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.4",
+          "fr": "Adoro i film comici.",
+          "en": "I love comedy films.",
+          "note": "Adoro communicates a strong preference.",
+          "ex": "Adoro i film comici.",
+          "exEn": "I love comedy films.",
+          "blank": "Adoro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.5",
+          "fr": "Mi piacciono soprattutto le pesche.",
+          "en": "I especially like peaches.",
+          "note": "Soprattutto singles out a favorite.",
+          "ex": "Mi piacciono soprattutto le pesche.",
+          "exEn": "I especially like peaches.",
+          "blank": "soprattutto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.6",
+          "fr": "E a te cosa piace?",
+          "en": "And what do you like?",
+          "note": "A te shifts the topic to the listener's taste.",
+          "ex": "E a te cosa piace?",
+          "exEn": "And what do you like?",
+          "blank": "E a te",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.7",
+          "fr": "A me no.",
+          "en": "I don't (in response to someone saying they like it).",
+          "note": "This short reply contrasts your opinion.",
+          "ex": "A me no.",
+          "exEn": "I don't (in response to someone saying they like it).",
+          "blank": "A me no",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.8",
+          "fr": "Anche a me piace il jazz.",
+          "en": "I like jazz too.",
+          "note": "Anche adds agreement with a positive opinion.",
+          "ex": "Anche a me piace il jazz.",
+          "exEn": "I like jazz too.",
+          "blank": "Anche a me",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.9",
+          "fr": "Neanche a me piace questo gioco.",
+          "en": "I don't like this game either.",
+          "note": "Neanche agrees with a negative opinion.",
+          "ex": "Neanche a me piace questo gioco.",
+          "exEn": "I don't like this game either.",
+          "blank": "Neanche a me",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "likes-and-dislikes.10",
+          "fr": "La pizza mi piace di più.",
+          "en": "I like pizza more.",
+          "note": "Di più compares the degree of liking.",
+          "ex": "La pizza mi piace di più.",
+          "exEn": "I like pizza more.",
+          "blank": "di più",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "likes-and-dislikes.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Anche a me.",
+          "ex": "Anche a me piace ballare.",
+          "exEn": "I like dancing too.",
+          "options": [
+            "Neanche a me.",
+            "A me no.",
+            "Mi dispiace per te."
+          ],
+          "mode": "recognition",
+          "ask": "A friend says “Mi piace ballare.” You agree. What fits?"
+        },
+        {
+          "id": "likes-and-dislikes.p2",
+          "fr": "Preferisco il mare alla montagna.",
+          "en": "The speaker prefers the seaside.",
+          "ex": "Preferisco il mare alla montagna.",
+          "exEn": "I prefer the seaside to the mountains.",
+          "options": [
+            "The speaker prefers the mountains.",
+            "The speaker dislikes both places.",
+            "The speaker has visited neither."
+          ],
+          "mode": "recognition",
+          "ask": "What does “Preferisco il mare alla montagna” tell you?"
+        },
+        {
+          "id": "likes-and-dislikes.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Neanche a me.",
+          "ex": "Neanche a me piace.",
+          "exEn": "I don't like it either.",
+          "options": [
+            "Anche a me piace.",
+            "Per me è bellissimo.",
+            "Lo adoro."
+          ],
+          "mode": "recognition",
+          "ask": "Tu dici “Non mi piace questo film.” I feel the same. Which short reply fits?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-transactions",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "A short purchase can begin with vorrei, continue with a price or quantity, and end with the payment method. Vorrei is a polite way to order a specific item. Keep the question Quanto costa? ready for a single item.",
+        "examples": [
+          {
+            "fr": "Vorrei un panino.",
+            "en": "I'd like a sandwich.",
+            "note": "Vorrei makes an order courteous."
+          },
+          {
+            "fr": "Quanto costa questa mela?",
+            "en": "How much does this apple cost?",
+            "note": "Use costa for one item."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il conto, per favore.",
+            "en": "The bill, please.",
+            "note": "Ask for il conto at the end of a meal."
+          }
+        ],
+        "commonMistake": "Il conto, per favore asks for the restaurant bill. Lo scontrino is the receipt issued for a purchase."
+      },
+      "items": [
+        {
+          "id": "everyday-transactions.1",
+          "fr": "Vorrei un panino.",
+          "en": "I'd like a sandwich.",
+          "note": "Vorrei makes an order courteous.",
+          "ex": "Vorrei un panino.",
+          "exEn": "I'd like a sandwich.",
+          "blank": "Vorrei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.2",
+          "fr": "Quanto costa questa mela?",
+          "en": "How much does this apple cost?",
+          "note": "Use costa for one item.",
+          "ex": "Quanto costa questa mela?",
+          "exEn": "How much does this apple cost?",
+          "blank": "Quanto costa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.3",
+          "fr": "Il conto, per favore.",
+          "en": "The bill, please.",
+          "note": "Ask for il conto at the end of a meal.",
+          "ex": "Il conto, per favore.",
+          "exEn": "The bill, please.",
+          "blank": "Il conto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.4",
+          "fr": "Pago con la carta.",
+          "en": "I'll pay by card.",
+          "note": "Con la carta states the payment method.",
+          "ex": "Pago con la carta.",
+          "exEn": "I'll pay by card.",
+          "blank": "Pago",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.5",
+          "fr": "Posso pagare in contanti?",
+          "en": "Can I pay in cash?",
+          "note": "In contanti means with cash.",
+          "ex": "Posso pagare in contanti?",
+          "exEn": "Can I pay in cash?",
+          "blank": "in contanti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.6",
+          "fr": "Un chilo di patate, grazie.",
+          "en": "A kilo of potatoes, please.",
+          "note": "Di links the measure to the food.",
+          "ex": "Un chilo di patate, grazie.",
+          "exEn": "A kilo of potatoes, please.",
+          "blank": "Un chilo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.7",
+          "fr": "Posso avere lo scontrino?",
+          "en": "May I have the receipt?",
+          "note": "Lo scontrino documents the purchase.",
+          "ex": "Posso avere lo scontrino?",
+          "exEn": "May I have the receipt?",
+          "blank": "lo scontrino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.8",
+          "fr": "Da portare via, grazie.",
+          "en": "To take away, please.",
+          "note": "Say this when you want to take the order with you.",
+          "ex": "Da portare via, grazie.",
+          "exEn": "To take away, please.",
+          "blank": "Da portare via",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.9",
+          "fr": "Quanto costano queste pere?",
+          "en": "How much do these pears cost?",
+          "note": "Costano agrees with plural pere.",
+          "ex": "Quanto costano queste pere?",
+          "exEn": "How much do these pears cost?",
+          "blank": "Quanto costano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "everyday-transactions.10",
+          "fr": "Per me solo acqua.",
+          "en": "Just water for me.",
+          "note": "Solo limits your order.",
+          "ex": "Per me solo acqua.",
+          "exEn": "Just water for me.",
+          "blank": "solo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-transactions.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Il conto, per favore.",
+          "ex": "Ci porta il conto, per favore?",
+          "exEn": "Would you bring us the bill, please?",
+          "options": [
+            "Il menù dei dolci, grazie.",
+            "Ancora un bicchiere.",
+            "Vorrei prenotare."
+          ],
+          "mode": "recognition",
+          "ask": "At the end of lunch, what do you say to ask how much you owe?"
+        },
+        {
+          "id": "everyday-transactions.p2",
+          "fr": "Scegli la risposta.",
+          "en": "un chilo di mele",
+          "ex": "Prendo un chilo di mele.",
+          "exEn": "I'll take one kilo of apples.",
+          "options": [
+            "una strada di mele",
+            "in contanti",
+            "il conto delle mele"
+          ],
+          "mode": "recognition",
+          "ask": "Which phrase specifies a quantity for buying apples?"
+        },
+        {
+          "id": "everyday-transactions.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Da portare via.",
+          "ex": "Il panino è da portare via.",
+          "exEn": "The sandwich is to take away.",
+          "options": [
+            "Al tavolo cinque.",
+            "Mangio qui.",
+            "Un tavolo dentro."
+          ],
+          "mode": "recognition",
+          "ask": "You want to eat your sandwich elsewhere. What fits?"
+        }
+      ]
+    },
+    {
+      "id": "simple-online-posts",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Italian forms often ask for nome (given name) and cognome (family name) in separate boxes. A short personal update can say where you went or what you liked. When replying to a post, use a brief phrase appropriate to the person.",
+        "examples": [
+          {
+            "fr": "Nome: Giulia.",
+            "en": "Given name: Giulia.",
+            "note": "Nome identifies the given-name field."
+          },
+          {
+            "fr": "Cognome: Rossi.",
+            "en": "Family name: Rossi.",
+            "note": "Cognome belongs in the family-name field."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Data di nascita: 3 aprile 2002.",
+            "en": "Date of birth: April 3, 2002.",
+            "note": "The day comes before the month in this Italian date."
+          }
+        ],
+        "commonMistake": "Cognome is the family name, even when a form puts it first. A cosa ti riferisci? asks what someone means rather than supplying personal details."
+      },
+      "items": [
+        {
+          "id": "simple-online-posts.1",
+          "fr": "Nome: Giulia.",
+          "en": "Given name: Giulia.",
+          "note": "Nome identifies the given-name field.",
+          "ex": "Nome: Giulia.",
+          "exEn": "Given name: Giulia.",
+          "blank": "Nome",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.2",
+          "fr": "Cognome: Rossi.",
+          "en": "Family name: Rossi.",
+          "note": "Cognome belongs in the family-name field.",
+          "ex": "Cognome: Rossi.",
+          "exEn": "Family name: Rossi.",
+          "blank": "Cognome",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.3",
+          "fr": "Data di nascita: 3 aprile 2002.",
+          "en": "Date of birth: April 3, 2002.",
+          "note": "The day comes before the month in this Italian date.",
+          "ex": "Data di nascita: 3 aprile 2002.",
+          "exEn": "Date of birth: April 3, 2002.",
+          "blank": "Data di nascita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.4",
+          "fr": "Luogo di nascita: Bari.",
+          "en": "Place of birth: Bari.",
+          "note": "Luogo asks for a place rather than a date.",
+          "ex": "Luogo di nascita: Bari.",
+          "exEn": "Place of birth: Bari.",
+          "blank": "Luogo di nascita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.5",
+          "fr": "Indirizzo email: quale devo usare?",
+          "en": "Email address: which one should I use?",
+          "note": "Email specifies which address is requested.",
+          "ex": "Indirizzo email: quale devo usare?",
+          "exEn": "Email address: which one should I use?",
+          "blank": "Indirizzo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.6",
+          "fr": "Ieri sono andata a teatro.",
+          "en": "Yesterday I went to the theater (female speaker).",
+          "note": "A short post can recount one finished activity.",
+          "ex": "Ieri sono andata a teatro.",
+          "exEn": "Yesterday I went to the theater (female speaker).",
+          "blank": "sono andata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.7",
+          "fr": "Mi è piaciuto il film!",
+          "en": "I liked the film!",
+          "note": "Piaciuto agrees here with the singular film.",
+          "ex": "Mi è piaciuto il film!",
+          "exEn": "I liked the film!",
+          "blank": "Mi è piaciuto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.8",
+          "fr": "Che bella foto!",
+          "en": "What a beautiful photo!",
+          "note": "A short appreciative comment can stand alone.",
+          "ex": "Che bella foto!",
+          "exEn": "What a beautiful photo!",
+          "blank": "Che bella foto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.9",
+          "fr": "Grazie del messaggio!",
+          "en": "Thanks for the message!",
+          "note": "Del links the thank-you to the message.",
+          "ex": "Grazie del messaggio!",
+          "exEn": "Thanks for the message!",
+          "blank": "Grazie del messaggio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "simple-online-posts.10",
+          "fr": "Ci vediamo presto!",
+          "en": "See you soon!",
+          "note": "This is a friendly way to close a message.",
+          "ex": "Ci vediamo presto!",
+          "exEn": "See you soon!",
+          "blank": "Ci vediamo",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "simple-online-posts.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Cognome",
+          "ex": "Scrivi Bianchi nel campo Cognome.",
+          "exEn": "Enter Bianchi in the surname field.",
+          "options": [
+            "Nome",
+            "Data di nascita",
+            "CAP"
+          ],
+          "mode": "recognition",
+          "ask": "In which field should someone enter the surname Bianchi?"
+        },
+        {
+          "id": "simple-online-posts.p2",
+          "fr": "Scegli la risposta.",
+          "en": "Genova",
+          "ex": "Il luogo di nascita è Genova.",
+          "exEn": "The birthplace is Genoa.",
+          "options": [
+            "12 maggio 2000",
+            "Giovanni",
+            "sette euro"
+          ],
+          "mode": "recognition",
+          "ask": "A form asks for “luogo di nascita.” Which answer has the requested kind of information?"
+        },
+        {
+          "id": "simple-online-posts.p3",
+          "fr": "Che bella foto del mare!",
+          "en": "Che bella foto!",
+          "ex": "Che bella foto del mare!",
+          "exEn": "What a beautiful photo of the sea!",
+          "options": [
+            "Dov'è la farmacia?",
+            "Ho perso il biglietto.",
+            "La foto non si apre."
+          ],
+          "mode": "recognition",
+          "ask": "Which is a positive reaction to a friend's photo?"
+        }
+      ]
+    },
+    {
+      "id": "relaying-simple-information",
+      "level": "A1",
+      "category": "phrasing",
+      "teaching": {
+        "rule": "Pass on the details that matter. When reading a sign, begin with c’è scritto che; when reporting what someone says, use dice che. Keep the time, amount, place or name intact, and invite the other person to confirm if needed.",
+        "examples": [
+          {
+            "fr": "C’è scritto che il museo è chiuso.",
+            "en": "It says the museum is closed.",
+            "note": "C’è scritto introduces information from a sign or message."
+          },
+          {
+            "fr": "Lia dice che arriva alle nove.",
+            "en": "Lia says she'll arrive at nine.",
+            "note": "Dice che introduces someone else's message."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Il biglietto costa dodici euro.",
+            "en": "The ticket costs twelve euros.",
+            "note": "Keep the price and currency together."
+          }
+        ],
+        "commonMistake": "Read the number and its unit together. Alle quindici is a time, while quindici euro is a price."
+      },
+      "items": [
+        {
+          "id": "relaying-simple-information.1",
+          "fr": "C’è scritto che il museo è chiuso.",
+          "en": "It says the museum is closed.",
+          "note": "C’è scritto introduces information from a sign or message.",
+          "ex": "C’è scritto che il museo è chiuso.",
+          "exEn": "It says the museum is closed.",
+          "blank": "C’è scritto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.2",
+          "fr": "Lia dice che arriva alle nove.",
+          "en": "Lia says she'll arrive at nine.",
+          "note": "Dice che introduces someone else's message.",
+          "ex": "Lia dice che arriva alle nove.",
+          "exEn": "Lia says she'll arrive at nine.",
+          "blank": "dice che",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.3",
+          "fr": "Il biglietto costa dodici euro.",
+          "en": "The ticket costs twelve euros.",
+          "note": "Keep the price and currency together.",
+          "ex": "Il biglietto costa dodici euro.",
+          "exEn": "The ticket costs twelve euros.",
+          "blank": "costa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.4",
+          "fr": "Il treno parte alle sedici.",
+          "en": "The train leaves at four p.m.",
+          "note": "Parte gives the departure, rather than the arrival.",
+          "ex": "Il treno parte alle sedici.",
+          "exEn": "The train leaves at four p.m.",
+          "blank": "parte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.5",
+          "fr": "L’incontro è in piazza.",
+          "en": "The meeting is in the square.",
+          "note": "In piazza passes on the location.",
+          "ex": "L’incontro è in piazza.",
+          "exEn": "The meeting is in the square.",
+          "blank": "in piazza",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.6",
+          "fr": "Il negozio apre alle dieci.",
+          "en": "The shop opens at ten.",
+          "note": "Apre gives the beginning of business hours.",
+          "ex": "Il negozio apre alle dieci.",
+          "exEn": "The shop opens at ten.",
+          "blank": "apre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.7",
+          "fr": "Mi ha detto il suo nome.",
+          "en": "She told me her name.",
+          "note": "Suo refers to the person who supplied the information.",
+          "ex": "Mi ha detto il suo nome.",
+          "exEn": "She told me her name.",
+          "blank": "il suo nome",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.8",
+          "fr": "Adesso tocca a te.",
+          "en": "It's your turn now.",
+          "note": "Tocca a te invites the listener to speak.",
+          "ex": "Adesso tocca a te.",
+          "exEn": "It's your turn now.",
+          "blank": "tocca a te",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.9",
+          "fr": "Puoi ripetere l’orario?",
+          "en": "Could you repeat the time?",
+          "note": "Ask for a detail again rather than guessing it.",
+          "ex": "Puoi ripetere l’orario?",
+          "exEn": "Could you repeat the time?",
+          "blank": "Puoi ripetere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relaying-simple-information.10",
+          "fr": "Ho letto che l’ingresso è gratis.",
+          "en": "I read that admission is free.",
+          "note": "Ingresso here means admission.",
+          "ex": "Ho letto che l’ingresso è gratis.",
+          "exEn": "I read that admission is free.",
+          "blank": "l’ingresso",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relaying-simple-information.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Apre alle due del pomeriggio.",
+          "ex": "Il negozio apre alle due del pomeriggio.",
+          "exEn": "The shop opens at two p.m.",
+          "options": [
+            "Chiude alle due del pomeriggio.",
+            "Apre alle quattro.",
+            "Resta chiuso oggi."
+          ],
+          "mode": "recognition",
+          "ask": "A sign says “Apre alle 14.” What do you tell a friend?"
+        },
+        {
+          "id": "relaying-simple-information.p2",
+          "fr": "Lia dice che è alla stazione.",
+          "en": "Lia è alla stazione.",
+          "ex": "Lia dice che è alla stazione.",
+          "exEn": "Lia says she's at the station.",
+          "options": [
+            "Lia arriva domani.",
+            "Lia è al cinema.",
+            "Lia ha perso il treno."
+          ],
+          "mode": "recognition",
+          "ask": "Lia texts “Sono alla stazione.” What can you report?"
+        },
+        {
+          "id": "relaying-simple-information.p3",
+          "fr": "Scegli la risposta.",
+          "en": "otto euro",
+          "ex": "In tutto sono otto euro.",
+          "exEn": "It's eight euros in all.",
+          "options": [
+            "quattro euro",
+            "sedici euro",
+            "due euro"
+          ],
+          "mode": "recognition",
+          "ask": "A sign says “Due biglietti: 8 euro in tutto.” How much is the total?"
+        }
+      ]
+    },
+    {
+      "id": "greetings-politeness",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "Choose a greeting with the time, the relationship and the occasion in mind. Ciao works with friends when meeting or leaving. Buongiorno and buonasera are useful when greeting a stranger. Arrivederci works when you leave.",
+        "examples": [
+          {
+            "fr": "Buongiorno, signora Bassi.",
+            "en": "Good morning, Ms. Bassi.",
+            "note": "A polite greeting when meeting someone during the day."
+          },
+          {
+            "fr": "Buonasera, ha un tavolo libero?",
+            "en": "Good evening, do you have a free table?",
+            "note": "This is a suitable greeting on arriving in the evening."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Buonanotte, vado a dormire.",
+            "en": "Good night, I'm going to bed.",
+            "note": "Use it before sleep."
+          }
+        ],
+        "commonMistake": "Buonanotte is normally a wish before going to bed or a late farewell. When you arrive in the evening, say buonasera."
+      },
+      "items": [
+        {
+          "id": "greetings-politeness.1",
+          "fr": "buongiorno",
+          "en": "good morning or good day",
+          "note": "A polite greeting when meeting someone during the day.",
+          "ex": "Buongiorno, signora Bassi.",
+          "exEn": "Good morning, Ms. Bassi.",
+          "blank": "Buongiorno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.2",
+          "fr": "buonasera",
+          "en": "good evening",
+          "note": "This is a suitable greeting on arriving in the evening.",
+          "ex": "Buonasera, ha un tavolo libero?",
+          "exEn": "Good evening, do you have a free table?",
+          "blank": "Buonasera",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.3",
+          "fr": "buonanotte",
+          "en": "good night",
+          "note": "Use it before sleep.",
+          "ex": "Buonanotte, vado a dormire.",
+          "exEn": "Good night, I'm going to bed.",
+          "blank": "Buonanotte",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.4",
+          "fr": "arrivederci",
+          "en": "goodbye",
+          "note": "A common polite farewell.",
+          "ex": "Arrivederci, è stato un piacere.",
+          "exEn": "Goodbye, it was a pleasure.",
+          "blank": "Arrivederci",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.5",
+          "fr": "a presto",
+          "en": "see you soon",
+          "note": "Use this when parting.",
+          "ex": "A presto, Elena!",
+          "exEn": "See you soon, Elena!",
+          "blank": "A presto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.6",
+          "fr": "mi scusi",
+          "en": "excuse me (polite apology)",
+          "note": "Scusi and le are consistent formal address.",
+          "ex": "Mi scusi, le ho pestato un piede.",
+          "exEn": "Excuse me, I stepped on your foot.",
+          "blank": "Mi scusi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.7",
+          "fr": "scusami",
+          "en": "sorry (to someone familiar)",
+          "note": "The ending suits someone addressed as tu.",
+          "ex": "Scusami, ho fatto tardi.",
+          "exEn": "Sorry, I'm late.",
+          "blank": "Scusami",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.8",
+          "fr": "molte grazie",
+          "en": "many thanks",
+          "note": "A fuller expression of gratitude.",
+          "ex": "Molte grazie per il consiglio.",
+          "exEn": "Many thanks for the advice.",
+          "blank": "Molte grazie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.9",
+          "fr": "buon viaggio",
+          "en": "have a good trip",
+          "note": "Use it as someone leaves on a journey.",
+          "ex": "Buon viaggio, ci sentiamo domani.",
+          "exEn": "Have a good trip, we'll talk tomorrow.",
+          "blank": "Buon viaggio",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "greetings-politeness.10",
+          "fr": "benvenuta",
+          "en": "welcome (to one woman)",
+          "note": "Benvenuto addresses one man; benvenuta addresses one woman.",
+          "ex": "Benvenuta, Anna!",
+          "exEn": "Welcome, Anna!",
+          "blank": "Benvenuta",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "greetings-politeness.p1",
+          "fr": "Scegli la risposta.",
+          "en": "Buonasera.",
+          "ex": "Buonasera, abbiamo prenotato.",
+          "exEn": "Good evening, we have a reservation.",
+          "options": [
+            "Buonanotte.",
+            "Arrivederci.",
+            "A domani."
+          ],
+          "mode": "recognition",
+          "ask": "You arrive at a restaurant in the evening and greet the staff. What fits?"
+        },
+        {
+          "id": "greetings-politeness.p2",
+          "fr": "Scegli la risposta.",
+          "en": "Buonanotte.",
+          "ex": "Buonanotte e sogni d’oro.",
+          "exEn": "Good night and sweet dreams.",
+          "options": [
+            "Buon viaggio.",
+            "Buon appetito.",
+            "Buongiorno."
+          ],
+          "mode": "recognition",
+          "ask": "Your little brother is going to sleep. Which wish fits?"
+        },
+        {
+          "id": "greetings-politeness.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Arrivederci.",
+          "ex": "Arrivederci, grazie per l’aiuto.",
+          "exEn": "Goodbye, thanks for your help.",
+          "options": [
+            "Piacere di conoscerla.",
+            "Buon appetito.",
+            "Benvenuto."
+          ],
+          "mode": "recognition",
+          "ask": "Which farewell suits a shopkeeper you don't know?"
+        }
+      ]
+    },
+    {
+      "id": "tu-vs-lei",
+      "level": "A1",
+      "category": "register",
+      "teaching": {
+        "rule": "Use tu with a friend or someone you address informally. In a formal conversation with one person, use Lei and a third-person singular verb. The same Lei can address a man or a woman. The role and the relationship help you choose.",
+        "examples": [
+          {
+            "fr": "Come sta, signora?",
+            "en": "How are you, ma'am?",
+            "note": "Sta is third-person singular in direct formal address."
+          },
+          {
+            "fr": "Come stai, Luca?",
+            "en": "How are you, Luca (a friend)?",
+            "note": "Stai is the tu form."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vuole un bicchiere d’acqua, signore?",
+            "en": "Would you like a glass of water, sir?",
+            "note": "Vuole is formal singular here."
+          }
+        ],
+        "commonMistake": "With formal address, do not mix a tu verb with Lei. Compare Come stai? with Come sta?"
+      },
+      "items": [
+        {
+          "id": "tu-vs-lei.1",
+          "fr": "Come sta, signora?",
+          "en": "How are you, ma'am?",
+          "note": "Sta is third-person singular in direct formal address.",
+          "ex": "Come sta, signora?",
+          "exEn": "How are you, ma'am?",
+          "blank": "Come sta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.2",
+          "fr": "Come stai, Luca?",
+          "en": "How are you, Luca (a friend)?",
+          "note": "Stai is the tu form.",
+          "ex": "Come stai, Luca?",
+          "exEn": "How are you, Luca (a friend)?",
+          "blank": "Come stai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.3",
+          "fr": "Vuole un bicchiere d’acqua, signore?",
+          "en": "Would you like a glass of water, sir?",
+          "note": "Vuole is formal singular here.",
+          "ex": "Vuole un bicchiere d’acqua, signore?",
+          "exEn": "Would you like a glass of water, sir?",
+          "blank": "Vuole",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.4",
+          "fr": "Vuoi sederti qui, Paolo?",
+          "en": "Do you want to sit here, Paolo?",
+          "note": "Vuoi is informal singular.",
+          "ex": "Vuoi sederti qui, Paolo?",
+          "exEn": "Do you want to sit here, Paolo?",
+          "blank": "Vuoi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.5",
+          "fr": "Signora, ha una prenotazione?",
+          "en": "Ma'am, do you have a reservation?",
+          "note": "Ha is the formal second-person meaning with third-person grammar.",
+          "ex": "Signora, ha una prenotazione?",
+          "exEn": "Ma'am, do you have a reservation?",
+          "blank": "ha",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.6",
+          "fr": "Lia, hai il mio numero?",
+          "en": "Lia, do you have my number?",
+          "note": "Use hai with someone you address as tu.",
+          "ex": "Lia, hai il mio numero?",
+          "exEn": "Lia, do you have my number?",
+          "blank": "hai",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.7",
+          "fr": "Si chiama Rossi, signore?",
+          "en": "Is your surname Rossi, sir?",
+          "note": "Si matches formal address.",
+          "ex": "Si chiama Rossi, signore?",
+          "exEn": "Is your surname Rossi, sir?",
+          "blank": "Si chiama",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.8",
+          "fr": "Come ti chiami, piccolo?",
+          "en": "What's your name, little one?",
+          "note": "Ti belongs in the informal question.",
+          "ex": "Come ti chiami, piccolo?",
+          "exEn": "What's your name, little one?",
+          "blank": "ti chiami",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.9",
+          "fr": "Posso darle una mano, signora?",
+          "en": "May I give you a hand, ma'am?",
+          "note": "Le is the formal indirect object here.",
+          "ex": "Posso darle una mano, signora?",
+          "exEn": "May I give you a hand, ma'am?",
+          "blank": "Posso darle",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "tu-vs-lei.10",
+          "fr": "Ti posso aiutare, Marco?",
+          "en": "Can I help you, Marco?",
+          "note": "Ti is used for the familiar listener.",
+          "ex": "Ti posso aiutare, Marco?",
+          "exEn": "Can I help you, Marco?",
+          "blank": "posso aiutare",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "tu-vs-lei.p1",
+          "fr": "At reception you address one guest as Lei. Complete “___ una prenotazione, signora?”",
+          "en": "Ha",
+          "ex": "Ha una prenotazione, signora?",
+          "exEn": "Do you have a reservation, ma'am?",
+          "options": [
+            "Hai",
+            "Avete",
+            "Ho"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "tu-vs-lei.p2",
+          "fr": "With a close friend you say “Come ___?”",
+          "en": "stai",
+          "ex": "Come stai, Anna?",
+          "exEn": "How are you, Anna?",
+          "options": [
+            "sta",
+            "stanno",
+            "state"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "tu-vs-lei.p3",
+          "fr": "Scegli la risposta.",
+          "en": "Come si chiama, signore?",
+          "ex": "Come si chiama, signore?",
+          "exEn": "What is your name, sir?",
+          "options": [
+            "Come ti chiami, Leo?",
+            "Come vi chiamate, ragazzi?",
+            "Come si chiamano i due bambini?"
+          ],
+          "mode": "recognition",
+          "ask": "Which phrase uses formal singular address for a man?"
         }
       ]
     }

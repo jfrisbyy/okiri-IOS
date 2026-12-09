@@ -10416,15 +10416,15 @@
         {
           "id": "perfecto-vs-indefinido-variety.p2",
           "fr": "Hoy he llamado a Luis.",
-          "en": "today",
+          "en": "Hoy llamé a Luis.",
           "ex": "Hoy he llamado a Luis.",
           "exEn": "I called Luis today.",
           "options": [
-            "yesterday",
-            "last week",
-            "tomorrow"
+            "Hoy llamaré a Luis.",
+            "Luis me llama hoy.",
+            "Hoy llamarás a Luis."
           ],
-          "ask": "When was the call?"
+          "ask": "Which taught simple form reports the same completed event?"
         },
         {
           "id": "perfecto-vs-indefinido-variety.p3",
@@ -10766,9 +10766,9 @@
           "ex": "Estudiaba cuando llegaste.",
           "exEn": "I was studying when you arrived.",
           "options": [
+            "estudié",
             "estudiaré",
-            "estudio",
-            "estudiaron"
+            "estudian"
           ]
         },
         {
@@ -10778,9 +10778,9 @@
           "ex": "De pronto llegó el doctor.",
           "exEn": "Suddenly the doctor arrived.",
           "options": [
-            "llegaba siempre",
-            "llega mañana",
-            "llegarán"
+            "llegaba",
+            "llegará",
+            "llegaban"
           ]
         },
         {
@@ -10790,8 +10790,8 @@
           "ex": "De niña, Ana iba allí todos los veranos.",
           "exEn": "As a child, Ana went there every summer.",
           "options": [
-            "iré",
-            "voy",
+            "fue",
+            "irá",
             "van"
           ]
         }
@@ -15178,6 +15178,1802 @@
           "ex": "Voy a pie al hotel.",
           "exEn": "I walk to the hotel.",
           "blank": "a pie",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "health-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+        "examples": [
+          {
+            "fr": "Tengo fiebre desde ayer.",
+            "en": "I've had a fever since yesterday.",
+            "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood."
+          },
+          {
+            "fr": "Me duele la garganta.",
+            "en": "My throat hurts.",
+            "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Me duelen las piernas.",
+            "en": "My legs hurt.",
+            "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood."
+          }
+        ],
+        "commonMistake": "Doler behaves like gustar. A María le duele la garganta has singular duele because garganta is singular."
+      },
+      "probes": [
+        {
+          "id": "health-vocab.p1",
+          "fr": "Me ___ los brazos. (hurt)",
+          "en": "duelen",
+          "ex": "Me duelen los brazos hoy.",
+          "exEn": "My arms hurt today.",
+          "options": [
+            "duele",
+            "doler",
+            "doliendo"
+          ]
+        },
+        {
+          "id": "health-vocab.p2",
+          "fr": "Para ver al médico pido una ___. (appointment)",
+          "en": "cita",
+          "ex": "Pido una cita para el lunes.",
+          "exEn": "I ask for an appointment for Monday.",
+          "options": [
+            "taza",
+            "maleta",
+            "cuenta"
+          ]
+        },
+        {
+          "id": "health-vocab.p3",
+          "fr": "Tengo tos.",
+          "en": "a cough",
+          "ex": "Tengo tos desde anoche.",
+          "exEn": "I've had a cough since last night.",
+          "options": [
+            "a fever",
+            "a sore leg",
+            "back pain"
+          ],
+          "ask": "Which symptom is this?"
+        }
+      ],
+      "items": [
+        {
+          "id": "health-vocab.1",
+          "fr": "Tengo fiebre desde ayer.",
+          "en": "I've had a fever since yesterday.",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "Tengo fiebre desde ayer.",
+          "exEn": "I've had a fever since yesterday.",
+          "blank": "fiebre",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.2",
+          "fr": "Me duele la garganta.",
+          "en": "My throat hurts.",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "Me duele la garganta.",
+          "exEn": "My throat hurts.",
+          "blank": "garganta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.3",
+          "fr": "Me duelen las piernas.",
+          "en": "My legs hurt.",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "Me duelen las piernas.",
+          "exEn": "My legs hurt.",
+          "blank": "duelen",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.4",
+          "fr": "Necesito una cita médica.",
+          "en": "I need a medical appointment.",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "Necesito una cita médica.",
+          "exEn": "I need a medical appointment.",
+          "blank": "cita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.5",
+          "fr": "¿Dónde está la farmacia más cercana?",
+          "en": "Where's the nearest pharmacy?",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "¿Dónde está la farmacia más cercana?",
+          "exEn": "Where's the nearest pharmacy?",
+          "blank": "farmacia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.6",
+          "fr": "Tengo tos por la noche.",
+          "en": "I have a cough at night.",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "Tengo tos por la noche.",
+          "exEn": "I have a cough at night.",
+          "blank": "tos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.7",
+          "fr": "Me siento mejor hoy.",
+          "en": "I feel better today.",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "Me siento mejor hoy.",
+          "exEn": "I feel better today.",
+          "blank": "mejor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.8",
+          "fr": "¿Con qué frecuencia debo tomarlo?",
+          "en": "How often should I take it?",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "¿Con qué frecuencia debo tomarlo?",
+          "exEn": "How often should I take it?",
+          "blank": "frecuencia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.9",
+          "fr": "No entiendo la receta.",
+          "en": "I don't understand the prescription.",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "No entiendo la receta.",
+          "exEn": "I don't understand the prescription.",
+          "blank": "receta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "health-vocab.10",
+          "fr": "Tengo dolor de espalda.",
+          "en": "I have back pain.",
+          "note": "Describe a symptom with a short phrase. A person can say tengo fiebre or me duele el brazo. With doler, the painful part is the subject, so use duelen for several parts. In a pharmacy, ask clearly about an instruction you have not understood.",
+          "ex": "Tengo dolor de espalda.",
+          "exEn": "I have back pain.",
+          "blank": "dolor",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "daily-routine-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+        "examples": [
+          {
+            "fr": "Primero me despierto.",
+            "en": "First I wake up.",
+            "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up."
+          },
+          {
+            "fr": "Luego me ducho.",
+            "en": "Then I take a shower.",
+            "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Después preparo el desayuno.",
+            "en": "Afterward I make breakfast.",
+            "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up."
+          }
+        ],
+        "commonMistake": "Me acuesto is going to bed. Me duermo is falling asleep. The two actions can happen at different times."
+      },
+      "probes": [
+        {
+          "id": "daily-routine-vocab.p1",
+          "fr": "Mi rutina de noche",
+          "en": "acostarse",
+          "ex": "Me acuesto temprano.",
+          "exEn": "I go to bed early.",
+          "options": [
+            "levantarse",
+            "vestirse",
+            "despertarse"
+          ],
+          "ask": "Which action means going to bed?"
+        },
+        {
+          "id": "daily-routine-vocab.p2",
+          "fr": "Yo ___ cepillo los dientes. (my own teeth)",
+          "en": "me",
+          "ex": "Yo me cepillo los dientes después de comer.",
+          "exEn": "I brush my teeth after eating.",
+          "options": [
+            "te",
+            "se",
+            "les"
+          ]
+        },
+        {
+          "id": "daily-routine-vocab.p3",
+          "fr": "Primero desayuno y ___ salgo. (then)",
+          "en": "luego",
+          "ex": "Primero desayuno y luego salgo.",
+          "exEn": "First I have breakfast and then I leave.",
+          "options": [
+            "ayer",
+            "nunca",
+            "allí"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "daily-routine-vocab.1",
+          "fr": "Primero me despierto.",
+          "en": "First I wake up.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Primero me despierto.",
+          "exEn": "First I wake up.",
+          "blank": "me despierto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.2",
+          "fr": "Luego me ducho.",
+          "en": "Then I take a shower.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Luego me ducho.",
+          "exEn": "Then I take a shower.",
+          "blank": "me ducho",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.3",
+          "fr": "Después preparo el desayuno.",
+          "en": "Afterward I make breakfast.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Después preparo el desayuno.",
+          "exEn": "Afterward I make breakfast.",
+          "blank": "desayuno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.4",
+          "fr": "Me cepillo los dientes.",
+          "en": "I brush my teeth.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Me cepillo los dientes.",
+          "exEn": "I brush my teeth.",
+          "blank": "Me cepillo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.5",
+          "fr": "Salgo de casa a las siete.",
+          "en": "I leave home at seven.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Salgo de casa a las siete.",
+          "exEn": "I leave home at seven.",
+          "blank": "Salgo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.6",
+          "fr": "Almuerzo con mis compañeros.",
+          "en": "I eat lunch with my coworkers.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Almuerzo con mis compañeros.",
+          "exEn": "I eat lunch with my coworkers.",
+          "blank": "Almuerzo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.7",
+          "fr": "Vuelvo a casa por la tarde.",
+          "en": "I return home in the afternoon.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Vuelvo a casa por la tarde.",
+          "exEn": "I return home in the afternoon.",
+          "blank": "Vuelvo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.8",
+          "fr": "De noche me pongo el pijama.",
+          "en": "At night I put on my pajamas.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "De noche me pongo el pijama.",
+          "exEn": "At night I put on my pajamas.",
+          "blank": "me pongo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.9",
+          "fr": "Me acuesto a las diez.",
+          "en": "I go to bed at ten.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Me acuesto a las diez.",
+          "exEn": "I go to bed at ten.",
+          "blank": "Me acuesto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "daily-routine-vocab.10",
+          "fr": "Me duermo un poco después.",
+          "en": "I fall asleep a little later.",
+          "note": "Tell a routine in order with primero, luego and al final. Keep the reflexive pronoun with routine verbs that require it. Compare me despierto, I wake up, with despierto a mi hija, I wake my daughter up.",
+          "ex": "Me duermo un poco después.",
+          "exEn": "I fall asleep a little later.",
+          "blank": "Me duermo",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "leisure-sports-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+        "examples": [
+          {
+            "fr": "Toco la guitarra en casa.",
+            "en": "I play guitar at home.",
+            "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America."
+          },
+          {
+            "fr": "Jugamos al fútbol los viernes.",
+            "en": "We play soccer on Fridays.",
+            "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Me gusta bailar salsa.",
+            "en": "I like salsa dancing.",
+            "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America."
+          }
+        ],
+        "commonMistake": "Tocar la guitarra means play the guitar. Jugar con una guitarra would describe playing with the instrument as an object."
+      },
+      "probes": [
+        {
+          "id": "leisure-sports-vocab.p1",
+          "fr": "Mi hermana ___ el piano. (plays music)",
+          "en": "toca",
+          "ex": "Mi hermana toca el piano muy bien.",
+          "exEn": "My sister plays the piano very well.",
+          "options": [
+            "juega",
+            "nada",
+            "corre"
+          ]
+        },
+        {
+          "id": "leisure-sports-vocab.p2",
+          "fr": "En la piscina, nos gusta ___. (swim)",
+          "en": "nadar",
+          "ex": "Nos gusta nadar en la piscina.",
+          "exEn": "We like swimming in the pool.",
+          "options": [
+            "cantar",
+            "dibujar",
+            "leer"
+          ]
+        },
+        {
+          "id": "leisure-sports-vocab.p3",
+          "fr": "Vi el partido con Ana.",
+          "en": "partido",
+          "ex": "El partido terminó a las seis.",
+          "exEn": "The match ended at six.",
+          "options": [
+            "instrumento",
+            "dibujo",
+            "baile"
+          ],
+          "ask": "Which word is a sports match?"
+        }
+      ],
+      "items": [
+        {
+          "id": "leisure-sports-vocab.1",
+          "fr": "Toco la guitarra en casa.",
+          "en": "I play guitar at home.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Toco la guitarra en casa.",
+          "exEn": "I play guitar at home.",
+          "blank": "Toco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.2",
+          "fr": "Jugamos al fútbol los viernes.",
+          "en": "We play soccer on Fridays.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Jugamos al fútbol los viernes.",
+          "exEn": "We play soccer on Fridays.",
+          "blank": "Jugamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.3",
+          "fr": "Me gusta bailar salsa.",
+          "en": "I like salsa dancing.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Me gusta bailar salsa.",
+          "exEn": "I like salsa dancing.",
+          "blank": "bailar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.4",
+          "fr": "Ella nada en la piscina.",
+          "en": "She swims in the pool.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Ella nada en la piscina.",
+          "exEn": "She swims in the pool.",
+          "blank": "nada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.5",
+          "fr": "Él toca el piano.",
+          "en": "He plays the piano.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Él toca el piano.",
+          "exEn": "He plays the piano.",
+          "blank": "toca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.6",
+          "fr": "A veces juego al tenis.",
+          "en": "I sometimes play tennis.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "A veces juego al tenis.",
+          "exEn": "I sometimes play tennis.",
+          "blank": "juego",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.7",
+          "fr": "Vemos partidos en casa.",
+          "en": "We watch matches at home.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Vemos partidos en casa.",
+          "exEn": "We watch matches at home.",
+          "blank": "partidos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.8",
+          "fr": "Los sábados dibujo.",
+          "en": "I draw on Saturdays.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Los sábados dibujo.",
+          "exEn": "I draw on Saturdays.",
+          "blank": "dibujo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.9",
+          "fr": "Escuchamos música por la tarde.",
+          "en": "We listen to music in the afternoon.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Escuchamos música por la tarde.",
+          "exEn": "We listen to music in the afternoon.",
+          "blank": "música",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "leisure-sports-vocab.10",
+          "fr": "Leo por placer.",
+          "en": "I read for pleasure.",
+          "note": "Talk about an activity using a verb that fits it. Use tocar with a musical instrument and jugar for playing a game or sport. Jugar al fútbol is common; jugar fútbol is also used in parts of Latin America.",
+          "ex": "Leo por placer.",
+          "exEn": "I read for pleasure.",
+          "blank": "Leo",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "describing-people",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+        "examples": [
+          {
+            "fr": "Mi amiga es amable.",
+            "en": "My friend is kind.",
+            "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe."
+          },
+          {
+            "fr": "Mi tío tiene los ojos verdes.",
+            "en": "My uncle has green eyes.",
+            "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ana lleva una chaqueta gris.",
+            "en": "Ana is wearing a gray jacket.",
+            "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe."
+          }
+        ],
+        "commonMistake": "Lleva una chaqueta describes clothing. Tiene una chaqueta says the person has a jacket and does not necessarily mean they are wearing it."
+      },
+      "probes": [
+        {
+          "id": "describing-people.p1",
+          "fr": "Mi padre ___ los ojos azules. (has)",
+          "en": "tiene",
+          "ex": "Mi padre tiene los ojos azules.",
+          "exEn": "My father has blue eyes.",
+          "options": [
+            "es",
+            "son",
+            "tienen"
+          ]
+        },
+        {
+          "id": "describing-people.p2",
+          "fr": "Hoy Luis ___ una camisa verde. (is wearing)",
+          "en": "lleva",
+          "ex": "Luis lleva una camisa verde hoy.",
+          "exEn": "Luis is wearing a green shirt today.",
+          "options": [
+            "llevan",
+            "soy",
+            "somos"
+          ]
+        },
+        {
+          "id": "describing-people.p3",
+          "fr": "Mis hermanas son ___. (calm)",
+          "en": "tranquilas",
+          "ex": "Mis hermanas son tranquilas.",
+          "exEn": "My sisters are calm.",
+          "options": [
+            "tranquilo",
+            "tranquila",
+            "tranquilos"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "describing-people.1",
+          "fr": "Mi amiga es amable.",
+          "en": "My friend is kind.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Mi amiga es amable.",
+          "exEn": "My friend is kind.",
+          "blank": "es",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.2",
+          "fr": "Mi tío tiene los ojos verdes.",
+          "en": "My uncle has green eyes.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Mi tío tiene los ojos verdes.",
+          "exEn": "My uncle has green eyes.",
+          "blank": "tiene",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.3",
+          "fr": "Ana lleva una chaqueta gris.",
+          "en": "Ana is wearing a gray jacket.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Ana lleva una chaqueta gris.",
+          "exEn": "Ana is wearing a gray jacket.",
+          "blank": "lleva",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.4",
+          "fr": "Elena es alta.",
+          "en": "Elena is tall.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Elena es alta.",
+          "exEn": "Elena is tall.",
+          "blank": "alta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.5",
+          "fr": "Juan tiene el pelo corto.",
+          "en": "Juan has short hair.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Juan tiene el pelo corto.",
+          "exEn": "Juan has short hair.",
+          "blank": "pelo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.6",
+          "fr": "Mi hermana lleva gafas.",
+          "en": "My sister wears glasses.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Mi hermana lleva gafas.",
+          "exEn": "My sister wears glasses.",
+          "blank": "gafas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.7",
+          "fr": "Son personas tranquilas.",
+          "en": "They are calm people.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Son personas tranquilas.",
+          "exEn": "They are calm people.",
+          "blank": "tranquilas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.8",
+          "fr": "El niño tiene el pelo negro.",
+          "en": "The boy has black hair.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "El niño tiene el pelo negro.",
+          "exEn": "The boy has black hair.",
+          "blank": "negro",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.9",
+          "fr": "Hoy llevo una camisa blanca.",
+          "en": "Today I'm wearing a white shirt.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Hoy llevo una camisa blanca.",
+          "exEn": "Today I'm wearing a white shirt.",
+          "blank": "llevo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "describing-people.10",
+          "fr": "Es una persona alegre.",
+          "en": "She's a cheerful person.",
+          "note": "Use ser for a characteristic, tener for a feature such as eye color, and llevar for clothing or something a person is wearing. Keep adjectives consistent with the person or the feature they describe.",
+          "ex": "Es una persona alegre.",
+          "exEn": "She's a cheerful person.",
+          "blank": "alegre",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "feelings-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+        "examples": [
+          {
+            "fr": "Estoy contenta hoy.",
+            "en": "I'm happy today. (female speaker)",
+            "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring."
+          },
+          {
+            "fr": "Mi amigo está triste.",
+            "en": "My friend is sad.",
+            "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tengo miedo de caer.",
+            "en": "I'm afraid of falling.",
+            "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring."
+          }
+        ],
+        "commonMistake": "Some feelings are nouns used with tener, such as miedo. Do not assume every English I am expression uses estoy."
+      },
+      "probes": [
+        {
+          "id": "feelings-vocab.p1",
+          "fr": "Ana y Marta están ___. (nervous)",
+          "en": "nerviosas",
+          "ex": "Ana y Marta están nerviosas hoy.",
+          "exEn": "Ana and Marta are nervous today.",
+          "options": [
+            "nervioso",
+            "nerviosa",
+            "nerviosos"
+          ]
+        },
+        {
+          "id": "feelings-vocab.p2",
+          "fr": "Estoy aburrido.",
+          "en": "bored",
+          "ex": "Estoy aburrido en casa.",
+          "exEn": "I'm bored at home.",
+          "options": [
+            "boring as a person",
+            "proud",
+            "surprised"
+          ],
+          "ask": "How does the speaker feel?"
+        },
+        {
+          "id": "feelings-vocab.p3",
+          "fr": "Ella tiene ___. (fear)",
+          "en": "miedo",
+          "ex": "Ella tiene miedo de salir sola.",
+          "exEn": "She's afraid to go out alone.",
+          "options": [
+            "triste",
+            "tranquila",
+            "bien"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "feelings-vocab.1",
+          "fr": "Estoy contenta hoy.",
+          "en": "I'm happy today. (female speaker)",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Estoy contenta hoy.",
+          "exEn": "I'm happy today. (female speaker)",
+          "blank": "contenta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.2",
+          "fr": "Mi amigo está triste.",
+          "en": "My friend is sad.",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Mi amigo está triste.",
+          "exEn": "My friend is sad.",
+          "blank": "triste",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.3",
+          "fr": "Tengo miedo de caer.",
+          "en": "I'm afraid of falling.",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Tengo miedo de caer.",
+          "exEn": "I'm afraid of falling.",
+          "blank": "miedo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.4",
+          "fr": "Mis primas están nerviosas.",
+          "en": "My cousins are nervous. (female cousins)",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Mis primas están nerviosas.",
+          "exEn": "My cousins are nervous. (female cousins)",
+          "blank": "nerviosas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.5",
+          "fr": "Ella se siente tranquila.",
+          "en": "She feels calm.",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Ella se siente tranquila.",
+          "exEn": "She feels calm.",
+          "blank": "tranquila",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.6",
+          "fr": "Están sorprendidos por la noticia.",
+          "en": "They're surprised by the news.",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Están sorprendidos por la noticia.",
+          "exEn": "They're surprised by the news.",
+          "blank": "sorprendidos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.7",
+          "fr": "Estoy preocupado por ti.",
+          "en": "I'm worried about you. (male speaker)",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Estoy preocupado por ti.",
+          "exEn": "I'm worried about you. (male speaker)",
+          "blank": "preocupado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.8",
+          "fr": "El niño se siente solo.",
+          "en": "The boy feels lonely.",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "El niño se siente solo.",
+          "exEn": "The boy feels lonely.",
+          "blank": "solo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.9",
+          "fr": "Me siento bien esta mañana.",
+          "en": "I feel well this morning.",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Me siento bien esta mañana.",
+          "exEn": "I feel well this morning.",
+          "blank": "bien",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "feelings-vocab.10",
+          "fr": "Estamos orgullosas de ella.",
+          "en": "We're proud of her. (female speakers)",
+          "note": "Describe how someone feels now with estar and an adjective, or with sentirse. The adjective agrees with the person. Estoy aburrido means I feel bored; soy aburrido describes me as boring.",
+          "ex": "Estamos orgullosas de ella.",
+          "exEn": "We're proud of her. (female speakers)",
+          "blank": "orgullosas",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "nature-and-animals-vocab",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+        "examples": [
+          {
+            "fr": "El río pasa por el pueblo.",
+            "en": "The river runs through the town.",
+            "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene."
+          },
+          {
+            "fr": "Hay peces en el lago.",
+            "en": "There are fish in the lake.",
+            "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Viven en el campo.",
+            "en": "They live in the countryside.",
+            "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene."
+          }
+        ],
+        "commonMistake": "Do not translate campo as a single specific kind of farm in every context. En el campo often means in the countryside."
+      },
+      "probes": [
+        {
+          "id": "nature-and-animals-vocab.p1",
+          "fr": "Agua que pasa por el pueblo",
+          "en": "río",
+          "ex": "El río pasa cerca de aquí.",
+          "exEn": "The river passes near here.",
+          "options": [
+            "valle",
+            "bosque",
+            "campo"
+          ],
+          "ask": "Which word names flowing water?"
+        },
+        {
+          "id": "nature-and-animals-vocab.p2",
+          "fr": "un caballo",
+          "en": "a horse",
+          "ex": "El caballo corre.",
+          "exEn": "The horse runs.",
+          "options": [
+            "a fish",
+            "a bird",
+            "a cow"
+          ],
+          "ask": "Which animal is it?"
+        },
+        {
+          "id": "nature-and-animals-vocab.p3",
+          "fr": "Un lugar con muchos árboles",
+          "en": "bosque",
+          "ex": "Caminamos en el bosque.",
+          "exEn": "We walk in the forest.",
+          "options": [
+            "playa",
+            "mar",
+            "río"
+          ],
+          "ask": "Which place has many trees?"
+        }
+      ],
+      "items": [
+        {
+          "id": "nature-and-animals-vocab.1",
+          "fr": "El río pasa por el pueblo.",
+          "en": "The river runs through the town.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "El río pasa por el pueblo.",
+          "exEn": "The river runs through the town.",
+          "blank": "río",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.2",
+          "fr": "Hay peces en el lago.",
+          "en": "There are fish in the lake.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "Hay peces en el lago.",
+          "exEn": "There are fish in the lake.",
+          "blank": "lago",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.3",
+          "fr": "Viven en el campo.",
+          "en": "They live in the countryside.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "Viven en el campo.",
+          "exEn": "They live in the countryside.",
+          "blank": "campo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.4",
+          "fr": "La montaña está lejos.",
+          "en": "The mountain is far away.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "La montaña está lejos.",
+          "exEn": "The mountain is far away.",
+          "blank": "montaña",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.5",
+          "fr": "Los pájaros están en el árbol.",
+          "en": "The birds are in the tree.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "Los pájaros están en el árbol.",
+          "exEn": "The birds are in the tree.",
+          "blank": "pájaros",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.6",
+          "fr": "Vimos un caballo blanco.",
+          "en": "We saw a white horse.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "Vimos un caballo blanco.",
+          "exEn": "We saw a white horse.",
+          "blank": "caballo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.7",
+          "fr": "Caminamos por el bosque.",
+          "en": "We walk through the forest.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "Caminamos por el bosque.",
+          "exEn": "We walk through the forest.",
+          "blank": "bosque",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.8",
+          "fr": "El mar está tranquilo.",
+          "en": "The sea is calm.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "El mar está tranquilo.",
+          "exEn": "The sea is calm.",
+          "blank": "mar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.9",
+          "fr": "La playa tiene arena blanca.",
+          "en": "The beach has white sand.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "La playa tiene arena blanca.",
+          "exEn": "The beach has white sand.",
+          "blank": "arena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "nature-and-animals-vocab.10",
+          "fr": "Vuelan sobre el valle.",
+          "en": "They fly over the valley.",
+          "note": "Describe the landscape and animals with place phrases. Un río is a flowing body of water, un lago is a lake and el mar is the sea. Naming where something is helps a listener picture the scene.",
+          "ex": "Vuelan sobre el valle.",
+          "exEn": "They fly over the valley.",
+          "blank": "valle",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "saber-vs-conocer",
+      "category": "vocabulary",
+      "level": "A2",
+      "teaching": {
+        "rule": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+        "examples": [
+          {
+            "fr": "Sé su número.",
+            "en": "I know her number.",
+            "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a."
+          },
+          {
+            "fr": "Conozco a su hermana.",
+            "en": "I know her sister.",
+            "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mi hija sabe nadar.",
+            "en": "My daughter knows how to swim.",
+            "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a."
+          }
+        ],
+        "commonMistake": "I know how to swim is sé nadar, without a preposition. Conozco la piscina means I know the swimming pool."
+      },
+      "probes": [
+        {
+          "id": "saber-vs-conocer.p1",
+          "fr": "Yo ___ tocar la guitarra. (know how)",
+          "en": "sé",
+          "ex": "Sé tocar la guitarra.",
+          "exEn": "I know how to play the guitar.",
+          "options": [
+            "conozco",
+            "conoce",
+            "saben"
+          ]
+        },
+        {
+          "id": "saber-vs-conocer.p2",
+          "fr": "Tú ___ a mi tía. (are acquainted with)",
+          "en": "conoces",
+          "ex": "Tú conoces a mi tía.",
+          "exEn": "You know my aunt.",
+          "options": [
+            "sabes",
+            "sabemos",
+            "sé"
+          ]
+        },
+        {
+          "id": "saber-vs-conocer.p3",
+          "fr": "¿___ cuál es la respuesta? (tú, know the fact)",
+          "en": "Sabes",
+          "ex": "¿Sabes cuál es la respuesta?",
+          "exEn": "Do you know what the answer is?",
+          "options": [
+            "Conoces",
+            "Conozco",
+            "Sé"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "saber-vs-conocer.1",
+          "fr": "Sé su número.",
+          "en": "I know her number.",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "Sé su número.",
+          "exEn": "I know her number.",
+          "blank": "Sé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.2",
+          "fr": "Conozco a su hermana.",
+          "en": "I know her sister.",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "Conozco a su hermana.",
+          "exEn": "I know her sister.",
+          "blank": "Conozco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.3",
+          "fr": "Mi hija sabe nadar.",
+          "en": "My daughter knows how to swim.",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "Mi hija sabe nadar.",
+          "exEn": "My daughter knows how to swim.",
+          "blank": "sabe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.4",
+          "fr": "No conozco ese pueblo.",
+          "en": "I'm not familiar with that town.",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "No conozco ese pueblo.",
+          "exEn": "I'm not familiar with that town.",
+          "blank": "conozco",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.5",
+          "fr": "¿Sabes dónde vive?",
+          "en": "Do you know where he lives?",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "¿Sabes dónde vive?",
+          "exEn": "Do you know where he lives?",
+          "blank": "Sabes",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.6",
+          "fr": "Conocemos esta canción.",
+          "en": "We know this song.",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "Conocemos esta canción.",
+          "exEn": "We know this song.",
+          "blank": "Conocemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.7",
+          "fr": "No sé la hora.",
+          "en": "I don't know the time.",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "No sé la hora.",
+          "exEn": "I don't know the time.",
+          "blank": "sé",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.8",
+          "fr": "Ella conoce bien la ciudad.",
+          "en": "She knows the city well.",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "Ella conoce bien la ciudad.",
+          "exEn": "She knows the city well.",
+          "blank": "conoce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.9",
+          "fr": "Sabemos que viene mañana.",
+          "en": "We know that she's coming tomorrow.",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "Sabemos que viene mañana.",
+          "exEn": "We know that she's coming tomorrow.",
+          "blank": "Sabemos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "saber-vs-conocer.10",
+          "fr": "¿Conoces a mi amigo?",
+          "en": "Do you know my friend?",
+          "note": "Use saber for knowing a fact, a piece of information or how to do something. Use conocer for being acquainted with a person or familiar with a place or work. To say you know someone, use conocer a.",
+          "ex": "¿Conoces a mi amigo?",
+          "exEn": "Do you know my friend?",
+          "blank": "Conoces",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "spirant-b-d-g",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
+        "examples": [
+          {
+            "fr": "Mi abuelo vive aquí.",
+            "en": "My grandfather lives here.",
+            "note": "B is between vowels in abuelo."
+          },
+          {
+            "fr": "La vida sigue.",
+            "en": "Life goes on.",
+            "note": "D is between vowels in vida."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tengo dos libros.",
+            "en": "I have two books.",
+            "note": "In tengo the g follows a nasal consonant."
+          }
+        ],
+        "commonMistake": "These text examples mark the environment for listening. Reading a written word does not demonstrate that you heard its consonant or pronounced it successfully."
+      },
+      "probes": [
+        {
+          "id": "spirant-b-d-g.p1",
+          "fr": "Mira las letras.",
+          "en": "vida",
+          "ex": "La vida cambia.",
+          "exEn": "Life changes.",
+          "options": [
+            "dónde",
+            "dos",
+            "desde"
+          ],
+          "ask": "Which written word has d between vowels?"
+        },
+        {
+          "id": "spirant-b-d-g.p2",
+          "fr": "tengo",
+          "en": "after a nasal consonant",
+          "ex": "Tengo una duda.",
+          "exEn": "I have a question.",
+          "options": [
+            "between two vowels",
+            "at the start of the word",
+            "after an s"
+          ],
+          "ask": "Where is the g in tengo?"
+        },
+        {
+          "id": "spirant-b-d-g.p3",
+          "fr": "la vida",
+          "en": "it stays the same",
+          "ex": "Así es la vida.",
+          "exEn": "That's life.",
+          "options": [
+            "d becomes t",
+            "all b letters become v",
+            "g disappears"
+          ],
+          "ask": "What happens to the spelling when the consonant sounds softer?"
+        }
+      ],
+      "items": [
+        {
+          "id": "spirant-b-d-g.1",
+          "fr": "Mi abuelo vive aquí.",
+          "en": "My grandfather lives here.",
+          "note": "B is between vowels in abuelo.",
+          "ex": "Mi abuelo vive aquí.",
+          "exEn": "My grandfather lives here.",
+          "blank": "abuelo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.2",
+          "fr": "La vida sigue.",
+          "en": "Life goes on.",
+          "note": "D is between vowels in vida.",
+          "ex": "La vida sigue.",
+          "exEn": "Life goes on.",
+          "blank": "vida",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.3",
+          "fr": "Tengo dos libros.",
+          "en": "I have two books.",
+          "note": "In tengo the g follows a nasal consonant.",
+          "ex": "Tengo dos libros.",
+          "exEn": "I have two books.",
+          "blank": "Tengo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.4",
+          "fr": "Probamos la sopa.",
+          "en": "We try the soup.",
+          "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
+          "ex": "Probamos la sopa.",
+          "exEn": "We try the soup.",
+          "blank": "Probamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.5",
+          "fr": "El dedo está limpio.",
+          "en": "The finger is clean.",
+          "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
+          "ex": "El dedo está limpio.",
+          "exEn": "The finger is clean.",
+          "blank": "dedo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.6",
+          "fr": "Pagamos la cuenta.",
+          "en": "We pay the bill.",
+          "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
+          "ex": "Pagamos la cuenta.",
+          "exEn": "We pay the bill.",
+          "blank": "Pagamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.7",
+          "fr": "La amiga de Luis viene.",
+          "en": "Luis's friend is coming.",
+          "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
+          "ex": "La amiga de Luis viene.",
+          "exEn": "Luis's friend is coming.",
+          "blank": "amiga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.8",
+          "fr": "Es un gato gris.",
+          "en": "It's a gray cat.",
+          "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
+          "ex": "Es un gato gris.",
+          "exEn": "It's a gray cat.",
+          "blank": "gato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.9",
+          "fr": "El agua está fresca.",
+          "en": "The water is cool.",
+          "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
+          "ex": "El agua está fresca.",
+          "exEn": "The water is cool.",
+          "blank": "agua",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "spirant-b-d-g.10",
+          "fr": "Me gusta mi abrigo.",
+          "en": "I like my coat.",
+          "note": "Spanish b, d and g often have a softer, less closed articulation between vowels than after a pause or a nasal. The spelling does not change when the articulation changes. Listen for the sound inside a phrase rather than judging the letter alone.",
+          "ex": "Me gusta mi abrigo.",
+          "exEn": "I like my coat.",
+          "blank": "abrigo",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "linking-and-synalepha",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
+        "examples": [
+          {
+            "fr": "Mis amigos ya llegaron.",
+            "en": "My friends have arrived.",
+            "note": "Final s meets initial a."
+          },
+          {
+            "fr": "Los otros están aquí.",
+            "en": "The others are here.",
+            "note": "Final s meets initial o."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Voy a entrar ahora.",
+            "en": "I'm going to go in now.",
+            "note": "The vowels across a and entrar can run together."
+          }
+        ],
+        "commonMistake": "The space in los otros is a writing boundary, not a required pause. Read these examples first, then compare them with an authorized recording when available."
+      },
+      "probes": [
+        {
+          "id": "linking-and-synalepha.p1",
+          "fr": "Elige la pareja.",
+          "en": "mis amigos",
+          "ex": "Mis amigos están aquí.",
+          "exEn": "My friends are here.",
+          "options": [
+            "mis libros",
+            "mi libro",
+            "mi casa"
+          ],
+          "ask": "Which boundary brings final s next to a vowel?"
+        },
+        {
+          "id": "linking-and-synalepha.p2",
+          "fr": "Elige la pareja.",
+          "en": "mi amiga",
+          "ex": "Mi amiga vuelve.",
+          "exEn": "My friend is coming back.",
+          "options": [
+            "mis amigos",
+            "dos manos",
+            "un tren"
+          ],
+          "ask": "Which boundary puts two vowels next to each other?"
+        },
+        {
+          "id": "linking-and-synalepha.p3",
+          "fr": "los otros",
+          "en": "with a space",
+          "ex": "Veo a los otros.",
+          "exEn": "I see the others.",
+          "options": [
+            "as losotros",
+            "with a hyphen",
+            "with an extra written vowel"
+          ],
+          "ask": "How are these words written even when they run together?"
+        }
+      ],
+      "items": [
+        {
+          "id": "linking-and-synalepha.1",
+          "fr": "Mis amigos ya llegaron.",
+          "en": "My friends have arrived.",
+          "note": "Final s meets initial a.",
+          "ex": "Mis amigos ya llegaron.",
+          "exEn": "My friends have arrived.",
+          "blank": "Mis amigos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.2",
+          "fr": "Los otros están aquí.",
+          "en": "The others are here.",
+          "note": "Final s meets initial o.",
+          "ex": "Los otros están aquí.",
+          "exEn": "The others are here.",
+          "blank": "Los otros",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.3",
+          "fr": "Voy a entrar ahora.",
+          "en": "I'm going to go in now.",
+          "note": "The vowels across a and entrar can run together.",
+          "ex": "Voy a entrar ahora.",
+          "exEn": "I'm going to go in now.",
+          "blank": "a entrar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.4",
+          "fr": "Comer aquí es fácil.",
+          "en": "Eating here is easy.",
+          "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
+          "ex": "Comer aquí es fácil.",
+          "exEn": "Eating here is easy.",
+          "blank": "Comer aquí",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.5",
+          "fr": "Ven ahora mismo.",
+          "en": "Come right now.",
+          "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
+          "ex": "Ven ahora mismo.",
+          "exEn": "Come right now.",
+          "blank": "Ven ahora",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.6",
+          "fr": "La escuela abre temprano.",
+          "en": "The school opens early.",
+          "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
+          "ex": "La escuela abre temprano.",
+          "exEn": "The school opens early.",
+          "blank": "La escuela",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.7",
+          "fr": "Son amigos nuestros.",
+          "en": "They're friends of ours.",
+          "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
+          "ex": "Son amigos nuestros.",
+          "exEn": "They're friends of ours.",
+          "blank": "Son amigos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.8",
+          "fr": "Sin agua no podemos cocinar.",
+          "en": "Without water we can't cook.",
+          "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
+          "ex": "Sin agua no podemos cocinar.",
+          "exEn": "Without water we can't cook.",
+          "blank": "Sin agua",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.9",
+          "fr": "Las olas son altas.",
+          "en": "The waves are high.",
+          "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
+          "ex": "Las olas son altas.",
+          "exEn": "The waves are high.",
+          "blank": "Las olas",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "linking-and-synalepha.10",
+          "fr": "Mi amiga vive al lado.",
+          "en": "My friend lives next door.",
+          "note": "In connected speech, a final consonant often links to the following vowel, as in mis amigos. Adjacent vowels across a word boundary can also run together. Words keep their ordinary spelling even when the syllables flow across spaces.",
+          "ex": "Mi amiga vive al lado.",
+          "exEn": "My friend lives next door.",
+          "blank": "Mi amiga",
+          "alts": [],
+          "testable": true
+        }
+      ]
+    },
+    {
+      "id": "diphthongs-and-hiatus",
+      "category": "pronunciation",
+      "level": "A2",
+      "teaching": {
+        "rule": "Two vowels can share a syllable in a diphthong, as in pie, or belong to different syllables in a hiatus, as in día. A stressed í or ú next to a, e or o can mark that separation. Look for stress and the vowel pair.",
+        "examples": [
+          {
+            "fr": "Mi pie está bien.",
+            "en": "My foot is fine.",
+            "note": "Pie has one syllable."
+          },
+          {
+            "fr": "¿Qué día es?",
+            "en": "What day is it?",
+            "note": "Día is dí-a; the accent signals stressed í."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Este país es grande.",
+            "en": "This country is large.",
+            "note": "Read pa-ís with two syllables."
+          }
+        ],
+        "commonMistake": "Do not count written vowels and assume one syllable each. Pie has one syllable; país has two."
+      },
+      "probes": [
+        {
+          "id": "diphthongs-and-hiatus.p1",
+          "fr": "Oye la diferencia al practicar.",
+          "en": "día",
+          "ex": "Hoy es un buen día.",
+          "exEn": "Today is a good day.",
+          "options": [
+            "pie",
+            "bien",
+            "puente"
+          ],
+          "ask": "Which spelling shows stressed í breaking up the vowels?"
+        },
+        {
+          "id": "diphthongs-and-hiatus.p2",
+          "fr": "país",
+          "en": "two",
+          "ex": "Vivo en este país.",
+          "exEn": "I live in this country.",
+          "options": [
+            "one",
+            "three",
+            "four"
+          ],
+          "ask": "How many syllables are in país?"
+        },
+        {
+          "id": "diphthongs-and-hiatus.p3",
+          "fr": "Compara estas palabras.",
+          "en": "pie",
+          "ex": "Me duele un pie.",
+          "exEn": "One foot hurts.",
+          "options": [
+            "María",
+            "país",
+            "día"
+          ],
+          "ask": "Which word has one syllable?"
+        }
+      ],
+      "items": [
+        {
+          "id": "diphthongs-and-hiatus.1",
+          "fr": "Mi pie está bien.",
+          "en": "My foot is fine.",
+          "note": "Pie has one syllable.",
+          "ex": "Mi pie está bien.",
+          "exEn": "My foot is fine.",
+          "blank": "pie",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.2",
+          "fr": "¿Qué día es?",
+          "en": "What day is it?",
+          "note": "Día is dí-a; the accent signals stressed í.",
+          "ex": "¿Qué día es?",
+          "exEn": "What day is it?",
+          "blank": "día",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.3",
+          "fr": "Este país es grande.",
+          "en": "This country is large.",
+          "note": "Read pa-ís with two syllables.",
+          "ex": "Este país es grande.",
+          "exEn": "This country is large.",
+          "blank": "país",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.4",
+          "fr": "Tengo nueve libros.",
+          "en": "I have nine books.",
+          "note": "Two vowels can share a syllable in a diphthong, as in pie, or belong to different syllables in a hiatus, as in día. A stressed í or ú next to a, e or o can mark that separation. Look for stress and the vowel pair.",
+          "ex": "Tengo nueve libros.",
+          "exEn": "I have nine books.",
+          "blank": "nueve",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.5",
+          "fr": "Cuidado con la puerta.",
+          "en": "Be careful with the door.",
+          "note": "Two vowels can share a syllable in a diphthong, as in pie, or belong to different syllables in a hiatus, as in día. A stressed í or ú next to a, e or o can mark that separation. Look for stress and the vowel pair.",
+          "ex": "Cuidado con la puerta.",
+          "exEn": "Be careful with the door.",
+          "blank": "puerta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.6",
+          "fr": "Oigo el ruido del río.",
+          "en": "I hear the sound of the river.",
+          "note": "Two vowels can share a syllable in a diphthong, as in pie, or belong to different syllables in a hiatus, as in día. A stressed í or ú next to a, e or o can mark that separation. Look for stress and the vowel pair.",
+          "ex": "Oigo el ruido del río.",
+          "exEn": "I hear the sound of the river.",
+          "blank": "río",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.7",
+          "fr": "Quiero saber más.",
+          "en": "I want to know more.",
+          "note": "Two vowels can share a syllable in a diphthong, as in pie, or belong to different syllables in a hiatus, as in día. A stressed í or ú next to a, e or o can mark that separation. Look for stress and the vowel pair.",
+          "ex": "Quiero saber más.",
+          "exEn": "I want to know more.",
+          "blank": "Quiero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.8",
+          "fr": "La ciudad es antigua.",
+          "en": "The city is old.",
+          "note": "Two vowels can share a syllable in a diphthong, as in pie, or belong to different syllables in a hiatus, as in día. A stressed í or ú next to a, e or o can mark that separation. Look for stress and the vowel pair.",
+          "ex": "La ciudad es antigua.",
+          "exEn": "The city is old.",
+          "blank": "ciudad",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.9",
+          "fr": "María sale hoy.",
+          "en": "María goes out today.",
+          "note": "Two vowels can share a syllable in a diphthong, as in pie, or belong to different syllables in a hiatus, as in día. A stressed í or ú next to a, e or o can mark that separation. Look for stress and the vowel pair.",
+          "ex": "María sale hoy.",
+          "exEn": "María goes out today.",
+          "blank": "María",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "diphthongs-and-hiatus.10",
+          "fr": "La gente se reúne aquí.",
+          "en": "People gather here.",
+          "note": "Two vowels can share a syllable in a diphthong, as in pie, or belong to different syllables in a hiatus, as in día. A stressed í or ú next to a, e or o can mark that separation. Look for stress and the vowel pair.",
+          "ex": "La gente se reúne aquí.",
+          "exEn": "People gather here.",
+          "blank": "reúne",
           "alts": [],
           "testable": true
         }

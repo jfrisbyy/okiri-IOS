@@ -1,98 +1,202 @@
-# isiZulu (zu): review and resolution
+# isiZulu (zu): reviews and disagreement log
 
-**Status:** resolved, session 8 (languages B), 9 December 2026. Standard:
-`docs/curriculum/notes/README.md` §4 (interim format; `docs/languages/STANDARD.md` now supersedes it
-and the migration is separate work).
+```gate
+language: zu
+reviewer_a: workflow reviewA:zu 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:zu 2026-12-09 (learning design, evidence and frequency-source licence)
+resolver: workflow resolver:zu 2026-12-09; migration to STANDARD.md by session 8 on 2026-12-09
+independent: yes
+findings_a: 19
+findings_b: 12
+applied: 30
+rejected: 0
+owner_findings: 1
+owner_rows: 16
+open: 0
+```
 
-**Who checked this work.** Both reviewers were **AI** (Claude). Each worked independently and did
-not see the other's findings. The resolver is also AI. **No native isiZulu speaker and no isiZulu
-linguist checked the map, the notes or this review, and none is promised.** Where written sources
-could not settle a point, it is logged below as open rather than hidden. Reviewer A opened no
-external source and tagged every claim [I] (Doke, Poulos & Msimang 1998, Doke & Vilakazi, *Complete
-Zulu*, all from memory). The forms the resolver applied on A's word therefore stay [I] and are
-marked (verify) in the notes.
+**What was reviewed.** `docs/curriculum/zu.md` (the map, 215 concepts after the author's 18
+additions) and `docs/curriculum/notes/zu.md` (the interim notes: 215 per-concept blocks, the
+completeness check, the pronunciation notes and the frequency plan), as the author left them on
+9 December 2026, in the interim format of `docs/curriculum/notes/README.md` §4. The same day the
+files were migrated to `docs/languages/STANDARD.md` (session 7's standard): the completeness
+check became the map's coverage block, the pronunciation notes became `phonology/zu.md` and the
+frequency plan `frequency/zu.md`. **The reviewers did not see the migrated files;** what changed
+in substance is in "Post-review changes (migration)" below.
 
-**Files reviewed:**
-- `docs/curriculum/zu.md`, the map: 215 concepts after the author's 18 additions.
-- `docs/curriculum/notes/zu.md`, the notes: 215 blocks.
+**Independence.** Reviewer A (linguistic accuracy) and Reviewer B (learning design, evidence
+tags and the frequency-source licence) were separate workflow agents with no shared context;
+neither saw the other's findings. A resolver then judged each finding on its merits.
 
-**What the resolver checked itself today** (rather than taking a reviewer's word):
-- `python3 docs/curriculum/validate.py docs/curriculum/zu.md` after every map edit. The final
-  result is OK: 215 concepts, 53/48/44/30/23/17 [V computed].
-- A script compared the notes blocks with the map's implementation list. It found 215 blocks for
-  215 ids, no duplicates, and level, category and order identical to the map [V computed].
-- `ios/Okiri/Services/MasteryRule.swift` (`missingProof`, `MasteryEvidenceKind`: recognition,
-  recall, productive), `Tuning.masteryRequiresProductiveUse` (true for grammar only), and
-  `ConceptTaxonomy.recognitionOnlyIds` (French ids only) [V-doc code]. These confirm the premise of
-  B4 and B10.
-- `ConceptSelector` was not re-read. The B1 claim about unlocking (a concept opens when all its
-  prerequisites are mastered) is taken from Reviewer B and matches the `MasteryRule` header.
-- `docs/content-sources/by-language/african-creole.md` §0 and the §12.1 row "ASb isiZulu":
-  405 books, 163 approved CC BY plus 129 unapproved CC BY, 31 + 9 CC BY-NC, and 73 with no licence
-  string, rated P1 for A1–B1 [V-doc]. This confirms B7.
-- `docs/curriculum/README.md` line 251 still reads 52/39/37/29/23/17 = 197 [V-doc]. This confirms
-  B12.
-- The PulaImvula count (B8: 190 of 926 source files) was **not** recounted by the resolver. It is
-  carried as Reviewer B's [V computed].
+**AI only.** Both reviewers and the resolver are AI. **No native isiZulu speaker and no isiZulu
+linguist checked the map, the notes or this review, and none is promised.** Reviewer A opened no
+external source and tagged every claim [I] (Doke, Poulos and Msimang 1998, Doke and Vilakazi,
+*Complete Zulu*, all from memory); the forms the resolver applied on A's word therefore stay [I]
+and are marked (verify) in the notes. Reviewer B re-read the SADiLaR licence field, the NCHLT
+README and file header, CC BY 2.5 ZA §3/§4, the FLEURS and FineWeb-2 cards and ZulMorph on PyPI,
+and recounted the NCHLT clean corpus (1,471,594 tokens against the claimed 1,471,565).
 
----
+**What the resolver checked itself** (kept from the interim file): `validate.py` after every map
+edit (OK, 215 concepts, 53/48/44/30/23/17) [V computed]; 215 notes blocks for 215 ids in map order
+[V computed]; `MasteryRule.swift`, `Tuning.masteryRequiresProductiveUse` and
+`ConceptTaxonomy.recognitionOnlyIds` [V-doc code]; `african-creole.md` §0 and §12.1 for African
+Storybook [V-doc]; `docs/curriculum/README.md` line 251 (stale 197) [V-doc]. The PulaImvula count
+(190 of 926 files) is Reviewer B's [V computed], not recounted.
 
-## 1. Reviewer A: linguistic accuracy
+**Severity and verdict.** One **blocker** (A1, the demonstrative and augment rule) was raised and
+**applied** before the interim verdict, which was **PASS WITH OPEN ITEMS** (kept verbatim below).
+No blocker remains, so none had to be resolved in the migration and no concept is marked pending.
+Every former open item is an `owner` row in the log and a judgement call in the map (calls
+13–28).
 
-**Reviewer A's overall judgement:** the noun classes, concord sets, extensions, locatives, click
-inventory and most placements are sound. The A1 demonstrative rule is false, and several core
-forms are missing or mis-described. Recommended verdict: FAIL until A1 is fixed, then PASS WITH OPEN
-ITEMS. Every claim is [I].
-
-| # | Severity | Finding |
-|---|---|---|
-| A1 | **blocker** | `demonstratives-zu` says the noun keeps its initial vowel after a first-position demonstrative. The reverse is true: a preposed demonstrative takes the noun without its augment, and the augment stays only when the demonstrative follows the noun. This contradicts `augment-and-vocative-zu`, whose notes hedge "in some uses". |
-| A2 | major | The counterfactual in `conditional-uma-ngabe` is built on ngabe + potential. The standard form has ukube in the if-clause and ngabe + a compound form in the main clause, and ngabe alone means 'perhaps'. ukube is absent, so G21 is half covered. |
-| A3 | major | `exclusive-ka-not-yet` is placed at B2 although 'not yet' is an A2-level function. The 'never (before)' form -kaze and the emphatic past negative -zange are missing; a stray "-ke (ever)" stands in `auxiliary-deficient-verbs-zu`. |
-| A4 | major | The kin possessives are misdescribed: "umama wami" is called a short form. The special forms umame, ubaba, unyoko, uyihlo, unina and uyise are missing, and unyoko also underlies a common insult (`strong-language-awareness`). |
-| A5 | major | `imperative-zu`: the example *yiza* should be woza/wozani; vowel-initial stems take y-, not yi-; the -e ending with an object concord is not stated. |
-| A6 | minor | Participial concords are wrong in the notes. Class 1 is e- in the participial and a- in the subjunctive; class 3 keeps u-. |
-| A7 | minor | The copulative is ng- (not ngu-) before a- and o- nouns, and the pronoun copulatives (yimi, nguwe, nguye…) are missing. |
-| A8 | minor | `headline-syntax-zu` says "recent past without its -ile". The attested headlines show the conjoint -we after impersonal ku-, and the disjoint -iwe with a dislocated subject. |
-| A9 | minor | 'One' is conflated with -nye 'other'. 'One' with a noun is -dwa or bare prefix + -nye, and counting 'one' is kunye. |
-| A10 | minor | The contraction example -fikile/-fike is the conjoint/disjoint alternation, not a contraction. The real contracted forms are -hlezi, -lele, -khathele and -mi, and they express present states. |
-| A11 | minor | The locative "o- for u-nouns" is overgeneralised. um(u)- and ubu- nouns take e-; o- is mainly for class 11. |
-| A12 | minor | The map calls bh "plain, as English b"; the notes call it a depressor. bh is a depressor (breathy or slack), so the Hindi warning is unclear or backwards. |
-| A13 | minor | The map's click-variant list omits the voiced nasal series ngc, ngq, ngx, although its own example *-ngcono* uses it. |
-| A14 | minor | The notes say an object concord forces the long present; in fact the usual conjoint/disjoint rule applies. -sebenzisa and -fundisa are called "irregular"; they are lexicalised. |
-| A15 | major | Example cells contain self-composed multi-word clauses tagged [I]: *ngihamba kahle*, *ngihambe kahle*, *kwenziwa nguye*, *kunazo zonke*, *thatha isinqumo*. This breaks the no-invented-sentences rule. |
-| A16 | minor | Zimbabwean Ndebele is called a separate language in the header but listed as an isiZulu accent in `regional-accents`. |
-| A17 | minor | High-tone shift and depressor interaction are missing from the tone notes, and there is no working hypothesis for the question contour. |
-| A18 | minor | Four small points. (a) Locative adverbs + pronoun take the possessive pronoun, not ki-. (b) intombazana and intombazane are used inconsistently. (c) -khothama is not only for the king. (d) "-ze for emphasis" is doubtful. |
-| A19 | minor | The relative + na- ('who has') is missing from the relatives. |
-
-## 2. Reviewer B: learning design and evidence
-
-**Reviewer B's overall judgement:** the validator passes, there are 215 ids and 215 blocks, the
-completeness table is honest, and the evidence tags hold up on re-fetch. Reviewer B re-read the
-SADiLaR API licence field, the corpus README and header, CC BY 2.5 ZA §3/§4, the FLEURS and
-FineWeb-2 cards, and ZulMorph on PyPI. A recount gave 1,471,594 tokens against the claimed
-1,471,565. The licence verdict is correct. The weaknesses are in learning design. No blockers,
-seven majors, five minors.
-
-| # | Severity | Finding |
-|---|---|---|
-| B1 | major | An A1 bottleneck. `present-tense-ya-long-form` asks for 85% free conjoint/disjoint choice, a contrast that is graded only as a soft error. Through the prerequisite gate it blocks negation, questions, the past, `common-verbs` and most of A2. |
-| B2 | major | `time-clauses-uma-lapho` hangs off `subjunctive-zu`, although uma + subjunctive is its listed error. Its A2 mastery test also needs the B1 participial paradigm. |
-| B3 | major | No block says how a concept earns feed-path evidence. For isiZulu, grammar evidence from the feed needs the ZulMorph segmenter, which is not built, and the notes do not say so. |
-| B4 | major | About 14 productive-flagged concepts state recognition-only mastery, which `MasteryRule` will not accept. The grammar ones are `stative-ek`, `extension-stacking`, `headline-syntax-zu`, `reversive-and-other-extensions-zu` and `fine-mood-and-aspect-choice-zu`. The vocabulary ones are `everyday-vocab`, `colors-vocab`, `loanword-adaptation-zu`, `ideophones-zu`, `academic-lexicon`, `news-and-media-vocab`, `weather-vocab`, `technology-internet-vocab` and `rare-and-literary-lexicon`. |
-| B5 | major | No concept owns most of each rank band above A1. The themed sizes cover about 310 of 1,000 lemmas at A2, about 370 of 1,000 at B1 and about 490 of 2,000 at B2. |
-| B6 | major | `word-division-and-spelling-zu` sits at A2 behind a loanword concept, and its mastery ("formal items written conjunctively from B1") cannot be met at A2. The fading of the S3 aid is tied to no concept. |
-| B7 | major | The primary source (NCHLT) is government-skewed, the spoken sources do not exist yet, and the cleared African Storybook isiZulu (163 CC BY approved, P1 for A1–B1) is left out. |
-| B8 | minor | The licence verdict is correct, but §4.7's credit string lacks what CC BY 2.5 ZA §4(b) asks for: title, URI, a derivative-work credit and prominence. About 20% of the source files (190 of 926) are the PulaImvula farming magazine, not government documents. |
-| B9 | minor | B2–C2 mastery lines are not measurable ("understands news vocabulary", "comprehension", bare percentages), and many C1/C2 blocks are thin. |
-| B10 | minor | Pronunciation mastery is set as evidence the app cannot record: "self-comparison", "self-assessed", and click "intelligible production" judged by an ASR with about 28% WER. |
-| B11 | minor | The Form line of `descriptive-copulative-zu` (A1) includes relative stems, which are A2. |
-| B12 | minor | The `docs/curriculum/README.md` index row is stale (197). No owner or replacement row is named. |
+**Result after resolution and migration:** `docs/curriculum/zu.md` has **216 concepts**
+(53/48/45/30/23/17; 198 counted for level-up) after the migration added `confusable-verbs-zu`;
+`validate.py` reports OK [V computed, 9 Dec 2026]; the notes have 216 entries in map order; no id
+was renamed or deleted; one concept was re-levelled in review (`exclusive-ka-not-yet` B2 → B1).
 
 ---
 
-## 3. Resolution table
+## Reviewer A (linguistic accuracy)
+
+Reviewer A's overall judgement: the noun classes, concord sets, extensions, locatives, click
+inventory and most placements are sound; the A1 demonstrative rule was false and several core
+forms were missing or mis-described. Recommended verdict: FAIL until A1 is fixed, then PASS WITH
+OPEN ITEMS. Every claim is [I].
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `demonstratives-zu`, `augment-and-vocative-zu` | blocker | `demonstratives-zu` said the noun keeps its initial vowel after a first-position demonstrative. The reverse is true: a preposed demonstrative takes the noun without its augment, and the augment stays only when the demonstrative follows the noun. This contradicted `augment-and-vocative-zu`, whose notes hedged "in some uses". | applied |
+| A2 | map, notes | `conditional-uma-ngabe` | major | The counterfactual was built on ngabe + potential. The standard form has ukube in the if-clause and ngabe + a compound form in the main clause, and ngabe alone means 'perhaps'. ukube was absent, so G21 was half covered. | applied |
+| A3 | map, notes | `exclusive-ka-not-yet`, `negative-past-and-future`, `auxiliary-deficient-verbs-zu` | major | `exclusive-ka-not-yet` was placed at B2 although 'not yet' is an A2-level function. The 'never (before)' form -kaze and the emphatic past negative -zange were missing; a stray "-ke (ever)" stood in `auxiliary-deficient-verbs-zu`. | applied |
+| A4 | map, notes | `possessive-pronouns-zu`, `family-vocab`, `strong-language-awareness` | major | The kin possessives were misdescribed: "umama wami" was called a short form. The special forms umame, ubaba, unyoko, uyihlo, unina and uyise were missing, and unyoko also underlies a common insult. | applied |
+| A5 | map, notes | `imperative-zu`, `object-concord-chunks` | major | The example *yiza* should be woza/wozani; vowel-initial stems take y-, not yi-; the -e ending with an object concord was not stated. | applied (in part; remainder logged, see log D4) |
+| A6 | notes | `subject-concords-zu`, `participial-mood-zu` | minor | Participial concords were wrong in the notes. Class 1 is e- in the participial and a- in the subjunctive; class 3 keeps u-. | applied |
+| A7 | map, notes | `copulative-ngu-yi` | minor | The copulative is ng- (not ngu-) before a- and o- nouns, and the pronoun copulatives (yimi, nguwe, nguye…) were missing. | applied |
+| A8 | map, notes | `headline-syntax-zu` | minor | "Recent past without its -ile" was wrong: the attested headlines show the conjoint -we after impersonal ku-, and the disjoint -iwe with a dislocated subject. | applied |
+| A9 | notes | `numbers-with-nouns-zu`, `quantifiers-onke-nye` | minor | 'One' was conflated with -nye 'other'. 'One' with a noun is -dwa or bare prefix + -nye, and counting 'one' is kunye. | applied |
+| A10 | notes | `recent-past-ile`, `feelings-vocab` | minor | The contraction example -fikile/-fike is the conjoint/disjoint alternation, not a contraction. The real contracted forms are -hlezi, -lele, -khathele and -mi, and they express present states. | applied |
+| A11 | map, notes | `locative-e-ini` | minor | "o- for u-nouns" was overgeneralised. um(u)- and ubu- nouns take e-; o- is mainly for class 11. | applied |
+| A12 | map, notes §3 (now `phonology/zu.md`) | `implosive-b-vs-bh` | minor | The map called bh "plain, as English b"; the notes called it a depressor. bh is a depressor (breathy or slack), so the Hindi warning was unclear or backwards. | applied |
+| A13 | map | `click-variants-zu` | minor | The click-variant list omitted the voiced nasal series ngc, ngq, ngx, although its own example *-ngcono* uses it. | applied |
+| A14 | notes | `object-concords-zu`, `causative-is` | minor | The notes said an object concord forces the long present; the usual conjoint/disjoint rule applies. -sebenzisa and -fundisa were called "irregular"; they are lexicalised. | applied |
+| A15 | map | `present-tense-ya-long-form`, `recent-past-ile`, `passive-agent-ngu`, `superlative-zu`, `verb-noun-collocations` | major | Example cells contained self-composed multi-word clauses tagged [I], breaking the no-invented-sentences rule. | applied (in part; remainder logged, see log D1) |
+| A16 | map, notes | `regional-accents` | minor | Zimbabwean Ndebele was called a separate language in the header but listed as an isiZulu accent in `regional-accents`. | applied |
+| A17 | notes §3 (now `phonology/zu.md`), map | `tone-pairs-recognition`, `question-intonation` | minor | High-tone shift and depressor interaction were missing from the tone notes, and there was no working hypothesis for the question contour. | applied |
+| A18 | map, notes | `locative-adverbs-kwa-zu`, `kin-and-respect-address-zu`, `diminutive-and-feminine-suffixes-zu`, `traditional-authority-register`, `discourse-particles-zu` | minor | Four small points: (a) locative adverbs + pronoun take the possessive pronoun, not ki-; (b) intombazana and intombazane used inconsistently; (c) -khothama is not only for the king; (d) "-ze for emphasis" is doubtful. | applied |
+| A19 | map, notes | `relative-clauses-zu` | minor | The relative + na- ('who has') was missing from the relatives. | applied |
+
+## Reviewer B (pedagogy and completeness)
+
+Reviewer B's overall judgement: the validator passes, there are 215 ids and 215 blocks, the
+completeness table is honest, and the evidence tags hold up on re-fetch. The licence verdict is
+correct. The weaknesses are in learning design. No blockers, seven majors, five minors.
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes, map §5.3 | `present-tense-ya-long-form` | major | An A1 bottleneck: 85% free conjoint/disjoint choice is asked for a contrast graded only as a soft error; through the prerequisite gate it blocks negation, questions, the past, `common-verbs` and most of A2. | applied (in part; remainder logged, see log D5) |
+| B2 | notes | `time-clauses-uma-lapho` | major | It hangs off `subjunctive-zu`, although uma + subjunctive is its listed error, and its A2 mastery test needs the B1 participial paradigm. | applied (in part; remainder logged, see log D5) |
+| B3 | notes §1 | feed path, all concepts | major | No block said how a concept earns feed-path evidence; for isiZulu, grammar evidence from the feed needs the ZulMorph segmenter, which is not built, and the notes did not say so. | applied (in part; remainder logged, see log D10) |
+| B4 | map, notes | `stative-ek`, `extension-stacking`, `headline-syntax-zu`, `reversive-and-other-extensions-zu`, `fine-mood-and-aspect-choice-zu`, `everyday-vocab`, `colors-vocab`, `loanword-adaptation-zu`, `ideophones-zu`, `academic-lexicon`, `news-and-media-vocab`, `weather-vocab`, `technology-internet-vocab`, `rare-and-literary-lexicon` | major | About 14 productive-flagged concepts stated recognition-only mastery, which `MasteryRule` will not accept. | applied |
+| B5 | notes §4.6 (now `frequency/zu.md`) | rank bands | major | No concept owned most of each rank band above A1 (themed sizes ~310 of 1,000 at A2, ~370 of 1,000 at B1, ~490 of 2,000 at B2). | applied (in part; remainder logged, see log D6) |
+| B6 | map, notes | `word-division-and-spelling-zu` | major | It sat at A2 behind a loanword concept, and its mastery ("formal items written conjunctively from B1") could not be met at A2; the fading of the S3 aid was tied to no concept. | applied (in part; remainder logged, see log D6) |
+| B7 | notes §4 (now `frequency/zu.md`) | sources | major | The primary source (NCHLT) is government-skewed, the spoken sources do not exist yet, and the cleared African Storybook isiZulu (163 CC BY approved, P1 for A1–B1) was left out. | applied |
+| B8 | notes §4.7 (now `frequency/zu.md`) | licence obligations | minor | The credit string lacked what CC BY 2.5 ZA §4(b) asks for (title, URI, derivative-work credit, prominence); about 20% of the source files (190 of 926) are the PulaImvula farming magazine, not government documents. | applied |
+| B9 | notes | B2–C2 entries | minor | B2–C2 mastery lines were not measurable, and many C1/C2 blocks were thin. | applied (in part; remainder logged, see log D11) |
+| B10 | notes | `penultimate-stress-zu`, `prosody-for-precision`, `clicks-c-q-x`, `syllabic-nasals-and-prenasalised-zu` | minor | Pronunciation mastery was set as evidence the app cannot record (self-comparison, self-assessment, click production judged by an ASR with ~28% WER). | applied |
+| B11 | notes | `descriptive-copulative-zu` | minor | The A1 Form line included relative stems, which are A2. | applied |
+| B12 | `docs/curriculum/README.md` | index row for zu | minor | The index row is stale (197); no owner or replacement row was named. | owner |
+
+**Counts:** 31 findings (A: 1 blocker, 6 major, 12 minor; B: 7 major, 5 minor). Outcomes: **30
+applied** (22 in full; A5, A15, B1, B2, B3, B5, B6 and B9 in part, the remainder resolved in log
+rows D1, D4, D5, D6, D10 and D11), **0 rejected**, **1 owner** (B12, outside this session's files;
+log row O3).
+
+---
+
+## Disagreement log
+
+Every point where the reviewers, the author or the resolver disagreed (D1–D11), every open item of
+the interim review and verdict (O1–O15, now owner rows) and the migration's owner question (M1).
+Each `owner` row is also a judgement call in the map (`docs/curriculum/zu.md`, "Judgement calls to
+verify", calls 13–28).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Invented sentences (A15 against B) | Five self-composed multi-word clauses in example cells | "No invented isiZulu sentences, only labels and single forms" | Sided with A: the five cells replaced by morpheme labels; the open frame *Igama lami ngu-…* and the cited proverb kept | Two-word predications tagged [I] with no attestation are not allowed by `can-do.md` §3; a frame label and a cited saying are; the lookup of remaining [I] single forms is O11 | resolved |
+| D2 | Where 'not yet' belongs (A3 against the author) | A2 or B1 | (no finding) | `exclusive-ka-not-yet` moved B2 → B1; A2 gets a recognised chunk in `negative-past-and-future` | A2 would put the B1 prerequisite `aspect-sa-se` above its dependent; productive A2 use is O12 | resolved |
+| D3 | A1 load (A3, A5, A7 against B1) | Adds forms at A1–A2 (pronoun copulatives, kin possessives, imperative variants, -zange/-kaze chunks) | A1 is already gated by a hard concept | No conflict in substance: A's additions sit inside existing concepts as labels or chunks; B1's fix lowers the A1 bar; A1 grammar stays at 23 | Both applied | resolved |
+| D4 | *yiza* (A5a, partly rejected) | *yiza* is the isiXhosa form or marginal; teach woza | (no finding) | woza/wozani taught; *yiza* kept as a recognised variant, not taught | The resolver's [I] is that *yiza* is heard in isiZulu speech; FLEURS today has *woza* 2, *yiza* 0, but it is read written prose [V computed, migration]; the caption-corpus count is O13 | resolved |
+| D5 | Prerequisite edges (B1, B2 against the editing rules) | (no finding) | `common-verbs` ← `subject-concords-zu`; drop or annotate `time-clauses-uma-lapho` ← `subjunctive-zu` | Mastery evidence re-described (form-level A1 mastery; participial chunks at A2); edges unchanged | The session rules allow adding prerequisites, not removing them; removing edges is O8 | resolved |
+| D6 | New residual concepts (B5) and an A1 reading concept (B6) | (no finding) | New concepts offered as one option | The documented alternatives B also offered: the residual rule (`frequency/zu.md`) and aid fading on mastery | New concepts would make level-up depend on thousands of lemmas with no content yet; adding them later is O9 | resolved |
+| D7 | Recognition-only list against productive evidence (B4) | (no finding) | Either route per concept | Only `rare-and-literary-lexicon` became recognition-only; `headline-syntax-zu` and `reversive-and-other-extensions-zu` kept productive | Avoids widening the FE-21 grammar exemption; whether a tile-order item is a productive use is O14 | resolved |
+| D8 | NCHLT provenance (B8 against the author) | (no finding) | 190 of 926 files are PulaImvula magazine | Wording corrected on B's count; not recounted by the resolver | Stated in `frequency/zu.md` Sources | resolved |
+| D9 | bh and the Hindi note (A12) | bh is a depressor | (no finding) | The map now follows the notes and A; the Hindi note says "closer start, not identical, verify" | The map contradicted the notes; the exact phonation is O15 | resolved |
+| D10 | Feed path per entry (B3) | (no finding) | A feed-path clause in each block | One feed-path table in `notes/zu.md` ("Feed path and mastery evidence") states the rule for all categories; grammar earns lesson-path evidence only until ZulMorph exists | Repeating the rule 216 times adds no information; ZulMorph is O2 | resolved |
+| D11 | Thin C1–C2 entries (B9) | (no finding) | Measurable mastery and fuller C1–C2 blocks | Measurable lines written for the named blocks; a level-wide rule at the head of C1 in `notes/zu.md` gives every C1–C2 phrasing and register entry its evidence | The rule makes each mastery line measurable; fuller text is content authoring, O10 | resolved |
+| O1 | Grammar and tone corrections rest on AI memory [I] | Demonstrative and augment rule, ukube … ngabe, -zange and -kaze, kin possessives, imperative forms, question contour | (agrees these are [I]) | Read Poulos and Msimang or Doke at the page, or the one paid linguist review proposed in `docs/languages/zu.md` §7, before content is written on them. High-tone shift direction now rests on a secondary source read in the migration | No source grammar was opened; AI only | owner |
+| O2 | ZulMorph wrapper | — | Needed for feed grammar evidence (B3) | Owner: `docs/languages/zu.md` §2.2; until then grammar earns evidence on the lesson path only | Engineering dependency | owner |
+| O3 | Curriculum index row (B12) | — | Stale 197 | `docs/curriculum/README.md` should read zu **53 \| 48 \| 45 \| 30 \| 23 \| 17 \| 216** (after the migration's `confusable-verbs-zu`) | File owned by another session | owner |
+| O4 | FE-21 recognition-only exemption | — | — | `izibongo-and-poetic-language` and `archaic-and-literary-forms-zu` need the grammar exemption (map grading note 1) | Owner's FE-21 decision | owner |
+| O5 | Licence follow-ups | — | Lawyer check on CC BY 2.5 ZA over government and PulaImvula text | Also: the foma licence before bundling ZulMorph; Leipzig and FrequencyWords read by a human; hand-check of 73 African Storybook books with no licence string | Legal reading needs counsel; pages blocked for automated reads | owner |
+| O6 | Domain weighting and band freeze | — | Government skew (B7) | No A1–A2 band frozen on one source (`frequency/zu.md` freeze criterion); weights of NCHLT against speech to set | Owner choice | owner |
+| O7 | Tone source for pronunciation cards | — | — | Doke and Vilakazi is all rights reserved (consult, do not copy), or derive tone from reference audio | Licence and quality choice | owner |
+| O8 | Removing the two prerequisite edges (D5) | — | Asked for it | Edges kept; the owner may remove them (the never-delete rule strictly covers ids, not edges) | Owner decision | owner |
+| O9 | Residual-lemma concepts or an A1 reading concept (D6) | — | Offered | Not added; ids such as `core-lemmas-a2-zu` may be added later | Owner decision | owner |
+| O10 | Fuller C1–C2 entries (D11) | — | Wanted | The level-wide rule applies until entries are expanded by hand | Content-authoring scope | owner |
+| O11 | Attestation of the remaining [I] single forms (D1) | — | — | Look up in the caption corpus or a cited dictionary before content (map judgement call 2) | No dictionary opened | owner |
+| O12 | 'Not yet' produced at A2? (D2) | — | — | CAPS FAL/SAL content or caption-corpus counts of -ka- negatives decide | Evidence not available | owner |
+| O13 | *yiza* in content (D4) | — | — | Count *yiza* and *woza* in the caption corpus (FLEURS read prose: 0 and 2) | Spoken evidence not available | owner |
+| O14 | What counts as a productive use for grammar (D7) | — | — | FE-21 owner defines whether a tile-order headline item is productive | Owner definition | owner |
+| O15 | bh phonation and Hindi bh (D9) | — | — | Check with the isiZulu Second Language Learner Speech Corpus audio | Not measured | owner |
+| M1 | Frequency primary licence under the standard (migration) | — | — | NCHLT's CC BY 2.5 ZA allows commercial use with attribution and has no ND term but is not in `STANDARD.md` §2.4's allowed set; FLEURS `zu_za` (CC BY 4.0, re-read 9 Dec 2026) is now the primary for the core and NCHLT a companion, pending the owner: add `cc-by-2.5` (ported) to the allowed set, accept NCHLT as a companion, or wait for the pool | The suite's licence rule; no source was dropped | owner |
+
+---
+
+## Post-review changes (migration)
+
+Substantive changes made on 9 December 2026 while migrating to `STANDARD.md`, which neither
+reviewer saw. `validate.py` reports OK with 216 concepts; no id was renamed, re-levelled or
+removed.
+1. **M1. Map coverage block.** `## Completeness checklist` added to `docs/curriculum/zu.md` with a
+   row for each of the 65 domains of `STANDARD.md` §3.3 and four `specific` rows, built from the
+   interim §1 table. One domain is `n/a` (`g-case-system`: no case morphology on nouns); none needs
+   `late:`; all 103 shared ids are in the map, so there is no `shared:` row. Domains the interim
+   checklist did not name (for example `g-adverbs`, `g-future-anteriority`,
+   `g-sequence-of-tenses`, `g-nominal-style`) were mapped to existing concepts with an [I] note.
+2. **M2. New concept `confusable-verbs-zu`** (B1 vocabulary, prerequisites `common-verbs`,
+   `verb-extension-families`, can-do `cando.b1.vocabulary`), because `v-confusable-verbs` had no
+   concept. Forms are stems as labels [I]. Counts: B1 45, total 216, level-up 198. A full notes
+   entry was written; it has had no review.
+3. **M3. Frequency primary changed** from the NCHLT isiZulu Text Corpora (CC BY 2.5 ZA) to FLEURS
+   `zu_za` (CC BY 4.0) to meet the standard's licence rule; NCHLT is kept as a companion pending
+   the owner (log M1). Re-read today [V]: the CC BY 4.0 legal code, the FLEURS card and Hub API
+   (commit pinned), the CC BY 2.5 ZA legal code and the SADiLaR licence fields (NCHLT text CC BY
+   2.5 ZA; POS and lemma corpus CC BY 4.0; speech corpus CC BY 3.0). FLEURS `zu_za` was counted
+   today (30,205 tokens, 14,843 types). Proposed band edges `[500, 1_000, 2_000, 3_000, 5_000,
+   7_000, 10_000]` are new *(judgement)*.
+4. **M4. Notes restructured** to the five fields (mapping in the notes header). **New text:** the
+   **Use** of the vocabulary and pronunciation entries (from the map row's description), the
+   **Pitfalls** of 39 vocabulary and all 18 pronunciation entries ([I], from the map's contrast
+   notes where one exists), and the **Sources** field of every entry (the map row's sources and
+   attested forms). The interim completeness table is kept as an appendix of the notes.
+5. **M5. Phonology file.** IPA vowel and consonant tables transcribed today from Wikipedia "Zulu
+   language" (vowel chart credited to Wade 1996; the consonant section is uncited on the page) [V,
+   secondary]. **Correction:** the interim notes said high-tone shift moves a high tone "to the
+   left"; the page says high tones "tend to surface rightward", so `phonology/zu.md` (Prosody) and
+   the `tone-pairs-recognition` entries now say "to the right" [V, secondary; antepenult detail
+   still I]. Added from the same page: the attested tone pair *umfundisi* priest / teacher, the
+   syllabic-nasal contrast *umpetshisi* / *impoko*, ɠ as the medial value of ‹k*›*, slack-voiced
+   nasals and glides among the depressors. The **Common errors** line of each pronunciation entry
+   and the **Speech technology notes** layout ("not measured" where so) are new.
+6. **M6. Map:** a migration paragraph in the header and judgement calls 13–28 for the owner rows.
+7. **M7. Counts used in the log** (FLEURS, read prose): *woza* 2, *yiza* 0, *yini* 17, *angithi* 0,
+   *phakathi* 108 [V computed, 9 Dec 2026]. No map cell was changed on them.
+
+---
+
+Section numbers in the kept text refer to the interim layout: notes §1 is now the map's coverage block and the notes appendix, §2 the notes entries, §3 `phonology/zu.md`, §4 `frequency/zu.md`, §5 the owner rows above.
+
+## Interim resolution table (9 Dec 2026, kept verbatim)
 
 The resolver's checks are [I] where the claim is linguistic: no reference grammar was opened
 today, so A's corrections are adopted as the better-supported reading and marked (verify).
@@ -135,7 +239,7 @@ today, so A's corrections are adopted as the better-supported reading and marked
 
 ---
 
-## 4. Disagreement log
+## Interim log of disagreements (9 Dec 2026, kept verbatim; superseded by the table above)
 
 1. **Invented sentences: A15 against B.** Reviewer B wrote "I found no invented isiZulu
    sentences, only labels and single forms." Reviewer A found five self-composed multi-word
@@ -193,7 +297,7 @@ today, so A's corrections are adopted as the better-supported reading and marked
 
 ---
 
-## 5. Verdict
+## Interim verdict (9 Dec 2026, kept verbatim)
 
 **PASS WITH OPEN ITEMS.**
 

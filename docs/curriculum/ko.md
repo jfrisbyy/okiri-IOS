@@ -56,6 +56,15 @@ or removed. **13 concepts added** (250 → 263):
 - **Source labels:** seven B1 rows are now "ISC level 2 [I]; placed at B1 to limit A2 size".
 - `cando.c2.grammar` added to `fine-modification` and `self-repair-and-restructuring`.
 
+**Migration to the shared standard (9 Dec 2026, session 8).** The language now follows
+`docs/languages/STANDARD.md`: this map gained the `## Completeness checklist` (coverage block)
+before the implementation list; the teaching notes were rewritten to the standard entry format
+(`notes/ko.md`); the pronunciation notes moved to `phonology/ko.md` and the frequency plan to
+`frequency/ko.md` (with FrequencyWords as the primary and the NIKL list as the companion, judgement
+call 22); the reviews were rewritten to the standard tables (`reviews/ko.md`). No concept was
+added, renamed, removed or re-levelled. The former open items became owner decisions: judgement
+calls 11–23.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label; Korean is in the first non-Latin group, with Russian
 (`redesign-pass3-notes.md`, "Non-Latin languages added"). The speech stack and the engine
@@ -667,7 +676,8 @@ Stroke data, licences and the tracing engine are in `docs/languages/ko.md` §E.
 **Method** (as `curriculum-map.md` §9 and `vocabulary-frequency-plan.md`): the thematic
 concepts are the spine; vocabulary growth comes from a **spoken frequency list** fed through
 tap-to-learn, reviews and micro-drills, most frequent first, with ranks kept server-side. The
-corpora and licences are in `docs/languages/ko.md` §2.
+corpora and licences are in `docs/languages/ko.md` §2 and the frequency plan, with its licence-checked
+primary source, is `docs/curriculum/frequency/ko.md`.
 
 | Level | Receptive target (cumulative words) | Main domains added |
 |---|---|---|
@@ -726,6 +736,10 @@ transcript, not phones [I]:
 - These need the pronunciation card's audio scoring (MMS or Omnilingual, owner decision), with
   Azure pronunciation assessment `ko-KR` available as a benchmark (`docs/languages/ko.md` §4).
   Reference audio is Seoul standard.
+
+The full pronunciation and phoneme notes (inventory tables with sources, sound and spelling,
+prosody, connected speech, varieties, one entry per pronunciation concept, speech technology) are
+in `docs/curriculum/phonology/ko.md`.
 
 ---
 
@@ -862,6 +876,40 @@ Notes on concepts, keyed by id, not new concepts. All are [I].
 10. **What the transcript can score** assumes the recogniser is not biased towards the
     expected answer (`speaking-engine-design.md`).
 
+Items 11–23 were added in the migration to `docs/languages/STANDARD.md` (9 December 2026): each is
+a row with status `owner` in the disagreement log of `docs/curriculum/reviews/ko.md` (log number in
+brackets).
+
+11. **-기 위해(서) at B1 and the relabelled B1 rows** (D3, D4): re-level to A2 if the NIKL ISC
+    grammar inventory or learner data says so; only a re-level note is needed.
+12. **Removing unprovable prerequisites** (D6): `hapnida-style` no longer waits for
+    `nasalisation-assimilation`, `irony-and-understatement` no longer waits for
+    `expressive-intonation`; confirm this is acceptable under the "add only" rule.
+13. **Per-concept mastery thresholds** beyond the profile defaults of `notes/ko.md` (D8).
+14. **`cando.b2.phonology`** is cited only by the recognition concept `seoul-colloquial-sound-shifts`
+    until the pronunciation card scores audio, unless recognition evidence is accepted (D9).
+15. **Native-language error notes** for the B1–B2 grammar entries that still list generic errors
+    (D12): settle at authoring time, ideally from learner-error data.
+16. **Recognition-only list for the engine** (D14): `banmal-recognition`,
+    `neologisms-and-abbreviations`, `hanja-in-headlines-recognition`, `strong-language-awareness`,
+    `regional-dialect-recognition`, `regional-accents` and `northern-standard-recognition` must be
+    on the engine's list beside `retrospective-deon-recognition` and `literary-grammar-recognition`.
+17. **ISC placements** (D15): open the NIKL ISC grammar inventory (or a TOPIK-aligned list under a
+    readable licence) and re-tag the Source column [V].
+18. **Stale counts** (D16): `docs/curriculum/README.md` and `docs/languages/ko.md` still give 219
+    concepts; the map has 263 (69/60/52/42/23/17), 235 counted for level-up.
+19. **Leipzig download licence** (D17): internal cross-check only until `wortschatz-leipzig.de/usage`
+    is read or the contact confirms CC BY 4.0 (`frequency/ko.md`).
+20. **Feed evidence** (D18): the feed proves no concept today (`curriculum-map.md` item 3); B2–C2
+    open tasks are lesson-only until a source-plus-free-response item exists.
+21. **International age** (D19): 만 나이 as the legal standard since 2023 is [I]; check before the
+    age items ship.
+22. **Frequency primary** (D22): the interim primary (NIKL list, KOGL type 1) is not in the
+    standard's allowed licence set, so FrequencyWords (CC BY-SA 4.0) became the primary and the
+    NIKL list the companion; the owner may add KOGL type 1 (attribution only) to the allowed set.
+23. **No native review** (D20): every Korean form in the map and notes is [I]; the two AI reviews
+    are the only check, and none is promised.
+
 ---
 
 ## Sources
@@ -887,6 +935,95 @@ descriptions.
 `docs/launch-languages.md`, `docs/redesign-pass3-notes.md` (non-Latin decisions),
 `docs/curriculum/es.md` and `de.md` (format), `docs/curriculum/tl.md` (example-form column),
 `docs/languages/ko.md` (engine, speech and sources).
+
+---
+
+## Completeness checklist
+
+Coverage against the universal domains of `docs/languages/STANDARD.md` §3.3, read by the
+acceptance suite (check C2). Built in the migration of 9 December 2026 from the interim
+completeness check (the former `notes/ko.md` §1, items G1–G30, P1–P6, V1–V4, R1–R4, S1–S3) and
+this map. All 103 shared ids of `can-do.md` §2 are in the map, so no `shared:` row is needed.
+Every domain has at least one concept, so no concept was added in the migration. One domain starts
+after its latest level, with a `late:` reason (`g-reflexive-middle`). Concepts named in no domain
+row and not shared are listed in `specific` rows (Korean-specific needs: connective endings,
+sentence-final endings, honorific axes, bound-noun patterns, zero reference, the Sino-Korean
+layer). Domain judgements that say "no …" (articles, gender, mood, future perfect, sequence of
+tenses) are [I].
+
+```coverage
+g-nominal-classification | counters-and-native-numbers | No grammatical gender, noun class or animacy agreement [I]; the only classification of nouns is by the counter (classifier) they take with numerals
+g-determiners-definiteness | demonstratives-i-geu-jeo, topic-particle-eun-neun, subject-particle-i-ga | No articles [I]; definiteness and specificity come from context, the demonstratives 이/그/저 and the topic against subject particles
+g-number | counters-and-native-numbers, two-number-systems, plural-deul | Plural is optional (-들, A2); numerals take counters
+g-personal-reference | personal-pronouns-ko, sov-verb-final, possessive-ui-and-je, address-terms-and-titles | Pro-drop everywhere; humble 저 against plain 나; "you" avoided and replaced by titles and kinship terms
+g-present-nonpast | polite-haeyo-present, predicate-stem-and-dictionary-form, hapnida-style, plain-written-style | One non-past form per speech level
+g-core-irregular-verbs | polite-haeyo-present, existence-itda-eopda, irregular-b-and-d, irregular-eu-reu-and-l, irregular-s-and-h | 하다 → 해요 and 있다/없다 at A1; the stem-irregular classes (ㅂ, ㄷ, ㅡ, 르, ㄹ, ㅅ, ㅎ) at A2–B1
+g-copula-existential | copula-ieyo-yeyo, existence-itda-eopda | Copula only for identity; adjectives are predicates; 있다/없다 for location and existence
+g-possession | possessive-ui-and-je, existence-itda-eopda | Have = 있다/없다 with the possessor as topic
+g-negation-basic | negation-an-mot, long-negation-ji-anta, copula-ieyo-yeyo | Short 안/못, long -지 않다/-지 못하다, and 아니에요 for the copula
+g-questions-basic | question-words-ko, question-intonation | Same ending for statement and question in haeyo; question words in situ
+g-modification-basic | adjectives-before-nouns, predicate-stem-and-dictionary-form | Adjectives are descriptive verbs; attributive -(으)ㄴ before the noun, no agreement
+g-space-basic | location-particle-e, action-place-eseo, directions-vocab, particles-buteo-kkaji-ege-euro | Postpositional particles plus position nouns (앞, 뒤, 위 …)
+g-modality-basic | want-to-go-sipda, can-eul-su-itda | -고 싶다 and -(으)ㄹ 수 있다/없다 at A1
+g-future-near | future-eul-geoyeyo | -(으)ㄹ 거예요 for plans and the near future
+g-past-core | past-tense-ass-eoss | One past marker -았/었- (taught at A1)
+g-past-aspect | progressive-go-itda, past-perfect-asseot, completive-a-beorida, retrospective-deon-recognition, retrospective-deon-production | Aspect is carried by auxiliary constructions, the discontinuous past -았/었었- and retrospective -더-, not by a second past tense
+g-future-simple | conjecture-and-intent-gess, promise-eulgeyo | No separate future tense beyond -(으)ㄹ 거예요; -겠- (intention, conjecture) and the promissive -(으)ㄹ게요
+g-object-reference | object-particle-eul-reul, particles-buteo-kkaji-ege-euro, humble-object-honorifics | No object pronouns or agreement; objects are marked by 을/를 and dropped when clear; object honorifics by verb choice
+g-reflexive-middle | reflexive-jagi-jasin, change-of-state-ajida, passive-verbs-common | late: Korean has no reflexive verb morphology; the reflexive pronouns 자기/자신 and the -아/어지다 middle need the B1 connective and clause grammar, so they start at B1 *(judgement)*
+g-imperative | please-juseyo-and-seyo, hapnida-style, banmal-production | -(으)세요 at A1, -(으)십시오 at A2, banmal -아/어 at B1
+g-comparison | comparison-boda-deo, equality-mankeum-cheoreom, degree-and-extent | 보다 + 더, 제일/가장; 만큼, 처럼
+g-adverbs | adverbs-ge-and-hi | Adverbs from adjectives with -게 and -히/-이
+g-time-relations | time-clauses-ttae-jeon-hu, duration-dongan-eunji, progressive-go-itda, experience-eun-jeogi-itda, as-soon-as-jamaja | Since/for/ago with -(으)ㄴ 지, 동안; in progress with -고 있다
+g-deixis | demonstratives-i-geu-jeo | Three-way 이/그/저
+g-quantity | counters-ordinals-and-quantifiers, counters-and-native-numbers | Counters, ordinals and quantifiers
+g-relative-basic | relative-clauses-neun-eun-eul, adjectives-before-nouns | Prenominal modifier clauses, no relative pronoun
+g-necessity-obligation | obligation-aya-hada, just-need-to-eumyeon-doeda, permission-and-prohibition | -아/어야 하다/되다, -(으)면 되다, not having to with 안 -아/어도 되다
+g-word-order-clauses | sov-verb-final, relative-clauses-neun-eun-eul, scrambling-afterthought-and-clefts | Strictly verb-final in main and subordinate clauses; modifiers precede heads; argument order free, marked by particles
+g-case-system | topic-particle-eun-neun, subject-particle-i-ga, object-particle-eul-reul, location-particle-e, action-place-eseo, possessive-ui-and-je, particles-buteo-kkaji-ege-euro, particle-dropping-in-speech | Case is marked by postpositional particles from A1, with allomorphs after consonant and vowel
+g-conditional-hypothesis | if-eumyeon, counterfactual-and-hypothetical | -(으)면 for real conditions (A2); unreal ones at B2
+g-mood-intro | conjecture-and-intent-gess, conjecture-geot-gatda, sentence-endings-neyo-jiyo, ending-gunyo-and-ne | No subjunctive [I]; modal and evidential-like endings (-겠-, -는 것 같다, -네요, -군요) do the work
+g-anteriority-past | past-perfect-asseot | -았/었었- marks a discontinuous or remote past, not sequence; sequence is carried by connectives
+g-pronoun-system-extended | demonstratives-i-geu-jeo, question-words-ko, indefinites-and-negative-polarity, reflexive-jagi-jasin, possessive-ui-and-je | Demonstrative pronouns 이거/그거/저거, interrogatives that double as indefinites, possessive 제/내
+g-relative-extended | relative-clauses-neun-eun-eul, retrospective-deon-recognition, retrospective-deon-production | No relative pronouns or prepositions; the full system is the tense–aspect choice of the modifier ending (-는, -(으)ㄴ, -(으)ㄹ, -던)
+g-nonfinite-basic | nominalisers-gi-geot, connective-go-and, reason-sequence-aseo, try-and-experience-a-boda, doing-for-a-juda | Verb + verb patterns are connective (converb) endings plus auxiliaries, and the nominalisers -기 and -는 것
+g-reported-speech-basic | reported-speech | The quotative -다고/-ㄴ/는다고/-(이)라고 and the contracted -대요/-래요
+g-negation-extended | long-negation-ji-anta, indefinites-and-negative-polarity | Negative polarity items (아무도, 전혀, 밖에) with 안/못/없다
+g-passive | passive-verbs-common, passive-suffixes, change-of-state-ajida | Lexical passives with -이/히/리/기- and -아/어지다
+g-counterfactual-past | counterfactual-and-hypothetical, regret-eul-geol | -았/었더라면, -았/었을 텐데, -(으)ㄹ걸
+g-mood-full | seems-na-boda-na-yo, retrospective-deon-production, spoken-endings-geodeun-janayo, exclamatory-and-rhetorical-endings, assumption-eul-tenikka | No mood category [I]; the evidential and epistemic ending system is completed at B2
+g-reported-speech-full | reported-speech, embedded-question-neunji, belief-neun-jul-alda | Reported questions, commands and proposals (-(으)냐고, -(으)라고, -자고); embedded questions with -는지
+g-future-anteriority | time-clauses-ttae-jeon-hu, conjecture-and-intent-gess, counterfactual-and-hypothetical | No future-perfect tense [I]; anteriority in the future is expressed with -(으)ㄴ 후에 / -기 전에 clauses and conjectural -겠- or -았/었을 텐데
+g-causative | causative-suffixes | Lexical causatives with -이/히/리/기/우/구/추- and -게 하다
+g-information-structure | topic-vs-subject-contrast, scrambling-afterthought-and-clefts, particles-do-man | Topic and focus by particles (은/는 vs 이/가), scrambling, afterthoughts and -는 것은 … 이다 clefts
+g-nonfinite-advanced | nominal-ending-eum, aspectual-auxiliaries-b2, transfer-daga, purpose-dorok-and-ge | Nominal -음, auxiliary chains and the transferentive -다가; participles are the modifier forms of g-relative-basic
+g-indefinites | indefinites-and-negative-polarity | Question words as indefinites (뭐, 누구, 어디), 아무
+g-literary-forms | plain-written-style, written-connectives, literary-grammar-recognition | The plain written style from B1; older and literary endings (하오체, 하게체) recognised at C2
+g-sequence-of-tenses | background-neunde, nuanced-connectives-c1, past-perfect-asseot | No sequence-of-tenses rule [I]: tense in a non-final clause is relative to the main clause, with past -았/었- inside connectives (-았/었는데, -았/었더니) where the event is anterior
+g-formal-syntax | written-connectives, nominal-ending-eum, written-concessives-eundeul-geonman | Written connectives (-(으)며, -고자), nominal endings and the written concessives
+g-aspectual-periphrases | try-and-experience-a-boda, progressive-go-itda, resultative-a-itda, completive-a-beorida, preparatory-a-nota-duda, aspectual-auxiliaries-b2 | Aspect and phase are carried by auxiliary verbs from A2
+g-nominal-style | nominal-ending-eum, news-broadcast-style, word-building | Headline and report style with nominal endings and Sino-Korean compounds
+p-segmental-inventory | three-way-stop-contrast, korean-vowel-contrasts, liquid-l-and-flap | Three stop series, ㅓ/ㅗ and ㅡ/ㅜ, one liquid
+p-sound-spelling | script-batchim-basics, script-linking-resyllabification, script-sound-change-preview, script-double-batchim, nasalisation-assimilation, tensification, h-aspiration-and-weakening, palatalisation-and-n-insertion, liquidisation-and-rare-changes | Morphophonemic spelling: the stem keeps its shape and sound changes apply on top
+p-alphabet-script | script-hangul-blocks, script-basic-vowels, script-basic-consonants, script-tense-consonants, script-compound-vowels, script-confusable-letters, script-handwriting-strokes, script-keyboard-input, script-reading-fluency, alphabet-and-spelling-aloud | Hangul script track inside A1, with the reading gate on script-reading-fluency
+p-prosody-word | phrase-intonation-ko | No lexical stress or tone in Seoul Korean [I]; the accentual phrase is the unit; vowel length not taught
+p-intonation | question-intonation, phrase-intonation-ko, expressive-intonation | Boundary tones on endings carry sentence type
+p-connected-speech | script-linking-resyllabification, nasalisation-assimilation, tensification, seoul-colloquial-sound-shifts | Linking and the sound-change rules, then Seoul colloquial reductions
+p-varieties | regional-accents, regional-dialect-recognition, northern-standard-recognition | Recognition only
+r-address-system | speech-levels-overview, address-terms-and-titles, hapnida-set-phrases, honorific-si, banmal-recognition, banmal-production | Speech levels and honorifics; titles and kinship terms instead of "you"
+r-spoken-vs-written | plain-written-style, particle-dropping-in-speech, spoken-endings-geodeun-janayo | Spoken endings and particle dropping against the plain written style
+r-register-levels | speech-levels-overview, hapnida-style, register-switching | The speech-level scale and switching it
+r-informal-and-youth | banmal-production, neologisms-and-abbreviations | Banmal among friends; youth and internet coinages recognised
+v-variety-and-borrowing | loanwords-and-konglish, neologisms-and-abbreviations, northern-standard-recognition | Loanwords and Konglish from A2; northern vocabulary at C2
+v-confusable-verbs | clothing-vocab, directional-compound-verbs | The wearing verbs by body part (입다, 신다, 쓰다, 끼다) and bring/take as 가져가다/가져오다
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab | Admin and institutional words, mostly Sino-Korean
+specific | particles-hago-rang-wa, alternatives-geona-ina, but-jiman, purpose-eureo, reason-gi-ttaemune, reason-eunikka, intention-euryeogo, while-eumyeonseo, even-if-ado, purpose-gi-wihae, concession-deorado-eundedo, while-at-it-neun-gime, additive-and-contrastive-neun-de-daga-banmyeon | Clause linking by connective endings and noun-joining particles: coordination and adverbial subordination (cause, purpose, concession, simultaneity), which no universal domain names
+specific | polite-yo-on-fragments, soft-questions-nayo-eunga, suggestions-eulkkayo-eupsida, preference-eullaeyo, worry-eulkka-bwa | Sentence-final endings and the politeness particle -요 on fragments
+specific | honorific-vocabulary, workplace-honorifics | The subject and object honorific axes beyond address: honorific words and workplace honorifics
+specific | know-how-eul-jul-alda, decide-and-become-ge-doeda, resolve-aya-getda, tendency-eun-pyeonida, near-miss-and-pretence, worth-eul-manhada, inevitability-gi-maryeonida, extreme-degree-eul-jigyeongida | Periphrastic modal and evaluative patterns built on bound nouns (줄, 편, 뻔, 만, 법, 지경) and auxiliaries
+specific | ellipsis-and-zero-reference | Zero anaphora and ellipsis across sentences (pro-drop at discourse level)
+specific | sino-korean-roots, sajaseongeo-idioms, hanja-in-headlines-recognition, mimetic-words, holidays-and-customs-vocab | The Sino-Korean layer and Hanja, ideophones, and culture-bound vocabulary
+```
 
 ---
 

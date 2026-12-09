@@ -49,8 +49,9 @@ async function refresh(lang: LanguageConfig, opts: { backfillRegions: boolean } 
   const nowIso = now.toISOString();
   const day = quotaDay(now, cfg.quota.resetTimeZone);
   const timeLeft = deadline(cfg.refresh.runTimeBudgetMs);
-  const runId = await startRun(db, "refresh");
   const budget = new QuotaBudget(allowance("refresh", await spentToday(db, day, "youtube"), cfg.quota));
+  // Opened after the ledger read, so a failing read never leaves a run row open (R3).
+  const runId = await startRun(db, "refresh");
   const stats: Record<string, number | boolean> = {
     videosChecked: 0, videosRefreshed: 0, videosDeleted: 0, channelRejectedDeleted: 0, hardLimitDeleted: 0,
     channelsRefreshed: 0, channelsGone: 0, rejectedPurged: 0, searchUsagePurged: 0, stoppedByQuota: false,

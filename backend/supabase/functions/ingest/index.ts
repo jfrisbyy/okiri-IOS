@@ -58,7 +58,6 @@ async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
   const nowIso = now.toISOString();
   const day = quotaDay(now, cfg.quota.resetTimeZone);
   const timeLeft = deadline(cfg.ingest.runTimeBudgetMs);
-  const runId = await startRun(db, "ingest");
   const stats: Record<string, number | string | boolean> = {
     charts: 0, chartItems: 0, channelsPolled: 0, searches: 0, newIds: 0, detailCalls: 0,
     admitted: 0, inserted: 0, rejected: 0, channelsDiscovered: 0, stoppedByQuota: false,
@@ -95,6 +94,8 @@ async function ingest(lang: LanguageConfig): Promise<Record<string, unknown>> {
   // Keep enough units for the details of what has been collected so far.
   const detailReserve = () => listCalls(pending.size + cfg.ingest.channelUploadsPageSize, cfg.quota.listBatchSize);
 
+  // Opened after the reads above, so a failing read never leaves a run row open (R3).
+  const runId = await startRun(db, "ingest");
   try {
     // 1. Charts.
     const { data: chartRows } = await db.from("chart_state").select("chart_key, last_run_at").eq("region_code", lang.regionCode);

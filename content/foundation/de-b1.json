@@ -3102,12 +3102,12 @@
         },
         {
           "id": "da-and-wo-compounds.9",
-          "fr": "Hier ist die Bank. Daneben steht der Briefkasten.",
-          "en": "Here's the bench. The mailbox is next to it.",
-          "ex": "Hier ist die Bank. Daneben steht der Briefkasten.",
-          "exEn": "Here's the bench. The mailbox is next to it.",
-          "blank": "Daneben",
-          "note": "Daneben points to the bench as a location.",
+          "fr": "Ich freue mich darauf, dass du kommst. Wir haben uns lange nicht gesehen.",
+          "en": "I’m looking forward to your coming. We haven’t seen each other in a long time.",
+          "ex": "Ich freue mich darauf, dass du kommst. Wir haben uns lange nicht gesehen.",
+          "exEn": "I’m looking forward to your coming. We haven’t seen each other in a long time.",
+          "blank": "darauf",
+          "note": "Darauf points forward to the content of the dass-clause.",
           "testable": true
         },
         {
@@ -3138,10 +3138,10 @@
         {
           "id": "da-and-wo-compounds.p2",
           "fr": "Das Werkzeug liegt hier. ___ können wir das Rad reparieren.",
-          "ask": "Which da-compound means “with them”? «Das Werkzeug liegt hier. ___ können wir das Rad reparieren.»",
+          "ask": "Which compound refers to the equipment as the means of repair? «Das Werkzeug liegt hier. ___ können wir das Rad reparieren.»",
           "en": "Damit",
           "ex": "Das Werkzeug liegt hier. Damit können wir das Rad reparieren.",
-          "exEn": "The tools are here. We can repair the bicycle with them.",
+          "exEn": "The equipment is here. We can repair the bicycle with it.",
           "options": [
             "Daran",
             "Darauf",
@@ -3267,12 +3267,12 @@
         },
         {
           "id": "dative-reflexives.8",
-          "fr": "Der Stuhl ist frei. Ich setze mich ans Fenster.",
-          "en": "The chair is free. I sit down by the window.",
-          "ex": "Der Stuhl ist frei. Ich setze mich ans Fenster.",
-          "exEn": "The chair is free. I sit down by the window.",
-          "blank": "mich",
-          "note": "There is no second object; sitting down uses accusative sich setzen.",
+          "fr": "Ich wünsche mir mehr Zeit. Dann könnte ich öfter lesen.",
+          "en": "I wish I had more time. Then I could read more often.",
+          "ex": "Ich wünsche mir mehr Zeit. Dann könnte ich öfter lesen.",
+          "exEn": "I wish I had more time. Then I could read more often.",
+          "blank": "mir",
+          "note": "Mehr Zeit is the accusative object of the wish; mir is the dative person it would benefit.",
           "testable": true
         },
         {
@@ -3661,11 +3661,11 @@
         },
         {
           "id": "midfield-word-order.p2",
-          "fr": "Lea hat die Karte noch nicht. Wir zeigen ___ heute Abend.",
-          "ask": "Which phrase uses a short pronoun for the card and names its recipient? «Lea hat die Karte noch nicht. Wir zeigen ___ heute Abend.»",
+          "fr": "Tom kennt die Karte schon, Lea noch nicht. Wir zeigen ___ heute Abend.",
+          "ask": "Which phrase uses a short pronoun for the card and names its recipient? «Tom kennt die Karte schon, Lea noch nicht. Wir zeigen ___ heute Abend.»",
           "en": "sie Lea",
-          "ex": "Lea hat die Karte noch nicht. Wir zeigen sie Lea heute Abend.",
-          "exEn": "Lea hasn't seen the card yet. We'll show it to Lea this evening.",
+          "ex": "Tom kennt die Karte schon, Lea noch nicht. Wir zeigen sie Lea heute Abend.",
+          "exEn": "Tom has already seen the card; Lea hasn’t. We’ll show it to Lea this evening.",
           "options": [
             "ihr die Karte",
             "ihr Lea",
@@ -4271,7 +4271,10 @@
           "exEn": "Your book is here. Please take yours with you.",
           "blank": "deins",
           "note": "Buch is neuter; both deins and deines are possible.",
-          "testable": true
+          "testable": true,
+          "alts": [
+            "deines"
+          ]
         },
         {
           "id": "possessive-and-demonstrative-pronouns.4",
@@ -4301,7 +4304,10 @@
           "exEn": "The glass by the window belongs to us. Please bring ours inside.",
           "blank": "unseres",
           "note": "The missing accusative Glas is neuter.",
-          "testable": true
+          "testable": true,
+          "alts": [
+            "unsres"
+          ]
         },
         {
           "id": "possessive-and-demonstrative-pronouns.7",
@@ -4522,11 +4528,11 @@
       "probes": [
         {
           "id": "hin-and-her-direction.p1",
-          "fr": "Ich warte oben am Fenster. Ruf mir bitte die Nummer ___.",
-          "ask": "Which direction leads upward toward the speaker? «Ich warte oben am Fenster. Ruf mir bitte die Nummer ___.»",
+          "fr": "Ich stehe oben auf der Treppe. Trag die Tasche bitte zu mir ___.",
+          "ask": "Which direction leads upward toward the speaker? «Ich stehe oben auf der Treppe. Trag die Tasche bitte zu mir ___.»",
           "en": "herauf",
-          "ex": "Ich warte oben am Fenster. Ruf mir bitte die Nummer herauf.",
-          "exEn": "I'm waiting upstairs by the window. Please call the number up to me.",
+          "ex": "Ich stehe oben auf der Treppe. Trag die Tasche bitte zu mir herauf.",
+          "exEn": "I’m standing at the top of the stairs. Please carry the bag up to me.",
           "options": [
             "hinunter",
             "herunter",
@@ -5059,15 +5065,15 @@
         },
         {
           "id": "work-and-study-vocab.p2",
-          "fr": "Die Firma lädt mich zum ___ ein. Dort lerne ich die Teamleiterin kennen.",
-          "ask": "Which appointment is part of hiring? «Die Firma lädt mich zum ___ ein. Dort lerne ich die Teamleiterin kennen.»",
+          "fr": "Nach meiner Bewerbung lädt mich die Firma zum ___ ein. Dort lerne ich die Teamleiterin kennen.",
+          "ask": "Which appointment is part of hiring? «Nach meiner Bewerbung lädt mich die Firma zum ___ ein. Dort lerne ich die Teamleiterin kennen.»",
           "en": "Vorstellungsgespräch",
-          "ex": "Die Firma lädt mich zum Vorstellungsgespräch ein. Dort lerne ich die Teamleiterin kennen.",
-          "exEn": "The company is inviting me to a job interview. I'll meet the team leader there.",
+          "ex": "Nach meiner Bewerbung lädt mich die Firma zum Vorstellungsgespräch ein. Dort lerne ich die Teamleiterin kennen.",
+          "exEn": "After my application, the company is inviting me to a job interview. I’ll meet the team leader there.",
           "options": [
-            "Feiertag",
-            "Feierabend",
-            "Unterrichtsbuch"
+            "Sprachkurs",
+            "Schulfest",
+            "Abschlussball"
           ]
         },
         {
@@ -5255,6 +5261,1757 @@
             "Bildschirm",
             "Stecker",
             "Benutzername"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housing-vocab",
+      "level": "B1",
+      "category": "vocabulary",
+      "prerequisites": [
+        "home-vocab"
+      ],
+      "teaching": {
+        "rule": "A rental advertisement may separate Kaltmiete from additional costs. Read exactly which charges a stated Warmmiete includes. A Kaution is a deposit rather than another monthly payment. Vermieter and Mieter name different parties to the rental agreement.",
+        "examples": [
+          {
+            "fr": "Die Wohnung kostet 700 Euro ohne weitere Kosten. Das ist die Kaltmiete.",
+            "en": "The apartment costs 700 euros before additional charges. That's the basic rent.",
+            "note": "Kaltmiete leaves additional charges out."
+          },
+          {
+            "fr": "Zur Miete kommen 120 Euro Nebenkosten. Im Vertrag steht, was damit bezahlt wird.",
+            "en": "There are 120 euros in additional charges on top of the rent. The contract states what they cover.",
+            "note": "Nebenkosten are charged in addition to basic rent."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Beim Einzug zahle ich eine Kaution. Ich frage, wann ich sie zurückbekomme.",
+            "en": "When I move in I pay a deposit. I ask when I'll get it back.",
+            "note": "A deposit is distinct from rent."
+          }
+        ],
+        "commonMistake": "Do not treat every amount in a listing as monthly rent. A Kaution and the monthly charges serve different purposes. The word Warmmiete alone does not tell you whether electricity or internet is included."
+      },
+      "items": [
+        {
+          "id": "housing-vocab.1",
+          "fr": "Die Wohnung kostet 700 Euro ohne weitere Kosten. Das ist die Kaltmiete.",
+          "en": "The apartment costs 700 euros before additional charges. That's the basic rent.",
+          "ex": "Die Wohnung kostet 700 Euro ohne weitere Kosten. Das ist die Kaltmiete.",
+          "exEn": "The apartment costs 700 euros before additional charges. That's the basic rent.",
+          "blank": "Kaltmiete",
+          "note": "Kaltmiete leaves additional charges out.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.2",
+          "fr": "Zur Miete kommen 120 Euro Nebenkosten. Im Vertrag steht, was damit bezahlt wird.",
+          "en": "There are 120 euros in additional charges on top of the rent. The contract states what they cover.",
+          "ex": "Zur Miete kommen 120 Euro Nebenkosten. Im Vertrag steht, was damit bezahlt wird.",
+          "exEn": "There are 120 euros in additional charges on top of the rent. The contract states what they cover.",
+          "blank": "Nebenkosten",
+          "note": "Nebenkosten are charged in addition to basic rent.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.3",
+          "fr": "Beim Einzug zahle ich eine Kaution. Ich frage, wann ich sie zurückbekomme.",
+          "en": "When I move in I pay a deposit. I ask when I'll get it back.",
+          "ex": "Beim Einzug zahle ich eine Kaution. Ich frage, wann ich sie zurückbekomme.",
+          "exEn": "When I move in I pay a deposit. I ask when I'll get it back.",
+          "blank": "Kaution",
+          "note": "A deposit is distinct from rent.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.4",
+          "fr": "Das Zimmer gehört Herrn Wolf. Er ist mein Vermieter.",
+          "en": "The room belongs to Mr. Wolf. He's my landlord.",
+          "ex": "Das Zimmer gehört Herrn Wolf. Er ist mein Vermieter.",
+          "exEn": "The room belongs to Mr. Wolf. He's my landlord.",
+          "blank": "Vermieter",
+          "note": "A Vermieter rents the space out.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.5",
+          "fr": "Nora wohnt dort und zahlt jeden Monat. Sie ist die neue Mieterin.",
+          "en": "Nora lives there and pays every month. She's the new tenant.",
+          "ex": "Nora wohnt dort und zahlt jeden Monat. Sie ist die neue Mieterin.",
+          "exEn": "Nora lives there and pays every month. She's the new tenant.",
+          "blank": "Mieterin",
+          "note": "The resident renting it is a Mieterin.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.6",
+          "fr": "Wir teilen Küche und Bad. Jeder hat ein Zimmer in der WG.",
+          "en": "We share the kitchen and bathroom. Each of us has a room in the shared flat.",
+          "ex": "Wir teilen Küche und Bad. Jeder hat ein Zimmer in der WG.",
+          "exEn": "We share the kitchen and bathroom. Each of us has a room in the shared flat.",
+          "blank": "WG",
+          "note": "WG stands for Wohngemeinschaft.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.7",
+          "fr": "Im Mietvertrag steht der erste Tag der Miete. Ich lese ihn vor der Unterschrift.",
+          "en": "The rental agreement gives the first day of the tenancy. I read it before signing.",
+          "ex": "Im Mietvertrag steht der erste Tag der Miete. Ich lese ihn vor der Unterschrift.",
+          "exEn": "The rental agreement gives the first day of the tenancy. I read it before signing.",
+          "blank": "Mietvertrag",
+          "note": "The written agreement sets the terms.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.8",
+          "fr": "Wir treffen die Vermieterin zur Besichtigung. Danach entscheiden wir, ob wir einziehen möchten.",
+          "en": "We're meeting the landlady for a viewing. Then we'll decide whether we'd like to move in.",
+          "ex": "Wir treffen die Vermieterin zur Besichtigung. Danach entscheiden wir, ob wir einziehen möchten.",
+          "exEn": "We're meeting the landlady for a viewing. Then we'll decide whether we'd like to move in.",
+          "blank": "Besichtigung",
+          "note": "A Besichtigung lets you see the place.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.9",
+          "fr": "Die Hausordnung hängt am Eingang. Dort stehen die Zeiten für Ruhe im Haus.",
+          "en": "The house rules are posted at the entrance. They give the building's quiet hours.",
+          "ex": "Die Hausordnung hängt am Eingang. Dort stehen die Zeiten für Ruhe im Haus.",
+          "exEn": "The house rules are posted at the entrance. They give the building's quiet hours.",
+          "blank": "Hausordnung",
+          "note": "The rules apply to people using the building.",
+          "testable": true
+        },
+        {
+          "id": "housing-vocab.10",
+          "fr": "Die Anzeige nennt eine Warmmiete von 900 Euro. Ich frage, ob Strom extra kostet.",
+          "en": "The advertisement gives a rent including charges of 900 euros. I ask whether electricity costs extra.",
+          "ex": "Die Anzeige nennt eine Warmmiete von 900 Euro. Ich frage, ob Strom extra kostet.",
+          "exEn": "The advertisement gives a rent including charges of 900 euros. I ask whether electricity costs extra.",
+          "blank": "Warmmiete",
+          "note": "Check the charges that this figure includes.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "housing-vocab.p1",
+          "fr": "Die Mieterin zahlt heute die ___. Am Ende der Mietzeit kann sie das Geld zurückbekommen.",
+          "ask": "Which type of payment does this describe? «Die Mieterin zahlt heute die ___. Am Ende der Mietzeit kann sie das Geld zurückbekommen.»",
+          "en": "Kaution",
+          "ex": "Die Mieterin zahlt heute die Kaution. Am Ende der Mietzeit kann sie das Geld zurückbekommen.",
+          "exEn": "The tenant pays the deposit today. At the end of the tenancy she can get the money back.",
+          "options": [
+            "Kaltmiete",
+            "Fahrkarte",
+            "Stromrechnung"
+          ]
+        },
+        {
+          "id": "housing-vocab.p2",
+          "fr": "Paul will die Wohnung zunächst sehen. Er bittet um einen Termin zur ___.",
+          "ask": "What kind of appointment does he need? «Paul will die Wohnung zunächst sehen. Er bittet um einen Termin zur ___.»",
+          "en": "Besichtigung",
+          "ex": "Paul will die Wohnung zunächst sehen. Er bittet um einen Termin zur Besichtigung.",
+          "exEn": "Paul wants to see the apartment first. He asks for a viewing appointment.",
+          "options": [
+            "Kündigung",
+            "Überweisung",
+            "Anmeldung"
+          ]
+        },
+        {
+          "id": "housing-vocab.p3",
+          "fr": "In der Anzeige steht WG. Eine Studentin sucht jemanden für das zweite Zimmer.",
+          "ask": "What does WG mean in this rental ad? «In der Anzeige steht WG. Eine Studentin sucht jemanden für das zweite Zimmer.»",
+          "en": "A shared apartment.",
+          "ex": "In der Anzeige steht WG. Eine Studentin sucht jemanden für das zweite Zimmer.",
+          "exEn": "The ad says WG. A student is looking for someone for the second room.",
+          "options": [
+            "A private garage.",
+            "A utility bill.",
+            "A property sale."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-admin-vocab",
+      "level": "B1",
+      "category": "vocabulary",
+      "prerequisites": [
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "At an office, make an appointment, bring the right proof and tell a signature from an application. At the bank, an Überweisung moves money and an IBAN identifies an account. Use the stated institution and the concrete next step before choosing the word.",
+        "examples": [
+          {
+            "fr": "Wir brauchen mehr Zeit für den Antrag. Am Telefon vereinbaren wir einen Termin.",
+            "en": "We need more time for the application. We arrange an appointment by phone.",
+            "note": "A Termin sets a time to meet."
+          },
+          {
+            "fr": "Bitte füllen Sie das Formular aus. In die erste Zeile kommt Ihr Name.",
+            "en": "Please fill out the form. Your name goes on the first line.",
+            "note": "A form has fields to complete."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Unten fehlt Ihre Unterschrift. Bitte schreiben Sie dort Ihren Namen.",
+            "en": "Your signature is missing at the bottom. Please sign your name there.",
+            "note": "A signature confirms who signed."
+          }
+        ],
+        "commonMistake": "A document you submit is an Antrag, while a Bescheinigung confirms a fact. An Überweisung is a transfer and a Gebühr is a fee. Do not infer requirements for every office from a single example."
+      },
+      "items": [
+        {
+          "id": "everyday-admin-vocab.1",
+          "fr": "Wir brauchen mehr Zeit für den Antrag. Am Telefon vereinbaren wir einen Termin.",
+          "en": "We need more time for the application. We arrange an appointment by phone.",
+          "ex": "Wir brauchen mehr Zeit für den Antrag. Am Telefon vereinbaren wir einen Termin.",
+          "exEn": "We need more time for the application. We arrange an appointment by phone.",
+          "blank": "Termin",
+          "note": "A Termin sets a time to meet.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.2",
+          "fr": "Bitte füllen Sie das Formular aus. In die erste Zeile kommt Ihr Name.",
+          "en": "Please fill out the form. Your name goes on the first line.",
+          "ex": "Bitte füllen Sie das Formular aus. In die erste Zeile kommt Ihr Name.",
+          "exEn": "Please fill out the form. Your name goes on the first line.",
+          "blank": "Formular",
+          "note": "A form has fields to complete.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.3",
+          "fr": "Unten fehlt Ihre Unterschrift. Bitte schreiben Sie dort Ihren Namen.",
+          "en": "Your signature is missing at the bottom. Please sign your name there.",
+          "ex": "Unten fehlt Ihre Unterschrift. Bitte schreiben Sie dort Ihren Namen.",
+          "exEn": "Your signature is missing at the bottom. Please sign your name there.",
+          "blank": "Unterschrift",
+          "note": "A signature confirms who signed.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.4",
+          "fr": "Der Ausweis liegt zu Hause. Ohne ihn kann ich meine Identität hier nicht zeigen.",
+          "en": "My ID is at home. Without it I can't show who I am here.",
+          "ex": "Der Ausweis liegt zu Hause. Ohne ihn kann ich meine Identität hier nicht zeigen.",
+          "exEn": "My ID is at home. Without it I can't show who I am here.",
+          "blank": "Ausweis",
+          "note": "An Ausweis identifies the holder.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.5",
+          "fr": "Ich stelle einen Antrag auf einen neuen Pass. Die Mitarbeiterin nimmt meine Unterlagen an.",
+          "en": "I'm applying for a new passport. The employee accepts my documents.",
+          "ex": "Ich stelle einen Antrag auf einen neuen Pass. Die Mitarbeiterin nimmt meine Unterlagen an.",
+          "exEn": "I'm applying for a new passport. The employee accepts my documents.",
+          "blank": "Antrag",
+          "note": "Antrag stands for the formal request.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.6",
+          "fr": "Die Schule gibt mir eine Bescheinigung. Darin bestätigt sie meine Teilnahme.",
+          "en": "The school gives me a certificate. In it the school confirms my attendance.",
+          "ex": "Die Schule gibt mir eine Bescheinigung. Darin bestätigt sie meine Teilnahme.",
+          "exEn": "The school gives me a certificate. In it the school confirms my attendance.",
+          "blank": "Bescheinigung",
+          "note": "Bescheinigung confirms something.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.7",
+          "fr": "Für die Karte fällt eine Gebühr an. Ich bezahle am Schalter.",
+          "en": "There's a fee for the card. I pay at the counter.",
+          "ex": "Für die Karte fällt eine Gebühr an. Ich bezahle am Schalter.",
+          "exEn": "There's a fee for the card. I pay at the counter.",
+          "blank": "Gebühr",
+          "note": "A Gebühr is a charge for a service.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.8",
+          "fr": "Die Bank bittet um die IBAN. Ohne diese Nummer soll ich die Zahlung nicht abschicken.",
+          "en": "The bank asks for the IBAN. I'm not supposed to send the payment without that number.",
+          "ex": "Die Bank bittet um die IBAN. Ohne diese Nummer soll ich die Zahlung nicht abschicken.",
+          "exEn": "The bank asks for the IBAN. I'm not supposed to send the payment without that number.",
+          "blank": "IBAN",
+          "note": "An IBAN identifies the account.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.9",
+          "fr": "Ich muss die Miete zahlen. Dafür mache ich eine Überweisung.",
+          "en": "I have to pay the rent. I make a bank transfer to do it.",
+          "ex": "Ich muss die Miete zahlen. Dafür mache ich eine Überweisung.",
+          "exEn": "I have to pay the rent. I make a bank transfer to do it.",
+          "blank": "Überweisung",
+          "note": "An Überweisung sends funds to an account.",
+          "testable": true
+        },
+        {
+          "id": "everyday-admin-vocab.10",
+          "fr": "Wo muss ich meinen Wohnort anmelden? Die Stadt nennt mir das richtige Büro.",
+          "en": "Where do I need to register where I live? The city tells me which office to go to.",
+          "ex": "Wo muss ich meinen Wohnort anmelden? Die Stadt nennt mir das richtige Büro.",
+          "exEn": "Where do I need to register where I live? The city tells me which office to go to.",
+          "blank": "anmelden",
+          "note": "Anmelden here concerns registering a residence.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-admin-vocab.p1",
+          "fr": "Die Mitarbeiterin braucht deine ___. Unten ist dafür eine freie Zeile.",
+          "ask": "What is she asking you to add? «Die Mitarbeiterin braucht deine ___. Unten ist dafür eine freie Zeile.»",
+          "en": "Unterschrift",
+          "ex": "Die Mitarbeiterin braucht deine Unterschrift. Unten ist dafür eine freie Zeile.",
+          "exEn": "The employee needs your signature. There's an empty line for it at the bottom.",
+          "options": [
+            "Geburtsstadt",
+            "Miete",
+            "Anrede"
+          ]
+        },
+        {
+          "id": "everyday-admin-vocab.p2",
+          "fr": "Das Kino bestätigt schriftlich, dass ich dort arbeite. Diese ___ zeige ich der Bank.",
+          "ask": "Which document confirms a fact already true? «Das Kino bestätigt schriftlich, dass ich dort arbeite. Diese ___ zeige ich der Bank.»",
+          "en": "Bescheinigung",
+          "ex": "Das Kino bestätigt schriftlich, dass ich dort arbeite. Diese Bescheinigung zeige ich der Bank.",
+          "exEn": "The movie theater confirms in writing that I work there. I show that certificate to the bank.",
+          "options": [
+            "Bewerbung",
+            "Besichtigung",
+            "Überweisung"
+          ]
+        },
+        {
+          "id": "everyday-admin-vocab.p3",
+          "fr": "Das Geld soll von meinem Konto auf dein Konto gehen. Ich mache eine ___.",
+          "ask": "Which transaction is described? «Das Geld soll von meinem Konto auf dein Konto gehen. Ich mache eine ___.»",
+          "en": "Überweisung",
+          "ex": "Das Geld soll von meinem Konto auf dein Konto gehen. Ich mache eine Überweisung.",
+          "exEn": "The money is supposed to go from my account to yours. I'm making a transfer.",
+          "options": [
+            "Abhebung",
+            "Bestellung",
+            "Unterschrift"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "false-friends",
+      "level": "B1",
+      "category": "vocabulary",
+      "prerequisites": [
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "Similar-looking German and English words can point to quite different things. Read the surrounding action: aktuell describes what is current, eventuell leaves something possible, and sensibel describes sensitivity. Confirm the sense before reaching for a familiar-looking translation.",
+        "examples": [
+          {
+            "fr": "Die Firma hat einen neuen Chef. Er leitet ab Montag unser Team.",
+            "en": "The company has a new boss. He'll manage our team starting Monday.",
+            "note": "Chef names the person in charge here."
+          },
+          {
+            "fr": "Ich habe eine Antwort bekommen. Sie kam heute per Post.",
+            "en": "I received an answer. It came by mail today.",
+            "note": "Bekommen refers to receiving something."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Das alte Heft gilt nicht mehr. Im aktuellen Heft stehen die neuen Preise.",
+            "en": "The old booklet is no longer valid. The current booklet gives the new prices.",
+            "note": "Aktuell means current."
+          }
+        ],
+        "commonMistake": "German bekommen usually means receive, not become. Chef generally refers to the boss; Koch or Köchin names the person who cooks professionally."
+      },
+      "items": [
+        {
+          "id": "false-friends.1",
+          "fr": "Die Firma hat einen neuen Chef. Er leitet ab Montag unser Team.",
+          "en": "The company has a new boss. He'll manage our team starting Monday.",
+          "ex": "Die Firma hat einen neuen Chef. Er leitet ab Montag unser Team.",
+          "exEn": "The company has a new boss. He'll manage our team starting Monday.",
+          "blank": "Chef",
+          "note": "Chef names the person in charge here.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.2",
+          "fr": "Ich habe eine Antwort bekommen. Sie kam heute per Post.",
+          "en": "I received an answer. It came by mail today.",
+          "ex": "Ich habe eine Antwort bekommen. Sie kam heute per Post.",
+          "exEn": "I received an answer. It came by mail today.",
+          "blank": "bekommen",
+          "note": "Bekommen refers to receiving something.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.3",
+          "fr": "Das alte Heft gilt nicht mehr. Im aktuellen Heft stehen die neuen Preise.",
+          "en": "The old booklet is no longer valid. The current booklet gives the new prices.",
+          "ex": "Das alte Heft gilt nicht mehr. Im aktuellen Heft stehen die neuen Preise.",
+          "exEn": "The old booklet is no longer valid. The current booklet gives the new prices.",
+          "blank": "aktuellen",
+          "note": "Aktuell means current.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.4",
+          "fr": "Wir fahren eventuell am Samstag. Entschieden haben wir noch nichts.",
+          "en": "We might leave on Saturday. We haven't decided anything yet.",
+          "ex": "Wir fahren eventuell am Samstag. Entschieden haben wir noch nichts.",
+          "exEn": "We might leave on Saturday. We haven't decided anything yet.",
+          "blank": "eventuell",
+          "note": "Eventuell expresses possibility.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.5",
+          "fr": "Mara ist sehr sensibel. Ein harter Ton macht sie schnell traurig.",
+          "en": "Mara is very sensitive. A harsh tone makes her sad quickly.",
+          "ex": "Mara ist sehr sensibel. Ein harter Ton macht sie schnell traurig.",
+          "exEn": "Mara is very sensitive. A harsh tone makes her sad quickly.",
+          "blank": "sensibel",
+          "note": "Sensibel is about sensitivity here.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.6",
+          "fr": "Er wird bald zwanzig. Sein Geburtstag ist nächste Woche.",
+          "en": "He'll soon turn twenty. His birthday is next week.",
+          "ex": "Er wird bald zwanzig. Sein Geburtstag ist nächste Woche.",
+          "exEn": "He'll soon turn twenty. His birthday is next week.",
+          "blank": "bald",
+          "note": "Bald refers to time.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.7",
+          "fr": "Sie malt morgens im Gymnasium. Nach der Schule geht sie nach Hause.",
+          "en": "She paints at her secondary school in the mornings. After school she goes home.",
+          "ex": "Sie malt morgens im Gymnasium. Nach der Schule geht sie nach Hause.",
+          "exEn": "She paints at her secondary school in the mornings. After school she goes home.",
+          "blank": "Gymnasium",
+          "note": "The German noun names a school type, not a sports hall.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.8",
+          "fr": "Die Frau arbeitet in einer Fabrik. Dort werden Fahrräder gebaut.",
+          "en": "The woman works in a factory. They make bicycles there.",
+          "ex": "Die Frau arbeitet in einer Fabrik. Dort werden Fahrräder gebaut.",
+          "exEn": "The woman works in a factory. They make bicycles there.",
+          "blank": "Fabrik",
+          "note": "Fabrik names the place of manufacture.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.9",
+          "fr": "Wir lesen einen Roman. Die Geschichte spielt in Berlin.",
+          "en": "We're reading a novel. The story takes place in Berlin.",
+          "ex": "Wir lesen einen Roman. Die Geschichte spielt in Berlin.",
+          "exEn": "We're reading a novel. The story takes place in Berlin.",
+          "blank": "Roman",
+          "note": "Roman names a work of fiction.",
+          "testable": true
+        },
+        {
+          "id": "false-friends.10",
+          "fr": "Der Laden verkauft Handys. Dort hat Tim sein neues Telefon gekauft.",
+          "en": "The store sells mobile phones. Tim bought his new phone there.",
+          "ex": "Der Laden verkauft Handys. Dort hat Tim sein neues Telefon gekauft.",
+          "exEn": "The store sells mobile phones. Tim bought his new phone there.",
+          "blank": "Handys",
+          "note": "Handy is a German noun for a mobile phone.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "false-friends.p1",
+          "fr": "Ich habe ein Geschenk bekommen. Meine Tante hat es mir geschickt.",
+          "ask": "What does bekommen mean here? «Ich habe ein Geschenk bekommen. Meine Tante hat es mir geschickt.»",
+          "en": "receive",
+          "ex": "Ich habe ein Geschenk bekommen. Meine Tante hat es mir geschickt.",
+          "exEn": "I received a present. My aunt sent it to me.",
+          "options": [
+            "become",
+            "forget",
+            "unwrap"
+          ]
+        },
+        {
+          "id": "false-friends.p2",
+          "fr": "Die Reise findet eventuell im Juni statt. Die Gruppe muss noch entscheiden.",
+          "ask": "What is known about the June date? «Die Reise findet eventuell im Juni statt. Die Gruppe muss noch entscheiden.»",
+          "en": "It is possible.",
+          "ex": "Die Reise findet eventuell im Juni statt. Die Gruppe muss noch entscheiden.",
+          "exEn": "The trip may take place in June. The group still has to decide.",
+          "options": [
+            "It is certain in the end.",
+            "It was cancelled.",
+            "It was in the past."
+          ]
+        },
+        {
+          "id": "false-friends.p3",
+          "fr": "Die Küche ist geschlossen. Der Chef spricht im Büro mit seinen Mitarbeitenden.",
+          "ask": "Which role does Chef identify in this scene? «Die Küche ist geschlossen. Der Chef spricht im Büro mit seinen Mitarbeitenden.»",
+          "en": "The manager.",
+          "ex": "Die Küche ist geschlossen. Der Chef spricht im Büro mit seinen Mitarbeitenden.",
+          "exEn": "The kitchen is closed. The boss is talking with his staff in the office.",
+          "options": [
+            "The electrician.",
+            "The customer.",
+            "The food supplier."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "separable-prefix-meanings",
+      "level": "B1",
+      "category": "vocabulary",
+      "prerequisites": [
+        "perfekt-participle-types",
+        "separable-verbs"
+      ],
+      "teaching": {
+        "rule": "A prefix can help you guess an action: anfahren can mark the start of movement and zurückbringen expresses bringing something back. A separable prefix stands at the end of a finite main clause, but guessing from a prefix alone is unreliable. Check the whole verb against the scene.",
+        "examples": [
+          {
+            "fr": "Die Tür ist noch zu. Bitte mach sie auf.",
+            "en": "The door is still closed. Please open it.",
+            "note": "Aufmachen opens the door."
+          },
+          {
+            "fr": "Der Film ist vorbei. Ich schalte den Fernseher aus.",
+            "en": "The movie is over. I switch the television off.",
+            "note": "Ausschalten stops the device."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Die Bibliothek braucht das Buch. Ich bringe es morgen zurück.",
+            "en": "The library needs the book. I'll return it tomorrow.",
+            "note": "Zurückbringen indicates a return."
+          }
+        ],
+        "commonMistake": "Understand the difference between a useful direction cue and a guarantee of meaning. Aufmachen and aufhören both have auf, yet one means open and the other stop."
+      },
+      "items": [
+        {
+          "id": "separable-prefix-meanings.1",
+          "fr": "Die Tür ist noch zu. Bitte mach sie auf.",
+          "en": "The door is still closed. Please open it.",
+          "ex": "Die Tür ist noch zu. Bitte mach sie auf.",
+          "exEn": "The door is still closed. Please open it.",
+          "blank": "auf",
+          "note": "Aufmachen opens the door.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.2",
+          "fr": "Der Film ist vorbei. Ich schalte den Fernseher aus.",
+          "en": "The movie is over. I switch the television off.",
+          "ex": "Der Film ist vorbei. Ich schalte den Fernseher aus.",
+          "exEn": "The movie is over. I switch the television off.",
+          "blank": "aus",
+          "note": "Ausschalten stops the device.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.3",
+          "fr": "Die Bibliothek braucht das Buch. Ich bringe es morgen zurück.",
+          "en": "The library needs the book. I'll return it tomorrow.",
+          "ex": "Die Bibliothek braucht das Buch. Ich bringe es morgen zurück.",
+          "exEn": "The library needs the book. I'll return it tomorrow.",
+          "blank": "zurück",
+          "note": "Zurückbringen indicates a return.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.4",
+          "fr": "Alle sitzen im Bus. Jetzt fährt er los.",
+          "en": "Everyone is on the bus. Now it's setting off.",
+          "ex": "Alle sitzen im Bus. Jetzt fährt er los.",
+          "exEn": "Everyone is on the bus. Now it's setting off.",
+          "blank": "los",
+          "note": "Losfahren starts the journey.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.5",
+          "fr": "Vera bleibt vor der Treppe stehen. Sie zieht ihre Schuhe aus.",
+          "en": "Vera stops in front of the stairs. She takes off her shoes.",
+          "ex": "Vera bleibt vor der Treppe stehen. Sie zieht ihre Schuhe aus.",
+          "exEn": "Vera stops in front of the stairs. She takes off her shoes.",
+          "blank": "aus",
+          "note": "Ausziehen here removes clothing.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.6",
+          "fr": "Das Kind steht neben mir. Es hört der Geschichte zu.",
+          "en": "The child is standing beside me. The child is listening to the story.",
+          "ex": "Das Kind steht neben mir. Es hört der Geschichte zu.",
+          "exEn": "The child is standing beside me. The child is listening to the story.",
+          "blank": "zu",
+          "note": "Zuhören takes a dative object.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.7",
+          "fr": "Wir fahren morgen an den See. Komm doch mit!",
+          "en": "We're going to the lake tomorrow. Come along!",
+          "ex": "Wir fahren morgen an den See. Komm doch mit!",
+          "exEn": "We're going to the lake tomorrow. Come along!",
+          "blank": "mit",
+          "note": "Mitkommen means to accompany others.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.8",
+          "fr": "Meine Mutter schläft schon. Ich rufe sie morgen an.",
+          "en": "My mother is already asleep. I'll call her tomorrow.",
+          "ex": "Meine Mutter schläft schon. Ich rufe sie morgen an.",
+          "exEn": "My mother is already asleep. I'll call her tomorrow.",
+          "blank": "an",
+          "note": "Anrufen means to telephone.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.9",
+          "fr": "Es ist zehn Uhr. Bitte hört mit der Musik auf.",
+          "en": "It's ten o'clock. Please stop playing the music.",
+          "ex": "Es ist zehn Uhr. Bitte hört mit der Musik auf.",
+          "exEn": "It's ten o'clock. Please stop playing the music.",
+          "blank": "auf",
+          "note": "Aufhören means stop and cannot be inferred by translating auf alone.",
+          "testable": true
+        },
+        {
+          "id": "separable-prefix-meanings.10",
+          "fr": "Der Schrank ist leer. Ich räume die Bücher wieder ein.",
+          "en": "The cabinet is empty. I put the books back inside.",
+          "ex": "Der Schrank ist leer. Ich räume die Bücher wieder ein.",
+          "exEn": "The cabinet is empty. I put the books back inside.",
+          "blank": "ein",
+          "note": "Einräumen puts things away inside.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "separable-prefix-meanings.p1",
+          "fr": "Das Geschäft ist dunkel. Morgens schalten wir die Lampen ___.",
+          "ask": "Which particle makes einschalten mean switch on? «Das Geschäft ist dunkel. Morgens schalten wir die Lampen ___.»",
+          "en": "ein",
+          "ex": "Das Geschäft ist dunkel. Morgens schalten wir die Lampen ein.",
+          "exEn": "The shop is dark. In the mornings we switch the lights on.",
+          "options": [
+            "aus",
+            "weg",
+            "zurück"
+          ]
+        },
+        {
+          "id": "separable-prefix-meanings.p2",
+          "fr": "Die Bücher gehören mir nicht. Am Freitag gebe ich sie ___.",
+          "ask": "Which particle explicitly signals return? «Die Bücher gehören mir nicht. Am Freitag gebe ich sie ___.»",
+          "en": "zurück",
+          "ex": "Die Bücher gehören mir nicht. Am Freitag gebe ich sie zurück.",
+          "exEn": "The books don't belong to me. I'm giving them back on Friday.",
+          "options": [
+            "mit",
+            "los",
+            "vor"
+          ]
+        },
+        {
+          "id": "separable-prefix-meanings.p3",
+          "fr": "Die Gäste sind angekommen. Sie steigen vor dem Haus ___.",
+          "ask": "Which particle marks getting out here? «Die Gäste sind angekommen. Sie steigen vor dem Haus ___.»",
+          "en": "aus",
+          "ex": "Die Gäste sind angekommen. Sie steigen vor dem Haus aus.",
+          "exEn": "The guests have arrived. They're getting out in front of the house.",
+          "options": [
+            "zu",
+            "um",
+            "ein"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sentence-stress-and-rhythm",
+      "level": "B1",
+      "category": "pronunciation",
+      "prerequisites": [
+        "schwa-and-reduced-endings",
+        "word-stress-first-syllable"
+      ],
+      "teaching": {
+        "rule": "In spoken German the prominent word often carries new or corrected information. A speaker can put prominence on a different word to correct a different part of what was said. The written examples state the intended contrast so that you can identify it without hearing a recording.",
+        "examples": [
+          {
+            "fr": "Du sagst, Tom kommt. Ich sage: „LENA kommt.“",
+            "en": "You say Tom is coming. I say, “LENA is coming.”",
+            "note": "The corrected detail is the person."
+          },
+          {
+            "fr": "Wir treffen uns nicht morgen. „Wir treffen uns HEUTE“, sage ich.",
+            "en": "We're not meeting tomorrow. “We're meeting TODAY,” I say.",
+            "note": "The intended correction concerns the day."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Er sucht keinen grünen Stift. „Den ROTEN brauche ich.“",
+            "en": "He isn't looking for a green pen. “I need the RED one.”",
+            "note": "Color is in focus."
+          }
+        ],
+        "commonMistake": "Word order and spelling alone do not fix every sentence accent. Capitals in these examples are a reading aid for the intended focus. They are not ordinary sentence spelling or proof of anyone's pronunciation."
+      },
+      "items": [
+        {
+          "id": "sentence-stress-and-rhythm.1",
+          "fr": "Du sagst, Tom kommt. Ich sage: „LENA kommt.“",
+          "en": "You say Tom is coming. I say, “LENA is coming.”",
+          "ex": "Du sagst, Tom kommt. Ich sage: „LENA kommt.“",
+          "exEn": "You say Tom is coming. I say, “LENA is coming.”",
+          "blank": "LENA",
+          "note": "The corrected detail is the person.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.2",
+          "fr": "Wir treffen uns nicht morgen. „Wir treffen uns HEUTE“, sage ich.",
+          "en": "We're not meeting tomorrow. “We're meeting TODAY,” I say.",
+          "ex": "Wir treffen uns nicht morgen. „Wir treffen uns HEUTE“, sage ich.",
+          "exEn": "We're not meeting tomorrow. “We're meeting TODAY,” I say.",
+          "blank": "HEUTE",
+          "note": "The intended correction concerns the day.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.3",
+          "fr": "Er sucht keinen grünen Stift. „Den ROTEN brauche ich.“",
+          "en": "He isn't looking for a green pen. “I need the RED one.”",
+          "ex": "Er sucht keinen grünen Stift. „Den ROTEN brauche ich.“",
+          "exEn": "He isn't looking for a green pen. “I need the RED one.”",
+          "blank": "ROTEN",
+          "note": "Color is in focus.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.4",
+          "fr": "Nicht kaufen, sagt sie. „Ich will es nur LEIHEN.“",
+          "en": "Not buy, she says. “I only want to BORROW it.”",
+          "ex": "Nicht kaufen, sagt sie. „Ich will es nur LEIHEN.“",
+          "exEn": "Not buy, she says. “I only want to BORROW it.”",
+          "blank": "LEIHEN",
+          "note": "The contrast is between two actions.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.5",
+          "fr": "Die Frage lautet: Wer ruft an? „MEINE SCHWESTER ruft an.“",
+          "en": "The question is: Who's calling? “MY SISTER is calling.”",
+          "ex": "Die Frage lautet: Wer ruft an? „MEINE SCHWESTER ruft an.“",
+          "exEn": "The question is: Who's calling? “MY SISTER is calling.”",
+          "blank": "MEINE SCHWESTER",
+          "note": "The answer supplies the missing person.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.6",
+          "fr": "Nicht der Tisch fehlt. „Der STUHL fehlt“, sagt Ben.",
+          "en": "The table isn't missing. “The CHAIR is missing,” says Ben.",
+          "ex": "Nicht der Tisch fehlt. „Der STUHL fehlt“, sagt Ben.",
+          "exEn": "The table isn't missing. “The CHAIR is missing,” says Ben.",
+          "blank": "STUHL",
+          "note": "The correction replaces the object under discussion.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.7",
+          "fr": "„Um drei?“, fragt Lea. „Nein, um VIER“, antworte ich.",
+          "en": "“At three?” Lea asks. “No, at FOUR,” I reply.",
+          "ex": "„Um drei?“, fragt Lea. „Nein, um VIER“, antworte ich.",
+          "exEn": "“At three?” Lea asks. “No, at FOUR,” I reply.",
+          "blank": "VIER",
+          "note": "The times are contrasted.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.8",
+          "fr": "Wir fahren nicht nach Bonn. „Nach KÖLN fahren wir.“",
+          "en": "We're not going to Bonn. “We're going to COLOGNE.”",
+          "ex": "Wir fahren nicht nach Bonn. „Nach KÖLN fahren wir.“",
+          "exEn": "We're not going to Bonn. “We're going to COLOGNE.”",
+          "blank": "KÖLN",
+          "note": "The destination supplies the new information.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.9",
+          "fr": "Sie fragt nicht nach meiner Adresse. „Deine NUMMER brauche ich.“",
+          "en": "She isn't asking for my address. “I need your NUMBER.”",
+          "ex": "Sie fragt nicht nach meiner Adresse. „Deine NUMMER brauche ich.“",
+          "exEn": "She isn't asking for my address. “I need your NUMBER.”",
+          "blank": "NUMMER",
+          "note": "The speaker corrects which information is needed.",
+          "testable": false
+        },
+        {
+          "id": "sentence-stress-and-rhythm.10",
+          "fr": "„Alle sind hier?“, fragt der Lehrer. „FAST alle“, sagt Eva.",
+          "en": "“Is everyone here?” the teacher asks. “ALMOST everyone,” says Eva.",
+          "ex": "„Alle sind hier?“, fragt der Lehrer. „FAST alle“, sagt Eva.",
+          "exEn": "“Is everyone here?” the teacher asks. “ALMOST everyone,” says Eva.",
+          "blank": "FAST",
+          "note": "The contrast is between everyone and almost everyone.",
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "sentence-stress-and-rhythm.p1",
+          "fr": "„Mit dem Zug?“ – „Nein, mit dem BUS.“",
+          "ask": "Which detail does the marked prominence correct? «„Mit dem Zug?“ – „Nein, mit dem BUS.“»",
+          "en": "Means of transport.",
+          "ex": "„Mit dem Zug?“ – „Nein, mit dem BUS.“",
+          "exEn": "“By train?” – “No, by BUS.”",
+          "options": [
+            "Day of travel.",
+            "Traveler's name.",
+            "Length of the trip."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "sentence-stress-and-rhythm.p2",
+          "fr": "„Du kommst mit.“ – „Nein, SIE kommt mit.“",
+          "ask": "What does the speaker correct in this written dialogue? «„Du kommst mit.“ – „Nein, SIE kommt mit.“»",
+          "en": "The person coming.",
+          "ex": "„Du kommst mit.“ – „Nein, SIE kommt mit.“",
+          "exEn": "“You're coming along.” – “No, SHE is coming along.”",
+          "options": [
+            "The time.",
+            "The destination.",
+            "The fare."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "sentence-stress-and-rhythm.p3",
+          "fr": "„Ist das dein Plan?“ – „UNSER Plan ist das.“",
+          "ask": "Which contrast is emphasized by the capitalized word? «„Ist das dein Plan?“ – „UNSER Plan ist das.“»",
+          "en": "One owner versus a group.",
+          "ex": "„Ist das dein Plan?“ – „UNSER Plan ist das.“",
+          "exEn": "“Is that your plan?” – “That's OUR plan.”",
+          "options": [
+            "Today versus tomorrow.",
+            "Here versus there.",
+            "Buying versus renting."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "connected-speech-reductions",
+      "level": "B1",
+      "category": "pronunciation",
+      "prerequisites": [
+        "glottal-stop-onsets",
+        "schwa-and-reduced-endings"
+      ],
+      "teaching": {
+        "rule": "In quick conversation some unstressed sounds may be weak or disappear. You may hear hab instead of habe, or a short form of an article. Use the context to recover the meaning. The written spellings below represent possible informal speech, not the standard required in a formal message.",
+        "examples": [
+          {
+            "fr": "„Ich hab keine Zeit“, sagt Lea. Sie muss gleich gehen.",
+            "en": "“I don't have time,” Lea says. She has to go right away.",
+            "note": "Hab represents habe with the final unstressed vowel dropped."
+          },
+          {
+            "fr": "„Gehn wir zu Fuß?“ Die Straße ist heute frei.",
+            "en": "“Shall we walk?” The road is clear today.",
+            "note": "Gehn is an informal rendering of gehen."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "„Ich komm morgen“, sagt Tom. Heute bleibt er zu Hause.",
+            "en": "“I'll come tomorrow,” Tom says. Today he's staying home.",
+            "note": "Komm stands for first-person komme here."
+          }
+        ],
+        "commonMistake": "Do not reproduce every reduction in writing. Common standard contractions such as zum and im differ from spellings meant only to suggest casual speech. A written example can introduce a sound pattern without checking that you can hear or produce it."
+      },
+      "items": [
+        {
+          "id": "connected-speech-reductions.1",
+          "fr": "„Ich hab keine Zeit“, sagt Lea. Sie muss gleich gehen.",
+          "en": "“I don't have time,” Lea says. She has to go right away.",
+          "ex": "„Ich hab keine Zeit“, sagt Lea. Sie muss gleich gehen.",
+          "exEn": "“I don't have time,” Lea says. She has to go right away.",
+          "blank": "hab",
+          "note": "Hab represents habe with the final unstressed vowel dropped.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.2",
+          "fr": "„Gehn wir zu Fuß?“ Die Straße ist heute frei.",
+          "en": "“Shall we walk?” The road is clear today.",
+          "ex": "„Gehn wir zu Fuß?“ Die Straße ist heute frei.",
+          "exEn": "“Shall we walk?” The road is clear today.",
+          "blank": "Gehn",
+          "note": "Gehn is an informal rendering of gehen.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.3",
+          "fr": "„Ich komm morgen“, sagt Tom. Heute bleibt er zu Hause.",
+          "en": "“I'll come tomorrow,” Tom says. Today he's staying home.",
+          "ex": "„Ich komm morgen“, sagt Tom. Heute bleibt er zu Hause.",
+          "exEn": "“I'll come tomorrow,” Tom says. Today he's staying home.",
+          "blank": "komm",
+          "note": "Komm stands for first-person komme here.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.4",
+          "fr": "„Hast du ’ne Minute?“ Sie möchte kurz etwas fragen.",
+          "en": "“Have you got a minute?” She'd like to ask something quickly.",
+          "ex": "„Hast du ’ne Minute?“ Sie möchte kurz etwas fragen.",
+          "exEn": "“Have you got a minute?” She'd like to ask something quickly.",
+          "blank": "’ne",
+          "note": "The reduced article stands for eine.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.5",
+          "fr": "„Wir brauchen ’nen Stift.“ Das Formular ist noch leer.",
+          "en": "“We need a pen.” The form is still blank.",
+          "ex": "„Wir brauchen ’nen Stift.“ Das Formular ist noch leer.",
+          "exEn": "“We need a pen.” The form is still blank.",
+          "blank": "’nen",
+          "note": "’nen represents einen before a masculine object.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.6",
+          "fr": "„Is das dein Rad?“ Ein Nachbar zeigt zur Tür.",
+          "en": "“Is that your bike?” A neighbor points toward the door.",
+          "ex": "„Is das dein Rad?“ Ein Nachbar zeigt zur Tür.",
+          "exEn": "“Is that your bike?” A neighbor points toward the door.",
+          "blank": "Is",
+          "note": "Is is a nonstandard representation of ist.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.7",
+          "fr": "„Ich seh den Zug schon.“ Am Ende der Straße gehen die Türen auf.",
+          "en": "“I can see the train already.” At the end of the street the doors open.",
+          "ex": "„Ich seh den Zug schon.“ Am Ende der Straße gehen die Türen auf.",
+          "exEn": "“I can see the train already.” At the end of the street the doors open.",
+          "blank": "seh",
+          "note": "Seh represents sehe in quick speech.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.8",
+          "fr": "„Wie geht’s dir?“ Die beiden haben sich lange nicht gesehen.",
+          "en": "“How are you?” The two haven't seen each other in a long time.",
+          "ex": "„Wie geht’s dir?“ Die beiden haben sich lange nicht gesehen.",
+          "exEn": "“How are you?” The two haven't seen each other in a long time.",
+          "blank": "geht’s",
+          "note": "Geht’s represents geht es.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.9",
+          "fr": "„Das weißte doch“, sagt sein Freund. Die beiden kennen sich gut.",
+          "en": "“You know that,” his friend says. The two know each other well.",
+          "ex": "„Das weißte doch“, sagt sein Freund. Die beiden kennen sich gut.",
+          "exEn": "“You know that,” his friend says. The two know each other well.",
+          "blank": "weißte",
+          "note": "In some casual speech weißte can represent weißt du.",
+          "testable": false
+        },
+        {
+          "id": "connected-speech-reductions.10",
+          "fr": "„Ich brauch ’n Glas Wasser.“ Der Gast hat Durst.",
+          "en": "“I need a glass of water.” The guest is thirsty.",
+          "ex": "„Ich brauch ’n Glas Wasser.“ Der Gast hat Durst.",
+          "exEn": "“I need a glass of water.” The guest is thirsty.",
+          "blank": "’n",
+          "note": "Before neuter Glas, ’n represents ein here.",
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "connected-speech-reductions.p1",
+          "fr": "„Ich hol das Rad.“ Das steht noch unten.",
+          "ask": "In this written illustration of casual speech, what does hol represent? «„Ich hol das Rad.“ Das steht noch unten.»",
+          "en": "hole",
+          "ex": "„Ich hol das Rad.“ Das steht noch unten.",
+          "exEn": "“I'll get the bicycle.” It's still downstairs.",
+          "options": [
+            "holst",
+            "geholt",
+            "holen"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "connected-speech-reductions.p2",
+          "fr": "„Hast du ’ne Karte?“ Er möchte den Weg sehen.",
+          "ask": "Which full article does the short form stand for? «„Hast du ’ne Karte?“ Er möchte den Weg sehen.»",
+          "en": "eine",
+          "ex": "„Hast du ’ne Karte?“ Er möchte den Weg sehen.",
+          "exEn": "“Do you have a map?” He wants to see the route.",
+          "options": [
+            "einen",
+            "dem",
+            "den"
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "connected-speech-reductions.p3",
+          "fr": "„Gibt’s noch Plätze?“ Zwei Freunde warten am Eingang.",
+          "ask": "Which full wording preserves the question? «„Gibt’s noch Plätze?“ Zwei Freunde warten am Eingang.»",
+          "en": "Gibt es noch Plätze?",
+          "ex": "„Gibt’s noch Plätze?“ Zwei Freunde warten am Eingang.",
+          "exEn": "“Are there any seats left?” Two friends are waiting at the entrance.",
+          "options": [
+            "Gab er noch Plätze?",
+            "Sind wir noch dort?",
+            "Gebt ihr uns Plätze?"
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "intonation-patterns",
+      "level": "B1",
+      "category": "pronunciation",
+      "prerequisites": [
+        "question-intonation"
+      ],
+      "teaching": {
+        "rule": "Intonation can help listeners distinguish a finished statement, a list that continues and an echo question. The same words can serve different intentions. The written dialogues here tell you what the speakers are doing; confirming an actual pitch movement requires listening.",
+        "examples": [
+          {
+            "fr": "„Du fährst heute?“ – „Ja, schon um sechs.“",
+            "en": "“You're leaving today?” “Yes, at six already.”",
+            "note": "The reply shows that confirmation was requested."
+          },
+          {
+            "fr": "„Wir brauchen Brot, Milch und Reis.“ Danach legt sie die Liste weg.",
+            "en": "“We need bread, milk and rice.” Then she puts the list away.",
+            "note": "In the intended reading the final item closes the list."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "„Drei Tage?“ fragt Ben erstaunt. „Ich dachte, ihr bleibt nur einen.“",
+            "en": "“Three days?” Ben asks in surprise. “I thought you were only staying one.”",
+            "note": "A repeated phrase functions as an echo question."
+          }
+        ],
+        "commonMistake": "A question mark does not make every German question end with rising pitch. Do not infer a person's regional accent from punctuation or treat a written meaning question as a listening test."
+      },
+      "items": [
+        {
+          "id": "intonation-patterns.1",
+          "fr": "„Du fährst heute?“ – „Ja, schon um sechs.“",
+          "en": "“You're leaving today?” “Yes, at six already.”",
+          "ex": "„Du fährst heute?“ – „Ja, schon um sechs.“",
+          "exEn": "“You're leaving today?” “Yes, at six already.”",
+          "blank": "heute",
+          "note": "The reply shows that confirmation was requested.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.2",
+          "fr": "„Wir brauchen Brot, Milch und Reis.“ Danach legt sie die Liste weg.",
+          "en": "“We need bread, milk and rice.” Then she puts the list away.",
+          "ex": "„Wir brauchen Brot, Milch und Reis.“ Danach legt sie die Liste weg.",
+          "exEn": "“We need bread, milk and rice.” Then she puts the list away.",
+          "blank": "Brot, Milch und Reis",
+          "note": "In the intended reading the final item closes the list.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.3",
+          "fr": "„Drei Tage?“ fragt Ben erstaunt. „Ich dachte, ihr bleibt nur einen.“",
+          "en": "“Three days?” Ben asks in surprise. “I thought you were only staying one.”",
+          "ex": "„Drei Tage?“ fragt Ben erstaunt. „Ich dachte, ihr bleibt nur einen.“",
+          "exEn": "“Three days?” Ben asks in surprise. “I thought you were only staying one.”",
+          "blank": "Drei Tage",
+          "note": "A repeated phrase functions as an echo question.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.4",
+          "fr": "„Das ist mein Platz.“ Die Frau setzt sich.",
+          "en": "“That's my seat.” The woman sits down.",
+          "ex": "„Das ist mein Platz.“ Die Frau setzt sich.",
+          "exEn": "“That's my seat.” The woman sits down.",
+          "blank": "mein Platz",
+          "note": "The scene presents a completed statement.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.5",
+          "fr": "„Wo fährt der Bus ab?“ – „Am Markt.“",
+          "en": "“Where does the bus leave from?” “From the market.”",
+          "ex": "„Wo fährt der Bus ab?“ – „Am Markt.“",
+          "exEn": "“Where does the bus leave from?” “From the market.”",
+          "blank": "Wo",
+          "note": "This information question asks for a missing location.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.6",
+          "fr": "„Wir nehmen erst die Kisten, dann den Tisch und zuletzt die Stühle.“ Alle helfen.",
+          "en": "“We'll take the boxes first, then the table, and finally the chairs.” Everyone helps.",
+          "ex": "„Wir nehmen erst die Kisten, dann den Tisch und zuletzt die Stühle.“ Alle helfen.",
+          "exEn": "“We'll take the boxes first, then the table, and finally the chairs.” Everyone helps.",
+          "blank": "dann den Tisch",
+          "note": "A middle list item indicates that more follows.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.7",
+          "fr": "„Du kennst Lena?“ – „Ja, wir waren im selben Kurs.“",
+          "en": "“You know Lena?” “Yes, we were in the same class.”",
+          "ex": "„Du kennst Lena?“ – „Ja, wir waren im selben Kurs.“",
+          "exEn": "“You know Lena?” “Yes, we were in the same class.”",
+          "blank": "Lena",
+          "note": "An apparent statement is used to seek confirmation.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.8",
+          "fr": "„Schon fertig?“ Tom schaut auf die Uhr. Er hatte mit einer Stunde gerechnet.",
+          "en": "“Finished already?” Tom looks at the clock. He'd expected an hour.",
+          "ex": "„Schon fertig?“ Tom schaut auf die Uhr. Er hatte mit einer Stunde gerechnet.",
+          "exEn": "“Finished already?” Tom looks at the clock. He'd expected an hour.",
+          "blank": "Schon fertig",
+          "note": "The shortened question conveys surprise.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.9",
+          "fr": "„Wann geht es los?“ – „Nach dem Essen.“",
+          "en": "“When are we starting?” “After the meal.”",
+          "ex": "„Wann geht es los?“ – „Nach dem Essen.“",
+          "exEn": "“When are we starting?” “After the meal.”",
+          "blank": "Wann",
+          "note": "The answer supplies the missing time.",
+          "testable": false
+        },
+        {
+          "id": "intonation-patterns.10",
+          "fr": "„Jetzt sind wir zu Hause.“ Sie legt den Schlüssel hin.",
+          "en": "“Now we're home.” She puts down the key.",
+          "ex": "„Jetzt sind wir zu Hause.“ Sie legt den Schlüssel hin.",
+          "exEn": "“Now we're home.” She puts down the key.",
+          "blank": "zu Hause",
+          "note": "The speaker presents the thought as complete.",
+          "testable": false
+        }
+      ],
+      "probes": [
+        {
+          "id": "intonation-patterns.p1",
+          "fr": "„Du hast vier Karten?“ – „Ja, eine für jeden.“",
+          "ask": "What response does the first utterance seek? «„Du hast vier Karten?“ – „Ja, eine für jeden.“»",
+          "en": "Confirmation of the number.",
+          "ex": "„Du hast vier Karten?“ – „Ja, eine für jeden.“",
+          "exEn": "“You have FOUR tickets?” “Yes, one for each of us.”",
+          "options": [
+            "The price of a ticket.",
+            "The name of the shop.",
+            "The time of departure."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "intonation-patterns.p2",
+          "fr": "„Äpfel, Brot, Milch … und was noch?“ Sie schaut auf den Zettel.",
+          "ask": "Has this speaker presented the list as finished? «„Äpfel, Brot, Milch … und was noch?“ Sie schaut auf den Zettel.»",
+          "en": "No, another item is expected.",
+          "ex": "„Äpfel, Brot, Milch … und was noch?“ Sie schaut auf den Zettel.",
+          "exEn": "“Apples, bread, milk … and what else?” She looks at the note.",
+          "options": [
+            "Yes, payment is complete.",
+            "Yes, there are only two things.",
+            "No, she is asking for the price."
+          ],
+          "mode": "recognition"
+        },
+        {
+          "id": "intonation-patterns.p3",
+          "fr": "„Wo wohnt er jetzt?“ – „Am See.“",
+          "ask": "Which kind of answer does this question request? «„Wo wohnt er jetzt?“ – „Am See.“»",
+          "en": "A place.",
+          "ex": "„Wo wohnt er jetzt?“ – „Am See.“",
+          "exEn": "“Where does he live now?” “By the lake.”",
+          "options": [
+            "A confirmation of his name.",
+            "A price.",
+            "A yes-or-no statement."
+          ],
+          "mode": "recognition"
+        }
+      ]
+    },
+    {
+      "id": "modal-particles",
+      "level": "B1",
+      "category": "phrasing",
+      "prerequisites": [
+        "softening-with-mal-and-doch",
+        "verb-second-word-order"
+      ],
+      "teaching": {
+        "rule": "In informal conversation a short unstressed word can show the speaker's attitude. Ja can point to shared knowledge; doch can remind or encourage; mal makes many requests less abrupt. Denn often adds interest or surprise in a question. The particle's effect depends on the whole exchange.",
+        "examples": [
+          {
+            "fr": "Du kennst den Weg ja. Dann kannst du uns führen.",
+            "en": "You already know the way, after all. Then you can lead us.",
+            "note": "Ja treats the knowledge as shared."
+          },
+          {
+            "fr": "Komm doch kurz herein. Wir haben noch Zeit.",
+            "en": "Why don't you come in for a moment? We still have time.",
+            "note": "Doch encourages the listener."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Zeig mir mal dein Foto. Ich bin neugierig.",
+            "en": "Show me your photo for a moment. I'm curious.",
+            "note": "Mal softens this informal request."
+          }
+        ],
+        "commonMistake": "A particle does not always have a fixed English translation. Denn in Was machst du denn hier? signals interest here; it is different from the conjunction meaning because."
+      },
+      "items": [
+        {
+          "id": "modal-particles.1",
+          "fr": "Du kennst den Weg ja. Dann kannst du uns führen.",
+          "en": "You already know the way, after all. Then you can lead us.",
+          "ex": "Du kennst den Weg ja. Dann kannst du uns führen.",
+          "exEn": "You already know the way, after all. Then you can lead us.",
+          "blank": "ja",
+          "note": "Ja treats the knowledge as shared.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.2",
+          "fr": "Komm doch kurz herein. Wir haben noch Zeit.",
+          "en": "Why don't you come in for a moment? We still have time.",
+          "ex": "Komm doch kurz herein. Wir haben noch Zeit.",
+          "exEn": "Why don't you come in for a moment? We still have time.",
+          "blank": "doch",
+          "note": "Doch encourages the listener.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.3",
+          "fr": "Zeig mir mal dein Foto. Ich bin neugierig.",
+          "en": "Show me your photo for a moment. I'm curious.",
+          "ex": "Zeig mir mal dein Foto. Ich bin neugierig.",
+          "exEn": "Show me your photo for a moment. I'm curious.",
+          "blank": "mal",
+          "note": "Mal softens this informal request.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.4",
+          "fr": "Wo wohnst du denn jetzt? Ich wusste nichts vom Umzug.",
+          "en": "So where do you live now? I hadn't heard about the move.",
+          "ex": "Wo wohnst du denn jetzt? Ich wusste nichts vom Umzug.",
+          "exEn": "So where do you live now? I hadn't heard about the move.",
+          "blank": "denn",
+          "note": "Denn shows interest in the answer.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.5",
+          "fr": "Der Laden ist zu. Dann gehen wir eben morgen hin.",
+          "en": "The shop is closed. Then we'll just go tomorrow.",
+          "ex": "Der Laden ist zu. Dann gehen wir eben morgen hin.",
+          "exEn": "The shop is closed. Then we'll just go tomorrow.",
+          "blank": "eben",
+          "note": "Eben presents a practical acceptance of the situation.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.6",
+          "fr": "„Warum bleibst du?“ – „Ich bin halt gern hier.“",
+          "en": "“Why are you staying?” “I just like it here.”",
+          "ex": "„Warum bleibst du?“ – „Ich bin halt gern hier.“",
+          "exEn": "“Why are you staying?” “I just like it here.”",
+          "blank": "halt",
+          "note": "Halt presents the explanation as something to accept.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.7",
+          "fr": "Keine Sorge. Das wird schon klappen.",
+          "en": "Don't worry. It'll work out.",
+          "ex": "Keine Sorge. Das wird schon klappen.",
+          "exEn": "Don't worry. It'll work out.",
+          "blank": "schon",
+          "note": "Schon makes the statement reassuring.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.8",
+          "fr": "Die Fenster sind dunkel. Er ist wohl nicht da.",
+          "en": "The windows are dark. He probably isn't there.",
+          "ex": "Die Fenster sind dunkel. Er ist wohl nicht da.",
+          "exEn": "The windows are dark. He probably isn't there.",
+          "blank": "wohl",
+          "note": "Wohl marks an assumption.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.9",
+          "fr": "Du wolltest doch früher gehen. Warum bist du noch hier?",
+          "en": "Weren't you going to leave earlier? Why are you still here?",
+          "ex": "Du wolltest doch früher gehen. Warum bist du noch hier?",
+          "exEn": "Weren't you going to leave earlier? Why are you still here?",
+          "blank": "doch",
+          "note": "Doch recalls what the speakers previously knew.",
+          "testable": true
+        },
+        {
+          "id": "modal-particles.10",
+          "fr": "Das ist ja dein altes Rad! Ich erkenne die Farbe wieder.",
+          "en": "Why, that's your old bicycle! I recognize the color.",
+          "ex": "Das ist ja dein altes Rad! Ich erkenne die Farbe wieder.",
+          "exEn": "Why, that's your old bicycle! I recognize the color.",
+          "blank": "ja",
+          "note": "Here ja signals a realization or surprise.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "modal-particles.p1",
+          "fr": "Mach mal das Fenster auf. Hier ist es warm.",
+          "ask": "What does mal contribute to this request? «Mach mal das Fenster auf. Hier ist es warm.»",
+          "en": "A softer conversational tone.",
+          "ex": "Mach mal das Fenster auf. Hier ist es warm.",
+          "exEn": "Open the window a moment, would you? It's warm in here.",
+          "options": [
+            "A precise appointment time.",
+            "A firm denial.",
+            "A description of the window."
+          ]
+        },
+        {
+          "id": "modal-particles.p2",
+          "fr": "„Wie heißt du denn?“ Das Kind lächelt neugierig.",
+          "ask": "Which attitude is suggested by the particle and the scene? «„Wie heißt du denn?“ Das Kind lächelt neugierig.»",
+          "en": "Curiosity.",
+          "ex": "„Wie heißt du denn?“ Das Kind lächelt neugierig.",
+          "exEn": "“So what's your name?” the child asks with a curious smile.",
+          "options": [
+            "A reason introduced by because.",
+            "A completed promise.",
+            "A formal refusal."
+          ]
+        },
+        {
+          "id": "modal-particles.p3",
+          "fr": "Es ist erst acht. Sie schläft wohl noch.",
+          "ask": "How certain is the speaker? «Es ist erst acht. Sie schläft wohl noch.»",
+          "en": "It is an assumption.",
+          "ex": "Es ist erst acht. Sie schläft wohl noch.",
+          "exEn": "It's only eight. She's probably still asleep.",
+          "options": [
+            "The speaker saw her fall asleep.",
+            "It is an order.",
+            "It is a correction of the date."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spoken-fillers",
+      "level": "B1",
+      "category": "phrasing",
+      "prerequisites": [],
+      "teaching": {
+        "rule": "A speaker can gain thinking time with ähm or also, signal agreement with genau, or invite agreement with a tag such as oder? These expressions organize conversation and are common in speech. The same spelling may have another role elsewhere, so pay attention to the turn before and after it.",
+        "examples": [
+          {
+            "fr": "„Wann hast du Zeit?“ – „Ähm, am Dienstag nach der Arbeit.“",
+            "en": "“When are you free?” “Um, on Tuesday after work.”",
+            "note": "Ähm gives the speaker time to think."
+          },
+          {
+            "fr": "„Wir treffen uns um neun.“ – „Genau, vor dem Eingang.“",
+            "en": "“We're meeting at nine.” “Exactly, in front of the entrance.”",
+            "note": "Genau confirms the detail."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "„Das war gut, oder?“ – „Ja, das fand ich auch.“",
+            "en": "“That was good, wasn't it?” “Yes, I thought so too.”",
+            "note": "Oder asks the listener for agreement."
+          }
+        ],
+        "commonMistake": "Do not treat every also as the English also: at the start of a reply it often introduces the speaker's next thought. Fillers suit some conversations better than formal written applications."
+      },
+      "items": [
+        {
+          "id": "spoken-fillers.1",
+          "fr": "„Wann hast du Zeit?“ – „Ähm, am Dienstag nach der Arbeit.“",
+          "en": "“When are you free?” “Um, on Tuesday after work.”",
+          "ex": "„Wann hast du Zeit?“ – „Ähm, am Dienstag nach der Arbeit.“",
+          "exEn": "“When are you free?” “Um, on Tuesday after work.”",
+          "blank": "Ähm",
+          "note": "Ähm gives the speaker time to think.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.2",
+          "fr": "„Wir treffen uns um neun.“ – „Genau, vor dem Eingang.“",
+          "en": "“We're meeting at nine.” “Exactly, in front of the entrance.”",
+          "ex": "„Wir treffen uns um neun.“ – „Genau, vor dem Eingang.“",
+          "exEn": "“We're meeting at nine.” “Exactly, in front of the entrance.”",
+          "blank": "Genau",
+          "note": "Genau confirms the detail.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.3",
+          "fr": "„Das war gut, oder?“ – „Ja, das fand ich auch.“",
+          "en": "“That was good, wasn't it?” “Yes, I thought so too.”",
+          "ex": "„Das war gut, oder?“ – „Ja, das fand ich auch.“",
+          "exEn": "“That was good, wasn't it?” “Yes, I thought so too.”",
+          "blank": "oder",
+          "note": "Oder asks the listener for agreement.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.4",
+          "fr": "„Und was nun?“ – „Also, wir könnten zuerst anrufen.“",
+          "en": "“And now what?” “Well, we could call first.”",
+          "ex": "„Und was nun?“ – „Also, wir könnten zuerst anrufen.“",
+          "exEn": "“And now what?” “Well, we could call first.”",
+          "blank": "Also",
+          "note": "Also opens a proposed next step.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.5",
+          "fr": "„War es leicht?“ – „Na ja, der Anfang schon.“",
+          "en": "“Was it easy?” “Well, the start was.”",
+          "ex": "„War es leicht?“ – „Na ja, der Anfang schon.“",
+          "exEn": "“Was it easy?” “Well, the start was.”",
+          "blank": "Na ja",
+          "note": "Na ja suggests a qualified answer.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.6",
+          "fr": "„Sie kommt aus Bonn, ne?“ – „Ja, genau.“",
+          "en": "“She's from Bonn, right?” “Yes, exactly.”",
+          "ex": "„Sie kommt aus Bonn, ne?“ – „Ja, genau.“",
+          "exEn": "“She's from Bonn, right?” “Yes, exactly.”",
+          "blank": "ne",
+          "note": "Ne is a colloquial confirmation tag; it is not a formal spelling requirement.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.7",
+          "fr": "„Das ist sozusagen unser zweites Wohnzimmer.“ Wir sitzen fast jeden Abend dort.",
+          "en": "“It's our second living room, so to speak.” We sit there almost every evening.",
+          "ex": "„Das ist sozusagen unser zweites Wohnzimmer.“ Wir sitzen fast jeden Abend dort.",
+          "exEn": "“It's our second living room, so to speak.” We sit there almost every evening.",
+          "blank": "sozusagen",
+          "note": "Sozusagen marks a nonliteral description.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.8",
+          "fr": "„Wie war der Abend?“ – „Irgendwie schön, aber auch anstrengend.“",
+          "en": "“How was the evening?” “Kind of nice, but tiring too.”",
+          "ex": "„Wie war der Abend?“ – „Irgendwie schön, aber auch anstrengend.“",
+          "exEn": "“How was the evening?” “Kind of nice, but tiring too.”",
+          "blank": "Irgendwie",
+          "note": "Irgendwie leaves the description approximate.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.9",
+          "fr": "„Du kommst morgen, gell?“ – „Ja, nach der Schule.“",
+          "en": "“You're coming tomorrow, right?” “Yes, after school.”",
+          "ex": "„Du kommst morgen, gell?“ – „Ja, nach der Schule.“",
+          "exEn": "“You're coming tomorrow, right?” “Yes, after school.”",
+          "blank": "gell",
+          "note": "Gell is a regional conversational tag asking for confirmation.",
+          "testable": true
+        },
+        {
+          "id": "spoken-fillers.10",
+          "fr": "„Moment, ich muss kurz überlegen.“ Dann nennt sie den Namen.",
+          "en": "“One moment, I need to think.” Then she says the name.",
+          "ex": "„Moment, ich muss kurz überlegen.“ Dann nennt sie den Namen.",
+          "exEn": "“One moment, I need to think.” Then she says the name.",
+          "blank": "Moment",
+          "note": "The speaker holds the turn while thinking.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "spoken-fillers.p1",
+          "fr": "„Welchen Tag meinst du?“ – „Ähm, ich sehe mal nach.“",
+          "ask": "What is the filler doing in this turn? «„Welchen Tag meinst du?“ – „Ähm, ich sehe mal nach.“»",
+          "en": "Buying time.",
+          "ex": "„Welchen Tag meinst du?“ – „Ähm, ich sehe mal nach.“",
+          "exEn": "“Which day do you mean?” “Um, I'll have a look.”",
+          "options": [
+            "Refusing to check.",
+            "Naming a day.",
+            "Confirming a time."
+          ]
+        },
+        {
+          "id": "spoken-fillers.p2",
+          "fr": "„Der Raum ist oben.“ – „Genau, im zweiten Stock.“",
+          "ask": "What does genau do here? «„Der Raum ist oben.“ – „Genau, im zweiten Stock.“»",
+          "en": "It signals agreement.",
+          "ex": "„Der Raum ist oben.“ – „Genau, im zweiten Stock.“",
+          "exEn": "“The room is upstairs.” “Exactly, on the second floor.”",
+          "options": [
+            "It asks for a reason.",
+            "It expresses surprise at a noise.",
+            "It ends the visit."
+          ]
+        },
+        {
+          "id": "spoken-fillers.p3",
+          "fr": "„Wir gehen zusammen, oder?“ – „Ja, gern.“",
+          "ask": "What is the speaker asking for? «„Wir gehen zusammen, oder?“ – „Ja, gern.“»",
+          "en": "Agreement with the plan.",
+          "ex": "„Wir gehen zusammen, oder?“ – „Ja, gern.“",
+          "exEn": "“We're going together, right?” “Yes, happily.”",
+          "options": [
+            "A destination's address.",
+            "A train ticket.",
+            "A list of guests."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idioms",
+      "level": "B1",
+      "category": "phrasing",
+      "prerequisites": [
+        "everyday-vocab"
+      ],
+      "teaching": {
+        "rule": "Learn an idiom as a whole expression and use the surrounding situation to infer its meaning. Die Daumen drücken wishes someone luck, Schwein haben describes a lucky outcome, and ins Fettnäpfchen treten means causing social embarrassment. These expressions are conversational.",
+        "examples": [
+          {
+            "fr": "Morgen hast du Prüfung. Ich drücke dir die Daumen.",
+            "en": "You have an exam tomorrow. I'll keep my fingers crossed for you.",
+            "note": "The speaker wishes the listener luck."
+          },
+          {
+            "fr": "Die Tür ging gerade noch auf. Wir haben Schwein gehabt und den Zug erreicht.",
+            "en": "The door opened just in time. We got lucky and caught the train.",
+            "note": "Schwein haben describes luck here."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ich habe versehentlich den falschen Namen gesagt. Da bin ich ins Fettnäpfchen getreten.",
+            "en": "I accidentally said the wrong name. I put my foot in it.",
+            "note": "The expression refers to a socially awkward mistake."
+          }
+        ],
+        "commonMistake": "Do not translate each noun literally to recover an idiom. In Ich drücke dir die Daumen nobody presses another person's thumbs. Use the whole expression and notice who benefits."
+      },
+      "items": [
+        {
+          "id": "idioms.1",
+          "fr": "Morgen hast du Prüfung. Ich drücke dir die Daumen.",
+          "en": "You have an exam tomorrow. I'll keep my fingers crossed for you.",
+          "ex": "Morgen hast du Prüfung. Ich drücke dir die Daumen.",
+          "exEn": "You have an exam tomorrow. I'll keep my fingers crossed for you.",
+          "blank": "drücke dir die Daumen",
+          "note": "The speaker wishes the listener luck.",
+          "testable": true
+        },
+        {
+          "id": "idioms.2",
+          "fr": "Die Tür ging gerade noch auf. Wir haben Schwein gehabt und den Zug erreicht.",
+          "en": "The door opened just in time. We got lucky and caught the train.",
+          "ex": "Die Tür ging gerade noch auf. Wir haben Schwein gehabt und den Zug erreicht.",
+          "exEn": "The door opened just in time. We got lucky and caught the train.",
+          "blank": "Schwein gehabt",
+          "note": "Schwein haben describes luck here.",
+          "testable": true
+        },
+        {
+          "id": "idioms.3",
+          "fr": "Ich habe versehentlich den falschen Namen gesagt. Da bin ich ins Fettnäpfchen getreten.",
+          "en": "I accidentally said the wrong name. I put my foot in it.",
+          "ex": "Ich habe versehentlich den falschen Namen gesagt. Da bin ich ins Fettnäpfchen getreten.",
+          "exEn": "I accidentally said the wrong name. I put my foot in it.",
+          "blank": "ins Fettnäpfchen getreten",
+          "note": "The expression refers to a socially awkward mistake.",
+          "testable": true
+        },
+        {
+          "id": "idioms.4",
+          "fr": "„Wo ist der Schlüssel?“ – „Keine Ahnung, ich war nicht hier.“",
+          "en": "“Where's the key?” “No idea, I wasn't here.”",
+          "ex": "„Wo ist der Schlüssel?“ – „Keine Ahnung, ich war nicht hier.“",
+          "exEn": "“Where's the key?” “No idea, I wasn't here.”",
+          "blank": "Keine Ahnung",
+          "note": "This short informal response means not knowing.",
+          "testable": true
+        },
+        {
+          "id": "idioms.5",
+          "fr": "Der Plan war zu teuer. Am Ende fiel er ins Wasser.",
+          "en": "The plan was too expensive. In the end it fell through.",
+          "ex": "Der Plan war zu teuer. Am Ende fiel er ins Wasser.",
+          "exEn": "The plan was too expensive. In the end it fell through.",
+          "blank": "fiel er ins Wasser",
+          "note": "An event or plan that falls into the water figuratively is cancelled.",
+          "testable": true
+        },
+        {
+          "id": "idioms.6",
+          "fr": "Vor dem Auftritt war ich nervös. Dann fiel mir ein Stein vom Herzen, als meine Freundin kam.",
+          "en": "I was nervous before the performance. Then I felt greatly relieved when my friend arrived.",
+          "ex": "Vor dem Auftritt war ich nervös. Dann fiel mir ein Stein vom Herzen, als meine Freundin kam.",
+          "exEn": "I was nervous before the performance. Then I felt greatly relieved when my friend arrived.",
+          "blank": "fiel mir ein Stein vom Herzen",
+          "note": "The image of a stone falling expresses relief.",
+          "testable": true
+        },
+        {
+          "id": "idioms.7",
+          "fr": "Ich dachte lange nach. Plötzlich ging mir ein Licht auf.",
+          "en": "I thought about it for a long time. Suddenly it clicked.",
+          "ex": "Ich dachte lange nach. Plötzlich ging mir ein Licht auf.",
+          "exEn": "I thought about it for a long time. Suddenly it clicked.",
+          "blank": "ging mir ein Licht auf",
+          "note": "A light coming on means understanding something.",
+          "testable": true
+        },
+        {
+          "id": "idioms.8",
+          "fr": "Wir mussten uns entscheiden. Endlich brachte sie es auf den Punkt.",
+          "en": "We had to decide. Finally she put it in a nutshell.",
+          "ex": "Wir mussten uns entscheiden. Endlich brachte sie es auf den Punkt.",
+          "exEn": "We had to decide. Finally she put it in a nutshell.",
+          "blank": "brachte sie es auf den Punkt",
+          "note": "The speaker expresses the central point clearly.",
+          "testable": true
+        },
+        {
+          "id": "idioms.9",
+          "fr": "Als ich die Lösung sah, war alles klar. Vorher stand ich auf dem Schlauch.",
+          "en": "When I saw the answer, everything was clear. Before that I just wasn't getting it.",
+          "ex": "Als ich die Lösung sah, war alles klar. Vorher stand ich auf dem Schlauch.",
+          "exEn": "When I saw the answer, everything was clear. Before that I just wasn't getting it.",
+          "blank": "stand ich auf dem Schlauch",
+          "note": "This informal expression describes temporary confusion.",
+          "testable": true
+        },
+        {
+          "id": "idioms.10",
+          "fr": "Die beiden stritten weiter. Ich musste einen kühlen Kopf bewahren.",
+          "en": "The two kept arguing. I had to keep a cool head.",
+          "ex": "Die beiden stritten weiter. Ich musste einen kühlen Kopf bewahren.",
+          "exEn": "The two kept arguing. I had to keep a cool head.",
+          "blank": "einen kühlen Kopf bewahren",
+          "note": "This means stay calm in a difficult situation.",
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "idioms.p1",
+          "fr": "Der Bus wartete trotz unserer Verspätung. „Da haben wir Schwein gehabt“, sagt Ali.",
+          "ask": "What does Ali mean? «Der Bus wartete trotz unserer Verspätung. „Da haben wir Schwein gehabt“, sagt Ali.»",
+          "en": "We were lucky.",
+          "ex": "Der Bus wartete trotz unserer Verspätung. „Da haben wir Schwein gehabt“, sagt Ali.",
+          "exEn": "The bus waited although we were late. “We got lucky there,” says Ali.",
+          "options": [
+            "We cooked a meal.",
+            "We missed the bus.",
+            "We bought a ticket."
+          ]
+        },
+        {
+          "id": "idioms.p2",
+          "fr": "„Morgen ist mein Gespräch.“ – „Ich drücke dir die Daumen!“",
+          "ask": "What is the reply doing? «„Morgen ist mein Gespräch.“ – „Ich drücke dir die Daumen!“»",
+          "en": "Wishing the person luck.",
+          "ex": "„Morgen ist mein Gespräch.“ – „Ich drücke dir die Daumen!“",
+          "exEn": "“My interview is tomorrow.” “I'll keep my fingers crossed for you!”",
+          "options": [
+            "Asking for a time.",
+            "Declining an invitation.",
+            "Giving directions."
+          ]
+        },
+        {
+          "id": "idioms.p3",
+          "fr": "Ich erwähnte die Feier, zu der Ben nicht eingeladen war. Das war ein Fettnäpfchen.",
+          "ask": "How does the speaker describe the remark? «Ich erwähnte die Feier, zu der Ben nicht eingeladen war. Das war ein Fettnäpfchen.»",
+          "en": "Socially awkward.",
+          "ex": "Ich erwähnte die Feier, zu der Ben nicht eingeladen war. Das war ein Fettnäpfchen.",
+          "exEn": "I mentioned the party Ben hadn't been invited to. That was a social misstep.",
+          "options": [
+            "Very expensive.",
+            "Literally hot.",
+            "Deliberately secret."
           ]
         }
       ]

@@ -37,3 +37,4 @@ Review the first ten Spanish B1 skills independently while the second Spanish ba
 - German 30/52, freeze `0518459d`. The initial A/B findings have been applied, including accepted genitive variants, contrastive word-order blanks and the four sampled collateral lexical changes. The private German audit records 2,555 in-band, 147 mixed, 279 unmatched and 99 above-limit pairs. More German reviews are underway. The Spanish author has produced a resolved complete draft at `8bfbfa13`.
 
 - Final Spanish pack `b49a6e3c`: all 49 concepts passed `--full`, both readers’ findings are dispositioned, and the lexical review identifies each of 727 flagged occurrence groups. A final blind spot-check of changed material remains separately identified.
+- German 40/52 at `f9ea2815`. The 3,000-rank screen classified 3,324 in-band, 194 mixed, 359 unmatched and 142 above-limit pairs. Spoken reduction and prosody scenes distinguish reading a described exchange from an audio performance.

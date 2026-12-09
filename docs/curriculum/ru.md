@@ -39,6 +39,15 @@ introduces Ю, Ё, Ы, Э), `script-signs-and-rare-letters` (display name and de
 `conjunctions-i-a-no`. TRKI source cells for aspect, both futures, the instrumental and
 uni/multi motion now say the A2 placement is a judgement (judgement calls 12 and 13 added).
 
+**Migration (9 Dec 2026, session 8, migration pass; `docs/languages/STANDARD.md`).** The
+language now follows the shared standard: this map gained the `## Completeness checklist`
+(coverage block) before the implementation list; the teaching notes were rewritten to the
+standard entry format (`notes/ru.md`); the pronunciation notes moved to `phonology/ru.md` and the
+frequency plan to `frequency/ru.md`; the reviews were rewritten to the standard tables
+(`reviews/ru.md`). **One concept added** (246): `adverbs-from-adjectives` (A2 grammar), because
+the universal domain `g-adverbs` had no concept. No id renamed, removed or re-levelled. Open
+items became owner decisions: judgement calls 14–24.
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Russian (the literary norm, *литературная норма*)
   in its real spoken use, with the standard Moscow-based pronunciation of the orthoepic
@@ -595,7 +604,7 @@ first, not the target. **These targets are planning numbers, not research findin
 **Frequency resources** (licences and the build order are in `docs/languages/ru.md` §2):
 the Russian National Corpus and its spoken subcorpus [V site responds; terms not read];
 OpenSubtitles-based lists such as FrequencyWords (MIT code, content CC BY-SA 4.0 per its README
-[V 9 Dec 2026]; the primary ranking source in `notes/ru.md` §4) [V list read]; the Sharoff, Umanskaya and Wilson *Frequency Dictionary of Russian* (Routledge,
+[V 9 Dec 2026]; the primary ranking source in `frequency/ru.md`) [V list read]; the Sharoff, Umanskaya and Wilson *Frequency Dictionary of Russian* (Routledge,
 2013; copyrighted, checking only) [V exists]; Lyashevskaya and Sharoff's frequency dictionary
 from the RNC (2009) [V exists].
 
@@ -608,6 +617,8 @@ transcripts that keep spoken forms (brief §2), not from subtitles alone.
 ---
 
 ## 4. Pronunciation inventory notes (for the pronunciation card)
+
+A short summary; the full notes, with the IPA inventory read at source today, are `phonology/ru.md`.
 
 **Vowels.** Five stressed vowel phonemes (i, e, a, o, u); ы is the variant of и after hard
 consonants (a phoneme in the St Petersburg school), a close central unrounded vowel [I]
@@ -759,6 +770,36 @@ In rough order of impact:
     reading. The map keeps `active-participles`, `passive-participles` and `verbal-adverbs` at B2
     *(judgement, frequency first)*; the short past passive of signs (the "closed" type) is
     recognised at B1 inside `short-form-adjectives`.
+14. **Files outside the language bundle** (review log D9). `docs/curriculum/README.md` (ru
+    recognition-only list and the 228 count), the FE-21 exemption and
+    `ConceptTaxonomy.recognitionOnlyIds` (add `script-cyrillic-overview`,
+    `everyday-spoken-forms`, `older-and-church-slavonic-forms`), `non-latin-foundation.md` test A4
+    (exclude `script-cyrillic-overview`) and `docs/languages/ru.md` §2.1 ("Repository MIT") need
+    their owners to update them.
+15. **Per-block feed routes** (review B1, log D5): the default mastery rule and a generic feed
+    route bind every notes entry; bespoke quick-check and Say-it targets per concept are still
+    to be authored.
+16. **Formats not built yet** (review B3, log D6): Talk/Text scenes, AI-group discussion,
+    negotiation and spontaneous dialogue. Until they exist, rubric-R concepts (B2–C2 phrasing and
+    register) are proved only by the lesson-path free response.
+17. **Frequency figures** (review B12, log D7): commit the counting script and rerun it on
+    `ru_full.txt` (`frequency/ru.md`, Checks).
+18. **Licences behind the build** (log D11, D12): the OpenCorpora data licence behind
+    `pymorphy3-dicts-ru`, and the Leipzig Corpora Collection terms, were not readable at source.
+19. **кофе gender** (log D13): accept neuter with a note, or mark it as an error in formal tasks.
+20. **Address nouns for strangers** (`addressing-strangers`, log D14): which are taught for
+    production and which for recognition; politeness varies by age and region.
+21. **Spoken clock system** (`numbers-time`, log D15): recognised at A1, produced at A2; confirm
+    or re-level.
+22. **Sensitive vocabulary** (`culture-bound-realia`, `society-politics-vocab`,
+    `mixed-speech-and-code-switching`, `social-meaning-of-variation`, log D16): every gloss passes
+    the brief §6 editorial policy before authoring.
+23. **FrequencyWords as the bootstrap primary** (log D18), against the brief §2.1 ranking
+    (FrequencyWords "Check only"): primary until Okiri's pool-caption and transcript counts
+    exist, then a cross-check.
+24. **`adverbs-from-adjectives`** (A2, added in the STANDARD.md migration for domain
+    `g-adverbs`; log D19): not seen by either reviewer; check its forms and level in the next
+    review pass.
 
 ---
 
@@ -791,6 +832,111 @@ In rough order of impact:
 - Internal: `docs/curriculum/can-do.md`; `docs/curriculum/de.md` (format and shared display
   names); `docs/curriculum-map.md` §7, §10; `docs/launch-languages.md` §3;
   `docs/redesign-pass3-notes.md` (non-Latin decisions); `docs/languages/ru.md`.
+
+---
+
+## Completeness checklist
+
+Added in the migration to `docs/languages/STANDARD.md` (9 December 2026). The coverage block maps
+every universal domain of STANDARD.md §3.3 to the concepts that realise it, or marks it `n/a`
+with a reason that is true of Russian; `late:` notes justify a domain whose first concept sits
+above the domain's latest level. Every concept of the map is accounted for: the 103 shared ids
+(all present), the domain rows, and the `specific` rows for the Russian-specific concepts. It
+replaces the interim checklist (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3) that was §1 of
+`notes/ru.md`; its substance is carried into the notes of the rows above. One
+domain had no concept (`g-adverbs`), so `adverbs-from-adjectives` (A2 grammar) was added in the
+migration; the reviewers did not see it (`reviews/ru.md`, post-review changes).
+
+```coverage
+# key | concept ids, or n/a | note (STANDARD.md §3.4). All 103 shared ids of can-do.md §2 are in the map, so there are no shared: rows.
+g-nominal-classification | noun-gender-by-ending, indeclinable-and-plural-only-nouns, accusative-animate | Three genders by ending; animacy matters in the accusative
+g-determiners-definiteness | n/a | No articles in Russian; definiteness and specificity are carried by word order (word-order-information) and demonstratives (demonstratives-etot-tot)
+g-number | nominative-plural, genitive-plural, numbers-with-nouns, indeclinable-and-plural-only-nouns | Singular and plural; numerals govern case and number
+g-personal-reference | personal-pronouns, pronouns-all-cases | Partial pro-drop is taught inside personal-pronouns
+g-present-nonpast | present-tense-conjugations, consonant-alternations | Two conjugations; one present for simple and progressive meanings
+g-core-irregular-verbs | irregular-frequent-verbs | хотеть, мочь, есть, жить, давать, идти, ехать as forms
+g-copula-existential | zero-copula-and-eto | No present copula; это and есть
+g-possession | possession-u-menya-est, possessives-moy-tvoy, svoy-reflexive-possessive | у + genitive (+ есть) for have
+g-negation-basic | negation-ne-and-net, genitive-after-net-and-u | не and нет; нет + genitive for absence
+g-questions-basic | questions-and-question-words, question-intonation | Yes/no questions by intonation (IK-3) without a particle
+g-modification-basic | adjective-agreement-nominative, adjective-endings-common-cases, adjective-declension-full, short-form-adjectives | Attributive long forms; predicative short forms (short-form-adjectives, B1)
+g-space-basic | prepositional-location, location-direction-source, spatial-prepositions | в/на with case; the где/куда/откуда system
+g-modality-basic | want-can-need | хочу/могу + infinitive; надо/нужно with the dative
+g-future-near | perfective-future, hopes-plans-ambitions | late: Russian has no separate near future; plans use the perfective or буду future, placed at A2 with aspect (judgement call 12); at A1 plans are met only as хочу + infinitive chunks inside want-can-need
+g-past-core | past-tense-by-gender, aspect-pairs-intro | One past form, agreeing in gender and number; aspect carries completion
+g-past-aspect | aspect-pairs-intro, aspect-in-context, aspect-nuances, aspect-stylistics | Aspect is a lexical pair system running A2–C1
+g-future-simple | perfective-future | Perfective future versus буду + imperfective infinitive
+g-object-reference | accusative-objects, accusative-animate, pronouns-all-cases | Object marking by case
+g-reflexive-middle | reflexive-sya-verbs, sebya-sam-drug-druga | -ся verbs, себя, сам, друг друга
+g-imperative | imperative-chunks, full-imperative, pust-and-optative | Chunks at A1, the full imperative with its default aspect rule at A2
+g-comparison | comparatives, superlative-and-equality |
+g-adverbs | adverbs-from-adjectives, impersonal-states, modal-words-certainty | adverbs-from-adjectives added in the STANDARD.md migration
+g-time-relations | time-expressions, duration-and-frequency | через, назад, the bare accusative of duration, уже/ещё
+g-deixis | demonstratives-etot-tot | этот/тот
+g-quantity | quantifiers-ves-kazhdyy, genitive-plural, genitive-of-negation-and-partitive | много/мало/несколько + genitive
+g-relative-basic | relative-kotoryy | late: который needs the full adjective declension (B1); A2 links clauses with что, где and когда inside basic-subordination
+g-necessity-obligation | want-can-need, short-adjective-chunks, impersonal-states, impersonal-infinitive-sentences | надо/нужно, должен, нельзя, dative + infinitive
+g-word-order-clauses | word-order-information, basic-subordination, emphatic-word-order, stylistic-word-order | Neutral SVO with free order by information structure; subordinate clauses keep main-clause order and take a comma
+g-case-system | genitive-after-net-and-u, prepositional-location, accusative-objects, genitive-uses, dative-case, instrumental-case, prepositional-full, full-noun-declension, verb-government, rare-government-and-doublets | Six cases; chunk-first at A1, paradigms at A2–B1
+g-conditional-hypothesis | basic-subordination, conditional-by | Real если-conditions at A2; unreal бы + past at B1
+g-mood-intro | conditional-by, chtoby-clauses, pust-and-optative | The irrealis is бы + past form; чтобы + past for wishes about others
+g-anteriority-past | n/a | Modern Russian has no pluperfect; the past before the past is carried by perfective aspect and time words (aspect-in-context, time-and-concession-clauses)
+g-pronoun-system-extended | pronouns-all-cases, sebya-sam-drug-druga, adjective-declension-full, relative-kotoryy | Possessive and demonstrative pronouns decline with the adjective tables
+g-relative-extended | relative-kotoryy, participle-or-kotoryy | который in all cases, with prepositions
+g-nonfinite-basic | want-can-need, aspect-in-context, chtoby-clauses | Infinitive complements; Russian has no gerund apart from the verbal adverb (B2)
+g-reported-speech-basic | reported-speech |
+g-negation-extended | negative-pronouns, genitive-of-negation-and-partitive, correlative-conjunctions | Negative concord with не; ни… ни
+g-passive | sya-passive, three-passives, passive-participles |
+g-counterfactual-past | conditional-by | Russian uses one бы + past form for present and past unreal conditions, taught in conditional-by
+g-mood-full | chtoby-clauses, pust-and-optative, conditional-by | No separate subjunctive paradigm: бы, чтобы and пусть carry mood
+g-reported-speech-full | reported-speech, reporting-in-the-news | No tense shift; ли questions; reportative якобы
+g-future-anteriority | n/a | No future perfect; anteriority in the future is the perfective future (perfective-future) in когда or как только clauses (time-and-concession-clauses)
+g-causative | verb-government | No causative morphology; lexical causatives (заставить, дать, позволить + infinitive) are taught in verb-government
+g-information-structure | word-order-information, emphatic-word-order, contrastive-stress-intonation | Focus by order and accent
+g-nonfinite-advanced | active-participles, passive-participles, verbal-adverbs, participial-phrases-in-writing |
+g-indefinites | indefinite-pronouns | -то, -нибудь, кое-
+g-literary-forms | older-and-church-slavonic-forms | late: Russian has no separate literary tense; older and Church Slavonic forms and pre-1918 spelling are recognition only at C2 (judgement)
+g-sequence-of-tenses | reported-speech | Russian has no sequence of tenses: reported clauses keep the original tense, taught in reported-speech
+g-formal-syntax | participial-phrases-in-writing, punctuation-complex-sentences, formal-prepositions |
+g-aspectual-periphrases | verbal-prefix-meanings, aspect-in-context, aspect-stylistics | Phase and Aktionsart by prefixes (за-, по-, раз-…ся) and начать/кончить + imperfective infinitive
+g-nominal-style | verbal-nouns-nominalisation, bureaucratic-style |
+p-segmental-inventory | hard-and-soft-consonants, the-y-vowel, hushing-sounds, rolled-r, vowel-reduction |
+p-sound-spelling | spelling-pronunciation-exceptions, devoicing-and-assimilation, script-vowel-letter-pairs, script-yo-and-stress-marks |
+p-alphabet-script | script-cyrillic-overview, script-letters-familiar, script-letters-false-friends, script-letters-new-frequent, script-vowel-letter-pairs, script-hushing-letters, script-signs-and-rare-letters, script-yo-and-stress-marks, script-italic-and-handwritten-forms, script-capitals-and-punctuation, script-typing-cyrillic, script-loanwords-and-names, cursive-handwriting-recognition, alphabet-and-spelling-aloud | The script track (12 script- concepts) plus letter names and cursive recognition
+p-prosody-word | mobile-word-stress, stress-patterns-in-paradigms | Free, mobile stress; no tone
+p-intonation | question-intonation, intonation-constructions, contrastive-stress-intonation, expressive-intonation, prosody-for-precision | Bryzgunova's intonation constructions
+p-connected-speech | consonant-clusters, rhythm-and-reduction, fast-speech-forms, prepositions-and-clitics-in-speech |
+p-varieties | regional-pronunciation-recognition, regional-accents |
+r-address-system | ty-vs-vy, names-and-patronymics, addressing-strangers |
+r-spoken-vs-written | everyday-spoken-forms, spoken-vs-written-russian, colloquial-syntax |
+r-register-levels | formal-register, everyday-colloquial-russian, register-switching |
+r-informal-and-youth | everyday-colloquial-russian, slang-and-youth-lexicon, strong-language-awareness |
+v-variety-and-borrowing | script-loanwords-and-names, technology-internet-vocab, slang-and-youth-lexicon, mixed-speech-and-code-switching | Loans with their gender; mixed speech recognised neutrally
+v-confusable-verbs | confusable-verb-sets, placing-and-position-verbs |
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, bureaucratic-style |
+specific | verbs-of-going-basic, motion-verbs-uni-multi, po-motion-verbs, prefixed-motion-verbs | Motion verbs: on foot versus by vehicle, one-way versus round trips, по- and the other prefixes
+specific | numerals-in-cases, numerals-full, dates-and-ordinals, agreement-edge-cases | Numeral government, ordinals and agreement with quantities
+specific | nravitsya-construction, imperative-politeness-by-aspect | Dative-experiencer liking; politeness carried by imperative aspect
+specific | prefix-verb-families, everyday-diminutives, acronyms-and-stump-compounds | Word formation: prefix families, diminutives, initialisms and stump compounds
+specific | conjunctions-i-a-no, time-and-concession-clauses, complex-conjunctions | Coordination (the и/а/но contrast) and time, concession and bookish conjunctions
+specific | short-reactions, discourse-particles, telling-what-you-did | Reaction words and attitude particles; past narration choosing aspect
+specific | culture-bound-realia, orthography-and-norm-variants | Culture-bound vocabulary; the disputed points of the spelling and stress norm
+```
+
+**Russian-specific concepts** (from the interim checklist §1.2): cases chunk-first at A1
+(`possession-u-menya-est`, `genitive-after-net-and-u`, `numbers-with-nouns`, `want-can-need`,
+`nravitsya-construction`); aspect as a lexical pair system (`aspect-pairs-intro` to
+`aspect-stylistics`); motion verbs; animacy in the accusative (`accusative-animate`); short-form
+adjectives; numeral government; the spelling rules after velars and hushers
+(`adjective-agreement-nominative`, `script-hushing-letters`); placement verbs
+(`placing-and-position-verbs`); the где/куда/откуда triplet (`location-direction-source`);
+politeness carried by aspect (`imperative-politeness-by-aspect`); diminutives as everyday
+register; the gendered speaker (past and short adjectives about oneself, `past-tense-by-gender`).
+
+**Considered and not added** (interim checklist §1.3, unchanged): a separate vocative concept
+(covered in `addressing-strangers` and `names-and-patronymics`); pro-drop as its own concept
+(inside `personal-pronouns`); no re-levels (`numbers-time` splits the spoken clock system:
+recognised at A1, produced at A2, judgement call 21).
 
 ---
 

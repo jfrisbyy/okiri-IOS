@@ -1,12 +1,29 @@
-# Polish (pl): reviews, resolution and verdict
+```gate
+language: pl
+reviewer_a: workflow reviewA:pl 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:pl 2026-12-09 (pedagogy and completeness)
+independent: yes
+resolver: workflow resolver:pl 2026-12-09; migrated to STANDARD.md §2.6 by the session 8 migration agent 2026-12-09
+findings_a: 15
+findings_b: 14
+applied: 28
+rejected: 0
+owner: 1
+open: 0
+```
 
-**Status:** resolver's file, session 8 (languages B), 9 December 2026. Written to the standard
-in `docs/curriculum/notes/README.md` §4. Files reviewed and resolved:
-`docs/curriculum/pl.md` (the map) and `docs/curriculum/notes/pl.md` (the teaching notes).
+# Polish (pl): reviews and disagreement log
+
+**Status:** resolver's file, session 8 (languages B), 9 December 2026, migrated the same day to
+the shared standard (`docs/languages/STANDARD.md` §2.6). Files reviewed and resolved:
+`docs/curriculum/pl.md` (the map) and the interim `docs/curriculum/notes/pl.md`, whose
+pronunciation and frequency sections are now `docs/curriculum/phonology/pl.md` and
+`docs/curriculum/frequency/pl.md`. Changes made after the reviews are listed at the end
+("Post-review changes").
 
 **Who reviewed.** Both reviewers were AI. Each worked without seeing the other's findings. **No
 native speaker of Polish and no Polish linguist checked any of this work, and none is promised.**
-Where the AI reviewers could not settle a point, it is logged below as open, not hidden.
+Where the AI reviewers could not settle a point, it is logged below with status `owner` (an owner decision or later check is needed), not hidden.
 
 **What the resolver checked independently today** (so decisions do not rest on the reviewers'
 word alone):
@@ -25,40 +42,40 @@ word alone):
 - Polish-language claims in A1–A12 and A15 were checked against the resolver's own knowledge
   [I]; no reference grammar, PRG or PSO document was opened by anyone in this pass.
 - After the edits: `python3 docs/curriculum/validate.py docs/curriculum/pl.md` reports OK
-  (225 concepts; 61/45/45/33/24/17); a script confirmed 225 notes blocks whose ids, levels,
+  (225 concepts; 61/45/45/33/24/17; 226 after the migration); a script confirmed 225 notes blocks whose ids, levels,
   categories and order match the implementation list exactly, with no duplicates.
 
 ---
 
-## Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reference inventory used: PSO certificate levels and the PRG programmes from memory [I], not
 opened; one web search on the 2026 RJP spelling changes (gov.pl and tvp.info results).
 
-| # | Severity | Where | Finding |
-|---|---|---|---|
-| A1 | major | map and notes: `numbers-time`, `genitive-after-quantities`, `numerals-and-case` | The numeral rule "1 agrees; 2–4 plural; 5+ genitive" is false for compounds: numbers ending in 2–4 (22–24, 32–34…) take the nominative plural; 12–14 and compounds ending in 1 (21, 31) take the genitive. The grader would mark correct prices and ages wrong. |
-| A2 | major | notes `past-tense-gender` | "-a- → -e- in some 1sg/2sg" misplaces the alternation: *mieć*-type verbs keep *-a-* except before the virile *-li* (*mieli*); also *ą*/*ę* (*wziął*, *wzięła*) and *ó*/*o* (*mógł*, *mogła*). |
-| A3 | major | notes `reflexive-sie`, `sie-and-clitic-placement` | Clause-final *się* is listed as an error and *się* is called second-position. Clause-final *się* after the verb is grammatical and frequent; *się* is not a strict second-position clitic. |
-| A4 | major | notes §3 and `stress-exceptions-and-variation`; map row | Careful stress of the conditional plural (*-libyśmy*, *-libyście*) is on the fourth syllable from the end, not the antepenultimate; `reading-aloud-standard` would teach the error. |
-| A5 | major | map `ordinals-and-dates` (B1), `days-months-seasons`, `numbers-time` (A1) | Dates wait until B1 although A1 needs *data urodzenia* and clock times as ordinal chunks; dates are A1–A2 survival content in the certificate tradition [I]. |
-| A6 | minor | notes `conditional-full` | "Mobile *by* attaching to *że*, *gdy*, *jak*" conflates the always-solid conjunctions *żeby*, *aby*, *gdyby*, *jakby* with the mobile conditional *by*, which the 2026 rules write apart after other conjunctions (example *czy by*). |
-| A7 | minor | map `nasal-vowels`; notes `nasal-vowel-variants` | The map row says "n or m before stops" (velar [ŋ] in *ręka*, [ɲ] before *ć*); the "3pl vs 3sg" final *-ą*/*-a* pair does not exist in Polish verbs. |
-| A8 | minor | map `virile-plural` | "Adjectives in -i (dobrzy, mili)": *dobrzy* ends in *-y*; after *rz*, *c*, *dz* the spelling is *-y*. |
-| A9 | minor | map `prefix-figurative-meanings` | *rozpłakać się* is inchoative, not "doing enough or too much". |
-| A10 | minor | map `typing-polish-diacritics` | *ź* is right Alt + x, not Alt plus its base letter; the notes say so, the map does not. |
-| A11 | minor | notes `directions-vocab`, `holidays-and-customs-vocab`, `case-system-intro`, `motion-to-places` | (a) *w lewo* / *na lewo* do differ (direction vs side/location); (b) the capitalisation error line clashes with the block's own list; (c) *kim/czym* listed twice, locative should be *o kim/o czym*; (d) a garbled clause in `motion-to-places`. |
-| A12 | minor | map and notes `two-way-prepositions` | *w* + accusative presented as the general directional partner of *w* + locative; direction into most places is *do* + genitive, *w* + accusative only in chunks. |
-| A13 | minor | map `pan-pani-formal`, `zeby-clauses`, `passive-and-impersonal`, `aspect-in-narrative-and-commands` | Complete target-language sentences in map descriptions break `can-do.md` §3. |
-| A14 | minor | map evidence-tags line; judgement calls 1, 3, 5 | "Needs native verification", "a native reviewer checks", "confirm with teachers" contradict the AI-only rule. |
-| A15 | minor | map and notes §1 (G13, G14/G15) | Gaps: the comparative correlative *im … tym*; the posture and placement pairs *stać*/*stawiać*, *leżeć*/*kłaść*, *wisieć*/*wieszać*; the partitive genitive (only an error note). |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `numbers-time`, `genitive-after-quantities`, `numerals-and-case` | major | The numeral rule "1 agrees; 2–4 plural; 5+ genitive" is false for compounds: numbers ending in 2–4 (22–24, 32–34…) take the nominative plural; 12–14 and compounds ending in 1 (21, 31) take the genitive. The grader would mark correct prices and ages wrong. | applied |
+| A2 | notes | `past-tense-gender` | major | "-a- → -e- in some 1sg/2sg" misplaces the alternation: *mieć*-type verbs keep *-a-* except before the virile *-li* (*mieli*); also *ą*/*ę* (*wziął*, *wzięła*) and *ó*/*o* (*mógł*, *mogła*). | applied |
+| A3 | notes, map | `reflexive-sie`, `sie-and-clitic-placement` | major | Clause-final *się* is listed as an error and *się* is called second-position. Clause-final *się* after the verb is grammatical and frequent; *się* is not a strict second-position clitic. | applied |
+| A4 | notes §3 (now phonology), map | `stress-exceptions-and-variation`, `reading-aloud-standard` | major | Careful stress of the conditional plural (*-libyśmy*, *-libyście*) is on the fourth syllable from the end, not the antepenultimate; `reading-aloud-standard` would teach the error. | applied |
+| A5 | map | `ordinals-and-dates`, `days-months-seasons`, `numbers-time` | major | Dates wait until B1 although A1 needs *data urodzenia* and clock times as ordinal chunks; dates are A1–A2 survival content in the certificate tradition [I]. | applied |
+| A6 | notes | `conditional-full` | minor | "Mobile *by* attaching to *że*, *gdy*, *jak*" conflates the always-solid conjunctions *żeby*, *aby*, *gdyby*, *jakby* with the mobile conditional *by*, which the 2026 rules write apart after other conjunctions (example *czy by*). | applied |
+| A7 | map, notes | `nasal-vowels`, `nasal-vowel-variants` | minor | The map row says "n or m before stops" (velar [ŋ] in *ręka*, [ɲ] before *ć*); the "3pl vs 3sg" final *-ą*/*-a* pair does not exist in Polish verbs. | applied |
+| A8 | map | `virile-plural` | minor | "Adjectives in -i (dobrzy, mili)": *dobrzy* ends in *-y*; after *rz*, *c*, *dz* the spelling is *-y*. | applied |
+| A9 | map | `prefix-figurative-meanings` | minor | *rozpłakać się* is inchoative, not "doing enough or too much". | applied |
+| A10 | map | `typing-polish-diacritics` | minor | *ź* is right Alt + x, not Alt plus its base letter; the notes say so, the map does not. | applied |
+| A11 | notes | `directions-vocab`, `holidays-and-customs-vocab`, `case-system-intro`, `motion-to-places` | minor | (a) *w lewo* / *na lewo* do differ (direction vs side/location); (b) the capitalisation error line clashes with the block's own list; (c) *kim/czym* listed twice, locative should be *o kim/o czym*; (d) a garbled clause in `motion-to-places`. | applied |
+| A12 | map, notes | `two-way-prepositions` | minor | *w* + accusative presented as the general directional partner of *w* + locative; direction into most places is *do* + genitive, *w* + accusative only in chunks. | applied |
+| A13 | map | `pan-pani-formal`, `zeby-clauses`, `passive-and-impersonal`, `aspect-in-narrative-and-commands` | minor | Complete target-language sentences in map descriptions break `can-do.md` §3. | applied |
+| A14 | map | evidence-tags line; judgement calls 1, 3, 5 | minor | "Needs native verification", "a native reviewer checks", "confirm with teachers" contradict the AI-only rule. | applied |
+| A15 | map, notes §1 (now the map's completeness checklist) | G13, G14/G15 completeness | minor | Gaps: the comparative correlative *im … tym*; the posture and placement pairs *stać*/*stawiać*, *leżeć*/*kłaść*, *wisieć*/*wieszać*; the partitive genitive (only an error note). (Applied in part: (a) and (c) as asked, (b) folded into `two-way-prepositions`; log 5.) | applied |
 
 **Reviewer A overall:** sound map; five majors (A1–A5); no blocker; PASS WITH OPEN ITEMS after the
 majors are fixed, until PRG and PSO are actually read.
 
 ---
 
-## Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
 Independent licence re-check at the source today: FrequencyWords README ("MIT License for
 code. CC-by-sa-4.0 for content."), LICENSE (MIT, "Copyright (c) 2016 Hermit Dave"), `pl_full.txt`
@@ -67,29 +84,58 @@ legal code §3(b) and §4(b), the NKJP pages and the Morfeusz licence page: all 
 Mechanical checks: `validate.py` OK; 225 blocks, one per id; every §1 id exists; spot checks of
 G8, G10, G13, G14, G25, G27, S3 and V1 hold.
 
-| # | Severity | Where | Finding |
-|---|---|---|---|
-| B1 | major | notes, most blocks | Mastery lines are bare ("rubric", "SRS", "75%") and cannot be checked against the engine; they rely on item types the app lacks (AXB, dictation, free-writing, read-aloud); A1 lines ask for free writing against the map's "free typing from A2"; ad hoc 70–80% thresholds differ from `MasteryRule`'s ~85% earn line with recognition, recall and a productive use on two days. |
-| B2 | major | notes; map | Concepts counted for level-up have recognition- or comprehension-only mastery without being declared recognition-only (`diminutives`, `passive-and-nominal-style`, `iterative-verbs-and-aspect-nuance`, `colloquial-syntax`, `everyday-spoken-forms`, `informal-messages`, `everyday-slang-and-loans`, `feminine-titles-and-forms`, `colloquial-lexicon`, `strong-language-awareness`, `regions-and-regional-languages`), so they could never be mastered. |
-| B3 | major | notes §4 | FrequencyWords as PRIMARY contradicts `docs/languages/pl.md` §2.1 (pool captions first; FrequencyWords a word-form check) and `vocabulary-frequency-plan.md` §1.3(6), with no reconciliation; Lexique is not a precedent (it is lemmatised and cleaned). The licence claim itself is correct. |
-| B4 | major | map A1 rows | A1 concepts need forms taught later with no prerequisite or chunk note: `directions-vocab` (*obok*, *za*, *przed* with their cases), `numbers-time` (ordinal clock times), `days-months-seasons` (date dictation; *w* + accusative without `accusative-singular`), `simple-online-posts` deferring to an A2 concept for diacritics. |
-| B5 | major | map `passive-and-impersonal`, `passive-participles` | Prerequisite inversion: passives are produced at `passive-and-impersonal` before `passive-participles`, which depends on it, teaches participle formation. |
-| B6 | major | map lines 35, 705, 712, 722; notes `penultimate-stress` | Native reviewer, teachers and community speakers are promised; "teacher-model comparison" as mastery. |
-| B7 | major | map descriptions | Clause-level examples in descriptions that ship in the bundle (Polish is pro-drop, so these are sentences): `to-jest-and-instrumental-chunks`, `accusative-singular`, `genitive-of-negation`, `zeby-clauses`, and others. |
-| B8 | minor | notes, pronunciation blocks | Mastery by ASR transcript match, while Say it proves nothing and transcript match mostly measures spelling bias. |
-| B9 | minor | map frequency-first rule 2 | The rule claims *żeby* (rank 77) is taught early, but no A1–A2 concept carries it, not even the same-subject purpose chunk. |
-| B10 | minor | map prerequisites | `adverbs-from-adjectives` gated behind `comparative-superlative`; `pan-pani-formal` lacks `present-conjugation-types`. |
-| B11 | minor | notes §4 share-alike | Server-side case stated without the plan's database-right caveat (Medium; per-clip payloads can add up to a substantial portion, CC BY-SA 4.0 §4(b)). |
-| B12 | minor | notes §6, `powinien-should`; map PSO/PRG tags | (1) ConceptTaxonomy.swift does not show per-language bundle loading; (2) wrong ranks for *powinien* forms; (3) search snippets tagged [V]. |
-| B13 | minor | notes vocabulary blocks, §4 | Themed scopes (~950 / 450 / 420 / 660 / 730 lemmas) do not add up to the V2 cumulative targets; the remainder's route and its effect on level-up are not stated. |
-| B14 | minor | notes, A2–C2 grammar blocks | Native-language typical errors fall off after A1 (A2 4/23, B1 7/22, B2 0/11). |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes | mastery lines, most entries | major | Mastery lines are bare ("rubric", "SRS", "75%") and cannot be checked against the engine; they rely on item types the app lacks (AXB, dictation, free-writing, read-aloud); A1 lines ask for free writing against the map's "free typing from A2"; ad hoc 70–80% thresholds differ from `MasteryRule`'s ~85% earn line with recognition, recall and a productive use on two days. (Applied by one convention covering all 225 lines plus rewrites of the contradicting lines; per-block productive frames: log 6, owner.) | applied |
+| B2 | notes, map | recognition-only declarations (11 concepts) | major | Concepts counted for level-up have recognition- or comprehension-only mastery without being declared recognition-only (`diminutives`, `passive-and-nominal-style`, `iterative-verbs-and-aspect-nuance`, `colloquial-syntax`, `everyday-spoken-forms`, `informal-messages`, `everyday-slang-and-loans`, `feminine-titles-and-forms`, `colloquial-lexicon`, `strong-language-awareness`, `regions-and-regional-languages`), so they could never be mastered. | applied |
+| B3 | notes §4 (now frequency) | primary source | major | FrequencyWords as PRIMARY contradicts `docs/languages/pl.md` §2.1 (pool captions first; FrequencyWords a word-form check) and `vocabulary-frequency-plan.md` §1.3(6), with no reconciliation; Lexique is not a precedent (it is lemmatised and cleaned). The licence claim itself is correct. | applied |
+| B4 | map | A1 rows `directions-vocab`, `numbers-time`, `days-months-seasons`, `simple-online-posts` | major | A1 concepts need forms taught later with no prerequisite or chunk note: `directions-vocab` (*obok*, *za*, *przed* with their cases), `numbers-time` (ordinal clock times), `days-months-seasons` (date dictation; *w* + accusative without `accusative-singular`), `simple-online-posts` deferring to an A2 concept for diacritics. | applied |
+| B5 | map | `passive-and-impersonal`, `passive-participles` | major | Prerequisite inversion: passives are produced at `passive-and-impersonal` before `passive-participles`, which depends on it, teaches participle formation. | applied |
+| B6 | map, notes | review promises; `penultimate-stress` | major | Native reviewer, teachers and community speakers are promised; "teacher-model comparison" as mastery. | applied |
+| B7 | map | descriptions with clause-level examples | major | Clause-level examples in descriptions that ship in the bundle (Polish is pro-drop, so these are sentences): `to-jest-and-instrumental-chunks`, `accusative-singular`, `genitive-of-negation`, `zeby-clauses`, and others. | applied |
+| B8 | notes (pronunciation entries; now also phonology) | scoring of pronunciation concepts | minor | Mastery by ASR transcript match, while Say it proves nothing and transcript match mostly measures spelling bias. | applied |
+| B9 | map | frequency-first rule 2; `subordinators-basic` | minor | The rule claims *żeby* (rank 77) is taught early, but no A1–A2 concept carries it, not even the same-subject purpose chunk. | applied |
+| B10 | map | prerequisites of `adverbs-from-adjectives`, `pan-pani-formal` | minor | `adverbs-from-adjectives` gated behind `comparative-superlative`; `pan-pani-formal` lacks `present-conjugation-types`. | applied |
+| B11 | notes §4 (now frequency) | share-alike, server-side case | minor | Server-side case stated without the plan's database-right caveat (Medium; per-clip payloads can add up to a substantial portion, CC BY-SA 4.0 §4(b)). | applied |
+| B12 | notes §6, map | `powinien-should` ranks; source tags | minor | (1) ConceptTaxonomy.swift does not show per-language bundle loading; (2) wrong ranks for *powinien* forms; (3) search snippets tagged [V]. | applied |
+| B13 | notes §4 (now frequency) | bands against vocabulary scopes | minor | Themed scopes (~950 / 450 / 420 / 660 / 730 lemmas) do not add up to the V2 cumulative targets; the remainder's route and its effect on level-up are not stated. | applied |
+| B14 | notes | A2–C2 grammar entries, native-language errors | minor | Native-language typical errors fall off after A1 (A2 4/23, B1 7/22, B2 0/11). (18 blocks fixed and a pointer to the map's contrast notes; the rest: log 7, owner.) | owner |
 
 **Reviewer B overall:** structure and licence sound; the learning-design link to the engine is
 weak; seven majors (B1–B7) open; PASS WITH OPEN ITEMS reachable once they are resolved.
 
 ---
 
-## Resolution table
+## Disagreement log
+
+Every rejected finding (none) and every point where the reviewers disagreed or the resolver left
+something unsettled. Status `resolved` or `owner`; an `owner` row is also an item in the map's
+"Judgement calls to verify" (numbers 12–21). The interim log had items marked open; at the
+migration each became an `owner` row (6–14), and the open items of the interim verdict were added
+as rows 10–14.
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | Severity of clause-level examples (A13, B7) | minor, four rows | major: descriptions ship in the bundle and Polish is pro-drop | treated as major; every clause found replaced by labels (B7 row of the resolution detail) | `can-do.md` §3 and the no-invented-sentences rule | resolved |
+| 2 | Severity of native and teacher review promises (A14, B6) | minor wording | major: contradicts the AI-only rule in the shipped map | treated as major; reworded to AI-only checks | AI-only rule | resolved |
+| 3 | Where dates belong (A5, B4) | add an A1 date chunk, or re-level `ordinals-and-dates` to A2 | move date dictation out of A1 into `ordinals-and-dates` | both: an A1 chunk for a birthday and today, `ordinals-and-dates` re-levelled to A2, date dictation proven there | PRG and the PSO A1/A2 requirements, unread, would confirm the A2 placement | owner (map judgement call 12) |
+| 4 | Level of `two-way-prepositions` (B4, A12) | its content was mis-stated | consider re-levelling to A2 | description corrected, kept at B1 | its prerequisites are all A2, so a later move needs no other change; the PRG A2 and B1 grammar lists decide | owner (map judgement call 12) |
+| 5 | A15(b): posture and placement verbs as a new concept or inside a description | either route | not raised | folded into `two-way-prepositions`, no new id | the content is the location and direction contrast already taught there *(judgement)* | resolved |
+| 6 | B1: per-block rewrite against one convention | not raised | rewrite every mastery line in engine terms | one convention maps all lines onto `MasteryRule`; contradicting lines rewritten | per-block productive frames are written with the content (session 6 owns lesson generation, STANDARD §4.3) | owner (map judgement call 13) |
+| 7 | B14: native-language errors in every A2–C2 grammar entry | not raised | add them | 18 entries fixed; the map's contrast notes apply by id | the rest is content-authoring work | owner (map judgement call 14) |
+| 8 | FrequencyWords as primary (author against B3) | not raised (author: size, licence, speech-likeness) | conflicts with `docs/languages/pl.md` §2.1 and `vocabulary-frequency-plan.md` §1.3(6) | interim primary with an explicit deviation note; roles swap when pool captions reach 2M words | an owner decision against two Okiri documents | owner (map judgement call 15) |
+| 9 | Spelling-norm details (A6, A11(b)) | [I] or a search snippet | not raised | kept as [I] in the notes | RJP *Zasady pisowni* items and PWN *Poradnia* must be read and cited | owner (map judgement call 16) |
+| 10 | Share-alike, lemma counting rule and OpenSubtitles provenance (interim verdict item 2) | not raised | B11: database-right caveat | caveat added; decision left to the owner | licence and product choices | owner (map judgement calls 8, 17) |
+| 11 | FE-21 exemption for the two recognition-only grammar concepts (interim verdict item 3) | not raised | B2: recognition-only concepts must be declared | declared; exemption requested | an owner rule (FE-21) | owner (map judgement call 18) |
+| 12 | Unread licences: NKJP archive file, Leipzig, tagger models (interim verdict item 5) | not raised | licence re-check | not used until read | licences must be read before use | owner (map judgement call 19) |
+| 13 | Index `docs/curriculum/README.md` counts (interim verdict item 8) | not raised | not raised | left to the integrator; now 226 (61/46/45/33/24/17) | outside this session's files | owner (map judgement call 20) |
+| 14 | Category of typing concepts across languages (interim verdict item 9) | not raised | not raised | pronunciation here, as Amharic; Greek uses grammar | `docs/languages/STANDARD.md` does not settle it | owner (map judgement call 21) |
+
+No finding was rejected. No blocker was raised by either reviewer, so no concept is pending.
+
+---
+
+## Resolution detail (resolver, 9 Dec 2026)
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -127,43 +173,50 @@ Counts: 29 findings; 26 accepted, 3 partly (A15, B1, B14), 0 rejected.
 
 ---
 
-## Disagreement log
+## Post-review changes (migration)
 
-1. **A13 (minor) against B7 (major): severity of clause-level examples.** A: minor, four rows.
-   B: major, because the descriptions ship in the bundle and Polish is pro-drop. **Outcome:**
-   treated as major; every clause found was replaced (B7 row above).
-2. **A14 (minor) against B6 (major): severity of native and teacher review promises.** A: minor
-   wording. B: major, because it contradicts the session's AI-only rule in the shipped map.
-   **Outcome:** treated as major; reworded.
-3. **A5 against B4: where dates belong.** A: add an A1 date chunk, or re-level
-   `ordinals-and-dates` to A2. B: move the date-dictation mastery out of A1 into
-   `ordinals-and-dates`, which would leave all dates at B1. **Outcome:** both: an A1 chunk for a
-   birthday and today, the re-level to A2, and date dictation proven there. Open: PRG and the
-   PSO A1/A2 requirements would confirm the A2 placement.
-4. **B4 (consider re-levelling `two-way-prepositions` to A2) against A12 (its content was
-   mis-stated).** **Outcome:** description corrected and kept at B1; its prerequisites are all
-   A2, so a later move to A2 is possible without other changes. **Open:** settled by the PRG A2
-   and B1 grammar lists (notes §5 item 7).
-5. **A15(b): new concept or description.** A offered either. **Outcome (resolver):** folded into
-   `two-way-prepositions`, no new id. Not open.
-6. **B1: per-block rewrite against a convention.** B asked for each block's mastery line to be
-   rewritten in engine terms. **Outcome:** partly: a single convention covers all 225 lines and
-   the contradicting lines were rewritten; per-block productive frames are written with the
-   content. **Open (minor):** settled when the content items exist.
-7. **B14: native-language errors in every A2–B2 grammar block.** **Outcome:** partly (18
-   blocks, plus a pointer to the map's contrast notes). **Open (minor).**
-8. **Author against B3: FrequencyWords as primary.** The author argued size, licence and
-   speech-likeness; B showed the conflict with the brief and the plan. **Outcome:** interim
-   primary with an explicit deviation note. **Open:** owner decision (notes §5 item 13).
-9. **A6 and A11(b): spelling-norm details.** Both are [I] or rest on a search snippet. **Open:**
-   settled by reading the RJP *Zasady pisowni i interpunkcji polskiej* items and PWN
-   *Poradnia*, and citing them.
+Made at the migration to `docs/languages/STANDARD.md` on 9 December 2026 by the session 8
+migration agent. **Neither reviewer saw these.** The interim verdict was PASS WITH OPEN ITEMS with
+no blocker, so no blocker had to be resolved; nothing below reverses a reviewed decision.
 
-No finding was rejected.
+1. **New concept `wiedziec-znac-umiec`** (A2, vocabulary; prerequisites `modal-verbs`,
+   `accusative-singular`): *wiedzieć*, *znać*, *umieć* against *móc*. The universal domain
+   `v-confusable-verbs` names the know/know contrast, and Polish had only a contrast line in the
+   `modal-verbs` notes. Map row, implementation list, level bullets and totals updated (226
+   concepts, 204 for level-up; A2 46); notes entry written; `validate.py` OK. Placement is AI
+   judgement (map judgement call 12).
+2. **Map: `## Completeness checklist`** with the ```` ```coverage ```` block: a row for each of the
+   65 domains of STANDARD §3.3 (none `n/a`; where Polish lacks the French category, the row names
+   the concepts that teach how Polish does without it), six `specific` rows, no `shared:` rows
+   (all 103 shared ids are in the map). The interim completeness table's language-specific needs
+   and the reading-aids note moved with it. Judgement calls 12–21 added (the former open items).
+3. **Notes reformatted to the five standard fields.** New text, all [I]: the Use line of every
+   vocabulary (43) and pronunciation (22) entry; the Pitfalls line of the 69 phrasing and register
+   entries and the 21 pronunciation entries that had none; every Sources line (from the map's
+   Source column, with tags). Existing lines were moved, not rewritten.
+4. **Phonology file** (from interim notes §3 and the pronunciation blocks). New: the inventory
+   checked against Jassem (2003), *JIPA* 33(1) 103–107, read today [V]: IPA tables, unaspirated
+   stops, the palatal stops, the analysis of nasal vowels as vowel plus nasal glide, initial
+   clusters not simplified, the antepenultimate exceptions and initial secondary stress, and
+   minimal pairs quoted from it. Jassem calls the *sz* series "laminal alveolar" where the map and
+   notes say "retroflex"; both labels are now given, and the teaching target (three places kept
+   apart) is unchanged. The TTS risk list in "Speech technology notes" is new and [I] ("not
+   measured").
+5. **Frequency file** (from interim notes §4). The CC BY-SA 4.0 legal code, the FrequencyWords
+   README and LICENSE, the Morfeusz licence page and the NKJP resources page were re-read today
+   [V]; `pl_full.txt` re-downloaded and pinned by sha256. The primary is unchanged and passes the
+   licence rule. New and *(judgement)*: the consolidated source table, hand-pinned lists,
+   tokenisation points, band edges (as French), band-to-concept plan and credits wording.
+6. **This file**: the findings tables were put in the standard columns; outcomes A15 and B1
+   (formerly "partly") are `applied` with their remainders logged, B14 is `owner`; the log took the
+   standard columns and statuses.
 
 ---
 
-## Verdict
+## Interim verdict (before the migration)
+
+Kept as written by the resolver. At the migration every open item below became an `owner` row
+of the disagreement log (rows 3, 4 and 6–14) and a map judgement call (12–21); none is open.
 
 **PASS WITH OPEN ITEMS.**
 

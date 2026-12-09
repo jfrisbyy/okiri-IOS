@@ -1,13 +1,34 @@
-# Malay (ms): reviews, resolution and verdict
+# Malay (ms): reviews and disagreement log
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:**
-`docs/curriculum/ms.md` (the map) and `docs/curriculum/notes/ms.md` (the teaching notes), as
-the author left them: 218 concepts, 218 notes blocks, `validate.py` OK. Format:
-`docs/curriculum/notes/README.md` §4.
+```gate
+language: ms
+reviewer_a: workflow reviewA:ms 2026-12-09 (session 8, linguistic accuracy)
+reviewer_b: workflow reviewB:ms 2026-12-09 (session 8, learning design and evidence)
+independent: yes
+findings_a: 18
+findings_b: 13
+applied: 26
+rejected: 0
+owner: 5
+blockers: 0
+open: 0
+```
+
+**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/ms.md`
+(the map) and `docs/curriculum/notes/ms.md` (the teaching notes, which then also held the
+pronunciation notes and the frequency plan), as the author left them: 218 concepts, 218 notes
+blocks, `validate.py` OK. Reviewed in the interim format (`docs/curriculum/notes/README.md` §4);
+**migrated to `docs/languages/STANDARD.md` §2.6** on 9 December 2026 (this file). The migration
+kept every finding; outcomes now use the STANDARD values (`applied`, `rejected (see log)`,
+`owner`): the 26 findings the resolver accepted are `applied`, and the 5 it accepted only in part
+(A5, A15, B4, B6, B7) are `owner`, because what remains needs an owner decision or a document
+outside these files; each has a log row. No finding was rejected. No finding was a blocker, and
+the interim verdict was PASS WITH OPEN ITEMS, so no blocker had to be fixed in the migration.
 
 **AI only.** Both reviewers and the resolver are AI. **No native speaker checked any of this
 work, and none is promised.** Claims about Malay that nobody opened at a source today stay [I];
-the open items in §5 say which ones matter.
+the open items in the interim verdict (end of this file) and the owner rows of the disagreement
+log say which ones matter.
 
 Each reviewer worked without seeing the other's findings. Reviewer A checked linguistic
 accuracy. Reviewer B checked learning design, evidence and the frequency-source licence (B
@@ -34,53 +55,61 @@ order; no block has fewer than 3 lines. `validate.py` reports OK.
 
 ---
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reviewer A worked from [I] knowledge of Tatabahasa Dewan, Asmah Haji Omar and Malaysian usage,
-and opened no outside source.
+and opened no outside source. (In the migration, Wikipedia "Malay phonology", read 2026-12-09
+[V, secondary], was found to agree with A1: *h* is clear between like vowels and light or silent
+elsewhere for some speakers; see `phonology/ms.md`.)
 
-| # | Severity | Finding (short) | Concepts |
-|---|---|---|---|
-| A1 | major | The h rule is backwards: h between **like** vowels is stable (the *mahal*, *bahasa* type); the h that drops in speech is between **unlike** vowels (the *tahu* → *tau* type) and word-initially (the *hitam*/*itam* type). | `h-sound`, `vowel-sequences` |
-| A2 | major | *sangat* after the adjective is listed as an error; it is standard and commoner in speech. | `adjective-predicates` |
-| A3 | major | Colloquial plural pronouns *korang*, *kitorang*/*kitaorang*, *diorang*/*dorang* are missing; in speech *kitorang* carries exclusive "we". | `personal-pronouns`, `kami-vs-kita`, `informal-messages` |
-| A4 | major | *beliau* (respectful third person) and *baginda* (rulers) are absent; B1 news listening has a gap. | `personal-pronouns`, `honorifics-in-the-news`, `royal-language` |
-| A5 | major | Placement rests on memory; BIPA (Permendikbud 27/2017, BIPA 1–7) and the *Bahasa Melayu Komunikasi* syllabi should be named as cross-checks. | `di-passive`, `object-focus`, `verb-chains`, `formal-copulas` |
-| A6 | minor | "Every launch native language lacks the distinction": Mandarin has 咱们 vs 我们. | `kami-vs-kita` |
-| A7 | minor | Missing Malaysia–Indonesia traps: clock *setengah* order; *selamat siang* is Indonesian. | `numbers-time`, `greetings-politeness`, `malaysia-indonesia-differences` |
-| A8 | minor | Decimal separator left as "verify" (Malaysia: point; Indonesia: comma); approximatives *puluhan*, *ratusan*, *ribuan*, *jutaan* missing. | `large-numbers-and-figures` |
-| A9 | minor | *ia* glossed "non-human" is too narrow. | `personal-pronouns` |
-| A10 | minor | Pro-drop is only at C1; subject omission must be recognised from A1. | `personal-pronouns`, `ellipsis-in-speech` |
-| A11 | minor | "Excessive" *ke-...-an* (too big) is Indonesian colloquial, not Malaysian. | `ke-an-nouns`, `malaysia-indonesia-differences` |
-| A12 | minor | Object focus: aspect/modal word goes before the pronoun agent; *di-*...*-nya* and *dia* + bare verb missing from the passive notes. | `object-focus`, `di-passive` |
-| A13 | minor | Glottal k applies syllable-finally inside words too (the *rakyat* type). | `final-k-glottal-stop` |
-| A14 | minor | meN- rule has no exceptions: cluster and loan roots keep the consonant (the *memproses* type); irregulars (the *mempunyai* type). | `men-prefix` |
-| A15 | minor | Adversative *kena* is met at A2; B1 is late, and the modal/adversative confusion arises at A1–A2. | `kena-passive`, `modal-words-nak-boleh-kena` |
-| A16 | minor | *camtu* and *je* are A1 in one concept and new at B1 in `connected-speech-reductions`. | `connected-speech-reductions`, `place-and-manner-demonstratives`, `spoken-and-written-pairs` |
-| A17 | minor | Missing: colloquial *ada* + verb; *ber-...-an* reciprocal; *si*/*Sang*; *tak payah*. | `ada-existential`, `reciprocal-and-rhyming-doubles`, `modal-words-nak-boleh-kena`, `address-terms` |
-| A18 | minor | §4.1 compares *nak* with *mahu* (not its written pair *hendak*); map says A1 pronunciation has "eight" concepts, it has ten. | `spoken-and-written-pairs` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `h-sound`, `vowel-sequences` | major | The h rule is backwards: h between **like** vowels is stable (the *mahal*, *bahasa* type); the h that drops in speech is between **unlike** vowels (the *tahu* → *tau* type) and word-initially (the *hitam*/*itam* type). | applied |
+| A2 | map, notes | `adjective-predicates` | major | *sangat* after the adjective is listed as an error; it is standard and commoner in speech. | applied |
+| A3 | map, notes | `personal-pronouns`, `kami-vs-kita`, `informal-messages` | major | Colloquial plural pronouns *korang*, *kitorang*/*kitaorang*, *diorang*/*dorang* are missing; in speech *kitorang* carries exclusive "we". | applied |
+| A4 | map, notes | `personal-pronouns`, `honorifics-in-the-news`, `royal-language` | major | *beliau* (respectful third person) and *baginda* (rulers) are absent; B1 news listening has a gap. | applied |
+| A5 | map | `di-passive`, `object-focus`, `verb-chains`, `formal-copulas` | major | Placement rests on memory; BIPA (Permendikbud 27/2017, BIPA 1–7) and the *Bahasa Melayu Komunikasi* syllabi should be named as cross-checks. | owner (log 5) |
+| A6 | notes, map | `kami-vs-kita` | minor | "Every launch native language lacks the distinction": Mandarin has 咱们 vs 我们. | applied |
+| A7 | map, notes | `numbers-time`, `greetings-politeness`, `malaysia-indonesia-differences` | minor | Missing Malaysia–Indonesia traps: clock *setengah* order; *selamat siang* is Indonesian. | applied |
+| A8 | map, notes | `large-numbers-and-figures` | minor | Decimal separator left as "verify" (Malaysia: point; Indonesia: comma); approximatives *puluhan*, *ratusan*, *ribuan*, *jutaan* missing. | applied |
+| A9 | map, notes | `personal-pronouns` | minor | *ia* glossed "non-human" is too narrow. | applied |
+| A10 | map, notes | `personal-pronouns`, `ellipsis-in-speech` | minor | Pro-drop is only at C1; subject omission must be recognised from A1. | applied |
+| A11 | map, notes | `ke-an-nouns`, `malaysia-indonesia-differences` | minor | "Excessive" *ke-...-an* (too big) is Indonesian colloquial, not Malaysian. | applied |
+| A12 | map, notes | `object-focus`, `di-passive` | minor | Object focus: aspect/modal word goes before the pronoun agent; *di-*...*-nya* and *dia* + bare verb missing from the passive notes. | applied |
+| A13 | map, notes | `final-k-glottal-stop` | minor | Glottal k applies syllable-finally inside words too (the *rakyat* type). | applied |
+| A14 | map, notes | `men-prefix` | minor | meN- rule has no exceptions: cluster and loan roots keep the consonant (the *memproses* type); irregulars (the *mempunyai* type). | applied |
+| A15 | map, notes | `kena-passive`, `modal-words-nak-boleh-kena` | minor | Adversative *kena* is met at A2; B1 is late, and the modal/adversative confusion arises at A1–A2. | owner (log 4) |
+| A16 | map, notes | `connected-speech-reductions`, `place-and-manner-demonstratives`, `spoken-and-written-pairs` | minor | *camtu* and *je* are A1 in one concept and new at B1 in `connected-speech-reductions`. | applied |
+| A17 | map, notes | `ada-existential`, `reciprocal-and-rhyming-doubles`, `modal-words-nak-boleh-kena`, `address-terms` | minor | Missing: colloquial *ada* + verb; *ber-...-an* reciprocal; *si*/*Sang*; *tak payah*. | applied |
+| A18 | notes (now frequency), map | `spoken-and-written-pairs` | minor | §4.1 compares *nak* with *mahu* (not its written pair *hendak*); map says A1 pronunciation has "eight" concepts, it has ten. | applied |
 
 **A's overall view:** four errors that would teach something false (A1–A4); the variety choice,
 vowels, meN-/peN- shapes, voice system, *yang*, *-nya*, classifiers, clitics and royal
 vocabulary otherwise correct; no tone or length errors; no invented sentences found.
 
-## 2. Reviewer B: learning design and evidence
+---
 
-| # | Severity | Finding (short) | Files |
-|---|---|---|---|
-| B1 | major | Pro-drop (G3) is taught only at C1 (`ellipsis-in-speech`); the G3 row hides the gap. | map, notes |
-| B2 | major | Recognition-only status is not machine-readable for about 9 concepts (description does not end "recognition only"), so `productive` and `MasteryRule` would demand production the notes never collect. | map, notes |
-| B3 | major | `cando.c1.grammar` (productive accuracy) is served only by the recognition-only `classical-sentence-markers`. | map |
-| B4 | major | Mastery evidence covers the lesson path only; no grammar block says what feed-path evidence (taps, clip items) earns. | notes |
-| B5 | major | 30 B2–C2 phrasing and register blocks have 2 lines and uncheckable mastery; `cando.b2.online` and `cando.c2.speaking` each rest on one of them. | notes, map |
-| B6 | major | The map still promises or requires native or human review (§5 en, §6.1, §6.7, §6.10; notes `festivals-and-religion-vocab`; brief §2.2 step 2). | map, notes, brief |
-| B7 | minor | Licence re-checked at source and correct; figures reproduce. Gaps: (a) database-right caveat missing; (b) "only list confirmed" ignores wordfreq; (c) subtitle list as primary contradicts brief §2.1 and map §3. | notes, map, brief |
-| B8 | minor | `spoken-and-written-pairs` mastery requires producing the spoken form, against the map's "never mark either wrong". | notes |
-| B9 | minor | *je* compared with *saja* (58) instead of *sahaja* (295); *dah*/*sudah* near-equal not mentioned. | notes |
-| B10 | minor | G15 motion verbs, G23 *semoga*, G28 *tersebut*/*berkenaan* appear only in notes, not in the map descriptions the app loads. | map |
-| B11 | minor | Prerequisite gaps: `directions-vocab` lacks `location-nouns` and `place-and-manner-demonstratives`; `comparatives` teaches *ter-* without `ter-prefix`; `describing-people` gated only by `comparatives`. | map |
-| B12 | minor | Most mastery criteria have no item count, threshold or spacing. | notes |
-| B13 | minor | V1 row cites the validator for shared-id use (it does not check that); stale "eight"; the "no Indonesian map" paragraph only partly flagged as history. | notes, map |
+## Reviewer B (pedagogy and completeness)
+
+Reviewer B checked learning design, evidence and the frequency-source licence (B re-fetched the
+FrequencyWords README and LICENSE, wordfreq's README and the Malay list and reproduced every
+figure).
+
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map, notes | G3 pro-drop; `personal-pronouns`, `ellipsis-in-speech` | major | Pro-drop (G3) is taught only at C1 (`ellipsis-in-speech`); the G3 row hides the gap. | applied |
+| B2 | map, notes | recognition-only flags (9 concepts) | major | Recognition-only status is not machine-readable for about 9 concepts (description does not end "recognition only"), so `productive` and `MasteryRule` would demand production the notes never collect. | applied |
+| B3 | map | `cando.c1.grammar` | major | `cando.c1.grammar` (productive accuracy) is served only by the recognition-only `classical-sentence-markers`. | applied |
+| B4 | notes | mastery evidence, feed path | major | Mastery evidence covers the lesson path only; no grammar block says what feed-path evidence (taps, clip items) earns. | owner (log 6) |
+| B5 | notes, map | 30 B2–C2 phrasing and register blocks | major | 30 B2–C2 phrasing and register blocks have 2 lines and uncheckable mastery; `cando.b2.online` and `cando.c2.speaking` each rest on one of them. | applied |
+| B6 | map, notes, brief | human-review promises (map §5, §6; notes; brief §2.2) | major | The map still promises or requires native or human review (§5 en, §6.1, §6.7, §6.10; notes `festivals-and-religion-vocab`; brief §2.2 step 2). | owner (log 7) |
+| B7 | notes, map, brief | frequency source and licence (notes §4, now `frequency/ms.md`) | minor | Licence re-checked at source and correct; figures reproduce. Gaps: (a) database-right caveat missing; (b) "only list confirmed" ignores wordfreq; (c) subtitle list as primary contradicts brief §2.1 and map §3. | owner (log 7) |
+| B8 | notes | `spoken-and-written-pairs` | minor | `spoken-and-written-pairs` mastery requires producing the spoken form, against the map's "never mark either wrong". | applied |
+| B9 | notes | `spoken-and-written-pairs`, frequency ranks | minor | *je* compared with *saja* (58) instead of *sahaja* (295); *dah*/*sudah* near-equal not mentioned. | applied |
+| B10 | map | `location-nouns`, `hopes-plans-ambitions`, `written-cohesion` | minor | G15 motion verbs, G23 *semoga*, G28 *tersebut*/*berkenaan* appear only in notes, not in the map descriptions the app loads. | applied |
+| B11 | map | `directions-vocab`, `comparatives`, `describing-people` | minor | Prerequisite gaps: `directions-vocab` lacks `location-nouns` and `place-and-manner-demonstratives`; `comparatives` teaches *ter-* without `ter-prefix`; `describing-people` gated only by `comparatives`. | applied |
+| B12 | notes | mastery criteria | minor | Most mastery criteria have no item count, threshold or spacing. | applied |
+| B13 | notes, map | V1 row, counts, id.md paragraph | minor | V1 row cites the validator for shared-id use (it does not check that); stale "eight"; the "no Indonesian map" paragraph only partly flagged as history. | applied |
 
 **B's overall view:** structure sound, validator OK, 218/218 blocks, all 60 can-dos served, all
 103 shared ids used, every [V] tag honest, licence correct at the source, no invented Malay
@@ -89,7 +118,60 @@ B1–B6 are resolved; no blocker.
 
 ---
 
-## 3. Resolution table
+## Disagreement log
+
+Every point where the reviewers disagreed or a finding was only partly applied. Status is
+`resolved` or `owner`; every `owner` row is also in the map's "Judgement calls to verify"
+(§6, items 11–16).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | Pro-drop remedy (A10, B1) | A note in an A1 block | A new A1 concept (`dropped-subjects-and-objects`) or a re-description of `personal-pronouns` | `personal-pronouns` re-described (map and notes): subject drop recognised from A1, production accepted; `ellipsis-in-speech` narrowed to multi-element C1 ellipsis; no new id | Satisfies A's fix and B's stated alternative without changing counts. A separate mastery item for subject drop would need a new concept; nobody asked for it beyond B's first option | resolved |
+| 2 | `honorifics-in-the-news`: recognition or production (A4, B2) | *beliau* produced in formal tasks from B1 | Description should end "recognition only" | Titles recognised; *beliau* produced in formal reports, with a productive mastery criterion | B's own alternative was "give each one an explicit productive criterion"; *beliau* is central to news reference | resolved |
+| 3 | `verbs-as-whole-words` (B2) | not raised | Recognition-only in practice | Kept productive with an explicit criterion (either form produced) | An A1 grammar concept used in every utterance; recognition-only would leave A1 verbs without production evidence | resolved |
+| 4 | `kena-passive` level (A15) | Re-level to A2, or keep B1 and flag recognition at A1 | not raised | Second fix applied (recognition flagged at A1 in `modal-words-nak-boleh-kena`); re-level not done | For re-level: bare verb, heard at A2. Against: its productive task disambiguates it from `di-passive` and feeds `complaints-and-problems` and `choosing-the-voice`. A course-order question for the owner (map §6, item 11) | owner |
+| 5 | Placement anchors (A5) | Name BIPA and *Bahasa Melayu Komunikasi* and check placements against them | not raised | Named in the map with the BIPA→CEFR mapping marked *(judgement)*; the check itself not run | Neither document was opened; an [I] check would add nothing. Reading the Permendikbud 27/2017 annex and one BMK syllabus settles `verb-chains`, `di-passive`, `object-focus`, `kena-passive`, `formal-copulas` (map §6, item 12) | owner |
+| 6 | Feed evidence granularity (B4) | not raised | A "Feed evidence:" clause in every block | One default feed-path rule in the notes introduction | ~195 near-identical lines would drift; the rule is mechanical. The `MasteryRule` owner decides whether per-concept feed items are needed in data (map §6, item 13) | owner |
+| 7 | Readiness brief reconciliation (B6, B7c) | not raised | Edit `docs/languages/ms.md` §2.1 and §2.2 | Map and notes fixed; the brief not edited | The brief is outside this session's files; its owner adds the interim-primary note and replaces the native-review step (map §6, item 14) | owner |
+| 8 | Overlaps (A18 with B13; A16 with the A1 spoken-pairs policy) | "eight" vs ten; *camtu*/*je* taught twice | "eight" vs ten | Both fixed once | Same fix; no contradiction between A's linguistic and B's design findings elsewhere | resolved |
+| 9 | FE-21 exemption for recognition-only grammar ids (from B2) | not raised | Recognition-only flags must be machine-readable | Flags applied; `pronoun-clitics-ku-mu`, `classical-sentence-markers`, `classical-malay-reading` need the owner's FE-21 exemption to count for level-up | The exemption is an owner decision by definition (STANDARD §2.1) (map §6, item 15) | owner |
+| 10 | `confusable-verb-pairs` (added in the migration) | not seen | not seen | Added at A2 to cover the STANDARD domain `v-confusable-verbs` | Neither reviewer saw it; its level and pairs are [I] and need the owner's check or a later review pass (map §6, item 16) | owner |
+
+---
+
+## Post-review changes (migration)
+
+Substantive changes made in the STANDARD migration (9 December 2026, session 8 migration agent)
+that neither reviewer saw:
+1. **New concept `confusable-verb-pairs`** (A2 vocabulary, prerequisites `common-verbs`,
+   `suffix-kan`; can-dos `cando.a2.vocabulary`, `cando.a2.speaking`), because the STANDARD domain
+   `v-confusable-verbs` had no concept. Map counts 218 → 219 (A2 48 → 49; vocabulary 43 → 44;
+   level-up 195 → 196). Notes entry new; its ranks computed today [V computed]. Log row 10.
+2. **Coverage block** (`## Completeness checklist` in the map): every STANDARD §3.3 domain mapped
+   or `n/a` with a reason (`g-case-system`, `g-mood-intro`, `g-mood-full`,
+   `g-sequence-of-tenses` are `n/a`); 17 concepts listed as `specific`. The interim checklist
+   table moved from the notes into the map unchanged.
+3. **Notes restructured** to the five STANDARD fields. New text the reviewers did not see: a
+   **Sources** field for every concept (from the map's Source column); **Pitfalls** written for
+   14 pronunciation concepts that had no "Typical errors" and for 10 phrasing and register
+   concepts whose register boundary named no learner error.
+4. **Phonology file** (`phonology/ms.md`) new: IPA consonant and vowel tables, sound–spelling,
+   prosody, connected-speech and varieties facts tagged to Wikipedia "Malay phonology" (read
+   today, [V, secondary]), minimal pairs or "none" with a reason for 17 concepts that had none,
+   and speech-technology risks marked "not measured".
+5. **Frequency file** (`frequency/ms.md`): licence re-read today at the source [V]; the list
+   re-downloaded and every figure recomputed and matched; version pinned by sha256; band edges,
+   the vocabulary-concept-to-band mapping and a credits line added *(judgement)*. Primary
+   unchanged (CC BY-SA 4.0 clears the STANDARD rule).
+6. **Map "Judgement calls to verify"** gained items 11–16 (the `owner` rows of the log).
+
+---
+
+## Resolution table (interim record)
+
+Kept as written by the resolver. Section numbers such as notes §2, §4.1 or §4.6 refer to the
+pre-migration notes file (git history): notes §1 is now the map's completeness checklist, §3 is
+`phonology/ms.md`, §4 is `frequency/ms.md` and §5 is the notes' "Open questions" section.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -129,56 +211,7 @@ B1–B6 are resolved; no blocker.
 
 ---
 
-## 4. Disagreement log
-
-1. **Pro-drop remedy (A10 vs B1).** Both found that subject omission first appears at C1. A
-   wanted a note in an A1 block; B wanted a new A1 concept (`dropped-subjects-and-objects`) or a
-   re-description of `personal-pronouns`. **Outcome:** re-description of `personal-pronouns`
-   (map and notes), which satisfies A's fix and B's stated alternative; `ellipsis-in-speech`
-   narrowed to multi-element C1 ellipsis. No new id. Open only if the owner wants subject drop
-   tracked as its own mastery item; a new A1 concept would settle that.
-2. **`honorifics-in-the-news`: recognition or production (A4 vs B2).** B listed it among
-   concepts that should end "recognition only" (its description ended "; recognition"). A asked
-   for *beliau* to be **produced** in formal tasks at B1 through this concept. **Outcome:** A
-   wins for this id: the description now says titles are recognised and *beliau* is produced in
-   formal reports, and the notes give a productive mastery criterion (B's own alternative:
-   "give each one an explicit productive criterion"). Titles stay recognition.
-3. **`verbs-as-whole-words` (B2).** B listed it as recognition-only in practice. **Outcome:**
-   kept productive with an explicit criterion (either form produced), because it is an A1
-   grammar concept the learner uses in every utterance; making it recognition-only would leave
-   A1 verbs without production evidence. Not a disagreement with A, who did not raise it.
-4. **`kena-passive` level (A15, partly).** A offered two fixes: re-level to A2, or keep B1 and
-   flag recognition at A1. **Outcome:** second fix applied; re-level not done. Position for
-   re-level: the construction takes a bare verb and is heard at A2. Position against: its
-   productive mastery task disambiguates it from `di-passive` (A2) and feeds
-   `complaints-and-problems` and `choosing-the-voice`. **Open:** settled by the course-order
-   check (BIPA / *Bahasa Melayu Komunikasi*) in notes §5.6.
-5. **Placement anchors (A5, partly).** A wanted BIPA and *Bahasa Melayu Komunikasi* named and
-   the placements checked against them. **Outcome:** named in the map with an explicit BIPA→CEFR
-   mapping marked *(judgement)*; the check itself not run, because neither document was opened
-   today and an [I] check would add nothing. **Open:** reading the Permendikbud 27/2017 annex
-   and one university BMK syllabus would settle `verb-chains` (A2), `di-passive` (A2),
-   `object-focus` (B1), `kena-passive` (B1) and `formal-copulas` (B2).
-6. **Feed evidence granularity (B4, partly).** B asked for a "Feed evidence:" clause in every
-   grammar, vocabulary, phrasing and register block. **Outcome:** one default rule in the §2
-   intro instead. Position for per-block clauses: explicit is easier for content authors.
-   Position against: ~195 near-identical lines that drift; the rule is mechanical (a tap or
-   comprehension item on the block's listed forms). **Open:** the owner of `MasteryRule` decides
-   whether per-concept feed items are needed in the data; if so, they can be generated from the
-   rule.
-7. **Brief reconciliation (B6, B7c, partly).** B asked for `docs/languages/ms.md` to be edited.
-   The task limits this session to the map, notes and review. **Open:** the brief's owner adds
-   "FrequencyWords is the interim primary source until pool captions reach ≥2M words" to §2.1
-   and replaces the native-review step in §2.2 with two AI reviewers plus a logged open item.
-8. **Overlap, no conflict.** A18 and B13 both caught "eight" vs ten; A16 and the author's own
-   A1 spoken-pairs policy agree once *camtu*/*je* are prerequisites. A's linguistic findings and
-   B's design findings did not contradict each other elsewhere.
-
-No finding was rejected outright.
-
----
-
-## 5. Verdict
+## Interim verdict (history)
 
 **PASS WITH OPEN ITEMS.**
 

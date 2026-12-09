@@ -1,13 +1,36 @@
-# Jamaican Patwa (jam): review record
+# Jamaican Patwa (jam): reviews and disagreement log
 
-**Status:** resolved, session 8 (languages B), 9 December 2026. Files reviewed:
-`docs/curriculum/jam.md` (map) and `docs/curriculum/notes/jam.md` (teaching notes), as the
-author left them (188 concepts, `validate.py` OK, 188 notes blocks).
+```gate
+language: jam
+reviewer_a: workflow reviewA:jam 2026-12-09 (Claude, AI; lens: linguistic accuracy)
+reviewer_b: workflow reviewB:jam 2026-12-09 (Claude, AI; lens: pedagogy, completeness and evidence)
+resolver: workflow resolve:jam 2026-12-09 (Claude, AI); migration to STANDARD.md, session 8, 2026-12-09
+independent: yes
+findings_a: 15
+findings_b: 14
+applied: 25
+rejected: 0
+owner: 4
+blockers: 0
+open: 0
+```
 
-**Who reviewed.** Both reviewers were **AI** (Claude), working independently: neither saw the
-other's findings. The resolver is also AI. **No Jamaican speaker, Patwa linguist or Rastafari
-community member checked any of this work, and none is assumed or promised.** What AI review
-could not settle is listed under "Open items" below and in notes §5.
+**Status:** file 5 of 5 of the jam curriculum (`docs/languages/STANDARD.md` §2.6). Two
+independent AI reviewer passes and a resolution pass ran on 9 December 2026 (session 8) over the
+map (`docs/curriculum/jam.md`) and the interim teaching notes, as the author left them (188
+concepts, `validate.py` OK, 188 notes blocks). The same day the files were **migrated** to the
+standard: the notes split into `notes/jam.md`, `phonology/jam.md` and `frequency/jam.md`, and the
+map gained its completeness checklist. What the migration changed in substance, which the
+reviewers did not see, is listed under "Post-review changes (migration)" below.
+
+**Who reviewed.** Both reviewers were **AI** (Claude), in separate runs with no shared context:
+neither saw the other's findings. The resolver is also AI. **No Jamaican speaker, Patwa linguist
+or Rastafari community member checked any of this work, and none is assumed or promised.** What
+AI review could not settle is in the disagreement log with status `owner`, and each owner row is
+also a judgement call in the map.
+
+**Severity.** No finding was rated `blocker` by either reviewer; the highest severity was `major`
+(A1–A3, B1–B7). No concept is marked pending.
 
 **What the resolver verified today (9 Dec 2026).** The APiCS CLDF export
 (https://raw.githubusercontent.com/cldf-datasets/apics/master/cldf/{parameters,codes,values,examples}.csv)
@@ -25,58 +48,84 @@ creativecommons.org/licenses/by/4.0 link) were re-fetched [V]. `MasteryRule` wor
 
 ---
 
-## Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Checked against APiCS language 8 (Farquharson 2013) through the CLDF export, read the same day.
 No CEFR-aligned reference inventory exists for Patwa, so placement was judged against the APiCS
-feature set and the can-dos. Reviewer A's verdict: PASS WITH OPEN ITEMS until A1–A3 are fixed.
+feature set and the can-dos. Reviewer A's verdict: PASS WITH OPEN ITEMS until A1–A3 are fixed
+(all three were applied).
 
-| # | Severity | Finding | Concepts |
-|---|---|---|---|
-| A1 | major | Yes/no questions are described as intonation-only, citing F103, but F103 is split 50/50 between "only interrogative intonation" (ex 8-155) and "initial question particle" (ex 8-154, sentence-initial *a* glossed Q). The particle is never mentioned, and the "many *a*s" learners must tell apart is too short. | `questions-jam`, `question-intonation`, `progressive-a`, `focus-a-cleft` |
-| A2 | major | The pronoun inventory misses *i/it* "it" (ex 8-140, 8-157) and mesolect object/possessive *ar* (F86 comment); "one form each" contradicts subject-only *ihn*, *dehn* (F17); the source cell credits a mesolect gender claim to F13, which is simply "no gender distinctions" (100%). | `pronouns-jam` |
-| A3 | major | The notes have the grader flag English-leaning indefinite *a*, which APiCS attests (ex 8-150, INDF), against map decision 1; and the article/numeral note is vague where F29 says article *wahn* (nasal vowel) vs numeral *wan* (final *n*). | `determiners-di-wan` |
-| A4 | minor | The compound interrogatives (F19: *wich-paat*, *wa-taim*, *wich-wie*, ex 8-23 to 8-25) are missing; fronted *a* + question word appears in A1 clips but is analysed only at B1. | `questions-jam`, `focus-a-cleft` |
-| A5 | minor | The can/can't contrast is overstated: AP8 writes positive "can" *kyahn* too (ex 8-119), so nasality is not the cue; F120 comment says pitch, and "one (and the same) example", not "a few pairs"; "even rhythm" is asserted though the notes say rhythm type is not established; pitch-accent literature unmentioned. | `modals-waan-kyan`, `nasal-vowels-jam`, `stress-and-rhythm-jam` |
-| A6 | minor | Segmental correspondences missing: *tr*/*dr* affrication (*chrii* in the map's own forms), *s* + obstruent + sonorant reduction (F118 comment), deep *v* → *b* [I], *w*-glide after *p* [I]. | `palatal-ky-gy`, `continuum-pronunciation`, `final-consonants-jam`, `vowel-system-jam` |
-| A7 | minor | Negation inventory incomplete: the negative determiner *no* + noun in concord (ex 8-26, 8-144); fused *nehn*/*ehn* (ex 8-78, 8-67) missing from recognition; *naa* = NEG.PROG (ex 8-53) should replace the [I] for *nah*. | `negative-concord-jam`, `negation-with-markers`, `anterior-en-wehn` |
-| A8 | minor | `complement-se`: *se* is absent after both *se* "say" and *piik* "speak" and required after all other speech verbs (F95 comment); zero after cognition verbs is the mesolect form (F96 comment, ex 8-197). | `complement-se`, `reported-speech-jam` |
-| A9 | minor | The counterfactual is under-described: ex 8-67 has *ef* … *neva* in the if-clause and reduced *uda* + anterior *ehn* in the main clause. | `if-clauses`, `conditional-wuda`, `full-marker-system` |
-| A10 | minor | Future/volitional *wi* "will" is missing and is homophonous with *wi* "we" [I; not in APiCS examples]. | `future-a-go` |
-| A11 | minor | A1 gap: progressive and future are A1 but their negative *nah/naa* waits for A2; declining is a common A1 need. | `negation-no`, `negation-with-markers` |
-| A12 | minor | JLU column has *kya kom*; *kya* is a spoken reduction (APiCS *kyar*, ex 8-145, 8-154). Comparative variant *dahn* (ex 8-64) unmentioned. | `serial-verbs-jam`, `comparatives-dan` |
-| A13 | minor | Cross-linguistic notes: Romance pronoun possessors precede the noun (only noun possessors follow); Mandarin *-men* is human-only, while *dem* pluralises non-humans, so transfer is partial. | `possessive-pronoun-before-noun`, `plural-dem`, `associative-plural-dem` |
-| A14 | minor | Invented multi-word strings near the line: *wa yu tink* (a clause), *mi buk*, *kya come* [I]. | `group-task-language`, `possessive-pronoun-before-noun`, `serial-verbs-jam` |
-| A15 | minor | "Same markers" for adjectives hides that progressive + adjective is inchoative or "being X" (F52, ex 8-81), which A1 learners meet in clips. | `zero-copula-adjectives`, `aspect-nuance-jam` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `questions-jam`, `question-intonation`, `progressive-a`, `focus-a-cleft` | major | Yes/no questions are described as intonation-only, citing F103, but F103 is split 50/50 between "only interrogative intonation" (ex 8-155) and "initial question particle" (ex 8-154, sentence-initial *a* glossed Q). The particle is never mentioned, and the "many *a*s" learners must tell apart is too short. | applied (analysis of initial *a*: log 4, owner) |
+| A2 | map, notes | `pronouns-jam` | major | The pronoun inventory misses *i/it* "it" (ex 8-140, 8-157) and mesolect object/possessive *ar* (F86 comment); "one form each" contradicts subject-only *ihn*, *dehn* (F17); the source cell credits a mesolect gender claim to F13, which is simply "no gender distinctions" (100%). | applied |
+| A3 | map, notes | `determiners-di-wan` | major | The notes have the grader flag English-leaning indefinite *a*, which APiCS attests (ex 8-150, INDF), against map decision 1; and the article/numeral note is vague where F29 says article *wahn* (nasal vowel) vs numeral *wan* (final *n*). | applied |
+| A4 | map, notes | `questions-jam`, `focus-a-cleft` | minor | The compound interrogatives (F19: *wich-paat*, *wa-taim*, *wich-wie*, ex 8-23 to 8-25) are missing; fronted *a* + question word appears in A1 clips but is analysed only at B1. | applied |
+| A5 | map, notes (now also phonology) | `modals-waan-kyan`, `nasal-vowels-jam`, `stress-and-rhythm-jam` | minor | The can/can't contrast is overstated: AP8 writes positive "can" *kyahn* too (ex 8-119), so nasality is not the cue; F120 comment says pitch, and "one (and the same) example", not "a few pairs"; "even rhythm" is asserted though the notes say rhythm type is not established; pitch-accent literature unmentioned. | applied (pitch shape: log 3, owner) |
+| A6 | map, notes (now also phonology) | `palatal-ky-gy`, `continuum-pronunciation`, `final-consonants-jam`, `vowel-system-jam` | minor | Segmental correspondences missing: *tr*/*dr* affrication (*chrii* in the map's own forms), *s* + obstruent + sonorant reduction (F118 comment), deep *v* → *b* [I], *w*-glide after *p* [I]. | applied (unverified forms: log 8, owner) |
+| A7 | map, notes | `negative-concord-jam`, `negation-with-markers`, `anterior-en-wehn` | minor | Negation inventory incomplete: the negative determiner *no* + noun in concord (ex 8-26, 8-144); fused *nehn*/*ehn* (ex 8-78, 8-67) missing from recognition; *naa* = NEG.PROG (ex 8-53) should replace the [I] for *nah*. | applied |
+| A8 | map, notes | `complement-se`, `reported-speech-jam` | minor | `complement-se`: *se* is absent after both *se* "say" and *piik* "speak" and required after all other speech verbs (F95 comment); zero after cognition verbs is the mesolect form (F96 comment, ex 8-197). | applied |
+| A9 | map, notes | `if-clauses`, `conditional-wuda`, `full-marker-system` | minor | The counterfactual is under-described: ex 8-67 has *ef* … *neva* in the if-clause and reduced *uda* + anterior *ehn* in the main clause. | applied |
+| A10 | notes | `future-a-go` | minor | Future/volitional *wi* "will" is missing and is homophonous with *wi* "we" [I; not in APiCS examples]. | applied (form stays [I]: log 8, owner) |
+| A11 | map, notes | `negation-no`, `negation-with-markers` | minor | A1 gap: progressive and future are A1 but their negative *nah/naa* waits for A2; declining is a common A1 need. | applied |
+| A12 | map, notes | `serial-verbs-jam`, `comparatives-dan` | minor | JLU column has *kya kom*; *kya* is a spoken reduction (APiCS *kyar*, ex 8-145, 8-154). Comparative variant *dahn* (ex 8-64) unmentioned. | applied |
+| A13 | notes | `possessive-pronoun-before-noun`, `plural-dem`, `associative-plural-dem` | minor | Cross-linguistic notes: Romance pronoun possessors precede the noun (only noun possessors follow); Mandarin *-men* is human-only, while *dem* pluralises non-humans, so transfer is partial. | applied (evidence corrected: log 2) |
+| A14 | map, notes | `group-task-language`, `possessive-pronoun-before-noun`, `serial-verbs-jam` | minor | Invented multi-word strings near the line: *wa yu tink* (a clause), *mi buk*, *kya come* [I]. | applied |
+| A15 | map, notes | `zero-copula-adjectives`, `aspect-nuance-jam` | minor | "Same markers" for adjectives hides that progressive + adjective is inchoative or "being X" (F52, ex 8-81), which A1 learners meet in clips. | applied |
 
-## Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-Checked completeness against notes README §5 and the can-dos, prerequisite order, mastery
-evidence, the invented-text rule, evidence tags, and the frequency source's licence (re-checked
-at the source). Reviewer B recomputed the FineWeb-2 counts (857 kept documents, 435,030 tokens:
-the author's [V computed] figures reproduce within one document). Reviewer B's verdict: PASS WITH
-OPEN ITEMS at best; B1–B5 before content is written.
+Checked completeness against the interim checklist (notes README §5) and the can-dos,
+prerequisite order, mastery evidence, the invented-text rule, evidence tags, and the frequency
+source's licence (re-checked at the source). Reviewer B recomputed the FineWeb-2 counts (857 kept
+documents, 435,030 tokens: the author's [V computed] figures reproduce within one document).
+Reviewer B's verdict: PASS WITH OPEN ITEMS at best; B1–B5 before content is written (all acted
+on; the rest is in the log).
 
-| # | Severity | Finding | Concepts |
-|---|---|---|---|
-| B1 | major | §2 misstates the mastery rule as "one productive use plus recognition"; the rule is two different days, recognition and recall, plus one productive use for grammar. Ad-hoc "4 of 5" thresholds; no block says how the feed path proves anything; many phrasing/register blocks rest on scenes that do not exist. | `bare-verb-reading-jam`, `locative-de`, `steering-a-discussion`, `building-consensus`, `informal-go-between`, `facilitating-a-discussion` and others |
-| B2 | major | 69 of 188 blocks are under the 3-line minimum (25 have one line); phrasing/register blocks lack Situation, Frame by label and Register boundary; vocabulary blocks give no frequency band. | 69 blocks |
-| B3 | major | The notes call 12 concepts recognition-only in practice, but their map descriptions lack the "Recognition only." flag the `productive` flag and planner read, so the planner would ask for recall/production. | `strong-language-awareness`, `kiss-teeth-and-interjections`, `labrish-and-tracing`, `h-variation`, `patwa-and-english`, `word-origins-jam`, `regional-variety-recognition`, `regional-accents`, `fast-speech-reductions`, `sung-and-chanted-patwa`, `academic-lexicon`, `rare-and-literary-lexicon` |
-| B4 | major | Licence quotes are accurate, but ODC-By §4.2(a) ("Do so only under the terms of this License"), §4.2(b) (licence URI in the database and documentation) and §4.4 (no sublicensing) are omitted, which rules out the "ship it under CC BY-SA 4.0" option. | §4 |
-| B5 | major | Storybooks Jamaica is called CC BY 4.0 "attribution only", though the cited doc says 29/40 CC BY and 11 BY-NC to be filtered out; the page does carry a site-level CC BY 4.0 link. | §4 |
-| B6 | major | AI-only rule broken: Rastafari content "checked with community members", "audio from a native-rated voice", and map judgement calls 1, 7, 12, 13 and the greetings source cell depend on Jamaican reviewers. | `rastafari-iyaric`, `greetings-politeness` |
-| B7 | major | `deep-patwa-production` is judged "for consistency (no lect mixing)", which contradicts map decision 3 and is ungradable by AI; it is the only concept serving `cando.c2.grammar`. | `deep-patwa-production`, `continuum-shifting` |
-| B8 | minor | [V] used for APiCS items outside the declared read list; F103's 50% misread as "half the cases"; `tag-questions-jam` cites "WO [V-doc map]" (circular); Wikipedia kept "[V, read today]" though not re-read 9 Dec. | several |
-| B9 | minor | Nine prerequisite edges the notes name are missing in the map. | `tag-questions-jam`, `indefinite-pronouns-jam`, `introducing-yourself`, `fi-purpose`, `checking-understanding`, `cause-and-consequence`, `polite-disagreement`, `labrish-and-tracing`, `everyday-transactions` |
-| B10 | minor | Focus *a* fronts question words in A1 clips but `focus-a-cleft` is B1; `questions-jam` gives no chunking instruction. | `questions-jam`, `focus-a-cleft`, `progressive-a` |
-| B11 | minor | `historical-dialect-texts-recognition` is C1, but Jekyll is served at all levels and McKay for B2 recitation. | `historical-dialect-texts-recognition` |
-| B12 | minor | Invented strings: *wa yu tink*; borderline *no true*, *hope se*. | `group-task-language`, `tag-questions-jam`, `hopes-plans-ambitions` |
-| B13 | minor | G18 omits `everyday-connectors`; G28 spoken ellipsis/reference has no concrete item; `cando.a2.reading` served only by `informal-messages`; some can-dos served once. | `everyday-connectors`, `written-cohesion`, `topic-and-dislocation`, `informal-messages` |
-| B14 | minor | Index row (README) and `docs/languages/jam.md` still say 182; table vs implementation descriptions differ for two ids; token totals differ without explanation; FineWeb-2 promoted from "comparison only" without an owner decision. | `indefinite-pronouns-jam`, `tag-questions-jam` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes | `bare-verb-reading-jam`, `locative-de`, `steering-a-discussion`, `building-consensus`, `informal-go-between`, `facilitating-a-discussion` and others | major | §2 misstates the mastery rule as "one productive use plus recognition"; the rule is two different days, recognition and recall, plus one productive use for grammar. Ad-hoc "4 of 5" thresholds; no block says how the feed path proves anything; many phrasing/register blocks rest on scenes that do not exist. | owner (log 1, 6) |
+| B2 | notes | 69 blocks | major | 69 of 188 blocks are under the 3-line minimum (25 have one line); phrasing/register blocks lack Situation, Frame by label and Register boundary; vocabulary blocks give no frequency band. | applied |
+| B3 | map, notes | `strong-language-awareness`, `kiss-teeth-and-interjections`, `labrish-and-tracing`, `h-variation`, `patwa-and-english`, `word-origins-jam`, `regional-variety-recognition`, `regional-accents`, `fast-speech-reductions`, `sung-and-chanted-patwa`, `academic-lexicon`, `rare-and-literary-lexicon` | major | The notes call 12 concepts recognition-only in practice, but their map descriptions lack the "Recognition only." flag the `productive` flag and planner read, so the planner would ask for recall/production. | owner (log 5) |
+| B4 | notes §4 (now frequency) | §4 | major | Licence quotes are accurate, but ODC-By §4.2(a) ("Do so only under the terms of this License"), §4.2(b) (licence URI in the database and documentation) and §4.4 (no sublicensing) are omitted, which rules out the "ship it under CC BY-SA 4.0" option. | applied |
+| B5 | notes §4 (now frequency) | §4 | major | Storybooks Jamaica is called CC BY 4.0 "attribution only", though the cited doc says 29/40 CC BY and 11 BY-NC to be filtered out; the page does carry a site-level CC BY 4.0 link. | applied |
+| B6 | map, notes | `rastafari-iyaric`, `greetings-politeness` | major | AI-only rule broken: Rastafari content "checked with community members", "audio from a native-rated voice", and map judgement calls 1, 7, 12, 13 and the greetings source cell depend on Jamaican reviewers. | applied |
+| B7 | map, notes | `deep-patwa-production`, `continuum-shifting` | major | `deep-patwa-production` is judged "for consistency (no lect mixing)", which contradicts map decision 3 and is ungradable by AI; it is the only concept serving `cando.c2.grammar`. | applied (second C2 grammar concept: log 10, owner) |
+| B8 | map, notes | several | minor | [V] used for APiCS items outside the declared read list; F103's 50% misread as "half the cases"; `tag-questions-jam` cites "WO [V-doc map]" (circular); Wikipedia kept "[V, read today]" though not re-read 9 Dec. | applied |
+| B9 | map | `tag-questions-jam`, `indefinite-pronouns-jam`, `introducing-yourself`, `fi-purpose`, `checking-understanding`, `cause-and-consequence`, `polite-disagreement`, `labrish-and-tracing`, `everyday-transactions` | minor | Nine prerequisite edges the notes name are missing in the map. | applied |
+| B10 | map, notes | `questions-jam`, `focus-a-cleft`, `progressive-a` | minor | Focus *a* fronts question words in A1 clips but `focus-a-cleft` is B1; `questions-jam` gives no chunking instruction. | applied |
+| B11 | map, notes | `historical-dialect-texts-recognition` | minor | `historical-dialect-texts-recognition` is C1, but Jekyll is served at all levels and McKay for B2 recitation. | applied (note option chosen: log 7) |
+| B12 | map, notes | `group-task-language`, `tag-questions-jam`, `hopes-plans-ambitions` | minor | Invented strings: *wa yu tink*; borderline *no true*, *hope se*. | applied |
+| B13 | map, notes | `everyday-connectors`, `written-cohesion`, `topic-and-dislocation`, `informal-messages` | minor | G18 omits `everyday-connectors`; G28 spoken ellipsis/reference has no concrete item; `cando.a2.reading` served only by `informal-messages`; some can-dos served once. | owner (log 10) |
+| B14 | map, notes, index files | `indefinite-pronouns-jam`, `tag-questions-jam` | minor | Index row (README) and `docs/languages/jam.md` still say 182; table vs implementation descriptions differ for two ids; token totals differ without explanation; FineWeb-2 promoted from "comparison only" without an owner decision. | owner (log 9) |
+
+## Disagreement log
+
+Every point where the reviewers disagree, every finding narrowed by the resolver, and every
+question left to the owner. No finding was rejected outright. No row is `open`.
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | Severity of the AI-only and mastery issues | Passed the learning design implicitly; majors only in A1–A3 | Rated B1–B7 major | B's majors all acted on; the remaining part of B1 is the app's feed gap (row 6) | The reviewers looked at different layers, so this is not a contradiction | resolved |
+| 2 | A13 evidence for non-human *dem* | Cited ex 8-31 (*pikni-dem*) | — | Finding accepted; evidence replaced with ex 8-35 (*pus-dem*) and ex 8-156 (*lai dem*) [V] | *pikni* is "child", so ex 8-31 does not show non-human *dem* | resolved |
+| 3 | A5: the shape of the can/can't cue | "High, long on can't, per Cassidy" | — | Pitch [V] plus length (JLU spelling) stated; the pitch shape left [I]; map judgement call 14 | The F120 comment names pitch but no shape or length; Cassidy (1961: 29–32) or Devonish would settle it | owner |
+| 4 | A1: sentence-initial *a* (ex 8-154) | A question particle, as APiCS glosses it | — | Taught as a recognition chunk either way; analysis left to the owner; map judgement call 15 | The translation ("Are you the one who…") suggests focus *a*; Farquharson on F103 or Durrleman-Tame (2008) would settle it | owner |
+| 5 | B3: `kiss-teeth-and-interjections` and `patwa-and-english` | — | Flag both recognition-only | Kept productive with recall items; the owner can flip either with one description edit; map judgement call 16 | Interjections are usable and the setting-to-language choice is real recall evidence; B's position is defensible | owner |
+| 6 | B1: R/C/P per entry and the feed path | — | Every entry should name R, C, P and the feed equivalent; the feed cannot prove mastery | Preamble default plus explicit R/C/P in 116 entries; since the migration the notes preamble states the default for entries that name no split; the feed gap is app-level (`curriculum-map.md` open problem 3); map judgement call 17 | Repeating the preamble in 72 more entries adds no information; no document change can close the feed gap | owner |
+| 7 | B11: placement of `historical-dialect-texts-recognition` | Did not raise it | Re-level to B2, or add a note | Note chosen; the concept stays C1 and items below C1 carry a modern line | Reading old print fluently is a C1 skill; the reviewer offered this option | resolved |
+| 8 | A6 and A10: forms with [I] evidence | Proposed the *p*-glide, deep *v* → *b*, *dr* → *jr* and *wi* "will" from knowledge | — | Added as [I] (verify) notes, not taught content. In the migration, deep *v* → *b* gained [V] support for older varieties from the AP8 F190 comment; the other three stay [I]; map judgement call 18 | No published source (DJE, Cassidy 1961, Patrick 1999) was read for them | owner |
+| 9 | B14: index files still say 182 | — | README row and `docs/languages/jam.md` must change | Not changed (outside the session's file set); now 189 after the migration; map judgement call 19 | Session rule: only the jam curriculum files are edited | owner |
+| 10 | B7 and B13: single-concept can-dos and spoken reference | — | A second concept for `cando.c2.grammar`; a G28 concept | Not added: a concrete item in `topic-and-dislocation` covers spoken reference; `cando.b2.phonology` (only `fast-speech-reductions`) and `cando.c2.grammar` (only `deep-patwa-production`) left to the owner; map judgement call 20 | A new C2 grammar id or a can-do re-assignment is an owner decision | owner |
+| 11 | Frequency primary licence (migration) | Accepted the ODC-By quotes as accurate (licence finding B4 concerned obligations) | Recomputed the FineWeb-2 counts; asked for an owner decision on its promotion (B14) | Under `STANDARD.md` §2.4, ODC-By 1.0 is not in the allowed set, so the migration made Patwa Wikipedia (CC BY-SA 4.0) the primary and FineWeb-2 an internal cross-check; map judgement call 21 | The gate rule is session 7's; whether to add `odc-by-1.0` to the allowed set is an owner or session 7 decision | owner |
+| 12 | `adverbs-jam` added in the migration | Not reviewed | Not reviewed | Added for the checklist domain `g-adverbs` from AP8 F8, F11 and ex 8-9, 8-10, 8-13 [V]; the no-ending claim is [I]; map judgement call 22 | No concept covered adverb placement; neither reviewer saw the addition | owner |
 
 ---
 
-## Resolution table
+## Resolution record (resolver, 9 Dec 2026)
+
+The resolver's table as written in the interim format, kept unchanged: what was changed for each
+finding and why. "accepted" maps to the outcome `applied`; "partly" to `applied` with the rest
+logged as an owner row, or to `owner`, as the tables above say.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -112,76 +161,72 @@ OPEN ITEMS at best; B1–B5 before content is written.
 
 ---
 
-## Disagreement log
+## Post-review changes (migration)
 
-Where the reviewers conflict with each other, or the resolver rejected or narrowed a finding.
+Made on 9 December 2026 while moving the jam files to `docs/languages/STANDARD.md`; neither
+reviewer saw them.
 
-1. **Severity of the AI-only and mastery issues (A vs B).** A passed the learning design
-   implicitly (overall "linguistically sound", majors only in A1–A3). B rated B1–B7 major. They
-   reviewed different layers, so this is not a contradiction. **Outcome:** B's majors were all
-   acted on; B1's remaining part is the app's feed gap, which no document change can close.
-2. **A13 evidence.** A cited ex 8-31 (*pikni-dem*) as proof that *dem* pluralises inanimates;
-   *pikni* is "child". **Outcome:** finding accepted, evidence replaced with ex 8-35 and 8-156.
-3. **A5 detail.** A wanted the cue described as "high, long on can't, per Cassidy"; the F120
-   comment names pitch/tone but no pitch shape or length. **Outcome:** pitch [V] plus length
-   (JLU spelling) stated; the pitch shape is left [I]. Open: Cassidy (1961: 29–32) or Devonish
-   would settle it.
-4. **A1 analysis.** A treats sentence-initial *a* as a question particle (as APiCS glosses it);
-   ex 8-154's translation ("Are you the one who…") suggests focus *a*. **Outcome:** taught as a
-   recognition chunk either way; analysis open (notes §5 item 14). Would settle: Farquharson's
-   discussion of F103 or Durrleman-Tame (2008) on *a*.
-5. **B3, two concepts not flagged.** B listed `kiss-teeth-and-interjections` and
-   `patwa-and-english` as recognition-only in practice. **Resolver:** kept productive, with recall
-   items, because interjections are usable and recall of the setting-to-language choice is real
-   evidence; only the click is excluded. B's position (flag them) is defensible. **Outcome:**
-   kept productive; owner can flip either with one description edit (open item 4).
-6. **B1, per-block lines.** B asked every block to name R, C, P and the feed equivalent.
-   **Resolver:** preamble default plus explicit R/C/P in the 116 rewritten blocks. B's position
-   would add a repeated line to 72 more blocks. **Outcome:** partly; open only if the owner
-   wants every block self-contained.
-7. **B11 placement.** B offered re-levelling to B2 or a note; A did not raise it. **Outcome:**
-   note chosen, concept stays C1.
-8. **A6 and A10 forms with [I] evidence.** A proposed *p*-glide, deep *v* → *b*, *dr* → *jr* and
-   *wi* "will" from knowledge only. **Outcome:** added as [I] (verify) notes, not as taught
-   content; open until a published source (DJE, Cassidy 1961, Patrick 1999) is read.
-9. **Index files (B14 and the author's own open question).** Both say the README row and
-   `docs/languages/jam.md` must change to 188. **Outcome:** not changed by the resolver (outside
-   the session's file set); open for the index owner.
+1. **New concept `adverbs-jam`** (A2 grammar; prerequisites `common-adjectives`, `common-verbs`;
+   can-do `cando.a2.grammar`): the coverage block showed that the universal domain `g-adverbs` had
+   no concept. Evidence: AP8 F8 (degree word before or after the predicate adjective, 50/50, with
+   comment), F11 (verb – object – adverb), ex 8-9, 8-10, 8-13 [V, read in the migration]. Map
+   counts 188 → 189 (A2 36 → 37, A2 grammar 18 → 19); level bullets, A2 table, implementation list
+   and summary updated; `validate.py` OK. Log row 12 (owner).
+2. **Completeness checklist** added to the map: the coverage block (every §3.3 domain, `specific`
+   rows; no `shared:` row needed since all 103 shared ids are in the map), plus the interim G/P/V/R/S
+   table moved there from the notes. One `late:` row: `g-relative-basic` (relatives with *weh* are
+   B1). `n/a`: `g-case-system` only (neutral alignment, AP8 F58, F59 [V]).
+3. **Notes restructured** to the five fields. Written new: **Pitfalls** for 131 entries that had no
+   "Typical errors" line (learner-error predictions marked *(judgement)*; language facts tagged),
+   **Form** for 7 entries (`greetings-politeness`, `patwa-and-english`, `polite-requests`,
+   `respect-and-address-terms`, `complaints-and-problems`, `strong-language-awareness`,
+   `historical-dialect-texts-recognition`), **Use** from the map row's description for 60
+   vocabulary and pronunciation entries, and **Sources** for all 189 (the map row's source cell
+   plus the citations inside the entry). The notes preamble now states the R/C/P default for
+   entries that name no split (log row 6).
+4. **Phonology file** built from notes §3 and the 18 pronunciation blocks. New: IPA vowel and
+   consonant tables from the APiCS segment features read in the migration [V] (including [ʔ], [ʒ]
+   only in loans, [ɲ] only in loans, [h] a minor allophone); deep *v* → *b* moved from [I] to [V]
+   for older varieties (AP8 F190 comment), also in the notes entry of `continuum-pronunciation`;
+   ElevenLabs' models page now lists "Jamaican Creole (jam)" for Eleven v4 [V, 9 Dec 2026],
+   superseding the readiness brief's "no Patwa" [V-doc].
+5. **Frequency primary changed** from FineWeb-2 `jam_Latn` (ODC-By 1.0, not in the standard's
+   allowed set) to the Patwa Wikipedia dump of 1 December 2026 (CC BY-SA 4.0; legal code re-read
+   2026-12-09 [V]); counts computed for it and a cross-check against FineWeb-2 run [V computed];
+   FineWeb-2 kept as an internal server-side cross-check; hand-pinned head lists made explicit;
+   band edges proposed. Log row 11 (owner).
+6. **Map judgement calls 14–22** added for the owner rows of the log; header "Migration" note added.
 
-No finding was rejected outright.
+No blocker existed before or after the migration, so no blocker fix was needed.
 
 ---
 
-## Verdict: PASS WITH OPEN ITEMS
+## Verdict: PASS WITH OWNER ITEMS
 
-All three of Reviewer A's majors (A1–A3) and Reviewer B's majors B2 and B4–B7 are fixed in the
-map and notes. B1 and B3 are partly accepted, and what remains of them is listed below. The map
-validates: `python3 docs/curriculum/validate.py docs/curriculum/jam.md` → OK, 188 concepts (A1 48,
-A2 36, B1 38, B2 26, C1 24, C2 16). The notes have exactly one block per id, in map order, at the
-map's level and category, each 3–8 lines (script-checked). No invented Patwa sentences remain.
+All majors are applied or, where they reach beyond the documents, logged as owner decisions
+(rows 3–6 and 8–12). The map validates: `python3 docs/curriculum/validate.py
+docs/curriculum/jam.md` → OK, 189 concepts (A1 48, A2 37, B1 38, B2 26, C1 24, C2 16). The notes
+have exactly one entry per id, in map order, with the five fields. No invented Patwa sentences.
 Both reviewers and the resolver are AI; no native speaker checked this work.
 
-**Open items**
+**Owner items** (each is a log row with status `owner` and a map judgement call):
 1. **(major, app-level, from B1)** The feed path cannot complete mastery of any jam concept today:
    it supplies recognition only, until concept-tagged recall checks, Say-it lines and scenes are
-   built (`curriculum-map.md` open problem 3). Scene-based items are lesson-path typed/Say-it items
-   until then.
-2. `docs/curriculum/README.md` (jam row 48/33/36/26/23/16 = 182) and `docs/languages/jam.md`
-   ("182 concepts") must be updated to 188 (48/36/38/26/24/16) by the index owner.
-3. Owner decisions: `strong-language-awareness` at C1 vs an earlier awareness card; the JLU
-   reading-aid fading schedule; FineWeb-2 promoted from "comparison only" to interim primary for
-   the A1–A2 head.
-4. Owner to confirm the 10 recognition-only flags added in this pass, and whether
-   `kiss-teeth-and-interjections` and `patwa-and-english` should also be flagged.
-5. Licence: whether a shipped rank table is a Derivative Database or a Produced Work under ODC-By
-   (lawyer list, `vocabulary-frequency-plan.md` §1.5); per-story Storybooks licences to be checked
-   before any reading list.
-6. Unverified [I] forms and senses: *wi* "will", *p*-glide, *dr* → *jr*, deep *v* → *b*, the
-   can/can't pitch shape, food/tea/town/foot/bad, *an dem*, softening *nuh*, the tag on
-   *no* + *true*, *wan aneda* with *dem* in the mesolect, mesolect *did* in counterfactual
-   if-clauses, obeah's legal status, nine-night.
-7. Sentence-initial *a* (ex 8-154): question particle or focus *a*.
-8. Single-concept can-dos: `cando.b2.phonology` (only `fast-speech-reductions`, now
-   recognition-only) and `cando.c2.grammar` (only `deep-patwa-production`).
+   built (`curriculum-map.md` open problem 3). Log row 6.
+2. `docs/curriculum/README.md` (jam row = 182) and `docs/languages/jam.md` ("182 concepts") must be
+   updated to 189 (48/37/38/26/24/16) by the index owner. Log row 9.
+3. Owner decisions carried from the interim pass: `strong-language-awareness` at C1 vs an earlier
+   awareness card; the JLU reading-aid fading schedule; the 10 recognition-only flags and whether
+   `kiss-teeth-and-interjections` and `patwa-and-english` should also be flagged (log row 5).
+4. Licence: the frequency primary under the standard (log row 11); Derivative Database or Produced
+   Work under ODC-By, Adapted Material under CC BY-SA (lawyer list, `vocabulary-frequency-plan.md`
+   §1.5); per-story Storybooks licences before any reading list.
+5. Unverified [I] forms and senses: *wi* "will", *p*-glide, *dr* → *jr*, the can/can't pitch shape,
+   food/tea/town/foot/bad, *an dem*, softening *nuh*, the tag on *no* + *true*, *wan aneda* with
+   *dem* in the mesolect, mesolect *did* in counterfactual if-clauses, obeah's legal status,
+   nine-night (log rows 3, 8).
+6. Sentence-initial *a* (ex 8-154): question particle or focus *a* (log row 4).
+7. Single-concept can-dos `cando.b2.phonology` and `cando.c2.grammar` (log row 10).
+8. `adverbs-jam` added in the migration without a reviewer pass (log row 12).
 9. No native, community or teacher review exists: Rastafari items, greeting norms, the grader's
    English-leniency test set and the pronunciation target set stay AI-checked only.

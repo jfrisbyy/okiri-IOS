@@ -723,6 +723,82 @@ Notes on concepts, not new concepts; keyed to ids.
 
 ---
 
+## Completeness checklist
+
+COVINTRO
+
+```coverage
+# key | concept ids | note
+g-nominal-classification | invariant-verbs | No grammatical gender, noun class or classifiers [I, V15]; the absence is taught in invariant-verbs (notes §1 G2, G4 of the interim table)
+g-determiners-definiteness | postposed-determiner-la, determiner-allomorphs, indefinite-yon | Postposed definite determiner with five shapes; yon before the noun; a bare noun is generic
+g-number | plural-yo, indefinite-yon | Postposed plural yo replaces the singular determiner; bare nouns are number-neutral; numerals before the noun
+g-personal-reference | pronouns-and-short-forms, impersonal-yo | Five pronouns, one form for subject, object and possessor, with short forms; not pro-drop [I]
+g-present-nonpast | bare-verb-reading, progressive-ap, habitual-konn | Bare state verbs read as present; ap for actions in progress; bare verb or konn for routine
+g-core-irregular-verbs | gen-have-and-there-is, verb-short-and-long-forms, common-verbs | No irregular conjugation (no conjugation at all); the high-frequency verbs differ only in short and long forms (go, come, know, have, can)
+g-copula-existential | zero-copula, se-identity, ye-clause-final, gen-have-and-there-is | The copula split: zero before adjectives and places, se before nouns, clause-final ye; subjectless gen for "there is"
+g-possession | possession-postposed-pronoun, gen-have-and-there-is, independent-possessive-pa | Possessor after the possessed; gen for "have"; pa + pronoun for "mine"
+g-negation-basic | negation-pa | One negator pa before the predicate and every marker
+g-questions-basic | questions-eske-and-question-words, yes-no-answers-and-tags-ht | Initial èske or intonation; question words first with no inversion; answers and tags at A2
+g-modification-basic | common-adjectives, zero-copula, adjective-placement | Adjectives are invariable and work as state verbs; most follow the noun, a short frequent set precedes it (A2)
+g-space-basic | prepositions-nan-sou-ak, locatives-and-zero-preposition, directions-vocab | nan, sou, ak, pou at A1; compound place words and goal phrases with no preposition at A2
+g-modality-basic | modals-vle-ka-dwe | vle, ka, dwe + bare verb
+g-future-near | near-future-pral, progressive-ap | pral for the near or planned future; ap + time word for scheduled plans
+g-past-core | bare-verb-reading, anterior-te | A bare action verb reads as completed; te for past states and past-before-past
+g-past-aspect | habitual-konn, tma-combinations | te konn for "used to"; te ap for past progressive and background
+g-future-simple | future-va | va (a, ava, av) for the plain or indefinite future against pral
+g-object-reference | object-pronoun-position | Object pronouns follow the verb in the same forms as subjects
+g-reflexive-middle | reflexive-tet-ko, reciprocal-youn-lot | Reflexive with tèt or kò + possessive; reciprocal youn … lòt (B1); no middle morphology
+g-imperative | imperative-and-ann, kite-let-and-se-pou-wishes | Bare verb, ann "let's", pa "don't" at A1; kite and se pou for third-person commands at B1
+g-comparison | comparatives-pase, comparison-advanced | pi + adjective + pase; superlative with pi + determiner; correlatives at B2
+g-adverbs | duration-and-frequency-ht, degree-and-intensifiers, reduplication-ht | No adverb-forming morphology [I]; adverbs are separate words placed after the verb phrase; frequency adverbs at A2, degree at B2, intensity by reduplication at B1
+g-time-relations | duration-and-frequency-ht, completive-fin-sot, progressive-ap, time-clauses-le | depi, pandan and the native gen and fè elapsed-time frames; sot and fèk for "just"; ap for "in progress"
+g-deixis | demonstrative-sa | sa after the noun; sila for recognition; pointing chunks from A1
+g-quantity | quantifiers-ht, numbers-time | No measure words or classifiers
+g-relative-basic | relative-clauses-ki-zero | late: relative clauses start at B1 with the rule that the determiner closes the whole clause, where stories and opinions need them (map B1 placement note) *(judgement)*; A2 relies on coordination and time clauses
+g-necessity-obligation | necessity-fok-bezwen, pou-purpose-obligation | fò/fòk, bezwen, oblije, gen pou at A2; subject + pou at B1
+g-word-order-clauses | questions-eske-and-question-words, object-pronoun-position, complement-clauses, time-clauses-le, topic-and-dislocation | SVO in main and subordinate clauses alike; no inversion in questions; the determiner closes the noun phrase; fronting only for focus and topic (B2)
+g-case-system | n/a | No case morphology on nouns; pronouns have one form for subject, object and possessor, taught in g-personal-reference [I, V15]
+g-conditional-hypothesis | conditional-ta, si-clauses | ta for "would"; real and unreal si clauses, te in the si clause for the unreal
+g-mood-intro | kite-let-and-se-pou-wishes, modal-nuance | No subjunctive morphology [I]; wishes and third-person commands with se pou, irrealis with ta (g-conditional-hypothesis)
+g-anteriority-past | anterior-te, tma-combinations | te with an action verb is past-before-past
+g-pronoun-system-extended | independent-possessive-pa, demonstrative-sa, indefinite-pronouns-ht, questions-eske-and-question-words | pa + pronoun, sa as a pronoun, question words, indefinite pronouns built from person, thing and place nouns
+g-relative-extended | relative-clauses-ki-zero, advanced-relatives, complex-noun-phrases | Relatives on prepositions and possessors with a resumptive pronoun or stranded preposition at B2
+g-nonfinite-basic | serial-verbs-motion, serial-verbs-arguments, pou-purpose-obligation, modals-vle-ka-dwe | No infinitive or gerund morphology: bare-verb complements, serial verbs and pou + verb for purpose
+g-reported-speech-basic | reported-speech-ht, complement-clauses | di + optional ke; si for "whether"
+g-negation-extended | negative-words-ht, negation-with-tma | pa with negative words (negative concord); pa before all markers
+g-passive | patient-subjects, impersonal-yo | No passive morphology: patient subjects and impersonal yo
+g-counterfactual-past | conditional-ta, si-clauses, counterfactual-and-irrealis | te ta for "would have"; te in the si clause
+g-mood-full | n/a | No mood category beyond the TMA markers: irrealis is ta and te ta (g-conditional-hypothesis, g-counterfactual-past) and the optative is se pou (g-mood-intro); no conjunction-triggered mood [I]
+g-reported-speech-full | reported-speech-ht | Markers chosen from the speaker's viewpoint, no forced backshift (verify); reported questions with si and question words
+g-future-anteriority | tma-full-system | Marker combinations such as va fin for completion before a future point (verify) [I]
+g-causative | causative-fe | fè + verb
+g-information-structure | se-ki-cleft, predicate-cleft, topic-and-dislocation, focus-and-emphasis-prosody | se clefts (B1), predicate doubling and dislocation (B2)
+g-nonfinite-advanced | aspectual-verbs, serial-verbs-arguments | No participles; non-finite work is done by serial and aspectual verbs before the main verb
+g-indefinites | indefinite-pronouns-ht, quantifiers-ht | nenpòt, lòt, menm and the person, thing and place nouns (A2)
+g-literary-forms | literary-and-older-forms-recognition-ht | Older spellings and French-modelled literary syntax; recognition only (FE-21 exemption)
+g-sequence-of-tenses | tma-full-system, reported-speech-ht, counterfactual-and-irrealis | No tense agreement morphology; markers carried in each clause from the speaker's viewpoint (verify)
+g-formal-syntax | complex-noun-phrases, stylistic-syntax | Long noun phrases in formal writing (C1); rhetorical fronting and doubling (C2)
+g-aspectual-periphrases | aspectual-verbs, completive-fin-sot, habitual-konn | Aspect is periphrastic throughout: fin, sot, fèk, gen tan, konn, vin, toujou, kontinye
+g-nominal-style | complex-noun-phrases, academic-kreyol-register, word-building | Nominal style is young in Kreyòl; academic Kreyòl (MIT-Haiti materials) is the model [I]
+p-segmental-inventory | oral-vowels-ht, nasal-vowels-ht, no-front-rounded-vowels, r-w-y-glides | Seven oral vowels, three nasal vowels plus marginal ones, no front rounded vowels, r as a glide
+p-sound-spelling | official-1979-spelling, typing-kreyol-accents, standard-orthography-in-writing | The 1979 IPN spelling, one letter or digraph per sound
+p-alphabet-script | alphabet-and-spelling-aloud, official-1979-spelling | Latin script, 32 symbols
+p-prosody-word | final-stress-and-rhythm | No tone and no contrastive length; final stress
+p-intonation | question-intonation, focus-and-emphasis-prosody, expressive-intonation, prosody-for-precision | Final rise for yes/no questions without èske
+p-connected-speech | short-forms-in-speech, connected-speech-reductions, nasal-assimilation | Short forms and fusions of pronouns, markers and the negator; nasal spreading
+p-varieties | regional-accents, regional-variety-recognition, social-meaning-of-variation | Northern, southern, rural and diaspora accents; Frenchified pronunciation as a social signal
+r-address-system | greetings-politeness, address-and-respect-terms, polite-requests | No T/V split in pronouns; respect lives in titles, kin terms and formulas
+r-spoken-vs-written | informal-messages, short-forms-in-speech, formal-register, professional-writing-register | Short forms in speech and chat against careful writing in the 1979 norm
+r-register-levels | formal-register, register-switching, media-kreyol-register, literary-and-journalistic-register | Plain, careful and Frenchified Kreyòl
+r-informal-and-youth | informal-messages, online-tone-and-register, strong-language-awareness, idiomatic-fluency | Chat Kreyòl, insults (recognition only); no youth-slang inventory exists yet, one would come from corrected captions (interim notes open item 10)
+v-variety-and-borrowing | code-switching-awareness, regional-variety-recognition, technology-internet-vocab, diaspora-and-remittances-vocab, agglutinated-article-nouns | French and English insertions, regional words, English loans in technology, French-derived nouns with agglutinated articles
+v-confusable-verbs | serial-verbs-motion, verb-short-and-long-forms, false-friends | Kreyòl has one "know" verb (konnen) [I]; bring, take and leave are serial motion verbs; French-derived verbs with shifted meanings in false-friends
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, professional-writing-register, institutional-and-diplomatic-register | Administrative life is often in French; Kreyòl equivalents (B1) and institutional register (C2)
+SPECIFIC
+```
+
+---
+
 ## Implementation list
 
 One ```concepts block per level, in the seven-field format of `can-do.md` §4. Ids are

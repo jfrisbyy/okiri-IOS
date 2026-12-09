@@ -44,6 +44,13 @@ were resolved; no id renamed or removed, nothing re-levelled.
   `time-expressions` gains `telling-the-time` (B3, A3).
 - Recognition-only concepts declared (below, B1).
 
+**Revision (9 Dec 2026, session 8, migration to `docs/languages/STANDARD.md`).** One concept added,
+not seen by the reviewers (`reviews/sk.md`, "Post-review changes"): A2 vocabulary `vediet-and-poznat`
+(the universal domain `v-confusable-verbs` names know against know, and no concept taught *vedieť*
+against *poznať*): 229 concepts, 206 counted (A2 53, 50 counted; vocabulary 47). The
+`## Completeness checklist` section was added before the implementation list. No id renamed, removed
+or re-levelled.
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Slovak (*spisovná slovenčina*), the language of
   national TV and radio, schools and the press, built on central Slovak dialects [I], in its real
@@ -110,7 +117,7 @@ planned.
 (three genders with masculine animacy, six cases, aspect pairs, short words in second place, the
 l-participle past, vowel length and the rhythmic law, the soft consonants), then the order of
 Slovak-as-a-foreign-language courses as I know them, then the difficulties per native language as
-contrast notes. The map has 228 concepts after the 9 December revisions (204 before): grammar 91, vocabulary 46, pronunciation 23, phrasing 49, register 19; 205 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are
+contrast notes. The map has 229 concepts after the 9 December revisions (204 before): grammar 91, vocabulary 47, pronunciation 23, phrasing 49, register 19; 206 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are
 Slovak-specific. The Czech map (`cs.md`) was written in the same round; the two share the Slavic
 skeleton, but Slovak has no everyday vocative, no Common Czech layer and its own sound system, so no
 concept is copied across.
@@ -122,12 +129,12 @@ concept is copied across.
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 25 | 30 | 23 | 7 | 3 | 3 | 91 |
-| Vocabulary | 17 | 10 | 6 | 7 | 4 | 2 | 46 |
+| Vocabulary | 17 | 11 | 6 | 7 | 4 | 2 | 47 |
 | Pronunciation | 11 | 3 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 6 | 11 | 11 | 9 | 7 | 49 |
 | Register | 2 | 3 | 3 | 2 | 6 | 3 | 19 |
-| **All concepts** | 60 | 52 | 46 | 29 | 24 | 17 | 228 |
-| **Counted for level-up** (pronunciation excluded, D8) | 49 | 49 | 43 | 27 | 22 | 15 | 205 |
+| **All concepts** | 60 | 53 | 46 | 29 | 24 | 17 | 229 |
+| **Counted for level-up** (pronunciation excluded, D8) | 49 | 50 | 43 | 27 | 22 | 15 | 206 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -247,9 +254,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (52)**
+**Concepts (53)**
 - Grammar (30): `past-tense-full`, `verbal-aspect-pairs`, `aspect-in-tenses`, `genitive-case`, `dative-case`, `dative-experiencer`, `locative-instrumental-full`, `pronoun-case-forms`, `plural-and-virile-forms`, `adjective-declension`, `comparative-superlative`, `numerals-and-case`, `conditional-polite`, `relative-ktory-co`, `subordinators`, `reflexive-svoj`, `imperative-full`, `time-expressions`, `prefixed-motion-verbs`, `noun-declension-patterns`, `stem-alternations-and-mobile-vowels`, `names-and-surnames`, `reflexive-pronoun-seba-and-reciprocals`, `tag-questions`, `should-mal-by-and-treba`, `adverbs-from-adjectives`, `quantifiers-and-genitive`, `location-vs-direction`, `focus-particles`, `capitals-and-commas`.
-- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `diminutives`, `holidays-and-customs-vocab`.
+- Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `diminutives`, `holidays-and-customs-vocab`, `vediet-and-poznat`.
 - Pronunciation (3): `vowel-length-contrasts`, `consonant-clusters-and-voicing`, `dz-dz-and-ch`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `everyday-particles`.
 - Register (3): `polite-requests`, `informal-messages`, `titles-and-address`.
@@ -296,6 +303,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `nature-and-animals-vocab` | vocabulary | Mountains (the Tatras), forests, rivers, caves and animals | `weather-vocab` | CEFR (shared id) |
 | `diminutives` | vocabulary | Diminutive suffixes (-ík, -ček, -ka, -ko, -čko and the doubled forms), the tenderness or irony they add, and short and pet forms of first names, heard constantly in speech | `noun-gender-and-animacy`, `family-vocab` | MSJ [I]; spoken-usage note [I] |
 | `holidays-and-customs-vocab` | vocabulary | Christmas Eve and Christmas, Easter and its Monday customs, name days (meniny), All Saints' Day, the state holidays, and the greeting that goes with each | `days-months-seasons` | cultural note [I] |
+| `vediet-and-poznat` | vocabulary | vedieť for knowing a fact and for knowing how (with an infinitive), poznať for knowing a person, place or thing, and môcť for being able or allowed; the three verbs learners merge into one know or can | `modals-and-infinitive`, `accusative-singular` | MSJ [I]; added at the migration (domain `v-confusable-verbs`) *(judgement)* |
 | `vowel-length-contrasts` | pronunciation | Telling long from short vowels in endings, where length can be the only clue to case or number | `vowel-length` | Kráľ [I] |
 | `consonant-clusters-and-voicing` | pronunciation | Consonant clusters, final devoicing, voicing assimilation (written v said like a short u in some positions) and the voiced pronunciation across words in Slovak speech | `syllabic-r-l`, `soft-consonants` | Kráľ [I] |
 | `dz-dz-and-ch` | pronunciation | The single sounds written with two letters, and ch as one letter in alphabetical order | `letters-and-diacritics` | PSP [I] |
@@ -738,7 +746,7 @@ greetings-politeness | Greetings and leave-takings | register | A1 | - | cando.a
 tykanie-and-vykanie | ty and vy | register | A1 | personal-pronouns-and-drop, greetings-politeness | cando.a1.interaction, cando.a1.writing | ty for friends, family, children and peers; vy for strangers, older people and service, with a capital V in letters and messages to one person
 ```
 
-### A2 (52 concepts)
+### A2 (53 concepts)
 
 ```concepts
 past-tense-full | The past tense in full | grammar | A2 | past-tense-l-participle | cando.a2.grammar, cando.a2.speaking | l-participles of all verb types, the plural agreement, and word order of som and sa in questions and negatives
@@ -781,6 +789,7 @@ feelings-vocab | Feelings | vocabulary | A2 | dative-experiencer | cando.a2.voca
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | weather-vocab | cando.a2.vocabulary | Mountains (the Tatras), forests, rivers, caves and animals
 diminutives | Diminutives and pet names | vocabulary | A2 | noun-gender-and-animacy, family-vocab | cando.a2.vocabulary, cando.a2.listening | Diminutive suffixes (-ík, -ček, -ka, -ko, -čko and the doubled forms), the tenderness or irony they add, and short and pet forms of first names, heard constantly in speech
 holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons | cando.a2.vocabulary, cando.a2.reading | Christmas Eve and Christmas, Easter and its Monday customs, name days (meniny), All Saints' Day, the state holidays, and the greeting that goes with each
+vediet-and-poznat | vedieť, poznať and môcť | vocabulary | A2 | modals-and-infinitive, accusative-singular | cando.a2.vocabulary, cando.a2.speaking | vedieť for knowing a fact and for knowing how (with an infinitive), poznať for knowing a person, place or thing, and môcť for being able or allowed; the three verbs learners merge into one know or can
 vowel-length-contrasts | Hearing length | pronunciation | A2 | vowel-length | cando.a2.listening, cando.a2.phonology | Telling long from short vowels in endings, where length can be the only clue to case or number
 consonant-clusters-and-voicing | Clusters and voicing | pronunciation | A2 | syllabic-r-l, soft-consonants | cando.a2.phonology | Consonant clusters, final devoicing, voicing assimilation (written v said like a short u in some positions) and the voiced pronunciation across words in Slovak speech
 dz-dz-and-ch | dz, dž and ch | pronunciation | A2 | letters-and-diacritics | cando.a2.phonology, cando.a2.reading | The single sounds written with two letters, and ch as one letter in alphabetical order

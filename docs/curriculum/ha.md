@@ -49,6 +49,12 @@ no native speaker or Hausa linguist has reviewed this revision either.
     `irony-and-understatement`; `potential-aspect-ha` → `fine-aspect-mood-choice-ha`;
     `subjunctive-ha` → `polite-requests`; `tone-and-length-in-grammar` → `subjunctive-ha`,
     `wordplay-and-humour`. None removed; no id renamed or deleted.
+- **Migration to `docs/languages/STANDARD.md` (9 Dec 2026, session 8).** Added the
+  `## Completeness checklist` coverage block (from the former `notes/ha.md` §1) and judgement
+  calls 13–22 (the reviews' owner rows). The notes moved to the standard's five fields
+  (`notes/ha.md`); the pronunciation notes are now `phonology/ha.md` and the frequency plan
+  `frequency/ha.md`, whose primary is now FLEURS (CC BY 4.0) with FineWeb-2 as a companion
+  pending the owner (call 13). No concept added, renamed, re-levelled or removed.
 - **[V computed: FineWeb-2 top 60]** in the new rows means the form is among the 60 most
   frequent word forms of the FineWeb-2 `hau_Latn` test split (5,579 documents, 2,420,415
   tokens), counted on 9 December 2026 (method in `notes/ha.md` §4). The glosses are still [I].
@@ -650,6 +656,9 @@ normalisation and then checked by hand for the top 2,000.
 - **Palatalised and labialised consonants** (*ky*, *gy*, *kw*, *gw*, *ƙw*) [I].
 - **Stress** is not a separate system from tone for teaching purposes *(judgement)*.
 
+The full notes, with IPA tables and one entry per pronunciation concept, are
+`docs/curriculum/phonology/ha.md`.
+
 The card aligns with Omnilingual `hau_Latn` (Apache-2.0), whose output writes ɓ ɗ ƙ as separate
 letters (seen in the FLEURS outputs re-scored today [M]); `docs/languages/ha.md` §4 gives the
 routing. Reference audio comes from Kano-standard speakers, with a Niger or western alternative
@@ -826,6 +835,38 @@ Notes on concepts, not new concepts, keyed by id.
 12. **Days of the week and seasons** (`days-months-seasons`): check how learner materials present
     the Arabic-origin day names and the Sahel seasons.
 
+**Owner rows from the reviews** (`docs/curriculum/reviews/ha.md`, disagreement log, status
+`owner`; added in the migration to `docs/languages/STANDARD.md`, 9 Dec 2026):
+
+13. **Frequency primary** (log D4, O2, M1): FLEURS `ha_ng` (CC BY 4.0) is the primary that
+    clears the standard's licence rule; FineWeb-2 (ODC-By 1.0, commercial, not in the allowed
+    set) ranks past the FLEURS core only if the owner adds `odc-by-1.0` to the allowed set or
+    accepts it as a companion. Also: the pool size at which spoken counts take over (proposed
+    ≥ 1.5M words) and the news-filter threshold (≥ 20 per million) *(judgement)*
+    (`frequency/ha.md`).
+14. **Sound-line fading** (log O9): switch-off from B1 is in the map; should it be hidden by
+    default from B2?
+15. **Grammar claims from AI memory** (log O1): the allative frame and tone, the negative
+    continuous set and negative "have", the potential forms and falling tone, the two possessive
+    series, the general/relative completive length pairs, the f/h direction, question
+    intonation, the hook pairs, *ne*/*ce* polarity, the habitual's frequency, geminates and
+    participle patterns: read Newman (2000) or Jaggar (2001) at the page first.
+16. **Counsel** (log O3): ODC-By §4.2a for a bundled rank table or per-clip payloads; the Common
+    Crawl terms for counts-only use; the hook restorer's outputs and CC BY-SA; the Common Voice
+    licence at Mozilla Data Collective.
+17. **Leipzig licence** (log O4): not verified (anti-bot page, not circumvented).
+18. **Verified marked lexicon for the sound line** (log O5): only ~236 of the top 1,000 FLEURS
+    forms have verified marks; a paid linguist is an owner decision.
+19. **FE-21 exemption** (log O6): three grammar ids (`praise-epithet-and-verse-recognition`,
+    `ajami-and-older-texts-recognition`, `potential-aspect-ha`); `recognitionOnlyIds` must list
+    all 14 recognition-only ids when Hausa is wired.
+20. **Per-entry evidence lines and vocabulary size targets** (log O7, D5, D6): category defaults
+    in `notes/ha.md` apply until entries are refined by hand.
+21. **Curriculum index** (log O8): `docs/curriculum/README.md` should show ha at 210
+    (53/47/38/31/24/17), not 197.
+22. **Joking relationships and one category** (log O9): add an *abokin wasa* concept or keep it
+    a culture note; `typing-hooked-letters-ha` stays grammar (Greek precedent) *(judgement)*.
+
 ---
 
 ## Sources
@@ -873,6 +914,103 @@ treated as untrusted data and parsed with `python3 -I`. Counts: NFC normalisatio
 tokens from the normalised FLEURS column, unique sentences only; the hook count compares each
 hooked word type with its plain-letter twin. Nothing in the repository changed except this file
 and `docs/languages/ha.md`.
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built in the migration to the standard
+(9 December 2026, session 8) from the interim completeness check that used to be
+`notes/ha.md` §1 (rows G1–G30, P1–P6, V1–V4, R1–R4, S1–S3 of `notes/README.md` §5) and from the
+map itself. Notes that carried substance in the interim table are kept in the row notes.
+- **Shared ids:** all 103 shared ids of `can-do.md` §2 are in the map at their default levels
+  [V computed: acceptance suite, 9 Dec 2026], so there are no `shared:` rows.
+- **Interim rows with no universal domain:** G17 coordination and G27 discourse particles are
+  `specific` rows below; G29 honorific morphology is N/A as morphology (respect is lexical and
+  pragmatic: `r-address-system`, `respect-and-court-register-ha`, `kunya-and-indirectness`);
+  S2 typing is under `p-sound-spelling`; S3 reading aids is N/A as a concept: the only reading
+  aid is the card-level sound line, a display setting taught inside `tone-awareness-ha` and
+  `tone-and-length-in-grammar` (see "How tone and vowel length are taught"; fading is judgement
+  call 14).
+- **Not in the map, judged not needed** [I]: noun classes, classifiers, case, evidential
+  morphology (*wai* is a reportative particle in `discourse-particles-ha`), grammatical
+  honorifics, serial-verb constructions as a system (the motion verb + subjunctive frame is in
+  `subjunctive-ha`).
+
+```coverage
+g-nominal-classification | noun-gender-ha | Two genders in the singular, none in the plural; no noun classes; Zaria and Bauchi dialects drop gender in places [V, secondary: Wikipedia "Hausa language"]
+g-determiners-definiteness | definite-reference-n-r, demonstratives-ha | late: Hausa has no articles; A1 uses bare nouns and demonstratives (A1), and the previous-reference suffix -n/-r, the nearest thing to a definite article, starts at A2 because it is told apart from the linker by tone [I]
+g-number | numbers-with-nouns-ha, noun-plurals-ha | Noun stays singular after a number (A1); about 20 plural classes learnt per noun (A2) [V, secondary]
+g-personal-reference | independent-pronouns-ha, person-aspect-complex, object-pronouns-ha, indirect-object-ma | Person is marked on the pronoun before the verb (obligatory); independent pronouns are optional and emphatic
+g-present-nonpast | continuous-aspect, habitual-kan, aspect-not-tense-ha | Aspect, not tense: the continuous set covers present ongoing and habitual action
+g-core-irregular-verbs | common-verbs, verb-grades-intro | Hausa verbs do not inflect for person or tense; the high-frequency verbs (yi, je, zo, ce) are learnt with their verbal nouns and pre-object forms [I]
+g-copula-existential | stabiliser-ne-ce, existential-akwai-babu, location-with-continuous-ha, statives-ha | No copula verb: ne/ce identify, akwai/babu assert existence, the continuous pronoun with a place word locates
+g-possession | genitive-linker, possessive-pronouns-ha, have-da | Linker na/ta (-n/-r), two possessive suffix series, have = continuous pronoun + da
+g-negation-basic | negation-ba-ba | Discontinuous ba ... ba; no final ba after the negative continuous
+g-questions-basic | yes-no-questions-ha, question-words-ha | Intonation and the tag ko; question words fronted with the relative aspect from A2
+g-modification-basic | adjectives-and-agreement-ha, common-adjectives | Few true adjectives; mai/masu + noun is frequent
+g-space-basic | basic-prepositions-ha, location-with-continuous-ha, directions-vocab | Prepositions and body-part place words; location via the continuous pronoun
+g-modality-basic | likes-and-dislikes, can-must-modals-ha, want-so | Want is met at A1 as fixed so chunks (likes-and-dislikes); iya, dole, ya kamata and the so grammar come at A2 with the subjunctive
+g-future-near | future-za, allative-za-ha | The za future covers plans; the allative (za + short pronoun) is the heading-somewhere frame
+g-past-core | completive-aspect, relative-completive | Completive for completed events; the relative completive after focus, question words and in time clauses
+g-past-aspect | aspect-not-tense-ha, continuous-aspect, habitual-kan | Past ongoing and habitual come from the continuous and habitual sets plus context and time words, not a past tense
+g-future-simple | future-za, potential-aspect-ha | One future set; the potential (recognition only at B1) adds probability and intention
+g-object-reference | object-pronouns-ha, indirect-object-ma | Direct object pronouns after the verb (verb grade changes the verb's final vowel); indirect object mini, masa, ma/wa + noun
+g-reflexive-middle | reflexive-kai, verb-grades-full | Reflexive kai + possessive suffix, reciprocal juna; the undergoing-an-action grade gives middle-like meaning
+g-imperative | imperative-ha, negative-subjunctive-kada, polite-requests | Bare verb in the command tone pattern; kada/kar + subjunctive for don't
+g-comparison | comparison-fi | The verb fi (exceed), mafi for the superlative, kamar for equality
+g-adverbs | time-frequency-duration-ha, common-adjectives, ideophones-and-intensifiers | No productive adverb suffix: manner is da + an abstract noun (common-adjectives, kyau), degree by intensifiers and ideophones, time and frequency by time words [I]
+g-time-relations | time-frequency-duration-ha, aspectual-auxiliaries-ha, aspect-not-tense-ha | sau, kullum, tun, har and duration frames (A2); already/just via riga and other auxiliaries (B1)
+g-deixis | demonstratives-ha | wannan, waɗannan, wancan/waccan and short nan/can after a linked noun
+g-quantity | indefinite-pronouns-ha, numbers-with-nouns-ha | duk, kowane/kowace, wasu; guda when counting
+g-relative-basic | relative-clauses-wanda | wanda/wadda/waɗanda or da + the relative aspect
+g-necessity-obligation | can-must-modals-ha, sai-multifunction-ha | dole, ya kamata, and sai + subjunctive for must
+g-word-order-clauses | person-aspect-complex, focus-fronting-ne-ce, information-structure-ha, topic-and-word-order-ha | SVO with the person-aspect pronoun between subject and verb (A1); fronting for focus and topic changes the aspect set (A2–B2)
+g-case-system | n/a | No case morphology on nouns; relations are marked by word order, prepositions and the genitive linker; pronoun sets are in g-personal-reference [V, secondary; I]
+g-conditional-hypothesis | conditional-idan-in | idan/in conditions; the unreal condition is counterfactual-da (B2)
+g-mood-intro | subjunctive-ha, negative-subjunctive-kada | The subjunctive is a person-aspect set (A2), before the domain's latest level
+g-anteriority-past | aspect-not-tense-ha, aspectual-auxiliaries-ha, time-clauses-ha | No pluperfect form: the past before the past comes from the completive in time clauses, riga (already) and context [I]
+g-pronoun-system-extended | possessive-pronouns-ha, demonstratives-ha, question-words-ha, indefinite-pronouns-ha | Independent possessives nawa/naka/tawa; demonstrative, interrogative and indefinite pronouns
+g-relative-extended | relative-place-time-manner, relatives-with-resumptives | inda, lokacin da, yadda; resumptive pronouns after prepositions
+g-nonfinite-basic | verbal-nouns-ha, statives-ha | No infinitive: verbal nouns fill that role (learnt as words from A1, as a system at B1)
+g-reported-speech-basic | reported-speech-ce, complement-cewa | Direct quotation with ce is the norm; cewa introduces indirect speech
+g-negation-extended | negation-full-ha, indefinite-pronouns-ha | Negative sets in full; nobody, nothing, nowhere with ba ... ba or babu
+g-passive | impersonal-an-ake, formal-impersonal-ha, verb-grades-full | No true passive: the impersonal (fourth person) and the undergoing-an-action grade do the work [I]
+g-counterfactual-past | counterfactual-da | da ... da unreal conditions (verify)
+g-mood-full | subjunctive-ha, purpose-don-domin, fine-aspect-mood-choice-ha | The subjunctive after purpose conjunctions (don, domin) and the fine choice between aspect and mood sets at C2
+g-reported-speech-full | indirect-questions-ha, reported-speech-ce | Indirect questions with ko and question words; aspect does not shift back
+g-future-anteriority | time-clauses-ha, aspectual-auxiliaries-ha | No future-perfect set: anteriority in the future is a time clause (idan ... ya gama) or an auxiliary such as gama or riga [I]
+g-causative | verb-grades-full | The causative grade endings -ar and -da
+g-information-structure | focus-fronting-ne-ce, information-structure-ha, topic-and-word-order-ha | Central in Hausa: focus fronting changes the aspect set
+g-nonfinite-advanced | adjectival-participles-ha, formal-verbal-noun-style | Adjectival participles; verbal-noun clauses in formal writing
+g-indefinites | indefinite-pronouns-ha | wani/wata/waɗansu, kowa, komai, ko'ina
+g-literary-forms | literary-word-order-ha, praise-epithet-and-verse-recognition, ajami-and-older-texts-recognition | Verse and Ajami are recognition only; literary order in written prose
+g-sequence-of-tenses | reported-speech-ce, aspect-not-tense-ha, fine-aspect-mood-choice-ha | No tense agreement across clauses: reported speech keeps the original aspect; aspect and mood choice across clauses is refined at C2
+g-formal-syntax | formal-impersonal-ha, headline-news-style-ha, literary-word-order-ha | Formal impersonal, headline syntax, literary word order
+g-aspectual-periphrases | aspectual-auxiliaries-ha | riga, taɓa, fara, gama, ci gaba da, dinga, kusa
+g-nominal-style | formal-verbal-noun-style, headline-news-style-ha | Verbal-noun style of reports and news
+p-segmental-inventory | five-vowels-and-length-ha, implosives-b-d, ejectives-k-ts, glottalised-y, two-r-sounds-ha, diphthongs-ai-au, f-and-p-variation, palatalised-labialised-consonants-ha | Glottalic consonants, vowel length, two r sounds, palatalised and labialised velars (inventory in phonology/ha.md)
+p-sound-spelling | alphabet-and-spelling-aloud, typing-hooked-letters-ha, tone-and-length-in-grammar | Boko is near-phonemic for consonants but hides tone, length and the two r's; real text often drops the hooks
+p-alphabet-script | alphabet-and-spelling-aloud | Latin (Boko) alphabet with ɓ ɗ ƙ 'y; Ajami is recognition only at C2
+p-prosody-word | tone-awareness-ha, tone-and-length-in-grammar, five-vowels-and-length-ha | Lexical and grammatical tone (high, low, falling) and vowel length; no separate stress system for teaching
+p-intonation | question-intonation, focus-prosody-ha, expressive-intonation, prosody-for-precision | Question raising of a final high and falling final low; focus pitch; expressive lengthening
+p-connected-speech | connected-speech-ha, downdrift-and-tone-in-speech, fast-colloquial-speech-ha | Pronoun-aspect fusion, vowel shortening, downdrift
+p-varieties | dialect-accent-recognition-ha, f-and-p-variation, regional-accents | Kano standard taught; western, Zaria and Niger accents recognised
+r-address-system | kin-and-address-terms-ha, greetings-politeness | Titles and kin terms (Malam, Hajiya, Baba) and plural ku to elders (verify); no T/V verb morphology
+r-spoken-vs-written | informal-messages, formal-register, formal-letter-conventions-ha | Chat spellings without hooks against formal written Hausa
+r-register-levels | formal-register, professional-writing-register, respect-and-court-register-ha, register-switching | Plain, formal, professional and court/emirate registers
+r-informal-and-youth | informal-messages, youth-slang-ha, strong-language-awareness | Slang and strong language are recognition only
+v-variety-and-borrowing | loanword-layers-ha, english-mixing-ha, arabic-loan-layer-ha, dialect-lexical-differences-ha, code-switching-awareness-ha | Arabic, English (Nigeria) and French (Niger) layers; regional words labelled
+v-confusable-verbs | verb-grades-full, common-verbs, false-friends | Hausa marks direction on the verb: bring is the ventive of take and come/go pairs follow the ventive grade (verb-grades-full); confusable everyday verbs are flagged on common-verbs cards [I]
+v-institutional-lexicon | everyday-admin-vocab, titles-and-emirate-vocab, society-politics-vocab, institutional-and-diplomatic-register | Forms and offices (B1), emirate titles, politics and diplomatic register
+specific | relative-continuous-ke | The relative continuous set (ke, nake, yake, suke) after focus, question words and relatives; with relative-completive the core of Hausa focus grammar
+specific | da-and-kuma, concessive-ko-da-yake, reference-tracking-long-text-ha | Coordination (da, kuma, amma, ko), concession (ko da yake) and long-text cohesion with ellipsis: interim rows G17, G18 and G28
+specific | discourse-particles-ha | dai, fa, to, kuwa and the hearsay particle wai: interim rows G23 and G27
+specific | person-nouns-dan-ba-ha, pluractional-verbs, reduplication-ha | Word formation: ɗan/'yar/'yan compounds and Ba-...-e ethnonyms, pluractional verbs, reduplication: interim rows G26 and V3
+specific | islamic-everyday-formulas-ha, occasion-and-condolence-formulas-ha, religious-register-recognition-ha | Islamic and occasion formulas woven into everyday speech, and the sermon register (recognition)
+specific | kunya-and-indirectness, standard-hausa-awareness | Kunya (reserve and indirectness) and awareness of the Kano-based standard against other varieties
+specific | song-and-praise-genres-vocab | Song, praise-singing and verse genres (interim row V4)
+```
 
 ---
 

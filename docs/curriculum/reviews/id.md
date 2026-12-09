@@ -1,165 +1,146 @@
-# Indonesian (id): reviews, resolution and verdict
+# Indonesian (id): reviews and disagreement log
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:**
-`docs/curriculum/id.md` (the map) and `docs/curriculum/notes/id.md` (the teaching notes), as the
-author left them: 220 concepts, 220 notes blocks, `validate.py` OK. Format:
-`docs/curriculum/notes/README.md` §4.
+```gate
+language: id
+reviewer_a: workflow reviewA:id 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:id 2026-12-09 (pedagogy, completeness, evidence and frequency licence)
+independent: yes
+findings_a: 14
+findings_b: 15
+applied: 28
+rejected: 1
+owner_rows: 13
+open: 0
+```
 
-**AI only.** Both reviewers and the resolver are AI. **No native speaker checked any of this
-work, and none is promised.** Claims about Indonesian that nobody opened at a source today are
-still [I], and the open items below say which ones matter.
+**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/id.md`
+(the map) and the interim `docs/curriculum/notes/id.md` (teaching notes, completeness table,
+pronunciation section and frequency plan), as the author left them: 220 concepts, 220 notes
+blocks, `validate.py` OK. The review was run in the interim format
+(`docs/curriculum/notes/README.md` §4) and migrated the same day to
+`docs/languages/STANDARD.md` §2.6. Where a finding was about a section that has since moved, the
+file column names where it lives now: the old notes §3 is `phonology/id.md`, the old §4 is
+`frequency/id.md`, the old §1 is the map's `## Completeness checklist`.
 
-Each reviewer worked without seeing the other's findings. Reviewer A checked linguistic
-accuracy. Reviewer B checked learning design, evidence and the frequency-source licence. The
-resolver checked each finding on its merits. Where a source could be opened, the resolver
-opened it: KBBI VI entries *dong*, *sih* and *deh*; the EYD V pages *Huruf Vokal* and
-*Partikel*; the OPUS legacy OpenSubtitles 2018 page. The resolver also recomputed the
-`ms.md` overlap and the prerequisite graph.
+**AI only.** Both reviewers and the resolver are AI. No native speaker checked any of this work,
+and none is promised. Claims nobody opened at a source are still [I].
 
-**Result after resolution:** the map has 221 concepts (one added), and the notes have 221
-blocks, one per id with no duplicates, in map order. `python3 docs/curriculum/validate.py
-docs/curriculum/id.md` reports OK. No id was renamed or deleted.
+**Independence.** Each reviewer was a separate agent run, given only the language's files and the
+cited references, never the other's findings. Reviewer A checked linguistic accuracy and opened
+no source. Reviewer B checked learning design, evidence and the frequency-source licence, and
+re-opened [V]: the FrequencyWords README and LICENSE, `id_50k.txt` (MD5, counts, coverage and
+ranks all reproduce), the wordfreq README, the UD GSD and CSUI licences, the PyPI licence fields,
+the Stanza and IndoCollex LICENSE files, the CC BY-SA 4.0 legal code §3(b), the Leipzig anti-bot
+page, and the old and legacy OPUS pages.
 
----
-
-## 1. Reviewer A: linguistic accuracy
-
-Reference inventory as the reviewer recalled it [I]: TBBBI, Sneddon et al. 2010 (SAD),
-Sneddon 2006 (CJI), the EYD/PUEBI rules and the BIPA levels. Reviewer A opened no source today.
-
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| A1 | major | The planned clitic splitter strips *-nya*, *-ku*, *-mu*, *-lah*, *-kah* and *-tah* with no lexical guard. That would corrupt the ranks of frequent roots that end in those letters (*sekolah*, *pemerintah*, *buku*, *ilmu*…) and of lexicalised *-nya* words (*sebenarnya*, *biasanya*…). | `nya-functions`, `pronoun-clitics-ku-mu`, `written-focus-particles` |
-| A2 | major | *ku-*/*kau-* and *kau*/*engkau* are recognition-only at C1 and called "literary". They run through songs and captions, and *ku-* + bare verb is the standard first-person object-focus form in writing, so learners need them at B1. | `pronoun-clitics-ku-mu`, `object-focus`, `literary-forms-recognition`, `personal-pronouns` |
-| A3 | major | The "too X" sense of *ke-...-an* on adjectives (too big, too expensive) is missing. It is everyday shop language from A2. | `ke-an-nouns`, `shopping-money-vocab` |
-| A4 | major | Adverb formation is taught nowhere: *dengan*/*secara* + adjective, *se-...-nya*, and *ber-* + a doubled time word. | `se-prefix-uses`, `doubling-for-meaning`, `adjective-predicates` |
-| A5 | minor | "*pun* after a question word is written apart" misses EYD's joined list, which includes *bagaimanapun*. | `juga-and-pun`, `written-focus-particles` |
-| A6 | minor | *antar-* is listed as a borrowed affix but comes from native *antara*. No origin is given per affix. | `borrowed-affixes` |
-| A7 | minor | Address terms lack *Om*/*Tante*. *Bang* is placed "elsewhere and in Sumatra" but is Betawi and everyday Jakarta usage, and neutral *Kak* in service settings is not mentioned. | `address-terms` |
-| A8 | minor | Diacritics are incomplete: EYD gives *é*, *è* and *ê*, not *ê* alone, and the card should use *é* and *ê*. | `six-vowels`, `two-e-sounds` |
-| A9 | minor | The KBBI labels for *dong*, *sih* and *deh* are inconsistent between the B1 table and the placement text. | `discourse-particles` |
-| A10 | minor | The map's old-spelling list lacks *j* = *y*, *nj*, *sj* and *ch*, and so differs from the notes. | `old-spellings-and-classical-texts` |
-| A11 | minor | `loanword-layers` omits Tamil and Persian. *seakan-akan* ("as if") is a comparison conjunction, not a hedge. | `loanword-layers`, `hedging-adverbs`, `formal-clause-linking` |
-| A12 | minor | Four spoken and request features are missing: the *di-* polite request or offer, spoken *-lah*, Jakarta *-an* (*gedean*), and *ber-...-an* for many actors. | `polite-requests`, `discourse-particles`, `suffix-in-colloquial`, `reciprocal-and-rhyming-doubles` |
-| A13 | minor | Four frames are clause-like rather than labels: "lihat nanti", "ada masalah", "belum tahu" and "dia bilang". | `invitations-and-arrangements`, `complaints-and-problems`, `informal-go-between` |
-| A14 | minor | BIPA level contents were never read, and UKBI is not named. Frequent *ke-an* sign nouns could be recognised at A1–A2. The *setengah* rule is correct [I]. | `ke-an-nouns`, `numbers-time` |
-
-**Reviewer A overall:** sound overall, with four major gaps (A1–A4). No wrong tone or stress
-claims and no invented full sentences, apart from the four borderline frames in A13.
-
-## 2. Reviewer B: learning design and evidence
-
-Reviewer B re-opened today [V]: the FrequencyWords README and LICENSE, `id_50k.txt` (MD5,
-counts, coverage and ranks all reproduce), the wordfreq README, the UD GSD and CSUI licences,
-the PyPI licence fields, the Stanza and IndoCollex LICENSE files, the CC BY-SA 4.0 legal code
-§3(b), the Leipzig anti-bot page, and the old and legacy OPUS pages.
-
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| B1 | major | 137 of the 200 non-pronunciation blocks have no countable mastery criterion, and many Teach-and-test lines are bare item-type names. | 12 A1 vocabulary blocks, `likes-and-dislikes`, `quantifiers`, `nominal-style` and others |
-| B2 | major | No mastery evidence is defined for the feed path; only 9 blocks mention the feed. | all |
-| B3 | major | The prerequisite runs backwards: `numbers-time` needs `numeral-classifiers` (and through it reduplication). That locks numbers, days, transactions and ordinals behind classifiers. | `numbers-time`, `numeral-classifiers` |
-| B4 | major | Map §6 and six notes blocks still promise native-speaker review, which breaks the AI-only rule. | `kalau-and-waktu`, `purpose-untuk-and-biar`, `informal-messages`, `reporting-bilang-and-bahwa`, `guessing-and-advice-words`, `hopes-plans-ambitions` |
-| B5 | major | The G3 claim is false: pro-drop is not taught in `address-terms`, and only `ellipsis-in-speech` (C1) covers it. | `personal-pronouns`, `address-terms`, `ellipsis-in-speech` |
-| B6 | minor | Recognition-only concepts are not all labelled, and there is no id list for `recognitionOnlyIds`. Old spellings are tested with a productive transliteration task. | recognition-only set |
-| B7 | minor | *sehingga* is claimed under G18 but is absent from the map row of `formal-clause-linking`. | `formal-clause-linking` |
-| B8 | minor | The S3 reading aid is assigned to `two-e-sounds` (A2) but is in use from A1. | `six-vowels`, `two-e-sounds` |
-| B9 | minor | `complaints-and-problems` (a core B1 concept) requires the optional Jakarta accidental *ke-*. | `complaints-and-problems` |
-| B10 | minor | The spelling rules that A1 writing needs (capitalised titles, hyphen in doubles) are taught only at B1. | `address-terms`, `no-plural-and-reduplication` |
-| B11 | minor | Overlap counts are stale: 178 ids are shared with `ms.md` (not 177), because `yang-clefts-and-fronting` is in `ms.md` too. | header, §6 |
-| B12 | minor | The OPUS URL in the notes is dead (404). The legacy page asks for an opensubtitles.org link and the Lison and Tiedemann 2016 citation, and neither is in the credits plan. "The only list" overstates the case, since wordfreq is CC BY-SA too. | §4 |
-| B13 | minor | The share-alike reasoning omits the plan's medium-confidence database-right caveat, and does not say why it departs from plan §1.3 item 6. | §4.6 |
-| B14 | minor | wordfreq cannot be the C2 fallback: Indonesian has no "Large" list, and only 26,248 forms reach 1 per million. | §4.5, §5 |
-| B15 | minor | *nih*/*tuh* are pinned at B1, but the map produces them from A1. | §4.5 |
-
-**Reviewer B overall:** the structure checks pass and every [V] tag checked held up. The main
-weaknesses are the missing mastery evidence (B1, B2), the backwards prerequisite (B3), the
-promise of native review (B4) and the false pro-drop claim (B5). Reviewer B would give PASS
-WITH OPEN ITEMS at best while B1–B5 stay open.
+**Resolution.** A third pass (resolver) checked each finding on its merits and opened what could
+be opened [V, 9 Dec 2026]: KBBI VI *dong*, *sih*, *deh*; the EYD V pages *Huruf Vokal* and
+*Partikel*; the OPUS legacy OpenSubtitles 2018 page. It recomputed the `ms.md` overlap and the
+prerequisite graph. Interim verdict: **PASS** (no blocker or major left open; all nine majors
+fixed). No finding was a blocker. Counts: 29 findings, 28 applied (A14 in part, the rest moved to
+an owner row), 1 rejected (A8). The interim "open items" are now owner rows (O1–O13) in the log
+and items in the map's §6.
 
 ---
 
-## 3. Resolution table
+## Reviewer A (linguistic accuracy)
 
-| Finding | Decision | What changed | Why |
-|---|---|---|---|
-| A1 | accepted | Notes §4.3 and §4.4 rule 2: a clitic is split only if the whole form is not a KBBI headword and the stem is one. Added a list of roots that look like clitics and of lexicalised *-nya* words, plus a check comparing the top 2,000 forms before and after splitting. §5 item 11 tracks that check. | Correct: unguarded splitting would mis-rank *sekolah* and *pemerintah* [I]. |
-| A2 | accepted | Re-described `pronoun-clitics-ku-mu` and `object-focus` so *ku-*/*kau-* + verb are recognised from B1. Added *kau*/*engkau* recognition to `personal-pronouns`. Narrowed `literary-forms-recognition` to literary markers and pronoun forms. Updated the map header and §6 item 7, and the notes blocks. | *kau* is rank 2 in the subtitle list [V computed by the author]. Songs and captions are A2–B1 feed material. |
-| A3 | accepted | `ke-an-nouns` now covers too-X. `shopping-money-vocab` recognises the commonest too-X forms as whole words. Notes blocks updated. | Everyday shop language; recognising the forms as chunks at A2 comes ahead of the B1 affix lesson. |
-| A4 | accepted | **Added** B1 grammar `adverbs-dengan-secara-and-se-nya` (prerequisites `adjective-predicates`, `se-prefix-uses`; can-dos b1.grammar and b1.writing), with a notes block. `se-prefix-uses` points to it. Counts are now 221 (grammar 84, B1 47, 201 for level-up). | A real gap (G26). A separate concept keeps `se-prefix-uses` small. |
-| A5 | accepted | `juga-and-pun` and `written-focus-particles` (map and notes) now cite EYD V's joined list of fourteen, read today [V]: *adapun*, *andaipun*, *ataupun*, *bagaimanapun*, *biarpun*, *jikapun*, *kalaupun*, *kendatipun*, *maupun*, *meskipun*, *sekalipun*, *sementangpun*, *sungguhpun*, *walaupun*. | Verified at the source. |
-| A6 | accepted | `borrowed-affixes` gives the origin of each affix and describes *antar-* as a native bound form taught beside the loans. The id and display name are unchanged. | Correct [I]. |
-| A7 | accepted | `address-terms` adds *Om*, *Tante* and neutral *Kak*, and the regional note now places *Bang* in Betawi/Jakarta as well as Malay/Sumatran usage. | Plausible and low-risk; tagged [I] and left open for corpus checking. |
-| A8 | **rejected** | No change to the EYD claim. The card keeps *ê* for the schwa, and the notes now say EYD V gives only *ê* [V]. An Okiri-only *é* badge for the mid vowel is kept on the card, labelled as a learner aid *(judgement)*. | EYD V *Huruf Vokal*, read today: "pada huruf e pepet dapat diberikan tanda diakritik (ê)". It gives no *é* or *è*. The reviewer was recalling older rules. |
-| A9 | accepted | The B1 table source now reads "KBBI dong *cak*, sih *cak*, deh Jk (Melayu Jakarta) [V 9 Dec 2026]". The notes block was updated to match. The placement text already agreed. | Re-read today: *dong* and *sih* carry "Cakapan", and *deh* carries "Melayu Jakarta". |
-| A10 | accepted | The map row now lists *oe*, *dj*, *tj*, *j*, *nj*, *sj*, *ch*, and the notes block matches it. | Map and notes now agree [I]. |
-| A11 | accepted | Tamil and Persian added to `loanword-layers`. *seakan-akan* moved to `formal-clause-linking`, and *rupanya*, *tampaknya*, *agaknya* added to `hedging-adverbs`. | Correct [I]. |
-| A12 | accepted | `polite-requests` gains the *di-* request or offer (and the prerequisite `di-passive`). Spoken *-lah* added to `discourse-particles`, Jakarta *-an* to `suffix-in-colloquial` (recognised), and *ber-...-an* to `reciprocal-and-rhyming-doubles` (recognised). | Small, real gaps. The new forms are recognition-weighted. |
-| A13 | accepted | Replaced with labels: *nanti* as a non-committal deferral; *belum* + *tahu*; *ada* + the problem noun; *bilang* after a third-person subject. Updated in the map row and the notes. | The stricter reading of `can-do.md` §3 wins (see log D1). |
-| A14 | partly | UKBI added to the map's reference list as to be read. *ke-an* sign nouns added to `places-town-vocab` for recognition. Map §6 item 5 now records the *setengah* rule as "confirmed [I] by AI reviewer A and the resolver; not checked at a source". | UKBI and the BIPA contents were not read today, so placement still rests on [I] (open item). |
-| B1 | accepted | Every non-pronunciation block now has a countable criterion. The resolver added the category default to the 120 blocks that lacked one: grammar 8/10 + 4/5; vocabulary 80% recall + 8/10 clip taps; phrasing 4/5 with frame and register scored; register 8/10; recognition-only 7/10 comprehension. Hand-written criteria were added to the blocks edited for other findings. The §2 preamble states the defaults. | Category defaults are countable and consistent. Blocks can be refined by hand later *(judgement)*. |
-| B2 | accepted | The §2 preamble defines feed-path evidence for each category. The 15 recognition-only and Jakarta-form blocks got a **Feed:** line. | As proposed. |
-| B3 | accepted | `numbers-time` now has no prerequisite. `numeral-classifiers` needs `no-plural-and-reduplication` and `numbers-time`. Map rows, table cells and notes are updated, and validate.py reports no cycle. | Verified in the implementation list. |
-| B4 | accepted | Map §6 now opens with an AI-only statement, and items 1, 2, 8 and 11 were rewritten to rely on AI reviewers plus corpus evidence. The six notes blocks now say "flagged for AI-reviewer and corpus check (§5 item 9)". | The AI-only rule. A grep finds no remaining promise of native review. |
-| B5 | accepted | `personal-pronouns` (map and notes) now teaches subject and object omission from A1 (recognised and accepted, with a mastery item). `address-terms` points to it, and the §1 G3 row was corrected. | The claim was false as written. |
-| B6 | accepted | §1 now has a list of recognition-only ids for `recognitionOnlyIds` (10 ids, including `titles-and-acronyms-in-the-news`), says `formal-copulas` is productive from B2, and adds "Recognition only" lines. The old-spellings test is now a multiple-choice match. Map §6 item 7 was reworded. | As proposed. |
-| B7 | accepted | `formal-clause-linking` row now lists *sehingga* and *oleh karena itu*, and the G18 row was updated. | Verified: grep found no *sehingga* in the map. |
-| B8 | accepted | `six-vowels` introduces the aid at A1 and `two-e-sounds` tests it. The S3 row was updated. | As proposed. |
-| B9 | accepted | The `complaints-and-problems` prerequisite is now `ter-prefix` (A2) instead of `ke-accidental-colloquial`. The frame accepts accidental *ke-*. | A core can-do should not depend on an optional Jakarta form. |
-| B10 | accepted | A1 spelling notes added to `address-terms` (capitals; also in the map row) and `no-plural-and-reduplication` (hyphen), graded as notes, not errors. | As proposed. |
-| B11 | accepted | Map header, the "Relation to Malay" section, §6 item 6 and notes §5 item 6 now give 178 shared and 43 Indonesian-only out of 221. The resolver recomputed these today [V computed]. | Verified: `yang-clefts-and-fronting` is in `ms.md`. |
-| B12 | accepted | The dead URL is noted and replaced by the legacy page, which the resolver read today [V]. The opensubtitles.org link and the Lison and Tiedemann 2016 citation were added to the credits plan, and "the only list" was reworded. | The resolver re-read the page today and confirmed the quoted request. |
-| B13 | accepted | §4.6 now carries the high/medium confidence caveat and a sentence on why the plan departs from vocabulary-frequency-plan §1.3 item 6. | As proposed. |
-| B14 | accepted | wordfreq dropped as the C2 fallback. The C2 band may stay under 12k lemmas until the pool captions or a cleared Leipzig corpus fill it (§4.5, §5 item 4). | The reviewer's [V] and [V computed] evidence was accepted; the resolver did not re-open it. |
-| B15 | accepted | *nih* and *tuh* pinned at A1 with *ya* and *kan*. *sih*, *dong*, *kok*, *deh* and *lho* stay at B1. | Agrees with the map's variety section. |
+Reference inventory as the reviewer recalled it [I]: TBBBI, Sneddon et al. 2010 (SAD), Sneddon
+2006 (CJI), the EYD/PUEBI rules and the BIPA levels.
 
-**Counts:** 29 findings: 27 accepted, 1 partly (A14), 1 rejected (A8).
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | frequency/id.md (old notes §4.3–4.4) | `nya-functions`, `pronoun-clitics-ku-mu`, `written-focus-particles`; Build | major | The planned clitic splitter strips *-nya*, *-ku*, *-mu*, *-lah*, *-kah*, *-tah* with no lexical guard, corrupting frequent roots (*sekolah*, *pemerintah*, *buku*, *ilmu*) and lexicalised *-nya* words. Fix: split only when the whole form is not a KBBI headword and the stem is one; exception lists; a before/after check of the top 2,000 forms (the check itself is owner row O3). | applied |
+| A2 | id.md; notes/id.md | `pronoun-clitics-ku-mu`, `object-focus`, `literary-forms-recognition`, `personal-pronouns` | major | *ku-*/*kau-* and *kau*/*engkau* were C1 "literary" recognition only, but run through songs and captions, and *ku-* + bare verb is the standard first-person object-focus form in writing. Fix: recognised from B1 inside the productive concepts; *kau*/*engkau* recognised in `personal-pronouns`; `literary-forms-recognition` narrowed. | applied |
+| A3 | id.md; notes/id.md | `ke-an-nouns`, `shopping-money-vocab` | major | The too-X sense of *ke-...-an* on adjectives is missing; it is everyday shop language from A2. Fix: `ke-an-nouns` covers it; `shopping-money-vocab` recognises the commonest forms as whole words. | applied |
+| A4 | id.md; notes/id.md | `se-prefix-uses`, `doubling-for-meaning`, `adjective-predicates` | major | Adverb formation is taught nowhere (*dengan*/*secara* + adjective, *se-...-nya*, *ber-* + doubled time word). Fix: added B1 `adverbs-dengan-secara-and-se-nya`. | applied |
+| A5 | id.md; notes/id.md | `juga-and-pun`, `written-focus-particles` | minor | "*pun* after a question word is written apart" misses EYD's joined list (*bagaimanapun* and others). Fix: the EYD V list of fourteen, read at the source [V]. | applied |
+| A6 | id.md; notes/id.md | `borrowed-affixes` | minor | *antar-* is native (from *antara*), not borrowed; no origin per affix. Fix: origins given; *antar-* described as native. | applied |
+| A7 | id.md; notes/id.md | `address-terms` | minor | *Om*/*Tante* missing; *Bang* placed only in Sumatra; neutral *Kak* in service settings not mentioned. Fix: added, tagged [I] (corpus check is owner row O6). | applied |
+| A8 | notes/id.md; phonology/id.md | `six-vowels`, `two-e-sounds` | minor | EYD gives *é*, *è* and *ê*; the card should use *é* and *ê*. | rejected (see log) |
+| A9 | id.md; notes/id.md | `discourse-particles` | minor | KBBI labels for *dong*, *sih*, *deh* inconsistent between the B1 table and the placement text. Fix: re-read [V]: *dong*, *sih* *cak*; *deh* Melayu Jakarta. | applied |
+| A10 | id.md; notes/id.md | `old-spellings-and-classical-texts` | minor | The map's old-spelling list lacks *j* = *y*, *nj*, *sj*, *ch*. Fix: map and notes agree. | applied |
+| A11 | id.md; notes/id.md | `loanword-layers`, `hedging-adverbs`, `formal-clause-linking` | minor | Tamil and Persian layers missing; *seakan-akan* is a comparison conjunction, not a hedge. Fix: added; moved. | applied |
+| A12 | id.md; notes/id.md | `polite-requests`, `discourse-particles`, `suffix-in-colloquial`, `reciprocal-and-rhyming-doubles` | minor | Missing: the *di-* polite request or offer, spoken *-lah*, Jakarta *-an*, *ber-...-an* for many actors. Fix: added, recognition-weighted. | applied |
+| A13 | id.md; notes/id.md | `invitations-and-arrangements`, `complaints-and-problems`, `informal-go-between` | minor | Four frames were clause-like rather than labels. Fix: replaced by word + function labels (log D1). | applied |
+| A14 | id.md; notes/id.md | `ke-an-nouns`, `numbers-time`; references | minor | BIPA level contents never read; UKBI not named; frequent *ke-an* sign nouns could be recognised at A1–A2; the *setengah* rule is correct [I]. Fix: UKBI named; sign nouns added to `places-town-vocab`; *setengah* recorded as confirmed [I] (log D6). Reading UKBI and BIPA is owner row O4. | applied |
 
----
+**Reviewer A overall:** sound, with four major gaps (A1–A4), all fixed. No wrong tone or stress
+claims and no invented full sentences apart from the four borderline frames of A13.
 
-## 4. Disagreement log
+## Reviewer B (pedagogy and completeness)
 
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | Invented-text rule (A13 vs B) | **A:** four frames ("lihat nanti", "ada masalah", "belum tahu", "dia bilang") are full utterances, not labels. **B:** "no invented Indonesian sentences; only labels and short frames". | **Resolved for A.** Two-word clause frames are replaced by label descriptions (word + function). The stricter reading is safer under `can-do.md` §3. |
-| D2 | EYD vowel diacritics (A8, rejected) | **A:** EYD gives *é*, *è* and *ê*; the card should use *é* and *ê*. **Resolver:** EYD V *Huruf Vokal* (read today) gives only *ê* for the schwa. | **Rejected on the source.** The card may still show an *é* badge, clearly labelled as an Okiri aid and not EYD *(judgement)*. |
-| D3 | Where *ku-*/*kau-* sit (A2 vs the map's recognition policy, and B6) | **Author/map:** literary, C1 recognition only. **A:** needed at B1 for songs and object focus. **B (B6):** keeps `literary-forms-recognition` in the recognition-only list. | **Resolved.** *ku-*/*kau-* recognition moves to B1 inside productive concepts (`pronoun-clitics-ku-mu`, `object-focus`). `literary-forms-recognition` keeps only literary markers and stays recognition-only, so A and B are both satisfied. |
-| D4 | Frequency evidence (A1 vs B12) | **B:** the author's ranks and coverage reproduce exactly. **A:** the planned clitic splitter would corrupt those ranks. | **No conflict.** B checked the raw-form figures and A the planned processing. Both stand: raw figures confirmed, splitter guarded. Open until the before/after comparison is run (open item 3). |
-| D5 | Mastery criteria (B1): bespoke or default | **B:** one concrete criterion per block, following the better blocks. **Resolver:** category defaults for the 120 blocks that lacked one, and hand-written criteria where blocks were edited. | **Accepted with a method note.** The defaults are countable. Refining them per block is a content-authoring task, not an open major. |
-| D6 | *setengah* rule (A14) | **Map §6:** to verify. **A:** correct [I]. **Resolver:** agrees [I]. | **Closed as "confirmed [I] by two AI readers, not at a source".** A grammar or BIPA text read at the source would settle it fully. |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes/id.md | 137 of 200 non-pronunciation blocks (12 A1 vocabulary blocks, `likes-and-dislikes`, `quantifiers`, `nominal-style` and others) | major | No countable mastery criterion; many Teach-and-test lines are bare item-type names. Fix: category defaults stated in the header and added to the 120 blocks that lacked one; hand-written criteria where blocks were edited (log D5; per-block refinement is owner row O10). | applied |
+| B2 | notes/id.md | all | major | No mastery evidence for the feed path. Fix: feed-path defaults per category in the header; a Feed sentence in the 15 recognition-only and Jakarta-form entries. | applied |
+| B3 | id.md; notes/id.md | `numbers-time`, `numeral-classifiers` | major | The prerequisite ran backwards (`numbers-time` needed `numeral-classifiers`). Fix: reversed; `validate.py` reports no cycle. | applied |
+| B4 | id.md; notes/id.md | map §6; `kalau-and-waktu`, `purpose-untuk-and-biar`, `informal-messages`, `reporting-bilang-and-bahwa`, `guessing-and-advice-words`, `hopes-plans-ambitions` | major | Map §6 and six blocks still promised native-speaker review, breaking the AI-only rule. Fix: rewritten to AI reviewers plus corpus evidence. | applied |
+| B5 | id.md; notes/id.md; completeness | `personal-pronouns`, `address-terms`, `ellipsis-in-speech` | major | The G3 claim was false: pro-drop was not taught before C1. Fix: `personal-pronouns` teaches omission from A1 with a mastery item. | applied |
+| B6 | notes/id.md | recognition-only set | minor | Recognition-only concepts not all labelled; no id list for `recognitionOnlyIds`; old spellings tested with a productive task. Fix: list in the notes header; labels; multiple-choice match. | applied |
+| B7 | id.md | `formal-clause-linking` | minor | *sehingga* claimed under G18 but absent from the map row. Fix: added with *oleh karena itu*. | applied |
+| B8 | notes/id.md; phonology/id.md | `six-vowels`, `two-e-sounds` | minor | The reading aid was assigned to A2 but used from A1. Fix: introduced in `six-vowels`, tested in `two-e-sounds`. | applied |
+| B9 | id.md | `complaints-and-problems` | minor | A core B1 concept required the optional Jakarta accidental *ke-*. Fix: prerequisite is now `ter-prefix`. | applied |
+| B10 | id.md; notes/id.md | `address-terms`, `no-plural-and-reduplication` | minor | Spelling needed for A1 writing (capitalised titles, hyphen in doubles) taught only at B1. Fix: A1 spelling notes, graded as notes. | applied |
+| B11 | id.md | header, §6 | minor | Overlap stale: 178 ids shared with `ms.md`, not 177. Fix: recomputed [V computed]. | applied |
+| B12 | frequency/id.md (old notes §4) | Sources | minor | Dead OPUS URL; the legacy page's opensubtitles.org link and Lison and Tiedemann citation missing from credits; "the only list" overstated. Fix: replaced, added, reworded. | applied |
+| B13 | frequency/id.md (old notes §4.6) | Licence obligations | minor | Medium-confidence database-right caveat and the departure from plan §1.3 item 6 not stated. Fix: added. | applied |
+| B14 | frequency/id.md (old notes §4.5) | Targets and bands | minor | wordfreq cannot be the C2 fallback (no "Large" list; 26,248 forms reach 1 per million). Fix: dropped; C2 band may stay short (owner row O3). | applied |
+| B15 | frequency/id.md (old notes §4.5) | Targets and bands | minor | *nih*/*tuh* pinned at B1 but produced from A1. Fix: pinned at A1. | applied |
 
----
+**Reviewer B overall:** structure checks pass and every [V] tag checked held up. The main
+weaknesses were B1–B5, all fixed.
 
-## 5. Verdict
+## Disagreement log
 
-**PASS.** No blocker or major finding is open. All nine majors (A1–A4, B1–B5) are fixed in
-`docs/curriculum/id.md` and `docs/curriculum/notes/id.md`. The map has 221 concepts and the
-notes 221 blocks, and `validate.py` reports OK. Both reviewers were AI, and no native speaker
-checked this work.
+Every rejected finding, every point where the two reviewers' positions differ, and every item that
+needs the owner. Status is `resolved` or `owner`; owner items are also in the map's §6
+("Judgement calls to verify", items 12–24).
 
-**Open items** (none is a major; they are logged so they are not hidden):
-1. **Upstream rights:** OPUS gives no formal licence for the OpenSubtitles text behind
-   FrequencyWords. This is a lawyer question, shared with French Lexique.
-2. **Leipzig licence** not verified (anti-bot page; no licence file). **Stanza model
-   share-alike** is unsettled; until it is, nlp-id (MIT) is the lemmatiser of record.
-3. **Clitic-splitter guard:** the comparison of the top 2,000 forms before and after splitting
-   has not been run, and the lemma yield after normalisation is not computed. The C2 band may
-   stay under 12k lemmas.
-4. **Unread references:** the UKBI and BIPA level contents have not been read, so level
-   placement still rests on [I].
-5. **KBBI/EYD checks still to do:** *telanjur*/*terlanjur*, the *ke-* hyphen with figures,
-   *gabungan kata*, capitals and italics. The joined *pun* list and *ê* were verified today.
-6. **[I] claims from the resolution** to check against pool captions when they exist: *Om*,
-   *Tante*, *Bang* and *Kak* usage; the *di-* request form; Jakarta *-an*; affix origins
-   (*antar-*, Tamil and Persian layers).
-7. **Religious and SARA balance** (`everyday-religious-formulas`, `holidays-and-calendar-vocab`,
-   `taboo-topics-and-sara`): the author asked both AI reviewers to check this, but neither
-   reported on it. The content stays on the never-auto list, and a dedicated AI balance pass is
-   still needed.
-8. **Index files out of scope:** `docs/curriculum/README.md` (id row) and
-   `docs/languages/id.md` still say 202 concepts; the map now has 221.
-9. **Malay alignment:** `yang-clefts-and-fronting` is shared with `ms.md`, so the two
-   descriptions must agree. The `ms` resolver should reuse the Indonesian-only ids, including
-   `adverbs-dengan-secara-and-se-nya`, if it adds the same concepts.
-10. **Mastery defaults (D5):** 120 blocks carry category-default criteria; refining them per
-    block is content-authoring work.
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Invented-text rule (A13) | Four frames are full utterances, not labels | "No invented Indonesian sentences; only labels and short frames" | Clause-like frames replaced by word + function labels | The stricter reading of `can-do.md` §3 is safer | resolved |
+| D2 | EYD vowel diacritics (A8, rejected) | EYD gives *é*, *è*, *ê*; the card should use *é* and *ê* | (not raised) | Rejected on the source: EYD V gives only *ê* for the schwa; the card keeps *ê* and an Okiri-only *é* badge, labelled as a learner aid | EYD V *Huruf Vokal*: "pada huruf e pepet dapat diberikan tanda diakritik (ê)", read by the resolver and again in the migration, 9 Dec 2026 [V] | resolved |
+| D3 | Where *ku-*/*kau-* sit (A2 against B6) | Needed at B1 for songs and object focus | Keeps `literary-forms-recognition` in the recognition-only list | *ku-*/*kau-* recognised from B1 inside productive concepts; `literary-forms-recognition` keeps only literary markers and stays recognition-only | Satisfies both | resolved |
+| D4 | Frequency evidence (A1 against B12) | The planned splitter would corrupt ranks | Raw ranks and coverage reproduce exactly | No conflict: raw figures confirmed, splitter guarded; the before/after run is O3 | Different objects (raw list against processing) | resolved |
+| D5 | Mastery criteria (B1): bespoke or default | (not raised) | One concrete criterion per block | Category defaults for the 120 blocks that lacked one; hand-written where edited | Defaults are countable; per-block refinement is authoring work (O10) | resolved |
+| D6 | *setengah* rule (A14) | Correct [I] | (not raised) | Recorded as "confirmed [I] by two AI readers, not at a source" | A grammar or BIPA text read at the source would settle it fully (O4) | resolved |
+| O1 | Upstream subtitle rights | (not raised) | OPUS gives no formal licence for OpenSubtitles text (B12) | Okiri uses counts (facts), as for French Lexique | Lawyer question shared with French | owner |
+| O2 | Leipzig licence and Stanza model share-alike | (not raised) | Leipzig licence not verified; Stanza models trained on CC BY-SA treebanks | Leipzig rejected until cleared; nlp-id (MIT) is lemmatiser of record | Needs a licence read at the source or written confirmation, and a legal view on model output | owner |
+| O3 | Clitic guard check, lemma yield, C2 band | Splitter guard (A1) | wordfreq not a C2 fallback (B14) | Guard specified; the top-2,000 before/after comparison and the lemma yield are still to run; C2 band may stay under 12k | A computation not yet run | owner |
+| O4 | UKBI and BIPA level contents | BIPA contents never read (A14) | (not raised) | UKBI named; placement still rests on TBBBI/SAD order as recalled [I] | Needs the documents read at the source | owner |
+| O5 | KBBI/EYD spellings still [I] | (not raised) | (not raised; author's own list) | *telanjur*/*terlanjur*; the *ke-* hyphen with figures; *gabungan kata*; capitals and italics | Look-ups not done yet | owner |
+| O6 | [I] claims from the resolution | *Om*, *Tante*, *Bang*, *Kak*; *di-* request; Jakarta *-an*; affix origins (A7, A12, A6, A11) | (not raised) | Applied and tagged [I] | To check against pool captions when they exist | owner |
+| O7 | Religious and SARA balance | Not reported | Not reported | `everyday-religious-formulas`, `holidays-and-calendar-vocab`, `taboo-topics-and-sara` stay on the never-auto list | The author asked both reviewers to check balance; neither did; a dedicated AI balance pass is needed | owner |
+| O8 | Index files out of scope | (not raised) | (not raised) | `docs/curriculum/README.md` and `docs/languages/id.md` still say 202 concepts; the map now has 222 | Outside this session's files | owner |
+| O9 | Malay alignment | (not raised) | Overlap counts (B11) | `yang-clefts-and-fronting` is shared with `ms.md`, so both descriptions must agree; the `ms` resolver should reuse Indonesian ids if it adds the same concepts | Cross-language decision | owner |
+| O10 | Mastery defaults per block | (not raised) | B1 (log D5) | 120 entries carry category-default criteria | Refining them per entry is content-authoring work | owner |
+| O11 | Flagged colloquial forms | (not raised) | B4 | *pas*, *biar*, *mending*, *bilang*, *pengin* and the chat spellings remain [I] | Only AI reviewers and corpus evidence can check them | owner |
+| O12 | Colloquial ranks and the pair table | (not raised) | (not raised; author's own item) | Colloquial forms inherit their partner's rank until pool captions reach ~3M tokens | Over-ranks Jakarta-only items; the top 500 pair table needs an AI check | owner |
+| O13 | Migration additions not reviewed | (not seen) | (not seen) | See "Post-review changes (migration)" below: one new concept and new [I] Use/Pitfalls/Common-errors text | A short third AI review pass should read them | owner |
+
+## Post-review changes (migration)
+
+Substantive changes made on 9 December 2026 while migrating to `docs/languages/STANDARD.md`,
+which neither reviewer saw (owner row O13):
+1. **New concept** A2 vocabulary `tahu-kenal-and-confusable-verbs` (*tahu*/*kenal*,
+   *pinjam*/*meminjamkan*, *membawa*, *pergi*/*berangkat*), because the universal domain
+   `v-confusable-verbs` had no concept. Map 221 → 222 concepts (A2 46, vocabulary 45, 202 for
+   level-up); `validate.py` OK; notes entry written; all [I].
+2. **Completeness checklist** written in the map from the old notes §1 and the map: a row for
+   every STANDARD §3.3 domain; `n/a` for `g-case-system`, `g-mood-intro` and `g-mood-full` (no
+   case, no grammatical mood); six `specific` rows for the language-specific concepts.
+3. **Notes fields renamed** to the standard's five. For the 45 vocabulary and 20 pronunciation
+   entries the old blocks had no Use or Pitfalls field; these were written in the migration [I].
+   Every entry's Sources now carries the map row's source with tags.
+4. **Phonology file** built from the old §3 and the pronunciation blocks, plus: IPA vowel and
+   consonant tables citing SAD and the JIPA Illustration as recalled [I]; EYD V pages *Huruf
+   Vokal*, *Huruf Konsonan*, *Gabungan Huruf Vokal* and *Gabungan Huruf Konsonan* read today [V],
+   which added the EYD minimal pairs *teras*/*têras*, *seri*/*sêri*, *seret*/*sêrêt*, the *eu*
+   monophthong [ɘ] and the *q*/*x* rules; Common errors per concept drawn from the old
+   per-language hard-contrast list [I].
+5. **Frequency file:** the FrequencyWords README licence section and the CC BY-SA 4.0 legal code
+   re-read today with curl [V]; `id_50k.txt` re-downloaded, MD5 unchanged [V computed]; band
+   edges stated (D5 defaults) and a Lessons and feed section written from the notes entries
+   *(judgement)*. The interim primary passes the licence rule and is kept.
+6. **Map §6** gains items 12–24, one per owner row.

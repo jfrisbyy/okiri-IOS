@@ -602,6 +602,9 @@ rights of OpenSubtitles stay an open item (`frequency/ms.md` "Licence obligation
 
 ## 4. Pronunciation inventory notes (for the pronunciation card)
 
+A short summary. The full pronunciation and phoneme notes (IPA inventory with sources, concept
+entries, speech technology) are `docs/curriculum/phonology/ms.md` (STANDARD §2.3).
+
 **Vowels.**
 - **Six vowels, five letters** (`six-vowels`, `two-e-sounds`): *a*, *i*, *u*, *o*, schwa and *é*.
   The letter *e* writes both schwa and *é*, so dictionaries mark them and Okiri's word cards must
@@ -879,6 +882,98 @@ specific | di-joined-or-apart | Spelling rule: the prefix di- joined, the prepos
 specific | conjunctions-and-sequence, ellipsis-in-speech, stylistic-choice | Coordination, multi-element ellipsis and stylistic choice of voice and order
 specific | everyday-religious-formulas, festivals-and-religion-vocab | The religious formulas and festival words of Malaysia's communities
 ```
+
+### The interim checklist table (kept from the notes)
+
+The table below is the interim completeness check against `docs/curriculum/notes/README.md` §5
+(G1–G30, P1–P6, V1–V4, R1–R4, S1–S3), moved here unchanged from `notes/ms.md` §1 in the STANDARD
+migration so its per-item notes are kept. The coverage block above is what the gate reads.
+
+#### Grammar (G)
+
+| # | Area | Covered by | Notes |
+|---|---|---|---|
+| G1 | Identity, existence, location | `zero-copula`, `ada-existential`, `adjective-predicates`, `formal-copulas` (B2) | Zero copula in speech; *adalah*/*ialah* produced from B2 |
+| G2 | Nominal marking | `no-plural-and-doubling`, `numeral-classifiers`, added: `classifiers-and-measure-words` (A2), `demonstratives-ini-itu`, `nya-functions` (definiteness), `quantifiers` | No gender, case or articles; classifiers and *-nya*/*itu* carry what articles do elsewhere |
+| G3 | Pronouns, pro-drop | `personal-pronouns` (incl. pro-drop, recognition A1, production accepted; spoken plurals; *beliau*), `kami-vs-kita`, `possession-and-nya`, `demonstratives-ini-itu`, added: `place-and-manner-demonstratives` (A1), `sendiri-and-diri` (reflexive), `pronoun-clitics-ku-mu`, `ellipsis-in-speech` (multi-element ellipsis, C1) | Pronoun avoidance is handled in `address-terms`. Pro-drop moved to A1 under `personal-pronouns` (resolver, reviews A10/B1) |
+| G4 | Verb agreement | `no-verb-inflection` | N/A as morphology: Malay verbs never agree; the concept teaches the absence |
+| G5 | Present / non-past | `no-verb-inflection`, `time-words-not-tense` | |
+| G6 | Past / perfective | `time-words-not-tense`, `belum-pernah-masih`, `telling-what-you-did` | *dah/sudah*, *tadi*, *pernah* |
+| G7 | Future / intention | `time-words-not-tense`, `modal-words-nak-boleh-kena` | *nak*, *akan* |
+| G8 | Aspect | `time-words-not-tense`, `belum-pernah-masih`, added: `frequency-and-duration-words` (habitual) | Progressive *tengah/sedang*; completive *dah*; experiential *pernah* |
+| G9 | Negation, negative pronouns, scope | `negation-tak-and-bukan`, `belum-pernah-masih`, `imperatives-and-jom` (*jangan*), added: `indefinites-and-negative-scope` (A2) | |
+| G10 | Questions | `yes-no-questions`, `question-words`, `discourse-particles` (tags *kan*, *ke*), `indirect-questions-sama-ada` | *-kah* recognition at A1, written use B1–B2 |
+| G11 | Imperatives, hortatives | `imperatives-and-jom`, `polite-requests`, `particle-lah-basics` | *jom*, *mari*, *sila*, *tolong*, *jangan* |
+| G12 | Modality | `modal-words-nak-boleh-kena`, `guessing-and-advice-words`, `hedging-adverbs` | |
+| G13 | Comparison | `comparatives`, `ter-prefix`, `se-prefix-uses` | |
+| G14 | Quantity | `numbers-time`, `numeral-classifiers`, added: `classifiers-and-measure-words`, `ordinals-and-fractions` (A2), `quantifiers`, `large-numbers-and-figures` | |
+| G15 | Space, motion, direction | `basic-prepositions-di-ke-dari`, added: `location-nouns`, `place-and-manner-demonstratives` (A1), `prepositions-pada-kepada-daripada` (A2), `directions-vocab` | Motion verbs (*pergi*, *datang*, *balik*, *naik*, *turun*, *masuk*, *keluar*) taught inside `location-nouns` (named in its map description) and `common-verbs` |
+| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `conjunctions-and-sequence`, `time-clauses`, added: `frequency-and-duration-words` | |
+| G17 | Coordination | `conjunctions-and-sequence`, `everyday-connectors` | |
+| G18 | Adverbial subordination | `kalau-and-bila`, `purpose-untuk-and-nak`, `time-clauses`, `concession-and-condition`, `formal-clause-linking`, `cause-and-consequence` | |
+| G19 | Relative clauses | `yang-the-one`, `yang-relative-clauses` | The English-modelled relative *di mana* noted in the block |
+| G20 | Complements, reported speech, indirect questions | `reporting-kata-and-bahawa`, added: `indirect-questions-sama-ada` (B1) | |
+| G21 | Conditionals | `kalau-and-bila`, `concession-and-condition`, added: `hypothetical-and-counterfactual` (B2) | No verb change; unreal meaning from conjunctions and *dah*, *tentu* |
+| G22 | Voice and valency | `di-passive`, `object-focus`, `kena-passive`, `ter-prefix`, `suffix-kan` (causative, benefactive), `suffix-i` (applicative, locative), `memper-verbs` (causative), `ber-prefix` (middle), `reciprocal-and-rhyming-doubles`, `choosing-the-voice` | The voice system is the core of B1 |
+| G23 | Mood, evidentials | `guessing-and-advice-words`, `hedging-adverbs` (*kononnya*, hearsay), `hopes-plans-ambitions` (*semoga* optative, named in its map description) | N/A as verb morphology: Malay has no subjunctive or evidential inflection |
+| G24 | Non-finite forms, serial verbs | `verb-chains` (re-levelled to A2), `purpose-untuk-and-nak`, `nominal-style`, `pe-an-and-per-an-nouns` | No infinitives or participles; bare verbs serve as nouns |
+| G25 | Information structure | `object-focus`, `choosing-the-voice`, `nya-exclamations-and-topics`, `written-focus-particles`, `contrastive-emphasis`, added: `yang-clefts-and-fronting` (B1) | |
+| G26 | Word formation | all affix concepts, `doubling-for-meaning`, `reciprocal-and-rhyming-doubles`, `root-word-families`, `stacked-affixes`, `word-building`, added: `compound-words` (B1), `loan-affixes` (B2) | |
+| G27 | Discourse and final particles | `particle-lah-basics`, `discourse-particles`, `juga-and-pun`, `written-focus-particles`, added: `interjections-and-reactions` (A2) | |
+| G28 | Ellipsis, cohesion | `ellipsis-in-speech`, `written-cohesion`, `nya-functions` | Formal reference words (*tersebut*, *berkenaan*) in `written-cohesion` (named in its map description) |
+| G29 | Honorific morphology | `address-terms`, `honorifics-in-the-news`, `royal-language` | Not morphological in Malay: lexical honorifics and titles only |
+| G30 | Literary and archaic (recognition) | `pronoun-clitics-ku-mu`, `classical-sentence-markers`, `legal-and-official-formulas`, `classical-malay-reading`, `jawi-script-recognition` | |
+
+#### Pronunciation (P)
+
+| # | Covered by | Notes |
+|---|---|---|
+| P1 Segments, hard contrasts | `six-vowels`, `two-e-sounds`, `final-k-glottal-stop`, `digraphs-ng-ny-sy`, `r-sound`, `loanword-sounds`, added: `unaspirated-stops`, `h-sound` (A1), `vowel-sequences` (A2) | |
+| P2 Stress, length, tone | `even-stress`, `final-a-as-schwa` | No tone, no phonemic length |
+| P3 Connected speech | `final-diphthongs-in-speech`, `connected-speech-reductions`, `vowel-sequences` | |
+| P4 Intonation | `question-intonation`, `particle-intonation`, `contrastive-emphasis`, `expressive-intonation`, `prosody-for-precision` | |
+| P5 Script–sound, reading aloud | `alphabet-and-spelling-aloud`, `six-vowels`, added: `old-spellings-and-names` (A2), `broadcast-pronunciation` | The letter *e* is the one ambiguity |
+| P6 Regional accents | `dialect-phonology-recognition`, `regional-accents`, `singapore-and-brunei-malay` | |
+
+#### Vocabulary (V)
+
+| # | Covered by | Notes |
+|---|---|---|
+| V1 Shared ids | All 103 shared ids of `can-do.md` §2 | [V computed: can-do.md §2 ids vs map ids, 103/103, resolver re-check 9 Dec 2026] |
+| V2 Lemma targets | Map §3: ~1,000 / 2,000 / 3,000 / 5,000 / 8,000+ / 12,000+ | Counting rules (root plus affix) in §3; bands in `frequency/ms.md` |
+| V3 Word formation, collocation | `root-word-families`, `word-building`, `verb-noun-collocations`, `compound-words`, `loan-affixes` | |
+| V4 Culture-bound | `family-vocab`, `address-terms`, `food-drink-vocab`, `everyday-religious-formulas`, added: `festivals-and-religion-vocab` (A2), `birth-order-kin-titles` (B1), `proverbs-and-references` | |
+
+#### Register (R) and script (S)
+
+| # | Covered by | Notes |
+|---|---|---|
+| R1 Address, politeness | `address-terms`, `greetings-politeness`, `polite-requests`, `formal-register`, `honorifics-in-the-news`, `royal-language`, `birth-order-kin-titles` | |
+| R2 Spoken vs written, online | `spoken-and-written-pairs`, `informal-messages`, `formal-register`, `online-tone-and-register` | |
+| R3 Varieties, code-switching | `code-switching-with-english`, `malaysia-indonesia-differences`, `singapore-and-brunei-malay`, `colloquial-malaysian-malay`, `dialect-phonology-recognition`, `social-meaning-of-variation` | |
+| R4 Strong language | `strong-language-awareness` | Recognition only |
+| S1 Orthography | `six-vowels` (one letter, two *e*'s), `di-joined-or-apart`, `no-plural-and-doubling` (hyphen), added: `compound-words`, `old-spellings-and-names`, `prepositions-pada-kepada-daripada`, `jawi-script-recognition` (C1) | Latin script, no diacritics in normal writing; no script track |
+| S2 Typing and input | `informal-messages` (chat spellings *x*, *2*), map brief §2.3 | N/A as a concept: a standard keyboard types everything; no special letters |
+| S3 Reading aids and fading | `six-vowels`, `two-e-sounds` | The only aid is a pronunciation mark for *é* vs schwa on word cards (dictionary convention); shown A1–A2, on tap only from B1, gone from B2 *(judgement)* |
+
+#### Malay-specific needs beyond the checklist
+
+Each is covered by its own concept: the affix system (`men-prefix`, `ber-prefix`, `di-passive`,
+`suffix-kan`, `suffix-i`, `ter-prefix`, `memper-verbs`, `pe-and-an-nouns`, `ke-an-nouns`,
+`pe-an-and-per-an-nouns`, `se-prefix-uses`, `stacked-affixes`, `loan-affixes`); the voice system
+(`di-passive`, `object-focus`, `kena-passive`, `choosing-the-voice`); reduplication
+(`no-plural-and-doubling`, `doubling-for-meaning`, `reciprocal-and-rhyming-doubles`);
+classifiers (`numeral-classifiers`, `classifiers-and-measure-words`); clusivity
+(`kami-vs-kita`); the enclitic *-nya* (`possession-and-nya`, `nya-functions`,
+`nya-exclamations-and-topics`); the spoken–written gap (`spoken-and-written-pairs`,
+`verbs-as-whole-words`, `connected-speech-reductions`); pronoun avoidance and kin titles
+(`address-terms`, `birth-order-kin-titles`); Malaysia–Indonesia differences
+(`malaysia-indonesia-differences`); English mixing (`code-switching-with-english`); the
+prescriptive preposition rules (`prepositions-pada-kepada-daripada`); royal language
+(`royal-language`); Jawi (`jawi-script-recognition`).
+Not applicable: tone, noun classes, gender, case, evidential morphology, ideophones as a
+grammatical class (expressive words are handled in `interjections-and-reactions` and
+`colloquial-malaysian-malay`).
 
 ---
 

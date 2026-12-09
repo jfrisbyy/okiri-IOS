@@ -43,6 +43,14 @@ Prerequisites added: `introducing-yourself` (the four A1 case and number chunks 
 `locative-instrumental-full`; `names-and-their-cases`, `quantifiers-and-genitive` and
 `spatial-prepositions` gained one each. Four can-do tags added for redundancy (B13 in the review).
 
+**Revision (9 Dec 2026, session 8, migration to `docs/languages/STANDARD.md`).** The language now
+has the five files of the standard: this map with a `## Completeness checklist` coverage block, the
+notes (`notes/hr.md`, one five-field entry per concept), `phonology/hr.md`, `frequency/hr.md` and
+`reviews/hr.md`. No id renamed, removed or re-levelled. One concept added (231 to 232; 207 to 208
+counted for level-up): `adverbs-from-adjectives` (A2 grammar), because the universal domain
+`g-adverbs` had no concept. References to "notes §4" now point to `frequency/hr.md`. The review log's
+former open items are owner items 11–18 in §6.
+
 **Variety and orthography.**
 - **Taught (produced and graded):** Standard Croatian (*hrvatski standardni jezik*), the language
   of national TV, radio, schools and the press, in its real spoken form *(judgement)*. Croatia's
@@ -65,7 +73,7 @@ Prerequisites added: `introducing-yourself` (the four A1 case and number chunks 
   *oćeš*, *di*, *fala*, *ajde*), accepts them in speech, and keeps writing standard.
 - **Recognition only:** the aorist and pluperfect (B1), the imperfect (C1), regional morphology and
   vocabulary (B2–C1), and the neighbouring standards (C1). Each such concept's description ends
-  "recognition only"; the full id list is in `docs/curriculum/notes/hr.md` §1.
+  "recognition only"; the full id list is in `docs/curriculum/notes/hr.md` (header).
 
 **Croatian and its neighbours.** Croatian, Bosnian, Montenegrin and Serbian share a Neo-Štokavian
 base and are largely mutually intelligible [I]. Each is the standard language of its own community,
@@ -121,7 +129,7 @@ Croatian reference level description); no native-speaker check is assumed.
 (seven cases with a vocative used every day, aspect pairs, clitics fixed in second place, the
 perfect and the *ću* future, ijekavian spelling), then the order of typical Croatian-as-a-foreign-
 language courses as I know them, then the difficulties per native language as contrast notes. The
-map has 231 concepts: grammar 88, vocabulary 52, pronunciation 24, phrasing 48, register 19; 207 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Croatian-specific.
+map has 232 concepts: grammar 89, vocabulary 52, pronunciation 24, phrasing 48, register 19; 208 count for level-up. All 103 shared ids of `can-do.md` §2 are used; the rest are Croatian-specific.
 
 ---
 
@@ -129,13 +137,13 @@ map has 231 concepts: grammar 88, vocabulary 52, pronunciation 24, phrasing 48, 
 
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
-| Grammar | 26 | 28 | 19 | 8 | 4 | 3 | 88 |
+| Grammar | 26 | 29 | 19 | 8 | 4 | 3 | 89 |
 | Vocabulary | 16 | 11 | 8 | 8 | 6 | 3 | 52 |
 | Pronunciation | 11 | 3 | 4 | 2 | 2 | 2 | 24 |
 | Phrasing | 5 | 6 | 11 | 10 | 9 | 7 | 48 |
 | Register | 2 | 3 | 3 | 2 | 6 | 3 | 19 |
-| **All concepts** | 60 | 51 | 45 | 30 | 27 | 18 | 231 |
-| **Counted for level-up** (pronunciation excluded, D8) | 49 | 48 | 41 | 28 | 25 | 16 | 207 |
+| **All concepts** | 60 | 52 | 45 | 30 | 27 | 18 | 232 |
+| **Counted for level-up** (pronunciation excluded, D8) | 49 | 49 | 41 | 28 | 25 | 16 | 208 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -257,8 +265,8 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (51)**
-- Grammar (28): `perfekt-full`, `verbal-aspect-pairs`, `aspect-in-tenses`, `genitive-case`, `dative-case`, `dative-experiencer`, `locative-instrumental-full`, `pronoun-case-forms`, `plurals-and-cases`, `adjective-declension`, `comparative-superlative`, `numerals-and-case`, `future-ii-in-clauses`, `conditional-polite`, `relative-koji`, `subordinators`, `reflexive-svoj`, `imperative-full`, `time-expressions`, `prefixed-motion-verbs`, `reflexive-pronoun-sebe`, `zar-and-tag-questions`, `quantifiers-and-genitive`, `spatial-prepositions`, `possessive-adjectives-ov-in`, `names-and-their-cases`, `sound-changes-in-endings`, `capitals-and-punctuation`.
+**Concepts (52)**
+- Grammar (29): `perfekt-full`, `verbal-aspect-pairs`, `aspect-in-tenses`, `genitive-case`, `dative-case`, `dative-experiencer`, `locative-instrumental-full`, `pronoun-case-forms`, `plurals-and-cases`, `adjective-declension`, `comparative-superlative`, `adverbs-from-adjectives`, `numerals-and-case`, `future-ii-in-clauses`, `conditional-polite`, `relative-koji`, `subordinators`, `reflexive-svoj`, `imperative-full`, `time-expressions`, `prefixed-motion-verbs`, `reflexive-pronoun-sebe`, `zar-and-tag-questions`, `quantifiers-and-genitive`, `spatial-prepositions`, `possessive-adjectives-ov-in`, `names-and-their-cases`, `sound-changes-in-endings`, `capitals-and-punctuation`.
 - Vocabulary (11): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `croatian-standard-lexicon`, `holidays-and-customs-vocab`, `frequent-words-a2`.
 - Pronunciation (3): `voicing-assimilation`, `consonant-clusters`, `long-and-short-vowels-listening`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `everyday-particles`.
@@ -279,6 +287,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `plurals-and-cases` | grammar | Nominative and accusative plural, the -ovi and -evi plural of short masculine nouns, and irregular plurals (ljudi, djeca, braća) | `accusative-singular`, `sound-changes-in-endings` | HG [I] |
 | `adjective-declension` | grammar | Adjective endings in all cases and the shorter and longer variants of the same ending (dobrog and dobroga) | `adjective-agreement`, `genitive-case`, `dative-case` | HG [I]; Pravopis [I] |
 | `comparative-superlative` | grammar | Comparatives in -iji, -ji and -ši with the sound changes they bring, the irregulars (bolji, gori, veći, manji), naj- for the superlative, od or nego for than, and equality with kao, isto kao, jednako and toliko ... koliko | `adjective-agreement` | HG [I] |
+| `adverbs-from-adjectives` | grammar | Adverbs of manner and degree from adjectives: the neuter singular form in -o or -e (the dobar and dobro type), adverbs in -ski and -čki from adjectives in -ski and -čki (the hrvatski type), comparative adverbs from the comparative (bolje, više), and the same -o or -e form as the predicate of impersonal sentences (the hladno je type) | `adjective-agreement`, `comparative-superlative` | HG [I]; added in the STANDARD migration (g-adverbs) *(judgement)* |
 | `numerals-and-case` | grammar | The full rule behind the price chunks: jedan agrees, two to four take a special form with agreeing adjectives, five and above take the genitive plural, and the verb agreement that follows | `numbers-and-noun-forms`, `genitive-case` | HG [I] |
 | `quantifiers-and-genitive` | grammar | puno, mnogo, malo, nekoliko, dosta and previše with the genitive (plural for countable nouns, singular for mass nouns), svaki, sav and cijeli, and the neuter singular verb after a quantifier | `genitive-case`, `food-drink-vocab` | HG [I] |
 | `future-ii-in-clauses` | grammar | The future in if and when clauses about the future (if I have time, when I arrive), with budem plus the l-participle, or a perfective present | `future-cu`, `perfekt-full` | HG [I]; spoken-usage note [I] |
@@ -304,7 +313,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `nature-and-animals-vocab` | vocabulary | Sea, islands, mountains, lakes, national parks and animals | `weather-vocab` | CEFR (shared id) |
 | `croatian-standard-lexicon` | vocabulary | Frequent words where Croatian differs from Serbian, Bosnian and Montenegrin usage (bread, thousand, train, coffee, week, university), produced in their Croatian form and recognised in the others | `everyday-vocab` | HJP [I]; ZHJ [V]; *(judgement)* |
 | `holidays-and-customs-vocab` | vocabulary | Christmas and Easter customs, name days (imendan), Advent, Sveti Nikola, carnival, and the feast days of towns and islands, with the greeting used at each | `days-months-seasons`, `food-drink-vocab` | cultural note [I] |
-| `frequent-words-a2` | vocabulary | The frequent words of ranks 1,001-2,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner | `everyday-vocab` | frequency list (notes §4); *(judgement)* |
+| `frequent-words-a2` | vocabulary | The frequent words of ranks 1,001-2,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner | `everyday-vocab` | frequency list (`frequency/hr.md`); *(judgement)* |
 | `voicing-assimilation` | pronunciation | Consonants agree in voicing and the spelling shows it (sladak and slatka), with the exceptions the spelling keeps | `one-letter-one-sound` | Pravopis [I] |
 | `consonant-clusters` | pronunciation | Clusters at the start of words and the inserted a that breaks some of them in certain forms | `syllabic-r` | HG (phonology) [I] |
 | `long-and-short-vowels-listening` | pronunciation | Telling long from short vowels in endings, where length can be the only clue to the case | `vowels-and-length` | HG (phonology) [I] |
@@ -334,7 +343,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
   `holidays-and-customs-vocab` is A2 culture vocabulary *(judgement)*.
 - **Added 9 Dec 2026 (resolver).** `frequent-words-a2` (and its B1 to C2 partners) carries the
   frequent words of the level's rank band that no themed set covers, so every rank has a concept
-  that can collect mastery evidence (notes §4.5) *(judgement)*. `future-ii-in-clauses` stays at A2
+  that can collect mastery evidence (`frequency/hr.md` (Targets and bands)) *(judgement)*. `future-ii-in-clauses` stays at A2
   for now; some course practice puts it at B1 [I] (§6 item 4).
 
 ### B1: Threshold
@@ -376,7 +385,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `false-friends` | vocabulary | Words that look like the learner's own but mean something else, keyed by native language (§5) | `everyday-vocab` | CEFR (shared id) |
 | `everyday-slang-and-loans` | vocabulary | German loans of the continent and Italian loans of the coast in everyday speech, English loans, and the mild slang of young speakers; recognition only | `everyday-vocab` | spoken-usage note [I] |
 | `kinship-terms` | vocabulary | The finer kinship terms: father's brother against mother's brother (stric and ujak) and their wives (strina, ujna), in-laws (svekar, svekrva, punac, punica, zet, snaha, and the standard affinal set šurjak, djever, zaova, svastika, svak, jetrva), šogor and šogorica as colloquial, widespread terms for recognition, kum and kuma as godparent and wedding witness, and their use in address | `family-vocab`, `possessive-adjectives-ov-in` | HG [I]; cultural note [I] |
-| `frequent-words-b1` | vocabulary | The frequent words of ranks 2,001-3,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner | `frequent-words-a2` | frequency list (notes §4); *(judgement)* |
+| `frequent-words-b1` | vocabulary | The frequent words of ranks 2,001-3,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner | `frequent-words-a2` | frequency list (`frequency/hr.md`); *(judgement)* |
 | `pitch-accent-recognition` | pronunciation | The four accents of the standard (short and long, falling and rising) heard in broadcasting, and the many speakers, including in Zagreb, who use stress without tone; the four dictionary accent marks are introduced here; never scored; recognition only | `stress-placement`, `long-and-short-vowels-listening` | HG (phonology) [I]; *(judgement)* |
 | `intonation-patterns` | pronunciation | Statements, questions with and without li, lists and contrast | `question-intonation` | HG (prosody) [I] |
 | `connected-speech-reductions` | pronunciation | Dropped vowels, merged clitics and the fast forms of conversation (jel, nemre in Zagreb speech) | `high-frequency-spoken-forms` | spoken-usage note [I] |
@@ -440,7 +449,7 @@ Can-dos: `cando.b2.*` (`can-do.md` §1, B2).
 | `arts-culture-vocab` | vocabulary | Film, literature, music and theatre, and talking about a work | `leisure-sports-vocab` | CEFR (shared id) |
 | `word-building` | vocabulary | Suffixes and prefixes for nouns, adjectives and verbs, and word families | `prefixed-verbs-meaning` | CEFR (shared id); HG [I] |
 | `regional-lexical-variation` | vocabulary | Everyday words that differ between Zagreb and the north, Dalmatia, Istria and Slavonia; recognition only | `everyday-slang-and-loans` | spoken-usage note [I] |
-| `frequent-words-b2` | vocabulary | The frequent words of ranks 3,001-5,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner | `frequent-words-b1` | frequency list (notes §4); *(judgement)* |
+| `frequent-words-b2` | vocabulary | The frequent words of ranks 3,001-5,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner | `frequent-words-b1` | frequency list (`frequency/hr.md`); *(judgement)* |
 | `pitch-accent-and-meaning` | pronunciation | The few word pairs told apart only by accent or length (for neuters the genitive singular against the genitive plural, the sela type; for feminines in -a the nominative singular against the genitive plural, the žena type), heard in context; never scored; recognition only | `pitch-accent-recognition` | HG (phonology) [I] |
 | `reading-aloud-standard` | pronunciation | The careful pronunciation of news reading and formal speech: ije (one syllable as the orthoepic norm, feedback only), h, standard stress | `stress-placement`, `ije-je-spelling` | HG (phonology) [I] |
 | `argument-connectors` | phrasing | Connectors for adding, contrasting, concluding and giving examples, and result with tako da | `cause-and-consequence` | CEFR (shared id) |
@@ -484,7 +493,7 @@ Can-dos: `cando.c1.*` (`can-do.md` §1, C1).
 | `synonym-precision` | vocabulary | Choosing between near-synonyms by meaning, register and collocation | `word-building` | CEFR (shared id) |
 | `colloquial-lexicon` | vocabulary | Colloquial words of Zagreb, Split and youth speech, with the ones that are rude; recognition only | `everyday-slang-and-loans` | spoken-usage note [I] |
 | `croatian-neologisms` | vocabulary | Native coinages proposed by language advisers next to the international words most people use, and how to read the choice | `word-building` | HJP [I]; ZHJ [V] |
-| `frequent-words-c1` | vocabulary | The frequent words of ranks 5,001-8,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner; words frequent only in writing are flagged as reading targets | `frequent-words-b2` | frequency list (notes §4); *(judgement)* |
+| `frequent-words-c1` | vocabulary | The frequent words of ranks 5,001-8,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner; words frequent only in writing are flagged as reading targets | `frequent-words-b2` | frequency list (`frequency/hr.md`); *(judgement)* |
 | `expressive-intonation` | pronunciation | Intonation for surprise, irony, insistence and politeness | `intonation-patterns` | CEFR (shared id) |
 | `dialect-pronunciation` | pronunciation | Recognising Kajkavian, Čakavian and Dalmatian Štokavian speech, ikavian forms (mliko, dite) and the accents of Slavonia and Istria; recognition only | `pitch-accent-recognition` | ZHJ [V]; dialectology [I] |
 | `debate-and-persuasion` | phrasing | Persuading, rebutting and holding the floor | `structuring-an-argument`, `polite-disagreement` | CEFR (shared id) |
@@ -529,7 +538,7 @@ Can-dos: `cando.c2.*` (`can-do.md` §1, C2).
 | `orthography-and-norm-points` | grammar | Where the reference works differ (writing ne ću or neću, pogreška or pogrješka, which turns on the re-after-consonant-plus-r rule of sound-changes-in-endings, some capitals) and how to choose for a reader | `standard-doublets` | Pravopis [I]; *(judgement)* |
 | `connotation-and-nuance` | vocabulary | Connotation and nuance in word choice | `synonym-precision` | CEFR (shared id) |
 | `rare-and-literary-lexicon` | vocabulary | Rare, literary and archaic words, including Kajkavian and Čakavian words of literature | `academic-lexicon` | CEFR (shared id) |
-| `frequent-words-c2` | vocabulary | The frequent words of ranks 8,001-12,000 and beyond that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner; words frequent only in writing are flagged as reading targets | `frequent-words-c1` | frequency list (notes §4); *(judgement)* |
+| `frequent-words-c2` | vocabulary | The frequent words of ranks 8,001-12,000 and beyond that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner; words frequent only in writing are flagged as reading targets | `frequent-words-c1` | frequency list (`frequency/hr.md`); *(judgement)* |
 | `prosody-for-precision` | pronunciation | Using prosody so that finer points of meaning are clear | `expressive-intonation` | CEFR (shared id) |
 | `regional-accents` | pronunciation | Following any regional accent at speed, including island and Zagorje speech; recognition only | `dialect-pronunciation` | CEFR (shared id) |
 | `allusion-and-wordplay` | phrasing | Allusion to literature, songs and film in speech and writing | `wordplay-and-humour` | CEFR (shared id) |
@@ -560,7 +569,7 @@ may carry a word inventory and should be read. Okiri's targets are the same plan
 | Source | What it gives | Licence | Status |
 |---|---|---|---|
 | Okiri clip pool captions (manual captions, then automatic captions and Scribe) | What learners actually hear: vlogs, talk shows, news, comedy | Counting only, never redistributed | [I] |
-| **FrequencyWords Croatian** (hermitdave, `content/2018/hr`, counts from OPUS OpenSubtitles 2018): the primary list, lemmatised and neighbour-filtered by Okiri (notes §4) | Word-form counts from film and TV dialogue at volume | Content CC BY-SA 4.0 as declared by the compiler ("CC-by-sa-4.0 for content"), code MIT; the upstream subtitle corpus has no formal licence | [V, 9 Dec 2026] |
+| **FrequencyWords Croatian** (hermitdave, `content/2018/hr`, counts from OPUS OpenSubtitles 2018): the primary list, lemmatised and neighbour-filtered by Okiri (`frequency/hr.md`) | Word-form counts from film and TV dialogue at volume | Content CC BY-SA 4.0 as declared by the compiler ("CC-by-sa-4.0 for content"), code MIT; the upstream subtitle corpus has no formal licence | [V, 9 Dec 2026] |
 | OpenSubtitles Croatian (OPUS), if rebuilt per file | Scripted film and TV dialogue at volume | No formal licence; counts only, server-side (`vocabulary-frequency-plan.md` §1.1) | [I] |
 | ParlaSpeech-HR 2.0 (CLARIN.SI): 3,061 hours of Croatian parliamentary speech with word-aligned transcripts | Real spontaneous and semi-prepared speech; formal register | CC BY-SA 4.0 | [V] |
 | hrWaC and the CLASSLA web corpora | Written web Croatian, for the reading profile | Per corpus (CLARIN.SI) | [I] |
@@ -583,6 +592,9 @@ ijekavian against ekavian forms, Croatian month names) before counting.
 ---
 
 ## 4. Pronunciation inventory notes (for the pronunciation card)
+
+A short summary; the full notes (IPA tables, sound and spelling, prosody, connected speech, varieties,
+one entry per pronunciation concept, speech technology) are `docs/curriculum/phonology/hr.md`.
 
 **Vowels.** Five vowels *a, e, i, o, u*, long and short, plus syllabic *r* (`vowels-and-length`,
 `syllabic-r`) [I]. Length is distinctive but not written.
@@ -681,13 +693,36 @@ source read, or corpus evidence. In rough order of impact:
 6. **`c-and-c-pairs` not scored.** Settled by: ASR transcripts of native clips in the pool showing
    the merger rate.
 7. **Month names, *tko*, *kruh*, *tisuća* and other markers** used by the neighbour filter (§3):
-   settled by the computed marker shares (notes §4.1) and an AI reviewer pass on the list.
+   settled by the computed marker shares (`frequency/hr.md` (Checks)) and an AI reviewer pass on the list.
 8. **Vocabulary numbers.** No open official word list per level was found; read the B1 reference
    description for any inventory.
-9. **Frequency licences.** Resolved in notes §4.6: the licence basis differs for the aggregate
+9. **Frequency licences.** Resolved in `frequency/hr.md` (Licence obligations): the licence basis differs for the aggregate
    FrequencyWords list (CC BY-SA 4.0) and a per-file OPUS rebuild (no licence; counts only).
 10. **Sensitive framing.** Settled by: an AI reviewer pass on the wording about the neighbours, the
     dialects and the 1990s war in the brief, against the brief §6.
+11. **Recognition-only flag in the app** (owner; review log O2). Add the 16 recognition-only ids
+    (notes header) to `ConceptTaxonomy.recognitionOnlyIds` and grant the FE-21 exemption for the five
+    grammar ids. Swift, outside these files.
+12. **Frequency build option** (owner; O3). The subtracted aggregate FrequencyWords list
+    (CC BY-SA 4.0 declared by the compiler; the primary named in `frequency/hr.md`) or a per-file OPUS
+    rebuild (no licence; counts only, server-side). About 10% neighbour contamination in both
+    [V computed]; the upstream chain of title is a lawyer question.
+13. **Category of typing concepts** (owner; O4, review B10/D11). `typing-croatian-letters` and
+    `high-frequency-spoken-forms` are pronunciation today; one category across all maps.
+14. **Lemma yield of `hr_full.txt`** (owner; O5) for the C2 band, computed when CLASSLA runs; the
+    sizes of the five `frequent-words-*` concepts are fixed then.
+15. **Points confirmed only from memory** (owner; O6, review D8 and D10): *se je* against dropped
+    *je*; *si* as standard; the possessive dative; *ko*/*šta* status; phone-number grouping; the affinal
+    kinship set; the *sela*/*žena* length families; the accent distribution rule. A read of HG or HJP at
+    a source settles each.
+16. **Counts elsewhere** (owner; O7): `docs/curriculum/README.md` and `docs/languages/hr.md` still say
+    211 concepts; the README's recognition-only list for hr has 3 of the 16 ids.
+17. **TTS pitch accent** (owner; O8): no native listener; AI listening checks plus vendor comparison
+    stand in, an accepted risk until the owner decides otherwise.
+18. **`adverbs-from-adjectives`** (owner; O9): added in the STANDARD migration for the `g-adverbs`
+    domain and not seen by either reviewer; the next independent reviewer pass checks its forms
+    (HG [I]) and its A2 placement. The order of `sound-changes-in-endings` before the dative, locative
+    and plural (review D5) is checked with item 4.
 
 ---
 
@@ -715,7 +750,7 @@ source read, or corpus evidence. In rough order of impact:
   follows the main clause; comma after a preceding dependent clause; restrictive relatives without
   and non-restrictive with commas; comma before *a*, *ali*, *nego*, *no*, *već*]
 - hermitdave/FrequencyWords, Croatian lists. https://github.com/hermitdave/FrequencyWords [V, 9 December
-  2026; see notes §4]
+  2026; see `frequency/hr.md`]
 - Grgić, A., Gulešić Machata, M., Novak Milić, J. *Hrvatski B1: opisni okvir referentne razine B1*.
   Zagreb (c. 2012). [I, not read]
 - Council of Europe (2020). *CEFR Companion Volume*. (Via `can-do.md`.)
@@ -725,6 +760,160 @@ source read, or corpus evidence. In rough order of impact:
   2026).
 
 ---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built in the migration of 9 December 2026
+from the interim completeness table (moved here from the notes, kept below) and the map. Every domain
+of STANDARD §3.3 has a row; all 103 shared ids of `can-do.md` §2 are in the map, so no `shared:` row
+is needed; the `specific` rows list the concepts no domain or shared id accounts for. One domain had
+no concept (`g-adverbs`): `adverbs-from-adjectives` (A2) was added for it in the migration, without a
+reviewer pass (judgement call 18; `reviews/hr.md`, post-review changes).
+
+```coverage
+g-nominal-classification | noun-gender-endings, jobs-vocab | Three genders (masculine, feminine, neuter) read from the ending; animacy matters in the masculine accusative (accusative-singular)
+g-determiners-definiteness | no-articles, demonstratives, definite-and-indefinite-adjectives | No articles; definiteness from context, word order, demonstratives and jedan, and in the masculine adjective by the short and long forms (B2)
+g-number | numbers-and-noun-forms, plurals-and-cases, numerals-and-case | Number meets learners first with numerals in A1 price chunks; full plural forms in every case at A2
+g-personal-reference | personal-pronouns-and-drop, pronoun-case-forms, clitic-second-position | Pro-drop with the verb ending marking person; full and clitic pronoun forms; clitics in second position
+g-present-nonpast | present-tense-classes | Three present classes by theme vowel; perfective present only in subordinate and future contexts (aspect-in-tenses)
+g-core-irregular-verbs | biti-present, imati-and-nema, modals-and-infinitive, prefixed-motion-verbs | biti (clitic, stressed and negative sets), imati and nema, htjeti and moći, and the ići family
+g-copula-existential | biti-present, imati-and-nema | biti for identity, description and location; ima and nema plus genitive for existence
+g-possession | possessives, imati-and-nema, reflexive-svoj, possessive-adjectives-ov-in, dative-experiencer | imati for have; possessive determiners, svoj, possessive adjectives from names, and the possessive dative
+g-negation-basic | negation-ne | ne before the verb, fused nisam, nemam, neću; negative concord
+g-questions-basic | yes-no-questions, question-words, zar-and-tag-questions | verb plus li, je li and jel, rising intonation; question words with no inversion
+g-modification-basic | adjective-agreement, adjective-declension, common-adjectives | Adjectives before the noun, agreeing in gender, number and case
+g-space-basic | locative-place, motion-to-places, spatial-prepositions, instrumental-with | u and na with the locative for where and the accusative for where to; prepositions with fixed cases
+g-modality-basic | modals-and-infinitive | htjeti, moći, morati, trebati and smjeti plus the infinitive (the Croatian norm)
+g-future-near | future-cu | No separate near future: the ću future with the infinitive covers plans and intentions
+g-past-core | perfekt-frequent, perfekt-full | The perfect (biti clitic plus l-participle) for every past event
+g-past-aspect | verbal-aspect-pairs, aspect-in-tenses, aspect-in-narrative | Aspect is a property of the verb (pairs), not of the tense; chosen in the past and future
+g-future-simple | future-cu, future-ii-in-clauses | The ću future; future II (budem plus l-participle) in if and when clauses
+g-object-reference | accusative-singular, pronoun-case-forms | Object case on nouns; full and clitic object pronouns, clitics second
+g-reflexive-middle | reflexive-se, reflexive-pronoun-sebe | se with reflexive and middle verbs; full sebe, sebi, sobom; reciprocal jedan drugoga
+g-imperative | imperative-basic, imperative-full | Singular and plural imperatives, first person plural, nemoj plus infinitive for prohibitions
+g-comparison | comparative-superlative | Comparatives in -iji, -ji, -ši, irregulars, naj- superlative, equality with kao
+g-adverbs | adverbs-from-adjectives, time-expressions | Adverbs from the neuter adjective in -o or -e and from -ski adjectives; frequency adverbs in time-expressions (concept added in the migration)
+g-time-relations | time-expressions, aspect-in-tenses | prije, nakon, za, od ... do; how long ago against how long for; in progress expressed by the imperfective
+g-deixis | demonstratives | Three-way ovaj, taj, onaj; ovo and to as this is and that is
+g-quantity | quantifiers-and-genitive, numerals-and-case, genitive-case, collective-numerals, ordinals-and-dates | Quantifiers and numerals govern the genitive; the 1 / 2–4 / 5+ rule
+g-relative-basic | relative-koji | koji agreeing with its noun; invariable što after sve, ono, nešto
+g-necessity-obligation | modals-and-infinitive, trebati-and-epistemic-modals | morati, personal and impersonal trebati, treba mi plus noun
+g-word-order-clauses | clitic-second-position, word-order-and-emphasis, subordinators, clitic-cluster-order | Free order of content words for topic and focus (SVO neutral); the clitic cluster fixed in second position in every clause, main or subordinate
+g-case-system | accusative-singular, locative-place, genitive-in-chunks, instrumental-with, vocative-everyday, genitive-case, dative-case, locative-instrumental-full, plurals-and-cases, names-and-their-cases, sound-changes-in-endings, verb-government | Seven cases including the vocative; chunks at A1, the full system at A2, verb government at B1
+g-conditional-hypothesis | conditional-polite, conditional-full | bih, bi, bismo, biste, bi with the l-participle; ako for real conditions, kad bi and da plus present for unreal ones
+g-mood-intro | neka-and-wishes, purpose-da-bi | No subjunctive: irrealis first met in da bi purpose clauses (the conditional) and neka plus present for wishes and indirect commands
+g-anteriority-past | pluperfect-recognition | Pluperfect recognised only; speech uses the perfect with a time word
+g-pronoun-system-extended | pronoun-case-forms, reflexive-svoj, question-words, relative-koji-cases, indefinite-negative-pronouns | Full pronoun paradigms, svoj, interrogative and relative pronouns in all cases, čiji
+g-relative-extended | relative-koji-cases | koji after prepositions and in all cases; čiji
+g-nonfinite-basic | modals-and-infinitive, verbal-nouns, infinitive-vs-da-construction | Infinitive complements after modals and verbs of wanting; da plus present when the subject changes; verbal nouns in -nje and -će
+g-reported-speech-basic | indirect-speech | da for statements, li or je li for questions, no tense shift
+g-negation-extended | indefinite-negative-pronouns, negation-ne | ni- pronouns with obligatory ne; the preposition inside the negative pronoun
+g-passive | se-passive-impersonal, passive-participle, nominal-style-and-passive | se passive and impersonal se in speech; biti plus passive participle; nominal passive style in writing
+g-counterfactual-past | past-conditional | Past conditional (the bio bih plus participle type) and da plus perfect for unreal past conditions
+g-mood-full | n/a | Croatian has no subjunctive mood; irrealis is carried by the conditional, covered in g-conditional-hypothesis, g-mood-intro (purpose-da-bi, neka-and-wishes) and g-counterfactual-past
+g-reported-speech-full | indirect-speech, relaying-detailed-arguments | Reported questions with li and je li, no tense shift; reporting verbs (tvrdi, navodi, ističe) plus da
+g-future-anteriority | future-ii-in-clauses | Future II (budem plus l-participle) for anteriority in future time clauses
+g-causative | n/a | No morphological or periphrastic causative construction in the grammar; causation is expressed with lexical verbs, taught as vocabulary (notes, verb-government and word-building)
+g-information-structure | word-order-and-emphasis, stylistic-word-order, clitic-cluster-order | Topic first and new information last by free word order; clitics stay second
+g-nonfinite-advanced | adverbial-participles, participial-adjectives, passive-participle | Present (-ći) and past (-vši) adverbial participles in writing; participial adjectives
+g-indefinites | indefinite-negative-pronouns | netko, nešto, itko, išta, svatko, sve and their negative partners
+g-literary-forms | aorist-recognition, literary-tenses-recognition, literary-and-archaic-forms | Aorist, imperfect and archaic forms, recognition only
+g-sequence-of-tenses | indirect-speech, complex-sentence-architecture | No backshift: the original tense is kept in reported clauses; long-sentence tense and clause management at C1
+g-formal-syntax | complex-sentence-architecture, nominal-style-and-passive, stylistic-word-order | Formal written syntax: participial and nominal constructions, stylistic word order
+g-aspectual-periphrases | prefixed-verbs-meaning, secondary-imperfectives | Aspect and phase are marked lexically (prefixes, -ava- and -iva- imperfectives), not by periphrases
+g-nominal-style | nominal-style-and-passive, verbal-nouns | Nominal style of administration and news
+p-segmental-inventory | vowels-and-length, syllabic-r, c-and-c-pairs, ije-je-spelling, consonant-clusters | Five vowels long and short, syllabic r, lj and nj, the č/ć and dž/đ pairs (not scored), clusters
+p-sound-spelling | one-letter-one-sound, ije-je-spelling, voicing-assimilation, reading-aloud-standard | Near one letter for one sound; assimilation written; ije and je
+p-alphabet-script | letters-and-diacritics, alphabet-and-spelling-aloud, typing-croatian-letters | Latin alphabet (gajica) with č, ć, dž, đ, š, ž, lj, nj; no script track
+p-prosody-word | stress-placement, vowels-and-length, long-and-short-vowels-listening, pitch-accent-recognition, pitch-accent-and-meaning, proclitic-stress-shift | Free stress and distinctive length taught; pitch accent listening only
+p-intonation | question-intonation, intonation-patterns, expressive-intonation, prosody-for-precision | Rising yes/no questions without li; list, contrast and expressive contours
+p-connected-speech | voicing-assimilation, connected-speech-reductions, high-frequency-spoken-forms, proclitic-stress-shift | Assimilation, clitic attachment, fast-speech reductions and clipped forms
+p-varieties | dialect-pronunciation, regional-accents, dialect-awareness | Kajkavian, Čakavian and regional Štokavian accents, recognition only
+r-address-system | ti-and-vi, titles-and-address, vocative-everyday | ti and Vi with plural agreement; titles in the vocative
+r-spoken-vs-written | spoken-vs-standard, informal-messages, high-frequency-spoken-forms, colloquial-syntax | Standard in writing, regional colloquial forms accepted in speech and chat
+r-register-levels | formal-register, professional-writing-register, media-register, register-switching | Formal, neutral and colloquial levels; switching with the situation
+r-informal-and-youth | everyday-slang-and-loans, colloquial-lexicon, strong-language-awareness | Slang, youth and rude language, recognition only
+v-variety-and-borrowing | croatian-standard-lexicon, regional-lexical-variation, everyday-slang-and-loans, croatian-neologisms, neighbouring-standards | Croatian against neighbouring standards, regional words, German, Italian and English loans, native coinages
+v-confusable-verbs | spatial-prepositions, prefixed-motion-verbs, trebati-and-epistemic-modals, false-friends | Posture and placement verbs (stajati, stati, staviti), the doći and otići family, the uses of trebati, false friends by native language
+v-institutional-lexicon | everyday-admin-vocab, institutional-and-diplomatic-register, professional-writing-register | Administrative words (OIB, forms, insurance) at B1; institutional language at C2
+specific | liking-and-drago-mi-je, conjunctions-i-a-ali, concessive-clauses | Liking with a dative experiencer (sviđa mi se) and the a/ali contrast; concessive clauses and unatoč plus dative: Croatian-specific frames with no universal domain
+specific | capitals-and-punctuation, standard-doublets, orthography-and-norm-points | The Pravopis conventions (lower-case months, comma rules, verified at pravopis.hr §8.7), the standard doublets and the points where reference works differ (neću against ne ću)
+specific | holidays-and-customs-vocab, kinship-terms, diminutives-and-endearments, everyday-particles | Culture-bound vocabulary (name days, the stric and ujak kinship split), diminutive and endearment suffixes, and the discourse particles evo, eto, ajde, daj, ma, baš
+specific | frequent-words-a2, frequent-words-b1, frequent-words-b2, frequent-words-c1, frequent-words-c2 | The untheme'd frequency band of each level (frequency/hr.md, Targets and bands), so every rank up to the level target has a concept
+```
+
+### The interim checklist (G, P, V, R, S), as reviewed
+
+Kept from the reviewed notes (interim format, `docs/curriculum/notes/README.md` §5). Ids are those of
+the map; the new `adverbs-from-adjectives` belongs to G26 (word formation) and G13.
+
+| # | Item | Covered by | Note |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `biti-present`, `imati-and-nema`, `locative-place`, `demonstratives` | *ima* / *nema* for existence; *ovo je* / *to je* frames |
+| G2 | Nominal marking (gender, case, number, definiteness) | `noun-gender-endings`, `no-articles`, `accusative-singular`, `genitive-in-chunks`, `instrumental-with`, `vocative-everyday`, `genitive-case`, `dative-case`, `locative-instrumental-full`, `plurals-and-cases`, `adjective-declension`, `definite-and-indefinite-adjectives`; added: `names-and-their-cases`, `sound-changes-in-endings` | Seven cases incl. vocative; animacy in the masculine accusative; definiteness only through the short/long adjective |
+| G3 | Personal, possessive, demonstrative, reflexive pronouns; pro-drop | `personal-pronouns-and-drop`, `possessives`, `demonstratives`, `reflexive-se`, `reflexive-svoj`, `pronoun-case-forms`; added: `reflexive-pronoun-sebe` | Full vs clitic forms are the Croatian core |
+| G4 | Verb agreement and person marking | `present-tense-classes`, `perfekt-frequent`, `perfekt-full`, `ti-and-vi` | Gender agreement of the l-participle; plural participle with polite *Vi* |
+| G5 | Present / non-past | `present-tense-classes`, `biti-present`, `aspect-in-tenses` | Perfective present only in subordinate and future contexts |
+| G6 | Past / perfective | `perfekt-frequent`, `perfekt-full`, `aorist-recognition`, `pluperfect-recognition`, `literary-tenses-recognition` | Perfect produced; aorist, imperfect, pluperfect recognised |
+| G7 | Future / intention | `future-cu`, `future-ii-in-clauses`, `aspect-in-tenses` | Future II (*budem* + l-participle) in *ako*/*kad* clauses |
+| G8 | Aspect | `verbal-aspect-pairs`, `aspect-in-tenses`, `aspect-in-narrative`, `prefixed-verbs-meaning`; added: `secondary-imperfectives` | Aspect is lexical: pairs, prefixes, -*ava*-/-*iva*- |
+| G9 | Negation, negative pronouns, scope | `negation-ne`, `imati-and-nema`, `indefinite-negative-pronouns` | Double negation; preposition inside *ni-* pronouns |
+| G10 | Yes/no questions, question words, tags | `yes-no-questions`, `question-words`, `question-intonation`; added: `zar-and-tag-questions` | *li*, *je li*/*jel*, *zar*, *zar ne* |
+| G11 | Imperatives, requests, prohibitions, hortatives | `imperative-basic`, `imperative-full`, `polite-requests`; added: `neka-and-wishes` | *nemoj* + infinitive; first-person plural; *neka* + present |
+| G12 | Modality | `modals-and-infinitive`, `conditional-polite`, `hedging-and-nuance`; added: `trebati-and-epistemic-modals` | Infinitive after modals is the Croatian norm |
+| G13 | Comparison, superlative, equality | `comparative-superlative` (re-described today to name equality) | *kao*, *toliko … koliko* |
+| G14 | Numerals, counting, quantifiers | `numbers-time`, `numbers-and-noun-forms`, `numerals-and-case`, `collective-numerals`, `ordinals-and-dates`; added: `quantifiers-and-genitive` | The 1 / 2–4 / 5+ rule drives case |
+| G15 | Spatial relations, motion, direction | `locative-place`, `motion-to-places`, `directions-vocab`, `prefixed-motion-verbs`; added: `spatial-prepositions` | Where vs where-to: locative/instrumental vs accusative; posture and placement verbs and *između* + genitive in `spatial-prepositions` |
+| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `time-expressions`, `ordinals-and-dates` | Frequency adverbs taught inside `time-expressions` (now named in its map row) |
+| G17 | Coordination | `conjunctions-i-a-ali`, `everyday-connectors` | *a* vs *ali* |
+| G18 | Adverbial subordination | `subordinators`, `purpose-da-bi`, `cause-and-consequence`, `concessive-clauses`, `future-ii-in-clauses` | Result *tako da* in `argument-connectors` (now named in its map row) |
+| G19 | Relative clauses | `relative-koji`, `relative-koji-cases` | *što* standard after *sve*/*ono*/*nešto* and clauses, also frequent in speech; comma only for non-restrictive relatives |
+| G20 | Complement clauses, reported speech, indirect questions | `indirect-speech`, `expressing-opinion`, `purpose-da-bi` | No backshift |
+| G21 | Conditionals | `conditional-polite`, `conditional-full`, `past-conditional` | *ako*, *kad bi*, *da* + present |
+| G22 | Voice and valency | `passive-participle`, `se-passive-impersonal`, `nominal-style-and-passive`, `reflexive-se`; added: `reflexive-pronoun-sebe` (reciprocal) | No morphological causative: periphrasis with lexical verbs, taught as vocabulary (N/A as grammar) |
+| G23 | Mood | `conditional-polite`, `conditional-full`; added: `neka-and-wishes` | No subjunctive or evidential: N/A. Optative only in fixed wishes |
+| G24 | Non-finite forms | `modals-and-infinitive`, `adverbial-participles`, `passive-participle`, `verbal-nouns`, `participial-adjectives`, `infinitive-vs-da-construction` | Clipped infinitive of speech noted in `prefixed-motion-verbs` |
+| G25 | Information structure | `clitic-second-position`, `word-order-and-emphasis`, `clitic-cluster-order`, `stylistic-word-order`, `colloquial-syntax` | Clitics fixed while content words move |
+| G26 | Word formation | `prefixed-verbs-meaning`, `verbal-nouns`, `word-building`, `diminutives-and-endearments`, `croatian-neologisms`; added: `possessive-adjectives-ov-in`, `sound-changes-in-endings` | Compounding is minor |
+| G27 | Discourse particles | `everyday-particles`, `spoken-fillers`, `high-frequency-spoken-forms` | *evo*, *eto*, *ajde*, *daj*, *ma*, *baš*, *pa* |
+| G28 | Ellipsis, cohesion, reference | `written-cohesion`, `colloquial-syntax`, `personal-pronouns-and-drop`, `complex-sentence-architecture` | Pro-drop as reference tracking |
+| G29 | Honorific morphology | `ti-and-vi`, `titles-and-address`, `formal-register` | Grammaticalised only as *Vi* + plural agreement and the vocative of titles |
+| G30 | Literary, archaic, formal-written grammar | `literary-tenses-recognition`, `literary-and-archaic-forms`, `participial-adjectives`, `nominal-style-and-passive` | Recognition |
+| P1 | Segments and hard contrasts | `letters-and-diacritics`, `one-letter-one-sound`, `c-and-c-pairs`, `syllabic-r`, `vowels-and-length`, `ije-je-spelling` | |
+| P2 | Stress, length, tone | `stress-placement`, `vowels-and-length`, `long-and-short-vowels-listening`, `pitch-accent-recognition`, `pitch-accent-and-meaning`; added: `proclitic-stress-shift` | Tone never scored |
+| P3 | Connected speech | `voicing-assimilation`, `consonant-clusters`, `connected-speech-reductions`, `high-frequency-spoken-forms`; added: `proclitic-stress-shift` | |
+| P4 | Intonation | `question-intonation`, `intonation-patterns`, `expressive-intonation`, `prosody-for-precision` | |
+| P5 | Script–sound mapping, reading aloud | `one-letter-one-sound`, `alphabet-and-spelling-aloud`, `reading-aloud-standard` | |
+| P6 | Regional accents (recognition) | `dialect-pronunciation`, `regional-accents`, `pitch-accent-recognition` | |
+| V1 | Shared vocabulary ids of `can-do.md` §2 | All 103 shared ids are present [V computed: the map passes `validate.py` coverage and every §2 id was matched] | |
+| V2 | Cumulative lemma target per level | Map §1 and §3: ~1,000 / 2,000 / 3,000 / 5,000 / 8,000+ / 12,000+; added (resolver): `frequent-words-a2`, `frequent-words-b1`, `frequent-words-b2`, `frequent-words-c1`, `frequent-words-c2` carry each level's untheme'd band | Rank bands and the concept carrying each in §4.5; every vocabulary block names its band |
+| V3 | Word formation and collocation | `word-building`, `prefixed-verbs-meaning`, `secondary-imperfectives`, `verb-noun-collocations`, `verb-government` | |
+| V4 | Culture-bound vocabulary | `family-vocab`, `croatian-standard-lexicon`, `food-drink-vocab`, `weather-vocab` (bura, jugo); added: `holidays-and-customs-vocab`, `kinship-terms` | |
+| R1 | Address and politeness | `ti-and-vi`, `titles-and-address`, `vocative-everyday`, `polite-requests`, `formal-register`; `kinship-terms` (address use) | |
+| R2 | Spoken vs written, online | `informal-messages`, `spoken-vs-standard`, `online-tone-and-register`, `media-register` | Diacritic-less texting recognised |
+| R3 | Varieties, code-switching | `spoken-vs-standard`, `regional-lexical-variation`, `dialect-awareness`, `neighbouring-standards`, `everyday-slang-and-loans`, `register-switching` | |
+| R4 | Strong language, taboo | `strong-language-awareness`, `colloquial-lexicon` | Never produced by Okiri |
+| S1 | Orthography | `letters-and-diacritics`, `ije-je-spelling`, `voicing-assimilation`, `standard-doublets`, `orthography-and-norm-points`; added: `capitals-and-punctuation` | Latin script: no script track |
+| S2 | Typing and input | added: `typing-croatian-letters`; `informal-messages` (diacritic-less reading) | |
+| S3 | Reading aids and their fading | `stress-placement` (neutral stress mark and length macron on new words at A1–A2, faded at B1; named in its map row); the four dictionary accent marks only from `pitch-accent-recognition` | No standard reading aid exists in Croatian text; N/A as a separate concept *(judgement)* |
+
+**Language-specific concepts Croatian needs beyond the checklist** (already in the map or added):
+- clitic placement: `clitic-second-position`, `clitic-cluster-order`;
+- the vocative in daily use: `vocative-everyday`, `titles-and-address`;
+- case after numerals: `numbers-and-noun-forms`, `numerals-and-case`, `collective-numerals`;
+- morphophonology in endings: `sound-changes-in-endings` (added), `voicing-assimilation`,
+  `consonant-clusters`;
+- the jat reflex: `ije-je-spelling`, `dialect-pronunciation` (ikavian, ekavian recognition);
+- possessive adjectives from names: `possessive-adjectives-ov-in` (added);
+- aspect morphology: `prefixed-verbs-meaning`, `secondary-imperfectives` (added);
+- the neighbour question: `croatian-standard-lexicon`, `infinitive-vs-da-construction`,
+  `standard-doublets`, `neighbouring-standards`, `cross-cultural-mediation`;
+- the three dialect groups: `dialect-awareness`, `dialect-pronunciation`, `regional-accents`;
+- the norm's open points: `orthography-and-norm-points`, `croatian-neologisms`.
+
+Not needed for Croatian (stated, no concept): classifiers, noun classes, lexical tone, serial
+verbs, evidentials, focus particles as grammar, reduplication (only expressive, recognition inside
+`colloquial-syntax`), ideophones (interjections live in `everyday-particles`) [I].
 
 ## Implementation list
 
@@ -798,7 +987,7 @@ greetings-politeness | Greetings and leave-takings | register | A1 | - | cando.a
 ti-and-vi | ti and Vi | register | A1 | personal-pronouns-and-drop, greetings-politeness | cando.a1.interaction, cando.a1.writing | ti for friends, family, children and peers; Vi with second person plural verbs for strangers, older people and service, written with a capital V when addressing one person in writing
 ```
 
-### A2 (51 concepts)
+### A2 (52 concepts)
 
 ```concepts
 perfekt-full | The past tense | grammar | A2 | perfekt-frequent | cando.a2.grammar, cando.a2.speaking | l-participles of all verb types, agreement with the subject, and clitic order in questions and negatives (nisam bio, jesi li bila)
@@ -812,6 +1001,7 @@ pronoun-case-forms | Pronouns in every case | grammar | A2 | dative-case, geniti
 plurals-and-cases | Plurals | grammar | A2 | accusative-singular, sound-changes-in-endings | cando.a2.grammar | Nominative and accusative plural, the -ovi and -evi plural of short masculine nouns, and irregular plurals (ljudi, djeca, braća)
 adjective-declension | Adjectives in every case | grammar | A2 | adjective-agreement, genitive-case, dative-case | cando.a2.grammar, cando.a2.writing | Adjective endings in all cases and the shorter and longer variants of the same ending (dobrog and dobroga)
 comparative-superlative | Comparing | grammar | A2 | adjective-agreement | cando.a2.grammar, cando.a2.speaking | Comparatives in -iji, -ji and -ši with the sound changes they bring, the irregulars (bolji, gori, veći, manji), naj- for the superlative, od or nego for than, and equality with kao, isto kao, jednako and toliko ... koliko
+adverbs-from-adjectives | Adverbs from adjectives | grammar | A2 | adjective-agreement, comparative-superlative | cando.a2.grammar, cando.a2.writing | Adverbs of manner and degree from adjectives: the neuter singular form in -o or -e (the dobar and dobro type), adverbs in -ski and -čki from adjectives in -ski and -čki (the hrvatski type), comparative adverbs from the comparative (bolje, više), and the same -o or -e form as the predicate of impersonal sentences (the hladno je type)
 numerals-and-case | Numbers and case | grammar | A2 | numbers-and-noun-forms, genitive-case | cando.a2.grammar, cando.a2.listening | The full rule behind the price chunks: jedan agrees, two to four take a special form with agreeing adjectives, five and above take the genitive plural, and the verb agreement that follows
 future-ii-in-clauses | ako budem and kad budem | grammar | A2 | future-cu, perfekt-full | cando.a2.grammar, cando.a2.speaking | The future in if and when clauses about the future (if I have time, when I arrive), with budem plus the l-participle, or a perfective present
 conditional-polite | Polite wishes with bih | grammar | A2 | perfekt-full, clitic-second-position | cando.a2.interaction, cando.a2.grammar | I would like, could you, would you: bih, bi, bismo, biste, bi with the l-participle, the clitic placed second
@@ -839,7 +1029,7 @@ feelings-vocab | Feelings | vocabulary | A2 | dative-experiencer | cando.a2.voca
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | weather-vocab | cando.a2.vocabulary | Sea, islands, mountains, lakes, national parks and animals
 croatian-standard-lexicon | Croatian everyday words and their neighbours | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary, cando.a2.reading | Frequent words where Croatian differs from Serbian, Bosnian and Montenegrin usage (bread, thousand, train, coffee, week, university), produced in their Croatian form and recognised in the others
 holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons, food-drink-vocab | cando.a2.vocabulary, cando.a2.reading | Christmas and Easter customs, name days (imendan), Advent, Sveti Nikola, carnival, and the feast days of towns and islands, with the greeting used at each
-frequent-words-a2 | Frequent words: A2 band | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary, cando.a2.listening | The frequent words of ranks 1,001-2,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner
+frequent-words-a2 | Frequent words: A2 band | vocabulary | A2 | everyday-vocab | cando.a2.vocabulary, cando.a2.listening | The frequent words of ranks 1,001-2,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner
 voicing-assimilation | Voicing assimilation, written | pronunciation | A2 | one-letter-one-sound | cando.a2.phonology, cando.a2.reading | Consonants agree in voicing and the spelling shows it (sladak and slatka), with the exceptions the spelling keeps
 consonant-clusters | Consonant clusters | pronunciation | A2 | syllabic-r | cando.a2.phonology | Clusters at the start of words and the inserted a that breaks some of them in certain forms
 long-and-short-vowels-listening | Hearing vowel length | pronunciation | A2 | vowels-and-length | cando.a2.listening, cando.a2.phonology | Telling long from short vowels in endings, where length can be the only clue to the case
@@ -883,7 +1073,7 @@ everyday-admin-vocab | Everyday admin | vocabulary | B1 | numbers-time | cando.b
 false-friends | False friends | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary | Words that look like the learner's own but mean something else, keyed by native language (§5)
 everyday-slang-and-loans | Loanwords and everyday slang | vocabulary | B1 | everyday-vocab | cando.b1.vocabulary, cando.b1.listening | German loans of the continent and Italian loans of the coast in everyday speech, English loans, and the mild slang of young speakers; recognition only
 kinship-terms | Kinship terms | vocabulary | B1 | family-vocab, possessive-adjectives-ov-in | cando.b1.vocabulary, cando.b1.speaking | The finer kinship terms: father's brother against mother's brother (stric and ujak) and their wives (strina, ujna), in-laws (svekar, svekrva, punac, punica, zet, snaha, and the standard affinal set šurjak, djever, zaova, svastika, svak, jetrva), šogor and šogorica as colloquial, widespread terms for recognition, kum and kuma as godparent and wedding witness, and their use in address
-frequent-words-b1 | Frequent words: B1 band | vocabulary | B1 | frequent-words-a2 | cando.b1.vocabulary, cando.b1.listening | The frequent words of ranks 2,001-3,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner
+frequent-words-b1 | Frequent words: B1 band | vocabulary | B1 | frequent-words-a2 | cando.b1.vocabulary, cando.b1.listening | The frequent words of ranks 2,001-3,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner
 pitch-accent-recognition | Pitch accents (listening) | pronunciation | B1 | stress-placement, long-and-short-vowels-listening | cando.b1.listening, cando.b1.phonology | The four accents of the standard (short and long, falling and rising) heard in broadcasting, and the many speakers, including in Zagreb, who use stress without tone; the four dictionary accent marks are introduced here; never scored; recognition only
 intonation-patterns | Intonation patterns | pronunciation | B1 | question-intonation | cando.b1.phonology | Statements, questions with and without li, lists and contrast
 connected-speech-reductions | Connected speech | pronunciation | B1 | high-frequency-spoken-forms | cando.b1.listening | Dropped vowels, merged clitics and the fast forms of conversation (jel, nemre in Zagreb speech)
@@ -922,7 +1112,7 @@ science-environment-vocab | Science and environment | vocabulary | B2 | nature-a
 arts-culture-vocab | Arts and culture | vocabulary | B2 | leisure-sports-vocab | cando.b2.vocabulary | Film, literature, music and theatre, and talking about a work
 word-building | Word building | vocabulary | B2 | prefixed-verbs-meaning | cando.b2.vocabulary | Suffixes and prefixes for nouns, adjectives and verbs, and word families
 regional-lexical-variation | Regional words | vocabulary | B2 | everyday-slang-and-loans | cando.b2.vocabulary, cando.b2.listening | Everyday words that differ between Zagreb and the north, Dalmatia, Istria and Slavonia; recognition only
-frequent-words-b2 | Frequent words: B2 band | vocabulary | B2 | frequent-words-b1 | cando.b2.vocabulary, cando.b2.reading | The frequent words of ranks 3,001-5,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner
+frequent-words-b2 | Frequent words: B2 band | vocabulary | B2 | frequent-words-b1 | cando.b2.vocabulary, cando.b2.reading | The frequent words of ranks 3,001-5,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner
 pitch-accent-and-meaning | Accent and meaning | pronunciation | B2 | pitch-accent-recognition | cando.b2.phonology, cando.b2.listening | The few word pairs told apart only by accent or length (for neuters the genitive singular against the genitive plural, the sela type; for feminines in -a the nominative singular against the genitive plural, the žena type), heard in context; never scored; recognition only
 reading-aloud-standard | Reading aloud in the standard | pronunciation | B2 | stress-placement, ije-je-spelling | cando.b2.phonology, cando.b2.speaking | The careful pronunciation of news reading and formal speech: ije (one syllable as the orthoepic norm, feedback only), h, standard stress
 argument-connectors | Argument connectors | phrasing | B2 | cause-and-consequence | cando.b2.writing, cando.b2.speaking | Connectors for adding, contrasting, concluding and giving examples, and result with tako da
@@ -951,7 +1141,7 @@ proverbs-and-references | Proverbs and references | vocabulary | C1 | idioms | c
 synonym-precision | Choosing between near-synonyms | vocabulary | C1 | word-building | cando.c1.vocabulary | Choosing between near-synonyms by meaning, register and collocation
 colloquial-lexicon | Colloquial vocabulary | vocabulary | C1 | everyday-slang-and-loans | cando.c1.vocabulary, cando.c1.listening | Colloquial words of Zagreb, Split and youth speech, with the ones that are rude; recognition only
 croatian-neologisms | Croatian coinages and loans | vocabulary | C1 | word-building | cando.c1.vocabulary, cando.c1.reading | Native coinages proposed by language advisers next to the international words most people use, and how to read the choice
-frequent-words-c1 | Frequent words: C1 band | vocabulary | C1 | frequent-words-b2 | cando.c1.vocabulary, cando.c1.reading | The frequent words of ranks 5,001-8,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner; words frequent only in writing are flagged as reading targets
+frequent-words-c1 | Frequent words: C1 band | vocabulary | C1 | frequent-words-b2 | cando.c1.vocabulary, cando.c1.reading | The frequent words of ranks 5,001-8,000 that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner; words frequent only in writing are flagged as reading targets
 expressive-intonation | Expressive intonation | pronunciation | C1 | intonation-patterns | cando.c1.phonology | Intonation for surprise, irony, insistence and politeness
 dialect-pronunciation | Hearing the dialects | pronunciation | C1 | pitch-accent-recognition | cando.c1.listening, cando.c1.phonology | Recognising Kajkavian, Čakavian and Dalmatian Štokavian speech, ikavian forms (mliko, dite) and the accents of Slavonia and Istria; recognition only
 debate-and-persuasion | Debate and persuasion | phrasing | C1 | structuring-an-argument, polite-disagreement | cando.c1.speaking, cando.c1.interaction | Persuading, rebutting and holding the floor
@@ -979,7 +1169,7 @@ stylistic-word-order | Stylistic word order | grammar | C2 | word-order-and-emph
 orthography-and-norm-points | Norm and spelling disputes | grammar | C2 | standard-doublets | cando.c2.grammar, cando.c2.writing | Where the reference works differ (writing ne ću or neću, pogreška or pogrješka, which turns on the re-after-consonant-plus-r rule of sound-changes-in-endings, some capitals) and how to choose for a reader
 connotation-and-nuance | Connotation | vocabulary | C2 | synonym-precision | cando.c2.vocabulary | Connotation and nuance in word choice
 rare-and-literary-lexicon | Rare and literary words | vocabulary | C2 | academic-lexicon | cando.c2.vocabulary, cando.c2.reading | Rare, literary and archaic words, including Kajkavian and Čakavian words of literature
-frequent-words-c2 | Frequent words: C2 band | vocabulary | C2 | frequent-words-c1 | cando.c2.vocabulary, cando.c2.reading | The frequent words of ranks 8,001-12,000 and beyond that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (notes §4), each noun with its gender and each verb with its aspect partner; words frequent only in writing are flagged as reading targets
+frequent-words-c2 | Frequent words: C2 band | vocabulary | C2 | frequent-words-c1 | cando.c2.vocabulary, cando.c2.reading | The frequent words of ranks 8,001-12,000 and beyond that no themed set of this level covers, ranked from the filtered subtitle list and checked against spoken data (`frequency/hr.md`), each noun with its gender and each verb with its aspect partner; words frequent only in writing are flagged as reading targets
 prosody-for-precision | Prosody for precision | pronunciation | C2 | expressive-intonation | cando.c2.phonology | Using prosody so that finer points of meaning are clear
 regional-accents | Regional accents | pronunciation | C2 | dialect-pronunciation | cando.c2.listening, cando.c2.phonology | Following any regional accent at speed, including island and Zagorje speech; recognition only
 allusion-and-wordplay | Allusion and wordplay | phrasing | C2 | wordplay-and-humour | cando.c2.listening, cando.c2.reading | Allusion to literature, songs and film in speech and writing

@@ -44,6 +44,16 @@ labels in `aby-clauses`, `relative-ktery-and-co`, `aspect-in-narrative-and-comma
 (201 for level-up). The grading notes gain the recognition-only list, the A1 typed formats and
 the *i*/*y* rule; promises of native or teacher review were removed.
 
+**Migration to the shared standard (9 Dec 2026, session 8, after the reviews).** The language now
+follows `docs/languages/STANDARD.md`: five files (this map; `notes/cs.md`, `phonology/cs.md`,
+`frequency/cs.md`, `reviews/cs.md`). This map gains the `## Completeness checklist` section with its
+```` ```coverage ```` block, built from the old completeness table of the notes and checked against
+STANDARD §3.3. One concept added, none renamed, deleted or re-levelled: A2 `vedet-znat-umet`, because
+the universal domain `v-confusable-verbs` names the know/know contrast and Czech had no concept for
+*vědět*, *znát* and *umět*. The reviewers did not see it; it is logged under "Post-review changes
+(migration)" in `docs/curriculum/reviews/cs.md`. Totals now 225 concepts (202 for level-up); per
+level 60/46/46/32/24/17. The former open items of the review are judgement calls 11–21 below.
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at
 full launch level, with no beta label (`redesign-pass3-notes.md`, "The full launch list").
 Nothing in this map is labelled beta. Routing, sources and the build checklist are in
@@ -151,12 +161,12 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 26 | 24 | 22 | 11 | 3 | 3 | 89 |
-| Vocabulary | 15 | 9 | 6 | 6 | 4 | 2 | 42 |
+| Vocabulary | 15 | 10 | 6 | 6 | 4 | 2 | 43 |
 | Pronunciation | 11 | 3 | 3 | 2 | 2 | 2 | 23 |
 | Phrasing | 5 | 6 | 12 | 10 | 9 | 7 | 49 |
 | Register | 3 | 3 | 3 | 3 | 6 | 3 | 21 |
-| **All concepts** | 60 | 45 | 46 | 32 | 24 | 17 | 224 |
-| **Counted for level-up** (excluding pronunciation, D8) | 49 | 42 | 43 | 30 | 22 | 15 | 201 |
+| **All concepts** | 60 | 46 | 46 | 32 | 24 | 17 | 225 |
+| **Counted for level-up** (excluding pronunciation, D8) | 49 | 43 | 43 | 30 | 22 | 15 | 202 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -164,7 +174,7 @@ excluded from level-up (owner decision D8 in `curriculum-map.md`).
 | **Receptive vocabulary target, cumulative lemmas (planning numbers, as French D5)** | ~1,000 | ~2,000 | ~3,000 | ~5,000 | ~8,000+ | ~12,000+ |
 | **Feed media the learner can follow** | Learner-directed Czech, very slow, strong visuals, both subtitles | Slow, clear learner series, street interviews and children's content with Czech subtitles | Vlogs, explainers and regional news at moderate speed | Normal-speed news, talk shows, podcasts, most series and films | Fast Common Czech, comedy, slang, Moravian and Silesian speech | Anything, including literary readings and dense debate |
 
-**Total:** 224 concepts (grammar 89, vocabulary 42, pronunciation 23, phrasing 49, register 21); 201 count for level-up (revision of 9 December 2026: ten added). Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
+**Total:** 225 concepts (grammar 89, vocabulary 43, pronunciation 23, phrasing 49, register 21); 202 count for level-up (revision of 9 December 2026: ten added; migration of the same day: `vedet-znat-umet` added). Of the ids, 103 are the shared ids of `can-do.md` §2 (all of them) and
 the rest are Czech-specific. Nothing is authored yet.
 
 **Why the shape differs.** Czech front-loads case morphology as German and Finnish do, but
@@ -284,9 +294,9 @@ Can-dos: `cando.a1.*` (`can-do.md` §1, A1).
 
 Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 
-**Concepts (45)**
+**Concepts (46)**
 - Grammar (24): `verbal-aspect-pairs`, `future-tense`, `genitive-case`, `dative-case`, `locative-case-full`, `instrumental-case-full`, `pronoun-case-forms`, `plural-cases-basic`, `adjective-declension-singular`, `common-czech-endings`, `motion-verbs-determinate`, `comparative-superlative`, `dative-experiencer`, `subordinators-basic`, `conditional-polite`, `numerals-and-case`, `time-expressions`, `possessive-adjectives`, `relative-ktery-and-co`, `diminutives`, `imperative-full-and-at`, `adverbs-from-adjectives`, `consonant-and-vowel-alternations`, `numerals-ordinal-and-dates`.
-- Vocabulary (9): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-customs-vocab`.
+- Vocabulary (10): `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab`, `holidays-and-customs-vocab`, `vedet-znat-umet`.
 - Pronunciation (3): `vowel-length-contrasts`, `consonant-clusters`, `glottal-stop-and-linking`.
 - Phrasing (6): `everyday-connectors`, `invitations-and-arrangements`, `online-transactions`, `relaying-the-main-point`, `group-task-language`, `telling-what-you-did`.
 - Register (3): `polite-requests`, `informal-messages`, `titles-and-address`.
@@ -326,6 +336,7 @@ Can-dos: `cando.a2.*` (`can-do.md` §1, A2).
 | `feelings-vocab` | vocabulary | Feelings and moods, many with a dative person | `dative-experiencer` | CEFR |
 | `nature-and-animals-vocab` | vocabulary | Forests, mountains, rivers, plants and animals | `locative-case-full` | CEFR |
 | `holidays-and-customs-vocab` | vocabulary | Christmas Eve and Christmas, Easter, name days (svátek, jmeniny), state holidays and the customs and foods that go with them | `days-months-seasons`, `food-drink-vocab` | CEFR; [I]; added 9 Dec 2026 (V4) |
+| `vedet-znat-umet` | vocabulary | Vědět for knowing a fact (with že or a question word), znát for knowing a person, place or thing (with the accusative), umět for knowing how to do something or a language, against moct for being able or allowed | `modal-verbs`, `accusative-singular` | RP A2 [I]; NA [I]; added at the migration, 9 Dec 2026 (domain `v-confusable-verbs`) *(judgement)* |
 | `vowel-length-contrasts` | pronunciation | Minimal pairs for length in frequent words and endings, held without lengthening stressed short vowels | `vowel-length` | PAL [I] |
 | `consonant-clusters` | pronunciation | Long clusters at the start of words (čtvrt, zmrzlina, pstruh) without inserted vowels | `syllabic-r-and-l`, `voicing-assimilation` | PAL [I] |
 | `glottal-stop-and-linking` | pronunciation | The glottal stop before vowel-initial words in Bohemian speech and the smoother linking of Moravian speech, both accepted | `first-syllable-stress` | PAL [I] |
@@ -350,6 +361,11 @@ Added on 9 December 2026 *(judgement)*: `imperative-full-and-at`, because A2 ins
 suggestions need imperatives beyond the A1 chunks; `adverbs-from-adjectives`, which A2
 descriptions and comparisons need; `consonant-and-vowel-alternations`, because the full
 singular cases cannot be produced without the stem changes; and `holidays-and-customs-vocab`.
+Added at the migration to the shared standard (9 December 2026) *(judgement)*: `vedet-znat-umet`,
+because the universal domain `v-confusable-verbs` names the know/know contrast and Czech had no
+concept for *vědět*, *znát* and *umět* (against *moct*); A2, because A1 meets them only as
+chunks and A2 can-dos (saying what one can do, asking whether someone knows a place or person)
+need the choice.
 Re-levelled on 9 December 2026 *(judgement, review A17)*: `numerals-ordinal-and-dates` from B1,
 because dates (ordinal plus genitive month) are needed for forms, appointments and birthdays at
 A1–A2; the A1 chunk for a birthday and today sits in `days-months-seasons`.
@@ -855,7 +871,7 @@ tykani-vs-vykani | ty and vy | register | A1 | personal-pronouns-and-drop | cand
 spisovna-and-obecna-cestina | Standard and Common Czech | register | A1 | personal-pronouns-and-drop | cando.a1.listening, cando.a1.reading | Written standard Czech (spisovná čeština) and the Common Czech (obecná čeština) heard in most everyday speech in Bohemia: what differs and when each is expected; the frequent particles no, tak, hele and teda recognised in A1–A2 clips
 ```
 
-### A2 (45 concepts)
+### A2 (46 concepts)
 
 ```concepts
 verbal-aspect-pairs | Aspect pairs | grammar | A2 | past-tense-l-participle | cando.a2.grammar | Imperfective for process and repetition, perfective for one completed action; pairs made with a prefix, a suffix change or another stem (brát and vzít)
@@ -891,6 +907,7 @@ describing-people | Describing people | vocabulary | A2 | adjective-declension-s
 feelings-vocab | Feelings | vocabulary | A2 | dative-experiencer | cando.a2.vocabulary | Feelings and moods, many with a dative person
 nature-and-animals-vocab | Nature and animals | vocabulary | A2 | locative-case-full | cando.a2.vocabulary | Forests, mountains, rivers, plants and animals
 holidays-and-customs-vocab | Holidays and customs | vocabulary | A2 | days-months-seasons, food-drink-vocab | cando.a2.vocabulary, cando.a2.reading | Christmas Eve and Christmas, Easter, name days (svátek, jmeniny), state holidays and the customs and foods that go with them
+vedet-znat-umet | Three verbs for know | vocabulary | A2 | modal-verbs, accusative-singular | cando.a2.vocabulary | Vědět for knowing a fact (with že or a question word), znát for knowing a person, place or thing (with the accusative), umět for knowing how to do something or a language, against moct for being able or allowed
 vowel-length-contrasts | Length that changes meaning | pronunciation | A2 | vowel-length | cando.a2.phonology | Minimal pairs for length in frequent words and endings, held without lengthening stressed short vowels
 consonant-clusters | Consonant clusters | pronunciation | A2 | syllabic-r-and-l, voicing-assimilation | cando.a2.phonology | Long clusters at the start of words (čtvrt, zmrzlina, pstruh) without inserted vowels
 glottal-stop-and-linking | Glottal stop and linking | pronunciation | A2 | first-syllable-stress | cando.a2.phonology, cando.a2.listening | The glottal stop before vowel-initial words in Bohemian speech and the smoother linking of Moravian speech, both accepted

@@ -62,7 +62,7 @@ Nothing in this map is labelled beta. Routing, sources and the build checklist a
 - *(judgement)* marks a placement or design decision that is mine.
 - **Every Polish example form in this file is [I].** No native speaker checks them; the two AI
   reviewers check them against the reference descriptions, PWN and RJP, and what they cannot
-  settle is logged as open in `docs/curriculum/reviews/pl.md`. Forms are kept minimal: single
+  settle is logged with status owner in `docs/curriculum/reviews/pl.md`. Forms are kept minimal: single
   words, endings and noun or preposition chunks, used as labels, never clauses, in line with
   `can-do.md` §3. Where a form is less certain it is named in "Judgement calls to verify".
 
@@ -603,6 +603,9 @@ data, two-clause BSD) [V].
 
 ## Pronunciation inventory notes (for the pronunciation card)
 
+A short summary; the full notes, with the IPA inventory checked against Jassem (2003), *JIPA*
+33(1) [V, read 9 Dec 2026], are `docs/curriculum/phonology/pl.md`.
+
 **Vowels.**
 - Six oral vowels, including *y* as a vowel of its own (`y-vs-i-vowel`); no length contrast.
 - **Nasal vowels** *ą* and *ę* (`nasal-vowels`, `nasal-vowel-variants`): nasal before
@@ -742,7 +745,7 @@ Notes on concepts, not new concepts. All are [I].
 In rough order of impact:
 1. **Every example form is [I].** No native speaker is available or promised. The two AI
    reviewers check the forms named in descriptions against PWN, RJP and the reference
-   descriptions before content is authored, and unsettled forms are logged as open in
+   descriptions before content is authored, and unsettled forms are logged with status owner in
    `docs/curriculum/reviews/pl.md`, in particular: the vocative examples (*pani Aniu* beside *pani Anno*), the
    chat abbreviations (*nwm*, *pzdr*), the slang list in `everyday-slang-and-loans` and
    `colloquial-lexicon` (some words date fast), the clock chunks, and the feminine titles named in

@@ -1,16 +1,37 @@
-# Cape Verdean Creole (kea, Kriolu): review and resolution
+```gate
+language: kea
+reviewer_a: workflow reviewA:kea 2026-12-09 (AI, linguistic accuracy)
+reviewer_b: workflow reviewB:kea 2026-12-09 (AI, pedagogy and completeness)
+resolver: workflow resolver:kea 2026-12-09 (AI); migration to STANDARD.md 2026-12-09
+independent: yes
+findings_a: 10
+findings_b: 11
+applied: 21
+rejected: 0
+owner: 10
+open: 0
+```
 
-**Status:** resolved, session 8 (languages B), 9 December 2026. Standard:
-`docs/curriculum/notes/README.md` §4 (interim format; `docs/languages/STANDARD.md` now supersedes it
-and the migration is separate work).
+# Cape Verdean Creole (kea, Kriolu): reviews and disagreement log
 
-**Who checked this work.** Both reviewers were **AI** (Claude), each working independently and
-without seeing the other's findings. The resolver is also AI. **No native speaker and no Cape
-Verdean linguist checked the map, the notes or this review, and none is promised.** What written
-sources could not settle is logged below as open, not hidden.
+**Status:** resolved, session 8 (languages B), 9 December 2026; migrated the same day from the
+interim format (`docs/curriculum/notes/README.md` §4) to `docs/languages/STANDARD.md` §2.6. Every
+original finding is kept, with its severity and wording; the tables now carry the file, concept and
+outcome columns the standard asks for, and the interim open items are owner rows.
 
-**Files reviewed:** `docs/curriculum/kea.md` (the map, 190 concepts after the author's 11
-additions) and `docs/curriculum/notes/kea.md` (190 notes blocks).
+**Who checked this work.** Both reviewers were **AI** (Claude), each working independently, in
+separate runs, without seeing the other's findings; reviewer A had the linguistic-accuracy lens,
+reviewer B the pedagogy-and-completeness lens. The resolver is also AI. **No native speaker and no
+Cape Verdean linguist checked the map, the notes or this review, and none is promised.**
+
+**Files reviewed:** `docs/curriculum/kea.md` (the map, 190 concepts) and the interim
+`docs/curriculum/notes/kea.md` (190 blocks plus §1 completeness, §3 pronunciation, §4 frequency).
+At the migration those notes were split into `notes/kea.md`, `phonology/kea.md` and
+`frequency/kea.md`; what changed that the reviewers did not see is listed under "Post-review
+changes (migration)".
+
+**Blockers.** Neither reviewer raised a blocker; the interim verdict was PASS WITH OPEN ITEMS, so
+no concept is marked pending.
 
 **What the resolver checked itself today** (rather than taking a reviewer's word):
 - APiCS CLDF `values.csv` and `examples.csv`
@@ -31,49 +52,47 @@ additions) and `docs/curriculum/notes/kea.md` (190 notes blocks).
 
 ---
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reviewer A re-read the APiCS AP30 feature values and examples through the CLDF export. Overall
 judgement: the map is broadly accurate. No invented Kriolu sentences were found; the clause-level
 strings trace to APiCS examples. The problems were omissions and one mis-framed vowel contrast.
 Recommended verdict: PASS WITH OPEN ITEMS once A1–A5 are applied.
 
-| # | Severity | Finding |
-|---|---|---|
-| A1 | major | `questions-kea` has no 'what' (or 'which'): *kusê* 'what' [V AP30 ex 30-29] is missing although São Vicente *uk* is given; *mó(di)* variant missing [V AP30 F19]; *kal* [I]. |
-| A2 | major | Polite 2SG *nhu/nha* and 2PL *nhos* have no object clitic and no possessive determiner: objects are tonic *-nho, -nha, -nhos* [V AP30 F17, F59], possessor is postposed *di nho / di nha* [V AP30 F37]. Not stated in `object-clitics-kea`, `possessive-adjectives-kea` or `polite-address-nhu-nha`; content would produce *nhu* + noun for 'your'. |
-| A3 | major | Object clitics cannot follow a verb with *-ba, -du, -da*; the tonic pronoun is used [V AP30 F17]. Not stated; past narratives will produce errors the grader cannot see. |
-| A4 | major | Plural marking is only partly described: the one marker goes on the first word that can take it (determiner, possessive, pre-noun adjective) [V AP30 F22]; plural possessive *nhas* [V AP30 ex 30-213] missing from `possessive-adjectives-kea`. |
-| A5 | major | Vowel inventory mis-framed: closed *a* vs open *á* is a lexical contrast (*sabe/sábi*) [V AP30 F110], not unstressed reduction; plain display hides it; the glyph does not reliably mark quality (vocative *ó* is closed [V AP30 F107]). |
-| A6 | minor | `modal-al` and `future-time-reference-kea` omit the conjectural 'surely will' reading of *ál* [I] and the fixed marker order *ál* + *sa* + *ta* [V AP30 F43, ex 30-100]. |
-| A7 | minor | *Através* listed as an argument connector; it is a preposition 'through, by means of' [I]. |
-| A8 | minor | Stress rule "usually penultimate" is incomplete (consonant- and nasal-final words are final-stressed) [I]; the fr row would mislead. |
-| A9 | minor | `complement-ma` and `relative-clauses-ki` at B1 although *ma* and *ki* are top-15 forms and A2 needs "I think that…"; discourse particles start only at C1. Placement reference not stated. |
-| A10 | minor | Quoting policy differs between map (quotes APiCS sentences) and notes ("never quoted"); the `negation-ka` implementation description carries two clause fragments with no citation (traced today to ex 30-42 and 30-108, so not invented). |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `questions-kea` | major | `questions-kea` has no 'what' (or 'which'): *kusê* 'what' [V AP30 ex 30-29] is missing although São Vicente *uk* is given; *mó(di)* variant missing [V AP30 F19]; *kal* [I]. | applied |
+| A2 | map, notes | `object-clitics-kea`, `possessive-adjectives-kea`, `polite-address-nhu-nha` | major | Polite 2SG *nhu/nha* and 2PL *nhos* have no object clitic and no possessive determiner: objects are tonic *-nho, -nha, -nhos* [V AP30 F17, F59], possessor is postposed *di nho / di nha* [V AP30 F37]. Not stated in `object-clitics-kea`, `possessive-adjectives-kea` or `polite-address-nhu-nha`; content would produce *nhu* + noun for 'your'. | applied |
+| A3 | map, notes | `object-clitics-kea` | major | Object clitics cannot follow a verb with *-ba, -du, -da*; the tonic pronoun is used [V AP30 F17]. Not stated; past narratives will produce errors the grader cannot see. | applied |
+| A4 | map, notes | `plural-marking-kea`, `possessive-adjectives-kea` | major | Plural marking is only partly described: the one marker goes on the first word that can take it (determiner, possessive, pre-noun adjective) [V AP30 F22]; plural possessive *nhas* [V AP30 ex 30-213] missing from `possessive-adjectives-kea`. | applied |
+| A5 | map, notes (now phonology) | `vowels-kea`, `stress-kea`; pronunciation inventory | major | Vowel inventory mis-framed: closed *a* vs open *á* is a lexical contrast (*sabe/sábi*) [V AP30 F110], not unstressed reduction; plain display hides it; the glyph does not reliably mark quality (vocative *ó* is closed [V AP30 F107]). | applied in part; the general stressed-syllable claim and the display question went to owner (see log O2, O3) |
+| A6 | map, notes | `modal-al`, `future-time-reference-kea`, `tam-combinations-kea` | minor | `modal-al` and `future-time-reference-kea` omit the conjectural 'surely will' reading of *ál* [I] and the fixed marker order *ál* + *sa* + *ta* [V AP30 F43, ex 30-100]. | applied |
+| A7 | map, notes | `argument-connectors` | minor | *Através* listed as an argument connector; it is a preposition 'through, by means of' [I]. | applied |
+| A8 | map, notes (now phonology) | `stress-kea`; prosody | minor | Stress rule "usually penultimate" is incomplete (consonant- and nasal-final words are final-stressed) [I]; the fr row would mislead. | applied (the rule stays [I]; see log O2) |
+| A9 | map | `complement-ma`, `relative-clauses-ki`; A2 placement | minor | `complement-ma` and `relative-clauses-ki` at B1 although *ma* and *ki* are top-15 forms and A2 needs "I think that…"; discourse particles start only at C1. Placement reference not stated. | applied |
+| A10 | map, notes | quoting policy; `negation-ka` | minor | Quoting policy differs between map (quotes APiCS sentences) and notes ("never quoted"); the `negation-ka` implementation description carries two clause fragments with no citation (traced today to ex 30-42 and 30-108, so not invented). | applied |
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
 Reviewer B re-ran `validate.py`, parsed the notes, recounted FLEURS (42,034 vs 42,042 tokens,
 same curve), and re-read the licence pages at the source. Overall judgement: structurally sound
 and mostly honest evidence; six majors, no blocker. Recommended verdict: PASS WITH OPEN ITEMS.
 
-| # | Severity | Finding |
-|---|---|---|
-| B1 | major | The FLEURS Kriolu text is FLORES text, licensed CC BY-SA 4.0 upstream; the notes' "neither carries share-alike" ignores it. If FLEURS counts go into a bundled table, the share-alike question of `vocabulary-frequency-plan.md` §1.2 applies. |
-| B2 | major | ODC-By reading incomplete: §4.2(a) requires a publicly conveyed Derivative Database to be conveyed only under ODC-By (with URI, §4.2(b); no extra restrictions, §4.4). "No share-alike term" is not the whole story for a bundled rank table. |
-| B3 | major | The 11 added concepts are not wired as prerequisites of the concepts that use them (invitations, group task, checking understanding, hopes, written cohesion, hedging), plus older gaps (introducing-yourself, everyday-transactions, duration). Some rows precede their prerequisites in the list. |
-| B4 | major | Several level-counted concepts are blocked "until reviewers confirm" with no source or date; since `certifiedLevel` counts authored concepts only, they silently drop out of certification (greetings and yes/no answers at A1 included). |
-| B5 | major | 126 of 190 blocks have no mastery criterion; none maps to `MasteryRule`/feed proving; `object-clitics-kea` ("productive use not required at A1") and `passive-du` ("recognition 85%") contradict the rule; "live call" evidence and Say-it pronunciation evidence prove nothing. |
-| B6 | major | The `negation-ka` implementation description (shipped in the app) contains two Kriolu clauses without citation; map and notes quoting policies disagree. |
-| B7 | minor | Theme vocabulary sizes fall far short of the rank bands above A1 (A2 ~430 of +1,000; B1 ~290; B2 ~440 of +1,500); no concept owns the remainder. |
-| B8 | minor | R4 row claims taboo coverage that the cited blocks do not deliver below C1; `false-friends` covers only meaning shifts. |
-| B9 | minor | FineWeb-2 `kea_Latn` has a test split as well as train; counts cover train only; jw.org 505 vs 503 unexplained. |
-| B10 | minor | Many B2–C2 phrasing and register blocks are one or two lines with no frame by label and no register boundary. |
-| B11 | minor | (a) `common-verbs`, `quantifiers-kea` tag FLEURS as [V-doc] though counted today; quantifiers cite AP30 with no feature/example number. (b) `docs/curriculum/README.md` still has kea at 179 and "kea: none" recognition-only; hand-off needed. |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | notes §4 (now frequency) | licence of the FLEURS text | major | The FLEURS Kriolu text is FLORES text, licensed CC BY-SA 4.0 upstream; the notes' "neither carries share-alike" ignores it. If FLEURS counts go into a bundled table, the share-alike question of `vocabulary-frequency-plan.md` §1.2 applies. | applied (route (a)); superseded at the migration, owner (see log O9) |
+| B2 | notes §4 (now frequency) | ODC-By reading | major | ODC-By reading incomplete: §4.2(a) requires a publicly conveyed Derivative Database to be conveyed only under ODC-By (with URI, §4.2(b); no extra restrictions, §4.4). "No share-alike term" is not the whole story for a bundled rank table. | applied; legal classification owner (see log O6) |
+| B3 | map | prerequisites of the 11 added concepts and others | major | The 11 added concepts are not wired as prerequisites of the concepts that use them (invitations, group task, checking understanding, hopes, written cohesion, hedging), plus older gaps (introducing-yourself, everyday-transactions, duration). Some rows precede their prerequisites in the list. | applied; optional row reordering owner (see log O4) |
+| B4 | notes §5 (now reviews and map) | blocked concepts; certification | major | Several level-counted concepts are blocked "until reviewers confirm" with no source or date; since `certifiedLevel` counts authored concepts only, they silently drop out of certification (greetings and yes/no answers at A1 included). | applied; the verification task is owner (see log O1) |
+| B5 | notes §2 | mastery evidence in all 190 entries | major | 126 of 190 blocks have no mastery criterion; none maps to `MasteryRule`/feed proving; `object-clitics-kea` ("productive use not required at A1") and `passive-du` ("recognition 85%") contradict the rule; "live call" evidence and Say-it pronunciation evidence prove nothing. | applied |
+| B6 | map | `negation-ka` implementation description | major | The `negation-ka` implementation description (shipped in the app) contains two Kriolu clauses without citation; map and notes quoting policies disagree. | applied |
+| B7 | notes §4 (now frequency) | rank bands vs theme sizes | minor | Theme vocabulary sizes fall far short of the rank bands above A1 (A2 ~430 of +1,000; B1 ~290; B2 ~440 of +1,500); no concept owns the remainder. | applied |
+| B8 | notes §1 (now map coverage), map, notes | `false-friends`, `informal-messages`; taboo | minor | R4 row claims taboo coverage that the cited blocks do not deliver below C1; `false-friends` covers only meaning shifts. | applied |
+| B9 | notes §4 (now frequency) | FineWeb-2 test split | minor | FineWeb-2 `kea_Latn` has a test split as well as train; counts cover train only; jw.org 505 vs 503 unexplained. | applied; build-script inclusion owner (see log O11) |
+| B10 | notes §2 | B2–C2 phrasing and register entries | minor | Many B2–C2 phrasing and register blocks are one or two lines with no frame by label and no register boundary. | applied |
+| B11 | notes; `docs/curriculum/README.md` | `common-verbs`, `quantifiers-kea`; README hand-off | minor | (a) `common-verbs`, `quantifiers-kea` tag FLEURS as [V-doc] though counted today; quantifiers cite AP30 with no feature/example number. (b) `docs/curriculum/README.md` still has kea at 179 and "kea: none" recognition-only; hand-off needed. | applied (a); owner (b), README hand-off (see log O10) |
 
----
-
-## 3. Resolution table
+## Resolution (what changed for each finding)
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -110,45 +129,86 @@ concept.
 
 ---
 
-## 4. Disagreement log
+## Disagreement log
 
-The two reviewers did not contradict each other on any point; they overlapped once (A10 and B6,
-same `negation-ka` text, both accepted). No finding was rejected. The entries below record every
-place where the resolver did not adopt all of a proposal, and where a finding cuts against an
-earlier author judgement.
+Every point where the reviewers disagreed with each other or with an earlier author judgement, every partly adopted finding, and every item the interim review left open. No finding was rejected outright. The interim log's "open" items are owner rows here, each also a judgement call in the map (`docs/curriculum/kea.md`, calls 3 and 14–22).
 
-| Topic | Position 1 | Position 2 | Outcome |
-|---|---|---|---|
-| A5: is closed *a* / open *á* contrastive in stressed syllables in general? | Reviewer A: yes, a lexical contrast "even under stress". | Resolver: F110 proves one lexical pair (*sabe/sábi*) but does not state stress position; the author's notes had framed [ɐ] as unstressed reduction. | **Partly adopted.** Lexical contrast taught; the general stressed-syllable claim stays [I]. **Open:** settled by L12's phonology chapter or L02 entries with more pairs. |
-| A5 vs map decision 2: accent display | Reviewer A: plain display hides a real contrast, implying accented display. | Map (author): plain ALUPEC in running text, accents on the card only. | **Open owner decision** (map judgement call 3, notes §5 item 4). The cost of plain display is now written into judgement call 3 and S3; the card takes quality from the lemma table either way. Settled by the owner, ideally after reader-expectation evidence (FLEURS and Lang accent; most columns do not). |
-| B5 vs author judgement on `object-clitics-kea` | Reviewer B: the rule requires a productive use for an A1 grammar concept. | Author: "productive use not required at A1" *(judgement)*. | **B adopted.** A typed clitic-attachment gap at A1 is cheap and makes the concept provable; recognition-only is reserved for forms natives do not produce. |
-| B5 vs author on `passive-du` | Reviewer B: "recognition 85%" cannot prove a productive grammar concept. | Author: production from B2. | **B adopted** for B1 proof (typed *-du* on retold headlines); free production still developed at B2. |
-| B3: reorder rows so prerequisites come first | Reviewer B: optional reordering (A1 `weather-vocab` before `days-months-seasons`; `introducing-yourself` before `greetings-politeness`; A2 `invitations-and-arrangements` before `polite-requests`). | Resolver: the engine walks the prerequisite graph (`ConceptTaxonomy` wires prerequisites into a dependency graph), not row order; reordering would also force the notes, already in map order, to move. | **Not done** (optional). **Open, low:** reorder at the STANDARD.md migration if row order is ever used for display. |
-| B1: route (a) or (b) for FLEURS | Reviewer B: either keep FLEURS server-side (a) or ship it under CC BY-SA (b). | Resolver chose (a). | **Adopted (a).** Keeps the bundled file single-licence (ODC-By). Switching to (b) later is an owner decision. |
-| B2: Produced Work or Derivative Database? | Reviewer B: arguably a Derivative Database. | Author: treated as either, attribution only. | **Assumed Derivative Database** (stricter, cheap). **Open:** legal classification on the lawyer list. |
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| O1 | Blocked [I] forms (former open item 1; B4) | Several forms in A1–B2 rows are [I] (A6 for future *ál*; A1 for *kal*) | B4: blocked concepts silently drop out of certification; needs a dated task | A dated verification task (an AI reviewer pass against L12, AP30 examples, the Peace Corps Kriolu course) before A1/A2 content; concepts marked Blocked in their notes | Written sources can settle the forms; no Kriolu speaker is available; the certification gap must be seen by the owner (map judgement call 17) | owner |
+| O2 | A5: is closed *a* / open *á* contrastive in stressed syllables in general? Stress default (former open item 4; A8) | Yes, a lexical contrast "even under stress"; the stress rule is incomplete (A8) | Not raised | Lexical contrast taught (*sabe/sábi*); the general stressed-syllable claim stays [I]; two-way stress default added as [I] | AP30 F110 proves one pair and says nothing of stress position; L12 and L02 were not read (map judgement call 14) | owner |
+| O3 | A5 vs map decision 2: accent display (former open item 3) | Plain display hides a real contrast, implying accented display | Not raised | Plain ALUPEC in running text, accents on the card; the cost is written into judgement call 3; the card reads quality from the lemma table either way | A display policy is an owner decision, ideally after reader-expectation evidence (map judgement call 3) | owner |
+| O4 | B3: reorder rows so prerequisites come first | Not raised | Optional reordering (A1 `weather-vocab` before `days-months-seasons`; `introducing-yourself` before `greetings-politeness`; A2 `invitations-and-arrangements` before `polite-requests`) | Not done at the resolution, and not done at the migration | The engine walks the prerequisite graph, not row order; reordering would only matter for display (map judgement call 15) | owner |
+| O5 | B5 vs author: `object-clitics-kea` productive use at A1 | Not raised | The rule requires a productive use for an A1 grammar concept | B adopted: a typed clitic-attachment gap at A1 | Cheap and makes the concept provable; recognition-only is reserved for forms natives do not produce | resolved |
+| O6 | B2: Produced Work or Derivative Database? Legal items (former open item 2) | Not raised | Arguably a Derivative Database under ODC-By §4.2 | Interim: assumed Derivative Database (stricter, cheap). Since the migration no FineWeb-2 number is shipped, so the question matters only if one ever is; FLEURS vs FLORES wording and Common Crawl counsel stay on the lawyer list | Legal classification needs counsel, not an AI review (map judgement call 16) | owner |
+| O7 | Spelling-folding table (former open item 5) | Not raised | Not raised | Kept; reviewed by AI only | The single biggest risk to the frequency list; only native review or a native-rated test set can settle it (map judgement call 18) | owner |
+| O8 | No Kriolu speaker for "verify with reviewers" items (former open item 6) | Flags forms it cannot check in written sources | Flags unprovable items | Items stay marked verify; AI reviewers check written sources only | None is promised; the owner decides whether one is ever sought (map judgement call 19) | owner |
+| O9 | B1: route (a) or (b) for FLEURS; the primary frequency source | Not raised | Either keep FLEURS server-side (a) or ship it under CC BY-SA (b) | Resolution chose (a) with FineWeb-2 (ODC-By) as primary. **Changed at the migration to (b):** FLORES/FLEURS text as primary under CC BY-SA 4.0, FineWeb-2 as internal cross-check | STANDARD §2.4 does not list ODC-By 1.0 among allowed primary licences; CC BY-SA 4.0 is allowed (licence texts read 2026-12-09). The owner may add ODC-By and restore the interim choice (map judgement call 22) | owner |
+| O10 | `docs/curriculum/README.md` hand-off (former open item 7; B11(b)) | Not raised | README still says 179 and "kea: none" recognition-only | Hand-off recorded; outside this session's file scope | Another owner edits that file (map judgement call 20) | owner |
+| O11 | FineWeb-2 test split in counts (former open item 8; B9) | Not raised | Counts cover train only | Test split opened and recorded; the build script includes it (frequency plan, Build) | Not yet built; confirm when the list is built (map judgement call 21) | owner |
+| O12 | B5 vs author: `passive-du` proof | Not raised | "Recognition 85%" cannot prove a productive grammar concept | B adopted for B1 proof (typed *-du* on retold headlines); free production at B2 | Makes the concept provable under `MasteryRule` | resolved |
+| O13 | A10 and B6: the same `negation-ka` text | Two clause fragments in the shipped description, quoting policy inconsistent | The shipped description carries uncited clauses | Both accepted: description reduced to frame labels; policy recorded in map and notes headers | The two reviewers agreed; recorded here because they overlapped | resolved |
 
----
+## Post-review changes (migration)
 
-## 5. Verdict
+Changes made on 9 December 2026 when the files were moved to `docs/languages/STANDARD.md`. The two
+reviewers did not see them; a later review pass should.
 
-**PASS WITH OPEN ITEMS.**
+1. **Frequency primary switched** (substantive; log O9, map judgement call 22). FineWeb-2 `kea_Latn`
+   (ODC-By 1.0) can no longer be the primary because ODC-By is not in STANDARD §2.4's allowed set.
+   The primary is now the FLORES-200 `kea_Latn` text counted through the FLEURS `kea_cv`
+   transcripts, under CC BY-SA 4.0 (licence texts re-read 2026-12-09 with curl: the FLORES README,
+   `flores200/README.md` and the CC BY-SA 4.0 legal code [V]); the bundled table becomes
+   share-alike (case B), glosses stay separate, and FineWeb-2 is a server-side cross-check. This
+   reverses the resolution of B1 (route (a)). Band edges `[500, 1000, 2000, 3000, 4500, 6500,
+   9000]` were proposed and version pins recorded (FLEURS and FineWeb-2 dataset commits from the
+   Hugging Face API).
+2. **Completeness checklist** added to the map (coverage block, STANDARD §3.4). The domain
+   assignments are the migration's judgement, built from the interim §1 table; `late:` is used for
+   `g-relative-basic` (relatives at B1, recognition chunks at A2) and `g-literary-forms` (C2
+   recognition-only concept); `g-case-system` is `n/a`. Every domain had a concept, so **no
+   concept was added**; ids, levels and prerequisites are unchanged and `validate.py` reports 190
+   concepts, OK.
+3. **Notes converted to the five STANDARD fields.** Interim labels were mapped (Form, Scope,
+   Contrast, Size, Entry data, Frame → Form; Meaning and use, Situation, Register boundary → Use;
+   Typical errors, Notes → Pitfalls; Teach and test, Scoring, Pairs, Mastery evidence, Blocked →
+   Teach and prove), keeping the sub-labels. Fills the reviewers did not see: **Use** taken from the
+   map row in 62 entries (vocabulary and pronunciation blocks had none); **Pitfalls** from the map's
+   contrast notes per native language in 7 entries and added to 17 more, from the interim
+   hard-contrast table in 7 pronunciation entries, and a general note tagged [I] in 119 entries
+   (no concept-specific pitfall had been recorded); **Form** from the map row in 16 phrasing and
+   register entries; a frequency-band line in every vocabulary entry; **Sources** in all 190
+   entries (the map row's source column plus the tags the entry carries). The map's [M] tag is
+   written [V computed]; section cross-references point to the new files.
+4. **Phonology file** (`phonology/kea.md`) assembled from the interim §3 and the pronunciation
+   blocks: IPA vowel and consonant tables (symbols are the author's rendering [I]; features cited),
+   a concept entry for each of the 17 pronunciation concepts, and speech-technology notes. New
+   lines not in the interim files, all tagged [I]: some common errors per native language (for
+   example question-word or inversion habits for `question-intonation`), and the "known risks for
+   content" paragraph (Portuguese-leaning words and numbers in ASR).
+5. **Review file** restructured to the STANDARD tables; open items became owner rows O1–O11 (with
+   O5, O12, O13 resolved), and the map's judgement calls 14–22 were added for them.
+
+## Verdict
+
+**PASS WITH OPEN ITEMS** (interim verdict, kept). Gate status after the migration: no open row; ten owner rows.
 
 Every major finding (A1–A5, B1–B6) has been applied in the map and the notes; `validate.py`
 reports 190 concepts, OK; the notes have exactly 190 blocks, one per id, in map order. No concept id
 was added, renamed, removed or re-levelled in the resolution.
 
-Open items:
+Former open items (now owner rows; see the log):
 1. **[I] forms in blocked concepts (major, content-blocking).** The forms of the 11 added concepts
    and of `greetings-politeness`, `polite-requests`, `concessive-clauses-kea`, *kal*, *kantu*,
    *bus/sis* and the future reading of *ál* must be checked against L12, AP30 or the Peace Corps
-   Kriolu course (notes §5 item 1) before content is authored. Until then these concepts are out
+   Kriolu course (log O1) before content is authored. Until then these concepts are out
    of level certification, leaving `cando.a1.interaction` and parts of A2–B2 thin.
 2. **Legal (major for shipping the table):** Common Crawl's advice to take counsel before
    commercial use; Derivative Database classification under ODC-By; the FLEURS (CC BY) vs FLORES
-   (CC BY-SA) conflict. Until settled: bundled table from FineWeb-2 only, under ODC-By; FLEURS
-   server-side.
+   (CC BY-SA) conflict. Interim position was a FineWeb-2 table under ODC-By with FLEURS server-side; since the
+   migration the bundled table is the FLORES/FLEURS one under CC BY-SA 4.0 (log O6, O9).
 3. **Accent display** (owner decision, map judgement call 3), now with the *a/á* cost stated.
-4. **Vowel and stress claims** still [I] (stress default; further *a/á* pairs): notes §5 item 9.
+4. **Vowel and stress claims** still [I] (stress default; further *a/á* pairs): log O2.
 5. **Spelling-folding table** reviewed by AI only; biggest risk to the frequency list.
 6. **No Kriolu speaker** for the map's "verify with reviewers" items (greetings, *nhu/nha* in town
    and diaspora, politeness to elders, force of strong language, Badiu/Sampadjudu framing). AI

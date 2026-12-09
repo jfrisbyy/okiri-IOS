@@ -1,8 +1,31 @@
-# Hausa (ha): reviews, resolution and verdict
+# Hausa (ha): reviews and disagreement log
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/ha.md`
-(the map) and `docs/curriculum/notes/ha.md` (the teaching notes), as the author left them: 210
-concepts, 210 notes blocks, `validate.py` OK. Format: `docs/curriculum/notes/README.md` §4.
+```gate
+language: ha
+reviewer_a: workflow reviewA:ha 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:ha 2026-12-09 (pedagogy, completeness, evidence and licence)
+resolver: workflow resolver:ha 2026-12-09; migration to STANDARD.md by session 8 on 2026-12-09
+independent: yes
+findings_a: 13
+findings_b: 9
+applied: 22
+rejected: 0
+owner_rows: 11
+open: 0
+```
+
+**What was reviewed.** `docs/curriculum/ha.md` (the map) and `docs/curriculum/notes/ha.md` (the
+interim notes: per-concept blocks, completeness check, pronunciation notes and frequency plan),
+as the author left them on 9 December 2026: 210 concepts, 210 notes blocks, `validate.py` OK.
+The interim format was `docs/curriculum/notes/README.md` §4. The same day the files were migrated
+to `docs/languages/STANDARD.md` (session 7's standard): the completeness check became the map's
+coverage block, the pronunciation notes became `phonology/ha.md` and the frequency plan
+`frequency/ha.md`. The reviewers did not see the migrated files; what changed in substance is in
+"Post-review changes (migration)" at the end.
+
+**Independence.** Reviewer A (linguistic accuracy) and reviewer B (pedagogy and completeness,
+plus evidence tags and the frequency-source licence) were separate workflow agents with no shared
+context; neither saw the other's findings. A resolver then judged each finding on its merits.
 
 **AI only.** Both reviewers and the resolver are AI. **No native speaker or Hausa linguist
 checked any of this work, and none is promised.** Every grammar correction below comes from the
@@ -33,71 +56,129 @@ is accepted as reported.
 - `python3 docs/curriculum/validate.py docs/curriculum/ha.md` reports OK [V computed].
 - No id was renamed or deleted, and no prerequisite was removed.
 
+**Severity.** Neither reviewer raised a **blocker**. The interim verdict was **PASS** (kept
+verbatim below), so no blocker had to be resolved in the migration.
+
 ---
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reviewer A judged level placements against Newman 2000, Jaggar 2001, Cowan and Schuh's *Spoken
 Hausa*, and Kraft and Kirk-Greene's *Teach Yourself Hausa*, all from memory [I]. No official
-CEFR-style inventory exists for Hausa. Reviewer A opened no external source today and ran
-`validate.py` (OK).
+CEFR-style inventory exists for Hausa. Reviewer A opened no external source and ran
+`validate.py` (OK). Overall: good, no blockers; five majors (A1–A5) to fix before content is
+written; all corrections are themselves [I].
 
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| A1 | major | The allative was described as *za* + independent pronoun. Standard Hausa uses the short object-type pronouns (2sg *ka*, not *kai*). The allative is spelled like the future and differs only in tone, which the map never said. The prerequisite pointed to the wrong pronoun set. | `allative-za-ha`, `tone-and-length-in-grammar`, `independent-pronouns-ha` |
-| A2 | major | The negative continuous and negative "have" take no final *ba*, but the map and notes imply that every negative closes with *ba*. Negative "have" is *ba* + short pronoun + *da*, not only "negative continuous + *da*". | `negation-ba-ba`, `have-da`, `negation-full-ha` |
-| A3 | major | The potential differs from the completive by falling tone, not by length (both are long). Its 2f, 1pl, 2pl and 3pl forms (*kya, ma, kwa, sa*) are spelled differently from every positive set, and *sa* is a homograph of the negative-continuous *sa*. | `potential-aspect-ha`, `tone-and-length-in-grammar` |
-| A4 | major | The possessive list mixed two kinds of form. There are two series: -na, -nka … after masculine and plural nouns, and -ta, -rka … after feminine nouns. 1sg -ta (after a feminine noun) looks like 3sg feminine -ta. The typical-error line also got the French transfer the wrong way round. | `possessive-pronouns-ha`, `genitive-linker` |
-| A5 | major | The A1 continuous needs verbal nouns and statives, which the map placed at B1. Learner courses bring them in alongside the continuous. | `continuous-aspect`, `verbal-nouns-ha`, `statives-ha`, `location-with-continuous-ha` |
-| A6 | minor | Hook minimal pairs are real (*kasa*/*ƙasa*, *da*/*ɗa*, *dan*/*ɗan*, *kafa*/*ƙafa*), so accepting plain letters in chat at every level will accept some wrong words. Grading needs a pinned-pair rule. | `ejectives-k-ts`, `implosives-b-d`, `typing-hooked-letters-ha`, `informal-messages` |
-| A7 | minor | The gender rule ran the wrong way. Nearly all feminine nouns end in -a, but many masculine ones do too (*ruwa*, *nama*), and *mace* is feminine without the -a. | `noun-gender-ha` |
-| A8 | minor | The f/h dialect direction was partly reversed. Standard has h where western dialects keep f in some words (the word for four), and [ɸ]/[p] is free or social variation. | `f-and-p-variation`, `dialect-lexical-differences-ha` |
-| A9 | minor | The phonemic glottal stop (the apostrophe in *a'a*, *jami'a*) was missing from the inventory and from the alphabet concept. | `alphabet-and-spelling-aloud`, `typing-hooked-letters-ha` |
-| A10 | minor | The two r's are a retroflex flap and an apical tap/trill. The Spanish advantage was overstated, because the flap is new to Spanish speakers. | `two-r-sounds-ha` |
-| A11 | minor | `tone-and-length-in-grammar` left out the key pairs: general vs relative completive (length), completive vs potential, and future vs allative. | `tone-and-length-in-grammar`, `relative-completive`, `potential-aspect-ha`, `allative-za-ha` |
-| A12 | minor | Four examples were mismatched. (a) *kashe-kashe* is a noun pattern, not a verb pluractional. (b) *kyau* is an abstract noun, not an adjective. (c) "first" is *na farko*. (d) *ko* also opens questions. | `pluractional-verbs`, `common-adjectives`, `numbers-with-nouns-ha`, `yes-no-questions-ha` |
-| A13 | minor | Question intonation was vague. The pattern is a raised final high, and a falling contour on a final low, not a generic rise. | `question-intonation`, `downdrift-and-tone-in-speech` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `allative-za-ha`, `tone-and-length-in-grammar`, `independent-pronouns-ha` | major | The allative was described as *za* + independent pronoun. Standard Hausa uses the short object-type pronouns (2sg *ka*, not *kai*). The allative is spelled like the future and differs only in tone, which the map never said. The prerequisite pointed to the wrong pronoun set. | applied |
+| A2 | map, notes | `negation-ba-ba`, `have-da`, `negation-full-ha` | major | The negative continuous and negative "have" take no final *ba*, but the map and notes imply that every negative closes with *ba*. Negative "have" is *ba* + short pronoun + *da*, not only "negative continuous + *da*". | applied |
+| A3 | map, notes | `potential-aspect-ha`, `tone-and-length-in-grammar` | major | The potential differs from the completive by falling tone, not by length (both are long). Its 2f, 1pl, 2pl and 3pl forms (*kya, ma, kwa, sa*) are spelled differently from every positive set, and *sa* is a homograph of the negative-continuous *sa*. | applied |
+| A4 | map, notes | `possessive-pronouns-ha`, `genitive-linker` | major | The possessive list mixed two kinds of form. There are two series: -na, -nka … after masculine and plural nouns, and -ta, -rka … after feminine nouns. 1sg -ta (after a feminine noun) looks like 3sg feminine -ta. The typical-error line also got the French transfer the wrong way round. | applied |
+| A5 | map, notes | `continuous-aspect`, `verbal-nouns-ha`, `statives-ha`, `location-with-continuous-ha` | major | The A1 continuous needs verbal nouns and statives, which the map placed at B1. Learner courses bring them in alongside the continuous. | applied (in part; remainder logged, see log D1) |
+| A6 | map, notes | `ejectives-k-ts`, `implosives-b-d`, `typing-hooked-letters-ha`, `informal-messages` | minor | Hook minimal pairs are real (*kasa*/*ƙasa*, *da*/*ɗa*, *dan*/*ɗan*, *kafa*/*ƙafa*), so accepting plain letters in chat at every level will accept some wrong words. Grading needs a pinned-pair rule. | applied |
+| A7 | map, notes | `noun-gender-ha` | minor | The gender rule ran the wrong way. Nearly all feminine nouns end in -a, but many masculine ones do too (*ruwa*, *nama*), and *mace* is feminine without the -a. | applied |
+| A8 | map, notes §3 | `f-and-p-variation`, `dialect-lexical-differences-ha` | minor | The f/h dialect direction was partly reversed. Standard has h where western dialects keep f in some words (the word for four), and [ɸ]/[p] is free or social variation. | applied |
+| A9 | map, notes §1 and §3 | `alphabet-and-spelling-aloud`, `typing-hooked-letters-ha` | minor | The phonemic glottal stop (the apostrophe in *a'a*, *jami'a*) was missing from the inventory and from the alphabet concept. | applied |
+| A10 | map, notes §3 | `two-r-sounds-ha` | minor | The two r's are a retroflex flap and an apical tap/trill. The Spanish advantage was overstated, because the flap is new to Spanish speakers. | applied |
+| A11 | map, notes | `tone-and-length-in-grammar`, `relative-completive`, `potential-aspect-ha`, `allative-za-ha` | minor | `tone-and-length-in-grammar` left out the key pairs: general vs relative completive (length), completive vs potential, and future vs allative. | applied |
+| A12 | map, notes | `pluractional-verbs`, `common-adjectives`, `numbers-with-nouns-ha`, `yes-no-questions-ha` | minor | Four examples were mismatched. (a) *kashe-kashe* is a noun pattern, not a verb pluractional. (b) *kyau* is an abstract noun, not an adjective. (c) "first" is *na farko*. (d) *ko* also opens questions. | applied |
+| A13 | map, notes §3 (now phonology/ha.md) | `question-intonation`, `downdrift-and-tone-in-speech` | minor | Question intonation was vague. The pattern is a raised final high, and a falling contour on a final low, not a generic rise. | applied |
 
-**Reviewer A overall:** good overall, with no blockers. The TAM sets, object and indirect-object
-pronouns, *ne*/*ce* polarity, linker, statives, participles, grades, particles and sound
-inventory checked out from memory. No invented sentences were found. Five majors (A1–A5) were to
-be fixed before content is written. All corrections are themselves [I].
+## Reviewer B (pedagogy and completeness)
 
-## 2. Reviewer B: learning design and evidence
+Reviewer B re-checked on 9 Dec 2026: `validate.py` (OK; all 60 can-dos served); the 210 notes
+blocks against the map; the 103 shared ids at their default levels; the FineWeb-2 `hau_Latn`
+test-split figures, recomputed from the parquet (5,579 docs, 2,420,415 tokens, 76,605 types);
+and the licences at the source [V]: FineWeb-2 README (`license: odc-by` plus Common Crawl ToS),
+ODC-By 1.0 §3.1, §4.2, §4.3, the Common Crawl terms, FLEURS (cc-by-4.0), MasakhaPOS (data CC
+BY-NC 4.0, code MIT), kaikki (2,010 words) and Common Voice (moved to Mozilla Data Collective).
+Overall: sound, the evidence base honest; PASS WITH OPEN ITEMS once B1–B3 are fixed.
 
-Reviewer B re-checked these today:
-- `validate.py` (OK; all 60 can-dos served);
-- the 210 notes blocks against the map (one per id, level and category matching);
-- the 103 shared can-do ids at their default levels;
-- the FineWeb-2 `hau_Latn` test-split figures, recomputed from the parquet (5,579 docs,
-  2,420,415 tokens, 76,605 types; the top-N ranks reproduce);
-- licences, re-fetched at the source [V]:
-  - FineWeb-2 README: `license: odc-by`, plus the Common Crawl ToS;
-  - ODC-By 1.0 §3.1, §4.2, §4.3;
-  - the Common Crawl terms of use;
-  - FLEURS (cc-by-4.0);
-  - MasakhaPOS (data CC BY-NC 4.0, code MIT);
-  - kaikki (2,010 words);
-  - Common Voice (moved to Mozilla Data Collective).
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map, notes | `potential-aspect-ha`, `discourse-particles-ha`, `definite-reference-n-r`, `habitual-kan`, `islamic-everyday-formulas-ha`, `standard-hausa-awareness`, `kunya-and-indirectness`, `respect-and-court-register-ha`, `ideophones-and-intensifiers` | major | Several level-up concepts were described as "recognised first, production not required" but were not on the recognition-only list. `MasteryRule` would then block level-up or force production. | applied |
+| B2 | notes | `idiomatic-fluency`, `self-repair-and-restructuring`, `social-meaning-of-variation`, `debate-and-persuasion`, `building-consensus`, `genre-conventions`, `sequencing-a-story`, `introducing-yourself` | major | Mastery evidence was not tied to `MasteryRule`: the two-day rule and recall were missing, and "spoken" was counted as proof. No feed path was named. Several blocks named evidence nobody can grade ("conversation rating", "fluency rating", "discussion items", "debate task", "consensus task", "write in a genre", "6-event spoken story", "unprompted spoken introduction"). | applied (in part; remainder logged, see log D5) |
+| B3 | map, notes | `continuous-aspect`, `verbal-nouns-ha`, `likes-and-dislikes`, `want-so`, `imperative-ha`, `subjunctive-ha`, `relaying-the-main-point`, `reported-speech-ce`, `question-words-ha`, `completive-aspect`, `tone-and-length-in-grammar` | major | Several A1/A2 concepts need forms taught later: (a) the continuous needs verbal nouns (B1); (b) likes needs *so* (A2); (c) the imperative's polite subjunctive (A2); (d) the A2 relay uses *ce* (B1); (e) question words and the relative sets (A2); (f) the A1 completive tests the completive/subjunctive contrast (A2). | applied |
+| B4 | map, notes | as listed | minor | Prerequisites were missing: `discourse-particles-ha` → `spoken-fillers`, `hedging-and-nuance`, `irony-and-understatement`; `potential-aspect-ha` → `fine-aspect-mood-choice-ha`; `subjunctive-ha` → `polite-requests`; `tone-and-length-in-grammar` → `subjunctive-ha`, `wordplay-and-humour`. | applied |
+| B5 | notes §1 (now map coverage block), map, notes | `subjunctive-ha`, `written-cohesion`, `reference-tracking-long-text-ha`, `alphabet-and-spelling-aloud` | minor | Four §1 rows over-claimed coverage. G24 said motion verb + subjunctive was in `subjunctive-ha`, but it was not. G28 named no concept for ellipsis. P5 reading aloud was taught nowhere. S3 was answered with "policy" instead of a concept or an N/A reason. | applied |
+| B6 | notes | `person-aspect-complex`, `tone-awareness-ha`, `noun-plurals-ha`, `completive-aspect`, `relative-completive` | minor | Some tags broke the standard: "[V, secondary … via map]" for checks the author did not make today, plus the undefined "[V-att in map]" and "map [M]". All [V] and [V computed] claims that B re-checked held. | applied |
+| B7 | notes §4.6 (now frequency/ha.md) | — | minor | The licence conclusion is right. But §4.6 said server-only ranks carry "no obligation", which contradicts the ODC-By §4.3 Produced-Work notice. It also did not address the hook restorer trained on CC BY-SA Wikipedia, or the fact that ODC-By covers the database and not the page copyright. | applied |
+| B8 | notes §4.5 (now frequency/ha.md) | `everyday-vocab`, `news-and-media-vocab`, `society-politics-vocab` | minor | The news-heavy FineWeb-2 list replaces the brief's spoken-first ranking, but the "news-only cap" was not operational. FLEURS (48k tokens) is too small to be the fallback primary for the top 1,000. | applied |
+| B9 | notes | `home-vocab`, `weather-vocab`, `clothing-vocab`, `alphabet-and-spelling-aloud`, `question-intonation`, `two-r-sounds-ha`, `diphthongs-ai-au`, `tone-and-length-in-grammar` | minor | Required fields were missing. Most vocabulary blocks had no size target and no sound-line field, several pronunciation blocks had no minimal-pair line, and "80% discrimination" did not match the app's earn line (~85%). | applied (in part; remainder logged, see log D6) |
 
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| B1 | major | Several level-up concepts were described as "recognised first, production not required" but were not on the recognition-only list. `MasteryRule` would then block level-up or force production. | `potential-aspect-ha`, `discourse-particles-ha`, `definite-reference-n-r`, `habitual-kan`, `islamic-everyday-formulas-ha`, `standard-hausa-awareness`, `kunya-and-indirectness`, `respect-and-court-register-ha`, `ideophones-and-intensifiers` |
-| B2 | major | Mastery evidence was not tied to `MasteryRule`: the two-day rule and recall were missing, and "spoken" was counted as proof. No feed path was named. Several blocks named evidence nobody can grade ("conversation rating", "fluency rating", "discussion items", "debate task", "consensus task", "write in a genre", "6-event spoken story", "unprompted spoken introduction"). | `idiomatic-fluency`, `self-repair-and-restructuring`, `social-meaning-of-variation`, `debate-and-persuasion`, `building-consensus`, `genre-conventions`, `sequencing-a-story`, `introducing-yourself` |
-| B3 | major | Several A1/A2 concepts need forms taught later: (a) the continuous needs verbal nouns (B1); (b) likes needs *so* (A2); (c) the imperative's polite subjunctive (A2); (d) the A2 relay uses *ce* (B1); (e) question words and the relative sets (A2); (f) the A1 completive tests the completive/subjunctive contrast (A2). | `continuous-aspect`, `verbal-nouns-ha`, `likes-and-dislikes`, `want-so`, `imperative-ha`, `subjunctive-ha`, `relaying-the-main-point`, `reported-speech-ce`, `question-words-ha`, `completive-aspect`, `tone-and-length-in-grammar` |
-| B4 | minor | Prerequisites were missing: `discourse-particles-ha` → `spoken-fillers`, `hedging-and-nuance`, `irony-and-understatement`; `potential-aspect-ha` → `fine-aspect-mood-choice-ha`; `subjunctive-ha` → `polite-requests`; `tone-and-length-in-grammar` → `subjunctive-ha`, `wordplay-and-humour`. | as listed |
-| B5 | minor | Four §1 rows over-claimed coverage. G24 said motion verb + subjunctive was in `subjunctive-ha`, but it was not. G28 named no concept for ellipsis. P5 reading aloud was taught nowhere. S3 was answered with "policy" instead of a concept or an N/A reason. | `subjunctive-ha`, `written-cohesion`, `reference-tracking-long-text-ha`, `alphabet-and-spelling-aloud` |
-| B6 | minor | Some tags broke the standard: "[V, secondary … via map]" for checks the author did not make today, plus the undefined "[V-att in map]" and "map [M]". All [V] and [V computed] claims that B re-checked held. | `person-aspect-complex`, `tone-awareness-ha`, `noun-plurals-ha`, `completive-aspect`, `relative-completive` |
-| B7 | minor | The licence conclusion is right. But §4.6 said server-only ranks carry "no obligation", which contradicts the ODC-By §4.3 Produced-Work notice. It also did not address the hook restorer trained on CC BY-SA Wikipedia, or the fact that ODC-By covers the database and not the page copyright. | — |
-| B8 | minor | The news-heavy FineWeb-2 list replaces the brief's spoken-first ranking, but the "news-only cap" was not operational. FLEURS (48k tokens) is too small to be the fallback primary for the top 1,000. | `everyday-vocab`, `news-and-media-vocab`, `society-politics-vocab` |
-| B9 | minor | Required fields were missing. Most vocabulary blocks had no size target and no sound-line field, several pronunciation blocks had no minimal-pair line, and "80% discrimination" did not match the app's earn line (~85%). | `home-vocab`, `weather-vocab`, `clothing-vocab`, `alphabet-and-spelling-aloud`, `question-intonation`, `two-r-sounds-ha`, `diphthongs-ai-au`, `tone-and-length-in-grammar` |
-
-**Reviewer B overall:** sound, and the evidence base is honest. B would give PASS WITH OPEN ITEMS
-once the majors B1–B3 are fixed. The remaining findings are tag, format and wording fixes.
+**Counts:** 22 findings (A: 5 major, 8 minor; B: 3 major, 6 minor). Outcomes: **22 applied**
+(19 in full; A5, B2 and B9 in part, the remainder resolved in log rows D1, D5 and D6), **0
+rejected**, 0 left to the owner as findings. Owner decisions arising from the review are log rows
+with status `owner`.
 
 ---
 
-## 3. Resolution table
+## Disagreement log
+
+Every point where the reviewers, the author or the resolver disagreed (D1–D8), every open item of
+the interim verdict (O1–O9, now owner rows) and the migration's owner question (M1). Each
+`owner` row is also a judgement call in the map (`docs/curriculum/ha.md`, "Judgement calls to
+verify", calls 13–22, and call 6 for D3).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Where verbal nouns and statives sit (A5 vs B3a) | Re-level `verbal-nouns-ha` to A2 or state lexical learning at A1; consider statives at A2 | Keep the B1 system, make A1 lexical learning explicit, add `common-verbs` as a prerequisite of `continuous-aspect` | B's option for verbal nouns, A's for statives: `verbal-nouns-ha` stays B1 as the system, A1 learns verbal nouns as words, `common-verbs` → `continuous-aspect`, `statives-ha` moves to A2 | Re-levelling `verbal-nouns-ha` alone would not remove the A1 need | resolved |
+| D2 | The potential: forms (A3) and mastery path (B1) | Describe the full set, tone not length | Make it recognition-only or split production into a later concept | Both applied: full set described, recognition only at B1, production in `fine-aspect-mood-choice-ha` (C2) | No conflict; no new id needed | resolved |
+| D3 | Plain letters in chat (A6 vs the author's map policy) | Real hook pairs make blanket acceptance unsafe | (no finding) | Plain letters stay accepted except where the plain form is the other word of a pinned pair in that slot; those pairs are tested by listening | Closes a real grading hole; the pairs stay [I] until a dictionary page is read (map judgement call 6) | resolved |
+| D4 | Launch frequency primary (B8 vs the author and the brief) | (no finding) | FineWeb-2 acceptable only with an operational news filter and a smaller FLEURS role | Filter and FLEURS role fixed in review; after the migration FLEURS is the primary (M1) and the pool switch-over size stays with the owner | The brief prefers pool transcripts; the switch-over size (≥ 1.5M words) and the news threshold (≥ 20 per million) are *(judgement)* | owner |
+| D5 | Mastery evidence depth (B2) | (no finding) | A feed-evidence and lesson-evidence line in every phrasing, register and C1–C2 block | Category defaults in the notes preamble, hand-written lines in the eight named blocks and three more; the migrated **Teach and prove** field holds them | The defaults are countable and match `MasteryRule`; per-entry refinement is content authoring (O7) | resolved |
+| D6 | Vocabulary size targets (B9) | (no finding) | A size target and sound-line field in each vocabulary block | Preamble defaults for both, explicit targets where blocks were edited | Same reason as D5; refinement is O7 | resolved |
+| D7 | `discourse-particles-ha`: recognition-only or productive (B1) | (no finding) | Recognition-only, or productive evidence at B1 | Productive at B1 for *dai*, *fa*, *to*; the rest produced in `hedging-and-nuance` (B2) and `irony-and-understatement` (C1), which list it as a prerequisite *(judgement)* | Frequent and easy to grade in a typed reply | resolved |
+| D8 | Swapping the allative's prerequisite (A1 vs the no-delete rule) | Change `independent-pronouns-ha` to `object-pronouns-ha` | (no finding) | `object-pronouns-ha` added, `independent-pronouns-ha` kept | Prerequisites may be added, not removed; the description names the right set, so content is correct either way | resolved |
+| O1 | Grammar corrections rest on AI memory [I] | Allative frame and tone; negative continuous and negative "have"; potential forms and falling tone; two possessive series; general/relative completive length pairs; f/h direction; question intonation; hook pairs; *ne*/*ce* polarity; habitual frequency; geminates; participle patterns | (agrees these are [I]) | Read Newman (2000) or Jaggar (2001) at the page before content is written on these | No source was opened; AI only | owner |
+| O2 | Launch frequency primary and switch-over (D4) | — | — | See D4 and M1 | Owner decision | owner |
+| O3 | Counsel questions | — | ODC-By §4.2a for a bundled table or per-clip payloads; Common Crawl terms for counts-only use; restorer outputs and CC BY-SA; Common Voice licence at Mozilla Data Collective | Listed in `frequency/ha.md` Licence obligations | Legal reading needs counsel | owner |
+| O4 | Leipzig licence | — | Not verified (anti-bot page, not circumvented) | Kept as rejected-until-checked in `frequency/ha.md` | Needs a manual licence check | owner |
+| O5 | Sound line: verified marked lexicon | — | Only ~236 of the top 1,000 FLEURS forms have verified marks | Audio only until a verified source exists | A paid linguist is an owner decision; no native speaker is assumed | owner |
+| O6 | FE-21 recognition-only exemption | — | Three grammar ids need it (`praise-epithet-and-verse-recognition`, `ajami-and-older-texts-recognition`, `potential-aspect-ha`) | `recognitionOnlyIds` must list all 14 ids when Hausa is wired | Owner's FE-21 decision | owner |
+| O7 | Per-entry evidence lines and size targets (D5, D6) | — | Wanted in every entry | Category defaults apply until entries are refined by hand | Content-authoring scope | owner |
+| O8 | Curriculum index counts | — | — | `docs/curriculum/README.md` should read ha 210 (53/47/38/31/24/17), not 197 | Out of scope for this session (file owned elsewhere) | owner |
+| O9 | Author's open questions | — | Neither reviewer objected to the category | Sound-line fading (automatic from B2?); a joking-relationships (*abokin wasa*) concept; `typing-hooked-letters-ha` stays grammar *(judgement)* | Design decisions for the owner | owner |
+| M1 | Frequency primary licence under the standard (migration) | — | — | FineWeb-2's ODC-By 1.0 is commercial and has no ND term but is not in `STANDARD.md` §2.4's allowed set; FLEURS (CC BY 4.0, re-read 9 Dec 2026) is now the primary and FineWeb-2 a companion for ranks past ~300, pending the owner: add `odc-by-1.0` to the allowed set, accept it as a companion, or wait for the pool | The suite's licence rule; no source was dropped | owner |
+
+---
+
+## Post-review changes (migration)
+
+Substantive changes made on 9 December 2026 while migrating to `STANDARD.md`, which neither
+reviewer saw. No concept id was added, renamed, re-levelled or removed; `validate.py` still
+reports OK with 210 concepts.
+1. **Map coverage block.** `## Completeness checklist` added to `docs/curriculum/ha.md` with a
+   row for each of the 65 domains of `STANDARD.md` §3.3 and seven `specific` rows; built from the
+   interim §1 table. One domain is `n/a` (`g-case-system`: no case morphology on nouns); one
+   carries `late:` (`g-determiners-definiteness`: no articles; the previous-reference -n/-r starts
+   at A2). Domains the interim checklist did not name (for example `g-adverbs`,
+   `g-future-anteriority`, `g-sequence-of-tenses`, `v-confusable-verbs`) were mapped to existing
+   concepts with an [I] note; none needed a new concept.
+2. **Notes restructured** to the five fields. The interim fields were carried over without loss
+   (mapping in the notes header). **New text:** the **Pitfalls** of the 45 vocabulary, 20
+   pronunciation and 70 phrasing and register entries (the interim format had no such field):
+   from the map's contrast notes where one exists, otherwise [I]; and the **Sources** field of
+   every entry, quoting the map row's sources and attested forms.
+3. **Frequency primary changed** from FineWeb-2 (ODC-By 1.0) to FLEURS `ha_ng` (CC BY 4.0) to
+   meet the standard's licence rule; FineWeb-2 is kept as a companion pending the owner (log M1).
+   The CC BY 4.0 legal code, the FLEURS card and its commit, and ODC-By §3.1 were re-read today
+   [V]. Proposed band edges `[500, 1_000, 2_000, 3_000, 5_000, 7_000, 10_000]` are new
+   *(judgement)*.
+4. **Phonology file.** IPA consonant and vowel tables transcribed today from the Wikipedia
+   article "Hausa language" (which cites Schuh and Yalwa 1999) [V, secondary]. They add three
+   things the interim notes did not say: four diphthongs (/ai, au, iu, ui/; the map teaches *ai*
+   and *au* only), ch' [tʃʼ] in some dialects but not Kano, and the creaky-voiced [j̰] value of
+   'y. The **Common errors** line of each of the 20 pronunciation entries is new (map contrast
+   notes or [I]); a **Speech technology notes** section gathers existing claims and marks
+   unmeasured ones "not measured".
+5. **Map judgement calls 13–22** added for the owner rows above, and a migration line in the
+   map header.
+
+---
+
+## Interim resolution table (9 Dec 2026, kept verbatim)
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -129,24 +210,9 @@ once the majors B1–B3 are fixed. The remaining findings are tag, format and wo
 
 ---
 
-## 4. Disagreement log
-
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | Where verbal nouns and statives sit (A5 vs B3a) | **A:** re-level `verbal-nouns-ha` to A2, or state lexical learning at A1; consider statives at A2. **B:** keep the B1 *system*, make A1 lexical learning explicit, and add `common-verbs` as a prerequisite of `continuous-aspect`. | **Resolved: B's option for verbal nouns, A's option for statives.** `verbal-nouns-ha` stays B1 as the system, A1 learns verbal nouns as words, `common-verbs` → `continuous-aspect`, and `statives-ha` moves to A2. A re-level of `verbal-nouns-ha` alone would not remove the A1 need. |
-| D2 | The potential: forms (A3) and mastery path (B1) | **A:** re-describe the full set, with tone not length. **B:** make it recognition-only or split production into a later concept. | **No conflict; both applied.** The full set is described, the concept is recognition-only at B1, and production goes to `fine-aspect-mood-choice-ha` (C2), which needs no new id. |
-| D3 | Plain letters in chat (A6 vs the author's map policy) | **Author:** plain letters accepted in chat at every level, with judgement call 6 left to verify. **A:** real hook pairs make that unsafe. | **Resolved for A,** with a narrow exception: plain letters stay accepted except where the plain form is the other word of a pinned pair in that slot. Those pairs are tested by listening. Still [I] until a dictionary page is read. |
-| D4 | Launch frequency primary (B8 vs the author and the brief) | **Brief:** spoken pool transcripts first. **Author:** FineWeb-2 (licence verified) as launch primary until the pool reaches ≥1.5M words. **B:** acceptable only with an operational news filter and a smaller FLEURS role. | **Partly settled.** The filter and the FLEURS role are fixed. **Open:** the owner decides the primary and the switch-over size (notes §5 items 1 and 9). |
-| D5 | Mastery evidence depth (B2) | **B:** a "Feed evidence" and "Lesson evidence" line in every phrasing, register and C1–C2 block. **Resolver:** category defaults in the preamble, plus hand-written lines in the blocks named or edited. | **Partly accepted.** The defaults are countable and match `MasteryRule`. Per-block lines are content-authoring work (open item 7). |
-| D6 | Vocabulary size targets (B9) | **B:** a size target and sound-line field in each vocabulary block. **Resolver:** a preamble default for both, and explicit targets where blocks were edited. | **Partly accepted** for the same reason as D5. |
-| D7 | `discourse-particles-ha`: recognition-only or productive (B1) | **Author:** recognised at B1, used at B2, with no B2 concept carrying it. **B:** either make it recognition-only or state productive evidence at B1. | **Resolver chose productive at B1** for *dai*, *fa* and *to* (frequent and easy to grade in a typed reply). The rest are produced in `hedging-and-nuance` (B2) and `irony-and-understatement` (C1), which now list it as a prerequisite *(judgement)*. |
-| D8 | Swapping the allative's prerequisite (A1 vs the no-delete rule) | **A:** change the prerequisite from `independent-pronouns-ha` to `object-pronouns-ha`. **Resolver:** the brief allows *adding* prerequisites. | **Added, not swapped.** `object-pronouns-ha` was added and `independent-pronouns-ha` kept (A1, harmless). The description now names the right set, so the content is correct either way. |
-
-No finding was rejected.
-
 ---
 
-## 5. Verdict
+## Interim verdict (9 Dec 2026, kept verbatim)
 
 **PASS.** No blocker or major finding is open. All eight majors (A1–A5, B1–B3) are fixed in
 `docs/curriculum/ha.md` and `docs/curriculum/notes/ha.md`: A5 and B2 partly, with the remainder

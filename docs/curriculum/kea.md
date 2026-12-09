@@ -19,6 +19,15 @@ every concept are in `docs/curriculum/notes/kea.md`. **Added (11):** A1 `yes-no-
 removed. Every form in the new rows is [I] and marked "to verify": no Kriolu-speaking reviewer was
 available, and the APiCS examples were not re-read in this session. Totals: 179 → 190.
 
+**Revision (9 Dec 2026, session 8, migration to `docs/languages/STANDARD.md`).** Added the
+`## Completeness checklist` (coverage block, STANDARD §3.4) built from the interim completeness
+table of `notes/kea.md` §1; no domain lacked a concept, so no concept was added. Judgement calls
+14–22 added (the review's open items, now owner rows). The frequency plan moved to
+`docs/curriculum/frequency/kea.md` and its primary source changed from FineWeb-2 (ODC-By 1.0, not
+in the STANDARD's allowed licences) to the FLORES/FLEURS text (CC BY-SA 4.0); the pronunciation
+notes moved to `docs/curriculum/phonology/kea.md`. No id added, renamed, removed or re-levelled;
+totals stay 190.
+
 **Revision (9 Dec 2026, session 8 resolver).** After two independent AI reviews
 (`docs/curriculum/reviews/kea.md`; no native speaker checked this work). Re-described, using the
 APiCS CLDF feature values and examples re-read today: `questions-kea` (adds *kusê* 'what' [V AP30
@@ -563,6 +572,9 @@ them as lower bounds; the per-level targets above are planning numbers *(judgeme
 
 ## Pronunciation inventory notes (for the pronunciation card)
 
+Summary; the full notes, IPA tables and one entry per pronunciation concept are in
+`docs/curriculum/phonology/kea.md`.
+
 - **Vowels** (`vowels-kea`, `nasal-vowels-kea`): four vowel heights [V AP30 F121]; nasal vowels
   "present in a prominent way" [V AP30 F122]; a mid central vowel exists as a major allophone,
   "rather resembl[ing] a closed a" [V AP30 F123]; closed *a* and open *á* separate words (*sabe*
@@ -687,6 +699,43 @@ Notes on concepts, not new concepts; keyed to ids.
 13. **Settings and words** (`everyday-transactions`, `food-drink-vocab`, `travel-transport-vocab`):
     *aluguer*, *hiace*, *katxupa*, *grogu*, escudos are [I]; check current usage.
 
+Added 9 December 2026 at the migration to `docs/languages/STANDARD.md`: every item the review left
+open is now an owner row in `docs/curriculum/reviews/kea.md` (row ids in brackets); call 3 above
+is row O3.
+
+14. **Vowel and stress claims** (O2): whether closed *a* / open *á* contrasts in stressed
+    syllables in general (AP30 F110 gives one pair, no stress position), and the two-way stress
+    default of `stress-kea` [I]; check against L12 and L02 before minimal-pair items are built.
+15. **Row order** (O4, low): reviewer B's optional reordering of rows so prerequisites come first
+    (A1 `weather-vocab` after `days-months-seasons`; `introducing-yourself`, `greetings-politeness`;
+    A2 `invitations-and-arrangements`, `polite-requests`); needed only if row order is ever used
+    for display. The engine walks the prerequisite graph.
+16. **Legal** (O6): the FLEURS card (CC BY 4.0) vs FLORES (CC BY-SA 4.0) for the same sentences;
+    Common Crawl's advice to take counsel before commercial use; whether a FineWeb-2 rank table is
+    a Derivative Database under ODC-By. Goes on the lawyer list of
+    `vocabulary-frequency-plan.md` §1.5.
+17. **Verification of blocked [I] forms** (O1, content-blocking): `yes-no-answers-and-tags-kea`,
+    `greetings-politeness`, *kantu/kal* in `questions-kea`, *bus/sis* in
+    `possessive-adjectives-kea`, `future-time-reference-kea` and the future *ál*,
+    `hortative-nu-kea`, `superlative-and-equality-kea`, `duration-and-ago-kea`, `polite-requests`,
+    `necessity-and-possibility-kea`, `causatives-and-labile-verbs-kea`,
+    `festivals-and-religion-vocab-kea`, `concessive-clauses-kea`: an AI reviewer pass against L12,
+    AP30 examples or the Peace Corps Kriolu course before content is authored. Until then these
+    concepts drop out of level certification (`certifiedLevel` counts authored concepts only),
+    leaving `cando.a1.interaction` and parts of A2–B2 thin.
+18. **Spelling-folding table** (O7): reviewed by AI only; the biggest risk to the frequency list.
+19. **No Kriolu speaker** (O8) for the "verify with reviewers" items (greetings, *nhu/nha* in town
+    and diaspora, politeness to elders, force of strong language, Badiu/Sampadjudu framing);
+    AI reviewers can only check written sources, and none is promised.
+20. **`docs/curriculum/README.md` hand-off** (O10): kea row to 51/37/37/27/22/16 = 190; the six
+    recognition-only concepts in place of "kea: none"; the FE-21 exemption for
+    `literary-and-older-grammar-kea`.
+21. **FineWeb-2 test split** (O11): to be included in the build script's cross-check counts.
+22. **Frequency primary switched** (O9): ODC-By 1.0 is not in STANDARD §2.4's allowed licences, so
+    the primary became the FLORES/FLEURS text under CC BY-SA 4.0 (bundled table share-alike) and
+    FineWeb-2 an internal cross-check (`docs/curriculum/frequency/kea.md`). The owner may restore
+    FineWeb-2 as primary by adding ODC-By 1.0 to the allowed set.
+
 ---
 
 ## Sources
@@ -717,10 +766,11 @@ Notes on concepts, not new concepts; keyed to ids.
 - FLEURS, `google/fleurs`, `data/kea_cv` train/dev/test transcripts:
   https://huggingface.co/datasets/google/fleurs/tree/main/data/kea_cv (CC BY 4.0 [V-doc
   `lingala-frequency.md` §1.1]; its Kriolu text is FLORES, CC BY-SA 4.0 upstream [V 9 Dec 2026,
-  https://raw.githubusercontent.com/facebookresearch/flores/main/README.md], so FLEURS counts stay
-  server-side: `notes/kea.md` §4) [M counted today]
+  https://raw.githubusercontent.com/facebookresearch/flores/main/README.md]). Since the 9 December
+  2026 migration it is the **primary** frequency source, under CC BY-SA 4.0
+  (`docs/curriculum/frequency/kea.md`, judgement call 22) [M counted today]
 - FineWeb-2 `kea_Latn`: https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/tree/main/data/kea_Latn
-  (ODC-By 1.0) [M counted today]
+  (ODC-By 1.0; since the migration an internal, server-side cross-check) [M counted today]
 - Wikipedia, "Cape Verdean Creole": https://en.wikipedia.org/wiki/Cape_Verdean_Creole [V,
   secondary, read today]
 - Afrobarometer, "A oficialização do crioulo continua a não ser um tema consensual entre os
@@ -731,6 +781,91 @@ Notes on concepts, not new concepts; keyed to ids.
   [V read today]
 - Council of Europe. *Common European Framework of Reference for Languages: Companion Volume.*
   Strasbourg, 2020 (via `can-do.md`).
+
+---
+
+## Completeness checklist
+
+Added 9 December 2026 at the migration to `docs/languages/STANDARD.md` (§3.4). It replaces the
+interim completeness table that was §1 of `docs/curriculum/notes/kea.md` (G1–G30, P1–P6, V1–V4,
+R1–R4, S1–S3); every concept named there is carried into a row below. Every universal domain of
+STANDARD §3.3 has a row. All 103 shared ids of `can-do.md` §2 are in the map, so there are no
+`shared:` rows. `late:` marks the two domains whose first concept sits above the domain's latest
+level. The domain assignments are the migration's own *(judgement)*; the reviewers saw the interim
+table, not this block (`reviews/kea.md`, post-review changes).
+
+```coverage
+# key | concept ids | note
+g-nominal-classification | no-inflection-kea, adjective-position-kea | No grammatical gender, noun class or classifiers [V-doc AP30 F40 in the map row]; the absence is taught in no-inflection-kea, the optional Portuguese-leaning feminine -a in adjective-position-kea
+g-determiners-definiteness | no-definite-article, demonstratives-es-kel | No true definite article: bare nouns, kel/kes and un/uns [V AP30 F9, F28, F29 via the map]
+g-number | plural-marking-kea | One optional plural marker per phrase, on the first word that can take it [V AP30 F22]
+g-personal-reference | pronouns-kea, polite-address-nhu-nha | Short and stressed pronoun sets, topic a- forms; gendered polite nhu/nha
+g-present-nonpast | bare-verb-reading-kea, imperfective-ta, progressive-sa-ta | No conjugation: bare state verbs are present, ta and sa ta mark actions
+g-core-irregular-verbs | copula-e, ten-have-and-there-is, past-copula-forms, ser-and-serba | No conjugation classes; the only suppletion is in the copula (ê, éra, ser) and ten/tene [V AP30 F54, F77 via the map]
+g-copula-existential | copula-e, copula-sta, ten-have-and-there-is | Two copulas plus subjectless ten for existence
+g-possession | possessive-adjectives-kea, possessor-di, independent-possessives, ten-have-and-there-is | Possessed before possessor (thing di owner); ten for have
+g-negation-basic | negation-ka, yes-no-answers-and-tags-kea | ka before the verb and markers, after ê
+g-questions-basic | questions-kea, yes-no-answers-and-tags-kea, question-intonation | Yes/no by intonation alone; question words first
+g-modification-basic | common-adjectives, adjective-position-kea | Adjectives mostly after the noun; agreement optional
+g-space-basic | prepositions-kea, motion-to-and-from, directions-vocab | na, pa, di, ku; no preposition after go
+g-modality-basic | modals-kre-pode-sabe | kre, pode, sabe, ten ki + bare verb
+g-future-near | imperfective-ta, future-time-reference-kea | ta is non-past and covers plans at A1; future-time-reference-kea (A2) separates future readings
+g-past-core | bare-verb-reading-kea, anterior-ba | Bare action verb = completed past; -ba for states and past-before-past
+g-past-aspect | tam-combinations-kea, anterior-ba | ta + verb + -ba (habitual past), sa ta + verb + -ba (past progressive)
+g-future-simple | future-time-reference-kea, modal-al | No separate future tense: ta with time words, sa ta for arrangements; conjectural ál [I]
+g-object-reference | object-clitics-kea, double-object-verbs | Verb clitics -m, -(b)u, -l, -nu, -s; tonic forms for polite address and after -ba/-du/-da [V AP30 F17]
+g-reflexive-middle | reflexive-kabesa | Possessive + kabésa; reciprocal with kunpanheru
+g-imperative | imperative-and-prohibitive, hortative-nu-kea | Bare verb; ka + pronoun + verb for don't; nu + verb for let's [I]
+g-comparison | comparatives-kea, superlative-and-equality-kea | más ... ki / di ki; superlative and equality frames [I]
+g-adverbs | directions-vocab, comparatives-kea, frequency-and-adverbs | No adverb-forming suffix is described in the sources read [I]; place adverbs li/la at A1, degree mutu/dimás at A2, frequency adverbs and their positions at B1
+g-time-relations | duration-and-ago-kea, completive-dja, progressive-sa-ta, time-clauses-kea | Since, ago, already, in progress
+g-deixis | demonstratives-es-kel | es/kel/kes + noun + li/la
+g-quantity | quantifiers-kea, numbers-time | No measure words or classifiers
+g-relative-basic | relative-clauses-ki | late: relative-clauses-ki is B1; A2 meets subject relatives with ki as recognition chunks in reading items (map A2 placement note; review A9 kept the ids and levels)
+g-necessity-obligation | modals-kre-pode-sabe, necessity-and-possibility-kea | ten ki at A1; meste, debe, talvês at B1 [I]
+g-word-order-clauses | pronouns-kea, double-object-verbs, relative-clauses-ki, complement-ma, topic-marking-a | SVO with prepositions in main and subordinate clauses alike [V-doc map contrast notes, AP30 F1, F4]; markers and ka sit before the verb; fronting and topic pronouns in topic-marking-a. No separate word-order concept: the order is taught inside these
+g-case-system | n/a | No case morphology on nouns [V-doc map row no-inflection-kea, AP30]; pronoun forms (short, stressed, clitic, tonic) are in g-personal-reference and g-object-reference
+g-conditional-hypothesis | si-clauses-kea, counterfactual-kea | si with ta for real, éra or -ba for unreal conditions
+g-mood-intro | purpose-clauses-pa, si-clauses-kea | No subjunctive mood [I; notes G23]: the first subjunctive-type triggers (want that, so that) take pa + new subject + bare verb; irrealis is carried by éra and -ba in conditions
+g-mood-full | modal-al, counterfactual-kea, purpose-clauses-pa | No mood category [I]; optative and inferential ál, éra/-ba irrealis and pa clauses cover what a mood system does
+g-anteriority-past | anterior-ba, tam-combinations-kea | -ba on action verbs = past before past
+g-pronoun-system-extended | independent-possessives, demonstratives-es-kel, questions-kea | di + pronoun for mine and yours; demonstratives as pronouns; question words
+g-relative-extended | relative-clauses-ki, advanced-relatives-kea | Resumptive pronouns because prepositions cannot be stranded [V AP30 F93 via the map]
+g-nonfinite-basic | modals-kre-pode-sabe, purpose-clauses-pa, verb-chains-kea | No infinitive morphology: bare verb after modals, pa + verb, verb chains
+g-reported-speech-basic | reported-speech-kea, complement-ma | fla ma, purgunta si
+g-negation-extended | negative-concord-kea | Negative words keep ka
+g-passive | passive-du | -du passive, -da past passive
+g-counterfactual-past | counterfactual-kea | éra and -ba in both clauses
+g-reported-speech-full | reported-speech-kea, relaying-detailed-arguments | Reported questions with si and question words; tense-shift rules are not described in the sources read [I]
+g-future-anteriority | time-clauses-kea, completive-dja | No future-perfect form is described in the sources read [I; verify with L12]; anteriority in the future is told with dja and time clauses
+g-causative | causatives-and-labile-verbs-kea | faze and dexa + verb [I]
+g-information-structure | focus-cleft-kea, topic-marking-a | ê + focus + ki; a- topic pronouns
+g-nonfinite-advanced | passive-du, verb-chains-kea | The -du participle and verb chains are the only non-finite forms [I]
+g-indefinites | indefinites-kea | algen, algun kusa, ningen + ka
+g-literary-forms | literary-and-older-grammar-kea, stylistic-syntax-kea | late: no separate literary tenses are described for Kriolu [I]; older and literary forms (classic mornas, early prose, Brava and Fogo forms) are a C2 recognition-only concept because the texts that use them are C2 reading
+g-sequence-of-tenses | tam-combinations-kea, reported-speech-kea, counterfactual-kea | No tense or mood agreement morphology [I]; relative anteriority with -ba across clauses
+g-formal-syntax | formal-register, professional-writing-register, stylistic-syntax-kea | Formal Kriolu leans towards Portuguese syntax; rhetorical fronting at C2
+g-aspectual-periphrases | progressive-sa-ta, completive-dja, tam-combinations-kea, verb-chains-kea | Aspect is carried by preverbal markers and verb chains
+g-nominal-style | word-building, academic-lexicon, media-kriolu-register | Nominal style follows Portuguese in formal writing and media [I]
+p-segmental-inventory | vowels-kea, nasal-vowels-kea, tx-dj-x-j-sounds, syllabic-n-and-prenasals | Full notes in phonology/kea.md
+p-sound-spelling | alupec-spelling, portuguese-style-spelling, typing-alupec-accents, alupec-careful-writing | ALUPEC display; Portuguese-style spelling recognised
+p-alphabet-script | alphabet-and-spelling-aloud, alupec-spelling | Latin script; ALUPEC digraphs tx, dj, nh, lh
+p-prosody-word | stress-kea | No tone [V AP30 F120]; lexical stress
+p-intonation | question-intonation, focus-and-emphasis-prosody, expressive-intonation, prosody-for-precision | Final rise for yes/no questions [V AP30 F103]
+p-connected-speech | connected-speech-kea, final-vowels-and-rhythm | k'el, p'el, k'ál; clitics fuse
+p-varieties | sao-vicente-sounds, regional-accents | São Vicente from B1, the other islands at C2
+r-address-system | polite-address-nhu-nha, titles-and-kin-address, greetings-politeness | Gendered polite nhu/nha, bu among peers
+r-spoken-vs-written | kriolu-and-portuguese, informal-messages, formal-register | Portuguese is the written default; chat spelling
+r-register-levels | formal-register, portuguese-continuum, register-switching | Everyday, formal and Portuguese-leaning Kriolu
+r-informal-and-youth | informal-messages, diaspora-code-switching, strong-language-awareness | Chat style, diaspora insertions, strong language
+v-variety-and-borrowing | portuguese-continuum, diaspora-code-switching, sao-vicente-variety, technology-internet-vocab | Portuguese, English and French loans; island vocabulary
+v-confusable-verbs | copula-sta, ten-have-and-there-is, modals-kre-pode-sabe, false-friends | The pairs the sources describe are ê vs sta, ten vs tene and sabe (know how); a know/know-a-person pair is not described in the sources read [I]
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Forms and offices are in Portuguese; institutional Kriolu is a register still being built
+specific | y-versus-ku, concessive-clauses-kea, reference-and-ellipsis-kea, experiencer-expressions | Kriolu grammar with no universal domain: clause vs noun 'and', concessive connectors [I], reference tracking, experiencer frames with ten and sta ku
+specific | discourse-particles-kea, reduplication-kea | Particles (nton, vocative ó) and doubled words for intensity
+specific | diaspora-and-emigration-vocab, festivals-and-religion-vocab-kea, song-lyric-lexicon | Culture-bound vocabulary: emigration, festivals and religion, lyric lexicon (recognition only)
+specific | batuku-and-finason-register, diglossia-in-practice-kea | Sung and improvised batuku and finason speech (recognition only); Kriolu-Portuguese-English diglossia
+```
 
 ---
 

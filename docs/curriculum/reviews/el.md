@@ -1,71 +1,117 @@
-# Greek (el): reviews, resolution and verdict
+# Greek (el): reviews, resolution and the disagreement log
 
-**Status:** resolver pass, session 8 (languages B), 9 December 2026.
-**Files reviewed:** `docs/curriculum/el.md` (the map) and `docs/curriculum/notes/el.md` (the
-teaching notes), as written by the session 8 author (240 concepts, 20 added, 240 notes blocks).
-**Format:** `docs/curriculum/notes/README.md` §4. This is the interim format. `notes/README.md`
-says that `docs/languages/STANDARD.md` (session 7) now supersedes it. This review was checked
-against the interim format, and migrating to STANDARD.md is an open item.
+```gate
+language: el
+reviewer_a: workflow reviewA:el 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:el 2026-12-09 (pedagogy and completeness)
+independent: yes
+findings_a: 16
+findings_b: 10
+applied: 26
+rejected: 0
+owner_rows: 17
+open: 0
+resolved_by: session 8 resolver, 2026-12-09; migrated to docs/languages/STANDARD.md §2.6 by the session 8 migration agent, 2026-12-09
+```
 
 **Both reviewers were AI.** No native speaker of Greek checked the author's work, the reviews or
 the resolution, and none is promised. Reviewer A (linguistic accuracy) and Reviewer B (learning
-design and evidence) worked independently and did not see each other's findings. Every Greek
-form in the two files is still [I], except where a [V] or [V computed] tag says otherwise. The
-resolver checked each finding on its merits. "Verified" below means checked against the
-resolver's own knowledge [I], against Okiri documents and code [V-doc], or at a source opened
-today [V]. No reference grammar (HMP, Triantafyllidis, Arvaniti) was opened in any of the three
-passes.
+design and evidence) were separate agents in separate runs that did not see each other's
+findings. They reviewed the map (`el.md`, then 240 concepts) and the interim notes
+(`notes/el.md`, which then held the pronunciation notes and the frequency plan now in
+`phonology/el.md` and `frequency/el.md`). The resolver checked each finding on its merits.
+"Verified" means checked against the resolver's own knowledge [I], Okiri documents and code
+[V-doc], or a source opened that day [V]. No reference grammar (HMP, Triantafyllidis, Arvaniti)
+was opened in any pass.
 
----
+**Migration note.** The reviews were written in the interim format (`notes/README.md` §4) and are
+restated here in the STANDARD §2.6 tables with every finding kept. Outcomes: the interim
+"accepted" and "partly" both map to **applied**; the part not taken of a "partly" finding is a
+log row. No finding was rejected. The only blocker (A1, age with είμαι) was applied in the map and
+the notes before the migration, so no blocker is outstanding and none ends as owner. Every open
+item of the interim verdict is now an **owner** row in the log and a judgement call in the map
+(§6 items 12–22). The interim verdict was **PASS WITH OPEN ITEMS**.
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| A1 | **blocker** | Age is given as said with έχω or είμαι. Standard Modern Greek uses only είμαι + years in the genitive (the χρονών/ετών label). The `eimai-and-echo` note also called the es/fr "have" transfer correct, when it is the error. | map `eimai-and-echo`, `introducing-yourself`; notes same blocks |
-| A2 | major | "χιλιάδες + genitive" is wrong after a numeral multiplier: the counted noun keeps its own case, and the multiplier agrees with feminine χιλιάδες. Missing: εκατό is invariable, and εκατομμύριο is a neuter noun. | `large-numbers-and-fractions` |
-| A3 | major | The -εύω perfective stem is -εψ- (the δούλεψα type), not -ευ(σ)-. The -άω subclasses in -ασ- and -εσ- are missing. | notes `verb-stem-classes` |
-| A4 | major | The vowel-stem present class (λέω, τρώω, ακούω, κλαίω) and πάω are missing, although they are among the most frequent verbs. | `present-tense-conjugations` |
-| A5 | major | Seasons are written in lower case. Only days and months are capitalised. | `days-months-seasons` |
-| A6 | major | The map says the accent is "not written on capitals". In fact it is written before an initial capital and dropped only in all-capital words. The monosyllables that carry it (ή, πού, πώς) and the disambiguating accent on an enclitic are missing. | map `script-accent-mark`, header orthography line; notes |
-| A7 | minor | τον, έναν and αυτόν keep -ν always in current school grammar. The conditional rule applies to την, δεν and μην. Usage varies (moderate confidence). | `final-n-rule` |
-| A8 | minor | The masculine -ές/-ούς nouns (καφές, παππούς; plurals -έδες/-ούδες) and the feminine -ού nouns are missing. 11 does not change for gender; 13, 14, 21 and the like do. | `noun-endings-nominative`, `numbers-gender-agreement` |
-| A9 | minor | Dates use cardinal numbers, with an ordinal only for the 1st. The en transfer error is missing. | `dates-and-ordinals` |
-| A10 | minor | Spanish *se lo* has the same clitic order as Greek. Only French *le lui* reverses it. | notes `indirect-object-pronouns` |
-| A11 | minor | The γχ/γξ [ŋ] digraphs are missing. §3 leaves out the palatal stops [c ɟ] and [ŋ]. | `script-consonant-digraphs`; notes §3 |
-| A12 | minor | The polar-question tune is a low accent (L*) on the questioned word followed by a rise-fall edge (H- L%), not only a rise-fall. | `question-intonation`; notes §3 |
-| A13 | minor | The middle-verb list has "like to think", which is garbled, and should read "think, be glad". κάνει takes weather nouns, not adjectives. pt-BR has an intervocalic tap, so the transfer is positive. | `middle-verbs-frequent`, `weather-vocab`, `tapped-r` |
-| A14 | minor | CGL-linked A1 coursebooks appear to introduce the aorist and the perfective after θα/να at A1. Okiri's A2 placement is its own judgement and must not be presented as CGL's. | map §2 A1 Placement, §6 item 1 |
-| A15 | minor | Greek capitalises nationality nouns. Nationality adjectives and language names are in lower case. | `script-capitals-and-punctuation` |
-| A16 | minor | The nonverbal "no" (upward head tilt or raised eyebrows, often with a tongue click) is missing. It is very common in clips and is misread as a nod. | `short-reactions` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | el.md; notes/el.md | map `eimai-and-echo`, `introducing-yourself`; notes same blocks | blocker | Age is given as said with έχω or είμαι. Standard Modern Greek uses only είμαι + years in the genitive (the χρονών/ετών label). The `eimai-and-echo` note also called the es/fr "have" transfer correct, when it is the error. | applied |
+| A2 | el.md; notes/el.md | `large-numbers-and-fractions` | major | "χιλιάδες + genitive" is wrong after a numeral multiplier: the counted noun keeps its own case, and the multiplier agrees with feminine χιλιάδες. Missing: εκατό is invariable, and εκατομμύριο is a neuter noun. | applied |
+| A3 | notes/el.md | notes `verb-stem-classes` | major | The -εύω perfective stem is -εψ- (the δούλεψα type), not -ευ(σ)-. The -άω subclasses in -ασ- and -εσ- are missing. | applied |
+| A4 | el.md; notes/el.md | `present-tense-conjugations` | major | The vowel-stem present class (λέω, τρώω, ακούω, κλαίω) and πάω are missing, although they are among the most frequent verbs. | applied |
+| A5 | el.md; notes/el.md | `days-months-seasons` | major | Seasons are written in lower case. Only days and months are capitalised. | applied |
+| A6 | el.md; notes/el.md | map `script-accent-mark`, header orthography line; notes | major | The map says the accent is "not written on capitals". In fact it is written before an initial capital and dropped only in all-capital words. The monosyllables that carry it (ή, πού, πώς) and the disambiguating accent on an enclitic are missing. | applied |
+| A7 | el.md; notes/el.md | `final-n-rule` | minor | τον, έναν and αυτόν keep -ν always in current school grammar. The conditional rule applies to την, δεν and μην. Usage varies (moderate confidence). | applied (partly: see log D2) |
+| A8 | el.md; notes/el.md | `noun-endings-nominative`, `numbers-gender-agreement` | minor | The masculine -ές/-ούς nouns (καφές, παππούς; plurals -έδες/-ούδες) and the feminine -ού nouns are missing. 11 does not change for gender; 13, 14, 21 and the like do. | applied |
+| A9 | el.md; notes/el.md | `dates-and-ordinals` | minor | Dates use cardinal numbers, with an ordinal only for the 1st. The en transfer error is missing. | applied |
+| A10 | notes/el.md | notes `indirect-object-pronouns` | minor | Spanish *se lo* has the same clitic order as Greek. Only French *le lui* reverses it. | applied |
+| A11 | el.md; notes/el.md §3 (now phonology/el.md) | `script-consonant-digraphs`; notes §3 | minor | The γχ/γξ [ŋ] digraphs are missing. §3 leaves out the palatal stops [c ɟ] and [ŋ]. | applied |
+| A12 | el.md; notes/el.md §3 (now phonology/el.md) | `question-intonation`; notes §3 | minor | The polar-question tune is a low accent (L*) on the questioned word followed by a rise-fall edge (H- L%), not only a rise-fall. | applied |
+| A13 | el.md; notes/el.md | `middle-verbs-frequent`, `weather-vocab`, `tapped-r` | minor | The middle-verb list has "like to think", which is garbled, and should read "think, be glad". κάνει takes weather nouns, not adjectives. pt-BR has an intervocalic tap, so the transfer is positive. | applied |
+| A14 | el.md | map §2 A1 Placement, §6 item 1 | minor | CGL-linked A1 coursebooks appear to introduce the aorist and the perfective after θα/να at A1. Okiri's A2 placement is its own judgement and must not be presented as CGL's. | applied (placement check: owner row D9) |
+| A15 | el.md; notes/el.md | `script-capitals-and-punctuation` | minor | Greek capitalises nationality nouns. Nationality adjectives and language names are in lower case. | applied |
+| A16 | el.md; notes/el.md | `short-reactions` | minor | The nonverbal "no" (upward head tilt or raised eyebrows, often with a tongue click) is missing. It is very common in clips and is misread as a nod. | applied (partly: see log D3) |
 
 Reviewer A also asked the resolver to confirm that the fixed formulae πόσο κάνει and δεν μου
-αρέσει count as formula labels under `can-do.md` §3 (see the disagreement log, D4).
+αρέσει count as formula labels (log D4).
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-| # | Severity | Finding (summary) | Where |
-|---|---|---|---|
-| B1 | major | Six concepts are taught for recognition only in the notes but are not flagged that way in the map. The engine sets `productive = true` unless an id is on the recognition-only list, so it would ask for recall or production (for example, a C2 learner writing Katharevousa). Affected: `katharevousa-texts`, `everyday-spoken-forms`, `cypriot-greek-awareness`, `strong-language-awareness`, `slang-and-youth-lexicon`, `learned-forms-in-news`. | map rows; notes; `ConceptTaxonomy.swift` l.36; `MasteryRule.swift` |
-| B2 | major | Two A1 script concepts in the el reading gate cannot be mastered as written. `script-greek-overview` has only a recognition tap. `script-i-and-o-spellings` is "per ending" and has no A1 threshold. The script blocks also name no recall or productive item. | notes script blocks; `non-latin-foundation.md` §2.4 |
-| B3 | major | Only 17 of 240 blocks state mastery evidence, and almost none say what counts on the feed path. The B2–C2 open tasks have no rubric. | notes §2 |
-| B4 | major | Map §7 still says FrequencyWords is "MIT". The lists are CC BY-SA 4.0 (README re-checked at the source). | map §7 |
-| B5 | minor | Above A1, the concept vocabulary sizes add up to much less than the cumulative lemma targets, and nothing says where the rest is taught or proved. | notes §4.5 |
-| B6 | minor | The source plan departs from the brief (FrequencyWords "Check only") and from the plan §1.3 without logging it. §4.6 treats server-side use as the default, but the plan recommends bundling the table (case B). | notes §4.6, §5 |
-| B7 | minor | `word-order-and-focus` (counted grammar) depends on a pronunciation concept that cannot be proved (D8). `articles-and-gender` waits for the whole six-step script chain via `script-accent-mark`, which goes against the sound-first, interleaved design. | map prerequisites |
-| B8 | minor | `stress-shift-in-inflection` says spoken stress is "reliable" to score. §3 says ASR hides stress errors. | notes block |
-| B9 | minor | R3 cites English mixing that the map row does not mention. S3 is "covered" by engine behaviour with no N/A statement. The swearing source tag is weaker in the map ([I]) than in the notes ([V computed]). | map, notes §1 |
-| B10 | minor | `notes/README.md` is superseded by `docs/languages/STANDARD.md`. The notes header does not say so. | notes header |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | el.md; notes/el.md | map rows; notes; `ConceptTaxonomy.swift` l.36; `MasteryRule.swift` | major | Six concepts are taught for recognition only in the notes but are not flagged that way in the map. The engine sets `productive = true` unless an id is on the recognition-only list, so it would ask for recall or production (for example, a C2 learner writing Katharevousa). Affected: `katharevousa-texts`, `everyday-spoken-forms`, `cypriot-greek-awareness`, `strong-language-awareness`, `slang-and-youth-lexicon`, `learned-forms-in-news`. | applied (residue outside the language files: owner row O1) |
+| B2 | notes/el.md | notes script blocks; `non-latin-foundation.md` §2.4 | major | Two A1 script concepts in the el reading gate cannot be mastered as written. `script-greek-overview` has only a recognition tap. `script-i-and-o-spellings` is "per ending" and has no A1 threshold. The script blocks also name no recall or productive item. | applied |
+| B3 | notes/el.md | notes §2 | major | Only 17 of 240 blocks state mastery evidence, and almost none say what counts on the feed path. The B2–C2 open tasks have no rubric. | applied (partly: see log D6) |
+| B4 | el.md | map §7 | major | Map §7 still says FrequencyWords is "MIT". The lists are CC BY-SA 4.0 (README re-checked at the source). | applied (brief wording outside the language files: owner row O2) |
+| B5 | notes/el.md §4.5 (now frequency/el.md) | notes §4.5 | minor | Above A1, the concept vocabulary sizes add up to much less than the cumulative lemma targets, and nothing says where the rest is taught or proved. | applied |
+| B6 | notes/el.md §4.6, §5 (now frequency/el.md) | notes §4.6, §5 | minor | The source plan departs from the brief (FrequencyWords "Check only") and from the plan §1.3 without logging it. §4.6 treats server-side use as the default, but the plan recommends bundling the table (case B). | applied |
+| B7 | el.md | map prerequisites | minor | `word-order-and-focus` (counted grammar) depends on a pronunciation concept that cannot be proved (D8). `articles-and-gender` waits for the whole six-step script chain via `script-accent-mark`, which goes against the sound-first, interleaved design. | applied |
+| B8 | notes/el.md; el.md §4 | notes block | minor | `stress-shift-in-inflection` says spoken stress is "reliable" to score. §3 says ASR hides stress errors. | applied |
+| B9 | el.md; notes/el.md | map, notes §1 | minor | R3 cites English mixing that the map row does not mention. S3 is "covered" by engine behaviour with no N/A statement. The swearing source tag is weaker in the map ([I]) than in the notes ([V computed]). | applied |
+| B10 | notes/el.md | notes header | minor | `notes/README.md` is superseded by `docs/languages/STANDARD.md`. The notes header does not say so. | applied |
 
-Reviewer B confirmed several points as sound: `validate.py` passes, there are exactly 240 blocks
-that match the map ids, levels and categories, all prerequisites resolve, all 103 shared ids are
-present, no invented sentences were found, the `el_50k.txt` figures and ranks reproduce, the
-letter shares reproduce, and the wordfreq, Simplemma, UD-GUD and kaikki claims are correct. The
+Reviewer B confirmed several points as sound: `validate.py` passed, there were exactly 240 blocks
+matching the map ids, levels and categories, all prerequisites resolved, all 103 shared ids were
+present, no invented sentences were found, the `el_50k.txt` figures and ranks reproduced, the
+letter shares reproduced, and the wordfreq, Simplemma, UD-GUD and kaikki claims were correct. The
 Leipzig bot challenge was confirmed.
 
----
+## Disagreement log
 
-## 3. Resolution table
+The two reviewers did not contradict each other on any point. The rows cover places where their
+findings interact, every finding the resolver did not take exactly as proposed, every open item
+of the interim verdict (O1–O11), and the post-review changes of the migration (M1–M3).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | `script-accent-mark`: A6 against B7 | Make the accent concept fuller (capitals, monosyllables, enclitics) | Remove it as the prerequisite of `articles-and-gender` | Both applied: fuller concept; it gates spelling-graded items, typing and `stress-and-accent`, not the first nouns | No conflict between the two findings | resolved |
+| D2 | `final-n-rule` (A7, partly) | τον, έναν, αυτόν always keep -ν; accept both spellings only for την before other consonants | (no finding) | Rule stated as A proposes; the grader also accepts both spellings of τον/έναν, with a note | Older grammars and much native writing apply the conditional rule to τον too; A's confidence was moderate. Settled by reading the final-ν section of the current Gymnasium grammar and Triantafyllidis (map judgement call 12) | owner |
+| D3 | Nonverbal "no" (A16, partly) | Add the upward tilt for no, and the side-to-side tilt "that does not mean no" | (no finding) | Upward tilt added; the sideways shake hedged as possibly "what?" [I]; recognition items on it wait | Resolver less sure of the sideways gesture. Settled by a gesture-studies source or labelled pool clips (map judgement call 13) | owner |
+| D4 | Formula labels (A's question) | Confirm πόσο κάνει and δεν μου αρέσει are acceptable labels | (no finding) | Kept as labels: fixed two- or three-word formulae named as frames, like θα ήθελα | Not invented example sentences *(judgement)* | resolved |
+| D5 | `script-greek-overview` (B2) | (no finding) | Mark it recognition only, or give it a recall item | Recall item (hear and type the letter) | Recognition only needs the index list to change before the engine honours it; the A1 gate would stay locked | resolved |
+| D6 | Mastery evidence per block (B3, partly) | (no finding) | One bespoke mastery clause in every block | Seven category profiles referenced from every entry; bespoke counts kept where they existed | Meets the evidence requirement without 240 bespoke clauses. Whether the owner wants bespoke thresholds per concept is the owner's call (map judgement call 14) | owner |
+| D7 | `everyday-spoken-forms` (B1 option) | (no finding) | Recognition only, or a choose-the-word recall item | Recognition only | Use is taught and proved at B1 in `discourse-particles` | resolved |
+| D8 | `learned-forms-in-news` (B1 option) | (no finding) | Recognition only at B2, production in an existing C1 id | Production proved in `learned-syntax-in-writing` (C1) | The C1 id reaches the learned layer through `learned-participles` and `nominalisation`; FE-21 exemption via O1 | resolved |
+| D9 | CGL placement of aspect (A14) | CGL-linked A1 coursebooks introduce the aorist at A1; do not imply CGL support for A2 | (no finding) | Attribution corrected; the A2 placement kept as Okiri's frequency-first judgement | Settled by the CGL syllabus book and the *Κλικ στα ελληνικά* A1 contents (map judgement calls 1 and 15) | owner |
+| O1 | Recognition-only index list (B1 residue) | (no finding) | Engine asks recall unless the id is on the list | Seven el ids to be added to `curriculum/README.md` by the index owner; two need FE-21 | Outside the language files (map judgement call 16) | owner |
+| O2 | Brief licence wording (B4 residue) | (no finding) | FrequencyWords lists are CC BY-SA 4.0, not MIT | Map fixed; `docs/languages/el.md` §2.1 still says MIT | Outside the language files (map judgement call 17) | owner |
+| O3 | CGL grammar placements | see D9 | see D9 | see D9 | Same item as D9 | owner |
+| O4 | Index counts | (no finding) | (no finding) | `curriculum/README.md` to say 241 concepts, 221 counted | Outside the language files (map judgement call 18) | owner |
+| O5 | Leipzig terms | (no finding) | Bot challenge confirmed | Not used until a person reads the terms | Map judgement call 19; `frequency/el.md` Sources | owner |
+| O6 | Script-concept category | (no finding) | (no finding) | Grammar for el and ru, pronunciation in the other non-Latin maps | Owner decision `non-latin-foundation.md` §12 (map judgement call 11) | owner |
+| O7 | Frequency source and bundled table (B6) | (no finding) | Deviation from the brief and plan was unlogged | Logged; FrequencyWords interim primary, bundled table case B | Owner confirms (map judgement call 20) | owner |
+| O8 | Three unsettled points | see D2, D3, D6 | see D2, D3, D6 | see D2, D3, D6 | Same items as D2, D3, D6 | owner |
+| O9 | Swearing in Kids | (no finding) | (no finding) | Recommend never | Owner decision (map judgement call 21) | owner |
+| O10 | Migration to STANDARD.md | (no finding) | B10: notes header did not name the supersession | Done on 9 Dec 2026: five files, gate blocks, coverage block | Acceptance suite C1–C6 pass after the migration | resolved |
+| O11 | No native review | (no finding) | (no finding) | Every Greek label stays [I]; map judgement call 9 lists the labels to check | AI-only rule (STANDARD ground rules); a known limit, not a defect to fix | owner |
+| M1 | `confusable-verbs` added in the migration | (not reviewed) | (not reviewed) | Added so that domain `v-confusable-verbs` has a concept | Post-review change; checked by the next review pass (map judgement call 22) | owner |
+| M2 | `aspect-nuances` re-described in the migration | (not reviewed) | (not reviewed) | Phase verbs with an imperfective να-clause, for domain `g-aspectual-periphrases` | Post-review change; checked by the next review pass (map judgement call 22) | owner |
+| M3 | Generic Pitfalls lines and mapped fields in the notes | (not reviewed) | (not reviewed) | 118 entries got Pitfalls (and vocabulary Use) lines built from their existing fields | Post-review change; checked by the next review pass (map judgement call 22) | owner |
+
+## Resolution details (interim pass, kept)
+
+What the resolver changed for each finding, and why (interim decision: accepted or partly).
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -96,54 +142,35 @@ Leipzig bot challenge was confirmed.
 | B9 | accepted | Map `slang-and-youth-lexicon` now covers English loans and code-switching. Notes S3 now reads "N/A as a concept: reading aids are engine behaviour…". Map tag for `swearing-recognition-basics`: "[V computed: rank 1,500 in `el_50k.txt`]". | Correct. Reviewer B reproduced the rank. |
 | B10 | accepted | Notes header: "interim format; to be migrated to `docs/languages/STANDARD.md`, session 7". This review states which standard it was checked against. | `notes/README.md` line 3 confirms the supersession [V-doc]. |
 
-**Totals:** 26 findings. 23 accepted, 3 partly (A7, A16, B3), 0 rejected.
+**Checks after the resolution** [V computed, 9 Dec 2026]: `validate.py` passed with 240 concepts;
+the notes had 240 blocks, one per map id, each ending with a mastery profile; no id was renamed,
+removed or re-levelled.
 
-**Checks after the resolution** [V computed, today]:
-- `python3 docs/curriculum/validate.py docs/curriculum/el.md` passes: 240 concepts (A1 71, A2 46, B1 47, B2 34, C1 25, C2 17), "ids unique, prerequisites resolve, none above its dependent, no cycles, can-dos covered, bullets match".
-- The notes have 240 blocks, one per map id. No id is missing or extra, and every block's level and category match the map.
-- All 240 blocks end with a mastery profile.
-- No id was renamed, removed or re-levelled. No concept was added in this pass.
+## Post-review changes (migration)
 
----
+Made on 9 December 2026 while migrating to `docs/languages/STANDARD.md`; the two reviewers did not
+see them (log rows M1–M3, map judgement call 22):
 
-## 4. Disagreement log
-
-The two reviewers did not contradict each other on any point. The entries below cover places
-where their findings interact, and every point where the resolver did not take a finding exactly
-as proposed.
-
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | `script-accent-mark`: A6 against B7 | A6 makes the accent concept more complete: capitals, monosyllables, enclitics. B7 removes it as the prerequisite of `articles-and-gender`, so that nouns do not wait for it. | No conflict. Both were applied: the accent concept is fuller, and it still gates spelling-graded items, typing (`script-typing-greek`) and `stress-and-accent`, but not the first nouns. **Settled.** |
-| D2 | `final-n-rule` (A7, partly) | A: τον, έναν and αυτόν always keep -ν. Accept both spellings only for την before other consonants. Resolver: the rule is stated as A proposes, but the grader also accepts both spellings of τον/έναν, because older grammars and much native writing apply the conditional rule to τον too, and A's confidence was moderate. | **Open:** settled by reading the final-ν section of the current Greek school grammar (the Gymnasium grammar) and the Triantafyllidis grammar. If both require τον always, the grader can drop the leniency for τον. |
-| D3 | Nonverbal "no" (A16, partly) | A: add the upward tilt for no and "the side-to-side tilt that does not mean no". Resolver: the upward tilt is added. For side-to-side, the resolver's knowledge is that a sideways shake can signal "what?" or incomprehension, and it is less clear than the reviewer's wording suggests, so it is hedged [I]. | **Open:** settled by an ethnographic or gesture-studies source on Greek head gestures, or by labelled clips from the pool. Recognition items on the sideways gesture wait until then. |
-| D4 | Formula labels (A's question) | A: confirm that πόσο κάνει and δεν μου αρέσει are acceptable labels under `can-do.md` §3. Resolver: they are fixed two- or three-word formulae named as frames, of the same kind as θα ήθελα and χρόνια πολλά. They are not invented example sentences, so they are acceptable as labels. | **Settled** *(judgement)*. Labels stay. No sentence-length Greek was added in this pass. |
-| D5 | `script-greek-overview` (B2) | B offers two fixes: mark it recognition only, or give it a recall item. Resolver: recall item (hear and type the letter), because recognition only needs the index owner to update the list before the engine honours it, and the A1 gate would stay locked in the meantime. | **Settled.** It can switch to recognition only later if the owner prefers. |
-| D6 | Mastery evidence per block (B3, partly) | B: one bespoke mastery clause in every one of the 240 blocks, with item type, count, threshold, days and feed evidence. Resolver: seven category profiles, each with lesson and feed evidence and the B2+ rubric, referenced from every block. Bespoke counts are kept where a block already had one. | **Partly settled.** Every block now states its evidence through its profile. Per-concept item counts beyond the profile defaults are left to authoring. **Open:** whether the owner wants bespoke thresholds per concept. |
-| D7 | `everyday-spoken-forms` (B1 option) | B: either recognition only, or say that A1 recall is a choose-the-right-word item. Resolver: recognition only, because use is already taught and proved at B1 in `discourse-particles`, and that avoids asking A1 learners to produce ρε or βρε. | **Settled.** |
-| D8 | `learned-forms-in-news` (B1 option) | B: make the B2 id recognition only and send production to an existing C1 id. Resolver: production is proved in `learned-syntax-in-writing` (C1), which already depends on `learned-participles` and `nominalisation`. No prerequisite was added, because the C1 id reaches the learned layer through those concepts. | **Settled.** Being a grammar id, it needs the FE-21 exemption entry (O1). |
-| D9 | CGL placement of aspect (A14) | A: CGL-linked A1 coursebooks introduce the aorist at A1, so the map should not imply CGL support for A2. Author: chunk-first A1 with the system at A2. Resolver: the attribution was corrected and the placement kept as Okiri's frequency-first judgement. | **Open:** settled by the CGL syllabus book (*Νέο αναλυτικό εξεταστικό πρόγραμμα*) and the *Κλικ στα ελληνικά* A1 contents. The A1 specification page opened today has no grammar list. |
-
----
-
-## 5. Verdict
-
-**PASS WITH OPEN ITEMS.**
-
-No blocker is open: A1 (age) is fixed in the map and the notes. Each major was fixed in the two
-el files. One major, B1, still has a residue outside this session's files: the engine honours
-"recognition only" only once the ids are on the index list. That is why the verdict is not a
-plain PASS.
-
-**Open items:**
-1. **O1 (from B1, major residue).** The index owner adds seven el ids to the recognition-only list in `docs/curriculum/README.md`: `katharevousa-texts` and `learned-forms-in-news` (grammar, so they need the FE-21 exemption request), and `swearing-recognition-basics`, `strong-language-awareness`, `cypriot-greek-awareness`, `everyday-spoken-forms` and `slang-and-youth-lexicon`. Until then the engine asks recall and, for the two grammar ids, a productive use.
-2. **O2 (from B4).** `docs/languages/el.md` §2.1 row 4 and S13 still call FrequencyWords "Repository MIT". The brief's owner should change this to "MIT for code, CC BY-SA 4.0 for the lists".
-3. **O3 (A14, D9).** Check the A1–B1 grammar placements against the CGL syllabus book and the *Κλικ στα ελληνικά* A1 contents. Every CGL grammar placement stays [I].
-4. **O4.** The index counts in `curriculum/README.md` still say el has 220 concepts (69/39/38/32/25/17). The map has 240 (71/46/47/34/25/17), 220 of which count for level-up. "15 script-track concepts" means the 14 `script-` ids plus `alphabet-and-spelling-aloud`. The index owner should update this.
-5. **O5.** Leipzig Corpora Collection terms: a person must read them in a browser, because of the bot challenge. Leipzig is not used until then.
-6. **O6.** The owner decides on the script-concept category: grammar for el and ru, pronunciation for the other non-Latin maps (`non-latin-foundation.md` §12, decision 1).
-7. **O7.** The owner confirms the frequency-source deviation (notes §5 item 1a) and the bundled-table case B (§4.6).
-8. **O8 (D2, D3, D6).** Three items are still unsettled: the final-ν rule for τον/έναν, the meaning of the sideways head gesture, and whether to set bespoke per-concept mastery thresholds.
-9. **O9.** The owner decides whether `swearing-recognition-basics` ever appears in Kids. The recommendation is never.
-10. **O10.** Migrate to the format in `docs/languages/STANDARD.md` (session 7). This review was checked against the interim `notes/README.md` format.
-11. **O11.** There is no native review. Every Greek label is [I], and the two AI reviewers did not open a reference grammar. Labels that need a native check before authoring are listed in map §6 item 9.
+1. **Added `confusable-verbs`** (B1 vocabulary; prerequisites `common-verbs`, `two-stems-aspect`;
+   can-do `cando.b1.vocabulary`) because the universal domain `v-confusable-verbs` had no concept.
+   Map row, B1 bullet and counts, summary table and implementation list updated: 241 concepts, 221
+   counted for level-up; `validate.py` passes. Its notes entry cites ranks computed today from the
+   pinned `el_50k.txt` [V computed].
+2. **Re-described `aspect-nuances`** (adds phase verbs with an imperfective να-clause) so that the
+   domain `g-aspectual-periphrases` is honestly realised. Id, level and prerequisites unchanged.
+3. **Notes migrated to five fields.** Field renames only for grammar; for vocabulary, **Use** is the
+   map row's description and **Pitfalls** is built from "Each entry carries"; for phrasing and
+   register, **Pitfalls** is a new generic line built from the register boundary [I]; every
+   **Sources** line is the map row's source with its tags. No teaching content was dropped.
+4. **Consistency fix in the stress scoring** of `stress-and-accent` (notes and phonology): spoken
+   stress is feedback only until a scorer exists, as B8 already fixed for
+   `stress-shift-in-inflection` and as the map §4 line says.
+5. **Phonology file:** the inventory tables now cite a secondary source read today (Wikipedia,
+   "Modern Greek phonology", adapting Arvaniti 2007) [V]; minimal-pair lines added for the eight
+   pronunciation concepts that had none, marked "added in the migration".
+6. **Frequency file:** the FrequencyWords licence was re-read today at the README (CC BY-SA 4.0 for
+   content) together with the CC BY-SA 4.0 legal code; `el_50k.txt` re-downloaded and pinned by
+   checksum. The primary is unchanged (it clears the licence rule). Band edges proposed as the
+   French edges.
+7. **Map:** the `## Completeness checklist` coverage block (from the interim notes §1) and
+   judgement calls 12–22 (the owner rows) were added.

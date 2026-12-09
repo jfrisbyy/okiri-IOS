@@ -1,13 +1,37 @@
-# Nigerian Pidgin (pcm, Naijá): review record
+# Nigerian Pidgin (pcm, Naijá): reviews and disagreement log
 
-**Status:** resolver pass, session 8 (languages B), 9 December 2026. Format: `notes/README.md` §4.
-Files reviewed: `docs/curriculum/pcm.md` (the map) and `docs/curriculum/notes/pcm.md` (the notes).
+```gate
+language: pcm
+reviewer_a: workflow reviewA:pcm 2026-12-09 (linguistic accuracy)
+reviewer_b: workflow reviewB:pcm 2026-12-09 (pedagogy, completeness and evidence)
+resolver: workflow resolver:pcm 2026-12-09; migrated to STANDARD.md §2.6 by the session 8 migration agent 2026-12-09
+independent: yes
+findings_a: 16
+findings_b: 15
+applied: 29
+rejected: 0
+owner: 2
+open: 0
+```
 
-**Who reviewed.** Two independent AI reviewers (A: linguistic accuracy; B: learning design and
-evidence) worked without seeing each other's findings and edited no files. The resolver, also AI,
-checked each claim before deciding. **No native speaker of Naija and no Nigerian linguist checked
-any of this work, and none is assumed or promised.** Where neither reviewers nor resolver could
-settle a point from a published source or a corpus count, it is logged as open below.
+**Status.** `docs/languages/STANDARD.md` §2.6. The two reviews and the resolution were run on
+9 December 2026 in the interim format (`notes/README.md` §4) over the map (`docs/curriculum/pcm.md`)
+and the interim notes, which then also held the pronunciation notes and the frequency plan now in
+`phonology/pcm.md` and `frequency/pcm.md`. This file keeps every original finding with its original
+wording, severity and file; the migration on the same day only re-laid it into the standard's tables,
+set each outcome to `applied`, `rejected (see log)` or `owner`, turned every open item into an `owner`
+row (each also added to the map's "Judgement calls to verify"), and added "Post-review changes
+(migration)".
+
+**Who reviewed.** Two independent AI reviewers (A: linguistic accuracy; B: learning design,
+completeness and evidence) worked in separate runs without seeing each other's findings and edited no
+files. The resolver, also AI, checked each claim before deciding. **No native speaker of Naija and no
+Nigerian linguist checked any of this work, and none is assumed or promised.**
+
+**Verdict carried over.** Interim verdict: PASS WITH OPEN ITEMS. The only blocker (B1) was applied in
+full by the resolver; no blocker is outstanding, none ends as `owner`, and no concept of the map is
+pending. Outcomes: 29 applied, 0 rejected, 2 owner (B7 and B9, whose applied parts are
+described in their rows).
 
 **What the resolver verified today (9 December 2026).**
 - UD_Naija-NSC: `LICENSE.txt` and `README.md` re-fetched from
@@ -29,62 +53,92 @@ settle a point from a published source or a corpus count, it is logged as open b
 
 ---
 
-## Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Sources used by A: APiCS 17 CLDF export [V]; UD_Naija-NSC train + dev recounted by UPOS and
 deprel [V computed]; everything else [I].
 
-| # | Severity | Finding (short) | Files |
-|---|---|---|---|
-| A1 | major | UD *de* is the 3pl subject pronoun "they" (PRON nsubj 1,076 of 1,104), not a spelling of *dey*; `pronouns-pcm` omits it and the *dey/de* fold would merge two words | map `pronouns-pcm`, decision 2, `everyday-spelling-pcm`; notes §4 rule 2, §5 Q3 |
-| A2 | major | *say* is the speech verb (630, all VERB); only *sey* is the complementiser (1,595 SCONJ). Counting "sey 1,698, say 720" as complementiser evidence and folding *sey/say/se* corrupts the rank list | map `complement-sey`, decision 2; notes `complement-sey`, §4 rule 2 |
-| A3 | major | Concept descriptions shipping to the app contain unsourced Naija clauses (*I dey house*, *I get car*, …) and altered APiCS examples (17-8, 17-184, 17-106, 17-99) | map table and implementation list |
-| A4 | major | `complement-sey` at B1 though *sey* is a top-ten spoken form and A1/A2 relay frames use *dem sey*; suggests re-level to A2 (and, lighter, simple *wey* relatives at A2) | map; notes A1/A2 mediation blocks |
-| A5 | major | `deep-naija-recognition` lists realis *kom* as deep and recognition-only; APiCS *ko̱m* is the A2 *con* | map, notes |
-| A6 | minor | "*no* before the marker for every negative" is too strong: irrealis *for* precedes *no* (F44, ex 17-73) | map `negation-no-pcm`, `negation-with-markers-pcm` |
-| A7 | minor | Possessives omit *your* and *our*; 1sg object should display as *me* (UD 867) not *mi* (2) | map `possessive-before-noun-pcm`, `pronouns-pcm` |
-| A8 | minor | *abi* is mostly a tag (initial 10, medial 30, final 8), not only "in front"; *abi* "or" missing | map `questions-pcm`, `everyday-connectors` |
-| A9 | minor | "leg covers leg and foot" mis-sourced to F113 (finger/toe, differentiated) | map, notes `body-vocab` |
-| A10 | minor | Only the teeth-suck click described; APiCS records a click meaning "no" (F108, ex 17-189) | map `interjections-and-clicks-pcm` |
-| A11 | minor | Tone notes miss the rare downstep, the stress contour rule and the single-tone vs fully specified split (F120) | map, notes §3 |
-| A12 | minor | Two wrong transfer notes: Hindi needs *hai*; the zh-Hans comparative note is garbled | notes `stative-verbs-as-adjectives`, `comparative-pass` |
-| A13 | minor | Open items settleable now: *meh* = *make*; *plenty* is a stative verb (F23); *de* by A1 | notes §4, §5, `quantifiers-pcm` |
-| A14 | minor | Comitative *follow* chain missing (F70) | map `serial-verbs-pcm`, `take-instrument-chains` |
-| A15 | minor | "*pass* alone for 'too much'" unsourced and untagged | map `comparative-pass` |
-| A16 | minor | Resumptive pronoun presented as the norm in *wey* relatives; F92 is the Port Harcourt lect, gaps are common in UD | map, notes `relative-clauses-wey` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map; notes | `pronouns-pcm`, decision 2, `everyday-spelling-pcm`; notes §4 rule 2, §5 Q3 | major | UD *de* is the 3pl subject pronoun "they" (PRON nsubj 1,076 of 1,104), not a spelling of *dey*; `pronouns-pcm` omits it and the *dey/de* fold would merge two words | applied |
+| A2 | map; notes | `complement-sey`, decision 2; notes §4 rule 2 | major | *say* is the speech verb (630, all VERB); only *sey* is the complementiser (1,595 SCONJ). Counting "sey 1,698, say 720" as complementiser evidence and folding *sey/say/se* corrupts the rank list | applied |
+| A3 | map | table and implementation list | major | Concept descriptions shipping to the app contain unsourced Naija clauses and altered APiCS examples (17-8, 17-184, 17-106, 17-99) | applied |
+| A4 | map; notes | `complement-sey`; A1/A2 mediation blocks | major | `complement-sey` at B1 though *sey* is a top-ten spoken form and A1/A2 relay frames use *dem sey*; suggests re-level to A2 (and, lighter, simple *wey* relatives at A2) | applied (re-level); *wey* at A2: owner, log 3 |
+| A5 | map; notes | `deep-naija-recognition` | major | `deep-naija-recognition` lists realis *kom* as deep and recognition-only; APiCS *ko̱m* is the A2 *con* | applied |
+| A6 | map | `negation-no-pcm`, `negation-with-markers-pcm` | minor | "*no* before the marker for every negative" is too strong: irrealis *for* precedes *no* (F44, ex 17-73) | applied |
+| A7 | map | `possessive-before-noun-pcm`, `pronouns-pcm` | minor | Possessives omit *your* and *our*; 1sg object should display as *me* (UD 867) not *mi* (2) | applied |
+| A8 | map | `questions-pcm`, `everyday-connectors` | minor | *abi* is mostly a tag (initial 10, medial 30, final 8), not only "in front"; *abi* "or" missing | applied ("or" reading stays [I]: owner, log 4) |
+| A9 | map; notes | `body-vocab` | minor | "leg covers leg and foot" mis-sourced to F113 (finger/toe, differentiated) | applied |
+| A10 | map | `interjections-and-clicks-pcm` | minor | Only the teeth-suck click described; APiCS records a click meaning "no" (F108, ex 17-189) | applied |
+| A11 | map; notes | pronunciation notes, notes §3 | minor | Tone notes miss the rare downstep, the stress contour rule and the single-tone vs fully specified split (F120) | applied |
+| A12 | notes | `stative-verbs-as-adjectives`, `comparative-pass` | minor | Two wrong transfer notes: Hindi needs *hai*; the zh-Hans comparative note is garbled | applied |
+| A13 | notes | §4, §5, `quantifiers-pcm` | minor | Open items settleable now: *meh* = *make*; *plenty* is a stative verb (F23); *de* by A1 | applied |
+| A14 | map | `serial-verbs-pcm`, `take-instrument-chains` | minor | Comitative *follow* chain missing (F70) | applied |
+| A15 | map | `comparative-pass` | minor | "*pass* alone for 'too much'" unsourced and untagged | applied |
+| A16 | map; notes | `relative-clauses-wey` | minor | Resumptive pronoun presented as the norm in *wey* relatives; F92 is the Port Harcourt lect, gaps are common in UD | applied |
 
 A's overall view: well grounded in APiCS; no blockers; PASS once the five majors are resolved.
 
-## Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
 Sources used by B: `validate.py`, scripts over both files, `MasteryRule.swift`, `curriculum-map.md`
 §2, `docs/languages/pcm.md` §4, UD train/dev/test downloaded today, UD `LICENSE.txt` and `README.md`
 re-fetched (HTTP 200), FineWeb-2 card.
 
-| # | Severity | Finding (short) | Files |
-|---|---|---|---|
-| B1 | blocker | About 20 Naija sentences (invented or altered APiCS examples) in the descriptions that ship as `Concept.description` | map |
-| B2 | major | Only 16 of 187 blocks state mastery evidence, and those invent thresholds ("80%", "4 of 5") the app does not use | notes |
-| B3 | major | About 19 grammar concepts (incl. core A1 and both C1 grammar concepts) have recognition items only, so they can never be mastered under MasteryRule | notes |
-| B4 | major | The feed path is never addressed; no block says which feed item proves it | notes |
-| B5 | major | Four concepts are recognition-only in the notes but unflagged in the map; the planner would ask learners to produce insults | map |
-| B6 | major | Several proofs depend on scored speech, which does not exist for pcm at launch | notes |
-| B7 | major | `cando.c2.grammar` served only by `deep-naija-production` (deep Delta style, AI-rubric only); `cando.c2.interaction` has one server | map |
-| B8 | major | Early frames use later forms with no prerequisite or chunk note (A1 *dem sey*, *make* counter-offer, particle *o*, *dey stay*, *dey sweet*) | notes, map |
-| B9 | major | V2 marked covered, but concepts carry only ~930/1,267/1,597/2,130 lemmas; the rest of each band has no home | notes |
-| B10 | major | Verification still routed to native speakers who do not exist | map, notes |
-| B11 | minor | Odd prerequisites: `complement-sey` ← `anterior-bin`; `if-clauses-pcm` ← `irrealis-for-conditional`; `hopes-plans-ambitions` ← `irrealis-for-conditional` (and a wrong *for* + VERB plans frame); `weather-vocab` ← `days-months-seasons` | map, notes |
-| B12 | minor | Licence claim correct (re-checked), but understates the no-ETM obligation, drops the database-right caveat and the README contributors | notes §4 |
-| B13 | minor | Counts reproduce; open item 8 stale (test split downloads); new rows mix train+dev [V computed] with the map's full [M]; bigram rule unstated | map, notes |
-| B14 | minor | Rank bands above ~2,000 cannot come from UD (counts of 1–2); splice method with FineWeb-2 unstated; low-confidence flag too late | notes §4 |
-| B15 | minor | P1 consonants only inside `vowel-system-pcm`; G30 claim untagged and untested; R4 exposure from A2 | notes §1, map |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map | descriptions (about 20 rows) | blocker | About 20 Naija sentences (invented or altered APiCS examples) in the descriptions that ship as `Concept.description` | applied |
+| B2 | notes | all blocks | major | Only 16 of 187 blocks state mastery evidence, and those invent thresholds ("80%", "4 of 5") the app does not use | applied (rule stated once by category; log 5) |
+| B3 | notes | about 19 grammar concepts | major | About 19 grammar concepts (incl. core A1 and both C1 grammar concepts) have recognition items only, so they can never be mastered under MasteryRule | applied |
+| B4 | notes | §2 preamble | major | The feed path is never addressed; no block says which feed item proves it | applied |
+| B5 | map | `regional-variety-recognition`, `strong-language-awareness`, `sung-and-chanted-naija`, `regional-accents` | major | Four concepts are recognition-only in the notes but unflagged in the map; the planner would ask learners to produce insults | applied |
+| B6 | notes | speaking-proof blocks | major | Several proofs depend on scored speech, which does not exist for pcm at launch | applied |
+| B7 | map | `deep-naija-production`, `cando.c2.grammar`, `cando.c2.interaction` | major | `cando.c2.grammar` served only by `deep-naija-production` (deep Delta style, AI-rubric only); `cando.c2.interaction` has one server | owner (second servers applied; level-up counting: log 6) |
+| B8 | notes; map | A1 frames | major | Early frames use later forms with no prerequisite or chunk note (A1 *dem sey*, *make* counter-offer, particle *o*, *dey stay*, *dey sweet*) | applied |
+| B9 | notes | V2, §4 | major | V2 marked covered, but concepts carry only ~930/1,267/1,597/2,130 lemmas; the rest of each band has no home | owner (route written; shipping: log 7) |
+| B10 | map; notes | judgement calls, tag legend | major | Verification still routed to native speakers who do not exist | applied |
+| B11 | map; notes | prerequisites | minor | Odd prerequisites: `complement-sey` ← `anterior-bin`; `if-clauses-pcm` ← `irrealis-for-conditional`; `hopes-plans-ambitions` ← `irrealis-for-conditional` (and a wrong *for* + VERB plans frame); `weather-vocab` ← `days-months-seasons` | applied |
+| B12 | notes | §4 (now frequency file) | minor | Licence claim correct (re-checked), but understates the no-ETM obligation, drops the database-right caveat and the README contributors | applied |
+| B13 | map; notes | new rows, §5 Q8, §4 | minor | Counts reproduce; open item 8 stale (test split downloads); new rows mix train+dev [V computed] with the map's full [M]; bigram rule unstated | applied |
+| B14 | notes | §4 (now frequency file) | minor | Rank bands above ~2,000 cannot come from UD (counts of 1–2); splice method with FineWeb-2 unstated; low-confidence flag too late | applied |
+| B15 | notes; map | §1, `labial-velars-kp-gb`, G30, R4 | minor | P1 consonants only inside `vowel-system-pcm`; G30 claim untagged and untested; R4 exposure from A2 | applied |
 
 B's overall view: structure sound; FAIL until B1 is fixed; then PASS WITH OPEN ITEMS once B2–B10 are
 resolved or logged.
 
----
+## Disagreement log
 
-## Resolution table
+Every point where the reviewers disagreed, every finding resolved only in part, and every item left
+open by the interim resolution. There were no rejections: every claim the resolver could check (UD
+counts, APiCS values and examples, licence wording, MasteryRule text, `docs/languages/pcm.md` §4)
+reproduced. `owner` rows are also numbered items 14–25 of the map's "Judgement calls to verify"
+(row 14 refers to items 1–13 themselves).
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | Severity of the invented sentences (A3 vs B1) | major; no blockers | blocker: the descriptions ship as `Concept.description` | Treated as a blocker and fixed in full (B1) | `notes/README.md` §4 defines a blocker as something that would teach something false; an invented sentence shown to every learner meets it. Both agree on the fix | resolved |
+| 2 | How to repair the *sey* ordering problem (A4 vs B8) | re-level `complement-sey` to A2 | chunk note for the A1 frame or a real prerequisite | Both: re-levelled to A2, and the A1 frame keeps *dem sey* as a fixed chunk | Frequency verified (1,711 tokens); an A1 concept cannot take an A2 prerequisite; B11's prerequisite change is consistent | resolved |
+| 3 | Simple *wey* relatives at A2 (A4, lighter part) | *wey* (1,501) is frequent enough to start at A2 | not raised | Not adopted now; `g-relative-basic` carries `late:` in the coverage block; map judgement call 14 | The map puts clause-building at B1; a learner-data check of A2 clip lines needing *wey* would settle it | owner |
+| 4 | A8, *abi* as "or" | reading tagged [I] | not raised | Kept [I] (verify); map judgement call 15 | UD tags 25 of 55 *abi* as CCONJ cc, which supports but does not prove the meaning; reading the 25 sentences against their `text_en` glosses would settle it | owner |
+| 5 | B2, a mastery line in every block | not raised | a clause in each of 187 blocks | Rule stated once by category in the notes preamble; conflicting thresholds removed | Nothing in MasteryRule depends on repetition; blocks that differ say so | resolved |
+| 6 | B7, whether `deep-naija-production` counts for level-up | not raised | make it optional | Owner decision; map judgement call 16 | The map format has no field for optional concepts; C2 grammar no longer depends on it | owner |
+| 7 | B9, band concepts vs the vocabulary model | not raised | band concepts or the vocabulary model | Vocabulary model and feed route chosen (frequency file, Lessons and feed); map judgement call 17 | Depends on the vocabulary model shipping for pcm | owner |
+| 8 | B13, *now now* 26 vs 30 | 26 (train + dev, `text_orthographic`) | 30 (different tier and tokeniser) | Tier and bigram rule stated (frequency file, Build) | Not a disagreement about the data | resolved |
+| 9 | Feed and Text-scene items for every grammar concept (verdict open item 3; notes open question 11) | not raised | B3, B4 | Must be built before a pcm level is certified; map judgement call 18 | Implementation, not a document change | owner |
+| 10 | `docs/curriculum/README.md` index row for pcm still 182 (verdict 4; notes Q1) | not raised | not raised | Should read 48 | 38 | 35 | 27 | 23 | 16 = 187; map judgement call 19 | Out of scope for session 8 (file owned elsewhere) | owner |
+| 11 | Readings still [I] (verdict 5; notes Q2, Q13) | A8, A12 | not raised | Listed in map judgement call 20 with the sources that would settle them | No published source read and no corpus test run; AI-only rule | owner |
+| 12 | Common Voice CC0 not re-verified; Leipzig `pcm` unknown (verdict 7; notes Q7) | not raised | B12 (licences) | Common Voice kept as an internal cross-check only (frequency file); map judgement call 21 | Licence page not readable; anti-bot page | owner |
+| 13 | FE-21 exemption for `deep-naija-recognition` (verdict 8; notes Q10) | A5 | B3 | Recognition-only grammar concept needs the exemption; map judgement call 22 | Owner decision FE-21 | owner |
+| 14 | Map judgement calls 1–13 (verdict 9; notes Q9) | — | B10 | Each needs a published source or a corpus test, or stays [I] | AI-only rule | owner |
+| 15 | Habitual *kin* (verdict 10; notes Q5) | not raised | not raised | Stays out (0 tokens in UD train + dev); map judgement call 23 | Only a published source could add it | owner |
+| 16 | `strong-language-awareness` at C1 while skits reach learners from A2 (notes Q6) | not raised | B15 (R4 exposure) | Kept at C1 with early warnings in `interjections-and-clicks-pcm` and an A2 feed content-strength label; map judgement call 24 | Placement vs content policy is an owner choice | owner |
+| 17 | Fields written during the migration (see Post-review changes) | not reviewed | not reviewed | Listed below; map judgement call 25 | Neither reviewer saw them; a reviewer-B pass over them is the remedy | owner |
+
+## Resolution detail (kept from the interim record)
+
+The resolver's table as written on 9 December 2026, unchanged. "Partly" there corresponds to
+"applied" plus a log row here (A4, A8 via logs 3 and 4; B2 via log 5) or to "owner" (B7, B9 via logs 6
+and 7).
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -120,70 +174,35 @@ resolved or logged.
 | B14 | accepted | Rank bands: B1 and above from FineWeb-2 (de-Bibled) + clip pool, UD as a cross-check; splice rule (common key, per-million rates, spoken ≥ written weight); low confidence from B2 | 3,816 lemma types in train + dev [V computed] |
 | B15 | accepted | `labial-velars-kp-gb` re-described to cover *ny* and prenasalised sounds (map and notes); G30 tagged [I] with one recognition item each in `religious-register-pcm` and `literary-and-journalistic-register`; R4: A2 feed content-strength label written into `interjections-and-clicks-pcm` | Coverage claims should match concept content |
 
-**Counts:** 31 findings; 27 accepted, 4 partly, 0 rejected.
+## Post-review changes (migration)
 
----
+Made on 9 December 2026 by the migration agent, after the reviews; **neither reviewer saw them**
+(log row 17):
 
-## Disagreement log
-
-1. **Severity of the invented sentences (A3 vs B1).** A rated it major ("no blockers"); B rated it a
-   blocker because the descriptions ship as `Concept.description`. **Outcome:** treated as a blocker
-   and fixed in full (B1 resolution). The resolver agrees with B: `notes/README.md` §4 defines a
-   blocker as something that would teach something false, and an invented sentence shown to every
-   learner meets it. Both reviewers agree on the fix.
-2. **How to repair the *sey* ordering problem (A4 vs B8).** A proposed re-levelling `complement-sey`
-   to A2; B proposed either a chunk note for the A1 frame or a real prerequisite. **Outcome:** both:
-   re-level to A2 (A's argument from frequency, verified: 1,711 tokens), and the A1 frame keeps
-   *dem sey* as a fixed chunk because an A1 concept cannot take an A2 prerequisite. B11's prerequisite
-   change for `complement-sey` (drop `anterior-bin`) is consistent with both.
-3. **A4's lighter suggestion, simple *wey* relatives at A2.** Not adopted. A's position: *wey*
-   (1,501) is frequent enough to start at A2. Resolver's position: the map places all clause-building
-   at B1 and `relative-clauses-wey` now teaches gap and resumptive forms, which is more than an A2 load;
-   learners meet *wey* chunks in clips before B1 anyway. **Open:** a learner-data check of A2 clip lines
-   containing *wey* (share of A2 feed lines that need it) would settle it.
-4. **A8, *abi* "or".** A tagged the reading [I]. The resolver found UD tags 25 of 55 *abi* tokens as
-   CCONJ cc, which supports the reading. Kept [I] (verify) in the map, because a CCONJ tag does not by
-   itself show the "or" meaning. **Open:** reading the 25 sentences against their `text_en` glosses
-   would settle it.
-5. **B2, a mastery line in every block.** B asked for a clause in each of 187 blocks; the resolver
-   stated the rule once by category in the §2 preamble and removed every conflicting threshold.
-   **Outcome:** partly. Nothing in MasteryRule depends on the line being repeated, and blocks that
-   differ (recognition-only, typed scene routes) say so.
-6. **B7, whether `deep-naija-production` should count for level-up.** B suggested making it optional;
-   the map format has no field for that. **Open:** owner decision.
-7. **B9, band concepts vs the vocabulary model.** B offered two fixes; the resolver chose the
-   vocabulary model and feed route. **Open:** depends on the vocabulary model shipping for pcm.
-8. **B13, *now now* 26 vs 30.** Not a disagreement about the data: the author counted the
-   `text_orthographic` tier (26 train + dev, 28 full), B a token stream with a different tokeniser.
-   Resolved by stating the tier and bigram rule in notes §4.
-9. **No rejections.** Every claim the resolver could check (UD counts, APiCS values and examples,
-   licence wording, MasteryRule text, `docs/languages/pcm.md` §4) reproduced.
-
----
-
-## Verdict
-
-**PASS WITH OPEN ITEMS.** The blocker (B1) and all majors are resolved in the files, apart from
-the remaining parts of the two majors resolved only in part (B7 and B9), which are owner or
-implementation decisions listed below. `validate.py` passes: 187 concepts (A1 48, A2 38, B1 35,
-B2 27, C1 23, C2 16), and the notes have exactly 187 blocks in map order with matching level and
-category. Both reviewers and the resolver are AI; no native speaker checked the work.
-
-**Open items**
-1. B7 remainder: should `deep-naija-production` count for level-up, given that its only proof is a
-   typed scene and no rated reference data exist? (owner)
-2. B9 remainder: the words beyond the topic concepts (roughly 700 at A2, 700 at B1, 1,000 at B2,
-   more above) rely on the vocabulary model and feed word cards; confirm that route ships for pcm.
-3. The typed slot fills and Text-scene targets now named in the notes must be built for every grammar
-   concept before a pcm level can be certified (notes §5 item 11).
-4. `docs/curriculum/README.md` index row for pcm still reads 182 (48 | 34 | 35 | 26 | 23 | 16); it
-   should read 48 | 38 | 35 | 27 | 23 | 16 = 187. Out of scope for this session.
-5. Readings still [I]: *abi* as "or"; *leg* for leg and foot; equality forms and *no reach* in
-   `comparative-pass`; the position of *small*; place-word order; *don tay*; *now now*; the functions
-   in `reference-and-ellipsis-pcm`; the readings in `obligation-must-suppose`, `causative-make` and
-   `naim-sequencing` (to check against Faraclas 1996, Deuber 2005 and UD deprels).
-6. *wey* relatives at A2 (disagreement 3).
-7. Common Voice CC0 licence not re-verified (Mozilla Data Collective); Leipzig `pcm` unknown.
-8. FE-21 exemption for `deep-naija-recognition` from the one-productive-use rule.
-9. Map judgement calls 1–13 stay open without a published source or a corpus test.
-10. Habitual *kin* (0 tokens in UD) stays out unless a published source confirms it.
+1. **Map:** new `## Completeness checklist` with the ```coverage block (STANDARD §3.4): a row for each
+   of the 65 universal domains (one `n/a`: `g-case-system`; one `late:`: `g-relative-basic`, which
+   starts at B1 by the resolver's decision, log 3), no `shared:` rows (all 103 shared ids are in the
+   map), and `specific` rows for the remaining Naija-specific concepts. Mapping choices that go beyond
+   the interim table: `no-inflection-pcm` realises `g-nominal-classification`; `common-verbs`,
+   `copula-na-be`, `have-get` realise `g-core-irregular-verbs`; `institutional-and-diplomatic-register`
+   realises `g-nominal-style`; `full-marker-system-pcm` and `make-subjunctive` realise `g-mood-full`.
+   The interim checklist table (old notes §1) moved into the same section verbatim. Judgement calls
+   14–25 added. No concept added, re-levelled, renamed or removed; `validate.py` still 187, OK.
+2. **Notes:** re-laid to STANDARD §2.2 (gate block, `## A1`…`## C2`, `### id` entries, five
+   fields). New text: the **Use** and **Pitfalls** of the 44 vocabulary and 17 pronunciation entries and
+   the **Pitfalls** of the 70 phrasing and register entries (each tagged *(judgement)*, [I] or with the
+   source it repeats); every **Sources** field (built from the map's source column, with the map's [M]
+   tags rendered as [V computed]). Old §3 moved to `phonology/pcm.md`, old §4 to `frequency/pcm.md`.
+3. **Phonology file** (new): IPA vowel, consonant and tone tables. APiCS 17 F119–F130 re-read today
+   from the CLDF export [V]; one fact the reviewers did not see: F125 records only [ʃ] among the
+   palato-alveolar sibilants, so [ʒ] (SNO *zh*) is noted as marginal [I]. Consonant cells not stated by
+   APiCS or SNO are tagged [I]. The "Speech technology notes" section (failure points, content rule) is
+   new text, tagged [I] / *(judgement)*.
+4. **Frequency file** (new): gate keys; licence re-read today (LICENSE.txt, README and the CC BY-SA
+   4.0 legal code, all HTTP 200) [V]; version pin = UD_Naija-NSC master commit
+   `8877d801f1ad9e5e7eb52f509d83f25d6695c2e1`; a sources table that also lists the candidates
+   rejected; proposed band edges `[500, 1_000, 2_000, 3_000, 4_500, 6_500, 9_000]` *(judgement)*; a
+   filtering rule (PROPN and artefacts) and hand-pinned lists *(judgement)*. The primary source is
+   unchanged; it clears the licence rule.
+5. **This file:** outcomes normalised; open items 3–10 of the interim verdict and the notes' open
+   questions became `owner` log rows 9–16.

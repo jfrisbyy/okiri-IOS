@@ -1,9 +1,31 @@
-# Croatian (hr): reviews, resolution and verdict
+# Croatian (hr): reviews, resolution and the disagreement log
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:**
-`docs/curriculum/hr.md` (the map) and `docs/curriculum/notes/hr.md` (the teaching notes), as the
-author left them: 226 concepts, 226 notes blocks, `validate.py` OK. Format:
-`docs/curriculum/notes/README.md` §4.
+```gate
+language: hr
+reviewer_a: workflow reviewA:hr 2026-12-09 (linguistic accuracy; session 8 interim review pass)
+reviewer_b: workflow reviewB:hr 2026-12-09 (pedagogy, completeness and evidence; session 8 interim review pass)
+independent: yes
+findings_a: 16
+findings_b: 13
+applied: 28
+rejected: 0
+owner: 1
+open: 0
+```
+
+**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:** `docs/curriculum/hr.md` (the map)
+and `docs/curriculum/notes/hr.md` (the teaching notes, which then held the completeness check, the
+pronunciation notes and the frequency plan), as the author left them: 226 concepts, 226 notes
+blocks, `validate.py` OK. Interim format: `docs/curriculum/notes/README.md` §4. Migrated the same day
+to `docs/languages/STANDARD.md` §2.6: the findings are unchanged; the tables now carry file, severity
+and outcome columns, and every item the interim log left "open" is an `owner` row here and an item in
+the map's "Judgement calls to verify" (11–18, plus 4).
+
+**Independence.** Each reviewer was a separate agent run with only the language's files, the interim
+standard and the cited references, and worked without seeing the other's findings. Reviewer A checked
+linguistic accuracy; reviewer B checked learning design, evidence and the frequency-source licence.
+The resolver (the author agent) checked each finding on its merits. The interim file did not record
+run ids, so the reviewer labels above are workflow labels with the date.
 
 **AI only.** Both reviewers and the resolver are AI. **No native speaker checked any of this
 work, and none is promised.** Claims about Croatian that nobody opened at a source today are still
@@ -27,64 +49,97 @@ each finding on its merits and opened what could be opened today:
 - The notes have 231 blocks: one per id, no duplicates, in map order. Every block has a Mastery line.
 - `python3 docs/curriculum/validate.py docs/curriculum/hr.md` reports OK.
 
----
+**Outcome legend:** `applied` (the change is made; "residual" names an owner row for what these files
+cannot settle), `rejected (see log)`, `owner`. No finding was rejected. No finding was a blocker: the
+interim verdict was PASS WITH OPEN ITEMS (below), so no blocker had to be resolved in the migration.
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reference inventory as the reviewer recalled it [I]: Barić et al., *Hrvatska gramatika* (HG); IHJJ,
 *Hrvatski pravopis* (2013); Croatian-as-a-foreign-language course practice; *Hrvatski B1: opisni
-okvir referentne razine B1*. Reviewer A opened no source today and edited no files.
+okvir referentne razine B1*. Reviewer A opened no source and edited no files.
 
-| # | Severity | Finding (summary) | Concept ids |
-|---|---|---|---|
-| A1 | major | The comma rule is wrong for Croatian. "Commas between clauses" and "commas around relative clauses" are not the norm. No comma is written when a dependent clause follows the main clause. A comma is written after a fronted dependent clause, around non-restrictive relatives, and before *a*, *ali* and *nego*. The `past-conditional` example has a comma the norm does not write. | `capitals-and-punctuation`, `relative-koji`, `past-conditional` |
-| A2 | major | *između* is listed with the locative and instrumental, but it takes the genitive. *prema* takes the dative. | `locative-instrumental-full`, `spatial-prepositions`, `dative-case` |
-| A3 | major | Jat alternations inside a paradigm are missing: the *vrijeme*/*vremena* and *dijete*/*djeca* types, *re* after a consonant plus *r*, and *lj*/*nj* by jotation. This is the most frequent ijekavian spelling problem. | `ije-je-spelling`, `sound-changes-in-endings`, `orthography-and-norm-points` |
-| A4 | major | Placements rest only on Croaticum and courses [I]. No Croatian CEFR reference description is cited (*Hrvatski B1: opisni okvir*). Future II at A2 is early compared with B1 course practice [I]. | `future-ii-in-clauses` |
-| A5 | major | The *dj* → *đ* mapping is unsafe. *dj* is correct in *gdje*, *djeca* and *vidjeti*, so a blanket mapping would corrupt top lemmas and mark correct spellings wrong. | `typing-croatian-letters`, `informal-messages` |
-| A6 | major | There are invented target-language sentences and clauses: the past-conditional sentence pair, *jesam li dobro shvatio*, *što vi mislite* and capitalised *Imaš li*. | `past-conditional`, `checking-understanding`, `facilitating-a-discussion`, `yes-no-questions` |
-| A7 | minor | "*je* dropped after *se*" is stated as fixed, but *se je* is common in Croatian. The *ju je* rule (accusative *je* becomes *ju* before auxiliary *je*) is missing. | `clitic-cluster-order`, `pronoun-case-forms` |
-| A8 | minor | The S3 aid shows dictionary marks at A1–A2, but those marks encode pitch accent, which is listening-only from B1. The accent distribution rules are missing. The *pitch-accent-and-meaning* label families are wrong for feminines in -*a* (the *žena* type is nominative singular against genitive plural). | `stress-placement`, `pitch-accent-recognition`, `pitch-accent-and-meaning`, `proclitic-stress-shift` |
-| A9 | minor | *ije* as one syllable is scored in map §4 but is feedback-only in notes §3. Two syllables is widespread native speech. | `ije-je-spelling`, `reading-aloud-standard` |
-| A10 | minor | `kinship-terms` lists only the colloquial Germanisms *šogor* and *šogorica*. *zet*, *snaha* and the standard affinal set are missing. | `kinship-terms`, `family-vocab` |
-| A11 | minor | (a) *ko* and *šta* are not Croatian standard doublets. (b) *unatoč* and *usprkos* are prepositions with the dative, not clause words. | `standard-doublets`, `concessive-clauses` |
-| A12 | minor | Two aspect examples are wrong. *dati*/*davati* is not from a prefixed perfective. *uzimati*/*uzeti* is not suppletive; the suppletive type is *reći*/*govoriti*. | `secondary-imperfectives`, `verbal-aspect-pairs` |
-| A13 | minor | "Phone numbers said in pairs" is unconfirmed for Croatian. The clock-time trap *pola* + the next hour is missing. | `numbers-time` |
-| A14 | minor | The possessive dative and the posture/placement verbs (with the where versus where-to switch) are missing. *što* as the standard relative after *sve*, *ono* and *nešto* is shown as speech only. | `dative-case`, `spatial-prepositions`, `relative-koji` |
-| A15 | minor | The dative clitic *si* is called "colloquial", but HG lists it as standard (northern-leaning). | `reflexive-pronoun-sebe` |
-| A16 | minor | The map still promises native verification in its header and in §6 items 1, 2, 7 and 10. | — |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | hr.md, notes/hr.md | `capitals-and-punctuation`, `relative-koji`, `past-conditional` | major | The comma rule is wrong for Croatian. "Commas between clauses" and "commas around relative clauses" are not the norm. No comma is written when a dependent clause follows the main clause. A comma is written after a fronted dependent clause, around non-restrictive relatives, and before *a*, *ali* and *nego*. The `past-conditional` example has a comma the norm does not write. | applied |
+| A2 | hr.md, notes/hr.md | `locative-instrumental-full`, `spatial-prepositions`, `dative-case` | major | *između* is listed with the locative and instrumental, but it takes the genitive. *prema* takes the dative. | applied |
+| A3 | hr.md, notes/hr.md | `ije-je-spelling`, `sound-changes-in-endings`, `orthography-and-norm-points` | major | Jat alternations inside a paradigm are missing: the *vrijeme*/*vremena* and *dijete*/*djeca* types, *re* after a consonant plus *r*, and *lj*/*nj* by jotation. This is the most frequent ijekavian spelling problem. | applied |
+| A4 | hr.md | `future-ii-in-clauses` | major | Placements rest only on Croaticum and courses [I]. No Croatian CEFR reference description is cited (*Hrvatski B1: opisni okvir*). Future II at A2 is early compared with B1 course practice [I]. | applied (residual: owner, log O1) |
+| A5 | hr.md, notes/hr.md (now frequency/hr.md Build) | `typing-croatian-letters`, `informal-messages` | major | The *dj* → *đ* mapping is unsafe. *dj* is correct in *gdje*, *djeca* and *vidjeti*, so a blanket mapping would corrupt top lemmas and mark correct spellings wrong. | applied |
+| A6 | hr.md, notes/hr.md | `past-conditional`, `checking-understanding`, `facilitating-a-discussion`, `yes-no-questions` | major | There are invented target-language sentences and clauses: the past-conditional sentence pair, *jesam li dobro shvatio*, *što vi mislite* and capitalised *Imaš li*. | applied |
+| A7 | hr.md, notes/hr.md | `clitic-cluster-order`, `pronoun-case-forms` | minor | "*je* dropped after *se*" is stated as fixed, but *se je* is common in Croatian. The *ju je* rule (accusative *je* becomes *ju* before auxiliary *je*) is missing. | applied (residual: owner, log D10) |
+| A8 | hr.md, notes/hr.md (now phonology/hr.md) | `stress-placement`, `pitch-accent-recognition`, `pitch-accent-and-meaning`, `proclitic-stress-shift` | minor | The S3 aid shows dictionary marks at A1–A2, but those marks encode pitch accent, which is listening-only from B1. The accent distribution rules are missing. The *pitch-accent-and-meaning* label families are wrong for feminines in -*a* (the *žena* type is nominative singular against genitive plural). | applied |
+| A9 | hr.md, notes/hr.md (now phonology/hr.md) | `ije-je-spelling`, `reading-aloud-standard` | minor | *ije* as one syllable is scored in map §4 but is feedback-only in notes §3. Two syllables is widespread native speech. | applied |
+| A10 | hr.md, notes/hr.md | `kinship-terms`, `family-vocab` | minor | `kinship-terms` lists only the colloquial Germanisms *šogor* and *šogorica*. *zet*, *snaha* and the standard affinal set are missing. | applied |
+| A11 | hr.md, notes/hr.md | `standard-doublets`, `concessive-clauses` | minor | (a) *ko* and *šta* are not Croatian standard doublets. (b) *unatoč* and *usprkos* are prepositions with the dative, not clause words. | applied |
+| A12 | hr.md, notes/hr.md | `secondary-imperfectives`, `verbal-aspect-pairs` | minor | Two aspect examples are wrong. *dati*/*davati* is not from a prefixed perfective. *uzimati*/*uzeti* is not suppletive; the suppletive type is *reći*/*govoriti*. | applied |
+| A13 | hr.md, notes/hr.md | `numbers-time` | minor | "Phone numbers said in pairs" is unconfirmed for Croatian. The clock-time trap *pola* + the next hour is missing. | applied (residual: owner, log D8) |
+| A14 | hr.md, notes/hr.md | `dative-case`, `spatial-prepositions`, `relative-koji` | minor | The possessive dative and the posture/placement verbs (with the where versus where-to switch) are missing. *što* as the standard relative after *sve*, *ono* and *nešto* is shown as speech only. | applied |
+| A15 | notes/hr.md | `reflexive-pronoun-sebe` | minor | The dative clitic *si* is called "colloquial", but HG lists it as standard (northern-leaning). | applied (residual: owner, log D10) |
+| A16 | hr.md | — | minor | The map still promises native verification in its header and in §6 items 1, 2, 7 and 10. | applied |
 
 **Reviewer A overall:** the core descriptions are sound. A1, A2, A3, A5 and A6 should be fixed
 before content generation. No blocker.
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-Reviewer B re-opened today [V]: the FrequencyWords README and LICENSE, `hr_50k.txt` (SHA-256 and every
+Reviewer B re-opened [V]: the FrequencyWords README and LICENSE, `hr_50k.txt` (SHA-256 and every
 computed figure reproduce), the wordfreq README, the CLASSLA LICENSE and PyPI entry, the UD_Croatian-SET
 licence, and ParlaSpeech-HR. B found no dishonest [V] tag and edited no files.
 
-| # | Severity | Finding (summary) | Concept ids / place |
-|---|---|---|---|
-| B1 | major | Recognition-only concepts are not flagged so the app can read them: 0 of 226 descriptions end "recognition only". MasteryRule would therefore demand production of the aorist and recall of swear words. | aorist, pluperfect, literary tenses, colloquial syntax, archaic forms, strong language, neighbours, dialects, lexical recognition sets |
-| B2 | major | Only 35 of 226 blocks state mastery evidence, and the feed path is almost never addressed. | all |
-| B3 | major | V2 is claimed, but vocabulary sizes after A1 fall far short of the lemma targets, and ranks 1,001–12,000 outside the themed sets belong to no concept. 23 vocabulary blocks give no rank band. | vocabulary blocks, §4.5 |
-| B4 | major | The licence verdict does not hold for the per-file OPUS rebuild the notes prefer. The chain of title (a CC BY-SA grant laid over an unlicensed upstream) is not stated. | §4.1, §4.4, §4.6, §5 Q1 |
-| B5 | minor | The database-right caveat (medium confidence) is dropped. | §4.6 |
-| B6 | major | `introducing-yourself` grades cases (*iz* + genitive, *u* + locative, age) before those concepts are prerequisites. | `introducing-yourself` |
-| B7 | minor | Prerequisite order: `sound-changes-in-endings` comes after the dative and plural that already need it. `names-and-their-cases` lacks `locative-instrumental-full`, and `quantifiers-and-genitive` lacks `food-drink-vocab`. B suggests keeping `capitals-and-punctuation` and `names-and-their-cases` at A2. | A2 rows |
-| B8 | minor | The G16, S3 and G18 claims rest on notes text only, not on the map rows. | `time-expressions`, `stress-placement`, `argument-connectors` |
-| B9 | minor | The grading of spoken forms contradicts itself between "not accepted in writing" and acceptance in chat. | `high-frequency-spoken-forms`, `informal-messages`, `capitals-and-punctuation` |
-| B10 | minor | Typing and spoken-forms concepts are categorised as pronunciation. This is a session-wide consistency question. | `typing-croatian-letters`, `high-frequency-spoken-forms` |
-| B11 | minor | Two frames are full clauses: *jesam li dobro shvatio/shvatila* and *ne slažem se*. | `checking-understanding`, `expressing-opinion` |
-| B12 | minor | Stale source statements: (1) `hr_full.txt` is reachable; (2) the map §3 table omits FrequencyWords; (3) the MMS CC BY-NC caveat is missing. | §4.1, map §3, notes §3 |
-| B13 | minor | Five can-dos are served by only one concept each. | c2.phonology, c1.phonology, b2.online, c2.speaking |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | hr.md, notes/hr.md | aorist, pluperfect, literary tenses, colloquial syntax, archaic forms, strong language, neighbours, dialects, lexical recognition sets | major | Recognition-only concepts are not flagged so the app can read them: 0 of 226 descriptions end "recognition only". MasteryRule would therefore demand production of the aorist and recall of swear words. | applied (residual: owner, log O2) |
+| B2 | notes/hr.md | all | major | Only 35 of 226 blocks state mastery evidence, and the feed path is almost never addressed. | applied |
+| B3 | hr.md, notes/hr.md (now frequency/hr.md) | vocabulary blocks, §4.5 | major | V2 is claimed, but vocabulary sizes after A1 fall far short of the lemma targets, and ranks 1,001–12,000 outside the themed sets belong to no concept. 23 vocabulary blocks give no rank band. | applied |
+| B4 | notes/hr.md (now frequency/hr.md) | §4.1, §4.4, §4.6, §5 Q1 | major | The licence verdict does not hold for the per-file OPUS rebuild the notes prefer. The chain of title (a CC BY-SA grant laid over an unlicensed upstream) is not stated. | applied (residual: owner, log O3) |
+| B5 | notes/hr.md (now frequency/hr.md) | §4.6 | minor | The database-right caveat (medium confidence) is dropped. | applied |
+| B6 | hr.md, notes/hr.md | `introducing-yourself` | major | `introducing-yourself` grades cases (*iz* + genitive, *u* + locative, age) before those concepts are prerequisites. | applied |
+| B7 | hr.md | A2 rows | minor | Prerequisite order: `sound-changes-in-endings` comes after the dative and plural that already need it. `names-and-their-cases` lacks `locative-instrumental-full`, and `quantifiers-and-genitive` lacks `food-drink-vocab`. B suggests keeping `capitals-and-punctuation` and `names-and-their-cases` at A2. | applied (partly; variant, log D5) |
+| B8 | hr.md | `time-expressions`, `stress-placement`, `argument-connectors` | minor | The G16, S3 and G18 claims rest on notes text only, not on the map rows. | applied |
+| B9 | hr.md, notes/hr.md | `high-frequency-spoken-forms`, `informal-messages`, `capitals-and-punctuation` | minor | The grading of spoken forms contradicts itself between "not accepted in writing" and acceptance in chat. | applied |
+| B10 | hr.md | `typing-croatian-letters`, `high-frequency-spoken-forms` | minor | Typing and spoken-forms concepts are categorised as pronunciation. This is a session-wide consistency question. | owner (log D11, O4) |
+| B11 | hr.md, notes/hr.md | `checking-understanding`, `expressing-opinion` | minor | Two frames are full clauses: *jesam li dobro shvatio/shvatila* and *ne slažem se*. | applied |
+| B12 | hr.md, notes/hr.md (now frequency/hr.md, phonology/hr.md) | §4.1, map §3, notes §3 | minor | Stale source statements: (1) `hr_full.txt` is reachable; (2) the map §3 table omits FrequencyWords; (3) the MMS CC BY-NC caveat is missing. | applied |
+| B13 | hr.md | c2.phonology, c1.phonology, b2.online, c2.speaking | minor | Five can-dos are served by only one concept each. | applied (partly, log D7) |
 
 **Reviewer B overall:** the structure is sound and the evidence is honest. The weaknesses are in
-learning design. B's verdict was PASS WITH OPEN ITEMS until B1–B4 and B6 are resolved.
+learning design. B's verdict was PASS WITH OPEN ITEMS until B1–B4 and B6 are resolved (all applied).
 
----
+## Disagreement log
 
-## 3. Resolution table
+Every point where the reviewers disagreed or the resolver chose a variant (D1–D11), and every item
+the interim verdict left open (O1–O9, O9 added in the migration). No finding was rejected, so no row
+records a rejection. Status is `resolved` or `owner`; none is open.
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Invented-text rule (A6 and B11) | The past-conditional pair, *jesam li dobro shvatio*, *što vi mislite* and *Imaš li* are constructed; fixed formulas can stay | *jesam li dobro shvatio* and *ne slažem se* are borderline; open frames ending in *da* are fine | The union of both lists is turned into labels, including *slažem se* in the map and the *bio sam rekao* pluperfect form; fixed formulas (*drago mi je*, *žao mi je*, *laku noć*) and open frames (*mislim da*, *nadam se da*) stay as citation chunks | Both reviewers accept this split | resolved |
+| D2 | A2 load (author Q4) | No position | Keep `capitals-and-punctuation` and `names-and-their-cases` at A2 (A2 writing and online can-dos; names recognition-first) | Both stay at A2; no re-levelling | Author had asked whether to move them to B1; B's reasons hold | resolved |
+| D3 | The S3 reading aid (A8 and B8) | Dictionary marks encode tone, so not at A1–A2 | The S3 claim is in the notes only, not in the map row | No conflict; both applied: the map row names a neutral stress mark and macron at A1–A2, faded at B1; the dictionary marks start at B1 | The two findings are compatible | resolved |
+| D4 | Frequency normalisation (A5 and B's reproduction) | The planned *dj* → *đ* step would corrupt lemmas | The author's raw-form figures all reproduce | No conflict: figures confirmed, diacritic recovery limited to lexicon look-up (`frequency/hr.md`, Build step 4) | B checked raw counts, A the planned processing | resolved |
+| D5 | Where the sound-change rule sits (B7) | No position | Make it depend on `genitive-case` and `locative-instrumental-full`, and make `dative-case` depend on it | Resolver's variant: the rule depends only on A1 concepts and comes before the dative, locative and plural, introduced change by change (co-taught); validate reports no cycle | The locative singular and the vocative already need the rule, so B's order only moves the problem; a course-order source (the B1 reference description) could prefer otherwise, so the owner checks it with map judgement call 4 (was "open" in the interim log) | owner |
+| D6 | Mastery criteria (B2): bespoke or default | No position | One concrete three-part line per block, after the 35 good ones | Category defaults for the 176 blocks with no criterion; hand-written lines kept or added where blocks were edited | The defaults are countable; refining per block is content-authoring work, not an open major | resolved |
+| D7 | Can-do redundancy (B13) | No position | Also tag `online-tone-and-register` b2.online and storytelling concepts c2.speaking | Four same-level tags added; the two cross-level tags not added | A concept serving a can-do of another level would mislead; coverage already passes | resolved |
+| D8 | Phone numbers (A13) | Unconfirmed; read in the written groups [I] | No position | Changed to A's wording, still [I] | An observation of Croatian service recordings or a style guide would settle it; map judgement call 15 (was "open") | owner |
+| D9 | `future-ii-in-clauses` level (A4) | B1 in course practice [I] | No position | Stays at A2 until the *Hrvatski B1* reference description or Croaticum syllabi are read | Placement needs a read reference; map judgement call 4 (was "open") | owner |
+| D10 | *se je* and *si* (A7, A15) | *se je* is common and *si* is standard in Croatian [I] | No position | Changed to A's position, still [I] (both readers from memory) | HG or HJP read at a source settles it; map judgement call 15 (was "open") | owner |
+| D11 | Typing concept category (B10) | No position | Not about sounds; a consistency question across the session | No category change in one map alone | An owner decision across all maps; map judgement call 13 (was "open") | owner |
+| O1 | Placements unchecked against a Croatian reference inventory (A4 residual; major) | Placements rest on Croaticum and courses [I] | No position | Fix applied (all placements tagged [I]; reference description listed as not read) | Read *Hrvatski B1: opisni okvir* and Croaticum syllabi; settles cases-in-chunks at A1, aspect at A2, `future-ii-in-clauses`; map judgement call 4 | owner |
+| O2 | Recognition-only flag in the app (B1 residual) | No position | 0 of 226 descriptions ended "recognition only" | 16 descriptions now end "recognition only"; the Swift list and the FE-21 exemption are outside these files | Swift change and owner exemption; map judgement call 11 | owner |
+| O3 | Frequency source decision (B4 residual) | No position | The licence verdict does not hold for the per-file OPUS rebuild | Licence basis stated per option; `frequency/hr.md` names option 1 (aggregate, CC BY-SA 4.0) as the primary for the gate, option 2 as an internal cross-check | Option choice, chain of title (lawyer question), CLASSLA model licence and Leipzig terms are the owner's; map judgement call 12 | owner |
+| O4 | Category of typing concepts (B10) | No position | Typing and spoken forms are not pronunciation | Logged, no change (see D11) | Session-wide owner decision; map judgement call 13 | owner |
+| O5 | Lemma yield of `hr_full.txt` (B12 residual) | No position | Stale source statements | `hr_full.txt` counted; lemma yield needs CLASSLA | Computed when CLASSLA runs; sizes of the `frequent-words-*` concepts fixed then; map judgement call 14 | owner |
+| O6 | Points confirmed only from memory (A7, A13, A15, A10, A8, A11 residuals) | *se je*, *si*, possessive dative, *ko*/*šta*, phone grouping, affinal kinship set, *sela*/*žena* families, accent distribution [I] | No position | All applied as A stated, still [I] | A read of HG or HJP at a source settles each; map judgement call 15 | owner |
+| O7 | Counts elsewhere | No position | No position | `docs/curriculum/README.md` and `docs/languages/hr.md` still say 211 concepts (now 232) | Files outside this task; map judgement call 16 | owner |
+| O8 | TTS pitch accent | No position | No position | No native listener; AI listening checks plus vendor comparison stand in | Accepted risk pending the owner; map judgement call 17 | owner |
+| O9 | `adverbs-from-adjectives` (migration) | Not reviewed | Not reviewed | Added in the migration for the `g-adverbs` domain (STANDARD §3.3) | Neither reviewer saw it; the next independent pass checks forms and placement; map judgement call 18 | owner |
+
+## Resolution table (interim, kept)
+
+What the resolver changed for each finding, as recorded on 9 December 2026 (decisions: accepted /
+partly / rejected). Section numbers refer to the interim notes: §1 is now the map's completeness
+checklist, §3 `phonology/hr.md`, §4 `frequency/hr.md`.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -120,27 +175,7 @@ learning design. B's verdict was PASS WITH OPEN ITEMS until B1–B4 and B6 are r
 
 **Counts:** 29 findings: 26 accepted, 3 partly (B7, B10, B13), 0 rejected.
 
----
-
-## 4. Disagreement log
-
-| # | Topic | Positions | Outcome |
-|---|---|---|---|
-| D1 | Invented-text rule (A6 and B11) | **A:** the past-conditional pair, *jesam li dobro shvatio*, *što vi mislite* and *Imaš li* are constructed; fixed formulas can stay. **B:** *jesam li dobro shvatio* and *ne slažem se* are borderline; open frames ending in *da* are fine. | **Resolved:** the union of both lists is turned into labels, including *slažem se* in the map and the *bio sam rekao* pluperfect form. Fixed formulas (*drago mi je*, *žao mi je*, *laku noć*) and open frames (*mislim da*, *nadam se da*) stay as citation chunks. Both reviewers accept this split. |
-| D2 | A2 load (author Q4) | **Author:** maybe move `capitals-and-punctuation` and `names-and-their-cases` to B1. **B:** keep both at A2 (A2 writing and online can-dos; names recognition-first). **A:** no position. | **Resolved for B:** both stay at A2. No re-levelling. |
-| D3 | The S3 reading aid (A8 and B8) | **A:** dictionary marks encode tone, so not at A1–A2. **B:** the S3 claim is in the notes only, not in the map row. | **No conflict; both applied.** The map row now names a neutral stress mark and macron at A1–A2, faded at B1. The dictionary marks start at B1. |
-| D4 | Frequency normalisation (A5 and B's reproduction) | **B:** the author's raw-form figures all reproduce. **A:** the planned *dj* → *đ* step would corrupt lemmas. | **No conflict.** B checked the raw counts and A the planned processing. Both stand: figures confirmed, recovery limited to lexicon look-up. |
-| D5 | Where the sound-change rule sits (B7) | **B:** make it depend on `genitive-case` and `locative-instrumental-full`, and make `dative-case` depend on it. **Resolver:** the locative singular (the *ruci* type) and the vocative already need the rule, so that order only moves the problem. | **Resolver's variant:** the rule depends only on A1 concepts and comes before the dative, the locative and the plural, introduced change by change (co-taught). Validate reports no cycle. **Open** only in the sense that a course-order source (the B1 reference description) could prefer otherwise. |
-| D6 | Mastery criteria (B2): bespoke or default | **B:** one concrete three-part line per block, after the 35 good ones. **Resolver:** category defaults for the 176 blocks with no criterion, and hand-written lines kept or added where blocks were edited. | **Accepted with a method note.** The defaults are countable. Refining per block is content-authoring work, not an open major. |
-| D7 | Can-do redundancy (B13) | **B:** also tag `online-tone-and-register` b2.online and storytelling concepts c2.speaking. **Resolver:** those would cross levels. | **Partly applied.** Four same-level tags added. The two cross-level tags were not; coverage already passes. |
-| D8 | Phone numbers (A13) | **Author:** said in pairs. **A:** unconfirmed; read in written groups [I]. | **Changed to A's wording, still [I].** Open: an observation of Croatian service recordings or a style guide would settle it (open item 6). |
-| D9 | `future-ii-in-clauses` level (A4) | **Map:** A2. **A:** B1 in course practice [I]. **B:** no position. | **Open:** stays at A2 until the *Hrvatski B1* reference description or Croaticum syllabi are read (open item 1). |
-| D10 | *se je* and *si* (A7, A15) | **Author:** *je* drops after *se*; *si* is colloquial. **A:** *se je* is common and *si* is standard in Croatian [I]. | **Changed to A's position, still [I]** (both readers from memory). Open: HG or HJP read at a source (open item 6). |
-| D11 | Typing concept category (B10) | **Map:** pronunciation. **B:** not about sounds; consistency question across the session. | **Open:** an owner decision across all maps (open item 4). |
-
----
-
-## 5. Verdict
+## Verdict (interim, kept)
 
 **PASS WITH OPEN ITEMS.**
 - Every finding was decided on its merits, and the file changes are made. Both reviewers were AI,
@@ -176,3 +211,35 @@ learning design. B's verdict was PASS WITH OPEN ITEMS until B1–B4 and B6 are r
    (16 ids). Both files are outside this task.
 8. **TTS pitch accent:** no native listener exists. AI listening checks plus vendor comparison stand
    in, and this is an accepted risk.
+
+## Post-review changes (migration)
+
+Substantive changes made in the migration to `docs/languages/STANDARD.md` on 9 December 2026, which
+neither reviewer saw. Each is AI work, unreviewed, and listed so the next independent pass can check
+it.
+
+1. **New concept `adverbs-from-adjectives`** (A2 grammar; map row, implementation list, A2 bullets,
+   counts 231 → 232 and 207 → 208 for level-up; notes entry). The universal domain `g-adverbs` of
+   STANDARD §3.3 had no concept. Forms HG [I]. Owner row O9, map judgement call 18.
+2. **Completeness checklist in the map:** the coverage block (every STANDARD §3.3 domain; `g-mood-full`
+   and `g-causative` marked n/a with reasons; four `specific` rows) and the interim G/P/V/R/S table
+   moved from the notes. No `late:` notes were needed.
+3. **Notes in five fields:** Pitfalls written new for 138 concepts whose blocks had no "Typical
+   errors" line (tagged "[I; written in the STANDARD migration]"); Use taken from the map description
+   for 74 concepts and Form for 7 (tagged [V-doc]); Sources composed from each map row's source cell.
+   Teach and prove keeps the reviewed Teach and test, Scoring and Mastery text unchanged.
+4. **`phonology/hr.md`:** the IPA vowel and consonant tables, the allophone list, the pitch-accent
+   description and the *ije* status note, all from a secondary source read today (Wikipedia
+   "Serbo-Croatian phonology", citing Landau et al. 1999) [V, secondary]; a Minimal pairs field for
+   all 24 pronunciation concepts (labels, single words from the map, or [I]); three "not measured"
+   speech-technology bullets.
+5. **`frequency/hr.md`:** the CC BY-SA 4.0 legal code and the FrequencyWords README re-read with curl
+   today [V]; `hr_50k.txt` re-downloaded at the pinned commit and its hash confirmed [V computed];
+   **build option 1 (the aggregate list, CC BY-SA 4.0) named as the primary**, because the per-file
+   OPUS rebuild has no licence and cannot be a primary under the standard's licence rule; option 2
+   kept as an internal cross-check and the choice left to the owner (O3); band edges proposed (the
+   French edges); hand-pinned lists named.
+6. **Map:** a migration revision note in the header; references to "notes §4" now point to
+   `frequency/hr.md`; judgement calls 11–18 added for the owner rows.
+7. **Log statuses:** D5, D8, D9, D10 and D11 were "open" or partly open in the interim log; they are
+   `owner` rows now, with the same substance.

@@ -50,6 +50,12 @@ Four example cells still holding clauses became labels. `pitch-accent-so`,
 Promises of native review were replaced by gates that the AI reviewers and caption attestation
 can meet.
 
+**Revision (9 Dec 2026, session 8, migration to `docs/languages/STANDARD.md`).** No concept
+added, renamed, deleted or re-levelled; still 219. Added `## Completeness checklist` (the
+coverage block) before the implementation list, and judgement calls 13–26 (the review's owner
+rows and two migration calls). The notes were split into the standard's notes, phonology and
+frequency files (`docs/curriculum/notes/so.md`, `phonology/so.md`, `frequency/so.md`).
+
 **Evidence tags.**
 - **[V]** checked today (8 December 2026) against a source named in Sources; "[V, secondary]"
   means checked through a secondary summary (Wikipedia's Somali language and Somali alphabet
@@ -792,6 +798,45 @@ Notes on concepts, not new concepts, keyed by id.
 12. **Days of the week** (`days-months-seasons`): check how learner materials present the
     Arabic-origin day names and whether the week is taught from Saturday.
 
+13. **Relative clauses at B1** (coverage `g-relative-basic`, `late:`; migration, 9 Dec 2026):
+    the domain's latest level is A2. Check against clip-pool A2 lines whether relative clauses
+    beyond chunks are needed earlier.
+14. **[I] forms added during the resolution** (review owner row; old verdict open item 1): the
+    reduced paradigm per tense, the plural imperative classes (*-ya*, *-ada*), the pitch–gender
+    rule and the *-e*/*-o* tendencies, the negative present and progressive person forms,
+    *-ood*, *kuma*/*tuma*, 'why' with *u*, *xaggee* as standard, the verbal-group order and the
+    glosses of *wada*/*kala*; and the forms of the 13 concepts added on 9 December. Each needs
+    caption attestation or a grammar read at the source before content is written on it.
+15. **Legal** (review owner row; old open item 2): whether the FLEURS text inherits FLoRes's
+    CC BY-SA 4.0 (treated as yes); Common Crawl's advice to take counsel before commercial use
+    of FineWeb-2; whether the ODC-By notice in Credits is enough for a bundled table.
+16. **Ranking source** (review owner row; old open item 3): the pool and radio transcripts that
+    replace FLEURS as the ranking primary do not exist in volume; A1–A2 lists stay hand-pinned
+    until they do; the FineWeb-2 lemma yield is to be computed once the analyser exists.
+17. ***baa* in speech** (review owner row, log D2; see call 3): spoken frequency and
+    cliticised *baa* in writing are uncounted.
+18. **`question-intonation`** (review owner row, log D6; see call 6): settle by counting
+    intonation-only yes/no questions in clip-pool captions and audio.
+19. **Code follow-up** (review owner row; old open item 6): `recognitionOnlyIds` must carry the
+    12 recognition-only ids when Somali is coded, and FE-21 owes the exemption for
+    `alliteration-and-verse-forms` and `maay-and-benaadir-recognition`.
+20. **Attested multi-word fragments** in example cells (review owner row, log D4): a ruling from
+    the `can-do.md` §3 owner.
+21. **`docs/curriculum/README.md` index row** (review owner row, B10): still 206; should read
+    55/51/41/31/24/17 = 219. Outside session 8's files.
+22. **Per-block mastery criteria** (review owner row, log D7): 183 notes entries use the
+    category default; refining them is content-authoring work.
+23. **Leipzig Somali corpus** (review owner row; old open item 10): try the download page by
+    ordinary means as a CC BY written cross-check; never bypass the bot check.
+24. **Pitch mark on pronunciation cards** (old notes question 5): an acute on the high-pitched
+    vowel on cards only, or audio only.
+25. **Osmanya and Wadaad's writing** (old notes question 7): culture notes only, or a C2
+    recognition concept.
+26. **Frequency primary** (migration, 9 Dec 2026): the gate names FLEURS `so_so` (text treated
+    as CC BY-SA 4.0) as the primary because the interim primary, Okiri's own pool transcripts,
+    does not exist yet; confirm the switch to the pool once it reaches about 1.5–2M words
+    (`docs/curriculum/frequency/so.md`).
+
 ---
 
 ## Sources
@@ -837,6 +882,91 @@ Notes on concepts, not new concepts, keyed by id.
 - `docs/launch-languages.md` (§2.4 tiers, §2.5 span detection);
 - `docs/vocabulary-frequency-plan.md` and `docs/lingala-frequency.md`;
 - `docs/languages/so.md` (the launch brief that goes with this map).
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built on 9 December 2026 (session 8
+migration) from the interim completeness check (old `notes/so.md` §1, checklist G1–G30, P1–P6,
+V1–V4, R1–R4, S1–S3) and this map. Every universal domain of STANDARD §3.3 has a row; the one
+shared id the map leaves out (`question-intonation`) has an `n/a` row; every Somali concept that
+is neither a shared id nor named in a domain row is in a `specific` row. Two domains start after
+their latest level and carry `late:` (`g-relative-basic`, `p-intonation`); both are judgement
+calls below. No domain needed a new concept. Notes on what each row means are in
+`docs/curriculum/notes/so.md`; evidence tags as in the header.
+
+```coverage
+g-nominal-classification | noun-gender-so, plural-gender-polarity | Two genders, carried by the article (-ka/-ta), agreement and, in speech, pitch; many plurals take the other gender's article [I, Sae99]; no noun classes or classifiers
+g-determiners-definiteness | definite-article-ka-ta, remote-article-kii-tii, demonstratives-so | Definiteness by noun suffix (-ka/-ta and variants, remote -kii/-tii); no indefinite article (bare noun = a, some) [I]
+g-number | noun-plurals-so, numbers-with-nouns, adjective-plural-reduplication-so | Plural patterns learnt per noun; counted noun after the numeral in a counting form [I]
+g-personal-reference | independent-pronouns-so, subject-clitics-so, inclusive-exclusive-we-so, verb-agreement-so | Independent pronouns optional, subject clitics near-obligatory; inclusive/exclusive we [I]
+g-present-nonpast | present-general-aa, present-progressive-ayaa | Present general (-aa) and present progressive (-ayaa) [I]
+g-core-irregular-verbs | copula-ahay-present, have-leeyahay, irregular-verbs-so | be and have at A1; the prefixing verbs (say, come, be placed, know) at A2 [I]
+g-copula-existential | waa-declarative, copula-ahay-present, existential-waxaa-jira, location-joog-and-yaal | Zero copula after waa with a third-person noun predicate; there is = waxaa jira; location by joog/yaal [I]
+g-possession | possessive-suffixes-so, have-leeyahay, genitive-possession-so | Possessive suffixes by gender; leeyahay/leh for have; possessed-possessor genitive at A2 [I]
+g-negation-basic | negation-ma-so | ma + negative verb forms; maya for no [I]
+g-questions-basic | yes-no-questions-ma, question-words-so, focus-baa-ayaa-intro | Yes/no questions by the marker ma; question words take the focus position [I]
+g-modification-basic | adjective-after-noun, adjectival-verbs-yahay | Adjective after the noun; predicative adjectives fuse with the copula (A2) [I]
+g-space-basic | location-joog-and-yaal, preverbal-prepositions, directional-soo-sii | A1 location verbs and place nouns; the four preverbal prepositions and soo/sii direction at A2 [I]
+g-modality-basic | likes-and-dislikes, can-want-modals, need-and-permission-so | A1 want and like (rab, jecel + infinitive) in likes-and-dislikes; kar (can) and the modal system analysed at A2 [I]
+g-future-near | present-progressive-ayaa, future-doon | Arranged plans with the present progressive at A1; infinitive + doonaa at A2 [I]
+g-past-core | past-simple-ay | Simple past root + -ay [I]
+g-past-aspect | past-progressive-ayay, past-habitual-jiray | Past progressive (-ayay) for background and infinitive + jiray for past habits [I]
+g-future-simple | future-doon | Infinitive + doonaa [I]
+g-object-reference | object-clitics-so, preposition-fusion | Object clitics i, ku, na/ina, idin; no third-person object clitic; fusion with prepositions [I]
+g-reflexive-middle | reflexive-is, verb-derivation-classes | is (self, each other) and isku at A2; middle verbs (-o, -an) at B1 [I]
+g-imperative | imperative-so, optative-ha-and-lets | Bare-root singular, class-based plural, ha + -in/-ina prohibitions; ha + -o optative and aan + -no let's [I]
+g-comparison | comparatives-ka-ugu, equality-and-similarity-so | ka + adjective (than), ugu + adjective (most); sida, la mid for equality [I]
+g-adverbs | directional-soo-sii, time-frequency-duration-so, purpose-si-u | No adverb-forming suffix [I]: preverbal adverbials (soo, sii, wada, kala) and time/frequency phrases at A2; manner with si + noun or adjective in purpose-si-u (B1)
+g-time-relations | present-progressive-ayaa, time-frequency-duration-so, already-still-yet-so | In progress with -ayaa (A1); ago (ka hor), since/until (ilaa), duration (muddo) at A2; already, still, yet by adverb at B1 (no perfect) [I]
+g-deixis | demonstratives-so | Demonstrative suffixes -kan/-tan, -kaas/-taas and free forms [I]
+g-quantity | quantifiers-so, numbers-with-nouns | dhammaan, oo dhan, kasta, walba, qaar, badan, yar, kuwa [I]
+g-relative-basic | relative-clauses-so, reduced-verb-paradigm | late: Somali relatives have no relative pronoun and need the relative and reduced verb forms, which the map teaches together at B1 where news and radio need them (map B1 placement note); A2 meets them only inside chunks; map judgement call 13 [I]
+g-necessity-obligation | need-and-permission-so, obligation-waa-in | u baahan (need) at A2; waa in + subordinate verb (must) at B1 [I]
+g-word-order-clauses | waa-declarative, information-structure-choice, subordinate-verb-forms, topic-and-word-order | Main clauses carry a sentence marker (waa, baa/ayaa, waxaa) and are verb-final by default with the verbal group (clitics, prepositions, adverbials) before the verb; subordinate clauses use the subordinate verb forms; topic and order variation at B2 [I, Sae99]
+g-case-system | subject-case-ku-tu, genitive-possession-so | Subject (nominative) vs absolutive marked on the article (-ku/-tu) and by pitch; genitive endings on some feminine possessors [I, Sae99]
+g-conditional-hypothesis | conditional-haddii, conditional-lahaa | Real conditions with haddii; infinitive + lahaa for would [I]
+g-mood-intro | optative-ha-and-lets, subordinate-verb-forms, potential-mood-show | Optative (ha + -o) at A2, subordinate forms at B1, potential (show) at B2 [I]
+g-anteriority-past | already-still-yet-so, time-clauses-markii | No separate pluperfect in the map's description [I]: anteriority by the simple past with hore/horay and ka hor/kadib time clauses
+g-pronoun-system-extended | demonstratives-so, possessive-suffixes-so, indefinite-and-negative-pronouns-so, quantifiers-so | Free demonstrative and possessive forms, kuwa (the ones), general nouns as indefinites; interrogatives in question-words-so [I]
+g-relative-extended | relative-clauses-so, relatives-with-prepositions, modifier-linkers-oo-ee | Prepositions in relatives and the oo/ee linkers at B2 [I]
+g-nonfinite-basic | verbal-nouns-so, can-want-modals, future-doon, clause-linking-na-oo | Infinitive + auxiliary (kar, doon, jir) and oo verb chains; verbal nouns at B1 [I]
+g-reported-speech-basic | reported-speech-yidhi | Direct quotation with yidhi; in-clauses after sheeg [I]
+g-negation-extended | negative-paradigms-full, indefinite-and-negative-pronouns-so | Negatives of every tense and mood; nobody, nothing, never with -na/-ba under ma [I]
+g-passive | impersonal-la, impersonal-la-formal | No morphological passive; the impersonal subject la does the work [I, Sae99]
+g-counterfactual-past | counterfactual-past, conditional-lahaa | lahaa forms for would have [I]
+g-mood-full | potential-mood-show, subordinate-verb-forms, fine-aspect-mood-choice | Potential, subordinate and optative choice; fine mood choice at C2 [I]
+g-reported-speech-full | reported-speech-yidhi, indirect-questions-so | Tenses are not shifted back; indirect questions by head noun + relative or haddii [I]
+g-future-anteriority | time-clauses-markii, future-doon | No future-perfect form in the map's description [I]: marka/kadib clauses with the future or progressive
+g-causative | verb-derivation-classes | Causative derivation (-i, -sii) in the verb classes [I]
+g-information-structure | focus-baa-ayaa-intro, focus-baa-ayaa, waxaa-cleft, information-structure-choice, topic-and-word-order | The core of Somali grammar: focus markers, the waxaa cleft and topics [I, Sae99]
+g-nonfinite-advanced | verbal-nouns-so, relative-clauses-so, reduced-verb-paradigm | No participle class: relative verb forms and verbal nouns fill the role [I]
+g-indefinites | indefinite-and-negative-pronouns-so, quantifiers-so | General nouns (qof, wax, meel, mar, cid) as indefinites [I]
+g-literary-forms | alliteration-and-verse-forms, literary-word-order | Verse alliteration and freer literary order (recognition) [I]
+g-sequence-of-tenses | reported-speech-yidhi, fine-aspect-mood-choice | No backshift in reported speech; tense and mood choice across clauses at C2 [I]
+g-formal-syntax | headline-news-style, literary-word-order, impersonal-la-formal | Headline and formal written syntax [I]
+g-aspectual-periphrases | past-habitual-jiray, present-progressive-ayaa, fine-aspect-mood-choice | Infinitive + jir (habitual), -ayaa progressive, fine aspect choice at C2 [I]
+g-nominal-style | headline-news-style, verbal-nouns-so | Verbal nouns and headline compression [I]
+p-segmental-inventory | five-vowels-and-length, pharyngeals-c-x, uvular-q-and-kh, retroflex-dh, glottal-stop-apostrophe, geminate-consonants, diphthongs-so | Pharyngeals, uvular q, retroflex dh, vowel length, geminates [I]
+p-sound-spelling | alphabet-and-spelling-aloud, glottal-stop-apostrophe, standard-spelling-and-word-division-so, dh-r-variation | 1972 Latin alphabet; doubled vowels; apostrophe; dh/r [V-doc: so.md, secondary reading]
+p-alphabet-script | alphabet-and-spelling-aloud | Latin script; no script-* track
+p-prosody-word | pitch-accent-so, vowel-harmony-so | Pitch accent (recognition only) and vowel harmony (recognition only) [I]
+p-intonation | focus-prosody-so, expressive-intonation, prosody-for-precision | late: yes/no questions are marked by ma, not intonation (shared:question-intonation is n/a); the map teaches intonation of focus and emphasis after pitch, at B2 and C1 (map judgement calls 6 and 18)
+p-connected-speech | connected-speech-so, fast-colloquial-speech-so, pitch-in-connected-speech | Clitic fusion, vowel merging, b/d/g lenition [I]
+p-varieties | dh-r-variation, north-south-accent-recognition, regional-accents, maay-and-benaadir-recognition | Northern standard taught; Benaadir accepted; Maay recognised at C2 [I]
+r-address-system | kin-and-address-terms, vocative-ow-ey-so, greetings-politeness | No T/V pronoun: respect by address terms and vocatives [I]
+r-spoken-vs-written | informal-messages, standard-spelling-and-word-division-so, formal-register | Chat spelling vs the standard; baa more in speech, ayaa in writing (verify) [I]
+r-register-levels | formal-register, indirectness-and-face-so, register-switching | Formal news and office register vs everyday speech [I]
+r-informal-and-youth | youth-and-diaspora-slang, informal-messages, diaspora-english-mixing, strong-language-awareness | Diaspora and youth speech, recognition first [I]
+v-variety-and-borrowing | loanword-layers, arabic-loan-layer, north-south-lexical-differences, diaspora-english-mixing | Arabic, Italian and English loan layers; Northern and Southern words [V-doc: so.md, secondary reading]
+v-confusable-verbs | verb-derivation-classes, directional-soo-sii, location-joog-and-yaal | The confusions are lexical-derivational: teach/learn (bar/baro), the soo/sii direction of bring, send and come back, and joog/yaal (be at, people vs things) [I]
+v-institutional-lexicon | everyday-admin-vocab, formal-letter-conventions, institutional-and-diplomatic-register | Offices, forms and three-part names; formal letters; parliamentary and legal register at C2 [I]
+shared:question-intonation | n/a | Yes/no questions are marked by the marker ma (miyaa, ma aha?, saw), not by intonation alone [I]; left out by map judgement call 6, re-added at A1 if clip-pool captions show intonation-only questions are frequent (call 18)
+specific | iyo-and-la-with, in-complement-clauses, discourse-particles-so, concessive-inkastoo, stacked-prepositions, reference-tracking-long-text | Somali grammar concepts with no single domain: iyo vs preverbal la, in-clauses, spoken particles, inkastoo concessives, stacked preverbal prepositions, long-text reference tracking
+specific | islamic-everyday-formulas, northern-standard-awareness, occasion-and-condolence-formulas, code-switching-awareness-so, clan-and-lineage-awareness, religious-register-recognition | Somali register concepts: religious formulas, the Northern standard and its accepted variants, occasion formulas, code-switching, clan sensitivity
+specific | camel-and-pastoral-vocab, large-numbers-and-ordinals, poetry-genres-vocab | Culture-bound and news vocabulary with no domain: pastoral lexicon, news numbers, poetry genres
+```
 
 ---
 

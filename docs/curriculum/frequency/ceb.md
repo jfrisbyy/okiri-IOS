@@ -1,0 +1,187 @@
+# Cebuano / Bisaya (ceb): frequency vocabulary plan
+
+```gate
+language: ceb
+primary_source: FLEURS ceb_ph (google/fleurs, Hugging Face), transcripts of the train/dev/test splits, re-ranked by Okiri's own caption counts once the pool passes ~2M running words
+primary_url: https://huggingface.co/datasets/google/fleurs
+primary_licence: CC-BY-4.0
+licence_url: https://creativecommons.org/licenses/by/4.0/legalcode.en
+licence_checked: 2026-12-09 [V] (CC BY 4.0 legal code read at licence_url; FLEURS card read at primary_url, YAML "license: cc-by-4.0" and "All datasets are licensed under the Creative Commons license (CC-BY)")
+commercial_use: yes
+share_alike: no
+lemmatised: no
+lemmatiser: Okiri's own Cebuano affix analyser on the Tagalog analyser engine (Okiri code, okiri-own; rules not derived from a licensed database)
+version_pin: google/fleurs dataset commit 70bb2e84b976b7e960aa89f1c648e09c59f894dd (last modified 2026-05-15T09:35:34Z per the Hugging Face API, read 2026-12-09) [V]
+```
+
+**Status:** migrated, session 8 (languages B), 9 December 2026, from the interim notes §4
+(`docs/curriculum/notes/ceb.md`, reviewed by two independent AI reviewers,
+`docs/curriculum/reviews/ceb.md`) to `docs/languages/STANDARD.md` §2.4. **AI only.**
+
+**The primary source changed in the migration.** The interim plan proposed filtered FineWeb-2
+`ceb_Latn` (ODC-By 1.0) as the licence-clear base ranks, pending an owner decision. ODC-By 1.0
+allows commercial use (re-read today, below) but is **not in the licence set allowed by
+STANDARD §2.4** (CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0, ODbL-1.0, PDDL-1.0, MIT, Apache-2.0,
+public-domain, okiri-own), so it cannot be the gated primary. The clearing primary is
+**FLEURS `ceb_ph` (CC BY 4.0)**, the only candidate in the allowed set whose licence was read at
+the source today, with Okiri's own caption counts as the re-ranker. FineWeb-2 becomes an
+**internal cross-check**; whether ODC-By 1.0 should join the allowed set, and FineWeb-2 rank
+again, is an owner decision (map judgement call 18; review log D10). This also meets the
+readiness brief's rule that FineWeb-2 is "never the ranking source" [V-doc:
+`docs/languages/ceb.md` §2.1].
+
+**Licence check today (9 December 2026)** [V]:
+- **CC BY 4.0 legal code**, https://creativecommons.org/licenses/by/4.0/legalcode.en, read with
+  curl: §2(a)(1) grants "a worldwide, royalty-free, non-sublicensable, non-exclusive,
+  irrevocable license to exercise the Licensed Rights in the Licensed Material to: reproduce
+  and Share the Licensed Material, in whole or in part; and produce, reproduce, and Share
+  Adapted Material", with no NonCommercial or NoDerivatives term; §3(a) requires attribution
+  ("If You Share the Licensed Material (including in modified form), You must: retain …
+  identification of the creator(s) …, a notice that refers to this Public License …").
+- **FLEURS dataset card**, https://huggingface.co/datasets/google/fleurs (README read at
+  `raw/main/README.md`): YAML `license: - cc-by-4.0`; text "All datasets are licensed under the
+  Creative Commons license (CC-BY)"; `ceb_ph` is configuration 11 of the card. API: commit
+  `70bb2e84b976b7e960aa89f1c648e09c59f894dd`, `cardData.license` `cc-by-4.0`.
+- **ODC-By 1.0**, https://opendatacommons.org/licenses/by/1-0/, re-read with curl: "These
+  rights explicitly include commercial use, and do not exclude any field of endeavour." (for
+  the FineWeb-2 cross-check row).
+
+## Sources
+
+**The situation** (interim notes §4, checked 9 December 2026). No published, lemmatised Cebuano
+frequency list with a commercial-clear licence was found. FrequencyWords has no Cebuano file
+(`content/2018/ceb/ceb_50k.txt` returned HTTP 404 [V]); the Leipzig Corpora Collection
+download page served an anti-bot challenge, so its Cebuano holdings and terms were **not
+verified**; the Omnilingual ASR corpus card (CC BY 4.0 [V]) does not list `ceb` [V computed];
+Common Voice has no Cebuano locale [V-doc: `docs/languages/ceb.md` §2.1]; wordfreq has no
+Cebuano [I, not checked]. So Okiri builds its own list.
+
+| Name | What it gives | Corpus | Size | Licence | Status | Use |
+|---|---|---|---|---|---|---|
+| FLEURS `ceb_ph` (`google/fleurs`) | Read-speech transcripts | Translated FLoRes sentences read by speakers | 1,932 unique sentences, 48,769 words [V-doc: `docs/languages/ceb.md` §2.1] | CC BY 4.0 | [V] 9 Dec 2026 | **primary** (base ranks for the top band, speech-side sanity check) |
+| Okiri pool captions | Counts from Okiri's Cebuano clip pool (vlogs, vines, radio, *Balitang Bisdak*) | Spoken, Bislish as spoken | Grows with the pool; re-ranks from ~2M running words *(judgement)* | okiri-own (Okiri's measurements); transcript storage waits on the terms review in `backend-clip-pool.md` [V-doc: as cited in `vocabulary-frequency-plan.md` §1.1] | [V-doc] | **companion**: re-ranker, blend weight moving to speech as the pool grows |
+| FineWeb-2 `ceb_Latn` (`HuggingFaceFW/fineweb-2`), filtered | Web text, 1,135,183 tokens in the test split [V computed] | Common Crawl web pages | train parquet 278,729,603 bytes; test 2,891,938 bytes [V] | ODC-By 1.0, plus Common Crawl Terms of Use | [V] 9 Dec 2026 | **cross-check internal** (not in the STANDARD allowed set; owner decision, map call 18) |
+| kaikki.org Cebuano (English Wiktionary extract) | 16,218 distinct words [V] | Wiktionary | — | Not stated on the page; Wiktionary is CC BY-SA and GFDL [I] | [V] page read; licence [I] | **cross-check internal**: analyser lexicon, server-side validation only |
+| UD Cebuano-GJA | Annotated sentences (Tatoeba, Bunye & Yap, Tanangkingsing) | Treebank | small | CC BY-SA 4.0 [V] | [V] | **cross-check internal**: analyser test set, never shipped or quoted |
+| FrequencyWords 2018 | — | OpenSubtitles | no Cebuano file (HTTP 404) [V] | CC BY-SA 4.0 | [V] | rejected (no data) |
+| Leipzig Corpora Collection | Possibly news/web corpora | — | unknown | unknown (anti-bot page) | not verified | rejected for now (retry, map call 19) |
+| Cebuano Wikipedia | Encyclopaedia text | Mostly Lsjbot stubs (6.1M articles, nearly all bot-made [V, secondary]) | — | CC BY-SA 4.0 | [V, secondary] | rejected (bot text) |
+| Bible texts, KWF 2022 guide | — | — | — | Bible: various; KWF: all rights reserved [V-doc] | — | rejected (register; KWF for rules only) |
+
+**Why FLEURS, and its limit** *(judgement)*: it is the only Cebuano text in the allowed licence
+set whose licence was read at the source today. It is small (about 49k words of read,
+translated sentences), so it can order roughly the top 1,000 forms; below that the order comes
+from the hand-pinned lists and, once the pool is large enough, from Okiri's caption counts.
+FineWeb-2 may inform the order internally (a cross-check) until the owner decides.
+
+## Licence obligations
+
+Following `vocabulary-frequency-plan.md` §1.2 [V-doc]:
+- **FLEURS (CC BY 4.0): attribution, no share-alike.** A server-side rank table needs no
+  release. If counts derived from FLEURS ship in a bundled rank file, or are shared in modified
+  form, About → Credits carries the CC BY attribution to FLEURS (Conneau et al., Google), a
+  link to the licence and a note that the data were modified (CC BY 4.0 §3(a)) [V].
+- **Okiri's caption counts (okiri-own):** no third-party licence; the transcript-storage terms
+  review is a separate gate (`backend-clip-pool.md`).
+- **FineWeb-2 (ODC-By 1.0), as a cross-check:** if FineWeb-2 counts ever shape the shipped order
+  (only after the owner admits ODC-By), the §4.3 notice "Contains information from FineWeb-2
+  which is made available under the ODC Attribution License" goes in About → Credits in every
+  case, and a shipped derived table goes out under ODC-By with notices intact [V, interim notes
+  §4.6, ODC-By re-read today]. Lawyer question on Common Crawl's third-party-copyright clause
+  stays open (map call 18).
+- **Wiktionary/kaikki (CC BY-SA, [I]) and UD Cebuano-GJA (CC BY-SA 4.0 [V]):** server-side only.
+  If a lemma map derived from Wiktionary must ship, it ships as its own CC BY-SA 4.0 file,
+  DRM-free at a public URL, separate from the rank table and from Okiri's glosses.
+- **Okiri's glosses, lessons and code** are not derived from any of these and need no release.
+
+## Build
+
+- **Lemmatisation.** No published Cebuano lemmatiser with a clear licence is known [I]. Okiri
+  builds its own **affix analyser** on the Tagalog engine with the Cebuano affix table
+  (`docs/languages/ceb.md` §2.2 [V-doc]): actor *mo-, mi-, ni-, nag-, naga-, ga-, mag-,
+  maka-, naka-, mang-, nang-, magpa-*; object *gi-, gina-, -on*; locative *-an, gi- … -an*;
+  conveyance *i-, gi-*; potentive *ma-, na-*; commands *-a, -i*; nouns *pag-, ka- … -an, tig-,
+  inig-*; plus vowel syncope, nasal assimilation and reduplication. The lexicon keeps
+  *kan-on* 'cooked rice' as its own lemma (review A7) and converts W72 length marks to stress
+  (review A12). Counting unit: **root + affix pattern**, not surface form.
+- **Tokenisation.** Lowercase; keep hyphen-internal words as one token (*bag-o*, glottal-hyphen
+  spellings); split *'y* and contracted forms (*unsay* → *unsa* + *'y*); split a Bislish affix
+  from an English root at the hyphen and route the root to the English span counts; a
+  three-way span tagger (Cebuano / English / Tagalog) runs before counting
+  (`docs/languages/ceb.md` §2.2 [V-doc]).
+- **Normalisation.** o/u and e/i mapped to KWF spelling in native words (loans as spelled);
+  chat spellings *jud* → *gyud*, *sad* → *sab*, *kaau* → *kaayo*, *kung* → *kon* (variant
+  counts kept for the grader's acceptance list); *og*/*ug* counted as surface forms and
+  assigned by the analyser from context, with the ambiguity rate reported; accent marks
+  stripped (KWF: not used in writing [V-doc]).
+- **Filtering.** English and Tagalog spans, proper names, digits and URLs excluded from Cebuano
+  ranks. For the FineWeb-2 cross-check: remove `ceb.wikipedia.org`, other `ceb.*` subdomain
+  hosts (likely machine translation [I]) and religious publishers (`www.jw.org`,
+  `www.biblica.com`) [V computed].
+- **Hand-pinned at A1 whatever the corpus says:** markers (*ang, sa, og, si, ni, kang, mga*),
+  the three pronoun sets, kin titles, the particles of `basic-particles-ceb`, the three number
+  systems, the three wheres (map and brief).
+- **Version pin:** FLEURS commit `70bb2e84b976b7e960aa89f1c648e09c59f894dd` [V]; FineWeb-2
+  cross-check commit `af9c13333eb981300149d5ca60a8e9d659b276b9` (last modified 2025-10-27)
+  [V, interim notes §4.1].
+
+## Targets and bands
+
+Cumulative lemma targets from the map ("Vocabulary targets per level"); planning numbers, not
+measurements. They are below the default 1k/2k/3k/5k/8k/12k above B2 because much
+higher-register vocabulary is English inside Bislish and English and Tagalog spans are not
+counted as Cebuano lemmas (map, following `tl.md`) *(judgement)*.
+
+| Level | Rank band (root + affix pattern) | Cumulative target |
+|---|---|---|
+| A1 | 1–1,000 | ~1,000 |
+| A2 | 1,001–2,000 | ~2,000 |
+| B1 | 2,001–3,000 | ~3,000 |
+| B2 | 3,001–5,000 | ~5,000 |
+| C1 | 5,001–7,000 | ~7,000+ |
+| C2 | 7,001–10,000+ | ~10,000+ |
+
+**Band edges** for `TargetLanguageConfig.bandEdges` and `CONFIG.languages.ceb.bandEdges`:
+`[1000, 2000, 3000, 5000, 7000, 10000]` (proposed; no config exists for `ceb` yet, and this
+session does not touch config files).
+
+## Lessons and feed
+
+- **Vocabulary concepts draw from bands by level:** the A1 shared vocabulary ids and
+  `three-number-systems-ceb` from band 1–1,000 (with the hand-pinned lists); A2 ids
+  (`shopping-money-vocab`, `travel-transport-vocab`, `spanish-loan-layer-ceb`,
+  `religion-and-fiesta-vocab-ceb`, …) from 1,001–2,000; B1 (`work-and-study-vocab`,
+  `cultural-values-vocab-ceb`, `tagalog-cebuano-false-friends`, …) from 2,001–3,000; B2 from
+  3,001–5,000; C1 recognition sets (`youth-slang-recognition-ceb`, `deep-binisaya-lexicon`)
+  from caption-attested items whatever their rank; C2 (`rare-and-literary-lexicon`) above
+  7,000. Each vocabulary entry carries stress and final-glottal data and an origin tag
+  (native, Spanish, English, Tagalog) (notes entries) *(judgement)*.
+- **Feed:** tap-to-learn targets Cebuano words only; English and Tagalog spans are tagged and
+  not counted as Cebuano vocabulary (map Bislish rule 5). Clip ranking pre-teaches the
+  highest-ranked unknown roots of a clip and prefers clips whose Cebuano roots fall mostly in
+  the learner's band (`vocabulary-frequency-plan.md`, owner decision D4) [V-doc].
+
+## Checks
+
+- **FineWeb-2 test split** [V computed, 9 Dec 2026, `data/ceb_Latn/test/000_00000.parquet`,
+  regex tokeniser `[a-zñ]+(-[a-zñ]+)*` on lowercased text]:
+
+  | Subset | Documents | Word tokens | Word types | Top 1,000 cover | Top 3,000 | Top 5,000 | Top 10,000 |
+  |---|---|---|---|---|---|---|---|
+  | Whole test split | 2,017 | 1,135,183 | 60,134 | 72.2% | 82.3% | 86.6% | 91.6% |
+  | After filtering | 1,082 | 600,095 | 41,957 | 71.5% | 82.1% | 86.7% | 92.0% |
+
+  Reviewer B reproduced the counts (filtered 1,083 documents against 1,082; review file).
+  Top forms after filtering include *sa, nga, ang, mga, ug, ka, usa, kini, dili, imong, na,
+  alang, og, adunay, mao* [V computed]. Written-web register shows: *alang*, *apan*, *adunay*
+  rank high, and *kung* out-ranks *kon* (4,064 vs 1,933 in the whole split) [V computed],
+  supporting the tolerant grading of *kung*. English function words are present (*the*
+  1,528 tokens after filtering) and must be removed by the span tagger.
+- **Known data problems:** FLEURS is read speech of translated sentences, small, and not
+  Bislish as spoken; FineWeb-2 carries machine-translated subdomains (inferred [I]) and bot
+  text; *og*/*ug* is ambiguous by form. Coverage on speech must be measured on captions
+  (not computed yet).
+- **Cross-checks to run when the list is built:** FLEURS top 1,000 against the FineWeb-2
+  filtered top 3,000 (internal) and against caption counts; report rank correlation and the
+  hand-pinned items missing from each.
+- **Open:** Leipzig retry and the machine-translation classifier (map call 19).

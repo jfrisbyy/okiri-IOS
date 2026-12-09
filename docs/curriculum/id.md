@@ -838,6 +838,34 @@ ranks). No native-speaker review is done or promised; what they cannot settle st
     - `hopes-plans-ambitions` (*pengin*);
     - the chat spellings in `informal-messages`.
 
+**Owner items from the reviews** (migration, 9 Dec 2026). Each is an owner row in
+`docs/curriculum/reviews/id.md`; none is a blocker.
+
+12. **Upstream subtitle rights** (O1): OPUS gives no formal licence for the OpenSubtitles text
+    behind FrequencyWords; lawyer question shared with French Lexique.
+13. **Leipzig licence and Stanza model share-alike** (O2): Leipzig not cleared; nlp-id (MIT) is
+    the lemmatiser of record until the Stanza question is settled.
+14. **Clitic guard, lemma yield and the C2 band** (O3): run the top-2,000 before/after
+    comparison and compute the lemma yield (`frequency/id.md`).
+15. **UKBI and BIPA level contents** (O4): read them at the source and check level placement.
+16. **KBBI/EYD look-ups still [I]** (O5): *telanjur*/*terlanjur*, the *ke-* hyphen with figures,
+    *gabungan kata*, capitals and italics.
+17. **[I] claims from the resolution** (O6): *Om*, *Tante*, *Bang*, *Kak*; the *di-* request;
+    Jakarta *-an*; affix origins; check against pool captions.
+18. **Religious and SARA balance** (O7): a dedicated AI balance pass over
+    `everyday-religious-formulas`, `holidays-and-calendar-vocab`, `taboo-topics-and-sara`.
+19. **Index files** (O8): `docs/curriculum/README.md` and `docs/languages/id.md` still say 202
+    concepts; the map has 222.
+20. **Malay alignment** (O9): `yang-clefts-and-fronting` must agree with `ms.md`; the `ms`
+    resolver should reuse Indonesian-only ids for the same concepts.
+21. **Mastery defaults** (O10): 120 notes entries carry category defaults; refine per entry.
+22. **Flagged colloquial forms** (O11): see item 11.
+23. **Colloquial ranks and the pair table** (O12): check the top 500 pairs until pool captions
+    reach ~3M tokens.
+24. **Migration additions** (O13): `tahu-kenal-and-confusable-verbs` and the [I] Use, Pitfalls
+    and Common-errors text written in the migration were not seen by the two reviewers; a short
+    third AI review pass should read them.
+
 ---
 
 ## 7. Sources
@@ -956,6 +984,101 @@ specific | conjunctions-and-sequence, hedging-adverbs, stylistic-choice, telling
 specific | di-joined-or-apart, large-numbers-and-figures, acronyms-and-blends | EYD spelling of di-/di, reading figures (dot for thousands, comma for decimals) and acronyms and blends [V EYD]
 specific | everyday-religious-formulas, holidays-and-calendar-vocab, taboo-topics-and-sara, code-switching-with-english, broadcast-pronunciation | Indonesian social setting: faith formulas and holidays of the recognised faiths, SARA topics, English mixing, broadcast speech
 ```
+
+### Interim checklist, kept from the old notes §1
+
+The per-item table of the interim format (`notes/README.md` §5), moved here unchanged in the
+migration so that no content is lost. "Added" means added to the map on 9 December 2026 by the
+author's pass (or the resolver, where stated). The coverage block above is the gated form.
+
+#### Grammar (G)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| G1 | Identity, existence, location | `zero-copula`, `ada-existential`, `basic-prepositions-di-ke-dari`, `formal-copulas` | Zero copula in speech; *adalah*/*ialah*/*merupakan* recognition at A1, produced from B2 |
+| G2 | Nominal marking | `no-plural-and-reduplication`, `numeral-classifiers`, `demonstratives-ini-itu`, `possession-and-nya`, `nya-functions`, `quantifiers`; **added: `si-and-sang`** | No gender or case. Definiteness by *-nya*, *itu* and *tersebut*; the personal articles *si*/*sang* were missing |
+| G3 | Pronouns, pro-drop | `personal-pronouns`, `kami-vs-kita`, `demonstratives-ini-itu`, `possession-and-nya`, `sendiri-and-diri`, `pronoun-clitics-ku-mu`, `jakarta-gue-lo`, `address-terms` | Subject and object drop is taught from A1 in `personal-pronouns` (recognised and accepted, with a mastery item) and supported by `address-terms` (titles replace "you"); fast-speech ellipsis stays in `ellipsis-in-speech` (C1). Corrected by the resolver (reviewer B5) |
+| G4 | Verb agreement | `no-verb-inflection` | N/A as morphology: verbs never agree; the concept teaches that |
+| G5 | Present / non-past | `no-verb-inflection`, `time-words-not-tense` | |
+| G6 | Past / perfective | `time-words-not-tense`, `belum-pernah-masih`, `telling-what-you-did` | |
+| G7 | Future / intention | `time-words-not-tense` (*akan*, *mau*), `modal-words-mau-bisa-harus` | |
+| G8 | Aspect | `time-words-not-tense`, `belum-pernah-masih`; **added: `frequency-and-habit-words`, `aspect-telah-sempat-baru`** | Habitual and the finer aspect words (*telah*, *sempat*, *baru*, *telanjur*) were missing |
+| G9 | Negation | `negation-tidak-nggak-bukan`, `juga-and-pun`; **added: `negative-pronouns-and-scope`** | Negative pronouns (*apa-apa*, *tidak ada yang*) and scope were missing |
+| G10 | Questions | `yes-no-questions`, `question-words`, `particle-ya-and-tags` | Indirect questions under G20 |
+| G11 | Imperatives | `imperatives-and-ayo`, `polite-requests`, `written-focus-particles` | *-lah* as softener in writing |
+| G12 | Modality | `modal-words-mau-bisa-harus`, `guessing-and-advice-words`, `hedging-adverbs` | |
+| G13 | Comparison | `comparatives`, `se-prefix-uses`, `ter-prefix` | |
+| G14 | Quantity | `numeral-classifiers`, `numbers-time`, `quantifiers`, `large-numbers-and-figures`; **added: `ordinals-fractions-and-approximates`** | Ordinals, fractions and *puluhan*-type approximates were missing |
+| G15 | Space, motion | `basic-prepositions-di-ke-dari`, `directions-vocab`; **added: `place-nouns-atas-bawah-dalam`** | Locative nouns after *di*/*ke*/*dari* were missing |
+| G16 | Time | `time-words-not-tense`, `time-clauses`, `days-months-seasons`, `numbers-time`; **added: `frequency-and-habit-words`** | Frequency and duration |
+| G17 | Coordination | `conjunctions-and-sequence`, `everyday-connectors` | |
+| G18 | Adverbial subordination | `kalau-and-waktu`, `purpose-untuk-and-biar`, `time-clauses`, `concession-and-condition`, `formal-clause-linking`, `cause-and-consequence` | Result *sehingga* and *oleh karena itu* are now in the map row of `formal-clause-linking` (resolver, reviewer B7) |
+| G19 | Relative clauses | `yang-the-one`, `yang-relative-clauses`; **added: `relatives-whose-and-where`** | *-nya* "whose" and the *di mana* calque were missing |
+| G20 | Complements, reported speech | `reporting-bilang-and-bahwa`; **added: `embedded-questions`** | |
+| G21 | Conditionals | `kalau-and-waktu`, `concession-and-condition`; **added: `counterfactual-conditionals`** | Counterfactuals marked by *sudah*/*tadi*, not by verb form |
+| G22 | Voice and valency | `men-prefix`, `ber-prefix`, `di-passive`, `object-focus`, `ter-prefix`, `ke-accidental-colloquial`, `suffix-kan`, `suffix-i`, `memper-verbs`, `reciprocal-and-rhyming-doubles`, `choosing-the-voice` | The core of Indonesian grammar; well covered |
+| G23 | Mood, evidentials | `hopes-plans-ambitions` (*semoga*), `reporting-bilang-and-bahwa` (*katanya*), `hedging-adverbs` (*konon*) | N/A as morphology: no grammatical mood; optative and hearsay are lexical |
+| G24 | Non-finite forms, serial verbs | `verb-chains` (**re-levelled B2 → A2**), `nominal-style`, `purpose-untuk-and-biar`, `time-clauses` (*sambil*) | No infinitive or participle; bare verbs and nominalisations do the work |
+| G25 | Information structure | `object-focus`, `choosing-the-voice`, `nya-exclamations-and-topics`, `written-focus-particles`, `contrastive-emphasis`; **added: `yang-clefts-and-fronting`** | The *yang* cleft and predicate fronting were missing |
+| G26 | Word formation | `root-word-families`, `word-building`, `stacked-affixes`, `doubling-for-meaning`, `pe-and-an-nouns`, `ke-an-nouns`, `acronyms-and-blends`, `reciprocal-and-rhyming-doubles`; **added: `compounds-and-their-spelling`, `borrowed-affixes`; resolver added `adverbs-dengan-secara-and-se-nya`** | Adverb formation (*dengan*/*secara*, *se-...-nya*) was missing (reviewer A4) |
+| G27 | Discourse particles | `particle-ya-and-tags`, `discourse-particles`, `written-focus-particles`, `particle-intonation` | |
+| G28 | Ellipsis, cohesion | `ellipsis-in-speech`, `written-cohesion`, `nya-functions`; **added: `tersebut-and-written-reference`** | *tersebut* is among the commonest words of news [I] |
+| G29 | Honorific morphology | `address-terms`; **added: `beliau-and-respectful-reference`** | N/A as morphology: politeness is lexical (titles, *beliau*), not affixal |
+| G30 | Literary, archaic | `literary-forms-recognition`, `old-spellings-and-classical-texts`, `literary-and-journalistic-register` | Recognition only |
+
+#### Pronunciation (P)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| P1 | Segments, hard contrasts | `six-vowels`, `two-e-sounds`, `final-k-glottal-stop`, `digraphs-ng-ny-kh-sy`, `r-sound`, `loanword-sounds`; **added: `unaspirated-stops-and-final-h`** | Aspiration was only in the contrast notes |
+| P2 | Stress, length, tone | `even-stress` | Not a tone language; no length contrast; stress disputed and never scored |
+| P3 | Connected speech | `connected-speech-reductions`, `diphthongs-ai-au-ei-oi`, `nasal-prefix-colloquial` | |
+| P4 | Intonation | `question-intonation`, `particle-intonation`, `contrastive-emphasis`, `expressive-intonation`, `prosody-for-precision` | |
+| P5 | Script–sound, reading aloud | `alphabet-and-spelling-aloud`, `six-vowels`, `two-e-sounds`, `large-numbers-and-figures`, `acronyms-and-blends`, `broadcast-pronunciation` | The one ambiguity is the letter *e* |
+| P6 | Regional accents | `regional-accent-recognition`, `regional-accents` | Recognition |
+
+#### Vocabulary (V)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| V1 | Shared ids of `can-do.md` §2 | All 103 used | |
+| V2 | Lemma target per level | Map §1 and §3: ~1,000 / 2,000 / 3,000 / 5,000 / 8,000+ / 12,000+ | Planning numbers; bands in `frequency/id.md` |
+| V3 | Word formation, collocation | `root-word-families`, `word-building`, `verb-noun-collocations`, `stacked-affixes`; **added: `borrowed-affixes`** | |
+| V4 | Culture-bound vocabulary | `family-vocab` (relative-age siblings), `address-terms`, `food-drink-vocab`, `everyday-religious-formulas`; **added: `holidays-and-calendar-vocab`** | Holidays of six recognised faiths, *mudik*, *THR* |
+
+#### Register (R)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| R1 | Address and politeness | `address-terms`, `greetings-politeness`, `polite-requests`, `jakarta-gue-lo`; **added: `beliau-and-respectful-reference`** | |
+| R2 | Spoken vs written, online | `formal-and-colloquial-pairs`, `informal-messages`, `formal-register`, `online-tone-and-register` | The baku/colloquial gap is the map's backbone |
+| R3 | Varieties, code-switching | `code-switching-with-english`, `regional-languages-in-indonesian`, `malaysian-malay-recognition`, `indonesia-malaysia-differences`, `social-meaning-of-variation` | |
+| R4 | Strong language, taboo | `strong-language-awareness`; **added: `taboo-topics-and-sara`** | Taboo topics (SARA) needed their own concept |
+
+#### Script and orthography (S)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| S1 | Orthography | `alphabet-and-spelling-aloud`, `di-joined-or-apart`, `written-focus-particles`, `acronyms-and-blends`, `old-spellings-and-classical-texts`; **added: `eyd-spelling-and-capitals`** | Latin script, EYD V; no script track |
+| S2 | Typing and input | N/A: standard keyboard; no required diacritics (*ê* optional and equal to *e*); chat abbreviations live in `informal-messages` | Brief §2.3 |
+| S3 | Reading aids and fading | `six-vowels` introduces the aid (A1); `two-e-sounds` tests it before the fade (reviewer B8) | The only aid is the schwa/é mark on word cards and the register badge on tap cards; the vowel mark fades at B1 *(judgement)* |
+
+#### Language-specific needs beyond the checklist
+
+Indonesian needs, and the map has: the affix system (`men-prefix`, `ber-prefix`, `suffix-kan`,
+`suffix-i`, `ter-prefix`, `memper-verbs`, `ke-an-nouns`, `pe-and-an-nouns`,
+`pe-an-and-per-an-nouns`, `stacked-affixes`); the voice system (`di-passive`, `object-focus`,
+`choosing-the-voice`); reduplication (`no-plural-and-reduplication`, `doubling-for-meaning`,
+`reciprocal-and-rhyming-doubles`); classifiers (`numeral-classifiers`); the spoken affix layer
+(`nasal-prefix-colloquial`, `suffix-in-colloquial`, `ke-accidental-colloquial`); the
+baku/colloquial pairs (`formal-and-colloquial-pairs`); particles (`particle-ya-and-tags`,
+`discourse-particles`); *-nya* (`possession-and-nya`, `nya-functions`,
+`nya-exclamations-and-topics`); the clusivity of "we" (`kami-vs-kita`); acronyms
+(`acronyms-and-blends`, `titles-and-acronyms-in-the-news`); and the Malay boundary
+(`indonesia-malaysia-differences`, `malaysian-malay-recognition`). Not applicable: tones, noun
+classes, case, gender, evidential morphology, honorific verb morphology. Ideophones are marginal
+in Indonesian [I] and sit inside `doubling-for-meaning` (sound-symbolic doubles) rather than in
+their own concept *(judgement)*.
 
 ---
 

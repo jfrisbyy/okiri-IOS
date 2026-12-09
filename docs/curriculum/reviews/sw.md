@@ -1,13 +1,32 @@
-# Swahili (sw): reviews, resolution and verdict
+```gate
+language: sw
+reviewer_a: workflow reviewA:sw 2026-12-09 (linguistic accuracy, interim pass)
+reviewer_b: workflow reviewB:sw 2026-12-09 (pedagogy and completeness, interim pass)
+independent: yes
+findings_a: 16
+findings_b: 13
+applied: 29
+rejected: 0
+open: 0
+```
 
-**Status:** resolver's file, session 8 (languages B), 9 December 2026. Written to the standard
-in `docs/curriculum/notes/README.md` §4. Files reviewed and resolved:
-`docs/curriculum/sw.md` (the map) and `docs/curriculum/notes/sw.md` (the teaching notes).
+# Swahili (sw): reviews and disagreement log
 
-**Who reviewed.** Both reviewers were AI. Each worked without seeing the other's findings. **No
+**Status:** resolver's file, session 8 (languages B), 9 December 2026, migrated the same day to
+`docs/languages/STANDARD.md` §2.6. The two reviews and the resolution were run on the interim
+files (`docs/curriculum/sw.md` and the interim `docs/curriculum/notes/sw.md`, written to
+`docs/curriculum/notes/README.md` §4). The migration moved their content into the five standard
+files: map, `notes/sw.md`, `phonology/sw.md`, `frequency/sw.md` and this file. In the tables
+below, "file" names where the finding applied at review time and, in brackets, where that text
+lives now. Every original finding is kept with its wording; the interim resolution table is kept
+in full under "Resolution detail".
+
+**Reviewers.** Reviewer A (linguistic accuracy) and reviewer B (learning design and evidence)
+were separate AI agent runs, each given the language's files and the cited references, never
+the other's findings. The resolver was a third pass. Both reviewers were AI. Each worked without seeing the other's findings. **No
 native speaker of Swahili and no Swahili linguist checked any of this work, and none is
 promised.** Where the AI reviewers and the resolver could not settle a point, it is logged
-below as open, not hidden.
+below with status `owner`, not hidden ("open" in the interim file).
 
 **What the resolver checked independently today** (so decisions do not rest on the reviewers'
 word alone):
@@ -28,37 +47,68 @@ word alone):
   in this pass. The FineWeb-2, ODC-By and Common Crawl pages were not re-opened by the
   resolver; reviewer B re-opened them today (B9) and the author did earlier today.
 - After the edits: `python3 docs/curriculum/validate.py docs/curriculum/sw.md` reports OK
-  (220 concepts; 51/46/41/37/28/17, unchanged) [V computed]. A script confirmed 220 notes
+  (220 concepts at review time; 51/46/41/37/28/17, unchanged) [V computed]. A script confirmed 220 notes
   blocks whose ids and order match the implementation list exactly, and 220 Evidence lines
   [V computed].
 
+**What the resolver checked independently today** (so decisions do not rest on the reviewers'
+word alone):
+- `docs/curriculum/README.md` lines 87–89 (recognition-only convention: the description ends
+  "recognition only"; grammar ones need the FE-21 exemption) and line 44 (the sw index row
+  reads 51/40/39/36/28/17 = 211) [V-doc]. `ios/Okiri/Models/ConceptTaxonomy.swift` lines 36
+  and 640 (`productive = !recognitionOnlyIds.contains(id)`) [V-doc]. B1 and B13 are accurate.
+- `docs/curriculum-map.md` §8 (the proving-content checklist: two days, recognition and recall,
+  one productive use for grammar, FEED PATH and EVIDENCE CHECK on both paths) [V-doc]: B3 is
+  accurate.
+- `docs/content-sources/by-language/african-creole.md` §1.1–1.2 [V-doc]: Steere 1870 is tales;
+  Taylor 1891 and Velten 1907 are the proverb and text sources. B12(2) is accurate.
+- The map and notes text quoted by every finding was located and read; the quotes are exact
+  (A1–A16, B2–B13). The G16 claim of B4 was confirmed by grep: mara, tangu and duration
+  occurred only in the §1 table cell.
+- Swahili-language claims in A1–A16 were checked against the resolver's own knowledge [I]. No
+  reference grammar (Ashton, Mohamed, Thompson & Schleicher, Maw & Kelly) was opened by anyone
+  in this pass. The FineWeb-2, ODC-By and Common Crawl pages were not re-opened by the
+  resolver; reviewer B re-opened them today (B9) and the author did earlier today.
+- After the edits: `python3 docs/curriculum/validate.py docs/curriculum/sw.md` reports OK
+  (220 concepts at review time; 51/46/41/37/28/17, unchanged) [V computed]. A script confirmed 220 notes
+  blocks whose ids and order match the implementation list exactly, and 220 Evidence lines
+  [V computed].
+
+**Outcome counts.** 29 findings (A 16, B 13); all 29 applied (A2, A12 and B4 with an optional
+new-concept variant declined, B1 with two of its listed concepts kept productive: log rows 1, 3,
+4, 5); none rejected. Every point where a reviewer's option was declined, where the reviewers
+or author disagreed, or where an item could not be closed inside these files is in the
+disagreement log; items that need a decision outside these files have status `owner` and are
+also in the map's §6 "Judgement calls to verify" (items 13–23). The interim review had **no
+open blocker**: its only blocker (B1) was applied before the migration; no concept is pending.
+
 ---
 
-## Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
 Reference inventory used: no CEFR-aligned inventory exists for Swahili; placements were checked
 against the foreign-learner sequence of Mohamed 2001, Thompson & Schleicher 2001, Ashton 1944,
 US university courses (ACTFL/NALRC guidelines) and the KICD/TIE syllabi, all from memory [I].
 Nothing was opened.
 
-| # | Severity | Where | Finding |
-|---|---|---|---|
-| A1 | major | map and notes `nasal-concord-class-9-10` (also `adjective-concord`) | The class 9/10 nasal rule omits the exceptions that cover some of the most frequent adjectives and numerals: -*ema* gives nj- (not ny-), monosyllabic stems keep the nasal before voiceless consonants (the *mpya* type), w becomes mb (*mbili*), and -*ote* takes y- in class 9. As written, the rule generates wrong forms. |
-| A2 | major | notes `negative-present-and-future`, `subjunctive`, `imperative-swahili`, `applicative-extension`, `passive-extension`; map A1 row | Verbs not ending in -*a* (mostly Arabic loans: the -*rudi*, -*jibu*, -*fikiri*, -*samehe* types) keep their final vowel: no -*i* in the negative present, no -*e* in the subjunctive, plural imperative -*ni*, extensions -*ia*/-*iwa*. The rules are stated without this exception; only a data flag in `common-verbs` mentions it. |
-| A3 | major | map and notes `time-clauses` | The standard finite "before" construction is kabla + a negative -*ja*- verb (without *ya*); the notes treat it as a doubtful variant and offer "kabla ya + tensed clause", which is non-standard. |
-| A4 | major | `prenasalised-consonants`, `syllabic-m-n`, `penultimate-stress`; map §4; notes §3 | The class 9/10 nasal (and class 1/3 m-) is syllabic and stressed before a monosyllabic stem (the *mbwa*, *nchi*, *mtu* types). The rule "mb, nd … single onsets, word-initially too" would split and stress very frequent A1 nouns wrongly on the pronunciation card. |
-| A5 | minor | `question-intonation`, `focus-intonation`; map §4; notes §3 | "High or rising final melody" looks like English transfer; descriptions report raised pitch on the penultimate syllable followed by a fall (Ashton 1944; Maw & Kelly 1975 [I]). Keep it recognition-only until checked. |
-| A6 | minor | `conditional-nge`, `conditional-ngali` | The usual standard negative is -*singe*- (and -*singali*-); ha- + -*nge*- is the secondary form. |
-| A7 | minor | `passive-extension` | Allomorph conditioning: vowel-final Bantu roots take -*liwa*/-*lewa*; -*iwa*/-*ewa* belongs to monosyllabic roots and non-a-final loans. |
-| A8 | minor | `days-months-seasons` | Thursday (*Alhamisi*) is also outside the Juma- + number series, not only Friday. |
-| A9 | minor | notes `numbers-time` | *kumi* is Bantu, not Arabic; it is invariable but not Arabic. |
-| A10 | minor | `swahili-time` | The count starts at dawn, about 6 a.m.; *saa moja* is 7 o'clock. "Counted from about 7 a.m." invites an off-by-one card. |
-| A11 | minor | `questions-and-question-words` | *gani* (invariable) is missing; names are asked with *nani*, not *nini*. |
-| A12 | minor | `conditional-ngali`, `a-tense-and-literary-tam` | The persistive -*ngali*- ("still") has no mention and will be misread as the conditional. |
-| A13 | minor | `locative-ni-suffix`, `kwa-preposition` | -*ni* is not added to nouns for people and animates; "to/at someone" is kwa + noun. |
-| A14 | minor | notes `greetings-politeness` | mambo/poa labelled "(young people, Kenya)"; the exchange is pan-East African and very common in Tanzania. |
-| A15 | minor | notes `word-building` vs `jobs-vocab` | The agent suffix is given as -*ji*/-*i*; the productive agent nominaliser is -*aji* (plus lexical -*i*). |
-| A16 | minor | notes `ability-permission-possibility` | "ku- retained or dropped: both heard" with no register label; ku- dropping after -*weza* is colloquial. |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | map and notes `nasal-concord-class-9-10` (also `adjective-concord`) | major | The class 9/10 nasal rule omits the exceptions that cover some of the most frequent adjectives and numerals: -*ema* gives nj- (not ny-), monosyllabic stems keep the nasal before voiceless consonants (the *mpya* type), w becomes mb (*mbili*), and -*ote* takes y- in class 9. As written, the rule generates wrong forms. | applied |
+| A2 | map, notes | notes `negative-present-and-future`, `subjunctive`, `imperative-swahili`, `applicative-extension`, `passive-extension`; map A1 row | major | Verbs not ending in -*a* (mostly Arabic loans: the -*rudi*, -*jibu*, -*fikiri*, -*samehe* types) keep their final vowel: no -*i* in the negative present, no -*e* in the subjunctive, plural imperative -*ni*, extensions -*ia*/-*iwa*. The rules are stated without this exception; only a data flag in `common-verbs` mentions it. | applied |
+| A3 | map, notes | map and notes `time-clauses` | major | The standard finite "before" construction is kabla + a negative -*ja*- verb (without *ya*); the notes treat it as a doubtful variant and offer "kabla ya + tensed clause", which is non-standard. | applied |
+| A4 | map, notes (now also phonology) (now frequency) | `prenasalised-consonants`, `syllabic-m-n`, `penultimate-stress`; map §4; notes §3 | major | The class 9/10 nasal (and class 1/3 m-) is syllabic and stressed before a monosyllabic stem (the *mbwa*, *nchi*, *mtu* types). The rule "mb, nd … single onsets, word-initially too" would split and stress very frequent A1 nouns wrongly on the pronunciation card. | applied |
+| A5 | map, notes (now also phonology) (now frequency) | `question-intonation`, `focus-intonation`; map §4; notes §3 | minor | "High or rising final melody" looks like English transfer; descriptions report raised pitch on the penultimate syllable followed by a fall (Ashton 1944; Maw & Kelly 1975 [I]). Keep it recognition-only until checked. | applied |
+| A6 | map, notes | `conditional-nge`, `conditional-ngali` | minor | The usual standard negative is -*singe*- (and -*singali*-); ha- + -*nge*- is the secondary form. | applied |
+| A7 | map, notes | `passive-extension` | minor | Allomorph conditioning: vowel-final Bantu roots take -*liwa*/-*lewa*; -*iwa*/-*ewa* belongs to monosyllabic roots and non-a-final loans. | applied |
+| A8 | map, notes | `days-months-seasons` | minor | Thursday (*Alhamisi*) is also outside the Juma- + number series, not only Friday. | applied |
+| A9 | notes | notes `numbers-time` | minor | *kumi* is Bantu, not Arabic; it is invariable but not Arabic. | applied |
+| A10 | map, notes | `swahili-time` | minor | The count starts at dawn, about 6 a.m.; *saa moja* is 7 o'clock. "Counted from about 7 a.m." invites an off-by-one card. | applied |
+| A11 | map, notes | `questions-and-question-words` | minor | *gani* (invariable) is missing; names are asked with *nani*, not *nini*. | applied |
+| A12 | map, notes | `conditional-ngali`, `a-tense-and-literary-tam` | minor | The persistive -*ngali*- ("still") has no mention and will be misread as the conditional. | applied |
+| A13 | map, notes | `locative-ni-suffix`, `kwa-preposition` | minor | -*ni* is not added to nouns for people and animates; "to/at someone" is kwa + noun. | applied |
+| A14 | notes | notes `greetings-politeness` | minor | mambo/poa labelled "(young people, Kenya)"; the exchange is pan-East African and very common in Tanzania. | applied |
+| A15 | notes | notes `word-building` vs `jobs-vocab` | minor | The agent suffix is given as -*ji*/-*i*; the productive agent nominaliser is -*aji* (plus lexical -*i*). | applied |
+| A16 | notes | notes `ability-permission-possibility` | minor | "ku- retained or dropped: both heard" with no register label; ku- dropping after -*weza* is colloquial. | applied |
 
 **Reviewer A overall:** the map and notes are linguistically sound on the main systems (classes
 and concords, TAM markers, object markers, extensions and their order, locatives, ndi-, relatives,
@@ -69,23 +119,23 @@ PASS WITH OPEN ITEMS until A1–A4 are fixed; A5 stays recognition-only until ch
 
 ---
 
-## Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-| # | Severity | Where | Finding |
-|---|---|---|---|
-| B1 | blocker | map implementation list | About 20 concepts are recognition-only in the notes, but no map row ends "recognition only", the convention that sets `productive = false`. B2–C2 level-up would then demand production of Sheng, strong language and recognition-only grammar, or the feed would generate Say-it lines for them. sw is also missing from the README's FE-21 exemption lists. Listed: `general-relative`, `positional-and-contactive-extensions`, `possessive-contractions`, `discourse-particles`, `classical-and-poetic-morphology`, `dialect-morphology-recognition`, `sheng-awareness`, `strong-language-awareness`, `urban-slang`, `informal-messages`, `kenyan-tanzanian-lexical-differences`, `code-switching-awareness`. |
-| B2 | major | notes `kenyan-tanzanian-variety-awareness` | An A1 counted concept whose mastery is "not assessed for production" and whose only test (which country is this clip from) is beyond an A1 listener; A1 level-up depends on unachievable evidence. |
-| B3 | major | notes §2, all blocks | Mastery lines are not written to Okiri's rule (two days, recognition plus recall, one productive use for grammar, both paths). None names the feed path; many depend on lesson-only long tasks; most C1–C2 criteria are unmeasurable ("appropriate switching", "smooth repair", "calms a thread", "follows all", "reaches agreement" …). |
-| B4 | major | notes §1 G16 | Frequency and duration are claimed as covered (kila, mara, kwa) but no row or block mentions mara, tangu or duration. |
-| B5 | major | map `introducing-yourself` | Its frame needs -*na*- present verbs (-toka, -ishi, -sema), which are not ancestors, while it is gated behind the whole class system through `locative-ni-suffix`, which self-introduction (place names, no -*ni*) barely needs [V computed ancestor walk]. |
-| B6 | major | `everyday-transactions` | The A1 buying concept has no request frame: the give-me / I'd-like forms need A2 grammar, and nothing says they are taught as chunks at A1; the bare imperative is called rude to strangers. |
-| B7 | major | notes `common-verbs`, `home-vocab`, `family-vocab`, `jobs-vocab`, `describing-people` | Vocabulary mastery criteria test grammar that is not a prerequisite (conjugating 50 verbs, a six-sentence description graded for concord, possessives). |
-| B8 | minor | map prerequisites | Gaps: `relaying-simple-information` lacks `copula-ni-si`, `locative-copula-po-ko-mo`; `checking-understanding` lacks `yes-no-answers-and-tags`; `hedging-and-nuance` lacks `ability-permission-possibility`; `relative-amba` lacks `noun-class-pairs`/`demonstrative-concord` [V computed]. |
-| B9 | minor | notes §4.7 | Licence re-checked at the source today: the FineWeb-2 card, the ODC-By quotes and the Common Crawl ToU quotes match; shard recount 12,669 docs, 5.12M tokens, top-1,000 64.8%, apostrophes 2,198 / 2,477 / 4 [V, V computed]. Two overreaches: calling a bundled rank table a Derivative Database as fact (it may be a Produced Work), and presenting DRM-free publication as an ODC-By requirement (ODC-By has no such clause). |
-| B10 | minor | notes `penultimate-stress`, `enclitic-stress-shift`, `syllabic-m-n`, `r-l-distinction` | Production criteria scored "transcript-only" cannot be measured (transcripts carry no stress or syllabification; ASR may normalise r/l). |
-| B11 | minor | notes §1 | G2 "added" lists an existing id; "seven" extensions where G22 lists nine ids (eight extensions); no disjunction (au/ama) anywhere although a tag uses "au siyo". |
-| B12 | minor | map header and §7; notes `proverbs-and-references`, §4.3 | (1) [V] on 7-Dec catalogue claims with no URL; (2) proverbs attributed to Steere 1870 (tales) and no note on pre-standard spelling or currency; (3) "no lemmatiser found today [I]" mixes a claimed search with an [I] tag. |
-| B13 | minor | notes §5 item 2 | The stale README row is misquoted (the README says 51/40/39/36/28/17; the notes quoted 46/40/…). |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map | map implementation list | blocker | About 20 concepts are recognition-only in the notes, but no map row ends "recognition only", the convention that sets `productive = false`. B2–C2 level-up would then demand production of Sheng, strong language and recognition-only grammar, or the feed would generate Say-it lines for them. sw is also missing from the README's FE-21 exemption lists. Listed: `general-relative`, `positional-and-contactive-extensions`, `possessive-contractions`, `discourse-particles`, `classical-and-poetic-morphology`, `dialect-morphology-recognition`, `sheng-awareness`, `strong-language-awareness`, `urban-slang`, `informal-messages`, `kenyan-tanzanian-lexical-differences`, `code-switching-awareness`. | applied (10 of the 12 concepts B listed marked recognition only, plus `kenyan-tanzanian-variety-awareness`, `question-intonation`, `kenyan-pronunciation-features`, `regional-accents`: 14 rows; `discourse-particles` and `possessive-contractions` kept productive: log 1) |
+| B2 | notes | notes `kenyan-tanzanian-variety-awareness` | major | An A1 counted concept whose mastery is "not assessed for production" and whose only test (which country is this clip from) is beyond an A1 listener; A1 level-up depends on unachievable evidence. | applied |
+| B3 | notes | notes §2, all blocks | major | Mastery lines are not written to Okiri's rule (two days, recognition plus recall, one productive use for grammar, both paths). None names the feed path; many depend on lesson-only long tasks; most C1–C2 criteria are unmeasurable ("appropriate switching", "smooth repair", "calms a thread", "follows all", "reaches agreement" …). | applied |
+| B4 | notes | notes §1 G16 | major | Frequency and duration are claimed as covered (kila, mara, kwa) but no row or block mentions mara, tangu or duration. | applied |
+| B5 | map | map `introducing-yourself` | major | Its frame needs -*na*- present verbs (-toka, -ishi, -sema), which are not ancestors, while it is gated behind the whole class system through `locative-ni-suffix`, which self-introduction (place names, no -*ni*) barely needs [V computed ancestor walk]. | applied |
+| B6 | map, notes | `everyday-transactions` | major | The A1 buying concept has no request frame: the give-me / I'd-like forms need A2 grammar, and nothing says they are taught as chunks at A1; the bare imperative is called rude to strangers. | applied |
+| B7 | notes | notes `common-verbs`, `home-vocab`, `family-vocab`, `jobs-vocab`, `describing-people` | major | Vocabulary mastery criteria test grammar that is not a prerequisite (conjugating 50 verbs, a six-sentence description graded for concord, possessives). | applied |
+| B8 | map | map prerequisites | minor | Gaps: `relaying-simple-information` lacks `copula-ni-si`, `locative-copula-po-ko-mo`; `checking-understanding` lacks `yes-no-answers-and-tags`; `hedging-and-nuance` lacks `ability-permission-possibility`; `relative-amba` lacks `noun-class-pairs`/`demonstrative-concord` [V computed]. | applied |
+| B9 | notes (now frequency) | notes §4.7 | minor | Licence re-checked at the source today: the FineWeb-2 card, the ODC-By quotes and the Common Crawl ToU quotes match; shard recount 12,669 docs, 5.12M tokens, top-1,000 64.8%, apostrophes 2,198 / 2,477 / 4 [V, V computed]. Two overreaches: calling a bundled rank table a Derivative Database as fact (it may be a Produced Work), and presenting DRM-free publication as an ODC-By requirement (ODC-By has no such clause). | applied |
+| B10 | notes (now also phonology) | notes `penultimate-stress`, `enclitic-stress-shift`, `syllabic-m-n`, `r-l-distinction` | minor | Production criteria scored "transcript-only" cannot be measured (transcripts carry no stress or syllabification; ASR may normalise r/l). | applied |
+| B11 | notes | notes §1 | minor | G2 "added" lists an existing id; "seven" extensions where G22 lists nine ids (eight extensions); no disjunction (au/ama) anywhere although a tag uses "au siyo". | applied |
+| B12 | map, notes (now frequency) | map header and §7; notes `proverbs-and-references`, §4.3 | minor | (1) [V] on 7-Dec catalogue claims with no URL; (2) proverbs attributed to Steere 1870 (tales) and no note on pre-standard spelling or currency; (3) "no lemmatiser found today [I]" mixes a claimed search with an [I] tag. | applied |
+| B13 | notes | notes §5 item 2 | minor | The stale README row is misquoted (the README says 51/40/39/36/28/17; the notes quoted 46/40/…). | applied |
 
 **Reviewer B overall:** structure passes (validator OK, 220 blocks in order, all can-dos and
 shared ids served, no invented text; the licence verdict is right). Verdict from B: FAIL until B1
@@ -93,7 +143,37 @@ is fixed; PASS WITH OPEN ITEMS once B1–B7 are addressed.
 
 ---
 
-## Resolution table
+## Disagreement log
+
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| 1 | B1 scope: `discourse-particles` and `possessive-contractions` recognition-only? | no comment | both recognition-only ("identification only", "recognition of the common set") | both kept productive; mastery lines include a productive part (tu, hata, basi; the listed fused kin and home forms); eti and kumbe recognition-first inside the block | learners do produce these and the forms are easy to test; the map rows already said "recognition first, then use" and "used in writing" *(judgement)* | resolved |
+| 2 | Can the feed's correct-use check judge particle stance (`discourse-particles`)? | no comment | raised through B1 | pilot on scene transcripts before the concept's productive check is trusted | cannot be settled in documents; former open item 4; map §6 item 16 | owner |
+| 3 | A2 option: a new concept `non-a-final-verbs` | offered as optional | no comment | declined; the rule sits in the five paradigms it changes and in the `common-verbs` entry flag | a separate concept would add count without new teaching *(judgement)* | resolved |
+| 4 | A12 option: a new concept `persistive-ngali` | offered | no comment | declined; recognition notes in `conditional-ngali` and `a-tense-and-literary-tam` | learners meet it in those two places only *(judgement)* | resolved |
+| 5 | B4 option: a new concept `frequency-and-duration` | no comment | offered as second option | declined; content added to `quantifier-concord` and `kwa-preposition` (B's first option) | extending two rows covers it without a new id | resolved |
+| 6 | Question intonation: author's "high or rising final melody" vs A's penultimate peak with final fall | penultimate peak, final fall | no comment | A's description adopted with a verify tag; concept made recognition-only | safer than an English-like contour; neither opened a source | resolved |
+| 7 | Verify the yes/no contour (`question-intonation`) against Ashton 1944 or Maw & Kelly 1975, or by F0 on FLEURS `sw_ke` | asked for the check | no comment | stays recognition-only until checked; no pitch scoring before | needs a source read or a measurement; former open item 3; map §6 item 15 | owner |
+| 8 | B3 depth: one compact two-path evidence clause per block | no comment | asked for per-block clauses | category-level clause on every block plus hand-written replacements for every criterion B named as unmeasurable | the per-concept proving checklist (`curriculum-map.md` §8) is filled at content time | resolved |
+| 9 | Do owners want a per-concept clause naming the exact Say-it target? | no comment | implied by B3 | decide at content time | former open note on log 8; map §6 item 20 | owner |
+| 10 | A4 wording: syllabic nasal "before voiceless consonants (the nchi type)" | as quoted | no comment | worded "before a monosyllabic stem whatever its first consonant" | the class 9/10 nasal is otherwise zero before voiceless consonants (A1's own rule) | resolved |
+| 11 | README index row and FE-21 list for sw (B1, B13) | no comment | raised | `docs/curriculum/README.md` should read 51/46/42/37/28/17 = 221 and list the sw recognition-only grammar concepts; not edited by this session | file owned elsewhere; former open item 1; map §6 item 13 | owner |
+| 12 | FE-21 exemption for `general-relative`, `positional-and-contactive-extensions`, `classical-and-poetic-morphology`, `dialect-morphology-recognition` | no comment | raised through B1 | requested | owner decision; former open item 2; map §6 item 14 | owner |
+| 13 | Lawyer: FineWeb-2 lemma table as Derivative Database or Produced Work; Common Crawl ToU (B9) | no comment | raised | asked; only matters if FineWeb-2 returns as primary (log 20) | legal question; former open item 5; map §6 item 17 | owner |
+| 14 | HCS 2.0: buy ELRA-W0119 or drop it | no comment | no comment (author's §5 item 3) | not used, not even internally, without the ELRA licence | owner purchase decision; former open item 6; map §6 item 18 | owner |
+| 15 | LX-8 lemmatiser rules for extended verbs; lemma coverage per band before targets are enforced | no comment | no comment (author's map §6 item 9) | targets are planning numbers until measured | engineering; former open item 7; map §6 items 9 and 19 | owner |
+| 16 | Transcript scoring at character or morpheme level; phoneme and prosody scoring before pronunciation production becomes a gate (B10) | no comment | raised | production is practice feedback until scoring exists | engineering; former open item 8; map §6 item 20 | owner |
+| 17 | Leipzig licence (read at the source by a human) and Common Voice `sw` licence on Mozilla Data Collective | no comment | no comment (author's §5 items 7, 11) | both stay out of use until read | licence reading blocked (anti-bot page, moved dataset); former open item 9; map §6 item 20 | owner |
+| 18 | All Swahili-language claims remain [I]; the map §6 judgement calls (-li-/-me- order, copula omission, Kenyan acceptance list, implosives and aspiration, conjoined-noun concord) | checked from memory only | checked from memory only | carried as judgement calls; the migration checked only the phoneme inventory against a secondary source (`phonology/sw.md`) | no reference grammar was opened by anyone; former open item 10; map §6 items 1–12 and 21 | owner |
+| 19 | The 9 December additions: answer polarity in `yes-no-answers-and-tags`, B1 placement of `everyday-euphemisms-and-taboo` | not contested | not contested | kept; map §6 item 12 | the author asked for confirmation (old notes §5 item 1); neither reviewer objected | resolved |
+| 20 | Frequency primary: ODC-By 1.0 (FineWeb-2) is not in `STANDARD.md` §2.4's allowed set (migration finding) | not reviewed (standard posted after the review) | B9 confirmed the ODC-By licence clears commercial use | primary switched to Swahili Wikipedia (CC BY-SA 4.0, server-side); FineWeb-2 kept as internal cross-check | the gate's licence rule cannot be met with ODC-By; asking session 7 / the owner to add ODC-By 1.0 to the allowed set, then restore FineWeb-2 as primary; map §6 item 23 | owner |
+
+---
+
+## Resolution detail (interim, 9 Dec 2026)
+
+The resolver's table as written before the migration (decisions and what changed). "accepted"
+there is "applied" in the tables above.
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -129,68 +209,69 @@ is fixed; PASS WITH OPEN ITEMS once B1–B7 are addressed.
 
 ---
 
-## Disagreement log
+---
 
-1. **B1 scope: `discourse-particles` and `possessive-contractions`.** Reviewer B lists both as
-   recognition-only (B's reading of "identification only" and "recognition of the common set").
-   The author's map row for `discourse-particles` says "recognition first, then use", and the
-   `possessive-contractions` row says "heard in speech and used in writing". Reviewer A did not
-   comment. **Outcome:** resolver keeps both productive and rewrites their mastery lines to
-   include a productive part (tu, hata, basi; the listed fused kin and home forms), with eti and
-   kumbe recognition-first inside the block. **Open:** whether the feed's correct-use check can
-   judge particle stance reliably; a pilot on scene transcripts would settle it.
-2. **A2 option: a new concept `non-a-final-verbs`.** Reviewer A offered it as optional.
-   **Outcome:** declined; the rule sits in the five paradigms it changes and in the
-   `common-verbs` entry flag. Not open.
-3. **A12 option: a new concept `persistive-ngali`.** **Outcome:** declined in favour of
-   recognition notes in `conditional-ngali` and `a-tense-and-literary-tam`. Not open.
-4. **B4 option: a new concept `frequency-and-duration`.** **Outcome:** declined; the content was
-   added to `quantifier-concord` and `kwa-preposition`, as B's first option proposed. Not open.
-5. **A5 versus the original author on question intonation.** The author wrote "high or rising
-   final melody"; A says penultimate peak with a final fall. Neither opened a source.
-   **Outcome:** A's description adopted with a verify tag and the concept made recognition-only.
-   **Open:** settled by reading Ashton 1944 (intonation chapters) or Maw & Kelly 1975, or by
-   measuring F0 on FLEURS `sw_ke` yes/no questions.
-6. **B3 depth.** B asked for "one compact two-path evidence clause" per block. **Outcome:** a
-   category-level clause on every block plus hand-written replacements for every criterion B
-   named as unmeasurable. **Open:** whether owners want a per-concept clause naming the exact
-   Say-it target; that is the §8 proving checklist, filled at content time.
-7. **A4 wording.** A said the nasal is syllabic "before voiceless consonants (the nchi type)" as
-   well as before monosyllabic stems. **Outcome:** worded as "before a monosyllabic stem whatever
-   its first consonant", because the class 9/10 nasal is otherwise zero before voiceless
-   consonants (A1's own rule). Not open.
+## Post-review changes (migration)
 
-No finding was rejected outright. A and B did not contradict each other on any point; their
-fixes to `kwa-preposition` (A13 kwa + person; B4 duration and since) were merged.
+Substantive changes made on 9 December 2026 in the migration to `STANDARD.md`, which neither
+reviewer saw:
+
+1. **New concept `confusable-verbs`** (B1 vocabulary, prerequisite `common-verbs`, can-do
+   `cando.b1.vocabulary`): the universal domain `v-confusable-verbs` had no concept and is not
+   n/a for Swahili. Five pairs (-leta/-peleka, -ondoka/-acha, -sikia/-sikiliza,
+   -ona/-tazama/-angalia, -jua/-fahamu), all [I]; map §6 item 22 asks for a check. Map counts
+   now 51/46/42/37/28/17 = 221, 203 counted; `validate.py` OK [V computed].
+2. **`compound-tenses-kuwa`** now names the future perfect (-ta-kuwa + -me-), which its form
+   already allowed, so that `g-future-anteriority` is covered (map row, implementation line and
+   notes Use) [I].
+3. **Coverage block** added to the map (`## Completeness checklist`), built from the interim
+   completeness table, which is kept below it verbatim. n/a: `g-case-system` only. Domain notes
+   are [I] *(judgement)*.
+4. **Notes rewritten** to the five-field entries. Field mapping is described in the notes
+   header; for phrasing and register entries, **Pitfalls** is the old "Register boundary" text
+   (no new error claims); for vocabulary, **Use** is the map row's situations; every
+   **Sources** field is new and names the map's source keys as not read [I] plus the map row
+   [V-doc].
+5. **Phonology file** built from old notes §3, map §4 and the eighteen pronunciation blocks; the
+   IPA tables were compared today with a secondary source (English Wikipedia "Swahili",
+   Phonology section, citing Contini-Morava 1997 and Mohamed 2001) [V, secondary]; the
+   implosive and aspiration remarks of map §4 are consistent with it. Common errors for ten
+   concepts whose old block named no native language were written from old §3's hard contrasts
+   or marked "no native-language pattern recorded" [I].
+6. **Frequency primary switched** from FineWeb-2 (ODC-By 1.0) to Swahili Wikipedia (CC BY-SA
+   4.0), log row 20; licence texts re-read today [V]; the 2026-12-01 dump downloaded, pinned by
+   sha1 and counted [V computed]. Map §3 table rows for FineWeb-2 and Wikipedia updated.
+7. **Owner items**: every former open item is now an `owner` log row (11–18, 2, 7, 9) and a map
+   §6 item (13–21, 23).
 
 ---
 
 ## Verdict
 
-**PASS WITH OPEN ITEMS.** The blocker (B1) and every major (A1–A4, B2–B7) were accepted and
-applied; no blocker or major remains open in the files. Validator OK; 220 concepts and 220 notes
-blocks. Open items (none can be closed inside this session's files):
+**PASS (curriculum gate C1–C6 after the migration).** The interim verdict was PASS WITH OPEN
+ITEMS: the blocker (B1) and every major (A1–A4, B2–B7) were applied; nothing was rejected. No
+blocker remains and no concept is pending. Items that need an owner, a lawyer, engineering or a
+source read are `owner` rows above, never `open`. No native speaker or Swahili linguist checked
+any of this work, and none is promised.
 
-1. **README index row and recognition-only list** (B1, B13): `docs/curriculum/README.md` still
-   shows 211 (51/40/39/36/28/17); should be 51/46/41/37/28/17 = 220; and the sw recognition-only
-   grammar list must be added to its FE-21 list. Owner of that file.
-2. **FE-21 exemption** for the four recognition-only grammar concepts (`general-relative`,
-   `positional-and-contactive-extensions`, `classical-and-poetic-morphology`,
-   `dialect-morphology-recognition`). Owner decision.
-3. **Question intonation contour** (A5): verify against Ashton 1944 / Maw & Kelly 1975 or by F0
-   measurement before any pitch scoring.
-4. **Particle stance in scenes** (disagreement 1): check the correct-use check can judge
-   `discourse-particles`.
-5. **Lawyer:** is a bundled FineWeb-2 lemma table a Derivative Database or a Produced Work, and
-   are ODC-By notices enough given Common Crawl's Terms of Use (B9)?
-6. **HCS 2.0:** buy ELRA-W0119 or drop it (owner).
-7. **LX-8 lemmatiser:** lemma rules for extended verbs, and lemma coverage per band, before level
-   targets are enforced.
-8. **Engineering:** transcript scoring at character or morpheme level; phoneme and prosody
-   scoring before the pronunciation production criteria become gates (B10).
-9. **Leipzig licence** (human read at the source) and **Common Voice `sw` licence** on Mozilla
-   Data Collective.
-10. **All Swahili-language claims remain [I]**: no reference grammar was opened by the author,
-    either reviewer or the resolver. The map §6 judgement calls (-*li*-/-*me*- order, copula
-    omission, Kenyan acceptance list, implosives and aspiration, conjoined-noun concord) stay
-    open.
+---
+
+## Sources opened by the interim author (old notes §6, 9 December 2026) [V]
+
+- FineWeb-2 dataset card: https://huggingface.co/datasets/HuggingFaceFW/fineweb-2 (raw
+  `README.md`); shard https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/main/data/swh_Latn/test/000_00000.parquet
+- ODC-By 1.0: https://opendatacommons.org/licenses/by/1-0/
+- Common Crawl Terms of Use: https://commoncrawl.org/terms-of-use
+- FLEURS dataset card: https://huggingface.co/datasets/google/fleurs (raw `README.md`)
+- Common Voice 17.0 card (notice of move to Mozilla Data Collective):
+  https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0
+- Leipzig: https://wortschatz.uni-leipzig.de/en/download/Swahili (anti-bot page) and
+  https://downloads.wortschatz-leipzig.de/corpora/swa_newscrawl_2011_10K.tar.gz
+- FrequencyWords: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/sw/sw_50k.txt (404)
+- wordfreq README: https://raw.githubusercontent.com/rspeer/wordfreq/master/README.md
+- UD guess: https://raw.githubusercontent.com/UniversalDependencies/UD_Swahili-Ref/master/README.md (404)
+
+Reference grammars and dictionaries (not read, [I]; full entries in the map §7): Mohamed 2001;
+Ashton 1944; Thompson & Schleicher 2001; Contini-Morava 1994; TUKI 2004; KICD, TIE and KNEC
+syllabi; Steere 1870 (PD tales), Taylor 1891 and Velten 1907 (PD proverb and text sources);
+Maw & Kelly 1975 (intonation, cited in review).

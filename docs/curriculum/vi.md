@@ -62,6 +62,21 @@ renamed or deleted.
   §3 source-role wording now matches the notes.
 - Counts: 216 to 220 concepts (191 to 194 counted for level-up).
 
+**STANDARD migration (9 Dec 2026, session 8 migration agent).** The language files were moved to
+`docs/languages/STANDARD.md` §2: this map gained the `## Completeness checklist` (one `coverage`
+block, built from the interim completeness table formerly in `docs/curriculum/notes/vi.md` §1);
+the pronunciation notes moved to `docs/curriculum/phonology/vi.md` and the frequency plan to
+`docs/curriculum/frequency/vi.md`. AI only. No id was renamed or deleted.
+- **Added (1):** B1 vocabulary `confusable-verbs` (*biết*/*quen*/*hiểu*, *mang*/*đem*/*đưa*/*lấy*,
+  *nói*/*kể*/*bảo*; prerequisites `common-verbs`, `modal-verbs`), because the STANDARD domain
+  `v-confusable-verbs` had no concept. The reviewers did not see it: it is listed in
+  `docs/curriculum/reviews/vi.md` "Post-review changes (migration)". Ranks in the FrequencyWords
+  `vi_full.txt` list, re-downloaded today [V computed, 9 Dec 2026]: *biết* 28, *nói* 29, *đưa*
+  151, *bảo* 154, *hiểu* 158, *lấy* 159, *mang* 327, *kể* 357, *đem* 689, *quen* 706; the
+  meanings are [I].
+- **Judgement calls:** §6 items 14–20 are the owner rows of the review's disagreement log.
+- Counts: 220 to 221 concepts (194 to 195 counted for level-up).
+
 **Launch level.** The owner decided on 8 December 2026 that every launch language ships at full
 launch level, with no beta label. Nothing in this map is labelled beta. Routing, sources, the
 segmenter and the grading rules are in `docs/languages/vi.md`.
@@ -145,8 +160,9 @@ Brazilian Portuguese (pt-BR), French (fr). Contrast notes are in §5.
 
 **How the map was built.** Backwards from each can-do in `can-do.md` §1: what Vietnamese needs to
 do it, then a teaching order from the grammars, then the difficulties per native language as
-contrast notes. The map has 220 concepts (200 before the 9 December revisions): grammar 78, vocabulary 44,
-pronunciation 26, phrasing 51, register 21; 194 count for level-up. All 103 shared ids of
+contrast notes. The map has 221 concepts (200 before the 9 December revisions, 220 after the resolver,
+221 after the STANDARD migration): grammar 78, vocabulary 45, pronunciation 26, phrasing 51,
+register 21; 195 count for level-up. All 103 shared ids of
 `can-do.md` §2 are used. `question-intonation` (A2) was added by the resolver: Vietnamese marks
 most questions with particles, but particle-less and echo questions are marked by a raised pitch
 register and lengthening on the final syllable, layered over the lexical tones [I]; it is taught
@@ -159,12 +175,12 @@ for recognition and feedback, and the attitude intonation is `final-particle-int
 | | A1 | A2 | B1 | B2 | C1 | C2 | Total |
 |---|---|---|---|---|---|---|---|
 | Grammar | 24 | 24 | 17 | 8 | 3 | 2 | 78 |
-| Vocabulary | 15 | 9 | 8 | 6 | 4 | 2 | 44 |
+| Vocabulary | 15 | 9 | 9 | 6 | 4 | 2 | 45 |
 | Pronunciation | 11 | 7 | 2 | 2 | 2 | 2 | 26 |
 | Phrasing | 5 | 8 | 12 | 10 | 9 | 7 | 51 |
 | Register | 3 | 4 | 3 | 3 | 5 | 3 | 21 |
-| **All concepts** | 58 | 52 | 42 | 29 | 23 | 16 | 220 |
-| **Counted for level-up** (pronunciation excluded, D8) | 47 | 45 | 40 | 27 | 21 | 14 | 194 |
+| **All concepts** | 58 | 52 | 43 | 29 | 23 | 16 | 221 |
+| **Counted for level-up** (pronunciation excluded, D8) | 47 | 45 | 41 | 27 | 21 | 14 | 195 |
 
 | | A1 | A2 | B1 | B2 | C1 | C2 |
 |---|---|---|---|---|---|---|
@@ -362,9 +378,9 @@ pairs and the Southern merger need their own concept once the learner listens to
 
 Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 
-**Concepts (42)**
+**Concepts (43)**
 - Grammar (17): `topic-thi`, `relative-clauses-ma`, `reported-speech`, `concession-tuy-nhung`, `cang-cang`, `quantifiers-moi-moi-tung`, `reciprocal-and-reflexive`, `causatives`, `result-complements`, `negation-extended`, `question-particles-extended`, `indefinite-question-words`, `time-clauses`, `emphasis-chinh-ngay-ca`, `indirect-questions`, `reduplication-patterns`, `epistemic-hedges`.
-- Vocabulary (8): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `sino-vietnamese-roots`, `loanwords`, `extended-kinship-and-in-laws`.
+- Vocabulary (9): `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab`, `false-friends`, `sino-vietnamese-roots`, `loanwords`, `extended-kinship-and-in-laws`, `confusable-verbs`.
 - Pronunciation (2): `final-particle-intonation`, `connected-speech-reductions`.
 - Phrasing (12): `discourse-particles`, `spoken-fillers`, `idioms`, `sequencing-a-story`, `expressing-opinion`, `cause-and-consequence`, `complaints-and-problems`, `hopes-plans-ambitions`, `online-comments-and-replies`, `summarising-a-short-text`, `checking-understanding`, `informal-go-between`.
 - Register (3): `formal-register`, `code-switching-with-english`, `respect-vocabulary`.
@@ -413,6 +429,7 @@ Can-dos: `cando.b1.*` (`can-do.md` §1, B1).
 | `reduplication-patterns` | grammar | How full and partial doubled words are built, softening and intensifying patterns, tone-register harmony between the two halves (both from ngang, sắc, hỏi or both from huyền, ngã, nặng), and sound-and-shape words recognised | `reduplicatives-intro` | TH [I]; NDH [I] |
 | `epistemic-hedges` | grammar | có lẽ, hình như, chắc, có vẻ and dường như; nghe nói and nghe đâu for hearsay | `modal-verbs` | TH [I]; re-levelled from B2 *(judgement)* |
 | `extended-kinship-and-in-laws` | vocabulary | nội and ngoại for the two sides; in Northern usage bác for a parent's older sibling on either side, chú and cô for the father's younger brother and sister, cậu for the mother's (younger) brother and dì for her younger sister, with the Southern system accepted; thím, mợ and dượng for relatives by marriage; in-laws; and birth-order names (cả in the North; Hai, Ba in the South) | `family-vocab`, `choosing-the-pronoun-pair` | TH [I]; usage (verify) |
+| `confusable-verbs` | vocabulary | Verb sets learners confuse, each kept apart by use: biết, quen and hiểu (know a fact or skill, be acquainted with, understand); mang, đem, đưa and lấy (carry, bring or take along, hand over or take someone, take or fetch); nói, kể and bảo (say or speak, tell a story or account, tell someone to); the motion verbs đi, về and đến stay in location-o-and-motion-verbs | `common-verbs`, `modal-verbs` | TH [I]; usage [I]; ranks [V computed] |
 
 **Placement.** B1 adds the topic marker *thì*, relative clauses with *mà*, reported speech, result
 words and the full set of particles. `topic-thi` is B1 rather than A2 *(judgement)*: it is very
@@ -795,6 +812,101 @@ In rough order of impact:
 
 ---
 
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built in the STANDARD migration
+(9 December 2026) from the interim completeness table formerly in `docs/curriculum/notes/vi.md`
+§1 (the checklist of `notes/README.md` §5, rows G1–G30, P1–P6, V1–V4, R1–R4, S1–S3) and this map.
+Every STANDARD §3.3 domain has a row. All 103 shared ids of `can-do.md` §2 are in the map, so no
+`shared:` row is needed. Every other concept is in a domain row or a `specific` row. Notes on the
+language are [I] unless they cite a file. Two domains start after their latest level, with a
+`late:` reason (`g-reflexive-middle`, `g-relative-basic`); five are `n/a` because Vietnamese has
+no inflection (`g-core-irregular-verbs`, `g-case-system`, `g-mood-intro`, `g-mood-full`,
+`g-sequence-of-tenses`). The domain `v-confusable-verbs` had no concept, so `confusable-verbs`
+was added (migration note in the header). The interim table's "not applicable" list (grammatical
+gender, noun classes, case, verb agreement, evidential morphology, honorific verb morphology,
+lexical stress) is carried by the `n/a` rows and by the notes of `g-nominal-classification`,
+`p-prosody-word` and `r-address-system`. The interim row S3 (fading aids) is not a domain: marks
+are always shown and never faded (header, `tone-marks`).
+
+```coverage
+g-nominal-classification | classifiers-basic, classifiers-extended, measure-words-and-containers | No grammatical gender, noun class or case; nouns are classified by the classifier they take (con, cái, chiếc ...) [I]
+g-determiners-definiteness | demonstratives, classifiers-basic, plural-cac-nhung | No articles; classifier plus noun reads as specific, demonstratives and các mark known sets [I]
+g-number | plural-cac-nhung | Nouns do not change; các, những, numerals and nhiều mark number when it matters [I]
+g-personal-reference | personal-reference-kinship, plural-and-third-person-pronouns | Kinship words as I and you, few true pronouns, clusive chúng tôi/chúng ta, free subject drop [I]
+g-present-nonpast | no-inflection, time-words-not-tense | No tense morphology: the bare verb is non-past or past by context and time words [I]
+g-core-irregular-verbs | n/a | No inflection, so no irregular or suppletive verbs; the high-frequency verbs are vocabulary (common-verbs) and là/có have their own concepts (copula-la, co-have-and-there-is) [I]
+g-copula-existential | copula-la, adjective-predicates, co-have-and-there-is | là only before nouns; adjectives are predicates with no copula; có for existence [I]
+g-possession | possession-cua, co-have-and-there-is | Owner after the thing with của (often dropped); có for have [I]
+g-negation-basic | negation-khong, roi-and-chua | không, không phải, and chưa for not yet [I]
+g-questions-basic | yes-no-questions, question-words | có ... không frame and tags; question words stay in place [I]
+g-modification-basic | head-first-noun-phrase, adjective-predicates | No agreement; adjectives follow the noun and work as predicates [I]
+g-space-basic | location-o-and-motion-verbs, location-nouns | ở, motion verbs taking the place directly, place nouns trên, dưới, trong [I]
+g-modality-basic | modal-verbs | muốn, cần, phải, có thể, biết plus a verb, được after the verb [I]
+g-future-near | aspect-da-dang-se, still-no-longer-about-to | sẽ for future (optional); sắp for about to and định for intend at A2 [I]
+g-past-core | aspect-da-dang-se, time-words-not-tense, just-vua-moi, completion-xong-het | No past tense: đã (optional), time words, rồi, xong [I]
+g-past-aspect | experience-and-frequency, still-no-longer-about-to, completion-xong-het | Aspect by words: thường and hay for habitual, từng for experience, vẫn and còn for continuation [I]
+g-future-simple | aspect-da-dang-se | No future distinct from the near future: sẽ (optional) and time words, taught in one concept [I]
+g-object-reference | personal-reference-kinship, plural-and-third-person-pronouns | No object marking or object pronouns: the same kinship words and pronouns fill object position after the verb [I]
+g-reflexive-middle | reciprocal-and-reflexive | late: no reflexive or middle morphology; tự, nhau and chính are lexical and only needed for B1 can-dos [I]
+g-imperative | imperatives-and-invitations | Bare verb with đi, nào, đừng, hãy, mời [I]
+g-comparison | comparatives, cang-cang | hơn, nhất, bằng, như; càng ... càng [I]
+g-adverbs | degree-words, experience-and-frequency, cung-and-deu | No adverb formation; degree, frequency and scope words have fixed positions [I]
+g-time-relations | duration-bao-lau, just-vua-moi, still-no-longer-about-to, aspect-da-dang-se | bao lâu, được for time so far, vừa/mới for just, đang for in progress [I]
+g-deixis | demonstratives | này, đó/đấy, kia, ấy after the noun [I]
+g-quantity | plural-cac-nhung, measure-words-and-containers, only-chi-thoi, quantifiers-moi-moi-tung | Measure words and containers, chỉ ... thôi, then mỗi, mọi, từng at B1 [I]
+g-relative-basic | relative-clauses-ma | late: there is no relative pronoun; clauses follow the noun directly or with mà, and A2 can-dos are met with adjective modifiers and head-first-noun-phrase, so the clause itself is taught at B1 [I]
+g-necessity-obligation | advice-and-obligation-nen-phai | nên, phải, cần phải, không cần [I]
+g-word-order-clauses | svo-word-order, topic-thi, con-as-for-topic-switch | SVO with topic-comment fronting; subordinate clauses keep main-clause order [I]
+g-case-system | n/a | No case morphology on nouns or pronouns; relations are shown by word order and prepositions (g-space-basic, means-bang-and-about-ve) [I]
+g-conditional-hypothesis | if-neu-thi, counterfactuals-gia-ma-le-ra | nếu ... thì for real conditions; unreal meaning from giá mà, đã, lẽ ra, not from a verb form [I]
+g-mood-intro | n/a | No mood category: irrealis is lexical (giá mà, ước, chúc) and taught in g-conditional-hypothesis, epistemic-hedges and wishes-and-congratulations [I]
+g-anteriority-past | aspect-da-dang-se, time-clauses | No pluperfect: đã ... rồi and trước khi/sau khi order past events [I]
+g-pronoun-system-extended | possession-cua, demonstratives, question-words, indefinite-question-words | No possessive pronouns (của plus pronoun); demonstratives alone; question words as interrogatives and indefinites [I]
+g-relative-extended | relative-clauses-ma, long-noun-phrases | mà clauses and long head-first noun phrases in written text [I]
+g-nonfinite-basic | serial-verbs-and-directionals, purpose-de, modal-verbs | No infinitive or gerund: verbs chain directly, để for purpose [I]
+g-reported-speech-basic | reported-speech | nói, bảo, hỏi with rằng or là; no tense shift [I]
+g-negation-extended | negation-extended, indefinite-question-words | chẳng, chả, không ... đâu, không hề; question words as negative indefinites [I]
+g-passive | passive-duoc-bi, passive-agent-do-boi | được and bị (adversative/beneficial) at A2; do and bởi agents at B2 [I]
+g-counterfactual-past | counterfactuals-gia-ma-le-ra | giá mà, lẽ ra with đã; no verb change [I]
+g-mood-full | n/a | No mood category (see g-mood-intro); hedging and irrealis are lexical, in epistemic-hedges and hedging-and-nuance [I]
+g-reported-speech-full | reported-speech, indirect-questions | Reported questions with có ... không and liệu; no tense shift to learn [I]
+g-future-anteriority | completion-xong-het, time-clauses | No future perfect: sẽ plus xong or rồi, and sau khi, mark completion before a future point [I]
+g-causative | causatives | bắt, khiến, làm cho, để cho [I]
+g-information-structure | topic-thi, cleft-and-emphasis, emphasis-chinh-ngay-ca, con-as-for-topic-switch | Topic-comment with thì, là-clefts, chính and ngay for focus [I]
+g-nonfinite-advanced | nominalisers, long-noun-phrases | No participles; việc, sự, cuộc nominalise clauses for dense written style [I]
+g-indefinites | indefinite-question-words, quantifiers-moi-moi-tung | Question words as indefinites (ai cũng, gì cũng); mỗi, mọi, từng [I]
+g-literary-forms | literary-particles-recognition, classical-vietnamese-reading, headline-grammar | Recognition only: literary particles, headline grammar, classical and Sino-Vietnamese-heavy texts [I]
+g-sequence-of-tenses | n/a | No tense or mood to agree across clauses; time reference in reported and subordinate clauses is set by time words, taught in reported-speech and time-clauses [I]
+g-formal-syntax | formal-clause-linking, legal-and-administrative-formulas, headline-grammar | Formal linking words, administrative formulas and headline grammar [I]
+g-aspectual-periphrases | still-no-longer-about-to, completion-xong-het, result-complements, experience-and-frequency | Aspect and phase are all periphrastic: vẫn, còn, sắp, xong, hết, rồi, result complements, từng; started at A1-A2 [I]
+g-nominal-style | nominalisers, long-noun-phrases, stylistic-choice | Nominal written style built on việc, sự, cuộc and long noun phrases from B2; style choice at C2 [I]
+p-segmental-inventory | vowel-letters, d-and-dd, initial-consonant-spellings, hanoi-initial-mergers, final-consonants, short-vowels-a-breve-circumflex, centring-diphthongs | Vowels ư, ơ, â, ă; implosive b, đ; unreleased finals; Hanoi mergers [V, secondary: Wikipedia "Vietnamese phonology"; see phonology/vi.md]
+p-sound-spelling | tone-marks, syllable-structure, initial-consonant-spellings, centring-diphthongs | Tone marks on every syllable, c/k/q, g/gh, ng/ngh, diphthong spellings [I]
+p-alphabet-script | alphabet-and-spelling-aloud, typing-telex-and-vni | Latin script (chữ Quốc ngữ) with stacked diacritics; Telex/VNI input [I]
+p-prosody-word | six-tones, hoi-vs-nga, tone-combinations, syllable-timed-rhythm | Lexical tone from A1 (six in Hanoi); no lexical stress [I]
+p-intonation | question-intonation, final-particle-intonation, contrastive-emphasis, expressive-intonation, prosody-for-precision | Intonation layered over tones; particle-less questions by raised register at A2 [I]
+p-connected-speech | tones-in-fast-speech, connected-speech-reductions | Little tone sandhi; shortened grammar words; Southern fused forms recognition only [I]
+p-varieties | southern-sounds-recognition, broadcast-pronunciation, central-and-regional-accents, regional-accents | Southern from A2, Central from C1, all regional at C2 [I]
+r-address-system | choosing-the-pronoun-pair, greetings-politeness, respect-markers-a-da-vang, calling-people-oi, pronoun-shifts | Address is the kinship pronoun pair plus ạ, dạ, vâng, thưa [I]
+r-spoken-vs-written | informal-messages, formal-register, ellipsis-in-speech | Chat without marks (read), formal letters, spoken ellipsis [I]
+r-register-levels | formal-register, respect-vocabulary, professional-writing-register, register-switching | Formal, respectful, professional and switching on purpose [I]
+r-informal-and-youth | informal-messages, colloquial-and-youth-speech, strong-language-awareness | Chat, youth speech and strong language (recognition) [I]
+v-variety-and-borrowing | northern-southern-vocabulary, loanwords, code-switching-with-english, southern-speech-in-media | North-South pairs from A2, French and English loans, mixed speech [I]
+v-confusable-verbs | confusable-verbs, location-o-and-motion-verbs | biết/quen/hiểu, mang/đem/đưa/lấy, nói/kể/bảo; the motion verbs đi, về, đến at A1 [I]
+v-institutional-lexicon | everyday-admin-vocab, legal-and-administrative-formulas, institutional-and-diplomatic-register | Admin words from B1, formulas at C1, institutional register at C2 [I]
+specific | sentence-final-particles-basic, question-particles-extended, discourse-particles, interjections-and-backchannels | Sentence-final and attitude particles and backchannels (interim checklist G27): no universal domain covers them
+specific | connectors-basic, or-questions-hay, because-vi-nen, when-khi-luc, concession-tuy-nhung | Clause linking by function words (interim G17, G18): coordination and adverbial clauses have no universal domain
+specific | cho-uses, means-bang-and-about-ve | Multi-function cho (give, for, let, to) and bằng for means, về for about (interim G15, G22)
+specific | reduplicatives-intro, reduplication-patterns, four-syllable-idioms, sino-vietnamese-roots | Word formation: doubled words and ideophones, four-syllable idioms, the Sino-Vietnamese layer (interim G26, V3)
+specific | epistemic-hedges, wishes-and-congratulations | Lexical modality and optative: hedges and hearsay (nghe nói), chúc (interim G12, G23)
+specific | ordinals-and-fractions, large-numbers-and-figures | Ordinals with thứ, fractions, large numbers and figures (interim G14)
+specific | tet-festivals-and-customs-vocab, extended-kinship-and-in-laws | Culture-bound vocabulary: Tết and ancestor customs, the kinship system (interim V4, R1)
+specific | telling-what-you-did | Vietnamese-specific phrasing id for cando.a2.speaking: a past sequence with đã, rồi, xong, sau đó
+```
+
+---
+
 ## Implementation list
 
 One `concepts` block per level, in the format of `can-do.md` §4 (id, display name, category,
@@ -922,7 +1034,7 @@ wishes-and-congratulations | Wishes and congratulations | phrasing | A2 | tet-fe
 interjections-and-backchannels | Reactions and listening sounds | phrasing | A2 | sentence-final-particles-basic, respect-markers-a-da-vang | cando.a2.interaction, cando.a2.listening | ừ, ờ, dạ, ôi, ồ, trời ơi and the short surprised and agreeing replies: which show you are listening, and which are too casual for an older person
 ```
 
-### B1 (42 concepts)
+### B1 (43 concepts)
 
 ```concepts
 topic-thi | Topic and frame with thì | grammar | B1 | if-neu-thi, con-as-for-topic-switch | cando.b1.grammar, cando.b1.speaking | thì after a topic or time phrase to set the frame or a contrast; very frequent in speech
@@ -967,6 +1079,7 @@ indirect-questions | Indirect questions | grammar | B1 | reported-speech, yes-no
 reduplication-patterns | Reduplication patterns | grammar | B1 | reduplicatives-intro | cando.b1.vocabulary, cando.b1.reading | How full and partial doubled words are built, softening and intensifying patterns, tone-register harmony between the two halves (both from ngang, sắc, hỏi or both from huyền, ngã, nặng), and sound-and-shape words recognised
 epistemic-hedges | Maybe, seemingly and probably | grammar | B1 | modal-verbs | cando.b1.grammar, cando.b1.speaking | có lẽ, hình như, chắc, có vẻ and dường như; nghe nói and nghe đâu for hearsay
 extended-kinship-and-in-laws | Wider family and in-laws | vocabulary | B1 | family-vocab, choosing-the-pronoun-pair | cando.b1.vocabulary, cando.b1.interaction | nội and ngoại for the two sides; in Northern usage bác for a parent's older sibling on either side, chú and cô for the father's younger brother and sister, cậu for the mother's (younger) brother and dì for her younger sister, with the Southern system accepted; thím, mợ and dượng for relatives by marriage; in-laws; and birth-order names (cả in the North; Hai, Ba in the South)
+confusable-verbs | Verbs learners confuse | vocabulary | B1 | common-verbs, modal-verbs | cando.b1.vocabulary, cando.b1.speaking | Verb sets learners confuse, each kept apart by use: biết, quen and hiểu (know a fact or skill, be acquainted with, understand); mang, đem, đưa and lấy (carry, bring or take along, hand over or take someone, take or fetch); nói, kể and bảo (say or speak, tell a story or account, tell someone to); the motion verbs đi, về and đến stay in location-o-and-motion-verbs
 ```
 
 ### B2 (29 concepts)

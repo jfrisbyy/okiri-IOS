@@ -12,8 +12,8 @@ grammars, the 2022 KWF orthography guide and general knowledge. No native speake
 Cebuano linguist has reviewed it, and it says so concept by concept.
 
 **Revision (9 Dec 2026, session 8).** Completeness pass against the checklist in
-`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the full check is in
-`docs/curriculum/notes/ceb.md` §1. AI only: no native speaker has reviewed this revision either.
+`docs/curriculum/notes/README.md` §5 (G1–G30, P1–P6, V1–V4, R1–R4, S1–S3); the full check was in
+the interim notes §1 and is now the coverage block in "Completeness checklist" below. AI only: no native speaker has reviewed this revision either.
 - **Added (8):** `spatial-nouns-motion-ceb` (A1 grammar, G15); `reflexive-kaugalingon-ceb`
   (A2 grammar, G3); `quantifiers-ceb` (A2 grammar, G14); `epistemic-basin-tingali-ceb` (A2
   grammar, G12); `mao-identification-ceb` (A2 grammar, G25); `religion-and-fiesta-vocab-ceb`
@@ -41,6 +41,15 @@ AI reviews (`docs/curriculum/reviews/ceb.md`). AI only: no native speaker checke
   KWF 2022, is now a label (pattern plus citation); single words and affixes stay.
 - **Native-review wording removed:** open points are settled against named references and
   Okiri captions, or logged as open in the review file. Totals: 208 → 210 concepts.
+
+**Migration (9 Dec 2026, session 8).** Moved to the shared standard
+`docs/languages/STANDARD.md`: this map gains the `## Completeness checklist` coverage block
+(built from the interim completeness check); the notes, phonology, frequency plan and reviews
+are now five files (`notes/`, `phonology/`, `frequency/`, `reviews/` under
+`docs/curriculum/`). No concept was added, renamed, removed or re-levelled. The frequency
+plan's primary source changed from FineWeb-2 (ODC-By 1.0, not in the STANDARD §2.4 allowed
+set) to FLEURS `ceb_ph` (CC BY 4.0); see judgement call 18. Open review items became owner
+items, judgement calls 14–20. AI only.
 
 **Launch level.** The owner decided on 8 December 2026 that Cebuano launches at full launch
 level, with no beta label and content as immersive as French or Spanish. Nothing in this map
@@ -858,6 +867,28 @@ adding a second Philippine language, and Tagalog speakers moving to Cebu or Dava
 13. **`tagalog-cebuano-false-friends` contents:** the two examples (*langgam*, *libog*) are
     [I]; each list item must be attested in W72 or Rubino with both meanings before use, and
     items with sexual meanings follow the content rule in "Proving content" item 6.
+14. **Enclitic order** (`enclitic-order-ceb`, review log D7): *na*/*pa* before the short
+    pronoun is the resolver's reading [I]; attest it in captions or B&Y71/T09 before drills are
+    authored. Owner item.
+15. ***wala* + dependent *-a* against *gi-*** (review log D4): both are taught or accepted;
+    which is more frequent in speech is settled from captions. Owner item.
+16. **Strong language below C1** (review log D5): a content rule ("Proving content" item 6)
+    covers A2–B1; the owner decides whether R4 should also be a concept below C1.
+17. **The productive share of `instrumental-ipang-ceb`** (review log D2): the concept stays
+    recognition-only and on the FE-21 list; caption frequency of *ipang-* and instrument *i-*
+    may move more of it to production (see call 4). Owner item.
+18. **Primary frequency source** (review log D10, changed in the migration): the interim plan
+    proposed filtered FineWeb-2 (ODC-By 1.0), which is not in the licence set allowed by
+    `docs/languages/STANDARD.md` §2.4. The primary is now FLEURS `ceb_ph` (CC BY 4.0) with
+    Okiri's caption counts as the re-ranker; FineWeb-2 is an internal cross-check. The owner
+    decides whether ODC-By 1.0 joins the allowed set (and FineWeb-2 may rank), and a lawyer
+    answers the Common Crawl third-party-copyright question
+    (`docs/curriculum/frequency/ceb.md`).
+19. **Leipzig and machine-translated web text:** retry the Leipzig Cebuano download page
+    (anti-bot page on 9 December 2026) and confirm that the `ceb.*` subdomain sites are
+    machine-translated before FineWeb-2 is used even as a cross-check. Owner item.
+20. **`docs/curriculum/README.md`** (review log D9) still shows ceb at 200 concepts; the index
+    owner updates it to 210 (54/48/41/28/22/17).
 
 ---
 
@@ -885,7 +916,7 @@ adding a second Philippine language, and Tagalog speakers moving to Cebu or Dava
 - **FineWeb-2 `ceb_Latn` test split** (`HuggingFaceFW/fineweb-2`, file
   `data/ceb_Latn/test/000_00000.parquet`, 2,891,938 bytes): 2,017 documents, 1,135,183 word
   tokens; *mao* ranks in the top 20 word forms [V computed]. Details and the licence check are
-  in `docs/curriculum/notes/ceb.md` §4.
+  in `docs/curriculum/frequency/ceb.md`.
 
 **Checked 9 December 2026 (resolver):**
 - **Wikipedia, "Cebuano grammar"** (https://en.wikipedia.org/wiki/Cebuano_grammar)
@@ -913,6 +944,93 @@ adding a second Philippine language, and Tagalog speakers moving to Cebu or Dava
 - `docs/launch-languages.md` (§2.4 tiers, §2.5 span detection);
 - `docs/vocabulary-frequency-plan.md` and `docs/lingala-frequency.md`;
 - `docs/languages/ceb.md` (the launch brief that goes with this map).
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, migrated on 9 December 2026 from the
+interim completeness check (old `docs/curriculum/notes/ceb.md` §1, checklist G1–G30, P1–P6,
+V1–V4, R1–R4, S1–S3). One row per universal domain of STANDARD §3.3, naming the Cebuano
+concepts that realise it; no domain is `n/a` and none starts above its latest level. All 103
+shared ids are in the map, so there are no `shared:` rows. `specific` rows account for the
+Cebuano-specific concepts that no domain names. Notes are [I] unless the map tags them.
+
+```coverage
+g-nominal-classification | personal-markers-si-ni-kang, ang-nominative-ceb | No grammatical gender or noun class [I]; the one noun split that grammar sees is personal names (si, ni, kang) against common nouns (ang, sa, og); siya serves he and she
+g-determiners-definiteness | ang-nominative-ceb, sa-marker-ceb, og-indefinite-marker | No articles; definiteness rides on the phrase markers: ang and sa for definite, og for indefinite or non-specific
+g-number | ang-nominative-ceb, numeral-ka-counting | Plural mga before the noun, optional when context shows it; numeral + ka + noun, no classifiers
+g-personal-reference | nominative-pronouns-ceb, genitive-pronouns-ceb, inclusive-exclusive-we-ceb, enclitic-position-ceb | Three pronoun sets (topic, genitive, oblique at A2) with full and short forms; short forms are second-position clitics; inclusive vs exclusive we; zero topics recognised from A1
+g-present-nonpast | actor-voice-mo-ni-nag, ongoing-habitual-ga | Voice affixes mark done (real) against not yet done (unreal), not tense; ga-/naga- for ongoing and habitual
+g-core-irregular-verbs | predicate-initial-ceb, existential-naa-wala, spatial-nouns-motion-ceb | No irregular conjugation [I]; be is the predicate-first clause with no copula, have is naa/aduna/wala, go and come are the motion words adto, anhi, gikan
+g-copula-existential | predicate-initial-ceb, existential-naa-wala, mao-identification-ceb | No copula; naa/aduna and wala for existence and location; mao for identification
+g-possession | genitive-pronouns-ceb, preposed-possessives-ceb, sa-marker-ceb, existential-naa-wala | Possessor after the noun (sa, genitive pronoun) or preposed akong-type forms; have is naa/aduna
+g-negation-basic | negation-dili-wala-ayaw | Three negators: dili, wala, ayaw; after wala the not-yet-done form
+g-questions-basic | yes-no-questions-ceb, question-words-ceb | Intonation with or without ba; question words including the three wheres (KWF 2022 §12)
+g-modification-basic | adjectives-ceb, linker-nga, ka-exclamatives | No agreement; the linker nga joins modifier and noun in either order
+g-space-basic | sa-marker-ceb, spatial-nouns-motion-ceb, demonstratives-ceb, directions-vocab | No prepositions beyond sa; position words are nouns after sa; place demonstratives diri, dinhi, dinha, didto
+g-modality-basic | pseudo-verbs-ganahan | Pseudo-verbs ganahan, gusto, kinahanglan, pwede/mahimo, kabalo with a verb or an og-object
+g-future-near | actor-voice-mo-ni-nag, future-plans-ceb | No separate near future: the mo- (not yet done) form with time words
+g-past-core | actor-voice-mo-ni-nag, object-voice-on-gi, past-time-reference-ceb | Done forms ni-/mi-, nag-, gi-, with past time words
+g-past-aspect | ongoing-habitual-ga, past-time-reference-ceb, narrative-forms-ceb | Past habit with ga- and kaniadto; background vs event through ni-/nag-/naka-/gi- choice in narrative
+g-future-simple | future-plans-ceb | No future distinct from the not-yet-done form; plans with mo- and ugma, unya; intentions with plano, buot
+g-object-reference | og-indefinite-marker, object-voice-on-gi, voice-choice-basic, oblique-pronouns-kanako | No object pronoun series: a definite object becomes the topic (object voice), an indefinite one takes og; oblique pronouns for sa-type uses
+g-reflexive-middle | reflexive-kaugalingon-ceb, accidental-na | Reflexive with kaugalingon; middle and non-volitional events with na-/ka- accidental forms
+g-imperative | imperatives-ceb, non-actor-imperatives | Bare root or pag- for actor voice; -a, -i, i- for the non-actor voices; ayaw for prohibitions
+g-comparison | comparatives-mas-ceb | mas with kaysa/sa; labing and pinaka- for superlatives
+g-adverbs | intensifiers-ceb, manner-adverbs-ceb | Degree with kaayo, grabe, sobra; manner with adjective + nga before the verb and reduplication
+g-time-relations | duration-and-until-ceb, na-pa-nuances-ceb, ongoing-habitual-ga, past-time-reference-ceb | sulod sa, hangtod, sukad; na and pa for already, not yet, still; ga- for in progress
+g-deixis | demonstratives-ceb | Kini, kana, kadto with kiri recognised; place and presentative forms
+g-quantity | quantifiers-ceb, numeral-ka-counting, ordinal-distributive-ceb | tanan, daghan, pipila, matag/kada; ka counting; tag- distributives
+g-relative-basic | relative-clauses-nga, linker-nga | nga relatives; the verb's voice must match the noun relativised
+g-necessity-obligation | pseudo-verbs-ganahan | kinahanglan for need and must, within the pseudo-verb set
+g-word-order-clauses | predicate-initial-ceb, enclitic-position-ceb, enclitic-order-ceb, ang-clefts-ceb | Predicate-initial in main and subordinate clauses; second-position clitics; fronting with ang clefts
+g-case-system | ang-nominative-ceb, sa-marker-ceb, og-indefinite-marker, personal-markers-si-ni-kang | No case morphology on nouns; the relational system is carried by phrase markers (ang/si, sa/ni/kang, og), taught from A1
+g-conditional-hypothesis | kon-if-when, conditionals-kon, unta-optative | kon with mo- forms for real conditions; unreal present through unta and the not-yet-done form
+g-mood-intro | unta-optative, tense-mood-nuance-ceb | No subjunctive; irrealis is the not-yet-done form plus unta (wish) and kuno (hearsay, see reported-speech-kuno)
+g-anteriority-past | narrative-forms-ceb, time-clauses-pag-inig, na-pa-nuances-ceb | No pluperfect; anteriority by na (already), human and pagkahuman (after) and pag- clauses
+g-pronoun-system-extended | oblique-pronouns-kanako, demonstratives-ceb, question-words-ceb, indefinites-bisan | Oblique pronouns, demonstrative pronouns, question words used as pronouns; bisan indefinites
+g-relative-extended | relative-clauses-nga, voice-selection-ceb | Only the topic can be relativised, so voice selection does the work of prepositional relatives
+g-nonfinite-basic | pseudo-verbs-ganahan, pag-nominalisation-ceb, time-clauses-pag-inig | Verb + verb after pseudo-verbs; pag- nominalisations; pag-/inig- time clauses
+g-reported-speech-basic | reported-speech-kuno | kuno (hearsay) and ingon siya nga
+g-negation-extended | negative-indefinites-ceb, na-pa-nuances-ceb | walay (bisan) kinsa/unsa, dili/wala gyud; dili na, wala pa
+g-passive | agentless-object-voice-ceb, object-voice-on-gi | No passive: object voice with the actor dropped does its work in news and notices
+g-counterfactual-past | counterfactuals-ceb | kon … pa unta with done forms
+g-mood-full | tense-mood-nuance-ceb, counterfactuals-ceb, unta-optative | No subjunctive system; the B2 step is the full real/unreal choice, regrets and counterfactuals
+g-reported-speech-full | reported-speech-kuno, conditionals-kon | No tense shift; reported questions with kon (whether) and question words
+g-future-anteriority | time-clauses-pag-inig, tense-mood-nuance-ceb | No future perfect; inig- (when it will happen) and na with not-yet-done forms
+g-causative | causative-pa-ceb, stacked-affixes-ceb | magpa-, pa- … -on, ipa-; stacked affixes such as makapa-, gipa-
+g-information-structure | ang-clefts-ceb, nominalised-predicates-ceb, mao-identification-ceb, voice-and-focus-for-style-ceb | Fronting with ang clefts, nominalised predicates, mao for focus; voice for topic choice
+g-nonfinite-advanced | pag-nominalisation-ceb, time-clauses-pag-inig, formal-syntax-control-ceb | No participles [I]; non-finite clauses are pag-/inig- forms and nominalisations, controlled in long sentences at C1
+g-indefinites | indefinites-bisan, negative-indefinites-ceb | bisan + question word; walay bisan + question word
+g-literary-forms | archaic-literary-forms-ceb, deep-affixation-recognition-ceb | No literary tense system; older and literary forms and affixes are recognition only, met at C1–C2 (deep affixation C1, archaic forms C2)
+g-sequence-of-tenses | narrative-forms-ceb, tense-mood-nuance-ceb | No sequence-of-tenses rule: each clause takes the real or unreal form of its own event, which these concepts teach
+g-formal-syntax | formal-syntax-control-ceb, formal-connectors-ceb | Long formal sentences, formal connectors (busa, apan, sanglit)
+g-aspectual-periphrases | ongoing-habitual-ga, na-pa-nuances-ceb, tense-mood-nuance-ceb | Phase and aspect by affix and particle (ga-, na, pa, hapit), not by auxiliaries
+g-nominal-style | nominalised-predicates-ceb, pag-nominalisation-ceb, formal-syntax-control-ceb | Nominalised and condensed style in news and essays
+p-segmental-inventory | vowels-ceb, glottal-stop-ceb, ng-velar-nasal-ceb, tapped-r-plain-stops-ceb | Three historical vowels, the glottal stop, initial ng, tap and unaspirated stops
+p-sound-spelling | alphabet-and-spelling-aloud, o-u-spelling-rule, ug-og-kon-kun-spelling, stress-ceb | Near-phonemic KWF 2022 spelling; stress and glottal stop unwritten
+p-alphabet-script | alphabet-and-spelling-aloud | Latin script, 20 native letters plus 8 for loans (KWF 2022 §1.1)
+p-prosody-word | stress-ceb | Lexical stress and final glottal stop; no tone
+p-intonation | question-intonation, intonation-and-particles-ceb, expressive-intonation, prosody-for-precision | Rising yes/no melody without ba; attitude on final particles
+p-connected-speech | colloquial-contractions-ceb, affix-sound-changes-ceb, nasal-assimilation-ceb, connected-speech-reductions | Contractions, syncope under suffixes, nasal assimilation, fast-speech merging
+p-varieties | regional-accents, regional-cebuano-recognition, bisaya-social-varieties | Bohol, Leyte, Mindanao, Negros; Davao Bisaya; recognition only
+r-address-system | greetings-politeness, respect-without-po, kinship-address-terms-ceb | No T/V pronouns and no po; respect through titles and kin terms
+r-spoken-vs-written | formal-register, colloquial-contractions-ceb, informal-messages | Spoken contractions and chat spellings vs KWF written forms; formal register at B1
+r-register-levels | formal-register, bislish-register-choice, professional-writing-register | The Bislish-to-fuller-Cebuano scale is the register scale
+r-informal-and-youth | youth-slang-recognition-ceb, strong-language-awareness, bisaya-social-varieties | Gay lingo and online slang recognition only
+v-variety-and-borrowing | spanish-loan-layer-ceb, bislish-verbs, deep-binisaya-lexicon, tagalog-cebuano-false-friends | Spanish layer, English in Bislish, Tagalog look-alikes, deep Binisaya
+v-confusable-verbs | mo-mag-contrast, false-friends | Roots that change meaning between mo- and mag-; shifted loans
+v-institutional-lexicon | everyday-admin-vocab, professional-writing-register, institutional-and-diplomatic-register | Administrative Cebuano is largely English inside Bislish; Cebuano frames taught
+specific | locative-voice-an, conveyance-voice-i, benefactive-voice-ceb, instrumental-ipang-ceb | The voice (focus) system beyond actor and object voice: location, conveyance, benefactive and instrument topics
+specific | potentive-maka-ma, distributive-mang, reciprocal-mag-ceb | Verb affix families with no universal domain: potentive and ability forms, distributive mang-, reciprocal -ay/-anay
+specific | basic-particles-ceb, discourse-particles-ceb, tag-questions-ceb, epistemic-basin-tingali-ceb | Second-position and sentence-final particles, tags and the modal adverbs of likelihood
+specific | reduplication-ceb, creative-affixation-ceb | Word formation by reduplication and productive affix play
+specific | para-aron-purpose, ellipsis-and-reference-ceb | Purpose clauses with para/aron; zero topics and cross-sentence reference
+specific | three-number-systems-ceb | Native, Spanish-derived and English numbers by domain
+specific | bislish-everyday-register, indirect-refusals-ceb | Bislish as an everyday register; indirect refusals
+specific | religion-and-fiesta-vocab-ceb, cultural-values-vocab-ceb | Culture-bound vocabulary: church and fiesta life, values words
+```
 
 ---
 

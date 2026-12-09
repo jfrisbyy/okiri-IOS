@@ -48,6 +48,15 @@ No id added, renamed, deleted or re-levelled; still 220 concepts, 202 counted. C
   `locative-ni-suffix`); `relaying-simple-information`, `relative-amba`, `time-clauses`,
   `checking-understanding`, `hedging-and-nuance` gain the prerequisites their notes use.
 
+**Migration (9 Dec 2026, session 8, to `docs/languages/STANDARD.md`).** The interim files were
+moved to the shared standard: the completeness table became the `## Completeness checklist`
+coverage block below; the teaching notes were rewritten to the five-field entry format; the
+pronunciation notes moved to `docs/curriculum/phonology/sw.md` and the frequency plan to
+`docs/curriculum/frequency/sw.md`. One concept was added, because the universal domain
+`v-confusable-verbs` had none: `confusable-verbs` (B1 vocabulary). `compound-tenses-kuwa` now names
+the future perfect (-*ta-kuwa* + -*me*-) that its form already allowed. Now 221 concepts, 203
+counted for level-up. The former open review items are listed in §6 (items 13–21).
+
 **Variety.**
 - **Taught:** standard Swahili (*Kiswahili sanifu*), the Tanzanian-based standard codified by
   TUKI and BAKITA, as in `launch-languages.md` §6 decision 3.
@@ -558,9 +567,9 @@ then checked by hand for the top 2,000.
 | Resource | What it gives | Licence and caveats |
 |---|---|---|
 | **Helsinki Corpus of Swahili 2.0 (HCS 2.0)** (Language Bank of Finland, Kielipankki) | The main research corpus of standard Swahili, mostly news and books, available annotated (lemma, part of speech) and not annotated; size about 25M words (verify) | Licence differs by version [I; records seen 7 Dec 2026, no URL recorded]: the annotated version is CLARIN ACA+NC (academic, non-commercial); catalogue records conflict on whether the not-annotated version is CC BY; ELRA distributes it for commercial use (ELRA-W0119). Not used, even internally, without the ELRA commercial licence: NonCommercial restricts use, not only sharing (corrected 9 Dec 2026, `notes/sw.md` §4.2) |
-| **Swahili Wikipedia** | About 140,000 articles (`launch-languages.md` §4.1) [V there] | CC BY-SA; skewed towards short, stub-like articles and some machine-written ones; low weight |
+| **Swahili Wikipedia** | About 140,000 articles (`launch-languages.md` §4.1) [V there] | CC BY-SA 4.0; skewed towards short, stub-like articles and some machine-written ones. **Primary since the migration of 9 Dec 2026** (server-side ranks), because ODC-By is not in the standard's allowed licence set: `frequency/sw.md` |
 | **CC-100 `sw`** and **OSCAR** | Large web-crawled text (CC-100 332 MB compressed [V in launch-languages.md]) | Common Crawl terms; OSCAR's annotations CC0 but the text keeps its original rights [I]. Needs filtering for religious and machine-translated text |
-| **FineWeb-2 `swh_Latn`** | 569.5M words [V in launch-languages.md] | ODC-By 1.0; the base for the shipped frequency list |
+| **FineWeb-2 `swh_Latn`** | 569.5M words [V in launch-languages.md] | ODC-By 1.0; was the interim primary; since the migration of 9 Dec 2026 an internal cross-check until the owner adds ODC-By to the allowed set (`frequency/sw.md`, owner row in `reviews/sw.md`) |
 | **Kiswahili news** (BBC Swahili, DW Kiswahili, VOA Swahili, *Mwananchi*, *HabariLeo*, *Taifa Leo*) | Current standard and Kenyan usage for B1–C1 | Copyright of each outlet: compute frequencies internally, ship no text |
 | **TUKI *Kamusi ya Kiswahili Sanifu*** | Headword list and lemma boundaries | All rights reserved: reference only |
 
@@ -750,6 +759,34 @@ Notes on concepts, not new concepts, keyed by id.
 12. **The 9 December additions** (header): check that `yes-no-answers-and-tags` states the
     answer-polarity rule as the grammars do, and that `everyday-euphemisms-and-taboo` lists no
     item a reviewer would judge too strong for B1.
+13. **Owner (from the review, former open item 1):** `docs/curriculum/README.md` index row and
+    FE-21 list for sw are stale (211; should be 51/46/42/37/28/17 = 221 after the migration);
+    the README is not edited by this session.
+14. **Owner (former open item 2):** FE-21 exemption for the four recognition-only grammar
+    concepts (`general-relative`, `positional-and-contactive-extensions`,
+    `classical-and-poetic-morphology`, `dialect-morphology-recognition`).
+15. **Owner (former open item 3, log 5):** the yes/no question contour (`question-intonation`):
+    verify against Ashton 1944 or Maw & Kelly 1975, or by F0 measurement on FLEURS `sw_ke`,
+    before any pitch scoring.
+16. **Owner (former open item 4, log 1):** whether the feed's correct-use check can judge the
+    stance of `discourse-particles`; a pilot on scene transcripts would settle it.
+17. **Owner (former open item 5):** lawyer question on the FineWeb-2 lemma table (Derivative
+    Database or Produced Work) and Common Crawl's Terms of Use (`frequency/sw.md`).
+18. **Owner (former open item 6):** HCS 2.0: buy ELRA-W0119 or drop it.
+19. **Owner (former open item 7):** LX-8 lemmatiser rules for extended verbs and lemma coverage
+    per band before level targets are enforced (see also item 9).
+20. **Owner (former open items 8 and 9, log 6):** transcript scoring at character or morpheme
+    level and phoneme/prosody scoring before pronunciation production becomes a gate; the
+    Leipzig licence and the Common Voice `sw` licence read at the source; whether a
+    per-concept proving clause is wanted beyond the category-level Evidence line.
+21. **Owner (former open item 10):** all Swahili-language claims remain [I]; no reference
+    grammar was opened by the author, the reviewers, the resolver or the migration.
+22. **Migration addition:** `confusable-verbs` (B1): check the five pairs against TUKI04 and
+    a learner grammar.
+23. **Owner (migration, review log 20):** the frequency primary is Swahili Wikipedia (CC BY-SA
+    4.0) only because ODC-By 1.0 is not in `docs/languages/STANDARD.md` §2.4's allowed licence set;
+    if session 7 or the owner adds ODC-By 1.0, restore FineWeb-2 `swh_Latn` as the primary
+    (`frequency/sw.md`).
 
 ---
 
@@ -792,6 +829,186 @@ Notes on concepts, not new concepts, keyed by id.
   learners (US programmes). Editions not checked. [I]
 - Okiri internal: `docs/curriculum/can-do.md`, `docs/curriculum-map.md` (§7, §9),
   `docs/launch-languages.md` (§3, §4.1, §6), `docs/lingala-pilot.md` (§2).
+
+---
+
+## Completeness checklist
+
+The coverage block of `docs/languages/STANDARD.md` §3.4, built in the migration of 9 December
+2026 from the interim completeness table (formerly `notes/sw.md` §1, checklist G1–G30, P1–P6,
+V1–V4, R1–R4, S1–S3) and from this map. Every §3.3 domain has a row; every shared id of
+`can-do.md` §2 is in the map, so there are no `shared:` rows; every concept that no domain row
+names is in a `specific` row. Placement and n/a reasons are [I] *(judgement)*, as in the rest of
+the map. One domain, `v-confusable-verbs`, had no concept: `confusable-verbs` (B1) was added in
+the migration (logged in `reviews/sw.md`, "Post-review changes").
+
+```coverage
+g-nominal-classification | noun-class-m-wa, noun-class-pairs, noun-class-u-abstract, noun-class-15-infinitive, locative-classes-16-18, animate-noun-concord, nasal-concord-class-9-10, concord-with-conjoined-nouns, diminutive-augmentative-class-shift | Noun classes in singular/plural pairs with concord on every agreeing word; no grammatical gender; animacy overrides class in agreement (notes G2)
+g-determiners-definiteness | demonstrative-concord, object-markers | No articles; definiteness and specificity are carried by the demonstratives (anaphoric -o) and by object marking of known objects
+g-number | noun-class-m-wa, noun-class-pairs, adjective-concord, numbers-time | Number is the singular/plural class prefix; numerals follow the noun and the Bantu-origin ones agree
+g-personal-reference | subject-prefixes-and-concord, independent-pronouns, possessive-contractions | Pro-drop through the obligatory subject prefix; free pronouns for emphasis; no gender
+g-present-nonpast | present-na, habitual-hu | -na- present; hu- habitual and general truths
+g-core-irregular-verbs | infinitive-ku, copula-ni-si, kuwa-na-to-have | Almost no irregular verbs; the high-frequency exceptions are the monosyllabic verbs that keep ku-, the tenseless copula and have as -na
+g-copula-existential | copula-ni-si, kuwa-na-to-have, locative-copula-po-ko-mo, kuwa-in-other-tenses, ndi-emphatic-copula | ni/si, locative -po/-ko/-mo, there is with the locative prefixes + -na, kuwa outside the present
+g-possession | possessive-concord, connective-a, kuwa-na-to-have, possessive-contractions | Possessive stems and the connective -a agree with the possessed noun; have = be with
+g-negation-basic | negative-present-and-future, negative-past-and-perfect, copula-ni-si | Negative subject prefixes and tense-specific negative forms
+g-questions-basic | questions-and-question-words, yes-no-answers-and-tags | je or intonation for yes/no; question words in situ
+g-modification-basic | adjective-concord, common-adjectives, enye-enyewe-ingine | Adjectives follow the noun and take its class prefix; many loan adjectives are invariable
+g-space-basic | locative-ni-suffix, locative-copula-po-ko-mo, locative-classes-16-18, kwa-preposition, directions-vocab | The -ni locative suffix, locative concord classes 16-18 and kwa
+g-modality-basic | infinitive-ku, likes-and-dislikes, ability-permission-possibility | Want and like + infinitive from A1 (infinitive-ku, likes-and-dislikes); can and may with -weza at A2
+g-future-near | future-ta | No separate near future: -ta- covers plans and intentions as well as the future
+g-past-core | past-li, perfect-me, narrative-ka, negative-past-and-perfect | -li- past at A1, -me- perfect at A2, -ka- narrative at B1
+g-past-aspect | habitual-hu, compound-tenses-kuwa, conditional-ki, narrative-ka | Past habitual and background through kuwa compounds (-li-kuwa + -ki-/-na-) and huwa; completed events with -li-/-ka-
+g-future-simple | future-ta | The same marker as the near future (see g-future-near)
+g-object-reference | object-markers, reflexive-ji | Object markers inside the verb, obligatory for human and animate objects
+g-reflexive-middle | reflexive-ji, stative-extension, reciprocal-extension | Reflexive -ji-; middle and potential meaning by the stative extension
+g-imperative | imperative-swahili, subjunctive, negative-subjunctive | Bare-stem and -eni imperatives; the subjunctive for polite commands and don't
+g-comparison | comparatives-kuliko | kuliko, zaidi ya; superlative with kuliko + all
+g-adverbs | adverbs-and-ki-vi-manner | vi- and ki- manner adverbs and frequent adverbs
+g-time-relations | present-na, perfect-me, kwa-preposition, time-clauses | In progress with -na-, just with -me-, duration and since (kwa, kwa muda wa, tangu) in kwa-preposition
+g-deixis | demonstrative-concord | Three-way demonstrative agreeing in class
+g-quantity | quantifier-concord, numbers-time, large-numbers-and-fractions | -ote, kila, -ingi, -chache, mara; no classifiers
+g-relative-basic | relative-amba | amba- + relative particle with any tense
+g-necessity-obligation | subjunctive, obligation-and-necessity | lazima + subjunctive is met in subjunctive (A2); sharti, inabidi, inafaa and -hitaji in obligation-and-necessity (B1)
+g-word-order-clauses | verb-slot-template, object-markers, relative-amba, focus-and-topic-fronting | SVO in main and subordinate clauses; modifiers follow the noun; the verb's internal morpheme order is the slot template; fronting for topic and focus
+g-case-system | n/a | No case morphology on nouns: relations are marked by word order, subject and object agreement on the verb and prepositions; the locative -ni suffix is treated in g-space-basic
+g-conditional-hypothesis | conditional-ki, conditional-nge | -ki- real conditions, -nge- present hypotheticals
+g-mood-intro | subjunctive, negative-subjunctive | The subjunctive (final -e) is A2 because it is the polite request form
+g-anteriority-past | compound-tenses-kuwa | Past perfect -li-kuwa + -me-
+g-pronoun-system-extended | possessive-concord, demonstrative-concord, questions-and-question-words, enye-enyewe-ingine, ndi-emphatic-copula | Possessive and demonstrative pronouns are the agreeing stems used without a noun
+g-relative-extended | infixed-relatives, relatives-of-time-place-manner, general-relative, stylistic-relative-choice | Infixed, time/place/manner and general relatives
+g-nonfinite-basic | infinitive-ku, noun-class-15-infinitive, ili-purpose | ku- infinitive complements and purpose; no gerund
+g-reported-speech-basic | reported-speech-kwamba | kwamba/kuwa that-clauses, no backshift
+g-negation-extended | negative-indefinites-and-wala, negative-subjunctive, negative-conditional-sipo | Negative indefinites, wala, negative subjunctive and conditional
+g-passive | passive-extension, stative-extension, impersonal-passive-formal | Passive extension with agent na; stative as the agentless alternative
+g-counterfactual-past | conditional-ngali, mixed-hypotheticals | -ngali- past counterfactual (Kenyan -ngeli- accepted)
+g-mood-full | subjunctive-complement-clauses, itive-ka-subjunctive | Subjunctive complements after verbs and conjunctions; no past subjunctive
+g-reported-speech-full | reported-speech-kwamba, subjunctive-complement-clauses | Reported questions with kama, reported commands with the subjunctive; tenses are not shifted
+g-future-anteriority | compound-tenses-kuwa, time-clauses | Future perfect -ta-kuwa + -me- in compound-tenses-kuwa; before/after clauses in time-clauses
+g-causative | causative-extension | Causative extension -ish-/-esh-, -sh-, -z-
+g-information-structure | focus-and-topic-fronting, ndi-emphatic-copula, emphasis-and-contrast | Fronting with resumptive concord, ndi- clefts
+g-nonfinite-advanced | conditional-ki, noun-class-15-infinitive | No participles: the -ki- form serves as the participle-like non-finite clause; the verbal noun with ku- concord
+g-indefinites | quantifier-concord, negative-indefinites-and-wala, enye-enyewe-ingine | -o -ote (any), -ingine (some, other), negative indefinites
+g-literary-forms | a-tense-and-literary-tam, classical-and-poetic-morphology, general-relative | Literary -a- tense, verse forms; recognition only where marked
+g-sequence-of-tenses | reported-speech-kwamba, mixed-hypotheticals, fine-tam-choice | No sequence-of-tenses rule (no backshift); tense choice across clauses is taught in these concepts
+g-formal-syntax | impersonal-passive-formal, headline-and-nominal-style, nominalisation-academic | Impersonal passives and condensed formal syntax
+g-aspectual-periphrases | compound-tenses-kuwa, habitual-hu, fine-tam-choice | kuwa compounds, huwa + tensed verb, -sha- (already)
+g-nominal-style | nominalisation-academic, headline-and-nominal-style | Nominalisation in academic and headline style
+p-segmental-inventory | five-vowels, prenasalised-consonants, syllabic-m-n, palatal-and-velar-nasals, loan-consonants-dh-th-gh-kh, r-l-distinction | See phonology/sw.md Inventory
+p-sound-spelling | alphabet-and-spelling-aloud, word-division-and-spelling | Near-phonemic Latin spelling; one written word per verb complex
+p-alphabet-script | alphabet-and-spelling-aloud | Latin alphabet, digraphs and ng'; no script track
+p-prosody-word | penultimate-stress, enclitic-stress-shift | Fixed penultimate stress; no lexical tone, no vowel length contrast
+p-intonation | question-intonation, focus-intonation, expressive-intonation, prosody-for-precision | Question and focus intonation; question-intonation recognition only until verified
+p-connected-speech | vowel-sequences-and-glides, connected-speech, fast-colloquial-speech | Coalescence, glides, dropped ku- in fast speech
+p-varieties | kenyan-pronunciation-features, regional-accents | Recognition only
+r-address-system | greetings-politeness, respect-greeting-for-elders, kinship-titles-as-address | No polite pronoun (no T/V): respect by titles, the respect greeting and the plural for some elders
+r-spoken-vs-written | informal-messages, formal-register, spoken-fillers, word-division-and-spelling | Spoken and chat style against the written standard
+r-register-levels | formal-register, professional-writing-register, register-switching | Formal, professional and everyday registers
+r-informal-and-youth | informal-messages, sheng-awareness, urban-slang, code-switching-awareness | Sheng and urban slang for recognition (owner variety policy)
+v-variety-and-borrowing | kenyan-tanzanian-lexical-differences, english-loan-adaptation, arabic-loanwords, standard-coinages-vs-loans | Kenyan and Tanzanian vocabulary, the Arabic and English loan layers, BAKITA coinages
+v-confusable-verbs | confusable-verbs | Added in the migration of 9 December 2026 (the domain had no concept)
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Offices, forms, government and parliament
+specific | applicative-extension, reversive-extension, extension-stacking, positional-and-contactive-extensions | Bantu verb extensions with no universal domain (passive, causative, stative and reciprocal sit in their domains above)
+specific | na-and-with, concessive-japo, discourse-particles, reduplication, concord-tracking-in-long-text | Coordination and with (na), concession with -japo-, sentence particles, reduplication, concord tracking in long texts
+specific | swahili-time, ideophones, religious-and-coastal-formulas, sympathy-and-occasion-formulas | Culture-bound systems and formulas: Swahili time, ideophones, religious and occasion formulas
+specific | kenyan-tanzanian-variety-awareness, dialect-morphology-recognition | Variety awareness (Kenyan forms accepted and labelled; dialect morphology recognition only)
+specific | indirectness-and-face, formal-letter-conventions, everyday-euphemisms-and-taboo | Pragmatics, euphemism and the formal letter genre
+```
+
+### Interim completeness table (moved from `notes/sw.md` §1, 9 December 2026)
+
+The checklist of `docs/curriculum/notes/README.md` §5 as the author filled it and the reviewers
+corrected it (findings B4, B11). Kept verbatim for its notes; the coverage block above is the
+gated form. "added" marks the nine concepts added in the 9 December revision; the migration's
+`confusable-verbs` is not in these tables (see the coverage block).
+
+#### Grammar (G)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| G1 | be, there is, location | `copula-ni-si`, `kuwa-na-to-have`, `locative-copula-po-ko-mo`, `kuwa-in-other-tenses`, `ndi-emphatic-copula` | Copula ni/si is tenseless; kuwa outside the present |
+| G2 | Nominal marking | `noun-class-m-wa`, `noun-class-pairs`, `noun-class-u-abstract`, `noun-class-15-infinitive`, `locative-classes-16-18`, `animate-noun-concord`, `adjective-concord`, added: `nasal-concord-class-9-10`; also `concord-with-conjoined-nouns` (existing) | No articles, no case, no gender; definiteness via object marking and demonstratives (`object-markers`, `demonstrative-concord`) |
+| G3 | Pronouns, pro-drop | `independent-pronouns`, `possessive-concord`, `demonstrative-concord`, `reflexive-ji`, `subject-prefixes-and-concord`, `possessive-contractions` | Pro-drop via the subject prefix |
+| G4 | Verb agreement | `subject-prefixes-and-concord`, `verb-slot-template`, `object-markers` | Subject and object agreement by person and class |
+| G5 | Present | `present-na`, `habitual-hu`, `a-tense-and-literary-tam` | |
+| G6 | Past / perfective | `past-li`, `perfect-me`, `narrative-ka`, `negative-past-and-perfect` | |
+| G7 | Future | `future-ta`, `infixed-relatives` (relative -taka-) | |
+| G8 | Aspect | `perfect-me`, `habitual-hu`, `compound-tenses-kuwa`, `conditional-ki` (simultaneous), `negative-past-and-perfect` (-ja-, -sha-), `fine-tam-choice` | |
+| G9 | Negation | `negative-present-and-future`, `negative-past-and-perfect`, `negative-subjunctive`, `copula-ni-si`, added: `negative-indefinites-and-wala` | Negative indefinites and wala were missing |
+| G10 | Questions | `questions-and-question-words`, `question-intonation`, added: `yes-no-answers-and-tags` | Tags and the polarity of yes/no answers were missing |
+| G11 | Imperatives, hortatives | `imperative-swahili`, `subjunctive`, `negative-subjunctive`, `itive-ka-subjunctive` | let's = subjunctive |
+| G12 | Modality | added: `ability-permission-possibility`, `obligation-and-necessity`, `likes-and-dislikes` (wanting), `conditional-nge` (tentative) | Ability, permission and possibility were only implicit |
+| G13 | Comparison | `comparatives-kuliko` | |
+| G14 | Quantity | `numbers-time`, `adjective-concord` (agreeing numerals), `quantifier-concord`, `large-numbers-and-fractions`, `connective-a` (ordinals) | No classifiers; measure nouns are vocabulary (`shopping-money-vocab`) |
+| G15 | Space, motion | `locative-ni-suffix`, `locative-copula-po-ko-mo`, `locative-classes-16-18`, `kwa-preposition`, `directions-vocab`, `applicative-extension` (directional uses) | |
+| G16 | Time | `swahili-time`, `days-months-seasons`, `time-clauses`, `relatives-of-time-place-manner`, `adverbs-and-ki-vi-manner`, `quantifier-concord` (frequency), `kwa-preposition` (duration, since) | Frequency (mara + numeral, mara ngapi, kila + time noun) and duration and since (kwa, kwa muda wa, tangu) were claimed but missing; added to those two rows in review |
+| G17 | Coordination | `na-and-with`, `everyday-connectors` | Disjunction au/ama added to `everyday-connectors` in review |
+| G18 | Adverbial clauses | `ili-purpose`, `time-clauses`, `cause-and-consequence`, `concessive-japo`, `conditional-ki` | |
+| G19 | Relatives | `relative-amba`, `infixed-relatives`, `relatives-of-time-place-manner`, `general-relative`, `stylistic-relative-choice` | |
+| G20 | Complements, reported speech | `reported-speech-kwamba`, `subjunctive-complement-clauses` | Indirect questions with kama inside `reported-speech-kwamba` |
+| G21 | Conditionals | `conditional-ki`, `conditional-nge`, `conditional-ngali`, `negative-conditional-sipo`, `mixed-hypotheticals` | |
+| G22 | Voice, valency | `applicative-extension`, `passive-extension`, `causative-extension`, `stative-extension`, `reciprocal-extension`, `reversive-extension`, `positional-and-contactive-extensions`, `extension-stacking`, `impersonal-passive-formal` | The Bantu extension system is the centre of B1–B2 |
+| G23 | Mood | `subjunctive`, `negative-subjunctive`, `subjunctive-complement-clauses` | No grammatical evidential; hearsay eti in `discourse-particles` |
+| G24 | Non-finite forms | `infinitive-ku`, `noun-class-15-infinitive`, `conditional-ki` (participle-like -ki-) | No serial verbs; go-and-do in `itive-ka-subjunctive` |
+| G25 | Information structure | `focus-and-topic-fronting`, `ndi-emphatic-copula`, `emphasis-and-contrast`, `focus-intonation` | |
+| G26 | Word formation | `word-building`, `reduplication`, `nominalisation-academic`, `english-loan-adaptation`, added: `diminutive-augmentative-class-shift` | Class shift for size and attitude was missing |
+| G27 | Discourse particles | added: `discourse-particles`, `spoken-fillers` | |
+| G28 | Cohesion, reference | `concord-tracking-in-long-text`, `written-cohesion`, `demonstrative-concord` (anaphoric -o) | |
+| G29 | Honorific morphology | N/A as morphology: Swahili has no honorific verb forms or polite pronoun. Respect is lexical and pragmatic: `kinship-titles-as-address`, `respect-greeting-for-elders`, `polite-requests` (respect plural noted there) | |
+| G30 | Literary, archaic | `classical-and-poetic-morphology`, `a-tense-and-literary-tam`, `general-relative`, `dialect-morphology-recognition` | Arabic-script (Ajami) Swahili manuscripts: mentioned in `classical-and-poetic-morphology`, no concept *(judgement)* |
+
+#### Pronunciation (P)
+
+| # | Area | Covered by |
+|---|---|---|
+| P1 | Segments, hard contrasts | `five-vowels`, `prenasalised-consonants`, `syllabic-m-n`, `loan-consonants-dh-th-gh-kh`, `r-l-distinction`, added: `palatal-and-velar-nasals` |
+| P2 | Stress, length, tone | `penultimate-stress`, `enclitic-stress-shift`; no lexical tone, no vowel length contrast (§3) |
+| P3 | Connected speech | `vowel-sequences-and-glides`, `connected-speech`, `fast-colloquial-speech` |
+| P4 | Intonation | `question-intonation`, `focus-intonation`, `expressive-intonation`, `prosody-for-precision` |
+| P5 | Script–sound, reading aloud | `alphabet-and-spelling-aloud`, added: `word-division-and-spelling` |
+| P6 | Regional accents | `kenyan-pronunciation-features`, `regional-accents` |
+
+#### Vocabulary (V)
+
+| # | Area | Covered by |
+|---|---|---|
+| V1 | Shared ids of `can-do.md` §2 | All present; `clothing-vocab` moved to A2 with a note in the map |
+| V2 | Cumulative lemma targets | Map §3: ~1,000 / 2,000 / 3,000 / 5,000 / 8,000+ / 12,000+; rank bands in §4.6 below |
+| V3 | Word formation, collocation | `word-building`, `english-loan-adaptation`, `standard-coinages-vs-loans`, `verb-noun-collocations`, `diminutive-augmentative-class-shift` |
+| V4 | Culture-bound vocabulary | `swahili-time`, `family-vocab`, `kinship-titles-as-address`, `food-drink-vocab`, `religious-and-coastal-formulas`, `proverbs-and-references`, `sympathy-and-occasion-formulas` |
+
+#### Register (R)
+
+| # | Area | Covered by |
+|---|---|---|
+| R1 | Address, politeness | `greetings-politeness`, `respect-greeting-for-elders`, `kinship-titles-as-address`, `polite-requests` |
+| R2 | Spoken vs written, online | `informal-messages`, `formal-register`, `headline-and-nominal-style`, `professional-writing-register`, `online-tone-and-register` |
+| R3 | Varieties, code-switching | `kenyan-tanzanian-variety-awareness`, `kenyan-tanzanian-lexical-differences`, `sheng-awareness`, `code-switching-awareness`, `social-meaning-of-variation`, `dialect-morphology-recognition` |
+| R4 | Strong language, taboo | added: `everyday-euphemisms-and-taboo` (B1), `strong-language-awareness` (C1) |
+
+#### Script and orthography (S)
+
+| # | Area | Covered by |
+|---|---|---|
+| S1 | Orthography | `alphabet-and-spelling-aloud`, added: `word-division-and-spelling`. Latin script, near-phonemic, no diacritics; no script track needed |
+| S2 | Typing and input | `word-division-and-spelling` (the ng' apostrophe; any Latin keyboard works). The grader must normalise U+0027, U+2019 and U+02BC in ng' (all three occur, §4.4) |
+| S3 | Reading aids and fading | N/A for script aids: no tone or stress marks exist to add or fade. The Swahili-specific aid is morpheme segmentation of the verb (slot colouring), introduced in `verb-slot-template` and faded by B1 *(judgement)* |
+
+#### Language-specific concepts beyond the checklist
+
+Noun classes and concord (`noun-class-m-wa`, `noun-class-pairs`, `noun-class-u-abstract`,
+`noun-class-15-infinitive`, `locative-classes-16-18`, `animate-noun-concord`,
+`nasal-concord-class-9-10`, `concord-with-conjoined-nouns`, `concord-tracking-in-long-text`);
+the verb template and its slots (`verb-slot-template`, `object-markers`, `reflexive-ji`);
+the verb extensions (eight concepts: applicative, passive, causative, stative, reciprocal,
+reversive, positional/contactive and stacking; G22 also lists `impersonal-passive-formal`); the connective (`connective-a`); the three
+locative copulas (`locative-copula-po-ko-mo`); Swahili time (`swahili-time`); the respect
+greeting (`respect-greeting-for-elders`); the Arabic and English loan layers
+(`arabic-loanwords`, `english-loan-adaptation`, `loan-consonants-dh-th-gh-kh`,
+`standard-coinages-vs-loans`); Sheng (`sheng-awareness`); ideophones (`ideophones`); verse
+(`classical-and-poetic-morphology`, `genre-conventions`). **Not applicable to Swahili:**
+lexical tone, classifiers, grammatical evidentials, honorific morphology, serial verbs,
+case, grammatical gender.
 
 ---
 

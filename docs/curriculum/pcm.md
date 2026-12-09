@@ -9,7 +9,7 @@ less exact, that is accepted (`docs/languages/pcm.md` §4). It supersedes the "m
 recommendation in `language-opportunity-research.md` §6 for this language.
 
 **Revision (9 Dec 2026, session 8).** Completeness check against the languages-B checklist
-(`notes/README.md` §5; full table in `notes/pcm.md` §1). **Added (5):** `quantifiers-pcm`,
+(`notes/README.md` §5; full table now in this map's "Completeness checklist", formerly `notes/pcm.md` §1). **Added (5):** `quantifiers-pcm`,
 `place-words-on-top-pcm` and `time-words-and-duration-pcm` (A2 grammar: G14, G15 and G16 had no
 grammar concept of their own), `culture-and-ceremony-vocab-pcm` (B1 vocabulary: V4) and
 `reference-and-ellipsis-pcm` (B2 grammar: G28). **Re-described (1):** `comparative-pass` now also
@@ -36,6 +36,13 @@ which is the mainstream *con*; `serial-verbs-pcm` and `take-instrument-chains` a
 serves `cando.c2.interaction`. The five rows added earlier today were recounted on the full treebank
 (train, dev and test; the test split downloaded on the second try) and are now tagged [M UD] like the
 rest of the map. No id renamed or removed. Totals: A2 38, B1 35, total 187.
+
+**Revision (9 Dec 2026, session 8 migration to `docs/languages/STANDARD.md`).** Added the
+`## Completeness checklist` section (coverage block, plus the interim checklist table moved here from
+the notes) and judgement calls 14–25 (the items the review resolution left to the owner,
+`reviews/pcm.md` disagreement log). No concept added, re-levelled, renamed or removed; total 187. The
+notes, pronunciation notes (`phonology/pcm.md`), frequency plan (`frequency/pcm.md`) and review record
+now follow the standard.
 
 It is drafted by Claude from reference descriptions, a spoken corpus and general knowledge.
 **It has not been reviewed by a Nigerian speaker or linguist**, and I am not a Naija speaker.
@@ -661,6 +668,34 @@ Notes on concepts, not new concepts; keyed to ids.
 13. **Recognition of Cameroonian and Ghanaian Pidgin** (`regional-accents`): whether to include clips from
     those varieties at all, and how to label them.
 
+Items 14–25 were added on 9 December 2026 from the review record (`reviews/pcm.md`, disagreement log,
+status `owner`); each needs an owner decision, a published source or a corpus test.
+
+14. **Simple *wey* relatives at A2** (log 3): `relative-clauses-wey` starts at B1 (coverage row
+    `g-relative-basic` is `late:`). Settle by checking the share of A2 feed lines that need *wey*.
+15. ***abi* as "or"** (log 4): UD tags 25 of 55 *abi* as CCONJ cc [M UD]; read those sentences against
+    their English glosses before teaching the reading as fact.
+16. **Does `deep-naija-production` count for level-up?** (log 6): its only proof is a typed scene and
+    no rated reference data exist.
+17. **Words beyond the topic concepts** (log 7): confirm that the vocabulary model and feed word cards
+    ship for pcm (frequency plan, "Lessons and feed").
+18. **Feed and Text-scene items** (log 9): the typed slot fills and scene targets named in the notes
+    must be built for every grammar concept before a pcm level is certified.
+19. **`docs/curriculum/README.md` index row** (log 10): should read 48 | 38 | 35 | 27 | 23 | 16 = 187.
+20. **Readings still [I]** (log 11): *abi* "or", *leg* for leg and foot, the equality forms and *no
+    reach* in `comparative-pass`, the position of *small*, place-word order, *don tay*, *now now*, the
+    functions in `reference-and-ellipsis-pcm`, and the readings in `obligation-must-suppose`,
+    `causative-make` and `naim-sequencing` (Faraclas 1996, Deuber 2005, UD deprels).
+21. **Common Voice CC0 licence and Leipzig `pcm`** (log 12): re-read at the Mozilla Data Collective;
+    Common Voice stays an internal cross-check until then.
+22. **FE-21 exemption** for the recognition-only grammar concept `deep-naija-recognition` (log 13).
+23. **Habitual *kin*** (log 15): 0 tokens in UD; stays out unless a published source confirms it.
+24. **`strong-language-awareness` at C1** while skits reach learners from A2 (log 16): keep with the
+    early warnings and A2 content-strength label, or add an earlier awareness concept.
+25. **Fields written during the migration** (log 17): the Use and Pitfalls of the vocabulary and
+    pronunciation notes, the Pitfalls of the phrasing and register notes, the coverage mapping choices
+    and the phonology consonant cells tagged [I] have not been through an independent review.
+
 ---
 
 ## Sources
@@ -772,6 +807,90 @@ specific | culture-and-ceremony-vocab-pcm, religious-register-pcm, naija-in-medi
 specific | deep-naija-recognition, deep-naija-production, reference-and-ellipsis-pcm | Deep Delta Naija (recognition at B2, production at C2); cross-sentence reference
 specific | sung-and-chanted-naija | Naija in Afrobeats, Afrobeat and street-pop, where melody reshapes word pitch (recognition only)
 ```
+
+### Interim checklist (G1–S3), moved from `notes/pcm.md` §1
+
+Kept verbatim from the interim notes, so nothing of the reviewed completeness check is lost; the
+coverage block above is the gate's version of the same check.
+
+One row per checklist item of `notes/README.md` §5. "Added" marks the five concepts added to the
+map on 9 December 2026 (revision note in the map header). Section references "§4" in this table point
+to the frequency plan, now `docs/curriculum/frequency/pcm.md`.
+
+#### Grammar
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `copula-na-be`, `stative-verbs-as-adjectives`, `locative-dey`, `have-get` | Three ways to say "is" taught together at A1; *e get* for "there is" |
+| G2 | Nominal marking | `determiners-di-one`, `plural-dem-pcm`, `no-inflection-pcm` | No gender, case or classifiers (N/A); optional definiteness and plural |
+| G3 | Pronouns; pro-drop | `pronouns-pcm`, `object-clitic-am`, `possessive-before-noun-pcm`, `emphatic-possessive-own`, `demonstratives-dis-dat`, `reflexive-self-body` | Not a pro-drop language; expletive *e* is taught inside `pronouns-pcm` and `have-get` |
+| G4 | Verb agreement | `no-inflection-pcm` | N/A as morphology: no agreement; the concept teaches its absence |
+| G5 | Present / non-past | `bare-verb-reading-pcm`, `progressive-habitual-dey` | Stative bare verb = present |
+| G6 | Past / perfective | `bare-verb-reading-pcm`, `anterior-bin`, `completive-don` | Action bare verb = past |
+| G7 | Future / intention | `future-go`, `modals-wan-fit` | *wan* also "about to" |
+| G8 | Aspect | `progressive-habitual-dey`, `completive-don`, `marker-combinations-pcm`, `full-marker-system-pcm`, `aspect-nuance-pcm`, `sequential-con` | Completive *finish* in `full-marker-system-pcm` |
+| G9 | Negation | `negation-no-pcm`, `negation-with-markers-pcm`, `negative-completive-never`, `negative-concord-pcm` | Negative concord is the grammar |
+| G10 | Questions | `questions-pcm`, `question-intonation`, `checking-understanding` | Tags *abi*, *shebi* inside `questions-pcm` |
+| G11 | Imperatives, hortatives | `imperative-make-we`, `make-subjunctive`, `polite-requests` | |
+| G12 | Modality | `modals-wan-fit`, `obligation-must-suppose`, `irrealis-for-conditional`, `hedging-and-nuance` | |
+| G13 | Comparison | `comparative-pass` | **Re-described today** to name superlative and equality |
+| G14 | Quantity | `numbers-time`, `plural-dem-pcm`, `reduplication-pcm`, **added: `quantifiers-pcm`** | No measure words (N/A) |
+| G15 | Spatial relations, motion | `preposition-for-pcm`, `directions-vocab`, `serial-verbs-pcm`, **added: `place-words-on-top-pcm`** | *carry come / carry go* for direction |
+| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `time-clauses-wen`, **added: `time-words-and-duration-pcm`** | |
+| G17 | Coordination | `everyday-connectors` | |
+| G18 | Adverbial subordination | `time-clauses-wen`, `make-subjunctive` (purpose), `cause-and-consequence`, `concession-and-opposition`, `if-clauses-pcm` | |
+| G19 | Relative clauses | `relative-clauses-wey` | |
+| G20 | Complements, reported speech | `complement-sey` (A2 since the resolver pass), `reported-speech-pcm` | Indirect questions with *if* inside `reported-speech-pcm` |
+| G21 | Conditionals | `if-clauses-pcm`, `irrealis-for-conditional` | |
+| G22 | Voice and valency | `passive-dem-impersonal`, `causative-make`, `serial-verbs-pcm` (*give* for the receiver), `reflexive-self-body` (reciprocal) | No passive or applicative morphology (N/A) |
+| G23 | Mood, evidentials | `make-subjunctive`, `irrealis-for-conditional` | No grammatical evidential (N/A); hearsay *dem sey* is lexical, taught in `reported-speech-pcm` |
+| G24 | Non-finite forms, serial verbs | `serial-verbs-pcm`, `take-instrument-chains`, `make-subjunctive`, `modals-wan-fit` | No infinitive or participle morphology; verb chains do the work |
+| G25 | Information structure | `focus-na-cleft`, `predicate-cleft-pcm`, `topic-and-dislocation-pcm`, `naim-sequencing` | SVO |
+| G26 | Word formation | `reduplication-pcm`, `word-building`, `ideophones-pcm` | |
+| G27 | Discourse particles | `sentence-particles-o-sha`, `stance-particles-nuance`, `spoken-fillers`, `interjections-and-clicks-pcm` | |
+| G28 | Ellipsis, cohesion, reference | `written-cohesion`, `topic-and-dislocation-pcm`, **added: `reference-and-ellipsis-pcm`** | |
+| G29 | Honorifics | `respect-and-address-terms`, `greetings-politeness`, `polite-requests` | Not grammaticalised: pronouns carry no politeness [V-doc AP17 F18 in map] |
+| G30 | Literary, archaic, formal written | `religious-register-pcm`, `literary-and-journalistic-register`, `rare-and-literary-lexicon`, `deep-naija-recognition` | No separate literary grammar [I]; the Pidgin Bible and SNO prose are the written registers, and each register concept carries one recognition item on their grammar |
+
+#### Pronunciation, vocabulary, register, script
+
+| # | Covered by | Note |
+|---|---|---|
+| P1 | `vowel-system-pcm`, `th-stopping-pcm`, `final-consonants-pcm`, `labial-velars-kp-gb` | `labial-velars-kp-gb` re-described to cover the consonants English lacks (*ny*, prenasalised sounds) |
+| P2 | `tone-and-pitch-pcm`, `stress-and-rhythm-pcm` | Two tones per APiCS; pitch-accent analysis noted |
+| P3 | `connected-speech-pcm`, `fast-speech-reductions-pcm` | |
+| P4 | `question-intonation`, `expressive-intonation`, `prosody-for-precision` | |
+| P5 | `everyday-spelling-pcm`, `sno-spelling-layer`, `alphabet-and-spelling-aloud` | |
+| P6 | `continuum-pronunciation-pcm`, `regional-variety-recognition`, `regional-accents` | |
+| V1 | All shared ids of `can-do.md` §2 at their default levels | None left out |
+| V2 | Map summary table (~1,000 / 2,000 / 3,000 / 4,500 / 6,500+ / 9,000+) | Rank bands in §4. The topic concepts carry only part of each band; the rest is taught and counted through the vocabulary model and the feed, not as concepts (§4, "Words beyond the topic concepts") |
+| V3 | `word-building`, `reduplication-pcm`, `verb-noun-collocations`, `serial-verbs-pcm` | |
+| V4 | `family-vocab`, `respect-and-address-terms`, `food-drink-vocab`, `religious-register-pcm`, **added: `culture-and-ceremony-vocab-pcm`** | |
+| R1 | `greetings-politeness`, `respect-and-address-terms`, `polite-requests` | |
+| R2 | `informal-messages`, `online-comments-and-replies`, `everyday-spelling-pcm`, `formal-register` | |
+| R3 | `naija-and-english`, `continuum-shifting-pcm`, `local-language-insertions`, `code-switching-for-effect`, `register-switching`, `regional-variety-recognition` | |
+| R4 | `strong-language-awareness`, `interjections-and-clicks-pcm`, `yabis-and-banter` | Shared default C1 kept, now flagged "Recognition only."; B1 interjections carry early warnings and the A2 feed a content-strength label on skits *(judgement)* |
+| S1 | `everyday-spelling-pcm`, `sno-spelling-layer` | Latin script; no script track |
+| S2 | `everyday-spelling-pcm` | Everyday spelling needs no special characters; SNO's optional acute accent by long-press. No separate concept needed *(judgement)* |
+| S3 | `sno-spelling-layer` | The SNO tone-accent caption toggle is the reading aid; fading rule in its block |
+
+#### Language-specific concepts beyond the checklist
+
+Naija needs, and the map has: the preverbal marker system (`progressive-habitual-dey`,
+`future-go`, `completive-don`, `anterior-bin`, `marker-combinations-pcm`,
+`full-marker-system-pcm`, `aspect-nuance-pcm`, `irrealis-for-conditional`); the bare-verb
+reading (`bare-verb-reading-pcm`); the object clitic (`object-clitic-am`); *never* as negative
+completive (`negative-completive-never`); sequential *con* and *naim* (`sequential-con`,
+`naim-sequencing`); *na* focus and verb-copy clefts (`focus-na-cleft`, `predicate-cleft-pcm`);
+serial verbs and instrument chains (`serial-verbs-pcm`, `take-instrument-chains`);
+reduplication and ideophones (`reduplication-pcm`, `ideophones-pcm`); lexical tone
+(`tone-and-pitch-pcm`); labial-velars (`labial-velars-kp-gb`); the English continuum and
+Nigerian-language insertions (`naija-and-english`, `continuum-shifting-pcm`,
+`continuum-pronunciation-pcm`, `local-language-insertions`); deep Delta Naija
+(`deep-naija-recognition`, `deep-naija-production`); the two spellings (`everyday-spelling-pcm`,
+`sno-spelling-layer`); the religious register (`religious-register-pcm`); banter
+(`yabis-and-banter`). Not applicable to Naija: noun classes, case, grammatical gender,
+classifiers, honorific morphology, evidential morphology, script track.
 
 ---
 

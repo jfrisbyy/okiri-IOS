@@ -42,6 +42,18 @@ determiner *no*), `anterior-en-wehn` (fused *nehn*), `conditional-wuda` (*uda*),
 7, 8, 12 and 13 reworded so that nothing depends on a native or community reviewer (AI only).
 APiCS examples cited in the new wording were read today by the resolver in the CLDF export [V].
 
+**Migration (9 Dec 2026, session 8).** Moved to the shared standard `docs/languages/STANDARD.md`:
+the "Completeness checklist" section (coverage block, plus the interim checklist moved here from
+the notes) was added before the implementation list; the teaching notes were split into
+`docs/curriculum/notes/jam.md`, `docs/curriculum/phonology/jam.md` and
+`docs/curriculum/frequency/jam.md`; the review file was rewritten to the standard's tables
+(`docs/curriculum/reviews/jam.md`). **Added (1):** `adverbs-jam` (A2 grammar), because the
+checklist domain `g-adverbs` had no concept (AP8 F8, F11, ex 8-9, 8-10, 8-13, read in the
+migration [V]). **Re-levelled, renamed or removed:** none. Totals: 188 → 189. Judgement calls 14–22
+were added for the owner rows of the review's disagreement log. The frequency plan's primary is now
+the Patwa Wikipedia dump (CC BY-SA 4.0), since FineWeb-2's ODC-By 1.0 is not in the standard's
+allowed licence set (judgement call 21).
+
 It is drafted by Claude from reference descriptions and general knowledge. **It has not been
 reviewed by a Jamaican speaker or linguist**, and I am not a Patwa speaker. Every
 Patwa-specific claim is tied to a source in its row or marked *(judgement)*; every example
@@ -679,6 +691,29 @@ Notes on concepts, not new concepts; keyed to ids.
     realisations, is consistent with published descriptions of the continuum; open, since AI
     review cannot confirm how Jamaican teachers would judge.
 
+Owner rows of the review's disagreement log (`docs/curriculum/reviews/jam.md`), added in the
+migration to the standard:
+
+14. **The can/can't pitch shape** (log row 3): pitch and length are stated; the shape stays [I]
+    until Cassidy (1961: 29–32) or Devonish is read.
+15. **Sentence-initial *a*** (AP8 ex 8-154; log row 4): question particle or focus *a*? Taught as a
+    recognition chunk either way.
+16. **Recognition-only flags** (log row 5): whether `kiss-teeth-and-interjections` and
+    `patwa-and-english` should also be flagged, and confirmation of the 10 flags added on 9 December.
+17. **Feed path and per-entry R/C/P** (log row 6): the feed cannot complete mastery today
+    (`curriculum-map.md` open problem 3); whether every notes entry should repeat the R/C/P default.
+18. **Unverified forms** (log row 8): *wi* "will", the *p*-glide, *dr* → *jr* stay [I]; deep *v* → *b*
+    now has AP8 F190 support for older varieties.
+19. **Index files** (log row 9): `docs/curriculum/README.md` and `docs/languages/jam.md` still say 182
+    concepts; the map has 189.
+20. **Single-concept can-dos** (log row 10): `cando.b2.phonology` (only `fast-speech-reductions`,
+    recognition only) and `cando.c2.grammar` (only `deep-patwa-production`).
+21. **Frequency primary** (log row 11): confirm the Patwa Wikipedia dump (CC BY-SA 4.0) as primary,
+    or have `odc-by-1.0` added to the standard's allowed set so that FineWeb-2 can return for the
+    A1–A2 head (`docs/curriculum/frequency/jam.md`).
+22. **`adverbs-jam`** (log row 12): added in the migration without a reviewer pass; placement at A2
+    and the no-adverb-ending claim [I] to confirm.
+
 ---
 
 ## Sources
@@ -707,8 +742,194 @@ Notes on concepts, not new concepts; keyed to ids.
 - MMS-1b-all `jam` adapter vocabulary: https://huggingface.co/facebook/mms-1b-all (CC-BY-NC 4.0)
   [V: file read today]
 - Wikipedia in Patwa (jam.wikipedia.org), site statistics: 1,721 articles [V, API read today]
+- Patwa Wikipedia articles dump of 1 December 2026,
+  https://dumps.wikimedia.org/jamwiki/20261201/ (CC BY-SA 4.0): the frequency primary since the
+  migration; 1,791 articles with text, 165,475 tokens [V computed, 9 Dec 2026]
+- APiCS segment and phonology features for language 8 (CLDF `values.csv`, `codes.csv`), read in the
+  migration for the coverage block and `adverbs-jam` [V, 9 Dec 2026]
 - Council of Europe. *Common European Framework of Reference for Languages: Companion Volume.*
   Strasbourg, 2020 (via `can-do.md`).
+
+---
+
+## Completeness checklist
+
+The coverage block below is the checklist of `docs/languages/STANDARD.md` §3: one row per
+universal domain of §3.3 (concept ids, or `n/a` with a reason true of Patwa; `late:` where a
+domain's first concept is above its latest level), and `specific` rows for the Patwa concepts no
+domain or shared id covers. All 103 shared ids of `can-do.md` §2 are in the map, so no `shared:`
+row is needed. Written in the migration to the standard (9 December 2026, session 8) from the
+interim checklist that follows it, which was moved here from the teaching notes. One domain had no
+concept: `g-adverbs`; `adverbs-jam` (A2 grammar) was added for it (see the review file,
+"Post-review changes").
+
+```coverage
+g-nominal-classification | no-inflection-jam | No grammatical gender, noun class, animacy marking or classifiers (AP8 F13, F36, F40) [V]; taught as an absence in no-inflection-jam
+g-determiners-definiteness | determiners-di-wan, demonstratives-dis-dat | Definite di, indefinite wahn/wan, English-leaning a accepted; bare nouns for generic reference (AP8 F28, F29, F30) [V]
+g-number | plural-dem, associative-plural-dem, quantifiers-nuff | Plural dem after the noun, the same word as "they" (AP8 F22, F25) [V]; associative plural (F24) [V]
+g-personal-reference | pronouns-jam, connected-speech-jam | One pronoun set for subject, object and possessor; subject-only ihn, dehn (AP8 F17) [V]; no pro-drop (F62) [V]
+g-present-nonpast | bare-verb-reading-jam, progressive-a, habitual-yuusta | Bare verb: state verbs present, action verbs past (AP8 F51) [V]; progressive a
+g-core-irregular-verbs | have-gat-and-ave, copula-a-identity, common-verbs | No inflection and no suppletion by tense or aspect (AP8 F54) [V], so no irregular verbs; the high-frequency be and have verbs are the copulas and gat/ave (AP8 F73 to F78) [V]
+g-copula-existential | zero-copula-adjectives, copula-a-identity, locative-de, have-gat-and-ave | Three copula strategies plus the expletive-subject existential (AP8 F64, F73 to F76) [V]
+g-possession | possessive-pronoun-before-noun, fi-possessive, have-gat-and-ave | Possessor before the noun, contrastive fi-forms, gat/ave for "have" (AP8 F37 to F39, F77) [V]
+g-negation-basic | negation-no | Preverbal no; nah met as an A1 chunk (AP8 F100, F101, ex 8-53) [V]
+g-questions-basic | questions-jam, question-intonation | Rising intonation or sentence-initial a; question words first, incl. compounds (AP8 F12, F19, F103) [V]
+g-modification-basic | zero-copula-adjectives, common-adjectives | Adjective before the noun, no agreement, predicative with no copula (AP8 F3, F40, F74) [V]
+g-space-basic | prepositions-ina-pan-wid, locative-de, directions-vocab | Prepositions (AP8 F4) [V]; locative predicate de
+g-modality-basic | modals-waan-kyan | waan and kyan before the bare verb
+g-future-near | future-a-go | a go before the verb
+g-past-core | bare-verb-reading-jam, anterior-did, negation-with-markers | Bare action verb as completed past; anterior did; neva for "didn't"
+g-past-aspect | marker-combinations, habitual-yuusta, anterior-did | did a for past progressive, useta for past habit; aspect by marker, not tense
+g-future-simple | future-a-go | No separate future: a go is the everyday future; English-leaning wi "will" is accepted and noted in the notes [I]
+g-object-reference | pronouns-jam | Object pronouns have the same forms as subject pronouns, except subject-only ihn and dehn (AP8 F17, F59) [V]
+g-reflexive-middle | reflexive-self | Pronoun plus self (AP8 F87, F88) [V]
+g-imperative | imperative-mek-wi | Bare verb, no plus verb, mek wi for "let's" (AP8 F56) [V]
+g-comparison | comparatives-dan | -a/more plus dan or dahn; superlative; equality (AP8 F41, F42) [V]
+g-adverbs | adverbs-jam, common-adjectives | Added in the STANDARD migration: verb-object-adverb order and degree words before or after the predicate adjective (AP8 F8, F11) [V]
+g-time-relations | time-clauses-wen, completive-don, progressive-a | wen, afta, till, from (since); don for "already, just"; progressive a for "in progress"
+g-deixis | demonstratives-dis-dat | dis and dat with ya and de (AP8 F5, F31 to F33) [V]
+g-quantity | quantifiers-nuff, numbers-time | nuff, likkle, some, every, none; numerals before the noun (AP8 F6) [V]
+g-relative-basic | relative-clauses-weh | late: weh relatives are placed with the B1 clause-building set (conditionals, focus, se complements); A2 learners meet them only inside chunks *(judgement)*
+g-necessity-obligation | haffi-obligation, fi-should-and-modal-nuance | haffi "have to"; fi for "should" at B1
+g-word-order-clauses | questions-jam, focus-a-cleft, complement-se, relative-clauses-weh, topic-and-dislocation | SVO with prepositions in main and subordinate clauses (AP8 F1, F4) [V]; no inversion in questions; fronting only by focus a and topicalisation
+g-case-system | n/a | No case morphology on nouns or pronouns: neutral alignment (AP8 F58, F59) [V]; the subject-only pronoun forms are in g-personal-reference
+g-conditional-hypothesis | conditional-wuda, if-clauses | wuda, kuda, shuda; if/ef with plain markers or the anterior (AP8 ex 8-67) [V]
+g-mood-intro | conditional-wuda, causative-mek | No subjunctive or mood morphology [I]; irrealis is carried by the modal markers wuda/uda and jussive mek
+g-anteriority-past | anterior-did, anterior-en-wehn | did before an action verb for a past before the past; deeper en, wehn for recognition
+g-pronoun-system-extended | fi-possessive, demonstratives-dis-dat, questions-jam, indefinite-pronouns-jam | Independent possessives fi-mi (AP8 F39) [V], pronominal demonstratives (F32) [V], interrogatives (F19) [V]
+g-relative-extended | relative-clauses-weh | Stranded prepositions with weh relatives (AP8 F92 to F94) [V]
+g-nonfinite-basic | fi-purpose, serial-verbs-jam, modals-waan-kyan | fi plus verb, serial verbs and verb plus bare verb complements (AP8 F84 to F86, F97, F98) [V]
+g-reported-speech-basic | complement-se, reported-speech-jam | se after speech verbs except se and piik (AP8 F95) [V]
+g-negation-extended | negation-with-markers, negative-concord-jam, indefinite-pronouns-jam | Negation with markers and negative concord (AP8 F50, F102) [V]
+g-passive | passive-and-impersonal | Passive without verbal coding and a typical passive construction, coded at an equal share (AP8 F90, ex 8-139, 8-140) [V]
+g-counterfactual-past | if-clauses, conditional-wuda, full-marker-system | Anterior or neva in the if-clause, wuda/uda plus anterior in the main clause (AP8 ex 8-67) [V]
+g-mood-full | fi-should-and-modal-nuance, full-marker-system | No mood category [I]; the full modal system (would, could, should, likelihood) and its past forms are marker combinations
+g-reported-speech-full | reported-speech-jam | Indirect questions with if and question words and shifts of the markers are inside reported-speech-jam
+g-future-anteriority | full-marker-system, time-clauses-wen | Anteriority in the future by marker combination, with wen clauses; combinations [I] (verify)
+g-causative | causative-mek | mek plus bare verb
+g-information-structure | focus-a-cleft, predicate-cleft-jam, topic-and-dislocation | Focus a, verb doubling, topic first (AP8 F104, F105) [V]
+g-nonfinite-advanced | take-and-give-chains, fi-purpose | No participles or converbs [I]; non-finite subordination is fi plus verb and serial chains (AP8 F85, F86) [V]
+g-indefinites | indefinite-pronouns-jam | smaddy, sinting and their negative forms (AP8 F21, ex 8-159) [V]
+g-literary-forms | historical-dialect-texts-recognition, deep-patwa-recognition, literary-and-journalistic-register | No literary tenses; older dialect print and deep forms met in reading, recognition only
+g-sequence-of-tenses | full-marker-system, aspect-nuance-jam | No tense agreement across clauses [I]; markers read relative to the clause they are in
+g-formal-syntax | formal-register, professional-writing-register, literary-and-journalistic-register | No separate formal syntax [I]; formal registers move along the continuum towards English
+g-aspectual-periphrases | completive-don, habitual-yuusta, aspect-nuance-jam | Completive don, useta, inchoative progressive (AP8 F43, F47, F52) [V]
+g-nominal-style | word-building, institutional-and-diplomatic-register | Condensed nominal style lives in English-leaning institutional writing; word-building covers noun formation
+p-segmental-inventory | vowel-system-jam, th-stopping, palatal-ky-gy, h-variation, final-consonants-jam, nasal-vowels-jam | See phonology/jam.md, Inventory
+p-sound-spelling | informal-spelling-conventions, jlu-spelling-layer | Two spellings: everyday English-based display and the JLU sound layer
+p-alphabet-script | alphabet-and-spelling-aloud | Latin script, English letter names
+p-prosody-word | stress-and-rhythm-jam, vowel-system-jam | No lexical tone (AP8 F120) [V]; vowel length and the can/can't pitch pair
+p-intonation | question-intonation, expressive-intonation, prosody-for-precision | Final rise for polar questions (AP8 F103) [V]
+p-connected-speech | connected-speech-jam, fast-speech-reductions | Marker and pronoun fusion, cluster simplification, h loss
+p-varieties | continuum-pronunciation, regional-variety-recognition, regional-accents | The continuum and western vs central speech
+r-address-system | greetings-politeness, respect-and-address-terms | No T/V: no politeness distinction in pronouns (AP8 F18) [V]; respect is greetings, titles and kin terms
+r-spoken-vs-written | patwa-and-english, informal-messages, formal-register | Patwa speech vs English writing and the free spelling of online Patwa
+r-register-levels | continuum-shifting, register-switching, code-switching-for-effect | The register scale is the creole continuum
+r-informal-and-youth | youth-and-street-slang, strong-language-awareness, labrish-and-tracing, kiss-teeth-and-interjections | Slang, strong language, quarrel genres; recognition only where flagged
+v-variety-and-borrowing | word-origins-jam, diaspora-patwa-recognition, regional-variety-recognition | African, Spanish and other origins; diaspora and regional vocabulary
+v-confusable-verbs | serial-verbs-jam, false-friends | carry plus come/go for bring/take (AP8 F84) [V]; English-looking words with Jamaican senses in false-friends
+v-institutional-lexicon | everyday-admin-vocab, society-politics-vocab, institutional-and-diplomatic-register | Institutions work in English; Patwa admin talk borrows English terms
+specific | tag-questions-jam, discourse-particles-jam | Discourse tags and particles: agreement tags, softening nuh, vocative -oi and focus "also" tu (AP8 F106, F107) [V]
+specific | progressive-de, deep-patwa-production | Western and deep preverbal markers: recognition at B1, controlled production at C2 (map decision 1)
+specific | reduplication-jam | Reduplication with attenuating and word-class-changing functions (AP8 F26, ex 8-40, 8-41) [V]
+specific | reciprocals-jam | Reciprocal wan aneda (AP8 F89) [V]
+specific | faith-and-folk-belief-vocab, rastafari-iyaric, dancehall-and-music-lexicon | Culture-bound lexicons: church and folk belief, Rastafari speech, the language of songs
+specific | sung-and-chanted-patwa | Deejaying and chanted delivery reshaping words; recognition only
+specific | patwa-in-media-and-politics, language-rights-and-standardisation | The status of Patwa: in media and politics, and the language-rights and standardisation debate
+```
+
+### Interim checklist (record)
+
+The G/P/V/R/S checklist of the interim format (`docs/curriculum/notes/README.md` §5), as the
+author and resolver left it on 9 December 2026; "added" there means added in the 9 December
+completeness pass. The coverage block above is the one the acceptance suite reads.
+
+
+
+#### Interim grammar checklist (G1–G30)
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| G1 | Identity, description, existence, location | `zero-copula-adjectives`, `copula-a-identity`, `locative-de`, `have-gat-and-ave` | Three "be"s plus the expletive-subject existential (AP8 F64, ex 8-98) [V] |
+| G2 | Nominal marking | `determiners-di-wan`, `plural-dem`, **added: `associative-plural-dem`**, `no-inflection-jam` | No gender, case, noun class or classifier: N/A. Associative plural uses the plural marker (AP8 F24) [V] |
+| G3 | Pronouns | `pronouns-jam`, `possessive-pronoun-before-noun`, `fi-possessive`, `demonstratives-dis-dat`, `reflexive-self`, **added: `indefinite-pronouns-jam`** | No pro-drop in finite clauses [I]; subject forms *ihn*, *dehn* in `connected-speech-jam` |
+| G4 | Agreement and person marking | `no-inflection-jam` | No agreement: taught as an absence |
+| G5 | Present / non-past | `bare-verb-reading-jam`, `progressive-a`, `habitual-yuusta` | |
+| G6 | Past / perfective | `bare-verb-reading-jam`, `anterior-did`, `anterior-en-wehn` (recognition) | |
+| G7 | Future / intention | `future-a-go`, `marker-combinations` | |
+| G8 | Aspect | `progressive-a`, `habitual-yuusta`, `completive-don`, `marker-combinations`, `full-marker-system`, `aspect-nuance-jam`, `progressive-de` (recognition) | |
+| G9 | Negation | `negation-no`, `negation-with-markers`, `negative-concord-jam` | Scope of *no* before markers in `negation-with-markers` |
+| G10 | Questions | `questions-jam`, `question-intonation`, `focus-a-cleft`, **added: `tag-questions-jam`** | AP8 F103 codes two polar strategies at an equal share: intonation only (ex 8-155) and a sentence-initial *a* glossed Q (ex 8-154) [V]; compound question words (F19, ex 8-23 to 8-25) [V] |
+| G11 | Imperatives, prohibitions, hortatives | `imperative-mek-wi`, `tag-questions-jam` (softening *nuh*) | |
+| G12 | Modality | `modals-waan-kyan`, `haffi-obligation`, `fi-should-and-modal-nuance`, `conditional-wuda` | |
+| G13 | Comparison | `comparatives-dan` (**re-described** to name equality) | Particle marking of the standard (AP8 F42) [V] |
+| G14 | Quantity | `numbers-time`, `quantifiers-nuff`, `reduplication-jam` (distributive numerals) | No measure words: N/A |
+| G15 | Space, motion, direction | `prepositions-ina-pan-wid`, `directions-vocab`, `serial-verbs-jam` | |
+| G16 | Time, sequence, duration, frequency | `numbers-time`, `days-months-seasons`, `time-clauses-wen`, `sequencing-a-story` | |
+| G17 | Coordination | `everyday-connectors` | |
+| G18 | Adverbial subordination | `everyday-connectors` (A2 "because"), `time-clauses-wen`, `fi-purpose`, `if-clauses`, `cause-and-consequence`, `concession-and-opposition`, `argument-connectors` | Cause and concession taught through the phrasing ids; the clause grammar has no special marking beyond the connector [I] |
+| G19 | Relative clauses | `relative-clauses-weh` | |
+| G20 | Complements, reported speech, indirect questions | `complement-se`, `reported-speech-jam` | Indirect questions with *if* and question words inside `reported-speech-jam` |
+| G21 | Conditionals | `if-clauses`, `conditional-wuda`, `full-marker-system` | Counterfactual: anterior (or *neva*) in the if-clause, *wuda/uda* + anterior in the main clause (AP8 ex 8-67) [V]; mesolect *did* there [I] |
+| G22 | Voice and valency | `passive-and-impersonal`, `causative-mek`, `reflexive-self`, `take-and-give-chains`, **added: `reciprocals-jam`** | Applicative: none exists (AP8 F91) [V]: N/A |
+| G23 | Mood, evidentiality | `conditional-wuda`, `causative-mek` (jussive *mek*) | No subjunctive or evidential morphology [I]: N/A beyond these |
+| G24 | Non-finite forms, serial verbs | `fi-purpose`, `serial-verbs-jam`, `take-and-give-chains` | No participles or converbs [I] |
+| G25 | Information structure | `focus-a-cleft`, `predicate-cleft-jam`, `topic-and-dislocation` | Verb doubling not possible in temporal clauses (AP8 F99) [V] |
+| G26 | Word formation | `reduplication-jam`, `word-building` | Reduplication attenuates and changes word class (AP8 F26, ex 8-40, 8-41) [V]; ideophones: no productive class described [I] |
+| G27 | Discourse and final particles | `tag-questions-jam` (A2), `spoken-fillers` (B1), `kiss-teeth-and-interjections` (B1), `discourse-particles-jam` (C1) | Vocative *-oi* (AP8 F107, ex 8-160) and focus "also" *tu* (F106, ex 8-159) go in `discourse-particles-jam` [V] |
+| G28 | Ellipsis, cohesion, reference | `topic-and-dislocation` (spoken reference tracking and subject ellipsis, B2), `written-cohesion` (written, C1) | *(judgement)*: no separate grammar id; both blocks carry a concrete reference-tracking item |
+| G29 | Honorific morphology | N/A: no pronominal politeness distinction (AP8 F18) [V]; politeness is lexical, in `respect-and-address-terms` | |
+| G30 | Literary, archaic, formal-written (recognition) | `deep-patwa-recognition`, `literary-and-journalistic-register`, `rare-and-literary-lexicon`, **added: `historical-dialect-texts-recognition`** | |
+
+#### Interim pronunciation, vocabulary, register and script checklist
+
+| # | Area | Covered by | Note |
+|---|---|---|---|
+| P1 | Segments and hard contrasts | `vowel-system-jam`, `th-stopping`, `palatal-ky-gy` (**re-described**: w-glide after *b*), `h-variation`, `final-consonants-jam`, `nasal-vowels-jam` | |
+| P2 | Stress, length, tone, pitch | `vowel-system-jam` (length), `stress-and-rhythm-jam` | No tone, coded "tentatively" (AP8 F120) [V]; pitch and length on the one *kyan*/*kyaahn* pair [V]; pitch-accent analyses exist [I] |
+| P3 | Connected speech | `connected-speech-jam`, `fast-speech-reductions`, `sung-and-chanted-patwa` | |
+| P4 | Intonation | `question-intonation`, `expressive-intonation`, `prosody-for-precision` | |
+| P5 | Script–sound mapping, reading aloud | `informal-spelling-conventions`, `jlu-spelling-layer`, `alphabet-and-spelling-aloud` | |
+| P6 | Regional accents (recognition) | `regional-variety-recognition`, `continuum-pronunciation`, `regional-accents` | |
+| V1 | Shared vocabulary ids | All `can-do.md` §2 shared ids present at default levels [V computed: map against §2 table] | |
+| V2 | Cumulative lemma target per level | Map summary table: ~1,000 / 2,000 / 3,000 / 4,500 / 6,500 / 9,000 | Planning numbers; rank bands in §4 |
+| V3 | Word formation, collocation | `word-building`, `reduplication-jam`, `verb-noun-collocations` | |
+| V4 | Culture-bound vocabulary | `family-vocab`, `food-drink-vocab`, `respect-and-address-terms`, `word-origins-jam`, `rastafari-iyaric`, **added: `faith-and-folk-belief-vocab`** | Religion and folk belief had no concept before today |
+| R1 | Address and politeness | `greetings-politeness`, `polite-requests`, `respect-and-address-terms` | No T/V: respect is titles and kin terms |
+| R2 | Spoken vs written, online writing | `informal-messages`, `formal-register`, `professional-writing-register`, `online-comments-and-replies`, `online-tone-and-register` | |
+| R3 | Varieties and code-switching | `patwa-and-english`, `continuum-shifting`, `code-switching-for-effect`, `register-switching`, `regional-variety-recognition`, `diaspora-patwa-recognition`, `social-meaning-of-variation` | The continuum is the language's core register fact |
+| R4 | Strong language and taboo | `strong-language-awareness`, `kiss-teeth-and-interjections`, `labrish-and-tracing` | Placement of strong-language awareness at C1 is an open question (§5) |
+| S1 | Orthography | `informal-spelling-conventions`, `jlu-spelling-layer` | Latin script; JLU uses no diacritics, nasal vowels written *-hn* [V-doc map] |
+| S2 | Typing and input | N/A as a concept: plain ASCII keyboard for both spellings. The grader's normalisation table absorbs autocorrect damage (English autocorrect "fixes" everyday spellings) *(judgement)* | |
+| S3 | Reading aids and fading | `jlu-spelling-layer` (the JLU line under every taught word) | Fading rule proposed in §3 and §5; no new concept |
+
+#### Language-specific concepts Patwa needs beyond the checklist
+
+- **Preverbal marker system** (the TMA core): `bare-verb-reading-jam`, `progressive-a`,
+  `future-a-go`, `anterior-did`, `completive-don`, `marker-combinations`, `full-marker-system`,
+  `aspect-nuance-jam`; deeper markers `anterior-en-wehn`, `progressive-de` (recognition).
+- **Three copulas and zero copula:** `zero-copula-adjectives`, `copula-a-identity`, `locative-de`.
+- **The many uses of *fi*:** `prepositions-ina-pan-wid`, `fi-possessive`, `fi-purpose`,
+  `fi-should-and-modal-nuance`.
+- **Serial verbs:** `serial-verbs-jam`, `take-and-give-chains` (AP8 F85, F86) [V].
+- **Focus and verb doubling:** `focus-a-cleft`, `predicate-cleft-jam` (AP8 F104, F105) [V].
+- **Negative concord as grammar:** `negative-concord-jam`.
+- **Reduplication:** `reduplication-jam` (AP8 F26) [V].
+- **The creole continuum and code-switching with English:** `patwa-and-english`,
+  `continuum-shifting`, `continuum-pronunciation`, `code-switching-for-effect`,
+  `register-switching`, `social-meaning-of-variation`, `deep-patwa-recognition`,
+  `deep-patwa-production`.
+- **Two spellings:** `informal-spelling-conventions`, `jlu-spelling-layer`,
+  `historical-dialect-texts-recognition`.
+- **Paralinguistic click:** `kiss-teeth-and-interjections` (AP8 F108) [V-doc map].
+- **Segmental correspondences with English** (resolver pass): `th-stopping`, `palatal-ky-gy`
+  (now also *tr*/*dr* affrication), `continuum-pronunciation` (*v*~*b*, *s*-cluster reduction).
+- **Genres and communities:** `labrish-and-tracing`, `sung-and-chanted-patwa`,
+  `dancehall-and-music-lexicon`, `rastafari-iyaric`, `youth-and-street-slang`,
+  `diaspora-patwa-recognition`, `language-rights-and-standardisation`.
+- **Not applicable to Patwa:** tones, noun classes, classifiers, case, gender agreement,
+  honorific morphology, evidentials, applicatives (AP8 F91) [V], a productive ideophone class
+  [I], a non-Latin script.
 
 ---
 

@@ -405,9 +405,11 @@ extension AppStore {
     /// not seen proven still does. `teaching` reads a concept's skill card
     /// (injectable: tests have no bundle).
     func feedMicroLessons(limit: Int, now: Date = Date(), proving: [String] = [],
-                          teaching: (String) -> FoundationTeachingContent? = { FoundationContentLoader.teaching(for: $0) },
+                          teaching injected: ((String) -> FoundationTeachingContent?)? = nil,
                           rng: inout LessonRandom) -> [FeedMicroLesson] {
         guard limit > 0 else { return [] }
+        // The active language's skill cards unless a caller injects its own (Codex integration).
+        let teaching = injected ?? { self.curriculumTeaching(for: $0) }
         let output = LessonPipeline(store: self).preview(.smart(now: now))
         var ordered = output.rankedConcepts.map { $0.concept }
         // The lesson spine first when the ranking left it out (it always has material).

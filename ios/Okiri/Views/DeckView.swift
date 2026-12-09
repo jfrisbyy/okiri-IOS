@@ -782,7 +782,7 @@ private struct ConceptDetailSheet: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
-    private var teaching: FoundationTeachingContent? { FoundationContentLoader.teaching(for: concept.id) }
+    private var teaching: FoundationTeachingContent? { store.curriculumTeaching(for: concept.id) }
     private var canPractice: Bool { !store.libraryPracticeIds(conceptId: concept.id).isEmpty }
 
     var body: some View {

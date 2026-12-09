@@ -447,6 +447,21 @@ final class AppStore {
     /// nil (the inline fallback) refreshes nothing. Tests inject a file.
     @ObservationIgnored var seededContentFile: FoundationContentFile? = FoundationContentLoader.file
 
+    // MARK: - Codex integration: per-language curriculum (stored state; edit only inside this block)
+    /// Where a language's own curriculum pack comes from: the bundle's target-qualified
+    /// `FoundationContent.<code>.<variety>.json` by default; tests inject a pack. French is
+    /// never asked: it keeps its bundled taxonomy and content. Not observable state.
+    @ObservationIgnored var curriculumProvider: (String) -> LanguageCurriculum? = { LanguageCurriculum.bundled(code: $0) } {
+        didSet {
+            invalidateCurriculumCaches()
+            // A record nothing has been learned on yet takes the new provider's map at once
+            // (a provider is injected after `init` has already seeded the concepts).
+            if gaps.isEmpty, concepts.allSatisfy({ $0.observationCount == 0 }) { concepts = curriculumSeedConcepts() }
+        }
+    }
+    /// One lookup per language per process: a pack is a megabyte of immutable JSON.
+    @ObservationIgnored private var curriculumPacks: [String: LanguageCurriculum?] = [:]
+
     // Coalesced persistence (A9): `save()` only marks the store dirty and schedules a
     // write; `flush()` performs it. The cloud push rides on the flush.
     @ObservationIgnored private var isDirty = false
@@ -596,7 +611,7 @@ final class AppStore {
 
     /// True when the content has at least one usable diagnostic probe for a concept.
     func hasProbeContent(for conceptId: String) -> Bool {
-        !probeContent(conceptId).isEmpty
+        !curriculumProbes(conceptId).isEmpty
     }
 
     /// The concepts the app can actually TEACH: those the content file has items
@@ -609,7 +624,7 @@ final class AppStore {
     /// definition of teachable and tests can move it.
     func teachableConceptIds(now: Date = Date()) -> Set<String> {
         if let teachableConceptIdCache { return teachableConceptIdCache }
-        let ids = Set(foundationContent(now).compactMap { $0.conceptId })
+        let ids = Set(curriculumContent(now).compactMap { $0.conceptId })
         teachableConceptIdCache = ids
         return ids
     }
@@ -647,7 +662,7 @@ final class AppStore {
     @discardableResult
     func materializeProbeGap(id: String, for concept: Concept, now: Date = Date()) -> GapItem? {
         if let existing = gaps.first(where: { $0.id == id }) { return existing }
-        let probes = probeContent(concept.id)
+        let probes = curriculumProbes(concept.id)
         guard !probes.isEmpty else { return nil }
         // Rotate through the concept's probes across sessions so a re-probe is not
         // the same item again.
@@ -1042,7 +1057,7 @@ final class AppStore {
             return concept(conceptId).map(MasteryRule.needs)
         }
         guard var record = parkedLanguageRecords[code] else { return nil }
-        var parkedConcepts = ConceptTaxonomy.refreshed(record.concepts ?? [])
+        var parkedConcepts = refreshedConcepts(record.concepts ?? [], language: code)
         guard let idx = parkedConcepts.firstIndex(where: { $0.id == conceptId }) else { return nil }
         if let correct, weight.isFinite, weight > 0 {
             parkedConcepts[idx].applyMasteryAnswer(correct: correct, weight: weight, isCheckIn: false,
@@ -1200,7 +1215,7 @@ final class AppStore {
     /// reading opens on evidence, not on what placement guessed. Stands in for
     /// lexical coverage: the readiness gate keys off it.
     var baseCoverage: Double {
-        let base = concepts.filter { ConceptTaxonomy.baseConceptIds.contains($0.id) }
+        let base = concepts.filter { curriculumBaseConceptIds.contains($0.id) }
         guard !base.isEmpty else { return 1 }
         return Double(base.filter { $0.isVerifiedMastered }.count) / Double(base.count)
     }
@@ -1342,10 +1357,10 @@ final class AppStore {
 
     /// Base concepts with VERIFIED mastery — the same count coverage is built from.
     var foundationMastered: Int {
-        concepts.filter { ConceptTaxonomy.baseConceptIds.contains($0.id) && $0.isVerifiedMastered }.count
+        concepts.filter { curriculumBaseConceptIds.contains($0.id) && $0.isVerifiedMastered }.count
     }
 
-    var foundationTotal: Int { ConceptTaxonomy.baseConceptIds.count }
+    var foundationTotal: Int { curriculumBaseConceptIds.count }
 
     /// How many base concepts must be VERIFIED before Reading opens — the gate's own
     /// arithmetic (`baseCoverage >= ReadinessConfig.readingUnlock`) expressed as a
@@ -2145,7 +2160,7 @@ final class AppStore {
     private func load() {
         guard let defaults = persistence else {
             // In-memory: the seed taxonomy and nothing else, so fixtures are explicit.
-            concepts = ConceptTaxonomy.seed()
+            concepts = curriculumSeedConcepts()
             abilityTheta = Tuning.defaultAbilityTheta
             return
         }
@@ -2174,14 +2189,14 @@ final class AppStore {
             // curriculum (engine-10-6). Only against the real content file: the
             // inline fallback must never overwrite what the learner was seeded with.
             // Seeded cards also follow a re-levelled concept to its new band.
-            gaps = FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(items))
+            gaps = packSeededGaps(items) ?? FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(items))
         case .corrupt: gaps = []; fail(.corruptGaps)
         }
 
         switch loadConcepts(from: defaults, decoder: decoder) {
-        case .absent: concepts = ConceptTaxonomy.seed()
+        case .absent: concepts = curriculumSeedConcepts()
         case .decoded(let items): concepts = items
-        case .corrupt: concepts = ConceptTaxonomy.seed(); fail(.corruptConcepts)
+        case .corrupt: concepts = curriculumSeedConcepts(); fail(.corruptConcepts)
         }
         syncConceptsWithTaxonomy()
         sessionIndex = defaults.integer(forKey: sessionKey)
@@ -2296,7 +2311,7 @@ final class AppStore {
     /// learner evidence is kept (`ConceptTaxonomy.refreshed`). Appending alone left a
     /// re-levelled concept at its old band on every device that had saved it.
     private func syncConceptsWithTaxonomy() {
-        concepts = ConceptTaxonomy.refreshed(concepts)
+        concepts = activePack?.refreshed(concepts) ?? ConceptTaxonomy.refreshed(concepts)
     }
 
     /// Clear a launch-time load error so writes resume. `discard: true` deletes the
@@ -2423,7 +2438,7 @@ final class AppStore {
         // otherwise put the pre-correction headword, example and blank back on
         // this device until the next cold launch (engine-10-6).
         prepareAccountLanguages(for: snapshot)   // task #36: the row's top-level record is its active language's
-        gaps = FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(snapshot.gaps))
+        gaps = packSeededGaps(snapshot.gaps) ?? FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(snapshot.gaps))
         concepts = snapshot.concepts
         errors = snapshot.errors
         if errors.count > Tuning.errorHistoryCap {
@@ -2502,7 +2517,7 @@ final class AppStore {
         cancelPendingBlobWrite()
         pendingCloudPush = false
         gaps = []
-        concepts = ConceptTaxonomy.seed()
+        concepts = curriculumSeedConcepts()
         errors = []
         abilityTheta = Tuning.defaultAbilityTheta
         // A fresh record has no band history: the bare mapping, never one latched
@@ -2753,7 +2768,7 @@ final class AppStore {
         let seeds = result.masteredConceptIds.filter { cid in
             !missedConcepts.contains(cid) && (scopedConceptIDs?.contains(cid) ?? true)
                 && (scopedInput.map { $0.baseConceptIds.contains(cid) || !($0.items[cid] ?? []).isEmpty }
-                    ?? (ConceptTaxonomy.baseConceptIds.contains(cid) || isTeachable(cid, now: now)))
+                    ?? (curriculumBaseConceptIds.contains(cid) || isTeachable(cid, now: now)))
         }
         let mastered = Set(seeds)
         for cid in seeds { seedMastered(cid, now: now) }
@@ -2790,7 +2805,7 @@ final class AppStore {
                                                   excludedHeadwords: excluded, existingIds: existing)
                 seeded += FoundationSeeder.staggered(slice, batch: Tuning.foundationSeedBatch, now: now, calendar: calendar)
             } else if isInFoundation {
-                seeded += foundationSlice(conceptIds: FoundationSeeder.firstRunConceptIds(seededMastered: seeds),
+                seeded += foundationSlice(conceptIds: curriculumFirstRunConceptIds(seededMastered: seeds),
                                           excludedHeadwords: excluded, existingIds: existing, now: now)
             }
             gaps = kept + seeded
@@ -3424,8 +3439,8 @@ extension AppStore {
     func foundationSlice(conceptIds: [String], excludedHeadwords: Set<String> = [],
                          existingIds: Set<String> = [], now: Date = Date()) -> [GapItem] {
         // Task #36: the bundled curriculum is one language's; it never seeds another's record.
-        guard activeLanguageHasAuthoredContent else { return [] }
-        let slice = FoundationSeeder.slice(from: foundationContent(now), conceptIds: conceptIds,
+        guard activeLanguageHasAuthoredContent || activePack != nil else { return [] }
+        let slice = FoundationSeeder.slice(from: curriculumContent(now), conceptIds: conceptIds,
                                            excludedHeadwords: excludedHeadwords, existingIds: existingIds)
         return FoundationSeeder.staggered(slice, batch: Tuning.foundationSeedBatch, now: now, calendar: calendar)
     }
@@ -3441,7 +3456,7 @@ extension AppStore {
             guard gap.sourceType == .foundation, !gap.isProbe else { return nil }
             return gap.conceptId
         })
-        return FoundationSeeder.bridgeConceptIds.allSatisfy { seeded.contains($0) }
+        return curriculumBridgeConceptIds.allSatisfy { seeded.contains($0) }
     }
 
     /// Seed the A2 bridge slice once reading is open (D3/D4): the Foundation gaps of
@@ -3453,7 +3468,7 @@ extension AppStore {
     func seedBridgeContentIfNeeded(now: Date = Date()) -> Int {
         guard readiness(for: .reading) == .unlocked, !hasBridgeContent else { return 0 }
         let existingHeadwords = Set(gaps.map { FoundationSeeder.headwordKey($0.frenchWord) })
-        let slice = foundationSlice(conceptIds: FoundationSeeder.bridgeConceptIds,
+        let slice = foundationSlice(conceptIds: curriculumBridgeConceptIds,
                                     excludedHeadwords: existingHeadwords,
                                     existingIds: Set(gaps.map { $0.id }), now: now)
         guard !slice.isEmpty else { return 0 }
@@ -3504,7 +3519,7 @@ extension AppStore {
         if let contentKeyCache {
             keys = contentKeyCache
         } else {
-            keys = FoundationSeeder.contentKeys(foundationContent(now))
+            keys = FoundationSeeder.contentKeys(curriculumContent(now))
             contentKeyCache = keys
         }
         return FoundationSeeder.holdsCurriculum(keys[conceptId] ?? [], conceptGaps: gaps(forConcept: conceptId))
@@ -3516,11 +3531,11 @@ extension AppStore {
     var foundationSeedConceptIds: [String] {
         let seeded = Set(gaps.compactMap { gap -> String? in
             guard gap.sourceType == .foundation, !gap.isProbe, let cid = gap.conceptId,
-                  ConceptTaxonomy.baseConceptIds.contains(cid) else { return nil }
+                  curriculumBaseConceptIds.contains(cid) else { return nil }
             return cid
         })
-        let ordered = FoundationSeeder.baseConceptIds.filter { seeded.contains($0) }
-        return ordered.isEmpty ? FoundationSeeder.baseConceptIds : ordered
+        let ordered = curriculumBaseOrder.filter { seeded.contains($0) }
+        return ordered.isEmpty ? curriculumBaseOrder : ordered
     }
 
     /// Denominator of the Foundation progress bar: seeded base concepts (D10).
@@ -3559,7 +3574,7 @@ extension AppStore {
     /// The content lexicon the tagger reads (built once, on first use).
     var tagLexicon: [String: String] {
         if let cachedTagLexicon { return cachedTagLexicon }
-        let built = tagLexiconProvider()
+        let built = activePack.map { HeuristicTagger.lexicon(from: $0.file) } ?? tagLexiconProvider()
         cachedTagLexicon = built
         return built
     }
@@ -4579,6 +4594,7 @@ extension AppStore {
     }
 
     private var bundledPlacementIdentity: PlacementPackIdentity? {
+        if let pack = activePack { return pack.placementIdentity }   // Codex integration: the language's own pack
         guard activeLanguageHasAuthoredContent else { return nil }
         // These assets are shipped together and cannot change during the running build.
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "local"
@@ -4603,6 +4619,7 @@ extension AppStore {
 
     private func currentPlacementInput() -> PlacementInput? {
         if placementInventory != nil { return authorizedPlacementInput() }
+        if let pack = activePack { return pack.placementInput }   // Codex integration: the language's own pack
         guard let identity = bundledPlacementIdentity else { return nil }
         let taxonomy = ConceptTaxonomy.seed()
         let probes = taxonomy.reduce(into: [String: [FoundationProbeContent]]()) { $0[$1.id] = probeContent($1.id) }
@@ -4740,7 +4757,7 @@ extension AppStore {
               let id = gap.contentItemId, let concept = gap.conceptId,
               let level = gap.cefrLevel, gap.category == .vocabulary || gap.category == .grammar else { return nil }
         if question.isProbe {
-            let probes = placementInventory == nil ? FoundationContentLoader.probes(for: concept)
+            let probes = placementInventory == nil ? (activePack?.probes(for: concept) ?? FoundationContentLoader.probes(for: concept))
                 : authorizedPlacementInput()?.probes[concept] ?? []
             guard question.kind == .multipleChoice,
                   let authored = probes.first(where: { $0.id == id && $0.isUsable }),
@@ -4758,7 +4775,7 @@ extension AppStore {
             guard let input = authorizedPlacementInput() else { return nil }
             items = input.items[concept] ?? []
         } else {
-            items = FoundationContentLoader.items(for: concept)
+            items = activePack?.items(for: concept) ?? FoundationContentLoader.items(for: concept)
         }
         guard let source = items.first(where: { $0.id == id }), source.fr == gap.frenchWord,
               source.en == gap.englishTranslation, source.ex == gap.exampleSentence else { return nil }
@@ -5294,7 +5311,7 @@ extension AppStore {
     func speakEvidenceConcepts(for language: String) -> [Concept]? {
         if language == activeLanguageCode { return concepts }
         guard let record = parkedLanguageRecords[language] else { return nil }
-        return ConceptTaxonomy.refreshed(record.concepts ?? [])
+        return refreshedConcepts(record.concepts ?? [], language: language)
     }
 
     func speakEvidenceReceipt(for origin: SpeakEvidenceOrigin) -> SpeakEvidenceReceipt? {
@@ -5658,6 +5675,7 @@ extension AppStore {
         syncLanguagePairTarget()
         switchFeedTasteToCurrentLanguage()   // FE-21: the taste follows the active language
         foundationLemmaBandsCache = nil      // FE-6: the bands are the language's
+        invalidateCurriculumCaches()         // Codex integration: so are the curriculum and its content
     }
 
     /// The active language's record as it stands (what a switch parks).
@@ -5694,10 +5712,10 @@ extension AppStore {
     /// Make `record` the live state. The caller has already made its language active.
     fileprivate func installLanguageRecord(_ record: LanguageRecord, now: Date) {
         // The same content refresh as `load()` (only for the authored-content language).
-        gaps = activeLanguageHasAuthoredContent
+        gaps = packSeededGaps(record.gaps, now: now) ?? (activeLanguageHasAuthoredContent
             ? FoundationContentLoader.relevelledSeeded(refreshedSeededGaps(record.gaps, now: now))
-            : record.gaps
-        concepts = record.concepts ?? ConceptTaxonomy.seed()
+            : record.gaps)
+        concepts = record.concepts ?? curriculumSeedConcepts()
         syncConceptsWithTaxonomy()
         errors = record.errors
         abilityTheta = record.abilityTheta
@@ -5869,4 +5887,78 @@ extension AppStore {
 
     /// The store's defaults domain (nil for an in-memory store), for the first-open state.
     var firstOpenDefaults: UserDefaults? { persistence }
+}
+
+// MARK: - Codex integration: per-language curriculum
+//
+// French keeps every path it had: `ConceptTaxonomy`, the bundled `FoundationContent.json` and the
+// injected `foundationContent` / `probeContent` closures. A language with its own pack
+// (`LanguageCurriculum`) reads its concept map, items, probes and placement bank from that pack
+// instead. A language with neither behaves exactly as before this block existed.
+extension AppStore {
+    /// The pack of `code`, nil for French and for a language that has none.
+    func curriculumPack(for code: String) -> LanguageCurriculum? {
+        guard code != LanguageOffer.authoredContentLanguageCode else { return nil }
+        if let known = curriculumPacks[code] { return known }
+        let pack = curriculumProvider(code).flatMap { $0.languageCode == code ? $0 : nil }
+        curriculumPacks[code] = pack
+        return pack
+    }
+
+    /// The active language's own pack.
+    var activePack: LanguageCurriculum? { curriculumPack(for: activeLanguageCode) }
+
+    /// True when the active language has a curriculum to teach from: French's bundled one, or a pack.
+    var activeLanguageHasCurriculum: Bool { activeLanguageHasAuthoredContent || activePack != nil }
+
+    fileprivate func invalidateCurriculumCaches() {
+        curriculumPacks = [:]
+        teachableConceptIdCache = nil
+        contentKeyCache = nil
+        cachedTagLexicon = nil
+    }
+
+    /// The curriculum's seedable gaps for the active language.
+    fileprivate func curriculumContent(_ now: Date) -> [GapItem] {
+        activePack?.gaps(now: now) ?? foundationContent(now)
+    }
+
+    fileprivate func curriculumProbes(_ conceptId: String) -> [FoundationProbeContent] {
+        activePack?.probes(for: conceptId) ?? probeContent(conceptId)
+    }
+
+    /// The skill card of a concept in the active language.
+    func curriculumTeaching(for conceptId: String) -> FoundationTeachingContent? {
+        if let pack = activePack { return pack.teaching(for: conceptId) }
+        return FoundationContentLoader.teaching(for: conceptId)
+    }
+
+    /// A fresh record's concepts in the active language.
+    fileprivate func curriculumSeedConcepts() -> [Concept] {
+        activePack?.concepts ?? ConceptTaxonomy.seed()
+    }
+
+    /// `stored` brought in line with the map of `language`.
+    fileprivate func refreshedConcepts(_ stored: [Concept], language: String) -> [Concept] {
+        curriculumPack(for: language)?.refreshed(stored) ?? ConceptTaxonomy.refreshed(stored)
+    }
+
+    var curriculumBaseConceptIds: Set<String> { activePack?.baseConceptIds ?? ConceptTaxonomy.baseConceptIds }
+
+    fileprivate var curriculumBaseOrder: [String] { activePack?.baseOrder ?? FoundationSeeder.baseConceptIds }
+
+    fileprivate var curriculumBridgeConceptIds: [String] { activePack?.bridgeOrder ?? FoundationSeeder.bridgeConceptIds }
+
+    fileprivate func curriculumFirstRunConceptIds(seededMastered: [String]) -> [String] {
+        activePack?.firstRunConceptIds(seededMastered: seededMastered)
+            ?? FoundationSeeder.firstRunConceptIds(seededMastered: seededMastered)
+    }
+
+    /// A pack language's cards with the pack's current content and levels applied (the same
+    /// refresh French gets from its bundled file); nil when the active language has no pack.
+    fileprivate func packSeededGaps(_ items: [GapItem], now: Date = Date()) -> [GapItem]? {
+        guard let pack = activePack else { return nil }
+        let refreshed = FoundationContentLoader.refreshSeeded(items, content: pack.gaps(now: now), now: now)
+        return FoundationContentLoader.relevelledSeeded(refreshed, levelOf: { pack.level(of: $0) })
+    }
 }

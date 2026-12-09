@@ -26,7 +26,11 @@ struct GatedLanguagesTests {
         let codes = TargetLanguageConfig.gated.map(\.code)
         #expect(Set(codes).count == codes.count)
         for config in TargetLanguageConfig.gated {
-            #expect(config.capabilities.isEmpty)
+            // Codex integration: a language with an authored pack declares its concept map and
+            // carries the pack's profile; nothing else, and it is still not learnable.
+            #expect(config.capabilities.isSubset(of: [.conceptMap]))
+            #expect(config.has(.conceptMap) == (config.profile != nil))
+            #expect(!TargetAdmission.check(code: config.code, config: config).available)
             #expect(config.asrLocale == nil)
             #expect(config.ttsLocale == nil)
         }

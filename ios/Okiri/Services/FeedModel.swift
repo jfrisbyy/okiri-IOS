@@ -1653,6 +1653,7 @@ final class FeedModel {
     /// prompt has none, so leaving it is not a skip). A Talk or Text scene left with
     /// no reply is a skip.
     private func isAnswerable(_ item: FeedItem) -> Bool {
+        guard item.scriptTeaching == nil else { return false }
         switch item.kind {
         case .quickCheck, .microLesson, .talkScene, .textScene: return true
         case .speakPrompt: return item.sayIt != nil

@@ -38,9 +38,10 @@ diff --git a/ios/Okiri/OkiriApp.swift b/ios/Okiri/OkiriApp.swift
                  SpeakArchiveReplayLaunchView(options: replay).environment(auth)
              } else if let entry = SpeakJournalReplayLaunchView.entry {
 diff --git a/ios/Okiri/Services/FeedModel.swift b/ios/Okiri/Services/FeedModel.swift
+index 3e82688e5aac9d1670d3a44df707a3caacb3d871..2d8738e4da6282c7244bfbc1bfdb28fb94733c4e 100644
 --- a/ios/Okiri/Services/FeedModel.swift
 +++ b/ios/Okiri/Services/FeedModel.swift
-@@ -153,6 +153,7 @@
+@@ -153,6 +153,7 @@ final class FeedModel {
      @ObservationIgnored private let sources: FeedSources
      /// FE-19: the effective remote config (kill switches, store mode); tests pass their own.
      @ObservationIgnored var remoteConfig: () -> RemoteConfig = { RemoteConfigState.current }
@@ -48,7 +49,7 @@ diff --git a/ios/Okiri/Services/FeedModel.swift b/ios/Okiri/Services/FeedModel.s
      @ObservationIgnored private var ranker: FeedRanker
      @ObservationIgnored private var insertRandom: LessonRandom
      /// Fetched candidates not yet composed into `items`.
-@@ -683,6 +684,7 @@
+@@ -683,6 +684,7 @@ final class FeedModel {
                                           microLessons: lessons, progress: inputs.progress.filter(eligible),
                                           scenes: inputs.scenes.filter(eligible), plan: plan,
                                           follows: FollowShare(list: follows, tree: tasteTree, feed: items),
@@ -56,7 +57,7 @@ diff --git a/ios/Okiri/Services/FeedModel.swift b/ios/Okiri/Services/FeedModel.s
                                           afterContent: afterContent)
          let composed = ReverseMix.topUp(composition.items, pool: pool.filter(eligible), shown: items, share: reverseShare)   // and the bridge
          items += composed
-@@ -877,6 +879,8 @@
+@@ -877,6 +879,8 @@ final class FeedModel {
          cadence.contentCards = items.filter { $0.kind.isContent }.count
          cadence.insertCards = items.filter(FeedFlow.isInsert).count
          cadence.learningCards = items.filter(FeedFlow.isLearning).count
@@ -65,7 +66,7 @@ diff --git a/ios/Okiri/Services/FeedModel.swift b/ios/Okiri/Services/FeedModel.s
          let zones = self.zones
          cadence.stretchCards = items.filter { $0.kind.isContent && zones.zone(for: $0) == .stretch }.count
          resyncCadenceTail()
-@@ -920,7 +924,9 @@
+@@ -920,7 +924,9 @@ final class FeedModel {
          // The check counts toward the learning share: it takes the place of the next
          // learning card in the unlocked tail (a micro lesson goes back to the pool).
          let unlocked = position + 1 + max(0, Tuning.feedFlowLockedAhead)
@@ -76,7 +77,15 @@ diff --git a/ios/Okiri/Services/FeedModel.swift b/ios/Okiri/Services/FeedModel.s
              let replaced = items.remove(at: next)
              if replaced.kind == .microLesson && !FeedFlow.isComprehensionCheck(replaced)
                  && !microPool.contains(where: { $0.id == replaced.id }) {
-@@ -1908,7 +1914,8 @@
+@@ -1851,6 +1857,7 @@ final class FeedModel {
+     /// prompt has none, so leaving it is not a skip). A Talk or Text scene left with
+     /// no reply is a skip.
+     private func isAnswerable(_ item: FeedItem) -> Bool {
++        guard item.scriptTeaching == nil else { return false }
+         switch item.kind {
+         case .quickCheck, .microLesson, .talkScene, .textScene: return true
+         case .speakPrompt: return item.sayIt != nil
+@@ -1908,7 +1915,8 @@ extension FeedModel {
          for card in tail {
              if card.kind.isContent {
                  if pooled.insert(card.id).inserted { pool.append(card) }
@@ -86,7 +95,7 @@ diff --git a/ios/Okiri/Services/FeedModel.swift b/ios/Okiri/Services/FeedModel.s
                        pooledLessons.insert(card.id).inserted {
                  microPool.append(card)
              }
-@@ -1985,6 +1992,12 @@
+@@ -1985,6 +1993,12 @@ extension FeedModel {
          cadence.todayPlaced = cadence.todayPlaced || items.contains { $0.kind == .today }
      }
 

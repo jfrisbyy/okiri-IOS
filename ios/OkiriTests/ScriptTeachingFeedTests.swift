@@ -55,6 +55,11 @@ struct ScriptTeachingFeedTests {
         #expect(model.items.dropFirst(position + 1).contains { $0.kind.isVideo })
         #expect(model.items.filter { $0.id == feedCard.id }.count == 1)
 
+        let flowBeforePractice = model.flowState
+        model.cardDidAppear(feedCard, now: EngineFixtures.now)
+        model.cardDidDisappear(feedCard, now: EngineFixtures.now.addingTimeInterval(3))
+        #expect(model.flowState == flowBeforePractice, "the legacy lesson recorder does not mark script practice skipped")
+
         store.feedTaste.hiddenKinds.insert(.microLesson)
         await model.refresh(now: EngineFixtures.now)
         #expect(!model.items.contains { $0.scriptTeaching != nil })

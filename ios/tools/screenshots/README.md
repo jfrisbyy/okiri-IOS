@@ -93,3 +93,15 @@ display size and language; the first three show in search results.
 - iPad: only if Okiri ships an iPad layout; the input exists, the screens are untested there.
 - The DEBUG build shows "Engine diagnostics (debug)" and "Reset progress (debug)" at the foot of
   Profile. They are below the first screen of `08-profile`; never crop a capture that shows them.
+
+## First run (9 Dec 2026, run 48361722690, attempt 2)
+
+All 8 screens captured at 1320 × 2868 in both appearances, with no notes. Review before using any of them:
+- **01-feed** opens on the Today card ("Today", "Continue lesson"), not a video. Fine as a screenshot; swipe up in
+  the test if a feed card is wanted.
+- **03-word-tap** shows "Couldn't reach the translation service": the run is a guest and the LLM path is down.
+  Re-run once the review build's glosses work, or after Phase B gives guests a sign-in prompt instead.
+- **05-lesson** showed the Learn screen (Mix it up did not open); the test now taps Home's "Continue lesson".
+- **07-search** shows third-party YouTube thumbnails with real people. Prefer a capture without identifiable
+  third-party faces or channel art in store screenshots.
+- The light run looks the same as dark: the app's theme does not follow the simulator appearance here.

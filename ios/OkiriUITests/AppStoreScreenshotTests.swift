@@ -85,11 +85,17 @@ final class AppStoreScreenshotTests: XCTestCase {
     @MainActor
     func test05Lesson() throws {
         let app = launch()
-        if openLearn(app) {
+        // Home's "Continue lesson" opens the next full lesson; Learn → Mix it up is the fallback.
+        let lesson = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Continue lesson")).firstMatch
+        if lesson.waitForExistence(timeout: Wait.element) {
+            lesson.tap()
+            pause(Wait.settle * 3)
+        } else if openLearn(app) {
+            note("Continue lesson not found; using Mix it up")
             let mix = app.buttons["Mix it up"]
             if mix.waitForExistence(timeout: Wait.element) {
                 mix.tap()
-                pause(Wait.settle * 2)
+                pause(Wait.settle * 3)
             } else {
                 note("Mix it up not found")
             }

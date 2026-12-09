@@ -122,6 +122,37 @@ struct MultiLanguageTests {
 
     // MARK: Switching and isolation
 
+    @Test func feedActivationChangesForEachLearnerAndTargetVisit() throws {
+        let scratch = ScratchDefaults()
+        let first = TargetLanguageConfig.default
+        let second = other(than: first)
+        let s = try store(scratch, first: first)
+        let initial = s.feedActivationID
+        try #require(s.switchTargetLanguage(to: first.code, now: now))
+        #expect(s.feedActivationID == initial)
+
+        try #require(s.switchTargetLanguage(to: second.code, now: now))
+        let secondVisit = s.feedActivationID
+        try #require(s.switchTargetLanguage(to: first.code, now: now))
+        #expect(Set([initial, secondVisit, s.feedActivationID]).count == 3)
+
+        let guestVisit = s.feedActivationID
+        s.beginSession(userId: "test-learner")
+        let signedInVisit = s.feedActivationID
+        #expect(signedInVisit != guestVisit)
+        s.beginSession(userId: "test-learner")
+        #expect(s.feedActivationID == signedInVisit)
+
+        s.beginSession(userId: "other-test-learner")
+        let otherLearnerVisit = s.feedActivationID
+        #expect(otherLearnerVisit != signedInVisit)
+        s.clearForSignOut()
+        let signedOutVisit = s.feedActivationID
+        #expect(signedOutVisit != otherLearnerVisit)
+        s.resetProgress()
+        #expect(s.feedActivationID != signedOutVisit)
+    }
+
     @Test(arguments: TargetLanguageConfig.testRuns)
     func aSwitchChangesEverythingAndLeaksNothing(_ first: TargetLanguageConfig) throws {
         let scratch = ScratchDefaults()

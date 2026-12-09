@@ -151,7 +151,14 @@ final class AppStore {
     /// A wipe only happens when a DIFFERENT learner signs in — an involuntary
     /// sign-out (expired/revoked refresh token) must never destroy unsynced
     /// progress (store-1-2).
-    private(set) var lastSignedInUserId: String? = nil
+    private(set) var lastSignedInUserId: String? = nil {
+        didSet {
+            if lastSignedInUserId != oldValue { feedActivationID = UUID() }
+        }
+    }
+
+    /// Identifies this feed's learner record and target activation for async work.
+    private(set) var feedActivationID = UUID()
 
     /// Timestamp of the last real, user-driven mutation. Drives newest-wins cloud
     /// reconciliation. Nil until the learner has actually changed something.
@@ -316,7 +323,11 @@ final class AppStore {
     /// The learner's target languages and the active one. The live properties above hold
     /// the ACTIVE language's record (under the keys every earlier build used); the other
     /// languages' records wait in `parkedLanguageRecords` (multi-language block below).
-    var learnerLanguages = LearnerLanguages(active: TargetLanguageConfig.legacySaveLanguageCode)
+    var learnerLanguages = LearnerLanguages(active: TargetLanguageConfig.legacySaveLanguageCode) {
+        didSet {
+            if learnerLanguages.active != oldValue.active { feedActivationID = UUID() }
+        }
+    }
     /// Every non-active language's record, keyed by code.
     @ObservationIgnored fileprivate var parkedLanguageRecords = LanguageKeyed<LanguageRecord>()
     /// The parked records or the language list changed since the last write.
@@ -2400,6 +2411,7 @@ final class AppStore {
     /// deliberate wipe (`resetProgress`) or another learner taking over the device
     /// removes them.
     private func resetAllState(discardCorruptBlobs: Bool) {
+        feedActivationID = UUID()
         saveTask?.cancel()
         saveTask = nil
         // A background encode of the OLD record must never land after the wipe.

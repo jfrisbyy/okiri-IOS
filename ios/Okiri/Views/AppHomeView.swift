@@ -63,7 +63,7 @@ struct AppHomeView: View {
 
     var body: some View {
         FeedView(home: homeActions)
-            .id(store.activeLanguageCode)   // task #36: a language switch builds the feed afresh
+            .id(store.feedActivationID)
             .overlay(alignment: .top) { bannerView }
             .sheet(isPresented: $showAddLanguage, onDismiss: addLanguageClosed) {
                 AddLanguageView(onChoose: { code in

@@ -12,6 +12,7 @@
 
   One item is left to the owner: a separate `hq.okiri.app` origin.
 - 9 Dec: **handover ready** (below).
+- 9 Dec ~18:00: **HQ v1.1 started**. The contracts are in `docs/okiri-hq-v11.md`: rollouts, providers, approvals, alerts and languages. Migration **0081** is claimed: every `claude/p24-*` branch was checked, and 0080 (this branch) is the highest in use. Four subagents are building it: the migration and pg-check, the backend TypeScript, the iOS remote-config read, and the page.
 
 ## Handover: Okiri HQ v1
 

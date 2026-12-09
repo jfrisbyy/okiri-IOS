@@ -2432,6 +2432,9 @@ final class AppStore {
     /// deliberate wipe (`resetProgress`) or another learner taking over the device
     /// removes them.
     private func resetAllState(discardCorruptBlobs: Bool) {
+        if let libraryMediaReturns, let context = libraryMediaReturnContext {
+            try? libraryMediaReturns.removePersonalRequests(learnerID: context.learnerID)
+        }
         saveTask?.cancel()
         saveTask = nil
         // A background encode of the OLD record must never land after the wipe.

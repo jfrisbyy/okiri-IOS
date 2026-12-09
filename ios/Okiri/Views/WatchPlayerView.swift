@@ -33,10 +33,10 @@ private enum PlayerLayout {
 
 struct WatchPlayerView: View {
     let video: YTVideo
-    private let contextualSource: ContextualCaptureSource?
-    private let contextualItemID: String?
-    private let reviewedTranscript: [TranscriptSegment]?
-    private let contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)?
+    private var contextualSource: ContextualCaptureSource? = nil
+    private var contextualItemID: String? = nil
+    private var reviewedTranscript: [TranscriptSegment]? = nil
+    private var contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil
     /// "Next video" on the unavailable state (docs/unavailable-videos.md): the caller moves
     /// on (the feed closes Watch and goes to the next card). Nil: the button closes Watch.
     var onNextVideo: (() -> Void)? = nil

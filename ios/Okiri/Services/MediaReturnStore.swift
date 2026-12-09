@@ -201,6 +201,20 @@ final class MediaReturnStore {
         try transition(requestID: requestID, in: current, to: .cancelled) { _ in true }
     }
 
+    /// Explicit Personal device resets remove all return states for that learner
+    /// across languages, leaving other learners and classroom destinations intact.
+    func removePersonalRequests(learnerID: String) throws {
+        let records = try load()
+        let retained = records.filter { $0.request.context.learnerID != learnerID || $0.request.context.scope != .personal }
+        guard retained.count < records.count else { return }
+        if retained.isEmpty {
+            defaults.removeObject(forKey: Self.storageKey)
+            changeCount &+= 1
+        } else {
+            try persist(retained)
+        }
+    }
+
     private func transition(requestID: UUID, in current: MediaReturnContext, to status: MediaReturnStatus,
                             when eligible: (MediaReturnRequest) -> Bool) throws -> Bool {
         var records = try load()

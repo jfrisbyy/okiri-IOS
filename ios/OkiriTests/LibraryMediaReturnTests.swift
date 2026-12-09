@@ -96,6 +96,34 @@ struct LibraryMediaReturnTests {
         #expect(try store.requestLibraryMediaReturn(classSource) == nil)
     }
 
+    @Test func confirmedAccountSwitchRemovesOnlyDepartingPersonalRequests() throws {
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults)
+        store.beginSession(userId: "synthetic-learner-a")
+        let first = try #require(store.libraryMediaReturnContext)
+        let returns = try #require(store.libraryMediaReturns)
+        let second = MediaReturnContext(learnerID: "account:synthetic-learner-b", targetLanguageCode: "fr", scope: .personal)
+        let otherTarget = MediaReturnContext(learnerID: first.learnerID, targetLanguageCode: "xx", scope: .personal)
+        let classroom = MediaReturnContext(learnerID: first.learnerID, targetLanguageCode: "fr", scope: .classroom(id: "synthetic-class"))
+        func request(_ context: MediaReturnContext) throws -> MediaReturnRequest {
+            try #require(try returns.save(actionID: UUID(), target: target, from: context,
+                                          to: context.scope, now: requestedAt, authorize: { _ in true }))
+        }
+        let pending = try request(first)
+        let cancelled = try request(otherTarget)
+        #expect(try returns.undo(requestID: cancelled.id, in: otherTarget))
+        let otherLearnerRequest = try request(second)
+        let classRequest = try request(classroom)
+
+        #expect(!store.beginSession(userId: "synthetic-learner-a"))
+        #expect(try returns.status(requestID: pending.id, in: first) == .pending)
+        #expect(store.beginSession(userId: "synthetic-learner-b"))
+        #expect(try returns.status(requestID: pending.id, in: first) == nil)
+        #expect(try returns.status(requestID: cancelled.id, in: otherTarget) == nil)
+        #expect(try returns.status(requestID: otherLearnerRequest.id, in: second) == .pending)
+        #expect(try returns.status(requestID: classRequest.id, in: classroom) == .pending)
+    }
+
     private func makeBookmark() -> SavedFeedItem {
         let item = FeedItem(id: target.itemID, kind: .clip, topic: .entertainment, level: nil, title: "Synthetic clip",
             source: FeedSource(creator: "Synthetic creator", platform: .youtube, url: nil),

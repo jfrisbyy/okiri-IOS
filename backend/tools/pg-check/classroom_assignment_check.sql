@@ -44,6 +44,9 @@ declare
   focus_id constant uuid := '10000000-0000-4000-8000-000000000015';
   focus_payload jsonb;
   focused_snapshot jsonb;
+  activity_id constant uuid := '10000000-0000-4000-8000-000000000016';
+  evidence_id constant uuid := '10000000-0000-4000-8000-000000000017';
+  credited jsonb;
   snapshot jsonb;
   resolved_staff_grant uuid;
   preview jsonb;
@@ -68,6 +71,8 @@ begin
     or has_function_privilege('authenticated', 'public.create_classroom_assignment(uuid,uuid,boolean,jsonb,jsonb)', 'EXECUTE')
     or has_function_privilege('authenticated', 'public.classroom_steering_snapshot(uuid,uuid,uuid)', 'EXECUTE')
     or has_function_privilege('authenticated', 'public.create_classroom_focus(uuid,uuid,boolean,jsonb,jsonb)', 'EXECUTE')
+    or has_function_privilege('authenticated', 'public.remove_classroom_assignment(uuid,uuid,boolean,uuid,uuid)', 'EXECUTE')
+    or has_column_privilege('service_role', 'public.classroom_assignments', 'removed_at', 'UPDATE')
     or has_table_privilege('service_role', 'public.classroom_focus_plans', 'INSERT')
     or has_table_privilege('service_role', 'public.classroom_assignments', 'INSERT') then
     raise exception 'Assignment privilege boundary can be bypassed';
@@ -164,6 +169,34 @@ begin
     or public.classroom_steering_snapshot(learner, class_a, learner_grant) #>> '{scope,steeringRevision}'
       is not distinct from snapshot #>> '{scope,steeringRevision}' then
     raise exception 'Group removal did not invalidate steering';
+  end if;
+
+  insert into public.classroom_assignment_group_members values (class_a, group_a, learner_grant);
+  credited := public.persist_classroom_activity(
+    class_a, learner, learner_grant, '13_17', activity_id, evidence_id, assignment_id, 'fr', 'synthetic-practice',
+    'interpretive', true, true, 0, false, 20, now(), (select policy_revision from public.classrooms where id = class_a)
+  );
+  if credited ->> 'status' is distinct from 'credited' then
+    raise exception 'Fixture did not create an earned completion before removal';
+  end if;
+
+  if public.remove_classroom_assignment(teacher, resolved_staff_grant, false, class_a, assignment_id)
+    or public.remove_classroom_assignment(teacher, resolved_staff_grant, true, class_b, assignment_id)
+    or not public.remove_classroom_assignment(teacher, resolved_staff_grant, true, class_a, assignment_id) then
+    raise exception 'Assignment removal did not honor current teacher and exact class';
+  end if;
+  if public.classroom_steering_snapshot(learner, class_a, learner_grant) -> 'assignments' is distinct from '[]'::jsonb
+    or not exists (
+      select from public.classroom_activity_ledger
+      where class_id = class_a and student_id = learner and operation_id = activity_id and completed and accuracy = 0
+    ) then
+    raise exception 'Assignment removal failed to suppress steering or preserve earned credit';
+  end if;
+  if public.persist_classroom_activity(
+    class_a, learner, learner_grant, '13_17', gen_random_uuid(), gen_random_uuid(), assignment_id, 'fr', 'synthetic-practice',
+    'interpretive', true, true, 1, false, 20, now(), (select policy_revision from public.classrooms where id = class_a)
+  ) ->> 'status' is distinct from 'denied' then
+    raise exception 'Removed assignment accepted a new credit';
   end if;
 
   update school.class_memberships set revoked_at = now() where id = learner_grant;

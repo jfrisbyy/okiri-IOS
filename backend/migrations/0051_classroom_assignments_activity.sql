@@ -61,7 +61,7 @@ create index if not exists classroom_activity_assignment_attempt_idx
 alter table public.classroom_assignments enable row level security;
 alter table public.classroom_activity_ledger enable row level security;
 revoke all on public.classroom_assignments, public.classroom_activity_ledger from public, anon, authenticated, service_role;
-grant select, insert, update (removed_at) on public.classroom_assignments to service_role;
+grant select, insert on public.classroom_assignments to service_role;
 grant select on public.classroom_activity_ledger to service_role;
 
 -- First accepted attempt (including an ungraded attempt) is stable across
@@ -697,11 +697,12 @@ begin
 end;
 $$;
 
-create or replace function public.remove_classroom_focus(
-  p_actor_id uuid, p_staff_grant_id uuid, p_mfa boolean, p_class_id uuid, p_focus_id uuid
+-- A soft removal must serialize with archive and staff revocation, and only
+-- touches its origin record. Existing attendance and credit rows are retained.
+create or replace function public.lock_current_classroom_staff(
+  p_actor_id uuid, p_staff_grant_id uuid, p_mfa boolean, p_class_id uuid
 ) returns boolean
 language plpgsql
-security definer
 set search_path = ''
 as $$
 begin
@@ -710,19 +711,59 @@ begin
   perform 1 from public.classrooms where id = p_class_id and lifecycle_state = 'active' for share;
   if not found then return false; end if;
 
-  perform public.lock_classroom_target_roster(p_class_id, 'class', null, p_staff_grant_id, '{"recipients":[]}'::jsonb);
+  perform 1 from school.class_memberships m
+    where m.id = p_staff_grant_id and m.class_id = p_class_id and m.actor_id = p_actor_id
+    for share;
+  if not found then return false; end if;
+
+  return exists (
+    select 1 from school.roster_grants(p_actor_id, p_mfa, statement_timestamp()) g
+    where g.class_id = p_class_id and g.grant_id = p_staff_grant_id
+      and g.role in ('teacher', 'co_teacher') and g.access = 'current'
+  );
+end;
+$$;
+
+revoke all on function public.lock_current_classroom_staff(uuid, uuid, boolean, uuid)
+  from public, anon, authenticated, service_role;
+
+create or replace function public.remove_classroom_focus(
+  p_actor_id uuid, p_staff_grant_id uuid, p_mfa boolean, p_class_id uuid, p_focus_id uuid
+) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.lock_current_classroom_staff(p_actor_id, p_staff_grant_id, p_mfa, p_class_id) then return false; end if;
 
   update public.classroom_focus_plans f
   set removed_at = coalesce(f.removed_at, statement_timestamp())
-  where f.class_id = p_class_id and f.id = p_focus_id
-    and exists (
-      select 1 from school.roster_grants(p_actor_id, p_mfa, statement_timestamp()) g
-      where g.class_id = p_class_id and g.grant_id = p_staff_grant_id
-        and g.role in ('teacher', 'co_teacher') and g.access = 'current'
-    );
+  where f.class_id = p_class_id and f.id = p_focus_id;
   return found;
 end;
 $$;
+
+create or replace function public.remove_classroom_assignment(
+  p_actor_id uuid, p_staff_grant_id uuid, p_mfa boolean, p_class_id uuid, p_assignment_id uuid
+) returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.lock_current_classroom_staff(p_actor_id, p_staff_grant_id, p_mfa, p_class_id) then return false; end if;
+
+  update public.classroom_assignments a
+  set removed_at = coalesce(a.removed_at, statement_timestamp())
+  where a.class_id = p_class_id and a.id = p_assignment_id;
+  return found;
+end;
+$$;
+
+revoke update (removed_at) on public.classroom_assignments from service_role;
+revoke all on function public.remove_classroom_assignment(uuid, uuid, boolean, uuid, uuid) from public, anon, authenticated;
+grant execute on function public.remove_classroom_assignment(uuid, uuid, boolean, uuid, uuid) to service_role;
 
 revoke all on function public.create_classroom_focus(uuid, uuid, boolean, jsonb, jsonb) from public, anon, authenticated;
 revoke all on function public.remove_classroom_focus(uuid, uuid, boolean, uuid, uuid) from public, anon, authenticated;

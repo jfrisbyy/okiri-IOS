@@ -1,4 +1,4 @@
-import type { ClassroomAssignmentWriter, ClassroomFocusEdit, ClassroomFocusWriter } from "./classroom_assignment_store.ts";
+import type { ClassroomAssignmentRemover, ClassroomAssignmentWriter, ClassroomFocusEdit, ClassroomFocusWriter } from "./classroom_assignment_store.ts";
 import { type ClassroomActivityDependencies, recordClassroomActivity } from "./classroom_activity.ts";
 import {
   type ClassroomAssignment,
@@ -32,6 +32,7 @@ export interface ClassroomSession {
   management: ClassroomManagementStore;
   assignments: ClassroomAssignmentWritePorts | ClassroomAssignmentWriter;
   focus?: ClassroomFocusWriter;
+  removeAssignment?: ClassroomAssignmentRemover;
   steering: ClassroomSteeringPorts;
   activity: ClassroomActivityDependencies;
   progress: ClassProgressDependencies;
@@ -217,6 +218,12 @@ export function createClassroomService(
           : await saveClassAssignment(actorId, assignment, session.assignments);
         if (status !== "created") throw new ClassroomRequestError(status === "denied" ? "forbidden" : "invalid_input");
         return { status };
+      },
+      removeAssignment: async (input) => {
+        if (!session.removeAssignment) throw new ClassroomRequestError("unavailable");
+        const removed = await session.removeAssignment(idField(input, "classId"), idField(input, "assignmentId"));
+        if (!removed) throw new ClassroomRequestError("forbidden");
+        return { status: "removed" };
       },
       saveFocus: async (input) => {
         if (!session.focus) throw new ClassroomRequestError("unavailable");

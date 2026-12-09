@@ -105,6 +105,26 @@ export function bindRosterClassroomAssignments(
   };
 }
 
+export type ClassroomAssignmentRemover = (classId: string, assignmentId: string) => Promise<boolean>;
+
+export function bindRosterClassroomAssignmentRemoval(
+  callerDb: Pick<Db, "rpc">,
+  serviceDb: Pick<Db, "rpc">,
+  actorId: string,
+): ClassroomAssignmentRemover {
+  return async (classId, assignmentId) => {
+    const rosterGrantId = await staffGrant(callerDb, classId);
+    if (!rosterGrantId) return false;
+    const { data, error } = await serviceDb.rpc("remove_classroom_assignment", {
+      ...staffParams({ actorId, rosterGrantId, mfa: true }),
+      p_class_id: classId,
+      p_assignment_id: assignmentId,
+    });
+    if (error) throw new Error(`Classroom assignment removal failed: ${error.code}`);
+    return data === true;
+  };
+}
+
 /**
  * Service-role adapter. The caller supplies authenticated staff identity and
  * authoritative content eligibility. The RPC compares the exact preview

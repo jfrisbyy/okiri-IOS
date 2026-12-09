@@ -2,7 +2,7 @@
 // PostgreSQL grant resolver and credit RPC. Started by the disposable PG check.
 import assert from "node:assert/strict";
 import { type ClassroomActivityInput, persistClassroomActivity } from "../../supabase/functions/_shared/classroom_activity.ts";
-import { bindRosterClassroomFocus } from "../../supabase/functions/_shared/classroom_assignment_store.ts";
+import { bindRosterClassroomAssignmentRemoval, bindRosterClassroomFocus } from "../../supabase/functions/_shared/classroom_assignment_store.ts";
 import { bindRosterClassroomSteering } from "../../supabase/functions/_shared/classroom_steering_store.ts";
 import type { Db } from "../../supabase/functions/_shared/runtime.ts";
 import { type ClassroomSession, createClassroomService } from "../../supabase/functions/_shared/classroom_service.ts";
@@ -164,14 +164,33 @@ function steeringPorts() {
     isCurrent: async () => {
       if (removeDuringConfirmation) {
         removeDuringConfirmation = false;
-        await sql(
-          "update public.classroom_assignments set removed_at = now() where id = :'assignment'::uuid",
-          { assignment: steeringA },
-        );
+        const removal = await request("removeAssignment", { classId: classA, assignmentId: steeringA }, teacherToken);
+        assert.deepEqual(removal.body, { result: { status: "removed" } });
       }
       return true;
     },
   });
+}
+
+function assignmentRemovalPort(actorId: string, mfa: boolean) {
+  const db = {
+    async rpc(name: string, params: Record<string, string | boolean>) {
+      assert.equal(name, "remove_classroom_assignment");
+      return {
+        data: JSON.parse(await sql(
+          `
+          set role service_role;
+          select to_jsonb(public.remove_classroom_assignment(
+            :'p_actor_id'::uuid, :'p_staff_grant_id'::uuid, :'p_mfa'::boolean, :'p_class_id'::uuid, :'p_assignment_id'::uuid
+          ));
+        `,
+          params,
+        )),
+        error: null,
+      };
+    },
+  } as unknown as Pick<Db, "rpc">;
+  return bindRosterClassroomAssignmentRemoval(callerDb(actorId, mfa), db, actorId);
 }
 
 function focusPorts(mfa: boolean) {
@@ -229,6 +248,7 @@ function start() {
       management: { transaction: unused },
       assignments: { assignmentRecipients: unused, inputs: unused, insertAssignment: unused },
       focus: isTeacher ? focusPorts(bearer === `Bearer ${teacherToken}`) : undefined,
+      removeAssignment: assignmentRemovalPort(isTeacher ? teacherId : studentId, bearer === `Bearer ${teacherToken}`),
       steering: steeringPorts(),
       activity: {
         resolveEvidence: async (actor, operation) => {
@@ -328,11 +348,18 @@ try {
   const removeFocus = { id: focusId, classId: classA, mode: "remove" };
   assert.deepEqual((await request("saveFocus", removeFocus, teacherToken)).body, { result: { status: "removed" } });
   assert.deepEqual((await steer(classA, token)).body.result.focus, []);
+  assert.equal((await request("removeAssignment", { classId: classA, assignmentId: steeringA }, token)).status, 403);
+  assert.equal((await request("removeAssignment", { classId: classA, assignmentId: steeringA }, teacherLowToken)).status, 403);
+  assert.equal((await request("removeAssignment", { classId: classA, assignmentId: steeringB }, teacherToken)).status, 403);
   removeDuringConfirmation = true;
   assert.equal((await steer(classA, token)).status, 404);
   const currentA = await steer(classA, token);
   assert.equal(currentA.status, 200);
   assert.deepEqual(currentA.body.result.assignments, []);
+  assert.deepEqual(
+    (await request("removeAssignment", { classId: classA, assignmentId: steeringA }, teacherToken)).body,
+    { result: { status: "removed" } },
+  );
   assert.equal((await steer(classB, token)).body.result.version, planB.body.result.version);
 
   assert.equal((await submit(input)).status, 401);

@@ -262,11 +262,19 @@ export class FamilyConsent {
   }
 
   withdrawFamily(profileId: string, workspaceId: string, userId: string) {
+    return this.withdraw(profileId, workspaceId, userId, "family");
+  }
+
+  withdrawTeenVisibility(profileId: string, workspaceId: string, userId: string) {
+    return this.withdraw(profileId, workspaceId, userId, "teen");
+  }
+
+  private withdraw(profileId: string, workspaceId: string, userId: string, scope: "family" | "teen") {
     return this.decide(profileId, ({ state }) => {
       const family = kidsFamily(state, workspaceId);
       if (!family) return deny("scope_not_found");
       const now = this.deps.now().toISOString();
-      if (family.parentUserId === userId) {
+      if (scope === "family" && family.parentUserId === userId) {
         family.retired = true;
         revokeReceipts(state, "parental_consent", workspaceId, now);
         revokeReceipts(state, "teen_acceptance", workspaceId, now);
@@ -344,6 +352,13 @@ export class FamilyConsent {
       }
       return allow(scope);
     });
+  }
+
+  /** Checks consent for the exact Kids invitation before Main reserves a child seat. */
+  async hasFamilyConsent(profileId: string, workspaceId: string, parentUserId: string): Promise<boolean> {
+    return await this.deps.store.transact(profileId, ({ state }) =>
+      kidsFamily(state, workspaceId)?.parentUserId === parentUserId &&
+      !familyDenial(state, workspaceId, this.deps.allowSyntheticConfirmation)) ?? false;
   }
 
   /** Returns the current Kids-home authorization generation for a verified parent and exact profile. */

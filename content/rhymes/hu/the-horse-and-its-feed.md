@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Hungarian spelling, figurative language, spoken delivery, animal discomfort Editorial form: proverb.
+[I] historical Hungarian spelling, figurative language, spoken delivery, animal discomfort. Editorial form: proverb.

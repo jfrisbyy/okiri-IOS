@@ -7,7 +7,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 1, scan n18, riddle no. 2; answer rubric II, “Acul” (the needle). Suceava county, personally collected, footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n18.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 1, scan n18, riddle no. 2; answer rubric II, “Acul” (the needle). Suceava county, personally collected, footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n18.jpg)
 
 ## Rights
 
@@ -28,4 +28,4 @@ Answer in the source: **Acul**. Okiri answer gloss: **the needle**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the needle Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the needle. Editorial form: riddle.

@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Defense Language Institute, Indonesian Basic Course, Volume XIII: Outline of Geography. April 1973; printed June 1973, reprinted September 1978. ERIC ED189839.. Locator: PDF page 20, printed p. 17, Lesson Unit 2, item 14, first quotation. Introductory words, enclosing quotation marks and any final comma linking the quotation to the host sentence are excluded; layout wraps are joined. Accessed 2026-12-09. [Edition](https://files.eric.ed.gov/fulltext/ED189839.pdf) · [Source text](https://files.eric.ed.gov/fulltext/ED189839.pdf#page=20)
+[V] Defense Language Institute, Indonesian Basic Course, Volume XIII: Outline of Geography. April 1973; printed June 1973, reprinted September 1978. ERIC ED189839. Locator: PDF page 20, printed p. 17, Lesson Unit 2, item 14, first quotation. Introductory words, enclosing quotation marks and any final comma linking the quotation to the host sentence are excluded; layout wraps are joined. Accessed 2026-12-09. [Edition](https://files.eric.ed.gov/fulltext/ED189839.pdf) · [Source text](https://files.eric.ed.gov/fulltext/ED189839.pdf#page=20)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Historical course spelling; retain the printed form Editorial form: proverb.
+[I] Historical course spelling; retain the printed form. Editorial form: proverb.

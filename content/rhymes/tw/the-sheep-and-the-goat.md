@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription.. Locator: Printed page 90, numbered proverb 269. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page.. Accessed 2026-12-09. [Edition](https://archive.org/details/ashantiproverbst00rattuoft) · [Source text](https://archive.org/download/ashantiproverbst00rattuoft/page/90.jpg)
+[V] R. Sutherland Rattray, Ashanti Proverbs. Oxford, Clarendon Press, 1916. Sayings in historical Asante Twi transcription. Locator: Printed page 90, numbered proverb 269. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page. Accessed 2026-12-09. [Edition](https://archive.org/details/ashantiproverbst00rattuoft) · [Source text](https://archive.org/download/ashantiproverbst00rattuoft/page/90.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Asante Twi transcription, figurative language Editorial form: proverb.
+[I] historical Asante Twi transcription, figurative language. Editorial form: proverb.

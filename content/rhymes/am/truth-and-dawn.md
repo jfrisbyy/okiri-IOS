@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation.. Locator: Printed page 53, numbered Amharic proverb 40. Source images indexed by unnumbered scan leaf n53. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition.. Accessed 2026-12-09. [Edition](https://archive.org/details/proverbesabyssi00fagoog) · [Source text](https://archive.org/download/proverbesabyssi00fagoog/page/n53.jpg)
+[V] Jacques Faïtlovitch, Proverbes abyssins (1907). Numbered traditional Amharic proverbs in Ethiopic type, accompanied by a contemporary transliteration and French interpretation. Locator: Printed page 53, numbered Amharic proverb 40. Source images indexed by unnumbered scan leaf n53. Original Ethiopic word and closing marks retained. Okiri gloss informed by the edition’s transliteration and French exposition. Accessed 2026-12-09. [Edition](https://archive.org/details/proverbesabyssi00fagoog) · [Source text](https://archive.org/download/proverbesabyssi00fagoog/page/n53.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical spelling, spoken delivery, period typography and spelling Editorial form: proverb.
+[I] historical spelling, spoken delivery, period typography and spelling. Editorial form: proverb.

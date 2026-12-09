@@ -26,4 +26,4 @@ Answer in the source: **Binte**. Okiri answer gloss: **Legs**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

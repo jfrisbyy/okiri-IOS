@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Hungarian spelling, figurative language, spoken delivery, tree metaphor; the selected text does not include the collector’s disciplinary comparison Editorial form: proverb.
+[I] historical Hungarian spelling, figurative language, spoken delivery, tree metaphor; the selected text does not include the collector’s disciplinary comparison. Editorial form: proverb.

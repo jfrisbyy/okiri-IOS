@@ -34,4 +34,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Finnish verse, spoken delivery Editorial form: nursery rhyme.
+[I] historical Finnish verse, spoken delivery. Editorial form: nursery rhyme.

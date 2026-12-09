@@ -13,7 +13,7 @@
 
 ## Source
 
-[V] P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy.. Locator: Riddle 29; printed pp. 13; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). . Accessed 2026-12-09. [Edition](https://urn.nb.no/URN:NBN:no-nb_digibok_2017120626001) · [Source text](https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0013/full/980,/0/native.jpg)
+[V] P. Andresen, Halvhundrede Gaader til Forstandsøvelse for Børn, Christiania, J. Chr. Abelsted, 1848. National Library of Norway copy. Locator: Riddle 29; printed pp. 13; separate printed answer on unnumbered Opløsninger key (scan 24, https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0023/full/980,/0/native.jpg). . Accessed 2026-12-09. [Edition](https://urn.nb.no/URN:NBN:no-nb_digibok_2017120626001) · [Source text](https://www.nb.no/services/image/resolver/URN:NBN:no-nb_digibok_2017120626001_0013/full/980,/0/native.jpg)
 
 ## Rights
 
@@ -40,4 +40,4 @@ Answer in the source: **Gaade.**. Okiri answer gloss: **A riddle.**.
 
 ## Flags
 
-[I] 1848 Dano-Norwegian spelling; predecessor to present Bokmål, Historical wordplay Editorial form: riddle.
+[I] 1848 Dano-Norwegian spelling; predecessor to present Bokmål, Historical wordplay. Editorial form: riddle.

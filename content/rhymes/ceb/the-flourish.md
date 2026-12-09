@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print.. Locator: Entry timpásaw, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded.. Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/40074) · [Source text](https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#timpasaw)
+[V] John U. Wolff, A Dictionary of Cebuano Visayan, Cornell University Southeast Asia Program and Linguistic Society of the Philippines, 1972. Project Gutenberg transcription of the print. Locator: Entry timpásaw, embedded saying only. The adjoining dictionary framing, comma delimiter and translated prose are excluded. Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/40074) · [Source text](https://www.gutenberg.org/cache/epub/40074/pg40074-images.html#timpasaw)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Historical Cebuano spelling and notation, Quoted saying only Editorial form: proverb.
+[I] Historical Cebuano spelling and notation, Quoted saying only. Editorial form: proverb.

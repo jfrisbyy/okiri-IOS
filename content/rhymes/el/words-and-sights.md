@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846.. Locator: Printed p. 6, numbered saying 69, separate from the collector’s following notes.. Accessed 2026-12-09. [Edition](https://archive.org/details/paroimiaidmdeis00venigoog) · [Source text](https://archive.org/download/paroimiaidmdeis00venigoog/page/n19.jpg)
+[V] I. Venizelos, Παροιμίαι δημώδεις συλλεγεῖσαι καὶ ἑρμηνευθεῖσαι, second edition, Hermoupolis, 1867. Oxford copy; first edition Athens, 1846. Locator: Printed p. 6, numbered saying 69, separate from the collector’s following notes. Accessed 2026-12-09. [Edition](https://archive.org/details/paroimiaidmdeis00venigoog) · [Source text](https://archive.org/download/paroimiaidmdeis00venigoog/page/n19.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Historical demotic Greek in polytonic spelling, Traditional metaphor or observation Editorial form: proverb.
+[I] Historical demotic Greek in polytonic spelling, Traditional metaphor or observation. Editorial form: proverb.

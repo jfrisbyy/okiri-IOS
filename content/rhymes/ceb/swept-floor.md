@@ -10,7 +10,7 @@
 
 ## Source
 
-[V] Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.. Locator: Printed p. 15, Garay sa karaanan, invitation stanza immediately following the visitor’s question. Accessed 2026-12-09. [Edition](https://archive.org/details/aqr7923.0001.001.umich.edu) · [Source text](https://archive.org/details/aqr7923.0001.001.umich.edu/page/n21/mode/1up)
+[V] Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy. Locator: Printed p. 15, Garay sa karaanan, invitation stanza immediately following the visitor’s question. Accessed 2026-12-09. [Edition](https://archive.org/details/aqr7923.0001.001.umich.edu) · [Source text](https://archive.org/details/aqr7923.0001.001.umich.edu/page/n21/mode/1up)
 
 ## Rights
 
@@ -32,4 +32,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording., Hospitality verse., Only the selected self-contained stanza has been reviewed Editorial form: folk verse.
+[I] Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording., Hospitality verse., Only the selected self-contained stanza has been reviewed. Editorial form: folk verse.

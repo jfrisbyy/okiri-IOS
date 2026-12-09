@@ -10,7 +10,7 @@
 
 ## Source
 
-[V] William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy. Locator: Hyaku-nin-isshiu verse 33. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game.. Accessed 2026-12-09. [Edition](https://archive.org/details/hundredversesfro00fujiuoft) · [Source text](https://archive.org/download/hundredversesfro00fujiuoft/page/n79.jpg)
+[V] William N. Porter, A Hundred Verses from Old Japan, Oxford, Clarendon Press, 1909, Japanese text in historical Roman letters; University of Toronto copy. Locator: Hyaku-nin-isshiu verse 33. The original Japanese is printed in five Roman-letter lines above the illustration. The facing English adaptation is omitted. The introduction documents the use of the poems in a matching card game. Accessed 2026-12-09. [Edition](https://archive.org/details/hundredversesfro00fujiuoft) · [Source text](https://archive.org/download/hundredversesfro00fujiuoft/page/n79.jpg)
 
 ## Rights
 
@@ -32,4 +32,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] classical Japanese waka, historical romanization as printed, traditional karuta verse-matching, not a source of modern kana or kanji spellings Editorial form: traditional card-game verse.
+[I] classical Japanese waka, historical romanization as printed, traditional karuta verse-matching, not a source of modern kana or kanji spellings. Editorial form: traditional card-game verse.

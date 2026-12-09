@@ -10,7 +10,7 @@
 
 ## Source
 
-[V] Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).. Locator: Printed page 134, Jogo dos dedos (Sergipe e Pernambuco), first complete separately set five-finger naming rhyme. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted.. Accessed 2026-12-09. [Edition](https://archive.org/details/cantospopulares01romgoog) · [Source text](https://archive.org/download/cantospopulares01romgoog/page/n141.jpg)
+[V] Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883). Locator: Printed page 134, Jogo dos dedos (Sergipe e Pernambuco), first complete separately set five-finger naming rhyme. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted. Accessed 2026-12-09. [Edition](https://archive.org/details/cantospopulares01romgoog) · [Source text](https://archive.org/download/cantospopulares01romgoog/page/n141.jpg)
 
 ## Rights
 
@@ -32,4 +32,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historic orthography, spoken delivery, traditional playful finger names Editorial form: fingerplay.
+[I] historic orthography, spoken delivery, traditional playful finger names. Editorial form: fingerplay.

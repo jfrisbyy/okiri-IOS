@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Chinese, traditional characters, spoken delivery, figurative language, lamp-wick and heart pun, the word for the wick also evokes effort or heartfelt intent Editorial form: proverb.
+[I] historical Chinese, traditional characters, spoken delivery, figurative language, lamp-wick and heart pun, the word for the wick also evokes effort or heartfelt intent. Editorial form: proverb.

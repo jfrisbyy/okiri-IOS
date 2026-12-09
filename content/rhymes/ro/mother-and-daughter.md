@@ -7,7 +7,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 16, scan n33, riddle no. 78; answer rubric VIII, “Apa și ghéța” (water and ice). Footnote 7 credits the Sbiera collection, no. 147. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n33.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 16, scan n33, riddle no. 78; answer rubric VIII, “Apa și ghéța” (water and ice). Footnote 7 credits the Sbiera collection, no. 147. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n33.jpg)
 
 ## Rights
 
@@ -28,4 +28,4 @@ Answer in the source: **Apa și ghéța**. Okiri answer gloss: **water and ice**
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: water and ice Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: water and ice. Editorial form: riddle.

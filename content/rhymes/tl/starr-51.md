@@ -26,4 +26,4 @@ Answer in the source: **Mukha**. Okiri answer gloss: **Face**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

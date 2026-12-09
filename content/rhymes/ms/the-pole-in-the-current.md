@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan.. Locator: Printed p. 97, proverb no. 29, scan leaf n302. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87.. Accessed 2026-12-09. [Edition](https://archive.org/details/journalofstra23241891roya) · [Source text](https://archive.org/download/journalofstra23241891roya/page/n302.jpg)
+[V] Hugh Clifford, “A New Collection of Malay Proverbs”, Journal of the Straits Branch of the Royal Asiatic Society, no. 24 (Singapore, 1891), pp. 87–120. The Smithsonian Libraries bound issues 23–24, Biodiversity Heritage Library scan. Locator: Printed p. 97, proverb no. 29, scan leaf n302. Transcribed from the original printed Roman-letter Malay version beneath the parallel Jawi. Translator commentary excluded; soft wrapping joined. The collector documents colloquial Malay use and describes enlarging his collection in the interior of Pahang, p. 87. Accessed 2026-12-09. [Edition](https://archive.org/details/journalofstra23241891roya) · [Source text](https://archive.org/download/journalofstra23241891roya/page/n302.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Rumi spelling, Pahang collection context, spoken delivery Editorial form: proverb.
+[I] historical Rumi spelling, Pahang collection context, spoken delivery. Editorial form: proverb.

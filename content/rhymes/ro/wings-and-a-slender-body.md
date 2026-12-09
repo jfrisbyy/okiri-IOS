@@ -9,7 +9,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 151, scan n168, riddle no. 787; answer rubric CLXXIII, “Fluturele” (the butterfly). Găinești, Suceava county, communicated by P. Herescu, footnote 4. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n168.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 151, scan n168, riddle no. 787; answer rubric CLXXIII, “Fluturele” (the butterfly). Găinești, Suceava county, communicated by P. Herescu, footnote 4. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n168.jpg)
 
 ## Rights
 
@@ -32,4 +32,4 @@ Answer in the source: **Fluturele**. Okiri answer gloss: **the butterfly**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the butterfly Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the butterfly. Editorial form: riddle.

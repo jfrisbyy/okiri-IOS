@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví.. Locator: Printed page 109, scan leaf 115, section 56, “Česká přísloví o domově a o vlasti”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=115). Accessed 2026-12-09. [Edition](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu) · [Source text](https://cs.wikisource.org/w/index.php?oldid=344168)
+[V] František Bartoš, Česká čítanka pro druhou třídu škol středních (Brno, Karel Winiker, 1883). Anonymous Czech proverbs from František Ladislav Čelakovský’s Mudrosloví. Locator: Printed page 109, scan leaf 115, section 56, “Česká přísloví o domově a o vlasti”; complete saying identifiable by its incipit, compared with the print. [Corresponding page scan](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu?page=115). Accessed 2026-12-09. [Edition](https://commons.wikimedia.org/wiki/File:Franti%C5%A1ek_Barto%C5%A1_-_%C4%8Cesk%C3%A1_%C4%8D%C3%ADtanka_pro_druhou_t%C5%99%C3%ADdu_%C5%A1kol_st%C5%99edn%C3%ADch_-_1883.djvu) · [Source text](https://cs.wikisource.org/w/index.php?oldid=344168)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Czech spelling, spoken delivery Editorial form: proverb.
+[I] historical Czech spelling, spoken delivery. Editorial form: proverb.

@@ -26,4 +26,4 @@ Answer in the source: **Dalire**. Okiri answer gloss: **Fingers**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

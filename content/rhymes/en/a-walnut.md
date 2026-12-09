@@ -8,7 +8,7 @@
 
 ## Source
 
-[V] The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.. Locator: A WALNUT; Gutenberg UTF-8 text heading at line 2512; incipit: As soft as silk, as white as milk,. Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/10607) · [Source text](https://www.gutenberg.org/cache/epub/10607/pg10607.txt)
+[V] The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only. Locator: A WALNUT; Gutenberg UTF-8 text heading at line 2512; incipit: As soft as silk, as white as milk,. Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/10607) · [Source text](https://www.gutenberg.org/cache/epub/10607/pg10607.txt)
 
 ## Rights
 
@@ -28,4 +28,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] riddle Editorial form: riddle.
+[I] riddle. Editorial form: riddle.

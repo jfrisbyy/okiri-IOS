@@ -7,7 +7,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 188, scan n205, riddle no. 948; answer rubric CCXXIII, “Iepurele” (the hare). Footnote 4 cites Ispirescu no. 63 and Bulgărescu no. 759. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n205.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 188, scan n205, riddle no. 948; answer rubric CCXXIII, “Iepurele” (the hare). Footnote 4 cites Ispirescu no. 63 and Bulgărescu no. 759. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n205.jpg)
 
 ## Rights
 
@@ -28,4 +28,4 @@ Answer in the source: **Iepurele**. Okiri answer gloss: **the hare**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the hare Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the hare. Editorial form: riddle.

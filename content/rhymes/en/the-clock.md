@@ -13,7 +13,7 @@
 
 ## Source
 
-[V] The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only.. Locator: THE CLOCK; Gutenberg UTF-8 text heading at line 726; incipit: There's a neat little clock,--. Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/10607) · [Source text](https://www.gutenberg.org/cache/epub/10607/pg10607.txt)
+[V] The Real Mother Goose, 1916. Traditional nursery texts; illustrations credited to Blanche Fisher Wright. Text only. Locator: THE CLOCK; Gutenberg UTF-8 text heading at line 726; incipit: There's a neat little clock,--. Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/10607) · [Source text](https://www.gutenberg.org/cache/epub/10607/pg10607.txt)
 
 ## Rights
 

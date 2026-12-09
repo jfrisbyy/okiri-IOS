@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary. Locator: Printed page 151, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded.. Accessed 2026-12-09. [Edition](https://archive.org/details/slovenskpslovpo00ztgoog) · [Source text](https://archive.org/download/slovenskpslovpo00ztgoog/page/n163.jpg)
+[V] Adolf Peter Záturecký, Slovenská přísloví, pořekadla a úsloví, Prague, Czech Academy of Emperor Franz Joseph, 1896. Slovak sayings have Czech editorial headings and commentary. Locator: Printed page 151, in the collection’s part IX. Complete original Slovak saying identified by the exact incipit; the Czech gloss and other bibliographic references are excluded. Accessed 2026-12-09. [Edition](https://archive.org/details/slovenskpslovpo00ztgoog) · [Source text](https://archive.org/download/slovenskpslovpo00ztgoog/page/n163.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Slovak spelling, figurative language, spoken delivery, edition compares a biblical passage Editorial form: proverb.
+[I] historical Slovak spelling, figurative language, spoken delivery, edition compares a biblical passage. Editorial form: proverb.

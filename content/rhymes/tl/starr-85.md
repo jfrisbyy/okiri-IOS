@@ -26,4 +26,4 @@ Answer in the source: **Ilao**. Okiri answer gloss: **Light**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

@@ -26,4 +26,4 @@ Answer in the source: **Hicao**. Okiri answer gloss: **Earrings**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

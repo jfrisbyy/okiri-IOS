@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885. Locator: Entry 96, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording.. Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/44866) · [Source text](https://www.gutenberg.org/cache/epub/44866/pg44866.txt)
+[V] Lafcadio Hearn, Gombo Zhèbes, Will H. Coleman, New York, 1885. Locator: Entry 96, source marks territory “Hayti.” Glosses, note anchors, and editorial asterisks excluded from the quoted wording. Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/44866) · [Source text](https://www.gutenberg.org/cache/epub/44866/pg44866.txt)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Haitian Creole transcription, figurative language Editorial form: proverb.
+[I] historical Haitian Creole transcription, figurative language. Editorial form: proverb.

@@ -26,4 +26,4 @@ Answer in the source: **Tainga**. Okiri answer gloss: **Your) ears**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

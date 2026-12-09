@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Juan Félix de la Encarnación, Diccionario bisaya-español, expanded third edition, Manila: Tipografía de Amigos del País, 1885, University of Michigan microform.. Locator: Printed p. 137, HASOHAS, complete explicitly marked riddle; the separately cited answer is the printed Spanish answer. Accessed 2026-12-09. [Edition](https://archive.org/details/aqp5055.0001.001.umich.edu) · [Source text](https://archive.org/details/aqp5055.0001.001.umich.edu/page/n145/mode/1up)
+[V] Juan Félix de la Encarnación, Diccionario bisaya-español, expanded third edition, Manila: Tipografía de Amigos del País, 1885, University of Michigan microform. Locator: Printed p. 137, HASOHAS, complete explicitly marked riddle; the separately cited answer is the printed Spanish answer. Accessed 2026-12-09. [Edition](https://archive.org/details/aqp5055.0001.001.umich.edu) · [Source text](https://archive.org/details/aqp5055.0001.001.umich.edu/page/n145/mode/1up)
 
 ## Rights
 

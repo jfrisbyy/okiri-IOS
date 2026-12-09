@@ -9,7 +9,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 15, scan n32, riddle no. 68; answer rubric VI, “Anul” (the year). Footnote 1 names the Bulgărescu collection, numbers 19 and 154. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n32.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 15, scan n32, riddle no. 68; answer rubric VI, “Anul” (the year). Footnote 1 names the Bulgărescu collection, numbers 19 and 154. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n32.jpg)
 
 ## Rights
 
@@ -32,4 +32,4 @@ Answer in the source: **Anul**. Okiri answer gloss: **the year**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the year Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the year. Editorial form: riddle.

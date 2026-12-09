@@ -34,4 +34,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Finnish verse, spoken delivery, religious reference to baptism Editorial form: nursery rhyme.
+[I] historical Finnish verse, spoken delivery, religious reference to baptism. Editorial form: nursery rhyme.

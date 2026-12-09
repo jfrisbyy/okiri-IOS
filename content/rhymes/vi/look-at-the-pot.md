@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy.. Locator: Printed p. 2, saying A11, DjVu leaf 4; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks.. Accessed 2026-12-09. [Edition](https://vi.wikisource.org/w/index.php?oldid=125578) · [Source text](https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/4)
+[V] Paulus Huỳnh Tịnh Của, Tục ngữ, cổ ngữ, gia ngôn (Maximes et proverbes), Saigon, 1897, National Library of Vietnam copy. Locator: Printed p. 2, saying A11, DjVu leaf 4; only the numbered saying, without prose commentary. Continuous saying typography rejoined over print line breaks. Accessed 2026-12-09. [Edition](https://vi.wikisource.org/w/index.php?oldid=125578) · [Source text](https://vi.wikisource.org/wiki/Trang:T%E1%BB%A5c%20ng%E1%BB%AF%2C%20c%E1%BB%95%20ng%E1%BB%AF%2C%20gia%20ng%C3%B4n.djvu/4)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Historical Vietnamese orthography, Metaphorical expression Editorial form: proverb.
+[I] Historical Vietnamese orthography, Metaphorical expression. Editorial form: proverb.

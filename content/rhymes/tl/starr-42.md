@@ -26,4 +26,4 @@ Answer in the source: **Mata**. Okiri answer gloss: **Eyes**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

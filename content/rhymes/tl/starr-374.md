@@ -26,4 +26,4 @@ Answer in the source: **Guilingan**. Okiri answer gloss: **Mill**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

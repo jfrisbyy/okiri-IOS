@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 64, scan n81, riddle no. 336; answer rubric LXXXI, “Cernutul” (sifting). Footnote 4 cites Bulgărescu. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n81.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 64, scan n81, riddle no. 336; answer rubric LXXXI, “Cernutul” (sifting). Footnote 4 cites Bulgărescu. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n81.jpg)
 
 ## Rights
 
@@ -26,4 +26,4 @@ Answer in the source: **Cernutul**. Okiri answer gloss: **sifting**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: sifting Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: sifting. Editorial form: riddle.

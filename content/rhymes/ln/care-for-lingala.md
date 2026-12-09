@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] 1963 FSI transcription with tone and an under-stroke, literary subject agreement, metaphor about learning the language; do not stigmatize dialect or speakers Editorial form: proverb.
+[I] 1963 FSI transcription with tone and an under-stroke, literary subject agreement, metaphor about learning the language; do not stigmatize dialect or speakers. Editorial form: proverb.

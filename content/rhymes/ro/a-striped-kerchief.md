@@ -7,7 +7,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 123, scan n140, riddle no. 643; answer rubric CXLV, “Curcubeul” (the rainbow). Suceava county, personally collected, footnote 6. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n140.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 123, scan n140, riddle no. 643; answer rubric CXLV, “Curcubeul” (the rainbow). Suceava county, personally collected, footnote 6. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n140.jpg)
 
 ## Rights
 
@@ -28,4 +28,4 @@ Answer in the source: **Curcubeul**. Okiri answer gloss: **the rainbow**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the rainbow Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the rainbow. Editorial form: riddle.

@@ -26,4 +26,4 @@ Answer in the source: **Banca**. Okiri answer gloss: **Banca**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

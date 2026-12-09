@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 274, scan n291, riddle no. 1335; answer rubric CCCIX, “Patul” (the bed). Bucovina, S. Fl. Marian, footnote 3 follows the same attribution as footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n291.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 274, scan n291, riddle no. 1335; answer rubric CCCIX, “Patul” (the bed). Bucovina, S. Fl. Marian, footnote 3 follows the same attribution as footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n291.jpg)
 
 ## Rights
 
@@ -26,4 +26,4 @@ Answer in the source: **Patul**. Okiri answer gloss: **the bed**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the bed Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the bed. Editorial form: riddle.

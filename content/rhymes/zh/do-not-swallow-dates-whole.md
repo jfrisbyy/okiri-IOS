@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Chinese, traditional characters, spoken delivery, figurative language, metaphor for learning; no eating demonstration, adult-guided reading; use the learning metaphor without handling real food Editorial form: proverb.
+[I] historical Chinese, traditional characters, spoken delivery, figurative language, metaphor for learning; no eating demonstration, adult-guided reading; use the learning metaphor without handling real food. Editorial form: proverb.

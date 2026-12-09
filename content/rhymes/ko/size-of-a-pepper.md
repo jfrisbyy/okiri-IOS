@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Eli Barr Landis, “Some Korean Proverbs,” The Korean Repository, vol. III (Seoul, the Trilingual Press, 1896), University of Michigan copy. Locator: Printed p. 316, numbered saying 34. Only the Hangul line is quoted. Preserve the edition’s original words without adding modern word breaks.. Accessed 2026-12-09. [Edition](https://archive.org/details/thetrilingualpress_thekoreanrepository_v3_1896) · [Source text](https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n463.jpg)
+[V] Eli Barr Landis, “Some Korean Proverbs,” The Korean Repository, vol. III (Seoul, the Trilingual Press, 1896), University of Michigan copy. Locator: Printed p. 316, numbered saying 34. Only the Hangul line is quoted. Preserve the edition’s original words without adding modern word breaks. Accessed 2026-12-09. [Edition](https://archive.org/details/thetrilingualpress_thekoreanrepository_v3_1896) · [Source text](https://archive.org/download/thetrilingualpress_thekoreanrepository_v3_1896/page/n463.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Korean Hangul spelling and spacing, spoken proverb, historical wording requires guidance, Unicode historical Jamo; render with a supporting font Editorial form: proverb.
+[I] historical Korean Hangul spelling and spacing, spoken proverb, historical wording requires guidance, Unicode historical Jamo; render with a supporting font. Editorial form: proverb.

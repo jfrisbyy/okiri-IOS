@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical spelling, figurative language Editorial form: proverb.
+[I] historical spelling, figurative language. Editorial form: proverb.

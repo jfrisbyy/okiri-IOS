@@ -9,7 +9,7 @@
 
 ## Source
 
-[V] Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883).. Locator: Printed page 14, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted.. Accessed 2026-12-09. [Edition](https://archive.org/details/cantospopulares01romgoog) · [Source text](https://archive.org/download/cantospopulares01romgoog/page/n21.jpg)
+[V] Sylvio Roméro, Cantos populares do Brazil, vol. II (Lisbon, Nova Livraria Internacional, 1883). Locator: Printed page 14, Silva de Quadrinhas, collected in Rio Grande do Sul by Carlos de Koseritz; complete incipit-titled quatrain. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted. Accessed 2026-12-09. [Edition](https://archive.org/details/cantospopulares01romgoog) · [Source text](https://archive.org/download/cantospopulares01romgoog/page/n21.jpg)
 
 ## Rights
 
@@ -30,4 +30,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historic orthography, spoken delivery Editorial form: folk song.
+[I] historic orthography, spoken delivery. Editorial form: folk song.

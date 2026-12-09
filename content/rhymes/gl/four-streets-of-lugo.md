@@ -9,7 +9,7 @@
 
 ## Source
 
-[V] José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886).. Locator: Printed page 150, Geográficas no. 18, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted.. Accessed 2026-12-09. [Edition](https://archive.org/details/cancioneropopula02prez) · [Source text](https://archive.org/download/cancioneropopula02prez/page/150.jpg)
+[V] José Pérez Ballesteros, Cancionero popular gallego y en particular de la provincia de La Coruña, vol. II (Madrid, Est. Tip. de Ricardo Fé, 1886). Locator: Printed page 150, Geográficas no. 18, complete numbered text. Transcribed from the print, preserving historical spelling. Layout spacing, type emphasis and editorial note markers are omitted. Accessed 2026-12-09. [Edition](https://archive.org/details/cancioneropopula02prez) · [Source text](https://archive.org/download/cancioneropopula02prez/page/150.jpg)
 
 ## Rights
 
@@ -30,4 +30,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historic orthography, spoken delivery, traditional religious language Editorial form: folk song.
+[I] historic orthography, spoken delivery, traditional religious language. Editorial form: folk song.

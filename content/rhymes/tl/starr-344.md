@@ -26,4 +26,4 @@ Answer in the source: **Hangin**. Okiri answer gloss: **Wind**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

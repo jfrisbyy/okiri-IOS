@@ -8,7 +8,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 1, scan n18, riddle no. 1; answer rubric I, “Acoperemîntul caseĭ” (the roof of a house). Bucovina, communicated by S. Fl. Marian, footnote 1. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n18.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 1, scan n18, riddle no. 1; answer rubric I, “Acoperemîntul caseĭ” (the roof of a house). Bucovina, communicated by S. Fl. Marian, footnote 1. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n18.jpg)
 
 ## Rights
 
@@ -30,4 +30,4 @@ Answer in the source: **Acoperemîntul caseĭ**. Okiri answer gloss: **the roof 
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the roof of a house Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the roof of a house. Editorial form: riddle.

@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV.. Locator: Printed p. 147, volume IV, scan leaf n154, section Грамота. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained.. Accessed 2026-12-09. [Edition](https://archive.org/details/poslovitsyrusskogonarodat3434) · [Source text](https://archive.org/download/poslovitsyrusskogonarodat3434/page/n154.jpg)
+[V] Vladimir Ivanovich Dahl, Пословицы русскаго народа, third edition without changes, vol. IV (M. O. Wolf, St Petersburg and Moscow, 1904). Belgorod State Universal Scientific Library bound volumes III and IV. Locator: Printed p. 147, volume IV, scan leaf n154, section Грамота. One complete print entry identified by its incipit. Soft wraps joined. Historical letters and printed parenthetical variants retained. Accessed 2026-12-09. [Edition](https://archive.org/details/poslovitsyrusskogonarodat3434) · [Source text](https://archive.org/download/poslovitsyrusskogonarodat3434/page/n154.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Russian orthography, spoken delivery Editorial form: proverb.
+[I] historical Russian orthography, spoken delivery. Editorial form: proverb.

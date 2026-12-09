@@ -9,7 +9,7 @@
 
 ## Source
 
-[V] Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy.. Locator: Printed p. 37, Saluma I, separate quatrain between the vessel verse and the next stanza marker. Accessed 2026-12-09. [Edition](https://archive.org/details/aqr7923.0001.001.umich.edu) · [Source text](https://archive.org/details/aqr7923.0001.001.umich.edu/page/n43/mode/1up)
+[V] Fernando Buyser, Mga awit sa kabukiran, tomo primero, segunda edición, Liberty Press, Sugbo [Cebu], 1924; earlier edition 1911. Michigan copy. Locator: Printed p. 37, Saluma I, separate quatrain between the vessel verse and the next stanza marker. Accessed 2026-12-09. [Edition](https://archive.org/details/aqr7923.0001.001.umich.edu) · [Source text](https://archive.org/details/aqr7923.0001.001.umich.edu/page/n43/mode/1up)
 
 ## Rights
 
@@ -30,4 +30,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording., Maritime nature image; retains the local tree name., Only the selected self-contained stanza has been reviewed Editorial form: folk verse.
+[I] Historical Cebu City printed verse; only the indicated stanza, with no modern tune or recording., Maritime nature image; retains the local tree name., Only the selected self-contained stanza has been reviewed. Editorial form: folk verse.

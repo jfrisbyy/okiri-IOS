@@ -26,4 +26,4 @@ Answer in the source: **Sungay**. Okiri answer gloss: **Horn**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

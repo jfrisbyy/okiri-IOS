@@ -8,7 +8,7 @@
 
 ## Source
 
-[V] Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.. Locator: the printed riddle and its answer, p. 257, §119.4. Printed note markers are omitted and typographic line breaks retained. Accessed 2026-12-09. [Edition](https://archive.org/details/diesomalisprache01rein) · [Source text](https://archive.org/download/diesomalisprache01rein/page/n270.jpg)
+[V] Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy. Locator: the printed riddle and its answer, p. 257, §119.4. Printed note markers are omitted and typographic line breaks retained. Accessed 2026-12-09. [Edition](https://archive.org/details/diesomalisprache01rein) · [Source text](https://archive.org/download/diesomalisprache01rein/page/n270.jpg)
 
 ## Rights
 
@@ -28,4 +28,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Historical Somali transcription and typography, not modern standard orthography Editorial form: riddle.
+[I] Historical Somali transcription and typography, not modern standard orthography. Editorial form: riddle.

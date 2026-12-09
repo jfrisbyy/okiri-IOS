@@ -8,7 +8,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 157, scan n174, riddle no. 814; answer rubric CLXXX, “Fulgul” (a light flake or tuft of down). Footnote 1 cites Ispirescu no. 49 and other Romanian collections. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n174.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 157, scan n174, riddle no. 814; answer rubric CLXXX, “Fulgul” (a light flake or tuft of down). Footnote 1 cites Ispirescu no. 49 and other Romanian collections. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n174.jpg)
 
 ## Rights
 
@@ -30,4 +30,4 @@ Answer in the source: **Fulgul**. Okiri answer gloss: **a light flake or tuft of
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: a light flake or tuft of down, English answer allows both down and a flake; do not use for single-answer grading Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: a light flake or tuft of down, English answer allows both down and a flake; do not use for single-answer grading. Editorial form: riddle.

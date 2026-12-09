@@ -9,7 +9,7 @@
 
 ## Source
 
-[V] Justí Pépratx, Ramellets de proverbis, maximas, refrans y adagis catalans, escullits y posats en quartetas (1880), Oxford University copy. Locator: Printed p. 87, on the Catalan-language recto. The terminal printer’s dash separating sayings has been omitted; an apostrophe is represented with the typographic right apostrophe.. Accessed 2026-12-09. [Edition](https://archive.org/details/ramelletsdeprov00ppgoog) · [Source text](https://archive.org/download/ramelletsdeprov00ppgoog/page/n99.jpg)
+[V] Justí Pépratx, Ramellets de proverbis, maximas, refrans y adagis catalans, escullits y posats en quartetas (1880), Oxford University copy. Locator: Printed p. 87, on the Catalan-language recto. The terminal printer’s dash separating sayings has been omitted; an apostrophe is represented with the typographic right apostrophe. Accessed 2026-12-09. [Edition](https://archive.org/details/ramelletsdeprov00ppgoog) · [Source text](https://archive.org/download/ramelletsdeprov00ppgoog/page/n99.jpg)
 
 ## Rights
 
@@ -30,4 +30,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical northern Catalan spelling, figurative or proverbial language, calendar rhyme describes a common year; February has 29 days in a leap year Editorial form: counting rhyme.
+[I] historical northern Catalan spelling, figurative or proverbial language, calendar rhyme describes a common year; February has 29 days in a leap year. Editorial form: counting rhyme.

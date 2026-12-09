@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] W. E. Taylor, African Aphorisms; or, Saws from Swahili-Land. London, Society for Promoting Christian Knowledge, 1891. Swahili sayings in the historical source orthography.. Locator: Printed page 3, numbered proverb 13. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page.. Accessed 2026-12-09. [Edition](https://archive.org/details/AfricanAphorisms) · [Source text](https://archive.org/download/AfricanAphorisms/page/3.jpg)
+[V] W. E. Taylor, African Aphorisms; or, Saws from Swahili-Land. London, Society for Promoting Christian Knowledge, 1891. Swahili sayings in the historical source orthography. Locator: Printed page 3, numbered proverb 13. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page. Accessed 2026-12-09. [Edition](https://archive.org/details/AfricanAphorisms) · [Source text](https://archive.org/download/AfricanAphorisms/page/3.jpg)
 
 ## Rights
 

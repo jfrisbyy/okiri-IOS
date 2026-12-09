@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy. Locator: Printed p. 81, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded.. Accessed 2026-12-09. [Edition](https://archive.org/details/pregledhrvatske00radegoog) · [Source text](https://archive.org/download/pregledhrvatske00radegoog/page/n87.jpg)
+[V] Ivan Radetić, Pregled hrvatske tradicionalne književnosti (Senj, H. Luster, 1879), University of Michigan copy. Locator: Printed p. 81, the boldface example in the chapter on proverbs. The body of the saying is selected. A comma or other punctuation separating it from the surrounding expository prose is excluded. Accessed 2026-12-09. [Edition](https://archive.org/details/pregledhrvatske00radegoog) · [Source text](https://archive.org/download/pregledhrvatske00radegoog/page/n87.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Croatian spelling, metaphorical language, anthology identifies classical literary parallels Editorial form: proverb.
+[I] historical Croatian spelling, metaphorical language, anthology identifies classical literary parallels. Editorial form: proverb.

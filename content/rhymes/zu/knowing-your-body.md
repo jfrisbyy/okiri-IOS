@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728.. Locator: Printed page 727, entry 13 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed.. Accessed 2026-12-09. [Edition](https://archive.org/details/zuluenglishdict01colegoog) · [Source text](https://archive.org/download/zuluenglishdict01colegoog/page/727.jpg)
+[V] John William Colenso, Zulu-English Dictionary, 1905 edition edited by Harriette Emily Colenso. Appendix, Zulu Proverbs, pp. 725–728. Locator: Printed page 727, entry 13 counted from the top of the unnumbered proverbs page. Italicized isiZulu text, excluding the comma separating the printed English gloss; lower case as printed. Accessed 2026-12-09. [Edition](https://archive.org/details/zuluenglishdict01colegoog) · [Source text](https://archive.org/download/zuluenglishdict01colegoog/page/727.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical spelling, spoken delivery Editorial form: proverb.
+[I] historical spelling, spoken delivery. Editorial form: proverb.

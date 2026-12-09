@@ -34,4 +34,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Polish spelling, spoken delivery, figurative moral Editorial form: fable.
+[I] historical Polish spelling, spoken delivery, figurative moral. Editorial form: fable.

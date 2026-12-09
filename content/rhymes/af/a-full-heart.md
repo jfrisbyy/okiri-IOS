@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek.. Locator: Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying. Accessed 2026-12-09. [Edition](https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php) · [Source text](https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php)
+[V] Adriaan Francken, “Zuid-Afrikaanse spreekwoorden en gezegden”, Neerlandia, jaargang 17 (1913), pp. 212–213, written at Bloemfontein in October 1912. Digital edition from DBNL / Koninklijke Bibliotheek. Locator: Printed p. 212, separately quoted Afrikaans form. The surrounding quotation marks and alphabetical or comparative commentary are not part of the saying. Accessed 2026-12-09. [Edition](https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php) · [Source text](https://www.dbnl.org/tekst/_nee003191301_01/_nee003191301_01_0244.php)
 
 ## Rights
 

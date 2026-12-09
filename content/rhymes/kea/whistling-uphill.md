@@ -7,7 +7,7 @@
 
 ## Source
 
-[V] Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms.. Locator: Printed page 225, riddle 61, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution.. Accessed 2026-12-09. [Edition](https://archive.org/details/folklorefromcape02pars) · [Source text](https://archive.org/download/folklorefromcape02pars/page/225.jpg)
+[V] Elsie Clews Parsons, Folk-Lore from the Cape Verde Islands, Part II (Memoirs of the American Folk-Lore Society XV), 1923. Riddles recorded in historical Cape Verdean Creole, including different island forms. Locator: Printed page 225, riddle 61, locality marker unmarked. Complete challenge and printed solution; editorial numbering, separator dash, locality sigla, and soft line wraps are not part of the spoken riddle. The final line is the solution. Accessed 2026-12-09. [Edition](https://archive.org/details/folklorefromcape02pars) · [Source text](https://archive.org/download/folklorefromcape02pars/page/225.jpg)
 
 ## Rights
 
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical island transcription, spoken delivery Editorial form: riddle.
+[I] historical island transcription, spoken delivery. Editorial form: riddle.

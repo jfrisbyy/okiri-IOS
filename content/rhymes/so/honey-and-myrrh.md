@@ -7,7 +7,7 @@
 
 ## Source
 
-[V] Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy.. Locator: “Sprichwörter”, printed p. 75, line 25–26. Accessed 2026-12-09. [Edition](https://archive.org/details/diesomalisprache01rein) · [Source text](https://archive.org/download/diesomalisprache01rein/page/n88.jpg)
+[V] Leo Reinisch, Die Somali-Sprache, I. Band: Texte (Vienna: Alfred Hölder, 1900). University of Toronto digitized copy. Locator: “Sprichwörter”, printed p. 75, line 25–26. Accessed 2026-12-09. [Edition](https://archive.org/details/diesomalisprache01rein) · [Source text](https://archive.org/download/diesomalisprache01rein/page/n88.jpg)
 
 ## Rights
 
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Historical Somali transcription and typography, not modern standard orthography Editorial form: proverb.
+[I] Historical Somali transcription and typography, not modern standard orthography. Editorial form: proverb.

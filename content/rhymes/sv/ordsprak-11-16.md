@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865. Locator: Printed page 11. Project Runeberg scan 0017. Publication and the absence of a named author are corroborated by the Swedish national catalogue.. Accessed 2026-12-09. [Edition](https://runeberg.org/dsordspr/) · [Source text](https://runeberg.org/dsordspr/0017.html)
+[V] Den svenska ordspråksboken innehållande 3160 ordspråk, Stockholm, 1865. Locator: Printed page 11. Project Runeberg scan 0017. Publication and the absence of a named author are corroborated by the Swedish national catalogue. Accessed 2026-12-09. [Edition](https://runeberg.org/dsordspr/) · [Source text](https://runeberg.org/dsordspr/0017.html)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Swedish spelling Editorial form: proverb.
+[I] historical Swedish spelling. Editorial form: proverb.

@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription.. Locator: Printed page 256, numbered proverb 16. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page.. Accessed 2026-12-09. [Edition](https://archive.org/details/hausafolklorecus02rattuoft) · [Source text](https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg)
+[V] R. Sutherland Rattray, Hausa Folk-lore, Customs, Proverbs, etc., vol. II. Oxford, Clarendon Press, 1913. Part V, Hausa proverbs in historical transcription. Locator: Printed page 256, numbered proverb 16. Transcribed from the page image. Printed footnote callouts and soft line wraps are editorial and omitted. Evidence digest refers to the researcher’s inspection copy of the page. Accessed 2026-12-09. [Edition](https://archive.org/details/hausafolklorecus02rattuoft) · [Source text](https://archive.org/download/hausafolklorecus02rattuoft/page/256.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] figurative; avoids shaming reserved children Editorial form: proverb.
+[I] figurative; avoids shaming reserved children. Editorial form: proverb.

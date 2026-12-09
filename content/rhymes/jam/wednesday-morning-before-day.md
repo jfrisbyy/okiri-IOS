@@ -9,7 +9,7 @@
 
 ## Source
 
-[V] Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907.. Locator: No. LXII (62), p. 167; verse beginning "Wednesday morning before day,". Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/35410) · [Source text](https://www.gutenberg.org/cache/epub/35410/pg35410.txt)
+[V] Jamaican Song and Story, collected and edited by Walter Jekyll. London: David Nutt for the Folk-Lore Society, 1907. Locator: No. LXII (62), p. 167; verse beginning "Wednesday morning before day,". Accessed 2026-12-09. [Edition](https://www.gutenberg.org/ebooks/35410) · [Source text](https://www.gutenberg.org/cache/epub/35410/pg35410.txt)
 
 ## Rights
 
@@ -30,4 +30,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Jamaican spelling, spoken delivery, period transcription of Jamaican speech Editorial form: work chant.
+[I] historical Jamaican spelling, spoken delivery, period transcription of Jamaican speech. Editorial form: work chant.

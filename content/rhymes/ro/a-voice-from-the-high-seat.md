@@ -9,7 +9,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 85, scan n102, riddle no. 442; answer rubric CVI, “Clopotul” (the bell). Suceava county, personally collected, footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n102.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 85, scan n102, riddle no. 442; answer rubric CVI, “Clopotul” (the bell). Suceava county, personally collected, footnote 2. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n102.jpg)
 
 ## Rights
 
@@ -32,4 +32,4 @@ Answer in the source: **Clopotul**. Okiri answer gloss: **the bell**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the bell Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the bell. Editorial form: riddle.

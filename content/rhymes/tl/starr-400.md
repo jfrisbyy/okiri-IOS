@@ -26,4 +26,4 @@ Answer in the source: **Sile**. Okiri answer gloss: **Pepper**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

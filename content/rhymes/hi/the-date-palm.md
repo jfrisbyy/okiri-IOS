@@ -7,7 +7,7 @@
 
 ## Source
 
-[V] कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan. Locator: Printed p. 150, pride section, numbered verse 10. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded.. Accessed 2026-12-09. [Edition](https://archive.org/details/dli.ministry.29057) · [Source text](https://archive.org/download/dli.ministry.29057/page/n160.jpg)
+[V] कबीर साखी संग्रह (Kabīr sākhī saṅgrah), Belvedere, Allahabad, 1912. Ministry of Culture scan. Locator: Printed p. 150, pride section, numbered verse 10. The entry number is cited here and omitted from the quoted lines. Editorial footnote signs, where present, are excluded. Accessed 2026-12-09. [Edition](https://archive.org/details/dli.ministry.29057) · [Source text](https://archive.org/download/dli.ministry.29057/page/n160.jpg)
 
 ## Rights
 
@@ -26,4 +26,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context, discuss the imagery without ranking or shaming children Editorial form: verse.
+[I] historical devotional Hindi / Sant poetry, period spelling, not modern Hindi prose, original sacred-poetry context, discuss the imagery without ranking or shaming children. Editorial form: verse.

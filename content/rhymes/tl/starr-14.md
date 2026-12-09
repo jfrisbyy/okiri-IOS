@@ -26,4 +26,4 @@ Answer in the source: **Batingao**. Okiri answer gloss: **Bell**.
 
 ## Flags
 
-[I] historical spelling Editorial form: riddle.
+[I] historical spelling. Editorial form: riddle.

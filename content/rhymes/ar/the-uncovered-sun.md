@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] historical Egyptian Arabic as dialect media, not a Modern Standard Arabic exemplar, period spelling and figurative language, only the self-contained saying is included; its historical context is a poem about wine Editorial form: proverb.
+[I] historical Egyptian Arabic as dialect media, not a Modern Standard Arabic exemplar, period spelling and figurative language, only the self-contained saying is included; its historical context is a poem about wine. Editorial form: proverb.

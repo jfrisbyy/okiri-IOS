@@ -6,7 +6,7 @@
 
 ## Source
 
-[V] Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column.. Locator: Printed p. 266, saying 13 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied.. Accessed 2026-12-09. [Edition](https://archive.org/details/apracticalgramm00wellgoog) · [Source text](https://archive.org/download/apracticalgramm00wellgoog/page/n286.jpg)
+[V] Charles Wells, A Practical Grammar of the Turkish Language (as Spoken and Written), London: B. Quaritch, 1880. Harvard copy, section “Turkish Proverbs”, middle column. Locator: Printed p. 266, saying 13 counted from the top of the middle transliteration column; physical line wraps and their word-breaking hyphens are removed. The facing English column and Ottoman-script column are not copied. Accessed 2026-12-09. [Edition](https://archive.org/details/apracticalgramm00wellgoog) · [Source text](https://archive.org/download/apracticalgramm00wellgoog/page/n286.jpg)
 
 ## Rights
 
@@ -24,4 +24,4 @@ Independent review: RIGHTS-OK for the historical words and their exact match to 
 
 ## Flags
 
-[I] Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography, Traditional metaphor or observation Editorial form: proverb.
+[I] Printed 1880 Latin transliteration of Ottoman Turkish; not present-day Turkish orthography, Traditional metaphor or observation. Editorial form: proverb.

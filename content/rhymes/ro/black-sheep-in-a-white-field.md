@@ -8,7 +8,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 45, scan n62, riddle no. 244; answer rubric LIV, “Cartea” (the book). Footnote 7 cites Sbiera no.125 and other Romanian editions. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n62.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 45, scan n62, riddle no. 244; answer rubric LIV, “Cartea” (the book). Footnote 7 cites Sbiera no.125 and other Romanian editions. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n62.jpg)
 
 ## Rights
 
@@ -30,4 +30,4 @@ Answer in the source: **Cartea**. Okiri answer gloss: **the book**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the book Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the book. Editorial form: riddle.

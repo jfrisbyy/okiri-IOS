@@ -7,7 +7,7 @@
 
 ## Source
 
-[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898).. Locator: Printed p. 239, scan n256, riddle no. 1206; answer rubric CCXCII, “Nuca” (the walnut). Footnote 5 credits Românul glumeț no.184. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse.. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n256.jpg)
+[V] Artur Gorovei, Cimiliturile românilor (Bucuresci, Institutul de Arte Grafice Carol Göbl, 1898). Locator: Printed p. 239, scan n256, riddle no. 1206; answer rubric CCXCII, “Nuca” (the walnut). Footnote 5 credits Românul glumeț no.184. Verse transcribed as printed. Number, selection asterisk, rubric, and footnote marker are editorial and kept outside the verse. Accessed 2026-12-09. [Edition](https://archive.org/details/artur-gorovei-cimiliturile-romanilor-1898) · [Source text](https://archive.org/download/artur-gorovei-cimiliturile-romanilor-1898/page/n256.jpg)
 
 ## Rights
 
@@ -28,4 +28,4 @@ Answer in the source: **Nuca**. Okiri answer gloss: **the walnut**.
 
 ## Flags
 
-[I] historical Romanian orthography, spoken riddle, answer: the walnut Editorial form: riddle.
+[I] historical Romanian orthography, spoken riddle, answer: the walnut. Editorial form: riddle.

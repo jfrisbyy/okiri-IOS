@@ -1,20 +1,38 @@
-# Tagalog / Filipino (tl): reviews, resolution and verdict
+# Tagalog / Filipino (tl): reviews and disagreement log
 
-**Date:** 9 December 2026 (session 8, languages B). **Files reviewed:**
-`docs/curriculum/tl.md` (the map) and `docs/curriculum/notes/tl.md` (the teaching notes), as
-the author left them: 215 concepts, 215 notes blocks, `validate.py` OK. Format:
-`docs/curriculum/notes/README.md` §4.
+```gate
+language: tl
+reviewer_a: workflow reviewA:tl 2026-12-09
+reviewer_b: workflow reviewB:tl 2026-12-09
+resolver: workflow resolver:tl 2026-12-09
+migration: session 8 migration agent 2026-12-09 (format to STANDARD; see Post-review changes)
+independent: yes
+findings_a: 16
+findings_b: 11
+applied: 27
+rejected: 0
+owner: 0
+open: 0
+```
+
+**Date:** 9 December 2026 (session 8, languages B). **What was reviewed:** the map
+`docs/curriculum/tl.md` and the interim notes `docs/curriculum/notes/tl.md` (then one file
+holding the teaching notes, the completeness check, the pronunciation notes and the frequency
+plan), as the author left them: 215 concepts, 215 notes blocks, `validate.py` OK. Interim format:
+`docs/curriculum/notes/README.md` §4. The same day the files were migrated to
+`docs/languages/STANDARD.md` (five files); the reviewers did not see the migrated form (see
+"Post-review changes (migration)").
 
 **AI only.** Both reviewers and the resolver are AI. **No native speaker checked any of this
-work, and none is promised.** Tagalog claims that nobody opened at a source today stay [I].
-The open items in §5 say which of them matter.
+work, and none is promised.** Tagalog claims that nobody opened at a source stay [I].
 
-Each reviewer worked without seeing the other's findings:
+**Independence.** Two separate agent runs, each given only the language's files, the format and
+the cited references, never the other's findings:
 - **Reviewer A** checked linguistic accuracy, from [I] knowledge of Schachter & Otanes 1972
-  (S&O72), Kroeger 1993 and US university course order. A opened none of these works today.
-- **Reviewer B** checked learning design, evidence and the frequency-source licence. B
-  re-fetched the FineWeb-2 card and API metadata, the ODC-By 1.0 text, the Common Crawl terms,
-  the FLEURS card, the FrequencyWords files and calamanCy's card today, and reproduced the
+  (S&O72), Kroeger 1993 and US university course order. A opened none of these works.
+- **Reviewer B** checked learning design, completeness, evidence and the frequency-source
+  licence. B re-fetched the FineWeb-2 card and API metadata, the ODC-By 1.0 text, the Common
+  Crawl terms, the FLEURS card, the FrequencyWords files and calamanCy's card, and reproduced the
   test-split statistics exactly.
 
 The resolver weighed each finding on its merits and checked these claims itself:
@@ -44,39 +62,47 @@ The resolver did not check the Tagalog facts in Reviewer A's findings at a sourc
 They are accepted as [I] because they agree with the resolver's own knowledge, and they stay
 [I] in the files. Where the resolver refined a fix, the change is described below.
 
-**Result after resolution:**
-- **Map:** **217** concepts (A1 55, A2 53, B1 43, B2 28, C1 22, C2 16; 199 count for
-  level-up).
-  - Two A2 grammar concepts were added: `stative-naka` and `manner-demonstratives-tl`.
-  - No id was renamed, deleted or re-levelled. One display name changed: `paki-requests` is
-    now "Paki- and pa- requests".
-  - 20 descriptions were re-worded, 9 concepts had their prerequisites changed, and two
-    concepts gained the `cando.c2.grammar` citation.
-- **Notes:** 217 blocks, one per id, in map order, and every block now has a mastery line.
-- `validate.py` reports OK.
+**Result after resolution:** 217 concepts (A1 55, A2 53, B1 43, B2 28, C1 22, C2 16; 199 count
+for level-up). Two A2 grammar concepts were added (`stative-naka`, `manner-demonstratives-tl`);
+no id was renamed, deleted or re-levelled; one display name changed (`paki-requests` is now
+"Paki- and pa- requests"); 20 descriptions were re-worded, 9 concepts had their prerequisites
+changed, and two concepts gained the `cando.c2.grammar` citation. 217 notes blocks, each with a
+mastery line. `validate.py` OK.
+
+**Blockers.** Reviewer A raised two blockers (A1, A2); both were applied by the resolver, so no
+blocker is outstanding and no concept is marked pending. The interim verdict was **PASS WITH
+OPEN ITEMS**; every open item is now an `owner` row in the log below and a map judgement call
+(calls 12–22).
+
+**Outcome column.** `applied`: the change is in the files. A finding marked "partly" in the
+interim resolution is `applied` here, with the part not taken logged. `rejected (see log)`: not
+applied, reason in the log. `owner`: an owner decision is needed. Gate counts: 27 findings
+applied, 0 rejected and 0 left to the owner as whole findings; one sub-point (the cross-category
+reorder in B10) was rejected and is log row D3, and the parts of A3, A10, B3, B4, B5 and B11 that
+need the owner are log rows D5–D11.
 
 ---
 
-## 1. Reviewer A: linguistic accuracy
+## Reviewer A (linguistic accuracy)
 
-| # | Severity | Finding (short) | Concepts |
-|---|---|---|---|
-| A1 | blocker | The map says all five pseudo-verbs take a ng-actor. That is wrong for *puwede/maaari* and *dapat*, which take the ang-form plus the linker, so learners would produce *puwede ko*-type errors. | `pseudo-verbs-gusto`, `ng-pronouns`, `polite-requests` |
-| A2 | blocker | `imperatives-tl` gives "infinitive (-um-, mag-, -in) + ka/kayo". With an object-focus infinitive, the addressee is *mo/ninyo*; *-in* + *ka* means "you will be V-ed". | `imperatives-tl`, `in-object-focus`, `ng-pronouns` |
-| A3 | major | The clitic order is stated wrongly. Only one-syllable pronouns precede the particles; two-syllable pronouns follow them. *po* comes early, before *ba*; *din/rin* and *lang* come before *ba*. | `enclitic-order`, `clitic-pronoun-position`, `po-opo-respect` |
-| A4 | major | The portmanteau *kita* (*ko* + *ka*) is missing. The map has only the rare dual reading. | `inclusive-exclusive-we`, `ng-pronouns`, `clitic-pronoun-position`, `in-object-focus` |
-| A5 | major | Stative *naka-* has no concept, although the map uses *nakatira sa* at A1 and the notes contrast it with *nakaka-*. | `nakaka-adjectives`, `abilitative-maka`, `introducing-yourself` |
-| A6 | major | The demonstratives are incomplete: the *nandito/narito* series and the manner series *ganito/ganyan/ganoon* are missing. | `demonstratives-tl`, `sa-marker`, `spoken-fillers` |
-| A7 | major | `question-words-tl` lacks *gaano* + *ka-* + root and *kanino*. | `question-words-tl`, `comparatives-mas`, `time-frequency-tl` |
-| A8 | major | The formal (*nakatatawa*) and colloquial (*nakakatawa*) reduplication after multi-syllable prefixes is never described, and the notes give a wrong form, *nakakà-*. | `nakaka-adjectives`, `abilitative-maka`, `formal-register`, `recent-perfective-ka` |
-| A9 | minor | `nang-vs-ng` lists "too much" as a use of *nang*. It is not one, and the repeated-verb use is missing. | `nang-vs-ng`, `repetitive-actions`, `manner-adverbs` |
-| A10 | minor | Allomorphy gaps: the prefix *um-* on vowel-initial roots; *in-*/*ni-* for *-in-*; the *-hin/-han* condition (vowel-final roots without a glottal stop). | `um-verbs-aspect`, `in-object-focus`, `an-locative-focus`, `affix-sound-changes` |
-| A11 | minor | The *pa-* request prefix (*pabili*-type) is used but not taught, so the *paki-*/*pa-* contrast is missing. | `paki-requests`, `everyday-transactions`, `polite-requests` |
-| A12 | minor | `deep-affixation-recognition` lists *pakiki-* and *mapag-*, which are everyday forms taught earlier; *maki-* … *-in* is doubtful. | `deep-affixation-recognition`, `social-maki`, `word-building`, `cultural-values-vocab` |
-| A13 | minor | `reciprocal-mag-an`'s only example, *nag-usap*, has no *-an*. | `reciprocal-mag-an` |
-| A14 | minor | A word-final glottal stop is lost phrase-medially and before the linker, which is not said. Separately, "hyphenating CV reduplication" is called an error, but English roots take the hyphen. | `glottal-stop`, `stress-and-accent-marks`, `hyphen-and-loan-spelling`, `english-words-tagalog-grammar` |
-| A15 | minor | The *naka-* experience question and the *makiki-* service requests are needed as A2 chunks; their concepts stay at B1. | `abilitative-maka`, `social-maki`, `past-time-reference`, `polite-requests` |
-| A16 | minor | *Pakiulit.* (a punctuated one-word clause) and *ang batang kumakain* remain in the example column. | `paki-requests`, `relative-linker-clauses` |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| A1 | map, notes | `pseudo-verbs-gusto`, `ng-pronouns`, `polite-requests` | blocker | The map says all five pseudo-verbs take a ng-actor. That is wrong for *puwede/maaari* and *dapat*, which take the ang-form plus the linker, so learners would produce *puwede ko*-type errors. | applied (refined: actor form follows the next verb's focus) |
+| A2 | map, notes | `imperatives-tl`, `in-object-focus`, `ng-pronouns` | blocker | `imperatives-tl` gives "infinitive (-um-, mag-, -in) + ka/kayo". With an object-focus infinitive, the addressee is *mo/ninyo*; *-in* + *ka* means "you will be V-ed". | applied |
+| A3 | map, notes | `enclitic-order`, `clitic-pronoun-position`, `po-opo-respect` | major | The clitic order is stated wrongly. Only one-syllable pronouns precede the particles; two-syllable pronouns follow them. *po* comes early, before *ba*; *din/rin* and *lang* come before *ba*. | applied (rarer particle order hedged; owner, log D7) |
+| A4 | map, notes | `inclusive-exclusive-we`, `ng-pronouns`, `clitic-pronoun-position`, `in-object-focus` | major | The portmanteau *kita* (*ko* + *ka*) is missing. The map has only the rare dual reading. | applied (re-description in `ng-pronouns`; no new id) |
+| A5 | map, notes | `nakaka-adjectives`, `abilitative-maka`, `introducing-yourself` | major | Stative *naka-* has no concept, although the map uses *nakatira sa* at A1 and the notes contrast it with *nakaka-*. | applied (`stative-naka` added) |
+| A6 | map, notes | `demonstratives-tl`, `sa-marker`, `spoken-fillers` | major | The demonstratives are incomplete: the *nandito/narito* series and the manner series *ganito/ganyan/ganoon* are missing. | applied (split: `demonstratives-tl` extended, `manner-demonstratives-tl` added) |
+| A7 | map, notes | `question-words-tl`, `comparatives-mas`, `time-frequency-tl` | major | `question-words-tl` lacks *gaano* + *ka-* + root and *kanino*. | applied |
+| A8 | map, notes | `nakaka-adjectives`, `abilitative-maka`, `formal-register`, `recent-perfective-ka` | major | The formal (*nakatatawa*) and colloquial (*nakakatawa*) reduplication after multi-syllable prefixes is never described, and the notes give a wrong form, *nakakà-*. | applied |
+| A9 | map, notes | `nang-vs-ng`, `repetitive-actions`, `manner-adverbs` | minor | `nang-vs-ng` lists "too much" as a use of *nang*. It is not one, and the repeated-verb use is missing. | applied (function list tagged [I]) |
+| A10 | notes | `um-verbs-aspect`, `in-object-focus`, `an-locative-focus`, `affix-sound-changes` | minor | Allomorphy gaps: the prefix *um-* on vowel-initial roots; *in-*/*ni-* for *-in-*; the *-hin/-han* condition (vowel-final roots without a glottal stop). | applied (forms [I]; owner, log D8) |
+| A11 | map, notes | `paki-requests`, `everyday-transactions`, `polite-requests` | minor | The *pa-* request prefix (*pabili*-type) is used but not taught, so the *paki-*/*pa-* contrast is missing. | applied (display name changed, id kept) |
+| A12 | map, notes | `deep-affixation-recognition`, `social-maki`, `word-building`, `cultural-values-vocab` | minor | `deep-affixation-recognition` lists *pakiki-* and *mapag-*, which are everyday forms taught earlier; *maki-* … *-in* is doubtful. | applied |
+| A13 | map, notes | `reciprocal-mag-an` | minor | `reciprocal-mag-an`'s only example, *nag-usap*, has no *-an*. | applied |
+| A14 | notes (now phonology), notes | `glottal-stop`, `stress-and-accent-marks`, `hyphen-and-loan-spelling`, `english-words-tagalog-grammar` | minor | A word-final glottal stop is lost phrase-medially and before the linker, which is not said. Separately, "hyphenating CV reduplication" is called an error, but English roots take the hyphen. | applied |
+| A15 | map, notes | `abilitative-maka`, `social-maki`, `past-time-reference`, `polite-requests` | minor | The *naka-* experience question and the *makiki-* service requests are needed as A2 chunks; their concepts stay at B1. | applied (A2 chunks; concepts stay at B1) |
+| A16 | map, notes | `paki-requests`, `relative-linker-clauses` | minor | *Pakiulit.* (a punctuated one-word clause) and *ang batang kumakain* remain in the example column. | applied (label rule, log D4) |
 
 **A's overall view:** 2 blockers, 7 majors, 7 minors.
 - **Correct as described:** the marker system, the linker allomorphy, *mga* /maŋa/, *ng*
@@ -87,21 +113,21 @@ They are accepted as [I] because they agree with the resolver's own knowledge, a
 - **Invented text:** the notes have no Tagalog example sentences; the map has the two
   borderline items of A16.
 
-## 2. Reviewer B: learning design and evidence
+## Reviewer B (pedagogy and completeness)
 
-| # | Severity | Finding (short) | File |
-|---|---|---|---|
-| B1 | major | Core A1 interaction concepts are gated behind clitic placement or full aspect, and the app blocks lesson items until prerequisites are mastered. The affected concepts are `yes-no-questions-ba`, `basic-particles`, `paki-requests` and `pseudo-verbs-gusto` (which passes the gate on to `likes-and-dislikes` and `everyday-transactions`). `question-intonation` sits behind `yes-no-questions-ba`, which is backwards. | map |
-| B2 | major | Three productive concepts depend on pronunciation concepts that cannot be scored: `informal-messages` ← `colloquial-contractions`, `reported-speech-daw` ← `d-r-alternation`, `irony-and-understatement` ← `expressive-intonation`. | map |
-| B3 | major | `cando.c2.grammar` is served only by recognition-only concepts. No recognition-only mechanism exists for tl in the app, and Proving content §1 says "three" grammar recognition-only concepts where there are four. | map, notes |
-| B4 | major | Mastery evidence is often not concrete or not achievable: vague B2–C2 lines ("rated precise", "smooth repairs"), spoken tasks with no tl recogniser, no feed-path evidence, 17 blocks with no mastery line, and a self-contradictory `feelings-vocab`. | notes |
-| B5 | major | The licence claim is correct, re-checked at the source. But ODC-By-1.0 is not among STANDARD.md's allowed primary licences, the brief says FineWeb-2 is "never the ranking source", and the map's vocabulary section disagrees with the notes. | notes, map |
-| B6 | minor | A credit notice is arguably needed even for a server-only table, because learners see ranked lists (ODC-By §4.3). FLEURS derives from FLoRes, whose licence may be CC BY-SA [I]. | notes |
-| B7 | minor | FineWeb-2 over-ranks written-news forms (*ay*, *upang*, *dahil*); there is no demote or hold list. | notes |
-| B8 | minor | Invented-text residue: *Pakiulit.*, and clause-like chunks in five descriptions and two notes lines. | map, notes |
-| B9 | minor | Evidence tags are too strong: the KWF catalogue was "seen in search results" but listed as checked, FLEURS has no URL, and the Azure claim is tagged [V] where it is [V-doc]. | map |
-| B10 | minor | Order and coverage slips. Two rows sit before their prerequisites (`introducing-yourself`/`greetings-politeness`, `nature-and-animals-vocab`/`weather-vocab`). `negation-hindi-huwag` teaches *wala* without `existential-may-wala`. `cando.b2.phonology` rests on one concept. | map |
-| B11 | minor | S2 is marked N/A although the grader normalises apostrophes and hyphens; the "(added …)" marker sits in block headings; the README index still says 202. | notes |
+| # | file | concept or section | severity | finding | outcome |
+|---|---|---|---|---|---|
+| B1 | map | A1 prerequisites (`yes-no-questions-ba`, `basic-particles`, `paki-requests`, `pseudo-verbs-gusto`, `question-intonation`) | major | Core A1 interaction concepts are gated behind clitic placement or full aspect, and the app blocks lesson items until prerequisites are mastered. The affected concepts are `yes-no-questions-ba`, `basic-particles`, `paki-requests` and `pseudo-verbs-gusto` (which passes the gate on to `likes-and-dislikes` and `everyday-transactions`). `question-intonation` sits behind `yes-no-questions-ba`, which is backwards. | applied |
+| B2 | map | `informal-messages`, `reported-speech-daw`, `irony-and-understatement` | major | Three productive concepts depend on pronunciation concepts that cannot be scored: `informal-messages` ← `colloquial-contractions`, `reported-speech-daw` ← `d-r-alternation`, `irony-and-understatement` ← `expressive-intonation`. | applied |
+| B3 | map, notes | `cando.c2.grammar`; Proving content §1 | major | `cando.c2.grammar` is served only by recognition-only concepts. No recognition-only mechanism exists for tl in the app, and Proving content §1 says "three" grammar recognition-only concepts where there are four. | applied (FE-21 exemption and per-row flag: owner, log D9) |
+| B4 | notes | mastery lines (§2 blocks) | major | Mastery evidence is often not concrete or not achievable: vague B2–C2 lines ("rated precise", "smooth repairs"), spoken tasks with no tl recogniser, no feed-path evidence, 17 blocks with no mastery line, and a self-contradictory `feelings-vocab`. | applied (default mastery and evidence rule; per-block feed clauses and rubric sign-off: owner, log D5) |
+| B5 | notes, map | frequency plan §4.1; map vocabulary targets | major | The licence claim is correct, re-checked at the source. But ODC-By-1.0 is not among STANDARD.md's allowed primary licences, the brief says FineWeb-2 is "never the ranking source", and the map's vocabulary section disagrees with the notes. | applied (migration: primary is now FLEURS `fil_ph`, FineWeb-2 an internal cross-check; ODC-By admission: owner, log D6) |
+| B6 | notes | frequency plan §4.2, §4.6 | minor | A credit notice is arguably needed even for a server-only table, because learners see ranked lists (ODC-By §4.3). FLEURS derives from FLoRes, whose licence may be CC BY-SA [I]. | applied (FLORES licence read in the migration: CC BY-SA 4.0, log D13) |
+| B7 | notes | frequency plan §4.5 | minor | FineWeb-2 over-ranks written-news forms (*ay*, *upang*, *dahil*); there is no demote or hold list. | applied |
+| B8 | map, notes | example column; five descriptions; two notes lines | minor | Invented-text residue: *Pakiulit.*, and clause-like chunks in five descriptions and two notes lines. | applied (label rule, log D4) |
+| B9 | map | Sources and evidence tags | minor | Evidence tags are too strong: the KWF catalogue was "seen in search results" but listed as checked, FLEURS has no URL, and the Azure claim is tagged [V] where it is [V-doc]. | applied |
+| B10 | map | row order; `negation-hindi-huwag`; `cando.b2.phonology` | minor | Order and coverage slips. Two rows sit before their prerequisites (`introducing-yourself`/`greetings-politeness`, `nature-and-animals-vocab`/`weather-vocab`). `negation-hindi-huwag` teaches *wala* without `existential-may-wala`. `cando.b2.phonology` rests on one concept. | applied (cross-category reorder sub-point rejected, see log D3) |
+| B11 | notes | S2 row; block headings; README index | minor | S2 is marked N/A although the grader normalises apostrophes and hyphens; the "(added …)" marker sits in block headings; the README index still says 202. | applied (README index count: owner, log D11) |
 
 **B's overall view:** the completeness table holds up. All shared can-do §2 ids are present,
 the notes have exactly 215 blocks in map order, and `validate.py` passes. The notes'
@@ -109,9 +135,9 @@ evidence tags are honest: B re-fetched or recomputed every [V] claim. The licenc
 (ODC-By 1.0: commercial use allowed, no share-alike, notice and same-licence conveyance for a
 shipped derivative) is correct. There are no blockers. B1–B5 needed resolution before a PASS.
 
----
+## Resolution detail
 
-## 3. Resolution table
+The interim resolution table, unchanged (decision, what changed, why).
 
 | Finding | Decision | What changed | Why |
 |---|---|---|---|
@@ -143,129 +169,70 @@ shipped derivative) is correct. There are no blockers. B1–B5 needed resolution
 | B10 | partly | `weather-vocab` now precedes `nature-and-animals-vocab` in the implementation list, the level table, the bullets and the notes. `negation-hindi-huwag` gained the prerequisite `existential-may-wala`. `connected-speech-reductions` now covers stress and intonation marking contrast at speed. The reorder of `introducing-yourself` and `greetings-politeness` was **rejected** (see §4). | The rejected reorder would break the category order that the format uses. |
 | B11 | accepted | The S2 row was rewritten as covered by grader normalisation (curly and straight apostrophes, hyphen forms, *n* for *ñ*). The "(added …)" markers moved from 13 headings into the first bullet. The README index update stays with the index owner (open item). | Format and honesty. |
 
-## 4. Disagreement log
+## Disagreement log
 
-1. **Pseudo-verb prerequisites (A1 vs B1).**
-   - **A's position:** mastery must test both actor sets, which uses infinitives (so it
-     implies `um-verbs-aspect`).
-   - **B's position:** `pseudo-verbs-gusto` should depend on `ng-pronouns` only, so that
-     *gusto ko* + noun is not gated.
-   - **Outcome:** B's edge was taken. A's requirement is met within it: A1 mastery uses noun
-     complements and the commonest infinitives as chunks, and productive infinitives are
-     taught after `um-verbs-aspect` in the notes. `ang-pronouns` is reached through
-     `ng-pronouns`, so the ang-set for *puwede/dapat* is not left ungated.
-   - **Open only if** the owner wants a second concept for pseudo-verb + infinitive, which
-     would be a new id.
-2. **`question-intonation` and `yes-no-questions-ba` (B1 internal).**
-   - **B's position:** B offered "`yes-no-questions-ba` may depend on `question-intonation`".
-   - **Against it:** B2 says no non-pronunciation concept should depend on a pronunciation
-     concept.
-   - **Outcome:** B2's rule wins. Neither concept now depends on the other, and the notes
-     pair them in teaching.
-3. **Row order of `introducing-yourself` before `greetings-politeness` (B10, rejected).**
-   - **B's position:** a concept should not come before its prerequisite in the
-     implementation list or the notes.
-   - **Resolver's position:** the implementation list is ordered by category (grammar,
-     vocabulary, pronunciation, phrasing, register), as `can-do.md` §4 and every other map
-     do. `introducing-yourself` is phrasing and `greetings-politeness` is register, so moving
-     one across categories would break the bullets' and the notes' category grouping. The
-     app resolves prerequisites by id, not by row position.
-   - **Outcome:** rejected. Within one category the dependent now follows its prerequisite
-     (the `weather-vocab` swap).
-   - **Open:** if the bundle loader ever uses row order as teaching order, a topological
-     sort in the loader settles it.
-4. **Invented text: what counts as a label (A16, B8; the author's open question).**
-   - **Ruling:** a fixed formula or frame of up to three words with no clause built by the
-     writer is a label, a citation form of a fixed expression. Examples: *sa loob ng*, *para
-     sa*, *puwede po ba*, *para po*, *bayad po*, *mano po*, *utang na loob*, *bahala na*, *sa
-     tingin ko*.
-   - **Not a label:** anything with a verb and its own arguments, or with sentence
-     punctuation. Such items were replaced: *Pakiulit.*, *ang batang kumakain*, *Sino ang …?
-     Ako ang …*, *titingnan ko*, *gusto kong maging*, *gumawa ng desisyon*, *ano sa tingin
-     mo*.
-   - **Agreement:** A and B agreed on every item they both named.
-   - **Open:** the owner may want a stricter rule (single words only). Applying it would
-     touch about 20 example cells and is mechanical.
-5. **Feed evidence granularity (B4, partly).**
-   - **B's position:** a feed-path clause in every block.
-   - **Outcome:** one default rule at the head of notes §2, as was done for ms.
-   - **For per-block clauses:** they are explicit for content authors.
-   - **Against:** about 200 near-identical lines that drift, while the rule is mechanical.
-   - **Open:** the `MasteryRule` owner decides whether per-concept feed items are needed in
-     the data. If so, they can be generated from the rule.
-6. **Primary frequency source (B5, partly; the author's §5 item 1).**
-   - **Author's position:** filtered FineWeb-2 is the only licence-clear large corpus today,
-     so it should be the base ranking.
-   - **B's position:** this contradicts STANDARD.md, the brief and the map.
-   - **Outcome:** the conflict is recorded in both files and the map and brief stand.
-   - **Open:** settled by either (a) session 7 or the owner adding ODC-By-1.0 to STANDARD.md's
-     `primary_licence` values, or (b) the owner naming `okiri-own` captions as primary with
-     FineWeb-2 as the interim base. The resolver's view is that (b) fits the existing
-     documents and (a) is defensible on the licence text *(judgement)*.
-7. **Clitic order detail (A3).** A asked to mark the rarer particles' order as unverified
-   rather than fixed, and B did not raise it. **Outcome:** A's fix was applied as written.
-   **Open:** reading S&O72 ch. 6 settles the full order (notes §5 item 12).
-8. **No other conflicts.** A's linguistic findings and B's design findings did not contradict
-   each other elsewhere. A16 and B8 overlap and agree.
+Every rejected finding or sub-point, every point where A and B disagreed, and every open item of
+the interim verdict and of the interim notes §5. `owner` rows are also map judgement calls.
 
-The only rejection is the cross-category reorder in B10 (item 3). Every other finding was
-accepted or partly accepted.
+| # | topic | reviewer A | reviewer B | resolution | reason | status |
+|---|---|---|---|---|---|---|
+| D1 | Pseudo-verb prerequisites (A1 vs B1) | Mastery must test both actor sets, which uses infinitives (so it implies `um-verbs-aspect`). | `pseudo-verbs-gusto` should depend on `ng-pronouns` only, so that *gusto ko* + noun is not gated. | B's edge taken. A1 mastery uses noun complements and the commonest infinitives as chunks; productive infinitives are taught after `um-verbs-aspect` in the notes. `ang-pronouns` is reached through `ng-pronouns`, so the ang-set for *puwede/dapat* is not left ungated. | Meets both: no A1 gate, both actor sets tested. A second concept for pseudo-verb + infinitive would be a new id; offered to the owner as map call 22, not needed for correctness. | resolved |
+| D2 | `question-intonation` and `yes-no-questions-ba` (B1 internal) | — | B offered "`yes-no-questions-ba` may depend on `question-intonation`". | Neither depends on the other; the notes pair them in teaching. | B2's own rule: no non-pronunciation concept depends on a pronunciation concept. | resolved |
+| D3 | Row order of `introducing-yourself` before `greetings-politeness` (B10, sub-point rejected) | — | A concept should not come before its prerequisite in the implementation list or the notes. | Rejected. Within one category the dependent now follows its prerequisite (the `weather-vocab` swap). | The list is ordered by category, as `can-do.md` §4 and every other map do; the app resolves prerequisites by id, not row position. If the bundle loader ever uses row order as teaching order, a topological sort settles it (map call 12). | owner |
+| D4 | Invented text: what counts as a label (A16, B8; the author's question) | Replace the punctuated and clause-like items. | Replace the clause-like chunks in five descriptions and two notes lines. | Ruling: a fixed formula or frame of up to three words with no writer-built clause is a label (*sa loob ng*, *para sa*, *puwede po ba*, *para po*, *bayad po*, *mano po*, *utang na loob*, *bahala na*, *sa tingin ko*); anything with a verb and its own arguments, or sentence punctuation, was replaced (*Pakiulit.*, *ang batang kumakain*, *Sino ang …? Ako ang …*, *titingnan ko*, *gusto kong maging*, *gumawa ng desisyon*, *ano sa tingin mo*). | A and B agreed on every item they both named. The owner may want a stricter rule (single words only), which would touch about 20 example cells (map call 13). | owner |
+| D5 | Feed evidence granularity and mastery sign-off (B4, partly) | — | A feed-path clause in every block. | One default mastery and evidence rule at the head of the notes, as for ms. | Per-block clauses are explicit but would be ~200 near-identical lines that drift. The `MasteryRule` owner signs off the default rule and the CEFR-band rubric and decides whether per-concept feed items are needed in data; spoken mastery waits for a tl recogniser (map call 14). | owner |
+| D6 | Primary frequency source (B5; the author's §5 item 1) | — | Filtered FineWeb-2 as primary contradicts STANDARD.md, the brief and the map. | Migration: the primary is now FLEURS `fil_ph` (treated as CC BY-SA 4.0), with caption counts as re-ranker; FineWeb-2 (ODC-By 1.0) is an internal cross-check. Map and brief now agree with the plan. | ODC-By 1.0 is not in the STANDARD §2.4 allowed set. Whether it joins the set (so FineWeb-2 can rank again), and the lawyer questions on Common Crawl's third-party-rights clause and the GPL-trained server-side model, are owner items (map call 15). | owner |
+| D7 | Clitic order detail (A3) | Mark the rarer particles' order as unverified rather than fixed. | — (not raised) | A's fix applied as written: the rarer inner order is hedged and not tested. | Reading S&O72 ch. 6 settles the full order (map call 16). | owner |
+| D8 | Forms checked only from memory (interim open item 5; notes §5 items 5 and 12; A10) | — | — | Kept as [I] and listed: the *ni-* allomorph, the *nang* function list, *magsi-*/*magsipag-*, the range of stative *naka-*, *baka*/*siguro*/*malamang*, *sinuman*/*anuman*/*kailanman*, productive reduplication patterns, *galing* vs *mula*, the KWF hyphen rules. | Reading S&O72 ch. 5–6 and the KWF *Manwal* settles most; no content is written on them until then (map call 17). | owner |
+| D9 | FE-21 recognition-only exemption and a per-row flag (B3; interim open item 4) | — | `cando.c2.grammar` must not rest on recognition-only concepts. | `fine-modification` and `self-repair-and-restructuring` now serve it productively; the exemption is still needed for `instrumental-ipang`, `deep-affixation-recognition`, `regional-tagalog-recognition`, `archaic-literary-forms`. | The FE-21 exemption and a per-row flag in the tl bundle are the owner's decision; `ConceptTaxonomy.recognitionOnlyIds` holds two French ids (map call 18). | owner |
+| D10 | Leipzig corpus and machine-translated web text (interim open items 6–7; notes §5 items 3–4) | — | — | Not settled: Leipzig served an anti-bot page; the `tl.`/`fil.` subdomain sites are only inferred to be machine translation [I]; the spam filter is a word-list heuristic. | Needs a retry from a normal browser and a classifier before the FineWeb-2 cross-check runs on the train file (map call 19). | owner |
+| D11 | `docs/curriculum/README.md` count (B11; interim open item 8) | — | Update the index from 202. | Outside this session's files. | The index owner updates tl to 217 (55/53/43/28/22/16) (map call 20). | owner |
+| D12 | `interjections-tl` category (interim open item 9; notes §5 item 8) | — | — | Filed as vocabulary (counts for level-up). | Moving it to phrasing is a category change only, no rename; the owner's call (map call 21). | owner |
+| D13 | FLoRes licence behind FLEURS (B6; notes §5 item 11) | — | FLEURS derives from FLoRes, whose licence may be CC BY-SA [I]. | Read in the migration: the FLORES README states "FLORES-200: CC-BY-SA 4.0" [V, 9 Dec 2026]. The frequency plan treats FLEURS `fil_ph` as CC BY-SA 4.0 (the stricter licence) and ships derived counts, if ever, as their own CC BY-SA file. | Both licences are in the allowed set; the stricter reading costs only a separate file and the attribution. | resolved |
 
----
+No other conflicts: A's linguistic findings and B's design findings did not contradict each
+other elsewhere, and A16 and B8 overlap and agree.
 
-## 5. Verdict
+## Verdict
 
-**PASS WITH OPEN ITEMS.**
+**PASS (curriculum documents), with owner items.** Both blockers (A1, A2), all seven of A's
+majors and all five of B's majors are applied; no concept is pending. Owner items D3–D12 are
+map judgement calls 12–21 (and call 22 from D1). None of them makes the files teach something
+false as they stand, but D7 and D8 must be settled before content is authored on the forms they
+name, and D6 before FineWeb-2 counts shape any shipped order.
 
-What was fixed:
-- **Both blockers:** the pseudo-verb actor sets and *mo/ninyo* with object-focus imperatives.
-- **The linguistic majors:** clitic order, *kita*, stative *naka-*, the *nandito* and
-  *ganito* series, *kanino* and *gaano*, and the reduplication patterns.
-- **The design majors:** A1 gating (B1), pronunciation gates (B2) and C2 grammar evidence
-  (B3).
+**Open, and not an owner decision:** no native review. Every Tagalog form, rule and placement is
+AI-written [I] and checked only by two AI reviewers and an AI resolver. No native-speaker check
+exists or is promised.
 
-The map validates with 217 concepts and the notes have 217 blocks. Two majors stay partly
-open: B4 (per-block feed items and rubric sign-off) and B5 (primary frequency source,
-an owner decision). They are listed below with the other open items.
+## Post-review changes (migration)
 
-**Open items**
-1. **No native review.** Every Tagalog form, rule and placement is AI-written [I] and checked
-   only by two AI reviewers and an AI resolver. No native-speaker check exists or is
-   promised.
-2. **Primary frequency source (B5, open major).** Either add ODC-By-1.0 to
-   `docs/languages/STANDARD.md` (session 7 or the owner), or name `okiri-own` captions as
-   primary with filtered FineWeb-2 as the interim base. The brief (`docs/languages/tl.md`
-   §2.1) and the map's vocabulary section must then be reconciled by their owners.
-3. **Mastery evidence (B4, open major in part).** The `MasteryRule` owner must sign off the
-   §2 default rule, the shared CEFR-band rubric for AI-judged items, and whether per-concept
-   feed items are needed in data. Spoken mastery waits for a tl learner recogniser.
-4. **FE-21 recognition-only exemption** for `instrumental-ipang`,
-   `deep-affixation-recognition`, `regional-tagalog-recognition` and `archaic-literary-forms`.
-   The tl bundle also needs a per-row recognition-only flag; `ConceptTaxonomy.recognitionOnlyIds`
-   holds only two French ids.
-5. **Forms checked only from memory:**
-   - the inner order of the rarer clitic particles;
-   - the *ni-* allomorph;
-   - the *nang* function list;
-   - *magsi-*/*magsipag-* as literary;
-   - the range of stative *naka-*;
-   - the strength order *baka/siguro/malamang*;
-   - *sinuman/anuman/kailanman*;
-   - which reduplication patterns are productive;
-   - *galing* vs *mula*;
-   - the KWF hyphen rules.
-
-   Reading S&O72 ch. 5–6 and the KWF *Manwal* would settle most of them.
-6. **Licences still unsettled:**
-   - Common Crawl third-party-rights clause and word counts (lawyer);
-   - the server-side MIT model trained partly on GPL-3.0 data (lawyer);
-   - Leipzig Tagalog (not verified);
-   - the FLoRes licence behind FLEURS: FLEURS counts stay server-side until it is read.
-7. **Spam filter.** Replace the word-list spam filter and the `tl.`/`fil.` subdomain rule
-   with a classifier before ranking the 3.6 GB train file.
-8. **Index.** `docs/curriculum/README.md` still lists tl at 202 (55/43/39/27/22/16). It
-   should read 217 (55/53/43/28/22/16), and that update belongs to the index owner.
-9. **Owner choices carried from the author:**
-   - whether `interjections-tl` moves from vocabulary to phrasing (a category change only);
-   - judgement calls 1–11 in the map;
-   - the stricter invented-text rule, if wanted (§4 item 4).
+Made on 9 December 2026 by the session 8 migration agent, after the two reviews and the
+resolution; **the reviewers did not see these**:
+1. **Format.** The interim notes file was split into the five STANDARD files: the map (with a
+   new `## Completeness checklist` coverage block), the notes (`### \`id\`` entries with Form /
+   Use / Pitfalls / Teach and prove / Sources), `docs/curriculum/phonology/tl.md`,
+   `docs/curriculum/frequency/tl.md` and this review file (the interim resolution table is kept
+   unchanged under "Resolution detail"). No concept was added, renamed, removed or re-levelled
+   (217).
+2. **Primary frequency source changed** from filtered FineWeb-2 (ODC-By 1.0) to FLEURS `fil_ph`,
+   because ODC-By 1.0 is not in the STANDARD §2.4 allowed set (log D6). The gate declares
+   CC BY-SA 4.0, not the card's CC BY 4.0, because the FLORES README read today states
+   CC BY-SA 4.0 for FLORES-200 (log D13). The CC BY-SA 4.0 and CC BY 4.0 legal codes, the
+   FLEURS card and API metadata, the FLORES README and ODC-By 1.0 were read with curl on
+   9 December 2026 [V]; `licence_checked: 2026-12-09 [V]`. The FLEURS `fil_ph` TSVs were
+   downloaded, checksummed and counted [V computed]. The map's "Open" note in "Vocabulary
+   targets per level" was replaced by a "Settled in the migration" note.
+3. **New text not reviewed:** the coverage block's domain and `specific` rows and their notes;
+   the per-entry **Sources** field in the notes (built from the map's source column); the
+   **Pitfalls** of the 46 vocabulary entries (new, [I]); the pronunciation and vocabulary
+   **Use** fields (the map descriptions); phrasing and register **Pitfalls**, which are the former
+   "Register boundary" text; the phonology file's IPA tables, allophones and minimal pairs,
+   checked against Wikipedia "Tagalog phonology" read today [V, secondary] (the article gives
+   five vowel phonemes /i ɛ a ɔ u/, which the file reconciles with the map's historical
+   three-vowel account), and its Speech technology notes (TTS: `fil` on the ElevenLabs list per
+   the acceptance suite's table, quality not measured); the frequency plan's FLEURS counts,
+   proposed band edges `[1000, 2000, 3000, 5000, 7000, 10000]` and its "Lessons and feed"
+   section.
+4. **Map:** a migration note in the header; judgement calls 12–22 added (every former open
+   item); the reference to the interim notes' §4 and §5 repointed.

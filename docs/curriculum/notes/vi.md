@@ -100,28 +100,28 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `no-inflection`
 - **Form:** One invariant form per word; no endings for person, number, tense, gender or case [I].
 - **Use:** Meaning comes from word order, function words and context; this is the frame for every later concept.
-- **Pitfalls:** Es, fr, pt-BR, hi learners hunt for endings and over-mark time and number; en learners add plural and past markers everywhere.
+- **Pitfalls:** es, fr, pt-BR, hi learners hunt for endings and over-mark time and number; en learners add plural and past markers everywhere.
 - **Teach and prove:** A one-card contrast at lesson one ("one form, always"); recognition items with mixed persons and times; mastery (recognition) = invented person, tense or plural markers spotted and rejected in tiles, 8 of 10 on two days; productive evidence is collected in `time-words-not-tense` and `aspect-da-dang-se`. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `svo-word-order`
 - **Form:** Subject, verb, object; time phrases at the start or the end of the clause [I].
 - **Use:** The base statement order; topic-first variants come with `topic-thi` (B1).
-- **Pitfalls:** Hi learners put the verb last; zh-Hans learners put place phrases before the verb; locative *ở* phrases normally follow the verb phrase, though a fronted locative is grammatical as a topic and is accepted [I]. hi: Hindi is verb-final with modifiers before the noun; both orders are reversed in Vietnamese. (map §5 contrast notes [I])
+- **Pitfalls:** hi learners put the verb last; zh-Hans learners put place phrases before the verb; locative *ở* phrases normally follow the verb phrase, though a fronted locative is grammatical as a topic and is accepted [I]. hi: Hindi is verb-final with modifiers before the noun; both orders are reversed in Vietnamese. (map §5 contrast notes [I])
 - **Teach and prove:** Word tiles, then reordering, then free typing; mastery = correct order in free production over two sessions *(judgement)*. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `head-first-noun-phrase`
 - **Form:** (quantifier), number, classifier, noun, adjective, then possessor and demonstrative; both orders of possessor and demonstrative are accepted [I] (verify).
 - **Use:** Every noun phrase; the most frequent early structure.
-- **Pitfalls:** En and zh-Hans learners put the describer first (map §5, the most persistent early error); es, fr, pt-BR transfer adjective-after-noun but not the final demonstrative. en: the noun comes first and the demonstrative last, the reverse of English. es: adjectives after the noun feel familiar; demonstratives at the end do not. zh-Hans: modifiers follow the noun, the reverse of Chinese; the most persistent structural error for Chinese speakers. hi: Hindi is verb-final with modifiers before the noun; both orders are reversed in Vietnamese. (map §5 contrast notes [I])
+- **Pitfalls:** en and zh-Hans learners put the describer first (map §5, the most persistent early error); es, fr, pt-BR transfer adjective-after-noun but not the final demonstrative. en: the noun comes first and the demonstrative last, the reverse of English. es: adjectives after the noun feel familiar; demonstratives at the end do not. zh-Hans: modifiers follow the noun, the reverse of Chinese; the most persistent structural error for Chinese speakers. hi: Hindi is verb-final with modifiers before the noun; both orders are reversed in Vietnamese. (map §5 contrast notes [I])
 - **Teach and prove:** Tiles with colour-coded slots; feedback that names the order; mastery = 90% correct order in free noun phrases *(judgement)*. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `copula-la`
 - **Form:** *là* between two noun phrases; *không phải là* to negate; questions with *có phải (là) ... không* or the tag *phải không*, answered *phải* or *không phải* [I].
 - **Use:** Naming, jobs, nationality, identity; never before an adjective.
-- **Pitfalls:** En, es, fr, pt-BR learners insert *là* before adjectives (map §5); learners negate with *không là*. en: English speakers put *là* before adjectives. (map §5 contrast notes [I])
+- **Pitfalls:** en, es, fr, pt-BR learners insert *là* before adjectives (map §5); learners negate with *không là*. en: English speakers put *là* before adjectives. (map §5 contrast notes [I])
 - **Teach and prove:** Sorting task (noun or adjective after the subject?); mastery = no *là* before adjectives and correct negation in introductions. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -149,7 +149,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `question-words`
 - **Form:** *gì*, *ai*, *đâu*, *nào*, *mấy*, *bao nhiêu*, *tại sao* / *vì sao*, *bao giờ* (Northern, frequent) / *khi nào* (both regions), *thế nào* (Northern) / *sao* (Southern) [I].
 - **Use:** The word stays where the answer would go; *bao giờ* and *khi nào* at the start ask about the future, at the end about the past (a frequent rule in teaching grammars [I], to be checked).
-- **Pitfalls:** En, es, fr, pt-BR learners front every question word; *mấy* for large numbers (it expects small ones); *bao giờ* missed in Northern listening because only *khi nào* was taught.
+- **Pitfalls:** en, es, fr, pt-BR learners front every question word; *mấy* for large numbers (it expects small ones); *bao giờ* missed in Northern listening because only *khi nào* was taught.
 - **Teach and prove:** Answer-in-place items; mastery = correct word and position in role-play. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -177,7 +177,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `classifiers-basic`
 - **Form:** Number, classifier, noun; *con* (animals, some objects), *cái* (most objects), *chiếc*, *người* [I].
 - **Use:** Needed after numbers and with demonstratives; classifier plus noun with no number also signals a specific, known thing (a definiteness effect [I]). Speech drops the classifier in fixed places (map judgement call 6).
-- **Pitfalls:** En, es, fr, pt-BR, hi learners omit it after numbers; zh-Hans learners transfer Mandarin pairings. en: no English equivalent beyond "a piece of"; taught with the noun. zh-Hans: the idea is familiar; the inventory and the frequent dropping in speech differ. (map §5 contrast notes [I])
+- **Pitfalls:** en, es, fr, pt-BR, hi learners omit it after numbers; zh-Hans learners transfer Mandarin pairings. en: no English equivalent beyond "a piece of"; taught with the noun. zh-Hans: the idea is familiar; the inventory and the frequent dropping in speech differ. (map §5 contrast notes [I])
 - **Teach and prove:** Learn each noun with its classifier on the word card; mastery = correct classifier in counting tasks for A1 nouns. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; usage [I] (verify); map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -191,7 +191,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `possession-cua`
 - **Form:** Possessed, *của*, possessor; *của* usually dropped for family and close things [I].
 - **Use:** Ownership and relation; *của* kept for emphasis or contrast.
-- **Pitfalls:** En and zh-Hans reversed order; over-using *của* with family members.
+- **Pitfalls:** en and zh-Hans reversed order; over-using *của* with family members.
 - **Teach and prove:** Family-tree and bag-contents items; mastery = correct order, *của* dropped where natives drop it (both accepted). *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -205,14 +205,14 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `aspect-da-dang-se`
 - **Form:** *đã*, *đang*, *sẽ* before the verb [I].
 - **Use:** Optional, used when time or progress is not already clear; *đã* also marks completion or emphasis.
-- **Pitfalls:** En, es, fr, pt-BR learners put *đã* on every past verb (map §5, the most common error); *sẽ* with a future time word where natives drop it. en: English speakers put *đã* on every past verb. Teach that it is added only when the time is unclear. es: Spanish speakers expect a past form for every verb. zh-Hans: close to Chinese aspect usage in spirit; the particles do not map one to one. pt-BR: Portuguese speakers expect a past form for every verb. (map §5 contrast notes [I])
+- **Pitfalls:** en, es, fr, pt-BR learners put *đã* on every past verb (map §5, the most common error); *sẽ* with a future time word where natives drop it. en: English speakers put *đã* on every past verb. Teach that it is added only when the time is unclear. es: Spanish speakers expect a past form for every verb. zh-Hans: close to Chinese aspect usage in spirit; the particles do not map one to one. pt-BR: Portuguese speakers expect a past form for every verb. (map §5 contrast notes [I])
 - **Teach and prove:** Feedback that removes redundant markers as "correct but heavy"; mastery = markers used where needed and omitted where a time word is present. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `co-have-and-there-is`
 - **Form:** *có*, *không có*; *có* also the yes word [I].
 - **Use:** Having and existence in one verb; asking a shop whether it has something.
-- **Pitfalls:** Hi learners build possession with a postposition-like pattern; learners use *là* for existence. hi: Hindi expresses possession with a postposition; Vietnamese uses a verb. (map §5 contrast notes [I])
+- **Pitfalls:** hi learners build possession with a postposition-like pattern; learners use *là* for existence. hi: Hindi expresses possession with a postposition; Vietnamese uses a verb. (map §5 contrast notes [I])
 - **Teach and prove:** Shop and room scenarios; mastery = correct existential and possessive use in transactions. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -246,7 +246,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `everyday-vocab`
 - **Form:** Core high-frequency words in spoken-list order, counted as segmented words, not syllables (map §3). *Size and band:* part of the A1 ~1,000-word target; ranks 1–1,000 after segmentation (`frequency/vi.md`, Targets and bands).
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.listening`); the field as the map describes it: Core high-frequency words in the order of the spoken frequency list; two-syllable words are learnt and counted as one word.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.listening`); the field as the map describes it: core high-frequency words in the order of the spoken frequency list; two-syllable words are learnt and counted as one word.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Recognition then recall; mastery = recall with correct tone marks (mark picker at A1). *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant if any, audio.
 - **Sources:** Frequency plan [V-doc: `docs/curriculum/frequency/vi.md`; brief `docs/languages/vi.md` §2]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -260,70 +260,70 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `family-vocab`
 - **Form:** Core family words, which double as pronouns; older and younger siblings; the first father's/mother's-side split (fuller set in `extended-kinship-and-in-laws`). *Size and band:* about 20 terms; hand-pinned *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.speaking`, `cando.a1.vocabulary`); the field as the map describes it: Family words, which are also the pronouns; older and younger siblings; father's-side and mother's-side relatives have different words (which ones at A1 is a judgement).
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.speaking`, `cando.a1.vocabulary`); the field as the map describes it: family words, which are also the pronouns; older and younger siblings; father's-side and mother's-side relatives have different words (which ones at A1 is a judgement).
 - **Pitfalls:** One word for sibling; mixing paternal and maternal words.
 - **Teach and prove:** Family-tree tasks; mastery = correct words in a self-description. *Each entry carries:* age direction (older/younger), side of family, Northern/Southern variant (*bố*/*ba*, *mẹ*/*má*) [I].
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `food-drink-vocab`
 - **Form:** Dishes, drinks and street-food words as on menu boards; Northern/Southern names. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.reading`); the field as the map describes it: Dishes, drinks and street-food words as on a menu board, with Northern and Southern names where they differ.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.reading`); the field as the map describes it: dishes, drinks and street-food words as on a menu board, with Northern and Southern names where they differ.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Menu reading and ordering; mastery = order from a menu board. *Each entry carries:* classifier, variant tag, audio in both varieties where names differ.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `home-vocab`
 - **Form:** Rooms, furniture, household objects, with classifiers. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: Rooms, furniture and household objects.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: rooms, furniture and household objects.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Picture labelling and room description with `location-nouns`; mastery = describe a room. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `colors-vocab`
 - **Form:** Colour words after the noun, often with *màu*; *xanh* covers blue and green, split by follow-up words: *xanh lá* for green; for blue, Northern *xanh da trời* or *xanh nước biển* is taught and *xanh dương* (Southern-leaning, also national) is accepted [I]. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: Colour words after the noun, often with màu.
-- **Pitfalls:** En learners expect one word per colour; colour placed before the noun.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: colour words after the noun, often with màu.
+- **Pitfalls:** en learners expect one word per colour; colour placed before the noun.
 - **Teach and prove:** Colour-object matching; mastery = correct order and the *xanh* split. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `body-vocab`
 - **Form:** Body parts, ready for `health-vocab`. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: Parts of the body.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: parts of the body.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Picture labelling; mastery = recall with tones. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `clothing-vocab`
 - **Form:** Everyday clothes with classifiers (*cái*, *chiếc*, *đôi*), *áo dài* by name; *mặc* (wear on body) versus *đội* (head) and *đi*/*mang* (feet) [I]. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: Everyday clothes, with áo dài by name.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: everyday clothes, with áo dài by name.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Dressing tasks; mastery = correct wear-verb per item. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `weather-vocab`
 - **Form:** Heat, cold, rain, humidity; four seasons North, wet and dry South. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.online`); the field as the map describes it: Heat, cold, rain and humidity; four seasons in the North and a wet and a dry season in the South.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.online`); the field as the map describes it: heat, cold, rain and humidity; four seasons in the North and a wet and a dry season in the South.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Forecast cards; mastery = describe today's weather. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `places-town-vocab`
 - **Form:** Market, shop, pagoda, school, hospital, bus stop as on signs. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.reading`); the field as the map describes it: Market, shop, pagoda, school, hospital and bus stop, as on signs.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.reading`); the field as the map describes it: market, shop, pagoda, school, hospital and bus stop, as on signs.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Sign reading; mastery = identify places from signs. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `directions-vocab`
 - **Form:** Left, right, straight on, turn, *gần* and *xa* (near, far; moved here from `location-nouns`) inside instructions to a driver. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.listening`, `cando.a1.vocabulary`); the field as the map describes it: Left, right, straight on, turn, and gần and xa for near and far, inside instructions, for example to a motorbike-taxi driver.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.listening`, `cando.a1.vocabulary`); the field as the map describes it: left, right, straight on, turn, and gần and xa for near and far, inside instructions, for example to a motorbike-taxi driver.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Ride-hailing role-play; mastery = give a three-step route. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `jobs-vocab`
 - **Form:** Common jobs with *là*; Sino-Vietnamese job words (*bác sĩ*, *kỹ sư*) as whole words at A1. *Size and band:* about 40 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.speaking`, `cando.a1.vocabulary`); the field as the map describes it: Common jobs, said with là.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.speaking`, `cando.a1.vocabulary`); the field as the map describes it: common jobs, said with là.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Introductions; mastery = state own job and ask others'. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -337,14 +337,14 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `common-adjectives`
 - **Form:** Frequent describing words and opposites, ranked from the spoken list. *Size and band:* about 80 items (40 opposite pairs), drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.speaking`); the field as the map describes it: Frequent describing words and their opposites.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`, `cando.a1.speaking`); the field as the map describes it: frequent describing words and their opposites.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Opposite pairs; mastery = recall in description tasks. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** Frequency plan [V-doc: `docs/curriculum/frequency/vi.md`]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `common-verbs`
 - **Form:** Most frequent verbs from the spoken list; light verbs (*làm*, *đi*, *có*, *được*) linked to their grammar concepts. *Size and band:* about 100 items, drawn from rank band 1–1,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: The most frequent verbs from the spoken list.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a1.vocabulary`); the field as the map describes it: the most frequent verbs from the spoken list.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Picture-action matching; mastery = recall with tones. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** Frequency plan [V-doc: `docs/curriculum/frequency/vi.md`]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -352,27 +352,27 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `six-tones`
 - **Form:** *ngang*, *huyền*, *sắc*, *hỏi*, *ngã*, *nặng* (Hanoi): pitch height, contour and voice quality [I; KB].
 - **Use:** Serves `cando.a1.phonology`, `cando.a1.listening`: ngang, huyền, sắc, hỏi, ngã and nặng in Hanoi speech (pitch, contour and voice quality); a different tone is a different word, so each word is learnt with its tone from day one.
-- **Pitfalls:** En: English uses pitch for intonation, not for word meaning; English speakers impose question rises and stress patterns that change tones. Train tones on every word, never as an add-on. es: Spanish stress is not tone; learners mark stressed syllables with a high pitch, which can turn a *ngang* or *huyền* syllable into *sắc*. zh-Hans: Mandarin's tones help with the idea but mislead on the details: Vietnamese has six (Hanoi) with voice-quality cues, and similar-looking contours do not map one to one. Teach the Vietnamese tones from audio, not from a Mandarin mapping. hi: Hindi is not tonal; pitch is used for intonation and emphasis. pt-BR: Portuguese stress and sentence melody are not tone; learners carry Portuguese intonation into Vietnamese. fr: French phrase-final prominence and rising questions interfere with tones. (map §5 contrast notes [I])
+- **Pitfalls:** en: English uses pitch for intonation, not for word meaning; English speakers impose question rises and stress patterns that change tones. Train tones on every word, never as an add-on. es: Spanish stress is not tone; learners mark stressed syllables with a high pitch, which can turn a *ngang* or *huyền* syllable into *sắc*. zh-Hans: Mandarin's tones help with the idea but mislead on the details: Vietnamese has six (Hanoi) with voice-quality cues, and similar-looking contours do not map one to one. Teach the Vietnamese tones from audio, not from a Mandarin mapping. hi: Hindi is not tonal; pitch is used for intonation and emphasis. pt-BR: Portuguese stress and sentence melody are not tone; learners carry Portuguese intonation into Vietnamese. fr: French phrase-final prominence and rising questions interfere with tones. (map §5 contrast notes [I])
 - **Teach and prove:** Audio-first discrimination, then production with feedback; every word card shows its tones. *Minimal-pair families:* the same syllable across all six tones; *ngang*/*huyền*; *sắc*/*nặng* on checked syllables. *Scoring:* transcript-only today (a wrong tone is a wrong letter in the ASR output); pitch plus voice-quality scoring later (`phonology/vi.md`). *Mastery (receptive, reachable without speech scoring):* 8 of 10 on six-way tone identification of single syllables, on two days.
 - **Sources:** KB [I]; TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `tone-marks`
 - **Form:** Five marks (grave, acute, hook, tilde, dot below) plus unmarked *ngang*, always shown, on the main vowel.
-- **Use:** Serves `cando.a1.phonology`, `cando.a1.reading`: Five marks (grave, acute, hook, tilde, dot below) and no mark for ngang, always shown and never faded, written on the main vowel.
-- **Pitfalls:** En: English uses pitch for intonation, not for word meaning; English speakers impose question rises and stress patterns that change tones. Train tones on every word, never as an add-on. zh-Hans: the Latin script with stacked diacritics is the new skill. (map §5 contrast notes [I])
+- **Use:** Serves `cando.a1.phonology`, `cando.a1.reading`: five marks (grave, acute, hook, tilde, dot below) and no mark for ngang, always shown and never faded, written on the main vowel.
+- **Pitfalls:** en: English uses pitch for intonation, not for word meaning; English speakers impose question rises and stress patterns that change tones. Train tones on every word, never as an add-on. zh-Hans: the Latin script with stacked diacritics is the new skill. (map §5 contrast notes [I])
 - **Teach and prove:** Mark-to-tone matching; dictation with tone tiles; mastery = marks correct in dictation. *Scoring:* written answers: a wrong or missing mark is a wrong word; placement variants accepted (*hòa*/*hoà*).
 - **Sources:** QD [V, secondary]; TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `vowel-letters`
 - **Form:** *a ă â e ê i y o ô ơ u ư*; vowel marks are not tone marks; one letter can carry both.
 - **Use:** Serves `cando.a1.phonology`, `cando.a1.reading`: a, ă, â, e, ê, i, y, o, ô, ơ, u, ư: the breve, circumflex and horn make different vowels and are not tones; one letter can carry a vowel mark and a tone mark.
-- **Pitfalls:** Es: Spanish has five vowels; *ư*, *ơ*, *â* and the *e*/*ê* and *o*/*ô* pairs need training. zh-Hans: the Latin script with stacked diacritics is the new skill. pt-BR: Portuguese has open and closed *e* and *o*, which helps with *e*/*ê* and *o*/*ô*, but nasal vowels must not be carried into Vietnamese finals. fr: French has front rounded vowels but no *ư* or *ơ*; *ư* needs training. (map §5 contrast notes [I])
+- **Pitfalls:** es: Spanish has five vowels; *ư*, *ơ*, *â* and the *e*/*ê* and *o*/*ô* pairs need training. zh-Hans: the Latin script with stacked diacritics is the new skill. pt-BR: Portuguese has open and closed *e* and *o*, which helps with *e*/*ê* and *o*/*ô*, but nasal vowels must not be carried into Vietnamese finals. fr: French has front rounded vowels but no *ư* or *ơ*; *ư* needs training. (map §5 contrast notes [I])
 - **Teach and prove:** Listen-and-choose; mastery = correct vowel letter in dictation. *Minimal-pair families:* *o*/*ô*/*ơ*, *u*/*ư*, *e*/*ê*, *a*/*ă*/*â*. *Scoring:* reliable in ASR transcripts (a different letter).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `syllable-structure`
 - **Form:** Spaces separate syllables, not words; onset, glide, vowel, final, tone.
-- **Use:** Serves `cando.a1.reading`, `cando.a1.phonology`: Spaces separate syllables, not words; many words have two syllables (học sinh, cà phê); onset, glide, vowel, final and tone.
+- **Use:** Serves `cando.a1.reading`, `cando.a1.phonology`: spaces separate syllables, not words; many words have two syllables (học sinh, cà phê); onset, glide, vowel, final and tone.
 - **Pitfalls:** All learners: reading each spaced syllable as a separate word and so mis-segmenting two-syllable words; en, es, fr, pt-BR: splitting or merging syllables by stress; zh-Hans: little difficulty with syllable units, more with the Latin spelling of them [I].
 - **Teach and prove:** Tap-a-word shows the whole segmented word (brief §2.3); mastery = learners treat two-syllable words as one word in counting tasks. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on marking word boundaries in syllable-spaced text, on two days.
 - **Sources:** TH [I]; NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -380,42 +380,42 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `d-and-dd`
 - **Form:** *đ* (a d sound) versus *d* (a z sound in Hanoi, y-like in the South) [I; KB].
 - **Use:** Serves `cando.a1.phonology`, `cando.a1.reading`: đ is a d sound; plain d is a z sound in Hanoi and a y-like sound in the South.
-- **Pitfalls:** En, es, fr, pt-BR: reading *d* as a d sound (it is z in Hanoi, y-like in the South) and *đ* as a plain d without the implosive quality; all: typing *d* for *đ* [I].
+- **Pitfalls:** en, es, fr, pt-BR: reading *d* as a d sound (it is z in Hanoi, y-like in the South) and *đ* as a plain d without the implosive quality; all: typing *d* for *đ* [I].
 - **Teach and prove:** Minimal pairs by label; mastery = correct letter in dictation. *Scoring:* reliable; *đ* is never folded into *d* in comparison (brief §2.3).
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `initial-consonant-spellings`
 - **Form:** *ng*/*ngh*, *g*/*gh*, *c*/*k*/*q* for one sound; *th* aspirated, *ph* an f, *kh* a fricative, *nh*, *gi*, *tr*.
 - **Use:** Serves `cando.a1.phonology`, `cando.a1.reading`: ng and ngh, nh, kh, th (aspirated), ph (an f), gi, qu; c, k and q for one sound; gh and ngh before i, e and ê.
-- **Pitfalls:** En learners read *th* as English th and *ph* as p-h; *ng* at the start of a word dropped. hi: Hindi speakers already contrast aspirated and unaspirated stops, which helps with *t* versus *th*; final unreleased stops and *ng* at the start of a word need practice. pt-BR: *nh* is close to Portuguese *nh*, a help [I]. The Quốc ngữ script was shaped in part by Portuguese missionaries' spelling [I]. (map §5 contrast notes [I])
+- **Pitfalls:** en learners read *th* as English th and *ph* as p-h; *ng* at the start of a word dropped. hi: Hindi speakers already contrast aspirated and unaspirated stops, which helps with *t* versus *th*; final unreleased stops and *ng* at the start of a word need practice. pt-BR: *nh* is close to Portuguese *nh*, a help [I]. The Quốc ngữ script was shaped in part by Portuguese missionaries' spelling [I]. (map §5 contrast notes [I])
 - **Teach and prove:** Spelling-rule cards; mastery = correct spelling choice before *i*, *e*, *ê*.
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `hanoi-initial-mergers`
 - **Form:** *d*/*gi*/*r*, *s*/*x*, *ch*/*tr* sound alike in Hanoi; spelling keeps them apart.
-- **Use:** Serves `cando.a1.phonology`, `cando.a1.listening`: In Hanoi speech d, gi and r sound alike, as do s and x, and ch and tr; spelling keeps them apart, so each word's spelling is learnt with it; Southern r, s and tr accepted.
+- **Use:** Serves `cando.a1.phonology`, `cando.a1.listening`: in Hanoi speech d, gi and r sound alike, as do s and x, and ch and tr; spelling keeps them apart, so each word's spelling is learnt with it; Southern r, s and tr accepted.
 - **Pitfalls:** All: spelling by sound, so *d*/*gi*/*r*, *s*/*x* and *ch*/*tr* are confused in writing; learners who hear Southern speech produce a trilled or tapped *r* and retroflex *s*, *tr*, which is accepted [I].
 - **Teach and prove:** Each word learnt with its spelling; Southern *r*, *s*, *tr* accepted; mastery = spelling accuracy on taught words. *Scoring:* not scored in speech (merged in the taught variety); spelled correctly in writing.
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `final-consonants`
 - **Form:** Unreleased final *p*, *t*, *c*, *ch*; checked syllables take only *sắc* or *nặng*; lip closure in final *-ng*, *-c* after rounded vowels [I; KB].
-- **Use:** Serves `cando.a1.phonology`, `cando.a1.listening`: Final p, t, c and ch are unreleased, and those syllables take only sắc or nặng; Hanoi final -nh and -ch; lip closure in final -ng and -c after o, ô and u.
-- **Pitfalls:** Es, pt-BR add a vowel; fr, en release the stop; zh-Hans drop it. es: Spanish rarely ends syllables in stops; learners add a vowel or drop the final. hi: Hindi speakers already contrast aspirated and unaspirated stops, which helps with *t* versus *th*; final unreleased stops and *ng* at the start of a word need practice. pt-BR: Brazilian speakers tend to add a vowel after a final stop. fr: French speakers release final stops. (map §5 contrast notes [I])
+- **Use:** Serves `cando.a1.phonology`, `cando.a1.listening`: final p, t, c and ch are unreleased, and those syllables take only sắc or nặng; Hanoi final -nh and -ch; lip closure in final -ng and -c after o, ô and u.
+- **Pitfalls:** es, pt-BR add a vowel; fr, en release the stop; zh-Hans drop it. es: Spanish rarely ends syllables in stops; learners add a vowel or drop the final. hi: Hindi speakers already contrast aspirated and unaspirated stops, which helps with *t* versus *th*; final unreleased stops and *ng* at the start of a word need practice. pt-BR: Brazilian speakers tend to add a vowel after a final stop. fr: French speakers release final stops. (map §5 contrast notes [I])
 - **Teach and prove:** Listen for finals; mastery = correct final letter in dictation.
 - **Sources:** KB [I]; TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `alphabet-and-spelling-aloud`
 - **Form:** 29 letters; spelling a name with its vowel and tone marks; letter-name systems vary (map judgement call 10).
-- **Use:** Serves `cando.a1.writing`, `cando.a1.phonology`: The 29 letters, and spelling a name aloud with its vowel and tone marks; letter names and the sound-based names used in schools both exist (native check).
+- **Use:** Serves `cando.a1.writing`, `cando.a1.phonology`: the 29 letters, and spelling a name aloud with its vowel and tone marks; letter names and the sound-based names used in schools both exist (native check).
 - **Pitfalls:** All: naming vowel and tone marks inconsistently when spelling aloud; en, fr learners use their own letter names; mixing the two Vietnamese naming systems (map judgement call 10) [I].
 - **Teach and prove:** Spell-your-name task; mastery = name spelled aloud and understood. *Mastery (receptive, reachable without speech scoring):* 8 of 10 names written correctly from spelled-aloud audio, with marks, on two days.
 - **Sources:** Author knowledge [I] (verify); map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `syllable-timed-rhythm`
 - **Form:** Every syllable full and toned; no weak vowels; fast speech shortens grammar words.
-- **Use:** Serves `cando.a1.phonology`: Every syllable is full and keeps its tone; there is no English-style weak vowel, though fast speech shortens grammar words.
-- **Pitfalls:** En, pt-BR reduce unstressed syllables and lose their tones.
+- **Use:** Serves `cando.a1.phonology`: every syllable is full and keeps its tone; there is no English-style weak vowel, though fast speech shortens grammar words.
+- **Pitfalls:** en, pt-BR reduce unstressed syllables and lose their tones.
 - **Teach and prove:** Shadowing; scored by transcript only. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on choosing the natural, even rendition from two audio options, on two days.
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -485,14 +485,14 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `location-nouns`
 - **Form:** *trên*, *dưới*, *trong*, *ngoài*, *trước*, *sau*, *bên cạnh*, *giữa* before the place noun; the *bên*- and *phía*- compounds (*bên trong*, *phía trước*) [I]. *gần* and *xa* (near, far) are adjectives and are taught in `directions-vocab`.
 - **Use:** These are nouns of place, so they follow *ở* or a motion verb; *trong* and *ngoài* also mean inside and outside a place.
-- **Pitfalls:** En, es, fr, pt-BR learners omit *ở*; hi learners put the place word after the noun.
+- **Pitfalls:** en, es, fr, pt-BR learners omit *ở*; hi learners put the place word after the noun.
 - **Teach and prove:** Room and street pictures; mastery = correct place word and order in describing a scene. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `con-as-for-topic-switch`
 - **Form:** *còn* plus a noun or pronoun at the start of a turn; *còn ... thì* for contrast; *cũng* before the verb as the "me too" reply [I].
 - **Use:** Switches the topic to a new person or thing ("and you?", "as for ..."), the first move after answering a greeting question; *cũng* returns the same answer. Told apart from *còn* "still" (`still-no-longer-about-to`, A2) by position: at the start of the turn, before a noun.
-- **Pitfalls:** En, es, fr, pt-BR learners translate "and you" with *và*; *cũng* placed at the end like English "too".
+- **Pitfalls:** en, es, fr, pt-BR learners translate "and you" with *và*; *cũng* placed at the end like English "too".
 - **Teach and prove:** Chunk first inside the greeting exchange, then contrast frames; mastery = *còn* used to return a question in 4 of 5 greeting dialogues and *cũng* before the verb, on two days. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; usage [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -537,7 +537,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `comparatives`
 - **Form:** *hơn*, *nhất*, *bằng*, *như*, *giống*; *kém* recognised [I].
 - **Use:** Adjective plus *hơn* plus standard; no "more" word before the adjective.
-- **Pitfalls:** En, es, fr, pt-BR put a "more" word first; zh-Hans put the standard before the adjective; equality *bằng* confused with means *bằng* (`means-bang-and-about-ve`).
+- **Pitfalls:** en, es, fr, pt-BR put a "more" word first; zh-Hans put the standard before the adjective; equality *bằng* confused with means *bằng* (`means-bang-and-about-ve`).
 - **Teach and prove:** Comparison pictures; mastery = correct order in free comparison. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -627,63 +627,63 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `shopping-money-vocab`
 - **Form:** Prices, discounts, cash, QR bank transfer, e-wallets, receipts. *Size and band:* about 50 items, drawn from rank band 1,001–2,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.interaction`); the field as the map describes it: Prices, discounts, cash, bank transfer by QR code, e-wallets, quantities and receipts.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.interaction`); the field as the map describes it: prices, discounts, cash, bank transfer by QR code, e-wallets, quantities and receipts.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Checkout tasks; mastery = complete a purchase including payment method. *Each entry carries:* classifier or measure, spoken shortenings (*k* for thousand) tagged as spoken.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `travel-transport-vocab`
 - **Form:** Motorbikes, ride-hailing, buses, trains, sleeper coaches, tickets, announcements. *Size and band:* about 50 items, drawn from rank band 1,001–2,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.listening`); the field as the map describes it: Motorbikes, ride-hailing, buses, trains and sleeper coaches, tickets and announcements.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.listening`); the field as the map describes it: motorbikes, ride-hailing, buses, trains and sleeper coaches, tickets and announcements.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Announcement listening; mastery = book and follow a trip. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `health-vocab`
 - **Form:** Illness (*ốm* North, *bệnh* South), symptoms with *bị*, clinic, pharmacy. *Size and band:* about 50 items, drawn from rank band 1,001–2,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`); the field as the map describes it: Feeling ill (ốm in the North, bệnh in the South), the clinic and the pharmacy.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`); the field as the map describes it: feeling ill (ốm in the North, bệnh in the South), the clinic and the pharmacy.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Pharmacy role-play; mastery = describe symptoms with *bị*. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `daily-routine-vocab`
 - **Form:** Routine verbs with time words; *mỗi* (*mỗi ngày*) and *tất cả* as A2 chunks (the full quantifier contrast stays in `quantifiers-moi-moi-tung`, B1). *Size and band:* about 50 items, drawn from rank band 1,001–2,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.speaking`); the field as the map describes it: The day's routine with time words.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.speaking`); the field as the map describes it: the day's routine with time words.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** My-day tasks; mastery = describe a day in order. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `leisure-sports-vocab`
 - **Form:** Football, badminton, karaoke, cafés, going out. *Size and band:* about 50 items, drawn from rank band 1,001–2,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`); the field as the map describes it: Football, badminton, karaoke, cafés and going out.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`); the field as the map describes it: football, badminton, karaoke, cafés and going out.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Invitation tasks; mastery = discuss weekend plans. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `describing-people`
 - **Form:** Appearance and character, with comparatives. *Size and band:* about 50 items, drawn from rank band 1,001–2,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.speaking`); the field as the map describes it: Appearance and character.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.speaking`); the field as the map describes it: appearance and character.
 - **Pitfalls:** *Register boundary:* comments on weight and looks are more direct than in en, es, fr [I]; recognised, not modelled for production.
 - **Teach and prove:** Describe-a-person tasks; mastery = description with three features. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `feelings-vocab`
 - **Form:** Feelings and moods, often with *thấy* (feel) [I]. *Size and band:* about 50 items, drawn from rank band 1,001–2,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`); the field as the map describes it: Feelings and moods.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`); the field as the map describes it: feelings and moods.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Emotion cards; mastery = say how you feel and why. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `nature-and-animals-vocab`
 - **Form:** Rivers, rice fields, mountains, sea, plants, animals with *con*/*cây*. *Size and band:* about 50 items, drawn from rank band 1,001–2,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.reading`); the field as the map describes it: Rivers, rice fields, mountains, the sea, plants and animals with their classifiers.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.reading`); the field as the map describes it: rivers, rice fields, mountains, the sea, plants and animals with their classifiers.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Picture labelling with classifiers; mastery = correct classifier plus noun. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `hoi-vs-nga`
 - **Form:** *hỏi* (Hanoi: mainly low falling, with a final rise in careful speech) versus *ngã* (rising with a break), distinct in Hanoi, merged in the South [I; KB].
-- **Use:** Serves `cando.a2.phonology`, `cando.a2.listening`: The two tones learners confuse most; distinct in Hanoi (ngã with a break in the voice), merged in Southern speech, where speakers also mix them in spelling; both are graded in writing.
+- **Use:** Serves `cando.a2.phonology`, `cando.a2.listening`: the two tones learners confuse most; distinct in Hanoi (ngã with a break in the voice), merged in Southern speech, where speakers also mix them in spelling; both are graded in writing.
 - **Pitfalls:** All: *hỏi* and *ngã* confused in listening and spelling; learners taught by Southern speakers merge them (accepted in speech, graded in spelling); zh-Hans learners may map them onto a Mandarin tone [I].
 - **Teach and prove:** Discrimination drills; spelling items for frequent words. *Minimal-pair families:* the same syllable with hook versus tilde. *Scoring:* transcript-only; Southern merger accepted in speech, but the spelling is graded; the scorer accepts both *hỏi* shapes. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on *hỏi*/*ngã* discrimination and on spelling frequent words, on two days.
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -691,28 +691,28 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `short-vowels-a-breve-circumflex`
 - **Form:** *ă*/*â* as short partners of *a*/*ơ*; length with the final consonant.
 - **Use:** Serves `cando.a2.phonology`: ă and â as short partners of a and ơ, and how vowel length interacts with the final consonant.
-- **Pitfalls:** Es: Spanish has five vowels; *ư*, *ơ*, *â* and the *e*/*ê* and *o*/*ô* pairs need training. (map §5 contrast notes [I])
+- **Pitfalls:** es: Spanish has five vowels; *ư*, *ơ*, *â* and the *e*/*ê* and *o*/*ô* pairs need training. (map §5 contrast notes [I])
 - **Teach and prove:** Minimal pairs by label; dictation. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on minimal-pair discrimination and dictation, on two days.
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `centring-diphthongs`
 - **Form:** *ia*/*iê*, *ua*/*uô*, *ưa*/*ươ* spelled by whether a final follows; *iê* is written *yê* at the start of a syllable and after the glide *u*, and *ia* as *ya* after the glide *u*; tone mark position on each (QD rule [V, secondary]). *Onsets qu and gi:* the *u* and *i* belong to the onset, not to a *ua*/*ia* diphthong, so the mark goes on the next vowel [I].
-- **Use:** Serves `cando.a2.phonology`, `cando.a2.reading`: One sound with two spellings, depending on whether a final follows (iê is written yê at the start of a syllable and after the glide u, and ia as ya after the glide u), and where the tone mark goes on each; after qu and gi the u and i belong to the onset, so the mark goes on the next vowel.
+- **Use:** Serves `cando.a2.phonology`, `cando.a2.reading`: one sound with two spellings, depending on whether a final follows (iê is written yê at the start of a syllable and after the glide u, and ia as ya after the glide u), and where the tone mark goes on each; after qu and gi the u and i belong to the onset, so the mark goes on the next vowel.
 - **Pitfalls:** All: *ia* written where *iê* is needed before a final and vice versa; *yê*/*ya* after the glide *u* missed; tone mark placed on the wrong vowel, especially after *qu* and *gi* [I].
 - **Teach and prove:** Spelling-rule drills; mastery = correct spelling and mark position, 8 of 10 on two days (written, so reachable without speech scoring).
 - **Sources:** QD [V, secondary]; TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `southern-sounds-recognition`
 - **Form:** Five tones, *v*/*d* as y-like sounds, merged finals [I].
-- **Use:** Serves `cando.a2.listening`, `cando.a2.phonology`: Five tones, v and d as y-like sounds, merged finals after some vowels; understood from A2, accepted in production, never required.
+- **Use:** Serves `cando.a2.listening`, `cando.a2.phonology`: five tones, v and d as y-like sounds, merged finals after some vowels; understood from A2, accepted in production, never required.
 - **Pitfalls:** All learners taught in Hanoi speech: failing to recognise Southern *v*/*d*/*gi* as one y-like sound, the merged *hỏi*/*ngã*, and merged finals; treating Southern speech as wrong [I].
 - **Teach and prove:** Paired North/South clips; mastery = comprehension of slow Southern speech. *Scoring:* recognition only; Southern production accepted, never required.
 - **Sources:** KB [I]; usage [I] (verify); map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `tones-in-fast-speech`
 - **Form:** Tone shapes compressed in connected speech; grammar words shortened.
-- **Use:** Serves `cando.a2.listening`, `cando.a2.phonology`: Tones in connected speech, shortened grammar words, and pitch on question particles within their own tones.
-- **Pitfalls:** En, es, fr, pt-BR: flattening the tones of content words along with the grammar words; expecting citation-form tones in natural-speed clips and missing words [I].
+- **Use:** Serves `cando.a2.listening`, `cando.a2.phonology`: tones in connected speech, shortened grammar words, and pitch on question particles within their own tones.
+- **Pitfalls:** en, es, fr, pt-BR: flattening the tones of content words along with the grammar words; expecting citation-form tones in natural-speed clips and missing words [I].
 - **Teach and prove:** Listening at natural speed with slow-down; scored by transcript only. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on dictation of short natural-speed phrases (tone marks scored in the written answer), on two days.
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -823,7 +823,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `tet-festivals-and-customs-vocab`
 - **Form:** Tết and the lunar new year, mid-autumn festival, death anniversaries (*giỗ*), lucky money (*lì xì*), the ancestors' altar, pagodas and temples [I]. *Size and band:* about 40 items; hand-pinned *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.reading`); the field as the map describes it: Tết and the lunar new year, the mid-autumn festival, death anniversaries, lucky money, the ancestors' altar, pagodas and temples, as met in greetings, ads and family talk.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.a2.vocabulary`, `cando.a2.reading`); the field as the map describes it: tết and the lunar new year, the mid-autumn festival, death anniversaries, lucky money, the ancestors' altar, pagodas and temples, as met in greetings, ads and family talk.
 - **Pitfalls:** *Register boundary:* religious and ancestor practices described neutrally; reviewed under brief §6.
 - **Teach and prove:** Reading festival ads and greetings; mastery = explain three Tết customs in simple words. *Each entry carries:* lunar/solar calendar tag, culture note, Northern/Southern variant where one exists.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -844,14 +844,14 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `question-intonation`
 - **Form:** Particle-less and echo questions versus statements: raised pitch register, especially on the final syllable, and final lengthening, with the lexical tones kept (Đỗ, Trần and Boulakia 1998; Hạ 2012) [I].
-- **Use:** Serves `cando.a2.phonology`, `cando.a2.listening`: Particle-less and echo questions marked by a raised pitch register and lengthening on the final syllable, with the tones kept; recognition and feedback only.
-- **Pitfalls:** En, es, fr, pt-BR: adding a sentence-final rise that overrides the last syllable's tone (a *huyền* or *nặng* syllable heard as *sắc*); zh-Hans, hi: no specific interference expected [I].
+- **Use:** Serves `cando.a2.phonology`, `cando.a2.listening`: particle-less and echo questions marked by a raised pitch register and lengthening on the final syllable, with the tones kept; recognition and feedback only.
+- **Pitfalls:** en, es, fr, pt-BR: adding a sentence-final rise that overrides the last syllable's tone (a *huyền* or *nặng* syllable heard as *sắc*); zh-Hans, hi: no specific interference expected [I].
 - **Teach and prove:** Question-or-statement judgements on clips and TTS pairs; shadowing with feedback. *Scoring:* recognition and feedback only; never fails an item; does not count for level-up (D8). *Mastery (receptive):* 8 of 10 question-or-statement judgements, on two days.
 - **Sources:** Đỗ, Trần and Boulakia 1998 [I]; Hạ 2012 [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `tone-combinations`
 - **Form:** The 36 ordered tone pairs across two-syllable words; each tone keeps its shape next to another [I; teaching practice].
-- **Use:** Serves `cando.a2.phonology`, `cando.a2.listening`: The six tones in combination across two-syllable words, drilled as pairs so each tone holds its shape next to another.
+- **Use:** Serves `cando.a2.phonology`, `cando.a2.listening`: the six tones in combination across two-syllable words, drilled as pairs so each tone holds its shape next to another.
 - **Pitfalls:** All: a tone correct in isolation drifts next to another tone (the second of two falling or two rising tones flattened); en speakers stress one syllable of the pair and reduce the other [I].
 - **Teach and prove:** Pair drills on frequent two-syllable words; shadowing. *Scoring:* transcript-only today; later pitch scoring per syllable. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on naming both tones of two-syllable words heard, on two days.
 - **Sources:** KB [I]; teaching practice [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -876,28 +876,28 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `topic-thi`
 - **Form:** Topic or frame phrase plus *thì* plus comment; object fronting without *thì* [I].
 - **Use:** Sets the frame (time, condition, contrast) and topicalises; very frequent in speech, also as a filler (`spoken-fillers`).
-- **Pitfalls:** Zh-Hans learners equate it with a Mandarin pause particle (partly right); others avoid it and sound flat.
+- **Pitfalls:** zh-Hans learners equate it with a Mandarin pause particle (partly right); others avoid it and sound flat.
 - **Teach and prove:** Contrast pairs with and without *thì*; mastery = *thì* used for contrastive topics in speaking tasks. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `relative-clauses-ma`
 - **Form:** Noun plus clause, with or without *mà* [I].
 - **Use:** Modifier after the noun, like adjectives; *mà* more frequent in speech and to avoid ambiguity.
-- **Pitfalls:** Zh-Hans and hi learners put the clause before the noun; en learners look for a "who/which" pronoun. zh-Hans: modifiers follow the noun, the reverse of Chinese; the most persistent structural error for Chinese speakers. (map §5 contrast notes [I])
+- **Pitfalls:** zh-Hans and hi learners put the clause before the noun; en learners look for a "who/which" pronoun. zh-Hans: modifiers follow the noun, the reverse of Chinese; the most persistent structural error for Chinese speakers. (map §5 contrast notes [I])
 - **Teach and prove:** Combine-two-sentences items; mastery = correct order in writing. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `reported-speech`
 - **Form:** *nói*, *bảo*, *hỏi* plus *rằng*, *là* or nothing [I].
 - **Use:** No backshift; pronouns re-chosen for the new speaker-listener pair.
-- **Pitfalls:** Es, fr, pt-BR learners try to backshift; keeping the original kinship pronouns.
+- **Pitfalls:** es, fr, pt-BR learners try to backshift; keeping the original kinship pronouns.
 - **Teach and prove:** Relay tasks; mastery = correct pronoun re-choice in reports. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `concession-tuy-nhung`
 - **Form:** *tuy*, *mặc dù*, *dù* paired with *nhưng*; *dù sao* [I].
 - **Use:** Both halves marked, unlike English "although".
-- **Pitfalls:** En learners drop *nhưng*, which is accepted in speech but expected in writing [I].
+- **Pitfalls:** en learners drop *nhưng*, which is accepted in speech but expected in writing [I].
 - **Teach and prove:** Join-the-clauses items; mastery = paired form in writing. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -973,63 +973,63 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `work-and-study-vocab`
 - **Form:** Jobs, offices, applications, schools, universities; Sino-Vietnamese terms linked to `sino-vietnamese-roots`. *Size and band:* about 60 items, drawn from rank band 2,001–3,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: Jobs, offices, applications, schools and universities.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: jobs, offices, applications, schools and universities.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** CV and timetable tasks; mastery = describe your work or study. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `technology-internet-vocab`
 - **Form:** Devices, apps, online services; English loans and Vietnamese forms both accepted. *Size and band:* about 60 items, drawn from rank band 2,001–3,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`, `cando.b1.online`); the field as the map describes it: Devices, apps and online services, with English loans and their Vietnamese forms.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`, `cando.b1.online`); the field as the map describes it: devices, apps and online services, with English loans and their Vietnamese forms.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Settings-screen reading; mastery = explain a tech problem. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `housing-vocab`
 - **Form:** Renting, deposits, utilities, alleys, neighbours. *Size and band:* about 60 items, drawn from rank band 2,001–3,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: Renting, deposits, utilities, alleys and neighbours.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: renting, deposits, utilities, alleys and neighbours.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Rental ad reading; mastery = ask about a rental. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `everyday-admin-vocab`
 - **Form:** Identity cards, residence registration, visas, banks, forms. *Size and band:* about 60 items, drawn from rank band 2,001–3,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`, `cando.b1.reading`); the field as the map describes it: Identity cards, residence registration, visas, banks and forms.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`, `cando.b1.reading`); the field as the map describes it: identity cards, residence registration, visas, banks and forms.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Form filling; mastery = complete an admin form. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `false-friends`
 - **Form:** French-era loans with shifted meaning; Sino-Vietnamese words whose meaning differs from the Chinese source (zh-Hans); keyed by native language. *Size and band:* about 30 items per native language; hand-picked *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: Words that look like words in the learner's language but differ in meaning, keyed by native language.
-- **Pitfalls:** Es: few; French loans (*ga*, *cà phê*) are recognisable through Spanish cognates. fr: French loans from the colonial period are frequent in everyday words (food, household, transport) and recognisable once respelt; a few have shifted meaning. (map §5 contrast notes [I])
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: words that look like words in the learner's language but differ in meaning, keyed by native language.
+- **Pitfalls:** es: few; French loans (*ga*, *cà phê*) are recognisable through Spanish cognates. fr: French loans from the colonial period are frequent in everyday words (food, household, transport) and recognisable once respelt; a few have shifted meaning. (map §5 contrast notes [I])
 - **Teach and prove:** Contrast cards per native language; mastery = correct meaning in context. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; contrast notes [V-doc: map §5]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `sino-vietnamese-roots`
 - **Form:** Frequent Sino-Vietnamese syllables as meaning units for guessing compounds. *Size and band:* about 150 roots, drawn from rank band 2,001–3,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`, `cando.b1.reading`); the field as the map describes it: Sino-Vietnamese syllables as meaning units (learn, country, family, big) for guessing compound words.
-- **Pitfalls:** Zh-Hans: a large share of formal vocabulary is Sino-Vietnamese and recognisable to Chinese speakers once the sound correspondences are learnt; some compounds have shifted meaning, and the native word order inside some compounds differs. A strong head start at B1–C1. (map §5 contrast notes [I])
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`, `cando.b1.reading`); the field as the map describes it: sino-Vietnamese syllables as meaning units (learn, country, family, big) for guessing compound words.
+- **Pitfalls:** zh-Hans: a large share of formal vocabulary is Sino-Vietnamese and recognisable to Chinese speakers once the sound correspondences are learnt; some compounds have shifted meaning, and the native word order inside some compounds differs. A strong head start at B1–C1. (map §5 contrast notes [I])
 - **Teach and prove:** Compound-guessing; mastery = correct guesses on unseen transparent compounds. *Each entry carries:* root meaning, a few transparent compounds by label, register (formal).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `loanwords`
 - **Form:** French-era loans (food, household, transport) and English loans; respelling conventions. *Size and band:* about 60 items, drawn from rank band 2,001–3,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: French-era loans and English loans in modern speech, and how they are respelt.
-- **Pitfalls:** Fr: French loans from the colonial period are frequent in everyday words (food, household, transport) and recognisable once respelt; a few have shifted meaning. (map §5 contrast notes [I])
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b1.vocabulary`); the field as the map describes it: french-era loans and English loans in modern speech, and how they are respelt.
+- **Pitfalls:** fr: French loans from the colonial period are frequent in everyday words (food, household, transport) and recognisable once respelt; a few have shifted meaning. (map §5 contrast notes [I])
 - **Teach and prove:** Loan recognition; mastery = recognise respelt loans in reading. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `final-particle-intonation`
 - **Form:** Attitude through particles, length and pitch range, tones unchanged.
-- **Use:** Serves `cando.b1.phonology`, `cando.b1.listening`: How speakers add surprise, doubt or warmth through particles, length and range without changing the tones.
-- **Pitfalls:** En, es, fr, pt-BR: expressing attitude by English-style pitch contours instead of particles and length, which changes the tones [I].
+- **Use:** Serves `cando.b1.phonology`, `cando.b1.listening`: how speakers add surprise, doubt or warmth through particles, length and range without changing the tones.
+- **Pitfalls:** en, es, fr, pt-BR: expressing attitude by English-style pitch contours instead of particles and length, which changes the tones [I].
 - **Teach and prove:** Listen-and-judge-attitude items. *Scoring:* feedback only; not scored. *Mastery (receptive, reachable without speech scoring):* 8 of 10 listen-and-judge-attitude items, on two days.
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `connected-speech-reductions`
 - **Form:** Southern fused third-person forms, colloquial negation, Northern fast forms; recognition only.
-- **Use:** Serves `cando.b1.listening`, `cando.b1.phonology`: Southern fused third-person pronouns, Southern colloquial negation, and Northern fast forms; recognition only, full forms in production.
+- **Use:** Serves `cando.b1.listening`, `cando.b1.phonology`: southern fused third-person pronouns, Southern colloquial negation, and Northern fast forms; recognition only, full forms in production.
 - **Pitfalls:** All: not recognising Southern fused third-person forms and fast negation, then taking them for unknown words; producing reduced forms in graded writing [I].
 - **Teach and prove:** Listening with full-form transcripts. *Scoring:* never required in production. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on matching fast forms to their full forms, on two days.
 - **Sources:** Usage [I]; placement *(judgement)*; map row in `docs/curriculum/vi.md` [V-doc]
@@ -1142,7 +1142,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `indirect-questions`
 - **Form:** *không biết ... không*, *hỏi ... có ... không*, *xem ... không*, *liệu*; question words kept in place after *biết* and *hỏi* [I].
 - **Use:** Wondering, asking on someone's behalf, polite enquiry; *không biết* at the start softens a question.
-- **Pitfalls:** En learners use an "if/whether" word that does not exist; dropping the final *không*.
+- **Pitfalls:** en learners use an "if/whether" word that does not exist; dropping the final *không*.
 - **Teach and prove:** Relay-a-question tasks; mastery = correct embedded frames in mediation tasks. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1170,7 +1170,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `confusable-verbs`
 - **Form:** *biết*, *quen*, *hiểu*; *mang*, *đem*, *đưa*, *lấy*; *nói*, *kể*, *bảo* (single verbs, labels only) [I]. The motion verbs *đi*, *về*, *đến* stay in `location-o-and-motion-verbs`, and *biết* plus a verb for a skill in `modal-verbs`. *Size and band:* ten verbs, all in rank band 1–1,000 of the syllable list (*biết* 28, *nói* 29, *đưa* 151, *bảo* 154, *hiểu* 158, *lấy* 159, *mang* 327, *kể* 357, *đem* 689, *quen* 706) [V computed, FrequencyWords `vi_full.txt`, 9 Dec 2026]; hand-pinned at B1 for the contrast work.
 - **Use:** *biết* for knowing a fact or how to do something, *quen* for being acquainted with a person or used to something, *hiểu* for understanding; *mang* for carrying or bringing along, *đem* for bringing or taking something somewhere, *đưa* for handing over or taking someone somewhere, *lấy* for taking or fetching; *nói* for saying or speaking, *kể* for telling a story or account, *bảo* for telling someone (to do something) [I]. Needed for B1 talk about people, errands and what others said (`cando.b1.vocabulary`, `cando.b1.speaking`).
-- **Pitfalls:** En learners map English know, bring, take, say and tell one to one and pick by the English verb; es, pt-BR and fr learners split *biết*/*quen* like saber/conocer, savoir/connaître, which helps for people but not for *hiểu*; *nói* used where *bảo* is needed for an instruction, and *kể* missed for stories [I].
+- **Pitfalls:** en learners map English know, bring, take, say and tell one to one and pick by the English verb; es, pt-BR and fr learners split *biết*/*quen* like saber/conocer, savoir/connaître, which helps for people but not for *hiểu*; *nói* used where *bảo* is needed for an instruction, and *kể* missed for stories [I].
 - **Teach and prove:** Choose-the-verb items in short pictured situations (a fact, a person, a skill; an object handed, carried, fetched; a story, an instruction), then a typed fill-blank and a Say-it line per set; mastery = 8 of 10 choices right on two days and one productive use of each set in a Talk/Text scene target. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and three Say-it lines with accepted variants (preamble).
 - **Sources:** TH [I]; usage [I]; ranks [V computed: FrequencyWords `vi_full.txt`, downloaded 2026-12-09, see `docs/curriculum/frequency/vi.md`]; added in the STANDARD migration (not seen by the reviewers: `docs/curriculum/reviews/vi.md`, Post-review changes)
 
@@ -1201,14 +1201,14 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `large-numbers-and-figures`
 - **Form:** *triệu*, *tỷ*, *nghìn tỷ*, *phần trăm*; comma for decimal, dot for thousands (verify) [I].
 - **Use:** Reading news figures aloud and correctly.
-- **Pitfalls:** En learners misread the separators.
+- **Pitfalls:** en learners misread the separators.
 - **Teach and prove:** Figure-reading in news; mastery = correct values from headlines. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** Usage (verify); Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `long-noun-phrases`
 - **Form:** Head noun first, then stacked modifiers and clauses [I].
 - **Use:** Reading news and reports from the head outwards.
-- **Pitfalls:** Zh-Hans learners read right-to-left modifier order.
+- **Pitfalls:** zh-Hans learners read right-to-left modifier order.
 - **Teach and prove:** Bracket-the-phrase reading tasks; mastery = correct head identified. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1228,56 +1228,56 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `news-and-media-vocab`
 - **Form:** Broadcast and press vocabulary, mostly Sino-Vietnamese; ranked from a written profile once one is cleared (`frequency/vi.md`, Sources). *Size and band:* about 80 items, drawn from rank band 3,001–5,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`, `cando.b2.listening`); the field as the map describes it: Broadcast and press vocabulary, most of it Sino-Vietnamese.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`, `cando.b2.listening`); the field as the map describes it: broadcast and press vocabulary, most of it Sino-Vietnamese.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Headline reading; mastery = news gist. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `society-politics-vocab`
 - **Form:** State bodies, elections, law, social questions as worded in the press. *Size and band:* about 80 items, drawn from rank band 3,001–5,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`, `cando.b2.reading`); the field as the map describes it: State bodies, elections, law and social questions, as worded in the press.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`, `cando.b2.reading`); the field as the map describes it: state bodies, elections, law and social questions, as worded in the press.
 - **Pitfalls:** *Register boundary:* sensitive topics follow brief §6; neutral wording only.
 - **Teach and prove:** Explain an institution; mastery = correct terms in summaries. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `business-and-economy-vocab`
 - **Form:** Companies, jobs market, prices, finance, trade. *Size and band:* about 80 items, drawn from rank band 3,001–5,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`); the field as the map describes it: Companies, the job market, prices, finance and trade.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`); the field as the map describes it: companies, the job market, prices, finance and trade.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Report reading; mastery = summarise an economic news item. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `science-environment-vocab`
 - **Form:** Climate, floods, typhoons, energy, the Mekong delta, health research. *Size and band:* about 80 items, drawn from rank band 3,001–5,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`, `cando.b2.reading`); the field as the map describes it: Climate, floods, typhoons, energy, the Mekong delta and health research.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`, `cando.b2.reading`); the field as the map describes it: climate, floods, typhoons, energy, the Mekong delta and health research.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Explainer reading; mastery = explain an environmental issue. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese setting *(judgement)*; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `arts-culture-vocab`
 - **Form:** Film, music, literature, reviews. *Size and band:* about 80 items, drawn from rank band 3,001–5,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`); the field as the map describes it: Film, music, literature and reviews.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`); the field as the map describes it: film, music, literature and reviews.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Review writing; mastery = short review. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `word-building`
 - **Form:** Compounds from Sino-Vietnamese and native parts; Sino-Vietnamese modifier-first versus native head-first order inside compounds [I]. *Size and band:* about 40 patterns with their commonest compounds, drawn from rank band 3,001–5,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`); the field as the map describes it: Building and guessing compounds from Sino-Vietnamese and native parts.
-- **Pitfalls:** Zh-Hans: a large share of formal vocabulary is Sino-Vietnamese and recognisable to Chinese speakers once the sound correspondences are learnt; some compounds have shifted meaning, and the native word order inside some compounds differs. A strong head start at B1–C1. (map §5 contrast notes [I])
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.b2.vocabulary`); the field as the map describes it: building and guessing compounds from Sino-Vietnamese and native parts.
+- **Pitfalls:** zh-Hans: a large share of formal vocabulary is Sino-Vietnamese and recognisable to Chinese speakers once the sound correspondences are learnt; some compounds have shifted meaning, and the native word order inside some compounds differs. A strong head start at B1–C1. (map §5 contrast notes [I])
 - **Teach and prove:** Compound analysis; mastery = guess unseen compounds. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `contrastive-emphasis`
 - **Form:** Length, loudness, particles for contrast; tones unchanged.
-- **Use:** Serves `cando.b2.phonology`: Length, loudness and particles for contrast and correction, while the tones stay.
-- **Pitfalls:** En, es, fr, pt-BR: marking contrast with pitch accent, which distorts the tone of the stressed syllable; underusing length and particles [I].
+- **Use:** Serves `cando.b2.phonology`: length, loudness and particles for contrast and correction, while the tones stay.
+- **Pitfalls:** en, es, fr, pt-BR: marking contrast with pitch accent, which distorts the tone of the stressed syllable; underusing length and particles [I].
 - **Teach and prove:** Correction dialogues. *Scoring:* feedback only. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on identifying the contrasted word in clips, on two days.
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `broadcast-pronunciation`
 - **Form:** Careful Hanoi-based news speech, some speakers keeping *r*, *s*, *tr* distinct.
-- **Use:** Serves `cando.b2.phonology`, `cando.b2.listening`: The careful Hanoi-based speech of national news readers, understood and optionally produced.
+- **Use:** Serves `cando.b2.phonology`, `cando.b2.listening`: the careful Hanoi-based speech of national news readers, understood and optionally produced.
 - **Pitfalls:** All: assuming news speech keeps *r*, *s*, *tr* distinct everywhere, or that it does not; difficulty with dense Sino-Vietnamese words at news speed [I].
 - **Teach and prove:** News listening and shadowing. *Scoring:* optional in production; never required. *Mastery (receptive, reachable without speech scoring):* 8 of 10 comprehension items on news clips, on two days.
 - **Sources:** Usage [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -1376,7 +1376,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `counterfactuals-gia-ma-le-ra`
 - **Form:** *giá mà*, *giá như*; *nếu ... thì đã*; *lẽ ra*, *đáng lẽ*; *suýt* [I].
 - **Use:** If only, what would have happened, should have, nearly; unreal meaning from these words and *đã*, not from verb forms.
-- **Pitfalls:** Es, fr, pt-BR learners look for a special verb form; *lẽ ra* used for present advice.
+- **Pitfalls:** es, fr, pt-BR learners look for a special verb form; *lẽ ra* used for present advice.
 - **Teach and prove:** Regret and near-miss stories; mastery = correct counterfactual frames in speaking tasks. *Feed:* micro-lesson MCQ, a concept-tagged quick check on a later day, and one productive use: three Say-it lines with accepted variants or a Talk/Text scene target checked for the form (preamble of this file).
 - **Sources:** TH [I]; usage [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1406,42 +1406,42 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `academic-lexicon`
 - **Form:** Sino-Vietnamese academic and specialist vocabulary. *Size and band:* about 100 items, drawn from rank band 5,001–8,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`, `cando.c1.reading`); the field as the map describes it: The Sino-Vietnamese vocabulary of university and specialist texts.
-- **Pitfalls:** Zh-Hans: a large share of formal vocabulary is Sino-Vietnamese and recognisable to Chinese speakers once the sound correspondences are learnt; some compounds have shifted meaning, and the native word order inside some compounds differs. A strong head start at B1–C1. (map §5 contrast notes [I])
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`, `cando.c1.reading`); the field as the map describes it: the Sino-Vietnamese vocabulary of university and specialist texts.
+- **Pitfalls:** zh-Hans: a large share of formal vocabulary is Sino-Vietnamese and recognisable to Chinese speakers once the sound correspondences are learnt; some compounds have shifted meaning, and the native word order inside some compounds differs. A strong head start at B1–C1. (map §5 contrast notes [I])
 - **Teach and prove:** Abstract reading; mastery = key terms recalled. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `proverbs-and-references`
 - **Form:** Proverbs, folk verse, classic lines quoted in speech; PD sources only (`asian.md` §8 [V-doc]). *Size and band:* about 100 items, drawn from rank band 5,001–8,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`, `cando.c1.mediation`); the field as the map describes it: Proverbs, folk verse and lines of classic poetry quoted in speech and writing.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`, `cando.c1.mediation`); the field as the map describes it: proverbs, folk verse and lines of classic poetry quoted in speech and writing.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Meaning-in-context; mastery = explain three proverbs. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `synonym-precision`
 - **Form:** Sino-Vietnamese versus native near-synonyms by register and tone. *Size and band:* about 100 items, drawn from rank band 5,001–8,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`, `cando.c1.writing`); the field as the map describes it: Choosing between Sino-Vietnamese and native near-synonyms by register and tone.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`, `cando.c1.writing`); the field as the map describes it: choosing between Sino-Vietnamese and native near-synonyms by register and tone.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Choose-the-word by register; mastery = correct register choice. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `four-syllable-idioms`
 - **Form:** Four-syllable fixed expressions and doubled patterns. *Size and band:* about 100 items, drawn from rank band 5,001–8,000 (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`); the field as the map describes it: Four-syllable fixed expressions and four-syllable doubled patterns of speech and writing.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c1.vocabulary`); the field as the map describes it: four-syllable fixed expressions and four-syllable doubled patterns of speech and writing.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Meaning-in-context; mastery = use three appropriately. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** NDH [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `expressive-intonation`
 - **Form:** Surprise, irony, impatience, warmth over the tones.
-- **Use:** Serves `cando.c1.phonology`: Intonation for surprise, irony, impatience and warmth over the tones.
-- **Pitfalls:** En, es, fr, pt-BR: transferring their own expressive contours (rise for surprise, fall for finality) over Vietnamese tones; missing irony signalled by particles and length [I].
+- **Use:** Serves `cando.c1.phonology`: intonation for surprise, irony, impatience and warmth over the tones.
+- **Pitfalls:** en, es, fr, pt-BR: transferring their own expressive contours (rise for surprise, fall for finality) over Vietnamese tones; missing irony signalled by particles and length [I].
 - **Teach and prove:** Attitude recognition in clips. *Scoring:* feedback only. *Mastery (receptive, reachable without speech scoring):* 8 of 10 attitude-identification items, on two days.
 - **Sources:** KB [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `central-and-regional-accents`
 - **Form:** Huế and North Central speech, rural Northern features; recognition only.
-- **Use:** Serves `cando.c1.listening`, `cando.c1.phonology`: Recognising Huế and North Central speech and rural Northern features; recognition only.
+- **Use:** Serves `cando.c1.listening`, `cando.c1.phonology`: recognising Huế and North Central speech and rural Northern features; recognition only.
 - **Pitfalls:** All: not recognising Huế and North Central tones and vowels as Vietnamese; over-generalising Southern features to Central speech [I].
 - **Teach and prove:** Subtitled clips; mastery = gist at moderate speed. *Mastery (receptive, reachable without speech scoring):* 8 of 10 gist items on subtitled Central clips, on two days.
 - **Sources:** Usage [I]; map row in `docs/curriculum/vi.md` [V-doc]
@@ -1456,7 +1456,7 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 ### `explaining-cultural-references`
 - **Form:** Frames and forms named in the map row (labels only): Explaining festivals, customs and references to people outside the culture
 - **Use:** Explaining festivals, customs, references to outsiders.
-- **Pitfalls:** Fr: the colonial period is history with weight; content touching it is reviewed (brief §6). (map §5 contrast notes [I])
+- **Pitfalls:** fr: the colonial period is history with weight; content touching it is reviewed (brief §6). (map §5 contrast notes [I])
 - **Teach and prove:** Explain-to-a-foreigner tasks; mastery = clear, accurate explanation. *Mastery evidence:* in a 200–250-word text or an eight-turn exchange; rubric (task, accuracy, coherence, register) at least 3 of 4 on each, with the judge naming the devices it credited; on two days. *Feed:* a Talk/Text scene target that needs the frame, judged for frame and register, plus a later-day quick check (preamble of this file).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
@@ -1563,28 +1563,28 @@ citation forms and two-word labels appear only as labels (`can-do.md` §3; STAND
 
 ### `connotation-and-nuance`
 - **Form:** Connotation across near-synonyms and word layers. *Size and band:* about 120 items, drawn from rank band 8,001–12,000+ (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c2.vocabulary`); the field as the map describes it: Awareness of connotation across near-synonyms and word layers.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c2.vocabulary`); the field as the map describes it: awareness of connotation across near-synonyms and word layers.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Nuance ranking; mastery = correct connotation judgements. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `rare-and-literary-lexicon`
 - **Form:** Literary, archaic, specialist words; ranks beyond 8,000 (`frequency/vi.md`, Targets and bands). *Size and band:* about 120 items, drawn from rank band 8,001–12,000+ (`frequency/vi.md`, Targets and bands) plus hand pins *(planning number)*.
-- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c2.vocabulary`, `cando.c2.reading`); the field as the map describes it: Literary, archaic and specialist words.
+- **Use:** Recognised and recalled in the situations of its can-dos (`cando.c2.vocabulary`, `cando.c2.reading`); the field as the map describes it: literary, archaic and specialist words.
 - **Pitfalls:** No field-specific trap was recorded by the author or the reviewers. The general ones apply: a wrong or missing tone mark makes another word (brief §2.3); a two-syllable word is one word, not two; Northern and Southern variants are both accepted; nouns are learnt with their classifier [I].
 - **Teach and prove:** Reading with glosses; mastery = recognition. *Each entry carries:* NFC spelling with all marks, tone names per syllable, classifier for nouns, Northern/Southern variant tag, audio (Hanoi; Southern where the word differs); register tag (Sino-Vietnamese or native).
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `prosody-for-precision`
 - **Form:** Prosody for fine meaning.
-- **Use:** Serves `cando.c2.phonology`: Using prosody to make finer points of meaning clear.
+- **Use:** Serves `cando.c2.phonology`: using prosody to make finer points of meaning clear.
 - **Pitfalls:** All: pausing and phrasing that splits two-syllable words, which changes meaning; ambiguity left unresolved by prosody [I].
 - **Teach and prove:** Shadowing advanced clips. *Scoring:* feedback only. *Mastery (receptive, reachable without speech scoring):* 8 of 10 on choosing the reading that matches a stated meaning, on two days.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]
 
 ### `regional-accents`
 - **Form:** Any regional and diaspora speech at natural speed.
-- **Use:** Serves `cando.c2.listening`, `cando.c2.phonology`: Following any regional Vietnamese and diaspora speech at natural speed.
+- **Use:** Serves `cando.c2.listening`, `cando.c2.phonology`: following any regional Vietnamese and diaspora speech at natural speed.
 - **Pitfalls:** All: comprehension drops on rural Northern features (for example the *n*/*l* merger) and on diaspora speech with English or French mixing [I]; the *n*/*l* merger in parts of the Red River Delta is described [V, secondary: Wikipedia "Vietnamese phonology", read 2026-12-09].
 - **Teach and prove:** Unsubtitled clips; mastery = full comprehension. *Mastery (receptive, reachable without speech scoring):* 8 of 10 comprehension items on unsubtitled regional clips, on two days.
 - **Sources:** CEFR can-do layer [V-doc: `can-do.md` §1]; Vietnamese forms and rules [I]; map row in `docs/curriculum/vi.md` [V-doc]

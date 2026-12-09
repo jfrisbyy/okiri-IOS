@@ -151,6 +151,8 @@ nonisolated struct LibraryAccess: Codable, Hashable, Sendable {
     let guestRecordID: String?
     let targetLanguageCode: String
     let scope: ContextualCaptureScope
+    /// A new activation cannot reuse an earlier route even when the account and target match again.
+    var activationEpoch: UUID? = nil
 }
 
 nonisolated struct LibraryCardReference: Codable, Hashable, Sendable {

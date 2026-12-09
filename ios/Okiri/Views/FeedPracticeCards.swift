@@ -60,6 +60,7 @@ struct FeedMicroLessonCard: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @AppStorage("okiri.feed.microAutoAdvance") private var savedPreferences = Data()
     @State private var progression = FeedMicroProgression()
+    @State private var revealedReading: FeedReadingReveal?
 
     private var preferenceOwner: String {
         store.lastSignedInUserId.map { "account:\($0)" } ?? "guest:\(store.guestRecordId)"
@@ -95,6 +96,7 @@ struct FeedMicroLessonCard: View {
                 }
             }
         }
+        .onChange(of: lesson?.exampleReadingAid) { _, _ in revealedReading = nil }
         .onChange(of: canAutoAdvance) { _, allowed in
             if !allowed { progression.hold() }
         }
@@ -133,7 +135,7 @@ struct FeedMicroLessonCard: View {
         let phase = currentPhase(lesson)
         return VStack(alignment: .leading, spacing: Space.lg) {
             header(lesson)
-            FeedMicroRuleCard(lesson: lesson)
+            FeedMicroRuleCard(lesson: lesson, revealedReading: $revealedReading)
             if lesson.items.count > 1 {
                 StorySegmentsBar(count: lesson.items.count, current: phase.itemIndex ?? lesson.items.count,
                                  progress: phaseIsAnswered(phase) ? 1 : 0.35)
@@ -247,9 +249,25 @@ struct FeedMicroLessonCard: View {
     }
 }
 
+private struct FeedReadingReveal: Equatable {
+    let aid: ScriptReadingAid
+    let accountID: String?
+    let guestID: String?
+    let activation: LearnerActivation
+}
+
 /// The concept's rule and its one worked example, in a glass card.
 private struct FeedMicroRuleCard: View {
     let lesson: FeedMicroLesson
+    @Binding var revealedReading: FeedReadingReveal?
+    @Environment(AppStore.self) private var store
+
+    private var currentReveal: FeedReadingReveal? {
+        guard let aid = lesson.exampleReadingAid else { return nil }
+        let accountID = store.lastSignedInUserId
+        return FeedReadingReveal(aid: aid, accountID: accountID, guestID: accountID == nil ? store.guestRecordId : nil,
+                                 activation: store.learnerActivation)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
@@ -262,12 +280,19 @@ private struct FeedMicroRuleCard: View {
                 Image(systemName: "lightbulb.fill")
                     .foregroundStyle(Theme.warningText)
             }
-            if let french = lesson.exampleFrench, !french.isEmpty {
+            if let source = lesson.exampleFrench, !source.isEmpty {
+                let presentation = lesson.readingPresentation(in: store)
                 VStack(alignment: .leading, spacing: Space.xs) {
-                    Text(french)
+                    Text(source)
                         .scaledSerifDisplay(Layout.exampleSize, weight: .semibold)
                         .foregroundStyle(Theme.primaryText)
                         .fixedSize(horizontal: false, vertical: true)
+                    if presentation != .unavailable, let reveal = currentReveal {
+                        let isRevealed = revealedReading == reveal
+                        FeedExampleReadingAid(presentation: presentation, revealed: isRevealed) {
+                            revealedReading = isRevealed ? nil : reveal
+                        }
+                    }
                     if let english = lesson.exampleEnglish, !english.isEmpty {
                         Text(english)
                             .scaledFont(14)
@@ -275,12 +300,36 @@ private struct FeedMicroRuleCard: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .accessibilityElement(children: .combine)
+                .accessibilityElement(children: presentation == .unavailable ? .combine : .contain)
+                .onChange(of: presentation) { _, _ in revealedReading = nil }
             }
         }
         .padding(Space.lg)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassSurface(in: RoundedRectangle(cornerRadius: Layout.cardRadius, style: .continuous))
+        .onChange(of: currentReveal) { _, _ in revealedReading = nil }
+    }
+}
+
+/// The reveal belongs to this cue's view. Mastery changes only through graded answers.
+private struct FeedExampleReadingAid: View {
+    let presentation: ScriptReadingAidPresentation
+    let revealed: Bool
+    let onToggle: () -> Void
+
+    var body: some View {
+        if let reading = presentation.visibleReading(revealed: revealed) {
+            Text(reading)
+                .scaledFont(14)
+                .foregroundStyle(.white.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if case .faded = presentation {
+            Button(revealed ? "Hide reading" : "Show reading", action: onToggle)
+                .buttonStyle(.plain)
+                .scaledFont(14, weight: .semibold)
+                .foregroundStyle(Theme.primaryText)
+        }
     }
 }
 

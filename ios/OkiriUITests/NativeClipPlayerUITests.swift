@@ -14,18 +14,24 @@ final class NativeClipPlayerUITests: XCTestCase {
 
         let play = app.buttons["native-clip-play"]
         XCTAssertTrue(play.waitForExistence(timeout: 10), app.debugDescription)
+        let playable = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: play)
+        XCTAssertEqual(XCTWaiter.wait(for: [playable], timeout: 10), .completed)
         XCTAssertEqual(play.label, "Play")
         XCTAssertTrue(app.staticTexts["Local playback fixture"].exists)
 
         let transcript = app.buttons["Transcript"]
         XCTAssertTrue(transcript.waitForExistence(timeout: 5), app.debugDescription)
         transcript.tap()
-        let line = app.buttons.containing(.staticText, identifier: "Le bateau avance.").firstMatch
+        let line = app.buttons["native-transcript-sail"]
         XCTAssertTrue(line.waitForExistence(timeout: 5), app.debugDescription)
         line.tap()
         XCTAssertEqual(play.label, "Play")
         let firstToken = app.buttons["bateau"].firstMatch
         XCTAssertTrue(firstToken.waitForExistence(timeout: 5), app.debugDescription)
+        let snapshot = XCTAttachment(screenshot: app.screenshot())
+        snapshot.name = "Native landscape clip with portrait captions — local fixture"
+        snapshot.lifetime = .keepAlways
+        add(snapshot)
         firstToken.tap()
         XCTAssertTrue(app.staticTexts["Boat"].waitForExistence(timeout: 5), app.debugDescription)
         app.buttons["Close"].firstMatch.tap()

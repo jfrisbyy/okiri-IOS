@@ -189,6 +189,28 @@ final class OkiriUITests: XCTestCase {
         let momentVisible = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: moment)
         XCTAssertEqual(XCTWaiter.wait(for: [momentVisible], timeout: 10), .completed,
                        "Profile did not restore the opened moment. \(app.debugDescription)")
+
+        let originals = app.buttons["Originals"].firstMatch
+        for _ in 0..<8 {
+            if originals.isHittable { break }
+            profile.swipeDown()
+        }
+        XCTAssertTrue(originals.isHittable, app.debugDescription)
+        originals.tap()
+        let episode = app.buttons["discovery-source-entry-SRCFIX00001"].firstMatch
+        for _ in 0..<8 {
+            if episode.isHittable { break }
+            profile.swipeUp()
+        }
+        XCTAssertTrue(episode.isHittable, app.debugDescription)
+        episode.tap()
+        XCTAssertTrue(offset.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertEqual(offset.label, "Start at 0:00")
+        back.tap()
+        XCTAssertTrue(originals.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(originals.isSelected)
+        XCTAssertTrue(episode.waitForExistence(timeout: 10), app.debugDescription)
+
         app.buttons["Close"].firstMatch.tap()
         XCTAssertTrue(target.waitForExistence(timeout: 10), app.debugDescription)
         let targetVisible = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: target)

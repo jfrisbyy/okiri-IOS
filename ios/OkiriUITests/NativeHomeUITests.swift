@@ -19,8 +19,16 @@ final class NativeHomeUITests: XCTestCase {
 
         XCTAssertTrue(account.waitForExistence(timeout: 25))
         XCTAssertEqual(app.buttons.matching(identifier: "Search").count, 1)
-        XCTAssertTrue(app.staticTexts["Continue lesson"].waitForExistence(timeout: 20))
+        let today = app.staticTexts["Today"]
+        XCTAssertTrue(today.waitForExistence(timeout: 20))
         capture(app, "Guest Home")
+
+        app.swipeUp()
+        XCTAssertTrue(account.isHittable)
+        XCTAssertTrue(app.buttons["home-feed-picker"].isHittable)
+        capture(app, "Guest Home after vertical swipe")
+        app.swipeDown()
+        XCTAssertTrue(today.waitForExistence(timeout: 5))
 
         account.tap()
         XCTAssertTrue(app.staticTexts["Guest learner"].waitForExistence(timeout: 5))

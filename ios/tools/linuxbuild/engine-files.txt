@@ -209,3 +209,5 @@ Models/FeedSelection.swift
 State/WorkspaceContext.swift
 Services/WorkspaceScopeClient.swift
 Services/FeedClassroomClient.swift
+Models/SourceTextSpan.swift
+Services/ScriptReadingAid.swift

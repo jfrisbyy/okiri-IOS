@@ -321,6 +321,12 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         }
     }
 
+    struct ReviewedCue: Sendable {
+        let source: SourceTextCue
+        let timestamp: Double?
+        let tokenSpans: [SourceTextSpan]
+    }
+
     struct Token: Hashable, Sendable {
         let cueID: String
         let index: Int
@@ -357,6 +363,27 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         self.sourcePageRef = scope.allowsSourcePage ? sourcePageRef : nil
         self.cues = cues
         self.allowsCrossCueSelection = allowsCrossCueSelection
+    }
+
+    /// Accept token boundaries from the reviewed publisher track in their wire unit.
+    /// Translation or a different revision never inherits the original segmentation.
+    init?(scope: ContextualCaptureScope, targetLanguageCode: String, itemID: String,
+          attributionID: String?, reviewedCues: [ReviewedCue], allowsCrossCueSelection: Bool,
+          sourcePageRef: SourceRef? = nil) {
+        var cues: [Cue] = []
+        for reviewed in reviewedCues {
+            let reference = reviewed.source.reference
+            guard reference.targetLanguage.utf8.elementsEqual(targetLanguageCode.utf8),
+                  reference.sourceLanguage.utf8.elementsEqual(targetLanguageCode.utf8),
+                  reference.itemId.utf8.elementsEqual(itemID.utf8) else { return nil }
+            let ranges = reviewed.tokenSpans.compactMap { $0.characterRange(in: reviewed.source) }
+            guard ranges.count == reviewed.tokenSpans.count else { return nil }
+            cues.append(Cue(id: reference.cueId, revision: reference.textRevision,
+                            text: reviewed.source.text, timestamp: reviewed.timestamp, tokenRanges: ranges))
+        }
+        self.init(scope: scope, targetLanguageCode: targetLanguageCode, itemID: itemID,
+                  attributionID: attributionID, cues: cues, allowsCrossCueSelection: allowsCrossCueSelection,
+                  sourcePageRef: sourcePageRef)
     }
 
     func exactlyMatches(_ other: Self) -> Bool {

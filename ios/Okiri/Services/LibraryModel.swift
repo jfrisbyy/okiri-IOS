@@ -567,6 +567,31 @@ extension AppStore {
         gaps(forConcept: conceptId).filter { !$0.isProbe }.map { $0.id }
     }
 
+    /// The source page first verifies the exact episode or moment against its
+    /// current catalogue. Store the provider asset and window as separate identities.
+    @discardableResult
+    func saveSourceVideo(_ target: SourcePlayTarget, source: SourceRef, access: LibraryAccess,
+                         now: Date = Date()) -> Bool {
+        guard access == personalLibraryAccess, loadError == nil,
+              !feedTaste.isUnplayable(videoId: target.video.videoId),
+              let bookmark = SavedFeedItem(sourceVideo: target, source: source, savedAt: now) else { return false }
+        if isSourceVideoSaved(target, source: source, access: access) { return true }
+        savedFeedItems.insert(bookmark, at: 0)
+        if savedFeedItems.count > Tuning.feedSavedCap {
+            savedFeedItems.removeLast(savedFeedItems.count - Tuning.feedSavedCap)
+        }
+        save()
+        return true
+    }
+
+    func isSourceVideoSaved(_ target: SourcePlayTarget, source: SourceRef, access: LibraryAccess) -> Bool {
+        guard access == personalLibraryAccess else { return false }
+        return savedFeedItems.contains { bookmark in
+            bookmark.sourcePageRef?.key.utf8.elementsEqual(source.key.utf8) == true
+                && bookmark.videoId == target.video.videoId && bookmark.videoWindow == target.moment
+        }
+    }
+
     /// Remove a saved clip from the Library (the same change the Profile grid makes).
     func removeSavedClip(id: String) {
         savedFeedItems.removeAll { $0.id == id }

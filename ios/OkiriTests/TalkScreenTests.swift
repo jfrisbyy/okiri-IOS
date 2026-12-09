@@ -82,6 +82,20 @@ struct TalkScreenTests {
         #expect(SpeakScreen.remainingFraction(secondsLeft: 10, capSeconds: 0) == 0)
     }
 
+    @Test func replacingTheSameLearnerActivationRetiresSpeechAndJournalScope() {
+        let store = EngineFixtures.store(concepts: [], gaps: [])
+        let originalCall = store.speechCaptureScope(origin: .conversation("cafe"), sessionID: "call")
+        let originalJournal = store.speakJournalContext
+
+        store.invalidateLearnerActivation()
+
+        let replacement = store.speechCaptureScope(origin: .conversation("cafe"), sessionID: "call")
+        #expect(replacement.learner == originalCall.learner)
+        #expect(replacement.targetLanguage == originalCall.targetLanguage)
+        #expect(replacement != originalCall)
+        #expect(!store.speakJournalContext.hasSameAuthorization(as: originalJournal))
+    }
+
     @Test func scopedFinishDrainsOnceAndKeepsTheCallerSession() throws {
         let scope = SpeechCaptureScope(learner: .guest("learner"), origin: .speak("journal"),
                                        targetLanguage: "fr", nativeLanguage: "en", sessionID: "speak-from-learn")

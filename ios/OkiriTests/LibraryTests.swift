@@ -27,6 +27,40 @@ struct LibraryTests {
         return g
     }
 
+    @Test func sourceOriginalAndExcerptRestoreDistinctBookmarks() throws {
+        let scratch = ScratchDefaults()
+        let store = AppStore(persistence: scratch.defaults)
+        let access = store.personalLibraryAccess
+        let ref = SourceRef(kind: .video, id: "UCabcdefghijklmnopqrstuv", platform: .youtube, name: "Test source")
+        let video = YTVideo(videoId: "Source00001", title: "Test episode", channel: ref.name, thumbnailUrl: "",
+                            durationSeconds: 100, views: 0)
+        let original = SourcePlayTarget(video: video, startAt: nil, needsFirstPlay: false, channelId: ref.id)
+        let moment = SourcePlayTarget(video: video, startAt: 12, needsFirstPlay: false, channelId: ref.id,
+                                      moment: ClipWindow(start: 12, end: 25))
+        #expect(store.saveSourceVideo(original, source: ref, access: access, now: now))
+        #expect(store.saveSourceVideo(moment, source: ref, access: access, now: now))
+        #expect(store.saveSourceVideo(moment, source: ref, access: access, now: now))
+        #expect(!store.saveSourceVideo(original, source: ref, access: store.libraryAccess(in: .classroom(id: "class")), now: now))
+        store.flush()
+
+        let restored = AppStore(persistence: scratch.defaults)
+        #expect(restored.savedFeedItems.count == 2)
+        let excerpt = try #require(restored.savedFeedItems.first { $0.videoWindow != nil })
+        let full = try #require(restored.savedFeedItems.first { $0.videoWindow == nil })
+        #expect(excerpt.id != full.id)
+        #expect(excerpt.videoId == full.videoId)
+        #expect(excerpt.sourcePageRef == ref)
+        #expect(excerpt.checksSourceEntryOnOpen == true)
+        #expect(excerpt.videoWindow == moment.moment)
+        guard case .video(_, startAt: let excerptStart) = SavedClipDestination.of(excerpt),
+              case .video(_, startAt: let fullStart) = SavedClipDestination.of(full) else {
+            Issue.record("Expected both bookmarks to retain their provider destination.")
+            return
+        }
+        #expect(excerptStart == 12)
+        #expect(fullStart == nil)
+    }
+
     // MARK: Words and phrases
 
     @Test func theLibraryHoldsOnlyCardsTheLearnerHasMet() {

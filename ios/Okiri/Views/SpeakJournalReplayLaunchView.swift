@@ -70,9 +70,11 @@ struct SpeakJournalReplayLaunchView: View {
                 LearnView(onClose: {})
             case .feed:
                 if let item = feedItem {
-                    FeedSpeakPromptCard(item: item, insets: FeedChromeInsets(top: 32, bottom: 32, safeBottom: 0),
+                    FeedSpeakPromptCard(item: item, targetName: store.currentLanguagePair.target.label, insets: FeedChromeInsets(top: 32, bottom: 32, safeBottom: 0),
                                         onDoubleTap: {}) { prompt = item.speakPrompt }
-                        .modifier(FeedSpeakPromptPresentation(store: store, prompt: $prompt))
+                        .fullScreenCover(item: $prompt) { selected in
+                            SpeakView(onClose: { prompt = nil }, initialPrompt: selected)
+                        }
                 }
             }
         }

@@ -1153,6 +1153,11 @@ private struct ClipTile: View {
                 .foregroundStyle(.white)
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
+            if item.kind.isVideo, item.kind == .short || item.videoWindow != nil || item.checksSourceEntryOnOpen == true {
+                Text(item.videoWindow == nil ? "Original" : "Clip")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.86))
+            }
             if !item.creator.isEmpty {
                 Text(item.creator)
                     .scaledFont(12)

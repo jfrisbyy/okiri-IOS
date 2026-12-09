@@ -123,7 +123,6 @@ struct NativeAccountMenu: View {
 }
 
 struct NativeFeedPicker: View {
-    let activeClass: FeedClassMembership?
     let classes: FeedClassDirectoryState
     let formats: [FeedFormat]
     let onApply: (FeedSelection, FeedClassMembership?) -> Void
@@ -137,7 +136,6 @@ struct NativeFeedPicker: View {
     init(selection: FeedSelection, activeClass: FeedClassMembership?, classes: FeedClassDirectoryState,
          formats: [FeedFormat] = FeedFormat.allCases, onApply: @escaping (FeedSelection, FeedClassMembership?) -> Void,
          onRetry: @escaping () -> Void, onClose: @escaping () -> Void) {
-        self.activeClass = activeClass
         self.classes = classes
         self.formats = formats
         self.onApply = onApply

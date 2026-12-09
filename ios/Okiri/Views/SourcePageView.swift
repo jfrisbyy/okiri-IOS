@@ -139,6 +139,8 @@ struct SourcePageView: View {
     @State private var preparing: String?
     @State private var openingContent = false
     @State private var itemUnavailable = false
+    @State private var savingVideo = false
+    @State private var saveMessage: String?
     @State private var opened = false
 
     private enum Phase {
@@ -255,6 +257,14 @@ struct SourcePageView: View {
         } message: {
             Text("This item can’t be opened right now. Pick another item or try again later.")
         }
+        .alert("Library", isPresented: Binding(
+            get: { saveMessage != nil },
+            set: { if !$0 { saveMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(saveMessage ?? "")
+        }
         .fullScreenCover(item: $watch) { w in
 #if DEBUG
             let player = isFixture
@@ -302,7 +312,7 @@ struct SourcePageView: View {
                     if let resume = page.resume { resumeCard(resume, page: page) }
                     if let text = page.notice { noticeText(text) }
                     let tabs = CatalogueTab.allCases.filter { tab in page.sections.contains(where: tab.includes) }
-                    if tabs.count > 1 { catalogueTabs(tabs) }
+                    if tabs.count > 1 { catalogueTabs(tabs).id("catalogue-tabs") }
                     let sections = tabs.count > 1 ? page.sections.filter(selectedTab.includes) : page.sections
                     ForEach(sections) { section in
                         sectionView(section, page: page)
@@ -329,7 +339,7 @@ struct SourcePageView: View {
                     guard tab != selectedTab else { return }
                     tabPositions[selectedTab] = visibleSection
                     selectedTab = tab
-                    visibleSection = tabPositions[tab]
+                    visibleSection = tabPositions[tab] ?? "catalogue-tabs"
                 }
                 .buttonStyle(SourcePageButtonStyle(selected: selectedTab == tab))
                 .accessibilityAddTraits(selectedTab == tab ? .isSelected : [])
@@ -551,9 +561,8 @@ struct SourcePageView: View {
     }
 
     private func shortTile(_ entry: SourcePageEntry, page: SourcePageModel) -> some View {
-        Button {
-            play(page.originalTarget(for: entry))
-        } label: {
+        let target = page.originalTarget(for: entry)
+        return Button { play(target) } label: {
             ZStack(alignment: .bottomLeading) {
                 thumbnail(entry.thumbnailURL, width: nil, aspect: 9.0 / 16.0)
                 VStack(alignment: .leading, spacing: 2) {
@@ -573,12 +582,12 @@ struct SourcePageView: View {
         .accessibilityIdentifier("discovery-source-entry-\(entry.videoId)")
         .accessibilityLabel(entry.title)
         .accessibilityValue(SourcePageText.level(of: entry) ?? "")
+        .overlay(alignment: .topTrailing) { saveVideoButton(target, page: page) }
     }
 
     private func episodeRow(_ entry: SourcePageEntry, page: SourcePageModel) -> some View {
-        Button {
-            play(page.originalTarget(for: entry))
-        } label: {
+        let target = page.originalTarget(for: entry)
+        return Button { play(target) } label: {
             let layout = typeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.sm))
                 : AnyLayout(HStackLayout(alignment: .top, spacing: Space.md))
@@ -618,7 +627,7 @@ struct SourcePageView: View {
                             .foregroundStyle(Theme.feedInk.opacity(0.72))
                     }
                 }
-                Spacer(minLength: 0)
+                Spacer(minLength: offersVideoSave(target, page: page) ? Theme.minimumHitTarget : 0)
                 if preparing == entry.videoId { ProgressView().tint(Theme.feedInk) }
             }
             .contentShape(Rectangle())
@@ -626,12 +635,12 @@ struct SourcePageView: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("discovery-source-entry-\(entry.videoId)")
+        .overlay(alignment: .topTrailing) { saveVideoButton(target, page: page) }
     }
 
     private func momentCard(_ moment: SourcePageMoment, page: SourcePageModel) -> some View {
-        Button {
-            play(page.playTarget(for: moment))
-        } label: {
+        let target = page.playTarget(for: moment)
+        return Button { play(target) } label: {
             VStack(alignment: .leading, spacing: 6) {
                 ZStack(alignment: .bottomLeading) {
                     thumbnail(moment.entry.thumbnailURL, width: PageLayout.momentWidth, aspect: 16.0 / 9.0)
@@ -660,6 +669,53 @@ struct SourcePageView: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("discovery-source-moment-\(moment.entry.videoId)-\(moment.moment.start)")
+        .overlay(alignment: .topTrailing) { saveVideoButton(target, page: page) }
+    }
+
+    private func offersVideoSave(_ target: SourcePlayTarget, page: SourcePageModel) -> Bool {
+        !isFixture && request.scope == .personal && page.usesIncrementalContract && !target.needsFirstPlay
+    }
+
+    @ViewBuilder
+    private func saveVideoButton(_ target: SourcePlayTarget, page: SourcePageModel) -> some View {
+        if offersVideoSave(target, page: page) {
+            let access = store.personalLibraryAccess
+            let saved = store.isSourceVideoSaved(target, source: page.ref, access: access)
+            Button {
+                saveVideo(target, page: page, access: access)
+            } label: {
+                Image(systemName: saved ? "bookmark.fill" : "bookmark")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.feedForest)
+                    .frame(width: 32, height: 32)
+                    .background(Theme.feedPaper, in: Circle())
+                    .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(saved || savingVideo)
+            .accessibilityLabel(saved ? "Saved to Library" : "Save \(target.video.title) to Library")
+        }
+    }
+
+    private func saveVideo(_ target: SourcePlayTarget, page: SourcePageModel, access: LibraryAccess) {
+        let requested = context
+        let generation = self.generation
+        guard !savingVideo, offersVideoSave(target, page: page), isCurrent(requested, generation: generation),
+              access == store.personalLibraryAccess else { return }
+        savingVideo = true
+        Task {
+            let eligible = await isEligible(.video(videoId: target.video.videoId, startAt: target.startAt),
+                                            entry: target.entryCheck, in: requested, generation: generation)
+            guard isCurrent(requested, generation: generation) else { return }
+            savingVideo = false
+            guard access == store.personalLibraryAccess else { return }
+            if eligible, store.saveSourceVideo(target, source: requested.query.ref, access: access) {
+                Haptics.success()
+            } else {
+                saveMessage = "Couldn’t save this video. Try again when it’s available."
+            }
+        }
     }
 
     private func articleRow(_ item: FeedItem) -> some View {
@@ -799,6 +855,8 @@ struct SourcePageView: View {
         selectedTab = .clips
         tabPositions = [:]
         followProblem = nil
+        savingVideo = false
+        saveMessage = nil
         phase = .loading
         appendPhase = .idle
         preparing = nil
@@ -817,6 +875,7 @@ struct SourcePageView: View {
         switch fetch {
         case .page(let wire):
             if let page = buildPage(wire, in: requested) {
+                selectedTab = page.sections.contains(where: CatalogueTab.clips.includes) ? .clips : .originals
                 phase = .page(page)
                 layout = page.layout
                 resumed = page.resume != nil

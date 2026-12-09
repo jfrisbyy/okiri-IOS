@@ -7,6 +7,7 @@ struct MyLearningView: View {
     @Environment(AppStore.self) private var store
     @Environment(AuthManager.self) private var auth
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showLibrary = false
     @State private var showSettings = false
     @State private var archive: ArchiveRoute?
@@ -25,7 +26,7 @@ struct MyLearningView: View {
     }
 
     private var currentOwner: Bool {
-        guard !auth.isLoading else { return false }
+        guard !auth.isLoading, !auth.isSigningOut else { return false }
         guard let user = auth.user else { return true }
         return user.id.lowercased() == store.lastSignedInUserId?.lowercased()
     }
@@ -162,18 +163,30 @@ struct MyLearningView: View {
             heading("Last seven days")
             if days.contains(where: \.hasRecord) {
                 let peak = max(1, days.map(\.practiceMinutes).max() ?? 0)
-                HStack(alignment: .bottom, spacing: Space.xs) {
+                if typeSize.isAccessibilitySize {
                     ForEach(days) { day in
-                        dayButton(day, peak: peak)
+                        HStack {
+                            Text(day.date.formatted(.dateTime.weekday(.abbreviated)))
+                            Text(dayDescription(day)).foregroundStyle(Theme.feedForest)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(.subheadline)
+                        .accessibilityElement(children: .combine)
                     }
-                }
-                if let day = days.first(where: { $0.date == selectedDay }) {
-                    Text(dayDescription(day))
-                        .font(.footnote)
                 } else {
-                    let total = days.reduce(0) { $0 + $1.practiceMinutes }
-                    Text(days.contains(where: \.hasRecordedMinutes) ? "\(total) practice minutes recorded" : "Lesson activity recorded")
-                        .font(.footnote)
+                    HStack(alignment: .bottom, spacing: Space.xs) {
+                        ForEach(days) { day in
+                            dayButton(day, peak: peak)
+                        }
+                    }
+                    if let day = days.first(where: { $0.date == selectedDay }) {
+                        Text(dayDescription(day))
+                            .font(.footnote)
+                    } else {
+                        let total = days.reduce(0) { $0 + $1.practiceMinutes }
+                        Text(days.contains(where: \.hasRecordedMinutes) ? "\(total) practice minutes recorded" : "Lesson activity recorded")
+                            .font(.footnote)
+                    }
                 }
             } else {
                 Text("No activity has been recorded in the last seven days.").font(.subheadline)

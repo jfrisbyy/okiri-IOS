@@ -199,7 +199,7 @@ struct WatchPlayerView: View {
     }
 
     private var watchContent: some View {
-        Group {
+        ZStack {
             if storeMode {
                 if controller.vars.controls {
                     StoreModeWatchView(video: video, controller: controller, onNextVideo: onNextVideo)
@@ -218,6 +218,12 @@ struct WatchPlayerView: View {
         .onChange(of: storeMode) { _, _ in refreshPlayerPolicy() }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { controller.pause() }
+        }
+        .onChange(of: store.learnerActivation) { _, _ in
+            controller.pause()
+            selectedWord = nil
+            if isFullscreen { exitFullscreen() }
+            dismiss()
         }
         .onDisappear {
             if !isFullscreen {
@@ -376,7 +382,7 @@ struct WatchPlayerView: View {
                                              cues: [cue], allowsCrossCueSelection: false,
                                              sourcePageRef: source.sourcePageRef) {
             ContextualCaptureText(source: line, font: .headline, foreground: .white,
-                                  onHold: { controller.pause() }, onSelection: openSelection)
+                                  onHold: { controller.pause() }, includesInstructions: false, onSelection: openSelection)
         } else if allowsLegacyTranscriptLookup && segment.allowsWordLookup {
             FloatingSubtitle(text: segment.text, savedKeys: savedKeys,
                              onWordTap: { word in openWord(word, context: segment.text) })

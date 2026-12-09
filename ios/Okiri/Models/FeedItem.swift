@@ -447,6 +447,16 @@ nonisolated struct FeedMicroLesson: Hashable, Sendable {
     /// The skill card's common mistake, when it has one.
     let commonMistake: String?
     let items: [FeedMicroItem]
+    var exampleSourceReference: SourceTextReference? = nil
+    /// Reviewed annotation of the worked example, supplied by its content adapter.
+    var exampleReadingAid: ScriptReadingAid? = nil
+
+    @MainActor
+    func readingPresentation(in store: AppStore) -> ScriptReadingAidPresentation {
+        guard let source = exampleFrench, let reference = exampleSourceReference,
+              let aid = exampleReadingAid else { return .unavailable }
+        return aid.presentation(for: SourceTextCue(reference: reference, text: source), conceptId: conceptId, in: store)
+    }
 }
 
 /// The learner's answers on one micro lesson card.
@@ -639,6 +649,35 @@ nonisolated struct SavedFeedItem: Codable, Identifiable, Hashable, Sendable {
         sourcePageRef = SourceRef.of(item)
         checksSourceEntryOnOpen = item.origin != nil && sourcePageRef != nil
         topic = item.topic
+        self.savedAt = savedAt
+    }
+
+    init?(sourceVideo target: SourcePlayTarget, source: SourceRef, savedAt: Date) {
+        let video = target.video
+        guard (source.kind == .video || source.kind == .official),
+              let original = WatchOnYouTube.url(videoId: video.videoId, isShort: false) else { return nil }
+        if let window = target.moment {
+            guard window.start.isFinite, window.end.isFinite,
+                  window.start >= 0, window.end > window.start else { return nil }
+            let start = window.start == 0 ? 0 : window.start
+            id = "source:\(source.key):episode:\(video.videoId)@\(start)-\(window.end)"
+        } else {
+            id = "source:\(source.key):episode:\(video.videoId)"
+        }
+        kind = .clip
+        title = video.title
+        creator = video.channel
+        platform = .youtube
+        url = original.absoluteString
+        videoId = video.videoId
+        thumbnailUrl = video.thumbnailUrl
+        clipStart = target.moment?.start
+        clipEnd = target.moment?.end
+        durationSeconds = video.durationSeconds
+        articleId = nil
+        sourcePageRef = source
+        checksSourceEntryOnOpen = true
+        topic = .entertainment
         self.savedAt = savedAt
     }
 

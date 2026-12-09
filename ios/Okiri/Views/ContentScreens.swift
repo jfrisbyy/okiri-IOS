@@ -304,7 +304,7 @@ struct WordReader: View {
         // leave a five-paragraph narration playing over the rest of the app.
         .onDisappear { NaturalVoice.shared.stop() }
         .onChange(of: text) { _, _ in clearSelection() }
-        .onChange(of: store.currentTargetLanguage.code) { _, _ in clearSelection() }
+        .onChange(of: store.learnerActivation) { _, _ in clearSelection() }
         .onChange(of: selectableReading) { _, _ in clearSelection() }
         .onChange(of: selectableReading?.revisionIdentity) { _, _ in clearSelection() }
         .sheet(item: $target) { t in glossSheet(t) }

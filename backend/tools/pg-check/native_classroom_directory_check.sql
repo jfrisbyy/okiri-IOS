@@ -1,4 +1,5 @@
-set ON_ERROR_STOP on
+insert into public.languages (code, display_name_en, enabled, tokenizer_id)
+values ('es', 'Spanish', true, 'es-v1');
 
 insert into auth.users (id) values
   ('10000000-0000-4000-8000-000000000001'),
@@ -82,5 +83,23 @@ begin
   if (select array_agg(class_name) from public.school_learner_workspace_directory())
        is distinct from array['Reading Circle'] then
     raise exception 'archived class must disappear without affecting current enrollment';
+  end if;
+end $$;
+
+reset role;
+update school.class_memberships set revoked_at = statement_timestamp()
+where id = '40000000-0000-4000-8000-000000000002';
+insert into school.class_memberships (id, class_id, actor_id, role, age_band)
+values ('40000000-0000-4000-8000-000000000006', '30000000-0000-4000-8000-000000000002',
+        '10000000-0000-4000-8000-000000000001', 'student', '18_plus');
+
+set role authenticated;
+do $$
+begin
+  if (select array_agg(grant_id) from public.school_learner_workspace_directory())
+       is distinct from array['40000000-0000-4000-8000-000000000006'::uuid]
+    or public.school_resolve_scope('30000000-0000-4000-8000-000000000002', 'es', false)->>'grantId'
+       is distinct from '40000000-0000-4000-8000-000000000006' then
+    raise exception 'new enrollment must not reuse the withdrawn grant';
   end if;
 end $$;

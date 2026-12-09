@@ -6,9 +6,25 @@ import SwiftUI
 struct TalkReplayLaunchView: View {
     @State private var store = AppStore(persistence: nil, languageRegistry: [.french, syntheticSpanish])
     @State private var replay = TalkCallReplay()
+    @State private var selected: FeedItem?
 
     var body: some View {
-        LearnView(onClose: {})
+        Group {
+            if ProcessInfo.processInfo.arguments.contains("-test-talk-feed"),
+               let scenario = ConverseScenario.all.first(where: { $0.id == "cafe" }) {
+                let scene = FeedScenes.scene(.talk, scenario: scenario, conceptId: "replay",
+                                             conceptName: scenario.title, isRefresher: false)
+                let item = FeedScenes.item(scene, level: .A1, dayKey: "replay", tag: nil, language: .french)
+                FeedTalkSceneCard(item: item, scene: scene,
+                                  insets: FeedChromeInsets(top: 32, bottom: 32, safeBottom: 0),
+                                  onDoubleTap: {}, onPickUp: { selected = item })
+                    .fullScreenCover(item: $selected) { item in
+                        FeedTalkCallView(item: item, onClose: { selected = nil })
+                    }
+            } else {
+                LearnView(onClose: {})
+            }
+        }
             .environment(store)
             .environment(\.talkCallAudio, replay.audio(
                 scopeIsCurrent: { scope in

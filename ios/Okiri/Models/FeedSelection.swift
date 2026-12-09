@@ -85,13 +85,6 @@ nonisolated struct FeedSelection: Codable, Hashable, Sendable {
         stream == .forYou && (formats.isEmpty || formats.contains(.microLessons) || formats.contains(.speaking))
     }
 
-    var summary: String {
-        if formats.isEmpty { return stream.title }
-        let selected = FeedFormat.allCases.filter { formats.contains($0) }
-        let label = selected.count == 1 ? selected[0].title : "\(selected.count) formats"
-        return stream == .following ? "\(stream.title) · \(label)" : label
-    }
-
     func sourceKinds(allowed kinds: [FeedKind]) -> [FeedKind] {
         guard !formats.isEmpty else { return kinds }
         let selected = formats.reduce(into: Set<FeedKind>()) { $0.formUnion($1.sourceKinds) }
@@ -117,6 +110,18 @@ nonisolated struct FeedSelection: Codable, Hashable, Sendable {
 nonisolated struct FeedSelectionPosition: Codable, Equatable, Sendable {
     let itemID: String
     let userPaused: Bool
+    var playback: FeedResumePlayback? = nil
+}
+
+nonisolated struct FeedResumePlayback: Codable, Equatable, Sendable {
+    let assetID: String
+    let window: ClipWindow
+    let seconds: Double
+
+    func matches(_ item: FeedItem) -> Bool {
+        item.video?.videoId == assetID && item.playWindow == window
+            && seconds.isFinite && seconds >= window.start && seconds < window.end
+    }
 }
 
 /// Personal preferences are scoped to the authenticated learner and target.

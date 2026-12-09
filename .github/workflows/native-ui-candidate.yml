@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: okiri-native-ui-candidate
-  cancel-in-progress: true
+  group: okiri-native-ui-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   simulator:
@@ -39,6 +39,7 @@ jobs:
             -only-testing:OkiriUITests/OkiriUITests/testSearchSourceArticleAndBack \
             -only-testing:OkiriUITests/NativeClipPlayerUITests \
             -only-testing:OkiriUITests/ReaderSelectionUITests \
+            -only-testing:OkiriUITests/TalkReplayUITests \
             -only-testing:OkiriUITests/TalkRecognitionFallbackUITests \
             -only-testing:OkiriUITests/SpeakJournalUITests \
             -only-testing:OkiriUITests/SpeakArchiveUITests

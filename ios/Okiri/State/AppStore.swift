@@ -3541,7 +3541,7 @@ extension AppStore {
 
     func libraryAccess(in scope: ContextualCaptureScope) -> LibraryAccess {
         LibraryAccess(ownerID: lastSignedInUserId, guestRecordID: lastSignedInUserId == nil ? guestRecordId : nil,
-                      targetLanguageCode: activeLanguageCode, scope: scope)
+                      targetLanguageCode: activeLanguageCode, scope: scope, activationEpoch: learnerActivation.epoch)
     }
 
     private func isInPersonalLibrary(_ gap: GapItem) -> Bool {
@@ -5011,7 +5011,8 @@ extension AppStore {
     /// shown to anyone, never sent to YouTube.
     var follows: FollowStore {
         if let handle = followStoreHandle { return handle }
-        let made = FollowStore(defaults: persistence, isSignedIn: { [weak self] in self?.lastSignedInUserId != nil })
+        let made = FollowStore(defaults: persistence, isSignedIn: { [weak self] in self?.lastSignedInUserId != nil },
+                               accountID: { [weak self] in self?.lastSignedInUserId })
         followStoreHandle = made
         return made
     }

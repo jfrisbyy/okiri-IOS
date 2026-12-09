@@ -68,9 +68,11 @@ final class FeedModel {
     let language: FeedLanguage
     let selection: FeedSelection
     private let scope: FeedSelectionScope?
+    private let scopeIsCurrent: () -> Bool
     private let activation: LearnerActivation
     @ObservationIgnored private var deactivated = false
     @ObservationIgnored private var examinedIDs: [String] = []
+    @ObservationIgnored private var preparationRequests: [String: UUID] = [:]
     private var sourceHasMore = true
     private var practiceHasMore = false
     @ObservationIgnored private var restoringItemID: String?
@@ -265,10 +267,11 @@ final class FeedModel {
     /// `language` nil = the store's current target language (FE-21); tests pass a config.
     init(store: AppStore, language: FeedLanguage? = nil, sources: FeedSources = .live, seed: UInt64? = nil,
          sceneResponder: FeedSceneResponder = .live, selection: FeedSelection = .init(),
-         scope: FeedSelectionScope? = nil) {
+         scope: FeedSelectionScope? = nil, scopeIsCurrent: @escaping () -> Bool = { true }) {
         self.store = store
         self.selection = selection
         self.scope = scope
+        self.scopeIsCurrent = scopeIsCurrent
         activation = store.learnerActivation
         self.scenes = FeedSceneController(store: store, responder: sceneResponder)
         self.language = language ?? store.currentTargetLanguage
@@ -390,6 +393,7 @@ final class FeedModel {
         newsFailure = nil
         firstPagePoolFailure = nil
         preparation = [:]
+        preparationRequests = [:]
         subtitles = [:]
         quickCheckChoices = [:]
         microLessonChoices = [:]
@@ -501,7 +505,8 @@ final class FeedModel {
         let requestId = store.telemetry.makeId()
         // FE-8: the shared pool's request (the source asks it first, then falls back).
         if Tuning.feedPoolEnabled {
-            let held = items.filter { $0.kind.isContent }.map(\.id) + pool.map(\.id) + examinedIDs.reversed()
+            let recentlyExamined = Array(examinedIDs.suffix(Tuning.feedPoolExcludeMax).reversed())
+            let held = recentlyExamined + items.filter { $0.kind.isContent }.map(\.id) + pool.map(\.id)
             var inputs = store.poolFeedInputs(language: language, requestId: requestId, held: held, now: now)
             inputs.follows = followList.wireFollows   // FE-22: the server's follows source and followed outlets
             applyProfile(to: &inputs, now: now)   // FE-17: profile nodes; a stated band for a learner not yet placed
@@ -545,8 +550,7 @@ final class FeedModel {
         if !selection.isDefault {
             let examined = Set(examinedIDs)
             let novel = fresh.filter { !examined.contains($0.id) }
-            let sourceItems = novel.map(\.id)
-            examinedIDs = Array((examinedIDs + sourceItems).suffix(Tuning.feedPoolExcludeMax))
+            examinedIDs.append(contentsOf: novel.map(\.id))
             sourceHasMore = !novel.isEmpty || !batch.chartTokens.isEmpty
             let follows = followList
             fresh = novel.filter { selection.allows($0, follows: follows, tree: tasteTree) }
@@ -1036,7 +1040,15 @@ final class FeedModel {
     func prepareClip(for item: FeedItem) async {
         guard acceptsResults, let video = item.video, preparation[item.id] == nil else { return }
         let id = item.id
+        let request = UUID()
+        preparationRequests[id] = request
         preparation[id] = .loading
+        defer {
+            if preparationRequests[id] == request {
+                preparationRequests[id] = nil
+                if preparation[id] == .loading { preparation[id] = nil }
+            }
+        }
         // FE-19 store mode: a third-party YouTube video plays with YouTube's captions only (no Okiri caption fetch).
         switch StoreModeClipPlan.plan(for: item, config: remoteConfig()) {
         case .fetchCaptions: break
@@ -1051,14 +1063,14 @@ final class FeedModel {
         // Wave 5: a reverse card plays only with its checked AI subtitles in the feed language (never native lines).
         if ReverseVideo.isReverse(item) {
             let lines = await sources.reverseSubtitles(video.videoId, language.code, ReverseVideo.variant(for: store.learnerLevel))
-            guard acceptsResults else { return }
+            guard acceptsResults, preparationRequests[id] == request else { return }
             guard !lines.isEmpty else { drop(id); return }
             subtitles[id] = lines
             preparation[id] = .ready
             return
         }
         let result = await sources.captions(video.videoId, language)   // wave 5: captions in the feed's target language
-        guard acceptsResults else { return }
+        guard acceptsResults, preparationRequests[id] == request else { return }
         switch result {
         case .segments(let segments, let lineLanguage, _):
             let inTarget = language.accepts(lineLanguage)
@@ -1168,14 +1180,15 @@ final class FeedModel {
 
     /// A card left the screen after `watchedSeconds` of playback (videos): a fast
     /// skip or the watched fraction becomes a signal (`FeedSignal.onExit`).
-    func cardDidDisappear(_ item: FeedItem, watchedSeconds: Double? = nil, now: Date = Date()) {
+    func cardDidDisappear(_ item: FeedItem, watchedSeconds: Double? = nil, visibleSeconds: Double? = nil,
+                          now: Date = Date()) {
         guard acceptsResults else { return }
         // Scrolling away ends a Talk or Text scene (pass 3).
         scenes.end(item.id)
         guard let appeared = appearedAt.removeValue(forKey: item.id) else { return }
         store.noteFeedActivity(now: now)   // wave 5: "Create an account to save your progress" after active scrolling
         let current = self.item(id: item.id) ?? item
-        let dwell = max(0, now.timeIntervalSince(appeared))
+        let dwell = max(0, visibleSeconds ?? now.timeIntervalSince(appeared))
         let signal = FeedSignal.onExit(item: current, dwellSeconds: dwell, watchedSeconds: watchedSeconds)
         if let signal {
             record(signal, for: current, now: now)

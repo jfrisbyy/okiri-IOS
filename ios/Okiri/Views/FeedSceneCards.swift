@@ -135,6 +135,7 @@ struct FeedTextSceneCard: View {
     let language: FeedLanguage
     let insets: FeedChromeInsets
     let onDoubleTap: () -> Void
+    var canInteract = false
 
     @State private var draft = ""
     @FocusState private var fieldFocused: Bool
@@ -161,9 +162,14 @@ struct FeedTextSceneCard: View {
             .padding(.top, insets.top)
             .padding(.bottom, insets.bottom)
         }
+        .disabled(!canInteract)
+        .onChange(of: canInteract) { _, active in
+            if !active { fieldFocused = false }
+        }
     }
 
     private var canReply: Bool {
+        guard canInteract else { return false }
         guard let state else { return true }
         switch state.status {
         case .waiting, .failed: return true
@@ -177,6 +183,7 @@ struct FeedTextSceneCard: View {
         VStack(alignment: .leading, spacing: Space.sm) {
             ForEach(suggestions, id: \.self) { suggestion in
                 Button {
+                    guard canReply else { return }
                     Haptics.tap()
                     scenes.start(item)
                     scenes.send(item, reply: suggestion, source: .suggestion)

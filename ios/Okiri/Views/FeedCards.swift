@@ -198,7 +198,7 @@ struct FeedCardPage: View {
                                   onPickUp: { actions.openTalk(item) })
             } else if let scene = item.scene {
                 FeedTextSceneCard(item: item, scene: scene, scenes: model.scenes, language: model.language, insets: insets,
-                                  onDoubleTap: doubleTap)
+                                  onDoubleTap: doubleTap, canInteract: canProgress)
             } else {
                 AuraBackground()
             }
@@ -799,9 +799,11 @@ private struct FeedEditorialImages: View {
         } else if let photo = photos.first {
             image(photo)
         } else {
-            FeedArticleCover(cover: cover, displayedPhotoURL: $displayedPhotoURL)
+            Color.clear
+                .overlay { FeedArticleCover(cover: cover, displayedPhotoURL: $displayedPhotoURL) }
                 .overlay(alignment: .topLeading) {
-                    if displayedPhotoURL != nil, let credit = article.imageCredit {
+                    if case .image(let originalURL) = cover, displayedPhotoURL == originalURL,
+                       let credit = article.imageCredit {
                         creditLabel(credit)
                     }
                 }

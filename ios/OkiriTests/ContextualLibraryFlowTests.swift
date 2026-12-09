@@ -135,6 +135,26 @@ struct ContextualLibraryFlowTests {
         #expect(try returns.status(requestID: retry.id, in: context) == .cancelled)
     }
 
+    @Test func returningToTheSameTargetDoesNotReviveAnOldCapture() throws {
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic()])
+        let original = try source()
+        store.maySaveContextualSelection = { selection, _ in original.validates(selection) }
+        let access = store.personalLibraryAccess
+        let token = ContextualCaptureSource.Token(cueID: "cue-1", index: 1)
+        let selection = try #require(original.select(from: token, through: token))
+        let previous = try draft(selection, access: access, senseID: "bird", meaning: "a crane bird")
+        #expect(store.canSaveContextualSelection(selection, access: access))
+
+        #expect(store.switchTargetLanguage(to: "xx", now: now))
+        #expect(store.switchTargetLanguage(to: "fr", now: now))
+        let current = store.personalLibraryAccess
+        #expect(current.targetLanguageCode == access.targetLanguageCode)
+        #expect(current.guestRecordID == access.guestRecordID)
+        #expect(current != access)
+        #expect(store.capture(previous, now: now) == .rejected)
+        #expect(store.canSaveContextualSelection(selection, access: current))
+    }
+
     @Test func sourceRefreshAndPermissionLossPreventMeaningDisplayAndSave() throws {
         let store = AppStore(persistence: nil)
         let original = try source(revision: "r-é")

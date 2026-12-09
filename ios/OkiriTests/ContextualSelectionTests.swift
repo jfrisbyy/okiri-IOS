@@ -35,6 +35,33 @@ struct ContextualSelectionTests {
         #expect(try source(crossCue: false).select(from: a, through: b) == nil)
     }
 
+    @Test func reviewedWireOffsetsBindToTheActualCueAndLanguage() throws {
+        let reference = SourceTextReference(targetLanguage: "ja", itemId: "synthetic-item", cueId: "ja-cue",
+                                            textRevision: "r1", sourceLanguage: "ja")
+        let cue = SourceTextCue(reference: reference, text: "e\u{301}猫、鳥")
+        func source(cue: SourceTextCue, spans: [SourceTextSpan]) -> ContextualCaptureSource? {
+            ContextualCaptureSource(scope: .synthetic, targetLanguageCode: "ja", itemID: "synthetic-item",
+                                    attributionID: nil, reviewedCues: [.init(source: cue, timestamp: nil, tokenSpans: spans)],
+                                    allowsCrossCueSelection: false)
+        }
+        let cat = SourceTextSpan(reference: reference, start: 2, end: 3)
+        let bird = SourceTextSpan(reference: reference, start: 4, end: 5)
+        let track = try #require(source(cue: cue, spans: [cat, bird]))
+        let a = ContextualCaptureSource.Token(cueID: reference.cueId, index: 0)
+        let b = ContextualCaptureSource.Token(cueID: reference.cueId, index: 1)
+        #expect(track.select(from: b, through: a)?.surfaceForm == "猫、鳥")
+        let splitGrapheme = SourceTextSpan(reference: reference, start: 1, end: 3)
+        #expect(source(cue: cue, spans: [splitGrapheme]) == nil)
+
+        let otherReference = SourceTextReference(targetLanguage: "ja", itemId: "synthetic-item", cueId: "ja-cue",
+                                                 textRevision: "r2", sourceLanguage: "ja")
+        #expect(source(cue: SourceTextCue(reference: otherReference, text: cue.text), spans: [cat, bird]) == nil)
+        let translatedReference = SourceTextReference(targetLanguage: "ja", itemId: "synthetic-item", cueId: "ja-cue",
+                                                      textRevision: "r1", sourceLanguage: "fr")
+        let translated = SourceTextSpan(reference: translatedReference, start: 2, end: 3)
+        #expect(source(cue: SourceTextCue(reference: translatedReference, text: cue.text), spans: [translated]) == nil)
+    }
+
     @Test func graphemeRangesPreservePunctuationAndSegmentTextWithoutSpaces() throws {
         let cue = ContextualCaptureSource.Cue(id: "synthetic-ja", revision: "r1",
             text: "👩🏽‍🚀猫、鳥。", timestamp: nil, tokenRanges: [1..<2, 3..<4])

@@ -31,6 +31,7 @@ struct NativeClipPlayer: View {
     @State private var translationVisible = true
     @State private var transcriptOpen = false
     @State private var didFail = false
+    @State private var itemReady = false
 
     private var config: RemoteConfig { RemoteConfigStore.shared.current }
     private var assetURL: URL? {
@@ -136,9 +137,10 @@ struct NativeClipPlayer: View {
     private func caption(_ cue: TranscriptSegment) -> some View {
         VStack(alignment: .leading, spacing: Space.xs) {
             if let source = selectionSource,
-               source.itemID == clearance.target.itemID, source.targetLanguageCode == currentTarget,
-               let reviewed = source.cues.first(where: { $0.id == cue.id }),
-               reviewed.revision == clearance.revision, reviewed.timestamp == cue.start,
+               source.itemID.utf8.elementsEqual(clearance.target.itemID.utf8),
+               source.targetLanguageCode.utf8.elementsEqual(currentTarget.utf8),
+               let reviewed = source.cues.first(where: { $0.id.utf8.elementsEqual(cue.id.utf8) }),
+               reviewed.revision.utf8.elementsEqual(clearance.revision.utf8), reviewed.timestamp == cue.start,
                reviewed.text.utf8.elementsEqual(cue.text.utf8),
                let onSelection,
                let singleCue = ContextualCaptureSource(scope: source.scope, targetLanguageCode: currentTarget,
@@ -172,6 +174,7 @@ struct NativeClipPlayer: View {
                 if !editing { seek(time) }
             }
             .accessibilityLabel("Playback position")
+            .disabled(!itemReady || end <= start)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Space.sm) {
                     playButton
@@ -198,8 +201,8 @@ struct NativeClipPlayer: View {
             if playing {
                 pause()
             } else {
-                guard assetURL != nil, player.currentItem != nil else { return }
-                if time >= end - 0.12 { seek(start) }
+                guard assetURL != nil, itemReady else { return }
+                if end > start, time >= end - 0.12 { seek(start) }
                 player.playImmediately(atRate: speed)
                 playing = true
             }
@@ -209,6 +212,7 @@ struct NativeClipPlayer: View {
         }
         .accessibilityLabel(playing ? "Pause" : "Play")
         .accessibilityIdentifier("native-clip-play")
+        .disabled(!itemReady)
     }
 
     @ViewBuilder
@@ -221,6 +225,7 @@ struct NativeClipPlayer: View {
                 Image(systemName: "text.alignleft").frame(minWidth: 44, minHeight: 44)
             }
             .accessibilityLabel("Transcript")
+            .disabled(!itemReady)
         }
         Menu {
             Button(muted ? "Unmute" : "Mute") {
@@ -260,6 +265,7 @@ struct NativeClipPlayer: View {
                         }
                     }
                 }
+                .accessibilityIdentifier("native-transcript-" + cue.id)
             }
             .navigationTitle("Transcript")
             .toolbar {
@@ -288,18 +294,20 @@ struct NativeClipPlayer: View {
     }
 
     private func runPlayback(_ key: LoadKey) async {
+        guard key == loadKey else { return }
         pause()
+        itemReady = false
         player.replaceCurrentItem(with: nil)
-        guard key == loadKey, let assetURL = key.url else { return }
+        guard let assetURL = key.url else { return }
         didFail = false
         duration = 0
+        time = start
         let item = AVPlayerItem(url: assetURL)
         if let window = clearance.target.clipWindow {
             item.forwardPlaybackEndTime = CMTime(seconds: window.end, preferredTimescale: 600)
         }
         player.replaceCurrentItem(with: item)
         player.isMuted = muted
-        seek(start)
         while !Task.isCancelled, player.currentItem === item, loadKey == key {
             if item.status == .failed {
                 didFail = true
@@ -309,8 +317,19 @@ struct NativeClipPlayer: View {
             }
             let length = item.duration.seconds
             if length.isFinite, length > 0 { duration = length }
+            if item.status == .readyToPlay, !itemReady {
+                if let window = clearance.target.clipWindow, duration > 0 && window.end > duration + 0.05 {
+                    didFail = true
+                    player.replaceCurrentItem(with: nil)
+                    return
+                }
+                let position = CMTime(seconds: start, preferredTimescale: 600)
+                let prepared = await player.seek(to: position, toleranceBefore: .zero, toleranceAfter: .zero)
+                guard !Task.isCancelled, player.currentItem === item, loadKey == key else { return }
+                itemReady = prepared
+            }
             let current = player.currentTime().seconds
-            if current.isFinite && !seeking { time = max(start, current) }
+            if itemReady, current.isFinite && !seeking { time = max(start, current) }
             if playing, end > start, time >= end - 0.04 { pause() }
             do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
         }
@@ -373,11 +392,17 @@ struct NativePlaybackFixtureView: View {
     }
 
     private var source: ContextualCaptureSource? {
-        ContextualCaptureSource(scope: .synthetic, targetLanguageCode: "fr", itemID: fixture.id,
-                                attributionID: "okiri-development-fixture", cues: [
-            .init(id: "sail", revision: revision, text: segments[0].text, timestamp: 1, tokenRanges: [0..<2, 3..<9, 10..<16]),
-            .init(id: "water", revision: revision, text: segments[1].text, timestamp: 4, tokenRanges: [0..<5, 6..<9, 10..<15]),
-        ], allowsCrossCueSelection: false)
+        let boundaries = [[0..<2, 3..<9, 10..<16], [0..<5, 6..<9, 10..<15]]
+        let reviewed = zip(segments, boundaries).map { segment, ranges in
+            let reference = SourceTextReference(targetLanguage: "fr", itemId: fixture.id, cueId: segment.id,
+                                                textRevision: revision, sourceLanguage: "fr")
+            let cue = SourceTextCue(reference: reference, text: segment.text)
+            return ContextualCaptureSource.ReviewedCue(source: cue, timestamp: segment.start,
+                tokenSpans: ranges.map { SourceTextSpan(reference: reference, start: $0.lowerBound, end: $0.upperBound) })
+        }
+        return ContextualCaptureSource(scope: .synthetic, targetLanguageCode: "fr", itemID: fixture.id,
+                                       attributionID: "okiri-development-fixture", reviewedCues: reviewed,
+                                       allowsCrossCueSelection: false)
     }
 
     var body: some View {

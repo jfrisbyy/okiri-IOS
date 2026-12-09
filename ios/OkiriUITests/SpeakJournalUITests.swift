@@ -9,7 +9,7 @@ final class SpeakJournalUITests: XCTestCase {
             app.launchArguments = ["-test-speak-journal", entry]
             app.launch()
             if entry == "feed" {
-                let prompt = app.buttons["Answer this prompt out loud"]
+                let prompt = app.buttons["feed-open-speak"]
                 XCTAssertTrue(prompt.waitForExistence(timeout: 10))
                 prompt.tap()
                 XCTAssertTrue(app.staticTexts["Décris ta routine matinale en détail."].waitForExistence(timeout: 5))

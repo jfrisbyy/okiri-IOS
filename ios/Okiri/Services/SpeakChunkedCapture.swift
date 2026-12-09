@@ -96,7 +96,7 @@ final class SpeakChunkedCapture {
     }
 
     private func startPolling() {
-        guard polls == nil else { return }
+        guard !cancelled, polls == nil else { return }
         let uploader = uploader
         polls = Task { [weak self] in
             while !Task.isCancelled {
@@ -166,6 +166,7 @@ final class SpeakChunkedCapture {
 
     /// Queues a finished file for upload. An active journal keeps its original locally.
     private func send(_ url: URL, start: Double, end: Double) {
+        guard !cancelled else { return }
         let chunk = SpeakChunkPlanner.Chunk(seq: nextSeq, start: start, end: max(start, end))
         nextSeq += 1
         let data = (try? Data(contentsOf: url)) ?? Data()
@@ -176,9 +177,9 @@ final class SpeakChunkedCapture {
         let uploader = uploader
         uploads = Task { [weak self] in
             await previous?.value
-            guard !Task.isCancelled, let self else { return }
+            guard !Task.isCancelled, let self, !self.cancelled else { return }
             await uploader.stage(chunk, audio: data)
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, !self.cancelled else { return }
             self.startPolling()
         }
     }
@@ -210,7 +211,9 @@ final class SpeakChunkedCapture {
         if recorder.isRecording { recorder.stop() }
         cancelled = true
         uploads?.cancel()
+        uploads = nil
         polls?.cancel()
+        polls = nil
         SpeakJournalRecording.discard(sessionId)
         try? FileManager.default.removeItem(at: fileURL)
     }

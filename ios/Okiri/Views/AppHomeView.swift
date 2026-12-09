@@ -46,6 +46,7 @@ private struct AppHomeScreen: View {
     @State private var menu: HomeMenu?
     @State private var searchOpen = false
     @State private var selection: FeedSelection
+    @State private var feedActivation = FeedHomeActivation()
     @State private var classroom: FeedClassMembership?
     @State private var classGrant: WorkspaceGrant?
     @State private var classes: FeedClassDirectoryState = .disabled
@@ -99,7 +100,7 @@ private struct AppHomeScreen: View {
         }
             .overlay(alignment: .top) { bannerView }
             .task(id: directoryRefresh) { await loadDirectory() }
-            .task(id: ClassRefresh(membership: classroom, revision: classRefresh)) {
+            .task(id: ClassRefresh(membership: classroom, revision: classRefresh, foreground: scenePhase == .active)) {
                 await validateClassroom()
             }
             .onDisappear { applyTask?.cancel() }
@@ -149,7 +150,9 @@ private struct AppHomeScreen: View {
             openLearn: { showLearn = true },
             selection: selection,
             scope: scope,
+            activation: feedActivation,
             openPicker: { open(.feed) },
+            resetFormats: { applySelection(FeedSelection(stream: selection.stream), nil) },
             start: { start($0) },
             overlayChanged: { feedOverlay = $0 }
         )
@@ -265,7 +268,7 @@ private struct AppHomeScreen: View {
                 switch menu {
                 case .account:
                     NativeAccountMenu(identity: identity, context: classroom?.title ?? "Personal",
-                                      target: classroom?.targetName ?? store.currentTargetLanguage.label,
+                                      target: classroom?.targetName ?? store.currentTargetLanguage.displayName,
                                       actions: accountActions,
                                       languages: classroom == nil ? store.languageSwitcherMenu.rows : [],
                                       onLanguage: { code in
@@ -389,6 +392,7 @@ private struct AppHomeScreen: View {
     private func applySelection(_ draft: FeedSelection, _ membership: FeedClassMembership?) {
         applyTask?.cancel()
         guard let membership else {
+            if classroom != nil || selection != draft { feedActivation.epoch = UUID() }
             classroom = nil
             classGrant = nil
             selection = draft
@@ -404,6 +408,7 @@ private struct AppHomeScreen: View {
                 pickerNotice = "Classroom access could not be confirmed. Try again or choose Personal."
                 return
             }
+            if classroom != membership { feedActivation.epoch = UUID() }
             classroom = membership
             classGrant = grant
             closeMenu()
@@ -411,21 +416,26 @@ private struct AppHomeScreen: View {
     }
 
     private func validateClassroom() async {
-        guard let classroom else { return }
-        let grant: WorkspaceGrant?
-        if let currentClassGrant {
-            grant = currentClassGrant
-        } else {
+        guard let classroom, scenePhase == .active else { return }
+        var grant = currentClassGrant
+        while !Task.isCancelled, self.classroom == classroom, scope.accountID == auth.user?.id {
+            if let grant {
+                let interval = min(30, max(0, grant.expiresAt.timeIntervalSinceNow))
+                try? await Task.sleep(for: .seconds(interval))
+                guard !Task.isCancelled else { return }
+                if grant.expiresAt <= Date() {
+                    classGrant = nil
+                    presentation = nil
+                }
+            }
             grant = await FeedClassroomClient().verify(classroom)
+            guard !Task.isCancelled, self.classroom == classroom, scope.accountID == auth.user?.id else { return }
+            classGrant = grant
+            if grant == nil {
+                presentation = nil
+                return
+            }
         }
-        guard !Task.isCancelled, self.classroom == classroom, scope.accountID == auth.user?.id else { return }
-        classGrant = grant
-        guard let grant else { return }
-        try? await Task.sleep(for: .seconds(max(0, grant.expiresAt.timeIntervalSinceNow)))
-        guard !Task.isCancelled, self.classroom == classroom, classGrant == grant else { return }
-        classGrant = nil
-        presentation = nil
-        classRefresh += 1
     }
 
     // MARK: Starts
@@ -517,6 +527,7 @@ private enum HomeDestination: String, Identifiable {
 private struct ClassRefresh: Equatable {
     var membership: FeedClassMembership?
     var revision: Int
+    var foreground: Bool
 }
 
 /// What the level-up task waits on: a pending event, and whether a cover is up.

@@ -203,14 +203,3 @@ private final class TalkClipDelegate: NSObject, AVAudioPlayerDelegate {
         Task { @MainActor in complete(false) }
     }
 }
-
-private struct TalkCallAudioKey: EnvironmentKey {
-    static let defaultValue: TalkCallAudio? = nil
-}
-
-extension EnvironmentValues {
-    var talkCallAudio: TalkCallAudio? {
-        get { self[TalkCallAudioKey.self] }
-        set { self[TalkCallAudioKey.self] = newValue }
-    }
-}

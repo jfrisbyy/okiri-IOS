@@ -4,12 +4,12 @@
 language: da
 variety: Standard Danish (rigsdansk), the modern standard based on educated Copenhagen speech; regionally coloured standard speech accepted, stød never marked wrong
 inventory_source: Grønnum, N. (1998). Illustrations of the IPA: Danish. Journal of the International Phonetic Association 28(1-2): 99-105, https://doi.org/10.1017/S0025100300006290 [V, PDF read 2026-12-09]; cross-checked with Wikipedia "Danish phonology" [V, secondary, read 2026-12-09]
-pronunciation_concepts: 23
+pronunciation_concepts: 24
 written_by: Claude (session 7 language agent), 2026-12-09
 ```
 
 **What this file is.** The pronunciation and phoneme notes for Danish (STANDARD §2.3): the
-inventory, sound and spelling, prosody, connected speech, varieties, one entry for each of the 23
+inventory, sound and spelling, prosody, connected speech, varieties, one entry for each of the 24
 pronunciation concepts of the map (`docs/curriculum/da.md`), and the speech technology notes. It
 goes deeper than the map's §4 ("Pronunciation inventory notes"), which stays the short summary.
 
@@ -191,7 +191,8 @@ much less than "spelling to likely sound" [I]. Forms are single words; tags per 
 location is largely predictable from phonology and morphology, with "a maximum of perhaps 20-30
 minimal stress pairs", e.g. *billigst* / *bilist*, *August* / *august*, *tekniker* / *teknikker*
 [V, JIPA p. 103-104]. Native words stress the first syllable; the prefixes *be-* and *ge-* are
-unstressed (JIPA's predictable examples include *be'kende*, *ge'bærde*); derivational suffixes
+unstressed (JIPA's predictable examples include *be'kende*, *ge'bærde*), and so is the frequent
+*for-* (*forstå*, *fortælle*) [I; V-doc: `docs/curriculum/da.md`, `word-stress-first-syllable`]; derivational suffixes
 such as *-inde* and *-ist* and many loans take final or penultimate stress (*maler'inde*,
 *trompe'tist*, *me'lasse*) [V, JIPA p. 104]. Three degrees of stress are distinguished (primary,
 secondary, unstressed) [V, secondary, WIKI citing Basbøll 2005: 87].
@@ -378,8 +379,8 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr. All error claims are [I] 
   every letter, which sounds stilted though intelligible [I]. Romance and Hindi speakers add vowels
   to final consonants; zh-Hans speakers drop final consonants instead [I].
 - **Minimal pairs:** homophones rather than pairs: *og* / *at* (often the same reduced vowel) [I];
-  *mig* / *maj* (same [aj] diphthong; JIPA uses *mig* as the [aj] keyword) [V, JIPA for *mig*;
-  homophony I].
+  *mig* / *maj*: same [aj] diphthong, but *maj* (May) normally has stød and *mig* has none, so
+  they are a stød pair rather than homophones [I; *mig* [maj] without stød V, JIPA p. 101].
 - **Scoring:** recognition only in practice: listening items (hear the word, pick its spelling).
   Transcript matching of the learner's own speech accepts both the full and the reduced form, so
   it cannot and should not penalise either *(judgement)*.
@@ -415,8 +416,28 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr. All error claims are [I] 
   into *bat*; context bias in the recogniser often hides the error [I]. Not measured.
 - **Sources:** JIPA p. 99-100 [V]; WIKI Consonants [V, secondary]; Grønnum 2005 p. 303-305 [I].
 
+### `consonant-clusters`
+- **Target:** initial clusters (*s* + stop: *sk-*, *sp-*, *st-*; *s* + stop + *r*: *skr-*, *spr-*,
+  *str-*; stop or *f* + *l* or *r*) and final clusters (*-st*, *-sk*, *-nd*, *-lt*) said with no
+  added vowel; the past endings *-ede* and *-te* keep their syllable count [I]. Danish allows these
+  clusters at the start and end of words [I]; the *sk*, *sp*, *st* onsets are unaspirated after *s*
+  [I].
+- **Common errors:** es: a prothetic *e* before *s* + consonant (*eskole*-like) [V-doc: `da.md`
+  §5]; pt-BR: an *i*-like vowel after final and cluster consonants [V-doc: `da.md` §5]; zh-Hans:
+  vowels inserted inside clusters and after final consonants, or final consonants dropped
+  [V-doc: `da.md` §5]; hi: a short vowel before *s* + consonant or inside clusters [I]; fr and en:
+  most clusters are a positive transfer [I].
+- **Minimal pairs:** labels for listening contrast, not true pairs: *skole* against an added-vowel
+  rendering (syllable count 2 against 3); *stå* (one syllable) [I]. No cited minimal pairs.
+- **Scoring:** transcript matching catches an added vowel only when the recogniser outputs a
+  different word or an extra syllable; a phone-level scorer is expected to catch prothesis and
+  epenthesis once built, not measured [I; V-doc: `da.md` §4]. Feedback only (D8).
+- **Sources:** contrast notes [V-doc: `docs/curriculum/da.md` §5]; PHON [I]; added in the review
+  resolution (finding B8) [V-doc: `docs/curriculum/reviews/da.md`].
+
 ### `word-stress-first-syllable`
-- **Target:** first-syllable stress in native words; unstressed *be-* and *ge-*; stress on
+- **Target:** first-syllable stress in native words; unstressed *be-*, *for-* and *ge-* (*for-*
+  [I], the others JIPA); stress on
   *-inde*, *-ist* and on many loans; know that stress rarely distinguishes words [V, JIPA p.
   103-104].
 - **Common errors:** fr: final stress, or even stress on all syllables [I]; es and pt-BR: stress
@@ -426,8 +447,8 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr. All error claims are [I] 
   (*August* the name against *august* the month) [V, JIPA for the pair].
 - **Minimal pairs:** *billigst* / *bilist*; *August* / *august*; *tekniker* / *teknikker* [V, JIPA
   p. 103-104].
-- **Scoring:** stress position is listed as reliably scorable with phone-level scoring [V-doc:
-  `da.md` §4]; transcript matching catches it only in the few stress pairs [I]. Not measured.
+- **Scoring:** stress position is expected to be scorable once phone-level scoring exists; not
+  measured [V-doc: `da.md` §4]; transcript matching catches it only in the few stress pairs [I]. Not measured.
 - **Sources:** JIPA p. 103-104 [V]; WIKI Prosody: Stress [V, secondary].
 
 ### `alphabet-and-spelling-aloud`
@@ -476,10 +497,12 @@ Native-language codes: en, es, zh-Hans, hi, pt-BR, fr. All error claims are [I] 
 - **Target:** g after a vowel as [j], [w] or silent; v after a vowel as [w]; the resulting
   diphthongs [aj ɔj iw ew aw ɔw] [V, JIPA p. 101-102].
 - **Common errors:** all: pronounce [g] and [v] as written [I]; es and pt-BR: [ɣ] or [v] instead
-  of a glide [I]; zh-Hans: glides are a positive transfer once the spelling is known [I]; fr: [g]
+  of a glide [I] (es, which merges *b* and *v*, may also use a *b*-like stop; pt-BR keeps a full
+  fricative [v] where Danish has [w]) [I]; zh-Hans: glides are a positive transfer once the spelling is known [I]; fr: [g]
   and [v] as written [I].
 - **Minimal pairs:** JIPA diphthong keywords: *mig* [aj], *møg* [ɔj], *peber* [ew], *evne*,
-  *savne* [aw], *tov* [ɔw], *hav* [w] [V, JIPA]; homophony *mig* / *maj* [I].
+  *savne* [aw], *tov* [ɔw], *hav* [w] [V, JIPA]; *mig* / *maj*: same diphthong, *maj* with stød
+  [I; *mig* V, JIPA p. 101].
 - **Scoring:** transcript matching accepts both [g] and the glide if the word is recognised [I];
   feedback only *(judgement)*. Not measured.
 - **Sources:** JIPA p. 100-102 [V]; WIKI (older [ɣ] and its modern [w] and [j]) [V, secondary].

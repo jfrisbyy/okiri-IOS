@@ -22,7 +22,7 @@ sentences.
 
 ## Inventory
 
-**Vowels** [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, which adapts the chart from Okada 1999, p. 117]:
+**Vowels** [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, vowel chart adapted there from Okada 1999, p. 117]:
 
 | | Front | Central | Back |
 |---|---|---|---|
@@ -118,7 +118,7 @@ From the interim notes §3 [I unless tagged]:
   confirmation, level for agreement); boundary tones for surprise, doubt and emphasis
   (`phrase-intonation-ja`, `expressive-intonation`, `prosody-for-precision`).
 - **Devoicing:** /i u/ between voiceless consonants and in final -す are often voiceless in
-  Tokyo speech [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, which section "Devoicing"]; the norm is taught for
+  Tokyo speech [V, secondary: Wikipedia, "Japanese phonology", section Devoicing, read 9 Dec 2026]; the norm is taught for
   listening, not required (`vowel-devoicing`).
 
 ## Connected speech
@@ -160,273 +160,273 @@ decision D8); the script track's gate is the engine rule that A1 cannot complete
 `script-kana-reading-fluency`.
 
 ### `script-writing-system`
-- **Target:** hiragana, katakana, kanji; no spaces; horizontal on screens, vertical in print. each script's role (grammar and native words, loans and emphasis, content words).
+- **Target:** hiragana, katakana, kanji; no spaces; horizontal on screens, vertical in print; each script's role (grammar and native words, loans and emphasis, content words).
 - **Common errors:** expecting spaces; assuming kanji must be learnt before reading anything; zh-Hans: assuming kana are optional.
 - **Minimal pairs:** Not a sound contrast. Script-choice pairs by label: one word in hiragana against katakana (emphasis), kana against kanji spelling of one word [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: one sound-first card sequence; recognition: which script is this token. Scored by recognition only (D8 excludes it from level-up). Mastery: sorts tokens by script. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Writing-system descriptions [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-hiragana-group-1`
-- **Target:** い は の た に な て し を る か と す ま こ う れ ん ら く [V-doc: map, Tatoeba order computed 8 Dec]. the 20 most frequent hiragana; they spell the particles and です/ます.
+- **Target:** い は の た に な て し を る か と す ま こ う れ ん ら く [V-doc: map, Tatoeba order computed 8 Dec]; the 20 most frequent hiragana; they spell the particles and です/ます.
 - **Common errors:** reading by romaji rather than sound; る/ろ and は/ほ before the contrast lesson.
 - **Minimal pairs:** Shape pairs inside the group, split across lessons and drilled in `script-hiragana-confusables`: は/ほ, る/ろ, こ/に/た, う/つ [I]. Sound pairs: none inside the group.
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: sound first, then shape; tracing; romaji under a letter for its first three exposures. Mastery: each letter proved in two recognition items. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Kana frequency [V computed, Tatoeba]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-hiragana-group-2`
-- **Target:** the remaining 26 basic hiragana in frequency order. completes the gojūon; the table is shown as a map afterwards.
+- **Target:** the remaining 26 basic hiragana in frequency order; completes the gojūon; the table is shown as a map afterwards.
 - **Common errors:** ぬ/め, ね/れ/わ, さ/ち/き confusion.
 - **Minimal pairs:** Shape families: ぬ/め, ね/れ/わ, さ/ち/き [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: as group 1; confusable members split across lessons. Mastery: all 46 recognised at speed. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Kana frequency [V computed, Tatoeba]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-dakuten-handakuten`
-- **Target:** ゛ (か→が, さ→ざ, た→だ, は→ば), ゜ (は→ぱ); じ/ぢ and ず/づ homophones. voicing changes meaning; ぢ and づ appear mainly in rendaku and a few words.
+- **Target:** ゛ (か→が, さ→ざ, た→だ, は→ば), ゜ (は→ぱ); じ/ぢ and ず/づ homophones; voicing changes meaning; ぢ and づ appear mainly in rendaku and a few words.
 - **Common errors:** marks omitted in writing; は-row voicing read as h; ぢ/づ chosen for じ/ず in typing.
 - **Minimal pairs:** Voicing families by kana: か/が, さ/ざ, た/だ, は/ば/ぱ [I]; じ/ぢ and ず/づ are homophones, not pairs.
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: `build` cards (kana + mark); minimal-pair listening (か/が). Mastery: reads and types voiced kana. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Gendai kanazukai (1986) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-small-kana-yoon`
-- **Target:** small ゃ ゅ ょ after i-row kana; one mora (きゃ) against two (きや). palatalised syllables; size changes the word.
+- **Target:** small ゃ ゅ ょ after i-row kana; one mora (きゃ) against two (きや); palatalised syllables; size changes the word.
 - **Common errors:** full-size kana typed; きょ read as two beats.
 - **Minimal pairs:** Size pairs: きゃ against きや (one mora against two) [I]; びょういん 病院 against びよういん 美容院 [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: size contrast items; beat counting. Never folded in grading [V-doc: languages/ja.md §E.3]. Mastery: reads and types yōon correctly. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Gendai kanazukai (1986) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-sokuon-and-long-vowels`
-- **Target:** small っ; long vowels spelt with a vowel letter (ああ, いい, うう, えい/ええ, おう/おお); ー in katakana. both add a mora and change meaning.
+- **Target:** small っ; long vowels spelt with a vowel letter (ああ, いい, うう, えい/ええ, おう/おお); ー in katakana; both add a mora and change meaning.
 - **Common errors:** えい read e-i; おう read o-u; っ omitted.
-- **Minimal pairs:** おばさん/おばあさん (伯母さん/お祖母さん) and 都会/倒壊 for length; 垢/悪化 (aka/akka) and 異才/一歳 (isai/issai) for っ [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, which cites Vance 2008].
+- **Minimal pairs:** おばさん/おばあさん (伯母さん/お祖母さん) and 都会/倒壊 for length; 垢/悪化 (aka/akka) and 異才/一歳 (isai/issai) for っ [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, examples section].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: beat-tapping with spelling; minimal pairs by label (short/long, single/geminate). Mastery: spells long vowels and っ in dictation. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Gendai kanazukai (1986) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-particle-spellings`
-- **Target:** は (wa), へ (e), を (o) as particles. historical spellings kept for three particles; こんにちは keeps は.
+- **Target:** は (wa), へ (e), を (o) as particles; historical spellings kept for three particles; こんにちは keeps は.
 - **Common errors:** わ, え, お written for the particles (never folded in grading).
 - **Minimal pairs:** Spelling pairs, not sound pairs: particle は against わ, へ against え, を against お (same sound, the particle spelling is required) [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: dictation of particle phrases. Mastery: correct particle spelling in typed answers. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Gendai kanazukai (1986) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-hiragana-confusables`
-- **Target:** さ/ち/き, ぬ/め, ね/れ/わ, る/ろ, は/ほ, い/り, こ/に/た, う/つ; small against full size. contrast drills once both members are known.
+- **Target:** さ/ち/き, ぬ/め, ね/れ/わ, る/ろ, は/ほ, い/り, こ/に/た, う/つ; small against full size; contrast drills once both members are known.
 - **Common errors:** the listed pairs, especially in handwriting fonts.
 - **Minimal pairs:** Shape sets: さ/ち/き, ぬ/め, ね/れ/わ, る/ろ, は/ほ, い/り, こ/に/た, う/つ; small against full-size kana [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: `confusable` cards with sound; several fonts. Mastery: 95% on mixed confusable sets. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Confusability sets (judgement); notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-katakana-core`
-- **Target:** ア イ ク コ シ ス タ テ ト ニ フ マ ラ リ ル レ ロ ン, ー, ッ. letters of the commonest loanwords, read in real words.
+- **Target:** ア イ ク コ シ ス タ テ ト ニ フ マ ラ リ ル レ ロ ン, ー, ッ; letters of the commonest loanwords, read in real words.
 - **Common errors:** loanwords read with English pronunciation; ー ignored.
-- **Minimal pairs:** ー present or absent: ビル/ビール (building/beer) [I]; 蛭/ヒール (hiru/hīru) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, which cites Vance 2008].
+- **Minimal pairs:** ー present or absent: ビル/ビール (building/beer) [I]; 蛭/ヒール (hiru/hīru) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, examples section].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: loanword reading (menus, signs). Mastery: reads core loanwords. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Kana frequency [V computed, Tatoeba, name bias removed]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-katakana-rest-and-extended`
-- **Target:** remaining katakana; extended combinations ティ, ディ, ファ, フィ, ウィ, ウェ, ヴ; katakana for emphasis and sound words. foreign sounds and stylistic katakana.
+- **Target:** remaining katakana; extended combinations ティ, ディ, ファ, フィ, ウィ, ウェ, ヴ; katakana for emphasis and sound words; foreign sounds and stylistic katakana.
 - **Common errors:** ヴ and バ variants treated as errors (both accepted); extended combos typed wrong.
 - **Minimal pairs:** Loanword spellings by label: ティ against チ, ディ against ジ, ファ against ハ [I]; ヴ against バ spellings are variants, both accepted, not a pair.
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: input drills for combinations; recognition in real brand names. Mastery: reads all katakana. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Gairaigo no hyōki (1991) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-katakana-confusables`
-- **Target:** シ/ツ, ソ/ン, ク/ケ/タ, ワ/ウ/フ, ス/ヌ, チ/テ, ユ/コ, ア/マ, ノ/メ; カ/か, リ/り, ヘ/へ. shapes decided by stroke direction.
+- **Target:** シ/ツ, ソ/ン, ク/ケ/タ, ワ/ウ/フ, ス/ヌ, チ/テ, ユ/コ, ア/マ, ノ/メ; カ/か, リ/り, ヘ/へ; shapes decided by stroke direction.
 - **Common errors:** シ/ツ and ソ/ン in handwriting and fonts.
 - **Minimal pairs:** Shape sets: シ/ツ, ソ/ン, ク/ケ/タ, ワ/ウ/フ, ス/ヌ, チ/テ, ユ/コ, ア/マ, ノ/メ; across scripts カ/か, リ/り, ヘ/へ [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: tracing with direction feedback; `confusable` cards. Mastery: 95% on mixed sets. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Confusability sets (judgement); notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-kanji-basics`
-- **Target:** on and kun readings, okurigana, components (radicals). a kanji's reading belongs to the word.
+- **Target:** on and kun readings, okurigana, components (radicals); a kanji's reading belongs to the word.
 - **Common errors:** one reading per kanji assumed; zh-Hans: Chinese reading or form transferred.
 - **Minimal pairs:** Reading pairs by label: the on reading against the kun reading of one kanji in two known words (for example 人 read じん, にん and ひと) [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: ~30 pictographic and number kanji; reading-in-word items. Mastery: explains and applies on/kun in known words. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Jōyō kanji table (2010) [V]; Okurigana rules (1973) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-stroke-order-basics`
-- **Target:** top to bottom, left to right, horizontal before crossing vertical, centre before sides; stop, hook, sweep endings. stroke order aids memory and lookup; Japanese order differs from Chinese for some characters [I].
+- **Target:** top to bottom, left to right, horizontal before crossing vertical, centre before sides; stop, hook, sweep endings; stroke order aids memory and lookup; Japanese order differs from Chinese for some characters [I].
 - **Common errors:** zh-Hans: Chinese order (e.g. some components) transferred.
 - **Minimal pairs:** Not a sound contrast. The error family is Japanese against Chinese stroke order for some characters [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: finger tracing with stroke-ending feedback (KanjiVG data) [V-doc: non-latin-foundation §3.3]. Mastery: traces A1 kanji in order. Evidence profile S (notes, Conventions).
 - **Sources:** map row: KanjiVG stroke data [V]; MEXT stroke-order guide (1958) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-furigana-reading`
-- **Target:** ruby kana over kanji words. furigana give the word's reading in that context; fade per word.
+- **Target:** ruby kana over kanji words; furigana give the word's reading in that context; fade per word.
 - **Common errors:** reading furigana per character; ignoring kanji once furigana are there.
 - **Minimal pairs:** Heteronyms read by word, not by character: 今日, 一日, 上手, 方, 何, 生 [V-doc: `docs/languages/ja.md` §E.2].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: reading with furigana, then without for proved words (three correct on two days). Mastery: furigana faded for the A1 words. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Okiri reading-aid policy (judgement); notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-japanese-input`
-- **Target:** romaji input (nn for ん, doubled consonant for っ, xtu/ltu for small kana), 12-key flick, conversion candidates. how natives write on phones.
+- **Target:** romaji input (nn for ん, doubled consonant for っ, xtu/ltu for small kana), 12-key flick, conversion candidates; how natives write on phones.
 - **Common errors:** ん before vowels typed as n (んあ vs な); wrong conversion candidate (homophone kanji).
 - **Minimal pairs:** Typing pairs: ん + vowel against the な row (たんい 単位 against たに 谷; typed nn or n') [I]; small against full-size kana in romaji input (xtu/ltu) [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: typed-answer items from week one; candidate choice items. Mastery: types kana words without help. Evidence profile S (notes, Conventions).
 - **Sources:** map row: iOS Japanese keyboards [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-kana-reading-fluency`
-- **Target:** reading gate: whole words, signs and captions in kana at speed. the checkpoint where romaji turns off by default.
+- **Target:** reading gate: whole words, signs and captions in kana at speed; the checkpoint where romaji turns off by default.
 - **Common errors:** letter-by-letter decoding; slow katakana.
 - **Minimal pairs:** Not a new contrast: the reading gate reuses the pair families of the kana concepts above (size, voicing, length, っ, shape) [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: timed reading of real kana words; listening-reading match. A1 cannot complete before this gate (engine rule). Mastery: target speed set in `non-latin-foundation.md` §2.4 [V-doc]. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Okiri script gate (judgement); notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `alphabet-and-spelling-aloud`
-- **Target:** gojūon order (あ か さ た な は ま や ら わ); one's name in katakana; the furigana line on forms. dictionary order and forms; spelling aloud is done in kana, not letters.
+- **Target:** gojūon order (あ か さ た な は ま や ら わ); one's name in katakana; the furigana line on forms; dictionary order and forms; spelling aloud is done in kana, not letters.
 - **Common errors:** name transcribed from spelling rather than sound (consonant clusters, l/r).
 - **Minimal pairs:** Not a sound contrast. Name transcription families by label: l and r both written with the ら row; consonant clusters broken up by vowels [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: order items; writing one's own name in katakana. Mastery: writes own name and finds a word by gojūon order. Evidence profile S (notes, Conventions).
 - **Sources:** map row: Gendai kanazukai [I]; Gairaigo no hyōki [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `japanese-five-vowels`
-- **Target:** /a i u e o/, う unrounded. pure vowels, no reduction, no glides.
+- **Target:** /a i u e o/, う unrounded; pure vowels, no reduction, no glides.
 - **Common errors:** en: diphthongised e and o, reduced unstressed vowels; fr, pt-BR: rounded う, nasalised vowels; es: positive transfer.
 - **Minimal pairs:** Vowel-quality families by label: え against い, お against う, and う unrounded against a rounded [u] (understood; feedback only) [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: shadowing; scored as transcript only today (vowel quality cannot be scored from a transcript), phoneme scoring later. Mastery: no reduction in recorded words (later scorer). Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `mora-timing`
-- **Target:** each kana, the second half of a long vowel, っ and ん = one beat. rhythm carrying length contrasts.
+- **Target:** each kana, the second half of a long vowel, っ and ん = one beat; rhythm carrying length contrasts.
 - **Common errors:** en, pt-BR: stress timing compresses unstressed morae; zh-Hans: syllable timing merges ん and long vowels.
-- **Minimal pairs:** Beat-count families: 都会/倒壊 (tokai/tōkai, 3 against 4 morae), 垢/悪化 (aka/akka), 異才/一歳 (isai/issai) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, which cites Vance 2008]; with/without ん by label [I].
+- **Minimal pairs:** Beat-count families: 都会/倒壊 (tokai/tōkai, 3 against 4 morae), 垢/悪化 (aka/akka), 異才/一歳 (isai/issai) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, examples section]; with/without ん by label [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: beat counting with taps; minimal-pair families by label (short/long, single/geminate, with/without ん). Transcript scoring catches only lexical changes. Mastery: correct beat counts in listening. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `vowel-length-contrast`
-- **Target:** short against long vowel pairs (family label: おばさん/おばあさん type). phonemic length.
+- **Target:** short against long vowel pairs (family label: おばさん/おばあさん type); phonemic length.
 - **Common errors:** en, es, fr, pt-BR, zh-Hans shorten long vowels; hi positive transfer.
-- **Minimal pairs:** 伯母さん/お祖母さん (obasan/obāsan), 怪訝/軽減 (kegen/keigen), 蛭/ヒール (hiru/hīru), 都会/倒壊 (tokai/tōkai) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, which cites Vance 2008].
+- **Minimal pairs:** 伯母さん/お祖母さん (obasan/obāsan), 怪訝/軽減 (kegen/keigen), 蛭/ヒール (hiru/hīru), 都会/倒壊 (tokai/tōkai) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, examples section].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: AX discrimination, then production; transcript can catch a wrong word when decoding is unbiased [V-doc: map pronunciation notes]. Mastery: 90% discrimination. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `geminate-consonants`
-- **Target:** single against geminate (family label: きて/きって type). a held closure worth one mora.
+- **Target:** single against geminate (family label: きて/きって type); a held closure worth one mora.
 - **Common errors:** omitted gemination (all except hi, which has geminates [I]).
-- **Minimal pairs:** 垢/悪化 (aka/akka), 異才/一歳 (isai/issai), 幸/察知 (sachi/satchi) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, which cites Vance 2008]; きて/きって by label [I].
+- **Minimal pairs:** 垢/悪化 (aka/akka), 異才/一歳 (isai/issai), 幸/察知 (sachi/satchi) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, examples section]; きて/きって by label [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: as length; listening first. Mastery: 90% discrimination. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `japanese-r-flap`
-- **Target:** the ら row as a flap. one liquid; r, l and d all understood.
+- **Target:** the ら row as a flap; one liquid; r, l and d all understood.
 - **Common errors:** en retroflex r (the North American tap in butter and ladder is the teaching hook; British and other non-tapping accents meet the flap as new); zh-Hans, hi l/r; es positive transfer.
 - **Minimal pairs:** No contrast inside Japanese (one liquid). The learner error family by label: ら row said as English approximant r, or as l (zh-Hans, hi), both understood [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: awareness and shadowing; not scored as an error when understood. Mastery: audible flap (later scorer only). Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `vowel-devoicing`
-- **Target:** i and u voiceless between voiceless consonants and in final -す of です/ます. Tokyo norm; not devoicing is not an error, only marked.
+- **Target:** i and u voiceless between voiceless consonants and in final -す of です/ます; Tokyo norm; not devoicing is not an error, only marked.
 - **Common errors:** fully voiced す in です (en, es, fr); learners over-delete vowels everywhere.
 - **Minimal pairs:** Not contrastive: devoiced against voiced す in です and ます, and devoiced き in 聞く-type words, are feedback labels only [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: listening awareness; shadowing. Not scored. Mastery: recognises devoiced words in speech. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `pitch-accent-awareness`
-- **Target:** high and low pitch per mora (label: はし 箸/橋 type pairs). lexical pitch accent, not stress or tone.
+- **Target:** high and low pitch per mora (label: はし 箸/橋 type pairs); lexical pitch accent, not stress or tone.
 - **Common errors:** en, es, pt-BR: stress instead of pitch; zh-Hans: tones per syllable.
 - **Minimal pairs:** 箸が/橋が/端が (hashi + が with three accent patterns) [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, opening section].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: awareness only at A1; accent line on tap. Not scored. Mastery: hears high/low in pair items. Evidence profile P (notes, Conventions).
 - **Sources:** map row: NHK accent dictionary (2016) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `question-intonation`
-- **Target:** polite か with level or slight rise; casual questions with a final rise and no か. the rise is the only marker in casual questions.
+- **Target:** polite か with level or slight rise; casual questions with a final rise and no か; the rise is the only marker in casual questions.
 - **Common errors:** falling casual questions heard as statements; English-style wh-question fall carried over.
 - **Minimal pairs:** Same words as a statement (fall or level) against a casual question (final rise), by label [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: statement-or-question listening; shadowing. Mastery: 90% in listening items. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `tsu-fu-and-palatal-consonants`
-- **Target:** つ (ts), ふ (bilabial, no teeth), し and ち (palatal), ひ (palatal before i). Added 9 Dec 2026. allophones that learners replace: つ→す or とぅ, ふ→f or h, し→s.
+- **Target:** つ (ts), ふ (bilabial, no teeth), し and ち (palatal), ひ (palatal before i). Added 9 Dec 2026; allophones that learners replace: つ→す or とぅ, ふ→f or h, し→s.
 - **Common errors:** es: つ as ch or s; pt-BR: つ as ch or s, and ティ/ディ palatalised to チ/ヂ in loanwords, while ち itself is positive transfer (Brazilian [tʃi] is close to [tɕi]); en: word-initial ts hard, ふ as f; fr: し as si; hi: ふ as ph.
 - **Minimal pairs:** つ/す, ふ/ほ (the block's discrimination pairs), し against すぃ in loanword spellings, ち against ティ [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: listening first, then shadowing; transcript catches only word changes (つ→す). Phoneme scoring later. Mastery: つ/す and ふ/ほ discrimination at 90%. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `voicing-contrast-ja`
-- **Target:** voiceless/voiced pairs か/が, た/だ, ぱ/ば, さ/ざ (and the dakuten as their spelling); word-initial ざ row often affricated [dz]; が as [ŋ] word-internally in older Tokyo speech. Added 9 Dec 2026 (resolver, review A9). voicing changes the word (minimal-pair family voiceless/voiced). Japanese word-initial voiceless stops are only lightly aspirated and voiced stops are fully voiced; affricated ざ and nasal が are recognised, never required.
+- **Target:** voiceless/voiced pairs か/が, た/だ, ぱ/ば, さ/ざ (and the dakuten as their spelling); word-initial ざ row often affricated [dz]; が as [ŋ] word-internally in older Tokyo speech. Added 9 Dec 2026 (resolver, review A9); voicing changes the word (minimal-pair family voiceless/voiced). Japanese word-initial voiceless stops are only lightly aspirated and voiced stops are fully voiced; affricated ざ and nasal が are recognised, never required.
 - **Common errors:** zh-Hans: hears the contrast as aspiration (Mandarin contrasts aspiration, not voicing), so unaspirated か is heard as が and が is produced voiceless; en: initial voiced stops partly devoiced and voiceless ones strongly aspirated (understood, but heard as foreign); hi: positive transfer (Hindi contrasts voicing); es, fr, pt-BR: positive transfer.
 - **Minimal pairs:** か/が, た/だ, ぱ/ば, さ/ざ families; 天気/電気 (tenki/denki), 金/銀 (kin/gin) [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: listening discrimination first (pick か or が in pairs), then shadowing; the transcript catches only voicing errors that change the word; phoneme scoring later (D8). Mastery: voiceless/voiced discrimination at 85% over 20 items on two days. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `pitch-accent-tokyo`
-- **Target:** flat (平板), head-high (頭高), middle-high (中高), tail-high (尾高); first two morae differ. practised; scored only as feedback (D8). Accent data from UniDic and pyopenjtalk [V-doc: languages/ja.md §E.2].
+- **Target:** flat (平板), head-high (頭高), middle-high (中高), tail-high (尾高); first two morae differ; practised; scored only as feedback (D8). Accent data from UniDic and pyopenjtalk [V-doc: languages/ja.md §E.2].
 - **Common errors:** stress-based patterns; tone habits (zh-Hans).
 - **Minimal pairs:** 雨/飴 (ame, head-high against flat) [I]; 箸/橋/端 [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, opening section].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: accent line on tap; shadowing with the line; minimal-pair families by label (雨/飴 type). Transcript cannot score pitch. Mastery: hears the four patterns in pair items. Evidence profile P (notes, Conventions).
 - **Sources:** map row: NHK accent dictionary (2016) [I]; Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `moraic-n`
-- **Target:** ん as [m] before p, b, m; [n] before t, d, n, r, z; [ŋ] before k, g; a nasalised vowel or glide before vowels, s, h, y, w; uvular [ɴ] at the end of an utterance (the most frequent position). a full mora; ん + vowel vs な row (label: 単位/谷 type).
+- **Target:** ん as [m] before p, b, m; [n] before t, d, n, r, z; [ŋ] before k, g; a nasalised vowel or glide before vowels, s, h, y, w; uvular [ɴ] at the end of an utterance (the most frequent position); a full mora; ん + vowel vs な row (label: 単位/谷 type).
 - **Common errors:** ん not given a beat (zh-Hans, pt-BR); final ん said as an alveolar n (all groups); n + vowel linked.
 - **Minimal pairs:** ん + vowel against the な row: 単位/谷 (tan'i/tani), 禁煙/記念 (kin'en/kinen) [I]; final ん as [ɴ] against an alveolar n (feedback label).
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: beat counting; listening. Mastery: correct beat count with ん. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `phrase-intonation-ja`
-- **Target:** phrase-initial rise, downstep through the sentence, final particle tunes. grouping and attitude.
+- **Target:** phrase-initial rise, downstep through the sentence, final particle tunes; grouping and attitude.
 - **Common errors:** English sentence stress patterns; flat robotic delivery.
 - **Minimal pairs:** Not word pairs: downstep against flat delivery, and final-particle tunes (ね rising against level), by label [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: shadowing with contour display. Not scored. Mastery: shadows with downstep. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `compound-sound-changes`
-- **Target:** rendaku (voicing in the second member), counter changes (っぽん, ぼん, ぷん), 々. frequent and partly unpredictable; learnt per word.
+- **Target:** rendaku (voicing in the second member), counter changes (っぽん, ぼん, ぷん), 々; frequent and partly unpredictable; learnt per word.
 - **Common errors:** unvoiced second members; counter changes missed.
 - **Minimal pairs:** Rendaku families by label (an unvoiced against a voiced second member); counter families いっぽん/にほん/さんぼん and いっぷん/にふん/さんぷん [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: word-based items; reading table data. Mastery: correct readings for the A1–A2 compounds and counters. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-vertical-text`
-- **Target:** columns top to bottom, right to left; vertical ー; kanji numerals. manga, novels, newspapers, signs.
+- **Target:** columns top to bottom, right to left; vertical ー; kanji numerals; manga, novels, newspapers, signs.
 - **Common errors:** reading columns left to right; panel order in manga.
 - **Minimal pairs:** Not a sound contrast; reading-direction errors only (columns read left to right) [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: recognition on real vertical layouts (rendered, not invented text). Mastery: reads a short vertical passage in order. Evidence profile R (notes, Conventions). Recognition only.
 - **Sources:** map row: Typesetting conventions (JIS X 4051) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `fast-speech-reductions`
-- **Target:** すいません, reduced ありがとうございます, merged vowels and dropped morae. casual Tokyo speech.
+- **Target:** すいません, reduced ありがとうございます, merged vowels and dropped morae; casual Tokyo speech.
 - **Common errors:** not recognising reduced forms.
 - **Minimal pairs:** Full against reduced forms by label: すみません/すいません; -ている/-てる (the grammar side is `spoken-contractions`) [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: listening only; not scored. Mastery: decodes reductions in clips. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `pitch-in-compounds-and-phrases`
-- **Target:** compound accent rules, noun + particle accent. one accent per phrase.
+- **Target:** compound accent rules, noun + particle accent; one accent per phrase.
 - **Common errors:** each component keeps its own accent.
 - **Minimal pairs:** Noun + particle accent: 箸が/橋が/端が [V, secondary: Wikipedia, "Japanese phonology", read 9 Dec 2026, opening section]; compound accent against the members' own accents, by label [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: accent line on phrases; shadowing. Not scored. Mastery: hears phrase accent. Evidence profile P (notes, Conventions).
 - **Sources:** map row: NHK accent dictionary (2016) [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `reading-aloud-rhythm`
-- **Target:** phrasing, pauses at 、, accent in phrases. presentations and reading aloud.
+- **Target:** phrasing, pauses at 、, accent in phrases; presentations and reading aloud.
 - **Common errors:** word-by-word pauses.
 - **Minimal pairs:** Not word pairs: pauses at 、 and 。 against pauses after every word, by label [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: recorded reading; scored as feedback only. Mastery: feedback only (D8): the transcript of a 30-second reading matches the text at its comprehension threshold, and pauses fall at 、 and 。 in the pause-timing check; phrasing and pitch are not scored until a prosody scorer exists. Evidence profile P (notes, Conventions).
 - **Sources:** map row: Vance 2008 [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `expressive-intonation`
-- **Target:** surprise, irony, hesitation, emphasis tunes. expressive speech.
+- **Target:** surprise, irony, hesitation, emphasis tunes; expressive speech.
 - **Common errors:** flat delivery.
 - **Minimal pairs:** Not word pairs: one phrase with neutral against surprised, doubtful or ironic contours, by label [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: shadowing. Not scored. Mastery: matches contours. Evidence profile P (notes, Conventions).
 - **Sources:** map row: CEFR (shared id); notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `script-historical-orthography`
-- **Target:** ゐ, ゑ, けふ-type spellings, 國-type old forms. Added 9 Dec 2026. pre-1946 texts (historical kana usage was replaced by the 1946 現代かなづかい notice and old character forms by the 1946 当用漢字表 and the 1949 当用漢字字体表 [I]), signs, brands; recognition only. Not script-track material despite its `script-` id: excluded from script cards and the A1 gate (§5).
+- **Target:** ゐ, ゑ, けふ-type spellings, 國-type old forms. Added 9 Dec 2026; pre-1946 texts (historical kana usage was replaced by the 1946 現代かなづかい notice and old character forms by the 1946 当用漢字表 and the 1949 当用漢字字体表 [I]), signs, brands; recognition only. Not script-track material despite its `script-` id: excluded from script cards and the A1 gate (§5).
 - **Common errors:** reading letters literally.
 - **Minimal pairs:** Spelling pairs, recognition only: historical against modern spelling of one word (けふ/きょう), ゐ/い, ゑ/え, 國/国 [I].
 - **Scoring:** Script concept: scored by recognition, typing and tracing items (exact match after NFKC), not by audio; outside level-up (D8), with the reading gate as the engine rule. From the notes: recognition of real Aozora Bunko texts. Mastery: reads short old-style passages with support. Evidence profile R (notes, Conventions). Recognition only.
 - **Sources:** map row: 現代かなづかい (1946 Cabinet notice), revised as 現代仮名遣い (1986); 当用漢字字体表 (1949) for character forms [I]; notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `prosody-for-precision`
-- **Target:** pitch and phrasing for disambiguation. precise speech.
+- **Target:** pitch and phrasing for disambiguation; precise speech.
 - **Common errors:** ambiguous phrasing.
 - **Minimal pairs:** Not word pairs: where the phrase boundary or accent falls changes what a noun phrase modifies, by label [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: shadowing. Not scored. Mastery: disambiguates by prosody. Evidence profile P (notes, Conventions).
 - **Sources:** map row: CEFR (shared id); notes entry [I] (session 8, 9 Dec 2026); minimal pairs as tagged in that field.
 
 ### `regional-accents`
-- **Target:** fast regional speech. recognition only.
+- **Target:** fast regional speech; recognition only.
 - **Common errors:** misunderstanding.
 - **Minimal pairs:** Not taught as pairs: the same word with its Tokyo and a regional pitch pattern, by label, for recognition [I].
 - **Scoring:** Today only the transcript can be checked (owner decision D8): it catches an error only when the word changes, after both sides are converted to kana. From the notes: clip listening. Mastery: follows regional speech. Evidence profile R (notes, Conventions). Recognition only.

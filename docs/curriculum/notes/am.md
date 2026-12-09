@@ -305,7 +305,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 ### `everyday-vocab`
 *A1 · vocabulary*
-- **Form:** Scope: core people, things, places and time nouns and the function-heavy top of the frequency list (ሰው, ነገር, ቤት, ጊዜ [V-doc: map]); about 300 lemmas inside the A1 band. Each entry carries: fidel, learner romanisation with gemination, gender for nouns, the plural if irregular, the homophone variants accepted (ሥ/ስ), audio. Frequency band: ranks 1–1,000 of the §4 list, function words pinned.
+- **Form:** Scope: core people, things, places and time nouns and the function-heavy top of the frequency list (ሰው, ነገር, ቤት, ጊዜ [V-doc: map]); about 300 lemmas inside the A1 band. Each entry carries: fidel, learner romanisation with gemination, gender for nouns, the plural if irregular, the homophone variants accepted (ሥ/ስ), audio. Frequency band: ranks 1–1,000 of `frequency/am.md`, function words pinned.
 - **Use:** Core high-frequency words for people, things and daily life, from the spoken frequency list [V-doc: map row].
 - **Pitfalls:** Function words and clitics (የ-, በ-, -ን, -ም) are attached to words, so learners miss known words inside longer forms [I]. Homophone spellings (ሥ/ስ, ሀ/ሐ/ኀ, አ/ዐ) are both correct and are never marked wrong, while a different row or order is a different word; unwritten gemination can hide which word is meant; nouns for people take gendered agreement [V-doc: map, "Proving content and grading notes" item 2; I].
 - **Teach and prove:** picture and audio recognition, then recall in fidel tiles; mastery is recall plus one use in a sentence-building task.
@@ -356,7 +356,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Form:** Scope: basic colours (ነጭ, ጥቁር, ቀይ, አረንጓዴ, ቢጫ, ሰማያዊ) [V computed: all frequent in WAXAL picture descriptions]. Each entry carries: feminine and plural forms where they exist [I]. Frequency band: lemma ranks 1–1,000 of `docs/curriculum/frequency/am.md` (the level band; hand-pinned items regardless of rank).
 - **Use:** Colour words [V-doc: map row].
 - **Pitfalls:** Colours follow the noun-phrase rules of adjectives (definite suffix on the first word); some have feminine forms [I]. Homophone spellings (ሥ/ስ, ሀ/ሐ/ኀ, አ/ዐ) are both correct and are never marked wrong, while a different row or order is a different word; unwritten gemination can hide which word is meant; nouns for people take gendered agreement [V-doc: map, "Proving content and grading notes" item 2; I].
-- **Teach and prove:** colour-object matching; mastery is a correct colour adjective in a definite phrase. Note: colour words are over-represented in the WAXAL spoken set (§4); their A1 placement is by need, not by that skew.
+- **Teach and prove:** colour-object matching; mastery is a correct colour adjective in a definite phrase. Note: colour words are over-represented in the WAXAL spoken set (`frequency/am.md`); their A1 placement is by need, not by that skew.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: CEFR (shared id); map example forms: ቀይ, ሰማያዊ, አረንጓዴ, ቢጫ, ጥቁር, ነጭ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
 ### `body-vocab`
@@ -596,7 +596,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 - **Form:** single against double consonant changes the word (አለ alä/allä) [V-doc: map].
 - **Use:** Holding a consonant longer changes the word (said against there is); taught with frequent pairs and scored where it yields another word [V-doc: map row].
 - **Pitfalls:** en, zh-Hans: no contrastive length within words; es: r/rr is the only length-like contrast; hi: positive transfer [V-doc: map contrast notes].
-- **Teach and prove:** pairs from the gemination lexicons; mastery is recognition-based until phoneme scoring exists: heard-pair discrimination on three pairs and choosing the meaning from audio, on two days. Repeats are practice only. Scoring: no recogniser outputs gemination (§3), so a spoken repeat cannot be scored today. Minimal pairs: አለ alä 'he said' / allä 'there is'; ገና gäna/gänna [V: WP and the gemination dataset card, via map]; further pairs from the CC BY gemination lexicons [V-doc: map Sources]. Full entry in `docs/curriculum/phonology/am.md`.
+- **Teach and prove:** pairs from the gemination lexicons; mastery is recognition-based until phoneme scoring exists: heard-pair discrimination on three pairs and choosing the meaning from audio, on two days. Repeats are practice only. Scoring: no recogniser outputs gemination (`phonology/am.md`), so a spoken repeat cannot be scored today. Minimal pairs: አለ alä 'he said' / allä 'there is'; ገና gäna/gänna [V: WP and the gemination dataset card, via map]; further pairs from the CC BY gemination lexicons [V-doc: map Sources]. Full entry in `docs/curriculum/phonology/am.md`.
 - **Sources:** Map row [V-doc: `docs/curriculum/am.md`]: WP [V, secondary]; gemination dataset [V]; map example forms: አለ alä 'he said' / allä 'there is' [V: WP and gemination card]; interim notes block (9 Dec 2026), reviewed in `docs/curriculum/reviews/am.md` [V-doc].
 
 ### `question-intonation`
@@ -1233,7 +1233,7 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 *B1 · vocabulary* *(added 9 Dec 2026, migration)*
 - **Form:** Verb pairs and sets, as citation forms (3sg masculine past): ወሰደ (take) against አመጣ (bring); ዐወቀ (know) against ተዋወቀ (get to know, become acquainted); ሄደ (go), ወጣ (go out, go up) and ገባ (go in, enter); and frequent verbs whose written forms differ only by unwritten gemination (checked against the gemination lexicons). Frequency band: lemma ranks 2,001–3,000 of `frequency/am.md`, with the core verbs already learnt in `common-verbs` [V-doc: map row; forms I except where tagged in Sources].
 - **Use:** Choosing the verb that fits the direction (towards or away from the speaker), the kind of knowing, and the path of motion, in directions, errands and stories [I].
-- **Pitfalls:** en, es, fr, pt-BR: one verb for take and bring regardless of direction; es, fr, pt-BR: transferring the saber/conocer or savoir/connaître split, which does not map onto ዐወቀ/ተዋወቀ; all: ሄደ for every kind of leaving; reading a geminated verb as its single-consonant partner [I] (verify each pair).
+- **Pitfalls:** all: choosing take or bring by the learner's own language's rule for direction, which may not match Amharic usage; es, fr, pt-BR: expecting a fact/person split like saber/conocer or savoir/connaître, while ዐወቀ is used for both and ተዋወቀ means becoming acquainted; all: ሄደ for every kind of leaving; reading a geminated verb as its single-consonant partner [I] (verify each pair).
 - **Teach and prove:** choose-the-verb items with pictured direction (towards or away from the speaker), then typed fill-blank with the right verb and person ending; mastery is recognition and typed recall on two days plus one typed productive use of each pair in a fresh context (feed: choose-the-form cards, then a single-turn typed item).
 - **Sources:** Added in the migration to the standard (9 Dec 2026), not seen by the reviewers (`reviews/am.md`, Post-review changes); map row [V-doc: `docs/curriculum/am.md`]: ሄደ [V-att: FineWeb-2 `amh_Ethi` sample, via map]; ወጣ, ገባ [V-att: FLEURS `am_et` transcripts, counted 9 Dec 2026]; ወሰደ, አመጣ, ዐወቀ, ተዋወቀ and the glosses: Leslau 2000 from memory [I] (verify).
 
@@ -1882,14 +1882,15 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
 
 ## Open questions and owner decisions
 
-1. **Primary source order.** This file and, since the resolver pass, the map's "Vocabulary targets
+1. **Primary source order** (superseded in part by the migration: the primary is now FLEURS `am_et`, CC BY 4.0,
+   and FineWeb-2 a companion pending the owner; `frequency/am.md`, `reviews/am.md` M1). This file and, since the resolver pass, the map's "Vocabulary targets
    per level" make spam-filtered FineWeb-2 the interim primary ranking source;
    `docs/languages/am.md` §2.1 still says web text is "never the ranking source" and puts WAXAL
    first among third-party seeds. The reason is today's measurement (WAXAL's counts look like
    prompted description speech). The owner should confirm, and the brief be updated (not edited by
    session 8).
 2. **README index row.** `docs/curriculum/README.md` lists am as 70 | 42 | 33 | 27 | 21 | 16 | 209;
-   after today (resolver re-level included) it is 71 | 48 | 35 | 27 | 21 | 16 | 218. Session 8 may not edit that file.
+   after today (resolver re-level and the migration's `confusable-verbs-am` included) it is 71 | 48 | 36 | 27 | 21 | 16 | 219. Session 8 may not edit that file.
 3. **New concepts' forms and readings:** counts are [V computed]; glosses and analyses are [I],
    especially the aspectual auxiliaries (corrected by the resolver: experiential converb + ዐወቀ,
    inferential converb + ኖረ; whether ዋለ/አደረ belong), the clitics -ስ and -ማ, verb type labels
@@ -1933,10 +1934,17 @@ errors that change the teaching are repeated here. Fidel forms are labels; all g
     `days-months-seasons` (no prerequisite removed in this pass) but its A1 mastery is now light;
     the owner may still drop the prerequisite.
 
+Each item above is an owner row in `docs/curriculum/reviews/am.md` (Disagreement log) and a judgement
+call in the map (calls 13–26).
+
 ---
 
 ## Sources
 
+- Added in the migration (9 December 2026): FLEURS (https://huggingface.co/datasets/google/fleurs, commit
+  `70bb2e84b976b7e960aa89f1c648e09c59f894dd`, `license: cc-by-4.0`), `data/am_et/{train,dev,test}.tsv` counted [V
+  computed]; CC BY 4.0 legal code https://creativecommons.org/licenses/by/4.0/legalcode.en [V]; ODC-By 1.0 §3.1
+  re-read [V]; Wikipedia *Amharic*, "Phonology" (https://en.wikipedia.org/wiki/Amharic) [V, secondary].
 - WAXAL dataset card: https://huggingface.co/datasets/google/WaxalNLP (README fetched 9 December
   2026) [V]; the 25 labelled `data/ASR/amh/*.parquet` files read by HTTP range requests (columns
   `id`, `speaker_id`, `transcription`, `gender` only) and counted the same day [V computed].

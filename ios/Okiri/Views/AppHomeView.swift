@@ -51,6 +51,7 @@ private struct AppHomeScreen: View {
     @State private var classGrant: WorkspaceGrant?
     @State private var classes: FeedClassDirectoryState = .disabled
     @State private var directoryRefresh = 0
+    @State private var showStaffVerification = false
     @State private var classRefresh = 0
     @State private var applyTask: Task<Void, Never>?
     @State private var pickerNotice: String?
@@ -78,7 +79,7 @@ private struct AppHomeScreen: View {
     /// One of the home's own covers is over the feed.
     private var isCovered: Bool {
         showLearn || presentation != nil || activeLesson != nil || showAddLanguage || menu != nil
-            || searchOpen || store.needsAccount
+            || searchOpen || showStaffVerification || store.needsAccount
     }
 
     /// Any presentation on screen, reported to the store so the onboarding
@@ -104,6 +105,12 @@ private struct AppHomeScreen: View {
                 await validateClassroom()
             }
             .onDisappear { applyTask?.cancel() }
+            .sheet(isPresented: $showStaffVerification) {
+                NativeClassroomStaffVerification(accountID: scope.accountID) {
+                    showStaffVerification = false
+                    open(.feed)
+                }
+            }
             .sheet(isPresented: $showAddLanguage, onDismiss: addLanguageClosed) {
                 AddLanguageView(onChoose: { code in
                     chosenLanguage = code
@@ -171,6 +178,7 @@ private struct AppHomeScreen: View {
         if let classroom {
             if let grant = currentClassGrant {
                 NativeClassroomFeed(membership: classroom, grant: grant) { present(.classProgress) }
+                    .id(ClassroomSocialOrigin(grant: grant))
             } else {
                 ContentUnavailableView {
                     Label("Classroom access unavailable", systemImage: "lock")
@@ -252,7 +260,7 @@ private struct AppHomeScreen: View {
     }
 
     private var formatLabel: String {
-        if classroom != nil { return "Class Library" }
+        if classroom != nil { return "Class discussion" }
         if selection.formats.isEmpty { return "All formats" }
         return selection.formats.count == 1 ? selection.formats.first?.title ?? "All formats" : "Mixed formats"
     }
@@ -307,11 +315,15 @@ private struct AppHomeScreen: View {
     }
 
     private var accountActions: [NativeAccountAction] {
-        if classroom != nil {
-            return [
-                .init(title: "My class progress", symbol: "chart.bar", action: { present(.classProgress) }),
-                .init(title: "Class Library", symbol: "books.vertical", action: closeMenu)
-            ]
+        if let classroom {
+            var actions: [NativeAccountAction] = []
+            if !classroom.isStaff {
+                actions.append(.init(title: "My class progress", symbol: "chart.bar", action: { present(.classProgress) }))
+            }
+            actions.append(.init(title: "Return to Personal", symbol: "person", action: {
+                applySelection(selection, nil)
+            }))
+            return actions
         }
         var actions: [NativeAccountAction] = [
             .init(title: "My learning", symbol: "graduationcap", action: { present(.learning) }),
@@ -328,6 +340,12 @@ private struct AppHomeScreen: View {
             actions.append(.init(title: "Learn a new language", symbol: "plus", action: {
                 closeMenu()
                 showAddLanguage = true
+            }))
+        }
+        if FeedClassroomClient.enabled, scope.accountID != nil {
+            actions.append(.init(title: "Verify staff access", symbol: "lock.shield", action: {
+                closeMenu()
+                showStaffVerification = true
             }))
         }
         actions.append(.init(title: "Settings", symbol: "gearshape", action: { present(.settings) }))
@@ -369,7 +387,7 @@ private struct AppHomeScreen: View {
         case .settings:
             ProfileView()
         case .classProgress:
-            if let classroom, let grant = currentClassGrant {
+            if let classroom, !classroom.isStaff, let grant = currentClassGrant {
                 NativeClassProgressView(membership: classroom, grant: grant)
             }
         }

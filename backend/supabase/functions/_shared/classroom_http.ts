@@ -13,7 +13,7 @@ export const classroomActions = [
 
 export type ClassroomAction = typeof classroomActions[number];
 export type ClassroomInput = Readonly<Record<string, unknown>>;
-export type ClassroomOperations = Readonly<Record<ClassroomAction, (input: ClassroomInput) => Promise<unknown>>>;
+export type ClassroomOperations = Readonly<Partial<Record<ClassroomAction, (input: ClassroomInput) => Promise<unknown>>>>;
 
 type ErrorCode = "invalid_input" | "forbidden" | "unavailable" | "conflict";
 const errorStatus: Record<ErrorCode, number> = { invalid_input: 400, forbidden: 403, unavailable: 404, conflict: 409 };
@@ -91,7 +91,9 @@ export function createClassroomHandler(
       if (typeof scopeId !== "string" || !uuid.test(scopeId) || "actorId" in input) {
         throw new ClassroomRequestError("invalid_input");
       }
-      return response({ result: await operations[action](input) }, 200);
+      const operation = operations[action];
+      if (!operation) throw new ClassroomRequestError("unavailable");
+      return response({ result: await operation(input) }, 200);
     } catch (error) {
       if (error instanceof ClassroomRequestError) return response({ error: error.code }, errorStatus[error.code]);
       return response({ error: "service_unavailable" }, 503);

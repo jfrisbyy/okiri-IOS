@@ -117,6 +117,10 @@ verify_jwt = false
 [functions.entitlements]
 verify_jwt = false
 
+# Dashboard reads verify the bearer session and commit signed-in class audits before returning data.
+[functions.classroom-progress]
+verify_jwt = false
+
 # Shared captions: captions serves the stored native captions of POOL videos to every learner,
 # signed in or not (the public project key is enough); refuses ids not in the pool, and fetches a
 # missing one inside a global daily cap and per-IP limits (docs/captions-for-everyone.md).

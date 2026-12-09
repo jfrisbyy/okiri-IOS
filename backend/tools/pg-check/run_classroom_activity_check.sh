@@ -159,6 +159,7 @@ sql -c "insert into school.class_memberships (id, class_id, actor_id, role, age_
 # replay must fail through both archive states while retaining the earned row.
 replacement_operation=10000000-0000-4000-8000-000000000004
 replacement_evidence=10000000-0000-4000-8000-000000000005
+[[ "$(request "$A" "$grant_a" "$replacement_operation" "$replacement_evidence" null 1 status 0)" == denied ]]
 [[ "$(request "$A" "$replacement" "$replacement_operation" "$replacement_evidence" null 1 status 0)" == credited ]]
 sql -c "update public.classrooms set lifecycle_state = 'archiving' where id = '$A';"
 [[ "$(request "$A" "$replacement" "$replacement_operation" "$replacement_evidence" null 1 status 0)" == denied ]]

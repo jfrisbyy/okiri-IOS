@@ -44,7 +44,7 @@ extension FeedModel {
         let signal = ScopedFeedTasteSignal(
             id: profilingStore.telemetry.makeId(), scope: followScope, contentTargetLanguageCode: language.code,
             isEligible: taste.allows(current), isQualified: hasQualifiedImpression(current),
-            occurredAt: now, expiresAt: now.addingTimeInterval(60), engagement: .sourceOpen(item: current)
+            occurredAt: now, expiresAt: now.addingTimeInterval(Tuning.feedSourceOpenSignalLifetime), engagement: .sourceOpen(item: current)
         )
         _ = profilingStore.receiveFeedTasteSignal(signal, tree: tasteTree, now: now)
     }

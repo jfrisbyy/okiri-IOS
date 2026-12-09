@@ -1032,6 +1032,14 @@ nonisolated extension Tuning {
     /// Seconds on a content card under which leaving it counts as a fast skip.
     static let feedFastSkipSeconds: TimeInterval = 2
 
+    // Scoped feed signals
+    /// Longest identifier (UTF-8 bytes) a feed item or a scoped taste signal may carry.
+    static let feedMaxIdentifierBytes: Int = 128
+    /// A scoped taste signal older than this (since it happened) is refused, in seconds.
+    static let feedTasteSignalMaxLifetime: TimeInterval = 86_400
+    /// How long a source-page open stays valid as a taste signal, in seconds.
+    static let feedSourceOpenSignalLifetime: TimeInterval = 60
+
     // Adaptive material (prepared editorial renditions; dormant until a resolver is wired)
     /// A learner need counts for choosing a prepared rendition at this concept gap weight or more.
     static let adaptiveMaterialNeedMinGapWeight: Double = 0.5

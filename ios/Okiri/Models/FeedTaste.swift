@@ -569,10 +569,10 @@ nonisolated struct FeedTaste: Codable, Hashable, Sendable {
     mutating func recordQualified(_ signal: ScopedFeedTasteSignal, tree: FeedTopicTree, now: Date) -> Bool {
         guard signal.isEligible, signal.isQualified,
               signal.contentTargetLanguageCode == signal.scope.targetLanguageCode,
-              !signal.id.isEmpty, signal.id.utf8.count <= 128,
+              !signal.id.isEmpty, signal.id.utf8.count <= Tuning.feedMaxIdentifierBytes,
               [now, signal.occurredAt, signal.expiresAt].allSatisfy({ $0.timeIntervalSinceReferenceDate.isFinite }),
               signal.occurredAt <= now, now < signal.expiresAt,
-              signal.expiresAt.timeIntervalSince(signal.occurredAt) <= 86_400 else {
+              signal.expiresAt.timeIntervalSince(signal.occurredAt) <= Tuning.feedTasteSignalMaxLifetime else {
             return false
         }
         let key: String

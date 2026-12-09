@@ -421,7 +421,7 @@ nonisolated enum PoolFeedRequests {
     }
 
     static func isItemId(_ id: String) -> Bool {
-        guard !id.isEmpty, id.utf8.count <= 128 else { return false }
+        guard !id.isEmpty, id.utf8.count <= Tuning.feedMaxIdentifierBytes else { return false }
         return id.unicodeScalars.allSatisfy { s in
             ("A"..."Z").contains(s) || ("a"..."z").contains(s) || ("0"..."9").contains(s)
                 || s == ":" || s == "." || s == "_" || s == "-"

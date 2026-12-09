@@ -129,6 +129,16 @@ $EV compare backend/tools/lesson_eval/results/replay-2026-12-08 backend/tools/le
 
 Tests: `tests/lesson_writer_eval_test.ts` (the full replay at 316 of 366, the adapter and the cost formula, the import checks over all 222 files, the lesson-only model switch). Backend suite under the Node shim: 824 of 824. Deno was not available in this container, so `deno task check` was not re-run on these files.
 
+## Q1 judge check
+
+Session Q1 (9 December, late) re-judged a stratified sample of the 222 import items itself, with the exact production judge prompt and Sonnet's verdicts hidden, to check that F3's Sonnet subagent judges held the bar. Full write-up, sample ids, seed and verdicts: `backend/tools/lesson_eval/results/q1-judge-check/` (`report.md`, `sample.json`, `verdicts.json`).
+
+- **Sample:** seed 20261209; 32 of 156 word packs and 14 of 66 micro lessons (at least 20% and at least 10 per type). Only passes could be sampled: the rejected attempts were not committed with the run, so the **false-fail rate is not measurable** on this branch.
+- **Result:** agreement 46 of 46. False-pass rate (Sonnet passed, Q1 failed) **0% for word packs and 0% for micro lessons**, under the 5% gate, so **both types stand** and the numbers in §0.4 (156 packs, 66 lessons, 222 to insert) are unchanged. Scores: Sonnet mean 0.853 / 0.862 per type, Q1 mean 0.881 / 0.887.
+- **Import set:** unchanged at 222 files; the offline dry run was re-run and gave the identical `dry-run-report.md`. Backend suite under the Node shim 824 of 824. The import was not run.
+- **Notes that are not failures:** six items have fully correct typed answers missing from `accepted` (listed in the report; production would have merged them from the judge's `alternatives`, the offline pipeline did not); in 8 of 32 packs the fill-blank reuses the entry's example sentence verbatim, which the judge prompt does not forbid but the writer prompt should; three small wording notes (`compagnie`, "settle the problem", "Je perds mes clés.").
+- **Caveats:** one re-judge, same model family as writer and judges; no French teacher yet. `docs/plan-24h.md` on this branch has no "Revision 2" or "Q1" section, so the brief in the Q1 kickoff was followed as written.
+
 ## 1. Summary
 
 - **Root cause of the empty library (audit R2): confirmed and fixed.**

@@ -117,3 +117,83 @@ FineWeb-2 primary under ODC-By-1.0 with the Common Crawl terms question open; sw
 **HANDOVER** Runtime gate for languages B unchanged: R1–R2 wiring waits for the script line and the target-pack design
 (roadmap item 5); R4 fails for ht, pcm, tw, kea; R5 needs a provider check for 13 languages (the same method as
 `docs/languages/runtime-gate-edits.md` on langs-a); R3 and R7 are Codex packages C1 and C2.
+
+
+## Q2: language verification spot-check (Fable 5.1), 9 December 2026 ~22:30 UTC
+
+Plan Revision 2, check Q2, run on both branches by one session. For each language the claims F5 upgraded from `[I]` to
+`[V]`/`[V-att]` were listed by diffing the four content files between the pre-F5 commit (`9c2a7075` on langs-a,
+`d0240afd` on langs-b) and the branch head; a random sample (seed `Q2-<code>-2026-12-09`, at least 10 %, at least 5)
+was re-checked against the cited source, fetched by the checker itself (curl, pdftotext, rendered PDF pages, raw
+wikitext; WebFetch was not available in the session and no subagent did any checking). Gate: at most 5 % errors, else
+every upgrade of that language was re-checked. An unreachable source counts as unverified, never as a pass. Results are
+in each `docs/curriculum/reviews/<code>.md` (gate key `q2_check`, section "Q2 spot-check").
+
+**Languages A (`claude/p24-langs-a`)**: 639 upgraded tags found, 100 sampled, 4 errors in all, 5 corrections.
+
+| Lang | upgrades found | sampled | errors | full re-check | further errors | corrections | verdict |
+|---|---|---|---|---|---|---|---|
+| fr | 7 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| it | 4 | 4 | 0 | 0 | 0 | 0 | upgrades stand |
+| pt-BR | 17 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ro | 7 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| de | 24 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| nl | 8 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| en | 18 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| da | 11 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| sv | 60 | 6 | 0 | 0 | 0 | 0 | upgrades stand |
+| nb | 62 | 7 | 0 | 0 | 0 | 0 | upgrades stand |
+| fi | 40 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| af | 31 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| hu | 33 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| gl | 47 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ca | 65 | 7 | 1 | 43 | 1 | 2 | re-checked in full |
+| es | 205 | 21 | 2 | 0 | 0 | 3 | re-checked in full |
+
+**Languages B (`claude/p24-langs-b`)**: 653 upgraded tags found, 145 sampled, 5 errors in all, 3 corrections.
+
+| Lang | upgrades found | sampled | errors | full re-check | further errors | corrections | verdict |
+|---|---|---|---|---|---|---|---|
+| pl | 109 | 11 | 0 | 0 | 0 | 0 | upgrades stand |
+| cs | 14 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| sk | 57 | 6 | 0 | 0 | 0 | 0 | upgrades stand |
+| hr | 15 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ru | 11 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| el | 19 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| tr | 18 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ja | 13 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ko | 9 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| zh | 27 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| hi | 13 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ar | 13 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| id | 27 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ms | 13 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| vi | 4 | 4 | 0 | 0 | 0 | 0 | upgrades stand |
+| tl | 14 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ceb | 47 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| sw | 26 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ln | 10 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ht | 72 | 8 | 1 | 58 | 0 | 1 | re-checked in full |
+| jam | 4 | 4 | 0 | 0 | 0 | 0 | upgrades stand |
+| pcm | 26 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| so | 17 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| tw | 3 | 3 | 2 | 0 | 0 | 1 | re-checked in full |
+| kea | 30 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+| ha | 4 | 4 | 0 | 0 | 0 | 0 | upgrades stand |
+| am | 11 | 5 | 1 | 6 | 1 | 1 | re-checked in full |
+| zu | 27 | 5 | 0 | 0 | 0 | 0 | upgrades stand |
+
+What the errors were: ca, a JIPA tag covering an affricate clause the article does not state, and a tag note claiming
+the Catalan grammar page's "own examples" that are not on the page; es, two PCIC section references (§15.3.5 described
+as por and para, §2.6 cited at A2 where it is B1) and a Creative Commons compatible-licence list that omitted the Free
+Art License 1.3; ht, "mostly of African origin" for *oun*, which the page does not say; tw, a "22-letter alphabet" count
+the cited page does not give (retagged `[I]`); am, the HornMorpho version taken from a GitHub page the session proxy
+blocks (version retagged `[I]`, licence kept `[V]` from the raw `setup.py`). A first ro verdict was itself wrong (a
+truncated grep hid the page's footnote) and was reverted in a follow-up commit. No corrected claim was downgraded in a
+way that changes a C1–C6 result or an evidence grade: every language still passes the curriculum gate and the
+acceptance report needs no re-run.
+
+**HANDOVER** Q2 done for all 44 languages on both branches, one commit per language ("Q2 spot-check: <code> ..."). Every
+language's F5 upgrades stand after the check; ca, es (langs-a) and ht, tw, am (langs-b) were re-checked in full and
+carry small corrections in their content files, listed in their review files. Unverified (not passed): the HornMorpho
+GitHub page for am. Nothing on `main` was touched and nothing was deployed.

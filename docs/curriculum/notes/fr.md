@@ -210,7 +210,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** standard European French has three robust nasal vowels: [ɑ̃] (an, en, am, em), [ɔ̃] (on, om), [ɛ̃] (in, ain, ein, im, yn, and un for most Parisian-based speakers); [œ̃] (un) survives for some speakers. The n/m is not pronounced as a consonant; before a vowel or double n/m the vowel is oral (bon / bonne).
 - **Use:** distinguishes many words (vin / vent / vont); needed for liaison patterns (bon ami with denasalisation).
 - **Pitfalls:** adding [n] or [ŋ] after the vowel (en, es, zh-Hans: Mandarin -n/-ng finals); pt-BR speakers substitute Portuguese nasal vowels and diphthongs (ão); hi speakers have nasal vowels but different qualities ([V-doc contrast]); confusing [ɑ̃] and [ɔ̃] (all).
-- **Model:** the Accent page (`ResourcesData.swift`) shows *un* with /œ̃/, the conservative value; lessons model /ɛ̃/ (D12 taught standard); both are accepted until the owner picks one model (map judgement call 15) [V-doc ResourcesData.swift; I for the policy].
+- **Model:** the Accent page (`ResourcesData.swift`) shows *un* with /œ̃/, the conservative value; lessons model /ɛ̃/ (D12 taught standard); both are accepted until the owner picks one model (map judgement call 12) [V-doc ResourcesData.swift; I for the policy].
 - **Teach and prove:** listening discrimination triples, Say-it; practice only (D8).
 - **Sources:** [V-doc FC `nasal-vowels`]; [V-doc fr.md, Pronunciation inventory notes] (three or four nasals, merger); [V-doc contrast]; phonetic detail [I].
 
@@ -1581,7 +1581,7 @@ This file holds one grammar and usage entry per concept of the French map (`docs
 - **Form:** The C2-owned band 8,001–12,000 and beyond in its literary slice: defective and archaic verbs (*choir*, *gésir*, *seoir*, *ouïr*, *quérir*), adverbs *naguère* (not long ago), *jadis* (long ago), *céans*, *nonobstant*, determiners *maint*, *moult* (often ironic), literary adjectives and nouns met in demanding reading.
 - **Use:** Recognised in reading rather than produced, as the map states.
 - **Pitfalls:** All learners confuse *naguère* and *jadis* (native writers too). English speakers over-trust cognates of rare Latinate words. Spanish and Portuguese speakers recognise many Latinate items, a positive transfer, with false friends. Mandarin and Hindi speakers rely on context and need gloss support.
-- **Teach and prove:** Reading with tap-to-gloss. Items: choose the meaning, match synonyms. Recognition: one proving use = correct meaning of a rare word in context (the map describes it as recognised rather than produced). Interim productive slice until the owner decides on `recognitionOnlyIds` (map judgement call 14): choosing the literary word that fits a given register in a writing item.
+- **Teach and prove:** Reading with tap-to-gloss. Items: choose the meaning, match synonyms. Recognition: one proving use = correct meaning of a rare word in context (the map describes it as recognised rather than produced). Interim productive slice until the owner decides on `recognitionOnlyIds` (map judgement call 11): choosing the literary word that fits a given register in a writing item.
 - **Sources:** `docs/vocabulary-frequency-plan.md` §3.7 (band 8,001–12,000, proposed) [V-doc]; Okiri new concept (D1), `docs/curriculum-map.md` §7 C2 [V-doc]; word list [I].
 
 ### `prosody-for-precision`

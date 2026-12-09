@@ -257,7 +257,7 @@ step 2 repair applied; folds of §Build steps 4–5; lemmas ranked by summed rep
 coverage = cumulative share of the 949,922 per-million total over 65,125 lemmas; the
 method is fully stated here; the script that ran it was a session scratch file and is not in the
 repository, so committing it (or the same logic) under `ios/tools/frequency/` is an owner item,
-`reviews/fr.md` log and map judgement call 16]:
+`reviews/fr.md` log and map judgement call 13]:
 
 | Top N lemmas | 100 | 250 | 500 | 1,000 | 2,000 | 3,000 | 5,000 | 8,000 | 10,000 | 12,000 | 20,000 |
 |---|---|---|---|---|---|---|---|---|---|---|---|

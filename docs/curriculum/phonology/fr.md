@@ -86,7 +86,7 @@ Source: [JIPA] p. 74 [V JIPA].
 
 Okiri teaches three nasal vowels for production and accepts /œ̃/ (D12 standard accepts both;
 *un* is taught with /œ̃/ on the Accent page, `ResourcesData.swift` [V-doc]) [I for the teaching
-choice]. The two models (lessons modelling /ɛ̃/ under D12 while the Accent page shows /œ̃/ for *un*) are an owner decision: `reviews/fr.md` log, map judgement call 15. Until then both values are accepted and the Accent page's /œ̃/ is described in `nasal-vowels` as the conservative value.
+choice]. The two models (lessons modelling /ɛ̃/ under D12 while the Accent page shows /œ̃/ for *un*) are an owner decision: `reviews/fr.md` log, map judgement call 12. Until then both values are accepted and the Accent page's /œ̃/ is described in `nasal-vowels` as the conservative value.
 
 ### Consonants
 
@@ -315,7 +315,7 @@ path of `pronunciation-cadence-mms.md` at Practice level only, never counted tow
 - **Target:** /ɑ̃/ (*sans*), /ɔ̃/ (*son*), /ɛ̃/ (*saint*); /œ̃/ accepted, usually merged with /ɛ̃/
   in the taught standard. No nasal consonant follows the vowel [V JIPA p. 74]. The Accent page models *un* as
   /œ̃/ (`ResourcesData.swift`), the conservative value, while lessons model /ɛ̃/; both are
-  accepted until the owner picks one model (map judgement call 15) [V-doc for the Accent page].
+  accepted until the owner picks one model (map judgement call 12) [V-doc for the Accent page].
 - **Common errors:** en: oral vowel + [n] or [ŋ] (*bon* as [bɔn]); /ɑ̃/ and /ɔ̃/ confused [V-doc
   pronunciation-scoring-design.md §4.1]. es: oral vowel + [n]/[ŋ], since Spanish has no nasal
   vowel phonemes [I]. pt-BR: Portuguese nasal vowels and diphthongs substituted ([ɐ̃w̃], [õ],

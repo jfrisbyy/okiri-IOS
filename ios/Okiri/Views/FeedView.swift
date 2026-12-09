@@ -95,6 +95,12 @@ private struct FeedDragStart {
     let offset: CGFloat
 }
 
+/// A short drag's way back to the post it started on, asked of the scroll view itself (each request is new).
+private struct FeedSnapBack: Equatable {
+    let itemID: String
+    let token = UUID()
+}
+
 private struct ImpressionActivation: Equatable {
     var cardID: String?
     var isActive: Bool
@@ -219,6 +225,9 @@ private struct FeedScreen: View {
     @State private var scrollIsIdle = true
     @State private var dragStart: FeedDragStart?
     @State private var dragReturnID: String?
+    /// A short drag is being taken back to its post: the request, and the post until the scroll settles.
+    @State private var snapBack: FeedSnapBack?
+    @State private var returningTo: String?
     @State private var restoredPosition: FeedSelectionPosition?
     @State private var pendingSeek: FeedResumePlayback?
     @State private var refreshTask: Task<Void, Never>?
@@ -498,7 +507,21 @@ private struct FeedScreen: View {
                                       bottom: safe.bottom + Layout.pillRow,
                                       safeBottom: safe.bottom)
         let keys = savedKeys
-        return ScrollView(.vertical) {
+        return ScrollViewReader { proxy in
+            pagerScroll(insets: insets, savedKeys: keys)
+                .onChange(of: snapBack) { _, request in
+                    guard let request else { return }
+                    // The scroll view is asked directly: the position binding can still hold the starting
+                    // post when a short drag settles a page on, and setting it again would move nothing.
+                    withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) {
+                        proxy.scrollTo(request.itemID, anchor: .top)
+                    }
+                }
+        }
+    }
+
+    private func pagerScroll(insets: FeedChromeInsets, savedKeys keys: Set<String>) -> some View {
+        ScrollView(.vertical) {
             LazyVStack(spacing: 0) {
                 ForEach(model.items) { item in
                     page(item, insets: insets, savedKeys: keys)
@@ -520,7 +543,7 @@ private struct FeedScreen: View {
         .scrollTargetBehavior(.viewAligned(limitBehavior: .alwaysByOne))
         .scrollPosition(id: $scrollId, anchor: .top)
         .onChange(of: scrollId) { _, id in
-            if scrollIsIdle, dragReturnID == nil { currentId = id }
+            if scrollIsIdle, dragReturnID == nil, returningTo == nil { currentId = id }
         }
         .onScrollPhaseChange { oldPhase, phase, context in
             updateScrollPhase(from: oldPhase, to: phase, geometry: context.geometry)
@@ -540,6 +563,7 @@ private struct FeedScreen: View {
         if phase == .tracking || (phase == .interacting && dragStart == nil) {
             dragStart = currentId.map { FeedDragStart(itemID: $0, offset: geometry.contentOffset.y) }
             dragReturnID = nil
+            returningTo = nil
         }
         if oldPhase == .interacting, let start = dragStart {
             let distance = abs(geometry.contentOffset.y - start.offset)
@@ -550,11 +574,17 @@ private struct FeedScreen: View {
         scrollIsIdle = phase == .idle
         guard scrollIsIdle else { return }
         if let returnID = dragReturnID, model.item(id: returnID) != nil {
+            // A short drag goes back to its post. The page it drifted to never becomes current.
             currentId = returnID
-            if scrollId != returnID {
-                withAnimation(Theme.motion(.snappy, reduceMotion: reduceMotion)) { scrollId = returnID }
-            }
+            returningTo = returnID
+            snapBack = FeedSnapBack(itemID: returnID)
+        } else if let returnID = returningTo, model.item(id: returnID) != nil {
+            // The way back has settled: the binding follows the post, whatever it held meanwhile.
+            currentId = returnID
+            if scrollId != returnID { scrollId = returnID }
+            returningTo = nil
         } else {
+            returningTo = nil
             currentId = scrollId
         }
         dragStart = nil
@@ -975,6 +1005,7 @@ private struct FeedScreen: View {
     }
 
     private func setPage(_ id: String?) {
+        returningTo = nil
         scrollId = id
         if scrollIsIdle { currentId = id }
     }

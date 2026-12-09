@@ -1,6 +1,6 @@
 # pt-BR lexicon build
 
-[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/pt-BR.md)
+[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/pt-BR.md)
 
 [V] Reviewed source declarations and digest pins on 2026-12-09. Edition **2018 / UD r2.15**.
 
@@ -8,7 +8,7 @@
 
 [V] Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.
 
-[V-doc] Preferred mapping in the curriculum: MorphoBr full-form lexicon (LR-POR, Apache-2.0, [V] README) for candidate lemmas, with ambiguous forms split by shares from spaCy pt_core_news (CC BY-SA 4.0, [V] model card) tagging a subtitle sample; simplemma (MIT code, [V] README) as fallback, restricted to its non-ODbL data sources (CC BY 4.0 Wikinflection/UniMorph) until the owner decides on ODbL (review 2026-12-09).
+[V-doc] Preferred mapping in the curriculum: MorphoBr full-form lexicon (LR-POR, Apache-2.0, [V] README) for candidate lemmas, with ambiguous forms split by shares from spaCy pt_core_news (CC BY-SA 4.0, [V] model card) tagging a subtitle sample; simplemma (MIT code, [V] README) as fallback, restricted to its non-ODbL data sources (the README states CC BY 4.0 only for Wikinflection and states no licence for UniMorph, Kaikki, FreeLing or spaCy lookups; corrected in the 2026-12-09 evidence pass) until the owner decides on ODbL (review 2026-12-09).
 
 [I] Interpretation and release limit: The frequency list is Brazilian. The Bosque treebank mixes varieties. Regional differentiation and the loader target predicate both require resolution before release.
 

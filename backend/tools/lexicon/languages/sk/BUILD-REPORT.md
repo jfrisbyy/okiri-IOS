@@ -1,6 +1,6 @@
 # sk lexicon build
 
-[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/sk.md)
+[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/sk.md)
 
 [V] Reviewed source declarations and digest pins on 2026-12-09. Edition **2018 / UD r2.15**.
 
@@ -8,7 +8,7 @@
 
 [V] Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.
 
-[V-doc] Preferred mapping in the curriculum: Stanza 1.15.1 (Stanford NLP, Apache License 2.0 [V, https://pypi.org/pypi/stanza/json read 2026-12-09]) with its Slovak model trained on UD_Slovak-SNK (CC BY-SA 4.0 [V]); model-weight terms not read, treated as CC BY-SA-derived.
+[V-doc] Preferred mapping in the curriculum: Stanza 1.15.1 (Stanford NLP, Apache License 2.0 [V, https://pypi.org/pypi/stanza/json read 2026-12-09]) with its Slovak model trained on UD_Slovak-SNK (CC BY-SA 4.0 [V UD_Slovak-SNK page, universaldependencies.org, read 2026-12-09]); model-weight terms not read, treated as CC BY-SA-derived.
 
 [I] Interpretation and release limit: Unmatched subtitle surfaces have no attested reading in this treebank. The source register remains subtitle dialogue.
 

@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/hr.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/hr.md",
   "planned_mapping": "CLASSLA (CLARIN.SI fork of Stanford Stanza), standard and non-standard Croatian pipelines; code Apache-2.0 [V, LICENSE read 2026-12-09 by the author]; model licence not yet read (CLARIN.SI returned HTTP 429), expected CC BY-SA 4.0 [I]",
   "band_edges": [
     500,

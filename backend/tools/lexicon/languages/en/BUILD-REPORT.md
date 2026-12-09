@@ -1,6 +1,6 @@
 # en lexicon build
 
-[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/en.md)
+[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/en.md)
 
 [V] Reviewed source declarations and digest pins on 2026-12-09. Edition **2018 / UD r2.15**.
 

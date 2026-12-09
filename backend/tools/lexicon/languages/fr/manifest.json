@@ -32,7 +32,7 @@
   "format": "legacy",
   "method": "Existing French Lexique pipeline and its original sanity gates.",
   "status": "ready",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/fr.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/fr.md",
   "planned_mapping": "n/a (Lexique gives a lemma per form and part of speech; Okiri applies only mechanical folds and the 4.15 frequency repair, ios/tools/build_frequency_resource.py)",
   "band_edges": [
     500,

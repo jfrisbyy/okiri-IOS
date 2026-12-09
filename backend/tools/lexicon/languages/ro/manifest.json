@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/ro.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/ro.md",
   "planned_mapping": "Stanza 1.10 (Stanford NLP), code Apache-2.0 [V: https://raw.githubusercontent.com/stanfordnlp/stanza/main/LICENSE read 2026-12-09], Romanian \"rrt\" models trained on UD_Romanian-RRT, treebank CC BY-SA 4.0 [V: https://raw.githubusercontent.com/UniversalDependencies/UD_Romanian-RRT/master/LICENSE.txt read 2026-12-09]; the model-weight licence is assumed to follow the treebank [I]; run server-side only. Fallback: spaCy ro_core_news_sm 3.8.0, CC BY-SA 4.0, trained on UD Romanian RRT v2.8 and RONEC (MIT) [V: spacy-models meta/ro_core_news_sm-3.8.0.json read 2026-12-09]",
   "band_edges": [
     500,

@@ -38,7 +38,7 @@
   "format": "swedish",
   "method": "Source-attested Sparv lexical form/lemma/POS/count rows. Unassigned filtered word tokens remain in the denominator.",
   "status": "ready",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/sv.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/sv.md",
   "planned_mapping": "n/a (the file already carries Sparv lemmas, SALDO lemgrams and compound analysis; Sparv is MIT [V], SALDO is CC-BY-4.0 [V]); the same Sparv pipeline is used for Okiri's own pool counts",
   "band_edges": [
     500,

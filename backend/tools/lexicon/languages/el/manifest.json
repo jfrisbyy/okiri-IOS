@@ -76,7 +76,7 @@
   "version": "FrequencyWords 2018, ranked subset",
   "format": "observed",
   "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/el.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/el.md",
   "planned_mapping": "own lookup table from English-Wiktionary Greek inflection tables via kaikki.org (Wiktionary text CC BY-SA 4.0 [I]); fallback Simplemma (MIT [V, 9 Dec 2026])",
   "band_edges": [
     500,

@@ -83,7 +83,7 @@
   "version": "FrequencyWords 2018, ranked subset",
   "format": "observed",
   "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/fi.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/fi.md",
   "planned_mapping": "Stanza 1.15.1 (code Apache-2.0 [V] PyPI) with its Finnish model trained on UD Finnish-TDT (CC BY-SA 4.0 [V]); model-weights terms [I]; Omorfi (GPL-3.0 [V]) server-side only for compound segmentation; plus Okiri's own colloquial-to-standard normaliser and clitic rules (okiri-own)",
   "band_edges": [
     500,

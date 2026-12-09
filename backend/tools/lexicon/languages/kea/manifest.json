@@ -113,7 +113,7 @@
   "version": "FLEURS 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
   "format": "dictionary",
   "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/kea.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/kea.md",
   "planned_mapping": "Okiri's own spelling-folding and suffix rules (okiri-own; no third-party code or licence), see Build",
   "band_edges": [
     500,

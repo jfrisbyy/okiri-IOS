@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/nb.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/nb.md",
   "planned_mapping": "Norsk ordbank – bokmål 2005, full-form list 20260915_norsk_ordbank_nob.zip (CC-BY-4.0, Språkbanken catalogue entry oai-nb-no-sbr-110, read 2026-12-09 [V]) plus identity lemmas for uninflected words and the hand-pinned lists below; POS disambiguation by the Humit Tagger (MIT per the same catalogue [V]) or Stanza (Apache-2.0 [I])",
   "band_edges": [
     500,

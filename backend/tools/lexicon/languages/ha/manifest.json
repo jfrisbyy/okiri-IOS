@@ -107,7 +107,7 @@
   "format": "fleurs",
   "method": "Count lexical tokens in deduplicated primary FLEURS transcriptions and retain only independently observed surface/lemma readings. Label sparse or incomplete morphology explicitly.",
   "status": "ready",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ha.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ha.md",
   "planned_mapping": "Okiri's own rule-based Hausa lemmatiser (Okiri code, no third-party licence; to be built, readiness brief §2.2); no open commercial Hausa lemmatiser exists (MasakhaPOS data is CC BY-NC 4.0)",
   "band_edges": [
     500,

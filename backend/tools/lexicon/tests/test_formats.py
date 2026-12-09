@@ -114,6 +114,8 @@ class EditionReaders(unittest.TestCase):
         for manifest_path in sorted(b.LANGUAGES.glob("*/manifest.json")):
             m = json.loads(manifest_path.read_text())
             code = m["language"]
+            if code == "ceb":
+                m = json.loads(manifest_path.with_name("companion.json").read_text())
             if code == "fr":
                 continue  # manifest delegates to the existing French tool
             with self.subTest(language=code):
@@ -167,5 +169,11 @@ class EditionReaders(unittest.TestCase):
                 if m["status"]=="ready":b.validate(m,code)
                 else:
                     with self.assertRaises(ValueError):b.validate(m,code)
+                if code=="ceb":
+                    with self.assertRaisesRegex(ValueError,"ODC-By"):
+                        b.build(code, self.root/"forbidden")
+                    m = json.loads((path/"companion.json").read_text())
+                    self.assertEqual(m["edition_role"], "companion")
+                    b.validate(m,code)
                 if code!="fr":
                     self.assertIs(b.read_adapter(path/"adapter.py").parse,getattr(formats,m['format']))

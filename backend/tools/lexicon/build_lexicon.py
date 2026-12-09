@@ -159,10 +159,13 @@ def write_tables(m, inputs, out, adapter):
                 for c in l if c.isalpha()), "NONE") for l in ranked).items())),
             "top20":ranked[:20],"adapter_measurements":stats}
 
-def build(code, out, cache=None, languages=LANGUAGES):
+def build(code, out, cache=None, languages=LANGUAGES, companion=False):
     if not re.fullmatch(r"[a-z]{2,3}(-[A-Z]{2})?", code):
         raise ValueError("invalid target code")
-    m = json.loads((languages / code / "manifest.json").read_text(encoding="utf-8"))
+    path = languages / code / ("companion.json" if companion else "manifest.json")
+    m = json.loads(path.read_text(encoding="utf-8"))
+    if companion != (m.get("edition_role", "primary") == "companion"):
+        raise ValueError("manifest role must agree with requested primary or companion mode")
     validate(m, code)
     out = out.resolve()
     if out.is_relative_to(ROOT) or out.exists():
@@ -195,7 +198,8 @@ def build(code, out, cache=None, languages=LANGUAGES):
                 notices.append(inputs[r["id"]].read_text(encoding="utf-8-sig"))
         (stage / "LICENSE.txt").write_text("\n\n".join(notices) + "\n", encoding="utf-8")
         save_json(stage / "PROVENANCE.json", {**measure, "language":code, "version":m["version"],
-                  "method":m["method"],"resources":m["resources"],"grants":m["grants"]})
+                  "method":m["method"],"resources":m["resources"],"grants":m["grants"],
+                  "edition_role":m.get("edition_role","primary")})
         os.rename(stage, out)
     return measure
 
@@ -204,10 +208,11 @@ def main():
     parser.add_argument("code")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--dry-run", action="store_true", help="build and check all files without a database (also the default)")
+    parser.add_argument("--companion", action="store_true", help="explicitly build a registered internal reference edition")
     parser.add_argument("--source-cache", type=Path, help="optional directory containing previously downloaded inputs named by SHA-256")
     args = parser.parse_args()
     try:
-        result = build(args.code, args.out, args.source_cache)
+        result = build(args.code, args.out, args.source_cache, companion=args.companion)
     except (OSError, ValueError, KeyError) as e:
         parser.exit(1, f"build_lexicon: {e}\n")
     print(json.dumps(result["counts"], sort_keys=True))

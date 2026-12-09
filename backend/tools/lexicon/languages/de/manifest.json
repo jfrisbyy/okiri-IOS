@@ -83,8 +83,8 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/de.md",
-  "planned_mapping": "simplemma (MIT code; lemma data from Měchura's lemmatization-lists ODbL-1.0, Kaikki Wiktionary and others, per its README, read 2026-12-09 [V]) for the context-free form list, plus a hand ambiguity table; spaCy de_core_news_sm 3.7.0 (MIT, [V] model card 2026-12-09) for contextual recounts and separable-verb rejoining",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/de.md",
+  "planned_mapping": "simplemma (MIT code; lemma data from Měchura's lemmatization-lists (\"Open Database License\", version not stated in the README), Kaikki Wiktionary and others, per its README, read 2026-12-09 [V]) for the context-free form list, plus a hand ambiguity table; spaCy de_core_news_sm 3.7.0 (MIT, [V] model card 2026-12-09) for contextual recounts and separable-verb rejoining",
   "band_edges": [
     500,
     1000,

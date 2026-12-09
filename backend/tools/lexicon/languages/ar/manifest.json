@@ -86,7 +86,7 @@
     "test": 18006,
     "train": 875873
   },
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ar.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ar.md",
   "planned_mapping": "CAMeL Tools 1.6.0 (MIT) for clitic segmentation, lemma and dialect ID, with the calima-egy-r13 and calima-msa-r13 morphology databases (GPL-2.0, server-side only)",
   "script": "Arabic",
   "normalization": "Unicode NFC and lowercase with source spellings retained. Do not mix dialects. Only accept a target-track decision bound to the exact transcript digest.",

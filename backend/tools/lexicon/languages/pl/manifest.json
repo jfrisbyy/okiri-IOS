@@ -69,7 +69,7 @@
   "version": "FrequencyWords 2018, ranked subset",
   "format": "observed",
   "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/pl.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/pl.md",
   "planned_mapping": "Morfeusz 2 with the SGJP/Polimorf inflection data (IPI PAN), two-clause BSD for the program and the inflection data [V, http://morfeusz.sgjp.pl/doc/license/ read 2026-12-09]; ambiguous forms split by NKJP 1M proportions (CC BY 4.0 [V])",
   "band_edges": [
     500,

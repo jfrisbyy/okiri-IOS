@@ -83,7 +83,7 @@
   "version": "FrequencyWords 2018, ranked subset",
   "format": "observed",
   "method": "Rank source-attested form/lemma observations against the pinned FrequencyWords counts. Report unmatched weight and unimplemented full morphology separately.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/it.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/it.md",
   "planned_mapping": "Morph-it! 0.4.8 (Baroni and Zanchetta, SSLMIT Bologna), a form-lemma-feature lexicon, dual-licensed CC BY-SA 2.0 and LGPL [V: https://docs.sslmit.unibo.it/doku.php?id=resources:morph-it and the README in the archive, read 2026-12-09], used as a server-side lookup with Okiri's clitic and accent rules (§Build); no NC-trained tagger model in the shipped path",
   "band_edges": [
     500,

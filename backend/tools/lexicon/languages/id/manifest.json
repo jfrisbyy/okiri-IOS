@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/id.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/id.md",
   "planned_mapping": "nlp-id 0.1.24.0 (MIT, PyPI licence field read 2026-12-09 [V]) as lemmatiser of record, plus Okiri's own clitic splitter and pair-merge table; Stanza (Apache-2.0 code, models trained on CC BY-SA treebanks) only if the model-licence question is settled",
   "script": "Latin",
   "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",

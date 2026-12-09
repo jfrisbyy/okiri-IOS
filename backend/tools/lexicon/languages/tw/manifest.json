@@ -105,7 +105,7 @@
   "status": "ready",
   "format": "dictionary",
   "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/tw.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/tw.md",
   "planned_mapping": "Okiri's own rule-based Twi prefix analyser (docs/languages/tw.md §2.2; not written yet; Okiri-owned code, no third-party licence)",
   "script": "Latin",
   "normalization": "Unicode NFC and lowercase with source spellings retained. Preserve distinct ɛ and ɔ. The text projection is exactly 100 approved-format utterance rows per split.",

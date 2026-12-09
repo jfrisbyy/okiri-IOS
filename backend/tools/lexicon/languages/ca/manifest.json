@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/ca.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/ca.md",
   "planned_mapping": "spaCy ca_core_news_md (BSC-trained), GPL-3.0 [V: Hugging Face model tag license:gpl-3.0, read 2026-12-09], run server-side only; fallback simplemma 2.0.0, MIT code [V: PyPI metadata and LICENSE read 2026-12-09], Catalan data from mixed sources (Měchura lemmatization lists, ODbL [V]; others [I])",
   "band_edges": [
     500,

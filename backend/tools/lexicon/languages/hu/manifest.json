@@ -75,7 +75,7 @@
   "version": "FrequencyWords 2018",
   "format": "dictionary",
   "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/hu.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/hu.md",
   "planned_mapping": "Hunspell hu_HU 1.9 (Magyar Ispell, \"szótárállományok morfológiai adatokkal\", by Németh László and Godó Ferenc), MPL-2.0 or LGPL-3.0+ [V: https://raw.githubusercontent.com/LibreOffice/dictionaries/master/hu_HU/README_hu_HU.txt read 2026-12-09], run server-side through the Hunspell morphological analysis and stemming calls [I]; hunmorph-foma (BSD-style [V-doc docs/languages/hu.md S18]) for prefix, stem and ending segmentation",
   "band_edges": [
     500,

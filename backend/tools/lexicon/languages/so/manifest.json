@@ -113,7 +113,7 @@
   "version": "FLEURS 70bb2e84b976b7e960aa89f1c648e09c59f894dd",
   "format": "dictionary",
   "method": "Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/so.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/so.md",
   "planned_mapping": "Okiri's own rule-based Somali analyser (suffix stripping and clitic splitting against a closed lemma list, Okiri code, okiri-own; lexicon seeded from FineWeb-2 som_Latn counts, ODC-By 1.0); no open Somali lemmatiser or treebank exists [V, UD search 9 Dec 2026]",
   "script": "Latin",
   "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",

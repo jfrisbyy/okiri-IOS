@@ -1,6 +1,6 @@
 # P24 frequency lexicons
 
-[V] Local, digest-verified builds produced the four loader artifacts for 43 of the 44 language codes. Arabic admission is blocked. The measurements describe the pinned source and morphological coverage of each build. A language can have a working builder and still lack sufficient coverage for learner-facing use.
+[V] By the current curriculum, 42 primary baselines built. One additional real-source build is an internal Cebuano FLEURS companion. The current Cebuano primary and Egyptian Arabic remain blocked. The measurements describe the pinned source and morphological coverage of each build. A language can have a working builder and still lack sufficient coverage for learner-facing use.
 
 [V] The package used no database, paid API, production credentials, deployments or curriculum changes. The edition evidence was checked on 2026-12-09. The per-language reports identify every source digest, licence quotation, measurement and limitation. The coverage denominator includes primary tokens with no eligible mapping where the source supplies that mass. Different registers, tokenizers and denominators limit direct comparisons between targets.
 
@@ -37,7 +37,7 @@
 | [ms](../../backend/tools/lexicon/languages/ms/BUILD-REPORT.md) | FrequencyWords + Wiktionary | CC-BY-SA-4.0 | BUILT | 5,407 | 63.53% | Coverage is limited to unambiguous dictionary headwords or explicitly attested inflections. |
 | [vi](../../backend/tools/lexicon/languages/vi/BUILD-REPORT.md) | FrequencyWords 2018 + Vietnamese-VTB | CC-BY-SA-4.0 | BUILT | 2,082 | 85.47% | Only exact lexical keys join. Whitespace-separated source forms cannot represent the full Vietnamese multisyllabic lexicon in this edition. |
 | [tl](../../backend/tools/lexicon/languages/tl/BUILD-REPORT.md) | FLEURS + Tagalog-TRG | CC-BY-4.0, CC-BY-SA-4.0 | BUILT | 112 | 39.83% | Tagalog-TRG has limited surface observations. Voice and focus paradigms need wider admitted readings. |
-| [ceb](../../backend/tools/lexicon/languages/ceb/BUILD-REPORT.md) | FLEURS + Cebuano-GJA | CC-BY-4.0, CC-BY-SA-4.0 | BUILT | 229 | 50.75% | Cebuano-GJA provides few compatible observed forms. The grammar sample and the read-speech source have different vocabulary. |
+| [ceb](../../backend/tools/lexicon/languages/ceb/BUILD-REPORT.md) | FLEURS + Cebuano-GJA (companion) | CC-BY-4.0, CC-BY-SA-4.0 | PRIMARY BLOCKED / COMPANION BUILT | 229 | 50.75% | Cebuano-GJA provides few compatible observed forms. The grammar sample and the read-speech source have different vocabulary. |
 | [sw](../../backend/tools/lexicon/languages/sw/BUILD-REPORT.md) | Wikimedia + Wiktionary | CC-BY-SA-4.0 | BUILT | 8,182 | 36.08% | Article namespace from Swahili Wikipedia. Written topics and names bias the sample. Only unambiguous dictionary mappings enter. |
 | [ln](../../backend/tools/lexicon/languages/ln/BUILD-REPORT.md) | WAXAL + Wiktionary | CC-BY-SA-4.0 | BUILT | 208 | 50.18% | 300 WAXAL transcription rows, the first 100 of each split. Repeated image-description vocabulary can dominate the results. Full projection hit HTTP 429. |
 | [ht](../../backend/tools/lexicon/languages/ht/BUILD-REPORT.md) | VOA Kreyòl + Wiktionary | public-domain, CC-BY-SA-4.0 | BUILT | 73 | 51.53% | Two original credited newsroom editions and nine accepted narrative paragraphs. Tiny register-specific sample. |
@@ -88,7 +88,6 @@ bash backend/tools/lexicon/load_lexicon.sh hi "${APPROVED_VERSION:?set the autho
 bash backend/tools/lexicon/load_lexicon.sh ms "${APPROVED_VERSION:?set the authorized version for ms}" /tmp/lex-ms
 bash backend/tools/lexicon/load_lexicon.sh vi "${APPROVED_VERSION:?set the authorized version for vi}" /tmp/lex-vi
 bash backend/tools/lexicon/load_lexicon.sh tl "${APPROVED_VERSION:?set the authorized version for tl}" /tmp/lex-tl
-bash backend/tools/lexicon/load_lexicon.sh ceb "${APPROVED_VERSION:?set the authorized version for ceb}" /tmp/lex-ceb
 bash backend/tools/lexicon/load_lexicon.sh sw "${APPROVED_VERSION:?set the authorized version for sw}" /tmp/lex-sw
 bash backend/tools/lexicon/load_lexicon.sh ln "${APPROVED_VERSION:?set the authorized version for ln}" /tmp/lex-ln
 bash backend/tools/lexicon/load_lexicon.sh ht "${APPROVED_VERSION:?set the authorized version for ht}" /tmp/lex-ht
@@ -103,10 +102,13 @@ bash backend/tools/lexicon/load_lexicon.sh zu "${APPROVED_VERSION:?set the autho
 bash backend/tools/lexicon/load_lexicon.sh fr "${APPROVED_VERSION:?set the authorized version for fr}" /tmp/lex-fr
 ```
 
-[V-doc] The loader currently accepts only `^[a-z]{2,3}$` and verifies that the requested target matches provenance. There is no accepted command for `pt-BR` at this revision. Proposed owner change: admit a registered regional target consistently across the registry, staging and application. Once admitted, use `bash backend/tools/lexicon/load_lexicon.sh pt-BR "$APPROVED_VERSION" /tmp/lex-pt-BR`. Arabic has no artifact or load command.
+[V-doc] The loader currently accepts only `^[a-z]{2,3}$` and verifies that the requested target matches provenance. There is no accepted command for `pt-BR` at this revision. Proposed owner change: admit a registered regional target consistently across the registry, staging and application. Once admitted, use `bash backend/tools/lexicon/load_lexicon.sh pt-BR "$APPROVED_VERSION" /tmp/lex-pt-BR`. Egyptian Arabic and the current Cebuano primary have no load commands. The 229-lemma Cebuano FLEURS companion is restricted to internal cross-checks and can be built explicitly with --companion.
+
+[V-doc] Curriculum alignment was rechecked against langs-a e88933bdc7e328dbf73e7a464f3a3d930e5593fa and langs-b cd099a1da3b7ae549aa89448cc62e19ea8acbbcd. The Cebuano primary moved from FLEURS to FineWeb-2. The project-wide standard admits ODC-By-1.0, while the narrower uploaded C1 grant list omits it. The primary manifest records the publisher's SHA-256 for both Parquet editions, the source declaration and the actual licence.
 
 ## Rights questions for distribution
 
+- [I] For FineWeb-2, confirm ODC-By-1.0 admission for this package and evaluate Common Crawl’s terms and rights in the underlying web pages. The FLEURS results do not measure FineWeb-2.
 - [I] Verify upstream rights for the precise register and delivery channel. FrequencyWords grants CC BY-SA on its content; the underlying subtitles derive from heterogeneous titles and contributors. Confirm permitted redistribution of derived tables and the publication/attribution method for iOS and hosted use.
 - [I] Confirm which layers of FLEURS, upstream FLORES translations, WAXAL text projections, and linguistic treebank annotations carry separate attribution, adaptation or database obligations. Only textual inputs selected in the manifests enter these builds.
 - [I] Confirm the distribution arrangement for wordfreq, including bundled corpus-specific notices and any source-database conditions. Preserve notice files. Review compatibility with Wiktionary and Wikimedia share-alike obligations and DB/DRM terms before packaging derived tables.

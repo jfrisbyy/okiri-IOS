@@ -11,3 +11,5 @@ For an observed-morphology build, the primary word-form frequency comes from the
 The shared writer sorts lemma and form keys deterministically, writes files into a temporary directory and publishes the result when all four files succeed. Existing outputs are preserved. No database loader, permissions, registry flags, paid API or external model installation is part of the build. Source text, databases, corpora and generated TSV files stay outside Git. `PROVENANCE.json` includes a local-only sample of the top 20 for review.
 
 Tests: `python3 -m unittest discover backend/tools/lexicon/tests`.
+
+For a registered internal reference edition, add `--companion`. This mode checks companion.json and stamps its role in provenance. Cebuano currently has a speech companion and a separate blocked primary. Use the companion only for the measured internal comparison.

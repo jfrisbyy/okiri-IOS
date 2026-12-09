@@ -1,10 +1,12 @@
 # ceb lexicon build
 
-[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ceb.md)
+[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ceb.md)
 
 [V] Reviewed source declarations and digest pins on 2026-12-09. Edition **70bb2e84b976b7e960aa89f1c648e09c59f894dd**.
 
-**BUILT**. [V] `229` lemmas and `263` form–lemma rows from FLEURS + Cebuano-GJA.
+**PRIMARY BLOCKED. COMPANION BUILT.** [V-doc] The revised plan chooses filtered FineWeb-2. Its Hugging Face edition declares “license: odc-by” and links to Common Crawl terms. ODC-By-1.0 §3.1 includes commercial use. The package lists CC0, CC BY, CC BY-SA, ODbL and public domain as allowed sources. Its list omits ODC-By. [Current dataset declaration](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/raw/af9c13333eb981300149d5ca60a8e9d659b276b9/README.md) · [ODC-By licence](https://opendatacommons.org/licenses/by/1-0/)
+
+[V] FLEURS is a measured internal speech companion. Its corpus and the displayed scores below are separate from the current primary. [V] `229` lemmas and `263` form–lemma rows from FLEURS + Cebuano-GJA.
 
 [V] Count lexical tokens in deduplicated primary FLEURS transcriptions and retain only independently observed surface/lemma readings. Label sparse or incomplete morphology explicitly.
 
@@ -33,7 +35,7 @@
 Replay from a full checkout with Python 3.11 or later:
 
 ```sh
-python3 -I backend/tools/lexicon/build_lexicon.py ceb --out /tmp/lex-ceb --dry-run
+python3 -I backend/tools/lexicon/build_lexicon.py ceb --out /tmp/lex-ceb-companion --companion --dry-run
 ```
 
 
@@ -58,4 +60,4 @@ python3 -I backend/tools/lexicon/build_lexicon.py ceb --out /tmp/lex-ceb --dry-r
 
 [V] **CC-BY-SA-4.0** — Universal Dependencies Cebuano-GJA r2.17; treebank authors and contributors named in the source README. “License: CC BY-SA 4.0” Attribute the authors and identify changes. Retain the same licence on adaptations when share-alike applies. [Declaration](https://raw.githubusercontent.com/UniversalDependencies/UD_Cebuano-GJA/r2.17/README.md)
 
-The manifest maps each grant to its individual data inputs and the terms included in the local output.
+The companion manifest maps each grant to its individual data inputs and the terms included in the local output.

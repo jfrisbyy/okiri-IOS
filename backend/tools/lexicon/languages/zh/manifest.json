@@ -44,7 +44,7 @@
   "format": "wordfreq",
   "method": "Binned wordfreq primary lexical frequencies, including total mass; Chinese primary segmented citation entries are identity keys with POS X. Other targets use observed CoNLL-U morphology and retain unmatched mass. Companion corpus reordering remains separate.",
   "status": "ready",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/zh.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/zh.md",
   "planned_mapping": "n/a for lemmas (Chinese has no inflection; the unit is the segmented word); segmenters jieba 0.42.1 (MIT) for counting and spacy-pkuseg (MIT) for display [V, licences read 9 Dec 2026]",
   "band_edges": [
     300,

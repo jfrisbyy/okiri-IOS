@@ -1,6 +1,6 @@
 # tw lexicon build
 
-[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/tw.md)
+[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/tw.md)
 
 [V] Reviewed source declarations and digest pins on 2026-12-09. Edition **WAXAL v2.0.0 5f4d8ca24f2b9d168b2ee545f1febaaff4b40580**.
 

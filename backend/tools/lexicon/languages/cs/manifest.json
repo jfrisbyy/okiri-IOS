@@ -38,7 +38,7 @@
   "format": "czech",
   "method": "CNC lemma frequency from the full ranked file. Citation-form mappings only.",
   "status": "ready",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/cs.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/cs.md",
   "planned_mapping": "n/a for the primary (lemmatised by the CNC); the subtitle companion and Okiri's captions are lemmatised server-side by Okiri's Common Czech normaliser, then a UD Czech-CAC model (data CC BY-SA 4.0 [V, 9 Dec 2026]) in Stanza or UDPipe, with Simplemma (MIT [V, 9 Dec 2026]) for unknown forms",
   "band_edges": [
     500,

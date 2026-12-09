@@ -107,7 +107,7 @@
   "format": "fleurs",
   "method": "Count lexical tokens in deduplicated primary FLEURS transcriptions and retain only independently observed surface/lemma readings. Label sparse or incomplete morphology explicitly.",
   "status": "ready",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/am.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/am.md",
   "planned_mapping": "HornMorpho (hltdi/HornMorpho v5.3.6; GPL-3.0 per docs/languages/am.md S17 [V-doc], licence file not opened; server-side only in lang-nlp, never on device), with Okiri's own clitic splitter as fallback (Okiri code, no third-party licence)",
   "band_edges": [
     500,

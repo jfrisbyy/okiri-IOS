@@ -92,7 +92,7 @@
   ],
   "status": "ready",
   "method": "Two exclusively VOA-credited Haitian newsroom editions with on-page reporting credit; textual staff narration only. Reject wire credits, images, direct-quote paragraphs and mixed provenance. Only unambiguous source-observed dictionary mappings are ranked. Tiny first-party slice, not representative of general Kreyòl.",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ht.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ht.md",
   "planned_mapping": "Okiri's own spelling and short-form folding code (no third-party licence; Build below); no released Kreyòl lemmatiser fits [I]; the UD Haitian Creole treebanks (CC BY-SA 4.0) are used only as a hand-check test set",
   "band_edges": [
     500,

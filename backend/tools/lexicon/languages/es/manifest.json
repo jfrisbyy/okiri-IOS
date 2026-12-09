@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/es.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/es.md",
   "planned_mapping": "Lemmatization lists, Spanish (Michal Měchura, lemmatization-es.txt, ODbL-1.0, licence file read 2026-12-09 [V]) plus Okiri's hand-pinned rules (§Build); simplemma (MIT code [V]; mixed-licence data) as a build-time fallback only",
   "band_edges": [
     500,

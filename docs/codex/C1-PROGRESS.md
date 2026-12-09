@@ -35,7 +35,7 @@
 - [x] ms — measured 5,407 lemmas and 6,024 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ms/BUILD-REPORT.md)
 - [x] vi — measured 2,082 lemmas and 2,083 form–lemma rows. [Report](../../backend/tools/lexicon/languages/vi/BUILD-REPORT.md)
 - [x] tl — measured 112 lemmas and 134 form–lemma rows. [Report](../../backend/tools/lexicon/languages/tl/BUILD-REPORT.md)
-- [x] ceb — measured 229 lemmas and 263 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ceb/BUILD-REPORT.md)
+- [BLOCKED] ceb current primary — FineWeb-2 requires ODC-By-1.0, outside this package's grant list. FLEURS companion independently measured 229 lemmas and 263 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ceb/BUILD-REPORT.md)
 - [x] sw — measured 8,182 lemmas and 15,355 form–lemma rows. [Report](../../backend/tools/lexicon/languages/sw/BUILD-REPORT.md)
 - [x] ln — measured 208 lemmas and 229 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ln/BUILD-REPORT.md)
 - [x] ht — measured 73 lemmas and 73 form–lemma rows. [Report](../../backend/tools/lexicon/languages/ht/BUILD-REPORT.md)
@@ -58,7 +58,7 @@ Use verified local builds to establish source coverage. Preserve unmatched frequ
 
 ## Next step
 
-Release owners may inspect the per-target measurements and approve inputs for continuation. Arabic needs a reviewed Egyptian segment and morphology resource tied to the pinned transcript digests.
+Release owners may inspect the per-target measurements and approve inputs for continuation. Arabic needs a reviewed Egyptian segment and morphology resource tied to the pinned transcript digests. Cebuano primary needs resolution of the C1 licence scope for FineWeb-2.
 
 ## Commits
 

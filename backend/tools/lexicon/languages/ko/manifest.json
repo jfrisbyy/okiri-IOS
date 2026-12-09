@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ko.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ko.md",
   "planned_mapping": "Kiwi via kiwipiepy 0.25.1 (Apache-2.0) with kiwipiepy_model 0.25.0 (Apache-2.0) [V, PyPI dist-info metadata read 2026-12-09]",
   "script": "Hangul and Han",
   "normalization": "Unicode NFC and lowercase with source spellings retained. Subtitle whitespace forms are joined only against attested single-word treebank readings. Multi-morpheme eojeol without a compatible lexical key remain unassigned.",

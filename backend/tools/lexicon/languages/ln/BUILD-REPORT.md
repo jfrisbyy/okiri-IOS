@@ -1,6 +1,6 @@
 # ln lexicon build
 
-[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ln.md)
+[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ln.md)
 
 [V] Reviewed source declarations and digest pins on 2026-12-09. Edition **WAXAL v2.0.0 5f4d8ca24f2b9d168b2ee545f1febaaff4b40580**.
 
@@ -8,7 +8,7 @@
 
 [V] Primary token counts joined to Wiktionary headwords and explicit inflection readings. Ambiguous or unattested forms remain in the coverage denominator. This is a bounded observed-mapping baseline; planned full morphology and register reweighting are separate.
 
-[V-doc] Preferred mapping in the curriculum: Okiri's own conservative stemmer in ios/tools/frequency/ln/build_ln_frequency.py and segmenter ios/tools/frequency/ln/lntext.py (okiri-own code, no third-party licence); no public Lingala lemmatiser or UD treebank is known [I].
+[V-doc] Preferred mapping in the curriculum: Okiri's own conservative stemmer in ios/tools/frequency/ln/build_ln_frequency.py and segmenter ios/tools/frequency/ln/lntext.py (okiri-own code, no third-party licence); no public Lingala lemmatiser is known [I]; no Universal Dependencies treebank: [V Universal Dependencies treebank list, universaldependencies.org, read 2026-12-09: no Lingala entry on the front-page language list].
 
 [I] Interpretation and release limit: This build falls below 5,000 lemmas. 300 WAXAL transcription rows, the first 100 of each split. Repeated image-description vocabulary can dominate the results. Full projection hit HTTP 429.
 

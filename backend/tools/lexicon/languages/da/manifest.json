@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/da.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/da.md",
   "planned_mapping": "COR1 1.5.1.0 full-form lexicon (Dansk Sprognævn; CC0 [I, inferred from the old-versions page, where \"Licens: CC0\" stands under the historical downloads [V] https://ordregister.dk/doc/Gamle-udgaver.html; the main page states no licence for COR1 1.5.1.0 [V] https://ordregister.dk, read 2026-12-09; to confirm with Dansk Sprognævn]) for lookup, with Stanza 1.15.1 (code Apache-2.0 [V] https://pypi.org/pypi/stanza/json) and its Danish model, trained on UD Danish-DDT [I] (treebank \"License: CC BY-SA 4.0\" [V] https://universaldependencies.org/treebanks/da_ddt/index.html; model-weights terms [I]) for unknown forms and homographs in running text; plus Okiri's own rules for spoken forms, ASCII spellings and compounds (okiri-own)",
   "band_edges": [
     500,

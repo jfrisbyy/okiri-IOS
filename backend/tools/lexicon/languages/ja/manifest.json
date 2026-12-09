@@ -88,7 +88,7 @@
   "format": "wordfreq",
   "method": "Binned wordfreq primary lexical frequencies, including total mass; Chinese primary segmented citation entries are identity keys with POS X. Other targets use observed CoNLL-U morphology and retain unmatched mass. Companion corpus reordering remains separate.",
   "status": "ready",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ja.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ja.md",
   "planned_mapping": "SudachiPy + SudachiDict (Apache-2.0, mode B normalised dictionary form) [V, licences read 9 Dec 2026]; fugashi + UniDic (modified BSD option of the GPL/LGPL/BSD triple licence) for readings [V]",
   "script": "Han, Hiragana and Katakana",
   "normalization": "Unicode NFC and lowercase with source spellings retained. Frequency edition supplies segmented tokens. UD supplies only independently observed lemma readings.",

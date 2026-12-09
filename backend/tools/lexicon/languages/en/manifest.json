@@ -83,7 +83,7 @@
   "version": "2018 / UD r2.15",
   "method": "Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.",
   "format": "observed",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/a944b49147553693990e89ca92b7fe14ae762da1/docs/curriculum/frequency/en.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/e88933bdc7e328dbf73e7a464f3a3d930e5593fa/docs/curriculum/frequency/en.md",
   "planned_mapping": "spaCy en_core_web_sm 3.7.1 (MIT, [V] model card 2026-12-09) for contextual recounts; LemmInflect (MIT, [V] LICENSE 2026-12-09) for the context-free form list; NGSL 1.2 \"lemmatized for research\" form table (CC BY-SA 4.0, [V] 2026-12-09) as the checked map for its 2,809 headwords",
   "band_edges": [
     500,

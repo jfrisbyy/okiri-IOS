@@ -1,6 +1,6 @@
 # ru lexicon build
 
-[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/ru.md)
+[V-doc] Curriculum source and requested morphology at the pinned revision. [Frequency plan](https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/ru.md)
 
 [V] Reviewed source declarations and digest pins on 2026-12-09. Edition **2018 / UD r2.15**.
 
@@ -8,7 +8,7 @@
 
 [V] Observed CoNLL-U lemma readings joined to the stated FrequencyWords counts. Unknown surfaces stay in the coverage denominator. This bootstrap measures only source-attested mappings; full planned morphological analysis remains open.
 
-[V-doc] Preferred mapping in the curriculum: pymorphy3 2.0.6 (MIT) with pymorphy3-dicts-ru 2.4.417150.4580142 (MIT; dictionary compiled from OpenCorpora data, whose own licence could not be read at source) [V, PyPI metadata read 2026-12-09].
+[V-doc] Preferred mapping in the curriculum: pymorphy3 2.0.6 (MIT) with pymorphy3-dicts-ru 2.4.417150.4580142 (package code MIT; dictionary data CC BY-SA 3.0 per its PyPI description; compiled from OpenCorpora data, whose own licence could not be read at source) [V PyPI metadata, pypi.org/pypi/pymorphy3-dicts-ru/json, read 2026-12-09].
 
 [I] Interpretation and release limit: Unmatched subtitle surfaces have no attested reading in this treebank. The source register remains subtitle dialogue.
 

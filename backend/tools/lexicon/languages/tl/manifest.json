@@ -107,7 +107,7 @@
   "format": "fleurs",
   "method": "Count lexical tokens in deduplicated primary FLEURS transcriptions and retain only independently observed surface/lemma readings. Label sparse or incomplete morphology explicitly.",
   "status": "ready",
-  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/d0240afd72cb5392cc55feb919c849fd847f1315/docs/curriculum/frequency/tl.md",
+  "curriculum": "https://github.com/jfrisbyy/okiri-IOS/blob/cd099a1da3b7ae549aa89448cc62e19ea8acbbcd/docs/curriculum/frequency/tl.md",
   "planned_mapping": "Okiri's own Tagalog affix analyser (Okiri code, okiri-own; rules not derived from a licensed database), arbitrating calamanCy tl_calamancy_md 0.2.0 lemma proposals (MIT [V, read 9 Dec 2026 by the author]) server-side only",
   "script": "Latin",
   "normalization": "Unicode NFC and lowercase with source spellings retained. Unassigned and ambiguous readings follow the documented source-specific adapter policy.",

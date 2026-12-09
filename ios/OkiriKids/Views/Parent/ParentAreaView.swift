@@ -25,6 +25,7 @@ struct ParentAreaView: View {
     var body: some View {
         NavigationStack {
             List {
+                LearnTogetherNowSection(model: model, onClose: onClose)
                 childrenSection
                 pinSection
                 Section("Subscription") {
@@ -48,7 +49,7 @@ struct ParentAreaView: View {
             }
             .navigationTitle("Grown-ups")
             .navigationDestination(for: UUID.self) { id in
-                ChildDetailView(model: model, childId: id)
+                ChildDetailView(model: model, childId: id, closeArea: onClose)
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -168,6 +169,7 @@ struct ParentAreaView: View {
 struct ChildDetailView: View {
     let model: KidsAppModel
     let childId: UUID
+    var closeArea: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
     @State private var editing = false
@@ -191,6 +193,7 @@ struct ChildDetailView: View {
                         ParentSummarySections(summary: summary, dailyMinutes: controls.dailyMinutes,
                                               calendar: model.calendar)
                     }
+                    LearnTogetherSection(model: model, childId: childId, closeArea: closeArea)
                     timeSection
                     speakingSection(language: record.profile.language)
                     bedtimeSection

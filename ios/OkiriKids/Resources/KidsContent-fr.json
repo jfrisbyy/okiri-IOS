@@ -99,6 +99,16 @@
       "audio": null,
       "id": "stretch.2",
       "text": "Let's wiggle and take a big, slow breath."
+    },
+    {
+      "audio": null,
+      "id": "turn.child",
+      "text": "Your turn!"
+    },
+    {
+      "audio": null,
+      "id": "turn.grownUp",
+      "text": "Grown-up's turn!"
     }
   ],
   "language": "fr",

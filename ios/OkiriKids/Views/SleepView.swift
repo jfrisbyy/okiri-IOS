@@ -46,6 +46,7 @@ struct SleepView: View {
                     .padding(.horizontal, 24)
                 WeekLeaves(filled: weekRow)
                     .padding(.top, 8)
+                LearnTogetherHomeWords(model: model)
                 Spacer()
                 Button {
                     showBook = true

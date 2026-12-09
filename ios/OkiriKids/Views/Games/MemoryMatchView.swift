@@ -16,6 +16,7 @@ struct MemoryMatchView: View {
     @State private var game: MemoryMatchGame
     @State private var busy = false
     @State private var finished = false
+    @State private var turns: KidsTurns
     private let wordsById: [String: KidsWord]
 
     init(model: KidsAppModel, step: AdventureStep) {
@@ -25,6 +26,7 @@ struct MemoryMatchView: View {
         wordsById = Dictionary(words.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         _game = State(initialValue: KidsGames.memoryMatchDeck(words: words, band: model.playBand,
                                                              seed: model.seed(for: step)))
+        _turns = State(initialValue: KidsTurns.forStep(step.kind, together: model.isLearningTogether))
     }
 
     private var columns: [GridItem] {
@@ -40,12 +42,19 @@ struct MemoryMatchView: View {
             }
             .padding(20)
         }
+        .safeAreaInset(edge: .top) {
+            TurnBanner(model: model, turns: turns)
+        }
         .overlay {
             if finished { CheerOverlay() }
         }
         .animation(.easeInOut(duration: 0.3), value: finished)
         .task {
-            if game.cards.isEmpty { await end() }
+            if game.cards.isEmpty {
+                await end()
+            } else if turns.isTwoPlayer {
+                await model.sayFox(turns.lineId)
+            }
         }
     }
 
@@ -104,6 +113,7 @@ struct MemoryMatchView: View {
         guard !finished, !busy else { return }
         let word = wordsById[card.wordId]
         let result = game.flip(cardId: card.id)
+        turns.memoryAttempt(result, game: game)
         switch result {
         case .ignored:
             if card.face == .sound, let word { model.sayWordNow(word) }
@@ -113,7 +123,11 @@ struct MemoryMatchView: View {
             let complete = game.isComplete
             Task {
                 if let word { await model.sayWord(word) }
-                if complete { await end() }
+                if complete {
+                    await end()
+                } else if turns.isTwoPlayer {
+                    await model.sayFox(turns.lineId)
+                }
             }
         case .mismatch:
             if card.face != .picture, let word { model.sayWordNow(word) }
@@ -122,6 +136,7 @@ struct MemoryMatchView: View {
                 await model.pause(1.2)
                 withAnimation { game.turnBackMismatched() }
                 busy = false
+                if turns.isTwoPlayer { model.sayFoxNow(turns.lineId) }
             }
         }
     }
@@ -129,6 +144,6 @@ struct MemoryMatchView: View {
     private func end() async {
         guard !finished else { return }
         finished = true
-        await model.finishGame(step, evidence: game.evidence(day: model.today))
+        await model.finishGame(step, evidence: turns.memoryEvidence(game: game, day: model.today))
     }
 }

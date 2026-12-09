@@ -24,6 +24,8 @@ nonisolated struct KidsProfileRecord: Codable, Hashable, Identifiable, Sendable 
     var secondsByDay: [String: Int] = [:]
     var todayAdventure: Adventure?
     var completedStepIds: [String] = []     // of `todayAdventure`
+    /// Days learn-together was started (a count for the parent only; optional so older saves decode).
+    var togetherStarts: [String]? = nil
 
     var id: UUID { profile.id }
 

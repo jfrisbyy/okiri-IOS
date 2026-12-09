@@ -15,11 +15,11 @@ struct ListenAndTapView: View {
 
     @State private var rounds: [ListenAndTapRound]
     @State private var index = 0
-    @State private var evidence: [KidsEvidence] = []
     @State private var answered = false
     @State private var solvedId: String?
     @State private var wiggles: [String: Int] = [:]
     @State private var finished = false
+    @State private var turns: KidsTurns
 
     init(model: KidsAppModel, step: AdventureStep) {
         self.model = model
@@ -29,12 +29,14 @@ struct ListenAndTapView: View {
             built = KidsGames.listenAndTapRounds(step: step, pack: pack, band: model.playBand, seed: model.seed(for: step))
         }
         _rounds = State(initialValue: built)
+        _turns = State(initialValue: KidsTurns.forStep(step.kind, together: model.isLearningTogether))
     }
 
     private var round: ListenAndTapRound? { rounds.indices.contains(index) ? rounds[index] : nil }
 
     var body: some View {
         VStack(spacing: 28) {
+            TurnBanner(model: model, turns: turns)
             Spacer(minLength: 8)
             if let round {
                 HearAgainButton { model.sayWordNow(round.target) }
@@ -58,6 +60,7 @@ struct ListenAndTapView: View {
                 return
             }
             await model.pause(0.2)
+            if turns.isTwoPlayer { await model.sayFox(turns.lineId) }
             await model.sayWord(round.target)
         }
     }
@@ -92,7 +95,7 @@ struct ListenAndTapView: View {
         guard solvedId == nil, !finished else { return }
         if !answered {
             answered = true
-            evidence.append(round.evidence(tapped: word.id, day: model.today))
+            turns.record(round.evidence(tapped: word.id, day: model.today))
         }
         if round.isCorrect(word.id) {
             solvedId = word.id
@@ -111,6 +114,7 @@ struct ListenAndTapView: View {
         if index + 1 < rounds.count {
             solvedId = nil
             answered = false
+            turns.passTurn()
             index += 1
         } else {
             await end()
@@ -120,6 +124,6 @@ struct ListenAndTapView: View {
     private func end() async {
         guard !finished else { return }
         finished = true
-        await model.finishGame(step, evidence: evidence)
+        await model.finishGame(step, evidence: turns.childEvidence)
     }
 }

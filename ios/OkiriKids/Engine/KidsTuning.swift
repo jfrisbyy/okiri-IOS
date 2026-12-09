@@ -204,6 +204,15 @@ nonisolated enum KidsTuning {
     static let playedDaysKept = 14
     static let stickerArt = ["⭐️", "🌈", "🎈", "🌻", "🐞", "🍓", "🚂", "🪁", "🌙", "🐳", "🍀", "🎵"]
 
+    // MARK: - Learn together (spec §5.7) — nothing is ever recorded about the grown-up
+
+    /// Games that turn into two-player turns ("Your turn!" / "Grown-up's turn!") in learn-together.
+    static let twoPlayerActivities: Set<KidsActivityKind> = [.listenAndTap, .memoryMatch, .teachTheFox]
+    /// "Use these at home today" words shown to heritage families at the end of the adventure.
+    static let homeWordsCount = 3
+    /// Learn-together starts remembered per child, for "played together N times this week" (counts only).
+    static let togetherStartsKept = 30
+
     // MARK: - Family, retention and the parent summary
 
     static let maxProfiles = 5

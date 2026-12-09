@@ -249,12 +249,25 @@ struct FeedTalkCallView: View {
                                                 readiness: store.readiness(for: .speaking))?.message
     }
 
+    /// The feed call's colours (the full-screen cover and the inline post share them).
+    static let gradient = LinearGradient(colors: [Theme.feedForest, Theme.feedInk], startPoint: .top, endPoint: .bottom)
+
+    /// The scoped call a feed Talk post opens, or nil when it cannot open (`unavailability`).
+    fileprivate static func makeOpening(for item: FeedItem, store: AppStore,
+                                        audio: TalkCallAudio?) -> ConverseCallOpening? {
+        guard unavailability(for: item, store: store, audio: audio) == nil,
+              let scenario = scenario(for: item) else { return nil }
+        let id = UUID()
+        let scope = store.speechCaptureScope(origin: .conversation(scenario.id), sessionID: id.uuidString)
+        return ConverseCallOpening(id: id, scenario: scenario, scope: scope, level: store.learnerLevel,
+                                   liveConsent: PrivacyStore.shared.consents.aiConsent, audio: audio,
+                                   feedConceptID: item.scene?.conceptId)
+    }
+
     var body: some View {
         Group {
             if let opening {
-                ConverseCallView(opening: opening, accent: Theme.feedForest,
-                                 gradient: LinearGradient(colors: [Theme.feedForest, Theme.feedInk],
-                                                          startPoint: .top, endPoint: .bottom))
+                ConverseCallView(opening: opening, accent: Theme.feedForest, gradient: Self.gradient)
             } else if let notice = Self.unavailability(for: item, store: store, audio: audio) {
                 ContentUnavailableView {
                     Label("Call unavailable", systemImage: "phone.down")

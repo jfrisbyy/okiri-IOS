@@ -21,6 +21,10 @@
 //
 //  `SmartSearchModel` decides everything; this file draws and reports taps.
 //
+//  Native kit look (design mockups SearchStart / SearchResults): warm paper, ink text,
+//  hairline rules between plain rows, a cream field with a hairline border, the result
+//  filter as a row of tabs under the field, and the editorial serif for headwords.
+//
 
 import Foundation
 import Observation
@@ -29,33 +33,40 @@ import UIKit
 
 /// Drawing values for the screen (design tokens, not engine constants).
 private enum SearchLayout {
-    static let rowThumbWidth: CGFloat = 92
-    static let rowThumbHeight: CGFloat = 60
-    static let compactThumbWidth: CGFloat = 64
-    static let compactThumbHeight: CGFloat = 44
-    static let thumbRadius: CGFloat = 12
+    /// A video row's 16:9 thumbnail, and the smaller one inside an answer block.
+    static let videoThumbWidth: CGFloat = 112
+    static let videoThumbHeight: CGFloat = 63
+    static let compactVideoWidth: CGFloat = 80
+    static let compactVideoHeight: CGFloat = 45
+    /// A reading or Library row's square tile.
+    static let squareThumb: CGFloat = 46
+    static let compactSquareThumb: CGFloat = 40
+    static let thumbRadius: CGFloat = 5
+    static let tileRadius: CGFloat = 6
     static let heroHeight: CGFloat = 190
-    static let heroRadius: CGFloat = 24
-    static let rowSpacing: CGFloat = 14
+    static let heroRadius: CGFloat = 10
+    /// Result rows (kit `.nd-row`: 62–65 pt) and recent-search rows (48 pt).
+    static let rowMinHeight: CGFloat = 62
+    static let compactRowMinHeight: CGFloat = 52
+    static let historyRowMinHeight: CGFloat = 48
+    static let rowVerticalPadding: CGFloat = 10
+    static let avatar: CGFloat = 44
+    static let sectionTop: CGFloat = 18
+    static let sectionBottom: CGFloat = 4
+    /// The field: a cream fill, hairline border, about a 12 pt corner.
+    static let fieldRadius: CGFloat = 12
+    static let fieldGlyph: CGFloat = 16
+    static let fieldPadding: CGFloat = 13
+    static let topRowBottom: CGFloat = 8
+    /// The filter tabs under the field.
+    static let tabSpacing: CGFloat = 21
+    static let tabHeight: CGFloat = 44
+    static let tabUnderline: CGFloat = 2
     static let appearOffset: CGFloat = 10
     static let appearSeconds: Double = 0.28
     static let shimmerSeconds: Double = 1.2
+    static let sheenOpacity: Double = 0.55
     static let maxThumbScale: CGFloat = 1.4
-}
-
-/// The type label's colour per kind (text on the dark ground, readable at small sizes).
-enum SmartSearchKindStyle {
-    static func color(_ kind: SmartSearchKind) -> Color {
-        switch kind {
-        case .video: return Theme.primaryText
-        case .web: return Color(hex: "5EEAD4")
-        case .news: return Theme.warningText
-        case .post: return Color(hex: "C4B5FD")
-        case .book: return Theme.accent
-        case .lesson: return Theme.successText
-        case .library: return Color(hex: "A5B4FC")
-        }
-    }
 }
 
 // MARK: - Screen
@@ -116,14 +127,18 @@ private struct SmartSearchScreen: View {
     var body: some View {
         ZStack(alignment: .top) {
             backdrop
-            VStack(spacing: Space.md) {
+            VStack(spacing: 0) {
                 SmartSearchTopRow(model: model, expanded: expanded, fieldFocused: $fieldFocused,
-                                  onCancel: close)
+                                  ruled: model.phase != .results, onCancel: close)
                 content
                     .opacity(shown ? 1 : 0)
             }
             .padding(.top, Space.xs)
         }
+        .foregroundStyle(Theme.kitInk)
+        // Paper: system controls draw light. Set here, inside the presentations below, so the
+        // player and reader covers keep the scheme they had before.
+        .environment(\.colorScheme, .light)
         .onAppear(perform: appear)
         .onChange(of: model.currentContext) {
             model.synchronizeContext()
@@ -149,7 +164,8 @@ private struct SmartSearchScreen: View {
     }
 
     private var backdrop: some View {
-        AuraBackground()
+        Theme.kitPaper
+            .ignoresSafeArea()
             .opacity(shown ? 1 : 0)
             .onTapGesture { fieldFocused = false }
     }
@@ -159,7 +175,7 @@ private struct SmartSearchScreen: View {
         switch model.phase {
         case .history:
             if model.scopedSearchUnavailable {
-                SmartSearchCatalogueNotice(state: .forbidden).padding(.horizontal, Space.lg)
+                SmartSearchCatalogueNotice(state: .forbidden).padding(.horizontal, KitMetrics.pageMargin)
             } else if model.currentContext?.resource == .personal {
                 let generation = model.generation
                 SmartSearchHistoryList(model: model, generation: generation, onPick: { entry in
@@ -167,8 +183,12 @@ private struct SmartSearchScreen: View {
                 })
             }
         case .loading:
-            ScrollView { SmartSearchShimmer().padding(.horizontal, Space.lg) }
-                .scrollIndicators(.hidden)
+            ScrollView {
+                SmartSearchShimmer()
+                    .padding(.horizontal, KitMetrics.pageMargin)
+                    .padding(.top, SearchLayout.sectionTop)
+            }
+            .scrollIndicators(.hidden)
         case .results:
             let generation = model.generation
             SmartSearchResultsList(model: model, onOpen: { openRow($0, generation: generation) },
@@ -316,16 +336,19 @@ private struct SmartSearchPresentations: ViewModifier {
             .sheet(item: $conceptSheet) { request in
                 ScrollView {
                     SmartSearchConceptCard(conceptId: request.conceptId)
-                        .padding(Space.lg)
+                        .padding(.horizontal, KitMetrics.pageMargin)
+                        .padding(.vertical, Space.lg)
                 }
-                .background(AuraBackground())
+                .background { Theme.kitPaper.ignoresSafeArea() }
+                .foregroundStyle(Theme.kitInk)
+                .environment(\.colorScheme, .light)
                 .environment(store)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
             }
             .sheet(item: $wordSheet) { request in
                 WordCaptureSheet(word: request.word, context: "", origin: .nativeFrench,
-                                 accent: Theme.primary, onSaved: { _ in })
+                                 accent: Theme.kitTeal, onSaved: { _ in })
                     .environment(store)
                     .presentationDetents([.medium, .large])
             }
@@ -338,38 +361,60 @@ private struct SmartSearchTopRow: View {
     @Bindable var model: SmartSearchModel
     let expanded: Bool
     @Binding var fieldFocused: Bool
+    /// A hairline under the row (before typing; the results draw theirs under the tabs).
+    let ruled: Bool
     let onCancel: () -> Void
 
     var body: some View {
         HStack(spacing: Space.sm) {
             field
             if expanded {
-                Button("Cancel", action: onCancel)
-                    .scaledFont(16, weight: .semibold)
-                    .foregroundStyle(Theme.text)
-                    .frame(minHeight: Theme.minimumHitTarget)
+                cancelButton
                     .transition(.opacity)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.horizontal, Space.lg)
+        .padding(.horizontal, KitMetrics.pageMargin)
+        .padding(.bottom, SearchLayout.topRowBottom)
+        .background(alignment: .bottom) { rule }
+    }
+
+    private var cancelButton: some View {
+        Button(action: onCancel) {
+            Text("Cancel")
+                .kitSans(15, weight: .semibold)
+                .foregroundStyle(Theme.kitInk)
+                .frame(minHeight: Theme.minimumHitTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private var rule: some View {
+        if ruled { KitRule() }
+    }
+
+    private var fieldShape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: SearchLayout.fieldRadius, style: .continuous)
     }
 
     private var field: some View {
         HStack(spacing: Space.sm) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: SmartSearchChrome.iconSize * 0.42, weight: .semibold))
-                .foregroundStyle(.white)
+                .font(.system(size: SearchLayout.fieldGlyph, weight: .medium))
+                .foregroundStyle(Theme.kitSoft)
                 .accessibilityHidden(true)
             if expanded {
                 SmartSearchTextField(model: model, fieldFocused: $fieldFocused)
                     .transition(.opacity)
             }
         }
-        .padding(.horizontal, expanded ? Space.lg : 0)
+        .padding(.horizontal, expanded ? SearchLayout.fieldPadding : 0)
         .frame(width: expanded ? nil : SmartSearchChrome.iconSize, height: SmartSearchChrome.fieldHeight)
         .frame(maxWidth: expanded ? .infinity : SmartSearchChrome.iconSize)
-        .glassSurface(in: Capsule(), interactive: true)
+        .background(Theme.kitMenuPaper, in: fieldShape)
+        .overlay(fieldShape.strokeBorder(Theme.kitBorder, lineWidth: KitMetrics.rule))
     }
 }
 
@@ -390,7 +435,7 @@ private struct SmartSearchTextField: View {
                     fieldFocused = true
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(Theme.textMuted)
+                        .foregroundStyle(Theme.kitSoft)
                         .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
                 }
                 .buttonStyle(.plain)
@@ -417,8 +462,8 @@ private struct SmartSearchDraftField: UIViewRepresentable {
         field.accessibilityLabel = "Search"
         field.font = .preferredFont(forTextStyle: .body)
         field.adjustsFontForContentSizeCategory = true
-        field.textColor = UIColor(Theme.text)
-        field.tintColor = UIColor(Theme.primary)
+        field.textColor = UIColor(Theme.kitInk)
+        field.tintColor = UIColor(Theme.kitTeal)
         field.returnKeyType = .search
         field.autocorrectionType = .no
         field.autocapitalizationType = .none
@@ -485,7 +530,7 @@ private struct SmartSearchHistoryList: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Space.md) {
+            VStack(alignment: .leading, spacing: 0) {
                 if model.recent.isEmpty {
                     SmartSearchEmptyHint()
                 } else {
@@ -496,11 +541,12 @@ private struct SmartSearchHistoryList: View {
                     }
                 }
                 Label("Your searches stay on this phone.", systemImage: "lock.fill")
-                    .scaledFont(12)
-                    .foregroundStyle(Theme.textMuted)
-                    .padding(.top, Space.sm)
+                    .kitSans(12)
+                    .foregroundStyle(Theme.kitSoft)
+                    .padding(.top, Space.lg)
             }
-            .padding(.horizontal, Space.lg)
+            .padding(.horizontal, KitMetrics.pageMargin)
+            .padding(.top, Space.xs)
             .padding(.bottom, Space.xxl)
         }
         .scrollIndicators(.hidden)
@@ -510,19 +556,24 @@ private struct SmartSearchHistoryList: View {
     private var header: some View {
         HStack {
             Text("Recent")
-                .scaledFont(17, weight: .bold)
-                .foregroundStyle(Theme.text)
+                .kitSans(13, weight: .semibold)
+                .foregroundStyle(Theme.kitSoft)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
-            Button("Clear") {
+            Button {
                 Haptics.tap()
                 model.clearHistory(generation: generation)
+            } label: {
+                Text("Clear")
+                    .kitSans(13, weight: .semibold)
+                    .foregroundStyle(Theme.kitTeal)
+                    .frame(minHeight: Theme.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
-            .scaledFont(15, weight: .semibold)
-            .foregroundStyle(Theme.primaryText)
-            .frame(minHeight: Theme.minimumHitTarget)
+            .buttonStyle(.plain)
             .accessibilityLabel("Clear search history")
         }
+        .padding(.top, Space.sm)
     }
 }
 
@@ -536,28 +587,32 @@ private struct SmartSearchHistoryRow: View {
             Button(action: onPick) {
                 HStack(spacing: Space.md) {
                     Image(systemName: "clock.arrow.circlepath")
-                        .foregroundStyle(Theme.textMuted)
+                        .kitSans(16)
+                        .foregroundStyle(Theme.kitSoft)
                         .accessibilityHidden(true)
                     Text(entry.query)
-                        .scaledFont(16)
-                        .foregroundStyle(Theme.text)
+                        .kitSans(15, weight: .medium)
+                        .foregroundStyle(Theme.kitInk)
+                        .multilineTextAlignment(.leading)
                         .lineLimit(2)
                     Spacer(minLength: 0)
                 }
-                .frame(minHeight: Theme.minimumHitTarget)
+                .frame(minHeight: SearchLayout.historyRowMinHeight)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityHint("Searches again")
             Button(action: onRemove) {
                 Image(systemName: "xmark")
-                    .scaledFont(13, weight: .semibold)
-                    .foregroundStyle(Theme.textMuted)
+                    .kitSans(13, weight: .semibold)
+                    .foregroundStyle(Theme.kitSoft)
                     .frame(minWidth: Theme.minimumHitTarget, minHeight: Theme.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Remove \(entry.query) from history")
         }
+        .kitRuleBelow()
     }
 }
 
@@ -565,14 +620,15 @@ private struct SmartSearchEmptyHint: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.sm) {
             Text("Search anything")
-                .scaledFont(20, weight: .bold)
-                .foregroundStyle(Theme.text)
+                .kitDisplay(26)
+                .foregroundStyle(Theme.kitInk)
+                .accessibilityAddTraits(.isHeader)
             Text("A word, \"how do you say…\", a grammar point, or a topic you like. Videos, web pages, news and your Library, together.")
-                .scaledFont(15)
-                .foregroundStyle(Theme.textSecondary)
+                .kitSans(15)
+                .foregroundStyle(Theme.kitSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.top, Space.lg)
+        .padding(.top, SearchLayout.sectionTop)
     }
 }
 

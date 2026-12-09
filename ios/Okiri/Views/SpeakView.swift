@@ -29,11 +29,31 @@ struct SpeakView: View {
     /// title: the section's one way out, as in Read and My words.
     let onClose: () -> Void
     private let suppliedPromptIsCustom: Bool
+    /// Set only when the feed's speak post hosts Speak in place
+    /// (`init(embeddedPrompt:insets:isActive:)`): the page's chrome insets.
+    private let embeddedInsets: FeedChromeInsets?
+    /// The embedded post is the feed's settled current page and the feed is
+    /// active. Always true for the full-screen Speak.
+    private let isActive: Bool
 
-    /// `initialPrompt` opens Speak straight into that prompt in Guided mode (the
-    /// feed's speak card); without one Speak opens in Free mode as before.
+    /// `initialPrompt` opens Speak straight into that prompt in Guided mode;
+    /// without one Speak opens in Free mode as before.
     init(onClose: @escaping () -> Void, initialPrompt: SpeakingPrompt? = nil) {
+        self.init(onClose: onClose, initialPrompt: initialPrompt, embeddedInsets: nil, isActive: true)
+    }
+
+    /// The feed's open speaking prompt: the same Guided round on `embeddedPrompt`,
+    /// drawn compactly inside the post (`embeddedBody`) with no header, mode
+    /// switch, pickers or prompt stepping. Leaving the page keeps what was said.
+    init(embeddedPrompt: SpeakingPrompt, insets: FeedChromeInsets, isActive: Bool) {
+        self.init(onClose: {}, initialPrompt: embeddedPrompt, embeddedInsets: insets, isActive: isActive)
+    }
+
+    private init(onClose: @escaping () -> Void, initialPrompt: SpeakingPrompt?,
+                 embeddedInsets: FeedChromeInsets?, isActive: Bool) {
         self.onClose = onClose
+        self.embeddedInsets = embeddedInsets
+        self.isActive = isActive
         let entry = SpeakScreen.entry(for: initialPrompt)
         _mode = State(initialValue: entry.guided ? Mode.guided : Mode.free)
         _categoryIndex = State(initialValue: entry.categoryIndex)
@@ -105,6 +125,13 @@ struct SpeakView: View {
         static let scoreRing: CGFloat = 64
         static let dotSize: CGFloat = 7
         static let tipDot: CGFloat = 5
+        // The feed's embedded round.
+        static let embeddedPromptSize: CGFloat = 42
+        static let embeddedCompactPromptSize: CGFloat = 30
+        static let embeddedStopHeight: CGFloat = 64
+        static let embeddedScoreRing: CGFloat = 44
+        static let embeddedRingLine: CGFloat = 4
+        static let embeddedNotePadding: CGFloat = 12
     }
 
     private var chromeScale: CGFloat { Theme.chromeScale(chromeScaleRaw) }
@@ -154,33 +181,24 @@ struct SpeakView: View {
     private let typedAlternative = "use Write to get feedback on typed text"
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                Theme.kitCream.ignoresSafeArea()
-                VStack(spacing: 0) {
-                    topBar
-                    modePicker
-                    ScrollView {
-                        modeContent
-                            .padding(.horizontal, Layout.gutter)
-                            .padding(.top, Space.lg)
-                            .padding(.bottom, Space.xxl)
-                    }
-                    .scrollIndicators(.hidden)
-                    .scrollDismissesKeyboard(.interactively)
-                    if mode != .write { micDock }
-                }
-                .foregroundStyle(Theme.kitInk)
-            }
-            // The page is paper: text fields and system controls render for a light ground.
-            .environment(\.colorScheme, .light)
-            .toolbar(.hidden, for: .navigationBar)
-        }
+        presentation
         // Wave 4: keep the speak-route table fresh, so the mic tap reads it without waiting.
         .task { if !usesRecognitionReplay { _ = await SpeakRouteClient.shared.table() } }
         .onDisappear {
-            NaturalVoice.shared.stop()
-            clearRound()
+            if embeddedInsets == nil {
+                NaturalVoice.shared.stop()
+                clearRound()
+            } else {
+                leaveEmbeddedRound(reason: .swipe)
+            }
+        }
+        // The feed post scrolled away (or an overlay covered the feed). A scene
+        // that is merely `.inactive` (the mic permission prompt, Control Centre)
+        // is not leaving: the scene-phase handler below owns backgrounding.
+        .onChange(of: isActive) { _, active in
+            if !active, embeddedInsets != nil, scenePhase == .active {
+                leaveEmbeddedRound(reason: .swipe)
+            }
         }
         .onChange(of: recorder.stoppedAtCap) { _, stopped in
             if stopped { finishRecording(reason: .hardCap) }
@@ -196,6 +214,11 @@ struct SpeakView: View {
         // `AVAudioSession.interruptionNotification`, which the recorder observes.
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
+                if embeddedInsets != nil, recorder.isRecording {
+                    // The feed post keeps the recording, of any length, as Stop would.
+                    leaveEmbeddedRound(reason: .background)
+                    return
+                }
                 if startTask != nil, !recorder.isRecording { clearRound() }
                 recorder.noteInterrupted()
             }
@@ -203,7 +226,9 @@ struct SpeakView: View {
         .onChange(of: journalContext) { previous, current in
             guard !previous.hasSameAuthorization(as: current) else { return }
             clearRound()
-            if previous.ownerID != current.ownerID || previous.targetLanguage != current.targetLanguage {
+            // The feed post is bound to its own prompt; only full-screen Speak resets.
+            if embeddedInsets == nil,
+               previous.ownerID != current.ownerID || previous.targetLanguage != current.targetLanguage {
                 NaturalVoice.shared.stop()
                 suppliedPrompt = nil
                 categoryIndex = 0
@@ -225,6 +250,40 @@ struct SpeakView: View {
             Button("Not now", role: .cancel) {}
         } message: {
             Text(MicAvailability.permissionDenied.message(typedAlternative: typedAlternative))
+        }
+    }
+
+    @ViewBuilder
+    private var presentation: some View {
+        if let embeddedInsets {
+            embeddedBody(embeddedInsets)
+        } else {
+            fullScreenBody
+        }
+    }
+
+    private var fullScreenBody: some View {
+        NavigationStack {
+            ZStack {
+                Theme.kitCream.ignoresSafeArea()
+                VStack(spacing: 0) {
+                    topBar
+                    modePicker
+                    ScrollView {
+                        modeContent
+                            .padding(.horizontal, Layout.gutter)
+                            .padding(.top, Space.lg)
+                            .padding(.bottom, Space.xxl)
+                    }
+                    .scrollIndicators(.hidden)
+                    .scrollDismissesKeyboard(.interactively)
+                    if mode != .write { micDock }
+                }
+                .foregroundStyle(Theme.kitInk)
+            }
+            // The page is paper: text fields and system controls render for a light ground.
+            .environment(\.colorScheme, .light)
+            .toolbar(.hidden, for: .navigationBar)
         }
     }
 

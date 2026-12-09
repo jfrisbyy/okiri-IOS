@@ -28,7 +28,51 @@ private enum PlayerLayout {
     static let rowRadius: CGFloat = 16
     static let noteRadius: CGFloat = 14
     static let portraitPlaySize: CGFloat = 60
-    static let fullscreenPlaySize: CGFloat = 56
+    static let fullscreenPlaySize: CGFloat = 44
+    /// The player's side margin under the frame (kit mockup PlayerWide: 20).
+    static let margin: CGFloat = 20
+    /// A kit control's corner (the outlined Transcript button, the word sheet's squares).
+    static let controlRadius: CGFloat = 14
+    /// The speed pill's corner and visible height.
+    static let pillRadius: CGFloat = 10
+    static let pillHeight: CGFloat = 32
+    /// The spoken line, large, in portrait and in landscape.
+    static let spokenLineSize: CGFloat = 28
+    static let landscapeLineSize: CGFloat = 30
+    /// The landscape subtitle's distance from the bottom with and without the controls.
+    static let landscapeLineLift: CGFloat = 96
+    static let landscapeLineRest: CGFloat = 28
+    /// Landscape chrome's side margin inside the safe area.
+    static let landscapeMargin: CGFloat = 28
+    /// The word sheet's note corner and its square secondary buttons.
+    static let sheetNoteRadius: CGFloat = 12
+    static let sheetSquare: CGFloat = 46
+}
+
+/// The player's own colours on its dark forest ground (white on translucent, as the kit mockups draw them).
+/// Candidates for NativeKitTheme if another player needs them.
+private enum PlayerPalette {
+    /// The near-black green of the landscape scrim (kit mockup rgba(12,20,18)).
+    static let scrim = Color(red: 12 / 255, green: 20 / 255, blue: 18 / 255)
+    /// A quiet note's wash and an active transcript row on the dark ground.
+    static let noteFill = Color.white.opacity(0.08)
+    /// The hairline between the controls and the transcript.
+    static let hairline = Color.white.opacity(0.2)
+    /// The border of an outlined control on the dark ground.
+    static let outline = Color.white.opacity(0.32)
+    /// Upcoming lines and secondary text on the dark ground.
+    static let dimText = Color.white.opacity(0.72)
+}
+
+/// A quiet note on the player's dark ground: white text on a translucent wash (the dark
+/// counterpart of the kit's sand and mint notes on paper).
+private extension View {
+    func playerNote() -> some View {
+        self.padding(.horizontal, 12).padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(PlayerPalette.noteFill,
+                        in: RoundedRectangle(cornerRadius: PlayerLayout.noteRadius, style: .continuous))
+    }
 }
 
 struct WatchPlayerView: View {
@@ -1580,23 +1624,23 @@ private struct PlaybackUnavailableView: View {
 
     var body: some View {
         ZStack {
-            Color.black
+            Theme.kitPine
             VStack(spacing: 10) {
                 Image(systemName: "play.slash.fill")
-                    .font(.system(size: 28, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .scaledFont(26, weight: .semibold)
+                    .foregroundStyle(Theme.kitPeach)
                     .accessibilityHidden(true)
                 Text("This video can't play here")
-                    .scaledFont(16, weight: .bold)
+                    .kitDisplay(20)
                     .foregroundStyle(.white)
                 Text("It may be blocked in your country, or it was removed.")
-                    .scaledFont(13)
-                    .foregroundStyle(.white.opacity(0.75))
+                    .kitSans(13)
+                    .foregroundStyle(PlayerPalette.dimText)
                     .multilineTextAlignment(.center)
                 Button(action: onNext) {
                     Label(hasNext ? "Next video" : "Choose another video", systemImage: "forward.fill")
                 }
-                .buttonStyle(.okiriGlass)
+                .buttonStyle(KitOutlineButtonStyle(tint: .white))
                 .padding(.top, 4)
             }
             .padding(16)

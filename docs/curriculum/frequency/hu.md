@@ -166,8 +166,11 @@ plug-in. Input pinned by the sha256 in the gate block; the build fails if the ha
 9. **Spoken-form table first** [V-doc `docs/languages/hu.md` §2.2, step 2]: before analysis, map the
    short forms *asszem* (2,712), *nemtom* (17,286), *szal* (22,833) and *mer* (3,716, also "dare")
    [V computed: ranks] to their standard lemma and ending, keeping a `spoken_form` listening rank;
-   the *-k* first person of *-ik* verbs (*eszek* rank 7,446 against *eszem* 2,440 [V computed]) counts
-   toward the same lemma.
+   the *-k* first person of *-ik* verbs counts toward the same lemma. The *eszem* count includes
+   'my mind' (*ész* + *-em*, step 8), so the unambiguous pairs are the better evidence: *iszom*
+   3,258 against *iszok* 10,330, *alszom* 3,524 against *alszok* 15,871 (*eszem* 2,440 against
+   *eszek* 7,446, confounded) [V computed: ranks in the pinned `hu_full.txt`, 2026-12-09]. Subtitles
+   normalise speech toward the written *-m*, so these ratios say little about speech [I].
 10. **Filters.** Drop proper nouns: the list is lower-cased and translated film names rank high
     (*jack* 509, *john* 516, *sam* 622, *michael* 692, *james* 994, *new* 531 [V computed]); a form
     that Hunspell does not list as a common word and that a name list matches is dropped, and a form
@@ -187,6 +190,10 @@ plug-in. Input pinned by the sha256 in the gate block; the build fails if the ha
     - greetings and thanks *szia, sziasztok, helló, köszönöm, köszi*;
     - weekdays and months (*hétfő* ranks 7,544, *kedd* 7,439, *január* 9,849 [V computed], so the
       pin matters);
+    - **the spoken short forms and the short forms named in the map** (*asszem*, *nemtom*, *szal*,
+      *mer*, *köszi*, *csoki*, *fagyi*), pinned to band 1–2 for recognition, because subtitles
+      normalise speech and under-count them (*nemtom* 17,286, *szal* 22,833, *fagyi* 15,563
+      [V computed]);
     - **Hungary-specific words the subtitles under-count**: *forint* (98,306), *Budapest* (39,956),
       *Magyarország* (53,764) [V computed]; these are pinned to the band the map's concepts need
       (`numbers-time`, `shopping-money-vocab`, `places-town-vocab`).
@@ -236,7 +243,7 @@ the generator and ordered by rank inside the band (map ids unchanged; the 43 voc
 | `numbers-time`, `days-months-seasons` (A1) | hand-pinned lists, whatever the rank (*forint*, weekdays, months) |
 | `family-vocab`, `food-drink-vocab`, `home-vocab`, `colors-vocab`, `body-vocab`, `clothing-vocab`, `weather-vocab`, `places-town-vocab`, `directions-vocab`, `jobs-vocab` (A1) | 1–3; a topic word above 2,000 is allowed only when the topic needs it (both *piros* and *vörös*, ranks 1,856 and 1,120 [V computed], for `colors-vocab`) |
 | `shopping-money-vocab`, `travel-transport-vocab`, `health-vocab`, `daily-routine-vocab`, `leisure-sports-vocab`, `describing-people`, `feelings-vocab`, `nature-and-animals-vocab` (A2) | 2–3, up to 4 for topic words; `daily-routine-vocab` prefixed verbs by their joined-form rank (§Build step 5) |
-| `confusable-verb-pairs` (A2) | picked by contrast (*tud* and *ismer*, *kér* and *kérdez*), then ordered by rank; all pairs are inside band 4 (*tud* 222, *kér* 1,166, *ismer* 1,830, *kérdez* 7,256 as forms [V computed]; lemma ranks will be higher) |
+| `confusable-verb-pairs` (A2) | picked by contrast (*tud* and *ismer*, *kér* and *kérdez*), then ordered by lemma rank after the build; as forms *tud* 222, *kér* 1,166 and *ismer* 1,830 are inside band 3, and *kérdez* (7,256) is band 6 as a form and is expected to move up after lemmatisation [V computed: form ranks; I: the lemma rank]; no band is claimed until the lemma build reports it |
 | `diminutives-and-short-forms` (A2) | the spoken-form table and the *-i* short forms (*csoki* 6,779, *fagyi* 15,563 as forms [V computed]), taught for recognition first, ordered by rank |
 | `work-and-study-vocab`, `technology-internet-vocab`, `housing-vocab`, `everyday-admin-vocab` (B1) | 3–4; admin compounds with the Webcorpus written rank when available |
 | `false-friends` (B1) | by contrast per native language (contrast notes), then ordered by rank |
@@ -246,9 +253,23 @@ the generator and ordered by rank inside the band (map ids unchanged; the 43 voc
 | `colloquial-lexicon` (C1) | 5–7 by spoken rank (subtitles, then pool captions) |
 | `connotation-and-nuance`, `rare-and-literary-lexicon` (C2) | 7–8 |
 
-Spoken forms (`spoken-hungarian-reductions`, `spoken-form` entries of §Build step 9) carry their
-listening rank and are taught for recognition at the band of that rank; the standard form is taught
-for production at the band of its lemma [V-doc map, "frequency first"].
+Spoken forms (`spoken-hungarian-reductions`, `spoken-form` entries of §Build step 9) are pinned to
+band 1–2 for recognition (§Build step 11); the standard form is taught for production at the band
+of its lemma [V-doc map, "frequency first"]. **A word named in a concept description takes the
+concept's level, whatever its rank**: the computed rank orders words inside a concept and scores
+feed difficulty, and never moves a named word to a later level *(judgement)*.
+
+**Band ceiling by level.** The learner's band ceiling, used by pre-teaching below, follows the
+cumulative targets *(judgement, consistent with §Targets and bands)*:
+
+| Level | Ceiling band | Cumulative lemmas |
+|---|---|---|
+| A1 | 2 | 1,000 |
+| A2 | 3 | 2,000 |
+| B1 | 4 | 3,000 |
+| B2 | 5 | 5,000 |
+| C1 | 6 | 8,000 |
+| C2 | 7 | 12,000 |
 
 **Feed.** Clip transcripts are lemmatised with the same Hunspell pipeline (prefixes rejoined, since
 captions are running text); each clip gets band shares (Okiri's own measurement, not a copy of the

@@ -164,7 +164,7 @@ The build script reads the pinned zip, never the live URL, and records the sha25
      folded to a single lemma [I]: *ja* (*jag*, or the answer word *ja*), *de* (*det*, or the
      pronoun *de*), *sen* (*sedan*, or the adjective *sen*), *å* (*och* or *att*, or the noun *å*,
      river), *va* (*vad*, *var*, or the tag *va*), *dom* (pronoun or article, or the noun *dom*).
-     `sv_forms.tsv` lists them with an `ambiguous` flag and all candidate lemmas (step 7).
+     `sv_forms.tsv` lists them with an `ambiguous` flag and all candidate lemmas (step 8).
 5. **Hand-pinned lists** (ranked above any frequency, flagged `pinned`):
    - personal and object pronouns in both written and spoken forms (`personal-pronouns`,
      `object-pronouns`, `spoken-reduced-forms`);

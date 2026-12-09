@@ -518,7 +518,7 @@ writer's knowledge and still needs checking.
 - **Use:** Commands, instructions, and *ön* forms (*menjen*) as polite instructions on signs and websites [I].
 - **Pitfalls:** All groups attach the prefix before the verb; es, pt-BR and fr speakers use the infinitive for instructions; stem changes regularised [I].
 - **Teach and prove:** Transform statement → command; typed instructions. One productive use = a correct imperative (with prefix placement) in a free answer.
-- **Sources:** Wikipedia, *Hungarian verbs*, imperative (-j; sibilant and *t* stems differ: *keressek*, *mentsek*, *nézzek*) [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]; RO [I].
+- **Sources:** Wikipedia, *Hungarian verbs*, imperative (-j; sibilant and *t* stems differ: *keressek*, *mentsek*, *nézzek*; the prefix follows the verb "in the imperative mood, e.g. Írjad le!") [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]; RO [I].
 
 ### `stem-alternations`
 - **Form:** Vowel dropped (*bokor* → *bokrot*, *majom* → *majmot*), vowel shortened (*kéz* → *kezet*, *víz* → *vizet*, *madár* → *madarat*), *v*-stems (*ló* → *lovat*, *tó* → *tavat*, *szó* → *szavak*) [I].

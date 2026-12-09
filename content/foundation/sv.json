@@ -617,11 +617,11 @@
         },
         {
           "id": "personal-pronouns.4",
-          "fr": "Var är barnet? Det sover.",
-          "en": "Where is the child? It is sleeping.",
+          "fr": "Var är glaset? Det står där.",
+          "en": "Where is the glass? It is over there.",
           "note": "Jag and vi are I and we. For things, den can refer to an en-word and det to an ett-word. Hen can refer to a person regardless of gender. The written plural subject de is commonly pronounced dom in speech.",
-          "ex": "Var är barnet? Det sover.",
-          "exEn": "Where is the child? It is sleeping.",
+          "ex": "Var är glaset? Det står där.",
+          "exEn": "Where is the glass? It is over there.",
           "blank": "Det",
           "testable": true,
           "alts": []
@@ -724,17 +724,17 @@
         },
         {
           "id": "personal-pronouns.p3",
-          "fr": "Barnen vinkar. De vill följa med.",
-          "en": "de",
+          "fr": "Barnen vinkar. ”Dom vill följa med.”",
+          "en": "De",
           "ex": "Barnen vinkar. De vill följa med.",
           "exEn": "The children are waving. They want to come along.",
           "options": [
-            "du",
-            "den",
-            "det"
+            "Dem",
+            "Den",
+            "Det"
           ],
           "mode": "recognition",
-          "ask": "Barnen vinkar. De vill följa med. — You hear dom in the second sentence. Which written subject is intended?"
+          "ask": "Barnen vinkar. ”Dom vill följa med.” — In ordinary edited writing, which subject completes “___ vill följa med”?"
         }
       ]
     },
@@ -751,8 +751,8 @@
             "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually."
           },
           {
-            "fr": "Vi läser brevet tillsammans.",
-            "en": "We read the letter together.",
+            "fr": "Vi läser brevet tillsammans just nu.",
+            "en": "We are reading the letter together right now.",
             "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually."
           }
         ],
@@ -779,11 +779,11 @@
         },
         {
           "id": "present-tense-r.2",
-          "fr": "Vi läser brevet tillsammans.",
-          "en": "We read the letter together.",
+          "fr": "Vi läser brevet tillsammans just nu.",
+          "en": "We are reading the letter together right now.",
           "note": "The Swedish present-tense verb stays the same with every person. Regular patterns include -ar, -er and -r, as in jobbar, läser and bor. Common short forms such as är, vet, kan, vill and ska must be learned individually.",
-          "ex": "Vi läser brevet tillsammans.",
-          "exEn": "We read the letter together.",
+          "ex": "Vi läser brevet tillsammans just nu.",
+          "exEn": "We are reading the letter together right now.",
           "blank": "läser",
           "testable": true,
           "alts": []
@@ -880,17 +880,17 @@
       "probes": [
         {
           "id": "present-tense-r.p1",
-          "fr": "Vi ___ brevet tillsammans.",
+          "fr": "Vi ___ brevet tillsammans just nu.",
           "en": "läser",
-          "ex": "Vi läser brevet tillsammans.",
-          "exEn": "We read the letter together.",
+          "ex": "Vi läser brevet tillsammans just nu.",
+          "exEn": "We are reading the letter together right now.",
           "options": [
             "läsa",
             "läste",
             "läst"
           ],
           "mode": "recognition",
-          "ask": "Complete the Swedish sentence for “We read the letter together.”: Vi ___ brevet tillsammans."
+          "ask": "Complete the Swedish sentence for “We are reading the letter together right now.”: Vi ___ brevet tillsammans just nu."
         },
         {
           "id": "present-tense-r.p2",
@@ -1654,7 +1654,7 @@
             "I morgon kan de inte komma."
           ],
           "mode": "recognition",
-          "ask": "I morgon kan vi komma. — Which preserves the subject and makes the statement negative?"
+          "ask": "I morgon kan vi komma. — Which keeps tomorrow, vi and kan but says we cannot come?"
         }
       ]
     },
@@ -1991,7 +1991,7 @@
           "options": [
             "sitter",
             "satt",
-            "att sitter"
+            "att sitta"
           ],
           "mode": "recognition",
           "ask": "Complete the Swedish sentence for “You may sit there.”: Du får ___ där."
@@ -2182,17 +2182,17 @@
         },
         {
           "id": "infinitive-with-att.p2",
-          "fr": "Jag kan ___ piano.",
-          "en": "spela",
-          "ex": "Jag kan spela piano.",
-          "exEn": "I can play the piano.",
+          "fr": "Nu kan hon ___ själv.",
+          "en": "cykla",
+          "ex": "Nu kan hon cykla själv.",
+          "exEn": "Now she can cycle on her own.",
           "options": [
-            "att spelar",
-            "spelar",
-            "spelade"
+            "att cykla",
+            "cyklar",
+            "cyklade"
           ],
           "mode": "recognition",
-          "ask": "Jag kan ___ piano. — Which form follows kan here?"
+          "ask": "Nu kan hon ___ själv. — Which form follows kan here and completes “Now she can cycle on her own”?"
         },
         {
           "id": "infinitive-with-att.p3",
@@ -3677,6 +3677,1846 @@
           ],
           "mode": "recognition",
           "ask": "Jag ringer nu, ___ jag behöver hjälp. — Which conjunction introduces the reason here?"
+        }
+      ]
+    },
+    {
+      "id": "compound-nouns",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+        "examples": [
+          {
+            "fr": "Min handväska står vid dörren.",
+            "en": "My handbag is by the door.",
+            "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word."
+          },
+          {
+            "fr": "Vi bor i ett sommarhus.",
+            "en": "We live in a summer house.",
+            "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Två sommarhus är till salu.",
+            "en": "Two summer houses are for sale.",
+            "note": "Hus has no added plural ending, even inside the compound."
+          }
+        ],
+        "commonMistake": "A handväska is a kind of väska. Its article and plural follow väska, even if you recognise the first part hand."
+      },
+      "items": [
+        {
+          "id": "compound-nouns.1",
+          "fr": "Min handväska står vid dörren.",
+          "en": "My handbag is by the door.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Min handväska står vid dörren.",
+          "exEn": "My handbag is by the door.",
+          "blank": "handväska",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.2",
+          "fr": "Vi bor i ett sommarhus.",
+          "en": "We live in a summer house.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Vi bor i ett sommarhus.",
+          "exEn": "We live in a summer house.",
+          "blank": "sommarhus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.3",
+          "fr": "Två sommarhus är till salu.",
+          "en": "Two summer houses are for sale.",
+          "note": "Hus has no added plural ending, even inside the compound.",
+          "ex": "Två sommarhus är till salu.",
+          "exEn": "Two summer houses are for sale.",
+          "blank": "sommarhus",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.4",
+          "fr": "Min arbetsdag börjar nu.",
+          "en": "My working day starts now.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Min arbetsdag börjar nu.",
+          "exEn": "My working day starts now.",
+          "blank": "arbetsdag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.5",
+          "fr": "Han kör en lastbil.",
+          "en": "He drives a lorry.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Han kör en lastbil.",
+          "exEn": "He drives a lorry.",
+          "blank": "lastbil",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.6",
+          "fr": "Jag har tappat min husnyckel.",
+          "en": "I have lost my house key.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Jag har tappat min husnyckel.",
+          "exEn": "I have lost my house key.",
+          "blank": "husnyckel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.7",
+          "fr": "Vi äter på ett gatukök.",
+          "en": "We eat at a snack bar.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Vi äter på ett gatukök.",
+          "exEn": "We eat at a snack bar.",
+          "blank": "gatukök",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.8",
+          "fr": "Min tandborste är blå.",
+          "en": "My toothbrush is blue.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Min tandborste är blå.",
+          "exEn": "My toothbrush is blue.",
+          "blank": "tandborste",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.9",
+          "fr": "Här finns två busshållplatser.",
+          "en": "There are two bus stops here.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Här finns två busshållplatser.",
+          "exEn": "There are two bus stops here.",
+          "blank": "busshållplatser",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "compound-nouns.10",
+          "fr": "Hon läser en barnbok.",
+          "en": "She is reading a children's book.",
+          "note": "Swedish usually writes a compound noun as a single word. Its last part supplies the gender and the plural pattern. A linking sound can occur inside, as in arbetsdag and gatukök; learn the established form in each word.",
+          "ex": "Hon läser en barnbok.",
+          "exEn": "She is reading a children's book.",
+          "blank": "barnbok",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "compound-nouns.p1",
+          "fr": "ett sommarhus",
+          "en": "hus",
+          "ex": "Vi bor i ett sommarhus.",
+          "exEn": "We live in a summer house.",
+          "options": [
+            "sommar",
+            "the number of syllables",
+            "the first letter"
+          ],
+          "mode": "recognition",
+          "ask": "ett sommarhus — Which part determines the gender of this compound?"
+        },
+        {
+          "id": "compound-nouns.p2",
+          "fr": "en busshållplats → två ___",
+          "en": "busshållplatser",
+          "ex": "Här finns två busshållplatser.",
+          "exEn": "There are two bus stops here.",
+          "options": [
+            "busshållplatsar",
+            "busshållplatsor",
+            "busshållplatset"
+          ],
+          "mode": "recognition",
+          "ask": "en busshållplats → två ___ — Which plural follows the last part, hållplats?"
+        },
+        {
+          "id": "compound-nouns.p3",
+          "fr": "en skola + en dörr",
+          "en": "skoldörr",
+          "ex": "Vi står vid en skoldörr.",
+          "exEn": "We are standing by a school door.",
+          "options": [
+            "skol dörr",
+            "dörrskol",
+            "skol-d-örr"
+          ],
+          "mode": "recognition",
+          "ask": "en skola + en dörr — Which is the usual written compound for a school door?"
+        }
+      ]
+    },
+    {
+      "id": "past-tense-frequent-verbs",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+        "examples": [
+          {
+            "fr": "Jag var hemma igår.",
+            "en": "I was at home yesterday.",
+            "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing."
+          },
+          {
+            "fr": "Vi hade gott om tid.",
+            "en": "We had plenty of time.",
+            "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Hon gick hem till fots.",
+            "en": "She walked home on foot.",
+            "note": "Gick reports a completed walk in this scene."
+          }
+        ],
+        "commonMistake": "Gick is the past of gå, while åkte describes travel by a vehicle. Choose the verb for the scene as well as the time."
+      },
+      "items": [
+        {
+          "id": "past-tense-frequent-verbs.1",
+          "fr": "Jag var hemma igår.",
+          "en": "I was at home yesterday.",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "Jag var hemma igår.",
+          "exEn": "I was at home yesterday.",
+          "blank": "var",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.2",
+          "fr": "Vi hade gott om tid.",
+          "en": "We had plenty of time.",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "Vi hade gott om tid.",
+          "exEn": "We had plenty of time.",
+          "blank": "hade",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.3",
+          "fr": "Hon gick hem till fots.",
+          "en": "She walked home on foot.",
+          "note": "Gick reports a completed walk in this scene.",
+          "ex": "Hon gick hem till fots.",
+          "exEn": "She walked home on foot.",
+          "blank": "gick",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.4",
+          "fr": "De gjorde en karta.",
+          "en": "They made a map.",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "De gjorde en karta.",
+          "exEn": "They made a map.",
+          "blank": "gjorde",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.5",
+          "fr": "Jag åkte buss till stan.",
+          "en": "I went into town by bus.",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "Jag åkte buss till stan.",
+          "exEn": "I went into town by bus.",
+          "blank": "åkte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.6",
+          "fr": "Han köpte en biljett.",
+          "en": "He bought a ticket.",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "Han köpte en biljett.",
+          "exEn": "He bought a ticket.",
+          "blank": "köpte",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.7",
+          "fr": "Vad sa läraren?",
+          "en": "What did the teacher say?",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "Vad sa läraren?",
+          "exEn": "What did the teacher say?",
+          "blank": "sa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.8",
+          "fr": "Vi åt middag hos Anna.",
+          "en": "We had dinner at Anna's.",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "Vi åt middag hos Anna.",
+          "exEn": "We had dinner at Anna's.",
+          "blank": "åt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.9",
+          "fr": "Du satt nära dörren.",
+          "en": "You sat near the door.",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "Du satt nära dörren.",
+          "exEn": "You sat near the door.",
+          "blank": "satt",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "past-tense-frequent-verbs.10",
+          "fr": "Hon tog min hand.",
+          "en": "She took my hand.",
+          "note": "Use frequent past forms as whole words for finished events or states, such as var, hade, gick and gjorde. They do not change with the subject. Sa is the common past of säga; sade also occurs in writing.",
+          "ex": "Hon tog min hand.",
+          "exEn": "She took my hand.",
+          "blank": "tog",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "past-tense-frequent-verbs.p1",
+          "fr": "Jag ___ hemma igår.",
+          "en": "var",
+          "ex": "Jag var hemma igår.",
+          "exEn": "I was at home yesterday.",
+          "options": [
+            "är",
+            "vara",
+            "varit"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “I was at home yesterday.”: Jag ___ hemma igår."
+        },
+        {
+          "id": "past-tense-frequent-verbs.p2",
+          "fr": "De ___ en karta.",
+          "en": "gjorde",
+          "ex": "De gjorde en karta.",
+          "exEn": "They made a map.",
+          "options": [
+            "gör",
+            "göra",
+            "gjort"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “They made a map.”: De ___ en karta."
+        },
+        {
+          "id": "past-tense-frequent-verbs.p3",
+          "fr": "I söndags ___ vi runt sjön.",
+          "en": "gick",
+          "ex": "I söndags gick vi runt sjön.",
+          "exEn": "Last Sunday we walked around the lake.",
+          "options": [
+            "gå",
+            "går",
+            "gått"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Last Sunday we walked around the lake.”: I söndags ___ vi runt sjön."
+        }
+      ]
+    },
+    {
+      "id": "gilla-and-tycka-om",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+        "examples": [
+          {
+            "fr": "Jag gillar gröna äpplen.",
+            "en": "I like green apples.",
+            "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position."
+          },
+          {
+            "fr": "Hon tycker om att sjunga.",
+            "en": "She likes to sing.",
+            "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Jag vill ha ett äpple nu.",
+            "en": "I want an apple now.",
+            "note": "Vill ha names an immediate wish here."
+          }
+        ],
+        "commonMistake": "Jag tycker om kaffe and jag vill ha kaffe answer different questions: liking a drink generally and wanting some now."
+      },
+      "items": [
+        {
+          "id": "gilla-and-tycka-om.1",
+          "fr": "Jag gillar gröna äpplen.",
+          "en": "I like green apples.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "Jag gillar gröna äpplen.",
+          "exEn": "I like green apples.",
+          "blank": "gillar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.2",
+          "fr": "Hon tycker om att sjunga.",
+          "en": "She likes to sing.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "Hon tycker om att sjunga.",
+          "exEn": "She likes to sing.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.3",
+          "fr": "Jag vill ha ett äpple nu.",
+          "en": "I want an apple now.",
+          "note": "Vill ha names an immediate wish here.",
+          "ex": "Jag vill ha ett äpple nu.",
+          "exEn": "I want an apple now.",
+          "blank": "ha",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.4",
+          "fr": "Vi gillar vår nya lärare.",
+          "en": "We like our new teacher.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "Vi gillar vår nya lärare.",
+          "exEn": "We like our new teacher.",
+          "blank": "gillar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.5",
+          "fr": "Vad tycker du om boken?",
+          "en": "What do you think of the book?",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "Vad tycker du om boken?",
+          "exEn": "What do you think of the book?",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.6",
+          "fr": "Han tycker att filmen är rolig.",
+          "en": "He thinks the film is funny.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "Han tycker att filmen är rolig.",
+          "exEn": "He thinks the film is funny.",
+          "blank": "att",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.7",
+          "fr": "De tycker om varm soppa.",
+          "en": "They like hot soup.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "De tycker om varm soppa.",
+          "exEn": "They like hot soup.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.8",
+          "fr": "Vill ni ha mer tid?",
+          "en": "Do you want more time?",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "Vill ni ha mer tid?",
+          "exEn": "Do you want more time?",
+          "blank": "ha",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.9",
+          "fr": "Min syster gillar att läsa.",
+          "en": "My sister likes to read.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "Min syster gillar att läsa.",
+          "exEn": "My sister likes to read.",
+          "blank": "gillar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "gilla-and-tycka-om.10",
+          "fr": "Jag tycker om dig.",
+          "en": "I like you.",
+          "note": "Gilla and tycka om both express liking. Vill ha expresses wanting to have something, while tycker att introduces an opinion. In a normal finite clause keep om after the verb or its object-free verb position.",
+          "ex": "Jag tycker om dig.",
+          "exEn": "I like you.",
+          "blank": "om",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "gilla-and-tycka-om.p1",
+          "fr": "Hon tycker ___ att sjunga.",
+          "en": "om",
+          "ex": "Hon tycker om att sjunga.",
+          "exEn": "She likes to sing.",
+          "options": [
+            "av",
+            "till",
+            "med"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “She likes to sing.”: Hon tycker ___ att sjunga."
+        },
+        {
+          "id": "gilla-and-tycka-om.p2",
+          "fr": "Han tycker ___ filmen är rolig.",
+          "en": "att",
+          "ex": "Han tycker att filmen är rolig.",
+          "exEn": "He thinks the film is funny.",
+          "options": [
+            "om",
+            "av",
+            "till"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “He thinks the film is funny.”: Han tycker ___ filmen är rolig."
+        },
+        {
+          "id": "gilla-and-tycka-om.p3",
+          "fr": "Jag gillar te, men nu vill jag ha vatten.",
+          "en": "water",
+          "ex": "Jag gillar te, men nu vill jag ha vatten.",
+          "exEn": "I like tea, but right now I want water.",
+          "options": [
+            "tea",
+            "both drinks",
+            "coffee"
+          ],
+          "mode": "recognition",
+          "ask": "Jag gillar te, men nu vill jag ha vatten. — What should you give this person now?"
+        }
+      ]
+    },
+    {
+      "id": "demonstratives-den-har",
+      "category": "grammar",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+        "examples": [
+          {
+            "fr": "Jag väljer den här stolen.",
+            "en": "I choose this chair.",
+            "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing."
+          },
+          {
+            "fr": "Öppna det här brevet.",
+            "en": "Open this letter.",
+            "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "De här breven är till dig.",
+            "en": "These letters are for you.",
+            "note": "The plural demonstrative is de regardless of singular gender."
+          }
+        ],
+        "commonMistake": "In den här bilen the noun is bilen. Do not leave it as the indefinite bil after den här in the standard pattern."
+      },
+      "items": [
+        {
+          "id": "demonstratives-den-har.1",
+          "fr": "Jag väljer den här stolen.",
+          "en": "I choose this chair.",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "Jag väljer den här stolen.",
+          "exEn": "I choose this chair.",
+          "blank": "den här",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.2",
+          "fr": "Öppna det här brevet.",
+          "en": "Open this letter.",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "Öppna det här brevet.",
+          "exEn": "Open this letter.",
+          "blank": "det här",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.3",
+          "fr": "De här breven är till dig.",
+          "en": "These letters are for you.",
+          "note": "The plural demonstrative is de regardless of singular gender.",
+          "ex": "De här breven är till dig.",
+          "exEn": "These letters are for you.",
+          "blank": "De här",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.4",
+          "fr": "Hur mycket kostar den där jackan?",
+          "en": "How much is that jacket over there?",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "Hur mycket kostar den där jackan?",
+          "exEn": "How much is that jacket over there?",
+          "blank": "den där",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.5",
+          "fr": "Det där huset är gammalt.",
+          "en": "That house over there is old.",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "Det där huset är gammalt.",
+          "exEn": "That house over there is old.",
+          "blank": "Det där",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.6",
+          "fr": "Titta på de där pojkarna.",
+          "en": "Look at those boys over there.",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "Titta på de där pojkarna.",
+          "exEn": "Look at those boys over there.",
+          "blank": "de där",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.7",
+          "fr": "Kan jag prova den här skon?",
+          "en": "May I try on this shoe?",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "Kan jag prova den här skon?",
+          "exEn": "May I try on this shoe?",
+          "blank": "den här",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.8",
+          "fr": "Jag har läst denna bok.",
+          "en": "I have read this book.",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "Jag har läst denna bok.",
+          "exEn": "I have read this book.",
+          "blank": "denna",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.9",
+          "fr": "Detta är mitt rum.",
+          "en": "This is my room.",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "Detta är mitt rum.",
+          "exEn": "This is my room.",
+          "blank": "Detta",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "demonstratives-den-har.10",
+          "fr": "De här nycklarna är mina.",
+          "en": "These keys are mine.",
+          "note": "Use den här with a singular common-gender noun, det här with a singular neuter noun and de här with a plural. Där points farther away. The noun normally has its definite ending after these forms. Denna and detta also occur in writing.",
+          "ex": "De här nycklarna är mina.",
+          "exEn": "These keys are mine.",
+          "blank": "De här",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "demonstratives-den-har.p1",
+          "fr": "Öppna ___ brevet.",
+          "en": "det här",
+          "ex": "Öppna det här brevet.",
+          "exEn": "Open this letter.",
+          "options": [
+            "den här",
+            "de här",
+            "det där"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Open this letter.”: Öppna ___ brevet."
+        },
+        {
+          "id": "demonstratives-den-har.p2",
+          "fr": "___ breven är till dig.",
+          "en": "De här",
+          "ex": "De här breven är till dig.",
+          "exEn": "These letters are for you.",
+          "options": [
+            "Den här",
+            "Det här",
+            "Den där"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “These letters are for you.”: ___ breven är till dig."
+        },
+        {
+          "id": "demonstratives-den-har.p3",
+          "fr": "Ska vi ta ___ tåget?",
+          "en": "det här",
+          "ex": "Ska vi ta det här tåget?",
+          "exEn": "Shall we take this train?",
+          "options": [
+            "den här",
+            "de här",
+            "den där"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “Shall we take this train?”: Ska vi ta ___ tåget?"
+        }
+      ]
+    },
+    {
+      "id": "everyday-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+        "examples": [
+          {
+            "fr": "Jag har en nyckel till dörren.",
+            "en": "I have a key to the door.",
+            "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar."
+          },
+          {
+            "fr": "Skriv ett namn på kortet.",
+            "en": "Write a name on the card.",
+            "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "En person väntar utanför.",
+            "en": "A person is waiting outside.",
+            "note": "En person is one individual."
+          }
+        ],
+        "commonMistake": "An en-word can name an object and an ett-word can name a person. A noun's meaning alone does not reliably tell you its article."
+      },
+      "items": [
+        {
+          "id": "everyday-vocab.1",
+          "fr": "Jag har en nyckel till dörren.",
+          "en": "I have a key to the door.",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Jag har en nyckel till dörren.",
+          "exEn": "I have a key to the door.",
+          "blank": "nyckel",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.2",
+          "fr": "Skriv ett namn på kortet.",
+          "en": "Write a name on the card.",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Skriv ett namn på kortet.",
+          "exEn": "Write a name on the card.",
+          "blank": "namn",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.3",
+          "fr": "En person väntar utanför.",
+          "en": "A person is waiting outside.",
+          "note": "En person is one individual.",
+          "ex": "En person väntar utanför.",
+          "exEn": "A person is waiting outside.",
+          "blank": "person",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.4",
+          "fr": "Min telefon ringer ofta.",
+          "en": "My phone rings often.",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Min telefon ringer ofta.",
+          "exEn": "My phone rings often.",
+          "blank": "telefon",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.5",
+          "fr": "Lägg alla saker i en väska.",
+          "en": "Put everything into a bag.",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Lägg alla saker i en väska.",
+          "exEn": "Put everything into a bag.",
+          "blank": "väska",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.6",
+          "fr": "Vi behöver hjälp med dörren.",
+          "en": "We need help with the door.",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Vi behöver hjälp med dörren.",
+          "exEn": "We need help with the door.",
+          "blank": "hjälp",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.7",
+          "fr": "Jag hittar en ledig plats.",
+          "en": "I find a free place.",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Jag hittar en ledig plats.",
+          "exEn": "I find a free place.",
+          "blank": "plats",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.8",
+          "fr": "Nu är det min tur.",
+          "en": "Now it is my turn.",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Nu är det min tur.",
+          "exEn": "Now it is my turn.",
+          "blank": "tur",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.9",
+          "fr": "Det är en dag kvar.",
+          "en": "There is one day left.",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Det är en dag kvar.",
+          "exEn": "There is one day left.",
+          "blank": "dag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "everyday-vocab.10",
+          "fr": "Vem har mitt kort?",
+          "en": "Who has my card?",
+          "note": "Learn useful nouns with their article, such as en nyckel and ett namn. Short scenes let you connect a person, object or place with what happens there. Watch for the definite form when the thing is familiar.",
+          "ex": "Vem har mitt kort?",
+          "exEn": "Who has my card?",
+          "blank": "kort",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "everyday-vocab.p1",
+          "fr": "Jag har en nyckel till dörren.",
+          "en": "key",
+          "ex": "Jag har en nyckel till dörren.",
+          "exEn": "I have a key to the door.",
+          "options": [
+            "handle",
+            "bag",
+            "letter"
+          ],
+          "mode": "recognition",
+          "ask": "Jag har en nyckel till dörren. — In this sentence, what does “nyckel” mean?"
+        },
+        {
+          "id": "everyday-vocab.p2",
+          "fr": "Nu är det min tur.",
+          "en": "turn",
+          "ex": "Nu är det min tur.",
+          "exEn": "Now it is my turn.",
+          "options": [
+            "seat",
+            "name",
+            "phone"
+          ],
+          "mode": "recognition",
+          "ask": "Nu är det min tur. — In this sentence, what does “tur” mean?"
+        },
+        {
+          "id": "everyday-vocab.p3",
+          "fr": "Fyll ett glas med vatten.",
+          "en": "glass",
+          "ex": "Fyll ett glas med vatten.",
+          "exEn": "Fill a glass with water.",
+          "options": [
+            "bowl",
+            "bottle",
+            "cup"
+          ],
+          "mode": "recognition",
+          "ask": "Fyll ett glas med vatten. — In this sentence, what does “glas” mean?"
+        }
+      ]
+    },
+    {
+      "id": "numbers-time",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+        "examples": [
+          {
+            "fr": "Bussen går halv tre.",
+            "en": "The bus leaves at half past two.",
+            "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour."
+          },
+          {
+            "fr": "Mötet börjar kvart över fyra.",
+            "en": "The meeting starts at a quarter past four.",
+            "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi åker kvart i fyra.",
+            "en": "We leave at a quarter to four.",
+            "note": "I places the quarter before the named hour."
+          }
+        ],
+        "commonMistake": "Do not hear halv fem as 5:30. It is 4:30 because Swedish names the hour coming up."
+      },
+      "items": [
+        {
+          "id": "numbers-time.1",
+          "fr": "Bussen går halv tre.",
+          "en": "The bus leaves at half past two.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Bussen går halv tre.",
+          "exEn": "The bus leaves at half past two.",
+          "blank": "halv tre",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.2",
+          "fr": "Mötet börjar kvart över fyra.",
+          "en": "The meeting starts at a quarter past four.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Mötet börjar kvart över fyra.",
+          "exEn": "The meeting starts at a quarter past four.",
+          "blank": "kvart över fyra",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.3",
+          "fr": "Vi åker kvart i fyra.",
+          "en": "We leave at a quarter to four.",
+          "note": "I places the quarter before the named hour.",
+          "ex": "Vi åker kvart i fyra.",
+          "exEn": "We leave at a quarter to four.",
+          "blank": "kvart i fyra",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.4",
+          "fr": "Biljetten kostar tjugo kronor.",
+          "en": "The ticket costs twenty kronor.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Biljetten kostar tjugo kronor.",
+          "exEn": "The ticket costs twenty kronor.",
+          "blank": "tjugo",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.5",
+          "fr": "Jag har fyra mynt.",
+          "en": "I have four coins.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Jag har fyra mynt.",
+          "exEn": "I have four coins.",
+          "blank": "fyra",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.6",
+          "fr": "Vi bor på andra våningen.",
+          "en": "We live on the second floor.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Vi bor på andra våningen.",
+          "exEn": "We live on the second floor.",
+          "blank": "andra",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.7",
+          "fr": "Klockan är tio över sju.",
+          "en": "It is ten past seven.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Klockan är tio över sju.",
+          "exEn": "It is ten past seven.",
+          "blank": "tio över sju",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.8",
+          "fr": "Tåget kommer om femton minuter.",
+          "en": "The train arrives in fifteen minutes.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Tåget kommer om femton minuter.",
+          "exEn": "The train arrives in fifteen minutes.",
+          "blank": "femton",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.9",
+          "fr": "Han fyller trettio år.",
+          "en": "He turns thirty.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Han fyller trettio år.",
+          "exEn": "He turns thirty.",
+          "blank": "trettio",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "numbers-time.10",
+          "fr": "Priset är hundra kronor.",
+          "en": "The price is a hundred kronor.",
+          "note": "Recognise cardinal numbers, ordinal numbers and common ways to tell time. Halv tre means halfway to three, or 2:30. Kvart över and kvart i are a quarter past and a quarter to the named hour.",
+          "ex": "Priset är hundra kronor.",
+          "exEn": "The price is a hundred kronor.",
+          "blank": "hundra",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "numbers-time.p1",
+          "fr": "Bussen går halv tre.",
+          "en": "2:30",
+          "ex": "Bussen går halv tre.",
+          "exEn": "The bus leaves at half past two.",
+          "options": [
+            "3:30",
+            "2:15",
+            "3:15"
+          ],
+          "mode": "recognition",
+          "ask": "Bussen går halv tre. — At what time does the bus leave?"
+        },
+        {
+          "id": "numbers-time.p2",
+          "fr": "Vi åker kvart i fyra.",
+          "en": "3:45",
+          "ex": "Vi åker kvart i fyra.",
+          "exEn": "We leave at a quarter to four.",
+          "options": [
+            "4:15",
+            "4:45",
+            "3:15"
+          ],
+          "mode": "recognition",
+          "ask": "Vi åker kvart i fyra. — When are we leaving?"
+        },
+        {
+          "id": "numbers-time.p3",
+          "fr": "Filmen börjar halv nio.",
+          "en": "8:30",
+          "ex": "Filmen börjar halv nio.",
+          "exEn": "The film starts at half past eight.",
+          "options": [
+            "9:30",
+            "8:45",
+            "9:15"
+          ],
+          "mode": "recognition",
+          "ask": "Filmen börjar halv nio. — What starting time should you write down?"
+        }
+      ]
+    },
+    {
+      "id": "family-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+        "examples": [
+          {
+            "fr": "Min mormor hälsar på.",
+            "en": "My maternal grandmother is visiting.",
+            "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words."
+          },
+          {
+            "fr": "Min farfar lagar cykeln.",
+            "en": "My paternal grandfather repairs the bike.",
+            "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Pappa ringer min morfar.",
+            "en": "Dad phones my maternal grandfather.",
+            "note": "Morfar is the speaker's mother's father."
+          }
+        ],
+        "commonMistake": "Morfar and farfar both translate as grandfather. The first part tells you which parent's father the word names."
+      },
+      "items": [
+        {
+          "id": "family-vocab.1",
+          "fr": "Min mormor hälsar på.",
+          "en": "My maternal grandmother is visiting.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Min mormor hälsar på.",
+          "exEn": "My maternal grandmother is visiting.",
+          "blank": "mormor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.2",
+          "fr": "Min farfar lagar cykeln.",
+          "en": "My paternal grandfather repairs the bike.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Min farfar lagar cykeln.",
+          "exEn": "My paternal grandfather repairs the bike.",
+          "blank": "farfar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.3",
+          "fr": "Pappa ringer min morfar.",
+          "en": "Dad phones my maternal grandfather.",
+          "note": "Morfar is the speaker's mother's father.",
+          "ex": "Pappa ringer min morfar.",
+          "exEn": "Dad phones my maternal grandfather.",
+          "blank": "morfar",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.4",
+          "fr": "Min farmor bor här.",
+          "en": "My paternal grandmother lives here.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Min farmor bor här.",
+          "exEn": "My paternal grandmother lives here.",
+          "blank": "farmor",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.5",
+          "fr": "Jag har en yngre bror.",
+          "en": "I have a younger brother.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Jag har en yngre bror.",
+          "exEn": "I have a younger brother.",
+          "blank": "bror",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.6",
+          "fr": "Min syster hämtar barnen.",
+          "en": "My sister picks up the children.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Min syster hämtar barnen.",
+          "exEn": "My sister picks up the children.",
+          "blank": "syster",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.7",
+          "fr": "Hennes dotter är sex år.",
+          "en": "Her daughter is six.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Hennes dotter är sex år.",
+          "exEn": "Her daughter is six.",
+          "blank": "dotter",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.8",
+          "fr": "Vår son ska börja skolan.",
+          "en": "Our son is about to start school.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Vår son ska börja skolan.",
+          "exEn": "Our son is about to start school.",
+          "blank": "son",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.9",
+          "fr": "Min kusin kommer på söndag.",
+          "en": "My cousin is coming on Sunday.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Min kusin kommer på söndag.",
+          "exEn": "My cousin is coming on Sunday.",
+          "blank": "kusin",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "family-vocab.10",
+          "fr": "Hans föräldrar äter här ikväll.",
+          "en": "His parents are eating here tonight.",
+          "note": "Swedish distinguishes grandparents on each parent's side: mormor is your mother's mother, and farfar is your father's father. Learn relatives in short family relationships as well as isolated words.",
+          "ex": "Hans föräldrar äter här ikväll.",
+          "exEn": "His parents are eating here tonight.",
+          "blank": "föräldrar",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "family-vocab.p1",
+          "fr": "Min mormor hälsar på.",
+          "en": "maternal grandmother",
+          "ex": "Min mormor hälsar på.",
+          "exEn": "My maternal grandmother is visiting.",
+          "options": [
+            "paternal grandmother",
+            "maternal grandfather",
+            "paternal grandfather"
+          ],
+          "mode": "recognition",
+          "ask": "Min mormor hälsar på. — In this sentence, what does “mormor” mean?"
+        },
+        {
+          "id": "family-vocab.p2",
+          "fr": "Pappa ringer min morfar.",
+          "en": "maternal grandfather",
+          "ex": "Pappa ringer min morfar.",
+          "exEn": "Dad phones my maternal grandfather.",
+          "options": [
+            "paternal grandfather",
+            "maternal grandmother",
+            "paternal grandmother"
+          ],
+          "mode": "recognition",
+          "ask": "Pappa ringer min morfar. — In this sentence, what does “morfar” mean?"
+        },
+        {
+          "id": "family-vocab.p3",
+          "fr": "Mammas bror är min morbror.",
+          "en": "maternal uncle",
+          "ex": "Mammas bror är min morbror.",
+          "exEn": "My mother's brother is my maternal uncle.",
+          "options": [
+            "paternal uncle",
+            "brother-in-law",
+            "male cousin"
+          ],
+          "mode": "recognition",
+          "ask": "Mammas bror är min morbror. — In this sentence, what does “morbror” mean?"
+        }
+      ]
+    },
+    {
+      "id": "food-drink-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+        "examples": [
+          {
+            "fr": "Jag äter frukost hemma.",
+            "en": "I eat breakfast at home.",
+            "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar."
+          },
+          {
+            "fr": "Vi tar en fika efter jobbet.",
+            "en": "We take a coffee break after work.",
+            "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vad blir det till middag?",
+            "en": "What is there for dinner?",
+            "note": "Middag refers here to the main evening meal."
+          }
+        ],
+        "commonMistake": "Fika usually means a social coffee break. It need not be a full meal, and someone who joins can drink tea instead."
+      },
+      "items": [
+        {
+          "id": "food-drink-vocab.1",
+          "fr": "Jag äter frukost hemma.",
+          "en": "I eat breakfast at home.",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Jag äter frukost hemma.",
+          "exEn": "I eat breakfast at home.",
+          "blank": "frukost",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.2",
+          "fr": "Vi tar en fika efter jobbet.",
+          "en": "We take a coffee break after work.",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Vi tar en fika efter jobbet.",
+          "exEn": "We take a coffee break after work.",
+          "blank": "fika",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.3",
+          "fr": "Vad blir det till middag?",
+          "en": "What is there for dinner?",
+          "note": "Middag refers here to the main evening meal.",
+          "ex": "Vad blir det till middag?",
+          "exEn": "What is there for dinner?",
+          "blank": "middag",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.4",
+          "fr": "Jag dricker mjölk till maten.",
+          "en": "I drink milk with the meal.",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Jag dricker mjölk till maten.",
+          "exEn": "I drink milk with the meal.",
+          "blank": "mjölk",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.5",
+          "fr": "Vill du ha smör på brödet?",
+          "en": "Would you like butter on your bread?",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Vill du ha smör på brödet?",
+          "exEn": "Would you like butter on your bread?",
+          "blank": "smör",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.6",
+          "fr": "Vi kokar potatis till fisken.",
+          "en": "We boil potatoes to go with the fish.",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Vi kokar potatis till fisken.",
+          "exEn": "We boil potatoes to go with the fish.",
+          "blank": "potatis",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.7",
+          "fr": "Han tar en smörgås med ost.",
+          "en": "He has a sandwich with cheese.",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Han tar en smörgås med ost.",
+          "exEn": "He has a sandwich with cheese.",
+          "blank": "smörgås",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.8",
+          "fr": "Jag vill ha vatten utan is.",
+          "en": "I would like water without ice.",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Jag vill ha vatten utan is.",
+          "exEn": "I would like water without ice.",
+          "blank": "vatten",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.9",
+          "fr": "Hon skär ett äpple i bitar.",
+          "en": "She cuts an apple into pieces.",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Hon skär ett äpple i bitar.",
+          "exEn": "She cuts an apple into pieces.",
+          "blank": "äpple",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "food-drink-vocab.10",
+          "fr": "Det är ris i skålen.",
+          "en": "There is rice in the bowl.",
+          "note": "At a café or a meal, distinguish what you eat, what you drink and the meal itself. Frukost is breakfast, lunch is lunch and middag is the main dinner meal. An order often starts with jag tar.",
+          "ex": "Det är ris i skålen.",
+          "exEn": "There is rice in the bowl.",
+          "blank": "ris",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "food-drink-vocab.p1",
+          "fr": "Vi tar en fika efter jobbet.",
+          "en": "coffee break",
+          "ex": "Vi tar en fika efter jobbet.",
+          "exEn": "We take a coffee break after work.",
+          "options": [
+            "full dinner",
+            "breakfast",
+            "packed lunch"
+          ],
+          "mode": "recognition",
+          "ask": "Vi tar en fika efter jobbet. — In this sentence, what does “fika” mean?"
+        },
+        {
+          "id": "food-drink-vocab.p2",
+          "fr": "Vill du ha smör på brödet?",
+          "en": "butter",
+          "ex": "Vill du ha smör på brödet?",
+          "exEn": "Would you like butter on your bread?",
+          "options": [
+            "cheese",
+            "milk",
+            "cream"
+          ],
+          "mode": "recognition",
+          "ask": "Vill du ha smör på brödet? — In this sentence, what does “smör” mean?"
+        },
+        {
+          "id": "food-drink-vocab.p3",
+          "fr": "En kopp te, tack.",
+          "en": "tea",
+          "ex": "En kopp te, tack.",
+          "exEn": "A cup of tea, please.",
+          "options": [
+            "coffee",
+            "juice",
+            "water"
+          ],
+          "mode": "recognition",
+          "ask": "En kopp te, tack. — In this sentence, what does “te” mean?"
+        }
+      ]
+    },
+    {
+      "id": "home-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+        "examples": [
+          {
+            "fr": "Vi lagar mat i vårt kök.",
+            "en": "We cook in our kitchen.",
+            "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold."
+          },
+          {
+            "fr": "Barnet vilar i sitt sovrum.",
+            "en": "The child rests in their bedroom.",
+            "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ställ mjölken i kylen.",
+            "en": "Put the milk in the fridge.",
+            "note": "The fridge keeps food cold."
+          }
+        ],
+        "commonMistake": "A våning can be a whole floor of a building. Rum names a room. Identify the room or object from the activity it supports."
+      },
+      "items": [
+        {
+          "id": "home-vocab.1",
+          "fr": "Vi lagar mat i vårt kök.",
+          "en": "We cook in our kitchen.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Vi lagar mat i vårt kök.",
+          "exEn": "We cook in our kitchen.",
+          "blank": "kök",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.2",
+          "fr": "Barnet vilar i sitt sovrum.",
+          "en": "The child rests in their bedroom.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Barnet vilar i sitt sovrum.",
+          "exEn": "The child rests in their bedroom.",
+          "blank": "sovrum",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.3",
+          "fr": "Ställ mjölken i kylen.",
+          "en": "Put the milk in the fridge.",
+          "note": "The fridge keeps food cold.",
+          "ex": "Ställ mjölken i kylen.",
+          "exEn": "Put the milk in the fridge.",
+          "blank": "kylen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.4",
+          "fr": "Mina skor står i hallen.",
+          "en": "My shoes are in the hallway.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Mina skor står i hallen.",
+          "exEn": "My shoes are in the hallway.",
+          "blank": "hallen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.5",
+          "fr": "Vi har ett litet badrum.",
+          "en": "We have a small bathroom.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Vi har ett litet badrum.",
+          "exEn": "We have a small bathroom.",
+          "blank": "badrum",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.6",
+          "fr": "Boken ligger på hyllan.",
+          "en": "The book is on the shelf.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Boken ligger på hyllan.",
+          "exEn": "The book is on the shelf.",
+          "blank": "hyllan",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.7",
+          "fr": "Soffan står i vardagsrummet.",
+          "en": "The sofa is in the living room.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Soffan står i vardagsrummet.",
+          "exEn": "The sofa is in the living room.",
+          "blank": "vardagsrummet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.8",
+          "fr": "Lägg tröjan i skåpet.",
+          "en": "Put the jumper in the cupboard.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Lägg tröjan i skåpet.",
+          "exEn": "Put the jumper in the cupboard.",
+          "blank": "skåpet",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.9",
+          "fr": "Det kokar på spisen.",
+          "en": "Something is boiling on the stove.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Det kokar på spisen.",
+          "exEn": "Something is boiling on the stove.",
+          "blank": "spisen",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "home-vocab.10",
+          "fr": "Jag bäddar min säng.",
+          "en": "I make my bed.",
+          "note": "A room name often tells you what happens there: a kök is for cooking, and a sovrum is for sleeping. Distinguish the objects carrying out those jobs, for example a spis for cooking and a kyl for keeping food cold.",
+          "ex": "Jag bäddar min säng.",
+          "exEn": "I make my bed.",
+          "blank": "säng",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "home-vocab.p1",
+          "fr": "Ställ mjölken i kylen.",
+          "en": "fridge",
+          "ex": "Ställ mjölken i kylen.",
+          "exEn": "Put the milk in the fridge.",
+          "options": [
+            "oven",
+            "sink",
+            "dishwasher"
+          ],
+          "mode": "recognition",
+          "ask": "Ställ mjölken i kylen. — In this sentence, what does “kylen” mean?"
+        },
+        {
+          "id": "home-vocab.p2",
+          "fr": "Lägg tröjan i skåpet.",
+          "en": "cupboard",
+          "ex": "Lägg tröjan i skåpet.",
+          "exEn": "Put the jumper in the cupboard.",
+          "options": [
+            "table",
+            "chair",
+            "bed"
+          ],
+          "mode": "recognition",
+          "ask": "Lägg tröjan i skåpet. — In this sentence, what does “skåpet” mean?"
+        },
+        {
+          "id": "home-vocab.p3",
+          "fr": "Vi tänder lampan vid dörren.",
+          "en": "lamp",
+          "ex": "Vi tänder lampan vid dörren.",
+          "exEn": "We switch on the lamp by the door.",
+          "options": [
+            "bell",
+            "lock",
+            "heater"
+          ],
+          "mode": "recognition",
+          "ask": "Vi tänder lampan vid dörren. — In this sentence, what does “lampan” mean?"
+        }
+      ]
+    },
+    {
+      "id": "colors-vocab",
+      "category": "vocabulary",
+      "level": "A1",
+      "teaching": {
+        "rule": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+        "examples": [
+          {
+            "fr": "Hon väljer en grön tröja.",
+            "en": "She chooses a green sweater.",
+            "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns."
+          },
+          {
+            "fr": "Taket är svart.",
+            "en": "The roof is black.",
+            "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Vi tar de röda kopparna.",
+            "en": "We take the red cups.",
+            "note": "Röda agrees with a plural noun."
+          }
+        ],
+        "commonMistake": "Distinguish the colour itself from its grammatical ending. Rött and röda both mean red in the appropriate context."
+      },
+      "items": [
+        {
+          "id": "colors-vocab.1",
+          "fr": "Hon väljer en grön tröja.",
+          "en": "She chooses a green sweater.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Hon väljer en grön tröja.",
+          "exEn": "She chooses a green sweater.",
+          "blank": "grön",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.2",
+          "fr": "Taket är svart.",
+          "en": "The roof is black.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Taket är svart.",
+          "exEn": "The roof is black.",
+          "blank": "svart",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.3",
+          "fr": "Vi tar de röda kopparna.",
+          "en": "We take the red cups.",
+          "note": "Röda agrees with a plural noun.",
+          "ex": "Vi tar de röda kopparna.",
+          "exEn": "We take the red cups.",
+          "blank": "röda",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.4",
+          "fr": "Havet är blått idag.",
+          "en": "The sea is blue today.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Havet är blått idag.",
+          "exEn": "The sea is blue today.",
+          "blank": "blått",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.5",
+          "fr": "Dörren är gul.",
+          "en": "The door is yellow.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Dörren är gul.",
+          "exEn": "The door is yellow.",
+          "blank": "gul",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.6",
+          "fr": "Jag har en vit mössa.",
+          "en": "I have a white hat.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Jag har en vit mössa.",
+          "exEn": "I have a white hat.",
+          "blank": "vit",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.7",
+          "fr": "Stolen är brun.",
+          "en": "The chair is brown.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Stolen är brun.",
+          "exEn": "The chair is brown.",
+          "blank": "brun",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.8",
+          "fr": "Skorna är grå.",
+          "en": "The shoes are grey.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Skorna är grå.",
+          "exEn": "The shoes are grey.",
+          "blank": "grå",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.9",
+          "fr": "Barnet målar en rosa blomma.",
+          "en": "The child paints a pink flower.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Barnet målar en rosa blomma.",
+          "exEn": "The child paints a pink flower.",
+          "blank": "rosa",
+          "testable": true,
+          "alts": []
+        },
+        {
+          "id": "colors-vocab.10",
+          "fr": "Hennes väska är lila.",
+          "en": "Her bag is purple.",
+          "note": "Use colour words to identify and describe objects. Common patterns include röd, rött, röda and grön, grönt, gröna. Some colour words, including rosa, commonly keep the same form across different nouns.",
+          "ex": "Hennes väska är lila.",
+          "exEn": "Her bag is purple.",
+          "blank": "lila",
+          "testable": true,
+          "alts": []
+        }
+      ],
+      "probes": [
+        {
+          "id": "colors-vocab.p1",
+          "fr": "Taket är svart.",
+          "en": "black",
+          "ex": "Taket är svart.",
+          "exEn": "The roof is black.",
+          "options": [
+            "white",
+            "brown",
+            "blue"
+          ],
+          "mode": "recognition",
+          "ask": "Taket är svart. — In this sentence, what does “svart” mean?"
+        },
+        {
+          "id": "colors-vocab.p2",
+          "fr": "Vi tar de röda kopparna.",
+          "en": "red",
+          "ex": "Vi tar de röda kopparna.",
+          "exEn": "We take the red cups.",
+          "options": [
+            "blue",
+            "pink",
+            "brown"
+          ],
+          "mode": "recognition",
+          "ask": "Vi tar de röda kopparna. — In this sentence, what does “röda” mean?"
+        },
+        {
+          "id": "colors-vocab.p3",
+          "fr": "På bordet står ett ___ glas.",
+          "en": "grönt",
+          "ex": "På bordet står ett grönt glas.",
+          "exEn": "There is a green glass on the table.",
+          "options": [
+            "grön",
+            "gröna",
+            "grönast"
+          ],
+          "mode": "recognition",
+          "ask": "Complete the Swedish sentence for “There is a green glass on the table.”: På bordet står ett ___ glas."
         }
       ]
     }

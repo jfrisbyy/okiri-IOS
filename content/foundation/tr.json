@@ -15381,9 +15381,9 @@
         },
         {
           "id": "question-particle-with-tenses.8",
-          "fr": "Evde misin, yoksa dışarıda mı?",
+          "fr": "Evde misin, yoksa dışarıda mısın?",
           "en": "Are you at home or outside?",
-          "ex": "Evde misin, yoksa dışarıda mı?",
+          "ex": "Evde misin, yoksa dışarıda mısın?",
           "exEn": "Are you at home or outside?",
           "blank": "misin",
           "note": "Yoksa introduces the second possibility.",
@@ -16571,7 +16571,7 @@
         "examples": [
           {
             "fr": "Dayım uzun boylu.",
-            "en": "My uncle is tall.",
+            "en": "My maternal uncle is tall.",
             "note": "Uzun boylu describes height."
           },
           {
@@ -16593,9 +16593,9 @@
         {
           "id": "describing-people.1",
           "fr": "Dayım uzun boylu.",
-          "en": "My uncle is tall.",
+          "en": "My maternal uncle is tall.",
           "ex": "Dayım uzun boylu.",
-          "exEn": "My uncle is tall.",
+          "exEn": "My maternal uncle is tall.",
           "blank": "uzun boylu",
           "note": "Uzun boylu describes height.",
           "testable": true,
@@ -17274,7 +17274,7 @@
           "en": "hâlâ",
           "options": [
             "hala",
-            "halağı",
+            "hemen",
             "hal"
           ],
           "ex": "Otobüs hâlâ gelmedi.",
@@ -18554,7 +18554,7 @@
           "ex": "Ben okuyayım, sen yaz.",
           "exEn": "Let me read and you write.",
           "mode": "recognition",
-          "ask": "Who volunteers to read? Ben okuyayım."
+          "ask": "What does the speaker offer to do? Ben okuyayım."
         },
         {
           "id": "group-task-language.p2",
@@ -19846,17 +19846,17 @@
         },
         {
           "id": "third-person-imperative-sin.p2",
-          "fr": "Onlar da ___. (let them hear)",
-          "en": "duysunlar",
+          "fr": "Onlar da duysunlar.",
+          "en": "Those other people should hear too.",
           "options": [
-            "duydum",
-            "duyalım",
-            "duyuyorsun"
+            "The speaker alone should hear.",
+            "The listener alone should hear.",
+            "The speaker and listener should hear together."
           ],
           "ex": "Onlar da duysunlar.",
           "exEn": "Let them hear too.",
           "mode": "recognition",
-          "ask": "Choose the plural third-person form. Onlar da ___. (let them hear)"
+          "ask": "Who is meant to hear? Onlar da duysunlar."
         },
         {
           "id": "third-person-imperative-sin.p3",
@@ -19870,7 +19870,7 @@
           "ex": "Burada sigara içmeyiniz.",
           "exEn": "Please do not smoke here.",
           "mode": "recognition",
-          "ask": "What does this formal sign say? Sigara içmeyiniz."
+          "ask": "As a register comparison, what does this formal sign tell readers? Sigara içmeyiniz."
         }
       ]
     },
@@ -20317,9 +20317,9 @@
         {
           "id": "holidays-and-religious-expressions.5",
           "fr": "Ramazan Bayramı yaklaşıyor.",
-          "en": "Ramazan Bayramı is approaching.",
+          "en": "Eid al-Fitr, the holiday at the end of Ramadan, is approaching.",
           "ex": "Ramazan Bayramı yaklaşıyor.",
-          "exEn": "Ramazan Bayramı is approaching.",
+          "exEn": "Eid al-Fitr, the holiday at the end of Ramadan, is approaching.",
           "blank": "Ramazan Bayramı",
           "note": "The name identifies a specific holiday.",
           "testable": true,
@@ -20354,7 +20354,7 @@
           "ex": "Kandiliniz mübarek olsun.",
           "exEn": "Wishing you a blessed kandil night.",
           "blank": "Kandiliniz mübarek olsun",
-          "note": "Choose the greeting when it suits the occasion and recipient.",
+          "note": "A kandil is one of several special Islamic nights observed in Turkey. The greeting does not identify which night.",
           "testable": true,
           "alts": []
         },
@@ -20582,31 +20582,31 @@
         },
         {
           "id": "double-consonants.p2",
-          "fr": "hak + ı",
+          "fr": "Bu onun ___. (hak)",
           "en": "hakkı",
           "options": [
             "hakı",
-            "haka",
-            "hakıı"
+            "hakkım",
+            "hakka"
           ],
-          "ex": "Hakkı var.",
-          "exEn": "That person has the right.",
+          "ex": "Bu onun hakkı.",
+          "exEn": "This is his right.",
           "mode": "recognition",
-          "ask": "Choose the standard suffixed form. hak + ı"
+          "ask": "Complete “This is his right” with the standard possessive form. Bu onun ___. (hak)"
         },
         {
           "id": "double-consonants.p3",
-          "fr": "his + i",
+          "fr": "Bu ___ tanıyorum. (his)",
           "en": "hissi",
           "options": [
             "hisi",
-            "hisu",
-            "hisiği"
+            "hissim",
+            "hisse"
           ],
           "ex": "Bu hissi tanıyorum.",
           "exEn": "I recognize this feeling.",
           "mode": "recognition",
-          "ask": "Which spelling preserves the consonant in the suffixed form? his + i"
+          "ask": "Complete “I recognize this feeling” using the definite object form. Bu ___ tanıyorum. (his)"
         }
       ]
     }

@@ -77,3 +77,24 @@ The B review used a written tag and frequency bridge, not recorded playback. Hea
 | purpose-mak-icin.p3 | The question now asks for a translation preserving participants and purpose. |
 | light-verbs-etmek-olmak.p2 | The distractors are now first-person plural as well. Karar aldık is excluded because it could be correct. |
 | shopping-money-vocab.p3 | The question now asks which action the cashier requests. |
+
+## Accuracy A, concepts 81–112 and pedagogy B, concepts 91–100
+
+[Final linguistic review](C2-tr-review-A-484dd70.md) · [Written pedagogy review](C2-tr-review-B-753cd0d.md)
+
+| Finding | Resolution |
+|---|---|
+| question-particle-with-tenses.8 | Both sides of the alternative retain the second-person ending, with misin and mısın in harmony. |
+| describing-people.1 | The gloss now specifies a maternal uncle. |
+| holidays-and-religious-expressions.5/.8 | Named Eid al-Fitr and its timing in English, and explained what a kandil night is without assuming the speaker's beliefs or which night the greeting refers to. |
+| double-consonants.p2–3 | Supplied Turkish sentence context and English meaning, preserving the diagnostic undoubled distractor and replacing the other distractors with genuine forms. |
+| circumflex-and-loan-vowel-length.p2 | Replaced halağı with hemen (immediately), preserving a unique key for “still”. |
+
+## Pedagogy B, concepts 101–112
+
+[Final pedagogy review](C2-tr-review-B-484dd70.md)
+
+| Finding | Resolution |
+|---|---|
+| group-task-language.p1 | The question asks what the speaker offers to do. The keyed reply translates that offer. |
+| third-person-imperative-sin.p2–3 | Added a meaning question distinguishing a direction about another group from instructions about the speaker or listener. Marked the formal sign explicitly as a register comparison. |

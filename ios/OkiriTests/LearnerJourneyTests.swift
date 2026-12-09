@@ -6,7 +6,7 @@ import Testing
 struct LearnerJourneyTests {
     private let firstDay = EngineFixtures.now
     private let grammar = "negation"
-    private let recognition = "fixture-recognition-only"
+    private let recognition = "passe-simple"
     private let lemma = 4_242
 
     private var secondDay: Date { firstDay + EngineFixtures.day }
@@ -22,12 +22,12 @@ struct LearnerJourneyTests {
     }
 
     private func seed(_ store: AppStore) throws {
-        let index = try #require(store.concepts.firstIndex { $0.id == grammar })
-        store.concepts[index].alpha = 10
-        store.concepts[index].observationCount = 9
-        var recognitionOnly = EngineFixtures.concept(recognition, alpha: 10)
-        recognitionOnly.productive = false
-        store.concepts.append(recognitionOnly)
+        for id in [grammar, recognition] {
+            let index = try #require(store.concepts.firstIndex { $0.id == id })
+            store.concepts[index].alpha = 10
+            store.concepts[index].observationCount = 9
+        }
+        #expect(store.concept(recognition)?.productive == false)
     }
 
     private func observe(_ label: String, concept: Concept) {

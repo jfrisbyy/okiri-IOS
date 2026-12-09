@@ -66,6 +66,52 @@ struct ContextualSelectionTests {
         #expect(track.select(from: a, through: unspecified) == nil)
     }
 
+    @Test func onlyPersonalSelectionCarriesSourcePageIntent() throws {
+        let ref = SourceRef(kind: .news, id: "example.invalid", platform: .news, name: "Synthetic source")
+        let token = ContextualCaptureSource.Token(cueID: first.id, index: 1)
+        let personal = try #require(ContextualCaptureSource(scope: .personal, targetLanguageCode: "fr",
+            itemID: "synthetic-item", attributionID: "synthetic-attribution",
+            cues: [first], allowsCrossCueSelection: false, sourcePageRef: ref))
+        let tap = try #require(personal.select(from: token, through: token))
+        #expect(tap.sourcePageRef == ref)
+        let encoded = try JSONEncoder().encode(tap)
+        let restored = try JSONDecoder().decode(ContextualCaptureSelection.self, from: encoded)
+        #expect(restored.sourcePageRef == ref)
+
+        let classroom = try #require(ContextualCaptureSource(scope: .classroom(id: "synthetic-class"),
+            targetLanguageCode: "fr", itemID: "synthetic-item", attributionID: "synthetic-attribution",
+            cues: [first], allowsCrossCueSelection: false, sourcePageRef: ref))
+        let privateSelection = try #require(classroom.select(from: token, through: token))
+        #expect(privateSelection.sourcePageRef == nil)
+        #expect(privateSelection.attributionID == "synthetic-attribution")
+        var forged = privateSelection
+        forged.sourcePageRef = ref
+        #expect(!forged.isValid)
+    }
+
+    @Test func watchedReviewedTrackKeepsCanonicalCueIDsAndRejectsStaleDisplayData() throws {
+        let track = try #require(ContextualCaptureSource(scope: .personal, targetLanguageCode: "fr",
+            itemID: "synthetic-item", attributionID: nil, cues: [first, second], allowsCrossCueSelection: true))
+        let lines = [
+            TranscriptSegment(id: first.id, text: first.text, start: 1, duration: 1),
+            TranscriptSegment(id: second.id, text: second.text, start: 2, duration: 1)
+        ]
+        let accepted = TranscriptCapture.approvedWatchTranscript(lines, source: track, itemID: "synthetic-item",
+                                                                 targetLanguageCode: "fr")
+        #expect(accepted == .segments(lines, language: .french, origin: .nativeFrench))
+        #expect(TranscriptCapture.approvedWatchTranscript(lines, source: track, itemID: "same-asset-other-item",
+                                                           targetLanguageCode: "fr") == .noCaptions)
+        let withdrawn = TranscriptCapture.approvedWatchTranscript(lines, source: nil, itemID: "synthetic-item",
+                                                                  targetLanguageCode: "fr")
+        #expect(withdrawn == .noCaptions)
+        let unstable = TranscriptSegment(id: "provider-local-index", text: first.text, start: 1, duration: 1)
+        #expect(TranscriptCapture.approvedWatchTranscript([unstable, lines[1]], source: track,
+            itemID: "synthetic-item", targetLanguageCode: "fr") == .noCaptions)
+        let invalidDuration = TranscriptSegment(id: first.id, text: first.text, start: 1, duration: 0)
+        #expect(TranscriptCapture.approvedWatchTranscript([invalidDuration, lines[1]], source: track,
+            itemID: "synthetic-item", targetLanguageCode: "fr") == .noCaptions)
+    }
+
     @Test func transcriptAdapterRequiresTheExactNativeTargetCue() throws {
         let track = try source()
         let current = [

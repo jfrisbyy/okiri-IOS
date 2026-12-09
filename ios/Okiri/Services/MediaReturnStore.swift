@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 
 nonisolated enum MediaReturnScope: Codable, Hashable, Sendable {
     case personal
@@ -41,7 +42,7 @@ nonisolated struct MediaReturnTarget: Codable, Hashable, Sendable {
         self.init(itemID: item.id, assetID: video.videoId, clipWindow: video.clipWindow)
     }
 
-    fileprivate var isValid: Bool {
+    var isValid: Bool {
         guard [itemID, assetID].allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
             return false
         }
@@ -58,7 +59,7 @@ nonisolated struct MediaReturnCue: Codable, Hashable, Sendable {
     let sourceRevision: String
     let timestamp: Double?
 
-    fileprivate func isValid(in target: MediaReturnTarget) -> Bool {
+    func isValid(in target: MediaReturnTarget) -> Bool {
         guard [cueID, sourceRevision].allSatisfy({ !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
             return false
         }
@@ -99,15 +100,18 @@ nonisolated struct MediaReturnShowing: Hashable, Sendable {
 /// sets and cloud snapshots. Each operation reads the latest state on the main
 /// actor so multiple hosts cannot consume or overwrite each other's requests.
 @MainActor
+@Observable
 final class MediaReturnStore {
     private struct Record: Codable {
         var request: MediaReturnRequest
         var retryIDs: Set<UUID> = []
         var status: MediaReturnStatus = .pending
+        var libraryLabel: String?
     }
 
     private static let storageKey = "ff.mediaReturnRequests.v1"
     private let defaults: UserDefaults
+    private var changeCount = 0
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -122,7 +126,8 @@ final class MediaReturnStore {
     /// and permission for this exact item in both its origin and destination.
     func save(actionID: UUID, target: MediaReturnTarget, cue: MediaReturnCue? = nil,
               from current: MediaReturnContext, to destination: MediaReturnScope,
-              now: Date = Date(), authorize: (MediaReturnRequest) -> Bool) throws -> MediaReturnRequest? {
+              now: Date = Date(), libraryLabel: String? = nil,
+              authorize: (MediaReturnRequest) -> Bool) throws -> MediaReturnRequest? {
         guard [current.learnerID, current.targetLanguageCode].allSatisfy({
             !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }), current.scope.isValid, target.isValid, cue?.isValid(in: target) != false,
@@ -152,7 +157,7 @@ final class MediaReturnStore {
             try persist(records)
             return pending
         }
-        records.append(Record(request: request))
+        records.append(Record(request: request, libraryLabel: current.scope == .personal ? libraryLabel : nil))
         try persist(records)
         return request
     }
@@ -161,8 +166,18 @@ final class MediaReturnStore {
     /// remain pending while ineligible and can still be explicitly undone.
     func eligibleRequests(in current: MediaReturnContext,
                           authorize: (MediaReturnRequest) -> Bool) throws -> [MediaReturnRequest] {
-        try load().filter { $0.status == .pending && $0.request.context == current }
-            .map(\.request).filter(authorize)
+        try pendingRequests(in: current).filter(authorize)
+    }
+
+    /// Private owner controls such as Undo can see still-pending requests after
+    /// media eligibility is withdrawn. The feed consumes `eligibleRequests`.
+    func pendingRequests(in current: MediaReturnContext) throws -> [MediaReturnRequest] {
+        try pendingRecords(in: current).map(\.request)
+    }
+
+    /// Labels stay in local, private Library rows. The feed request carries only media identity and provenance.
+    func pendingLibraryLabels(in current: MediaReturnContext) throws -> [(id: UUID, label: String?)] {
+        try pendingRecords(in: current).map { ($0.request.id, $0.libraryLabel) }
     }
 
     func status(requestID: UUID, in current: MediaReturnContext) throws -> MediaReturnStatus? {
@@ -193,16 +208,23 @@ final class MediaReturnStore {
             $0.request.id == requestID && $0.request.context == current && $0.status == .pending
         }), eligible(records[index].request) else { return false }
         records[index].status = status
+        records[index].libraryLabel = nil
         try persist(records)
         return true
     }
 
     private func load() throws -> [Record] {
+        _ = changeCount // Invalidate observing Library and feed projections when state changes.
         guard let data = defaults.data(forKey: Self.storageKey) else { return [] }
         return try JSONDecoder().decode([Record].self, from: data)
     }
 
+    private func pendingRecords(in current: MediaReturnContext) throws -> [Record] {
+        try load().filter { $0.status == .pending && $0.request.context == current }
+    }
+
     private func persist(_ records: [Record]) throws {
         defaults.set(try JSONEncoder().encode(records), forKey: Self.storageKey)
+        changeCount &+= 1
     }
 }

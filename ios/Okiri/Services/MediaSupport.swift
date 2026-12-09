@@ -231,6 +231,13 @@ nonisolated enum ContextualCaptureScope: Codable, Hashable, Sendable {
         if case .classroom(let id) = self { return !id.isEmpty }
         return true
     }
+
+    fileprivate var allowsSourcePage: Bool {
+        switch self {
+        case .personal, .synthetic: return true
+        case .classroom: return false
+        }
+    }
 }
 
 /// The original publisher's revision and logical grapheme range travel with each cue.
@@ -262,9 +269,13 @@ nonisolated struct ContextualCaptureSelection: Codable, Hashable, Sendable {
     let itemID: String
     let attributionID: String?
     let spans: [ContextualCaptureSpan]
+    /// A trusted host can offer the current source page using this reference.
+    /// The attribution ID survives even when the page is unavailable.
+    var sourcePageRef: SourceRef? = nil
 
     var isValid: Bool {
         scope.isValid && !targetLanguageCode.isEmpty && !itemID.isEmpty
+            && (sourcePageRef.map { scope.allowsSourcePage && !$0.id.isEmpty } ?? true)
             && !spans.isEmpty && Set(spans.map(\.cueID)).count == spans.count
             && spans.allSatisfy { $0.selectedText?.contains(where: { $0.isLetter }) == true }
     }
@@ -299,12 +310,15 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
     let targetLanguageCode: String
     let itemID: String
     let attributionID: String?
+    let sourcePageRef: SourceRef?
     let cues: [Cue]
     let allowsCrossCueSelection: Bool
 
     init?(scope: ContextualCaptureScope, targetLanguageCode: String, itemID: String,
-          attributionID: String?, cues: [Cue], allowsCrossCueSelection: Bool) {
+          attributionID: String?, cues: [Cue], allowsCrossCueSelection: Bool,
+          sourcePageRef: SourceRef? = nil) {
         guard scope.isValid, !targetLanguageCode.isEmpty, !itemID.isEmpty,
+              sourcePageRef?.id.isEmpty != true,
               !cues.isEmpty, Set(cues.map(\.id)).count == cues.count else { return nil }
         for cue in cues {
             guard !cue.tokenRanges.isEmpty else { return nil }
@@ -320,6 +334,7 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
         self.targetLanguageCode = targetLanguageCode
         self.itemID = itemID
         self.attributionID = attributionID
+        self.sourcePageRef = scope.allowsSourcePage ? sourcePageRef : nil
         self.cues = cues
         self.allowsCrossCueSelection = allowsCrossCueSelection
     }
@@ -346,7 +361,8 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
             spans.append(cue.span(range))
         }
         return ContextualCaptureSelection(scope: scope, targetLanguageCode: targetLanguageCode,
-                                          itemID: itemID, attributionID: attributionID, spans: spans)
+                                          itemID: itemID, attributionID: attributionID, spans: spans,
+                                          sourcePageRef: sourcePageRef)
     }
 
     /// Replaying both endpoints enforces current scope, revision, ordering and
@@ -382,6 +398,17 @@ nonisolated struct ContextualCaptureSource: Hashable, Sendable {
 nonisolated enum TranscriptCapture {
     /// The surface stamped on the capture (`OriginalContext.sourceTab`).
     static let sourceTab = "watch"
+
+    /// A trusted host may supply a reviewed caption track with its canonical
+    /// cue IDs. The Watch player still establishes current playback availability.
+    static func approvedWatchTranscript(_ segments: [TranscriptSegment], source: ContextualCaptureSource?,
+                                        itemID: String?, targetLanguageCode: String) -> TranscriptResult {
+        guard let source, let itemID, source.scope == .personal,
+              segments.allSatisfy({ $0.duration.isFinite && $0.duration > 0 }),
+              matchingSource(source, itemID: itemID, targetLanguageCode: targetLanguageCode,
+                             segments: segments, origin: .nativeFrench) != nil else { return .noCaptions }
+        return .segments(segments, language: .target(code: targetLanguageCode), origin: .nativeFrench)
+    }
 
     /// Binds approved cue data to the actual text on the Watch surface. Provider
     /// translations and changed captions cannot inherit the original ranges.

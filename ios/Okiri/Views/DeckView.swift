@@ -912,10 +912,14 @@ private struct LibraryClipsSection: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var filter: LibraryClipFilter = .all
+    @State private var showReturnError = false
 
     var body: some View {
+        let access = store.personalLibraryAccess
         let shown = LibraryCatalog.clips(store.savedFeedItems, filter: filter)
+        let pending = (try? store.pendingLibraryMediaReturns(access: access)) ?? []
         return VStack(alignment: .leading, spacing: Space.md) {
+            if !pending.isEmpty { pendingReturns(pending, access: access) }
             if !store.savedFeedItems.isEmpty { chips }
             SectionHeader(title: filter == .all ? LibrarySegment.clips.title : filter.title,
                           trailing: LibraryCopy.count(shown.count, of: .clips))
@@ -924,10 +928,45 @@ private struct LibraryClipsSection: View {
             } else {
                 LazyVGrid(columns: twoColumns, spacing: Layout.tileSpacing) {
                     ForEach(shown) { item in
-                        ClipTile(item: item, onOpen: { open(item) }, onRemove: { remove(item) })
+                        let source = LibraryMediaReturnSource.bookmark(id: item.id, access: access)
+                        ClipTile(item: item, onOpen: { open(item) }, onRemove: { remove(item) },
+                                 onReturn: store.canRequestLibraryMediaReturn(source) ? { requestReturn(source) } : nil)
                     }
                 }
             }
+        }
+        .alert("Couldn’t update the return request", isPresented: $showReturnError) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+
+    private func pendingReturns(_ requests: [LibraryPendingMediaReturn], access: LibraryAccess) -> some View {
+        VStack(alignment: .leading, spacing: Space.sm) {
+            SectionHeader(title: "For You requests")
+            ForEach(requests) { request in
+                HStack {
+                    Text(request.title)
+                        .scaledFont(14, weight: .medium)
+                    Spacer()
+                    Button("Undo") {
+                        do {
+                            showReturnError = try !store.undoLibraryMediaReturn(requestID: request.id, access: access)
+                        } catch {
+                            showReturnError = true
+                        }
+                    }
+                    .buttonStyle(.okiriGlass)
+                    .accessibilityLabel("Undo return request for \(request.title)")
+                }
+            }
+        }
+    }
+
+    private func requestReturn(_ source: LibraryMediaReturnSource) {
+        do {
+            showReturnError = try store.requestLibraryMediaReturn(source) == nil
+        } catch {
+            showReturnError = true
         }
     }
 
@@ -972,6 +1011,7 @@ private struct ClipTile: View {
     let item: SavedFeedItem
     let onOpen: () -> Void
     let onRemove: () -> Void
+    let onReturn: (() -> Void)?
 
     private var destination: SavedClipDestination { SavedClipDestination.of(item) }
 
@@ -991,6 +1031,11 @@ private struct ClipTile: View {
         .pressable()
         .disabled(!destination.isOpenable)
         .contextMenu {
+            if let onReturn {
+                Button(action: onReturn) {
+                    Label("Request in For You", systemImage: "arrow.uturn.forward")
+                }
+            }
             Button(role: .destructive, action: onRemove) {
                 Label("Remove from saved", systemImage: "bookmark.slash")
             }
@@ -1000,6 +1045,9 @@ private struct ClipTile: View {
         .accessibilityHint(hint)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction(named: "Remove from saved", onRemove)
+        .accessibilityActions {
+            if let onReturn { Button("Request in For You", action: onReturn) }
+        }
     }
 
     private var hint: String {
@@ -1152,7 +1200,7 @@ private struct WordDetailSheet: View {
 
     var body: some View {
         if let word = store.openLibraryCard(reference, access: store.personalLibraryAccess) {
-            WordDetail(word: word)
+            WordDetail(word: word, reference: reference)
         } else {
             ContentUnavailableView("Card unavailable", systemImage: "rectangle.slash")
         }
@@ -1161,8 +1209,10 @@ private struct WordDetailSheet: View {
 
 private struct WordDetail: View {
     let word: GapItem
+    let reference: LibraryCardReference
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @State private var showReturnError = false
 
     var body: some View {
         ScrollView {
@@ -1175,6 +1225,19 @@ private struct WordDetail: View {
                     example
                 }
                 if let selection = word.contextualSelection { sourceRevisions(selection) }
+                let returnSource = LibraryMediaReturnSource.card(reference)
+                if store.canRequestLibraryMediaReturn(returnSource) {
+                    Button {
+                        do {
+                            showReturnError = try store.requestLibraryMediaReturn(returnSource) == nil
+                        } catch {
+                            showReturnError = true
+                        }
+                    } label: {
+                        Label("Request video in For You", systemImage: "arrow.uturn.forward")
+                    }
+                    .buttonStyle(.okiriGlass)
+                }
                 strengthRow
                 GapDetailPanel(gap: word)
             }
@@ -1185,6 +1248,9 @@ private struct WordDetail: View {
         .scrollIndicators(.hidden)
         .background(AuraBackground())
         .presentationDragIndicator(.visible)
+        .alert("Couldn’t update the return request", isPresented: $showReturnError) {
+            Button("OK", role: .cancel) {}
+        }
     }
 
     private var topRow: some View {

@@ -35,6 +35,7 @@ struct WatchPlayerView: View {
     let video: YTVideo
     private let contextualSource: ContextualCaptureSource?
     private let contextualItemID: String?
+    private let reviewedTranscript: [TranscriptSegment]?
     private let contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)?
     /// "Next video" on the unavailable state (docs/unavailable-videos.md): the caller moves
     /// on (the feed closes Watch and goes to the next card). Nil: the button closes Watch.
@@ -65,12 +66,8 @@ struct WatchPlayerView: View {
     /// on every re-appearance, not just on id changes, so without this marker
     /// leaving the player and coming back would re-translate settled lines.
     @State private var translationRunFor = 0
-    /// The `attempt` the transcript has already been fetched for. Same reason as
-    /// `translationRunFor`: `.task(id:)` re-runs when the view re-appears, which
-    /// is exactly what leaving fullscreen does, and without this marker the
-    /// transcript on screen (and the learner's place in it) would be thrown away
-    /// and refetched from zero (talkmedia-4-2). `-1` so the first pass runs.
-    @State private var loadRunFor = -1
+    /// A loaded request stays on screen when returning from fullscreen.
+    @State private var loadRunFor: TranscriptLoadKey? = nil
 
     private let speeds: [Double] = Tuning.watchPlaybackSpeeds
 
@@ -79,12 +76,13 @@ struct WatchPlayerView: View {
     /// A trusted host binds the canonical item to its playback asset. Multiple
     /// feed items can share a single YouTube video ID.
     init(video: YTVideo, startAt: Double? = nil, contextualSource: ContextualCaptureSource? = nil,
-         contextualItemID: String? = nil,
+         contextualItemID: String? = nil, reviewedTranscript: [TranscriptSegment]? = nil,
          contextualGloss: ((ContextualCaptureSelection) -> ReviewedCaptureGloss?)? = nil,
          onNextVideo: (() -> Void)? = nil) {
         self.video = video
         self.contextualSource = contextualSource
         self.contextualItemID = contextualItemID
+        self.reviewedTranscript = reviewedTranscript
         self.contextualGloss = contextualGloss
         self.onNextVideo = onNextVideo
         _controller = State(initialValue: YouTubePlayerController(videoId: video.videoId, startAt: startAt))
@@ -127,6 +125,20 @@ struct WatchPlayerView: View {
         }
     }
 
+    private struct TranscriptLoadKey: Equatable {
+        let attempt: Int
+        let language: String
+        let itemID: String?
+        let reviewedSource: ContextualCaptureSource?
+        let reviewedTranscript: [TranscriptSegment]?
+    }
+
+    private var transcriptLoadKey: TranscriptLoadKey {
+        TranscriptLoadKey(attempt: attempt, language: store.currentTargetLanguage.code,
+                          itemID: contextualItemID, reviewedSource: contextualSource,
+                          reviewedTranscript: reviewedTranscript)
+    }
+
     private var segments: [TranscriptSegment] { transcript.segments }
 
     private var selectableTranscript: ContextualCaptureSource? {
@@ -160,7 +172,7 @@ struct WatchPlayerView: View {
         }
         .background { Theme.background.ignoresSafeArea() }
         .ignoresSafeArea(edges: .bottom)
-        .task(id: attempt) { await loadTranscript() }
+        .task(id: transcriptLoadKey) { await loadTranscript() }
         .onChange(of: selectableTranscript) { _, current in
             if let selection = selectedWord?.selection, current?.validates(selection) != true {
                 selectedWord = nil
@@ -613,7 +625,8 @@ struct WatchPlayerView: View {
     /// NOT a new attempt: `loadRunFor` keeps the transcript that is already here
     /// (talkmedia-4-2), and only the line highlight is re-synced to the player.
     private func loadTranscript() async {
-        guard loadRunFor != attempt else {
+        let request = transcriptLoadKey
+        guard loadRunFor != request else {
             updateActiveIndex(for: controller.currentTime)
             // A translation pass the learner interrupted (by going fullscreen)
             // left lines in English; pick it up where it stopped rather than
@@ -623,11 +636,17 @@ struct WatchPlayerView: View {
         }
         transcript = .loading
         activeIndex = -1
-        let result = await TranscriptService.fetch(videoId: video.videoId, language: store.currentTargetLanguage)
-        // A fetch cut short by the view going away is not a completed attempt:
-        // the marker is only set once there is a real answer to keep.
-        guard !Task.isCancelled else { return }
-        loadRunFor = attempt
+        let result: TranscriptResult
+        if let reviewedTranscript {
+            result = TranscriptCapture.approvedWatchTranscript(reviewedTranscript, source: contextualSource,
+                                                               itemID: contextualItemID,
+                                                               targetLanguageCode: request.language)
+        } else {
+            result = await TranscriptService.fetch(videoId: video.videoId, language: store.currentTargetLanguage)
+        }
+        // A canceled fetch or a superseded selection source cannot replace current captions.
+        guard !Task.isCancelled, request == transcriptLoadKey else { return }
+        loadRunFor = request
         switch result {
         case .segments(let lines, let language, let origin):
             guard !lines.isEmpty else { transcript = .noCaptions; return }
@@ -669,12 +688,13 @@ struct WatchPlayerView: View {
     /// an interrupted pass, so all three stream the same way and none of them
     /// refetches captions that already arrived.
     private func runTranslationPass() async {
+        let request = transcriptLoadKey
         let lines = segments
         guard lines.contains(where: { $0.language == .english }) else { return }
         let origin = transcript.origin
         transcript = .loaded(lines, coverage: .of(lines, finished: false, stop: nil), origin: origin)
         for await progress in TranscriptService.translateToTarget(lines, language: store.currentTargetLanguage) {
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, request == transcriptLoadKey else { return }
             transcript = .loaded(progress.segments, coverage: progress.coverage, origin: origin)
         }
     }

@@ -68,6 +68,8 @@ final class AppStore {
     /// Installed by a host with current source revisions, rights and workspace
     /// authority. The pinned app has no approved contextual producer yet.
     @ObservationIgnored var maySaveContextualSelection: ((ContextualCaptureSelection, LibraryAccess) -> Bool)?
+    /// Resolves current source identity and return rights for the active personal Library.
+    var libraryMediaReturnPolicy: ((String, MediaReturnCue?, LibraryAccess) -> MediaReturnTarget?)?
     var gaps: [GapItem] = []
     var concepts: [Concept] = []
     var errors: [ErrorRecord] = []
@@ -397,6 +399,7 @@ final class AppStore {
     /// written to UserDefaults. The headless driver and tests use that so the
     /// REAL engine runs on synthetic gaps/concepts without touching a device.
     private let persistence: UserDefaults?
+    @ObservationIgnored private(set) lazy var libraryMediaReturns = persistence.map { MediaReturnStore(defaults: $0) }
 
     /// Local personal memberships only. Card schedules live in the learner's gaps.
     private(set) var libraryReviewSetsByLanguage = LanguageKeyed<[LibraryReviewSet]>()
@@ -2476,6 +2479,7 @@ final class AppStore {
         libraryReviewRecordID = UUID()
         persistence?.removeObject(forKey: libraryReviewSetsKey)
         maySaveContextualSelection = nil
+        libraryMediaReturnPolicy = nil
         savedFeedItems = []
         // `languagePair` stays: it is the device's choice, not the learner's record.
         fullLessonPasses = [:]

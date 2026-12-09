@@ -1210,6 +1210,7 @@ struct GlossSheet: View {
         HStack(alignment: .top, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(term)
+                    .accessibilityIdentifier("reader-gloss-term")
                     .scaledSerifDisplay(term.count > 22 ? 22 : 28, weight: .bold)
                     .foregroundStyle(Theme.primaryText)
                     .fixedSize(horizontal: false, vertical: true)

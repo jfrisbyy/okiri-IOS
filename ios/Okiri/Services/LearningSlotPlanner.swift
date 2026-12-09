@@ -242,9 +242,8 @@ nonisolated enum LearningSlotPlanner {
     }
 
     /// The best candidate's index, nil when there is none. A concept already shown
-    /// this session is skipped unless nothing else is left. Within that pool, a
-    /// check that serves due recall leads unless flow is easing off. Ties go to
-    /// the kind, then the id.
+    /// this session is skipped unless nothing else is left. Due recall competes
+    /// through the proof value. Ties go to the kind, then the id.
     static func pick(_ candidates: [LearningCardCandidate], targets: [String: ConceptTarget],
                      session: LearningPlannerSession, profile: LearningPlannerProfile) -> Int? {
         let eligible = candidates.indices.filter { isEligible(candidates[$0], targets: targets) }
@@ -252,13 +251,8 @@ nonisolated enum LearningSlotPlanner {
             candidates[i].conceptId.map { !session.conceptsShown.contains($0) } ?? true
         }
         let pool = fresh.isEmpty ? eligible : fresh
-        let owedRecall = session.bias == .ease ? [] : pool.filter { i in
-            let candidate = candidates[i]
-            guard candidate.kind == .recallCheck, let conceptId = candidate.conceptId else { return false }
-            return targets[conceptId]?.servableEvidence.contains(.recall) == true
-        }
         var best: (index: Int, value: Double)? = nil
-        for i in owedRecall.isEmpty ? pool : owedRecall {
+        for i in pool {
             let v = value(candidates[i], targets: targets, session: session, profile: profile)
             if let b = best {
                 let (k, bk) = (candidates[i], candidates[b.index])

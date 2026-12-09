@@ -260,9 +260,8 @@ extension AppStore {
                           rng: inout LessonRandom) -> [FeedItem] {
         guard limit > 0, currentTargetLanguage.code == language.code else { return [] }
         let day = dayKey(now)
-        var queues: [(FeedProvingTarget, [GapItem])] = targets.compactMap { target in
-            guard target.recallAllowedToday || !target.needs.contains(.recall) else { return nil }
-            return (target, FeedPractice.microCandidates(gaps(forConcept: target.conceptId), conceptId: target.conceptId, now: now))
+        var queues: [(FeedProvingTarget, [GapItem])] = targets.map { target in
+            (target, FeedPractice.microCandidates(gaps(forConcept: target.conceptId), conceptId: target.conceptId, now: now))
         }
         var out: [FeedItem] = []
         var progressed = true
@@ -282,6 +281,12 @@ extension AppStore {
                     break
                 }
             }
+        }
+        // Keep the round-robin cap shared across the same concepts when a recall
+        // is waiting for a later day, so it cannot expand the other review queues.
+        let deferred = Set(targets.filter { !$0.recallAllowedToday && $0.needs.contains(.recall) }.map(\.conceptId))
+        if !deferred.isEmpty {
+            out.removeAll { card in card.proving.map { deferred.contains($0.conceptId) } ?? false }
         }
         return out
     }

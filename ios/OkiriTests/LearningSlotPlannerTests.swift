@@ -125,14 +125,13 @@ struct LearningSlotPlannerTests {
 
     // MARK: - Planner
 
-    @Test func dueRecallLeadsTheLearningSlotUntilTheLearnerSucceedsIndependently() {
-        let other = input("other", mastery: 0.9, proof: proof(recognition: [yesterday], recall: [yesterday]))
+    @Test func dueRecallWinsOverTeachingTheSameConceptUntilIndependentSuccess() {
         let assisted = input("practice", proof: proof(recognition: [yesterday]))
         let independent = input("practice", proof: proof(recognition: [yesterday], recall: [today], productive: [today]))
-        let candidates = [scene("other"), recall("practice")]
+        let candidates = [micro("practice"), recall("practice")]
         let session = LearningPlannerSession()
-        #expect(LearningSlotPlanner.pick(candidates, targets: targets([other, assisted]), session: session, profile: profile()) == 1)
-        #expect(LearningSlotPlanner.pick(candidates, targets: targets([other, independent]), session: session, profile: profile()) == 0)
+        #expect(LearningSlotPlanner.pick(candidates, targets: targets([assisted]), session: session, profile: profile()) == 1)
+        #expect(LearningSlotPlanner.pick(candidates, targets: targets([independent]), session: session, profile: profile()) == 0)
     }
 
     @Test func aNearMasteryGrammarConceptMissingProductionGetsASceneOrTypedRecallNotAMicroLesson() throws {

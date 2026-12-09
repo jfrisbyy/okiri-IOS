@@ -71,7 +71,14 @@ nonisolated enum FSRS {
         guard let state else { return makeInitialState(grade: grade, now: now) }
 
         let r = retrievability(state: state, now: now)
+        // Engine audit B1: how much of a full, spaced review this answer is. 1 at or past
+        // the due date; 0 for an answer given moments after the last one.
+        let spacing = state.reps == 0 ? 1 : spacingCredit(retrievability: r)
         var difficulty = nextDifficulty(current: state.difficulty, grade: grade)
+        if grade != .again {
+            // A success in the same sitting says nothing about how hard the card is to keep.
+            difficulty = state.difficulty + (difficulty - state.difficulty) * spacing
+        }
         difficulty = min(Tuning.fsrsDifficultyRange.upperBound, max(Tuning.fsrsDifficultyRange.lowerBound, difficulty))
 
         let newStability: Double
@@ -89,7 +96,16 @@ nonisolated enum FSRS {
         } else if grade == .again {
             newStability = lapseStability(difficulty: difficulty, stability: state.stability, retrievability: r)
         } else {
-            newStability = successStability(difficulty: difficulty, stability: state.stability, retrievability: r, grade: grade)
+            let grown = successStability(difficulty: difficulty, stability: state.stability, retrievability: r,
+                                         grade: grade, spacing: spacing)
+            // A success always comes back later than a miss at the same moment would
+            // (`EvalSchedulerTests.monotone`): a card whose stability sits under the
+            // minimum interval used to land on that floor either way. The margin scales
+            // with the spacing, so a repeat in the same sitting still moves nothing.
+            let missInterval = nextInterval(stability: lapseStability(
+                difficulty: nextDifficulty(current: state.difficulty, grade: .again),
+                stability: state.stability, retrievability: r))
+            newStability = max(grown, missInterval * (1 + Tuning.fsrsSuccessOverMissMargin * spacing))
         }
 
         let interval = nextInterval(stability: newStability)
@@ -127,17 +143,34 @@ nonisolated enum FSRS {
         return d
     }
 
+    /// How much of a spaced review an answer at retrievability `r` is worth (engine
+    /// audit B1). Memory is strengthened by retrieving something that had begun to
+    /// fade: published FSRS scales growth by `e^{w(1 − R)} − 1`, which is 0 at R = 1.
+    /// The growth term here did not, so every answer multiplied stability by 1.4–1.8
+    /// whatever the elapsed time, and a word met for the first time today (three answers
+    /// in its lesson, two more in the feed) was scheduled 19 days out. The credit is
+    /// linear in the forgetting so far: 0 for an answer given seconds after the last
+    /// one, 1 once recall has fallen to the requested retention (the due date), where
+    /// the schedule is unchanged.
+    static func spacingCredit(retrievability r: Double) -> Double {
+        let forgotten = 1 - min(1, max(0, r))
+        let atDue = max(1e-9, 1 - requestRetention)
+        return min(1, forgotten / atDue)
+    }
+
     /// Success growth: stability grows by a term that is larger for easier cards
     /// (headroom below `Tuning.fsrsGrowthDifficultyCeiling`) and for recalls that
-    /// were hard-won (low retrievability), scaled by `Tuning.fsrsGrowthRate` and
-    /// shaped by the grade (`fsrsHardPenalty` / `fsrsEasyBonus`).
-    private static func successStability(difficulty: Double, stability: Double, retrievability: Double, grade: ReviewGrade) -> Double {
+    /// were hard-won (low retrievability), scaled by `Tuning.fsrsGrowthRate`,
+    /// shaped by the grade (`fsrsHardPenalty` / `fsrsEasyBonus`) and by how spaced
+    /// the answer was (`spacingCredit`).
+    private static func successStability(difficulty: Double, stability: Double, retrievability: Double,
+                                         grade: ReviewGrade, spacing: Double) -> Double {
         let hardPenalty = grade == .hard ? Tuning.fsrsHardPenalty : 1.0
         let easyBonus = grade == .easy ? Tuning.fsrsEasyBonus : 1.0
         let headroom = exp(Tuning.fsrsGrowthScale * (Tuning.fsrsGrowthDifficultyCeiling - difficulty))
         let recallBoost = 1 + (1 - retrievability) * Tuning.fsrsGrowthRetrievabilityWeight
         let growth = headroom * recallBoost
-        return stability * (1 + growth * Tuning.fsrsGrowthRate * hardPenalty * easyBonus)
+        return stability * (1 + growth * Tuning.fsrsGrowthRate * hardPenalty * easyBonus * spacing)
     }
 
     /// Multiplicative, monotone lapse: the new stability is a fraction (< 1) of the
@@ -164,4 +197,10 @@ nonisolated enum FSRS {
         let interval = (stability / factor) * (pow(requestRetention, 1 / decay) - 1)
         return max(Tuning.fsrsMinIntervalDays, interval)   // engine-11-6
     }
+}
+
+// Engine accuracy tuning (audit B1); beside its reader while `Tuning.swift` is a shared hot file.
+nonisolated extension Tuning {
+    /// How much later than a miss a fully spaced success is scheduled at the least.
+    static let fsrsSuccessOverMissMargin: Double = 0.25
 }

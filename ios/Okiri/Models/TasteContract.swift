@@ -311,6 +311,15 @@ nonisolated protocol TasteScoring: Sendable {
     var session: TasteSessionState { get }
     /// The domain bandit has little evidence on this level-1 node (exploration slots).
     func hasLowEvidence(domain: Int) -> Bool
+    /// Engine audit A5: how much the learner has seen of a domain that is still worth an
+    /// exploration slot (decayed impressions; lower is newer), nil when it is not one:
+    /// it has enough evidence, or the learner already likes it.
+    func explorationNovelty(domain: Int) -> Double?
     /// One Thompson sample per level-1 taste domain (node id → 0…1).
     func domainSamples<G: RandomNumberGenerator>(using rng: inout G) -> [Int: Double]
+}
+
+nonisolated extension TasteScoring {
+    /// By default every low-evidence domain is equally new.
+    func explorationNovelty(domain: Int) -> Double? { hasLowEvidence(domain: domain) ? 0 : nil }
 }

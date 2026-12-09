@@ -157,6 +157,15 @@ nonisolated struct TasteSnapshot: TasteScoring {
         return b.alpha + b.beta < Tuning.tasteBanditLowEvidence
     }
 
+    /// Engine audit A5: a domain is worth an exploration slot while its bandit evidence
+    /// is low AND its long-term read is not already positive
+    /// (`Tuning.tasteExploreLikedAbove`): what the learner demonstrably likes is shown
+    /// for its value, not as "something new". The answer is how much of it they have seen.
+    func explorationNovelty(domain: Int) -> Double? {
+        guard hasLowEvidence(domain: domain), longTermBackOff(domain) <= Tuning.tasteExploreLikedAbove else { return nil }
+        return nodeWeights[domain] ?? 0
+    }
+
     func domainSamples<G: RandomNumberGenerator>(using rng: inout G) -> [Int: Double] {
         var out: [Int: Double] = [:]
         for root in tree.roots where tree.isTaste(root) && !mutedDomains.contains(root) {
@@ -280,4 +289,10 @@ nonisolated final class TasteSnapshotMemo: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         reads[id] = read
     }
+}
+
+// Engine accuracy tuning (audit A5); beside its reader while `Tuning.swift` is a shared hot file.
+nonisolated extension Tuning {
+    /// A domain whose long-term affinity is above this is liked already: not an exploration target.
+    static let tasteExploreLikedAbove: Double = 0.15
 }

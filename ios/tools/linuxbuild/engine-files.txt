@@ -25,6 +25,7 @@ Services/ActivityCredit.swift
 Services/AnswerGrader.swift
 Services/AppEntry.swift
 Services/ArticleText.swift
+Services/AbilityEstimate.swift
 Services/AssessmentService.swift
 Services/CaptureBuilder.swift
 Services/ClipFinder.swift

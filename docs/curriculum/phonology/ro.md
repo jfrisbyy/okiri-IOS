@@ -97,7 +97,7 @@ Main allophones:
 - **/r/:** listed as an alveolar trill [V: en.wikipedia.org/wiki/Romanian_phonology, read 9 December 2026]; in running speech it is very often a single
   tap [ɾ], with a full trill in emphatic or initial position [I]. Uvular r is idiosyncratic, not
   standard [I].
-- **/t/, /d/** (with /t͡s/, /s/, /z/) are apico-dental; **/n/, /l/, /r/** are apico-alveolar, not dental [V Romanian phonology (Wikipedia), en.wikipedia.org, read 2026-12-09; corrected from "/t/, /d/, /n/ are dental"] (map §5 Hindi note [V-doc], which concerns /t/ and /d/ only).
+- **/t/, /d/** (with /t͡s/, /s/, /z/) are apico-dental; **/n/, /l/, /r/** are alveolar rather than dental [V Romanian phonology (Wikipedia), en.wikipedia.org, read 2026-12-09; corrected from "/t/, /d/, /n/ are dental"; the page places them in a dental/alveolar column and marks only /t t͡s d s z/ as apico-dental, so "apico-" for /n l r/ is not stated: Q2 2026-12-09] (map §5 Hindi note [V-doc], which concerns /t/ and /d/ only).
 - **/l/** is clear (not velarised) in all positions [I].
 - Voiceless plosives are unaspirated [I].
 - A non-syllabic labial marker /ʷ/ existed in Old Romanian and survives in some local speech; no

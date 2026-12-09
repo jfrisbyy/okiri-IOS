@@ -15,6 +15,7 @@ evidence_sources_fetched: 13
 evidence_sources_unreachable: 2
 evidence_tags_upgraded: 6
 evidence_claims_corrected: 2
+q2_check: 5 sampled, 1 errors, re-checked in full
 ```
 
 Two independent AI reviewer passes over the four Romanian files (map `docs/curriculum/ro.md`,
@@ -146,3 +147,20 @@ Not fetched: DOOM3 (doom.lingv.ro, 200 on a bare request, content is a search in
 | 1 | phonology | Consonants, main allophones (`/t/, /d/, /n/`) | "/t/, /d/, /n/ are dental, not alveolar" [I] | /t/, /d/ (with /t͡s/, /s/, /z/) apico-dental; /n/, /l/, /r/ apico-alveolar [V] | Wikipedia, Romanian phonology: "/t t͡s d s z/ are apico-dental", "/n l r/ are apico-alveolar" |
 | 2 | phonology | Prosody, rhythm | "between stress-timed and syllable-timed" [I] | "syllable-timed, like most Romance languages" [V] | Wikipedia, Romanian phonology: "Romanian is syllable-timed, along with most Romance languages (but not Portuguese)" |
 | 3 | phonology | Sound and spelling, c and g table | che, chi "(palatalised [kʲ])" and ghe, ghi "([ɡʲ])" under a blanket [V] | the same two cells now carry their own [I] (downgrade) | Wikipedia gives only /k/ and /ɡ/ for these spellings and says nothing on palatalisation |
+
+## Q2 spot-check (Fable 5.1, 2026-12-09)
+
+**Q2: 5 sampled, 1 errors, re-checked in full.** Claims upgraded by the evidence pass were listed by diff of the four content files between `9c2a7075` and the branch head (7 new `[V]`/`[V-att]` tags, duplicates on one line counted separately); sample = `random.Random("Q2-ro-2026-12-09").sample`, at least 10 % and at least 5. Each cited source was re-fetched by the checker itself with curl (WebFetch was not available in the session); PDFs were read with pdftotext or rendered to images; Wikipedia pages as raw wikitext. Error = the fetched text does not state the tagged claim or the cited section. Gate: at most 5 % errors.
+
+| # | file:line | tag (short) | result | what the source says |
+|---|---|---|---|---|
+| 0 | `ro.md:59` | [V Vasiu and Arieșan, "RFL – Cohesion. Linking words and phr… | hold | diacronia.ro V4042 PDF: cites Moldovan, Pop, Uricaru 2002, Nivel prag, Strasbourg, Consiliul Europei |
+| 2 | `phonology/ro.md:100` | [V Romanian phonology (Wikipedia), en.wikipedia.org, read 20… | error | Romanian phonology raw: footnote marks only /t t͡s d s z/ as apico-dental in a dental/alveolar column; 'apico-alveolar' for /n l r/ is not stated. Reworded, tag kept |
+| 3 | `phonology/ro.md:122` | [V Romanian phonology (Wikipedia), en.wikipedia.org, read 20… | hold | raw: î at the beginning and end of words, â elsewhere, î kept after prefixes (neînțeles) |
+| 4 | `phonology/ro.md:144` | [V Romanian phonology (Wikipedia), en.wikipedia.org, read 20… | hold | raw: /i/ and /j/ both spelled i; word-final palatalisation |
+| 5 | `phonology/ro.md:154` | [V-att Wikipedia "Romanian phonology" example text transcrip… | hold | raw: sample transcription has [jel] |
+
+Full re-check of the remaining 2 upgrades (gate failed on the sample): 0 further error(s).
+
+Corrections applied (claims reworded to what the source states or the unsupported part retagged `[I]`):
+- phonology/ro.md `/t/ /d/` line: '/n/, /l/, /r/ are apico-alveolar, not dental' -> 'alveolar rather than dental', with what the page states

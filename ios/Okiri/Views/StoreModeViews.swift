@@ -255,29 +255,50 @@ struct StoreModeWatchView: View {
 
     var body: some View {
         GeometryReader { geo in
-            VStack(alignment: .leading, spacing: Space.lg) {
+            VStack(alignment: .leading, spacing: 0) {
                 topBar
                 player(width: Double(geo.size.width), height: Double(geo.size.height))
+                    .frame(maxWidth: .infinity)
                 panel
                 Spacer(minLength: 0)
             }
         }
-        .background { Theme.background.ignoresSafeArea() }
+        .background {
+            LinearGradient(colors: [Theme.kitForest, Theme.kitPine], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+        }
         .environment(\.colorScheme, .dark)
     }
 
+    /// The kit's player header: back, the source's mark and name, the title. Nothing here is over the video.
     private var topBar: some View {
-        HStack(spacing: 12) {
-            GlassCircleButton(systemImage: "chevron.left", accessibilityLabel: "Back") {
+        HStack(spacing: Space.sm) {
+            Button {
                 Haptics.tap(); dismiss()
+            } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: Theme.minimumHitTarget, height: Theme.minimumHitTarget)
+                    .contentShape(Rectangle())
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(video.title).scaledFont(15, weight: .semibold).foregroundStyle(.white).lineLimit(2)
-                Text(video.channel).font(.caption).foregroundStyle(Theme.textSecondary).lineLimit(1)
+            .buttonStyle(.plain)
+            .accessibilityLabel("Back")
+            FeedCreatorMark(monogram: String(video.channel.prefix(1)), size: 34)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(video.channel)
+                    .kitSans(11, weight: .medium)
+                    .foregroundStyle(Color.white.opacity(0.82))
+                    .lineLimit(1)
+                Text(video.title)
+                    .kitSans(17, weight: .medium, tight: true)
+                    .foregroundStyle(.white)
+                    .lineLimit(2)
             }
-            Spacer()
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal, Space.lg).padding(.top, Space.sm)
+        .padding(.horizontal, Space.sm)
+        .padding(.vertical, Space.sm)
     }
 
     private func player(width: Double, height: Double) -> some View {
@@ -312,17 +333,18 @@ struct StoreModeWatchView: View {
         .accessibilityElement(children: .contain)
     }
 
+    /// Under the player: the note that captions are YouTube's, and the way out to YouTube.
     private var panel: some View {
-        VStack(alignment: .leading, spacing: Space.md) {
+        VStack(alignment: .leading, spacing: Space.sm) {
             Label(Tuning.storeModeYouTubeCaptionsNote, systemImage: "captions.bubble")
                 .scaledFont(StoreLayout.noteSize, weight: .medium)
-                .foregroundStyle(.white.opacity(0.75))
-            WatchOnYouTubeButton(videoId: video.videoId, isShort: false)
+                .foregroundStyle(.white.opacity(0.78))
+            WatchOnYouTubeButton(videoId: video.videoId, isShort: false, asLink: true)
+            KitRule(color: Color.white.opacity(0.18))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Space.md)
-        .glassSurface(in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .padding(.horizontal, Space.md)
+        .padding(.horizontal, 22)
+        .padding(.top, Space.xl)
     }
 
     private func next() {

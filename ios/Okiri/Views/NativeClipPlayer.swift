@@ -4,6 +4,14 @@ import Foundation
 import SwiftUI
 import UIKit
 
+private enum PlayerLayout {
+    /// The upright layout's side margin and the source mark in the header.
+    static let margin: CGFloat = 22
+    static let mark: CGFloat = 34
+    /// The scrim under the caption and the transport when the picture fills the screen.
+    static let immersiveScrim: CGFloat = 220
+}
+
 /// A direct-media surface. The host supplies the current permission decision,
 /// and can drop it while the player is on screen.
 struct NativeClipPlayer: View {
@@ -68,40 +76,15 @@ struct NativeClipPlayer: View {
         GeometryReader { geometry in
             let widescreen = geometry.size.width > geometry.size.height && !typeSize.isAccessibilitySize
             if assetURL == nil || didFail {
-                VStack(spacing: Space.lg) {
-                    header
-                    Spacer()
-                    ContentUnavailableView("Video unavailable", systemImage: "play.slash",
-                                           description: Text("This video can’t play here right now."))
-                    Spacer()
-                }
+                unavailable
             } else if widescreen || (portrait && !typeSize.isAccessibilitySize) {
-                ZStack {
-                    NativeVideoLayer(player: player, fillsFrame: portrait && !widescreen)
-                        .ignoresSafeArea()
-                    VStack(spacing: Space.sm) {
-                        header
-                        Spacer(minLength: 0)
-                        if let activeCue { caption(activeCue) }
-                        controls
-                    }
-                    .padding(.horizontal, Space.md)
-                }
+                immersive(widescreen: widescreen)
             } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: Space.md) {
-                        header
-                        NativeVideoLayer(player: player, fillsFrame: false)
-                            .aspectRatio(portrait ? 9.0 / 16.0 : 16.0 / 9.0, contentMode: .fit)
-                            .accessibilityLabel("Video")
-                        if let activeCue { caption(activeCue).padding(.horizontal, Space.md) }
-                        controls
-                    }
-                }
+                upright
             }
         }
         .foregroundStyle(.white)
-        .background(Color(red: 0.07, green: 0.15, blue: 0.13).ignoresSafeArea())
+        .background(ground.ignoresSafeArea())
         .task(id: loadKey) { [loadKey] in await runPlayback(loadKey) }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { pause() }
@@ -119,12 +102,77 @@ struct NativeClipPlayer: View {
         .sheet(isPresented: $transcriptOpen) { transcript }
     }
 
+    // MARK: Layouts (native kit, references/interaction/player.jpg)
+
+    /// The kit's deep green ground under the frame and the captions.
+    private var ground: some View {
+        LinearGradient(colors: [Theme.kitForest, Theme.kitPine], startPoint: .top, endPoint: .bottom)
+    }
+
+    private var unavailable: some View {
+        VStack(spacing: Space.lg) {
+            header
+            Spacer()
+            ContentUnavailableView("Video unavailable", systemImage: "play.slash",
+                                   description: Text("This video can’t play here right now."))
+            Spacer()
+        }
+    }
+
+    /// The picture fills the screen (landscape, or a portrait clip): captions and transport sit on it.
+    private func immersive(widescreen: Bool) -> some View {
+        ZStack {
+            NativeVideoLayer(player: player, fillsFrame: portrait && !widescreen)
+                .ignoresSafeArea()
+            VStack(spacing: 0) {
+                Spacer(minLength: 0)
+                LinearGradient(colors: [.clear, Color.black.opacity(0.62)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: PlayerLayout.immersiveScrim)
+            }
+            .ignoresSafeArea()
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+            VStack(spacing: Space.sm) {
+                header
+                Spacer(minLength: 0)
+                if let activeCue { caption(activeCue, onPicture: true, centered: widescreen) }
+                transport(showsTranscript: true)
+            }
+            .padding(.horizontal, Space.md)
+            .padding(.bottom, Space.xs)
+        }
+    }
+
+    /// Upright with a horizontal film: the whole frame, then the caption and the transcript below it.
+    private var upright: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                header
+                    .padding(.bottom, Space.xs)
+                NativeVideoLayer(player: player, fillsFrame: false)
+                    .aspectRatio(portrait ? 9.0 / 16.0 : 16.0 / 9.0, contentMode: .fit)
+                    .accessibilityLabel("Video")
+                transport(showsTranscript: false)
+                    .padding(.horizontal, Space.sm)
+                VStack(alignment: .leading, spacing: Space.lg) {
+                    if let activeCue { caption(activeCue, onPicture: false, centered: false) }
+                    if !track.isEmpty { transcriptButton }
+                    KitRule(color: Color.white.opacity(0.18))
+                }
+                .padding(.horizontal, PlayerLayout.margin)
+                .padding(.top, PlayerLayout.margin)
+            }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+    }
+
     private var header: some View {
         HStack(spacing: Space.sm) {
             Button {
                 dismiss()
             } label: {
                 Image(systemName: "xmark")
+                    .font(.system(size: 15, weight: .semibold))
                     .frame(minWidth: 44, minHeight: 44)
                     .contentShape(Rectangle())
             }
@@ -132,19 +180,26 @@ struct NativeClipPlayer: View {
             .accessibilityLabel("Close player")
             .accessibilityIdentifier("native-clip-close")
             .keyboardShortcut(.cancelAction)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.headline)
-                Text(sourceName).font(.caption)
+            FeedCreatorMark(monogram: String(sourceName.prefix(1)), size: PlayerLayout.mark)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(sourceName)
+                    .kitSans(11, weight: .medium)
+                    .foregroundStyle(Color.white.opacity(0.82))
+                    .lineLimit(1)
+                Text(title)
+                    .kitSans(17, weight: .medium, tight: true)
+                    .lineLimit(1)
             }
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, Space.md)
+        .shadow(color: Color.black.opacity(0.45), radius: 4, y: 1)
+        .padding(.horizontal, Space.sm)
         .padding(.vertical, Space.xs)
-        .background(.black.opacity(0.60), in: RoundedRectangle(cornerRadius: Radius.card))
     }
 
-    private func caption(_ cue: TranscriptSegment) -> some View {
-        VStack(alignment: .leading, spacing: Space.xs) {
+    private func caption(_ cue: TranscriptSegment, onPicture: Bool, centered: Bool) -> some View {
+        let cueFont: Font = onPicture ? Font.title2.weight(.semibold) : Font.title.weight(.semibold)
+        return VStack(alignment: centered ? .center : .leading, spacing: Space.xs) {
             if let source = selectionSource,
                source.itemID.utf8.elementsEqual(clearance.target.itemID.utf8),
                source.targetLanguageCode.utf8.elementsEqual(currentTarget.utf8),
@@ -156,7 +211,7 @@ struct NativeClipPlayer: View {
                                                         itemID: source.itemID, attributionID: source.attributionID,
                                                         cues: [reviewed], allowsCrossCueSelection: false,
                                                         sourcePageRef: source.sourcePageRef) {
-                ContextualCaptureText(source: singleCue, font: .headline, foreground: .white,
+                ContextualCaptureText(source: singleCue, font: cueFont, foreground: .white,
                                       onHold: pause, includesInstructions: false,
                                       onSelection: { selection in
                     guard assetURL != nil, source.validates(selection) else { return }
@@ -164,45 +219,76 @@ struct NativeClipPlayer: View {
                     onSelection(selection)
                 })
             } else {
-                Text(cue.text).font(.headline)
+                Text(cue.text).font(cueFont)
             }
             if translationVisible, let translation = translations[cue.id] {
-                Text(translation).font(.subheadline).foregroundStyle(.white.opacity(0.8))
+                Text(translation)
+                    .kitSans(16)
+                    .foregroundStyle(Color.white.opacity(0.86))
             }
         }
-        .padding(Space.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.black.opacity(0.70), in: RoundedRectangle(cornerRadius: Radius.card))
+        .multilineTextAlignment(centered ? .center : .leading)
+        .shadow(color: Color.black.opacity(onPicture ? 0.6 : 0), radius: 5, y: 1)
+        .frame(maxWidth: .infinity, alignment: centered ? .center : .leading)
         .accessibilityIdentifier("native-clip-caption")
     }
 
-    private var controls: some View {
-        VStack(spacing: Space.xs) {
-            Slider(value: $time, in: start...sliderEnd) { editing in
-                seeking = editing
-                if !editing { seek(time) }
+    /// "Transcript": the kit's outlined control under the caption (upright only; on the picture the
+    /// transport carries the same action as a glyph).
+    private var transcriptButton: some View {
+        Button {
+            pause()
+            transcriptOpen = true
+        } label: {
+            HStack(spacing: Space.sm) {
+                Image(systemName: "text.alignleft")
+                    .font(.system(size: 13, weight: .semibold))
+                    .accessibilityHidden(true)
+                Text("Transcript")
+                    .kitSans(13, weight: .semibold)
             }
-            .accessibilityLabel("Playback position")
-            .disabled(!itemReady || end <= start)
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Space.sm) {
+            .padding(.horizontal, Space.lg)
+            .frame(minHeight: Theme.minimumHitTarget)
+            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.32), lineWidth: 1))
+            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Transcript")
+        .disabled(!itemReady)
+    }
+
+    /// Play, the position, the scrubber and the options, on one line where they fit.
+    private func transport(showsTranscript: Bool) -> some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Space.sm) {
+                playButton
+                Text(positionText).font(.caption.monospacedDigit())
+                scrubber
+                optionButtons(showsTranscript: showsTranscript)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                scrubber
+                HStack {
                     playButton
                     Text(positionText).font(.caption.monospacedDigit())
                     Spacer(minLength: Space.sm)
-                    optionButtons
-                }
-                VStack(alignment: .leading) {
-                    HStack {
-                        playButton
-                        Text(positionText).font(.caption.monospacedDigit())
-                    }
-                    HStack { optionButtons }
+                    optionButtons(showsTranscript: showsTranscript)
                 }
             }
         }
-        .padding(.horizontal, Space.md)
-        .padding(.vertical, Space.sm)
-        .background(.black.opacity(0.72), in: RoundedRectangle(cornerRadius: Radius.card))
+        .shadow(color: Color.black.opacity(0.4), radius: 3, y: 1)
+    }
+
+    private var scrubber: some View {
+        Slider(value: $time, in: start...sliderEnd) { editing in
+            seeking = editing
+            if !editing { seek(time) }
+        }
+        .tint(.white)
+        .frame(minWidth: 96)
+        .accessibilityLabel("Playback position")
+        .disabled(!itemReady || end <= start)
     }
 
     private var playButton: some View {
@@ -218,21 +304,25 @@ struct NativeClipPlayer: View {
         } label: {
             Image(systemName: playing ? "pause.fill" : "play.fill")
                 .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
         .accessibilityLabel(playing ? "Pause" : "Play")
         .accessibilityIdentifier("native-clip-play")
         .disabled(!itemReady)
     }
 
     @ViewBuilder
-    private var optionButtons: some View {
-        if !track.isEmpty {
+    private func optionButtons(showsTranscript: Bool) -> some View {
+        if showsTranscript, !track.isEmpty {
             Button {
                 pause()
                 transcriptOpen = true
             } label: {
                 Image(systemName: "text.alignleft").frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
             .accessibilityLabel("Transcript")
             .disabled(!itemReady)
         }
@@ -255,11 +345,13 @@ struct NativeClipPlayer: View {
                 }
             }
         } label: {
-            Image(systemName: "ellipsis").frame(minWidth: 44, minHeight: 44)
+            Image(systemName: "captions.bubble").frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
         }
         .accessibilityLabel("Playback options")
     }
 
+    /// The transcript on paper: each cue with its time; the cue being spoken is marked.
     private var transcript: some View {
         NavigationStack {
             List(track) { cue in
@@ -267,25 +359,54 @@ struct NativeClipPlayer: View {
                     seek(cue.start)
                     transcriptOpen = false
                 } label: {
-                    VStack(alignment: .leading, spacing: Space.xs) {
-                        Text(cue.text)
-                        if translationVisible, let translation = translations[cue.id] {
-                            Text(translation).foregroundStyle(.secondary)
-                        }
-                    }
+                    transcriptRow(cue)
                 }
+                .buttonStyle(.plain)
+                .listRowBackground(Color.clear)
+                .listRowSeparatorTint(Theme.kitRule)
                 .accessibilityIdentifier("native-transcript-" + cue.id)
             }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
+            .background(Theme.kitMenuPaper)
             .navigationTitle("Transcript")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Theme.kitMenuPaper, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Close") { transcriptOpen = false }
+                        .tint(Theme.kitInk)
                         .accessibilityLabel("Close transcript")
                         .accessibilityIdentifier("native-transcript-close")
                         .keyboardShortcut(.cancelAction)
                 }
             }
         }
+        .environment(\.colorScheme, .light)
+        .presentationDetents([.medium, .large])
+    }
+
+    private func transcriptRow(_ cue: TranscriptSegment) -> some View {
+        let active = activeCue?.id == cue.id
+        return HStack(alignment: .firstTextBaseline, spacing: Space.lg) {
+            Text(Duration.seconds(max(0, cue.start - start)).formatted(.time(pattern: .minuteSecond)))
+                .font(.caption.monospacedDigit().weight(.semibold))
+                .foregroundStyle(active ? Theme.kitAmberText : Theme.kitSoft)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text(cue.text)
+                    .kitSans(17, weight: active ? .semibold : .regular)
+                    .foregroundStyle(Theme.kitInk)
+                if translationVisible, let translation = translations[cue.id] {
+                    Text(translation)
+                        .kitSans(14)
+                        .foregroundStyle(Theme.kitSoft)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, Space.sm)
+        .contentShape(Rectangle())
     }
 
     private var positionText: String {

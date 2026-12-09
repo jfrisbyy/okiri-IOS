@@ -89,6 +89,11 @@ extension Theme {
     /// A conversation scenario's deep green ground.
     nonisolated static let kitPine = Color(hex: "1F302B")
 
+    // MARK: Editorial cards
+
+    /// The deep plum of a dialogue excerpt's display headline on blush paper.
+    nonisolated static let kitPlum = Color(hex: "3D2A45")
+
     // MARK: Scrims
 
     /// The fixed toolbar's scrim over the top of a post (kit: #18261e at 45% → 23% → clear).

@@ -128,12 +128,13 @@ nonisolated enum SourcePageSearchFixture {
 
     private struct Publisher: SourcePageSources {
         private let outlet = FeedV2Outlet(id: "le-phare.example", name: "Le Phare")
+        private let storyId = "74bced75-21a3-4a7c-ba07-f4a27d7c2223"
 
         func page(_ query: SourcePageQuery, installId: String) async -> SourcePageFetch {
             guard matches(query) else { return .noPage }
             let language = query.languageCode
             let summary = FeedV2NewsSummary(
-                storyId: "source-profile-fixture", summary: "Fixture article for checking Search navigation.",
+                storyId: storyId, summary: "Fixture article for checking Search navigation.",
                 summaryLevel: query.level, sourceOutlet: outlet, originalUrl: "https://le-phare.example/interview",
                 sourceLanguage: language, sourceHeadline: nil, bucket: "intl", countryCodes: []
             )
@@ -166,7 +167,7 @@ nonisolated enum SourcePageSearchFixture {
         }
 
         private func articleID(_ query: SourcePageQuery) -> String {
-            "news:source-profile-fixture:\(query.languageCode):\(query.level.rawValue)"
+            "news:\(storyId):\(query.languageCode):\(query.level.rawValue)"
         }
     }
 }

@@ -319,8 +319,14 @@ struct ReadCaptureTests {
         store.flush()
 
         let relaunched = AppStore(persistence: defaults.defaults, languageRegistry: TargetLanguageConfig.testRuns)
-        #expect(relaunched.openLibraryCard(birdRoute, access: relaunched.personalLibraryAccess) == reviewed)
-        #expect(relaunched.openLibraryCard(birdRoute, access: relaunched.personalLibraryAccess)?.fsrs == reviewed.fsrs)
+        func freshBirdRoute() throws -> LibraryCardReference {
+            let matches = relaunched.libraryMatches(query: "grue", access: relaunched.personalLibraryAccess)
+            return try #require(matches.first { $0.reference.cardID == bird.id }?.reference)
+        }
+        #expect(relaunched.openLibraryCard(birdRoute, access: relaunched.personalLibraryAccess) == nil)
+        let reopenedRoute = try freshBirdRoute()
+        #expect(relaunched.openLibraryCard(reopenedRoute, access: relaunched.personalLibraryAccess) == reviewed)
+        #expect(relaunched.openLibraryCard(reopenedRoute, access: relaunched.personalLibraryAccess)?.fsrs == reviewed.fsrs)
         #expect(relaunched.libraryMatches(query: "grue", access: relaunched.personalLibraryAccess).count == 2)
 
         #expect(relaunched.switchTargetLanguage(to: "xx", now: now))
@@ -333,7 +339,9 @@ struct ReadCaptureTests {
         #expect(relaunched.capture(first, now: now) == .rejected)
         #expect(relaunched.gaps.first?.englishTranslation == "other target")
         #expect(relaunched.switchTargetLanguage(to: "fr", now: now))
-        #expect(relaunched.openLibraryCard(birdRoute, access: relaunched.personalLibraryAccess)?.reviewCount == 1)
+        #expect(relaunched.openLibraryCard(reopenedRoute, access: relaunched.personalLibraryAccess) == nil)
+        let returnedRoute = try freshBirdRoute()
+        #expect(relaunched.openLibraryCard(returnedRoute, access: relaunched.personalLibraryAccess)?.reviewCount == 1)
 
         relaunched.beginSession(userId: "synthetic-other-owner")
         relaunched.gaps = [reviewed]

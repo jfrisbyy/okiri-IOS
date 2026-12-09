@@ -38,8 +38,9 @@ struct LibraryMediaReturnTests {
         store.flush()
         let reopened = AppStore(persistence: scratch.defaults, languageRegistry: TargetLanguageConfig.testRuns)
         #expect(reopened.savedFeedItems.isEmpty)
-        #expect(try reopened.pendingLibraryMediaReturns(access: access).map(\.id) == [request.id])
-        #expect(try reopened.pendingLibraryMediaReturns(access: access).map(\.title) == [bookmark.title])
+        #expect(try reopened.pendingLibraryMediaReturns(access: access).isEmpty)
+        #expect(try reopened.pendingLibraryMediaReturns(access: reopened.personalLibraryAccess).map(\.id) == [request.id])
+        #expect(try reopened.pendingLibraryMediaReturns(access: reopened.personalLibraryAccess).map(\.title) == [bookmark.title])
         #expect(try reopened.eligibleLibraryMediaReturns().isEmpty, "Rights must be confirmed anew after relaunch")
 
         #expect(reopened.switchTargetLanguage(to: "xx", now: requestedAt))
@@ -49,8 +50,9 @@ struct LibraryMediaReturnTests {
         let classroom = reopened.libraryAccess(in: .classroom(id: "synthetic-class"))
         #expect(try reopened.pendingLibraryMediaReturns(access: classroom).isEmpty)
         #expect(try !reopened.undoLibraryMediaReturn(requestID: request.id, access: classroom))
-        #expect(try reopened.undoLibraryMediaReturn(requestID: request.id, access: access))
-        #expect(try reopened.pendingLibraryMediaReturns(access: access).isEmpty)
+        #expect(try !reopened.undoLibraryMediaReturn(requestID: request.id, access: access))
+        #expect(try reopened.undoLibraryMediaReturn(requestID: request.id, access: reopened.personalLibraryAccess))
+        #expect(try reopened.pendingLibraryMediaReturns(access: reopened.personalLibraryAccess).isEmpty)
         #expect(reopened.savedFeedItems.isEmpty)
     }
 
@@ -131,9 +133,12 @@ struct LibraryMediaReturnTests {
         let current = try #require(store.libraryMediaReturnContext)
         store.savedFeedItems = [makeBookmark()]
         var approved = true
-        store.libraryMediaReturnPolicy = { itemID, cue, caller in
-            approved && itemID == target.itemID && cue == nil && caller == access ? target : nil
+        let authorize: (String, MediaReturnCue?, LibraryAccess) -> MediaReturnTarget? = { itemID, cue, caller in
+            approved && itemID == target.itemID && cue == nil
+                && caller.targetLanguageCode == current.targetLanguageCode
+                && caller.guestRecordID == access.guestRecordID && caller.scope == .personal ? target : nil
         }
+        store.libraryMediaReturnPolicy = authorize
         let source = LibraryMediaReturnSource.bookmark(id: target.itemID, access: access)
         let request = try #require(try store.requestLibraryMediaReturn(source, now: requestedAt))
         let presentedAt = requestedAt.addingTimeInterval(1)
@@ -147,11 +152,12 @@ struct LibraryMediaReturnTests {
                                               qualifiedImpression: true, playback: .confirmedOnScreen)
         approved = false
         #expect(!store.acknowledgeLibraryMediaReturn(requestID: request.id, shown: laterShowing))
-        #expect(try store.pendingLibraryMediaReturns(access: access).map(\.id) == [request.id])
+        #expect(try store.pendingLibraryMediaReturns(access: access).isEmpty)
+        #expect(try store.pendingLibraryMediaReturns(access: store.personalLibraryAccess).map(\.id) == [request.id])
         approved = true
         #expect(store.acknowledgeLibraryMediaReturn(requestID: request.id, shown: laterShowing))
         #expect(!store.acknowledgeLibraryMediaReturn(requestID: request.id, shown: laterShowing))
-        #expect(try store.pendingLibraryMediaReturns(access: access).isEmpty)
+        #expect(try store.pendingLibraryMediaReturns(access: store.personalLibraryAccess).isEmpty)
     }
 
     private func makeBookmark() -> SavedFeedItem {

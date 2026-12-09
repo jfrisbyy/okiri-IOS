@@ -113,8 +113,8 @@ struct FeedSelectionTests {
         #expect(!store.feedTaste.hasSeen(item.id))
     }
 
-    @Test func returningToTheSameTargetDoesNotAdmitAnOlderRequest() async {
-        let store = AppStore(persistence: nil)
+    @Test func returningToTheSameTargetDoesNotAdmitAnOlderRequest() async throws {
+        let store = AppStore(persistence: nil, languageRegistry: [.french, .synthetic("es")])
         let gate = SuspendedPage()
         let originalTarget = store.activeLanguageCode
         let scope = FeedSelectionScope(accountID: store.lastSignedInUserId, target: originalTarget)
@@ -123,8 +123,8 @@ struct FeedSelectionTests {
                               selection: .init(formats: [.videos]), scope: scope)
         let loading = Task { await model.load() }
         await gate.waitForRequest()
-        #expect(store.switchTargetLanguage(to: "es"))
-        #expect(store.switchTargetLanguage(to: originalTarget))
+        try #require(store.switchTargetLanguage(to: "es"))
+        try #require(store.switchTargetLanguage(to: originalTarget))
         await gate.resume(with: Self.video("staleTarget", channel: Self.attended))
         await loading.value
         #expect(store.activeLanguageCode == originalTarget)

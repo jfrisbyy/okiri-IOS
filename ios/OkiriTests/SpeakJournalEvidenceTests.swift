@@ -65,6 +65,8 @@ struct SpeakJournalEvidenceTests {
         #expect(store.concept("c-b")?.observationCount == 0)
         #expect(store.concept("c-a")?.proof.productiveDays == [store.dayKey(second.startedAt)])
 
+        let firstKey = try #require(store.speakEvidenceOrigin(for: first)).plannerSessionId
+        let secondKey = try #require(store.speakEvidenceOrigin(for: second)).plannerSessionId
         let frenchLedger = store.speakEvidenceLedger(language: "fr")
         guard case .applied(let retriedPlan, let replayed) = bookSecond() else {
             Issue.record("Expected a safe same-profile retry")
@@ -83,8 +85,8 @@ struct SpeakJournalEvidenceTests {
         #expect(store.speakEvidenceLedger(language: "fr") == frenchLedger)
         #expect(frenchLedger.phraseTargets.first?.timesNeeded == 1)
         #expect(frenchLedger.phraseTargets.first?.lemmaIds == [7])
-        #expect(frenchLedger.booked[first.id] == ["p:a la quincaillerie"])
-        #expect(frenchLedger.booked[second.id] == ["c:c-a"])
+        #expect(frenchLedger.booked[firstKey] == ["p:a la quincaillerie"])
+        #expect(frenchLedger.booked[secondKey] == ["c:c-a"])
     }
 
     @Test func unclosedOrWrongOwnerEmitsNothingAndUnshownRecapHelpDoesNotAssist() {

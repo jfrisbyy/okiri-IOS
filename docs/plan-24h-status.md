@@ -12,3 +12,10 @@ merging, keep both files' lines (this section is Kids-only). Newest line last. T
 - ~17:50 · Xcode: `OkiriKids` + `OkiriKidsTests` targets added to `ios/Okiri.xcodeproj` (own synchronized
   folders, no package dependencies, bundle ID placeholder `app.rork.apgxcsnbqfp5hbx27xamf.kids`). Fox
   placeholder poses, Kids privacy manifest, `ios/tools/kids_safety_lint.py`.
+- ~19:30 · French content pack (52afef1): 148 picture words + 39 sentences from the checked Foundation
+  content, Frère Jacques and Sur le pont d'Avignon verbatim from Wikisource (cited), 20 scripted English
+  fox lines; `ios/tools/kids/build_kids_content.py --check`. Le Corbeau et le Renard held for the owner
+  (a trickster fox next to the fox mascot).
+- ~20:00 · Engine + Kids harness (f6ef41a): `bash ios/tools/kidsbuild/run.sh` → safety lint 0 problems,
+  102 tests in 11 suites pass, 0 warnings. App model (aa0a51e) type-checked on Linux against the engine.
+  Child screens and parent area in progress.

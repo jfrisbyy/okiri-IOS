@@ -45,4 +45,24 @@ begin
 end;
 $$;
 SQL
-echo "pg-check: classroom lifecycle, grade bounds and service-only grants OK"
+if [ -f "$MIG/0050_school_roster.sql" ]; then
+  docker exec -i "$NAME" psql -v ON_ERROR_STOP=1 -q -U postgres -d okiri <<'SQL'
+insert into school.orgs (id, kind) values ('10000000-0000-4000-8000-000000000010', 'school');
+SQL
+  psql_run "$MIG/0050_school_roster.sql"
+  psql_run "$MIG/0049_classrooms.sql"
+  docker exec -i "$NAME" psql -v ON_ERROR_STOP=1 -q -U postgres -d okiri <<'SQL'
+do $$
+begin
+  assert (select status = 'archived' from school.roster_class_lifecycle
+          where class_id = '10000000-0000-4000-8000-0000000000a1'),
+         'replay preserves the school roster projection for eligible grades';
+  assert not exists (select 1 from school.roster_class_lifecycle
+                     where class_id = '10000000-0000-4000-8000-0000000000b1'),
+         'replay preserves the school roster grade filter';
+end;
+$$;
+SQL
+  echo "pg-check: 0049 replay preserves the 0050 school roster projection"
+fi
+echo "pg-check: classroom lifecycle, grade bounds, service-only grants and migration replay OK"

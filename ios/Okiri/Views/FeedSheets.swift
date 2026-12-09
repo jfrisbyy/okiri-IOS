@@ -493,6 +493,12 @@ struct FeedShadowingSheet: View {
         }
     }
 
+    /// Settings, only where Settings is the fix (no closure-valued ternary in a view).
+    private var micSettingsAction: (() -> Void)? {
+        guard recorder.availability.canOpenSettings else { return nil }
+        return { openSettings() }
+    }
+
     /// The microphone's state when it is not ready: why, with Settings only
     /// where Settings is the fix.
     @ViewBuilder
@@ -502,7 +508,7 @@ struct FeedShadowingSheet: View {
             FeedShadowingNoticeCard(
                 title: state.title,
                 message: state.message(typedAlternative: FeedShadowing.typedAlternative),
-                onOpenSettings: state.canOpenSettings ? { openSettings() } : nil
+                onOpenSettings: micSettingsAction
             )
         }
     }

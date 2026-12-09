@@ -1,6 +1,5 @@
 import AVFoundation
 import Foundation
-import SwiftUI
 
 extension TalkCallAudio {
     /// The native entry uses the same scoped transport as the local test host.

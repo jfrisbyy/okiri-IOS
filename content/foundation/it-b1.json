@@ -1,0 +1,1849 @@
+{
+  "version": 2,
+  "language": "it",
+  "skills": [
+    {
+      "id": "imperfetto-vs-passato-prossimo",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "imperfetto",
+        "auxiliary-choice"
+      ],
+      "teaching": {
+        "rule": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+        "examples": [
+          {
+            "fr": "Alle otto aspettavo ancora il treno. Poi ho visto arrivare Anna.",
+            "en": "At eight I was still waiting for the train. Then I saw Anna arrive.",
+            "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out."
+          },
+          {
+            "fr": "In cucina faceva caldo. A un certo punto Marco ha aperto la finestra.",
+            "en": "It was hot in the kitchen. At one point Marco opened the window.",
+            "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Da bambina andavo a scuola a piedi. Un giorno mio padre mi ha accompagnata in macchina.",
+            "en": "As a girl I used to walk to school. One day my father drove me.",
+            "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out."
+          }
+        ],
+        "commonMistake": "Potevo entrare describes the opportunity. Sono entrata actually reports entering. Give a clear result before assuming that an opportunity was taken."
+      },
+      "items": [
+        {
+          "id": "imperfetto-vs-passato-prossimo.1",
+          "fr": "Alle otto aspettavo ancora il treno. Poi ho visto arrivare Anna.",
+          "en": "At eight I was still waiting for the train. Then I saw Anna arrive.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "Alle otto aspettavo ancora il treno. Poi ho visto arrivare Anna.",
+          "exEn": "At eight I was still waiting for the train. Then I saw Anna arrive.",
+          "blank": "aspettavo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.2",
+          "fr": "In cucina faceva caldo. A un certo punto Marco ha aperto la finestra.",
+          "en": "It was hot in the kitchen. At one point Marco opened the window.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "In cucina faceva caldo. A un certo punto Marco ha aperto la finestra.",
+          "exEn": "It was hot in the kitchen. At one point Marco opened the window.",
+          "blank": "ha aperto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.3",
+          "fr": "Da bambina andavo a scuola a piedi. Un giorno mio padre mi ha accompagnata in macchina.",
+          "en": "As a girl I used to walk to school. One day my father drove me.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "Da bambina andavo a scuola a piedi. Un giorno mio padre mi ha accompagnata in macchina.",
+          "exEn": "As a girl I used to walk to school. One day my father drove me.",
+          "blank": "andavo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.4",
+          "fr": "Conoscevo già Sara. Ieri ho conosciuto anche sua sorella.",
+          "en": "I already knew Sara. Yesterday I met her sister too.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "Conoscevo già Sara. Ieri ho conosciuto anche sua sorella.",
+          "exEn": "I already knew Sara. Yesterday I met her sister too.",
+          "blank": "conosciuto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.5",
+          "fr": "Non sapevo nulla del viaggio. Ho saputo la data solo ieri.",
+          "en": "I didn't know anything about the trip. I only found out the date yesterday.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "Non sapevo nulla del viaggio. Ho saputo la data solo ieri.",
+          "exEn": "I didn't know anything about the trip. I only found out the date yesterday.",
+          "blank": "saputo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.6",
+          "fr": "Tutti parlavano piano. Poi qualcuno ha acceso la radio.",
+          "en": "Everyone was speaking quietly. Then someone turned on the radio.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "Tutti parlavano piano. Poi qualcuno ha acceso la radio.",
+          "exEn": "Everyone was speaking quietly. Then someone turned on the radio.",
+          "blank": "parlavano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.7",
+          "fr": "Dovevo passare in ufficio. Alla fine non sono andato perché stavo male.",
+          "en": "I was supposed to stop by the office. In the end I didn’t go because I was ill.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "Dovevo passare in ufficio. Alla fine non sono andato perché stavo male.",
+          "exEn": "I was supposed to stop by the office. In the end I didn’t go because I was ill.",
+          "blank": "sono andato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.8",
+          "fr": "Il portone era chiuso. Ho dovuto chiamare Luca per entrare.",
+          "en": "The front door was shut. I had to call Luca to get in.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "Il portone era chiuso. Ho dovuto chiamare Luca per entrare.",
+          "exEn": "The front door was shut. I had to call Luca to get in.",
+          "blank": "dovuto",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.9",
+          "fr": "Ogni estate passavamo una settimana al mare. L'anno scorso siamo rimasti a casa.",
+          "en": "Every summer we used to spend a week at the seaside. Last year we stayed home.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "Ogni estate passavamo una settimana al mare. L'anno scorso siamo rimasti a casa.",
+          "exEn": "Every summer we used to spend a week at the seaside. Last year we stayed home.",
+          "blank": "passavamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.10",
+          "fr": "La fila era lunga. Ieri ho aspettato due ore e poi sono entrata.",
+          "en": "The line was long. Yesterday I waited for two hours and then went in.",
+          "note": "Use the imperfetto for the scene, a habit or an activity that was going on. Use the passato prossimo for a bounded event that moves the account forward. With sapere, sapevo can describe knowledge already held and ho saputo the moment you found something out.",
+          "ex": "La fila era lunga. Ieri ho aspettato due ore e poi sono entrata.",
+          "exEn": "The line was long. Yesterday I waited for two hours and then went in.",
+          "blank": "ho aspettato",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "imperfetto-vs-passato-prossimo.p1",
+          "fr": "Alle nove il telefono ha suonato. In quel momento io ___ ancora.",
+          "ask": "Choose the form for the ongoing past situation. «Alle nove il telefono ha suonato. In quel momento io ___ ancora.»",
+          "en": "dormivo",
+          "ex": "Alle nove il telefono ha suonato. In quel momento io dormivo ancora.",
+          "exEn": "At nine the phone rang. I was still asleep at that moment.",
+          "options": [
+            "dormirò",
+            "dormirei",
+            "dormo"
+          ]
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.p2",
+          "fr": "Conoscevo già la strada. Ieri, per la prima volta, ___ il nuovo vicino.",
+          "ask": "Choose the completed first meeting. «Conoscevo già la strada. Ieri, per la prima volta, ___ il nuovo vicino.»",
+          "en": "ho conosciuto",
+          "ex": "Conoscevo già la strada. Ieri, per la prima volta, ho conosciuto il nuovo vicino.",
+          "exEn": "I already knew the street. Yesterday, for the first time, I met the new neighbor.",
+          "options": [
+            "conoscerò",
+            "conosco",
+            "conoscerei"
+          ]
+        },
+        {
+          "id": "imperfetto-vs-passato-prossimo.p3",
+          "fr": "Sapevo già l'indirizzo. Ho saputo il numero della stanza soltanto stamattina.",
+          "ask": "«Sapevo già l'indirizzo. Ho saputo il numero della stanza soltanto stamattina.» What did the speaker learn this morning?",
+          "en": "The room number.",
+          "ex": "Sapevo già l'indirizzo. Ho saputo il numero della stanza soltanto stamattina.",
+          "exEn": "I already knew the address. I only found out the room number this morning.",
+          "options": [
+            "The address.",
+            "The name of the hotel.",
+            "The route to the room."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trapassato-prossimo",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "imperfetto",
+        "auxiliary-choice"
+      ],
+      "teaching": {
+        "rule": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+        "examples": [
+          {
+            "fr": "Quando ho aperto il libro, il foglio non c'era. Lo avevo lasciato sul tavolo.",
+            "en": "When I opened the book the sheet of paper wasn't there. I had left it on the table.",
+            "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject."
+          },
+          {
+            "fr": "Siamo entrati alle nove. Le due guide erano arrivate un'ora prima.",
+            "en": "We went in at nine. The two guides had arrived an hour earlier.",
+            "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Giulia è tornata in quel paese. Non ci era mai stata prima dell'estate scorsa.",
+            "en": "Giulia went back to that town. She had never been there before last summer.",
+            "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject."
+          }
+        ],
+        "commonMistake": "Quando siamo arrivate, Marta era uscita places Marta's departure first. È uscita dopo di noi would give a different order."
+      },
+      "items": [
+        {
+          "id": "trapassato-prossimo.1",
+          "fr": "Quando ho aperto il libro, il foglio non c'era. Lo avevo lasciato sul tavolo.",
+          "en": "When I opened the book the sheet of paper wasn't there. I had left it on the table.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "Quando ho aperto il libro, il foglio non c'era. Lo avevo lasciato sul tavolo.",
+          "exEn": "When I opened the book the sheet of paper wasn't there. I had left it on the table.",
+          "blank": "avevo lasciato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.2",
+          "fr": "Siamo entrati alle nove. Le due guide erano arrivate un'ora prima.",
+          "en": "We went in at nine. The two guides had arrived an hour earlier.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "Siamo entrati alle nove. Le due guide erano arrivate un'ora prima.",
+          "exEn": "We went in at nine. The two guides had arrived an hour earlier.",
+          "blank": "erano arrivate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.3",
+          "fr": "Giulia è tornata in quel paese. Non ci era mai stata prima dell'estate scorsa.",
+          "en": "Giulia went back to that town. She had never been there before last summer.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "Giulia è tornata in quel paese. Non ci era mai stata prima dell'estate scorsa.",
+          "exEn": "Giulia went back to that town. She had never been there before last summer.",
+          "blank": "era mai stata",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.4",
+          "fr": "Ti ho portato una copia del testo. Tu avevi perso la tua il giorno prima.",
+          "en": "I brought you a copy of the text. You had lost yours the day before.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "Ti ho portato una copia del testo. Tu avevi perso la tua il giorno prima.",
+          "exEn": "I brought you a copy of the text. You had lost yours the day before.",
+          "blank": "avevi perso",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.5",
+          "fr": "La cena era pronta quando hanno suonato. Noi avevamo messo in tavola anche il pane.",
+          "en": "Dinner was ready when they rang. We had put the bread on the table too.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "La cena era pronta quando hanno suonato. Noi avevamo messo in tavola anche il pane.",
+          "exEn": "Dinner was ready when they rang. We had put the bread on the table too.",
+          "blank": "avevamo messo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.6",
+          "fr": "Non ho riconosciuto il palazzo. Avevano cambiato il colore della porta.",
+          "en": "I didn't recognize the building. They had changed the color of the door.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "Non ho riconosciuto il palazzo. Avevano cambiato il colore della porta.",
+          "exEn": "I didn't recognize the building. They had changed the color of the door.",
+          "blank": "Avevano cambiato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.7",
+          "fr": "Luca si è svegliato tardi. La sveglia non aveva suonato.",
+          "en": "Luca woke up late. The alarm hadn't gone off.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "Luca si è svegliato tardi. La sveglia non aveva suonato.",
+          "exEn": "Luca woke up late. The alarm hadn't gone off.",
+          "blank": "aveva suonato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.8",
+          "fr": "La strada era vuota. Gli ultimi autobus erano già passati da lì.",
+          "en": "The road was empty. The last buses had already passed that way.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "La strada era vuota. Gli ultimi autobus erano già passati da lì.",
+          "exEn": "The road was empty. The last buses had already passed that way.",
+          "blank": "erano già passati",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.9",
+          "fr": "Mia sorella aveva freddo. Era uscita senza la giacca.",
+          "en": "My sister was cold. She had gone out without her jacket.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "Mia sorella aveva freddo. Era uscita senza la giacca.",
+          "exEn": "My sister was cold. She had gone out without her jacket.",
+          "blank": "Era uscita",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "trapassato-prossimo.10",
+          "fr": "Ho rivisto i miei compagni a maggio. Non ci eravamo incontrati da anni.",
+          "en": "I saw my classmates again in May. We hadn't met in years.",
+          "note": "Use the imperfetto of avere or essere and a participle to tell what had already happened before another past event. Choose the auxiliary as in the passato prossimo. With essere, the participle agrees with its subject.",
+          "ex": "Ho rivisto i miei compagni a maggio. Non ci eravamo incontrati da anni.",
+          "exEn": "I saw my classmates again in May. We hadn't met in years.",
+          "blank": "eravamo incontrati",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "trapassato-prossimo.p1",
+          "fr": "Pietro non ha trovato le chiavi. Le ___ in ufficio la sera prima.",
+          "ask": "Choose the earlier action by Pietro with le referring to le chiavi. «Pietro non ha trovato le chiavi. Le ___ in ufficio la sera prima.»",
+          "en": "aveva lasciate",
+          "ex": "Pietro non ha trovato le chiavi. Le aveva lasciate in ufficio la sera prima.",
+          "exEn": "Pietro couldn't find the keys. He had left them at the office the previous evening.",
+          "options": [
+            "ha lascerà",
+            "era lasciate",
+            "avevano lasciate"
+          ]
+        },
+        {
+          "id": "trapassato-prossimo.p2",
+          "fr": "Anna e Sara hanno perso il treno. Quando sono arrivate, il treno ___ da dieci minuti.",
+          "ask": "Choose the form that places the train's departure before their arrival. «Anna e Sara hanno perso il treno. Quando sono arrivate, il treno ___ da dieci minuti.»",
+          "en": "era partito",
+          "ex": "Anna e Sara hanno perso il treno. Quando sono arrivate, il treno era partito da dieci minuti.",
+          "exEn": "Anna and Sara missed the train. When they arrived the train had left ten minutes earlier.",
+          "options": [
+            "erano partite",
+            "sono partite",
+            "partirà"
+          ]
+        },
+        {
+          "id": "trapassato-prossimo.p3",
+          "fr": "Quando ci avete chiamato, noi ___ il lavoro. Siamo quindi potuti uscire subito.",
+          "ask": "Choose the form that describes what noi had done already. «Quando ci avete chiamato, noi ___ il lavoro. Siamo quindi potuti uscire subito.»",
+          "en": "avevamo finito",
+          "ex": "Quando ci avete chiamato, noi avevamo finito il lavoro. Siamo quindi potuti uscire subito.",
+          "exEn": "When you called us, we had finished the work. We were therefore able to leave immediately.",
+          "options": [
+            "avevate finito",
+            "eravamo finite",
+            "avevo finito"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "condizionale-presente",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "futuro-semplice"
+      ],
+      "teaching": {
+        "rule": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+        "examples": [
+          {
+            "fr": "Non conosco bene la città. Io al tuo posto chiederei consiglio a Marta.",
+            "en": "I don't know the city well. If I were you I would ask Marta for advice.",
+            "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy."
+          },
+          {
+            "fr": "Buongiorno, non trovo la sala. Mi potrebbe indicare la strada?",
+            "en": "Good morning, I can't find the room. Could you show me the way?",
+            "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "È il mio primo viaggio da sola. Vorrei vedere il mare prima di tornare.",
+            "en": "It's my first trip alone. I'd like to see the sea before I go back.",
+            "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy."
+          }
+        ],
+        "commonMistake": "Vorrei un tavolo is a polite request now. Volevo can also soften a request in conversation, but is an imperfect form with other uses."
+      },
+      "items": [
+        {
+          "id": "condizionale-presente.1",
+          "fr": "Non conosco bene la città. Io al tuo posto chiederei consiglio a Marta.",
+          "en": "I don't know the city well. If I were you I would ask Marta for advice.",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "Non conosco bene la città. Io al tuo posto chiederei consiglio a Marta.",
+          "exEn": "I don't know the city well. If I were you I would ask Marta for advice.",
+          "blank": "chiederei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.2",
+          "fr": "Buongiorno, non trovo la sala. Mi potrebbe indicare la strada?",
+          "en": "Good morning, I can't find the room. Could you show me the way?",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "Buongiorno, non trovo la sala. Mi potrebbe indicare la strada?",
+          "exEn": "Good morning, I can't find the room. Could you show me the way?",
+          "blank": "potrebbe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.3",
+          "fr": "È il mio primo viaggio da sola. Vorrei vedere il mare prima di tornare.",
+          "en": "It's my first trip alone. I'd like to see the sea before I go back.",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "È il mio primo viaggio da sola. Vorrei vedere il mare prima di tornare.",
+          "exEn": "It's my first trip alone. I'd like to see the sea before I go back.",
+          "blank": "Vorrei",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.4",
+          "fr": "La riunione finisce alle sei. Con un autobus più tardi avremmo tempo per parlare.",
+          "en": "The meeting ends at six. With a later bus we would have time to talk.",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "La riunione finisce alle sei. Con un autobus più tardi avremmo tempo per parlare.",
+          "exEn": "The meeting ends at six. With a later bus we would have time to talk.",
+          "blank": "avremmo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.5",
+          "fr": "Io sceglierei la prima data. Tu che cosa faresti con una giornata libera?",
+          "en": "I'd choose the first date. What would you do with a free day?",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "Io sceglierei la prima data. Tu che cosa faresti con una giornata libera?",
+          "exEn": "I'd choose the first date. What would you do with a free day?",
+          "blank": "faresti",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.6",
+          "fr": "Non serve una risposta subito. Mi piacerebbe sentire anche il tuo parere.",
+          "en": "There's no need to answer right away. I'd like to hear your opinion too.",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "Non serve una risposta subito. Mi piacerebbe sentire anche il tuo parere.",
+          "exEn": "There's no need to answer right away. I'd like to hear your opinion too.",
+          "blank": "piacerebbe",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.7",
+          "fr": "Il posto sembra tranquillo. Noi ci resteremmo volentieri un altro giorno.",
+          "en": "The place seems quiet. We'd happily stay there one more day.",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "Il posto sembra tranquillo. Noi ci resteremmo volentieri un altro giorno.",
+          "exEn": "The place seems quiet. We'd happily stay there one more day.",
+          "blank": "resteremmo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.8",
+          "fr": "Marco cerca un regalo. Io gli direi di guardare in quella libreria.",
+          "en": "Marco is looking for a present. I'd tell him to look in that bookshop.",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "Marco cerca un regalo. Io gli direi di guardare in quella libreria.",
+          "exEn": "Marco is looking for a present. I'd tell him to look in that bookshop.",
+          "blank": "direi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.9",
+          "fr": "Il percorso è molto lungo. Con una bici i ragazzi ci metterebbero meno tempo.",
+          "en": "The route is very long. With a bike the children would take less time.",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "Il percorso è molto lungo. Con una bici i ragazzi ci metterebbero meno tempo.",
+          "exEn": "The route is very long. With a bike the children would take less time.",
+          "blank": "metterebbero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "condizionale-presente.10",
+          "fr": "Non voglio svegliare nessuno. Ti dispiacerebbe parlare un po' più piano?",
+          "en": "I don't want to wake anyone. Would you mind speaking a little more quietly?",
+          "note": "Use the present conditional to make a request, express a wish or give advice from an imagined position. Many forms share the future stem, for example potrei, vorrei and avrei. Let the subject determine the ending and the situation determine the degree of courtesy.",
+          "ex": "Non voglio svegliare nessuno. Ti dispiacerebbe parlare un po' più piano?",
+          "exEn": "I don't want to wake anyone. Would you mind speaking a little more quietly?",
+          "blank": "dispiacerebbe",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "condizionale-presente.p1",
+          "fr": "Mi rivolgo a una signora che non conosco. «Mi ___ dire l'ora, per favore?»",
+          "ask": "Choose the conditional for polite singular Lei. «Mi rivolgo a una signora che non conosco. «Mi ___ dire l'ora, per favore?»»",
+          "en": "potrebbe",
+          "ex": "Mi rivolgo a una signora che non conosco. «Mi potrebbe dire l'ora, per favore?»",
+          "exEn": "I'm speaking to a woman I don't know. “Could you tell me the time, please?”",
+          "options": [
+            "potresti",
+            "potrebbero",
+            "potremmo"
+          ]
+        },
+        {
+          "id": "condizionale-presente.p2",
+          "fr": "Hai due possibilità. Al posto tuo io ___ quella più vicina.",
+          "ask": "Choose the conditional for advice from the speaker. «Hai due possibilità. Al posto tuo io ___ quella più vicina.»",
+          "en": "sceglierei",
+          "ex": "Hai due possibilità. Al posto tuo io sceglierei quella più vicina.",
+          "exEn": "You have two options. In your place I would choose the nearer one.",
+          "options": [
+            "sceglieremo",
+            "sceglierebbe",
+            "sceglievano"
+          ]
+        },
+        {
+          "id": "condizionale-presente.p3",
+          "fr": "Io e Anna viviamo lontano. Ci ___ trovare una casa nello stesso quartiere.",
+          "ask": "Choose the conditional for the single idea of finding a house. «Io e Anna viviamo lontano. Ci ___ trovare una casa nello stesso quartiere.»",
+          "en": "piacerebbe",
+          "ex": "Io e Anna viviamo lontano. Ci piacerebbe trovare una casa nello stesso quartiere.",
+          "exEn": "Anna and I live far apart. We would like to find a house in the same neighborhood.",
+          "options": [
+            "piacerebbero",
+            "piaceremmo",
+            "piacerei"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "future-of-conjecture",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "futuro-semplice"
+      ],
+      "teaching": {
+        "rule": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+        "examples": [
+          {
+            "fr": "Sento la chiave nella porta. Sarà Luca, che torna sempre a quest'ora.",
+            "en": "I hear a key in the door. It's probably Luca, who always gets back at this time.",
+            "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event."
+          },
+          {
+            "fr": "Non ho l'orologio. Saranno le cinque, a giudicare dalla luce.",
+            "en": "I don't have a watch. It’s probably five, judging by the light.",
+            "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Abbiamo già i biglietti per domani. A quest'ora saremo a Roma.",
+            "en": "We've already got tomorrow's tickets. At this time we'll be in Rome.",
+            "note": "Domani supplies a future reference point."
+          }
+        ],
+        "commonMistake": "Saranno le otto can mean it is probably eight now. Domani alle otto saranno a Roma locates the people at a future time."
+      },
+      "items": [
+        {
+          "id": "future-of-conjecture.1",
+          "fr": "Sento la chiave nella porta. Sarà Luca, che torna sempre a quest'ora.",
+          "en": "I hear a key in the door. It's probably Luca, who always gets back at this time.",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "Sento la chiave nella porta. Sarà Luca, che torna sempre a quest'ora.",
+          "exEn": "I hear a key in the door. It's probably Luca, who always gets back at this time.",
+          "blank": "Sarà",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.2",
+          "fr": "Non ho l'orologio. Saranno le cinque, a giudicare dalla luce.",
+          "en": "I don't have a watch. It’s probably five, judging by the light.",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "Non ho l'orologio. Saranno le cinque, a giudicare dalla luce.",
+          "exEn": "I don't have a watch. It’s probably five, judging by the light.",
+          "blank": "Saranno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.3",
+          "fr": "Abbiamo già i biglietti per domani. A quest'ora saremo a Roma.",
+          "en": "We've already got tomorrow's tickets. At this time we'll be in Rome.",
+          "note": "Domani supplies a future reference point.",
+          "ex": "Abbiamo già i biglietti per domani. A quest'ora saremo a Roma.",
+          "exEn": "We've already got tomorrow's tickets. At this time we'll be in Rome.",
+          "blank": "saremo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.4",
+          "fr": "Non risponde al telefono adesso. Avrà le mani occupate.",
+          "en": "She's not answering the phone now. Her hands are probably full.",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "Non risponde al telefono adesso. Avrà le mani occupate.",
+          "exEn": "She's not answering the phone now. Her hands are probably full.",
+          "blank": "Avrà",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.5",
+          "fr": "C'è un rumore al piano di sopra. I vicini staranno spostando il tavolo.",
+          "en": "There's a noise upstairs. The neighbors are probably moving the table.",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "C'è un rumore al piano di sopra. I vicini staranno spostando il tavolo.",
+          "exEn": "There's a noise upstairs. The neighbors are probably moving the table.",
+          "blank": "staranno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.6",
+          "fr": "Non sappiamo quanti siano. A occhio saranno una decina.",
+          "en": "We don't know how many there are. At a glance there are probably ten or so.",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "Non sappiamo quanti siano. A occhio saranno una decina.",
+          "exEn": "We don't know how many there are. At a glance there are probably ten or so.",
+          "blank": "saranno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.7",
+          "fr": "Luca non trova la foto. Sarà ancora nel suo telefono.",
+          "en": "Luca can't find the photo. It's probably still on his phone.",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "Luca non trova la foto. Sarà ancora nel suo telefono.",
+          "exEn": "Luca can't find the photo. It's probably still on his phone.",
+          "blank": "Sarà",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.8",
+          "fr": "Guarda le scarpe bagnate all'ingresso. Fuori pioverà ancora, immagino.",
+          "en": "Look at the wet shoes by the door. It's probably still raining outside, I imagine.",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "Guarda le scarpe bagnate all'ingresso. Fuori pioverà ancora, immagino.",
+          "exEn": "Look at the wet shoes by the door. It's probably still raining outside, I imagine.",
+          "blank": "pioverà",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.9",
+          "fr": "I bambini non fanno rumore. Dormiranno già, secondo te?",
+          "en": "The children aren't making any noise. Do you think they might be asleep already?",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "I bambini non fanno rumore. Dormiranno già, secondo te?",
+          "exEn": "The children aren't making any noise. Do you think they might be asleep already?",
+          "blank": "Dormiranno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "future-of-conjecture.10",
+          "fr": "Hai un sorriso enorme. Avrai una bella notizia da raccontarmi.",
+          "en": "You have a big smile on your face. You must have some good news for me.",
+          "note": "A future form can suggest what is probably true now. Listen for present clues, missing information and a speaker making an estimate. The same form with a date such as domani can instead refer to a future event.",
+          "ex": "Hai un sorriso enorme. Avrai una bella notizia da raccontarmi.",
+          "exEn": "You have a big smile on your face. You must have some good news for me.",
+          "blank": "Avrai",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "future-of-conjecture.p1",
+          "fr": "Marta non è alla scrivania. Sarà in riunione, ma non ne sono certo.",
+          "ask": "«Marta non è alla scrivania. Sarà in riunione, ma non ne sono certo.» What is the speaker doing?",
+          "en": "Making a guess about Marta now.",
+          "ex": "Marta non è alla scrivania. Sarà in riunione, ma non ne sono certo.",
+          "exEn": "Marta isn't at her desk. She's probably in a meeting, but I'm not sure.",
+          "options": [
+            "Confirming tomorrow's meeting.",
+            "Promising to call Marta.",
+            "Remembering a past meeting."
+          ]
+        },
+        {
+          "id": "future-of-conjecture.p2",
+          "fr": "Il negozio aprirà domani alle nove. La commessa sarà lì prima di me.",
+          "ask": "«Il negozio aprirà domani alle nove. La commessa sarà lì prima di me.» Which clue gives the future a later time reference?",
+          "en": "Domani alle nove.",
+          "ex": "Il negozio aprirà domani alle nove. La commessa sarà lì prima di me.",
+          "exEn": "The shop will open tomorrow at nine. The shop assistant will be there before me.",
+          "options": [
+            "The word negozio alone.",
+            "The assistant's job.",
+            "The fact that the speaker is unsure."
+          ]
+        },
+        {
+          "id": "future-of-conjecture.p3",
+          "fr": "È buio e non vedo l'orologio. Che ore ___ adesso?",
+          "ask": "Choose the future form used to guess the current time. «È buio e non vedo l'orologio. Che ore ___ adesso?»",
+          "en": "saranno",
+          "ex": "È buio e non vedo l'orologio. Che ore saranno adesso?",
+          "exEn": "It's dark and I can't see the clock. I wonder what time it is now.",
+          "options": [
+            "sono state",
+            "erano",
+            "furono"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "congiuntivo-presente-forms",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "present-irregular-verbs"
+      ],
+      "teaching": {
+        "rule": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+        "examples": [
+          {
+            "fr": "Ti conosco da anni. Spero che tu capisca perché ho deciso di partire.",
+            "en": "I've known you for years. I hope you understand why I've decided to leave.",
+            "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings."
+          },
+          {
+            "fr": "Marco ha già risposto. Aspetto che anche gli altri scrivano due righe.",
+            "en": "Marco has already replied. I'm waiting for the others to write a couple of lines too.",
+            "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ho bisogno di silenzio. Voglio che noi parliamo uno alla volta.",
+            "en": "I need quiet. I want us to speak one at a time.",
+            "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings."
+          }
+        ],
+        "commonMistake": "With essere use che tu sia, while essere stays an infinitive. Use siamo for noi and siano for loro, even though the singular forms sound alike."
+      },
+      "items": [
+        {
+          "id": "congiuntivo-presente-forms.1",
+          "fr": "Ti conosco da anni. Spero che tu capisca perché ho deciso di partire.",
+          "en": "I've known you for years. I hope you understand why I've decided to leave.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Ti conosco da anni. Spero che tu capisca perché ho deciso di partire.",
+          "exEn": "I've known you for years. I hope you understand why I've decided to leave.",
+          "blank": "capisca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.2",
+          "fr": "Marco ha già risposto. Aspetto che anche gli altri scrivano due righe.",
+          "en": "Marco has already replied. I'm waiting for the others to write a couple of lines too.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Marco ha già risposto. Aspetto che anche gli altri scrivano due righe.",
+          "exEn": "Marco has already replied. I'm waiting for the others to write a couple of lines too.",
+          "blank": "scrivano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.3",
+          "fr": "Ho bisogno di silenzio. Voglio che noi parliamo uno alla volta.",
+          "en": "I need quiet. I want us to speak one at a time.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Ho bisogno di silenzio. Voglio che noi parliamo uno alla volta.",
+          "exEn": "I need quiet. I want us to speak one at a time.",
+          "blank": "parliamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.4",
+          "fr": "Mando un messaggio ad Anna. Spero che lei sia ancora a casa.",
+          "en": "I'm sending Anna a message. I hope she is still home.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Mando un messaggio ad Anna. Spero che lei sia ancora a casa.",
+          "exEn": "I'm sending Anna a message. I hope she is still home.",
+          "blank": "sia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.5",
+          "fr": "Non abbiamo fretta. È meglio che tu vada a piedi.",
+          "en": "We're not in a hurry. It's better for you to go on foot.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Non abbiamo fretta. È meglio che tu vada a piedi.",
+          "exEn": "We're not in a hurry. It's better for you to go on foot.",
+          "blank": "vada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.6",
+          "fr": "Questo è il primo tentativo. Mi aspetto che Luca faccia una domanda.",
+          "en": "This is the first attempt. I expect Luca to ask a question.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Questo è il primo tentativo. Mi aspetto che Luca faccia una domanda.",
+          "exEn": "This is the first attempt. I expect Luca to ask a question.",
+          "blank": "faccia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.7",
+          "fr": "Ci mancano due sedie. Spero che i vicini ne abbiano un paio in più.",
+          "en": "We are two chairs short. I hope the neighbors have a couple of extra ones.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Ci mancano due sedie. Spero che i vicini ne abbiano un paio in più.",
+          "exEn": "We are two chairs short. I hope the neighbors have a couple of extra ones.",
+          "blank": "abbiano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.8",
+          "fr": "Avvisami prima delle sei. È importante che io sappia dove andare.",
+          "en": "Let me know before six. It's important for me to know where to go.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Avvisami prima delle sei. È importante che io sappia dove andare.",
+          "exEn": "Let me know before six. It's important for me to know where to go.",
+          "blank": "sappia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.9",
+          "fr": "Voi partite presto. Voglio che siate pronti per le sette.",
+          "en": "You are leaving early. I want you all to be ready by seven.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "Voi partite presto. Voglio che siate pronti per le sette.",
+          "exEn": "You are leaving early. I want you all to be ready by seven.",
+          "blank": "siate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-presente-forms.10",
+          "fr": "La porta è aperta. Basta che gli amici vengano qui senza fare rumore.",
+          "en": "The door is open. All our friends have to do is come here quietly.",
+          "note": "After a trigger such as spero che, use the present subjunctive. Many verbs share a single form across io, tu and lui or lei, so a subject pronoun can identify the person. Learn frequent irregular forms including sia, abbia, vada, faccia and venga alongside regular endings.",
+          "ex": "La porta è aperta. Basta che gli amici vengano qui senza fare rumore.",
+          "exEn": "The door is open. All our friends have to do is come here quietly.",
+          "blank": "vengano",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "congiuntivo-presente-forms.p1",
+          "fr": "Il motore fa un rumore strano. Spero che il meccanico ___ sentirlo.",
+          "ask": "Choose the present subjunctive of potere for il meccanico. «Il motore fa un rumore strano. Spero che il meccanico ___ sentirlo.»",
+          "en": "possa",
+          "ex": "Il motore fa un rumore strano. Spero che il meccanico possa sentirlo.",
+          "exEn": "The engine makes an odd noise. I hope the mechanic can hear it.",
+          "options": [
+            "può",
+            "potete",
+            "possono"
+          ]
+        },
+        {
+          "id": "congiuntivo-presente-forms.p2",
+          "fr": "Non ho ancora letto le risposte. È utile che voi ___ il vostro nome all'inizio.",
+          "ask": "Choose the subjunctive addressed to voi. «Non ho ancora letto le risposte. È utile che voi ___ il vostro nome all'inizio.»",
+          "en": "diciate",
+          "ex": "Non ho ancora letto le risposte. È utile che voi diciate il vostro nome all'inizio.",
+          "exEn": "I haven't read the answers yet. It's useful for all of you to say your name at the start.",
+          "options": [
+            "dicano",
+            "dica",
+            "diciamo"
+          ]
+        },
+        {
+          "id": "congiuntivo-presente-forms.p3",
+          "fr": "La strada è nuova per noi. Speriamo che gli amici la ___.",
+          "ask": "Which form of conoscere agrees with gli amici? «La strada è nuova per noi. Speriamo che gli amici la ___.»",
+          "en": "conoscano",
+          "ex": "La strada è nuova per noi. Speriamo che gli amici la conoscano.",
+          "exEn": "The road is new to us. We hope our friends know it.",
+          "options": [
+            "conosce",
+            "conosciate",
+            "conoscerà"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "congiuntivo-after-opinion",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "present-irregular-verbs"
+      ],
+      "teaching": {
+        "rule": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+        "examples": [
+          {
+            "fr": "Non ho letto la lettera. Penso che sia ancora sul tavolo.",
+            "en": "I haven't read the letter. I think it's still on the table.",
+            "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together."
+          },
+          {
+            "fr": "Conosco bene quel posto. Secondo me è il più tranquillo del quartiere.",
+            "en": "I know that place well. In my opinion it's the quietest in the neighborhood.",
+            "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ho parlato con i ragazzi. Credo che abbiano una buona idea.",
+            "en": "I spoke to the children. I believe they have a good idea.",
+            "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together."
+          }
+        ],
+        "commonMistake": "Penso che sia utile introduces a dependent clause. Secondo me è utile uses a main verb. Both leave room for disagreement."
+      },
+      "items": [
+        {
+          "id": "congiuntivo-after-opinion.1",
+          "fr": "Non ho letto la lettera. Penso che sia ancora sul tavolo.",
+          "en": "I haven't read the letter. I think it's still on the table.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Non ho letto la lettera. Penso che sia ancora sul tavolo.",
+          "exEn": "I haven't read the letter. I think it's still on the table.",
+          "blank": "sia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.2",
+          "fr": "Conosco bene quel posto. Secondo me è il più tranquillo del quartiere.",
+          "en": "I know that place well. In my opinion it's the quietest in the neighborhood.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Conosco bene quel posto. Secondo me è il più tranquillo del quartiere.",
+          "exEn": "I know that place well. In my opinion it's the quietest in the neighborhood.",
+          "blank": "è",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.3",
+          "fr": "Ho parlato con i ragazzi. Credo che abbiano una buona idea.",
+          "en": "I spoke to the children. I believe they have a good idea.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Ho parlato con i ragazzi. Credo che abbiano una buona idea.",
+          "exEn": "I spoke to the children. I believe they have a good idea.",
+          "blank": "abbiano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.4",
+          "fr": "La luce è ancora accesa. Mi sembra che qualcuno stia lavorando.",
+          "en": "The light is still on. It seems to me that someone is working.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "La luce è ancora accesa. Mi sembra che qualcuno stia lavorando.",
+          "exEn": "The light is still on. It seems to me that someone is working.",
+          "blank": "stia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.5",
+          "fr": "Non conosco tutti gli orari. Suppongo che il treno parta da qui.",
+          "en": "I don't know all the times. I assume the train leaves from here.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Non conosco tutti gli orari. Suppongo che il treno parta da qui.",
+          "exEn": "I don't know all the times. I assume the train leaves from here.",
+          "blank": "parta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.6",
+          "fr": "Il conto mi sembra alto. Ritengo che ci sia un errore.",
+          "en": "The bill seems high to me. I believe there is a mistake.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Il conto mi sembra alto. Ritengo che ci sia un errore.",
+          "exEn": "The bill seems high to me. I believe there is a mistake.",
+          "blank": "sia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.7",
+          "fr": "Secondo Luca gli orari vanno bene. Io preferirei partire un'ora dopo.",
+          "en": "According to Luca the times are fine. I would prefer to leave an hour later.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Secondo Luca gli orari vanno bene. Io preferirei partire un'ora dopo.",
+          "exEn": "According to Luca the times are fine. I would prefer to leave an hour later.",
+          "blank": "vanno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.8",
+          "fr": "Non sono sicura che Marta conosca il mio numero. Per questo le scrivo.",
+          "en": "I'm not sure Marta knows my number. That's why I'm writing to her.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Non sono sicura che Marta conosca il mio numero. Per questo le scrivo.",
+          "exEn": "I'm not sure Marta knows my number. That's why I'm writing to her.",
+          "blank": "conosca",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.9",
+          "fr": "Le risposte sono diverse. A me pare che voi diciate la stessa cosa con parole nuove.",
+          "en": "The answers are different. It seems to me you're saying the same thing in new words.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Le risposte sono diverse. A me pare che voi diciate la stessa cosa con parole nuove.",
+          "exEn": "The answers are different. It seems to me you're saying the same thing in new words.",
+          "blank": "diciate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-opinion.10",
+          "fr": "Ci siamo quasi tutti. Credo che manchino solo Anna e Pietro.",
+          "en": "Almost all of us are here. I think only Anna and Pietro are missing.",
+          "note": "In careful Italian, a clause after penso che, credo che or mi sembra che normally takes the subjunctive. With secondo me you state the opinion directly with the indicative. The mood and the introductory frame work together.",
+          "ex": "Ci siamo quasi tutti. Credo che manchino solo Anna e Pietro.",
+          "exEn": "Almost all of us are here. I think only Anna and Pietro are missing.",
+          "blank": "manchino",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "congiuntivo-after-opinion.p1",
+          "fr": "In una relazione scritta, espongo il mio parere. Penso che la proposta ___ bene.",
+          "ask": "Choose the form expected after penso che in careful standard Italian. «In una relazione scritta, espongo il mio parere. Penso che la proposta ___ bene.»",
+          "en": "funzioni",
+          "ex": "In una relazione scritta, espongo il mio parere. Penso che la proposta funzioni bene.",
+          "exEn": "In a written report I give my opinion. I think the proposal works well.",
+          "options": [
+            "funziona",
+            "funzioneremo",
+            "funzionino"
+          ]
+        },
+        {
+          "id": "congiuntivo-after-opinion.p2",
+          "fr": "Non introduco una frase con che. Secondo me la nuova sede ___ troppo lontana.",
+          "ask": "Choose the main verb after secondo me. «Non introduco una frase con che. Secondo me la nuova sede ___ troppo lontana.»",
+          "en": "è",
+          "ex": "Non introduco una frase con che. Secondo me la nuova sede è troppo lontana.",
+          "exEn": "I am not introducing a clause with che. In my opinion the new location is too far away.",
+          "options": [
+            "sia",
+            "siano",
+            "essere"
+          ]
+        },
+        {
+          "id": "congiuntivo-after-opinion.p3",
+          "fr": "Luca osserva due posti vuoti. Gli sembra che gli ospiti ___ ancora fuori.",
+          "ask": "Choose the present subjunctive agreeing with gli ospiti. «Luca osserva due posti vuoti. Gli sembra che gli ospiti ___ ancora fuori.»",
+          "en": "siano",
+          "ex": "Luca osserva due posti vuoti. Gli sembra che gli ospiti siano ancora fuori.",
+          "exEn": "Luca notices two empty seats. It seems to him the guests are still outside.",
+          "options": [
+            "sia",
+            "siate",
+            "essere"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "congiuntivo-after-will-emotion",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "present-irregular-verbs"
+      ],
+      "teaching": {
+        "rule": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+        "examples": [
+          {
+            "fr": "Domani lavoro fino a tardi. Spero che tu venga a prendermi.",
+            "en": "Tomorrow I work late. I hope you come to pick me up.",
+            "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event."
+          },
+          {
+            "fr": "È la sua prima visita. Voglio che Sara si senta a casa.",
+            "en": "It's her first visit. I want Sara to feel at home.",
+            "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Parlo troppo quando ho paura. Preferisco che Luca inizi la presentazione.",
+            "en": "I talk too much when I'm nervous. I prefer Luca to start the presentation.",
+            "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event."
+          }
+        ],
+        "commonMistake": "Sono contenta che tu venga expresses pleasure about your coming. Sono contenta di venire means the speaker herself is pleased to come."
+      },
+      "items": [
+        {
+          "id": "congiuntivo-after-will-emotion.1",
+          "fr": "Domani lavoro fino a tardi. Spero che tu venga a prendermi.",
+          "en": "Tomorrow I work late. I hope you come to pick me up.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Domani lavoro fino a tardi. Spero che tu venga a prendermi.",
+          "exEn": "Tomorrow I work late. I hope you come to pick me up.",
+          "blank": "venga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.2",
+          "fr": "È la sua prima visita. Voglio che Sara si senta a casa.",
+          "en": "It's her first visit. I want Sara to feel at home.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "È la sua prima visita. Voglio che Sara si senta a casa.",
+          "exEn": "It's her first visit. I want Sara to feel at home.",
+          "blank": "senta",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.3",
+          "fr": "Parlo troppo quando ho paura. Preferisco che Luca inizi la presentazione.",
+          "en": "I talk too much when I'm nervous. I prefer Luca to start the presentation.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Parlo troppo quando ho paura. Preferisco che Luca inizi la presentazione.",
+          "exEn": "I talk too much when I'm nervous. I prefer Luca to start the presentation.",
+          "blank": "inizi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.4",
+          "fr": "Non posso accompagnarvi. Mi dispiace che voi dobbiate aspettare da soli.",
+          "en": "I can't go with you. I'm sorry you have to wait on your own.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Non posso accompagnarvi. Mi dispiace che voi dobbiate aspettare da soli.",
+          "exEn": "I can't go with you. I'm sorry you have to wait on your own.",
+          "blank": "dobbiate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.5",
+          "fr": "Mia sorella ama il teatro. Sono felice che i suoi figli la seguano nelle prove.",
+          "en": "My sister loves the theater. I'm happy her children accompany her to rehearsals.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Mia sorella ama il teatro. Sono felice che i suoi figli la seguano nelle prove.",
+          "exEn": "My sister loves the theater. I'm happy her children accompany her to rehearsals.",
+          "blank": "seguano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.6",
+          "fr": "Il ponte è stretto. Ho paura che il camion non passi.",
+          "en": "The bridge is narrow. I'm afraid the truck may not fit through.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Il ponte è stretto. Ho paura che il camion non passi.",
+          "exEn": "The bridge is narrow. I'm afraid the truck may not fit through.",
+          "blank": "passi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.7",
+          "fr": "Non sopporto la confusione. Mi dà fastidio che tutti parlino insieme.",
+          "en": "I can't stand the noise. It bothers me when everyone speaks at once.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Non sopporto la confusione. Mi dà fastidio che tutti parlino insieme.",
+          "exEn": "I can't stand the noise. It bothers me when everyone speaks at once.",
+          "blank": "parlino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.8",
+          "fr": "Ci teniamo al progetto. Desideriamo che anche i vicini possano partecipare.",
+          "en": "We care about the project. We want the neighbors to be able to take part too.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Ci teniamo al progetto. Desideriamo che anche i vicini possano partecipare.",
+          "exEn": "We care about the project. We want the neighbors to be able to take part too.",
+          "blank": "possano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.9",
+          "fr": "Non vedo i documenti qui. Temo che siano ancora a casa.",
+          "en": "I can't see the documents here. I'm afraid they're still at home.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Non vedo i documenti qui. Temo che siano ancora a casa.",
+          "exEn": "I can't see the documents here. I'm afraid they're still at home.",
+          "blank": "siano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.10",
+          "fr": "Abbiamo una sedia in più. Spero che Anna resti a cena con noi.",
+          "en": "We have an extra chair. I hope Anna stays for dinner with us.",
+          "note": "Use che with a subjunctive to express what you want another person to do or how you feel about another person's situation. The situation may already be real. Spero che and mi dispiace che introduce different attitudes to the event.",
+          "ex": "Abbiamo una sedia in più. Spero che Anna resti a cena con noi.",
+          "exEn": "We have an extra chair. I hope Anna stays for dinner with us.",
+          "blank": "resti",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "congiuntivo-after-will-emotion.p1",
+          "fr": "Abbiamo poco tempo per finire. Voglio che voi ___ una prova prima di uscire.",
+          "ask": "Which present subjunctive matches voi? «Abbiamo poco tempo per finire. Voglio che voi ___ una prova prima di uscire.»",
+          "en": "facciate",
+          "ex": "Abbiamo poco tempo per finire. Voglio che voi facciate una prova prima di uscire.",
+          "exEn": "We have little time to finish. I want you all to do a trial before leaving.",
+          "options": [
+            "facciano",
+            "faccia",
+            "fate"
+          ]
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.p2",
+          "fr": "Marta mi ha ascoltato fino alla fine. Sono contento che lei ___ la mia decisione.",
+          "ask": "Choose the form for the other person's understanding. «Marta mi ha ascoltato fino alla fine. Sono contento che lei ___ la mia decisione.»",
+          "en": "capisca",
+          "ex": "Marta mi ha ascoltato fino alla fine. Sono contento che lei capisca la mia decisione.",
+          "exEn": "Marta listened to me until the end. I'm glad she understands my decision.",
+          "options": [
+            "capiscono",
+            "capisco",
+            "capiamo"
+          ]
+        },
+        {
+          "id": "congiuntivo-after-will-emotion.p3",
+          "fr": "Il biglietto vale ancora due giorni. Spero che i miei amici lo ___ in tempo.",
+          "ask": "Choose the subjunctive form agreeing with i miei amici. «Il biglietto vale ancora due giorni. Spero che i miei amici lo ___ in tempo.»",
+          "en": "usino",
+          "ex": "Il biglietto vale ancora due giorni. Spero che i miei amici lo usino in tempo.",
+          "exEn": "The ticket is valid for two more days. I hope my friends use it in time.",
+          "options": [
+            "usate",
+            "uso",
+            "usi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "congiuntivo-after-impersonals",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "present-irregular-verbs"
+      ],
+      "teaching": {
+        "rule": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+        "examples": [
+          {
+            "fr": "Il gruppo parte alle sette. È necessario che tutti arrivino prima.",
+            "en": "The group leaves at seven. Everyone needs to arrive early.",
+            "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly."
+          },
+          {
+            "fr": "Abbiamo una sola copia. È meglio che tu la tenga fino a domani.",
+            "en": "We have only one copy. It would be better for you to keep it until tomorrow.",
+            "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Lo vedo dal balcone. È chiaro che il negozio è aperto.",
+            "en": "I can see it from the balcony. It's clear the shop is open.",
+            "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly."
+          }
+        ],
+        "commonMistake": "È importante arrivare gives general advice. È importante che voi arriviate names the people whose arrival matters."
+      },
+      "items": [
+        {
+          "id": "congiuntivo-after-impersonals.1",
+          "fr": "Il gruppo parte alle sette. È necessario che tutti arrivino prima.",
+          "en": "The group leaves at seven. Everyone needs to arrive early.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "Il gruppo parte alle sette. È necessario che tutti arrivino prima.",
+          "exEn": "The group leaves at seven. Everyone needs to arrive early.",
+          "blank": "arrivino",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.2",
+          "fr": "Abbiamo una sola copia. È meglio che tu la tenga fino a domani.",
+          "en": "We have only one copy. It would be better for you to keep it until tomorrow.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "Abbiamo una sola copia. È meglio che tu la tenga fino a domani.",
+          "exEn": "We have only one copy. It would be better for you to keep it until tomorrow.",
+          "blank": "tenga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.3",
+          "fr": "Lo vedo dal balcone. È chiaro che il negozio è aperto.",
+          "en": "I can see it from the balcony. It's clear the shop is open.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "Lo vedo dal balcone. È chiaro che il negozio è aperto.",
+          "exEn": "I can see it from the balcony. It's clear the shop is open.",
+          "blank": "è",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.4",
+          "fr": "Il piano è ancora da decidere. È possibile che noi cambiamo data.",
+          "en": "The plan hasn't been decided yet. We may change the date.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "Il piano è ancora da decidere. È possibile che noi cambiamo data.",
+          "exEn": "The plan hasn't been decided yet. We may change the date.",
+          "blank": "cambiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.5",
+          "fr": "Il testo è breve. Basta che voi leggiate la prima pagina.",
+          "en": "The text is short. You only need to read the first page.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "Il testo è breve. Basta che voi leggiate la prima pagina.",
+          "exEn": "The text is short. You only need to read the first page.",
+          "blank": "leggiate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.6",
+          "fr": "Non abbiamo le chiavi. Bisogna che qualcuno vada a prenderle.",
+          "en": "We don't have the keys. Somebody needs to go and get them.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "Non abbiamo le chiavi. Bisogna che qualcuno vada a prenderle.",
+          "exEn": "We don't have the keys. Somebody needs to go and get them.",
+          "blank": "vada",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.7",
+          "fr": "La risposta non è arrivata. Può darsi che il messaggio sia finito in un'altra cartella.",
+          "en": "No reply has come. The message may have ended up in another folder.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "La risposta non è arrivata. Può darsi che il messaggio sia finito in un'altra cartella.",
+          "exEn": "No reply has come. The message may have ended up in another folder.",
+          "blank": "sia",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.8",
+          "fr": "I ragazzi stanno imparando. È normale che facciano qualche domanda.",
+          "en": "The children are learning. It's normal for them to ask some questions.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "I ragazzi stanno imparando. È normale che facciano qualche domanda.",
+          "exEn": "The children are learning. It's normal for them to ask some questions.",
+          "blank": "facciano",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.9",
+          "fr": "Ho la ricevuta davanti a me. È vero che Marta ha pagato ieri.",
+          "en": "I have the receipt in front of me. It's true that Marta paid yesterday.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "Ho la ricevuta davanti a me. È vero che Marta ha pagato ieri.",
+          "exEn": "I have the receipt in front of me. It's true that Marta paid yesterday.",
+          "blank": "ha pagato",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-after-impersonals.10",
+          "fr": "Il modulo è nuovo per tutti. È utile leggere le istruzioni insieme.",
+          "en": "The form is new to everyone. It's useful to read the instructions together.",
+          "note": "Expressions of necessity, possibility and evaluation can introduce a subject with che and the subjunctive. Expressions asserting a fact, such as è vero che and è chiaro che, commonly take the indicative. With a general action you can often use an infinitive directly.",
+          "ex": "Il modulo è nuovo per tutti. È utile leggere le istruzioni insieme.",
+          "exEn": "The form is new to everyone. It's useful to read the instructions together.",
+          "blank": "leggere",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "congiuntivo-after-impersonals.p1",
+          "fr": "Questi dati non sono completi. È importante che tu ___ anche la data.",
+          "ask": "Choose the present subjunctive for tu after this evaluation. «Questi dati non sono completi. È importante che tu ___ anche la data.»",
+          "en": "scriva",
+          "ex": "Questi dati non sono completi. È importante che tu scriva anche la data.",
+          "exEn": "These details aren't complete. It's important for you to write the date too.",
+          "options": [
+            "scrivi",
+            "scrivo",
+            "scrivere"
+          ]
+        },
+        {
+          "id": "congiuntivo-after-impersonals.p2",
+          "fr": "Le persone sono tutte davanti a noi. È evidente che i due gruppi ___ già qui.",
+          "ask": "Choose the indicative used for an explicit statement of fact. «Le persone sono tutte davanti a noi. È evidente che i due gruppi ___ già qui.»",
+          "en": "sono",
+          "ex": "Le persone sono tutte davanti a noi. È evidente che i due gruppi sono già qui.",
+          "exEn": "Everyone is right in front of us. It's evident that both groups are already here.",
+          "options": [
+            "siano",
+            "sia",
+            "essere"
+          ]
+        },
+        {
+          "id": "congiuntivo-after-impersonals.p3",
+          "fr": "L'ufficio non ha risposto. Può darsi che gli impiegati ___ in pausa.",
+          "ask": "Choose the form for the people whose situation is uncertain. «L'ufficio non ha risposto. Può darsi che gli impiegati ___ in pausa.»",
+          "en": "siano",
+          "ex": "L'ufficio non ha risposto. Può darsi che gli impiegati siano in pausa.",
+          "exEn": "The office hasn't replied. The employees may be on a break.",
+          "options": [
+            "sia",
+            "siate",
+            "essere"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infinitive-vs-congiuntivo",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "present-irregular-verbs"
+      ],
+      "teaching": {
+        "rule": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+        "examples": [
+          {
+            "fr": "Non posso restare molto. Spero di tornare domani con più tempo.",
+            "en": "I can't stay long. I hope to return tomorrow with more time.",
+            "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive."
+          },
+          {
+            "fr": "Tu conosci meglio la strada. Spero che tu possa guidare il primo tratto.",
+            "en": "You know the road better. I hope you can drive the first part.",
+            "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mi piace il progetto. Voglio partecipare alla prima riunione.",
+            "en": "I like the project. I want to take part in the first meeting.",
+            "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive."
+          }
+        ],
+        "commonMistake": "Spero di arrivare presto gives my hoped-for arrival. Spero che tu arrivi presto makes you the person I hope will arrive early."
+      },
+      "items": [
+        {
+          "id": "infinitive-vs-congiuntivo.1",
+          "fr": "Non posso restare molto. Spero di tornare domani con più tempo.",
+          "en": "I can't stay long. I hope to return tomorrow with more time.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "Non posso restare molto. Spero di tornare domani con più tempo.",
+          "exEn": "I can't stay long. I hope to return tomorrow with more time.",
+          "blank": "di tornare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.2",
+          "fr": "Tu conosci meglio la strada. Spero che tu possa guidare il primo tratto.",
+          "en": "You know the road better. I hope you can drive the first part.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "Tu conosci meglio la strada. Spero che tu possa guidare il primo tratto.",
+          "exEn": "You know the road better. I hope you can drive the first part.",
+          "blank": "possa",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.3",
+          "fr": "Mi piace il progetto. Voglio partecipare alla prima riunione.",
+          "en": "I like the project. I want to take part in the first meeting.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "Mi piace il progetto. Voglio partecipare alla prima riunione.",
+          "exEn": "I like the project. I want to take part in the first meeting.",
+          "blank": "partecipare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.4",
+          "fr": "La classe ha bisogno di aiuto. La direttrice vuole che noi partecipiamo alla riunione.",
+          "en": "The class needs help. The director wants us to take part in the meeting.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "La classe ha bisogno di aiuto. La direttrice vuole che noi partecipiamo alla riunione.",
+          "exEn": "The class needs help. The director wants us to take part in the meeting.",
+          "blank": "partecipiamo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.5",
+          "fr": "Ho molto da fare in ufficio. Penso di restare fino alle sette.",
+          "en": "I have a lot to do at the office. I think I'll stay until seven.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "Ho molto da fare in ufficio. Penso di restare fino alle sette.",
+          "exEn": "I have a lot to do at the office. I think I'll stay until seven.",
+          "blank": "di restare",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.6",
+          "fr": "Non siete ancora usciti. Penso che voi siate in ritardo.",
+          "en": "You haven't left yet. I think you're running late.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "Non siete ancora usciti. Penso che voi siate in ritardo.",
+          "exEn": "You haven't left yet. I think you're running late.",
+          "blank": "siate",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.7",
+          "fr": "Sono contenta di conoscere i tuoi amici. Ora so di chi parli.",
+          "en": "I'm glad to meet your friends. Now I know who you're talking about.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "Sono contenta di conoscere i tuoi amici. Ora so di chi parli.",
+          "exEn": "I'm glad to meet your friends. Now I know who you're talking about.",
+          "blank": "di conoscere",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.8",
+          "fr": "Non amo i viaggi di notte. Preferisco partire domattina.",
+          "en": "I don't like traveling at night. I'd rather leave tomorrow morning.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "Non amo i viaggi di notte. Preferisco partire domattina.",
+          "exEn": "I don't like traveling at night. I'd rather leave tomorrow morning.",
+          "blank": "partire",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.9",
+          "fr": "Tua sorella è stanca. Preferisco che rimanga qui fino a domani.",
+          "en": "Your sister is tired. I'd rather she stay here until tomorrow.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "Tua sorella è stanca. Preferisco che rimanga qui fino a domani.",
+          "exEn": "Your sister is tired. I'd rather she stay here until tomorrow.",
+          "blank": "rimanga",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.10",
+          "fr": "La stanza è piena. Temo di non trovare posto per la mia borsa.",
+          "en": "The room is full. I'm afraid I won't find room for my bag.",
+          "note": "When the same person thinks, hopes or is glad to act, use di and an infinitive after verbs such as pensare or sperare. Volere and preferire take a bare infinitive in this pattern. When the actor changes, use che and a finite subjunctive.",
+          "ex": "La stanza è piena. Temo di non trovare posto per la mia borsa.",
+          "exEn": "The room is full. I'm afraid I won't find room for my bag.",
+          "blank": "di non trovare",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "infinitive-vs-congiuntivo.p1",
+          "fr": "Marta vuole parlare del progetto di persona. Spera ___ Luca in ufficio.",
+          "ask": "Choose the construction with Marta performing both actions. «Marta vuole parlare del progetto di persona. Spera ___ Luca in ufficio.»",
+          "en": "di incontrare",
+          "ex": "Marta vuole parlare del progetto di persona. Spera di incontrare Luca in ufficio.",
+          "exEn": "Marta wants to discuss the project in person. She hopes to meet Luca at the office.",
+          "options": [
+            "che incontra",
+            "di incontri",
+            "che incontrano"
+          ]
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.p2",
+          "fr": "Io resto a casa. Spero che i bambini ___ prima di cena.",
+          "ask": "Choose the form after the change of subject. «Io resto a casa. Spero che i bambini ___ prima di cena.»",
+          "en": "tornino",
+          "ex": "Io resto a casa. Spero che i bambini tornino prima di cena.",
+          "exEn": "I'm staying home. I hope the children come back before dinner.",
+          "options": [
+            "tornare",
+            "di tornare",
+            "torniamo"
+          ]
+        },
+        {
+          "id": "infinitive-vs-congiuntivo.p3",
+          "fr": "Ho già la data. Voglio ___ il biglietto io stessa.",
+          "ask": "Choose the same-subject form after voglio. «Ho già la data. Voglio ___ il biglietto io stessa.»",
+          "en": "prenotare",
+          "ex": "Ho già la data. Voglio prenotare il biglietto io stessa.",
+          "exEn": "I already have the date. I want to book the ticket myself.",
+          "options": [
+            "di prenotare",
+            "che prenoti",
+            "di prenoto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "congiuntivo-imperfetto",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "present-irregular-verbs",
+        "imperfetto"
+      ],
+      "teaching": {
+        "rule": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+        "examples": [
+          {
+            "fr": "Non vedevo Marta. Pensavo che fosse ancora al lavoro.",
+            "en": "I couldn't see Marta. I thought she was still at work.",
+            "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence."
+          },
+          {
+            "fr": "Il maestro parlava piano. Voleva che tutti sentissero bene le parole.",
+            "en": "The teacher spoke slowly. He wanted everyone to hear the words clearly.",
+            "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Quando mi hai chiamato, speravo che tu avessi un minuto per me.",
+            "en": "When you called, I was hoping you had a minute for me.",
+            "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence."
+          }
+        ],
+        "commonMistake": "Pensavo che fosse pronto describes my belief at that past moment. The ending does not by itself tell you whether the belief turned out to be right."
+      },
+      "items": [
+        {
+          "id": "congiuntivo-imperfetto.1",
+          "fr": "Non vedevo Marta. Pensavo che fosse ancora al lavoro.",
+          "en": "I couldn't see Marta. I thought she was still at work.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "Non vedevo Marta. Pensavo che fosse ancora al lavoro.",
+          "exEn": "I couldn't see Marta. I thought she was still at work.",
+          "blank": "fosse",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.2",
+          "fr": "Il maestro parlava piano. Voleva che tutti sentissero bene le parole.",
+          "en": "The teacher spoke slowly. He wanted everyone to hear the words clearly.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "Il maestro parlava piano. Voleva che tutti sentissero bene le parole.",
+          "exEn": "The teacher spoke slowly. He wanted everyone to hear the words clearly.",
+          "blank": "sentissero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.3",
+          "fr": "Quando mi hai chiamato, speravo che tu avessi un minuto per me.",
+          "en": "When you called, I was hoping you had a minute for me.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "Quando mi hai chiamato, speravo che tu avessi un minuto per me.",
+          "exEn": "When you called, I was hoping you had a minute for me.",
+          "blank": "avessi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.4",
+          "fr": "Eravamo in pochi. Mi sembrava che mancassero due sedie.",
+          "en": "There were only a few of us. It seemed to me that we were two chairs short.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "Eravamo in pochi. Mi sembrava che mancassero due sedie.",
+          "exEn": "There were only a few of us. It seemed to me that we were two chairs short.",
+          "blank": "mancassero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.5",
+          "fr": "La sala era rumorosa. Ho chiesto che gli altri parlassero uno alla volta.",
+          "en": "The room was noisy. I asked that the others speak one at a time.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "La sala era rumorosa. Ho chiesto che gli altri parlassero uno alla volta.",
+          "exEn": "The room was noisy. I asked that the others speak one at a time.",
+          "blank": "parlassero",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.6",
+          "fr": "Avevo preparato il testo. Era importante che noi lo leggessimo insieme.",
+          "en": "I had prepared the text. It was important for us to read it together.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "Avevo preparato il testo. Era importante che noi lo leggessimo insieme.",
+          "exEn": "I had prepared the text. It was important for us to read it together.",
+          "blank": "leggessimo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.7",
+          "fr": "Ti conoscevo da poco. Non sapevo che tu vivessi vicino a mio fratello.",
+          "en": "I hadn't known you long. I didn't know you lived near my brother.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "Ti conoscevo da poco. Non sapevo che tu vivessi vicino a mio fratello.",
+          "exEn": "I hadn't known you long. I didn't know you lived near my brother.",
+          "blank": "vivessi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.8",
+          "fr": "La guida ci guardava. Aspettava che noi facessimo la prima domanda.",
+          "en": "The guide was looking at us. She was waiting for us to ask the first question.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "La guida ci guardava. Aspettava che noi facessimo la prima domanda.",
+          "exEn": "The guide was looking at us. She was waiting for us to ask the first question.",
+          "blank": "facessimo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.9",
+          "fr": "Il pacco era pesante. Volevo che tu mi dessi una mano.",
+          "en": "The parcel was heavy. I wanted you to give me a hand.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "Il pacco era pesante. Volevo che tu mi dessi una mano.",
+          "exEn": "The parcel was heavy. I wanted you to give me a hand.",
+          "blank": "dessi",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "congiuntivo-imperfetto.10",
+          "fr": "Avevano ancora sete. Speravo che i ragazzi bevessero un po' d'acqua prima di uscire.",
+          "en": "They were still thirsty. I hoped the children would drink some water before going out.",
+          "note": "A past main verb can introduce an imperfect subjunctive for a simultaneous or later action. Its endings include -assi, -essi and -issi in the singular and -assero, -essero or -issero in the third-person plural. Learn common forms such as fosse, avessi and facessimo in a full sentence.",
+          "ex": "Avevano ancora sete. Speravo che i ragazzi bevessero un po' d'acqua prima di uscire.",
+          "exEn": "They were still thirsty. I hoped the children would drink some water before going out.",
+          "blank": "bevessero",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "congiuntivo-imperfetto.p1",
+          "fr": "Era già buio fuori. Pensavo che le luci del cortile ___ accese.",
+          "ask": "Choose the imperfect subjunctive for le luci. «Era già buio fuori. Pensavo che le luci del cortile ___ accese.»",
+          "en": "fossero",
+          "ex": "Era già buio fuori. Pensavo che le luci del cortile fossero accese.",
+          "exEn": "It was already dark outside. I thought the courtyard lights were on.",
+          "options": [
+            "fossi",
+            "fossimo",
+            "fosse"
+          ]
+        },
+        {
+          "id": "congiuntivo-imperfetto.p2",
+          "fr": "La pausa era breve. Volevo che voi ___ il pranzo con calma.",
+          "ask": "Choose the imperfect subjunctive of finire for voi. «La pausa era breve. Volevo che voi ___ il pranzo con calma.»",
+          "en": "finiste",
+          "ex": "La pausa era breve. Volevo che voi finiste il pranzo con calma.",
+          "exEn": "The break was short. I wanted you all to finish your meal without rushing.",
+          "options": [
+            "finissero",
+            "finissi",
+            "finisse"
+          ]
+        },
+        {
+          "id": "congiuntivo-imperfetto.p3",
+          "fr": "La strada era chiusa. Speravo che Luca ___ un'altra via.",
+          "ask": "Choose the past-dependent form agreeing with Luca. «La strada era chiusa. Speravo che Luca ___ un'altra via.»",
+          "en": "sapesse",
+          "ex": "La strada era chiusa. Speravo che Luca sapesse un'altra via.",
+          "exEn": "The road was closed. I hoped Luca knew another way.",
+          "options": [
+            "sapessi",
+            "sapessimo",
+            "sapessero"
+          ]
+        }
+      ]
+    }
+  ]
+}

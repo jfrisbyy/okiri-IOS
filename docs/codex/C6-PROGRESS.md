@@ -8,8 +8,8 @@
 | 4 | German, 52 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
 | 5 | Italian, 47 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
 | 6 | Brazilian Portuguese, 46 pinned B1 concepts, both independent reviews and lexical screen | [ ] |
-| 7 | Report evidence and remaining acceptance gates | [ ] |
-| 8 | Recheck every item and verify the published branch | [ ] |
+| 7 | Report evidence and remaining acceptance gates | [x] Stopping-point report |
+| 8 | Recheck every item and verify the published branch | [ ] Full-package signoff pending; requested stopping point published |
 
 ## Decisions made
 
@@ -19,7 +19,7 @@
 
 ## Next step
 
-Review the first ten Spanish B1 skills independently while the second Spanish batch and German originals are drafted.
+Work paused by owner request. At resumption start German skill 41, Italian skill 11 and the first Brazilian Portuguese batch. The report records the outstanding independent reviews and lexical disposition work.
 
 ## Commit log
 
@@ -38,3 +38,5 @@ Review the first ten Spanish B1 skills independently while the second Spanish ba
 
 - Final Spanish pack `b49a6e3c`: all 49 concepts passed `--full`, both readers’ findings are dispositioned, and the lexical review identifies each of 727 flagged occurrence groups. A final blind spot-check of changed material remains separately identified.
 - German 40/52 at `f9ea2815`. The 3,000-rank screen classified 3,324 in-band, 194 mixed, 359 unmatched and 142 above-limit pairs. Spoken reduction and prosody scenes distinguish reading a described exchange from an audio performance.
+
+- `2907dc42` published the first 40 German concepts. The requested stopping checkpoint also records the first 10 Italian concepts and the German A 21–30 findings. Items without complete review are pending, not marked blocked.

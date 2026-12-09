@@ -93,10 +93,13 @@ struct ScopedCloudSyncCoordinationTests {
         delayed.clientUpdatedAt = now.addingTimeInterval(1_000_000_000)
 
         let cloud = CloudSync(defaults: scratch.defaults)
+        cloud.runsLaunchTimer = false
         let read = HeldFetch()
         read.install(on: cloud)
-        let first = Task { await cloud.reconcile(store: subject, userId: accountID, initial: true) }
+        let first = Task { await cloud.reconcileAtLaunch(store: subject, userId: accountID) }
         while !read.isHolding { await Task.yield() }
+        cloud.launchCheckpoint(store: subject, userId: accountID, elapsed: cloud.launchReconcileBudget)
+        #expect(cloud.launchGate(for: accountID) == .ready)
 
         let original = subject.learnerActivation
         #expect(!other.isCurrentActivation(original))
@@ -109,6 +112,8 @@ struct ScopedCloudSyncCoordinationTests {
         #expect(subject.activeLanguageCode == "fr")
         #expect(subject.concept(conceptID)?.proof.correctDays == ["2027-01-10"])
         #expect(subject.parkedLanguageRecord("es")?.concepts?.first { $0.id == conceptID }?.proof.correctDays == ["2027-01-12"])
+        #expect(cloud.launchGate(for: accountID) == .ready)
+        #expect(cloud.shouldReconcileOnForeground(userId: accountID))
 
         let second = Task { await cloud.reconcile(store: subject, userId: accountID, initial: true) }
         while !read.isHolding { await Task.yield() }

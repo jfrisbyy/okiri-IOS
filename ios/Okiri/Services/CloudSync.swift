@@ -824,6 +824,7 @@ final class CloudSync {
             store.syncFollowsAfterSignIn()   // wave 5: a guest's follows reach the account
 
         case .snapshot(let remote, let serverUpdatedAt, _):
+            let retryingChangedRow = needsReadBeforeUpload
             needsReadBeforeUpload = false
             let decision: SnapshotReconciler.Decision
             switch mode {
@@ -841,7 +842,8 @@ final class CloudSync {
                 let guestSigningIn = store.owesGuestMerge(to: uid)
                 let guestMerge = GuestRecordMerge.needsMerge(guestRecordSigningIn: guestSigningIn,
                                                             local: deviceRecord, account: remote)
-                let accountChanged = rowChangedSinceSync(local: local, remote: remote, serverUpdatedAt: serverUpdatedAt)
+                let accountChanged = retryingChangedRow
+                    || rowChangedSinceSync(local: local, remote: remote, serverUpdatedAt: serverUpdatedAt)
                 if guestMerge || (local.isDirty && accountChanged && !remote.holdsNoLearnerActivity) {
                     let guestCounters = guestMerge ? store.guestCountersForMerge(local: deviceRecord) : nil
                     store.apply(snapshot: GuestRecordMerge.merge(local: deviceRecord, account: remote, now: Date(),
@@ -849,7 +851,8 @@ final class CloudSync {
                     origin = store.learnerActivation
                     deferredRestore.clear()
                     decision = .pushLocal
-                } else if guestSigningIn && remote.holdsNoLearnerActivity {
+                } else if (guestSigningIn || local.isDirty) && !deviceRecord.holdsNoLearnerActivity
+                    && remote.holdsNoLearnerActivity {
                     decision = .pushLocal
                 } else if !local.isDirty && accountChanged {
                     decision = .applyRemote
@@ -939,7 +942,7 @@ final class CloudSync {
             // background hook, where a lesson can still be open.
             guard !store.isLessonInProgress else { return false }
             await reconcile(store: store, userId: uid, initial: false)
-            return userId != nil
+            return isBackedUp(store: store, userId: uid)
         }
         guard let uid = userId else { return false }
         guard hasPendingChange else {
@@ -1023,9 +1026,14 @@ final class CloudSync {
         if needsReadBeforeUpload || store.owesGuestMerge(to: uid) {
             guard !store.isLessonInProgress else { return false }
             await reconcile(store: store, userId: uid, initial: false)
-            return userId == uid && !hasPendingChange
+            return isBackedUp(store: store, userId: uid)
         }
         return await pushNow(store: store, userId: uid)
+    }
+
+    private func isBackedUp(store: AppStore, userId uid: String) -> Bool {
+        userId == uid && !needsReadBeforeUpload && !store.owesGuestMerge(to: uid)
+            && SnapshotReconciler.isFullyBackedUp(hasPendingChange: hasPendingChange, local: localState(store: store, userId: uid))
     }
 
     /// Test seam: when set, an upload hands its snapshot here instead of writing

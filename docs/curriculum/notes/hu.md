@@ -71,7 +71,7 @@ writer's knowledge and still needs checking.
 - **Sources:** PH, low vowel lengthening [I]; RO, noun stems [I].
 
 ### `present-indefinite-conjugation`
-- **Form:** Present indefinite endings: back *-ok, -sz, -∅, -unk, -tok, -nak*; front *-ek, -sz, -∅, -ünk, -tek, -nek*; front rounded *-ök, -sz, -∅, -ünk, -tök, -nek* [I]. Stems ending in *s*, *sz*, *z* take *-ol/-el/-öl* in the 2nd singular (*olvasol*, *nézel*) [I]. Stems ending in two consonants or *-ít* add a linking vowel (*mondasz*, *mondotok*, *mondanak*) [I]. *-ik* verbs end in *-ik* in the 3rd singular (*lakik*) [I]. The first person *-m* of the traditional *-ik* verbs the A1 and A2 can-dos need (*lakom*, *eszem*, *iszom*, *dolgozom*, *fázom*, *játszom*, *találkozom*) is taught here as forms; the rule and the register split come in `ik-verbs` (B1) [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09].
+- **Form:** Present indefinite endings: back *-ok, -sz, -∅, -unk, -tok, -nak*; front *-ek, -sz, -∅, -ünk, -tek, -nek*; front rounded *-ök, -sz, -∅, -ünk, -tök, -nek* [I]; the back and front sets match the source's *várok, vársz, vár, várunk, vártok, várnak* and *kérek, kérsz, kér, kérünk, kértek, kérnek* [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. Stems ending in *s*, *sz*, *z* take *-ol/-el/-öl* in the 2nd singular (*olvasol*, *nézel*) [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. Stems ending in two consonants or *-ít* add a linking vowel (*mondasz*, *mondotok*, *mondanak*) [I]. *-ik* verbs end in *-ik* in the 3rd singular (*lakik*) [I]. The first person *-m* of the traditional *-ik* verbs the A1 and A2 can-dos need (*lakom*, *eszem*, *iszom*, *dolgozom*, *fázom*, *játszom*, *találkozom*) is taught here as forms; the rule and the register split come in `ik-verbs` (B1) [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09].
 - **Use:** Used with no object or an indefinite object (*egy*, bare nouns, *valamit*, first/second-person pronoun objects) [I]. The 3rd singular is the bare stem, which is also the dictionary form [I].
 - **Pitfalls:** en and zh-Hans speakers (little or no person marking) drop or freeze endings, often to the 3rd singular [I]. es, pt-BR and fr speakers transfer the idea of person endings (positive) but confuse *-sz* with *-ol* after sibilants [I]. Everyone forgets that the dictionary form is not an infinitive [I].
 - **Teach and prove:** Conjugation tiles, typed fill-blank, transform person; Say-it. One productive use = a correctly conjugated present indefinite verb (right person, harmony and sibilant rule) in a free typed or spoken answer.
@@ -85,7 +85,7 @@ writer's knowledge and still needs checking.
 - **Sources:** RO, irregular verbs [I]; frequency choice per map *(judgement)* [V-doc: `docs/curriculum/hu.md`].
 
 ### `definite-conjugation`
-- **Form:** Present definite endings: back *-om, -od, -ja, -juk, -játok, -ják*; front *-em, -ed, -i, -jük, -itek, -ik*; rounded *-öm, -öd, -i, -jük, -itek, -ik* [I]. After a sibilant the *j* assimilates (*olvassa*, *mossa*) [I]. Definite objects: proper nouns, nouns with a definite article, third-person pronouns, the reflexive pronoun, demonstratives and subordinate clauses; possessed nouns also count [I].
+- **Form:** Present definite endings: back *-om, -od, -ja, -juk, -játok, -ják*; front *-em, -ed, -i, -jük, -itek, -ik* [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]; rounded *-öm, -öd, -i, -jük, -itek, -ik* [I]. After a sibilant the *j* assimilates (*olvassa*, *mossa*) [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. Definite objects: proper nouns, nouns with a definite article, third-person pronouns, the reflexive pronoun, demonstratives and subordinate clauses; possessed nouns also count [I].
 - **Use:** The conjugation is chosen by the object, not the subject [I]. First- and second-person pronoun objects take the indefinite conjugation; the 1sg → 2nd person case has its own ending (`lak-lek-form`) [I]. No object, or an indefinite one, keeps the indefinite [I].
 - **Pitfalls:** The largest single error source for every learner [I]. en, zh-Hans and hi speakers have nothing comparable; es, pt-BR and fr speakers have object clitics (a small bridge) but no verb split [I]. Typical errors: indefinite with *a/az* objects, definite with *egy* objects, definite with *engem/téged*; indefinite with objects that are definite without an article, such as *melyik* + noun and *minden* + noun (all groups) [I].
 - **Teach and prove:** Two-step tiles (is the object definite? then the ending); choose-the-conjugation pairs with *a* vs *egy* objects; typed fill-blank. One productive use = the correct conjugation chosen for a definite object in a free typed answer (not a choose item).
@@ -99,14 +99,14 @@ writer's knowledge and still needs checking.
 - **Sources:** Wikipedia, *Hungarian verbs*, the *-lak/-lek* suffix (1sg subject, 2nd-person object, *szeretlek*) [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]; RO [I].
 
 ### `accusative-t`
-- **Form:** *-t* marks the direct object: directly after a vowel (with lengthening: *almát*) and after many consonants (*j, l, ly, n, ny, r, s, sz, z, zs*: *lányt*, *pénzt*); after other consonants a linking vowel *-ot/-et/-öt* or, for some back words, *-at/-et* (*házat*) learnt with the word [I]. Pronoun objects have their own forms (`object-pronouns-engem-teged`) [I].
+- **Form:** *-t* marks the direct object: directly after a vowel (with lengthening: *almát*) and after many consonants (*j, l, ly, n, ny, r, s, sz, z, zs*: *lányt*, *pénzt*) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; after other consonants a linking vowel *-ot/-et/-öt* or, for some back words, *-at/-et* (*házat*) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09], learnt with the word [I]. Pronoun objects have their own forms (`object-pronouns-engem-teged`) [I].
 - **Use:** Because the object is marked, word order is free to show topic and focus [I]. The object ending and the verb's definiteness are separate decisions [I].
 - **Pitfalls:** en, zh-Hans, es, pt-BR and fr speakers rely on word order and drop *-t*; hi speakers mark only definite/animate objects with *-ko* and may drop *-t* on indefinite ones [I]. Choosing the wrong linking vowel (*házot*) [I].
 - **Teach and prove:** Tiles for stem + linking vowel + *-t*; typed fill-blank in ordering scenes. One productive use = a correctly formed object in a typed answer.
 - **Sources:** RO, accusative [I]; KK, case chapter [I].
 
 ### `plural-k`
-- **Form:** *-k* after vowels (with lengthening: *almák*), otherwise with a linking vowel *-ok/-ek/-ök*, or *-ak* for some back words (*házak*) [I]. The noun after a numeral or quantity word (*két*, *sok*, *néhány*, *minden*) stays singular [I]. Predicate adjectives take the plural (`adjective-agreement-rules`) [I].
+- **Form:** *-k* after vowels (with lengthening: *almák*), otherwise with a linking vowel *-ok/-ek/-ök*, or *-ak* for some back words (*házak*) [I]. The noun after a numeral or quantity word (*két*, *sok*, *néhány*, *minden*) stays singular [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]. Predicate adjectives take the plural (`adjective-agreement-rules`) [I].
 - **Use:** Plural is used only when quantity is not otherwise marked; a count phrase is singular in form and takes a singular verb [I].
 - **Pitfalls:** en, es, pt-BR, fr and hi speakers pluralise after numbers (*két almák*); zh-Hans speakers transfer positively (map contrast note) but may then drop the plural where it is needed [I]. Wrong linking vowel [I].
 - **Teach and prove:** Choose singular/plural after number cues; typed plural forms. One productive use = a correct number + singular noun phrase in a typed answer.
@@ -141,42 +141,42 @@ writer's knowledge and still needs checking.
 - **Sources:** Kiss, ch. on focus [I]; KK, word order [I]; contrast notes in `docs/curriculum/hu.md` [V-doc].
 
 ### `inner-local-cases`
-- **Form:** Inessive *-ban/-ben* (in), illative *-ba/-be* (into), elative *-ból/-ből* (out of) [I]. Used for enclosed spaces, most buildings and rooms, and for countries and towns outside historical Hungary (*Londonban*) [I].
+- **Form:** Inessive *-ban/-ben* (in), illative *-ba/-be* (into), elative *-ból/-ből* (out of) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]. Used for enclosed spaces, most buildings and rooms, and for countries and towns outside historical Hungary (*Londonban*) [I].
 - **Use:** The three-way split (where, where to, where from) is obligatory, and the verb of motion chooses it [I]. Abstract uses (*hiszek benne*) come later [I].
 - **Pitfalls:** en, es, pt-BR, fr and zh-Hans speakers have one form for location and direction (*in*, *en*, *em*, *dans*, *lǐ*) and use *-ban* after *megy*; hi speakers have postpositions (a positive bridge) but also a single *mẽ* [I]. The casual *-ba* for *-ban* is heard (`spoken-vs-written-hungarian`); learners must not generalise it [I].
 - **Teach and prove:** Three-way picture items (in/into/out of); typed fill-blank in scenes about home, town, travel. One productive use = a correct inner-case form chosen for location vs motion in a free answer.
 - **Sources:** Wikipedia, *Hungarian noun phrase*, case table and town rule [V: https://en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; RO, local cases [I].
 
 ### `surface-local-cases`
-- **Form:** Superessive *-n/-on/-en/-ön* (on), sublative *-ra/-re* (onto), delative *-ról/-ről* (off, about) [I]. Used for surfaces, for most towns in Hungary and for *Magyarország* (*Budapesten*), and for some institutions (*egyetemen*, *postán*) [I].
-- **Use:** About fifty Hungarian towns take *-ban/-ben* instead; the town's ending is learnt with the name [I]. *-ról/-ről* also means "about" a topic; *-ra/-re* marks many verb objects (*vár valamire*) [I].
+- **Form:** Superessive *-n/-on/-en/-ön* (on), sublative *-ra/-re* (onto), delative *-ról/-ről* (off, about) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]. Used for surfaces, for most towns in Hungary and for *Magyarország* (*Budapesten*), and for some institutions (*egyetemen*, *postán*) [I].
+- **Use:** About fifty Hungarian towns take *-ban/-ben* instead [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; the town's ending is learnt with the name [I]. *-ról/-ről* also means "about" a topic; *-ra/-re* marks many verb objects (*vár valamire*) [I].
 - **Pitfalls:** All groups say *Budapestben* by analogy with foreign cities; en speakers take *on* literally and use *-n* only for surfaces [I]. fr and es speakers map *sur*/*sobre* too narrowly [I].
 - **Teach and prove:** Sort town names by ending; typed fill-blank with Hungarian places; three-way picture items. One productive use = a correct surface-case form with a Hungarian place or a surface in a free answer.
 - **Sources:** Wikipedia, *Hungarian noun phrase* ("Most towns within Hungary use the -on/-en/-ön/-n group"; "Approx. fifty towns within Hungary use the -ban/-ben group") [V: https://en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; RO [I].
 
 ### `proximity-local-cases`
-- **Form:** Adessive *-nál/-nél* (at, by, at someone's place), allative *-hoz/-hez/-höz* (to, towards), ablative *-tól/-től* (from) [I]. Used above all with people (*orvosnál*, *orvoshoz*, *orvostól*) and for nearness to objects [I].
+- **Form:** Adessive *-nál/-nél* (at, by), allative *-hoz/-hez/-höz* (towards), ablative *-tól/-től* (from) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; the glosses "at someone's place" and "to" are [I]. Used above all with people (*orvosnál*, *orvoshoz*, *orvostól*) and for nearness to objects [I].
 - **Use:** Going to a person is always *-hoz*, never *-ba*; being at someone's home or office is *-nál* (like fr *chez*) [I]. *-tól* also marks causes and fears (*fél valamitől*) [I].
 - **Pitfalls:** en, es and pt-BR speakers use *-ba* or *-ra* with people; fr speakers transfer *chez* well for *-nál* but miss *-hoz*; zh-Hans and hi speakers lack the three-way split [I]. Confusing *-tól* (from a person) with *-ból* (out of) [I].
 - **Teach and prove:** Three-way items with people and places; typed fill-blank in scenes (doctor, friend). One productive use = a correct proximity case with a person noun in a free answer.
 - **Sources:** Wikipedia, *Hungarian noun phrase*, case table [V: https://en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; RO [I].
 
 ### `instrumental-val-vel`
-- **Form:** *-val/-vel* after a vowel (*autóval*, with lengthening *almával*); after a consonant the *v* turns into a copy of that consonant (*busszal*, *Péterrel*, *vonattal*); with a digraph the first letter doubles (*kulccsal*) [I].
+- **Form:** *-val/-vel* after a vowel (*autóval*, with lengthening *almával*) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; after a consonant the *v* turns into a copy of that consonant (*busszal*, *Péterrel*, *vonattal*) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; with a digraph the first letter doubles (*kulccsal*) [I].
 - **Use:** "With" (company and instrument) and "by" for means of transport [I]. Also governs some verbs (*találkozik valakivel*) [I].
 - **Pitfalls:** All groups write *buszval*; en speakers use *-n* for "on the bus"; es, pt-BR and fr speakers transfer *en*/*de* (means of transport) and choose *-ban* (*buszban*) [I]. Mis-doubling digraphs (*kulcscsal*) [I].
 - **Teach and prove:** Spelling tiles for the assimilated form; typed fill-blank with transport and people. One productive use = a correctly assimilated *-val/-vel* form typed in a free answer.
 - **Sources:** Wikipedia, *Hungarian grammar* ("the first consonant ('v') changes to match the final consonant") [V: https://en.wikipedia.org/wiki/Hungarian_grammar, read 2026-12-09]; Wikipedia, *Hungarian phonology* (double digraphs double the first letter) [V: https://en.wikipedia.org/wiki/Hungarian_phonology, read 2026-12-09]; RO [I].
 
 ### `dative-nak-nek`
-- **Form:** *-nak/-nek*; personal forms *nekem*, *neked*, *neki*, *nekünk*, *nektek*, *nekik* (and *önnek*) as chunks [I].
+- **Form:** *-nak/-nek* [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]; personal forms *nekem*, *neked*, *neki*, *nekünk*, *nektek*, *nekik* (and *önnek*) as chunks [I].
 - **Use:** Recipient and beneficiary (*ad valakinek*); experiencer with *tetszik*, *fáj*, *kell*; possessor in *nekem van* and in `possessive-construction` [I].
 - **Pitfalls:** hi speakers map *-ko* to both *-t* and *-nak* (Hindi uses *-ko* for objects and recipients) [I]; es, pt-BR and fr speakers use one preposition (*a*, *à*, *para*) for several Hungarian cases; en speakers use *-hoz* for "to" a person when giving.
 - **Teach and prove:** Choose *-nak* vs *-t* vs *-hoz*; typed fill-blank with *ad*, *tetszik*. One productive use = a correct dative noun or personal form in a free answer.
 - **Sources:** RO, dative [I]; Wikipedia, *Hungarian noun phrase*, case table [V: https://en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09].
 
 ### `possessive-suffixes-singular`
-- **Form:** One possessed thing: back *-m, -d, -a/-ja, -nk, -tok, -uk/-juk*; front *-m, -d, -e/-je, -nk, -tek, -ük/-jük*; front rounded 2nd plural *-tök* (with a linking vowel *-ötök*); after consonants a linking vowel (*-om/-em/-öm*, *-od/-ed/-öd*) [I]. Persons: my, your, his or her, our, your (pl.), their [I]. Stem-final *a/e* lengthens (*almám*) [I]. The *-j-* variants follow certain stems; the plain form follows others, learnt with the word [I].
+- **Form:** One possessed thing: back *-m, -d, -a/-ja, -nk, -tok, -uk/-juk*; front *-m, -d, -e/-je, -nk, -tek, -ük/-jük*; front rounded 2nd plural *-tök* (with a linking vowel *-ötök*); after consonants a linking vowel (*-om/-em/-öm*, *-od/-ed/-öd*) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]. Persons: my, your, his or her, our, your (pl.), their [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09]. Stem-final *a/e* lengthens (*almám*) [I]. The *-j-* variants follow certain stems; the plain form follows others, learnt with the word [I].
 - **Use:** Possession is marked on the thing owned, in speech as much as in writing; the pronoun owner (*az én*) is added only for contrast [I].
 - **Pitfalls:** en, es, pt-BR, fr and hi speakers use a separate possessive word and forget the suffix; zh-Hans speakers attach *de*-like words [I]. Choosing *-a* vs *-ja* (kalap → *kalapja*) [I]. Mixing 3pl *-uk* with plural possessed *-aik* [I].
 - **Teach and prove:** Stem + suffix tiles; family and objects scenes with typed answers. One productive use = a correct possessive form of an untrained noun typed in a free answer.
@@ -458,7 +458,7 @@ writer's knowledge and still needs checking.
 ## A2
 
 ### `past-tense-full`
-- **Form:** Past *-t* or *-ott/-ett/-ött* [I]. Three stem types: some never take the linking vowel, some take it only in the 3rd singular indefinite, and stems in *-t* or a consonant cluster take it in every form [I]. Indefinite *-tam/-tem, -tál/-tél, -t/-ott, -tunk/-tünk, -tatok/-tetek, -tak/-tek*; definite *-tam/-tem, -tad/-ted, -ta/-te, -tuk/-tük, -tátok/-tétek, -ták/-ték* [I].
+- **Form:** Past *-t* or *-ott/-ett/-ött* [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. Three stem types: some never take the linking vowel, some take it only in the 3rd singular indefinite, and stems in *-t* or a consonant cluster take it in every form [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. Indefinite *-tam/-tem, -tál/-tél, -t/-ott, -tunk/-tünk, -tatok/-tetek, -tak/-tek*; definite *-tam/-tem, -tad/-ted, -ta/-te, -tuk/-tük, -tátok/-tétek, -ták/-ték* [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09] (the back-vowel forms in the source's *várt-* and *tanít-* tables; the front-vowel forms follow by harmony and are [I]).
 - **Use:** One past tense for every past meaning (simple past, perfect, ongoing past); completion is shown by prefixes (`aspect-through-prefixes`), not by a second tense [I].
 - **Pitfalls:** es, pt-BR and fr speakers look for an imperfect vs perfective split; en speakers look for a perfect; zh-Hans speakers omit tense [I]. All mix up the linking-vowel types (*látt*, *mondott/mondt*) [I].
 - **Teach and prove:** Conjugation tiles, transform present → past, typed narrative. One productive use = a correctly formed past verb, right conjugation, in a free answer.
@@ -514,7 +514,7 @@ writer's knowledge and still needs checking.
 - **Sources:** RO [I]; placement per map *(judgement)* [V-doc: `docs/curriculum/hu.md`].
 
 ### `imperative-basic`
-- **Form:** *-j* + person ending; sibilant and *-t* stems change the stem consonant instead (*keress*, *nézz*, *ments*); irregular *gyere*, *menj*, *legyen*, *egyél*, *igyál*; definite short forms *nézd*, *add*, *csináld* [I]. *ne* for negatives; *menjünk*, *csináljuk* (let's) [I]. In both positive and negative commands the prefix follows the verb (*menj be*, *ne menj be*) [I].
+- **Form:** *-j* + person ending; sibilant and *-t* stems change the stem consonant instead (*keress*, *nézz*, *ments*) [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]; irregular *gyere*, *menj*, *legyen*, *egyél*, *igyál*; definite short forms *nézd*, *add*, *csináld* [I]. *ne* for negatives; *menjünk*, *csináljuk* (let's) [I]. In both positive and negative commands the prefix follows the verb (*menj be*, *ne menj be*) [I].
 - **Use:** Commands, instructions, and *ön* forms (*menjen*) as polite instructions on signs and websites [I].
 - **Pitfalls:** All groups attach the prefix before the verb; es, pt-BR and fr speakers use the infinitive for instructions; stem changes regularised [I].
 - **Teach and prove:** Transform statement → command; typed instructions. One productive use = a correct imperative (with prefix placement) in a free answer.
@@ -563,8 +563,8 @@ writer's knowledge and still needs checking.
 - **Sources:** RO, conjunctions and subordinate clauses [I]; AkH, punctuation rules [I].
 
 ### `potential-hat-het`
-- **Form:** *-hat/-het* between stem and person ending (*beszélhetek*, *bejöhetek*, *mehetünk*); with *-ik* verbs and definite endings as usual (*megnézhetem*) [I].
-- **Use:** Permission or opportunity: may, can (allowed); asking permission (*…-hatok?*) [I]. Ability is *tud* + infinitive [I]. It also expresses possibility in some contexts [I].
+- **Form:** *-hat/-het* between stem and person ending (*beszélhetek*, *bejöhetek*, *mehetünk*) [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09] (*beszélhetek* and *mehetek* are in the source; the other forms are [I]); with *-ik* verbs and definite endings as usual (*megnézhetem*) [I].
+- **Use:** Permission or opportunity: may, can (allowed); asking permission (*…-hatok?*) [I]. Ability is *tud* + infinitive [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. It also expresses possibility in some contexts [I].
 - **Pitfalls:** en (*can*), es and pt-BR (*poder*) and fr (*pouvoir*) speakers use *-hat* for ability; zh-Hans speakers map *kěyǐ* (permission) well but confuse *néng/huì* with *tud* [I].
 - **Teach and prove:** Choose *-hat* vs *tud*; permission scenes (Say-it a request). One productive use = a correctly formed *-hat/-het* permission question in a free answer.
 - **Sources:** Wikipedia, *Hungarian verbs* (*-hat-/-het-* "a modal meaning of permission or opportunity"; *tud* recommended for ability) [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09].
@@ -810,7 +810,7 @@ writer's knowledge and still needs checking.
 ## B1
 
 ### `conditional-full`
-- **Form:** Indefinite *-na/-ne* (*várna*, *kérne*); definite 3sg *-ná/-né* (*várná*, *kérné*); 1sg indefinite *-nék* in both harmonies (*várnék*); 1sg definite *-nám/-ném* [I]. Linking vowel after clusters (*festenék*) [I]. Past conditional: past form + *volna* [I].
+- **Form:** Indefinite *-na/-ne* (*várna*, *kérne*); definite 3sg *-ná/-né* (*várná*, *kérné*); 1sg indefinite *-nék* in both harmonies (*várnék*); 1sg definite *-nám/-ném* [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. Linking vowel after clusters (*festenék*) [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09]. Past conditional: past form + *volna* [V Wikipedia Hungarian verbs, en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09].
 - **Use:** Wishes, hypotheticals, politeness, advice [I].
 - **Pitfalls:** All groups miss the length difference *-na/-ná*, which alone separates indefinite and definite 3sg; *volna* placement; en speakers look for "would" as a separate word [I].
 - **Teach and prove:** Conjugation tiles, transform, typed hypotheticals. One productive use = a correct conditional form (right conjugation) in a free answer.
@@ -880,7 +880,7 @@ writer's knowledge and still needs checking.
 - **Sources:** Wikipedia, *Hungarian verbs*, causative rule [V: https://en.wikipedia.org/wiki/Hungarian_verbs, read 2026-12-09].
 
 ### `translative-essive-and-ert`
-- **Form:** Translative *-vá/-vé* (assimilating like *-val*), *-ként* (as), *-ul/-ül* (*magyarul*), *-ért* (for, in exchange, to fetch) [I].
+- **Form:** Translative *-vá/-vé* (assimilating like *-val*), *-ként* (as), *-ul/-ül* (*magyarul*), *-ért* (for, in exchange, to fetch) [V Wikipedia Hungarian noun phrase, en.wikipedia.org/wiki/Hungarian_noun_phrase, read 2026-12-09] (the glosses "in exchange, to fetch" and the example *magyarul* are [I]).
 - **Use:** Becoming, roles, languages, purpose [I].
 - **Pitfalls:** es and pt-BR speakers merge *por/para* onto *-nak*; fr *pour* [I].
 - **Teach and prove:** Choose the case. One productive use = a correct form.
@@ -1530,11 +1530,11 @@ writer's knowledge and still needs checking.
 - **Sources:** Kiss, post-verbal field [I].
 
 ### `orthography-and-norm-points`
-- **Form:** AkH 12 points natives look up: compounds of more than six syllables made of several parts may be hyphenated at the main boundary (rule 139, e.g [I]. *csapatzászló-avatás*); *j* against *ly* (same sound, spelt by word); the -val/-vel assimilation in spelling; hyphen with -e (*jön-e*) and with names whose final letter is silent [I]; dates with a period after the year.
+- **Form:** AkH 12 points natives look up: compounds of more than six syllables made of several parts may be hyphenated at the main boundary (rule 139, e.g. *csapatzászló-avatás*) [V AkH 12, helyesiras.mta.hu/helyesiras/default/akh12, read 2026-12-09]; *j* against *ly* (same sound, spelt by word); the -val/-vel assimilation in spelling; hyphen with -e (*jön-e*) and with names whose final letter is silent [I]; dates with a period after the year.
 - **Use:** Error-free formal writing [I].
 - **Pitfalls:** *ly*/*j* errors (natives too); compound spelling [I]. No pitfall specific to one native language (en, es, zh-Hans, hi, pt-BR, fr) is known for this concept [I].
 - **Teach and prove:** Choose the spelling, typed correction. One productive use: a correct spelling decision on a compound or *j*/*ly* word.
-- **Sources:** AkH 12, rule 139, https://helyesiras.mta.hu/helyesiras/default/akh12 [V, read 2026-12-09]; other points AkH [I].
+- **Sources:** AkH 12, rule 139, "A többszörös összetételek írása" ("hat szótagnál hosszabb"), https://helyesiras.mta.hu/helyesiras/default/akh12 [V, read 2026-12-09]; other points AkH [I].
 
 ### `connotation-and-nuance`
 - **Form:** Near-synonyms and loaded words: *nő*/*asszony*/*hölgy*; *meghal*/*elhunyt*; *forradalom* against *ellenforradalom* for 1956 [I]; *roma* and *cigány* [I]. Frequency: frequency bands 7–8 (`docs/curriculum/frequency/hu.md`, Lessons and feed) [V-doc].

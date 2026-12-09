@@ -66,7 +66,7 @@ These are the grammar and usage notes for the Afrikaans concept map (`docs/curri
 - **Sources:** Wikipedia, "Afrikaans grammar" (plurals: *dag/dae*, *hof/howe*, *-heid/-hede*, *kind/kinders*, *museums/musea*, units without plural), https://en.wikipedia.org/wiki/Afrikaans_grammar [V, secondary, read 2026-12-09]; AWS plural rules [I].
 
 ### `diminutives`
-- **Form:** Suffix by the final sound: **-ie** after most consonants (*p*, *k*, *f*, *s*, *g*, *ch*; *boekie*, *huisie*), with the consonant doubled after a short vowel (*koppie*, *vlaggie*) [I: the -ie default is not stated on the WP page]; *-jie* after *-d* or *-t* (*hondjie*); *-tjie* after a diphthong or *-ie* (*ruitjie*), and after a long vowel plus *l*, *n*, *r* [I]; *-etjie* after a short stressed vowel plus *l*, *m*, *n*, *r* (with doubling, *rammetjie*); after stressed *-ng*, *-etjie* (*ringetjie*) [I, verify: WP's rule for stressed *-ng* is summarised differently]; *-pie* after *-m* following a long vowel or diphthong (*asempie*); *-kie* after unstressed *-ng* (the *g* dropped, *dorinkie*); *'tjie* after a single final *i*, *o*, *u* or stressed *a* (*foto'tjie*). Plural of a diminutive is *-s*. Rules other than the -ie default and the -ng note: [V, secondary: WP "Afrikaans grammar", read 2026-12-09].
+- **Form:** Suffix by the final sound: **-ie** after most consonants (*p*, *k*, *f*, *s*, *g*, *ch*; *boekie*, *huisie*), with the consonant doubled after a short vowel (*koppie*, *vlaggie*) [I: the -ie default is not stated on the WP page]; *-jie* after *-d* or *-t* (*hondjie*); *-tjie* after a diphthong or *-ie* (*ruitjie*), and after a long vowel plus *l*, *n*, *r* [I]; *-etjie* after a short stressed vowel plus *l*, *m*, *n*, *r* (with doubling, *rammetjie*); after stressed *-ng*, WP states the rule as *-tjie*, with the examples *ringetjie* and *dingetjie* (written with *-etjie*) [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; *-pie* after *-m* following a long vowel or diphthong (*asempie*); *-kie* after unstressed *-ng* (the *g* dropped, *dorinkie*); *'tjie* after a single final *i*, *o*, *u* or stressed *a* (*foto'tjie*). Plural of a diminutive is *-s* [I: the WP page says nothing about the plural of diminutives]. Rules other than the -ie default and the plural: [V, secondary: WP "Afrikaans grammar", read 2026-12-09].
 - **Use:** Smallness, affection, politeness and softening; very frequent in speech. Some diminutives are fixed words whose base is rare or different in meaning (the word for "girl", for "a little", for "cup") [I].
 - **Pitfalls:** English, Chinese and Hindi speakers under-use diminutives and miss their friendly tone; Spanish and Brazilian Portuguese speakers (with *-ito/-inho*) grasp the use quickly (positive) but pick the wrong suffix. French speakers use them too rarely. All learners mis-pick between *-tjie*, *-jie* and *-etjie*.
 - **Teach and prove:** Choose-the-suffix by final sound, typed fill-blank, recognition in clips. One productive use: a correct diminutive form of a known noun, typed or said.
@@ -202,7 +202,7 @@ These are the grammar and usage notes for the Afrikaans concept map (`docs/curri
 ### `body-vocab`
 - **Form:** Main body parts (*kop*, *hand*, *voet*, *oog*, *oë*, *oor*, *mond*, *maag*, *rug*); band A1.
 - **Use:** Pain and health at A2 (`health-vocab`), descriptions.
-- **Pitfalls:** Irregular plurals (*oog*, *oë*) [I]; English speakers confuse *oor* (ear) with *oor* (over, about).
+- **Pitfalls:** Irregular plurals (*oog*, *oë*) [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; English speakers confuse *oor* (ear) with *oor* (over, about).
 - **Teach and prove:** Picture match, typed recall with plural. One productive use: a body word typed or said correctly.
 - **Sources:** CEFR A1 domain [V-doc: `can-do.md` §1]; forms [I].
 
@@ -405,7 +405,7 @@ These are the grammar and usage notes for the Afrikaans concept map (`docs/curri
 - **Sources:** DON, chapter on the infinitive [I].
 
 ### `participle-types`
-- **Form:** Separable verbs put *ge-* between particle and verb (*opgestaan*); verbs with the unstressed prefixes *be-*, *ver-*, *ont-*, *her-*, *er-* and *ge-* take no *ge-* (*verkoop*, *ontmoet* serve as participle); a few old strong participles survive as adjectives (*gebore*, *verlore*, *gebroke*) [I].
+- **Form:** Separable verbs put *ge-* between particle and verb (*opgestaan*) [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; verbs with the unstressed prefixes *ver-* and *ont-* take no *ge-* (*verkoop*, *ontmoet* serve as participle) [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09], and so do *be-*, *her-*, *er-* and *ge-* [I]; the participle *gebore* is the passive of *baar* (active *gebaar*) [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09], and a few other old strong participles survive as adjectives (*verlore*, *gebroke*) [I].
 - **Use:** Forming the past of prefixed and separable verbs correctly.
 - **Pitfalls:** All learners add *ge-* to *ver-* or *be-* verbs, or put *ge-* before the particle. Learners who know Dutch or German use strong participles (*-en*). English speakers use the old adjectives as verbs.
 - **Teach and prove:** Choose-the-participle, transform present to past, typed fill-blank. One productive use: a correct participle of a prefixed or separable verb in a learner-produced past clause.
@@ -419,14 +419,14 @@ These are the grammar and usage notes for the Afrikaans concept map (`docs/curri
 - **Sources:** Wikipedia, "Afrikaans grammar" (polysyllabic attributive adjectives inflected; *-d*/*-g* dropping: *goeie*, *lae*, *hoë*; *oud* to *ou*), https://en.wikipedia.org/wiki/Afrikaans_grammar [V, secondary, read 2026-12-09]; *slegte*, *nuwe*: AWS [I].
 
 ### `comparative-superlative`
-- **Form:** *-er* and *-ste*; *-der* after *-r* (*duurder*, *verder*); *meer* and *mees* with long or participial adjectives; irregular *goed*, *beter*, *beste*; *baie*, *meer*, *meeste*; *min*, *minder*, *minste*; *graag*, *liewer*, *liefste*. *as* for "than"; *so ... soos* for "as ... as".
+- **Form:** *-er* and *-ste* [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; *-der* after *-r* (*duurder*, *verder*) [I]; *meer* and *mees* with many adjectives of more than one syllable [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09], never together with *-er*/*-ste* [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; the long or participial adjective rule [I]; irregular *goed*, *beter*, *beste*; *baie*, *meer*, *meeste*; *min*, *minder*, *minste*; *graag*, *liewer*, *liefste*. *as* for "than"; *so ... soos* for "as ... as".
 - **Use:** Comparisons in shopping, travel and descriptions.
 - **Pitfalls:** English speakers use *dan* or *than*-like forms and say *meer goed*. Spanish, French and Portuguese speakers use *meer* with every adjective. Chinese speakers (*bǐ* before the adjective) put the standard first. Hindi speakers put the standard before the adjective with a postposition.
 - **Teach and prove:** Choose-the-form, transform (two facts to a comparison), typed fill-blank. One productive use: a learner-produced comparison with *as* or *so ... soos* and a correct form.
-- **Sources:** DON, chapter on comparison [I].
+- **Sources:** Wikipedia, "Afrikaans grammar" (degrees: *-er*, *-ste*, *sag/sagter/sagste*, *meer/mees*), https://en.wikipedia.org/wiki/Afrikaans_grammar [V, secondary, read 2026-12-09]; *-der*, irregulars, *as* and *so ... soos*: DON [I].
 
 ### `object-and-reflexive-pronouns`
-- **Form:** Object pronouns *my*, *jou*, *u*, *hom*, *haar*, *dit*, *ons*, *julle*, *hulle* after verbs and prepositions; reflexive verbs use the same forms (*my*, *jou*, *hom*), not a special form; *-self* (*myself*, *homself*) for emphasis or contrast. Reciprocal *mekaar* ('each other') for every person [I] (added 2026-12-09 after review B). Frequent reflexive verbs include *haas*, *skaam*, *gedra*, *verbeel* [I].
+- **Form:** Object pronouns *my*, *jou*, *u*, *hom*, *haar*, *dit*, *ons*, *julle*, *hulle* after verbs and prepositions; reflexive verbs use the same forms (*my*, *jou*, *hom*), not a special form (WP: *Ek vererg my*, *Hy skaam hom*) [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; *-self* (*myself*, *homself*) for emphasis or contrast. Reciprocal *mekaar* ('each other') [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09] for every person [I] (added 2026-12-09 after review B). Frequent reflexive verbs include *haas*, *skaam*, *gedra*, *verbeel* [I].
 - **Use:** The plain object form is the default reflexive; *-self* is for emphasis.
 - **Pitfalls:** English speakers use *-self* for every reflexive. Spanish, French and Portuguese speakers place the clitic before the verb, and use a reflexive (*se*, *nos*) where Afrikaans needs reciprocal *mekaar* [I]; English speakers use *-self* for "each other" [I]. Chinese speakers (*zìjǐ*) use *-self* for every reflexive. Hindi speakers (*apnā*) misuse the possessive for reflexives.
 - **Teach and prove:** Choose-the-form (including reflexive versus *mekaar*), typed fill-blank, transform noun to pronoun. One productive use: a correct object, reflexive or reciprocal pronoun in a learner-produced clause.
@@ -482,11 +482,11 @@ These are the grammar and usage notes for the Afrikaans concept map (`docs/curri
 - **Sources:** DON, possession [I].
 
 ### `dit-and-daar`
-- **Form:** *dit* as a dummy subject for weather, time, distance and feelings; *daar* as a dummy subject with *is* and other verbs of being and with the passive at B1.
+- **Form:** *dit* as a dummy subject for weather [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09], and for time, distance and feelings [I]; *daar* as a dummy (existential) subject [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09] with *is* and other verbs of being and with the passive at B1 [I].
 - **Use:** Every sentence needs a subject; these fill the slot.
 - **Pitfalls:** Spanish, Portuguese, Chinese and Hindi speakers drop the dummy subject; English speakers use *dit* where *daar* is needed ("there is"); French speakers use *dit* for *il y a*.
 - **Teach and prove:** Choose *dit* or *daar*, typed fill-blank. One productive use: a correct dummy subject in a learner-produced clause.
-- **Sources:** DON, impersonal constructions [I].
+- **Sources:** Wikipedia, "Afrikaans grammar" (dummy pronouns: *dit* for weather, *daar* existential), https://en.wikipedia.org/wiki/Afrikaans_grammar [V, secondary, read 2026-12-09]; DON, impersonal constructions [I].
 
 ### `in-progress-besig`
 - **Form:** *besig om te* plus infinitive and *aan die* plus infinitive for actions in progress; the plain present is the default for ongoing actions.
@@ -661,7 +661,7 @@ These are the grammar and usage notes for the Afrikaans concept map (`docs/curri
 - **Use:** Possessives without a following noun.
 - **Pitfalls:** English speakers use *se* or the determiner form alone; Spanish, French and Portuguese speakers add an article; Chinese speakers drop the noun after *de* (positive); Hindi speakers use the determiner form.
 - **Teach and prove:** Choose-the-form, transform phrase to standalone. One productive use: a correct standalone possessive.
-- **Sources:** Wikipedia, "Afrikaans grammar" (*syne*, *hare*, *ons s'n*, *hulle s'n*; *s'n* from *syne*), https://en.wikipedia.org/wiki/Afrikaans_grammar [V, secondary, read 2026-12-09]; *myne*, *joune*, *wie s'n*: AWS, DON [I].
+- **Sources:** Wikipedia, "Afrikaans grammar" (*syne*, *hare*, *ons s'n*, *hulle s'n*; *s'n* from *syne*), https://en.wikipedia.org/wiki/Afrikaans_grammar [V, secondary, read 2026-12-09]; *myne* is also listed there [V, secondary, read 2026-12-09]; *joune*, *wie s'n*: AWS, DON [I].
 
 ### `confusable-verbs`
 - **Form:** *weet* (facts) vs *ken* (people, places, skills); *leer* for both learn and teach; *bring* vs *neem*; *sit* as everyday "put", with *lê* and *plaas*; band A2.
@@ -687,7 +687,7 @@ These are the grammar and usage notes for the Afrikaans concept map (`docs/curri
 - **Sources:** DON, chapter on pronominal adverbs [I].
 
 ### `relatives-beyond-wat`
-- **Form:** After prepositions: preposition plus *wie* for people, *waar-* plus preposition for things (*waarvan*, *waarmee*, *waarin*); *wie se* for "whose" with people and *wat se* for things or people in speech [I].
+- **Form:** After prepositions: preposition plus *wie* for people, *waar-* plus preposition for things (*waarmee*, *waarin*) [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; *waarvan* [I]; *wie se* for "whose" with people [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09] and *wat se* for things or people in speech [I].
 - **Use:** Relative clauses with prepositions and possession.
 - **Pitfalls:** English speakers strand prepositions or use *wat* after them. Spanish, French and Portuguese speakers translate *cuyo*/*dont*/*cujo* literally. Chinese speakers prenominal-modify. Hindi speakers use *jis* correlatives.
 - **Teach and prove:** Join sentences, choose-the-form, typed answers. One productive use: a learner-produced relative clause with *waar-* plus preposition or *wie se*.
@@ -743,7 +743,7 @@ These are the grammar and usage notes for the Afrikaans concept map (`docs/curri
 - **Sources:** DON, the infinitive [I].
 
 ### `indefinite-pronouns`
-- **Form:** *iemand*, *niemand*, *iets*, *niks*, *almal*, *elkeen*, *enige*, *iewers*, *nêrens*; negative ones take the final *nie*.
+- **Form:** *iemand*, *niemand*, *almal* [V WP Afrikaans grammar, en.wikipedia.org/wiki/Afrikaans_grammar, read 2026-12-09]; *iets*, *niks*, *elkeen*, *enige*, *iewers*, *nêrens* [I]; negative ones take the final *nie*.
 - **Use:** Unspecified people and things; negatives in questions and answers.
 - **Pitfalls:** English speakers use *iemand* plus *nie* instead of *niemand* and forget the final *nie*; Spanish, French and Portuguese speakers double negators in the wrong place; Chinese and Hindi speakers use question words as indefinites.
 - **Teach and prove:** Choose-the-form, transform positive to negative. One productive use: a negative indefinite with the final *nie*.

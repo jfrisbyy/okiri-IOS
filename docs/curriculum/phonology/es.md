@@ -225,10 +225,10 @@ verb forms with enclitic pronouns can be stressed on the fourth syllable from th
 |---|---|---|---|---|
 | c(e,i), z | /s/ (seseo) | /θ/ (distinción) | Castile, central Spain [V JIPA 2003]; also northern Spain [I]; ceceo in parts of Andalusia [V JIPA 2003, p. 258] | `seseo-and-distincion` |
 | ll vs y | one sound /ʝ/ (yeísmo) | /ʎ/ for ll; [ʒ ~ ʃ] for both | /ʎ/: Castilian description [V], some Andean and Paraguayan speech [I]; [ʒ]: "some countries of South America" [V JIPA 2003]; [ʃ] ~ [ʒ] in Buenos Aires [V Coloma 2018]; Uruguay [I] | `yeismo-variety`, `regional-consonant-variation` |
-| coda s | [s] | [h] or zero | Andalusia, the Canaries, Latin America [V JIPA 2003, p. 258]; mainly the Caribbean, coastal areas, Chile, the Río de la Plata [I] | `regional-consonant-variation` |
+| coda s | [s] | [h] or zero | Andalusia, the Canaries, Latin America [V JIPA 2003, p. 258]; weakened in the Caribbean, Central America, Venezuela, the coasts of Colombia, Ecuador, Mexico and Peru, Chile and the Buenos Aires region, and kept in the Mexican highlands, Quito and Lima [V PCIC Pronunciación y prosodia B1–B2, cvc.cervantes.es, read 2026-12-09, 5.2.6] | `regional-consonant-variation` |
 | j, g(e,i) | [x] | [h]; uvular [χ] | [h]: parts of Andalusia, the Canaries, Latin America [V JIPA 2003]; [χ] strong in central and northern Spain [I] | `regional-consonant-variation` |
-| coda r and l | distinct | merged or exchanged ([l] for r, [i̯] or [r] for both) | Caribbean (Puerto Rico, Dominican Republic, Cuba), parts of Andalusia [I] | `regional-consonant-variation` |
-| word-final n | [n] | velar [ŋ] or vowel nasalisation | Caribbean, Andean areas, Galicia and parts of Andalusia [I] | `regional-accents` |
+| coda r and l | distinct | merged or exchanged ([l] for r, [i̯] or [r] for both) | islands and coasts: Puerto Rico, Cuba, the Dominican Republic, Panama, the coasts of Colombia, Ecuador, Venezuela and Peru, central Chile [V PCIC Pronunciación y prosodia C1–C2, cvc.cervantes.es, read 2026-12-09, 5.2.4]; parts of Andalusia [I] | `regional-consonant-variation` |
+| word-final n | [n] | velar [ŋ] or vowel nasalisation | Cuba, Puerto Rico, the Dominican Republic, Central America (not the Valley of Mexico), Venezuela, Colombia, Ecuador, Peru, Paraguay, Uruguay and the Buenos Aires region [V PCIC Pronunciación y prosodia C1–C2, cvc.cervantes.es, read 2026-12-09, 5.2.4]; Galicia and parts of Andalusia [I] | `regional-accents` |
 | intervocalic and final d | kept (approximant) | weakened or dropped | widespread informally, strongest in Spain and the Caribbean [I] | `connected-speech-reductions` |
 | intonation | general falling statements, rising yes/no questions | Rioplatense, Mexican, Caribbean, Chilean melodies | [I] | `regional-accents` |
 
@@ -493,7 +493,7 @@ measured, and every "can catch" below assumes it is not.
 
 - **Target:** link a final consonant to the next word's vowel and merge vowels across word
   boundaries into one syllable; identical vowels fuse (quoted "la Alhambra" [la ˈlambɾa]) [V
-  JIPA 2003, p. 256]; no glottal stops before word-initial vowels [I]. Also practised here: onset
+  JIPA 2003, p. 256]; a glottal stop is not phonemic in Spanish but may be inserted as the onset of an onsetless syllable, as in the Mexico City passage [V Avelino 2018], so a light optional glottal onset is not an error, and the aim is no strong break between words [I]. Also practised here: onset
   clusters of plosive or f + r or l (*pr*, *tr*, *bl*, *fl*) and the final consonants that linking
   moves into the next onset [I] (Hualde 2005); the flap in plosive–flap clusters [V Avelino 2018].
 - **Common errors:**
@@ -553,8 +553,8 @@ measured, and every "can catch" below assumes it is not.
 
 - **Target:** (recognition) recognise aspirated or dropped coda s, the Rioplatense [ʒ ~ ʃ] for ll
   and y, glottal [h] for j, weakened final d, and Caribbean r and l, so that a word heard in these
-  accents is still identified [V JIPA 2003, p. 258 for s, [h], [ʒ]; V Coloma 2018 for [ʃ]; I for
-  d, r and l].
+  accents is still identified [V JIPA 2003, p. 258 for s, [h], [ʒ]; V Coloma 2018 for [ʃ]; V PCIC
+  Pronunciación B1–B2 and C1–C2 for the regions of weak s, velar n and merged r and l; I for d].
 - **Common errors:**
   All: hearing a plural without its s as a singular (aspirated s carries the plural); taking
   Rioplatense [ʃ] for ch; taking [h] for a silent h; learners copying regional features into
@@ -719,6 +719,17 @@ item below is "not measured" as to frequency.**
   locate references (Hualde 2005; Martínez Celdrán 2004); reviewer A reports that it also lists
   Murcian (2015) and Eastern Andalusian (2020) JIPA illustrations [I, not checked or read]; no claim here rests on it alone.
 
+- Instituto Cervantes (2006). *Plan curricular del Instituto Cervantes*, Pronunciación y prosodia
+  inventories A1–A2, B1–B2 and C1–C2, read in the evidence pass of 2026-12-09 [V]:
+  https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_a1-a2.htm,
+  https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_b1-b2.htm
+  and
+  https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/03_pronunciacion_inventario_c1-c2.htm.
+  The inventories band two levels together, so they confirm a concept's band, not its A1 against
+  A2 split. In the evidence pass the JIPA 2003 PDF was fetched again
+  (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/39B1C556856D62AF8FC53D3F22435750/S0025100303001373a.pdf/castilian-spanish.pdf)
+  and the quotations tagged [V JIPA 2003] were re-checked against it.
+
 **Tried today and not readable:** RAE DPD entries *seseo*, *yeísmo*, *tilde* at
 https://www.rae.es/dpd/… returned HTTP 403 (bot check). Claims citing the DPD or OLE stay [I].
 
@@ -733,8 +744,6 @@ https://www.rae.es/dpd/… returned HTTP 403 (bot check). Claims citing the DPD 
   Munich: Lincom.
 - Lipski, J. M. (1994). *Latin American Spanish.* London: Longman.
 - Zubizarreta, M. L. (1998). *Prosody, Focus, and Word Order.* MIT Press.
-- Instituto Cervantes (2006). *Plan curricular del Instituto Cervantes*, Pronunciación y prosodia
-  inventory.
 
 **Okiri documents [V-doc]:** `docs/curriculum/es.md` (map, variety policy, pronunciation
 inventory notes, contrast notes, Judgement calls 7 and 10), `docs/curriculum-map.md` (D8),

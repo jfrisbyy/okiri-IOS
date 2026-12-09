@@ -610,7 +610,7 @@ order for intelligibility between non-native speakers. A secondary summary of Je
 syllable-final *r*, non-flapped intervocalic *t*, aspiration of word-initial *p t k*,
 pre-fortis clipping (shorter vowel before a voiceless consonant), no deletion in initial
 clusters, the checked–free vowel contrast kept by length, the NURSE vowel quality, and
-contrastive (nuclear) stress; and as **non-core**: *th*, dark *l*, finer vowel quality, weak
+contrastive stress (Jenkins's own term for the placement is nuclear stress [I]); and as **non-core**: *th*, dark *l*, finer vowel quality, weak
 forms, some connected-speech features, pitch movement for attitude, lexical (word) stress and
 stress-timed rhythm. This map uses that order for the scored card where it can, and departs from
 it by judgement where GA listeners need more, while still teaching everything:

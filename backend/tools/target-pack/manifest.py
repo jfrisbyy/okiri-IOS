@@ -361,6 +361,62 @@ def check_media_annotations(annotations, cue, path, tables):
                 fail("BROKEN_REFERENCE", f"{entry_path}.exampleProbeIds", "requires a reviewed example for this sense's concept")
 
 
+def check_script_analysis(analysis, cue, path, language):
+    if language not in ("ko", "ru"):
+        fail("INVALID_FIELD", path, "reviewed script analysis requires Korean or Russian")
+    record(analysis, path, "version analyzerId words", "reading answers")
+    integer(analysis["version"], f"{path}.version", minimum=1, maximum=1)
+    text(analysis["analyzerId"], f"{path}.analyzerId", ID)
+    if "reading" in analysis:
+        text(analysis["reading"], f"{path}.reading")
+
+    # Map UTF-16 offsets to exact Python source slices. The runtime also
+    # requires each span to start and end at a grapheme boundary.
+    offsets = {0: 0}
+    offset = 0
+    for index, char in enumerate(cue["text"], 1):
+        offset += 2 if ord(char) > 0xFFFF else 1
+        offsets[offset] = index
+
+    def spans(values, spans_path, minimum, maximum, words):
+        rows = array(values, spans_path)
+        if not rows:
+            fail("INVALID_FIELD", spans_path, "expected reviewed ranges")
+        lower_bound = minimum
+        for index, entry in enumerate(rows):
+            entry_path = f"{spans_path}[{index}]"
+            extra = "lemma morphemes reading senseId exampleProbeIds" if words else "lemma"
+            record(entry, entry_path, "start end surface", extra)
+            start = integer(entry["start"], f"{entry_path}.start", minimum=lower_bound, maximum=maximum)
+            end = integer(entry["end"], f"{entry_path}.end", minimum=start + 1, maximum=maximum)
+            if start not in offsets or end not in offsets:
+                fail("INVALID_FIELD", entry_path, "range must use UTF-16 character boundaries")
+            match(entry["surface"], cue["text"][offsets[start]:offsets[end]], f"{entry_path}.surface")
+            for field in ("lemma", "reading"):
+                if field in entry:
+                    text(entry[field], f"{entry_path}.{field}")
+            if "senseId" in entry or "exampleProbeIds" in entry:
+                if not any(
+                    annotation["start"] == start and annotation["end"] == end
+                    and annotation["senseId"] == entry.get("senseId")
+                    and annotation["exampleProbeIds"] == entry.get("exampleProbeIds", [])
+                    for annotation in cue["annotations"]
+                ):
+                    fail("BROKEN_REFERENCE", entry_path, "requires the same reviewed annotation range and references")
+            if "morphemes" in entry:
+                spans(entry["morphemes"], f"{entry_path}.morphemes", start, end, False)
+            lower_bound = end
+
+    spans(analysis["words"], f"{path}.words", 0, offset, True)
+    if "answers" in analysis:
+        answers = record(analysis["answers"], f"{path}.answers", "canonical accepted")
+        variants = [text(answers["canonical"], f"{path}.answers.canonical")]
+        for index, variant in enumerate(array(answers["accepted"], f"{path}.answers.accepted")):
+            variants.append(text(variant, f"{path}.answers.accepted[{index}]"))
+        if len(variants) != len(set(variants)):
+            fail("DUPLICATE_REFERENCE", f"{path}.answers", "answer variants must be distinct")
+
+
 def check_item_media(bundle, item, path, tables, language):
     if item["readiness"] != "playable":
         fail("INVALID_FIELD", path, "withdrawn items cannot retain media evidence")
@@ -416,7 +472,7 @@ def check_item_media(bundle, item, path, tables, language):
         fail("INVALID_FIELD", f"{path}.cues", "requires reviewed cues")
     for index, cue in enumerate(cues):
         cue_path = f"{path}.cues[{index}]"
-        record(cue, cue_path, "id itemId itemRevision revision editionId assetId language text startMs endMs evidence annotations")
+        record(cue, cue_path, "id itemId itemRevision revision editionId assetId language text startMs endMs evidence annotations", "scriptAnalysis")
         stored_cue = reference(cue["id"], f"{cue_path}.id", "cues", tables)
         if cue["id"] in ids:
             fail("DUPLICATE_REFERENCE", f"{cue_path}.id", "reviewed cue appears twice")
@@ -434,6 +490,9 @@ def check_item_media(bundle, item, path, tables, language):
         if cue["startMs"] < window_start or cue["endMs"] > window_end:
             fail("INVALID_FIELD", cue_path, "cue must be contained in the reviewed asset window")
         check_media_annotations(cue["annotations"], cue, f"{cue_path}.annotations", tables)
+        if "scriptAnalysis" in cue:
+            match(media["sourceLanguage"], language, f"{evidence_path}.sourceLanguage")
+            check_script_analysis(cue["scriptAnalysis"], cue, f"{cue_path}.scriptAnalysis", language)
 
 
 def check_teaching(teaching, path, language, concept_id):
@@ -518,6 +577,12 @@ def check_content(tables, language):
 
 
 def check_capabilities(manifest, tables):
+    analyzer = manifest["target"].get("admission", {}).get("analyzerID")
+    for item, path in tables["items"].values():
+        for index, cue in enumerate((item.get("media") or {}).get("cues", [])):
+            if "scriptAnalysis" in cue:
+                match(cue["scriptAnalysis"]["analyzerId"], analyzer, f"{path}.media.cues[{index}].scriptAnalysis.analyzerId")
+
     target = manifest["target"]
     refs = target["refs"]
     for name, table in REFS.items():

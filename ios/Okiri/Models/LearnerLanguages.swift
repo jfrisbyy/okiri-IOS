@@ -203,21 +203,42 @@ nonisolated struct LearnerLanguages: Codable, Hashable, Sendable {
 
 // MARK: - What may be offered
 
-/// Which languages "Learn a new language" may offer: those the app ships a config
-/// for (the shipped list is today's readiness mark: a language joins it only when its
-/// core works, owner, 8 December 2026 "launch broad"), minus those already learned
-/// and the learner's own language.
+/// One target row shared by first launch and signed-in add-language.
+nonisolated struct TargetLanguageOption: Identifiable, Hashable, Sendable {
+    let code: String
+    let label: String
+    let flag: String?
+    let admission: TargetAdmission
+
+    var id: String { code }
+    var isSelectable: Bool { admission.available }
+    var statusLabel: String? { isSelectable ? nil : LanguageAvailability.comingSoon.badge }
+    var statusDetail: String? { admission.configured ? admission.reasons.first : nil }
+}
+
 nonisolated enum LanguageOffer {
-    /// The learnable languages not learned yet, in registry order.
-    static func addable(registry: [TargetLanguageConfig], learned: LearnerLanguages,
-                        nativeCode: String?) -> [TargetLanguageConfig] {
-        registry.filter { !learned.contains($0.code) && $0.code != nativeCode }
+    static func options(registry: [TargetLanguageConfig], nativeCode: String?,
+                        learned: LearnerLanguages? = nil,
+                        allowsSynthetic: Bool = false) -> [TargetLanguageOption] {
+        let catalog = AppLanguage.allCases
+        let configured = registry.map(\.code)
+        let codes = configured + catalog.map(\.code).filter { !configured.contains($0) }
+        var seen = Set<String>()
+        let rows = codes.compactMap { code -> TargetLanguageOption? in
+            guard code != nativeCode, learned?.contains(code) != true, seen.insert(code).inserted else { return nil }
+            let config = registry.first { $0.code == code }
+            let listed = catalog.first { $0.code == code }
+            let admission = TargetAdmission.check(code: code, config: config, allowsSynthetic: allowsSynthetic)
+            return TargetLanguageOption(code: code, label: config?.displayName ?? listed?.label ?? code.uppercased(),
+                                        flag: listed?.flag, admission: admission)
+        }
+        return rows.filter(\.isSelectable) + rows.filter { !$0.isSelectable }
     }
 
-    /// True when `code` may become (or already is) one of the learner's languages.
-    static func isOffered(_ code: String, registry: [TargetLanguageConfig]) -> Bool {
-        let wanted = code.trimmingCharacters(in: .whitespaces).lowercased()
-        return registry.contains { $0.code == wanted }
+    static func isOffered(_ code: String, registry: [TargetLanguageConfig], allowsSynthetic: Bool = false) -> Bool {
+        guard let wanted = TargetLanguageProfile.normalizedCode(code) else { return false }
+        return TargetAdmission.check(code: wanted, config: registry.first { $0.code == wanted },
+                                     allowsSynthetic: allowsSynthetic).available
     }
 
     /// The language the bundled authored content (the concept map's lessons and

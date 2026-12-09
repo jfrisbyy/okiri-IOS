@@ -104,16 +104,6 @@ struct AddLanguageView: View {
         static let unavailableOpacity: Double = 0.55
     }
 
-    /// Languages the picker shows as "Coming soon": in the picker's list, not learnable yet,
-    /// not already learned and not the learner's own.
-    private var comingSoon: [AppLanguage] {
-        let offered = Set(store.addableTargetLanguages.map(\.code))
-        return AppLanguage.allCases.filter {
-            !offered.contains($0.code) && !store.isLearning($0.code)
-                && $0 != store.currentLanguagePair.native && store.languageConfig(code: $0.code) == nil
-        }
-    }
-
     var body: some View {
         ZStack {
             AuraBackground()
@@ -140,16 +130,12 @@ struct AddLanguageView: View {
                 .padding(.top, Space.lg)
                 ScrollView {
                     VStack(spacing: Space.md) {
-                        ForEach(store.addableTargetLanguages, id: \.code) { config in
-                            row(name: config.displayName, available: true) {
+                        ForEach(store.addLanguageOptions) { option in
+                            row(option) {
                                 Haptics.success()
-                                onChoose(config.code)
+                                onChoose(option.code)
                             }
-                            .accessibilityHint(AddLanguageCopy.rowHint(config.displayName))
-                        }
-                        ForEach(comingSoon) { language in
-                            row(name: language.label, available: false) {}
-                                .accessibilityHint("Not available yet")
+                            .accessibilityHint(option.isSelectable ? AddLanguageCopy.rowHint(option.label) : "Not available yet")
                         }
                         if store.addableTargetLanguages.isEmpty {
                             Text(AddLanguageCopy.comingSoon)
@@ -166,20 +152,27 @@ struct AddLanguageView: View {
         }
     }
 
-    private func row(name: String, available: Bool, action: @escaping () -> Void) -> some View {
+    private func row(_ option: TargetLanguageOption, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 14) {
-                Text(name)
-                    .scaledFont(18, weight: .semibold)
-                    .foregroundStyle(Theme.text)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(option.label)
+                        .scaledFont(18, weight: .semibold)
+                        .foregroundStyle(Theme.text)
+                    if let detail = option.statusDetail {
+                        Text(detail)
+                            .scaledFont(13)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
+                }
                 Spacer(minLength: 8)
-                if available {
+                if option.isSelectable {
                     Image(systemName: "chevron.right")
                         .scaledFont(15, weight: .semibold)
                         .foregroundStyle(Theme.primaryText)
                         .accessibilityHidden(true)
                 } else {
-                    Text(LanguageAvailability.comingSoon.badge ?? "")
+                    Text(option.statusLabel ?? "")
                         .scaledFont(12, weight: .bold)
                         .foregroundStyle(Theme.textSecondary)
                         .padding(.horizontal, 10)
@@ -188,14 +181,16 @@ struct AddLanguageView: View {
                 }
             }
             .padding(.horizontal, 18)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: Layout.rowMinHeight)
             .glassSurface(in: RoundedRectangle(cornerRadius: Layout.rowRadius, style: .continuous),
-                          interactive: available)
+                          interactive: option.isSelectable)
             .contentShape(RoundedRectangle(cornerRadius: Layout.rowRadius, style: .continuous))
-            .opacity(available ? 1 : Layout.unavailableOpacity)
+            .opacity(option.isSelectable ? 1 : Layout.unavailableOpacity)
         }
         .buttonStyle(.plain)
-        .disabled(!available)
-        .accessibilityLabel(name)
+        .disabled(!option.isSelectable)
+        .accessibilityLabel(option.label)
+        .accessibilityValue([option.statusLabel, option.statusDetail].compactMap { $0 }.joined(separator: ". "))
     }
 }

@@ -76,6 +76,13 @@ final class AppStore {
     var maySaveContextualSelection: ((ContextualCaptureSelection, LibraryAccess) -> Bool)?
     /// Resolves current source identity and return rights for the active personal Library.
     var libraryMediaReturnPolicy: ((String, MediaReturnCue?, LibraryAccess) -> MediaReturnTarget?)?
+    private var reviewedScriptSurfaces: [ReviewedScriptSurface] = []
+    private var managedReviewedScriptRoutes: [LibraryAccess: [ReviewedScriptRoute]] = [:]
+    @ObservationIgnored private var reviewedScriptLoads: [UUID: UUID] = [:]
+
+    /// Installed by the active, reviewed script pack host. A missing pack leaves its
+    /// reading milestone pending while ordinary practice and watching stay available.
+    var scriptTeachingMilestone: ((String) -> Bool)?
     var gaps: [GapItem] = []
     var concepts: [Concept] = []
     var errors: [ErrorRecord] = []
@@ -340,6 +347,7 @@ final class AppStore {
     @ObservationIgnored fileprivate var learnerLanguagesDirty = false
     /// The languages this store may run on: the shipped configs (tests add "xx").
     let languageRegistry: [TargetLanguageConfig]
+    private let allowsSyntheticLanguages: Bool
 
     // MARK: - Pass 2 rules stored state (languages, guest, level-up)
     /// The learner's own language and the one they learn; nil until onboarding asks.
@@ -446,9 +454,11 @@ final class AppStore {
     @ObservationIgnored var activityCreditCarrySeconds: [String: TimeInterval] = [:]
 
     init(persistence: UserDefaults? = .standard,
-         languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped) {
+         languageRegistry: [TargetLanguageConfig] = TargetLanguageConfig.shipped,
+         allowsSyntheticLanguages: Bool = false) {
         self.persistence = persistence
         self.languageRegistry = languageRegistry   // task #36
+        self.allowsSyntheticLanguages = allowsSyntheticLanguages
         load()
     }
 
@@ -910,6 +920,7 @@ final class AppStore {
         guard let gap = gaps.first(where: { $0.id == gapId }), gap.conceptId == nil, !gap.isProbe else { return }
         let access = personalLibraryAccess
         let previous = tagChain
+        let access = personalLibraryAccess
         tagChain = Task { [weak self] in
             await previous?.value
             guard let self,
@@ -2236,6 +2247,7 @@ final class AppStore {
             languagePair = pair
             syncLanguagePairTarget()
         }
+        if languagePair != nil { syncLanguagePairTarget() }
         // The current language's taste is live; the others wait (FE-21).
         installFeedTastes(keyedFeedTastes)
         if let data = defaults.data(forKey: fullLessonPassesKey),
@@ -2456,6 +2468,9 @@ final class AppStore {
         if let libraryMediaReturns, let context = libraryMediaReturnContext {
             try? libraryMediaReturns.removePersonalRequests(learnerID: context.learnerID)
         }
+        reviewedScriptSurfaces = []
+        managedReviewedScriptRoutes = [:]
+        reviewedScriptLoads = [:]
         invalidateLearnerActivation()
         saveTask?.cancel()
         saveTask = nil
@@ -3575,17 +3590,94 @@ extension AppStore {
         return gaps.first { $0.id == reference.cardID && isInPersonalLibrary($0) }
     }
 
+    /// Replace the item's current approved projection. A cleared or replaced
+    /// cue is checked again before an open sheet can show meaning or save.
+    func setReviewedScriptSurface(_ surface: ReviewedScriptSurface?, for route: ReviewedScriptRoute) {
+        let access = personalLibraryAccess
+        if managedReviewedScriptRoutes[access]?.contains(where: { $0.exactlyMatches(route) }) != true {
+            managedReviewedScriptRoutes[access, default: []].append(route)
+        }
+        reviewedScriptSurfaces.removeAll { $0.route.exactlyMatches(route) }
+        if let surface, surface.route.exactlyMatches(route), surface.access == personalLibraryAccess {
+            reviewedScriptSurfaces.append(surface)
+        }
+    }
+
+    func reviewedScriptSurface(for route: ReviewedScriptRoute) -> ReviewedScriptSurface? {
+        let access = personalLibraryAccess
+        return reviewedScriptSurfaces.first { $0.access == access && $0.route.exactlyMatches(route) }
+    }
+
+    func managesReviewedScriptRoute(_ route: ReviewedScriptRoute) -> Bool {
+        managedReviewedScriptRoutes[personalLibraryAccess]?.contains { $0.exactlyMatches(route) } == true
+    }
+
+    /// A return from the shared analysis endpoint may only enrich the same
+    /// registered authority, while the same account and pack remain current.
+    @discardableResult
+    func loadReviewedScriptSurface(
+        for route: ReviewedScriptRoute, onlyCue reference: ReviewedSourceAnalysis.Reference? = nil
+    ) async -> Bool {
+        guard var snapshot = reviewedScriptSurface(for: route), let pack = reviewedScriptPackVersion else { return false }
+        let indices = snapshot.cues.indices.filter {
+            reference == nil || snapshot.cues[$0].authority?.reference == reference
+        }
+        if reference != nil && indices.count != 1 { return false }
+        let surfaceID = snapshot.id
+        let loadID = UUID()
+        reviewedScriptLoads[surfaceID] = loadID
+        defer {
+            if reviewedScriptLoads[surfaceID] == loadID { reviewedScriptLoads[surfaceID] = nil }
+        }
+        for index in indices {
+            guard let authority = snapshot.cues[index].authority,
+                  authority.reference.packVersion.utf8.elementsEqual(pack.utf8) else { continue }
+            let analysis = await ReviewedSourceAnalysis.load(authority.reference)
+            guard !Task.isCancelled, reviewedScriptLoads[surfaceID] == loadID,
+                  reviewedScriptSurface(for: route)?.id == surfaceID,
+                  reviewedScriptPackVersion?.utf8.elementsEqual(pack.utf8) == true else { return false }
+            snapshot.cues[index].analysis = analysis.flatMap {
+                $0.matches(snapshot.cues[index].original, active: authority) ? $0 : nil
+            }
+        }
+        guard reviewedScriptLoads[surfaceID] == loadID,
+              let index = reviewedScriptSurfaces.firstIndex(where: { $0.id == surfaceID }),
+              reviewedScriptSurface(for: route)?.id == surfaceID else { return false }
+        reviewedScriptSurfaces[index] = snapshot
+        return true
+    }
+
+    var reviewedScriptPackVersion: String? {
+        currentTargetLanguage.profile?.packVersion
+    }
+
+    func reviewedScriptMeaning(for selection: ContextualCaptureSelection) -> ReviewedCaptureGloss? {
+        guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion else { return nil }
+        return reviewedScriptSurface(for: route)?.meaning(for: selection, activePack: pack)
+    }
+
+    func reviewedScriptReading(for selection: ContextualCaptureSelection) -> String? {
+        guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion else { return nil }
+        return reviewedScriptSurface(for: route)?.reading(for: selection, activePack: pack)
+    }
+
     func canSaveContextualSelection(_ selection: ContextualCaptureSelection, access: LibraryAccess) -> Bool {
         guard selection.isValid, access == libraryAccess(in: selection.scope),
               selection.targetLanguageCode == activeLanguageCode else { return false }
+        if selection.reviewedRoute != nil || selection.spans.contains(where: { $0.reviewedReference != nil }) {
+            guard let route = selection.reviewedRoute, let pack = reviewedScriptPackVersion,
+                  let surface = reviewedScriptSurface(for: route) else { return false }
+            return surface.allowsSave(selection, activePack: pack)
+        }
         if case .classroom = selection.scope, access.ownerID == nil { return false }
         return maySaveContextualSelection?(selection, access) == true
     }
 
     func reviewedContextualGloss(for selection: ContextualCaptureSelection, access: LibraryAccess?,
                                  reviewed: ReviewedCaptureGloss?) -> ReviewedCaptureGloss? {
-        guard let access, canSaveContextualSelection(selection, access: access),
-              let reviewed, reviewed.attests(selection) else { return nil }
+        guard let access, canSaveContextualSelection(selection, access: access) else { return nil }
+        if selection.reviewedRoute != nil { return reviewedScriptMeaning(for: selection) }
+        guard let reviewed, reviewed.attests(selection) else { return nil }
         return reviewed
     }
 
@@ -3625,10 +3717,13 @@ extension AppStore {
     /// confidence); otherwise tagging is queued. Returns what happened so the
     /// surface can say "Saved" / "Already in your deck".
     @discardableResult
-    func capture(_ requested: CaptureDraft, now: Date = Date()) -> CaptureOutcome {
+    func capture(_ requested: CaptureDraft, currentCue: SourceTextCue? = nil, now: Date = Date()) -> CaptureOutcome {
         var draft = requested
         if let selection = draft.contextualSelection {
             guard let access = draft.captureAccess, canSaveContextualSelection(selection, access: access) else { return .rejected }
+            if selection.reviewedRoute != nil, let gloss = draft.reviewedGloss, gloss != reviewedScriptMeaning(for: selection) {
+                return .rejected
+            }
             if let reviewed = draft.reviewedGloss {
                 guard let attested = CaptureBuilder.contextualDraft(selection: selection, access: access,
                     sourceType: draft.sourceType, sourceTab: draft.sourceTab, lookup: .gloss(reviewed.gloss),
@@ -3639,6 +3734,21 @@ extension AppStore {
             draft.contextSentence = selection.spans.map(\.sourceText).joined(separator: "\n")
         } else if draft.reviewedGloss != nil {
             return .rejected
+        }
+        if let span = draft.sourceSpan {
+            // Use the host's current cue. A pending draft carries its old snapshot.
+            guard let currentCue,
+                  span.reference.targetLanguage == activeLanguageCode,
+                  span.reference.targetLanguage == currentTargetLanguage.code,
+                  currentCue.text.utf8.elementsEqual(draft.contextSentence.utf8),
+                  let selected = span.text(in: currentCue),
+                  selected.utf8.elementsEqual(draft.frenchWord.utf8) else { return .rejected }
+            if let existing = gaps.first(where: { !$0.isProbe && $0.originalContext?.sourceSpan == span }) {
+                guard existing.originalContext?.sentence.utf8.elementsEqual(currentCue.text.utf8) == true else {
+                    return .rejected
+                }
+                return .duplicate(existing)
+            }
         }
         let word = draft.frenchWord.trimmingCharacters(in: .whitespacesAndNewlines)
         // A headword has to be a word or a short phrase: "2030" or "%" picked out
@@ -3651,7 +3761,7 @@ extension AppStore {
         // away in every format the scheduler can build for it, while still booking
         // FSRS progress and concept evidence — so it is never a card (read-8-2).
         guard !CaptureBuilder.isSelfGlossed(headword: word, meaning: draft.englishTranslation) else { return .rejected }
-        if let existing = existingCard(matching: draft) {
+        if draft.sourceSpan == nil, let existing = existingCard(matching: draft) {
             // A form that two tenses spell the same way is ONE card in a deck
             // keyed by headword, so the conjugation tables ask for the second
             // reading to be folded into the card that already holds it (read-4-2)
@@ -3671,8 +3781,9 @@ extension AppStore {
         let explanation = [draft.explanation.trimmingCharacters(in: .whitespacesAndNewlines),
                            note.isEmpty ? "" : "Note: \(note)"]
             .filter { !$0.isEmpty }.joined(separator: " · ")
-        let context = draft.contextualSelection == nil
-            ? draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines) : draft.contextSentence
+        let context = draft.sourceSpan == nil && draft.contextualSelection == nil
+            ? draft.contextSentence.trimmingCharacters(in: .whitespacesAndNewlines)
+            : draft.contextSentence
         // The example is the gloss's own sentence, else the sentence the word was
         // met in — never the bare term.
         let example = draft.exampleSentence.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -3700,14 +3811,18 @@ extension AppStore {
             relatedWords: draft.relatedWords,
             originalContext: context.isEmpty ? nil : OriginalContext(sentence: context, translation: nil,
                                                                       sourceTab: draft.sourceTab, capturedAt: now,
-                                                                      reExposureCount: 0),
+                                                                      reExposureCount: 0, sourceSpan: draft.sourceSpan),
             conceptId: linked?.id,
             now: now
         )
         gap.needsTranslation = translation.isEmpty
         gap.isTestable = draft.isTestable
-        gap.contextualSelection = draft.contextualSelection
-        gap.reviewedSense = draft.reviewedGloss?.sense
+        if let span = draft.sourceSpan { gap.language = span.reference.targetLanguage }
+        if let selection = draft.contextualSelection {
+            gap.contextualSelection = selection
+            gap.language = selection.targetLanguageCode
+            gap.reviewedSense = draft.reviewedGloss?.sense
+        }
         let alternatives = (draft.acceptedAnswers ?? [])
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty && $0 != word }
@@ -4389,9 +4504,15 @@ extension AppStore {
     /// that is not on offer — a "Coming soon" language can never be saved.
     @discardableResult
     func chooseLanguages(native: AppLanguage, target: AppLanguage) -> Bool {
-        guard let pair = LanguagePair.resolve(native: native, target: target) else { return false }
-        languagePair = pair
-        adoptChosenTargetLanguage(pair.target.code)   // task #36: the learner's language list follows
+        chooseLanguages(native: native, targetCode: target.code)
+    }
+
+    @discardableResult
+    func chooseLanguages(native: AppLanguage, targetCode: String) -> Bool {
+        guard let code = TargetLanguageProfile.normalizedCode(targetCode),
+              native.isAvailableAsNative, native.code != code, targetAdmission(code: code).available,
+              adoptChosenTargetLanguage(code) else { return false }
+        languagePair = LanguagePair(native: native, targetCode: code)
         switchFeedTasteToCurrentLanguage()   // FE-21: each target language keeps its own taste
         // A device choice, not learner progress: it never bumps the sync clock.
         save(pushToCloud: false)
@@ -4540,7 +4661,22 @@ extension AppStore {
     var certifiedLevel: CEFRLevel {
         LevelProgress.certifiedLevel(floor: levelFloor, authoredByBand: authoredConceptsByBand,
                                      mastered: provenConceptIds,
-                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })   // FE-18
+                                     scriptMilestoneMet: { self.scriptTeachingMilestoneMet },
+                                     vocabularyHeld: { self.vocabularyHoldsLevel($0) })
+    }
+
+    /// The script-reading gate on leaving A1. It only holds a learner back when a
+    /// reviewed script pack host is installed and says the milestone is not met.
+    /// With no host (no reviewed pack for the target, which is every target today)
+    /// the gate is open: a missing course must never cap a learner at A1.
+    var scriptTeachingMilestoneMet: Bool {
+        let target = activeLanguageCode
+        switch GraderLanguageRules.rules(for: target).scriptComparison {
+        case .legacy: return true
+        case .hangul, .cyrillic:
+            guard let milestone = scriptTeachingMilestone else { return true }
+            return milestone(target)
+        }
     }
 
     /// Progress through the displayed level's skills (the level ring), with the vocabulary
@@ -5155,10 +5291,25 @@ extension AppStore {
     /// True when the learner learns `code` (active or parked).
     func isLearning(_ code: String) -> Bool { learnerLanguages.contains(code) }
 
+    func targetAdmission(code: String, effectiveConfig: RemoteConfig = RemoteConfigState.current) -> TargetAdmission {
+        let normalized = code.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return TargetAdmission.check(code: normalized, config: languageConfig(code: normalized),
+                                     effectiveConfig: effectiveConfig, allowsSynthetic: allowsSyntheticLanguages)
+    }
+
+    func firstLaunchTargetOptions(native: AppLanguage) -> [TargetLanguageOption] {
+        LanguageOffer.options(registry: languageRegistry, nativeCode: native.code,
+                              allowsSynthetic: allowsSyntheticLanguages)
+    }
+
+    var addLanguageOptions: [TargetLanguageOption] {
+        LanguageOffer.options(registry: languageRegistry, nativeCode: currentLanguagePair.native.code,
+                              learned: learnerLanguages, allowsSynthetic: allowsSyntheticLanguages)
+    }
+
     /// What "Learn a new language" may offer: the ready languages not learned yet.
     var addableTargetLanguages: [TargetLanguageConfig] {
-        LanguageOffer.addable(registry: languageRegistry, learned: learnerLanguages,
-                              nativeCode: currentLanguagePair.native.code)
+        addLanguageOptions.filter(\.isSelectable).compactMap { languageConfig(code: $0.code) }
     }
 
     /// One parked language's record (nil for the active language or one not learned).
@@ -5193,10 +5344,11 @@ extension AppStore {
     /// device could not be read. True when `code` is (now) the active language.
     @discardableResult
     func switchTargetLanguage(to code: String, now: Date = Date()) -> Bool {
-        let wanted = code.trimmingCharacters(in: .whitespaces).lowercased()
+        guard let wanted = TargetLanguageProfile.normalizedCode(code) else { return false }
         if wanted == learnerLanguages.active { return true }
-        guard loadError == nil, !isLessonInProgress,
-              LanguageOffer.isOffered(wanted, registry: languageRegistry) else { return false }
+        guard loadError == nil, !isLessonInProgress, wanted != currentLanguagePair.native.code,
+              isLearning(wanted) ? languageConfig(code: wanted) != nil : targetAdmission(code: wanted).available
+        else { return false }
         invalidateLearnerActivation()
         swapActiveLanguage(to: wanted, now: now)
         // Account state: the language list and the parked record travel with the row.
@@ -5207,15 +5359,16 @@ extension AppStore {
 
     /// Onboarding chose `code` as the language to learn. A first pick before anything was
     /// learned relabels the empty record; otherwise it is a switch.
-    fileprivate func adoptChosenTargetLanguage(_ code: String) {
-        guard code != learnerLanguages.active else { return }
+    fileprivate func adoptChosenTargetLanguage(_ code: String) -> Bool {
+        guard code != learnerLanguages.active else { return true }
+        guard loadError == nil, !isLessonInProgress else { return false }
         if isLearning(code) || !makeLanguageRecord(now: Date()).holdsNoLearnerActivity {
-            _ = switchTargetLanguage(to: code)
-        } else {
-            invalidateLearnerActivation()
-            learnerLanguages.relabelActive(as: code)
-            learnerLanguagesDirty = true
+            return switchTargetLanguage(to: code)
         }
+        invalidateLearnerActivation()
+        learnerLanguages.relabelActive(as: code)
+        learnerLanguagesDirty = true
+        return true
     }
 
     /// Park the active record and install `code`'s (or a fresh one). No save.
@@ -5306,12 +5459,12 @@ extension AppStore {
         refreshUnlocks(now: now)
     }
 
-    /// Keep the pair's target in step with the active language when the picker has a case
-    /// for it (the native side is shared by every language).
+    /// Keep the pair's target in step with the active record, including data-driven codes.
     fileprivate func syncLanguagePairTarget() {
-        guard let target = AppLanguage.allCases.first(where: { $0.code == learnerLanguages.active }) else { return }
+        let targetCode = learnerLanguages.active
+        guard languagePair?.targetCode != targetCode else { return }
         let native = languagePair?.native ?? LanguagePair.default.native
-        if languagePair?.target != target { languagePair = LanguagePair(native: native, target: target) }
+        languagePair = LanguagePair(native: native, targetCode: targetCode)
     }
 
     /// Stamp every card on the live record that has no language with the active one

@@ -130,15 +130,28 @@ struct LanguagePickView: View {
         .transition(.opacity)
     }
 
-    private var options: [LanguageOption] {
-        step == .native ? LanguagePair.nativeOptions : LanguagePair.targetOptions
-    }
-
     private var optionList: some View {
         ScrollView {
             VStack(spacing: Space.md) {
-                ForEach(options) { option in
-                    optionRow(option)
+                if step == .native {
+                    ForEach(LanguagePair.nativeOptions) { option in
+                        optionRow(label: option.language.label, flag: option.language.flag,
+                                  isSelectable: option.isSelectable, badge: option.availability.badge) {
+                            Haptics.tap()
+                            native = option.language
+                            step = .target
+                        }
+                    }
+                } else {
+                    ForEach(store.firstLaunchTargetOptions(native: native)) { option in
+                        optionRow(label: option.label, flag: option.flag, isSelectable: option.isSelectable,
+                                  badge: option.statusLabel, detail: option.statusDetail) {
+                            if store.chooseLanguages(native: native, targetCode: option.code) {
+                                PrivacyStore.shared.acceptLegal()
+                                Haptics.success()
+                            }
+                        }
+                    }
                 }
             }
             .padding(.vertical, Space.xl)
@@ -148,37 +161,46 @@ struct LanguagePickView: View {
         .transition(Theme.transition(.move(edge: .trailing).combined(with: .opacity), reduceMotion: reduceMotion))
     }
 
-    private func optionRow(_ option: LanguageOption) -> some View {
-        Button {
-            choose(option)
-        } label: {
+    private func optionRow(label: String, flag: String?, isSelectable: Bool, badge: String?,
+                           detail: String? = nil, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             HStack(spacing: 14) {
-                Text(option.language.flag)
-                    .scaledFont(Layout.flagSize)
-                    .accessibilityHidden(true)
-                Text(option.language.label)
-                    .scaledFont(18, weight: .semibold)
-                    .foregroundStyle(Theme.text)
+                if let flag {
+                    Text(flag)
+                        .scaledFont(Layout.flagSize)
+                        .accessibilityHidden(true)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label)
+                        .scaledFont(18, weight: .semibold)
+                        .foregroundStyle(Theme.text)
+                    if let detail {
+                        Text(detail)
+                            .scaledFont(13)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
+                }
                 Spacer(minLength: 8)
-                rowTrailing(option)
+                rowTrailing(badge)
             }
             .padding(.horizontal, 18)
+            .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: Layout.rowMinHeight)
             .glassSurface(in: RoundedRectangle(cornerRadius: Layout.rowRadius, style: .continuous),
-                          interactive: option.isSelectable)
+                          interactive: isSelectable)
             .contentShape(RoundedRectangle(cornerRadius: Layout.rowRadius, style: .continuous))
-            .opacity(option.isSelectable ? 1 : Layout.unavailableOpacity)
+            .opacity(isSelectable ? 1 : Layout.unavailableOpacity)
         }
         .buttonStyle(.plain)
-        .disabled(!option.isSelectable)
-        .accessibilityLabel(option.language.label)
-        .accessibilityValue(option.availability.badge ?? "")
-        .accessibilityHint(option.isSelectable ? rowHint : "Not available yet")
+        .disabled(!isSelectable)
+        .accessibilityLabel(label)
+        .accessibilityValue([badge, detail].compactMap { $0 }.joined(separator: ". "))
+        .accessibilityHint(isSelectable ? rowHint : "Not available yet")
     }
 
     @ViewBuilder
-    private func rowTrailing(_ option: LanguageOption) -> some View {
-        if let badge = option.availability.badge {
+    private func rowTrailing(_ badge: String?) -> some View {
+        if let badge {
             Text(badge)
                 .scaledFont(12, weight: .bold)
                 .foregroundStyle(Theme.textSecondary)
@@ -207,25 +229,6 @@ struct LanguagePickView: View {
             .buttonStyle(GlassCapsuleButtonStyle(fullWidth: true))
             .accessibilityHint("Sign in to pick up your progress on this device")
             .padding(.bottom, Space.lg)
-        }
-    }
-
-    // MARK: - Actions
-
-    /// A "Coming soon" row is disabled, so only an offered language gets here; the
-    /// store still refuses any pair it does not offer.
-    private func choose(_ option: LanguageOption) {
-        guard option.isSelectable else { return }
-        switch step {
-        case .native:
-            Haptics.tap()
-            native = option.language
-            step = .target
-        case .target:
-            if store.chooseLanguages(native: native, target: option.language) {
-                PrivacyStore.shared.acceptLegal()   // AS-3: the agreement footer's "continue"
-                Haptics.success()
-            }
         }
     }
 }

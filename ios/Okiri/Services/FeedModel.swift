@@ -153,6 +153,7 @@ final class FeedModel {
     @ObservationIgnored private let sources: FeedSources
     /// FE-19: the effective remote config (kill switches, store mode); tests pass their own.
     @ObservationIgnored var remoteConfig: () -> RemoteConfig = { RemoteConfigState.current }
+    @ObservationIgnored var scriptTeachingCard: () -> FeedItem? = { nil }
     @ObservationIgnored private var ranker: FeedRanker
     @ObservationIgnored private var insertRandom: LessonRandom
     /// Fetched candidates not yet composed into `items`.
@@ -683,6 +684,7 @@ final class FeedModel {
                                          microLessons: lessons, progress: inputs.progress.filter(eligible),
                                          scenes: inputs.scenes.filter(eligible), plan: plan,
                                          follows: FollowShare(list: follows, tree: tasteTree, feed: items),
+                                         scriptTeaching: selection.isDefault ? scriptTeachingCard() : nil,
                                          afterContent: afterContent)
         let composed = ReverseMix.topUp(composition.items, pool: pool.filter(eligible), shown: items, share: reverseShare)   // and the bridge
         items += composed
@@ -854,7 +856,7 @@ final class FeedModel {
         for card in spaced.removed where !pool.contains(where: { $0.id == card.id }) { pool.append(card) }
         let repaired = FeedFlow.repairInserts(items, lockedThrough: start - 1)
         items = repaired.kept
-        for card in repaired.dropped where card.kind == .microLesson && !FeedFlow.isComprehensionCheck(card)
+        for card in repaired.dropped where card.kind == .microLesson && card.scriptTeaching == nil && !FeedFlow.isComprehensionCheck(card)
             && !microPool.contains(where: { $0.id == card.id }) {
             microPool.append(card)
         }
@@ -877,6 +879,8 @@ final class FeedModel {
         cadence.contentCards = items.filter { $0.kind.isContent }.count
         cadence.insertCards = items.filter(FeedFlow.isInsert).count
         cadence.learningCards = items.filter(FeedFlow.isLearning).count
+        cadence.videosSinceScriptTeaching = items.reversed().prefix { $0.scriptTeaching == nil }
+            .filter { $0.kind.isVideo && $0.video != nil }.count
         let zones = self.zones
         cadence.stretchCards = items.filter { $0.kind.isContent && zones.zone(for: $0) == .stretch }.count
         resyncCadenceTail()
@@ -920,7 +924,9 @@ final class FeedModel {
         // The check counts toward the learning share: it takes the place of the next
         // learning card in the unlocked tail (a micro lesson goes back to the pool).
         let unlocked = position + 1 + max(0, Tuning.feedFlowLockedAhead)
-        if let next = items.indices.first(where: { $0 >= unlocked && FeedFlow.isLearning(items[$0]) }) {
+        if let next = items.indices.first(where: {
+            $0 >= unlocked && FeedFlow.isLearning(items[$0]) && items[$0].scriptTeaching == nil
+        }) {
             let replaced = items.remove(at: next)
             if replaced.kind == .microLesson && !FeedFlow.isComprehensionCheck(replaced)
                 && !microPool.contains(where: { $0.id == replaced.id }) {
@@ -1851,6 +1857,7 @@ final class FeedModel {
     /// prompt has none, so leaving it is not a skip). A Talk or Text scene left with
     /// no reply is a skip.
     private func isAnswerable(_ item: FeedItem) -> Bool {
+        guard item.scriptTeaching == nil else { return false }
         switch item.kind {
         case .quickCheck, .microLesson, .talkScene, .textScene: return true
         case .speakPrompt: return item.sayIt != nil
@@ -1908,7 +1915,8 @@ extension FeedModel {
         for card in tail {
             if card.kind.isContent {
                 if pooled.insert(card.id).inserted { pool.append(card) }
-            } else if card.kind == .microLesson, !FeedFlow.isComprehensionCheck(card), !PackReview.isReviewCard(card),
+            } else if card.kind == .microLesson, card.scriptTeaching == nil,
+                      !FeedFlow.isComprehensionCheck(card), !PackReview.isReviewCard(card),
                       pooledLessons.insert(card.id).inserted {
                 microPool.append(card)
             }

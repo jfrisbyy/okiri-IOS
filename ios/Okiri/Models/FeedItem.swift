@@ -245,6 +245,7 @@ nonisolated struct FeedVideo: Hashable, Sendable {
     /// A non-target-language video, allowed only as a clip once the transcript
     /// service yields captions in the feed language (`FeedModel.prepareClip`).
     let requiresTargetTranscript: Bool
+    var reviewedScriptLocator: ReviewedScriptMediaLocator? = nil
 
     /// The chosen window, once both ends are known.
     var clipWindow: ClipWindow? {
@@ -550,6 +551,9 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     var today: FeedToday? = nil
     /// The micro lesson's rule and items (`.microLesson` only).
     var microLesson: FeedMicroLesson? = nil
+    /// A local script exercise carried by the existing Mini lessons filter and renderer slot.
+    var scriptTeaching: ScriptTeachingItem? = nil
+    var scriptTeachingScope: ScriptTeachingScope? = nil
     /// The progress moment (`.progress` only).
     var progress: FeedProgress? = nil
     /// A concept line to say from the English (`.speakPrompt` only, instead of a catalog prompt).
@@ -590,6 +594,13 @@ nonisolated struct FeedItem: Identifiable, Hashable, Sendable {
     /// language and one short A1 target-language line, both from the server; nil when absent.
     var nativeHeadline: String? = nil
     var targetLine: String? = nil
+
+    static func scriptLesson(_ item: ScriptTeachingItem, scope: ScriptTeachingScope) -> FeedItem {
+        FeedItem(id: "script-teaching:\(scope.targetCode):\(scope.revision):\(item.id)",
+                 kind: .microLesson, topic: .learning, level: .A1, title: "Script practice",
+                 source: FeedSource(creator: "Okiri", platform: .okiri, url: nil),
+                 scriptTeaching: item, scriptTeachingScope: scope)
+    }
 
     /// The time window the card plays: a clip's window, a Short's whole length.
     var playWindow: ClipWindow? {

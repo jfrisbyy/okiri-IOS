@@ -7,6 +7,7 @@ import {
   type FamilyConsentTransaction,
   KIDS_FAMILY_DEVICE_ACTION,
 } from "../_shared/family_consent.ts";
+import { familyParentAuthority } from "../_shared/family_parent_authority.ts";
 
 const PROFILE = "kids-teen";
 const COLLEGE_PROFILE = "college-teen";
@@ -29,6 +30,7 @@ function initialProfile(profileId: string): FamilyConsentState {
     learnerUserId: TEEN,
     product: profileId === COLLEGE_PROFILE ? "college" : "kids",
     ageTier: "teen",
+    ...(profileId === COLLEGE_PROFILE ? {} : { kidsAgeBand: "13-17" }),
     family: { workspaceId: FAMILY, parentUserId: PARENT, requiresParentalConsent: true },
     schools: [{ workspaceId: SCHOOL, authorizerUserIds: [OFFICIAL] }],
     receipts: [],
@@ -297,4 +299,62 @@ Deno.test("family consent: parent withdrawal retires an optional-consent teen li
     denied("scope_not_found"),
   );
   assertEquals(await consent.grants(PROFILE), { profileId: PROFILE, ageTier: "teen", family: null, school: [{ workspaceId: SCHOOL }] });
+});
+
+Deno.test("family parent authority requires a current seat, the redeemed link and the verified scoped parent", async () => {
+  const world = await ready();
+  const { consent } = world;
+  const scope = { profileId: PROFILE, workspaceId: FAMILY };
+  const expiresAt = "2026-12-09T07:00:00.000Z";
+  let activeSeat = true;
+  let checks = 0;
+  const authority = familyParentAuthority({
+    consent,
+    verifySession: (credentials) => Promise.resolve(credentials === "signed-parent" ? { userId: PARENT, expiresAt } : null),
+    hasActiveChildSeat: (userId, requested) => {
+      checks++;
+      return Promise.resolve(activeSeat && userId === PARENT && requested.profileId === PROFILE && requested.workspaceId === FAMILY);
+    },
+  });
+  assertEquals(await authority.resolve("expired-session", scope), null);
+  assertEquals(checks, 0);
+  assertEquals(await authority.resolve("signed-parent", scope), null);
+  const issued = await consent.issueDeviceLink(PROFILE, FAMILY, PARENT);
+  assert(issued.ok);
+  const device = redeemRequest("device-a");
+  assert((await consent.redeemDeviceLink(device, { kind: "qr", value: issued.value.qr }, world.gateProof(device.deviceId))).ok);
+
+  const grant = await authority.resolve("signed-parent", scope);
+  assert(grant);
+  const { version, ...rest } = grant;
+  assert(version.length > 0);
+  assertEquals(rest, {
+    ...scope,
+    actorId: PARENT,
+    ageBand: "13-17",
+    role: "parent",
+    channel: "kids-home",
+    consent: "granted",
+    status: "active",
+    effectiveAt: START,
+    expiresAt,
+  });
+  assertEquals(await authority.resolve("signed-parent", { ...scope, profileId: COLLEGE_PROFILE }), null);
+  assertEquals(await authority.resolve("signed-parent", { ...scope, workspaceId: SCHOOL }), null);
+
+  activeSeat = false;
+  assertEquals(await authority.resolve("signed-parent", scope), null);
+  activeSeat = true;
+  const resumed = await authority.resolve("signed-parent", scope);
+  assertEquals(resumed?.version, version);
+
+  assert((await consent.withdrawFamily(PROFILE, FAMILY, TEEN)).ok);
+  assertEquals(await authority.resolve("signed-parent", scope), null);
+  assert((await consent.acceptTeenVisibility(PROFILE, FAMILY, TEEN, NOTICE.teen_acceptance, true)).ok);
+  const reissued = await consent.issueDeviceLink(PROFILE, FAMILY, PARENT);
+  assert(reissued.ok);
+  assert((await consent.redeemDeviceLink(device, { kind: "qr", value: reissued.value.qr }, world.gateProof(device.deviceId))).ok);
+  const regranted = await authority.resolve("signed-parent", scope);
+  assert(regranted);
+  assert(regranted.version !== version, "An edit queued under the withdrawn generation must never match after regrant.");
 });

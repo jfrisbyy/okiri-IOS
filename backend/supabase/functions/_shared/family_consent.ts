@@ -17,6 +17,7 @@ const TEEN_VISIBILITY = [
 ] as const;
 
 export type FamilyAgeTier = "child" | "teen" | "adult";
+export type FamilyKidsAgeBand = "4-6" | "7-9" | "10-12" | "13-17";
 type ConsentPurpose = keyof typeof FAMILY_CONSENT_NOTICE;
 type ParentConfirmation = {
   method: "text_plus" | "email_plus";
@@ -24,6 +25,7 @@ type ParentConfirmation = {
 };
 
 export interface FamilyConsentReceipt {
+  id: string;
   purpose: ConsentPurpose;
   workspaceId: string;
   actorUserId: string;
@@ -49,12 +51,13 @@ export interface FamilyConsentState {
   learnerUserId: string;
   product: "kids" | "college";
   ageTier: FamilyAgeTier;
+  kidsAgeBand?: FamilyKidsAgeBand;
   family: { workspaceId: string; parentUserId: string; requiresParentalConsent: boolean; retired?: boolean } | null;
   schools: { workspaceId: string; authorizerUserIds: readonly string[] }[];
   receipts: FamilyConsentReceipt[];
   deviceLink: DeviceLink | null;
   recentDeviceCodes: { digest: string; expiresAt: number }[];
-  devices: { workspaceId: string; deviceId: string }[];
+  devices: { workspaceId: string; deviceId: string; bindingId: string; linkedAt: string }[];
 }
 
 interface ParentConfirmationScope {
@@ -116,14 +119,14 @@ function kidsFamily(state: FamilyConsentState, workspaceId: string) {
   return state.product === "kids" && state.ageTier !== "adult" && state.family?.workspaceId === workspaceId ? state.family : null;
 }
 
-function liveReceipt(
+function currentReceipt(
   state: FamilyConsentState,
   purpose: ConsentPurpose,
   workspaceId: string,
   actorUserId?: string,
   allowSynthetic = false,
-): boolean {
-  return state.receipts.some((receipt) =>
+) {
+  return state.receipts.find((receipt) =>
     receipt.purpose === purpose && receipt.workspaceId === workspaceId &&
     (actorUserId === undefined || receipt.actorUserId === actorUserId) &&
     (receipt.delivery !== "synthetic" || allowSynthetic) &&
@@ -134,12 +137,12 @@ function liveReceipt(
 function familyDenial(state: FamilyConsentState, workspaceId: string, allowSynthetic?: boolean): FamilyDenial | null {
   const family = kidsFamily(state, workspaceId);
   if (!family || family.retired) return "scope_not_found";
-  if (state.ageTier === "teen" && !liveReceipt(state, "teen_acceptance", workspaceId, state.learnerUserId)) {
+  if (state.ageTier === "teen" && !currentReceipt(state, "teen_acceptance", workspaceId, state.learnerUserId)) {
     return "teen_acceptance_required";
   }
   if (
     (state.ageTier === "child" || family.requiresParentalConsent) &&
-    !liveReceipt(state, "parental_consent", workspaceId, family.parentUserId, allowSynthetic)
+    !currentReceipt(state, "parental_consent", workspaceId, family.parentUserId, allowSynthetic)
   ) {
     return "parental_consent_required";
   }
@@ -163,9 +166,10 @@ function grantReceipt(
   delivery: FamilyConsentReceipt["delivery"],
   grantedAt: string,
 ) {
-  if (liveReceipt(state, purpose, workspaceId, actorUserId, delivery === "synthetic")) return;
+  if (currentReceipt(state, purpose, workspaceId, actorUserId, delivery === "synthetic")) return;
   revokeReceipts(state, purpose, workspaceId, grantedAt);
   state.receipts.push({
+    id: crypto.randomUUID(),
     purpose,
     workspaceId,
     actorUserId,
@@ -206,7 +210,7 @@ export class FamilyConsent {
         workspaceId,
         noticeVersion: FAMILY_CONSENT_NOTICE.teen_acceptance,
         parentCanSee: TEEN_VISIBILITY,
-        accepted: liveReceipt(state, "teen_acceptance", workspaceId, teenUserId),
+        accepted: Boolean(currentReceipt(state, "teen_acceptance", workspaceId, teenUserId)),
       });
     });
   }
@@ -331,9 +335,37 @@ export class FamilyConsent {
       }
       link.consumed = true;
       if (!tx.state.devices.some((binding) => binding.workspaceId === workspaceId && binding.deviceId === deviceId)) {
-        tx.state.devices.push({ workspaceId, deviceId });
+        tx.state.devices.push({
+          workspaceId,
+          deviceId,
+          bindingId: crypto.randomUUID(),
+          linkedAt: new Date(now).toISOString(),
+        });
       }
       return allow(scope);
+    });
+  }
+
+  /** Returns the current Kids-home authorization generation for a verified parent and exact profile. */
+  parentGrant(profileId: string, workspaceId: string, parentUserId: string) {
+    return this.deps.store.transact(profileId, ({ state }) => {
+      if (kidsFamily(state, workspaceId)?.parentUserId !== parentUserId) return null;
+      const { kidsAgeBand } = state;
+      if (!kidsAgeBand || (kidsAgeBand === "13-17") !== (state.ageTier === "teen")) return null;
+      const allowSynthetic = this.deps.allowSyntheticConfirmation;
+      if (familyDenial(state, workspaceId, allowSynthetic)) return null;
+      const device = state.devices.find((binding) => binding.workspaceId === workspaceId);
+      if (!device) return null;
+      const teen = currentReceipt(state, "teen_acceptance", workspaceId, state.learnerUserId);
+      const parent = currentReceipt(state, "parental_consent", workspaceId, parentUserId, allowSynthetic);
+      const effectiveAt = [device.linkedAt, teen?.grantedAt ?? "", parent?.grantedAt ?? ""].sort().at(-1)!;
+      return {
+        profileId,
+        workspaceId,
+        ageBand: kidsAgeBand,
+        version: JSON.stringify([device.bindingId, teen?.id, parent?.id, kidsAgeBand]),
+        effectiveAt,
+      };
     });
   }
 
@@ -347,7 +379,7 @@ export class FamilyConsent {
         family: state.family && deviceIds.length > 0 && !familyDenial(state, state.family.workspaceId, this.deps.allowSyntheticConfirmation)
           ? { workspaceId: state.family.workspaceId, parentUserId: state.family.parentUserId, deviceIds }
           : null,
-        school: state.schools.filter((school) => liveReceipt(state, "school_authorization", school.workspaceId))
+        school: state.schools.filter((school) => currentReceipt(state, "school_authorization", school.workspaceId))
           .map((school) => ({ workspaceId: school.workspaceId })),
       };
     });

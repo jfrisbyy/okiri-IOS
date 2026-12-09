@@ -59,6 +59,8 @@ struct SimCardRecord: Sendable {
     var isComprehensionCheck: Bool = false
     /// FE-22: the card came from something the learner followed when it was shown.
     var followed: Bool = false
+    /// A scheduled typed recall card, including offered and skipped opportunities.
+    var isDiagnosticRecall = false
 
     var isContent: Bool { kind.isContent }
     /// Learning cards (FE-12 counts Talk and Text scenes, as the engine does).
@@ -125,12 +127,16 @@ final class FeedSimulation {
     private(set) var learnedWordsByDay: [Int] = []
     /// FE-23: `profileCompleteness` at the end of each day.
     private(set) var completenessByDay: [Double] = []
+    /// The paired evaluator can pin synthetic placement artifacts before the store applies them.
+    var preparePlacement: ((PlacementResult, Date) -> PlacementResult)? = nil
     /// Runs after the placement, before day 0 (gate set-ups).
     var prepare: ((AppStore, SyntheticViewer) -> Void)? = nil
     /// FE-10: runs on each session's `FeedModel` before it loads (tuning sweeps: e.g. a `RankerConfig`).
     var configureModel: ((FeedModel) -> Void)? = nil
     /// Record diagnostic data without changing the candidate, scorer or viewer inputs.
     var recordsDifficulty = false
+    /// Read an eligible card and learner evidence before the viewer reacts to it.
+    var inspectBeforeDisplay: ((FeedModel, FeedItem, Date) -> Void)? = nil
     /// FE-15: FE-13's core-words track over the catalogue's lemmas, wired into every session.
     private(set) var packs: SimCorePacks
     /// FE-15: pack cards, review cards and single pack-word checks shown.
@@ -166,7 +172,8 @@ final class FeedSimulation {
                 engine.record(q, correct: q.conceptId.map { viewer.probe($0) } ?? false)
             }
         }
-        store.applyPlacement(engine.result(), isFirstRun: true, now: dayZero)
+        let placement = engine.result()
+        store.applyPlacement(preparePlacement?(placement, dayZero) ?? placement, isFirstRun: true, now: dayZero)
         prepare?(store, viewer)
         provenAtStart = store.provenConceptIds
     }
@@ -258,6 +265,7 @@ final class FeedSimulation {
         while position < model.items.count && cards.count < config.cardsPerSession {
             await model.prepareAhead(currentIndex: position)
             let item = model.items[position]
+            inspectBeforeDisplay?(model, item, t)
             model.cardDidAppear(item, now: t)
             let priorSuccesses = model.flowState.successes
             let priorFailures = model.flowState.failures
@@ -431,7 +439,9 @@ final class FeedSimulation {
                              node: nil, creator: nil, reaction: nil, playSeconds: 0, origin: nil,
                              proving: item.proving != nil, answered: answered, correct: correct,
                              evidence: evidence, why: item.why,
-                             isComprehensionCheck: item.id.hasPrefix(SimChecks.prefix))
+                             isComprehensionCheck: item.id.hasPrefix(SimChecks.prefix),
+                             isDiagnosticRecall: item.quickCheck?.isRecall == true
+                                || (PackReview.isReviewCard(item) && item.microLesson?.items.contains { $0.isTyped } == true))
     }
 
     /// What a learner types or says when they get it wrong: a token, not a word.

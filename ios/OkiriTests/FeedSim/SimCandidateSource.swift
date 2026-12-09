@@ -301,19 +301,19 @@ nonisolated final class SimCandidateSource: @unchecked Sendable {
         if let cached = chartCache[cacheKey] { return cached }
         let domains = Set(Self.chartDomains[key] ?? [])
         let today = Double(dayIndex)
-        let eligible: [SimItem] = catalogue.items.filter { item in
+        let eligible = catalogue.items.enumerated().filter { _, item in
             item.kind.isVideo && domains.contains(item.domain) && item.publishDay <= today
         }
-        var scored: [(Int, Double)] = eligible.map { item in
+        var scored: [(offset: Int, itemIndex: Int, score: Double)] = eligible.map { offset, item in
             let creator = catalogue.creators[item.creator]
             let age: Double = today - item.publishDay
             let recency: Double = max(0, 1 - age / Self.chartRecencyDays) * Self.chartRecencyBoost
             let churn: Double = Self.chartDailyNoise * (Self.hashUniform(item.index, dayIndex) * 2 - 1)
             let score: Double = item.quality + 0.5 * creator.popularity + recency + churn
-            return (item.index, score)
+            return (offset, item.index, score)
         }
-        scored.sort { a, b in a.1 != b.1 ? a.1 > b.1 : a.0 < b.0 }
-        let ranked: [Int] = scored.prefix(Self.chartDepth).map { $0.0 }
+        scored.sort { a, b in a.score != b.score ? a.score > b.score : a.itemIndex < b.itemIndex }
+        let ranked = scored.prefix(Self.chartDepth).map(\.offset)
         chartCache[cacheKey] = Array(ranked)
         return Array(ranked)
     }

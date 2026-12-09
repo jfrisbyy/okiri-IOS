@@ -254,6 +254,7 @@ asks them for recall and they cannot be mastered.
 - **Pitfalls:** both syllables dipped (all groups); the rise applied to kin-term reduplications; no rise in 想想-type doubled verbs.
 - **Teach and prove:** taught with the first greeting; pair drills; the 3 + neutral word list with `verb-reduplication`. Mastery today: the sandhi heard and chosen correctly in 10 common 3+3 words on two days; F0-scored imitation adds to this later, it does not replace it (review B5). Profile: P. Scoring today: today perception (which syllable rises) and recall by choosing the pinyin as said; imitation scored by the F0 scorer when it ships (`phonology/zh.md`).
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: Duanmu 2007 [I]; changed at review: `docs/curriculum/reviews/zh.md` [V-doc]; `docs/curriculum/phonology/zh.md` (inventory and concept entry) [V-doc]; sound claims from Duanmu (2007) and the writer's knowledge, not opened [I].
+  Verified 9 Dec 2026: the 3 + 3 → 2 + 3 rule and its dependence on word boundaries [V Wikipedia "Standard Chinese phonology", https://en.wikipedia.org/wiki/Standard_Chinese_phonology, read 2026-12-09]; the half-low third tone before tones 1, 2, 4 and the neutral tone [V Lee & Zee 2003 JIPA 33(1) 109-112, https://doi.org/10.1017/S0025100303001208, read 2026-12-09]. The neutral-syllable word list stays [I].
 
 ### `yi-bu-tone-changes`
 *A1 · pronunciation*
@@ -262,6 +263,7 @@ asks them for recall and they cannot be mastered.
 - **Pitfalls:** yī everywhere; 不 always bù; a full tone on the middle 不 of A-not-A forms.
 - **Teach and prove:** chunks (一个, 不是, 一天, 去不去) then the rule. Mastery: the tone as said chosen correctly in 10 chunks on two days. Profile: P. Scoring today: perception, and recall by choosing or typing the pinyin as said; typed citation tones are accepted in non-tone tasks (map grading note 8).
 - **Sources:** map row (`docs/curriculum/zh.md` [V-doc]), whose source cell reads: HSK word list pinyin marks the 一 and 不 changes [V]; changed at review: `docs/curriculum/reviews/zh.md` [V-doc]; `docs/curriculum/phonology/zh.md` (inventory and concept entry) [V-doc]; sound claims from Duanmu (2007) and the writer's knowledge, not opened [I].
+  Verified 9 Dec 2026: 不 → bú before tone 4, 一 → yí before tone 4, yì before tones 1-3, yī final, in ordinals and before digits, neutral 不 in A-not-A and neutral 一 between reduplicated words [V Wikipedia "Standard Chinese phonology", https://en.wikipedia.org/wiki/Standard_Chinese_phonology, read 2026-12-09]. The potential-complement cases (听不懂, 来不及) stay [I].
 
 ### `sibilant-series-zh-z-j`
 *A1 · pronunciation*

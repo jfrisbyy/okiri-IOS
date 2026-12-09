@@ -923,6 +923,10 @@ adding a second Philippine language, and Tagalog speakers moving to Cebu or Dava
   tokens; *mao* ranks in the top 20 word forms [V computed]. Details and the licence check are
   in `docs/curriculum/frequency/ceb.md`.
 
+**Checked 9 December 2026 (evidence pass):** Wikipedia "Cebuano language", "Cebuano grammar"
+and "Cebuano Wikipedia" (URLs above) and the KWF guide were re-read; tags `[V Wikipedia ..., read 2026-12-09]`
+point here. See `docs/curriculum/reviews/ceb.md`, Evidence pass.
+
 **Checked 9 December 2026 (resolver):**
 - **Wikipedia, "Cebuano grammar"** (https://en.wikipedia.org/wiki/Cebuano_grammar)
   [V, secondary]: demonstrative table (*kiri*, *diri*, *ngari*, *nganhi*), imperative forms

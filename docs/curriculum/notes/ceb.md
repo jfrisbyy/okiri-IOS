@@ -1552,6 +1552,15 @@ imperatives, forms after *wala*, the reciprocal *nag-* … *-in-* … *-ay*, *im
 and *pa* not co-occurring). The KWF 2022 guide was read for the map on 8 December 2026
 (`docs/curriculum/ceb.md`, Sources) [V-doc].
 
+**Evidence pass, read 2026-12-09 [V]:** Wikipedia, "Cebuano grammar",
+https://en.wikipedia.org/wiki/Cebuano_grammar (pronoun table with full and short forms, case
+markers *ang*/*si*/*sa*/*ni*/*kang*/*og*, *mga*, linker *nga*, *ka* with numerals, the affix tables
+for agent, patient, circumstantial and instrument triggers, negators, existentials, aspect instead
+of tense, *kaayo*, *mas*, *pinaka-*), and the KWF guide re-read in full
+(https://kwfwikaatkultura.ph/wp-content/uploads/2024/03/Sebwano.pdf: §1.1, §1.2, §9, §11, §12, §14, §15 as cited
+in the map agree with the text). Tags of the form `[V Wikipedia Cebuano grammar, ...]` in the
+entries above point here.
+
 **Okiri documents [V-doc]:** `docs/curriculum/ceb.md` (the map); `docs/curriculum/can-do.md`;
 `docs/languages/STANDARD.md`; `docs/languages/ceb.md` (frequency plan §2, speech §4,
 sensitivity §6); `docs/curriculum/reviews/ceb.md`; `docs/curriculum-map.md` §8 (MasteryRule).

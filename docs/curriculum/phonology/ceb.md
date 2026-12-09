@@ -261,6 +261,14 @@ decision D8: pronunciation stays outside level-up until phoneme scoring exists.
 - Wikipedia, "Cebuano language", https://en.wikipedia.org/wiki/Cebuano_language [V, secondary,
   read 8 December 2026 for the map]; "Cebuano grammar",
   https://en.wikipedia.org/wiki/Cebuano_grammar [V, secondary, read 9 December 2026].
+- Evidence pass, read 2026-12-09 [V]: Wikipedia "Cebuano language" (Phonology, Writing system:
+  https://en.wikipedia.org/wiki/Cebuano_language), the vowel and consonant lists, unaspirated
+  stops, initial /ŋ/, phonemic stress, the /dʒ/ phoneme; and "Cebuano grammar"
+  (https://en.wikipedia.org/wiki/Cebuano_grammar). WALS (https://wals.info/languoid/lect/wals_code_ceb) and
+  PHOIBLE (https://phoible.org/languages/cebu1242; inventories GM 1692 with 21 segments and EA 2430
+  with 19 segments) were opened, but their segment lists did not render as text, so no phoneme
+  claim rests on them. KWF §1.1, §1.2, §9 re-read: the five letters, three historical vowels,
+  accent marks as a pronunciation guide only, and the *dápit* / *dapìt* pair agree with the text.
 - Okiri documents [V-doc]: `docs/curriculum/ceb.md` (Pronunciation inventory notes, contrast
   notes); `docs/languages/ceb.md` §4, §6; `docs/curriculum/reviews/ceb.md`.
 - Not opened [I]: Wolff, *A Dictionary of Cebuano Visayan* (1972); Bunye & Yap (1971).

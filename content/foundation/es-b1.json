@@ -546,7 +546,7 @@
         {
           "id": "subjunctive-emotion.p3",
           "fr": "Cuando estoy solo, pongo música. Disfruto de ___ sin público.",
-          "ask": "Who does the singing? Choose the form after disfruto de. «Cuando estoy solo, pongo música. Disfruto de ___ sin público.»",
+          "ask": "Choose the verb form after disfruto de. «Cuando estoy solo, pongo música. Disfruto de ___ sin público.»",
           "en": "cantar",
           "ex": "Cuando estoy solo, pongo música. Disfruto de cantar sin público.",
           "exEn": "When I'm alone, I put on music. I enjoy singing without an audience.",
@@ -1262,7 +1262,7 @@
         {
           "id": "para-que-purpose.p1",
           "fr": "Tú eliges el color. Te dejo aquí las muestras para que las ___ con luz natural.",
-          "ask": "Who needs to see the samples? Complete the purpose clause. «Tú eliges el color. Te dejo aquí las muestras para que las ___ con luz natural.»",
+          "ask": "Choose the verb form that completes this purpose clause. «Tú eliges el color. Te dejo aquí las muestras para que las ___ con luz natural.»",
           "en": "veas",
           "ex": "Tú eliges el color. Te dejo aquí las muestras para que las veas con luz natural.",
           "exEn": "You're choosing the color. I'll leave the samples here so you can see them in natural light.",
@@ -1817,11 +1817,11 @@
       "probes": [
         {
           "id": "pluscuamperfecto.p1",
-          "fr": "Abrimos la tienda a las diez. Dos personas ya ___ fila antes de que abriéramos.",
-          "ask": "Choose the earlier action with the correct auxiliary and participle. «Abrimos la tienda a las diez. Dos personas ya ___ fila antes de que abriéramos.»",
+          "fr": "Abrimos la tienda a las diez. Dos personas ya ___ fila desde las nueve.",
+          "ask": "Choose the earlier action with the correct auxiliary and participle. «Abrimos la tienda a las diez. Dos personas ya ___ fila desde las nueve.»",
           "en": "habían hecho",
-          "ex": "Abrimos la tienda a las diez. Dos personas ya habían hecho fila antes de que abriéramos.",
-          "exEn": "We opened the shop at ten. Two people had already lined up before we opened.",
+          "ex": "Abrimos la tienda a las diez. Dos personas ya habían hecho fila desde las nueve.",
+          "exEn": "We opened the shop at ten. Two people had already been in line since nine.",
           "options": [
             "había hecho",
             "habían hicieron",
@@ -1852,6 +1852,1853 @@
             "habían visto",
             "habíamos vista",
             "habíamos vimos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "past-tenses-in-narrative",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "indefinido-vs-imperfecto",
+        "preterito-perfecto",
+        "imperfecto",
+        "estar-gerund-progressive"
+      ],
+      "teaching": {
+        "rule": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+        "examples": [
+          {
+            "fr": "El patio estaba vacío. De pronto entró un perro.",
+            "en": "The yard was empty. Suddenly a dog came in.",
+            "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event."
+          },
+          {
+            "fr": "Yo estaba leyendo en la sala. De repente oí un golpe.",
+            "en": "I was reading in the living room. Suddenly I heard a knock.",
+            "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Fui a buscar mi cuaderno. Lo había dejado en casa esa mañana.",
+            "en": "I went to look for my notebook. I had left it at home that morning.",
+            "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event."
+          }
+        ],
+        "commonMistake": "Había salido places leaving before a past reference point. Salió can move the story forward to the next event."
+      },
+      "items": [
+        {
+          "id": "past-tenses-in-narrative.1",
+          "fr": "El patio estaba vacío. De pronto entró un perro.",
+          "en": "The yard was empty. Suddenly a dog came in.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "El patio estaba vacío. De pronto entró un perro.",
+          "exEn": "The yard was empty. Suddenly a dog came in.",
+          "blank": "entró",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.2",
+          "fr": "Yo estaba leyendo en la sala. De repente oí un golpe.",
+          "en": "I was reading in the living room. Suddenly I heard a knock.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "Yo estaba leyendo en la sala. De repente oí un golpe.",
+          "exEn": "I was reading in the living room. Suddenly I heard a knock.",
+          "blank": "estaba leyendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.3",
+          "fr": "Fui a buscar mi cuaderno. Lo había dejado en casa esa mañana.",
+          "en": "I went to look for my notebook. I had left it at home that morning.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "Fui a buscar mi cuaderno. Lo había dejado en casa esa mañana.",
+          "exEn": "I went to look for my notebook. I had left it at home that morning.",
+          "blank": "había dejado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.4",
+          "fr": "Nos quedamos en la puerta. Mientras esperábamos, empezó a llover.",
+          "en": "We stayed in the doorway. While we were waiting, it began to rain.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "Nos quedamos en la puerta. Mientras esperábamos, empezó a llover.",
+          "exEn": "We stayed in the doorway. While we were waiting, it began to rain.",
+          "blank": "esperábamos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.5",
+          "fr": "De niño vivía cerca del río. Un verano mi familia se mudó.",
+          "en": "As a child I lived near the river. One summer my family moved.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "De niño vivía cerca del río. Un verano mi familia se mudó.",
+          "exEn": "As a child I lived near the river. One summer my family moved.",
+          "blank": "vivía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.6",
+          "fr": "El teléfono sonó dos veces. A la tercera contesté.",
+          "en": "The phone rang twice. I answered on the third ring.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "El teléfono sonó dos veces. A la tercera contesté.",
+          "exEn": "The phone rang twice. I answered on the third ring.",
+          "blank": "contesté",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.7",
+          "fr": "Todos estaban en sus puestos. La maestra ya había explicado el juego.",
+          "en": "Everyone was in position. The teacher had already explained the game.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "Todos estaban en sus puestos. La maestra ya había explicado el juego.",
+          "exEn": "Everyone was in position. The teacher had already explained the game.",
+          "blank": "había explicado",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.8",
+          "fr": "El auto iba despacio por la calle. Al vernos, el conductor paró.",
+          "en": "The car was going slowly down the street. When the driver saw us, he stopped.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "El auto iba despacio por la calle. Al vernos, el conductor paró.",
+          "exEn": "The car was going slowly down the street. When the driver saw us, he stopped.",
+          "blank": "iba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.9",
+          "fr": "Estábamos poniendo la mesa. En ese momento llegaron los invitados.",
+          "en": "We were setting the table. Just then the guests arrived.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "Estábamos poniendo la mesa. En ese momento llegaron los invitados.",
+          "exEn": "We were setting the table. Just then the guests arrived.",
+          "blank": "llegaron",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "past-tenses-in-narrative.10",
+          "fr": "No pude mostrarles la foto. La había borrado sin querer la noche anterior.",
+          "en": "I couldn't show them the photo. I had accidentally deleted it the night before.",
+          "note": "Build the scene with the imperfect or a past progressive, move the story forward with a completed preterite event, and use the pluperfect to look back from that point. A change of tense changes where the listener places the event.",
+          "ex": "No pude mostrarles la foto. La había borrado sin querer la noche anterior.",
+          "exEn": "I couldn't show them the photo. I had accidentally deleted it the night before.",
+          "blank": "había borrado",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "past-tenses-in-narrative.p1",
+          "fr": "Anoche la sala estaba a oscuras. De repente, las luces se ___.",
+          "ask": "Choose the event that moves the story forward at that moment. «Anoche la sala estaba a oscuras. De repente, las luces se ___.»",
+          "en": "encendieron",
+          "ex": "Anoche la sala estaba a oscuras. De repente, las luces se encendieron.",
+          "exEn": "Last night the room was dark. Suddenly the lights came on.",
+          "options": [
+            "encendían",
+            "habían encendido",
+            "encienden"
+          ]
+        },
+        {
+          "id": "past-tenses-in-narrative.p2",
+          "fr": "Cuando abrí el cajón, ya no estaba el papel. Mi hermana lo ___ una hora antes.",
+          "ask": "Choose the form for an action completed before I opened the drawer. «Cuando abrí el cajón, ya no estaba el papel. Mi hermana lo ___ una hora antes.»",
+          "en": "había sacado",
+          "ex": "Cuando abrí el cajón, ya no estaba el papel. Mi hermana lo había sacado una hora antes.",
+          "exEn": "When I opened the drawer, the paper was gone. My sister had taken it out an hour earlier.",
+          "options": [
+            "sacará",
+            "saca",
+            "está sacando"
+          ]
+        },
+        {
+          "id": "past-tenses-in-narrative.p3",
+          "fr": "El niño entró de golpe. En ese momento yo ___ una carta y aún no la había terminado.",
+          "ask": "Which choice shows the ongoing background action? «El niño entró de golpe. En ese momento yo ___ una carta y aún no la había terminado.»",
+          "en": "estaba escribiendo",
+          "ex": "El niño entró de golpe. En ese momento yo estaba escribiendo una carta y aún no la había terminado.",
+          "exEn": "The child burst in. At that moment I was writing a letter and hadn't finished it yet.",
+          "options": [
+            "había terminado",
+            "terminaré",
+            "acabé"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "double-object-pronouns",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "direct-object-pronouns",
+        "indirect-object-pronouns"
+      ],
+      "teaching": {
+        "rule": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+        "examples": [
+          {
+            "fr": "Ana necesitaba el libro. Yo se lo presté por una semana.",
+            "en": "Ana needed the book. I lent it to her for a week.",
+            "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it."
+          },
+          {
+            "fr": "Tú buscabas mi llave. Ayer te la dejé en la mesa.",
+            "en": "You were looking for my key. Yesterday I left it on the table for you.",
+            "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Mis vecinos querían las fotos. Se las envié esa noche.",
+            "en": "My neighbors wanted the photos. I sent them to them that evening.",
+            "note": "Las agrees with fotos. Se replaces les."
+          }
+        ],
+        "commonMistake": "Se la di a mis amigas has plural recipients, but la refers to one feminine thing. Adding an s to la would change the thing being given."
+      },
+      "items": [
+        {
+          "id": "double-object-pronouns.1",
+          "fr": "Ana necesitaba el libro. Yo se lo presté por una semana.",
+          "en": "Ana needed the book. I lent it to her for a week.",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "Ana necesitaba el libro. Yo se lo presté por una semana.",
+          "exEn": "Ana needed the book. I lent it to her for a week.",
+          "blank": "se lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.2",
+          "fr": "Tú buscabas mi llave. Ayer te la dejé en la mesa.",
+          "en": "You were looking for my key. Yesterday I left it on the table for you.",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "Tú buscabas mi llave. Ayer te la dejé en la mesa.",
+          "exEn": "You were looking for my key. Yesterday I left it on the table for you.",
+          "blank": "te la",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.3",
+          "fr": "Mis vecinos querían las fotos. Se las envié esa noche.",
+          "en": "My neighbors wanted the photos. I sent them to them that evening.",
+          "note": "Las agrees with fotos. Se replaces les.",
+          "ex": "Mis vecinos querían las fotos. Se las envié esa noche.",
+          "exEn": "My neighbors wanted the photos. I sent them to them that evening.",
+          "blank": "Se las",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.4",
+          "fr": "Pedí el menú en español. El mesero me lo trajo enseguida.",
+          "en": "I asked for the menu in Spanish. The waiter brought it to me right away.",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "Pedí el menú en español. El mesero me lo trajo enseguida.",
+          "exEn": "I asked for the menu in Spanish. The waiter brought it to me right away.",
+          "blank": "me lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.5",
+          "fr": "Necesitábamos las entradas. Luis nos las compró en la puerta.",
+          "en": "We needed the tickets. Luis bought them for us at the door.",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "Necesitábamos las entradas. Luis nos las compró en la puerta.",
+          "exEn": "We needed the tickets. Luis bought them for us at the door.",
+          "blank": "nos las",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.6",
+          "fr": "Mis hijos pidieron un cuento. Antes de dormir se lo conté a los dos.",
+          "en": "My children asked for a story. Before bed I told it to both of them.",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "Mis hijos pidieron un cuento. Antes de dormir se lo conté a los dos.",
+          "exEn": "My children asked for a story. Before bed I told it to both of them.",
+          "blank": "se lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.7",
+          "fr": "Quiero ver los dibujos. ¿Me los puedes mostrar después?",
+          "en": "I want to see the drawings. Can you show them to me later?",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "Quiero ver los dibujos. ¿Me los puedes mostrar después?",
+          "exEn": "I want to see the drawings. Can you show them to me later?",
+          "blank": "Me los",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.8",
+          "fr": "Traje una copia para ti. Te la puedo dar ahora mismo.",
+          "en": "I brought a copy for you. I can give it to you right now.",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "Traje una copia para ti. Te la puedo dar ahora mismo.",
+          "exEn": "I brought a copy for you. I can give it to you right now.",
+          "blank": "Te la",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.9",
+          "fr": "A la señora le faltaban dos papeles. ¿Quién va a dárselos?",
+          "en": "The woman was missing two papers. Who is going to give them to her?",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "A la señora le faltaban dos papeles. ¿Quién va a dárselos?",
+          "exEn": "The woman was missing two papers. Who is going to give them to her?",
+          "blank": "dárselos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "double-object-pronouns.10",
+          "fr": "Mi prima preguntó por nuestra dirección. Acabo de mandársela.",
+          "en": "My cousin asked for our address. I've just sent it to her.",
+          "note": "Place the recipient pronoun before the thing pronoun. When le or les would appear immediately before lo, la, los or las, use se instead. The thing pronoun still agrees with its noun. A phrase with a can clarify who received it.",
+          "ex": "Mi prima preguntó por nuestra dirección. Acabo de mandársela.",
+          "exEn": "My cousin asked for our address. I've just sent it to her.",
+          "blank": "mandársela",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "double-object-pronouns.p1",
+          "fr": "Mis abuelos pidieron una manta. Yo ___ llevé antes de la noche.",
+          "ask": "Choose the pair for one blanket and two recipients. «Mis abuelos pidieron una manta. Yo ___ llevé antes de la noche.»",
+          "en": "se la",
+          "ex": "Mis abuelos pidieron una manta. Yo se la llevé antes de la noche.",
+          "exEn": "My grandparents asked for a blanket. I took it to them before nightfall.",
+          "options": [
+            "se las",
+            "les la",
+            "la se"
+          ]
+        },
+        {
+          "id": "double-object-pronouns.p2",
+          "fr": "Nos hacen falta los nombres. El director ___ mandará por correo.",
+          "ask": "Choose the pair for names sent to us. «Nos hacen falta los nombres. El director ___ mandará por correo.»",
+          "en": "nos los",
+          "ex": "Nos hacen falta los nombres. El director nos los mandará por correo.",
+          "exEn": "We need the names. The director will send them to us by email.",
+          "options": [
+            "nos las",
+            "se la",
+            "los nos"
+          ]
+        },
+        {
+          "id": "double-object-pronouns.p3",
+          "fr": "Ella quiere ver las cartas. Puedo ___ después de clase.",
+          "ask": "Choose the infinitive with pronouns for showing her the letters. «Ella quiere ver las cartas. Puedo ___ después de clase.»",
+          "en": "mostrárselas",
+          "ex": "Ella quiere ver las cartas. Puedo mostrárselas después de clase.",
+          "exEn": "She wants to see the letters. I can show them to her after class.",
+          "options": [
+            "mostrárselo",
+            "mostrarleslas",
+            "mostrárlasse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "por-vs-para",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "por-para-basic"
+      ],
+      "teaching": {
+        "rule": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+        "examples": [
+          {
+            "fr": "El puente estaba cerrado. Regresamos por el parque.",
+            "en": "The bridge was closed. We came back through the park.",
+            "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action."
+          },
+          {
+            "fr": "Guardé una entrada. Es para mi hermana.",
+            "en": "I saved a ticket. It's for my sister.",
+            "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ana estaba enferma. Ayer atendí el teléfono por ella.",
+            "en": "Ana was sick. Yesterday I answered the phone in her place.",
+            "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action."
+          }
+        ],
+        "commonMistake": "Trabajé por Ana can mean I took her place. Trabajé para Ana identifies Ana as the person I worked for."
+      },
+      "items": [
+        {
+          "id": "por-vs-para.1",
+          "fr": "El puente estaba cerrado. Regresamos por el parque.",
+          "en": "The bridge was closed. We came back through the park.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "El puente estaba cerrado. Regresamos por el parque.",
+          "exEn": "The bridge was closed. We came back through the park.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.2",
+          "fr": "Guardé una entrada. Es para mi hermana.",
+          "en": "I saved a ticket. It's for my sister.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "Guardé una entrada. Es para mi hermana.",
+          "exEn": "I saved a ticket. It's for my sister.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.3",
+          "fr": "Ana estaba enferma. Ayer atendí el teléfono por ella.",
+          "en": "Ana was sick. Yesterday I answered the phone in her place.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "Ana estaba enferma. Ayer atendí el teléfono por ella.",
+          "exEn": "Ana was sick. Yesterday I answered the phone in her place.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.4",
+          "fr": "Hay una fecha límite. Necesitamos tu respuesta para el lunes.",
+          "en": "There is a deadline. We need your answer by Monday.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "Hay una fecha límite. Necesitamos tu respuesta para el lunes.",
+          "exEn": "There is a deadline. We need your answer by Monday.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.5",
+          "fr": "No tenía cambio. Pagué diez pesos por el viaje.",
+          "en": "I didn't have change. I paid ten pesos for the ride.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "No tenía cambio. Pagué diez pesos por el viaje.",
+          "exEn": "I didn't have change. I paid ten pesos for the ride.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.6",
+          "fr": "Queremos hablar sin gastar tanto. Por eso nos llamamos por internet.",
+          "en": "We want to talk without spending so much. That's why we call one another over the internet.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "Queremos hablar sin gastar tanto. Por eso nos llamamos por internet.",
+          "exEn": "We want to talk without spending so much. That's why we call one another over the internet.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.7",
+          "fr": "Este banco está de cara al sol. Es un buen lugar para leer.",
+          "en": "This bench faces the sun. It's a good place to read.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "Este banco está de cara al sol. Es un buen lugar para leer.",
+          "exEn": "This bench faces the sun. It's a good place to read.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.8",
+          "fr": "El camino quedó lleno de agua. Cancelaron la salida por la lluvia.",
+          "en": "The path flooded. They canceled the outing because of the rain.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "El camino quedó lleno de agua. Cancelaron la salida por la lluvia.",
+          "exEn": "The path flooded. They canceled the outing because of the rain.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.9",
+          "fr": "Ya tenemos las maletas listas. Mañana salimos para Lima.",
+          "en": "Our bags are already packed. Tomorrow we're setting off for Lima.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "Ya tenemos las maletas listas. Mañana salimos para Lima.",
+          "exEn": "Our bags are already packed. Tomorrow we're setting off for Lima.",
+          "blank": "para",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "por-vs-para.10",
+          "fr": "Te agradezco la ayuda. Gracias por venir tan temprano.",
+          "en": "I appreciate your help. Thank you for coming so early.",
+          "note": "Use por for a cause, route, exchange or means. Para can mark an intended recipient, aim, destination or deadline. Decide which relationship the speaker means. A name after either preposition can express a different relationship to the action.",
+          "ex": "Te agradezco la ayuda. Gracias por venir tan temprano.",
+          "exEn": "I appreciate your help. Thank you for coming so early.",
+          "blank": "por",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "por-vs-para.p1",
+          "fr": "Quiero felicitar a Marta. Esta tarjeta es ___ ella.",
+          "ask": "Which word marks the intended recipient? «Quiero felicitar a Marta. Esta tarjeta es ___ ella.»",
+          "en": "para",
+          "ex": "Quiero felicitar a Marta. Esta tarjeta es para ella.",
+          "exEn": "I want to congratulate Marta. This card is for her.",
+          "options": [
+            "por",
+            "desde",
+            "entre"
+          ]
+        },
+        {
+          "id": "por-vs-para.p2",
+          "fr": "El correo no llegaba. Me mandó el documento ___ teléfono.",
+          "ask": "Which word marks the means of sending it? «El correo no llegaba. Me mandó el documento ___ teléfono.»",
+          "en": "por",
+          "ex": "El correo no llegaba. Me mandó el documento por teléfono.",
+          "exEn": "The mail wasn't arriving. She sent me the document by phone.",
+          "options": [
+            "para",
+            "desde",
+            "hacia"
+          ]
+        },
+        {
+          "id": "por-vs-para.p3",
+          "fr": "Tenemos que cumplir el plazo. El informe debe estar listo ___ el viernes como máximo.",
+          "ask": "Which word sets the deadline here? «Tenemos que cumplir el plazo. El informe debe estar listo ___ el viernes como máximo.»",
+          "en": "para",
+          "ex": "Tenemos que cumplir el plazo. El informe debe estar listo para el viernes como máximo.",
+          "exEn": "We must meet the deadline. The report must be ready by Friday at the latest.",
+          "options": [
+            "por",
+            "según",
+            "entre"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ser-estar-meaning-shift",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "ser-vs-estar"
+      ],
+      "teaching": {
+        "rule": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+        "examples": [
+          {
+            "fr": "El niño resolvió el problema solo. Es listo para su edad.",
+            "en": "The boy solved the problem on his own. He's clever for his age.",
+            "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action."
+          },
+          {
+            "fr": "Ya guardé todo en la bolsa. Estoy listo para salir.",
+            "en": "I've put everything away in my bag. I'm ready to leave.",
+            "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "No sé qué hacer esta tarde. Estoy aburrida de esperar aquí.",
+            "en": "I don't know what to do this afternoon. I'm bored with waiting here.",
+            "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action."
+          }
+        ],
+        "commonMistake": "Ser aburrido can describe someone who bores others. Estar aburrido describes the person experiencing boredom."
+      },
+      "items": [
+        {
+          "id": "ser-estar-meaning-shift.1",
+          "fr": "El niño resolvió el problema solo. Es listo para su edad.",
+          "en": "The boy solved the problem on his own. He's clever for his age.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "El niño resolvió el problema solo. Es listo para su edad.",
+          "exEn": "The boy solved the problem on his own. He's clever for his age.",
+          "blank": "Es listo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.2",
+          "fr": "Ya guardé todo en la bolsa. Estoy listo para salir.",
+          "en": "I've put everything away in my bag. I'm ready to leave.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "Ya guardé todo en la bolsa. Estoy listo para salir.",
+          "exEn": "I've put everything away in my bag. I'm ready to leave.",
+          "blank": "Estoy listo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.3",
+          "fr": "No sé qué hacer esta tarde. Estoy aburrida de esperar aquí.",
+          "en": "I don't know what to do this afternoon. I'm bored with waiting here.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "No sé qué hacer esta tarde. Estoy aburrida de esperar aquí.",
+          "exEn": "I don't know what to do this afternoon. I'm bored with waiting here.",
+          "blank": "Estoy aburrida",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.4",
+          "fr": "Nadie quiere escuchar el mismo cuento otra vez. Dicen que es aburrido.",
+          "en": "Nobody wants to hear the same story again. They say it's boring.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "Nadie quiere escuchar el mismo cuento otra vez. Dicen que es aburrido.",
+          "exEn": "Nobody wants to hear the same story again. They say it's boring.",
+          "blank": "es aburrido",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.5",
+          "fr": "No comas esa fruta todavía. Está verde y muy dura.",
+          "en": "Don't eat that fruit yet. It's unripe and very hard.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "No comas esa fruta todavía. Está verde y muy dura.",
+          "exEn": "Don't eat that fruit yet. It's unripe and very hard.",
+          "blank": "Está verde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.6",
+          "fr": "Reconozco su casa por el color. La puerta es verde desde hace años.",
+          "en": "I recognize their house by its color. The door has been green for years.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "Reconozco su casa por el color. La puerta es verde desde hace años.",
+          "exEn": "I recognize their house by its color. The door has been green for years.",
+          "blank": "es verde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.7",
+          "fr": "Mi abuelo ayuda a todo el barrio. Es bueno con los niños.",
+          "en": "My grandfather helps the whole neighborhood. He's good with children.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "Mi abuelo ayuda a todo el barrio. Es bueno con los niños.",
+          "exEn": "My grandfather helps the whole neighborhood. He's good with children.",
+          "blank": "Es bueno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.8",
+          "fr": "Prueba la sopa ahora. Con un poco de sal está buena.",
+          "en": "Try the soup now. With a little salt it tastes good.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "Prueba la sopa ahora. Con un poco de sal está buena.",
+          "exEn": "Try the soup now. With a little salt it tastes good.",
+          "blank": "está buena",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.9",
+          "fr": "La guía explicó todo sin palabras difíciles. Es clara cuando habla.",
+          "en": "The guide explained everything without difficult words. She's clear when she speaks.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "La guía explicó todo sin palabras difíciles. Es clara cuando habla.",
+          "exEn": "The guide explained everything without difficult words. She's clear when she speaks.",
+          "blank": "Es clara",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "ser-estar-meaning-shift.10",
+          "fr": "Ya entendimos la regla del juego. Ahora está clara para todos.",
+          "en": "We've understood the rule of the game. Now it's clear to everyone.",
+          "note": "Some adjectives take different meanings with ser and estar. Ser listo describes intelligence, while estar listo describes readiness. Use the surrounding story to decide whether to describe a characteristic, a person's condition or the result of an action.",
+          "ex": "Ya entendimos la regla del juego. Ahora está clara para todos.",
+          "exEn": "We've understood the rule of the game. Now it's clear to everyone.",
+          "blank": "está clara",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "ser-estar-meaning-shift.p1",
+          "fr": "Ya terminamos de poner las sillas. La sala ___ para la reunión.",
+          "ask": "Choose the phrase that describes readiness of the room. «Ya terminamos de poner las sillas. La sala ___ para la reunión.»",
+          "en": "está lista",
+          "ex": "Ya terminamos de poner las sillas. La sala está lista para la reunión.",
+          "exEn": "We have finished putting the chairs out. The room is ready for the meeting.",
+          "options": [
+            "es lista",
+            "son listas",
+            "están listas"
+          ]
+        },
+        {
+          "id": "ser-estar-meaning-shift.p2",
+          "fr": "Aprende cada juego en un minuto. La niña ___ y muy curiosa.",
+          "ask": "The speaker admires her intelligence. Which description fits? «Aprende cada juego en un minuto. La niña ___ y muy curiosa.»",
+          "en": "es lista",
+          "ex": "Aprende cada juego en un minuto. La niña es lista y muy curiosa.",
+          "exEn": "She learns every game in a minute. The girl is clever and very curious.",
+          "options": [
+            "está lista",
+            "están listas",
+            "son listas"
+          ]
+        },
+        {
+          "id": "ser-estar-meaning-shift.p3",
+          "fr": "Luis bosteza y mira el reloj. Dice que ___ de escuchar lo mismo.",
+          "ask": "Choose the phrase that describes Luis's feeling. «Luis bosteza y mira el reloj. Dice que ___ de escuchar lo mismo.»",
+          "en": "está aburrido",
+          "ex": "Luis bosteza y mira el reloj. Dice que está aburrido de escuchar lo mismo.",
+          "exEn": "Luis yawns and looks at the clock. He says he's bored with hearing the same thing.",
+          "options": [
+            "es aburrido",
+            "son aburridos",
+            "están aburridas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relative-lo-que-el-que",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "relative-que-donde"
+      ],
+      "teaching": {
+        "rule": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+        "examples": [
+          {
+            "fr": "No oí toda tu historia. Repite lo que dijiste al final.",
+            "en": "I didn't hear your whole story. Repeat what you said at the end.",
+            "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to."
+          },
+          {
+            "fr": "Hay dos llaves en la mesa. Usa la que tiene una cinta roja.",
+            "en": "There are two keys on the table. Use the one with a red ribbon.",
+            "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Tenemos dos caminos. El que pasa por el río es más corto.",
+            "en": "We have two routes. The one that goes past the river is shorter.",
+            "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to."
+          }
+        ],
+        "commonMistake": "Lo que dije means what I said. La que dije needs a feminine referent, such as la frase, supplied by the conversation."
+      },
+      "items": [
+        {
+          "id": "relative-lo-que-el-que.1",
+          "fr": "No oí toda tu historia. Repite lo que dijiste al final.",
+          "en": "I didn't hear your whole story. Repeat what you said at the end.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "No oí toda tu historia. Repite lo que dijiste al final.",
+          "exEn": "I didn't hear your whole story. Repeat what you said at the end.",
+          "blank": "lo que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.2",
+          "fr": "Hay dos llaves en la mesa. Usa la que tiene una cinta roja.",
+          "en": "There are two keys on the table. Use the one with a red ribbon.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "Hay dos llaves en la mesa. Usa la que tiene una cinta roja.",
+          "exEn": "There are two keys on the table. Use the one with a red ribbon.",
+          "blank": "la que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.3",
+          "fr": "Tenemos dos caminos. El que pasa por el río es más corto.",
+          "en": "We have two routes. The one that goes past the river is shorter.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "Tenemos dos caminos. El que pasa por el río es más corto.",
+          "exEn": "We have two routes. The one that goes past the river is shorter.",
+          "blank": "El que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.4",
+          "fr": "La reunión cambió de día. Eso es lo que me preocupa.",
+          "en": "The meeting was moved to a different day. That's what worries me.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "La reunión cambió de día. Eso es lo que me preocupa.",
+          "exEn": "The meeting was moved to a different day. That's what worries me.",
+          "blank": "lo que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.5",
+          "fr": "Veo varias sillas libres. Las que están cerca de la puerta son nuestras.",
+          "en": "I see several empty chairs. The ones near the door are ours.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "Veo varias sillas libres. Las que están cerca de la puerta son nuestras.",
+          "exEn": "I see several empty chairs. The ones near the door are ours.",
+          "blank": "Las que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.6",
+          "fr": "Traje tres libros. Te presto los que ya terminé.",
+          "en": "I brought three books. I'll lend you the ones I've already finished.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "Traje tres libros. Te presto los que ya terminé.",
+          "exEn": "I brought three books. I'll lend you the ones I've already finished.",
+          "blank": "los que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.7",
+          "fr": "Recuerdo bien aquella escuela. Esa es la puerta por la que entrábamos.",
+          "en": "I remember that school well. That's the door we used to go in through.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "Recuerdo bien aquella escuela. Esa es la puerta por la que entrábamos.",
+          "exEn": "I remember that school well. That's the door we used to go in through.",
+          "blank": "la que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.8",
+          "fr": "Ha cambiado nuestro horario. Lo que importa ahora es avisar a todos.",
+          "en": "Our schedule has changed. What matters now is telling everyone.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "Ha cambiado nuestro horario. Lo que importa ahora es avisar a todos.",
+          "exEn": "Our schedule has changed. What matters now is telling everyone.",
+          "blank": "Lo que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.9",
+          "fr": "Conozco ese autobús. Es el que lleva a los niños al centro.",
+          "en": "I know that bus. It's the one that takes the children downtown.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "Conozco ese autobús. Es el que lleva a los niños al centro.",
+          "exEn": "I know that bus. It's the one that takes the children downtown.",
+          "blank": "el que",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "relative-lo-que-el-que.10",
+          "fr": "El plan salió bien. Gracias por lo que hiciste cuando faltó ayuda.",
+          "en": "The plan worked. Thank you for what you did when we were short of help.",
+          "note": "Lo que can introduce an entire idea or mean ‘what’ without a named thing before it. El que, la que, los que and las que can identify a person or thing from a known set. After a preposition, the article can agree with the noun it refers back to.",
+          "ex": "El plan salió bien. Gracias por lo que hiciste cuando faltó ayuda.",
+          "exEn": "The plan worked. Thank you for what you did when we were short of help.",
+          "blank": "lo que",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "relative-lo-que-el-que.p1",
+          "fr": "Hay cuatro ventanas. Cierra ___ dan a la calle.",
+          "ask": "Choose the phrase referring to some of the windows. «Hay cuatro ventanas. Cierra ___ dan a la calle.»",
+          "en": "las que",
+          "ex": "Hay cuatro ventanas. Cierra las que dan a la calle.",
+          "exEn": "There are four windows. Close the ones that face the street.",
+          "options": [
+            "lo que",
+            "el que",
+            "los que"
+          ]
+        },
+        {
+          "id": "relative-lo-que-el-que.p2",
+          "fr": "No entendí tu explicación. Muéstrame ___ quisiste decir con un dibujo.",
+          "ask": "Which choice refers to the whole idea you meant? «No entendí tu explicación. Muéstrame ___ quisiste decir con un dibujo.»",
+          "en": "lo que",
+          "ex": "No entendí tu explicación. Muéstrame lo que quisiste decir con un dibujo.",
+          "exEn": "I didn't understand your explanation. Show me what you meant with a drawing.",
+          "options": [
+            "la que",
+            "los que",
+            "el que"
+          ]
+        },
+        {
+          "id": "relative-lo-que-el-que.p3",
+          "fr": "Tenemos dos teléfonos. ___ está cargado es de Luis.",
+          "ask": "Choose the form for one previously mentioned phone. «Tenemos dos teléfonos. ___ está cargado es de Luis.»",
+          "en": "El que",
+          "ex": "Tenemos dos teléfonos. El que está cargado es de Luis.",
+          "exEn": "We have two phones. The charged one belongs to Luis.",
+          "options": [
+            "La que",
+            "Las que",
+            "Lo que"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neuter-lo",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "definite-articles"
+      ],
+      "teaching": {
+        "rule": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+        "examples": [
+          {
+            "fr": "Tenemos poco tiempo. Lo importante es decidir juntos.",
+            "en": "We don't have much time. The important thing is to decide together.",
+            "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed."
+          },
+          {
+            "fr": "El viaje fue largo. Lo mejor fue hablar con mi hermana.",
+            "en": "The journey was long. The best part was talking with my sister.",
+            "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Dicen que mañana no hay clase. Ya lo sé desde ayer.",
+            "en": "They say there's no class tomorrow. I've known that since yesterday.",
+            "note": "Lo refers to the news about tomorrow."
+          }
+        ],
+        "commonMistake": "Lo bueno de vivir aquí introduces the good thing about living here. El bueno can instead pick out a previously mentioned masculine person or object."
+      },
+      "items": [
+        {
+          "id": "neuter-lo.1",
+          "fr": "Tenemos poco tiempo. Lo importante es decidir juntos.",
+          "en": "We don't have much time. The important thing is to decide together.",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "Tenemos poco tiempo. Lo importante es decidir juntos.",
+          "exEn": "We don't have much time. The important thing is to decide together.",
+          "blank": "Lo importante",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.2",
+          "fr": "El viaje fue largo. Lo mejor fue hablar con mi hermana.",
+          "en": "The journey was long. The best part was talking with my sister.",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "El viaje fue largo. Lo mejor fue hablar con mi hermana.",
+          "exEn": "The journey was long. The best part was talking with my sister.",
+          "blank": "Lo mejor",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.3",
+          "fr": "Dicen que mañana no hay clase. Ya lo sé desde ayer.",
+          "en": "They say there's no class tomorrow. I've known that since yesterday.",
+          "note": "Lo refers to the news about tomorrow.",
+          "ex": "Dicen que mañana no hay clase. Ya lo sé desde ayer.",
+          "exEn": "They say there's no class tomorrow. I've known that since yesterday.",
+          "blank": "lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.4",
+          "fr": "La casa es pequeña. Lo bueno es que entra mucha luz.",
+          "en": "The house is small. The good thing is that it gets a lot of light.",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "La casa es pequeña. Lo bueno es que entra mucha luz.",
+          "exEn": "The house is small. The good thing is that it gets a lot of light.",
+          "blank": "Lo bueno",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.5",
+          "fr": "Me pidieron ayuda sin darme la dirección. Lo difícil fue encontrar el lugar.",
+          "en": "They asked for help without giving me the address. The difficult part was finding the place.",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "Me pidieron ayuda sin darme la dirección. Lo difícil fue encontrar el lugar.",
+          "exEn": "They asked for help without giving me the address. The difficult part was finding the place.",
+          "blank": "Lo difícil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.6",
+          "fr": "Hoy iremos a pie porque no hay autobús. Ana todavía no lo sabe.",
+          "en": "We'll walk today because there's no bus. Ana doesn't know that yet.",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "Hoy iremos a pie porque no hay autobús. Ana todavía no lo sabe.",
+          "exEn": "We'll walk today because there's no bus. Ana doesn't know that yet.",
+          "blank": "lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.7",
+          "fr": "Ya todos estamos de acuerdo. Ahora viene lo fácil.",
+          "en": "Now we all agree. Here comes the easy part.",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "Ya todos estamos de acuerdo. Ahora viene lo fácil.",
+          "exEn": "Now we all agree. Here comes the easy part.",
+          "blank": "lo fácil",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.8",
+          "fr": "El regalo no era caro. Lo bonito fue el mensaje que venía dentro.",
+          "en": "The gift wasn't expensive. The lovely part was the message inside.",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "El regalo no era caro. Lo bonito fue el mensaje que venía dentro.",
+          "exEn": "The gift wasn't expensive. The lovely part was the message inside.",
+          "blank": "Lo bonito",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.9",
+          "fr": "La lista tiene otro orden. No lo entiendo, ¿me explicas el cambio?",
+          "en": "The list is in a different order. I don't understand that. Can you explain the change to me?",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "La lista tiene otro orden. No lo entiendo, ¿me explicas el cambio?",
+          "exEn": "The list is in a different order. I don't understand that. Can you explain the change to me?",
+          "blank": "lo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "neuter-lo.10",
+          "fr": "Perdimos por un punto. Lo peor fue ver la cara de Luis.",
+          "en": "We lost by one point. The worst part was seeing Luis's face.",
+          "note": "Put lo before an adjective to talk about a quality in general. In lo sé or no lo entiendo, lo can stand for something that was said or for a whole situation. Read the surrounding sentences to find the quality or idea being discussed.",
+          "ex": "Perdimos por un punto. Lo peor fue ver la cara de Luis.",
+          "exEn": "We lost by one point. The worst part was seeing Luis's face.",
+          "blank": "Lo peor",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "neuter-lo.p1",
+          "fr": "No necesitamos ganar. ___ es que todos puedan jugar.",
+          "ask": "Choose the phrase that introduces the general point. «No necesitamos ganar. ___ es que todos puedan jugar.»",
+          "en": "Lo importante",
+          "ex": "No necesitamos ganar. Lo importante es que todos puedan jugar.",
+          "exEn": "We don't need to win. What matters is that everyone can play.",
+          "options": [
+            "El importante",
+            "La importante",
+            "Los importantes"
+          ]
+        },
+        {
+          "id": "neuter-lo.p2",
+          "fr": "La escuela cambió la hora de entrada. Nadie me ___ dijo.",
+          "ask": "Which pronoun refers to the whole change? «La escuela cambió la hora de entrada. Nadie me ___ dijo.»",
+          "en": "lo",
+          "ex": "La escuela cambió la hora de entrada. Nadie me lo dijo.",
+          "exEn": "The school changed its start time. Nobody told me that.",
+          "options": [
+            "las",
+            "los",
+            "les"
+          ]
+        },
+        {
+          "id": "neuter-lo.p3",
+          "fr": "El camino era largo y el día fue difícil. ___ fue llegar juntos.",
+          "ask": "Choose the phrase for the best part of the experience. «El camino era largo y el día fue difícil. ___ fue llegar juntos.»",
+          "en": "Lo mejor",
+          "ex": "El camino era largo y el día fue difícil. Lo mejor fue llegar juntos.",
+          "exEn": "It was a long road and a difficult day. The best part was arriving together.",
+          "options": [
+            "El mejores",
+            "Las mejor",
+            "La mejores"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reported-speech-basic",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "preterito-indefinido-irregular",
+        "imperfecto"
+      ],
+      "teaching": {
+        "rule": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+        "examples": [
+          {
+            "fr": "Ana me dijo ayer: «Hoy estoy libre». Luego conté que ese día estaba libre.",
+            "en": "Ana told me yesterday, “I'm free today.” Later I said that she was free that day.",
+            "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect."
+          },
+          {
+            "fr": "Luis preguntó: «¿Vienes conmigo?». Le preguntó a Marta si iba con él.",
+            "en": "Luis asked, “Are you coming with me?” He asked Marta if she was going with him.",
+            "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "«¿Dónde vive tu prima?», quiso saber Ana. Me preguntó dónde vivía mi prima.",
+            "en": "“Where does your cousin live?” Ana wanted to know. She asked me where my cousin lived.",
+            "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect."
+          }
+        ],
+        "commonMistake": "Me preguntó si tenía tiempo reports a question. Me dijo que tenía tiempo reports a statement, and it may refer to a different person."
+      },
+      "items": [
+        {
+          "id": "reported-speech-basic.1",
+          "fr": "Ana me dijo ayer: «Hoy estoy libre». Luego conté que ese día estaba libre.",
+          "en": "Ana told me yesterday, “I'm free today.” Later I said that she was free that day.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "Ana me dijo ayer: «Hoy estoy libre». Luego conté que ese día estaba libre.",
+          "exEn": "Ana told me yesterday, “I'm free today.” Later I said that she was free that day.",
+          "blank": "estaba",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.2",
+          "fr": "Luis preguntó: «¿Vienes conmigo?». Le preguntó a Marta si iba con él.",
+          "en": "Luis asked, “Are you coming with me?” He asked Marta if she was going with him.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "Luis preguntó: «¿Vienes conmigo?». Le preguntó a Marta si iba con él.",
+          "exEn": "Luis asked, “Are you coming with me?” He asked Marta if she was going with him.",
+          "blank": "si",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.3",
+          "fr": "«¿Dónde vive tu prima?», quiso saber Ana. Me preguntó dónde vivía mi prima.",
+          "en": "“Where does your cousin live?” Ana wanted to know. She asked me where my cousin lived.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "«¿Dónde vive tu prima?», quiso saber Ana. Me preguntó dónde vivía mi prima.",
+          "exEn": "“Where does your cousin live?” Ana wanted to know. She asked me where my cousin lived.",
+          "blank": "dónde",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.4",
+          "fr": "Mi hermano anuncia: «Ya estoy en casa». Dice que ya está en casa.",
+          "en": "My brother announces, “I'm home now.” He says he's already home.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "Mi hermano anuncia: «Ya estoy en casa». Dice que ya está en casa.",
+          "exEn": "My brother announces, “I'm home now.” He says he's already home.",
+          "blank": "está",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.5",
+          "fr": "«Vivo junto al parque», dijo Marta hace diez años. Me contó que entonces vivía junto al parque.",
+          "en": "“I live by the park,” Marta said ten years ago. She told me she was living by the park at the time.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "«Vivo junto al parque», dijo Marta hace diez años. Me contó que entonces vivía junto al parque.",
+          "exEn": "“I live by the park,” Marta said ten years ago. She told me she was living by the park at the time.",
+          "blank": "vivía",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.6",
+          "fr": "El guía preguntó: «¿Cuántos vienen?». Quería saber cuántos venían.",
+          "en": "The guide asked, “How many people are coming?” He wanted to know how many were coming.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "El guía preguntó: «¿Cuántos vienen?». Quería saber cuántos venían.",
+          "exEn": "The guide asked, “How many people are coming?” He wanted to know how many were coming.",
+          "blank": "cuántos",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.7",
+          "fr": "Ana dijo: «Mi casa tiene dos puertas». Explicó que su casa tenía dos puertas.",
+          "en": "Ana said, “My house has two doors.” She explained that her house had two doors.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "Ana dijo: «Mi casa tiene dos puertas». Explicó que su casa tenía dos puertas.",
+          "exEn": "Ana said, “My house has two doors.” She explained that her house had two doors.",
+          "blank": "su",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.8",
+          "fr": "Me preguntaron: «¿Ya comiste?». Querían saber si yo ya había comido.",
+          "en": "They asked me, “Have you eaten?” They wanted to know whether I had already eaten.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "Me preguntaron: «¿Ya comiste?». Querían saber si yo ya había comido.",
+          "exEn": "They asked me, “Have you eaten?” They wanted to know whether I had already eaten.",
+          "blank": "si",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.9",
+          "fr": "El lunes Luis dijo: «Mañana salgo». Luego conté que salía al día siguiente.",
+          "en": "On Monday Luis said, “I'm leaving tomorrow.” Later I said that he was leaving the following day.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "El lunes Luis dijo: «Mañana salgo». Luego conté que salía al día siguiente.",
+          "exEn": "On Monday Luis said, “I'm leaving tomorrow.” Later I said that he was leaving the following day.",
+          "blank": "al día siguiente",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "reported-speech-basic.10",
+          "fr": "«¿A qué hora abre la tienda?», preguntó mi madre. Quería saber a qué hora abría.",
+          "en": "“What time does the shop open?” my mother asked. She wanted to know what time it opened.",
+          "note": "Use decir que to report a statement, preguntar si for a yes-or-no question, and a question word for a request for information. Adjust pronouns and references to time or place to fit the person retelling the news. When the past setting matters, a present form can shift to the imperfect.",
+          "ex": "«¿A qué hora abre la tienda?», preguntó mi madre. Quería saber a qué hora abría.",
+          "exEn": "“What time does the shop open?” my mother asked. She wanted to know what time it opened.",
+          "blank": "a qué hora",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "reported-speech-basic.p1",
+          "fr": "«¿Tienes el libro?», me preguntó Rosa. Más tarde dije: «Rosa me preguntó ___ tenía el libro».",
+          "ask": "Choose the word for reporting a yes-or-no question. ««¿Tienes el libro?», me preguntó Rosa. Más tarde dije: «Rosa me preguntó ___ tenía el libro».»",
+          "en": "si",
+          "ex": "«¿Tienes el libro?», me preguntó Rosa. Más tarde dije: «Rosa me preguntó si tenía el libro».",
+          "exEn": "“Do you have the book?” Rosa asked me. Later I said, “Rosa asked me if I had the book.”",
+          "options": [
+            "que",
+            "cuánto",
+            "quién"
+          ]
+        },
+        {
+          "id": "reported-speech-basic.p2",
+          "fr": "Pedro dijo ayer: «Estoy cansado». Hoy cuento que ayer ___ cansado.",
+          "ask": "Choose the form that keeps the tiredness in yesterday's scene. «Pedro dijo ayer: «Estoy cansado». Hoy cuento que ayer ___ cansado.»",
+          "en": "estaba",
+          "ex": "Pedro dijo ayer: «Estoy cansado». Hoy cuento que ayer estaba cansado.",
+          "exEn": "Pedro said yesterday, “I'm tired.” Today I say that he was tired yesterday.",
+          "options": [
+            "estoy",
+            "estamos",
+            "estaré"
+          ]
+        },
+        {
+          "id": "reported-speech-basic.p3",
+          "fr": "«¿Quién trae las llaves?», preguntó Ana. Luego nos dijo que quería saber ___ las traía.",
+          "ask": "What question word preserves the information Ana requested? ««¿Quién trae las llaves?», preguntó Ana. Luego nos dijo que quería saber ___ las traía.»",
+          "en": "quién",
+          "ex": "«¿Quién trae las llaves?», preguntó Ana. Luego nos dijo que quería saber quién las traía.",
+          "exEn": "“Who is bringing the keys?” Ana asked. Then she told us she wanted to know who was bringing them.",
+          "options": [
+            "si",
+            "que",
+            "cuándo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "se-impersonal-passive",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "reflexive-verbs"
+      ],
+      "teaching": {
+        "rule": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+        "examples": [
+          {
+            "fr": "El local queda en el centro. Aquí se alquilan bicicletas por hora.",
+            "en": "The shop is downtown. Bicycles are rented by the hour here.",
+            "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb."
+          },
+          {
+            "fr": "Este pueblo es tranquilo. Aquí se vive bien sin auto.",
+            "en": "This town is quiet. People live well here without a car.",
+            "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "En la entrada hay un cartel. Dice que se atiende a los pacientes por orden de llegada.",
+            "en": "There's a sign at the entrance. It says patients are seen in order of arrival.",
+            "note": "The people are introduced by personal a, and atiende is singular."
+          }
+        ],
+        "commonMistake": "Se venden libros has libros as the plural subject. Se ayuda a los niños uses the personal a and a singular verb."
+      },
+      "items": [
+        {
+          "id": "se-impersonal-passive.1",
+          "fr": "El local queda en el centro. Aquí se alquilan bicicletas por hora.",
+          "en": "The shop is downtown. Bicycles are rented by the hour here.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "El local queda en el centro. Aquí se alquilan bicicletas por hora.",
+          "exEn": "The shop is downtown. Bicycles are rented by the hour here.",
+          "blank": "alquilan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.2",
+          "fr": "Este pueblo es tranquilo. Aquí se vive bien sin auto.",
+          "en": "This town is quiet. People live well here without a car.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "Este pueblo es tranquilo. Aquí se vive bien sin auto.",
+          "exEn": "This town is quiet. People live well here without a car.",
+          "blank": "vive",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.3",
+          "fr": "En la entrada hay un cartel. Dice que se atiende a los pacientes por orden de llegada.",
+          "en": "There's a sign at the entrance. It says patients are seen in order of arrival.",
+          "note": "The people are introduced by personal a, and atiende is singular.",
+          "ex": "En la entrada hay un cartel. Dice que se atiende a los pacientes por orden de llegada.",
+          "exEn": "There's a sign at the entrance. It says patients are seen in order of arrival.",
+          "blank": "atiende",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.4",
+          "fr": "Ya están listos los papeles. Se entregan copias en la puerta.",
+          "en": "The documents are ready now. Copies are handed out at the door.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "Ya están listos los papeles. Se entregan copias en la puerta.",
+          "exEn": "The documents are ready now. Copies are handed out at the door.",
+          "blank": "entregan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.5",
+          "fr": "La reunión empieza a las nueve. Se pide silencio durante la primera parte.",
+          "en": "The meeting starts at nine. Silence is requested during the first part.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "La reunión empieza a las nueve. Se pide silencio durante la primera parte.",
+          "exEn": "The meeting starts at nine. Silence is requested during the first part.",
+          "blank": "pide",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.6",
+          "fr": "En mi casa todos ayudan. Se come juntos los domingos.",
+          "en": "Everyone helps in my house. On Sundays we all eat together.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "En mi casa todos ayudan. Se come juntos los domingos.",
+          "exEn": "Everyone helps in my house. On Sundays we all eat together.",
+          "blank": "come",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.7",
+          "fr": "La clase cambia de lugar. Se necesitan dos mesas grandes.",
+          "en": "The class is moving to a different room. Two large tables are needed.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "La clase cambia de lugar. Se necesitan dos mesas grandes.",
+          "exEn": "The class is moving to a different room. Two large tables are needed.",
+          "blank": "necesitan",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.8",
+          "fr": "Hablamos de un barrio nuevo. Allí se conoce a los vecinos en la plaza.",
+          "en": "We're talking about a new neighborhood. People there get to know their neighbors in the square.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "Hablamos de un barrio nuevo. Allí se conoce a los vecinos en la plaza.",
+          "exEn": "We're talking about a new neighborhood. People there get to know their neighbors in the square.",
+          "blank": "conoce",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.9",
+          "fr": "Hay una sala libre arriba. Se ofrece un curso de dibujo los lunes.",
+          "en": "There's a free room upstairs. A drawing course is offered on Mondays.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "Hay una sala libre arriba. Se ofrece un curso de dibujo los lunes.",
+          "exEn": "There's a free room upstairs. A drawing course is offered on Mondays.",
+          "blank": "ofrece",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "se-impersonal-passive.10",
+          "fr": "El mercado abre temprano. Se venden frutas frescas todos los días.",
+          "en": "The market opens early. Fresh fruit is sold every day.",
+          "note": "With impersonal se, make a general statement about what people do and generally use a singular verb. With a passive meaning, the item being sold, needed or offered normally controls agreement. A specific human object introduced by personal a takes an impersonal singular verb.",
+          "ex": "El mercado abre temprano. Se venden frutas frescas todos los días.",
+          "exEn": "The market opens early. Fresh fruit is sold every day.",
+          "blank": "venden",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "se-impersonal-passive.p1",
+          "fr": "Los libros cuestan poco. En esta tienda se ___ también revistas usadas.",
+          "ask": "Use standard passive se agreement with revistas usadas. «Los libros cuestan poco. En esta tienda se ___ también revistas usadas.»",
+          "en": "compran",
+          "ex": "Los libros cuestan poco. En esta tienda se compran también revistas usadas.",
+          "exEn": "The books are inexpensive. Used magazines are also bought at this shop.",
+          "options": [
+            "compra",
+            "comprar",
+            "compramos"
+          ]
+        },
+        {
+          "id": "se-impersonal-passive.p2",
+          "fr": "Los niños tienen muchas preguntas. Aquí se ___ a todos con atención.",
+          "ask": "Choose the impersonal verb with a todos. «Los niños tienen muchas preguntas. Aquí se ___ a todos con atención.»",
+          "en": "escucha",
+          "ex": "Los niños tienen muchas preguntas. Aquí se escucha a todos con atención.",
+          "exEn": "The children have many questions. Here everyone is listened to carefully.",
+          "options": [
+            "escuchan",
+            "escuchamos",
+            "escuchar"
+          ]
+        },
+        {
+          "id": "se-impersonal-passive.p3",
+          "fr": "La sala es grande. Se ___ una mesa más para la clase.",
+          "ask": "Choose the form agreeing with una mesa. «La sala es grande. Se ___ una mesa más para la clase.»",
+          "en": "busca",
+          "ex": "La sala es grande. Se busca una mesa más para la clase.",
+          "exEn": "The room is large. One more table is being sought for the class.",
+          "options": [
+            "buscan",
+            "buscar",
+            "buscamos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accidental-se",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "reflexive-verbs",
+        "indirect-object-pronouns"
+      ],
+      "teaching": {
+        "rule": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+        "examples": [
+          {
+            "fr": "Iba a pagar en la tienda. Se me cayó una moneda al suelo.",
+            "en": "I was about to pay at the shop. I dropped a coin on the floor by accident.",
+            "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys."
+          },
+          {
+            "fr": "Ana buscó en todas partes. Se le perdieron las llaves en el parque.",
+            "en": "Ana looked everywhere. She lost her keys in the park.",
+            "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Los dos íbamos con prisa. Se nos olvidó la dirección de la cita.",
+            "en": "We were both in a hurry. We forgot the address for the appointment.",
+            "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys."
+          }
+        ],
+        "commonMistake": "Se te cayó el vaso means the glass fell on you or slipped from your grasp. Te caíste says that you yourself fell."
+      },
+      "items": [
+        {
+          "id": "accidental-se.1",
+          "fr": "Iba a pagar en la tienda. Se me cayó una moneda al suelo.",
+          "en": "I was about to pay at the shop. I dropped a coin on the floor by accident.",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Iba a pagar en la tienda. Se me cayó una moneda al suelo.",
+          "exEn": "I was about to pay at the shop. I dropped a coin on the floor by accident.",
+          "blank": "me cayó",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.2",
+          "fr": "Ana buscó en todas partes. Se le perdieron las llaves en el parque.",
+          "en": "Ana looked everywhere. She lost her keys in the park.",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Ana buscó en todas partes. Se le perdieron las llaves en el parque.",
+          "exEn": "Ana looked everywhere. She lost her keys in the park.",
+          "blank": "le perdieron",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.3",
+          "fr": "Los dos íbamos con prisa. Se nos olvidó la dirección de la cita.",
+          "en": "We were both in a hurry. We forgot the address for the appointment.",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Los dos íbamos con prisa. Se nos olvidó la dirección de la cita.",
+          "exEn": "We were both in a hurry. We forgot the address for the appointment.",
+          "blank": "nos olvidó",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.4",
+          "fr": "Me contaste que tenías frío. ¿Se te quedó la chaqueta en casa?",
+          "en": "You told me you were cold. Did you leave your jacket at home by mistake?",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Me contaste que tenías frío. ¿Se te quedó la chaqueta en casa?",
+          "exEn": "You told me you were cold. Did you leave your jacket at home by mistake?",
+          "blank": "te quedó",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.5",
+          "fr": "Mis primas oyeron un ruido. Se les rompió la mesa al moverla.",
+          "en": "My cousins heard a noise. The table broke while they were moving it.",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Mis primas oyeron un ruido. Se les rompió la mesa al moverla.",
+          "exEn": "My cousins heard a noise. The table broke while they were moving it.",
+          "blank": "les rompió",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.6",
+          "fr": "Quise mostrarte el texto. Se me borraron las últimas líneas.",
+          "en": "I wanted to show you the text. The last few lines were accidentally deleted on me.",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Quise mostrarte el texto. Se me borraron las últimas líneas.",
+          "exEn": "I wanted to show you the text. The last few lines were accidentally deleted on me.",
+          "blank": "me borraron",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.7",
+          "fr": "Ustedes salieron de noche. ¿Se les apagaron las luces del auto?",
+          "en": "You all left at night. Did the car lights go out on you?",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Ustedes salieron de noche. ¿Se les apagaron las luces del auto?",
+          "exEn": "You all left at night. Did the car lights go out on you?",
+          "blank": "les apagaron",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.8",
+          "fr": "Acababa de sacar el pan. Se me quemó un poco por debajo.",
+          "en": "I had just taken the bread out. It got a little burnt on the bottom.",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Acababa de sacar el pan. Se me quemó un poco por debajo.",
+          "exEn": "I had just taken the bread out. It got a little burnt on the bottom.",
+          "blank": "me quemó",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.9",
+          "fr": "Ya no podemos entrar. Se nos cerró la puerta con el viento.",
+          "en": "Now we can't get in. The door blew shut on us.",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Ya no podemos entrar. Se nos cerró la puerta con el viento.",
+          "exEn": "Now we can't get in. The door blew shut on us.",
+          "blank": "nos cerró",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "accidental-se.10",
+          "fr": "Luis iba a hacer la compra. Se le quedaron las bolsas en casa.",
+          "en": "Luis was going shopping. He left the bags at home by mistake.",
+          "note": "To present a mishap, use se, a pronoun for the person affected and a verb agreeing with the thing. Se me perdió la llave and se me perdieron las llaves keep me for the same person while the verb changes with the number of keys.",
+          "ex": "Luis iba a hacer la compra. Se le quedaron las bolsas en casa.",
+          "exEn": "Luis was going shopping. He left the bags at home by mistake.",
+          "blank": "le quedaron",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "accidental-se.p1",
+          "fr": "Yo llevaba tres libros en la mano. Se ___ dos en la calle.",
+          "ask": "Choose the affected person and plural verb for this mishap. «Yo llevaba tres libros en la mano. Se ___ dos en la calle.»",
+          "en": "me cayeron",
+          "ex": "Yo llevaba tres libros en la mano. Se me cayeron dos en la calle.",
+          "exEn": "I was carrying three books in my hand. I accidentally dropped two of them in the street.",
+          "options": [
+            "me cayó",
+            "le cayeron",
+            "nos cayó"
+          ]
+        },
+        {
+          "id": "accidental-se.p2",
+          "fr": "Ana salió corriendo. Se ___ el número de la casa.",
+          "ask": "Choose the singular form for the house number and the pronoun for Ana. «Ana salió corriendo. Se ___ el número de la casa.»",
+          "en": "le olvidó",
+          "ex": "Ana salió corriendo. Se le olvidó el número de la casa.",
+          "exEn": "Ana ran out in a hurry. She forgot the house number.",
+          "options": [
+            "le olvidaron",
+            "nos olvidó",
+            "te olvidaron"
+          ]
+        },
+        {
+          "id": "accidental-se.p3",
+          "fr": "Ayer tú traías los platos. Se ___ dos al bajar del auto.",
+          "ask": "Choose the affected-person pronoun and verb for two plates. «Ayer tú traías los platos. Se ___ dos al bajar del auto.»",
+          "en": "te rompieron",
+          "ex": "Ayer tú traías los platos. Se te rompieron dos al bajar del auto.",
+          "exEn": "Yesterday you were carrying the plates. Two broke as you got out of the car.",
+          "options": [
+            "te rompió",
+            "me rompieron",
+            "les rompió"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verbal-periphrases",
+      "category": "grammar",
+      "level": "B1",
+      "prerequisites": [
+        "querer-poder-infinitive",
+        "estar-gerund-progressive"
+      ],
+      "teaching": {
+        "rule": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+        "examples": [
+          {
+            "fr": "Por fin tengo una tarde libre. Voy a empezar a leer el libro de Ana.",
+            "en": "I finally have a free afternoon. I'm going to start reading Ana's book.",
+            "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit."
+          },
+          {
+            "fr": "La puerta volvió a cerrarse. Tuve que volver a buscar la llave.",
+            "en": "The door shut again. I had to go and look for the key again.",
+            "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit."
+          }
+        ],
+        "contrast": [
+          {
+            "fr": "Ya entendimos el problema. Podemos dejar de discutir y decidir qué hacer.",
+            "en": "Now we understand the problem. We can stop arguing and decide what to do.",
+            "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit."
+          }
+        ],
+        "commonMistake": "Dejé de leer means I stopped reading. Volví a leer means I read again. Llevo dos horas leyendo tells how long the activity has continued."
+      },
+      "items": [
+        {
+          "id": "verbal-periphrases.1",
+          "fr": "Por fin tengo una tarde libre. Voy a empezar a leer el libro de Ana.",
+          "en": "I finally have a free afternoon. I'm going to start reading Ana's book.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "Por fin tengo una tarde libre. Voy a empezar a leer el libro de Ana.",
+          "exEn": "I finally have a free afternoon. I'm going to start reading Ana's book.",
+          "blank": "a leer",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.2",
+          "fr": "La puerta volvió a cerrarse. Tuve que volver a buscar la llave.",
+          "en": "The door shut again. I had to go and look for the key again.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "La puerta volvió a cerrarse. Tuve que volver a buscar la llave.",
+          "exEn": "The door shut again. I had to go and look for the key again.",
+          "blank": "a buscar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.3",
+          "fr": "Ya entendimos el problema. Podemos dejar de discutir y decidir qué hacer.",
+          "en": "Now we understand the problem. We can stop arguing and decide what to do.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "Ya entendimos el problema. Podemos dejar de discutir y decidir qué hacer.",
+          "exEn": "Now we understand the problem. We can stop arguing and decide what to do.",
+          "blank": "de discutir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.4",
+          "fr": "Todavía no me contestan. Sigo esperando junto al teléfono.",
+          "en": "They still haven't replied. I'm still waiting by the phone.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "Todavía no me contestan. Sigo esperando junto al teléfono.",
+          "exEn": "They still haven't replied. I'm still waiting by the phone.",
+          "blank": "esperando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.5",
+          "fr": "Ya son las doce. Llevo dos horas leyendo el mismo informe.",
+          "en": "It's already twelve. I've been reading the same report for two hours.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "Ya son las doce. Llevo dos horas leyendo el mismo informe.",
+          "exEn": "It's already twelve. I've been reading the same report for two hours.",
+          "blank": "leyendo",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.6",
+          "fr": "Ella tiene una costumbre fija. Suele llegar unos minutos antes.",
+          "en": "She has a regular habit. She usually arrives a few minutes early.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "Ella tiene una costumbre fija. Suele llegar unos minutos antes.",
+          "exEn": "She has a regular habit. She usually arrives a few minutes early.",
+          "blank": "llegar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.7",
+          "fr": "De niño no tenía auto mi familia. Solíamos viajar en tren.",
+          "en": "When I was a child my family didn't have a car. We used to travel by train.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "De niño no tenía auto mi familia. Solíamos viajar en tren.",
+          "exEn": "When I was a child my family didn't have a car. We used to travel by train.",
+          "blank": "viajar",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.8",
+          "fr": "La tienda estuvo cerrada un mes. El lunes volvió a abrir al público.",
+          "en": "The shop was closed for a month. On Monday it reopened to the public.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "La tienda estuvo cerrada un mes. El lunes volvió a abrir al público.",
+          "exEn": "The shop was closed for a month. On Monday it reopened to the public.",
+          "blank": "a abrir",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.9",
+          "fr": "Nos gustaba el curso. Seguimos estudiando juntos incluso en verano.",
+          "en": "We liked the course. We continued studying together even in the summer.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "Nos gustaba el curso. Seguimos estudiando juntos incluso en verano.",
+          "exEn": "We liked the course. We continued studying together even in the summer.",
+          "blank": "estudiando",
+          "alts": [],
+          "testable": true
+        },
+        {
+          "id": "verbal-periphrases.10",
+          "fr": "Se fue la luz. La máquina dejó de funcionar al instante.",
+          "en": "The power went out. The machine stopped working immediately.",
+          "note": "An auxiliary can tell you whether an action starts, continues, happens again or stops. Follow empezar and volver with a plus the infinitive, dejar with de plus the infinitive, and seguir with a gerund. Soler takes an infinitive and describes a habit.",
+          "ex": "Se fue la luz. La máquina dejó de funcionar al instante.",
+          "exEn": "The power went out. The machine stopped working immediately.",
+          "blank": "de funcionar",
+          "alts": [],
+          "testable": true
+        }
+      ],
+      "probes": [
+        {
+          "id": "verbal-periphrases.p1",
+          "fr": "Pedí silencio dos veces. Sin embargo, seguían ___ en la última fila.",
+          "ask": "Choose the verb form after seguir for an ongoing action. «Pedí silencio dos veces. Sin embargo, seguían ___ en la última fila.»",
+          "en": "hablando",
+          "ex": "Pedí silencio dos veces. Sin embargo, seguían hablando en la última fila.",
+          "exEn": "I asked for silence twice. However, people in the back row kept talking.",
+          "options": [
+            "hablar",
+            "a hablar",
+            "de hablar"
+          ]
+        },
+        {
+          "id": "verbal-periphrases.p2",
+          "fr": "Mi hermana dejó el piano hace años. Ahora quiere volver ___ con su grupo.",
+          "ask": "Which phrase expresses starting the activity again? «Mi hermana dejó el piano hace años. Ahora quiere volver ___ con su grupo.»",
+          "en": "a tocar",
+          "ex": "Mi hermana dejó el piano hace años. Ahora quiere volver a tocar con su grupo.",
+          "exEn": "My sister gave up piano years ago. Now she wants to play with her group again.",
+          "options": [
+            "de tocar",
+            "tocando",
+            "por tocar"
+          ]
+        },
+        {
+          "id": "verbal-periphrases.p3",
+          "fr": "Mi padre tiene una rutina. Suele ___ el periódico después de comer.",
+          "ask": "Choose the form after soler to describe a habit. «Mi padre tiene una rutina. Suele ___ el periódico después de comer.»",
+          "en": "leer",
+          "ex": "Mi padre tiene una rutina. Suele leer el periódico después de comer.",
+          "exEn": "My father has a routine. He usually reads the newspaper after lunch.",
+          "options": [
+            "leyendo",
+            "a leer",
+            "de leer"
           ]
         }
       ]
